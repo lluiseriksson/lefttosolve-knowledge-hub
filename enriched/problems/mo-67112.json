@@ -1,0 +1,37 @@
+{
+  "id": "mo-67112",
+  "title": "On homeomorphic compact connected topological groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/67112",
+  "module": "OMAStatements.S_mo_67112",
+  "file": "statements/mo-67112.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-67112.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I wish to thank Professor Claudio Gorodski for his very helpful\nanswers to my question on the webcite:\nIf compact connected Lie groups are homeomorphic as topological space, are they isomorphic as Lie groups?\n\nHe said: Let $G_{1}$ and $G_{2}$ be two compact, connected Lie\ngroups with isomorphic homotopy groups in each dimension. Then their\nLie algebras are isomorphic.\n\nNow my question is: If $G_{1}$ and $G_{2}$ are two compact,\nconnected topological groups which are homeomorphic as topological\nspace, are there any isomorphism theorems?",
+  "lean": "theorem main : ∀ (G H : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    [CompactSpace G] [ConnectedSpace G] [T2Space G]\n    [Group H] [TopologicalSpace H] [IsTopologicalGroup H]\n    [CompactSpace H] [ConnectedSpace H] [T2Space H],\n    Nonempty (G ≃ₜ H) → Nonempty (G ≃* H)",
+  "solution": {
+    "problem_id": "mo-67112",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224380",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T04:04:07.793839+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:12:06Z"
+}

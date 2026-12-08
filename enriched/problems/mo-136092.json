@@ -1,0 +1,36 @@
+{
+  "id": "mo-136092",
+  "title": "primes represented by indefinite quadratic forms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/136092",
+  "module": "OMAStatements.S_mo_136092",
+  "file": "statements/mo-136092.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-136092.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Q$ be an indefinite binary quadratic form with discriminant $D$ and one class per genus (keep the example $x^2 - 2y^2$ in mind). If one asks about the set $P = \\{ p : p \\text{ prime and } p = Q(x,y) \\text{ for some } x,y \\in \\mathbb{Z} \\}$. It's pretty easy to determine the relative density of $P$ in the set of all primes. However, suppose that we look at the set $P'(B) = \\{ p : p \\text{ prime and } p = Q(x,y) \\text{ for some } x,y \\in \\mathbb{Z}, |x|,|y| \\le B \\}$ of primes represented by $Q$ where $(x,y)$ is in a box. Is it still true that $\\lim_{B \\rightarrow \\infty} |P'(B)|/\\pi(C(B)) = \\lim_{N \\rightarrow \\infty} |\\{ p \\in P, |p| \\le N \\}|/\\pi(N)$, where $C(B) = \\max_{|x|,|y| \\le B} |Q(x,y)|$?\n\nI'm not completely sure of what should be the right denominator in the first limit. Perhaps one should look at $P'(B,N) = \\{ p : p \\text{ prime and } p = Q(x,y) \\text{ for some } x,y \\in \\mathbb{Z}, |x|,|y| \\le B, p \\le N\\}$ and have $B$ be a function of $N$, and ask for which functions the two limits are equal.",
+  "lean": "theorem main : ∀ Q : BinaryForm, Q.primitive → 0 < Q.discriminant →\n    ¬ IsSquare Q.discriminant → oneClassPerGenus Q.discriminant →\n    ∃ d : ℝ,\n      Tendsto (fun B : ℕ => (boxPrimes Q B).card / (Nat.primeCounting (boxMagnitude Q B) : ℝ))\n        atTop (𝓝 d) ∧\n      Tendsto (fun N : ℕ => (representedPrimes Q N).card / (Nat.primeCounting N : ℝ))\n        atTop (𝓝 d)",
+  "solution": {
+    "problem_id": "mo-136092",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224350",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T03:21:04.712589+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:12:08Z"
+}

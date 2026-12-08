@@ -1,0 +1,36 @@
+{
+  "id": "mo-136347",
+  "title": "Product in the free CCC over a CCC",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/136347",
+  "module": "OMAStatements.S_mo_136347",
+  "file": "statements/mo-136347.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-136347.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When you start with a CCC $C$, take the underlying graph of $C$ via the forgetful $U : Cat \\to Graph$, and then construct the free CCC over $U(C)$ via $Free : Graph \\to Cat$: what's the relationship between the original cartesian product object of two objects $A$ and $B$ in $C$ through inclusion in $Free(U(C))$, and the \"constructed\" product in $Free(U(C))$ between the same objects $A$ and $B$?",
+  "lean": "theorem main :\n    ∀ (C : Type u) [Category C] [HasFiniteProducts C]\n      (D : Type v) [Category D] [HasFiniteProducts D]\n      (i : C ⥤q D),\n      (∀ G : C ⥤q Type, ∃ F : D ⥤ Type,\n        PreservesFiniteProducts F ∧\n        ∀ X, Nonempty (F.obj (i.obj X) ≃ G.obj X)) →\n      ∀ A B : C, ¬ Nonempty (i.obj (A ⨯ B) ≅ (i.obj A ⨯ i.obj B))",
+  "solution": {
+    "problem_id": "mo-136347",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225120",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T04:32:29.778921+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:12:02Z"
+}

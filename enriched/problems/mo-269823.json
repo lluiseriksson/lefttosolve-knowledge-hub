@@ -1,0 +1,37 @@
+{
+  "id": "mo-269823",
+  "title": "Annihilator of a closed subgroup of adeles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/269823",
+  "module": "OMAStatements.S_mo_269823",
+  "file": "statements/mo-269823.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269823.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Introduction:\n\nLet $K$ be a number field and let's denote with $\\mathbb A_K$ the ring of adeles which is also a locally compact group (with respect to the addition). Remember that the topology is the restricted product topology with respect to the rings $\\mathcal O_v$ for any nonarchimedean place $v$.\n\nBy taking the standard character $\\psi_v$ on each local fied $K_v$ (here $v$ ranges on all places of $K$, also the archimedean ones), we can obtain tha standard character \n$$\\psi=\\prod \\psi_v:\\mathbb A_K\\to S^1\\,.$$\n\nTate in his famous thesis proved that $\\psi$ composed with the multiplication induces an isomorphism of topological groups $\\mathbb A_K\\cong\\widehat{\\mathbb A_K}$ (here $\\widehat{\\mathbb A_K}$ is the Pontryagin dual).\n\nFurthermore we have the following symmetric pairing:\n$$\\left<,\\right>:\\mathbb A_K\\times\\mathbb A_K\\to S^1$$\n$$(a,b)\\mapsto\\psi(ab)$$\n\nand for any subset $H\\subseteq\\mathbb A_K$ we can define the annihilator (or the orthogonal complement):\n\n$$H^\\perp:=\\{b\\in\\mathbb A_K\\colon\\left<b,H\\right>=1\\}$$\n\nwhich is always a closed subgroup of $\\mathbb A_K$.\n\nAnother important result in Tate's thesis is the following:\nIf we consider the embedding $K\\subset \\mathbb …",
+  "lean": "theorem main : ∀ (K : Type*) [Field K] [NumberField K]\n    (ψ : LocalCharacters K) (n : FinitePlace K → ℤ),\n    (∀ᶠ v in cofinite, n v = 0) → ∀ a : AdeleRing (𝓞 K) K,\n    let annihilates := ∀ b : AdeleRing (𝓞 K) K,\n      (∀ v, inBall v (n v) (b.2 v)) → adelicCharacter ψ (a * b) = 1\n    (annihilates ↔\n      (∀ v x, ψ.infinite v (a.1 v * x) = 1) ∧\n      (∀ v x, inBall v (n v) x → ψ.finite v (a.2 v * x) = 1)) ∧\n    (annihilates ↔\n      (∀ v, a.1 v = 0) ∧\n      (∀ v, inBall v (ψ.conductor v - n v) (a.2 v)))",
+  "solution": {
+    "problem_id": "mo-269823",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136451",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T04:22:03.612762+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:12:05Z"
+}

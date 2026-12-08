@@ -1,0 +1,37 @@
+{
+  "id": "mo-388559",
+  "title": "Boundary terms in integration by parts for the fractional Laplacian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/388559",
+  "module": "OMAStatements.S_mo_388559",
+  "file": "statements/mo-388559.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-388559.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $u,v \\in C^\\infty(\\Omega)$ and assume that $v$ is compactly supported inside a domain $\\Omega$.\nIs it true that\n$$\n\\int_\\Omega v (-\\Delta)^su \\, d x = \\int_\\Omega (-\\Delta)^{s/2}v(-\\Delta)^{s/2}u \\, dx,\n$$\nwhere $(-\\Delta)^s$ denotes the spectral fractional Laplacian with either Dirichlet or Neumann bounary conditions? Moreover, is it true that\n$$\n\\int_K v (-\\Delta)^su \\, d x = \\int_K (-\\Delta)^{s/2}v(-\\Delta)^{s/2}u \\, dx,\n$$\nif $\\mathrm{supp}(v) \\subseteq K \\subset \\Omega$?",
+  "lean": "theorem main :\n    (∀ s : ℝ, 0 < s → s < 1 →\n      ∀ (a b : ℝ), 0 < a → a < b → b < Real.pi →\n      ∀ (u v : ℝ → ℝ),\n        IsSmoothCompactlySupportedInIoo u →\n        IsSmoothCompactlySupportedInIoo v →\n        (∀ x, x ∉ Set.Icc a b → v x = 0) →\n        (∫ x in (0 : ℝ)..Real.pi, v x * specFracDir s u x =\n          ∫ x in (0 : ℝ)..Real.pi, specFracDir (s / 2) v x * specFracDir (s / 2) u x) ∧\n        (∫ x in a..b, v x * specFracDir s u x =\n          ∫ x in a..b, specFracDir (s / 2) v x * specFracDir (s / 2) u x)) ∨\n    (∀ s : ℝ, 0 < s → s < 1 →\n      ∀ (a b : ℝ), 0 < a → a < b → b < Real.pi →\n      ∀ (u v : ℝ → ℝ),\n        IsSmoothCompactlySupportedInIoo u →\n        IsSmoothCompactlySupportedInIoo v →\n        (∀ x, x ∉ Set.Icc a b → v x = 0) →\n        (∫ x in (0 : ℝ)..Real.pi, v x * specFracNeu s u x =\n          ∫ x in (0 : ℝ)..Real.pi, specFracNeu (s / 2) v x * specFracNeu (s / 2) u x) ∧\n        (∫ x in a..b, v x * specFracNeu s u x =\n          ∫ x in a..b, specFracNeu (s / 2) v x * specFracNeu (s / 2) u x))",
+  "solution": {
+    "problem_id": "mo-388559",
+    "handle": "ACabrejas",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223392",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T01:06:34.3359+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:11:49Z"
+}

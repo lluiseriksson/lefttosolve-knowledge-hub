@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 454,
-  "last_cycle_utc": "2026-12-08T06:01:14Z",
+  "cycles_run": 455,
+  "last_cycle_utc": "2026-12-08T06:13:57Z",
   "last_total_solved": 50229,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16728,
+    "pending": 16722,
     "misstated": 1927,
-    "known": 8489,
+    "known": 8495,
     "warmup": 82,
     "step": 19910
   },
@@ -16522,6 +16522,7 @@
     "PerfectNumbers.odd_perfect_number_conjecture.R2.H1",
     "PerfectNumbers.odd_perfect_number_conjecture.R2.H2.R1.H1",
     "PerfectNumbers.odd_perfect_number_conjecture.R2.H2.R1.H2.R1.H1",
+    "PerfectNumbers.odd_perfect_number_conjecture.R2.H2.R2.H1.R1.H1",
     "PetersenColoringConjecture.petersen_coloring_conjecture",
     "PetersenColoringConjecture.petersen_coloring_conjecture.variants.normal_five_edge_coloring",
     "PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow.R1.H1",
@@ -50474,21 +50475,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 355,
-      "utc": "2026-12-07T02:28:32Z",
-      "total_solved": 46914,
-      "new_absorbed": 41,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 15270,
-        "misstated": 1927,
-        "known": 8261,
-        "warmup": 82,
-        "step": 18281
-      }
-    },
-    {
       "cycle": 356,
       "utc": "2026-12-07T02:42:05Z",
       "total_solved": 46930,
@@ -51969,6 +51955,21 @@
         "pending": 16728,
         "misstated": 1927,
         "known": 8489,
+        "warmup": 82,
+        "step": 19910
+      }
+    },
+    {
+      "cycle": 455,
+      "utc": "2026-12-08T06:13:57Z",
+      "total_solved": 50229,
+      "new_absorbed": 1,
+      "enriched_now": 16,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16722,
+        "misstated": 1927,
+        "known": 8495,
         "warmup": 82,
         "step": 19910
       }

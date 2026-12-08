@@ -1,8 +1,38 @@
 {
-  "updated_utc": "2026-12-08T06:01:13Z",
-  "cycle": 454,
-  "count": 11990,
+  "updated_utc": "2026-12-08T06:13:56Z",
+  "cycle": 455,
+  "count": 12006,
   "items": [
+    {
+      "problem_id": "PerfectNumbers.odd_perfect_number_conjecture.R2.H2.R2.H1.R1.H1",
+      "title": "Step H1 of PerfectNumbers.odd_perfect_number_conjecture.R2.H2.R2.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T05:59:05.545279+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174880#proofs/PerfectNumbers.odd_perfect_number_conjecture.R2.H2.R2.H1.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_PerfectNumbers_odd_perfect_number_conjecture_R2_H2_R2_H1_R1",
+      "proofFile": "proofs/PerfectNumbers.odd_perfect_number_conjecture.R2.H2.R2.H1.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "affine-subspace-even-quadratic",
+        "affine-subspace-odd-half-barrier",
+        "clifford-odd-spectral-localiser",
+        "cogentic-l13-factorization-certificates",
+        "turan-even-mod3"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
     {
       "problem_id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1",
       "title": "Step H1 of RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H4.R1.H3.R1.H1",
@@ -694,6 +724,76 @@
       "priority_score": 102
     },
     {
+      "problem_id": "mo-322848",
+      "title": "On a certain $(-1)$-Eulerian polynomials of type $B$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T05:25:10.249229+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225658",
+      "fields": [
+        "Number Theory",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_322848",
+      "proofFile": "proofs/mo-322848.lean",
+      "lean_preview": "theorem main :\n    ∀ n : ℕ, 1 ≤ n →\n      ∃ m : ℕ, m ≤ n ∧\n        MonotoneOn (fun j => (eulerianMinusOne n).coeff j) (Set.Icc 0 m) ∧\n        AntitoneOn (fun j => (eulerianMinusOne n).coeff j) (Set.Icc m n)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "euler",
+        "monotone",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "quantum-k-polynomial-confinement",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "extremal-polynomial-approximation-geometry",
+        "iterated-sum-product-dimension-v2",
+        "openai-strongly-polynomial-lp-certificates",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-154342",
+      "title": "Is there a system of quasigroup equations implying non-associativity?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T05:25:09.4324+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225624",
+      "fields": [
+        "Combinatorics",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_154342",
+      "proofFile": "proofs/mo-154342.lean",
+      "lean_preview": "theorem main : ∃ cs : List Constraint, (∀ c ∈ cs, c.Valid) ∧\n    (∃ (S : Type) (q : ℕ → Op S), Models cs q) ∧\n    ∀ (S : Type) (q : ℕ → Op S), Models cs q →\n      ∃ c ∈ cs, ∃ i ∈ c.ops, ¬ GroupIsotope (q i)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "jrs-antidistinguishability-all-n",
+        "jsp-000853-set-mappings",
+        "non-tracial-asymmetric-quantum-bsm-ricci",
+        "non-tracial-kms-ancilla-collapse-ricci"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
       "problem_id": "mo-108188",
       "title": "Tensorial decomposition of $B(H)$",
       "outcome": "pending",
@@ -785,6 +885,40 @@
       ],
       "top_repo_score": 13,
       "priority_score": 123
+    },
+    {
+      "problem_id": "mo-298614",
+      "title": "Endomorphism rings of commutative algebraic groups are Noetherian?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T05:04:39.09594+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225362",
+      "fields": [
+        "Algebraic Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_298614",
+      "proofFile": "proofs/mo-298614.lean",
+      "lean_preview": "theorem main :\n    ∀ (K : Type u) [Field K] [IsAlgClosed K]\n      (G : CommGrp (Over (Spec (.of K)))),\n      LocallyOfFiniteType G.X.hom →\n        QuasiCompact G.X.hom →\n          Smooth G.X.hom →\n            ConnectedSpace G.X.left →\n              IsNoetherianRing (EndAdd G) ∧\n                IsNoe",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-theory-delsarte-ml-geometry",
+        "noncommutative-trace-operator-mean-geometry",
+        "finite-free-heatflow-geometry",
+        "quantum-cloning-estimation-geometry",
+        "alternating-product-free-kernels",
+        "coding-discrete-information-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
     },
     {
       "problem_id": "Erdos1052.erdos_1052.R2.H2.R1.H2.R3.H2.R1.H2.R2.H2",
@@ -987,6 +1121,74 @@
       "priority_score": 123
     },
     {
+      "problem_id": "wpc-local-langlands",
+      "title": "Local Langlands conjecture for general reductive groups",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T04:32:36.495958+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225086",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 94,
+      "module": "OMAStatements.S_wpc_local_langlands",
+      "proofFile": "proofs/wpc-local-langlands.lean",
+      "lean_preview": "theorem main :\n    ∀ model : LocalLanglandsModel,\n      FiniteToOne model ∧\n        (∀ r : model.Representation,\n          model.isIrreducibleSmooth r →\n            model.isLParameter (model.parameterMap r)) ∧\n        (∀ p : model.Parameter,\n          model.isLParameter p →\n            Nonempty (Fib",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "l-function",
+        "p-adic"
+      ],
+      "matched_repos": [
+        "finite-field-affine-stats-2d-fiber-c57",
+        "classical-lie-gauge-matching-chasm",
+        "jrs-antidistinguishability-all-n",
+        "erdos86-c4-full-q4",
+        "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
+        "jsp-000661-local-independence"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 127
+    },
+    {
+      "problem_id": "mo-451015",
+      "title": "An attempt to define expected value of a Riemannian manifold valued random variable - what'll go wrong?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T04:32:34.892999+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225084",
+      "fields": [
+        "Differential Geometry",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_451015",
+      "proofFile": "proofs/mo-451015.lean",
+      "lean_preview": "theorem main : ∀ (d : ℕ) (x y : Metric.sphere (0 : EuclideanSpace ℝ (Fin (d+2))) 1),\n    x ≠ y → ¬ ∃ z : Metric.sphere (0 : EuclideanSpace ℝ (Fin (d+2))) 1,\n      z.val = (1/2 : ℝ) • (x.val + y.val)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "riemann"
+      ],
+      "matched_repos": [
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "coding-discrete-information-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "quantum-entropic-metric-geometry",
+        "convex-body-affine-volume-geometry",
+        "markov-perturbation-variance-geometry"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 108
+    },
+    {
       "problem_id": "mo-407270",
       "title": "What is the fundamental group in noncommutative geometry à la Efimov, Kaledin, Vologodsky?",
       "outcome": "pending",
@@ -1057,6 +1259,38 @@
       ],
       "top_repo_score": 8,
       "priority_score": 147
+    },
+    {
+      "problem_id": "mo-136347",
+      "title": "Product in the free CCC over a CCC",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T04:32:29.778921+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225120",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_136347",
+      "proofFile": "proofs/mo-136347.lean",
+      "lean_preview": "theorem main :\n    ∀ (C : Type u) [Category C] [HasFiniteProducts C]\n      (D : Type v) [Category D] [HasFiniteProducts D]\n      (i : C ⥤q D),\n      (∀ G : C ⥤q Type, ∃ F : D ⥤ Type,\n        PreservesFiniteProducts F ∧\n        ∀ X, Nonempty (F.obj (i.obj X) ≃ G.obj X)) →\n      ∀ A B : C, ¬ Nonempty ",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "alternating-product-free-kernels",
+        "biased-graph-lorentzian-wall-chasm",
+        "graph-operator-snf-duality-v2",
+        "graph-slepian-area-laws",
+        "jsp-000768-triangle-free-indep",
+        "psd-graph-positivity-clifford-chasm"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
     },
     {
       "problem_id": "arxiv-2503.19696",
@@ -1146,6 +1380,40 @@
       ],
       "top_repo_score": 5,
       "priority_score": 78
+    },
+    {
+      "problem_id": "mo-269823",
+      "title": "Annihilator of a closed subgroup of adeles",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T04:22:03.612762+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/136451",
+      "fields": [
+        "Number Theory",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_269823",
+      "proofFile": "proofs/mo-269823.lean",
+      "lean_preview": "theorem main : ∀ (K : Type*) [Field K] [NumberField K]\n    (ψ : LocalCharacters K) (n : FinitePlace K → ℤ),\n    (∀ᶠ v in cofinite, n v = 0) → ∀ a : AdeleRing (𝓞 K) K,\n    let annihilates := ∀ b : AdeleRing (𝓞 K) K,\n      (∀ v, inBall v (n v) (b.2 v)) → adelicCharacter ψ (a * b) = 1\n    (annihilates ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "conway-golay-srg-complement-quantum-antidistinguishability",
+        "alternating-product-free-kernels",
+        "jrs-antidistinguishability-all-n",
+        "local-certification-phase-boundary",
+        "iterated-sum-product-dimension-v2"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
     },
     {
       "problem_id": "mo-334453",
@@ -1419,6 +1687,42 @@
       ],
       "top_repo_score": 12,
       "priority_score": 138
+    },
+    {
+      "problem_id": "mo-67112",
+      "title": "On homeomorphic compact connected topological groups",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T04:04:07.793839+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224380",
+      "fields": [
+        "Logic & Foundations",
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_67112",
+      "proofFile": "proofs/mo-67112.lean",
+      "lean_preview": "theorem main : ∀ (G H : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    [CompactSpace G] [ConnectedSpace G] [T2Space G]\n    [Group H] [TopologicalSpace H] [IsTopologicalGroup H]\n    [CompactSpace H] [ConnectedSpace H] [T2Space H],\n    Nonempty (G ≃ₜ H) → Nonempty (G ≃* H)",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "lie algebra",
+        "lie group"
+      ],
+      "matched_repos": [
+        "classical-lie-gauge-matching-chasm",
+        "differential-spectral-isoperimetric-geometry",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "lie-lindblad-milnor-spin-parity",
+        "quantum-cloning-estimation-geometry",
+        "coding-discrete-information-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
     },
     {
       "problem_id": "mo-496450",
@@ -2257,6 +2561,38 @@
       "priority_score": 142
     },
     {
+      "problem_id": "mo-136092",
+      "title": "primes represented by indefinite quadratic forms",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T03:21:04.712589+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224350",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_136092",
+      "proofFile": "proofs/mo-136092.lean",
+      "lean_preview": "theorem main : ∀ Q : BinaryForm, Q.primitive → 0 < Q.discriminant →\n    ¬ IsSquare Q.discriminant → oneClassPerGenus Q.discriminant →\n    ∃ d : ℝ,\n      Tendsto (fun B : ℕ => (boxPrimes Q B).card / (Nat.primeCounting (boxMagnitude Q B) : ℝ))\n        atTop (𝓝 d) ∧\n      Tendsto (fun N : ℕ => (represe",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "paper138-pinwheel-pspace-density-gate-lifting",
+        "respaldo-riemann-prime-resolvent",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "affine-subspace-even-quadratic",
+        "affine-subspace-f4-spectral-c54"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "mo-356093",
       "title": "Expected number of bridges in a random subgraph",
       "outcome": "pending",
@@ -2288,6 +2624,80 @@
       ],
       "top_repo_score": 10,
       "priority_score": 108
+    },
+    {
+      "problem_id": "mo-416732",
+      "title": "Perturbation of Neumann Laplacian",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T03:21:03.609841+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224303",
+      "fields": [
+        "Operator Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_416732",
+      "proofFile": "proofs/mo-416732.lean",
+      "lean_preview": "theorem main : ∃ ε : ℝ, 0 < ε ∧ ∀ (n : ℕ) (a : ℝ), 0 < a → a < ε →\n    ∀ (μ : ℂ) (v : Fin (n + 1) → ℂ), v ≠ 0 →\n      (A n a).mulVec v = μ • v → v 0 ≠ 0 ∧ v (Fin.last n) ≠ 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "dirichlet",
+        "eigenvector",
+        "laplacian",
+        "matrix",
+        "operator"
+      ],
+      "matched_repos": [
+        "matrix-logdet-means-resolvent-perron",
+        "direct-sum-spectral-fanout-memory-v2",
+        "row-sums-method-not-theorem-v2",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "det-matrix-product-verification-certificates",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "arxiv-1802.05904",
+      "title": "Error and Stability Estimates of a Least-Squares Variational Kernel-Based Method for Second Order Elliptic PDEs",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T03:16:25.16825+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224229",
+      "fields": [
+        "Approximation"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_1802_05904",
+      "proofFile": "proofs/arxiv-1802.05904.lean",
+      "lean_preview": "theorem main :\n    ∃ A h₀ : ℝ, 0 < A ∧ 0 < h₀ ∧\n      ∀ X : Finset Plane, (↑X : Set Plane) ⊆ disk →\n        0 < fill X → fill X ≤ h₀ → separated X (fill X) →\n        ∀ c : Plane → ℝ,\n          h32Sq (boundaryTrace X c) ≤ A * (fill X)⁻¹ ^ 3 * l2Sq (boundaryTrace X c)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "elliptic",
+        "operator",
+        "sobolev",
+        "trace"
+      ],
+      "matched_repos": [
+        "erdos-723-projective-plane-kernels",
+        "extremal-polynomial-approximation-geometry",
+        "immanant-hurwitz-stability",
+        "quantum-hedetniemi-operator-calculus",
+        "row-sums-method-not-theorem-v2",
+        "cartan-symmetric-space-synchronization"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 127
     },
     {
       "problem_id": "oeis-a271778.R1.H1",
@@ -2433,7 +2843,7 @@
     {
       "problem_id": "mo-376403",
       "title": "Countable Fodor's Lemma?",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "proof",
       "created_at": "2026-12-08T03:01:29.400028+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143018",
@@ -2456,7 +2866,7 @@
         "sharp-costs-semigroups-forgotten-order-v2"
       ],
       "top_repo_score": 6,
-      "priority_score": 81
+      "priority_score": 66
     },
     {
       "problem_id": "oeis-a389940",
@@ -2821,6 +3231,38 @@
       "priority_score": 132
     },
     {
+      "problem_id": "mo-513767",
+      "title": "just (non-virtually nilpotent) quotients in residually finite groups",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T02:36:03.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224014",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_513767",
+      "proofFile": "proofs/mo-513767.lean",
+      "lean_preview": "theorem main :\n    ∀ (G : Type u) [Group G], Group.FG G → Group.ResiduallyFinite G →\n      ¬ VirtuallyNilpotent G → ∃ (N : Subgroup G) (_ : N.Normal),\n        Group.ResiduallyFinite (G ⧸ N) ∧ JustNonVirtuallyNilpotent (G ⧸ N)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "ternary-cap-set-growth-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "affine-subspace-quotient-l1-proj-jbs-c56",
+        "cubical-hodge-snf-torsion-v2",
+        "jsp-000853-set-mappings",
+        "non-tracial-asymmetric-quantum-bsm-ricci"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
       "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2.R41.H1",
       "title": "Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H2.R1.H2.R2.H2.R1.H2.R1.H2",
       "outcome": "step",
@@ -3128,6 +3570,42 @@
       ],
       "top_repo_score": 12,
       "priority_score": 158
+    },
+    {
+      "problem_id": "mo-220164",
+      "title": "An extreme of Jacobi elliptic function on an interval",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T02:07:25.71317+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182802",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_220164",
+      "proofFile": "proofs/mo-220164.lean",
+      "lean_preview": "theorem main :\n    ∀ k : ℂ, ‖k‖ ≤ 1 → k ≠ 1 → k ≠ -1 →\n      ∃ s s' : ℝ → ℂ, IsSnPath k s s' ∧\n        ∀ x ∈ Set.Ioo (0 : ℝ) 2, ‖s x‖ ≤ ‖s 1‖",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "elliptic",
+        "graph",
+        "np"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "biased-graph-lorentzian-wall-chasm",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "exact-complete-carlen-maas-depolarizing",
+        "graph-operator-snf-duality-v2",
+        "graph-slepian-area-laws"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 132
     },
     {
       "problem_id": "arxiv-1905.13114",
@@ -3457,6 +3935,40 @@
       "priority_score": 102
     },
     {
+      "problem_id": "mo-349926",
+      "title": "Finite groups with unbounded commutator width and no nontrivial central chief factor",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T01:11:20.756492+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223523",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_349926",
+      "proofFile": "proofs/mo-349926.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, ∃ (G : Type) (_ : Group G) (_ : Finite G),\n    (∀ (N : Subgroup G) [N.Normal], Subgroup.center (G ⧸ N) = ⊥) ∧\n    ∃ g ∈ commutator G, ¬ ∃ (a b : Fin n → G),\n      g = (List.ofFn fun i => a i * b i * (a i)⁻¹ * (b i)⁻¹).prod",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "alternating-product-free-kernels",
+        "commutator-euler-dyson-trichotomy",
+        "det-matrix-product-verification-certificates",
+        "heisenberg-large-davenport",
+        "nonabelian-su2-ade-ricci-curvature-chasms",
+        "openai-simple-polytope-diameter-certificates"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
+    {
       "problem_id": "mo-287363",
       "title": "Vector martingale concentration",
       "outcome": "pending",
@@ -3520,6 +4032,43 @@
       ],
       "top_repo_score": 7,
       "priority_score": 101
+    },
+    {
+      "problem_id": "mo-388559",
+      "title": "Boundary terms in integration by parts for the fractional Laplacian",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T01:06:34.3359+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223392",
+      "fields": [
+        "Operator Theory",
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_388559",
+      "proofFile": "proofs/mo-388559.lean",
+      "lean_preview": "theorem main :\n    (∀ s : ℝ, 0 < s → s < 1 →\n      ∀ (a b : ℝ), 0 < a → a < b → b < Real.pi →\n      ∀ (u v : ℝ → ℝ),\n        IsSmoothCompactlySupportedInIoo u →\n        IsSmoothCompactlySupportedInIoo v →\n        (∀ x, x ∉ Set.Icc a b → v x = 0) →\n        (∫ x in (0 : ℝ)..Real.pi, v x * specFracDir ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "dirichlet",
+        "laplacian",
+        "operator",
+        "spectral"
+      ],
+      "matched_repos": [
+        "clifford-odd-spectral-localiser",
+        "covering-spectral-gap-dichotomy",
+        "differential-spectral-isoperimetric-geometry",
+        "direct-sum-spectral-fanout-memory-v2",
+        "extremal-spectral-graph-envelopes",
+        "graph-operator-snf-duality-v2"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
     },
     {
       "problem_id": "mo-265841",
@@ -309147,7 +309696,7 @@
     {
       "problem_id": "mo-378906",
       "title": "Nonlinear system of integral equations",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "disproof",
       "created_at": "2026-12-04T10:15:54.857791+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176116#proofs/mo-378906.lean",
@@ -309177,7 +309726,7 @@
         "extensive-form-nfce-sharp-gap-and-hardness"
       ],
       "top_repo_score": 11,
-      "priority_score": 123
+      "priority_score": 108
     },
     {
       "problem_id": "mo-392522",
@@ -343470,7 +344019,7 @@
     {
       "problem_id": "mo-226067",
       "title": "Particular case of the class number formula, Dirichlet characters",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "proof",
       "created_at": "2026-12-03T08:44:18.412041+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141367",
@@ -343491,7 +344040,7 @@
       ],
       "matched_repos": [],
       "top_repo_score": 0,
-      "priority_score": 78
+      "priority_score": 63
     },
     {
       "problem_id": "arxiv-1804.03438",
@@ -361955,7 +362504,7 @@
     {
       "problem_id": "mo-161692",
       "title": "Does the \"free category on a reflexive graph\" monad preserve weak pullbacks, and \"why\"?",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "proof",
       "created_at": "2026-12-02T02:37:14.90284+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117147",
@@ -361982,7 +362531,7 @@
         "psd-graph-positivity-clifford-chasm"
       ],
       "top_repo_score": 10,
-      "priority_score": 108
+      "priority_score": 93
     },
     {
       "problem_id": "mo-187168",
@@ -384901,7 +385450,7 @@
     },
     {
       "problem_id": "Erdos396.erdos_396.R1.H2.R2.H2.R3.H2.R1.H2.R3.H4.R1.H2.R1.H2.R1.H1",
-      "title": "Step H1 of Erdos396.erdos_396.R1.H2.R2.H2.R3.H2.R1.H2.R3.H4.R1.H2.R1.H2",
+      "title": "",
       "outcome": "step",
       "polarity": "proof",
       "created_at": "2026-11-30T01:17:29.000Z",
@@ -384927,7 +385476,7 @@
         "erdos-128-one-fortieth"
       ],
       "top_repo_score": 7,
-      "priority_score": 46
+      "priority_score": 61
     },
     {
       "problem_id": "Erdos396.erdos_396.R3.H2.R3.H2.R1.H2.R2.H2.R3.H4.R3.H2.R1.H1",

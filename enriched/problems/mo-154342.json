@@ -1,0 +1,37 @@
+{
+  "id": "mo-154342",
+  "title": "Is there a system of quasigroup equations implying non-associativity?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/154342",
+  "module": "OMAStatements.S_mo_154342",
+  "file": "statements/mo-154342.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-154342.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have read that if 4 quasigroup operations, $\\cdot,\\circ,\\star,\\square$, on a set $S$ respect the following equation:\n$$x\\cdot (y\\circ z) = (x \\star y) \\square z$$\nfor all $x,y,z\\in S$, then all 4 quasigroups are isotopic to the same group.\n\nI was wondering if a similar (or in some ways opposite) result could be hoped for:\n\nCould there exist a system of quasigroup equations implying non-associativity?\n\nThat is, could there exist a solvable system of quasigroup equations such that in every solution at least one of the quasigroups is isotopic to a non-associative loop (i.e., not isotopic to a group)?\n\nNote: In the system of equations, a quasigroup operation should not appear more than once in any single equation.\n\nEdit: The following types of equations are allowed\n\n• An equation specifying two quasigroup operations are not isotopic such as $\\cdot\\not\\equiv \\circ$ (meaning for every 3 bijections $\\varphi,\\psi,\\theta:S\\to S$, there exist $x,y\\in S$ such that $\\theta(\\varphi(x)\\cdot \\psi(y))\\neq x\\circ y$).\n\n• A regular quasigroup equation - such equations must contain at least 3 quasigroup operations.\n\n• An inexistence equation of the following form: There does not exist a quasigroup …",
+  "lean": "theorem main : ∃ cs : List Constraint, (∀ c ∈ cs, c.Valid) ∧\n    (∃ (S : Type) (q : ℕ → Op S), Models cs q) ∧\n    ∀ (S : Type) (q : ℕ → Op S), Models cs q →\n      ∃ c ∈ cs, ∃ i ∈ c.ops, ¬ GroupIsotope (q i)",
+  "solution": {
+    "problem_id": "mo-154342",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225624",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T05:25:09.4324+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:11:53Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-451015",
+  "title": "An attempt to define expected value of a Riemannian manifold valued random variable - what'll go wrong?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/451015",
+  "module": "OMAStatements.S_mo_451015",
+  "file": "statements/mo-451015.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-451015.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X:\\Omega\\to (M,g)$ be a random variable taking values in a Riemannian manifold $(M,g)$ with the Riemannian volume form denoted by $dvol_g(x).$ We know that there's no standard way to generalize the expected value or mean of $X$ on $M,$ and the standard generalization used in the literature is the Fréchet mean, which, if exist(s) is/are the minimizer of the variance function $p\\mapsto d_g(X,p)^2$ of $X.$\n\n$$E[X]= arg min_{p\\in M} E[d_g(X,p)^2]$$\n\nIn case of discrete data $\\{x_1\\dots x_n\\}\\subset M,$ this becomes\n\n$$\\bar{x}:= arg min_{p\\in M} \\frac{1}{n}\\sum_{i=1}^{n}d_g(x_i,p)^2$$\n\nWe know that Fréchet mean doesn't always exist and even if it does, may not be unique. I'm sure there's no way to remedy this, but I was still thinking of the following approach:\n\nWe do understand that the expressions $\\int_{M}xf_X(x)dvol_g(x)$ (in case $X$ is continuous, so its density $f_X(x)$ exists) or the $\\frac{1}{n}\\sum_{i=1}^{n}x_i$ doesn't make sense. But what'd go wrong if we try to isometrically embed $\\Phi:(M,g)\\to \\mathbb{R}^D$ using the Nash embedding and attempt to define $E[X]$ by:\n\n$$E[X]:=\\Phi^{-1}\\left(\\frac{1}{n}\\sum_{i=1}^{n}\\Phi(x_i)\\right)$$\n\nin the discrete case, and …",
+  "lean": "theorem main : ∀ (d : ℕ) (x y : Metric.sphere (0 : EuclideanSpace ℝ (Fin (d+2))) 1),\n    x ≠ y → ¬ ∃ z : Metric.sphere (0 : EuclideanSpace ℝ (Fin (d+2))) 1,\n      z.val = (1/2 : ℝ) • (x.val + y.val)",
+  "solution": {
+    "problem_id": "mo-451015",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225084",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T04:32:34.892999+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:12:01Z"
+}

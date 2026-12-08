@@ -1,0 +1,37 @@
+{
+  "id": "mo-322848",
+  "title": "On a certain $(-1)$-Eulerian polynomials of type $B$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/322848",
+  "module": "OMAStatements.S_mo_322848",
+  "file": "statements/mo-322848.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322848.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(q)_n=(1-q)(1-q^2)\\cdots(1-q^n)$ with $(q)_0:=1$. Define a $q$-exponential by\n$$e_q(z)=\\sum_{n\\geq0}\\frac{z^n}{(q)_n}.$$\nThere is a notion of $q$-Eulerian polynomials of type $A$, see the reference. I like to introduce $q$-Eulerian polynomial of type B via the generating function\n$$\\sum_{n\\geq1}B_n(t,q)\\frac{z^n}{(q)_n}\n=\\frac{(e_q(z)-e_q(tz))\\cdot(e_q(tz)+te_q(z))}{e_q(2tz)-te_q(2z)}.$$\nNow, expand $B_n(t,q)$ as a polynomial\n$$B_n(t,q)=\\sum_{k=0}^nB_{n,k}(q)t^k$$\nand call $B_{n,k}(q)$ $q$-Eulerian numbers type B. The first few terms are:\n\\begin{align} B_1(t,q)&=1+t, \\\\\nB_2(t,q)&=1+(2q+4)t+t^2, \\\\\nB_3(t,q)&=1+(7q^2+7q+9)t+(7q^2+7q+9)t^2+t^3.\n\\end{align}\nHere is an earlier MO problem. This time, I'm interested in a specialized aspect of it. For instance, $B_n(t,1)$ become the ordinary Eulerian polynomials of type $B$ whose coefficients are listed at OEIS. On the other hand, the polynomials $B_n(t,-1)$ do not appear anywhere. You may look at the first few of these: $B_1(t,-1)=1, B_2(t,-1)=1+t, B_3(t,-1)=1+2t+t^2$,\n$$B_4(t,-1)=1+9t+9t^2+t^3 \\qquad\\text{and} \\qquad\nB_5(t,-1)=1+12t+22t^2+12t^3+t^4.$$\n\nQUESTION 1. Is there some interpretation of the coefficients in …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 1 ≤ n →\n      ∃ m : ℕ, m ≤ n ∧\n        MonotoneOn (fun j => (eulerianMinusOne n).coeff j) (Set.Icc 0 m) ∧\n        AntitoneOn (fun j => (eulerianMinusOne n).coeff j) (Set.Icc m n)",
+  "solution": {
+    "problem_id": "mo-322848",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225658",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T05:25:10.249229+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:11:51Z"
+}

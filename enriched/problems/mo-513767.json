@@ -1,0 +1,36 @@
+{
+  "id": "mo-513767",
+  "title": "just (non-virtually nilpotent) quotients in residually finite groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/513767",
+  "module": "OMAStatements.S_mo_513767",
+  "file": "statements/mo-513767.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-513767.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question\n\nLet $G$ be a finitely generated, residually finite group that is not virtually nilpotent. Is it always possible to find a just non-virtually nilpotent (JNVN) quotient of $G$ that is also residually finite?\n\nContext & Motivation\n\nRecall that a group is defined to be just non-virtually nilpotent (JNVN) if it is not virtually nilpotent, but every proper quotient is virtually nilpotent.\n\nBy applying Zorn's lemma to the set of normal subgroups $N \\triangleleft G$ where $G/N$ is not virtually nilpotent, it is straightforward to show that any finitely generated group that is not virtually nilpotent admits a JNVN quotient. However, residual finiteness is generally not preserved under taking arbitrary quotients.\n\nFrom Emmanuel Breuillard's work (On uniform exponential growth for solvable groups https://www.imo.universite-paris-saclay.fr/~emmanuel.breuillard/expgr8.pdf), if $G$ is a finitely generated solvable group that is not virtually nilpotent, it admits a JNVN quotient which is virtually metabelian, and hence automatically residually finite. I am particularly interested in whether a similar statement holds when $G$ is residually finite and residually solvable:\n\nAny insights …",
+  "lean": "theorem main :\n    ∀ (G : Type u) [Group G], Group.FG G → Group.ResiduallyFinite G →\n      ¬ VirtuallyNilpotent G → ∃ (N : Subgroup G) (_ : N.Normal),\n        Group.ResiduallyFinite (G ⧸ N) ∧ JustNonVirtuallyNilpotent (G ⧸ N)",
+  "solution": {
+    "problem_id": "mo-513767",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224014",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T02:36:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:12:10Z"
+}

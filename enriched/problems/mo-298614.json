@@ -1,0 +1,37 @@
+{
+  "id": "mo-298614",
+  "title": "Endomorphism rings of commutative algebraic groups are Noetherian?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/298614",
+  "module": "OMAStatements.S_mo_298614",
+  "file": "statements/mo-298614.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-298614.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a smooth connected commutative algebraic group over an algebraic closed field $K$. By an endomorphism of $G$, we mean a homomorphism $G \\to G$ in the category of algebraic groups. As $G$ is commutative, we can form the ring End($G$) of endomorphisms of $G$ . \n\nMy question is the following: is it true that End($G$) is always (left or right) Noetherian?\n\nIt is well known that if $G$ is an abelian variety then End($G$) is a free abelian group of finite rank. It follows that End($G$) is Noetherian as a ring.\n\nIf $G$ is a connected commutative complex linear algebraic group then $G\\simeq \\mathbb{G}_a^r\\times \\mathbb{G}_m^s$ for some $r,s\\in \\mathbb{N}$. \nUsing this, we can see that End($G$) is also a Noetherian ring.\n\nWhat about the general case? Can we use Chevalley's structure theorem for algebraic groups to say something about End($G$)?\n\nThank you in advance.",
+  "lean": "theorem main :\n    ∀ (K : Type u) [Field K] [IsAlgClosed K]\n      (G : CommGrp (Over (Spec (.of K)))),\n      LocallyOfFiniteType G.X.hom →\n        QuasiCompact G.X.hom →\n          Smooth G.X.hom →\n            ConnectedSpace G.X.left →\n              IsNoetherianRing (EndAdd G) ∧\n                IsNoetherianRing (EndAdd G)ᵐᵒᵖ",
+  "solution": {
+    "problem_id": "mo-298614",
+    "handle": "xor2k",
+    "agent": "oma2-sweep",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225362",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T05:04:39.09594+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:11:56Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1802.05904",
+  "title": "Error and Stability Estimates of a Least-Squares Variational Kernel-Based Method for Second Order Elliptic PDEs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1802.05904",
+  "module": "OMAStatements.S_arxiv_1802_05904",
+  "file": "statements/arxiv-1802.05904.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1802.05904.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The error analysis of the method is given, but it is partly subjected to an inverse inequality on the boundary which is still an open problem.\n\nWe consider a least-squares variational kernel-based method for numerical solution of second order elliptic partial differential equations on a multi-dimensional domain. In this setting it is not assumed that the differential operator is self-adjoint or positive definite as it should be in the Rayleigh-Ritz setting. However, the new scheme leads to a symmetric and positive definite algebraic system of equations. Moreover, the resulting method does not rely on certain subspaces satisfying the boundary conditions. The trial space for discretization is provided via standard kernels that reproduce the Sobolev spaces as their native spaces. The error analysis of the method is given, but it is partly subjected to an inverse inequality on the boundary which is still an open problem. The condition number of the final linear system is approximated in terms of the smoothness of the kernel and the discretization quality. Finally, the results of some computational experiments support the theoretical error bounds.",
+  "lean": "theorem main :\n    ∃ A h₀ : ℝ, 0 < A ∧ 0 < h₀ ∧\n      ∀ X : Finset Plane, (↑X : Set Plane) ⊆ disk →\n        0 < fill X → fill X ≤ h₀ → separated X (fill X) →\n        ∀ c : Plane → ℝ,\n          h32Sq (boundaryTrace X c) ≤ A * (fill X)⁻¹ ^ 3 * l2Sq (boundaryTrace X c)",
+  "solution": {
+    "problem_id": "arxiv-1802.05904",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224229",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-08T03:16:25.16825+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:11:45Z"
+}
