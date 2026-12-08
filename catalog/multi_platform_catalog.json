@@ -1,21 +1,21 @@
 {
-  "updated_utc": "2026-12-08T16:59:39Z",
-  "cycle": 21,
+  "updated_utc": "2026-12-08T17:37:13Z",
+  "cycle": 22,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
-      "generated_at": "2026-12-08T13:45:51.621015+00:00",
-      "total_theorems": 1204921,
-      "total_definitions": 293030,
-      "total_edges": 24061760,
+      "generated_at": "2026-12-08T16:45:16.446800+00:00",
+      "total_theorems": 1206007,
+      "total_definitions": 293171,
+      "total_edges": 24064434,
       "environments": [
         {
           "dir": "0df444a",
           "toolchain": "leanprover/lean4:v4.33.1",
-          "theorems": 1167971,
-          "definitions": 286100,
-          "solutions": 1185692,
-          "edges": 23884444
+          "theorems": 1169057,
+          "definitions": 286241,
+          "solutions": 1193003,
+          "edges": 23887118
         },
         {
           "dir": "c5ea003",
@@ -43,10 +43,76 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2349,
-        "projects": 1775
+        "results": 2351,
+        "projects": 1776
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000061",
+          "title": "Weighted directed-triangle covering: the 7/4 bound",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "wispiANt/lean-proofs",
+          "trust": "high",
+          "published_at": "2026-12-08T17:17:51Z",
+          "abstract": "In every finite loopless digraph with nonnegative real arc weights, the minimum weight of a cyclic-triangle cover is at most 7/4 times the maximum fractional cyclic-triangle packing with those weights as capacities. Parallel and opposite arcs are allowed, and both optima are atta",
+          "theorem_names": [
+            "Tuza.weighted_cover_le"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "graph",
+            "ring"
+          ],
+          "matched_repos": [
+            "affine-subspace-even-quadratic",
+            "affine-subspace-closure-rigidity",
+            "alon-tarsi-short-cycle-cover",
+            "erdos-1033-triangle-degree-sum",
+            "erdos-36-minimum-overlap",
+            "hypercube-affine-statistics-infimum"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 89
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000060",
+          "title": "A sharp distance bound for total domination",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "raidwaleed/wowii-310",
+          "trust": "high",
+          "published_at": "2026-12-08T16:57:33Z",
+          "abstract": "Let G be a finite connected simple graph and let sigma be the smallest sum of distances from a vertex to all vertices. Conjecture 310 of Written on the Wall II bounds the total domination number by the ceiling of 1 + sigma/3 for graphs with at least three vertices. The formalizat",
+          "theorem_names": [
+            "Wowii310.conjecture310",
+            "Wowii310.conjecture310_unrounded",
+            "Wowii310.subdividedStar_sharpness"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "graph"
+          ],
+          "matched_repos": [
+            "biased-graph-lorentzian-wall-chasm",
+            "drg-ceiling-breakers-twisted-grassmann-ricci",
+            "hypercube-vertex-turan-q5",
+            "jsp-000492-sphere-distances",
+            "spectral-graph-extremal-geometry",
+            "all-r-lorentz-kkt-hamming-turan"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 80
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-08-000059",
@@ -1439,80 +1505,6 @@
           ],
           "top_repo_score": 12,
           "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000022",
-          "title": "Two uniform lower bounds for distinct smooth components in consecutive integers",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "egeoztass/erdos-461-lean",
-          "trust": "high",
-          "published_at": "2026-12-08T04:12:58Z",
-          "abstract": "For each of t consecutive positive integers, multiply its prime factors strictly below t, counting multiplicities. Let f(n,t) count the distinct products in the interval from n + 1 to n + t. We prove in Lean that f(n,t) ≥ ⌊√t⌋ for all natural n and t. We also prove that for every",
-          "theorem_names": [
-            "Erdos461.sqrt_le_f",
-            "Erdos461.eventually_rpow_one_sub_le_f"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "prime"
-          ],
-          "matched_repos": [
-            "unary-tracker-t-count-lower-bounds",
-            "all-r-lorentz-kkt-hamming-turan",
-            "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
-            "erdos-128-one-fortieth",
-            "jsp-001003-sums-of-products",
-            "linear-arboricity-forest-barriers"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000021",
-          "title": "Resolution of Open Questions 2, 3, and 4 on Multithreshold Graphs (Puleo 2020)",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "linh-math-proofs/puleo-multithreshold-graphs",
-          "trust": "high",
-          "published_at": "2026-12-08T04:02:04Z",
-          "abstract": "Complete, sorry-free Lean 4 / Mathlib formalization resolving Open Questions 2, 3, and 4 from Section 4 of Gregory J. Puleo, \"Some results on multithreshold graphs\", Graphs and Combinatorics 36(3) (2020), 913–919 (arXiv:1905.00099). Letting C_t (t > 1) denote the class of finite ",
-          "theorem_names": [
-            "PuleoMultithreshold.thresholdNumber_spec",
-            "PuleoMultithreshold.thresholdDim_spec",
-            "PuleoMultithreshold.classCt_ne_of_ne",
-            "PuleoMultithreshold.puleo_open_question_3_false",
-            "PuleoMultithreshold.puleo_open_question_2_true",
-            "PuleoMultithreshold.puleo_open_question_4_false"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "bipartite",
-            "graph",
-            "ring"
-          ],
-          "matched_repos": [
-            "all-r-lorentz-kkt-hamming-turan",
-            "hypercube-two-parity-conjecture",
-            "lovasz-theta-triangle-free-thresholds",
-            "npt-bound-entanglement-sharp-dimension-family",
-            "alternating-product-free-kernels",
-            "hypercube-vertex-q5-q5"
-          ],
-          "top_repo_score": 9,
-          "priority_score": 92
         }
       ]
     },
@@ -3794,6 +3786,31 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "b9c9557d03",
+          "date": "2026-12-08T12:00:45",
+          "message": "feat(ErdosProblems/408): link Lean proof of `pillai` (#8885)"
+        },
+        {
+          "sha": "35ce29abe3",
+          "date": "2026-12-08T12:00:42",
+          "message": "feat(ErdosProblems/305): link Lean proof of `prime_lower_bound` (#8884)"
+        },
+        {
+          "sha": "3f932e04b5",
+          "date": "2026-12-08T12:00:39",
+          "message": "feat(ErdosProblems/611): link Lean proofs of `bollobas_erdos` and `bollobas_erdos_sharp` (#8858)"
+        },
+        {
+          "sha": "33f9e58e91",
+          "date": "2026-12-08T12:00:37",
+          "message": "feat(ErdosProblems/742): link Lean proof of `plesnik_bound` (#8857)"
+        },
+        {
+          "sha": "99536fcf7e",
+          "date": "2026-12-08T12:00:34",
+          "message": "feat(ErdosProblems/821): link Lean proof of `pillai` (#8856)"
+        },
+        {
           "sha": "a9a7c9f1ce",
           "date": "2026-12-08T12:00:32",
           "message": "feat(ErdosProblems/882): link Lean proofs of `erdos_882` and `greedy` (#8855)"
@@ -3807,68 +3824,11 @@
           "sha": "ffdd8feb5f",
           "date": "2026-12-08T12:00:28",
           "message": "feat(ErdosProblems/83): link Lean proof of `extremal` (#8853)"
-        },
-        {
-          "sha": "c829c86f9c",
-          "date": "2026-12-08T12:00:26",
-          "message": "feat(ErdosProblems/798): link Lean proof of `lower_bound` (#8852)"
-        },
-        {
-          "sha": "5b4934c6ae",
-          "date": "2026-12-08T12:00:24",
-          "message": "feat(ErdosProblems/743): link Lean proof of `bollobas` (#8851)"
-        },
-        {
-          "sha": "06fd7142a6",
-          "date": "2026-12-08T12:00:22",
-          "message": "feat(ErdosProblems/683): link Lean proof of `sylvester_schur` (#8850)"
-        },
-        {
-          "sha": "56c4ae0f8c",
-          "date": "2026-12-08T12:00:19",
-          "message": "feat(ErdosProblems/823): link Lean proof of `totient` (#8849)"
-        },
-        {
-          "sha": "a50195ff03",
-          "date": "2026-12-08T12:00:17",
-          "message": "feat(Wikipedia/LinearArboricityConjecture): link Lean proof of `cubic` (#8845)"
         }
       ]
     }
   },
   "top_open_targets": [
-    {
-      "platform": "prove2me_formalpedia",
-      "env": "0df444a",
-      "id": "dd5e0b76-1bf9-5801-88d4-3972d2a9c7d1",
-      "theorem_name": "TCS500.Atlas.TCS6817",
-      "title": "Directed reachability in polynomial time and polylogarithmic space (TCS-6817)",
-      "status": "Open",
-      "has_sketch": false,
-      "author": "@vasek rozhon",
-      "source": "TCS-6817, Directed reachability in polynomial time and polylogarithmic space, formal statement and definitions, https://vaclavrozhon.github.io/atlas/index.html#TCS-6817. Sanjeev Arora; Boaz Barak Computational Complexity: A Modern Approach (web draft), Web draft dated 8 January 2007. Chapter 4, Exercise 9, printed page 89 / PDF page 105, explicitly asks whether PATH is in SC; Section 4.4 establishes NL-completeness, and Section 4.3 discusses the Savitch simulation. https://theory.cs.princeton.edu/complexity/book.pdf. Primary Lean formulation: https://github.com/vaclavrozhon/atlas/blob/59bcdc22affdca1f5b84162a707ff9948f276023/Atlas500/GroupA/Finite.lean (AtlasA.TCS6817).",
-      "url": "https://prove2.me/theorems/dd5e0b76-1bf9-5801-88d4-3972d2a9c7d1",
-      "statement_path": "envs/0df444a/Theorems/hex_dd/hex_5e/Thm_TCS500_Atlas_TCS6817.lean",
-      "created_at": "2026-12-08T04:44:37.399266+00:00",
-      "domains": [
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "complexity",
-        "group",
-        "polynomial"
-      ],
-      "matched_repos": [
-        "hitting-time-index-certificates",
-        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
-        "extension-complexity-cartesian-certificates",
-        "extension-complexity-nonadditivity-certificates",
-        "extremal-polynomial-approximation-geometry",
-        "quantum-k-polynomial-confinement"
-      ],
-      "top_repo_score": 10,
-      "priority_score": 110
-    },
     {
       "platform": "prove2me_formalpedia",
       "env": "777aaa6",
@@ -3898,36 +3858,6 @@
       ],
       "top_repo_score": 8,
       "priority_score": 104
-    },
-    {
-      "platform": "prove2me_formalpedia",
-      "env": "0df444a",
-      "id": "ed239314-b224-569e-be48-bc64b3df8adf",
-      "theorem_name": "TCS500.Atlas.TCS6547",
-      "title": "Collision-resistant hashing from one-way functions (TCS-6547)",
-      "status": "Open",
-      "has_sketch": false,
-      "author": "@vasek rozhon",
-      "source": "TCS-6547, Collision-resistant hashing from one-way functions, formal statement and definitions, https://vaclavrozhon.github.io/atlas/index.html#TCS-6547. John Rompel One-Way Functions are Necessary and Sufficient for Secure Signatures, STOC 1990, 387–394; full primary PDF introduction, §2.2 target-before-key game and §2.3 nonuniform model checked; Rothblum 2026 §3.1 also records the UOWHF theorem and later full proof https://www.cs.princeton.edu/courses/archive/spr08/cos598D/Rompel.pdf. Primary Lean formulation: https://github.com/vaclavrozhon/atlas/blob/59bcdc22affdca1f5b84162a707ff9948f276023/Atlas500/GroupB/Circuits.lean (Atlas500.B.tcs6547).",
-      "url": "https://prove2.me/theorems/ed239314-b224-569e-be48-bc64b3df8adf",
-      "statement_path": "envs/0df444a/Theorems/hex_ed/hex_23/Thm_TCS500_Atlas_TCS6547.lean",
-      "created_at": "2026-12-08T04:44:37.818198+00:00",
-      "domains": [
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "circuit",
-        "group"
-      ],
-      "matched_repos": [
-        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
-        "airr-science-index",
-        "erdos86-c4-full-q4",
-        "game-equilibrium-offset-oscillation-geometry",
-        "hitting-time-index-certificates"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 101
     }
   ],
   "top_sketch_targets": []
