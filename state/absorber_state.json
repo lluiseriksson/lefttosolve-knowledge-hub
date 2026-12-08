@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 462,
-  "last_cycle_utc": "2026-12-08T08:06:47Z",
-  "last_total_solved": 50279,
+  "cycles_run": 463,
+  "last_cycle_utc": "2026-12-08T08:19:54Z",
+  "last_total_solved": 50285,
   "last_by_outcome": {
     "open": 3093,
     "pending": 16741,
     "misstated": 1927,
     "known": 8495,
     "warmup": 82,
-    "step": 19941
+    "step": 19947
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -7634,6 +7634,7 @@
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H1.R1.H1",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H1.R1.H2",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H1.R1.H3",
+    "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H3",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H2",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H3",
@@ -12243,6 +12244,7 @@
     "Erdos500.erdos_500",
     "Erdos500.erdos_500.variants.lower_bound",
     "Erdos500.erdos_500.variants.turan_conjecture.R1.H1",
+    "Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H1",
     "Erdos501.erdos_501.R1.H1",
     "Erdos501.erdos_501.variants.erdosHajnal_finite",
     "Erdos501.erdos_501.variants.gladysz_size2",
@@ -15175,6 +15177,7 @@
     "Green97.green_97.variants.simkin.R2.H3",
     "Grimm.grimm_conjecture.R1.H1",
     "Grimm.grimm_conjecture.R1.H2.R1.H1",
+    "Grimm.grimm_conjecture.R1.H2.R1.H2.R2.H1",
     "Grimm.grimm_conjecture.R1.H2.R1.H2.R2.H3",
     "Grimm.grimm_conjecture.R2.H1",
     "GromovPolynomialGrowth.GromovPolynomialGrowthTheorem",
@@ -20592,6 +20595,7 @@
     "mo-115069",
     "mo-115222",
     "mo-115253",
+    "mo-115253.R1.H1",
     "mo-115317",
     "mo-115369",
     "mo-115457",
@@ -26042,7 +26046,9 @@
     "mo-306499.R1.H1",
     "mo-306499.R1.H2",
     "mo-306499.R1.H3",
+    "mo-306499.R1.H4.R1.H1",
     "mo-306499.R1.H4.R1.H2",
+    "mo-306499.R1.H4.R1.H3",
     "mo-306601",
     "mo-306651",
     "mo-306694",
@@ -50527,21 +50533,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 363,
-      "utc": "2026-12-07T04:02:36Z",
-      "total_solved": 47144,
-      "new_absorbed": 41,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 15359,
-        "misstated": 1927,
-        "known": 8267,
-        "warmup": 82,
-        "step": 18416
-      }
-    },
-    {
       "cycle": 364,
       "utc": "2026-12-07T04:14:16Z",
       "total_solved": 47169,
@@ -52024,6 +52015,21 @@
         "known": 8495,
         "warmup": 82,
         "step": 19941
+      }
+    },
+    {
+      "cycle": 463,
+      "utc": "2026-12-08T08:19:54Z",
+      "total_solved": 50285,
+      "new_absorbed": 6,
+      "enriched_now": 21,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16741,
+        "misstated": 1927,
+        "known": 8495,
+        "warmup": 82,
+        "step": 19947
       }
     }
   ]

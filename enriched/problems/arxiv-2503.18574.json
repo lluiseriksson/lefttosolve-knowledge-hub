@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2503.18574",
+  "title": "A conjecture of Nadji, Ahmia and Ramírez on congruences for biregular overpartitions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2503.18574",
+  "module": "OMAStatements.S_arxiv_2503_18574",
+  "file": "statements/arxiv-2503.18574.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2503.18574.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Moreover, we conjecture that there is an infinite family of linear congruence relations modulo high powers of $2$ satisfied by $\\overline{B}_{4,3}(n)$.\n\nLet $\\overline{B}_{s,t}(n)$ denote the number of overpartitions of $n$ where no part is divisible by $s$ or $t$, with $s$ and $t$ being coprime. By establishing the exact generating functions of a family of arithmetic progressions in $\\overline{B}_{4,3}(n)$, we prove that for any $k\\geq1$ and $n\\geq1$, \\begin{align*} \\overline{B}_{4,3}\\big(2^{k+3}n\\big)\\equiv0\\pmod{2^{3k+5}}. \\end{align*} This significantly generalizes a conjectural congruence family posed by Nadji, Ahmia and Ramírez (Ramanujan J. 67 (1):13, 2025) recently. Moreover, we conjecture that there is an infinite family of linear congruence relations modulo high powers of $2$ satisfied by $\\overline{B}_{4,3}(n)$.",
+  "lean": "theorem main :\n    ∀ k : ℕ, 1 ≤ k → ∃ c : ℤ, 0 < c ∧ Int.ModEq 8 c 0 ∧\n      ∀ n : ℕ, Int.ModEq (2 ^ (7 * k + 12))\n        (overpartitionCount (2 ^ (k + 4) * n) -\n          c * overpartitionCount (2 ^ (k + 3) * n) + c - 1) 0",
+  "solution": {
+    "problem_id": "arxiv-2503.18574",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207071",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T21:18:53.787695+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:17:30Z"
+}

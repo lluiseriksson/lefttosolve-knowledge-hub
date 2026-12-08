@@ -1,0 +1,37 @@
+{
+  "id": "mo-215061",
+  "title": "Mapping the standard $(n!-1)$-simplex into $GL_n(\\mathbb C)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/215061",
+  "module": "OMAStatements.S_mo_215061",
+  "file": "statements/mo-215061.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-215061.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Delta^{n!-1}$ be the standard $(n!-1)$-simplex whose vertices are indexed by the elements of the symmetric group $S_n$, that is\n\\begin{equation}\n\\Delta^{n!-1} = \\left\\{ (t_\\sigma)_{\\sigma\\in S_n} \\in \\mathbb R^{n!} : \\sum_{\\sigma\\in S_n} t_\\sigma = 1 \\ \\textrm{and} \\ t_\\sigma \\geq 0, \\forall \\sigma\\in S_n \\right\\},\n\\end{equation}\nand let $\\{P_\\sigma \\in GL_n(\\mathbb C)\\}_{\\sigma\\in S_n}$ be the permutation matrices.\n\n Question: Does there exist a continuous map $f: \\Delta^{n!-1} \\rightarrow GL_n(\\mathbb C)$ such that for all $(t_\\sigma)_{\\sigma\\in S_n} \\in \\Delta^{n!-1}$ the non-zero entries of the matrix $f((t_\\sigma)_{\\sigma\\in S_n})$ are supported on the non-zero entries of $\\sum_{\\sigma\\in S_n} t_\\sigma P_\\sigma$?\n\nThis can be done for $n=2$, namely\n\\begin{equation}\nf(t_e + t_{(1,2)}) = \\left[\\begin{array}{cc} t_e & t_{(1,2)} \\\\ -t_{(1,2)} & t_e\\end{array}\\right],\n\\end{equation}\nand $n=3$,\n\\begin{equation}\nf((t_\\sigma)_{\\sigma\\in S_3}) = \\left(\\sum_{\\sigma\\in S_3} t_\\sigma P_\\sigma\\right) \\circ \\left[\\begin{array}{ccc} i & 1 & 1\\\\ 1& i & 1\\\\ 1& 1 & i\\end{array}\\right] \n\\end{equation}\nwhere $\\circ$ denotes the Hadamard or Schur product. This second map is into the …",
+  "lean": "theorem main : ∀ n : ℕ, ∃ f : (Equiv.Perm (Fin n) → ℝ) → Matrix (Fin n) (Fin n) ℂ,\n    ContinuousOn f (stdSimplex ℝ (Equiv.Perm (Fin n))) ∧\n      ∀ t ∈ stdSimplex ℝ (Equiv.Perm (Fin n)),\n        (f t).det ≠ 0 ∧ ∀ i j, f t i j ≠ 0 → birkhoff t i j ≠ 0",
+  "solution": {
+    "problem_id": "mo-215061",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214373",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:08:15.194418+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:17:24Z"
+}

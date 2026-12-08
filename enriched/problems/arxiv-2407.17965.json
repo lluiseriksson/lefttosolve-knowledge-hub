@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2407.17965",
+  "title": "$τ$-tilting finiteness and $\\mathbf{g}$-tameness: Incidence algebras of posets and concealed algebras",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2407.17965",
+  "module": "OMAStatements.S_arxiv_2407_17965",
+  "file": "statements/arxiv-2407.17965.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2407.17965.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that any incidence algebra of a finite poset is wild if and only if it is not $\\mathbf{g}$-tame, and prove a result showing that there are relatively few possible counterexamples.\n\nWe prove that any $τ$-tilting finite incidence algebra of a finite poset is representation-finite, and that any $\\mathbf{g}$-tame incidence algebra of a finite simply connected poset is tame. As the converse of these assertions are known to hold, we obtain characterizations of $τ$-tilting finite incidence algebras and $\\mathbf{g}$-tame simply connected incidence algebras. Both results are proved using the theory of concealed algebras. The former will be deduced from the fact that tame concealed algebras are $τ$-tilting infinite, and to prove the latter, we show that wild concealed algebras are not $\\mathbf{g}$-tame. We conjecture that any incidence algebra of a finite poset is wild if and only if it is not $\\mathbf{g}$-tame, and prove a result showing that there are relatively few possible counterexamples. In the appendix, we determine the representation type of a $τ$-tilting reduction of a concealed algebra of hyperbolic type.",
+  "lean": "theorem main : ∀ (P : Type) [Fintype P] [PartialOrder P] (S : Set P),\n    ((∃! m, Maximal (· ∈ S) m) → ∃! m, Maximal (· ∈ hull S) m) ∧\n    ((∃! m, Minimal (· ∈ S) m) → ∃! m, Minimal (· ∈ hull S) m)",
+  "solution": {
+    "problem_id": "arxiv-2407.17965",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210032",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T15:18:47.452946+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:17:48Z"
+}

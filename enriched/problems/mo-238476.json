@@ -1,0 +1,36 @@
+{
+  "id": "mo-238476",
+  "title": "Preimage of a variety in the incidence correspondence associated to its secant variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/238476",
+  "module": "OMAStatements.S_mo_238476",
+  "file": "statements/mo-238476.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-238476.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X\\subsetneq\\mathbb{P}^{N}$ be a smooth projective variety, and let \n$$\nS_{X}=\\overline{\\{(x,y,z)\\in X\\times X\\times \\mathbb{P}^{N}:x\\neq y, z\\in\\langle x,y\\rangle\\}}.\n$$\nThe secant variety of $X$ is defined to be\n$$\nSX:=\\varphi(S_{X}),\n$$\nwhere $\\varphi:S_{X}\\rightarrow \\mathbb{P}^{N}$ is the projection to the third factor. \n\nIf $\\dim X=n$, then it is easy to prove that $S_{X}$ is irreducible and $\\dim S_{X}=2n+1$. Since \n$$\n\\varphi^{-1}(X)\\neq S_{X}\n$$\nand given $x\\in X$\n$$\n\\varphi^{-1}(x)\\supseteq \\{(x,y,x)\\in S_{X}:y\\in X\\}\\simeq X,\n$$\nwe deduce that $\\dim \\varphi^{-1}(x)=n$ for general $x\\in X$ and $\\dim \\varphi^{-1}(X)=2n$.\n\nAccordingly, $\\varphi^{-1}(X)$ is a hypersurface in $S_{X}$. Which is the equation defining $\\varphi^{-1}(X)$ in $S_{X}$ in a neigbourhood of a point $p\\in \\varphi^{-1}(X)$?",
+  "lean": "theorem main :\n    (∀ p ∈ closure incidence, p.2.2 2 = 0) ∧\n    (∃ z : V, z 2 ≠ 0)",
+  "solution": {
+    "problem_id": "mo-238476",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210241",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:44:20.224877+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:17:40Z"
+}

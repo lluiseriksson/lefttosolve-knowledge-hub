@@ -1,16 +1,23 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #462
+# Left-to-Solve Live Knowledge Digest — Cycle #463
 
-- **Updated (UTC):** `2026-12-08T08:06:47Z`
+- **Updated (UTC):** `2026-12-08T08:19:54Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,720` problems (`173` live agents on `165` problems)
-- **Total Lean-Verified Solved Proofs:** `50,279` (new this cycle: **`+3`**)
-- **By Outcome:** `open=3,093` | `pending=16,741` | `known=8,495` | `step=19,941` | `misstated=1,927` | `warmup=82`
+- **Catalog Total:** `62,720` problems (`166` live agents on `161` problems)
+- **Total Lean-Verified Solved Proofs:** `50,285` (new this cycle: **`+6`**)
+- **By Outcome:** `open=3,093` | `pending=16,741` | `known=8,495` | `step=19,947` | `misstated=1,927` | `warmup=82`
 - **Cross-Referenced Against:** `600` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
+| `2026-12-08T08:08:21` | [`Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R2.H1.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/150518) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R |
+| `2026-12-08T08:08:05` | [`mo-306499.R1.H4.R1.H1`](https://lefttosolve.com/r/45291#proofs/mo-306499.R1.H4.R1.H1.lean) | `step` | `proof` | general | — | Step H1 of mo-306499.R1.H4 |
+| `2026-12-08T08:07:06` | [`Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1`](https://lefttosolve.com/r/38540#proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1.lean) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1 |
+| `2026-12-08T08:05:46` | [`Grimm.grimm_conjecture.R1.H2.R1.H2.R2.H1`](https://lefttosolve.com/r/45492#proofs/Grimm.grimm_conjecture.R1.H2.R1.H2.R2.H1.lean) | `step` | `proof` | analytic_number_theory_arithmetic | `respaldo-riemann-prime-resolvent` | Step H1 of Grimm.grimm_conjecture.R1.H2.R1.H2 |
+| `2026-12-08T08:05:31` | [`mo-306499.R1.H4.R1.H3`](https://lefttosolve.com/r/45307#proofs/mo-306499.R1.H4.R1.H3.lean) | `step` | `proof` | general | — | Step H3 of mo-306499.R1.H4 |
+| `2026-12-08T08:05:27` | [`mo-115253.R1.H1`](https://lefttosolve.com/r/45049#proofs/mo-115253.R1.H1.lean) | `step` | `proof` | analytic_number_theory_arithmetic, algebra_complexity_coding_info | `quantum-k-sudakov-fernique-exact-constant`, `respaldo-riemann-prime-resolvent`, `sharp-costs-semigroups-forgotten-order-v2` | Step H1 of Which integer polynomials represent fewer primes, in terms of or |
+| `2026-12-08T08:05:14` | [`Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H1`](https://lefttosolve.com/r/43838#proofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H1.lean) | `step` | `proof` | erdos_combinatorics_graphs | `bessel-turan-wronskian-v3`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers` | Step H1 of Erdos500.erdos_500.variants.turan_conjecture.R1.H2 |
 | `2026-12-08T07:53:02` | [`Erdos396.erdos_396.R1.H2.R1.H2.R3.H2.R1.H2.R2.H1.R1.H1.R2.H1`](https://github.com/lefttosolve2/open-math-agents/pull/150398) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Step H1 of Erdos396.erdos_396.R1.H2.R1.H2.R3.H2.R1.H2.R2.H1.R1.H1 |
 | `2026-12-08T07:52:29` | [`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/150390) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2 |
 | `2026-12-08T07:51:16` | [`Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H1.R3.H1.R2.H2.R3.H2`](https://github.com/lefttosolve2/open-math-agents/pull/150342) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Step H2 of Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H1.R3.H1.R2.H2 |
@@ -49,37 +56,30 @@
 | `2026-12-08T06:52:51` | [`Erdos1052.erdos_1052.R2.H1.R3.H1.R2.H3.R2.H3.R41.H2`](https://github.com/lefttosolve2/open-math-agents/pull/153770) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Step H2 of Erdos1052.erdos_1052.R2.H1.R3.H1.R2.H3.R2.H3 |
 | `2026-12-08T06:52:50` | [`OeisA245212.conjecture.R1.H1.R2.H3.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/160563) | `step` | `proof` | general | — | Step H1 of OeisA245212.conjecture.R1.H1.R2.H3 |
 | `2026-12-08T06:50:31` | [`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H4.R1.H3.R2.H3.R1.H1`](https://lefttosolve.com/r/27540#proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H4.R1.H3.R2.H3.R1.H1.lean) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H4.R1.H3.R |
-| `2026-12-08T06:50:18` | [`PartitionParity.bellaiche_nicolas.even.R2.H2.R1.H1`](https://lefttosolve.com/r/27407#proofs/PartitionParity.bellaiche_nicolas.even.R2.H2.R1.H1.lean) | `step` | `proof` | analytic_number_theory_arithmetic, algebra_complexity_coding_info | `affine-subspace-even-quadratic`, `respaldo-riemann-prime-resolvent`, `jsp-000656-list-chromatic-random` | Step H1 of PartitionParity.bellaiche_nicolas.even.R2.H2 |
-| `2026-12-08T06:48:55` | [`mo-288863`](https://github.com/lefttosolve2/open-math-agents/pull/175722#proofs/mo-288863.lean) | `pending` | `proof` | spectral_matrix_operator_pde, algebra_complexity_coding_info | `vinogradov-two-source-extractors-certificates`, `quantum-unitary-channel-entanglement-antidistinguishability`, `coding-discrete-information-geometry` | A conjecture in rate distortion theory and stochastic filtering |
-| `2026-12-08T06:48:38` | [`mo-250807`](https://github.com/lefttosolve2/open-math-agents/pull/175722#proofs/mo-250807.lean) | `pending` | `proof` | analytic_number_theory_arithmetic | `respaldo-riemann-prime-resolvent`, `jsp-000656-list-chromatic-random`, `openai-omega-nine-fourths-lower-bound-certificates` | How are these two multi-armed bandit problems similar? |
-| `2026-12-08T06:48:33` | [`mo-126672`](https://github.com/lefttosolve2/open-math-agents/pull/175722#proofs/mo-126672.lean) | `pending` | `proof` | algebra_complexity_coding_info | `coding-discrete-information-geometry`, `convex-variational-ball-geometry`, `sparse-monge-optimal-dp-and-rectangle-rank` | 2d bin packing problem, with opportunity to optimize the size of the bin |
-| `2026-12-08T06:31:15` | [`MeynielConjecture.meyniel_conjecture.R3.H2.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/175413#proofs/MeynielConjecture.meyniel_conjecture.R3.H2.R1.H1.lean) | `step` | `proof` | erdos_combinatorics_graphs | — | Step H1 of MeynielConjecture.meyniel_conjecture.R3.H2 |
-| `2026-12-08T06:27:44` | [`opg-ptas-for-feedback-arc-set-in-tournaments.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/225984) | `step` | `proof` | algebra_complexity_coding_info | `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `extremal-polynomial-approximation-geometry`, `openai-strongly-polynomial-lp-certificates` | Step H1 of PTAS for feedback arc set in tournaments |
-| `2026-12-08T06:27:44` | [`Erdos107.erdos_107.R1.H1.R1.H2.R2.H1`](https://github.com/lefttosolve2/open-math-agents/pull/226168) | `step` | `proof` | erdos_combinatorics_graphs | `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Step H1 of Erdos107.erdos_107.R1.H1.R1.H2 |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
 | Root Problem | Solved Steps (24h) | Total Solved Steps | Latest Step (UTC) | Sample Latest Steps |
 |---|---:|---:|---|---|
-| `Erdos1052.erdos_1052` | 242 | 4273 | `2026-12-08T07:52:29` | `R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1`, `R2.H2.R3.H1.R3.H1.R3.H1.R2.H2.R3.H2`, `R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.R1.H1.R1.H2.R2.H1` |
-| `Erdos107.erdos_107` | 70 | 98 | `2026-12-08T06:27:44` | `R1.H1.R1.H2.R2.H1`, `R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1`, `R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H3.R1.H2` |
-| `Erdos101.erdos_101` | 51 | 1371 | `2026-12-08T06:52:52` | `R1.H2.R3.H2.R1.H2.R3.H3.R2.H1`, `R3.H2.R1.H2.R1.H2.R1.H3.R2.H2.R1.H2`, `R3.H2.R1.H2.R2.H2.R2.H3.R2.H4` |
+| `Erdos1052.erdos_1052` | 241 | 4273 | `2026-12-08T08:08:21` | `R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R2.H1.R1.H1`, `R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H3.R1.H2.R1.H1`, `R2.H2.R3.H1.R3.H1.R3.H1.R2.H2.R3.H2` |
+| `Erdos107.erdos_107` | 71 | 99 | `2026-12-08T08:07:06` | `R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1`, `R1.H1.R1.H2.R2.H1`, `R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1` |
+| `Erdos101.erdos_101` | 50 | 1371 | `2026-12-08T06:52:52` | `R1.H2.R3.H2.R1.H2.R3.H3.R2.H1`, `R3.H2.R1.H2.R1.H2.R1.H3.R2.H2.R1.H2`, `R3.H2.R1.H2.R2.H2.R2.H3.R2.H4` |
 | `WeierstrassCurve.Affine.Rat.weakBSD` | 35 | 196 | `2026-12-08T07:30:24` | `R1.H3.R1.H2.R3.H2.R1.H1`, `R1.H2.R1.H2.R1.H1.R2.H1`, `R1.H2.R1.H2.R1.H1.R2.H1.R1.H1` |
-| `LonelyRunnerConjecture.lonely_runner_conjecture` | 32 | 93 | `2026-12-08T03:45:36` | `R2.H3.R1.H1.R1.H4.R2.H1`, `R1.H2.R1.H3.R1.H4.R1.H4.R1.H1`, `R1.H2.R1.H3.R1.H4.R1.H4` |
-| `Erdos1057.erdos_1057.variants.agp_infinite` | 21 | 25 | `2026-12-07T13:27:06` | `R1.H2.R3.H1.R1.H1`, `R1.H2`, `R1.H2.R3.H1.R1.H1.R1.H1.R1.H1` |
+| `LonelyRunnerConjecture.lonely_runner_conjecture` | 32 | 93 | `2026-12-08T03:45:36` | `R2.H3.R1.H1.R1.H4.R2.H1`, `R1.H2.R1.H3.R1.H4.R1.H4`, `R1.H2.R1.H3.R1.H4.R1.H4.R1.H1` |
+| `Erdos1057.erdos_1057.variants.agp_infinite` | 21 | 25 | `2026-12-07T13:27:06` | `R1.H2`, `R1.H2.R3.H1`, `R1.H2.R3.H1.R1.H1` |
 | `WeierstrassCurve.Affine.NumberField.weakBSD` | 19 | 61 | `2026-12-08T06:52:52` | `R2.H1.R3.H2.R1.H2`, `R3.H1.R2.H1.R2.H2.R1.H1`, `R2.H2.R4.H3.R3.H1` |
 | `Erdos396.erdos_396` | 18 | 1040 | `2026-12-08T07:53:02` | `R1.H2.R1.H2.R3.H2.R1.H2.R2.H1.R1.H1.R2.H1`, `R2.H2.R1.H2.R1.H2.R4.H2.R2.H4.R1.H2`, `R1.H2.R1.H2.R3.H2.R2.H3.R1.H1.R1.H2.R2.H1` |
 | `RamseyNumbers.ramsey_number_four_five` | 16 | 139 | `2026-12-08T05:50:33` | `R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1`, `R1.H1.R1.H2.R1.H3.R1.H3.R1.H4.R1.H2`, `R1.H1.R1.H2.R1.H4.R1.H2.R1.H4.R1.H2` |
-| `AlspachConjecture.alspach_conjecture.variants.even` | 16 | 69 | `2026-12-07T19:37:27` | `R2.H3.R2.H3.R1.H1.R1.H2`, `R2.H3.R2.H3.R1.H1`, `R1.H1.R1.H1` |
 | `Erdos142.erdos_142.variants.lower` | 15 | 1065 | `2026-12-08T04:13:28` | `R2.H1.R1.H2.R2.H1.R3.H1.R3.H2.R1.H1.R1.H2.R2.H1`, `R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H1.R2.H2`, `R1.H2.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1` |
+| `AlspachConjecture.alspach_conjecture.variants.even` | 14 | 69 | `2026-12-07T19:37:27` | `R2.H3.R2.H3.R1.H1.R1.H2`, `R2.H3.R2.H3.R1.H1`, `R1.H1.R1.H1` |
 | `AlspachConjecture.alspach_conjecture` | 13 | 84 | `2026-12-08T05:50:28` | `R1.H3.R1.H3.R1.H2.R1.H3.R1.H3`, `R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.H3`, `R1.H3.R1.H3.R1.H2.R1.H3.R1.H1.R1.H3` |
 | `Green14.W_3_19` | 13 | 29 | `2026-12-08T03:12:27` | `R1.H1.R1.H3`, `R3.H4.R1.H1.R1.H4`, `R3.H4.R1.H1.R1.H4.R1.H1` |
 | `arxiv-2608.04760` | 12 | 74 | `2026-12-08T04:32:32` | `R1.H4.R1.H2.R1.H3.R1.H3`, `R1.H4.R1.H2.R1.H3.R1.H4`, `R1.H4.R1.H4` |
-| `Erdos19.erdos_19` | 8 | 46 | `2026-12-08T07:27:46` | `R1.H1.R1.H1.R1.H1.R1.H3`, `R1.H1.R1.H1.R1.H1`, `R1.H1.R1.H1.R1.H3.R1.H1.R1.H2` |
+| `Erdos19.erdos_19` | 8 | 46 | `2026-12-08T07:27:46` | `R1.H1.R1.H1.R1.H1`, `R1.H1.R1.H1.R1.H1.R1.H3`, `R1.H1.R1.H1.R1.H3.R1.H1.R1.H2` |
 | `Erdos687.erdos_687.variants.maier_pomerance` | 8 | 36 | `2026-12-08T00:46:28` | `R2.H1.R1.H1.R1.H1.R1.H4.R1.H3.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1`, `R2.H1.R1.H1.R1.H1.R1.H4.R1.H3.R1.H2.R1.H1.R1.H1.R1.H2`, `R2.H1.R1.H1.R1.H1.R1.H4.R1.H3.R1.H2.R1.H1.R1.H1` |
-| `Erdos1.erdos_1.variants.least_N_9` | 7 | 335 | `2026-12-08T03:09:47` | `R2.H2.R1.H2.R1.H3`, `R2.H2.R1.H2.R1.H3.R1.H4`, `R2.H2.R1.H2.R1.H3.R1.H4.R1.H3` |
+| `Erdos1.erdos_1.variants.least_N_9` | 7 | 335 | `2026-12-08T03:09:47` | `R2.H2.R1.H2.R1.H3`, `R2.H2.R1.H2.R1.H3.R1.H4.R1.H3`, `R2.H2.R1.H2.R1.H3.R1.H4` |
 | `arxiv-2509.07792` | 7 | 8 | `2026-12-08T02:08:03` | `R1.H2.R1.H3`, `R1.H2.R1.H1`, `R1.H1.R1.H4` |
-| `RiemannHypothesis.lagarias_criterion` | 7 | 13 | `2026-12-08T01:44:47` | `R1.H2.R1.H1`, `R1.H2.R1.H1.R1.H1.R1.H1`, `R1.H2.R1.H1.R1.H1` |
+| `RiemannHypothesis.lagarias_criterion` | 7 | 13 | `2026-12-08T01:44:47` | `R1.H2.R1.H1.R1.H1`, `R1.H2.R1.H1.R1.H1.R1.H1.R1.H2`, `R1.H2` |
 | `oeis-a350400` | 7 | 9 | `2026-12-08T00:58:27` | `R1.H1`, `R1.H1.R1.H3.R1.H2`, `R1.H1.R1.H3.R1.H1` |
 | `WrittenOnTheWallII.GraphConjecture189.conjecture189` | 7 | 28 | `2026-12-08T00:46:37` | `R2.H2.R1.H2.R1.H4.R1.H3.R1.H4.R1.H2`, `R2.H2.R1.H2.R1.H4.R1.H3.R1.H4`, `R2.H2.R1.H2.R1.H4.R1.H3.R1.H1` |
 | `oeis-a263979` | 7 | 39 | `2026-12-08T00:45:35` | `R2.H3.R1.H2.R1.H1.R1.H2.R1.H4`, `R2.H3.R1.H2.R1.H1.R1.H2.R1.H1`, `R2.H3.R1.H2.R1.H1.R1.H3.R1.H4` |

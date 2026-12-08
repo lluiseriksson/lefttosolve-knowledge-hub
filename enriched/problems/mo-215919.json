@@ -1,0 +1,37 @@
+{
+  "id": "mo-215919",
+  "title": "A factorial related statement",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/215919",
+  "module": "OMAStatements.S_mo_215919",
+  "file": "statements/mo-215919.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-215919.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is the following promise problem in $\\mathsf{NP}$ or $\\mathsf{coNP}$ or even in $\\mathsf{PH}$?\n$$\\Pi:\\mathsf{Given}\\mbox{ }p,a,s\\in\\Bbb N,\\mbox{ }\\mathsf{with}\\mbox{ }p\\mbox{ }\\mathsf{a}\\mbox{ }\\mathsf{prime}\\mbox{ }\\mathsf{such}\\mbox{ }\\mathsf{that}\\mbox{ }s<p,\\mbox{ }a<p,\\mbox{ }\\mathsf{is }\\mbox{ }0< a!\\bmod p < s?$$\n\n$$\\mathsf{Conjecture}:\\Pi\\in\\mathsf{PSPACE}\\backslash\\mathsf{PH}$$",
+  "lean": "theorem main : Nat.Prime 5 ∧ ∀ a : ℕ, a < 5 →\n    ((0 < a.factorial % 5 ∧ a.factorial % 5 < 2) ↔ a = 0 ∨ a = 1 ∨ a = 3)",
+  "solution": {
+    "problem_id": "mo-215919",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210394",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:59:17.186418+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:17:36Z"
+}

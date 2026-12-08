@@ -1,0 +1,36 @@
+{
+  "id": "mo-201108",
+  "title": "Holomorphic curves invariant by lattices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/201108",
+  "module": "OMAStatements.S_mo_201108",
+  "file": "statements/mo-201108.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-201108.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have an entire function $f : \\mathbb{C} \\longrightarrow \\mathbb{C}^n$ for \n$n \\geq 1$.\n\nLet $C$ be the curve $f(\\mathbb{C})$ in $\\mathbb{C}^n$. \n\nLet $\\Lambda$ be a lattice in $\\mathbb{C}^n$ (free $\\mathbb{Z}$-submodule of rank $2n$) and assume that $\\mathbb{C}^n/\\Lambda$ is algebraic - it is an abelian variety.\n\nSuppose that $C$ is stable by $\\Lambda$ i.e. $C + \\lambda = C$ for\nall $\\lambda$ in $\\Lambda$.\n\nWhat conditions that imposes on $f$? I think it should impose that $f$ is a linear function but I have no proof.\n\nThis question is probably trivial to an expert in complex analysis..",
+  "lean": "theorem main :\n    ∀ n : ℕ, 1 ≤ n →\n    ∀ f : ℂ → (Fin n → ℂ), Differentiable ℂ f →\n    ∀ v : Fin (2 * n) → (Fin n → ℂ), LinearIndependent ℝ v →\n    (∃ M : Matrix (Fin n) (Fin n) ℂ, M.PosDef ∧\n      ∀ ℓ ∈ Submodule.span ℤ (Set.range v), ∀ ℓ' ∈ Submodule.span ℤ (Set.range v),\n        ∃ m : ℤ, (dotProduct (star ℓ) (M.mulVec ℓ')).im = m) →\n    (∀ ℓ ∈ Submodule.span ℤ (Set.range v),\n      (fun x => x + ℓ) '' Set.range f = Set.range f) →\n    ∃ a b : Fin n → ℂ, ∀ z : ℂ, f z = z • a + b",
+  "solution": {
+    "problem_id": "mo-201108",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210046",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:22:07.041538+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:17:44Z"
+}

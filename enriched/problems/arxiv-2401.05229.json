@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2401.05229",
+  "title": "Nilpotence of Orbits under Monodromy and the Length of Melnikov Functions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2401.05229",
+  "module": "OMAStatements.S_arxiv_2401_05229",
+  "file": "statements/arxiv-2401.05229.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2401.05229.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We formulate a conjecture motivated by the study of this example.\n\nLet $F\\in\\mathbb{C}[x,y]$ be a polynomial, $γ(z)\\in π_1(F^{-1}(z))$ a non-trivial cycle in a generic fiber of $F$ and let $ω$ be a polynomial $1$-form, thus defining a polynomial deformation $dF+εω=0$ of the integrable foliation given by $F$. We study different invariants: the orbit depth $k$, the nilpotence class}$n$, the derivative length}$d$ associated with the couple $(F,γ)$. These invariants bound the length $\\ell$ of the first nonzero Melnikov function of the deformation $dF+εω$ along $γ$. We study in detail a simple example of a polynomial $F$ given as product of four lines. We show how these invariants vary depending on the relative position of the four lines and relate it also to the length of the corresponding Godbillon-Vey sequence. We formulate a conjecture motivated by the study of this example.",
+  "lean": "theorem main : ∀ (π : Type) [Group π] (O : Subgroup π) [O.Normal],\n    (∃ j : ℕ, (⊤ : Subgroup (OAb π O)).lowerCentralSeries j = ⊥) →\n    orbitDepth π O ≤ nilClass (OAb π O) + 1 ∧ derivedLength (OAb π O) ≤ nilClass (OAb π O)",
+  "solution": {
+    "problem_id": "arxiv-2401.05229",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208095",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T23:25:48.568648+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:17:26Z"
+}

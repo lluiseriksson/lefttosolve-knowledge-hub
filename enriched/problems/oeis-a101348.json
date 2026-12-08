@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a101348",
+  "title": "A101348: Arises from a particular cyclic transformation of the floretion - .5'i - .5i' - .5'ij' - .5'ik' + .5'ji' + .5'ki'.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 12,
+  "points": 26,
+  "ref": "https://oeis.org/A101348",
+  "module": "OMAStatements.S_oeis_a101348",
+  "file": "statements/oeis-a101348.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a101348.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectures from Colin Barker, Apr 30 2019: G.f.: x*(1 + x^2 - x^3 - 2*x^4 + 2*x^5 - x^6 + 2*x^7 - x^8 + x^9) / ((1 - x)^2*(1 + x^2)^2*(1 + x + x^2)*(1 - x^2 + x^4)^2). a(n) = a(n-1) + a(n-3) - a(n-4) - 2*a(n-6) + 2*a(n-7) + 2*a(n-9) - 2*a(n-10) - a(n-12) + a(n-13) + a(n-15) - a(n-16) for n>15.",
+  "lean": "theorem main :\n    PowerSeries.mk a * ((1 - X) ^ 2 * (1 + X ^ 2) ^ 2 * (1 + X + X ^ 2) * (1 - X ^ 2 + X ^ 4) ^ 2) = (X * (1 + X ^ 2 - X ^ 3 - 2 * X ^ 4 + 2 * X ^ 5 - X ^ 6 + 2 * X ^ 7 - X ^ 8 + X ^ 9) : PowerSeries ℤ)",
+  "solution": {
+    "problem_id": "oeis-a101348",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207431",
+    "points": 26,
+    "contributors": null,
+    "created_at": "2026-12-06T21:43:34.575039+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:17:28Z"
+}
