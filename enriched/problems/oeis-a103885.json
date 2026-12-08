@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a103885",
+  "title": "A103885: a(n) = [x^(2*n)] ((1 + x)/(1 - x))^n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 12,
+  "points": 13,
+  "ref": "https://oeis.org/A103885",
+  "module": "OMAStatements.S_oeis_a103885",
+  "file": "statements/oeis-a103885.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a103885.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Peter Bala, Mar 01 2020: The recurrence given below can be rewritten in the form (2*n+1)*(2*n+2)*P(2,n)*a(n+1) - (2*n-1)*(2*n-2)*P(2,-n)*a(n-1) = Q(2,n^2)*a(n), where the polynomial Q(2,n) = 4*(55*n^2 - 34*n + 3) and the polynomial P(2,n) = 5*n^2 - 5*n + 1 satisfies the symmetry condition P(2,n) = P(2,1-n) and has real zeros. More generally, for fixed m = 1,2,3,..., we conjecture that the sequence b(n) := a(m*n) satisfies a recurrence of the form ( Product{k = 1..2*m} (2*m*n + k) ) * P(2*m,n)*b(n+1) + (-1)^m*( Product{k = 1..2*m} (2*m*n - k) ) * P(2*m,-n)*b(n-1) = Q(2*m,n^2)*b(n), where the polynomials P(2*m,n) and Q(2*m,n) have degree 2*m. Conjecturally, the polynomial P(2*m,n) = P(2*m,1-n) and has real zeros in the interval [0, 1]. The 4*m zeros of the polynomial Q(2*m,n^2) seem to belong to the interval [-1, 1] and 4*m - 2 of these zeros appear to be approximated by the rational ",
+  "lean": "theorem main :\n    ∀ m : ℕ, 1 ≤ m →\n      ∃ P Q : Polynomial ℚ,\n        P.natDegree = 2 * m ∧ Q.natDegree = 2 * m ∧\n        (∀ n : ℕ, 1 ≤ n →\n          (∏ k ∈ Finset.Icc 1 (2 * m), ((2 * m * n : ℚ) + k)) *\n              P.eval (n : ℚ) * (b m (n + 1) : ℚ) +\n            (-1 : ℚ) ^ m *\n              (∏ k ∈ Finset.Icc 1 (2 * m), ((2 * m * n : ℚ) - k)) *\n              P.eval (-(n : ℚ)) * (b m (n - 1) : ℚ) =\n            Q.eval ((n : ℚ) ^ 2) * (b m n : ℚ)) ∧\n        P = P.comp (1 - Polynomial.X) ∧\n        (∀ z : ℂ, Polynomial.aeval z P = 0 → z.im = 0 ∧ 0 ≤ z.re ∧ z.re ≤ 1) ∧\n        (∀ z : ℂ, Polynomial.aeval (z ^ 2) Q = 0 → z.im = 0 ∧ -1 ≤ z.re ∧ z.re ≤ 1)",
+  "solution": {
+    "problem_id": "oeis-a103885",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222980",
+    "points": 13,
+    "contributors": null,
+    "created_at": "2026-12-08T00:18:05.374123+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:31:14Z"
+}

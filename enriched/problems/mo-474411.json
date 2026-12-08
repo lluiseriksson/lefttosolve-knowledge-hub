@@ -1,0 +1,37 @@
+{
+  "id": "mo-474411",
+  "title": "Existence of unique-up-to-shift solution of a Volterra equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/474411",
+  "module": "OMAStatements.S_mo_474411",
+  "file": "statements/mo-474411.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474411.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Delta=\\{(t,s):\\ 0<s\\leq t\\leq1\\}$, and suppose $k:\\Delta\\to\\mathbb R$ and $f:(0,1]\\to\\mathbb R$ are continuous. Further assume that for every $t\\in(0,1]$, the function $k(t,\\cdot):(0,t]\\to\\mathbb R$ is bounded with $$\\int_0^t k(t,s)\\ \\mathrm{d}s=-1.$$ In particular, the latter condition tells us $k$ is unbounded. [Arguably the simplest example has $k(t,s)=\\tfrac{-1}t$.]\n\nLet me call $x:(0,1]\\to\\mathbb R$ a solution if it is bounded and continuous and solves the Volterra equation (of the second kind) $$x(t)+\\int_0^t k(t,s)x(s)\\ \\mathrm{d}s=f(t) \\ \\forall t\\in(0,1].$$\n\nAre there known results that will guarantee (possibly with more regularity assumptions on $k,f$) that:\n\n• A solution exists; and\n\n• The solution is unique up to shifting by a constant?\n\nNote that literal uniqueness of this solution is impossible in this environment because adding a constant function to $x$ has no effect on whether the Volterra equation is satisfied.",
+  "lean": "theorem main : ∀ (g x : ℝ → ℝ), Continuous g →\n    (Solves (fun t => t * g t) x ↔\n      ∃ b : ℝ, ∀ t ∈ Ioc 0 1, x t = t * g t + (∫ s in 0..t, g s) + b)",
+  "solution": {
+    "problem_id": "mo-474411",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207690",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:08:31.094657+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:30:50Z"
+}

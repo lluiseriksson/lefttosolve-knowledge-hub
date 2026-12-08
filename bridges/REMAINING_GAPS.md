@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-08T00:19:57Z` (Cycle #450).
+Updated `2026-12-08T00:34:26Z` (Cycle #451).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,16 +67,16 @@ Updated `2026-12-08T00:19:57Z` (Cycle #450).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `438` steps solved in last 24h (`4260` total solved steps)
-- **`Erdos101.erdos_101`**: `159` steps solved in last 24h (`1366` total solved steps)
+- **`Erdos1052.erdos_1052`**: `427` steps solved in last 24h (`4260` total solved steps)
+- **`Erdos101.erdos_101`**: `151` steps solved in last 24h (`1366` total solved steps)
 - **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `42` steps solved in last 24h (`92` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `41` steps solved in last 24h (`1065` total solved steps)
-- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `39` steps solved in last 24h (`192` total solved steps)
+- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `37` steps solved in last 24h (`192` total solved steps)
 - **`Erdos396.erdos_396`**: `27` steps solved in last 24h (`1039` total solved steps)
-- **`Erdos107.erdos_107`**: `24` steps solved in last 24h (`47` total solved steps)
+- **`Erdos107.erdos_107`**: `26` steps solved in last 24h (`49` total solved steps)
 - **`AlspachConjecture.alspach_conjecture.variants.even`**: `21` steps solved in last 24h (`69` total solved steps)
 - **`Erdos1057.erdos_1057.variants.agp_infinite`**: `21` steps solved in last 24h (`25` total solved steps)
-- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `20` steps solved in last 24h (`60` total solved steps)
+- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `19` steps solved in last 24h (`60` total solved steps)
 - **`Green14.W_3_19`**: `17` steps solved in last 24h (`28` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `13` steps solved in last 24h (`82` total solved steps)
 - **`arxiv-2608.04760`**: `13` steps solved in last 24h (`72` total solved steps)

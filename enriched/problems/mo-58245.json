@@ -1,0 +1,36 @@
+{
+  "id": "mo-58245",
+  "title": "Relative convergence of probability measures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/58245",
+  "module": "OMAStatements.S_mo_58245",
+  "file": "statements/mo-58245.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-58245.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to define a fucntional on the space of random variables continuous with respect to small relative perturbations of the underlying probability measure. To explain this, consider probability space with 2 elements, and denote $P(a)$ probability measure that assigns $a$ to the first one (whence $1-a$ to the second one). Then, for me, $P(0.19)$ is a good approximation of $P(0.2)$ (relative error 5%), but $P(0)$ is very far from $P(0.01)$ (relative error 100%).\nMore formally, I want a convergence of probability measures such that $P(a+e)$ converges to $P(a)$ with $e->0$ if $a>0$ (and $1>a$), but $P(e)$ does NOT converge to $P(0)$. \n\nNext, let $X$ be random variable and $F_X$ be its distribution function. I want to define a functional $G(F_X)$ continuous with respect to small relative perturbations of the corresponding probability space. For example, on the probability space above, all possible distributions are three-parameter family $(a,b,c)$ (r.v. $X$ is $b$ with probability $a$ and $c$ with probability $1-a$), so $G(F_X)=G(a,b,c)$. Let $G(a,b,c)=1$ if $a=0$ or $a=1$ (that is, for constant r.v.s), and $0$ otherwise. Then $G$ should be continuous (for the same reason why $P(e)$ …",
+  "lean": "theorem main : ∃ τ : ∀ (X : Type) [MeasurableSpace X], TopologicalSpace (ProbabilityMeasure X),\n    (∀ (X : Type) [MeasurableSpace X] (s : Set X), MeasurableSet s →\n      @Continuous _ _ (τ X) inferInstance (fun μ => eventReading μ s)) ∧\n    (∀ a : unitInterval, 0 < (a : ℝ) → (a : ℝ) < 1 →\n      @ContinuousAt _ _ inferInstance (τ Bool) binaryMeasure a) ∧\n    ∀ p : ℕ → unitInterval, Tendsto p atTop (𝓝 0) → (∀ n, 0 < (p n : ℝ)) →\n      ¬ Tendsto (fun n => binaryMeasure (p n)) atTop (@nhds _ (τ Bool) (binaryMeasure 0))",
+  "solution": {
+    "problem_id": "mo-58245",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207721",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:11:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:30:48Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2405.16179",
+  "title": "Network reduction and absence of Hopf Bifurcations in dual phosphorylation networks with three Intermediates",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2405.16179",
+  "module": "OMAStatements.S_arxiv_2405_16179",
+  "file": "statements/arxiv-2405.16179.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2405.16179.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the removal of certain reverse reactions appearing in Michaelis-Menten-type mechanisms does not have an impact on the presence or absence of Hopf bifurcations.\n\nPhosphorylation networks, representing the mechanisms by which proteins are phosphorylated at one or multiple sites, are ubiquitous in cell signalling and display rich dynamics such as unlimited multistability. Dual-site phosphorylation networks are known to exhibit oscillations in the form of periodic trajectories, when phosphorylation and dephosphorylation occurs as a mixed mechanism: phosphorylation of the two sites requires one encounter of the kinase, while dephosphorylation of the two sites requires two encounters with the phosphatase. A still open question is whether a mechanism requiring two encounters for both phosphorylation and dephosphorylation also admits oscillations. In this work we provide evidence in favor of the absence of oscillations of this network by precluding Hopf bifurcations in any reduced network comprising three out of its four intermediate protein complexes. Our argument relies on a novel network reduction step that preserves the absence of Hopf bifurcations, and on a detailed analysis of the semi-algebraic conditions precluding Hopf bifurcations obtained from Hurwitz determinants of the characteristic polynomial of the …",
+  "lean": "theorem main : ∀ (n : ℕ) (g : List (Edge n)) (s : Fin n) (y y' : Cpx n),\n    g.Nodup → (∀ e ∈ g, e.1 ≠ e.2) → y s = 0 → y' s = 0 → y ≠ y' →\n    (y, intermediate s) ∈ g → (intermediate s, y) ∈ g → (intermediate s, y') ∈ g →\n    (∀ e ∈ g, (e.1 s = 0 ∨ e.1 = intermediate s) ∧\n      (e.2 s = 0 ∨ e.2 = intermediate s)) →\n    (simpleHopf g ↔ simpleHopf (g.erase (intermediate s, y)))",
+  "solution": {
+    "problem_id": "arxiv-2405.16179",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222836",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-08T00:18:05.422262+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:30:39Z"
+}

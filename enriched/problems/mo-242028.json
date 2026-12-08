@@ -1,0 +1,37 @@
+{
+  "id": "mo-242028",
+  "title": "Weak convergence in $H_0^1$ and strong convergence in $L^2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/242028",
+  "module": "OMAStatements.S_mo_242028",
+  "file": "statements/mo-242028.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-242028.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm reading a hand-waving argument in a proof of Chapter 7 of Navier–Stokes Equations by Constantin and Foias. I would like to know if I understand it correctly.\n\nLet $\\Omega\\subset{\\mathbb{R}^n}$ be an open set with $\\partial \\Omega$ being $C^k$, $k\\geq 2$.\nLet $\\mathcal{V}$ be the space\n\n$$\\displaystyle \\mathcal{V}=\\{u\\in C_0^\\infty(\\Omega)\\mid \\nabla\\cdot u=0\\}.$$\n\nLet\n$\nH=\\overline{\\mathcal{V}}^{\\lVert\\cdot\\rVert_{L^2(\\Omega)^n}}\n$\nand\n$\nV=\\overline{\\mathcal{V}}^{\\lVert\\cdot\\rVert_{H_0^1(\\Omega)^n}}.\n$\n\nIs the following statement true?\n\nSuppose $u_m\\to u$ weakly in $V$. Then there exists a subsequence $u_{m'}\\to u$ strongly in $H$.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (Ω : Set (E n)) (k : ℕ),\n      (IsOpen Ω → (2 ≤ k) → HasContDiffFrontier Ω k →\n        ∀ (uₘ : ℕ → V Ω) (u : V Ω),\n          ((∀ ℓ : V Ω →L[ℝ] ℝ,\n              Filter.Tendsto (fun m => ℓ (uₘ m)) Filter.atTop (𝓝 (ℓ u))) →\n            ∃ s : ℕ → ℕ, StrictMono s ∧\n              Filter.Tendsto (fun m => (uₘ (s m)).1.1) Filter.atTop (𝓝 u.1.1)))",
+  "solution": {
+    "problem_id": "mo-242028",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207626",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T12:11:41.062764+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:30:48Z"
+}

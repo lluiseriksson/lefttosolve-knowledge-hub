@@ -1,0 +1,36 @@
+{
+  "id": "mo-430534",
+  "title": "Gradient of QZ decomposition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/430534",
+  "module": "OMAStatements.S_mo_430534",
+  "file": "statements/mo-430534.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-430534.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ and $B$ be an $m \\times n$ matrix of rank $ k_1 \\le \\min(m,n) $ and $ k_2 \\le \\min(m,n) $. Then the QZ decomposition or the generalized Schur decomposition is $A = USV^T$ and $B = UTV^T $, where:\n\n• $U$ and $V$ are unitary matrices.\n\n• $S$ and $T$ are upper triangular matrices.\n\nWe define a function $ f$ which takes $U$, $S$, $T$ and $V$ as input and returns the sum of all the elements of all the matrices. I am interested in finding the gradient of $f$ with respect to $A$ and $B$.\n\nI found the below tricks to be useful by reading some posts here and some papers, but couldn't solve them completely.\n\\begin{align*}\ndA &= dUSV^{T} + UdSV^{T} + USdV^{T} \\newline\nU^{T}dAV &= U^{T}dUS + dS + SdV^{T}V \\newline\nU^{T}dAVS^{-1} &= U^{T}dU + dSS^{-1} + SdV^{T}VS^{-1} \\newline\n\\end{align*}\nSince $U^{T}dU$ and $dV^{T}V$ are skew symmetric, we get\n\\begin{align*}\nU^{T}dAVS^{-1} - dSS^{-1} - SdV^{T}VS^{-1} = -(U^{T}dAVS^{-1} - dSS^{-1} - SdV^{T}VS^{-1})^T \n\\end{align*}\nwhich simplifies to\n\\begin{align*}\n&U^{T}dAVS^{-1} - SdV^{T}VS^{-1} + (U^{T}dAVS^{-1} - SdV^{T}VS^{-1})^T = dSS^{-1} + (dSS^{-1} )^T \\newline\n& sym(C) = sym(dS^{-1}) \n\\end{align*}\nwhere $C = U^{T}dAVS^{-1} - SdV^{T}VS^{-1}$. …",
+  "lean": "theorem main : ∃ (A B : Matrix (Fin 2) (Fin 2) ℝ), A.det ≠ 0 ∧ B.det ≠ 0 ∧\n    ∀ f : Matrix (Fin 2) (Fin 2) ℝ → Matrix (Fin 2) (Fin 2) ℝ → ℝ,\n      ∃ U S T V, IsQZ A B U S T V ∧ objective U S T V ≠ f A B",
+  "solution": {
+    "problem_id": "mo-430534",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20780#proofs/mo-430534.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:59:32.517008+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:30:55Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-134083",
+  "title": "Lipschitz parametrization of a symmetric convex curve",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/134083",
+  "module": "OMAStatements.S_mo_134083",
+  "file": "statements/mo-134083.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-134083.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $\\gamma$ is a convex curve which is symmetric with respect to two orthogonal lines (the ellipse is such a curve).\n\n• I want to know if there exists a $(l,L)$-bi-Lipschitz mapping of the unit circle onto $\\gamma$ such that $L=\\mathbf{diam}(\\gamma)/2$ and $l=\\mathbf{dist}(\\gamma,0)$, where $0$ is the center of $\\gamma$.\n\n• Here is a weaker version of the above question: Does there exist a $L$-Lipschitz homeomorphism of the unit circle onto $\\gamma$ such that $L=\\mathbf{diam}(\\gamma)/2$?",
+  "lean": "theorem main : ∀ K : Set ℂ, symmetricBody K →\n    (∃ f : UnitCircle ≃ₜ ↥(frontier K), upper f ∧\n      ∀ x y, innerRadius K * dist x y ≤ dist (f x) (f y)) ∧\n    (∃ f : UnitCircle ≃ₜ ↥(frontier K), upper f)",
+  "solution": {
+    "problem_id": "mo-134083",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223010",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T00:18:00.554349+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:30:33Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a046057",
+  "title": "A046057: Smallest order m > 0 for which there are n nonisomorphic finite groups of order m, or 0 if no such order exists.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 42,
+  "points": 53,
+  "ref": "https://oeis.org/A046057",
+  "module": "OMAStatements.S_oeis_a046057",
+  "file": "statements/oeis-a046057.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a046057.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "R. Keith Dennis conjectures that there are no 0's in this sequence. See A053403 for details.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → ∃ m : ℕ, 0 < m ∧ gnu m = n",
+  "solution": {
+    "problem_id": "oeis-a046057",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222977",
+    "points": 53,
+    "contributors": null,
+    "created_at": "2026-12-08T00:18:04.99645+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:30:31Z"
+}

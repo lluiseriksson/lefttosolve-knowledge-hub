@@ -1,0 +1,36 @@
+{
+  "id": "mo-171643",
+  "title": "How many ways can a snake lie?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/171643",
+  "module": "OMAStatements.S_mo_171643",
+  "file": "statements/mo-171643.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-171643.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is essentially a question about counting nonintersecting short paths in a\ncubic lattice, but with a twist. (One constraint that I did not make clear below \nis that when to turn is already chosen: after you have made the $n$th choice of\nperpendicular direction, you go a predetermined integer distance $a_n$ in that\ndirection before making the next orthogonal turn. For a given $n$ and sequence\n$a_n$ of positive integers, I want to know how many paths there are.)\n Specifically I am wondering what combinatorial\nmeans there are to ensure counting paths that don't cross themselves. To\nfocus efforts, I will describe a puzzle.\n\nTake an integral brick ($3\\times3\\times3$ inspired this question) to be cut up in unit\ncubes. Choose a Hamilton path which visits every unit cube once, and then\ncut into unit cubes, drill a hole through all but two of them in a certain\nfashion, thread them with a rubber band, and then reassemble so that\nthe rubber band nicely traverses the chosen hamilton path. (If you\nactually build one out of wood, I recommend two-coloring the cubes so\nthat the path goes through alternating colors of cubes.) Congratulations!\nYou now have a snake puzzle!\n\nIn the construction …",
+  "lean": "theorem main :\n    (∀ runs : List ℕ, (∀ k ∈ runs, 0 < k) →\n      rootedLatticeCount normalizedTurn runs =\n        (((directionWords runs.length).filter (admissibleWord normalizedTurn 0 [0] [] runs)).toFinset).card) ∧\n    (∀ (a b : SnakeDir) (ds : List SnakeDir), permitted turnAllowed [] (a::b::ds) = true →\n      ∃ f, IsFrame f ∧ permitted normalizedTurn [] ((a::b::ds).map f) = true) ∧\n    (∀ (f : SnakeDir → SnakeDir), IsFrame f → ∀ (a b : SnakeDir) (ds : List SnakeDir),\n      permitted normalizedTurn [] (a::b::ds) = true →\n      permitted normalizedTurn [] ((a::b::ds).map f) = true → (a::b::ds).map f = a::b::ds) ∧\n    ∀ (r : List ℕ) (maximize : Bool), r ∈ optimalSignatures maximize ↔ physicalSignature r ∧\n      ∀ s, physicalSignature s → (if maximize then signatureScore s ≤ signatureScore r\n        else signatureScore r ≤ signatureScore s)",
+  "solution": {
+    "problem_id": "mo-171643",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20634#proofs/mo-171643.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:58:25.030163+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:31:00Z"
+}

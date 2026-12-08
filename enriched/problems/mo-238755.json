@@ -1,0 +1,37 @@
+{
+  "id": "mo-238755",
+  "title": "Are harmonic mappings non-singular outside a set of measure zero?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/238755",
+  "module": "OMAStatements.S_mo_238755",
+  "file": "statements/mo-238755.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-238755.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $g$ be a smooth Riemannian metric on the closed $n$-dimensional unit disk $\\mathbb D^n$. \n\nLet $f: \\mathbb D^n \\to \\mathbb{R}^n$ be a smooth orientation-preserving immersion, and let $\\omega :\\mathbb D^n \\to \\mathbb{R}^n$ be the harmonic map corresponding to the Dirichlet problem imposed by $f$, i.e. $\\omega|_{\\partial \\mathbb D^n}=f|_{\\partial \\mathbb D^n}$.\n\n Must $d\\omega$ be invertible outside a set of measure zero in $\\mathbb D^n$?\n\nHere is a complete solution for the case where $g$ is real-analytic: \n\nFirst, we note that $d\\omega$ is singular on as set of positive measure if and only if it is singular everywhere on $\\mathbb D^n$: Since $\\omega$ must be real-analytic, so is $\\det d\\omega$, and the zero-set of a real-analytic function which is not identically zero has measure zero. \n\nHowever $d\\omega$ cannot be singular everywhere, since\n\n$$ \\int_{\\mathbb D^n} \\det d\\omega = \\int_{\\mathbb D^n} \\det df>0,$$\n\nwhich finishes the job.\n\nI am not sure how to deal with the case where $g$ is smooth but not real-analytic:\n\nOne idea I had is to approximate the smooth $g$ with analytic metrics $g(t)$, and to look at the corresponding harmonic maps $\\omega(t)$: If $g(t)$ converges to …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (g : Fin n → Fin n → E n → ℝ) (f w : E n → E n),\n      -- `g` is a smooth Riemannian metric on the closed disk\n      (∀ i j, ContDiff ℝ ∞ (g i j)) →\n      (∀ i j x, g i j x = g j i x) →\n      (∀ x ∈ closedBall (0 : E n) 1, (metricMatrix g x).PosDef) →\n      -- `f` is a smooth orientation-preserving immersion of the closed disk\n      ContDiff ℝ ∞ f →\n      (∀ x ∈ closedBall (0 : E n) 1,\n        0 < LinearMap.det ((fderiv ℝ f x : E n →L[ℝ] E n) : E n →ₗ[ℝ] E n)) →\n      -- `w` is the harmonic map with boundary values `f`\n      ContinuousOn w (closedBall (0 : E n) 1) →\n      ContDiffOn ℝ 2 w (ball (0 : E n) 1) →\n      (∀ x ∈ ball (0 : E n) 1, ∀ k : Fin n,\n        scaledLaplaceBeltrami g (fun y => w y k) x = 0) →\n      (∀ x ∈ sphere (0 : E n) 1, w x = f x) →\n      -- then `dw` is invertible outside a Lebesgue null set\n      volume {x : E n | x ∈ ball (0 : E n) 1 ∧\n        LinearMap.det ((fderiv ℝ w x : E n →L[ℝ] E n) : E n →ₗ[ℝ] E n) = 0} = 0",
+  "solution": {
+    "problem_id": "mo-238755",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223017",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T00:23:21.978487+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:30:35Z"
+}

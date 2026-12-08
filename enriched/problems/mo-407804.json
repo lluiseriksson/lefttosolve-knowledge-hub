@@ -1,0 +1,36 @@
+{
+  "id": "mo-407804",
+  "title": "Is it possible to define a Bochner integral for a $S'(\\mathbb R^d)$-valued function?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/407804",
+  "module": "OMAStatements.S_mo_407804",
+  "file": "statements/mo-407804.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-407804.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I apologize in advance for the rather vague question.\n\nWhile reading the book White noise distribution theory by H.H. Kuo, in particular the section 13.3 I came across the following statement (I'll paraphrase it)\n\nSince the Hida space $(S)^*$ is not Banach we cannot simply use the\nstandard definition of the Bochner integral [...]. However note that\n$(S)^*=\\bigcup_{p\\geq 0} (S_{-p})^*$ and each $(S_{-p})^*$ is a\nseparable Hilbert space. Then it's reasonable to say that a function\n$\\Phi:M\\to (S)^*$ is Bochner integrable if:\n\n• $\\Phi$ is weakly measurable.\n\n• $\\exists p\\geq 0$ such that $\\Phi(u)\\in (S_{-p})^*$ for a.a. $u\\in M$ and $\\|\\Phi(\\cdot)\\|_{-p}\\in L^1(M)$.\n\nSince the space of tempered distributions $S'(\\mathbb R)$ can also be constructed in a similar fashion $S'(\\mathbb R)=\\bigcup_{p\\geq 0} S_{-p}(\\mathbb R)$ where $S_{-p}(\\mathbb R)$ is the completition of $L^2(\\mathbb R)$ with respect to the norm $|f|_{-p}:=\\|A^{-p}f\\|$ and $A$ is the Hamiltonian of the harmonic oscillator.\n\nCan we extend the definition of Bochner integrals to functions taking values in the space of tempered distributions?",
+  "lean": "theorem main :\n    ∀ {Ω H : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n      [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n      (d : ℕ) (j : H →L[ℂ] TemperedDistribution (EuclideanSpace ℝ (Fin d)) ℂ)\n      (Φ : Ω → TemperedDistribution (EuclideanSpace ℝ (Fin d)) ℂ) (f : Ω → H),\n      Integrable f μ → (∀ᵐ ω ∂μ, j (f ω) = Φ ω) →\n      ∃! T : TemperedDistribution (EuclideanSpace ℝ (Fin d)) ℂ,\n        ∀ φ : SchwartzMap (EuclideanSpace ℝ (Fin d)) ℂ,\n          T φ = ∫ ω, Φ ω φ ∂μ",
+  "solution": {
+    "problem_id": "mo-407804",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207931",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T12:16:12.463153+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:30:46Z"
+}

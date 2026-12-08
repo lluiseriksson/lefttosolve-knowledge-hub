@@ -1,0 +1,36 @@
+{
+  "id": "mo-339700",
+  "title": "Pairwise non-isomorphic interval-isomorphic lattices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/339700",
+  "module": "OMAStatements.S_mo_339700",
+  "file": "statements/mo-339700.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339700.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us call a lattice $(L,\\leq)$ interval-isomorphic if for all $a<b \\in L$ we have $L \\cong [a,b]$, where $[a,b]=\\{x\\in L:a\\leq x\\leq b\\}$. \n\nAre there $2^{\\aleph_0}$ pairwise non-isomorphic interval-isomorphic lattices on the ground set $\\omega$?",
+  "lean": "theorem main :\n    ∃ F : Set ℕ → Lattice ℕ,\n      (∀ s, @IntervalIsomorphic ℕ (F s)) ∧\n      ∀ s t, s ≠ t →\n        IsEmpty (@OrderIso ℕ ℕ (F s).toLE (F t).toLE)",
+  "solution": {
+    "problem_id": "mo-339700",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222985",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T00:18:09.819305+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:30:38Z"
+}

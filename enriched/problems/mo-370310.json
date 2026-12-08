@@ -1,0 +1,37 @@
+{
+  "id": "mo-370310",
+  "title": "Disjoint paths in temporal graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/370310",
+  "module": "OMAStatements.S_mo_370310",
+  "file": "statements/mo-370310.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-370310.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a graph $G=(V,E)$ and a pair of source-destination nodes $s$ and $t$. Time is divided in periods with the total number of periods denoted by $T$. Each edge $e$ is either operational or broken at each period $\\tau$. A path is good at period $\\tau$ if all its edges are operational at period $\\tau$. Suppose we cannot find a path that is good for the entire $T$ periods. We seek a pair of node-disjoint paths such that at least one of them is good at each period $\\tau$. What is the hardness of this problem? Is it related to some known problem? Any suggestion in developing algorithm to find the good path pair?",
+  "lean": "theorem main :\n    ∀ (v c : ℕ) (F : Formula v c),\n      (¬ ∃ p, ∀ period : Bool, Valid F period p) ∧\n      (Satisfiable F ↔\n        ∃ p q, DisjointInside p q ∧ ∀ period : Bool, Valid F period p ∨ Valid F period q)",
+  "solution": {
+    "problem_id": "mo-370310",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21071#proofs/mo-370310.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:58:52.203349+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:30:56Z"
+}
