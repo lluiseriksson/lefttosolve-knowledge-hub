@@ -1,8 +1,227 @@
 {
-  "updated_utc": "2026-12-08T17:24:33Z",
-  "cycle": 492,
-  "count": 12770,
+  "updated_utc": "2026-12-08T17:36:40Z",
+  "cycle": 493,
+  "count": 12774,
   "items": [
+    {
+      "problem_id": "mo-351734",
+      "title": "Bounds on degrees of minimal polynomials of infinite degree algebraic extension",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T17:23:41.11433+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171338",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_351734",
+      "proofFile": "proofs/mo-351734.lean",
+      "lean_preview": "theorem main : ∀ (F E : Type) [Field F] [Field E] [Algebra F E] [FiniteDimensional F E] (α : E),\n    (minpoly F α).natDegree ≤ Module.finrank F E ∧\n      (minpoly F α).natDegree ∣ Module.finrank F E",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "affine-subspace-even-quadratic",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "extension-complexity-nonadditivity-certificates",
+        "extremal-polynomial-approximation-geometry",
+        "quantum-k-polynomial-confinement",
+        "complex-polynomial-szego-mahler-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "oeis-a319940.R1.H4",
+      "title": "Step H4 of A319940: O.g.f. A(x) satisfies [x^n] exp( -n*A(x) ) / (1 - n*x)^n = 0, for n > 0.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T17:23:39.24011+00:00",
+      "pr_url": "https://lefttosolve.com/r/46785#proofs/oeis-a319940.R1.H4.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a319940_R1",
+      "proofFile": "proofs/oeis-a319940.R1.H4.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "mo-253493",
+      "title": "Exponential of tridiagonal matrix and boundedness of successive quotients of components",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T17:23:23.045982+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171312",
+      "fields": [
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_253493",
+      "proofFile": "proofs/mo-253493.lean",
+      "lean_preview": "theorem main : ∀ a b t : ℝ, 0 ≤ a → 0 < b → t ∈ Set.Icc (0 : ℝ) 1 →\n    ∃ C₁ C₂ : ℝ, 0 < C₁ ∧ 0 < C₂ ∧\n      ∀ (N : ℕ) (i j : Fin (2 * N + 1)), i.val + 1 = j.val →\n        solutionVector N a b t j / solutionVector N a b t i ≤ C₁ ∧\n        solutionVector N a b t i / solutionVector N a b t j ≤ C₂",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "positive-grassmannian-plucker-chasm",
+        "all-r-lorentz-kkt-hamming-turan",
+        "det-matrix-product-verification-certificates",
+        "equiangular-lines-sharp-fixed-angle-families",
+        "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "arxiv-2302.11668",
+      "title": "Graphs with minimum fractional domatic number",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T17:23:09.282223+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171302",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2302_11668",
+      "proofFile": "proofs/arxiv-2302.11668.lean",
+      "lean_preview": "theorem main : ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n    2 < fdn G → (7 : ℝ) / 3 ≤ fdn G",
+      "open_steps_remaining": [
+        "arxiv-2302.11668.R1.H1",
+        "arxiv-2302.11668.R1.H2"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "biased-graph-lorentzian-wall-chasm",
+        "alon-tarsi-short-cycle-cover",
+        "psd-graph-positivity-clifford-chasm",
+        "spectral-graph-extremal-geometry",
+        "all-r-lorentz-kkt-hamming-turan",
+        "erdos-1033-triangle-degree-sum"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 109
+    },
+    {
+      "problem_id": "wpc-hilbert-twelfth-problem",
+      "title": "Hilbert's twelfth problem (Kronecker's Jugendtraum) for general number fields",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T17:22:53.984542+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171287",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 95,
+      "module": "OMAStatements.S_wpc_hilbert_twelfth_problem",
+      "proofFile": "proofs/wpc-hilbert-twelfth-problem.lean",
+      "lean_preview": "theorem main :\n    ∀ (K : Type u) [Field K] (_ : NumberField K),\n      ∃ f : AnalyticGenerator K,\n        f.isAnalyticOnDomain ∧ f.specialValuesGenerateAllAbelianExtensions",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "elliptic",
+        "hilbert",
+        "kronecker"
+      ],
+      "matched_repos": [
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "affine-subspace-even-quadratic",
+        "all-r-lorentz-kkt-hamming-turan",
+        "hadamard-kronecker-rayleigh-equiangular-lines",
+        "affine-subspace-finite-fields",
+        "analytic-multiplicative-sieve-diophantine-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 148
+    },
+    {
+      "problem_id": "mo-291088",
+      "title": "Disjoint union of affine subspaces contains a larger affine subspace",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T17:20:43.121253+00:00",
+      "pr_url": "https://lefttosolve.com/r/46640#proofs/mo-291088.lean",
+      "fields": [
+        "Combinatorics",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_291088",
+      "proofFile": "proofs/mo-291088.lean",
+      "lean_preview": "theorem main : ∃ d : ℕ → ℕ,\n    (∀ C : ℝ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → C * Real.log (n : ℝ) ≤ (d n : ℝ)) ∧\n    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → d n < n ∧\n      ∀ B : Finset (Finset (Cube n)), IsPartition (d n) B →\n        ∀ H : Finset (Finset (Cube n)), H ⊆ B → 2 * H.card = B.card →\n          ∃ s : Finset (Cu",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "arithmetic progression",
+        "boolean",
+        "ring"
+      ],
+      "matched_repos": [
+        "affine-subspace-exact-large-q",
+        "affine-subspace-odd-half-barrier",
+        "affine-subspace-closure-rigidity",
+        "affine-subspace-even-quadratic",
+        "affine-subspace-finite-fields",
+        "affine-subspace-conic-nonsquare"
+      ],
+      "top_repo_score": 15,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-335300",
+      "title": "Is a specific endomorphism of $A_1$ an automorphism?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T17:20:42.474345+00:00",
+      "pr_url": "https://lefttosolve.com/r/45242#proofs/mo-335300.lean",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_335300",
+      "proofFile": "proofs/mo-335300.lean",
+      "lean_preview": "theorem main :\n    ∀ (k : Type u) [Field k] [CharZero k] (f : Weyl k →ₐ[k] Weyl k) (u v : Weyl k),\n      f (X k) = u * Y k → f (Y k) = X k + v * Y k → (¬ ∃ a : Weyl k, u = a * Y k) →\n      Function.Bijective f",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "pauli-weyl-quantum-ricci-curvature",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "chiral-curvature-rectification-weyl-heisenberg-sylvester-jacobi",
+        "non-tracial-asymmetric-quantum-bsm-ricci",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 84
+    },
     {
       "problem_id": "oeis-a114784.R1.H2.R1.H1",
       "title": "Step H1 of oeis-a114784.R1.H2",
@@ -576,6 +795,33 @@
       ],
       "top_repo_score": 7,
       "priority_score": 99
+    },
+    {
+      "problem_id": "oeis-a276034.R1.H1",
+      "title": "Step H1 of A276034: a(n) is the number of decompositions of 2n into an unordered sum of two primes in A274987.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T16:17:35.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228281",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a276034_R1",
+      "proofFile": "proofs/oeis-a276034.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "direct-sum-spectral-fanout-memory-v2",
+        "iterated-sum-product-dimension-v2",
+        "vinogradov-two-source-extractors-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 40
     },
     {
       "problem_id": "mo-484945",
@@ -292799,71 +293045,6 @@
       "priority_score": 108
     },
     {
-      "problem_id": "mo-253493",
-      "title": "Exponential of tridiagonal matrix and boundedness of successive quotients of components",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-05T01:53:38.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171312",
-      "fields": [
-        "Real Functions"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_253493",
-      "proofFile": "proofs/mo-253493.lean",
-      "lean_preview": "theorem main : ∀ a b t : ℝ, 0 ≤ a → 0 < b → t ∈ Set.Icc (0 : ℝ) 1 →\n    ∃ C₁ C₂ : ℝ, 0 < C₁ ∧ 0 < C₂ ∧\n      ∀ (N : ℕ) (i j : Fin (2 * N + 1)), i.val + 1 = j.val →\n        solutionVector N a b t j / solutionVector N a b t i ≤ C₁ ∧\n        solutionVector N a b t i / solutionVector N a b t j ≤ C₂",
-      "open_steps_remaining": [],
-      "domains": [
-        "spectral_matrix_operator_pde"
-      ],
-      "matched_keywords": [
-        "matrix"
-      ],
-      "matched_repos": [
-        "positive-grassmannian-plucker-chasm",
-        "all-r-lorentz-kkt-hamming-turan",
-        "det-matrix-product-verification-certificates",
-        "equiangular-lines-sharp-fixed-angle-families",
-        "lean-transfer-matrix",
-        "orth-matrix-rep-phase-transition"
-      ],
-      "top_repo_score": 8,
-      "priority_score": 102
-    },
-    {
-      "problem_id": "mo-351734",
-      "title": "Bounds on degrees of minimal polynomials of infinite degree algebraic extension",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-05T01:53:38.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171338",
-      "fields": [
-        "Uncategorised"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_351734",
-      "proofFile": "proofs/mo-351734.lean",
-      "lean_preview": "theorem main : ∀ (F E : Type) [Field F] [Field E] [Algebra F E] [FiniteDimensional F E] (α : E),\n    (minpoly F α).natDegree ≤ Module.finrank F E ∧\n      (minpoly F α).natDegree ∣ Module.finrank F E",
-      "open_steps_remaining": [],
-      "domains": [
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "np",
-        "polynomial"
-      ],
-      "matched_repos": [
-        "affine-subspace-even-quadratic",
-        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
-        "extension-complexity-nonadditivity-certificates",
-        "extremal-polynomial-approximation-geometry",
-        "quantum-k-polynomial-confinement",
-        "complex-polynomial-szego-mahler-geometry"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 99
-    },
-    {
       "problem_id": "mo-139876",
       "title": "Do the interiors of curves of constant width admit \"linear\" measures?",
       "outcome": "pending",
@@ -293122,77 +293303,6 @@
       ],
       "top_repo_score": 7,
       "priority_score": 97
-    },
-    {
-      "problem_id": "wpc-hilbert-twelfth-problem",
-      "title": "Hilbert's twelfth problem (Kronecker's Jugendtraum) for general number fields",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-05T01:50:36.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171287",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 95,
-      "module": "OMAStatements.S_wpc_hilbert_twelfth_problem",
-      "proofFile": "proofs/wpc-hilbert-twelfth-problem.lean",
-      "lean_preview": "theorem main :\n    ∀ (K : Type u) [Field K] (_ : NumberField K),\n      ∃ f : AnalyticGenerator K,\n        f.isAnalyticOnDomain ∧ f.specialValuesGenerateAllAbelianExtensions",
-      "open_steps_remaining": [],
-      "domains": [
-        "analytic_number_theory_arithmetic",
-        "spectral_matrix_operator_pde",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "elliptic",
-        "hilbert",
-        "kronecker"
-      ],
-      "matched_repos": [
-        "analytic-slice-partition-rank-separations-finite-fields",
-        "affine-subspace-even-quadratic",
-        "all-r-lorentz-kkt-hamming-turan",
-        "hadamard-kronecker-rayleigh-equiangular-lines",
-        "affine-subspace-finite-fields",
-        "analytic-multiplicative-sieve-diophantine-geometry"
-      ],
-      "top_repo_score": 10,
-      "priority_score": 148
-    },
-    {
-      "problem_id": "arxiv-2302.11668",
-      "title": "Graphs with minimum fractional domatic number",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-05T01:50:36.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171302",
-      "fields": [
-        "Combinatorics"
-      ],
-      "difficulty": 70,
-      "module": "OMAStatements.S_arxiv_2302_11668",
-      "proofFile": "proofs/arxiv-2302.11668.lean",
-      "lean_preview": "theorem main : ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n    2 < fdn G → (7 : ℝ) / 3 ≤ fdn G",
-      "open_steps_remaining": [
-        "arxiv-2302.11668.R1.H1",
-        "arxiv-2302.11668.R1.H2"
-      ],
-      "domains": [
-        "erdos_combinatorics_graphs"
-      ],
-      "matched_keywords": [
-        "graph"
-      ],
-      "matched_repos": [
-        "biased-graph-lorentzian-wall-chasm",
-        "alon-tarsi-short-cycle-cover",
-        "psd-graph-positivity-clifford-chasm",
-        "spectral-graph-extremal-geometry",
-        "all-r-lorentz-kkt-hamming-turan",
-        "erdos-1033-triangle-degree-sum"
-      ],
-      "top_repo_score": 9,
-      "priority_score": 109
     },
     {
       "problem_id": "oeis-a261870",

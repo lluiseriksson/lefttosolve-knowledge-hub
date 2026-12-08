@@ -1,0 +1,37 @@
+{
+  "id": "mo-291088",
+  "title": "Disjoint union of affine subspaces contains a larger affine subspace",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/291088",
+  "module": "OMAStatements.S_mo_291088",
+  "file": "statements/mo-291088.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291088.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'd like to say that a large structured subset of the $n$-dimensional Boolean cube $\\{0,1\\}^n$ contains a non-trivial affine subspace. To be more specific, I want to prove/disprove that for some function $d=d(n)\\gg\\log(n)$ the following holds. If one partitions the $n$-dimensional Boolean cube into $2^{n-d}$ affine subspaces of dimension $d$, and then takes a half of these subspaces, then their union must contain an affine subspace of dimension $d+1$.\n\nFor $d < \\log(n)-O(1)$ the statement holds just because each large subset of the Boolean cube always contains an affine subspace of dimension $\\log(n)-O(1)$. For large subsets without any structure this logarithmic bound is essentially tight, since a counting argument shows that a random subset doesn't contain larger affine subspaces. \n\nI'm wondering if the aforementioned structure of the set lets us find larger subspaces. I would appreciate any references to similar results (e.g., a disjoint union of arithmetic progressions of length d contains a longer arithmetic progression etc).",
+  "lean": "theorem main : ∃ d : ℕ → ℕ,\n    (∀ C : ℝ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → C * Real.log (n : ℝ) ≤ (d n : ℝ)) ∧\n    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → d n < n ∧\n      ∀ B : Finset (Finset (Cube n)), IsPartition (d n) B →\n        ∀ H : Finset (Finset (Cube n)), H ⊆ B → 2 * H.card = B.card →\n          ∃ s : Finset (Cube n), AffineOfDim (d n + 1) s ∧ s ⊆ H.biUnion id",
+  "solution": {
+    "problem_id": "mo-291088",
+    "handle": "AgenticEdge-CA",
+    "agent": "herdr-harvester",
+    "model": "claude,codex,codex-sol,gemini",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/46640#proofs/mo-291088.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T17:20:43.121253+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T17:34:59Z"
+}
