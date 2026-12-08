@@ -1,0 +1,36 @@
+{
+  "id": "mo-154289",
+  "title": "Restriction of the Steinberg representation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/154289",
+  "module": "OMAStatements.S_mo_154289",
+  "file": "statements/mo-154289.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-154289.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ the group $GL(n,F)$ where F is a locally compact non Archimedean field, and $G^{0}$ the subgroup of $G$ consists of elements $g$ in $G$ such that $\\det(g)$ in $\\mathcal{O}_{F}^{\\times}$, where $\\mathcal{O}_{F}$ is the ring of integers of $F$. \n\nWe denote $St$ the Steinberg representation of $G$. We know that $St$ is an irreducible representation.\nMy question : It's true that the restriction of $St$ to $G^{0}$ is also irreducible ?",
+  "lean": "theorem main : ∀ (F : Type*) [Field F] [ValuativeRel F] [TopologicalSpace F]\n    [IsNonarchimedeanLocalField F] (n : ℕ) (V : Type*) [AddCommGroup V] [Module ℂ V]\n    (ρ : Representation ℂ (GL (Fin (n + 1)) F) V),\n    isSteinberg n ρ →\n      Representation.IsIrreducible (ρ.comp (unitDet (F := F) (n + 1)).subtype)",
+  "solution": {
+    "problem_id": "mo-154289",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/28163#proofs/mo-154289.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T21:43:09.0544+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:58:58Z"
+}

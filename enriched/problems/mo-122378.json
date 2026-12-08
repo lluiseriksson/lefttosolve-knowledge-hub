@@ -1,0 +1,36 @@
+{
+  "id": "mo-122378",
+  "title": "What algebraic structure is suitable for representing self-referential data types?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/122378",
+  "module": "OMAStatements.S_mo_122378",
+  "file": "statements/mo-122378.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-122378.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi,\n\nThe theme here is Automatic Differentiation. Consider the following (theoretical) data type:\n\nclass adouble2 {\n\n [code] \n\n}\n\nIt's my alternative to the classical:\n\nclass adouble { \n\n [code] \n\n}\n\nthat would (hopefully) enable fully functional autodiff on functions like \n\n$f(x) = sin(x) + \\dot{g}(e^{x^2})$, \n\nwhere there are derivatives of other known functions in the body of the main function, nested to arbitrary depth.\n\nI would like to perform math on these objects in order to prove that they can do the job, but I haven't found a proper structure to do so. So my question would be:\n\n What algebraic structure is suitable for representing self-referential data types? and why!\n\nFor example, I know a ring wouldn't be suitable, because I would have to define a set\n\n$\\mathbb{A} = \\{ (a, x, \\dot{x}) : a\\in\\mathbb{R}; x, \\dot{x}\\in\\mathbb{A} \\}$\n\nwith the sum\n\n$++ : \\mathbb{A}\\times\\mathbb{A}\\to\\mathbb{A}$ where $(a, x, \\dot{x}) ++ (b, y, \\dot{y}) := (a+b, x++y, \\dot{x}++\\dot{y})$\n\nAnd the problem with this is that neither the set $A$ is well-defined nor I can prove $++$ is closed in $A$, nor I can define a product or do anything at all.\n\nFrom the research I have done so far, I am …",
+  "lean": "theorem main :\n    ∀ (X : Type) (f : X → ℝ × X × X),\n      ∃! h : X → adouble2Tree,\n        ∀ x : X,\n          adouble2Unfold (h x) =\n            ((f x).1, h (f x).2.1, h (f x).2.2)",
+  "solution": {
+    "problem_id": "mo-122378",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18475#proofs/mo-122378.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T21:41:58.138617+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:58:02Z"
+}

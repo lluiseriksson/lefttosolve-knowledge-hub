@@ -1,0 +1,37 @@
+{
+  "id": "mo-264642",
+  "title": "Quantitative estimates on space filling curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/264642",
+  "module": "OMAStatements.S_mo_264642",
+  "file": "statements/mo-264642.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264642.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "To my understanding, quantitative topology/geometry makes statements quantitative. Examples: 1. a quantitative version of Invariance of Dimension is waist inequality. 2. Lusternik-Fet says a closed manifold has closed geodesic. A quantitative version is Gromov's systolic inequality.\nI'm looking for analogous statements about space-filling curves/trees. For example, Peano curve fills in space in the limit, we can ask: how quickly does it fill in? \n\nLet $I = [0, 1]^2$ be a unit square on the plane, and $\\{ P_{i} \\}_{i=1}^{N}$ denote Peano curve sequence up to step $N$. One way to say its filling speed is to consider its $\\epsilon$ perturbation: $\\{ P_{i} + \\epsilon \\}_{i=1}^{N}$, by considering an $\\epsilon$ tube around the curve. Now we can ask its area growth by looking at the following area ratio sequence:\n$$ r_{i} = \\frac{Area(P_{i} + \\epsilon)}{Area(I)}$$\nQuestion 1: Fix $\\epsilon$, what is the minimum number $N$ so that $P_{N}$ fills in all of $I$? Filling in means the ratio $r_{i} = 1$. How does the area ratio grow as $\\epsilon$ increases?\n\nQuestion 2: What if we replace space filling curves/trees by billiard? What if we replace billiard by a random trajectory? By random …",
+  "lean": "theorem main :\n    (∀ n : ℕ, diagPath (3^n) = {p | ∃ (i j : Fin (3^n)) (t : ℝ), t ∈ Icc (0:ℝ) 1 ∧\n      p=(cell (3^n) i t,cell (3^n) j t)}) ∧\n    (∀ (k : ℕ), 0 < k → ∀ r : ℝ, 0 ≤ r →\n      volume.real (tube (diagPath k) r) = 1-(max (1-sqrt 2*k*r) 0)^2) ∧\n    (∀ n : ℕ, ∀ r : ℝ, 0 < r →\n      ((volume (tube (diagPath (3^n)) r) = 1) ↔ firstStage r ≤ n) ∧\n      (∀ e : Fin ((3^n)*(3^n)) ≃ Fin (3^n) × Fin (3^n),\n        (sq ⊆ tube (gridPath e) r ↔ firstStage r ≤ n) ∧\n        (volume (tube (gridPath e) r) = 1 ↔ firstStage r ≤ n))) ∧\n    (∀ (l : List Box) (r : ℝ), volume (tube (pathBoxes l) r) =\n      ∫⁻ x in Icc (0:ℝ) 1, ENNReal.ofReal (lengthIn (l.map fun B => sectionEnds B r x) 0 1)) ∧\n    (sq ⊆ tube ({((1/2,1/2):Pt)} : Set Pt) 2 ∧\n      4 ≤ volume {z : Pt | ∃ p ∈ ({((1/2,1/2):Pt)} : Set Pt), d2 z p ≤ 2^2}) ∧\n    (∀ (a b : ℝ) (m : ℤ) (q : ℕ), 0 < q → Function.Periodic (flight a b ((m:ℝ)/q)) (2*q)) ∧\n    (∀ s ε : ℝ, Irrational s → 0 < ε → ∃ T : ℝ, 0 ≤ T ∧\n      ∀ a ∈ Icc (0:ℝ) 1, ∀ b : ℝ, sq ⊆ tube (trace a b s T) ε) ∧\n    (∀ r T : ℝ, 0 ≤ r → r < 1 → ¬ sq ⊆ tube (trace 0 0 0 T) r) ∧\n    (∀ k : ℕ, 0 < k → ∀ S : Starts, (∀ n, Measurable (S n)) → ∀ n : ℕ,\n      volume {h : Hist n | ¬ sq ⊆ tube (draws S n h) (2/(k:ℝ))} ≤\n        (k:ℝ≥0∞)^2*(1-ENNReal.ofReal (chance k))^n) ∧\n    (∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (S : Starts), (∀ n, Measurable (S n)) →\n      ∀ obs : (n : ℕ) → Ω → Hist n, (∀ n, MeasurePreserving (obs n) μ volume) →\n        ∀ᵐ ω ∂μ, ∀ r : ℝ, 0 < r → ∃ n, sq ⊆ tube (draws S n (obs n ω)) r)",
+  "solution": {
+    "problem_id": "mo-264642",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/24756#proofs/mo-264642.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T21:42:57.670938+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:56:31Z"
+}

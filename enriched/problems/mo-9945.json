@@ -1,0 +1,36 @@
+{
+  "id": "mo-9945",
+  "title": "Analysis analogue of Orlov's theorem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/9945",
+  "module": "OMAStatements.S_mo_9945",
+  "file": "statements/mo-9945.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-9945.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Mukai's theorem states that if $X$ is an abelian variety, and $\\check{X}$ is the dual abelian variety, then the Fourier-Mukai transform corresponding to the Poincare line bundle on $X \\times \\check{X}$ is a derived equivalence. This is analogous to Pontryagin duality for locally compact abelian topological groups.\n\nOrlov's theorem states (I think) that if $X$ and $Y$ are smooth projective varieties, then every derived equivalence $D^b(X) \\to D^b(Y)$ is induced by a Fourier-Mukai transform. \n\nIs there an analysis analogue of Orlov's theorem? If abelian varieties are analogous to locally compact abelian groups, then are varieties analogous to locally compact topological spaces? What is the analogue of projective variety? What is the analogue of smooth? Is it true that any isomorphism of algebras of functions (suitably defined) on [[whatever the analogue of a smooth projective variety is]] is induced by some kind of integral transform?\n\n(I came up with these questions while writing up my answer to this question about the Fourier-Mukai transform.)",
+  "lean": "theorem main :\n    ∀ (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y]\n      [CompactSpace X] [CompactSpace Y] [T2Space X] [T2Space Y]\n      [Nonempty X] [Nonempty Y]\n      (Φ : ContinuousMap X ℝ ≃+* ContinuousMap Y ℝ),\n    ∃! h : Y ≃ₜ X,\n      ∀ (f : ContinuousMap X ℝ) (y : Y), (Φ f) y = f (h y)",
+  "solution": {
+    "problem_id": "mo-9945",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18530#proofs/mo-9945.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:42:33.30506+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:59:03Z"
+}

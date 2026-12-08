@@ -1,0 +1,37 @@
+{
+  "id": "mo-140581",
+  "title": "convolution of surface measures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/140581",
+  "module": "OMAStatements.S_mo_140581",
+  "file": "statements/mo-140581.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-140581.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Thanks for reading my question. Assume we are given two compact (possibly with boundary) $(n-1)$-dimensional $C^{\\infty}$ manifolds $M_1$ and $M_2$ embedded in $\\mathbb{R}^n$, with induced measure $d\\sigma_1$ and $d\\sigma_2$. For example two $S^{n-1}$ embedded in $\\mathbb{R}^n$. Then whether $d\\sigma_1\\ast d\\sigma_2$ is absolutely continuous with respect to the Lebesgue measure on $\\mathbb{R}^n$?\n\nI know there is an old result due to Ragozin here:\n\nRagozin\n\nwhich deals with analytic submanifolds. So I wonder if his results can be extended to smooth manifolds as well. The only place where the analyticness is used is to show that \n\n$$M_1\\times M_2\\overset{f}{\\rightarrow}\\mathbb{R}^n$$\n\ndefined by\n\n$$f(x,y)=x+y$$\n\nis an analytic map, so its critical set, not critical value, is of null measure.\n\nThank you very much.",
+  "lean": "theorem main : ¬ conv ≪ volume",
+  "solution": {
+    "problem_id": "mo-140581",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18476#proofs/mo-140581.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T21:41:58.920248+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:57:54Z"
+}

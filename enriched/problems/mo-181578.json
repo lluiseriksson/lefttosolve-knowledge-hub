@@ -1,0 +1,36 @@
+{
+  "id": "mo-181578",
+  "title": "Tropical polynomial Positivstellensatz",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/181578",
+  "module": "OMAStatements.S_mo_181578",
+  "file": "statements/mo-181578.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181578.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In real algebraic geometry, Stengle's Positivstellensatz can be used to characterize polynomials that are positive on a semialgebraic set.\n\nSay that a tropical semialgebraic set is a subset of $\\mathbb{R}^n$ defined by a finite sequence of tropical polynomial equations and tropical polynomial inequalities, or any finite union of these sets.\n\nGiven that so many theorems in algebraic geometry have a counterpart in tropical algebraic geometry, is there also a Positivstellensatz for characterizing tropical semialgebraic sets? \nOr something analog to Positivstellensatz in the tropical context?\n\nIf no, what are the main obstructions?",
+  "lean": "theorem main : ∀ {n : ℕ} (s : TropSemialg n),\n    ∃ (ι : Type) (_ : Finite ι) (P : ι → List (IntAffineIneq n)),\n      (∀ x, x ∈ semialgSet s ↔ ∃ i, polyMem (P i) x) ∧\n        ∀ f : TropPoly n,\n          ((∀ x, x ∈ semialgSet s → (0 : WithBot ℝ) < tropEval f x) ↔\n            ∀ i, ¬ ∃ x, polyMem (P i) x ∧ ∀ m ∈ f, monEval m x ≤ 0)",
+  "solution": {
+    "problem_id": "mo-181578",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18478#proofs/mo-181578.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:42:03.563162+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:56:17Z"
+}

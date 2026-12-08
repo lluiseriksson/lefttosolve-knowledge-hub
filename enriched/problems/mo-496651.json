@@ -1,0 +1,37 @@
+{
+  "id": "mo-496651",
+  "title": "Theory of the conditional distribution on continuous observations for Gaussian processes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/496651",
+  "module": "OMAStatements.S_mo_496651",
+  "file": "statements/mo-496651.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496651.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This topic arises from my study concerning Gaussian processes. Given a zero-mean Gaussian process with covariance function $k(x,x')$, i.e. $f(x)\\sim\\mathcal{GP}(0,k(x,x'))$, with finite observations $(f(x_i))_{i=1}^n$, we'd like to find the conditional distribution of $(f(y_j))_{j=1}^m|(f(x_i))_{i=1^n}$. It turns out that we have a neat expression:\n$$\nf(y_j)_{j=1}^m|f(x_i)_{i=1}^n\\sim\\mathcal{N}(K(Y,X)K(X,X)^{-1}\\mathbf{f}, K(Y,Y)-K(Y,X)K(X,X)^{-1}K(X,Y)),\n$$\nwhere $\\mathbf{f}=(f(x_1),f(x_2),...f(x_n))^T$ and $K(X,Y)$ is the covariance matrix between $X=(x_1,x_2,...x_n)^T$ and $Y=(y_1,y_2,...y_m)^T$.\n\nI'm curious about the result when we are given continuous observations of $f$ as:\n$$\nf(y)|\\{f(x)|x_s\\leq x<x_e\\}.\n$$\n\nOne idea to solve this is to approximate the distribution with finite observations $f(x_s+kdx)$ with $dx\\to0$, but this requires finding the matrix inversion of $K(X,X)$ which obviously tend to infinity and then multiply it with all-equal vectors $K(Y,X)$ and $\\mathbf{f}$. I tried this with a 2x2 matrix at $x$ and $x+dx$ and found that the infinities and infinitisemals cancel in a strange way that turns the $K(Y,X)K(X,X)^{-1}\\mathbf{f}$ exactly into …",
+  "lean": "theorem main :\n    ¬ ∃ g : ℝ → ℝ,\n      MemLp g (2 : ENNReal) (volume.restrict (Set.Icc (0 : ℝ) 1)) ∧\n      ∀ t ∈ Set.Icc (0 : ℝ) 1,\n        ∫ x in Set.Icc (0 : ℝ) 1, min x t * g x ∂volume = t",
+  "solution": {
+    "problem_id": "mo-496651",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18521#proofs/mo-496651.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:42:28.077337+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:56:52Z"
+}

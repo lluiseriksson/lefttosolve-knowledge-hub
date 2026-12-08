@@ -1,0 +1,36 @@
+{
+  "id": "mo-390331",
+  "title": "Rational sections of tropical conics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/390331",
+  "module": "OMAStatements.S_mo_390331",
+  "file": "statements/mo-390331.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-390331.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us consider the family of Fermat conics in $(\\mathbb{C}^*)^2\\subset\\mathbb{C}^2$ given by\n$$\\pi\\colon V(ax^2+by^2-1)\\subset(\\mathbb{C}^*)^2_{a,b}\\times(\\mathbb{C}^*)^2_{x,y}\\to(\\mathbb{C}^*)^2_{a,b}$$\nWe know that $\\pi$ does not admit rational sections: the generic conic has index 2.\n\nTaking tropicalization functor, we get the morphism $$\\mathrm{Trop}(\\pi)\\colon \\mathrm{Trop}(ax^2+by^2-1)\\subset\\mathbb{R}^4\\to\\mathbb{R}^2$$\n\nQuestion. Does $\\mathrm{Trop}(\\pi)$ admit tropical rational sections (namely, sections over $\\mathbb{R^2}\\backslash W$ for some\nproper tropical subvariety $W\\subset\\mathbb{R}^2$)?",
+  "lean": "theorem main :\n    ∀ (X Y : ℝ × ℝ → ℝ),\n      IsTropicalRational X → IsTropicalRational Y →\n        interior (sectionGraph X Y) = ∅",
+  "solution": {
+    "problem_id": "mo-390331",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18505#proofs/mo-390331.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T21:42:20.833063+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:57:19Z"
+}

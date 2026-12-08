@@ -1,0 +1,36 @@
+{
+  "id": "mo-339012",
+  "title": "Piecewise expanding map",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/339012",
+  "module": "OMAStatements.S_mo_339012",
+  "file": "statements/mo-339012.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339012.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I think that piecewise expanding maps on the unit interval have been studied. Is there something analogous in dimension 2 with the same good properties? In other words, maybe I want some good results which hold for piecewise expanding maps, and can be extended to higher dimension, such as the results about Perron-Frobenius operators.",
+  "lean": "theorem main : (∀ d m : ℕ, 1 < m → CubeTheorem d m) ∧\n    ∀ (X κ : Type*) [PseudoMetricSpace X] [Fintype κ]\n    (b : κ → X → X) (w : κ → X → ℝ) (f : X → ℝ)\n    (ρ M K B : ℝ) (L : κ → ℝ), 0 ≤ ρ → ρ < 1 → 0 ≤ K → 0 ≤ B →\n    (∀ i x y, dist (b i x) (b i y) ≤ ρ*dist x y) →\n    (∀ i x, 0 ≤ w i x) → (∀ x, ∑ i,w i x ≤ M) →\n    (∀ i x y, |w i x-w i y| ≤ L i*dist x y) →\n    (∀ x, |f x| ≤ B) → (∀ x y, |f x-f y| ≤ K*dist x y) →\n    (∀ x, |weighted b w f x| ≤ M*B) ∧\n    ∀ x y, |weighted b w f x-weighted b w f y| ≤ (M*ρ*K+B*(∑ i,L i))*dist x y",
+  "solution": {
+    "problem_id": "mo-339012",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/28277#proofs/mo-339012.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T21:43:19.443526+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:58:49Z"
+}

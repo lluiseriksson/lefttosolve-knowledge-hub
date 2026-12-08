@@ -1,0 +1,37 @@
+{
+  "id": "mo-319541",
+  "title": "Flow of zeros in the shifted exponential generating function?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/319541",
+  "module": "OMAStatements.S_mo_319541",
+  "file": "statements/mo-319541.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-319541.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a sequence $a_n$ (of real numbers, described more fully below), one may define the exponential generating function (on the complex plane) as $E(z)=\\sum_{n=0}^\\infty a_n z^n/n!$. The derivatives $E^{(k)}(z)$ correspond to left-shifts (and truncation) of the original sequence.\n\nSomething odd happens if one visualizes the sequence of functions $E^{(k)}(z)$ (for some \"typical\" sequence $a_n$, to be explained) as an animated movie, with $k$ being the time variable: the animation appears to be \"smooth\" (visually) and that there is a \"black hole\" at the origin, hoovering up the function, frame by frame.\n\nTo anchor what might otherwise seem like a screwball question, a reference animation showing the effect can be found here: https://linas.org/art-gallery/egf/rand-exp-deriv-ani.gif\n\nBy \"hoovering up\" I mean this: If one plots the zeros of $E^{(k)}(z)$, one can watch them slowly, gradually shift towards the origin; a single zero disappears at the origin, each frame (of course; the \"strength\" is reduced with each shift). What is surprising is that there is a visually smooth flow; one might have expected the locations of the zeros to bounce around unpredictably, but no; there is a …",
+  "lean": "theorem main :\n    (∀ (ω : Sample) (k : ℕ) (z : ℂ),\n      HasDerivAt (frame ω k) (frame ω (k+1) z) z) ∧\n    ∀ᵐ ω ∂law,\n      (∀ R ε : ℝ, 0 < ε → ∃ᶠ k in atTop,\n        ∀ z : ℂ, ‖z‖ ≤ R →\n          ‖frame ω k z/((k:ℂ)+1)-model z‖ < ε ∧\n          ‖frame ω (k+1) z/((k:ℂ)+1)-Complex.exp z/2‖ < ε) ∧\n      ∀ M : ℕ, ∃ R : ℝ, 0 < R ∧ ∀ S : ℝ, R ≤ S → ∃ᶠ k in atTop,\n        (∃ roots : Fin M → ℂ, Function.Injective roots ∧\n          ∀ j, ‖roots j‖ ≤ R ∧ frame ω k (roots j) = 0) ∧\n        ∀ z : ℂ, ‖z‖ ≤ S → frame ω (k+1) z ≠ 0",
+  "solution": {
+    "problem_id": "mo-319541",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/23406#proofs/mo-319541.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:41:11.576244+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:58:44Z"
+}

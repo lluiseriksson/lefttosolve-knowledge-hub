@@ -1,0 +1,37 @@
+{
+  "id": "mo-330412",
+  "title": "An alternative representation of the principal symbol of the Laplace operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/330412",
+  "module": "OMAStatements.S_mo_330412",
+  "file": "statements/mo-330412.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330412.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $(M,g)$ is a $n$ dimensional Riemannian manifold. We denote by $\\Delta$, the Laplacian associated to this Riemannian structure.\nAre the following two conditions equivalent?\n\nFirst condition 1) There exist globally defined vector fields $X_i's,\\quad i=1,2,\\ldots,n$ such that $$\\Delta=\\sum_{i=1}^n \\partial^2/\\partial{X_i^2}$$\n\nSecond condition 2) There exsits a first order differential operator $D$ on $\\chi^{\\infty}(M)$ such that at each cotangent vector in $T^*(M)$ we have $$(*)\\;\\;\\;{Det(P(D))}^2= {P(\\Delta)}^n$$ where $\"P\"$ stand for the principal symbol of the corresponding operator.\n\nIf the answer to the question is negative, what kind of obstructions would appear to have the \"Second condition 2\"? Does every Riemannian manifold admit such a differential operator $D$ on $\\chi^{\\infty}(M)$? Apart from obvious examples in dimension $1,2,4,8$, are there some other examples(in other dimension)?\n\nWhat about if we replace $(*)$ with $$trace (P(D)P(D)^{tr})=nP(\\Delta)$$\nNote that $P(D)^{tr}$, the transpos of $P(D)$, is uniquely well defined since each fiber of the bundle $q^*(TM)$, the pull back of $TM$ over $M$ under the natural projection $q:T^*M \\to M$ is equiped with an …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), Odd n → 2 ≤ n →\n      ¬ ∃ A : (Fin n → ℝ) →ₗ[ℝ] Matrix (Fin n) (Fin n) ℝ,\n        ∀ x : Fin n → ℝ,\n          (Matrix.det (A x)) ^ 2 = (∑ i : Fin n, (x i) ^ 2) ^ n",
+  "solution": {
+    "problem_id": "mo-330412",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18494#proofs/mo-330412.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T21:42:13.497486+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:56:15Z"
+}

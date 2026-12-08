@@ -1,0 +1,36 @@
+{
+  "id": "mo-376918",
+  "title": "Relating classic spectral decomposition with Euclidean Jordan algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/376918",
+  "module": "OMAStatements.S_mo_376918",
+  "file": "statements/mo-376918.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376918.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm currently getting into studying optimization problems over symmetric cones (NSCP) and I'm having some trouble to understand something.\n\nLet me first give some context, sorry if it is repetitive to you: An Euclidean Jordan algebra $\\mathbb{J}$ is a vector\nspace equipped with a Jordan product $\\circ$ and an inner product $\\langle\\cdot ,\\cdot\\rangle$. Moreover,\nif we consider the linear operator $L_x(y) = x\\circ y$ for each $x,y\\in\\mathbb{J}$, we have that $$\\langle L_x(y),z\\rangle = \\langle y, L_x(z)\\rangle \\text{ for each } x,y,z\\in\\mathbb{J}.$$\nThat is, the operator $L_x(\\cdot)$ is self-adjoint with respect to $\\langle\\cdot,\\cdot\\rangle$.\n\nMy question is how do we relate the spectral decomposition of an element $x\\in\\mathbb{J}$ with the spectral decomposition of the operator $L_x(\\cdot)$. I've been investigating the main examples ($\\mathbb{R}^n$, $\\mathbb{S}^n$, and $\\mathbb{R}^n\\times\\mathbb{R}$) and couldn't find any general rule regarding this topic.\n\nMore generally, what is the relation between Jordan frames and basis from the underlying vector space, if there is any?\n\nHas anyone wondered about these questions before and could figure it out? Any help, guidelines and …",
+  "lean": "theorem main : ∀ (A : Type) [NonUnitalNonAssocCommRing A] [Module ℝ A] [SMulCommClass ℝ A A]\n    [IsScalarTower ℝ A A] [IsCommJordan A] (B : LinearMap.BilinForm ℝ A),\n    (∀ x y, B x y = B y x) → (∀ y, y ≠ 0 → 0 < B y y) →\n    (∀ x y z : A, B (x * y) z = B y (x * z)) →\n    ∀ (e : A), (∀ y, e * y = y) →\n    ∀ (r : ℕ) (c : Fin r → A), (∀ k, c k * c k = c k) → (∀ i j, i ≠ j → c i * c j = 0) →\n    ∑ k, c k = e →\n    ∀ (lam : Fin r → ℝ) (x : A), x = ∑ k, lam k • c k →\n    (∀ y : A, ∃ w : Fin r → Fin r → A, y = ∑ i, ∑ j, w i j ∧\n      ∀ i j k, c k * w i j =\n        (((if k = i then 1 else 0) + (if k = j then 1 else 0)) / 2 : ℝ) • w i j) ∧\n    (∀ (i j : Fin r) (w : A),\n      (∀ k, c k * w = (((if k = i then 1 else 0) + (if k = j then 1 else 0)) / 2 : ℝ) • w) →\n      x * w = ((lam i + lam j) / 2) • w) ∧\n    (∀ (μ : ℝ) (y : A), y ≠ 0 → x * y = μ • y → ∃ i j : Fin r, μ = (lam i + lam j) / 2)",
+  "solution": {
+    "problem_id": "mo-376918",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229415",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:43:13.2964+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:56:09Z"
+}

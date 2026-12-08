@@ -1,0 +1,36 @@
+{
+  "id": "mo-353438",
+  "title": "Extended Kalman Filter and its State Transition Matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/353438",
+  "module": "OMAStatements.S_mo_353438",
+  "file": "statements/mo-353438.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353438.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Sorry for what might be a long post, I want to give background.\n\nInitially I had regular Kalman filter, and the state model was defined by Newtonian kinematics, with initial position 0 and speed of 2. I was tracking position (x) and velocity (v), i.e. my state vector is $\\begin{bmatrix}\n x & \\dot x \\\\\n \\end{bmatrix}^T$:\n\n$$x = x_0 + v_0t$$\n$$v = v_0$$\n\nThis resulted in a State Transition Matrix:\n$$ \\begin{bmatrix}\n 1 & \\Delta t\\\\\n 0 & 1\\\\\n \\end{bmatrix}$$\n\nNow I am trying to implement Extended Kalman Filter. I have given system Acceleration of 2, so that equations go like this together with plugging in initial speed and acceleration:\n\n$$x = x_0 + v_0t + \\frac12at^2 \\rightarrow x = 2t + t^2$$\n\n$$v = v_0 + at \\rightarrow v = 2 + 2t$$\n\nNow I need to find Jacobian Matrix with respect to my state vector and I understand what it is, however, I do not understand, how do I find my State Transition Matrix, if equations that I have are expressed in terms of time and not in terms of the state variables. I assume that first line in State Transition Matrix remains the same, since position changes in same way, i.e:\n$$position = previous\\,position + \\Delta time * speed\\, over\\, that \\, time\\, …",
+  "lean": "theorem main : ∀ (a dt : ℝ), ∃! F : ℝ × ℝ → ℝ × ℝ,\n    (∀ (z₀ : ℝ × ℝ) (t : ℝ),\n      F (trajectory a z₀ t) = trajectory a z₀ (t + dt)) ∧\n    (∀ z, column (F z) =\n      (!![1, dt; 0, 1] : Matrix (Fin 2) (Fin 2) ℝ).mulVec (column z) +\n        ![a * dt ^ 2 / 2, a * dt]) ∧\n    (∀ z, DifferentiableAt ℝ F z ∧ ∀ δ, column ((fderiv ℝ F z) δ) =\n      (!![1, dt; 0, 1] : Matrix (Fin 2) (Fin 2) ℝ).mulVec (column δ))",
+  "solution": {
+    "problem_id": "mo-353438",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229511",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T21:43:12.424376+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:56:07Z"
+}

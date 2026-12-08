@@ -1,0 +1,37 @@
+{
+  "id": "mo-178130",
+  "title": "$X$-points of reductive group schemes, if $X$ is a proper smooth curve over a finite field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/178130",
+  "module": "OMAStatements.S_mo_178130",
+  "file": "statements/mo-178130.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-178130.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a connected proper smooth curve over a finite field (so the generic point of $X$ is the spectrum of a global field $K$), and let $G \\rightarrow X$ be an affine $X$-group scheme of finite type. Is $G(X)$ finite? \n\nI will accept any answer that assumes additional hypotheses on $G$, as long as the class of $G$ under consideration includes all reductive group schemes (i.e., smooth affine $G \\rightarrow X$ whose geometric fibers are (connected) reductive groups). Note that separatedness of $G \\rightarrow X$ ensures that after replacing $G$ by the schematic image of its generic fiber one may without loss of generality assume that $G$ is flat.",
+  "lean": "theorem main : ∀ (k : Type u) [Field k] [Finite k] (X : Scheme.{u}) [ConnectedSpace X]\n    (p : X ⟶ Spec (CommRingCat.of k)) [IsProper p] [Smooth p],\n    topologicalKrullDim X = 1 →\n    ∀ (G : Over X) [GrpObj G] [IsAffineHom G.hom] [LocallyOfFiniteType G.hom],\n      Finite (Sections G.hom)",
+  "solution": {
+    "problem_id": "mo-178130",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/28165#proofs/mo-178130.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T21:43:15.797194+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:56:12Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-181124",
+  "title": "Perf($\\mathscr{A}$) and perfect chain complexes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/181124",
+  "module": "OMAStatements.S_mo_181124",
+  "file": "statements/mo-181124.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181124.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\mathscr{A}$ is a dg category and $ \\mathcal{D} (\\mathscr{A})$ its associated derived category. For an object in $ a \\in \\mathscr{A}$ there is associated (right )dg $ \\mathscr{A}$ module, $ \\hat{a} := \\mathscr{A} (?, a)$. One can define the subcategory $ \\text{Perf}(\\mathscr{A})$ of $ \\mathcal{D} ( \\mathscr{A})$ as the smallest thick subcategory ( i.e. strict, triangulated and closed under taking direct summands) containing the set of objects $\\{ \\hat{a}| a \\in \\mathscr{A} \\}$.\n\nSuppose we take our dg category is $ \\mathscr{A}:= k$ i.e. the category with one object whose endomorphism space is some commutative ring $k$. Then $\\mathcal{D}( k)$ is just the derived category category of chain complexes over $k$.\n\nQuestion: How does one see that an object in Perf($k$), as defined above, is a perfect chain complex in the usual sense of homological algebra, i.e. quasi-isomorphic to a bounded complex of finitely generated projectives without using the fact that these are just the compact objects? ( or is this even possible?)",
+  "lean": "theorem main :\n    ∀ (k : Type u) [CommRing k],\n      letI := HasDerivedCategory.standard (ModuleCat.{u} k)\n      ∀ X : DerivedCategory (ModuleCat.{u} k),\n        ThickGenerated ((DerivedCategory.singleFunctor _ 0).obj (ModuleCat.of k k)) X →\n          Perfect X",
+  "solution": {
+    "problem_id": "mo-181124",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/28167#proofs/mo-181124.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:43:18.304185+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:58:51Z"
+}

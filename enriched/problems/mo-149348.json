@@ -1,0 +1,37 @@
+{
+  "id": "mo-149348",
+  "title": "How a unitary corepresentation of a Hopf C*-algebra, deals with the antipode?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/149348",
+  "module": "OMAStatements.S_mo_149348",
+  "file": "statements/mo-149348.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-149348.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{A}$ be a Kac algebra (Hopf C*-algebra), with comultiplication $\\delta$, counit $\\epsilon$ and antipode $S$. \n\nThe following definition comes from this paper (p51-52) of Izumi-Longo-Popa : \n\n A finite dimensional unitary corepresentation $\\pi$ is a pair of a\n finite dimensional Hilbert space $H_\\pi$ and a linear map $\\Gamma_\\pi\n :H_\\pi \\longrightarrow H_\\pi \\otimes \\mathcal{A}$ satisfying\n $$(\\Gamma_\\pi \\otimes id) \\cdot \\Gamma_\\pi\n =(id \\otimes \\delta)\\cdot \\Gamma_\\pi$$ and the following unitarity condition: if $\\{ e(\\pi)_i\\}$ is an orthonormal basis of $H_\\pi$ and\n $$\\Gamma_\\pi(e(\\pi)_j)=\\sum_i e(\\pi)_i\\otimes u(\\pi)_{i,j},$$ then\n $u(\\pi)=(u(\\pi)_{i,j})$ is unitary as an element in $M(d(\\pi),\n \\mathbb{C})\\otimes \\mathcal{A}$, where $d(\\pi)$ is the dimension of\n $H_\\pi$.\n\n (...)\n\n Let $\\Xi$ be a complete system of representatives of the irreducible\n corepresentations of $\\mathcal{A}$.\n Then the linear span of $\\{u(\\pi)_{i,j}\\}_{1\\leq i,j \\leq d(\\pi), \\;\n\\pi \\in \\Xi}$ is a dense in $\\mathcal{A}$ in weak topology. \n\nWe deduce from the definition of corepresentation that \n$$ \\delta(u(\\pi)_{ij}) = \\sum_{k} u(\\pi)_{ik} \\otimes u(\\pi)_{kj}$$ \n\nWe add the assumption that …",
+  "lean": "theorem main : ∀ {A : Type*} {n : Type*} [Ring A] [StarRing A] [HopfAlgebra ℂ A]\n    [Fintype n] [DecidableEq n] (u : Matrix n n A),\n    (∀ i j, Coalgebra.comul (u i j) = ∑ k, u i k ⊗ₜ[ℂ] u k j) →\n    Matrix.conjTranspose u * u = 1 →\n    u * Matrix.conjTranspose u = 1 →\n    u.map (fun x => HopfAlgebra.antipode (R := ℂ) (A := A) x) = Matrix.conjTranspose u",
+  "solution": {
+    "problem_id": "mo-149348",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18477#proofs/mo-149348.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:42:00.21198+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:56:20Z"
+}

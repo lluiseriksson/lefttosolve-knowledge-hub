@@ -1,0 +1,36 @@
+{
+  "id": "mo-461106",
+  "title": "What is meant by saying that the Shilov boundary of the polydisc $\\mathbb D^n$ is $\\mathbb T^n\\ $?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/461106",
+  "module": "OMAStatements.S_mo_461106",
+  "file": "statements/mo-461106.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-461106.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a complex Banach algebra and $M_A$ be the space of all non-zero multiplicative linear functionals on $A$ equipped with the weak$^*$-topology. Let $\\widehat A$ be the image of $A$ under the Gelfand transform. Then a set $E \\subseteq M_A$ is said to be a boundary for the Banach algebra $A$ if every $\\widehat f \\in \\widehat A$ admits its maximum on $E$ i.e. for any $\\psi \\in M_A$ and $f \\in A$ we have $$\\left \\lvert \\psi (f) \\right \\rvert \\leq \\sup\\limits_{\\phi \\in E} \\left \\lvert \\phi (f) \\right \\rvert$$\n\nShilov showed that intersection of all the closed boundaries of $A$ is again a closed boundary of $A$ which is known as the Shilov boundary of $A.$\n\nBut I don't know what is meant by saying the Shilov boundary of the polydisc $\\mathbb D^n \\subseteq \\mathbb C^n$ is $\\mathbb T^n$ because $\\mathbb D^n$ is not even a closed subset of $\\mathbb C^n.$ Could anyone kindly give me some suggestion regarding this?\n\nThanks in advance.\n\nEDIT $:$ I think the Shilov boundary for $\\mathbb D^n$ is defined as follows $:$\n\nLet $\\mathcal C$ be the collection of all complex valued functions which are defined and holomorphic on a neighbourhood of $\\overline {\\mathbb D^n}\\ (= \\overline …",
+  "lean": "theorem main : ∀ n : ℕ, ShilovBoundary n = torus n",
+  "solution": {
+    "problem_id": "mo-461106",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18513#proofs/mo-461106.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T21:42:23.02383+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:59:04Z"
+}

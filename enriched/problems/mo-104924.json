@@ -1,0 +1,37 @@
+{
+  "id": "mo-104924",
+  "title": "Analytic continuation of instantaneous eigenstates of a time-dependent hamiltonian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/104924",
+  "module": "OMAStatements.S_mo_104924",
+  "file": "statements/mo-104924.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-104924.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We are considering the instantaneous eigenstates of an analytically time-dependent hamiltonian and I would like to know how legitimate it is to extend them to the complex plane.\n\nSpecifically, our hamiltonian describes an atom or a molecule in an external laser pulse. Thus it includes kinetic energy terms, all Coulomb potentials, and a laser interaction, and it can be written\n$$H(t)=H_0+\\sum_{i=1}^N\\mathbf{F}(t)\\cdot\\mathbf{r}_i.$$\nHere $H_0$ can be assumed to be as well-behaved as necessary as long as one preserves the basic structure, but in general it's outside our capacity for exact solutions. $\\mathbf{F}(t)$ is a vector-valued analytic (and if necessary entire) function of the time $t$ which is real for real times. We define the instantaneous eigenstates to obey the relation\n$$H(t)|n(t)\\rangle=E_n(t)|n(t)\\rangle$$\nin Dirac notation.\n\nMy question: Since $\\mathbf{F}(t)$ can be extended to complex times, can the eigenstates $|n(t)\\rangle$ be extended as well?\n\nMy specific worry is the following. One can always write, in this setting,\n$$H(t)=T+V_1(t)+iV_2(t),$$\nwhere $T$ is the kinetic energy and all three of $T$, $V_1$ and $V_2$ are hermitian and well-behaved. However, for …",
+  "lean": "theorem main :\n    ¬ ∃ (v : ℂ → Fin 2 → ℂ) (E : ℂ → ℂ),\n      Differentiable ℂ v ∧ Differentiable ℂ E ∧\n      v Complex.I ≠ 0 ∧\n      (∀ z, Matrix.mulVec (H z) (v z) = E z • v z)",
+  "solution": {
+    "problem_id": "mo-104924",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18474#proofs/mo-104924.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:41:55.807616+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:58:09Z"
+}

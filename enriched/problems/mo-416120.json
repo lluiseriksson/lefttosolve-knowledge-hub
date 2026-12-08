@@ -1,0 +1,36 @@
+{
+  "id": "mo-416120",
+  "title": "Isometries of the complex projective space for the Fubini Study metric",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/416120",
+  "module": "OMAStatements.S_mo_416120",
+  "file": "statements/mo-416120.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-416120.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\SU{SU}$I am trying to understand a geometric proof in our mathematical quantum mechanics lecture regarding Wigner's theorem in finite dimensions. We have already shown that it suffices to study the isometries of the complex projective space $\\mathbb{C}P^n$. On $\\mathbb{C}P^n$ we consider the Fubini-Study metric such that $\\pi:S^{2n+1}\\to \\mathbb{C}P^n$ is a Riemannian submersion and $\\Phi:\\mathbb{C}P^n\\to\\mathbb{C}P^n$ is an isometry. Since the unitary group $U(n)$ acts transitively on $S^{2n+1}$ we may assume that $\\Phi$ has a fixed point $\\Phi([v])=[v]$. Then $I:=T_{[v]}\\Phi\\in \\text{End}_{\\mathbb{R}}(T_{[v]}\\mathbb{C}P^n)$ is an orthogonal isometry. Why does $I$ map complex lines to complex lines? This is equivalent to $I$ being complex linear or antilinear which then would prove that $\\Phi$ is induced by a unitary or antiunitary map.\n\nAnother attempt I came up with is trying to understand when a diffeomorphism $\\Phi$ of the base space $M$ of a principal fibre bundle $\\pi:P\\to M$ with typical fibre $G$ lifts to a diffeomorphism $\\widetilde{\\Phi}$ the total space $P$. This is equivalent to the pullpack $\\Phi^\\ast P$ being equivalent to $P$. If $\\Phi^\\ast P$ …",
+  "lean": "theorem main : ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]\n    (I : E →ₗ[ℝ] E), Function.Bijective I →\n    (∀ x, ‖I x‖ = ‖x‖) →\n    (∀ x y : E,\n      (inner ℂ (I x) (I x) : ℂ).re * (inner ℂ (I y) (I y) : ℂ).re\n        - ((inner ℂ (I x) (I y) : ℂ).re) ^ 2\n        + 3 * ((inner ℂ (I x) ((Complex.I : ℂ) • I y) : ℂ).re) ^ 2\n      =\n      (inner ℂ x x : ℂ).re * (inner ℂ y y : ℂ).re\n        - ((inner ℂ x y : ℂ).re) ^ 2\n        + 3 * ((inner ℂ x ((Complex.I : ℂ) • y) : ℂ).re) ^ 2) →\n    (∀ z : ℂ, ∀ x : E, I (z • x) = z • I x) ∨\n    (∀ z : ℂ, ∀ x : E, I (z • x) = (starRingEnd ℂ) z • I x)",
+  "solution": {
+    "problem_id": "mo-416120",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18508#proofs/mo-416120.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T21:42:21.961822+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:57:15Z"
+}

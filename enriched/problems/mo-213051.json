@@ -1,0 +1,37 @@
+{
+  "id": "mo-213051",
+  "title": "Dense Hopf $*$-subalgebra of compact quantum groups and cancellation laws",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/213051",
+  "module": "OMAStatements.S_mo_213051",
+  "file": "statements/mo-213051.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-213051.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall the notion of the compact quantum group, in the sense of Woronowicz: it is a pair $(A,\\Delta)$ where $A$ is a unital $C^*$-algebra and $\\Delta:A \\to A \\otimes_{\\min} A$ is a unital $*$-homomorphism, which is coassociative (meaning that $(\\Delta \\otimes \\operatorname{id})\\Delta-(\\operatorname{id} \\otimes \\Delta)\\Delta$) and the following cancelation laws are satisfied: $\\Delta(A)(1 \\otimes A)$ and $\\Delta(A \\otimes 1)$ are linearly dense in $A$. Such objects have well behaved representation theory: first let me just quickly recall what is a (finite dimensional) representation in this context. In is simply the matrix $u \\in M_n(A)$ for some $n$ such that $\\Delta(u_{ij})=\\sum_k u_{ik} \\otimes u_{kj}$. One can show that there are sufficiently many such representations: if we put $A_0$ to be the space spanned by coefficients of (finite dimensional, unitary) representations than we find that $A_0$ equipped with $\\varepsilon(u_{ij})=\\delta_{ij}$ and $S(u_{ij})=u_{ji}^*$ becomes a Hopf $*$-subalgebra of $A$, which is dense. My question is: \n\n How to prove that the linear span of $\\Delta(A_0)(1 \\otimes A_0)$ (where this time tensor product is the algebraic one) is whole $A_0 \\otimes …",
+  "lean": "theorem main :\n    ∀ (k : Type*) (H : Type*) [Field k] [Semiring H] [HopfAlgebra k H],\n      Submodule.span k {z : H ⊗[k] H | ∃ a b : H,\n        z = Coalgebra.comul a * (1 ⊗ₜ[k] b)} = ⊤",
+  "solution": {
+    "problem_id": "mo-213051",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18483#proofs/mo-213051.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:42:07.16461+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:56:11Z"
+}

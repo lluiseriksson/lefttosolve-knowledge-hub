@@ -1,0 +1,36 @@
+{
+  "id": "mo-506519",
+  "title": "Extending the \"infinitesimal automorphism\" construction of derivations to algebraic geometry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/506519",
+  "module": "OMAStatements.S_mo_506519",
+  "file": "statements/mo-506519.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506519.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the context of smooth manifolds $M$, there is a well-known correspondence between the \"infinitesimal\" versions of certain objects and derivations of the algebra $C^\\infty(M, \\mathbb{R})$. Specifically:\n\n• Punctual derivations: If we take a curve of evaluation functionals $\\lambda_t: C^\\infty(M, \\mathbb{R}) \\to \\mathbb{R}$ (where $\\lambda_t(f) = f(\\gamma(t))$ for a curve $\\gamma(t)$), the derivative at $t=0$ in the Frechèt space of continuous linear functionals yields a point-derivation at $p=\\gamma(0)$, which is identified with a tangent vector $v \\in T_p M$.\n\n• Global derivations: If we have a one-parameter family of automorphisms $\\phi_t: C^\\infty(M, \\mathbb{R}) \\to C^\\infty(M, \\mathbb{R})$ starting at the identity, the derivative $D = \\left. \\frac{d}{dt} \\right|_{t=0} \\phi_t$ is a global derivation, identified with a vector field. In the Fréchet space of endomorphisms, this is exactly the derivative.\n\nI am interested in how to formally extend this procedure to algebraic geometry.",
+  "lean": "theorem main :\n    ∀ (k A : Type*) [CommRing k] [CommRing A] [Algebra k A],\n      (Nonempty (Derivation k A A ≃ {s : A →ₐ[k] DualNumber A // ∀ a, (s a).fst = a})) ∧\n      (∀ (p : A →ₐ[k] k),\n        Nonempty (PointDerivation k A p ≃ {s : A →ₐ[k] DualNumber k // ∀ a, (s a).fst = p a}))",
+  "solution": {
+    "problem_id": "mo-506519",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18522#proofs/mo-506519.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T21:42:30.28583+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:56:45Z"
+}

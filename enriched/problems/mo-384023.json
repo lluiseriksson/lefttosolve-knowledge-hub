@@ -1,0 +1,36 @@
+{
+  "id": "mo-384023",
+  "title": "Finitely generated subgroups of the absolute Galois group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/384023",
+  "module": "OMAStatements.S_mo_384023",
+  "file": "statements/mo-384023.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-384023.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the absolute Galois group $\\operatorname{Gal}(\\overline{\\mathbb{Q}} / \\mathbb{Q})$. It seems to me that, in general, providing an \"explicit\" description of the elements of this group is a difficult task, see e.g. the related questions here and here. To make everything easier, I will assume we are working in ZFC.\n\nI am interested in what is known about the (abstractly) finitely generated subgroups of $\\operatorname{Gal}(\\overline{\\mathbb{Q}} / \\mathbb{Q})$. To be clear, I do not mean topologically finitely generated here, but rather just subgroups $H < \\operatorname{Gal}(\\overline{\\mathbb{Q}} / \\mathbb{Q})$ such that $H = \\langle h_1, h_2, \\dots, h_k \\rangle$ for some elements $h_i \\in \\operatorname{Gal}(\\overline{\\mathbb{Q}} / \\mathbb{Q})$. Of course, $\\operatorname{Gal}(\\overline{\\mathbb{Q}} / \\mathbb{Q})$ itself is uncountable, so in particular not finitely generated in this sense.\n\nThe abstract properties of such finitely generated subgroups are of particular interest; to give some explicit questions:\n\n• Are all finitely generated subgroups of $\\operatorname{Gal}(\\overline{\\mathbb{Q}} / \\mathbb{Q})$ finitely presented?\n\n• Do all such subgroups have finite cohomological …",
+  "lean": "theorem main : ∀ (K : Type*) [Field K] (H : Subgroup (AbsoluteGaloisGroup K)),\n    Group.FG H → IsResiduallyFinite H ∧ Hopfian H",
+  "solution": {
+    "problem_id": "mo-384023",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18502#proofs/mo-384023.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T21:42:16.716397+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:56:06Z"
+}

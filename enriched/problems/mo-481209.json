@@ -1,0 +1,36 @@
+{
+  "id": "mo-481209",
+  "title": "Can one parameterize transition rate matrices such that the stable distribution becomes independent of the transition rates?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/481209",
+  "module": "OMAStatements.S_mo_481209",
+  "file": "statements/mo-481209.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481209.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to model a problem in which I need to describe a set of continuous time markov chains that depend on some parameter $v$. Thus, for each $v$, let $K(v)$ be $n\\times n$ transition matrix describing a continuous time markov chain with stable distribution $\\pi(v)$. It holds\n$$\n\\pi(v) K(v) = 0,\\quad \\sum_{i=1}^n K_{ij}(v)=0\n$$\n\nLet us assume that I know $\\pi(v)$ and need to construct $K(v)$ that fulfills the condition above. The question is: is there a principled way to parameterize the transition rate matrix as a function $K'(\\pi,\\theta)$ such that $\\theta$ encodes all possible transition matrices that have $\\pi$ as stable distribution?\n\nI found a paper that described a solution for the case where we additionally assume the stronger detailed balance condition [1]\n\n$$\n\\pi_i K_{ij}=\\pi_j K_{ji}\n$$\n\nIn this case, we can find a symmetric matrix $S$ and define $K_{ij}=\\sqrt{\\frac{\\pi_j} {\\pi_i}}S_{ij}$ and take the diagonal element such as to sum to zero as before. Thus the upper triangular part of $S$ together with $\\pi$ forms a full parameterisation. However, when detailed balance does not hold, I was not able to find a similar parameterisation.\n\nReferences\n\n[1] Robert T …",
+  "lean": "theorem main :\n    ∀ {n : Type*} [Fintype n] [DecidableEq n]\n    (π : n → ℝ) (hπ : ∀ i, 0 < π i) (hsum : ∑ i, π i = 1)\n    (K : Matrix n n ℝ),\n    IsGeneratorWithStationary π K ↔\n      ∃ S A : Matrix n n ℝ, IsParam S A ∧\n        (∀ i j, i ≠ j → K i j = (S i j + A i j) / π i) ∧\n        (∀ i, K i i = - Finset.sum (Finset.univ.erase i) (fun j => K i j))",
+  "solution": {
+    "problem_id": "mo-481209",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18518#proofs/mo-481209.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T21:42:25.328042+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:57:02Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-160061",
+  "title": "Adjoining adjoints in a 2-category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/160061",
+  "module": "OMAStatements.S_mo_160061",
+  "file": "statements/mo-160061.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-160061.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a given 2-category $C$, does there exist a faithful and locally faithful 2-functor $C \\to C^*$, such that the image of every 1-morphism of $C$ has a right adjoint in $C^*$?\n\nBelow are some of my thoughts. Although I'll be happy to other ideas too. \n\nThere are two ways which I believe give a (not very explicit) construction of a right adjoint adjoining 2-functor. As far as I can see both give the universal such 2-functor, so there should be an isomorphism between them. \n\n1) To construct $C^*$, first take an underlying 2-graph of $C$. Consider it as a 2-computad, and add to it 1-cells which will be the right adjoints, and 2-cells which will be units and counits for the adjunctions. Then take the free 2-category on the resulting 2-computad, and factor it out by an appropriate congruence, which comes from the structure of the original 2-category and the triangle equalities. There is an obvious $C \\to C^*$.\n\n2) Let $C_0$ be the underlying 1-category of $C$. Take the universal right adjoint adjoining 2-functor $C_0 \\to C'$. The explicit construction of $C'$ is in \n\nR. J. M. Dawson, R. Paré, D. A. Pronk, Adjoining adjoints, Advances inbMathematics 178 (2003), pp. 99-140.\n\nThen let …",
+  "lean": "theorem main : ∀ (C : Type u) [Bicategory.{w, v} C] [Bicategory.Strict C],\n    ∃ (D : Type ((max u v w) + 2))\n      (_ : Bicategory.{(max u v w) + 1, (max u v w) + 1} D) (_ : Bicategory.Strict D)\n      (F : StrictPseudofunctor C D),\n      (∀ a b : C, Function.Injective (fun f : a ⟶ b => F.map f)) ∧\n      (∀ (a b : C) (f g : a ⟶ b), Function.Injective (fun η : f ⟶ g => F.map₂ η)) ∧\n      ∀ (a b : C) (f : a ⟶ b), ∃ r : F.obj b ⟶ F.obj a,\n        Nonempty (Bicategory.Adjunction (F.map f) r)",
+  "solution": {
+    "problem_id": "mo-160061",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/28164#proofs/mo-160061.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T21:43:11.462232+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:58:53Z"
+}
