@@ -1,0 +1,36 @@
+{
+  "id": "mo-107341",
+  "title": "Minimum weight bipartite graph clique covering",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/107341",
+  "module": "OMAStatements.S_mo_107341",
+  "file": "statements/mo-107341.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-107341.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was wondering if anyone here could give me any pointers as to how to solve the following problem.\n\nLet $B=(L,R,E)$ be a bipartite graph, and $\\forall u\\in L\\cup R$, let $c_u$ be a cost associated to $u$. The problem is to find a set of bicliques covering $B$ of minimum weight, ie $\\{K_i\\}$ s.t. $\\sum_i \\sum_{u \\in K_i} c_u$ is minimal, and $K_i$ is a biclique of $B$.\n\nTo clarify what I mean by covering: all vertices and edges should belong to at least one $K_i$, and conversely all edges (and vertices) in each of the $K_i$ should be present in the original bipartite graph $B$. In other words, $\\{K_i\\}$ can be considered as an encoding of $B$ in terms of (overlapping) bicliques.\n\nMy intuition is that it's NP-Hard. If that is the case, any idea of what would be the best way to approximate the result (ie a biclique covering of $B$ of low enough weight) ?\n\nEdit:\nHere is an example, consider the following bipartite graph:\n\n [code] \n\nAnd the set of weights $c_A = 2, c_B = 1, c_C = 2, c_1 = 1, c_2 = 1, c_3 = 1$\n\nHere is a set of covering bicliques:\n\n [code] \n\nAnd here is a covering with smaller weight:\n\n [code] \n\nAdditional question:\nWhat if the weight function is defined as $\\sum_i …",
+  "lean": "theorem main :\n    ∀ {L R A : Type*} [LinearOrder L] [LinearOrder R] [Fintype L] [Fintype R]\n      [AddCommMonoid A] [LinearOrder A] (adj : L → R → Prop) [DecidableRel adj]\n      (cL : L → A) (cR : R → A),\n    (Solve adj cL cR = none ↔ ¬ ∃ F, Covers adj F) ∧\n    (∀ F, Solve adj cL cR = some F → Covers adj F ∧\n        ∀ G, Covers adj G → Weight cL cR F ≤ Weight cL cR G)",
+  "solution": {
+    "problem_id": "mo-107341",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226447",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T12:48:20.82828+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:00:37Z"
+}

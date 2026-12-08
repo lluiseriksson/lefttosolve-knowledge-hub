@@ -1,0 +1,37 @@
+{
+  "id": "mo-210991",
+  "title": "Representations of $\\mathbb{H}^{\\times}$ and $\\mathbb{H}^{\\times}/\\mathbb{R}^{\\times}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/210991",
+  "module": "OMAStatements.S_mo_210991",
+  "file": "statements/mo-210991.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-210991.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In an attempt to recapture Eichler's theta correspondence I have hit a stumbling block. \n\nLet $D$ be a quaternion algebra over $\\mathbb{Q}$, ramified at $p,\\infty$. Also let $V_j = \\text{Symm}^j(\\mathbb{C}^2)$ be the $j$th symmetric power of the standard representation of $\\mathbb{H}^{\\times}\\hookrightarrow \\text{GL}_2(\\mathbb{C})$ (hence a representation of $D^{\\times}$). Note that dim$(V_j) = j+1$.\n\nNow I know that $\\mathbb{H}^{\\times}$ acts on the space $\\mathcal{P}_j$ of real harmonic homogeneous polynomials of degree j in $4$ variables (by viewing these polynomials as in one quaternion variable and changing variables by left multiplication). Note that dim$(\\mathcal{P}_j) = (j+1)^2$.\n\nMy question is how can I view $V_j$ as an irreducible subrepresentation of $\\mathcal{P}_j$?\n\n(The reason for wanting to do this is due to the fact that when considering the transfer from modular forms on $D^{\\times}$ to elliptic modular forms I have to consider theta series weighted by harmonic polynomials. In order to go from \"weight $j$\" on the left to \"weight $j+2$\" on the right I require real harmonic polynomials in $4$ variables).",
+  "lean": "theorem main :\n    (Function.Injective quatToMat ∧\n      quatToMat 1 = 1 ∧\n      ∀ a b : Quaternion ℝ, quatToMat (a * b) = quatToMat a * quatToMat b) ∧\n    ∀ j : ℕ,\n      ∃ Φ : MvPolynomial.homogeneousSubmodule (Fin 2) ℂ j →ₗ[ℂ] HarmonicHomogeneous j,\n        Function.Injective Φ ∧\n        Module.finrank ℂ (LinearMap.range Φ) = j + 1 ∧\n        (∀ (g : (Quaternion ℝ)ˣ) (P : MvPolynomial.homogeneousSubmodule (Fin 2) ℂ j),\n          actPoly4 g (Φ P : MvPolynomial (Fin 4) ℂ) =\n            (Φ ⟨actV g P.1, by\n              have hhom : ∀ i : Fin 2,\n                  (MvPolynomial.C (quatToMat (g⁻¹ : (Quaternion ℝ)ˣ).val i 0) * MvPolynomial.X 0 +\n                   MvPolynomial.C (quatToMat (g⁻¹ : (Quaternion ℝ)ˣ).val i 1) * MvPolynomial.X 1 :\n                    MvPolynomial (Fin 2) ℂ).IsHomogeneous 1 := fun i =>\n                (MvPolynomial.isHomogeneous_C_mul_X _ (0 : Fin 2)).add\n                  (MvPolynomial.isHomogeneous_C_mul_X _ (1 : Fin 2))\n              simpa [actV, one_mul] using P.2.aeval _ hhom⟩ : MvPolynomial (Fin 4) ℂ)) ∧\n        (∀ W : Submodule ℂ (MvPolynomial (Fin 4) ℂ),\n          W ≤ (LinearMap.range Φ).map (HarmonicHomogeneous j).subtype →\n          (∀ (g : (Quaternion ℝ)ˣ) (F : MvPolynomial (Fin 4) ℂ), F ∈ W → actPoly4 g F ∈ W) →\n          W = ⊥ ∨ W = (LinearMap.range Φ).map (HarmonicHomogeneous j).subtype)",
+  "solution": {
+    "problem_id": "mo-210991",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227281",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T12:56:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:01:36Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-148890",
+  "title": "chain complexes and homotopy limits",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/148890",
+  "module": "OMAStatements.S_mo_148890",
+  "file": "statements/mo-148890.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-148890.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbf{Ch}$ be the category of unbounded chain complexes (with the standard model structure ). The differential increases the degree $d_{n}:M_{n}\\rightarrow M_{n+1}$. Consider the full subcategory $\\mathbf{A}$ of $\\mathbf{Ch}$ such that $A\\in\\mathbf{A}$ iff $d_{-1}=0$.\n\n$\\mathbf{Question:}$ Is it true that any object $M\\in \\mathbf{Ch}$ is equivalent to homotopy limit of objects in $\\mathbf{A}$ i.e. $$M\\sim holim_{i}A_{i}$$ \n\nThank you for any help or reference!",
+  "lean": "theorem main :\n    ∀ M : CochainComplex AddCommGrpCat.{u} ℤ,\n      ∃ (J : Type u) (cat : CategoryTheory.Category.{u} J),\n        letI : CategoryTheory.Category.{u} J := cat\n        let W := HomologicalComplex.quasiIso AddCommGrpCat.{u} (ComplexShape.up ℤ)\n        let WJ := W.functorCategory J\n        let lim := CategoryTheory.Limits.lim\n          (J := J) (C := CochainComplex AddCommGrpCat.{u} ℤ)\n        ∃ (A : CategoryTheory.Functor J (CochainComplex AddCommGrpCat.{u} ℤ)),\n          (∀ j : J, (A.obj j).d (-1) 0 = 0) ∧\n          ∃ (R : CategoryTheory.Functor WJ.Localization W.Localization)\n            (α : CategoryTheory.NatTrans (lim.comp W.Q) (WJ.Q.comp R)),\n            CategoryTheory.Functor.IsRightDerivedFunctor R α WJ ∧\n              Nonempty (CategoryTheory.Iso (W.Q.obj M) (R.obj (WJ.Q.obj A)))",
+  "solution": {
+    "problem_id": "mo-148890",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221849",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T12:48:21.5454+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:01:28Z"
+}

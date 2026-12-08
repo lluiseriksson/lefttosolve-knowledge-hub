@@ -1,0 +1,36 @@
+{
+  "id": "mo-470198",
+  "title": "NP-hardness of a string transformation problem with k templates",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/470198",
+  "module": "OMAStatements.S_mo_470198",
+  "file": "statements/mo-470198.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470198.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given strings $x$ and $y$, a template length $l$, and a maximum number of different templates $k$, the task is to determine if it's possible to convert $x$ into $y$ using no more than $k$ different templates, each of exactly length $l$. For example, if $x = AAA$, $y = ABC$, $l = 2$, and $k = 2$, the answer would be YES because it's feasible to achieve the transformation with just two different templates of length 2. For example $AB$ to get $ABA$ and then $BC$ to get the desired $ABC$.\n\nThe goal would be to prove that this problem is NP-hard by reducing a known problem to this problem.\nI've tried many problems but never successfully.\nThanks for your help!\n\nEDIT:\n\nA template is a string of length $l$ (fixed for all templates and given as a parameter of the problem) that is composed of the letter of the alphabet ($A$ to $Z$). It can be 'printed' onto the original string. It will replace all the characters that were present in the section of the string where the template is applied.\n\nTo clarify the use of templates, here is a more detailed example:\n\nLet’s take $x = AAAAAA$. If the first template is set to be $t_1 = ADF$, we could choose to ‘print’ $t_1$ at position 1 of $x$, resulting …",
+  "lean": "theorem main : ∀ (L : ℕ) (ss : List (List Bool)),\n    (reduction L ss).len =\n      5 * (7 * (L + 2) + 2 + (ss.map fun s => 4 * (L + 2) + s.length).sum) ∧\n    (Superstring L ss ↔ Transformable (reduction L ss) (L + 2))",
+  "solution": {
+    "problem_id": "mo-470198",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "gpt-6.2-sol + claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180345#proofs/mo-470198.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T12:53:13.216432+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:00:56Z"
+}

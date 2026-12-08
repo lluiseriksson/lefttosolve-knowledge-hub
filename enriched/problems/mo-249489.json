@@ -1,0 +1,37 @@
+{
+  "id": "mo-249489",
+  "title": "Linearizing an operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/249489",
+  "module": "OMAStatements.S_mo_249489",
+  "file": "statements/mo-249489.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249489.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is more about a curious identity I have come across, than to do with explicit research. The question is somewhat advanced so I'm posting it here rather than on math stackexchange. It comes across as a sort of juvenile identity, but the work put in to show the result is rather tenuous.\n\nFor starters I'll give the motivation for the question. Consider the unit disk $\\mathbb{D}$ and holomorphic functions $\\phi$ taking $\\mathbb{D}$ to itself and fixing $0$, where additionally $\\lim_{n\\to\\infty} \\phi^{\\circ n}(\\xi) = 0$ for all $\\xi \\in \\mathbb{D}$. It is well known, that if $\\phi(z) \\neq \\lambda z$ where $|\\lambda| = 1$, the limit \n\n$$\\lim_{n\\to\\infty} \\frac{\\phi^{\\circ n}(\\xi)}{\\phi'(0)^n} = \\Psi(\\xi)$$\n\nconstructs a holomorphic function for $\\xi$ in $\\mathbb{D}$. This function produces the solution to the linearizing of $\\phi$, so that \n\n$$\\Psi(\\phi(\\xi)) = \\phi'(0)\\Psi(\\xi)$$\n\nNow I've seen this idea phrased slightly differently--in two different manners to be exact. Which leads me to the following. Letting $S$ be the set of all possible such $\\phi$, and define the linear operator $C_\\phi : S \\to S$ such that\n\n$$C_\\phi f = f \\circ \\phi$$,\n\nand now the construction of …",
+  "lean": "theorem main : ∀ (X : Type) (E : X → X) (f : X → ℂ) (l : ℂ) (hl : l ≠ 0)\n    (hf : ∀ x, f x ≠ 0)\n    (hs : ∀ x, Summable (fun n : ℕ ↦ ‖f (E^[n + 1] x) / f (E^[n] x) - l‖)),\n    ∃ ψ : X → ℂ,\n      (∀ x, ψ x ≠ 0 ∧ Tendsto (fun n : ℕ ↦ f (E^[n] x) / l ^ n)\n        atTop (nhds (ψ x))) ∧\n      ∀ x, ψ (E x) = l * ψ x",
+  "solution": {
+    "problem_id": "mo-249489",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227297",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T12:56:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:00:43Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-295586",
+  "title": "A Schwartz kernel type theorem for Sobolev spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/295586",
+  "module": "OMAStatements.S_mo_295586",
+  "file": "statements/mo-295586.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-295586.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The well-known Schwartz kernel theorem states that a continuous operator from smooth test functions to distributions, $T \\colon C^\\infty_c(\\mathbb{R}^n) \\to C^\\infty_c(\\mathbb{R}^n)'$ is continuous iff it is of the form $T[f](x) = \\int_{\\mathbb{R}^n} T(x,y) f(y) \\, dy$, where the kernel is a distribution $K(x,y) \\in C^\\infty_c(\\mathbb{R}^n \\times \\mathbb{R}^n)'$.\n\nQ: Is there any analog of such a theorem where smooth test functions and distributions are replaced by Sobolev spaces $H^{s}$ or $W^s_p$?\n\nFor instance, $H^{s}$ with $s\\ge 0$ could play the role of test functions, while those with $s\\le 0$ could play the role of distributions. The simplest example of a multiplication operator $T\\colon H^0 \\to H^0$, where $T[f](x) = t(x)f(x)$ with compactly supported and sufficiently regular $t(x)$, and of course $H^0 = L^2(\\mathbb{R}^n)$, shows that a simple transcription of the result is false, since $T(x,y) = t(x)\\delta(x-y)$, and $t(x)\\delta(x-y) \\not\\in L^2(\\mathbb{R}^n \\times \\mathbb{R}^n)$. But $t(x)\\delta(x-y) \\in H^{-1}(\\mathbb{R}^n \\times \\mathbb{R}^n)$. So perhaps for any continuous operator $T\\colon H^{s_1} \\to H^{s_2}$ there necessarily exists an $s$ made out of $s_1$, $s_2$ …",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n → ∀ a b : ℝ, ∃ s : ℝ,\n    ∀ T : Sobolev n a →L[ℂ] Sobolev n b, ∃ k : Freq n × Freq n → ℂ,\n      MemLp k 2 (kernelMeasure n s) ∧ Represents T k",
+  "solution": {
+    "problem_id": "mo-295586",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180347#proofs/mo-295586.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T12:54:38.282382+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:01:11Z"
+}

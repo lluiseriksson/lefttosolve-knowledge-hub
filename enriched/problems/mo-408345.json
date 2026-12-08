@@ -1,0 +1,37 @@
+{
+  "id": "mo-408345",
+  "title": "Which commutative diagrams are reflected by adjunctions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/408345",
+  "module": "OMAStatements.S_mo_408345",
+  "file": "statements/mo-408345.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408345.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Functors $F\\colon C\\to D$ preserve commutative diagrams: if a diagram $A$ commutes in $C$, then $FA$ commutes in $D$ (where $FA$ is the diagram in $D$ that can be obtained from $A$ by applying to every object and morphism in that diagram the functor $F$). However, in general, the converse is not true: functors don't necessarily reflect the commutativity of diagrams.\n\nWhat is true is that equivalences of categories both preserve and reflect commutative diagrams diagrams, i.e., one can without problems translate back and forth between the categories $C$ and $D$.\n\nI wonder: Given a pair of adjoint functors (say $F\\dashv U$, where $F\\colon C\\to D$ and $U\\colon D\\to C$) between $C$ and $D$, how much can we translate back and forth between $C$ and $D$?\n\nThrough a previous thread I came to the following conclusion: a diagram\n\\begin{array}{cc}\n\\,\\,\\,\\,\\,\\,\\,A \\\\\n\\\\\ni \\downarrow & \\,\\,\\,\\,\\,\\,\\,\\searrow \\,{f} \\\\\n\\\\\nA' & \\xrightarrow{r} & UB\n\\end{array}\nin $C$ commutes if and only if the diagram\n\\begin{array}{cc}\n\\,\\,\\,\\,\\,\\,\\,FA \\\\\n\\\\\nFi \\downarrow & \\,\\,\\,\\,\\,\\,\\,\\searrow \\,{\\alpha(f)} \\\\\n\\\\\nFA' & \\xrightarrow{\\alpha(r)} & B\n\\end{array}\ncommutes in $D$, where $\\alpha$ denotes the natural …",
+  "lean": "theorem main :\n    ∀ {C D : Type*} [Category C] [Category D] {F : C ⥤ D} {U : D ⥤ C}\n      (adj : F ⊣ U),\n      (∀ {A A' : C} {B B' : D} (i : A ⟶ A') (r : A ⟶ U.obj B)\n        (j : B ⟶ B') (s : A' ⟶ U.obj B'),\n        (r ≫ U.map j = i ≫ s ↔\n          (adj.homEquiv A B).symm r ≫ j =\n            F.map i ≫ (adj.homEquiv A' B').symm s)) ∧\n      ((∀ {X Y : C} (f g : X ⟶ Y), F.map f = F.map g → f = g) ↔\n        ∀ X : C, Mono (adj.unit.app X))",
+  "solution": {
+    "problem_id": "mo-408345",
+    "handle": "Heroic297",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227260",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T12:56:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:01:33Z"
+}

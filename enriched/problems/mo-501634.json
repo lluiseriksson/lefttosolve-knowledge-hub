@@ -1,0 +1,36 @@
+{
+  "id": "mo-501634",
+  "title": "Non-solvable subgroups of the first congruence subgroup of two-dimensional special linear group over $\\mathbb{F}_{p}[[T]]$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/501634",
+  "module": "OMAStatements.S_mo_501634",
+  "file": "statements/mo-501634.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-501634.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be an odd prime and $\\mathbb{Z}_{p}$ be the ring of $p$-adic integers. Let $\\mathbb{F}_{p}$ be the finite field of order $p$ and let $\\mathbb{F}_{p}[[T]]$ be the ring of formal power series over $\\mathbb{F}_{p}$. It is known that any non-solvable subgroup $G$ of ${\\rm SL}^{1}_{2}(\\mathbb{Z}_{p}):=\\ker({\\rm SL}_{2}(\\mathbb{Z}_{p})\\to {\\rm SL}_{2}(\\mathbb{F}_{p}))$ have finite index. (Indeed, if the dimension of $G$ (as a $p$-adic analytic group) $\\dim G\\leq 2$, then it must be solvable. Thus $\\dim G=3=\\dim {\\rm SL}^{1}_{2}(\\mathbb{Z}_{p})$ and $G$ must have finite index.)\nNow let $\\mathrm{SL}^{1}_2(\\mathbb{F}_p[[T]])$ be the kernel of the natural surjection $\\mathrm{SL}_2(\\mathbb{F}_p[[T]])\\to {\\rm SL}_{2}(\\mathbb{F}_{p})$. Let $G$ be a closed pro-$p$ subgroup $G$ of $\\mathrm{SL}^{1}_2(\\mathbb{F}_p[[T]])$ that is not solvable. Then is it true that it has finite index in $\\mathrm{SL}^{1}_2(\\mathbb{F}_p[[T]])$?",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 →\n    ∃ G : Subgroup (Matrix.SpecialLinearGroup (Fin 2) (PowerSeries (ZMod p))),\n      G ≤ Gamma1 p ∧ IsClosed (G : Set (Matrix.SpecialLinearGroup (Fin 2) (PowerSeries (ZMod p)))) ∧\n      (∀ (N : Subgroup G) [N.Normal], IsOpen (N : Set G) → IsPGroup p (G ⧸ N)) ∧\n      ¬ Group.IsSolvable G ∧ G.relIndex (Gamma1 p) = 0",
+  "solution": {
+    "problem_id": "mo-501634",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227296",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T12:56:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:00:46Z"
+}

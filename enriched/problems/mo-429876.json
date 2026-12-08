@@ -1,0 +1,36 @@
+{
+  "id": "mo-429876",
+  "title": "Johnson-Lindenstrauss over torus?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/429876",
+  "module": "OMAStatements.S_mo_429876",
+  "file": "statements/mo-429876.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429876.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Johnson-Lindenstrauss lemma is a famous result in dimensionality reduction — Given $m$ points in $\\mathbb{R}^N$, and $\\varepsilon >0$, there exists a quasi-isometry $f : \\mathbb{R}^N\\to\\mathbb{R}^n$ for $n =\\Omega((\\ln m)/\\varepsilon^2)$, i.e. for any of the initial $m$ points $x, y$:\n$$\\lVert f(x) - f(y)\\rVert_2 \\in (1\\pm \\varepsilon) \\lVert x-y\\rVert_2.$$\n\nThis is to say that $f$ approximately (up to the $(1\\pm \\epsilon)$ factor) preserves pairwise distances of the $m$ points, while drastically decreasing the dimensionality of the data.\n\nI'm interested if there is a \"JL-type\" result for torus $\\mathbb{T}:= \\mathbb{R}/\\mathbb{Z}$.\nOne can try to take the $f$ that exists from normal JL, and post-process it with reduction modulo 1.\nThis has the issue that reduction modulo 1 seems far from a quasi-isometry, i.e. if $x\\mapsto x\\bmod 1$ returns a representative in the equivalence class $[0,1)$, then the points $1-\\eta, 1+\\eta$ are heavily distorted by reduction modulo 1.\n\nThat being said, it seems plausible that these \"problematic\" points can be ignored somehow.\nJL transforms are often randomized mappings, and most points are likely not randomly mapped to a point extremely close …",
+  "lean": "theorem main :\n    ∃ C : ℝ, 0 < C ∧ ∀ (m N : ℕ), 2 ≤ m → ∀ ε : ℝ, 0 < ε → ε < 1 →\n    ∀ x : Fin m → Tor N, ∃ n : ℕ, n ≤ ⌈C * Real.log m / ε^2⌉₊ ∧\n    ∃ f : Tor N → Tor n, ∀ i j,\n      (1-ε) * rho (x i) (x j) ≤ rho (f (x i)) (f (x j)) ∧\n      rho (f (x i)) (f (x j)) ≤ (1+ε) * rho (x i) (x j)",
+  "solution": {
+    "problem_id": "mo-429876",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224437",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T12:48:26.036038+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:01:18Z"
+}

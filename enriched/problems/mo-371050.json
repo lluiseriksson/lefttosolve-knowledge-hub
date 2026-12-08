@@ -1,0 +1,37 @@
+{
+  "id": "mo-371050",
+  "title": "What is the completion of $L^\\infty$ in the dual of BV?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/371050",
+  "module": "OMAStatements.S_mo_371050",
+  "file": "statements/mo-371050.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-371050.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Every $f \\in L^\\infty([0,1])$ induces a continuous linear functional on BV via $g \\mapsto \\int f g \\mathrm{d}x$. I believe $L^\\infty([0,1])$ is also separable in BV$^\\ast$, while BV$^\\ast$ is not separable, so it cannot be the case the BV$^\\ast$ completion of $L^\\infty([0,1])$ is all of BV$^\\ast$.\n\nIs there a nice characterization of the BV$^\\ast$ completion of $L^\\infty([0,1])$?",
+  "lean": "theorem main : ∃ J : LInf →ₗ[ℝ] C(I, ℝ),\n    (∀ f t, J f t = ∫ x in 0..(t : ℝ), f x) ∧\n    (∀ f, ‖J f‖ = dualNorm f) ∧\n    closure (Set.range J) = {F | F (0 : I) = 0}",
+  "solution": {
+    "problem_id": "mo-371050",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180347#proofs/mo-371050.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T12:54:55.768435+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:01:40Z"
+}

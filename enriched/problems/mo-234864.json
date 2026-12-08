@@ -1,0 +1,37 @@
+{
+  "id": "mo-234864",
+  "title": "About Renyi entropy",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/234864",
+  "module": "OMAStatements.S_mo_234864",
+  "file": "statements/mo-234864.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-234864.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If one is given a joint probability distribution over a finite set of discrete random variables then I guess there a notion of $\\alpha-$Renyi entropy defined for it as $S_\\alpha (X_1,..,X_n) = \\frac{1}{1-\\alpha} \\log ( \\sum_{a_1,..,a_n} p_{X_1,..,X_n}^\\alpha (X_1 = a_1,..,X_n = a_n ) )$\n\n• Can the sum in the above is read as taking the trace of the $\\alpha$ power of some density matrix? \n\n• Lets say the joint probability distribution is given as a probabilistic graphical model. Now given such a graph one can split it into sub-graphs and look at the joint distributions of each of these subgraphs. So one presumably has the $S_\\alpha$ defined for each of these subgraphs. Do we have any relation between $S_\\alpha (graph)$ and $\\sum_{subgraphs} S_\\alpha (subgraphs)$? (consider that the decomposition could be into disjoint parts or not)",
+  "lean": "theorem main :\n    (∀ α : ℝ, 0 < α → α ≠ 1 → ∀ (m n : ℕ) (p : Fin m → ℝ) (q : Fin n → ℝ),\n      (∀ i, 0 ≤ p i) → ∑ i, p i = 1 → (∀ j, 0 ≤ q j) → ∑ j, q j = 1 →\n      renyi α (fun x : Fin m × Fin n => p x.1 * q x.2) = renyi α p + renyi α q) ∧\n    (∃ P : Fin 2 × Fin 2 → ℝ, (∀ x, 0 ≤ P x) ∧ ∑ x, P x = 1 ∧\n      renyi 2 P > renyi 2 (fun i => ∑ j, P (i, j)) + renyi 2 (fun j => ∑ i, P (i, j)))",
+  "solution": {
+    "problem_id": "mo-234864",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227263",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T12:56:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:00:54Z"
+}

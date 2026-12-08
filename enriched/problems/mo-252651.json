@@ -1,0 +1,36 @@
+{
+  "id": "mo-252651",
+  "title": "Combinatorial identity of Derivatives of super-Gaussian function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/252651",
+  "module": "OMAStatements.S_mo_252651",
+  "file": "statements/mo-252651.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-252651.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An asymptotic expansion I stumbled upon has real numbers $c^\\alpha_{ij}$ as coefficients, where $i, j \\in \\mathbb{N}_0$ are non-negative integers and $\\alpha \\in \\mathbb{N}_0^n$ is a multi-index. They are defined as follows. First define $\\theta \\in (0, 1]$ the radially symmetric function\n$$E_\\theta(\\xi) := e^{-\\theta|\\xi|^{2m}}$$\non $\\mathbb{R}^n$. Now $c_{ij}^\\alpha$ is defined by\n$$c_{ij}^\\alpha := \\int_0^1 \\theta^i (1-\\theta)^j D^\\alpha\\{E_\\theta * E_{(1-\\theta)}\\}(0) \\,\\mathrm{d} \\theta,$$\nwhere $D^\\alpha = D_1^{\\alpha_1} \\cdots D_n^{\\alpha_n}$ denotes differentiation by the multi-index $\\alpha$ and $*$ denotes convolution. \n\nQuestion: What is an explicit formula for the $c_{ij}^\\alpha$?\n\nThe expression $D^\\alpha\\{E_\\theta * E_{(1-\\theta)}\\}(0)$ alone is easily seen to be of the form\n$$ \\int_{\\mathbb{R}^n} e^{-|\\xi|^{2m}} P_\\alpha(\\xi, \\theta) \\mathrm{d} \\xi,$$\nwhere $P_\\alpha(\\xi, \\theta)$ is some polynomial in $\\theta$ and $\\xi$, depending on $\\alpha$. Because the integral ends up being essentially a Gamma integral times an integral of a polynomial over a sphere, one sees that only those terms in $P_\\alpha(\\xi, \\theta)$ are relevant that are of the form $|\\xi|^{2k}\\theta^l$ …",
+  "lean": "theorem main :\n    ∀ (n m i j : ℕ), 0 < n → 0 < m → ∀ dirs : List (Fin n),\n      coefficient m i j dirs = explicitValue m i j dirs",
+  "solution": {
+    "problem_id": "mo-252651",
+    "handle": "AnkeE347",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179963#proofs/mo-252651.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T12:44:56.678102+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:01:30Z"
+}

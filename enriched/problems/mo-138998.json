@@ -1,0 +1,37 @@
+{
+  "id": "mo-138998",
+  "title": "May a globally bounded G-function have a logarithmic branching? (On a conjecture of Ruzsa)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/138998",
+  "module": "OMAStatements.S_mo_138998",
+  "file": "statements/mo-138998.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-138998.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By a \"globally bounded $G$-function,\" following G. Christol, I will mean a solution to a (minimal) linear differential equation on $\\mathbb{P}^1$ (then necessarily of the Fuchsian type and with rational exponents), which is regular at $x = 0$, has a Taylor expansion in $O_{K,S}[[x]]$, and has a positive radius of convergence at each place of $K$, where $O_{K,S}$ is the ring of integers of a number field localized at a finite set $S$ of primes. In other words, the coefficients are required to be $S$-integral, excluding the typical examples of $G$-functions with logarithmic branching: the polylogarithms.\n\nQuestion. May a globally bounded $G$-function have a logarithmic branch point? (I.e., a logarithmic term in the asymptotic expansion near a singular point of the Fuchsian differential equation.)\n\nFor example, algebraic functions are globally bounded by Eisenstein's theorem, and they only admit algebraic branching (Puiseux expansions at every point). \n\nMore generally, the diagonals of a rational function in several variables are globally bounded $G$-functions. (They in fact satisfy a Picard-Fuchs differential equation for periods of the complement of an algebraic hypersurface. See, …",
+  "lean": "theorem main : ∃ (a : ℕ → ℤ) (r : ℚ), 0 < r ∧ RationalDiagonal a ∧\n    (∃ M : ℝ, ∀ n, |(a n : ℝ)| * (r : ℝ) ^ n ≤ M) ∧\n    (∃ p q u : Polynomial ℚ, p ≠ 0 ∧ p.eval r = 0 ∧\n      (p : PowerSeries ℚ) * theta (theta (series a)) +\n      (q : PowerSeries ℚ) * theta (series a) + (u : PowerSeries ℚ) * series a = 0) ∧\n    ∃ c d : ℝ, 0 < c ∧ Tendsto\n      (fun x : ℝ => (∑' n : ℕ, (a n : ℝ) * ((r : ℝ) * x) ^ n) +\n        c * Real.log (1 - x)) (𝓝[<] 1) (𝓝 d)",
+  "solution": {
+    "problem_id": "mo-138998",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180347#proofs/mo-138998.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T12:53:55.175253+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:01:14Z"
+}

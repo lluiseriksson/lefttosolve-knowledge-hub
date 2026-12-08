@@ -1,0 +1,36 @@
+{
+  "id": "mo-172825",
+  "title": "A question on existence of solutions of a linear ODE system",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/172825",
+  "module": "OMAStatements.S_mo_172825",
+  "file": "statements/mo-172825.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-172825.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am working on a problem of harmonic functions on surfaces, and in one step I got the following system of ODEs with prescribed asymptotes. I was wondering what methods could give us the existence or non-existence, thank you very much.\n\nFor $r$ large enough, we want a solution to\n\\begin{equation*}\n\\begin{cases}\n-\\frac{u''}{u}+w''\\geq-C,\\\\\n-\\frac{u''}{u}+\\frac{u'}{u}w'\\geq-C,\\\\\n\\\\\nu(r)= O(e^{-r^{2+\\epsilon}}),\\\\\n%|w(r)|= O(r^{1+\\delta}),\\\\\n\\limsup |r^{-1-\\delta} w(r)|>0,\\\\\n\\end{cases}\n\\end{equation*}\nwhere $\\epsilon>0,\\delta>0$ are small constants.",
+  "lean": "theorem main :\n    ∀ ε δ : ℝ, 0 < ε → 0 < δ →\n      ¬ ∃ (u w : ℝ → ℝ) (C R : ℝ),\n        (∀ r > R, DifferentiableAt ℝ u r ∧ DifferentiableAt ℝ (deriv u) r) ∧\n        (∀ r > R, DifferentiableAt ℝ w r ∧ DifferentiableAt ℝ (deriv w) r) ∧\n        (∀ r > R, u r ≠ 0) ∧\n        (∀ r > R, -(deriv (deriv u) r) / u r + deriv (deriv w) r ≥ -C) ∧\n        (∀ r > R, -(deriv (deriv u) r) / u r +\n          (deriv u r / u r) * deriv w r ≥ -C) ∧\n        u =O[atTop] (fun r : ℝ => Real.exp (-(r ^ (2+ε)))) ∧\n        GrowthCondition w δ",
+  "solution": {
+    "problem_id": "mo-172825",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226154",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T12:48:21.903296+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:01:26Z"
+}

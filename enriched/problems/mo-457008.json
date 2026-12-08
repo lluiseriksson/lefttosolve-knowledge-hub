@@ -1,0 +1,37 @@
+{
+  "id": "mo-457008",
+  "title": "Convergence of the Gaussian integral on $\\mathcal{E}'$ for a mapping supported on $L^2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/457008",
+  "module": "OMAStatements.S_mo_457008",
+  "file": "statements/mo-457008.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-457008.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F : L^2(S^1) \\to L^2(S^1)$ be a (nonlinear) mapping such that\n\\begin{equation}\n\\lVert F(f) \\rVert \\leq \\lVert f \\rVert\n\\end{equation}\nfor all $f \\in L^2(S^1)$. For the space of smooth periodic functions $\\mathcal{E}(S^1)$, we know that\n\\begin{equation}\n\\mathcal{E}(S^1) \\subset L^2(S^1) \\subset \\mathcal{E}'(S^1).\n\\end{equation}\n\nBy the Minlos theorem, there exists a unique Gaussian measure $d\\mu$ on $\\mathcal{E}'(S^1)$ such that\n\\begin{equation}\ne^{-\\lVert f \\rVert^2}=\\int_{\\mathcal{E}'(S^1)}e^{iT(f)} d\\mu(T)\n\\end{equation}\nfor all $f \\in \\mathcal{E}(S^1)$.\n\nLet $P_N$ be the projection mapping defined by\n\\begin{equation}\n(P_N g)(x):=\\sum_{k=-N}^N e^{2\\pi ikx}\\int_{-1}^1 g(y) e^{-2\\pi iky} dy\n\\end{equation}\nfor $g \\in L^2(S^1)$. Then, $P_N$ may be extended to $\\mathcal{E}'(S^1)$ by dual pairing.\n\nIt is clear that for each $N \\in \\mathbb{N}$,\n\\begin{equation}\n\\mathcal{F}_N:=\\int_{\\mathcal{E}'(S^1)} F\\bigl(P_N T \\bigr) d\\mu(T)\n\\end{equation}\nis an well-defined element of $L^2(S^1)$ due to the above assumption for $F$.\n\nNow, if we set $F(T)=0$ for $T \\in \\mathcal{E}'(S^1)- L^2(S^1)$, we have\n\\begin{equation}\n\\mathcal{F}:=\\int_{\\mathcal{E}'(S^1)} F(T) d\\mu(T)= \\int_{L^2(S^1)} F(f) …",
+  "lean": "theorem main : ∀ F : H → H, (∀ v, ‖F v‖ ≤ ‖v‖) →\n    (∀ n, Integrable (fun x => F (cutoff n x)) white) →\n    Integrable (extended F) white → ∀ ℓ : H →L[ℝ] ℝ,\n    Tendsto (fun n => ℓ (∫ x, F (cutoff n x) ∂white)) atTop\n      (𝓝 (ℓ (∫ x, extended F x ∂white)))",
+  "solution": {
+    "problem_id": "mo-457008",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180347#proofs/mo-457008.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T12:54:59.696388+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:01:08Z"
+}

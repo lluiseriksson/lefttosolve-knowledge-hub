@@ -1,0 +1,36 @@
+{
+  "id": "mo-393920",
+  "title": "Continuity of left regular representation on space of continuous functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/393920",
+  "module": "OMAStatements.S_mo_393920",
+  "file": "statements/mo-393920.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393920.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am teaching a course on locally compact groups and their representation theory and I am at a point where I would like to introduce continuous representations as generally as possible and provide meaningful examples. The end goal is of course to introduce the left [right] regular representation of $G$ on $L^2(G) = L^2(G, \\mu; \\mathbb{C})$, where $G$ is locally compact and $\\mu$ is Haar measure, but I was hoping to be able to start with other (non-Hilbert) function spaces which might be more natural from a purely topological perspective—for instance, the space $C(G) = C(G; \\mathbb{C})$ of continuous complex-valued functions on $G$, equipped with the compact-open topology, and where the action of $G$ is by left (or right) translation. However, I'm not nearly familiar enough with (or sufficiently well-versed in) the compact-open topology to prove that this action is actually continuous—or to discern whether it is only continuous for certain (e.g., locally compact) $G$. I thought I had an argument for compact $G$ but I know realize that it was incomplete. A reference would be greatly appreciated.\n\nEven if the action on $C(G)$ should turn out to not be continuous in general, this …",
+  "lean": "theorem main :\n    (∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (f : C(G, ℂ)),\n      Continuous fun g : G =>\n        (⟨fun x => f (g⁻¹ * x), by fun_prop⟩ : C(G, ℂ))) ∧\n    (∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G],\n      Continuous fun p : G × C(G, ℂ) =>\n        (⟨fun x => p.2 (p.1⁻¹ * x), by fun_prop⟩ : C(G, ℂ)))",
+  "solution": {
+    "problem_id": "mo-393920",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227130",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T12:48:23.588266+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:01:23Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-262829",
+  "title": "Linear combinations of low-degree polynomials with agreement guarantee",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/262829",
+  "module": "OMAStatements.S_mo_262829",
+  "file": "statements/mo-262829.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-262829.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{F}$ be a finite field of odd characteristic and let $f:\\mathbb{F}_{\\leq d}[x,y]\\rightarrow\\mathbb{Z}$ map bivariate polynomials over $\\mathbb{F}$ of degree at most $d\\ll|\\mathbb{F}|$ to the integers. Suppose $f$ is not identically zero. Suppose furthermore that for any line $\\ell\\subset\\mathbb{F}^2$ and univariate $P$ defined on $\\ell$: $$\\sum_{Q:Q|_\\ell=P}f(Q)=0,$$\nwhere the sum is over bivariate $Q\\in\\mathbb{F}_{\\leq d}[x,y]$ which, when restricted to $\\ell$, equal $P$. Can one prove in this case, that $\\text{Supp}(f)=\\{Q\\in\\mathbb{F}_{\\leq d}[x,y]:f(Q)\\neq0\\}$ must be large? \n\nIt is possible to show that $|\\text{Supp}(f)|$ must be at least roughly $|\\mathbb{F}|^2/d$ using that distinct $Q,Q'$ cannot agree on more than $d$ lines. However, I'm hoping a better bound (i.e., a bound which grows with $d$) might be possible as the linear conditions seem to give quite a bit more information than this \"low-agreement\" argument uses. A good bound in the special case when $f:\\mathbb{F}_{\\leq d}[x,y]\\rightarrow\\{0,\\pm 1\\}$ would also be interesting.",
+  "lean": "theorem main :\n    (∀ (K : Type) [Field K] [Fintype K], Odd (Fintype.card K) →\n      ∀ (d : ℕ) (f : Biv K →₀ ℤ), d < Fintype.card K → f ≠ 0 →\n      (∀ Q ∈ f.support, DegreeAtMost d Q) → Balanced f →\n      (Fintype.card K)^2 ≤ d * (f.support.card - 1)) ∧\n    (∀ (k K : Type) [Field k] [Fintype k] [Field K] [Fintype K] [Algebra k K],\n      Odd (Fintype.card K) → 2 * Fintype.card k < Fintype.card K →\n      ∃ f : Biv K →₀ ℤ, f ≠ 0 ∧ Balanced f ∧\n        (∀ Q ∈ f.support, DegreeAtMost (2 * Fintype.card k) Q) ∧\n        (∀ Q, f Q = 0 ∨ f Q = 1 ∨ f Q = -1) ∧\n        Fintype.card k * f.support.card ≤ 4 * (Fintype.card K)^2)",
+  "solution": {
+    "problem_id": "mo-262829",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180347#proofs/mo-262829.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T12:54:13.680431+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:00:40Z"
+}

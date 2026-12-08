@@ -1,0 +1,37 @@
+{
+  "id": "mo-458602",
+  "title": "Efficient multiplication of Cayley-Dickson numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/458602",
+  "module": "OMAStatements.S_mo_458602",
+  "file": "statements/mo-458602.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458602.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question was already asked here, but doesn't have any meaningful answer, hence I'd like to re-post it.\n\nAssuming that we have an algebra with conjugation, we can use Cayley-Dickson construction to define an algebra on pairs:\n\n$$\n(a, b)^* = (a^*,-b), \\\\\n(a,b)(c,d) = (ac-d^*b, da+bc^*).\n$$\nIt is well known that, starting with real numbers, we can construct complex numbers, quaternions, octonions, etc with this. Hence, on $n$-th step we have an $2^n$-dimensional space with this weird multiplication operation defined.\n\nThat said, assume that $2$ Cayley-Dickson hypercomplex numbers are represented by a vector of $2^n$ numbers each. Is it possible to compute their product faster than $O(4^n)$, that is, in a sub-quadratic time?\n\nI imagine that some potentially simpler way to do it would be to reduce the multiplication of $2$ numbers to $3$ recursive multiplications instead of $4$, similarly to what happens in Karatsuba and Strassen algorithms, so that the runtime of a single multiplication is $O(3^n)$. One other possibility could be some transform, similar in nature to the fast Fourier transform, that reduces Cayley-Dickson multiplication to a coordinate-wise multiplication in some …",
+  "lean": "theorem main : ∃ r : ℝ, 0 < r ∧ r < 4 ∧ ∃ C : ℕ, ∀ n : ℕ, ∃ k : ℕ, (k : ℝ) ≤ C * r^n ∧\n    Circuit k (fun p : Level n × Level n => product n p.1 p.2)",
+  "solution": {
+    "problem_id": "mo-458602",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180347#proofs/mo-458602.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T12:55:01.660647+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:01:06Z"
+}

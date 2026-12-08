@@ -1,0 +1,37 @@
+{
+  "id": "mo-348760",
+  "title": "Natural class of QF-2 quiver algebras giving a categorification of maps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/348760",
+  "module": "OMAStatements.S_mo_348760",
+  "file": "statements/mo-348760.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-348760.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For several combinatorial objects (for example Dyck paths, subsets, integer compositions...) there is some nice \"categorification\" of them via quivers. That is there is a bijection from those combinatorial objects to quiver algebras that have nice properties. \n\nI wonder what such a nice categorification might be for the maps $f : \\{1,...,n \\} \\rightarrow \\{1,...,n \\}$.\n\nThere is one obvious thing to do, but it does not lead to very nice quiver aglebras. namely let $Q_f$ be the graph of $f$ and $A_f=kQ_f /J^2$, the radical square zero algebra with quiver $Q_f$. This algebra is not nice, since the quiver $Q_f$ is in general disconencted and it has no interesting homological properties except in some small cases. \n\n Question: Is there a nice categorification of maps via connected (!) quiver algebras $A$ such that that the algbras $A$ are quasi-frobenius 2 algebras (meaning all indecomposable projective modules have simple socles) such that we have $soc(P_i)=S_{f_i}$, when $A$ has indecomposable projective modules $P_i$ (with simple tops $S_i$) for $i=1,...,n$.\n\nNote that in this case $A$ would be a Frobenius algebra iff $f$ is a bijection.\n\nMy example above with the $Q_f$ has this …",
+  "lean": "theorem main : ∀ (K : Type) [Field K] (n : ℕ), 0 < n → ∀ f : Fin n → Fin n,\n    ∃ (A : Type) (_ : Ring A) (_ : Algebra K A) (_ : Module.Finite K A)\n      (e : Fin n → A) (q : A →ₐ[K] (Fin n → K)), realizes f e q",
+  "solution": {
+    "problem_id": "mo-348760",
+    "handle": "titxue",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180281#proofs/mo-348760.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T12:52:15.419429+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:01:44Z"
+}

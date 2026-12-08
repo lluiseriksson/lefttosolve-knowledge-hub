@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2303.14266",
+  "title": "Equivariant Segre and Verlinde invariants for Quot schemes",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2303.14266",
+  "module": "OMAStatements.S_arxiv_2303_14266",
+  "file": "statements/arxiv-2303.14266.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2303.14266.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Apart from it, we conjecture an equivariant symmetry between two different Segre series building again on previous work. Based on empirical data and additional structural results, we conjecture the equivariant Segre-Verlinde correspondence and the Segre-Segre symmetry analogous to the one for $\\mathbb{C}^2$.\n\nThe problem of studying the two seemingly unrelated sets of invariants forming the Segre and the Verlinde series has gone through multiple different adaptations including a version for the virtual geometries of Quot schemes on surfaces and Calabi-Yau fourfolds. Our work is the first one to address the equivariant setting for both $\\mathbb{C}^2$ and $\\mathbb{C}^4$ by examining higher degree contributions which have no compact analogue. (1) For $\\mathbb{C}^2$, we work mostly with virtual geometries of Quot schemes. After connecting the equivariant series in degree zero to the existing results of the first author for compact surfaces, we extend the Segre-Verlinde correspondence to all degrees and to the reduced virtual classes. Apart from it, we conjecture an equivariant symmetry between two different Segre series building again on previous work. (2) For $\\mathbb{C}^4$, we give further motivation for the definition of the Verlinde series. Based on empirical data and additional structural results, we conjecture the equivariant …",
+  "lean": "theorem main : ∀ (n N k : ℕ) (r : ℤ), 0 < n → 0 < N → 0 < k → r ≠ 0 →\n    (descPochhammer ℤ (k - 1)).smeval ((n : ℤ) * r - 1) *\n        Ring.choose ((n : ℤ) * r - (k : ℤ)) (n * N - 1) =\n      (descPochhammer ℤ (k - 1)).smeval ((n : ℤ) * (r - (N : ℤ))) *\n        Ring.choose ((n : ℤ) * r - 1) (n * N - 1)",
+  "solution": {
+    "problem_id": "arxiv-2303.14266",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227258",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-08T12:56:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:01:31Z"
+}

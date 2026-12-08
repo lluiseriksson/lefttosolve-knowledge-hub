@@ -1,0 +1,36 @@
+{
+  "id": "mo-211693",
+  "title": "About norm on $H^{\\frac 12}(M \\times \\{0,1\\})$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/211693",
+  "module": "OMAStatements.S_mo_211693",
+  "file": "statements/mo-211693.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-211693.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X=M \\times \\{0,1\\}$ with $M$ a smooth compact manifold without boundary. \n\nDefine the fractional Sobolev space $H^{\\frac 12}(X) = (L^2(X), H^1(X))_{\\frac 12}$, as the real interpolation space midway between $H^1$ and $L^2$.\n\nIs it true that\n$$\\lVert u \\rVert_{H^{\\frac 12}(X)}^2 = \\lVert u(\\cdot,0) \\rVert_{H^{\\frac 12}(M)}^2 + \\lVert u(\\cdot,1) \\rVert_{H^{\\frac 12}(M)}^2$$\nwhenever $u \\in H^{\\frac 12}(X)$? The norm is defined through the interpolation method (say the J method).\n\nIt seems intuitively true but I don't see how to make it rigorous?",
+  "lean": "theorem main :\n    ∀ {A₀ A₁ : Type*}\n      [NormedAddCommGroup A₀] [NormedSpace ℝ A₀]\n      [NormedAddCommGroup A₁] [NormedSpace ℝ A₁]\n      (ι : A₁ →ₗ[ℝ] A₀) (θ : ℝ) (u₀ u₁ : A₀),\n      j2NormSqProd ι θ (u₀, u₁) = j2NormSq ι θ u₀ + j2NormSq ι θ u₁ ∧\n      k2NormSqProd ι θ (u₀, u₁) = k2NormSq ι θ u₀ + k2NormSq ι θ u₁",
+  "solution": {
+    "problem_id": "mo-211693",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227284",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T12:56:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:01:38Z"
+}

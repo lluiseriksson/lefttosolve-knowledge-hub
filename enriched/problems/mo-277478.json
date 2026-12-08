@@ -1,0 +1,36 @@
+{
+  "id": "mo-277478",
+  "title": "Splitting of a random variable",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/277478",
+  "module": "OMAStatements.S_mo_277478",
+  "file": "statements/mo-277478.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277478.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Can we characterize the laws of n-uple real random variables $(X_1...X_n)$ so that for any random variable Y which has the same law as the sum of the $X_i$ there exists a n tuple of functions $(f_i)_i$ and a random vector W independent from the $X_i$ such that the vector $(f_i(Y,W))_i$ has the same law as the random vector $(X_1, ... , X_n)$ and the sum of the $f_i(Y,W)$ is equal to Y ? (Hence a splitting of Y)\n\nI know that if X is a vector of random gaussian independent variables this is true, but is there any other examples and can we describe all the possible examples ? If anybody has a reference it would be great. \n\nThanks",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n → ∀ μ : Measure (Fin n → ℝ), IsProbabilityMeasure μ →\n    ∃ f : ℝ → ℝ → (Fin n → ℝ), Measurable (Function.uncurry f) ∧ (∀ y w, ∑ i, f y w i = y) ∧\n      ((μ.map (fun x : Fin n → ℝ => ∑ i, x i)).prod (volume.restrict (Set.Icc (0:ℝ) 1))).map\n        (Function.uncurry f) = μ",
+  "solution": {
+    "problem_id": "mo-277478",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227253",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T12:56:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:01:03Z"
+}
