@@ -1,0 +1,36 @@
+{
+  "id": "mo-194603",
+  "title": "Does the invariant from resolution of singularities provide a Whitney stratification?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/194603",
+  "module": "OMAStatements.S_mo_194603",
+  "file": "statements/mo-194603.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-194603.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The topic of Whitney stratifications came up in a lecture, and the general procedure in the examples was to decompose the singular locus of the variety into the strata starting with the \"worst\" ones. On the Whitney Umbrella for example (defined by $x^2+yz^2$ say), one would want the origin, the punctured y-axis, and the smooth locus as the Whitney strata (as opposed to just the y-axis and the smooth locus). \n\nI know that algebraic varieties have a Whitney stratification. I was wondering if the following idea works for providing a Whitney stratification for algebraic varieties over an algebraically closed field in characteristic 0:\n\nUsing the desingularization invariant from Bierstone and Milman in http://arxiv.org/pdf/math/0702375.pdf for example, we can define a tuple $inv(x) = (\\nu_1(x),s_1(x),...,\\nu_k(x),s_k(x),\\nu_{k+1}(x))$ at a point $x$ in our variety $X$. Since the computation is in year 0 (as per the language of the literature on the topic), all the $s_i(a)=0$ since they count exceptional divisors from blowings-up during the desingularization process. The point is that the invariant measures (in a sense) the worst singularities. If we define the strata by $X_a=\\{x\\in X: …",
+  "lean": "theorem main :\n    Irreducible original ∧\n    (∀ p : Point, MvPolynomial.eval (coordinates p) original = equation p) ∧\n    (toNewCoordinates.comp fromNewCoordinates = AlgHom.id ℂ Ambient) ∧\n    (fromNewCoordinates.comp toNewCoordinates = AlgHom.id ℂ Ambient) ∧\n    (MvPolynomial.pderiv 0 (MvPolynomial.pderiv 0 original) = 2 * (z + 6 * x ^ 2)) ∧\n    (toNewCoordinates original = shifted) ∧\n    (∀ p : Point, MvPolynomial.eval ![p.1, p.2.1 + 6 * p.1 ^ 2, p.2.2] shifted = equation p) ∧\n    (∀ q : Ambient, ∀ u s : ℂ,\n      MvPolynomial.eval ![u, s] (onContact q) = MvPolynomial.eval ![u, 0, s] q) ∧\n    (∀ s : ℂ, Ideal.map (restrictionToGerm s) coefficientIdeal =\n      Ideal.span {algebraMap Contact (Germ s) (a ^ 6)}) ∧\n    (jet (List.replicate 5 (0 : Fin 2)) (a ^ 6) = 720 * a) ∧\n    terminalIdeal = ⊥ ∧\n    (∀ p : Point, equation p = 0 → ∃! v : Invariant, yearZeroValue p v) ∧\n    ({p | yearZeroValue p regularValue} = {p | equation p = 0 ∧ p ∉ axis}) ∧\n    ({p | yearZeroValue p [3, 0, 1, 0, ⊤]} = axis) ∧\n    ¬ WhitneyBAt {p | yearZeroValue p regularValue} {p | yearZeroValue p [3, 0, 1, 0, ⊤]} 0",
+  "solution": {
+    "problem_id": "mo-194603",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216099",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:19:33.180848+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:01:17Z"
+}

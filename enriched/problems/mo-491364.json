@@ -1,0 +1,36 @@
+{
+  "id": "mo-491364",
+  "title": "Uniqueness of the Schwarzian Derivative",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/491364",
+  "module": "OMAStatements.S_mo_491364",
+  "file": "statements/mo-491364.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491364.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall the Schwarzian derivative of a real or complex analytic function $f$, with the regularty condition $f'\\neq 0$, is defined as:\n\\begin{equation}\ns(f)=(\\frac{f''}{f'})'-\\frac{1}{2}(\\frac{f''}{f'})^2\n\\end{equation}\nThe Schwarzian derivative satisfies:\n\\begin{equation}\ns(f\\circ \\lambda)=(\\lambda')^2 s(f)\\circ \\lambda+ s(\\lambda) \\tag{$\\star$}\n\\end{equation}\nfor a change of variable $\\lambda$ with $\\lambda'\\neq 0$.\n\nMy question is about Uniqueness of the Schwarzian derivative. More precisely\nsuppose there is an operator on local analytic functions on a Riemann surface, denoted by $S$, that satisfies the equation $(\\star)$, is $S$ necessarily a constant multiple of the standard Schwarzian derivative?",
+  "lean": "theorem main : ∀ S : (ℂ → ℂ) → (ℂ → ℂ),\n    (∀ (U V : Set ℂ) (f lam : ℂ → ℂ), IsOpen U → IsOpen V →\n      AnalyticOnNhd ℂ lam U → AnalyticOnNhd ℂ f V → Set.MapsTo lam U V →\n      (∀ z ∈ U, deriv lam z ≠ 0) → (∀ w ∈ V, deriv f w ≠ 0) →\n      ∀ z ∈ U, S (f ∘ lam) z = (deriv lam z) ^ 2 * S f (lam z) + S lam z) →\n    ∃ c : ℂ, ∀ (U : Set ℂ) (f : ℂ → ℂ), IsOpen U → AnalyticOnNhd ℂ f U →\n      (∀ z ∈ U, deriv f z ≠ 0) → ∀ z ∈ U, S f z = c * schwarzian f z",
+  "solution": {
+    "problem_id": "mo-491364",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130792",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T17:27:58.458748+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:01:39Z"
+}

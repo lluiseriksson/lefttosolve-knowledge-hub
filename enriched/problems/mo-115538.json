@@ -1,0 +1,36 @@
+{
+  "id": "mo-115538",
+  "title": "derivative of conditional expectation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/115538",
+  "module": "OMAStatements.S_mo_115538",
+  "file": "statements/mo-115538.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-115538.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $H:\\Omega\\times X\\mapsto Y$\nfor some borel subset $X\\subset \\mathbf{R}$, Euclidean space $Y$, and probability space $(\\Omega, \\mathcal{F},P)$.\nFurther suppose that $H$ is $C^1$ for each fixed $\\omega\\in\\Omega$, and measurable for each $x\\in X$.\n\nLet $\\mathcal G\\subset \\mathcal{F}$ be a sub-$\\sigma$-algbebra, and let $\\hat E$ denote the regular conditional expectation in the sense of Dynkin and Evstigneev or the conditional expectation of random integrands in the sense of Castaing and Ezzaki.\n\nHow do we know \n\n1) If $\\frac{\\partial H}{\\partial x}\\hat E[H(\\cdot, x)|\\mathcal G]$ exists for each $x$ a.s.\n\n2)When is $$\\frac{\\partial H}{\\partial x}\\hat E[H(\\cdot, x)|\\mathcal G]=\\hat E[\\frac{\\partial H}{\\partial x}H(\\cdot, x)|\\mathcal G]$$ a.s. \n\n3) When is $$\\frac{\\partial H}{\\partial x}\\hat E[H(\\cdot, x)|\\mathcal G]_{x=u(\\cdot)}=\\hat E[\\frac{\\partial H}{\\partial x}H(\\cdot, u(\\cdot))|\\mathcal G]$$ a.s whenever $u:\\Omega\\rightarrow X$ is $\\mathcal G$-measurable?",
+  "lean": "theorem main : ∀ {Ω E : Type} [mΩ : MeasurableSpace Ω] [StandardBorelSpace Ω] [Nonempty Ω]\n    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n    [SecondCountableTopology E] [MeasurableSpace E] [BorelSpace E]\n    (P : Measure Ω) [IsProbabilityMeasure P] (m : MeasurableSpace Ω),\n  letI : MeasurableSpace Ω := mΩ;\n  m ≤ mΩ →\n  ∀ (H D : ℝ × Ω → E) (M : Ω → ℝ), Measurable H → Measurable D → Integrable M P →\n    (∀ t ω, HasDerivAt (fun s => H (s, ω)) (D (t, ω)) t) →\n    (∀ t ω, ‖H (t, ω)‖ ≤ M ω ∧ ‖D (t, ω)‖ ≤ M ω) →\n    let F := fun ω t => ∫ y, H (t, y) ∂condExpKernel (mΩ := mΩ) P m ω;\n    let G := fun ω t => ∫ y, D (t, y) ∂condExpKernel (mΩ := mΩ) P m ω;\n    (∀ t, (fun ω => F ω t) =ᵐ[P] P[fun ω => H (t, ω) | m]) ∧\n    (∀ t, (fun ω => G ω t) =ᵐ[P] P[fun ω => D (t, ω) | m]) ∧\n    (∀ᵐ ω ∂P, ∀ t, HasDerivAt (F ω) (G ω t) t) ∧\n    ∀ u : Ω → ℝ, Measurable[m, borel ℝ] u →\n      (fun ω => G ω (u ω)) =ᵐ[P] P[fun ω => D (u ω, ω) | m]",
+  "solution": {
+    "problem_id": "mo-115538",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/28145#proofs/mo-115538.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:49:55.317289+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:01:34Z"
+}

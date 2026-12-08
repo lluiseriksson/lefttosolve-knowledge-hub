@@ -1,0 +1,37 @@
+{
+  "id": "mo-248550",
+  "title": "Conditions for Isomorphism Classes of Objects in Category to Be Sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/248550",
+  "module": "OMAStatements.S_mo_248550",
+  "file": "statements/mo-248550.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-248550.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the field of alg. geo. that I'm studying lately, category theory language is employed but not with the highest level of precision. The lack of precision does not obstruct or obfuscate the theory much, but I am a bit curious. One of the ideas used in this discipline is the notion of isomorphism classes of objects in a category C. I have already deduced that C must be locally small and must have fibered products.\n\nHowever, there is the further assumption in the text I'm reading that the isomorphism classes described above are in fact sets. Any idea what the necessary, sufficient, or necessary&sufficient conditions on C would be to force isomorphism classes of objects of C to be sets?",
+  "lean": "theorem main :\n    (∀ (C : Type u) [Category.{v} C] [LocallySmall.{w} C],\n      Small.{w} (Skeleton C) ↔\n        (∃ (ι : Type w) (X : ι → C), ∀ Y : C, ∃ i, Nonempty (X i ≅ Y))) ∧\n    (∀ (C : Type u) [Category.{v} C],\n      Small.{w} C ↔ Small.{w} (Skeleton C) ∧\n        ∀ Y : C, Small.{w} {X : C // Nonempty (X ≅ Y)}) ∧\n    (LocallySmall.{w} Ordinal.{w} ∧ HasPullbacks Ordinal.{w} ∧\n      ¬ Small.{w} (Skeleton Ordinal.{w}))",
+  "solution": {
+    "problem_id": "mo-248550",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209010",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T22:02:23.002048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:01:31Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-270303",
+  "title": "How to calculate the Lauricella function of type A by using matlab?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "unformalized",
+  "category": "unformalized",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 0,
+  "ref": "https://mathoverflow.net/questions/270303",
+  "module": "",
+  "file": "",
+  "line": 0,
+  "proofFile": "proofs/mo-270303.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does anyone know how to calculate the Lauricella hypergeometric function of type A with multiple variables by using Matlab?\n\nI saw in a paper that it's a function that can be computed directly by using a software supplied by Exton (2007). But I didn't find anything that is useful. \n\nThe Lauricella function of type A is given by\n\n$F_{A}^{(n)}(a,b_{1},\\ldots ,b_{n},c_{1},\\ldots ,c_{n};x_{1},\\ldots ,x_{n})=\\sum _{i_{1},\\ldots ,i_{n}=0}^{\\infty }{\\frac {(a)_{i_{1}+\\ldots +i_{n}}(b_{1})_{i_{1}}\\cdots (b_{n})_{i_{n}}}{(c_{1})_{i_{1}}\\cdots (c_{n})_{i_{n}}\\,i_{1}!\\cdots \\,i_{n}!}}\\,x_{1}^{i_{1}}\\cdots x_{n}^{i_{n}}~$\n\nhttps://en.wikipedia.org/wiki/Lauricella_hypergeometric_series\n\nDoes anyone knows? A lot of thanks!",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-270303",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228777",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T18:47:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:01:43Z"
+}

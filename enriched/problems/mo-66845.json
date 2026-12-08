@@ -1,0 +1,36 @@
+{
+  "id": "mo-66845",
+  "title": "A general Lipschtiz potential can be specified by a Gibbs specification ?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/66845",
+  "module": "OMAStatements.S_mo_66845",
+  "file": "statements/mo-66845.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-66845.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to consider one-dimensional system on the lattice $\\mathbb{L}=\\mathbb{N}$.\nLet be $A:(\\mathbb{S}^1)^{\\mathbb{L}}\\to\\mathbb{R}$ a lipschtiz potential. Consider the Ruelle operator \n$$\n\\mathcal{L}_{A}(\\psi)(x)=\\int_{\\mathbb{S}^1} e^{A(ax)} \\psi(ax)\\ da \n$$\nwhere $x\\in(\\mathbb{S}^1)^{\\mathbb{N}}$ and $ax=(a,x_1,x_2,\\ldots)\\in (\\mathbb{S}^1)^{\\mathbb{N}}$ and $da$ is the normalized Lebesgue measure on $\\mathbb{S}^1$. Let $\\mu$ the Gibbs measure constructed from $\\mathcal{L}_A$ in the standard way.\n\nLet $\\Lambda_n=[0,\\ldots,n]\\cap\\mathbb{Z}$ and $\\mathscr{T}_{\\Lambda_n}$ the external $\\sigma$-algebra as defined in the Georgii's book. \n\n Question. Is there any Gibbs specification \n$\\gamma=(\\gamma_{\\Lambda_n})_{n\\in\\mathbb{N}}$ such that\n\n$$\n\\mu(A|\\mathscr{T}_{\\Lambda_n})(x)=\\gamma_{\\Lambda_n}(A|x) \\quad \\mu-\\text{a.s.} ?\n$$ \n\nThe answer is simple if $A$ is a potential depending only on finite number of coordinates or other words, if $A$ is a short range potential. \n\nSince I am considering $A$ is lipschtiz, it seems reasonable to fix some configuration $\\omega_0\\in\\mathbb{S}^{\\mathbb{N}}$ and consider a sequence of truncated potentials as follows …",
+  "lean": "theorem main :\n    (letI : MetricSpace Config := PiCountable.metricSpace; LipschitzWith 2 potential) ∧\n    IsProbabilityMeasure target ∧ RuelleLaw target ∧\n    ∀ frozen : Config,\n      IsProbabilityMeasure cutLaw ∧ (∀ n : ℕ, GibbsLaw (n + 1) frozen cutLaw) ∧\n      ∀ ν : ℕ → Measure Config, (∀ n, IsProbabilityMeasure (ν n)) →\n        (∀ n : ℕ, GibbsLaw (n + 1) frozen (ν n)) → ¬ WeaklyConverges ν target",
+  "solution": {
+    "problem_id": "mo-66845",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216244",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:30:54.995461+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:01:13Z"
+}

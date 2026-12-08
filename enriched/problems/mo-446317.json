@@ -1,0 +1,37 @@
+{
+  "id": "mo-446317",
+  "title": "Find at least one square-boxed subcontinuum",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/446317",
+  "module": "OMAStatements.S_mo_446317",
+  "file": "statements/mo-446317.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446317.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a plane continuum is a closed, bounded,\nconnected subset of the plane.\nIt is non-degenerate if it contains at least two points.\n(We may sometimes just say \"continuum\" even if\nwe mean a non-degenerate one.)\n\nKevin Johnson asked if every plane continuum,\nwhich is not a line segment\nwith slope $1$ or $-1$, must cross a dyadic square.\n\n(By a line segment we mean a straight line segment.\nLinks given at the end.)\n\nThe present contributor asked if there is\na hereditarily square-boxed plane continuum\nwhich is not a line segment with slope $1$ or $-1$.\nThe question below is related.\n\nDefinition.\n\nLet $C$ be a closed, bounded subset of the plane.\nA bounding box for $C$ is a rectangle $B=[a,b]\\times[c,d]$\nthat contains $C$ and such that no smaller rectangle with\nvertical and horizontal sides contains $C$.\n\n(It follows that each side of $B$ intersects $C$.)\n\nWhen $B$ happens to be a square then we call $C$\nsquare-boxed.\n\nClearly if $J$ is a line segment with slope $1$ or $-1$\nthen every subcontinuum of $J$\nis also such a line segment and its bounding box\nmust be a square.\n(We say that $J$ is hereditarily square-boxed.)\n\nOn the other hand,\nif $D$ is the line segment connecting …",
+  "lean": "theorem main : ∀ C : Set (ℝ × ℝ), IsContinuum C → C.Nontrivial → IsHereditarilyIndecomposable C →\n    ∃ K ⊆ C, IsContinuum K ∧ K.Nontrivial ∧ boxWidth K = boxHeight K",
+  "solution": {
+    "problem_id": "mo-446317",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-carbon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215885",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:06:39.854428+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:01:22Z"
+}

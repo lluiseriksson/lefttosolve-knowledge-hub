@@ -1,0 +1,61 @@
+{
+  "id": "wp-brouwer-s-conjecture",
+  "title": "Brouwer's conjecture",
+  "source": "Wikipedia list (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 80,
+  "points": 75,
+  "ref": "https://en.wikipedia.org/wiki/Brouwer's_conjecture",
+  "module": "OMAStatements.S_wp_brouwer_s_conjecture",
+  "file": "statements/wp-brouwer-s-conjecture.lean",
+  "line": 0,
+  "proofFile": "proofs/wp-brouwer-s-conjecture.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Brouwer's conjecture on upper bounds for sums of eigenvalues of Laplacians of graphs in terms of their number of edges",
+  "lean": "theorem main :\n    ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n      ∀ (t : ℕ) (ht : t ≤ Fintype.card V), 1 ≤ t →\n        ∑ i : Fin t, (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ (Fin.castLE ht i) ≤\n          (G.edgeFinset.card : ℝ) + (t : ℝ) * (t + 1) / 2",
+  "solution": {
+    "problem_id": "wp-brouwer-s-conjecture",
+    "handle": "samuelkahessay",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163829",
+    "points": 75,
+    "contributors": null,
+    "created_at": "2026-12-08T18:47:59.289802+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "wp-brouwer-s-conjecture.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 25,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (hV : 3 ≤ Fintype.card V), 2 ≤ G.edgeFinset.card →\n      (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨0, by omega⟩ ≤\n        (G.edgeFinset.card : ℝ) +"
+    },
+    {
+      "id": "wp-brouwer-s-conjecture.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 25,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (hV : 4 ≤ Fintype.card V), 4 ≤ G.edgeFinset.card →\n      (G.isHermitian_lapMatrix (R := ℝ)).eigenvalues₀ ⟨0, by omega⟩ +\n        (G.isHermitian_lapMatrix "
+    },
+    {
+      "id": "wp-brouwer-s-conjecture.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 25,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    ∀ (t : ℕ) (ht : t + 2 ≤ Fintype.card V), 3 ≤ t →\n      t * (t + 1) < 2 * G.edgeFinset.card →\n      ∑ i : Fin t, (G.isHermitian_lapMatrix (R := ℝ)).eigenv"
+    }
+  ],
+  "enriched_utc": "2026-12-08T19:01:08Z"
+}

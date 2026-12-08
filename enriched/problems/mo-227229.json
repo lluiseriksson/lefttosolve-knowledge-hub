@@ -1,0 +1,37 @@
+{
+  "id": "mo-227229",
+  "title": "Is the Wave Function a \"Smooth\" Function of the Potential?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/227229",
+  "module": "OMAStatements.S_mo_227229",
+  "file": "statements/mo-227229.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-227229.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the Schroedinger equation in a spherically symmetric system. In the unit system under which energy is measured in Hartree and length in Bohr radius $a_0$, the schroedinger equation can be written as\n\n$$\n-{d^2 R_{l,\\epsilon}(r) \\over dr^2} + \\left( V_d(r) + {l(l+1)\\over 2 r^2} \\right)R_{l, \\epsilon}(r) = \\epsilon R_{l, \\epsilon}(r)\n$$ \n\n. In the above equation, $V_d(r)$ is an attractive potential that's dependent on $d$. Specifically, we will consider the following potential. $V_{0}(r) = -Z(r)/r$, where $\\lim_{r \\rightarrow 0}Z(r) = Z$ and $\\lim_{r \\rightarrow \\infty} Z(r) = 1$. $V_d(r) = V_0(r) + {1 \\over r} - {e^{-r/d} \\over r}$. Consider the wave function $R_{l, \\epsilon}^{reg}(r)$ that is regular at the origin and which is normalised to unit magnitude at infinity. In other words, \n\n$$\nR_{l, \\epsilon}^{reg}(r) \\rightarrow \\sin(k r + \\phi)\n$$,\nas $r \\rightarrow \\infty$. $k = \\sqrt{2 \\epsilon}$. My question is, for at least $\\epsilon>0$, is $R_{l, \\epsilon}^{reg}(r)$ a \"smooth\" function of $d$?",
+  "lean": "theorem main :\n    ∃ Z : ℝ → ℝ,\n      ContDiffOn ℝ (⊤ : ℕ∞) Z (Ioi 0) ∧ Tendsto Z (𝓝[>] (0 : ℝ)) (𝓝 2) ∧ Tendsto Z atTop (𝓝 1) ∧\n      (∀ d > 0, ∀ r > 0, screenedPotential Z d r < 0) ∧\n      ∀ u : ℝ → ℝ, (∀ r > 0, DifferentiableAt ℝ u r ∧\n        HasDerivAt (deriv u) ((screenedPotential Z 1 r - 1) * u r) r) →\n        ∀ k > 0, ∀ δ, ¬ Tendsto (fun r => u r - Real.sin (k * r + δ)) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-227229",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216166",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:26:41.177164+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:01:15Z"
+}

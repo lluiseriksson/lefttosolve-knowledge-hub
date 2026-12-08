@@ -1,0 +1,37 @@
+{
+  "id": "mo-339522",
+  "title": "Is there a one-relator circle-packing theorem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/339522",
+  "module": "OMAStatements.S_mo_339522",
+  "file": "statements/mo-339522.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339522.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X_w$ be the presentation complex of a one-relator group $\\langle x_1,\\dotsc,x_n\\mid w\\rangle$, with $w$ cyclically reduced, i.e., $X_w=R\\cup_w D$, with $R$ the rose with $n$ petals labeled $x_1,\\dotsc,x_n$, $D$ the unit disk, and $w\\colon\\partial D=S^1\\to R$ is an immersion representing the word $w$.\n\nLet $f\\colon E\\to X_w$ be a reduced disk diagram in $X_w$; $E$ is a compact (connected) simply-connected planar 2-complex whose (oriented) edges are labeled with the $x_i$ so that the (cyclic) word $w$ (or $w^{-1}$) is read off when traversing the boundary of each two-cell of $E$ in such a way that for any pair of two-cells meeting in an edge labeled $x$, those occurrences of $x$ are in different places in $w$, and don't differ by a rotation when $w$ is a proper power. For each such $E$, let $\\hat E$ be the planar two-complex obtained by forgetting the labels and removing all valence two vertices (except perhaps one in the case where $E$ has only one two-cell and is already essentially the disk).\n\nA theorem of Weinbaum's says that no proper subword of $w$ is in the normal closure of $w$, which has the consequence that the closure of every two-cell in $E$ (and therefore $\\hat E$) …",
+  "lean": "theorem main :\n    DiskShelling faces outerBoundary ∧\n    (∀ v : Vertex, vertexDegree v = 4) ∧\n    (∀ α : Type, ¬ OneRelatorLabeling α)",
+  "solution": {
+    "problem_id": "mo-339522",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213359",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T01:59:09.465139+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:01:27Z"
+}

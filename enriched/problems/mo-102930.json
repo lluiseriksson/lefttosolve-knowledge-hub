@@ -1,0 +1,36 @@
+{
+  "id": "mo-102930",
+  "title": "$G/[G,G]$, irreps and conjugacy classes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/102930",
+  "module": "OMAStatements.S_mo_102930",
+  "file": "statements/mo-102930.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-102930.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is motivated by this one. Basically, the remark of Bugs Bunny in comments made me think - OK, there is an ambiguity in choosing between a Young diagram and its transpose when constructing irreps of $S_n$, but it is somewhat remarkable: it corresponds in terms of irreps to tensoring representations with the sign representation. There is also of course the remark of Gjergji Zaimi suggesting that for abelian groups the ambiguity is maximal possible, since we are literally dealing with a group vs its dual. This of course makes one wonder if the group of characters $G/[G,G]$ is somehow responsible for the key ambiguities, hence this (possibly very naive) question.\n\nOf course the dual group of $G/[G,G]$ acts on irreps of $G$: that dual group is just the group of one-dimensional irreps of $G$, and we can tensor irreps of $G$ with those. I thought I had a way to make $G/[G,G]$ act in a very easy way on conjugacy classes of $G$, but David Speyer drew my attention to the fact that it must be much less obvious. Hence for the moment my question is - is there a way to repair the original question along these lines? For instance, is there an action of $G/[G,G]$ on conjugacy …",
+  "lean": "theorem main : Mo102930.HasPerfectCounterexample",
+  "solution": {
+    "problem_id": "mo-102930",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216012",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:16:11.221968+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:01:19Z"
+}

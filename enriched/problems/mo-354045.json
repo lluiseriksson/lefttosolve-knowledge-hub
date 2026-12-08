@@ -1,0 +1,37 @@
+{
+  "id": "mo-354045",
+  "title": "Is keeping the kernel fixed an open condition for maps of vector bundles?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/354045",
+  "module": "OMAStatements.S_mo_354045",
+  "file": "statements/mo-354045.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354045.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "More precisely, let $M$ be a smooth manifold, $E_1$, $E_2$ vector bundles over $M$, and consider a $C^\\infty(M)$-linear map $A:\\Gamma(E_1) \\to \\Gamma(E_2)$ of vector bundles.\n\nNow consider the subspace consisting of $C^\\infty(M)$-linear maps $B:\\Gamma(E_1) \\to \\Gamma(E_2)$ satisfying $\\ker(A) \\subseteq \\ker(B)$. \n\nIs the subset of maps $B$ as above satisfying $\\ker(A) = \\ker(B)$ open (in some $C^p$ topology) inside the set of maps such that $\\ker(A) \\subseteq \\ker(B)$?\n\nI believe this should be true as reducing modulo $\\ker(A)$, the question translates into a map nearby an injective map (the map induced by $A$) should still be injective, but I am not entirely sure if this idea still holds in the infinite-dimensional setting.\n\nThanks in advance!",
+  "lean": "theorem main : ∀ a : ℝ → ℝ, ContDiff ℝ ∞ a →\n    ∃ p : ℕ, ∃ ε > (0 : ℝ), ∀ b : ℝ → ℝ, ContDiff ℝ ∞ b →\n      Set.EqOn b a (Set.Icc (-2 : ℝ) 2)ᶜ →\n      (∀ j ≤ p, ∀ x ∈ Set.Icc (-2 : ℝ) 2,\n        |iteratedDeriv j b x - iteratedDeriv j a x| < ε) →\n      sectionKernel a ⊆ sectionKernel b → sectionKernel a = sectionKernel b",
+  "solution": {
+    "problem_id": "mo-354045",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208721",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T22:11:05.673338+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:01:29Z"
+}

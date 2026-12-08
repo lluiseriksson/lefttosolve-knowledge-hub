@@ -1,0 +1,37 @@
+{
+  "id": "mo-429987",
+  "title": "Existence of a suitable smooth kernel",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/429987",
+  "module": "OMAStatements.S_mo_429987",
+  "file": "statements/mo-429987.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429987.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Denote by $H=L^2([0,1])$ the Hilbert space of square integrable real valued functions on the interval $[0,1]$. Does there exist a nontrivial smooth real valued function $k$ on the unit interval such that the bounded linear operator $T:H \\to H$ defined by\n$$ Tf(x)= \\int_0^x k(x-s) f(s) ds$$\nis a normal operator?",
+  "lean": "theorem main : ∃ k : ℝ → ℝ, (∀ n : ℕ, ContDiffOn ℝ n k (Set.Icc 0 1)) ∧\n    (∃ x ∈ Set.Icc (0 : ℝ) 1, k x ≠ 0) ∧\n    ∃ T : MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) 1)) →L[ℝ]\n          MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) 1)),\n      (∀ f : MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) 1)),\n        T f =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) 1)]\n          fun x => ∫ s in (0 : ℝ)..x, k (x - s) * f s) ∧\n      ContinuousLinearMap.adjoint T * T = T * ContinuousLinearMap.adjoint T",
+  "solution": {
+    "problem_id": "mo-429987",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104958",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T06:26:00.180955+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:01:25Z"
+}

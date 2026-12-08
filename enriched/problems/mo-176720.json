@@ -1,0 +1,37 @@
+{
+  "id": "mo-176720",
+  "title": "BMO spaces on the torus",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/176720",
+  "module": "OMAStatements.S_mo_176720",
+  "file": "statements/mo-176720.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-176720.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was reading BMO spaces (John-Nirenberg) on wikipidia http://en.wikipedia.org/wiki/Bounded_mean_oscillation. There they define BMO norm as \n$$sup_{Q}\\frac{1}{Q}\\int_Q |u(y) - u_Q|dy$$\nwhere $u_Q$ is the average of $u(y)$ over $Q$ and the supremum is taken over all cubes of arbitrary diameter.\n\nQuestions:\n1. I think what can be the definition of BMO spaces on a torus $T^n = S^1 \\times ...\\times S^1$? We cannot have cubes of arbitrary diameter. Maybe we can look at the supremum over cubes whose diameter is smaller than or equal to that of torus? \n\n2 What will happen if we take the supremum over cubes $Q$ whose diameter is less than or equal $r$, say, r being very small? Will that give the same norm?\nThanks please.\n\nEdit: Question 3. Please also advise a little about non-quotient spaces?\n\nEdit:Joonas Ilmavirta answers Q1 and 3 below. Someone please look at Question 2.",
+  "lean": "theorem main : ∀ (u : ℝ → ℝ), (∀ a b : ℝ, IntervalIntegrable u MeasureTheory.volume a b) →\n    ∀ r M : ℝ, 0 < r → 0 ≤ M → (∀ c d : ℝ, c < d → d - c ≤ r → osc u c d ≤ M) →\n    ∀ a b : ℝ, a < b → b - a ≤ 1 → osc u a b ≤ (10 + 16 / r) * M",
+  "solution": {
+    "problem_id": "mo-176720",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227501",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T18:43:36.628021+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:01:09Z"
+}

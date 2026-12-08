@@ -1,9 +1,16 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-08T18:50:36Z` (Cycle #498). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-08T19:06:21Z` (Cycle #499). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (6431 enriched items)
+## Domain: `algebra_complexity_coding_info` (6440 enriched items)
 
+- **`mo-462475`** (`pending` / `proof`, 2026-12-08) — Positive boolean satisfiability problem : finding minimal solutions
+  - Repos: `non-tracial-kms-ancilla-collapse-ricci`, `nonlocal-bochner-davies-d4-minimal-healing`, `all-r-lorentz-kkt-hamming-turan`, `exact-complete-carlen-maas-depolarizing` | Detail: `enriched/problems/mo-462475.json`
+  - Lean: `theorem main :     ∃ (n : ℕ) (C : List (Finset (Fin n))) (T₁ T₂ U₁ U₂ : Finset (Fin n)),       T₁ ≠ T₂ ∧ U₁ ≠ U₂ ∧       -- `T₁` and `T₂` are solutions of minimum cardinality      `
+- **`Arxiv.2607.08366.min_modulus.R2.H2.R1.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of Arxiv.2607.08366.min_modulus.R2.H2
+  - Repos: `affine-subspace-closure-rigidity`, `gksl-closure-healing-thermal-ricci`, `jsp-000853-set-mappings`, `universal-commutator-closure-ricci` | Detail: `enriched/problems/Arxiv.2607.08366.min_modulus.R2.H2.R1.H3.json`
+- **`opg-subgroup-formed-by-elements-of-order-dividing-n.R1.H2.R2.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of opg-subgroup-formed-by-elements-of-order-dividing-n.R1.H2
+  - Repos: `affine-subspace-coprime-barrier`, `sharp-costs-semigroups-forgotten-order-v2`, `reflection-positivity-forgotten-order-v2` | Detail: `enriched/problems/opg-subgroup-formed-by-elements-of-order-dividing-n.R1.H2.R2.H1.json`
 - **`mo-281949`** (`pending` / `proof`, 2026-12-08) — Analytic spread of an ideal after reduction
   - Repos: `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `analytic-multiplicative-sieve-diophantine-geometry`, `coding-discrete-information-geometry`, `coding-theory-delsarte-ml-geometry` | Detail: `enriched/problems/mo-281949.json`
   - Lean: `theorem main : ∀ (R : Type*) [CommRing R] [IsLocalRing R] (I : Ideal R) (x : R),     x ∉ I →     let q := Ideal.Quotient.mk (Ideal.span {x})     let m := IsLocalRing.maximalIdeal R`
@@ -47,18 +54,13 @@ Updated `2026-12-08T18:50:36Z` (Cycle #498). Each entry includes the Lean 4 theo
 - **`mo-121018`** (`pending` / `proof`, 2026-12-08) — Intersections of anisotropic tori with split Levi subgroups
   - Repos: `gaussian-elliptic-wick-spectral-turan`, `affine-subspace-finite-fields`, `matrix-logdet-means-resolvent-perron`, `nonabelian-fourier-coxeter-ricci` | Detail: `enriched/problems/mo-121018.json`
   - Lean: `theorem main : ∀ (k E : Type) [Field k] [Finite k] [Field E] [Algebra k E] (n : ℕ),     Module.finrank k E = n → 2 ≤ n →     ((∀ W : Submodule k E, (∀ x : Eˣ, ∀ w ∈ W, (x : E) * w `
-- **`mo-338294`** (`pending` / `proof`, 2026-12-08) — Finite subquotients of R. Thompson's group $F$
-  - Repos: `choi-tensor-power-positivity-and-indecomposability`, `dense-clustering-dyadic-gap-v3`, `erdos-19-efl-linear-colorings`, `affine-subspace-quotient-l1-proj-jbs-c56` | Detail: `enriched/problems/mo-338294.json`
-  - Lean: `theorem main : ∀ (H : Subgroup ThompsonF) (N : Subgroup H) [N.Normal],     Finite (H ⧸ N) → Group.IsSolvable (H ⧸ N)`
-- **`mo-73019`** (`pending` / `proof`, 2026-12-08) — Numerically finding a Mercer expansion for a given covariance kernel
-  - Repos: `harmonic-uncertainty-frame-geometry`, `non-tracial-petz-harmonic-rigidity-many-body-ising-collapse`, `quantum-k-polynomial-confinement`, `covering-spectral-gap-dichotomy` | Detail: `enriched/problems/mo-73019.json`
-  - Lean: `theorem main : ∀ {X : Type*} [MeasurableSpace X] (μ : Measure X)     [IsProbabilityMeasure μ] (A B : Op (State μ)) (k kh : X → State μ)     (rows approx : Fin 10 → X → State μ) (q `
-- **`mo-244810`** (`pending` / `proof`, 2026-12-08) — Where should I look for computing the intersection homology of projective varieties?
-  - Repos: `exact-classical-algebraic-curves-evolutes-pedals-envelopes`, `exact-projective-incidence-triangle-centers-conic-geometry`, `online-learning-bandits-games-geometry`, `quantum-entropic-metric-geometry` | Detail: `enriched/problems/mo-244810.json`
-  - Lean: `theorem main :     (∀ i, pderiv i f = jac i) ∧     ∀ p : Fin 5 → ℂ, (eval p f = 0 ∧ ∀ i, eval p (jac i) = 0) ↔       (p 0 = 0 ∧ p 1 = 0 ∧ (p 2 = 0 ∨ p 4 = 0))`
 
-## Domain: `analytic_number_theory_arithmetic` (3648 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3650 enriched items)
 
+- **`Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R2.H3.R1.H3.R1.H2.R1.H3.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R2.H3.R1.H3.R1.H2.R1.H3
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-107-happy-ending-chirotope-barriers` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R2.H3.R1.H3.R1.H2.R1.H3.R1.H1.json`
+- **`opg-subgroup-formed-by-elements-of-order-dividing-n.R1.H2.R2.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of opg-subgroup-formed-by-elements-of-order-dividing-n.R1.H2
+  - Repos: `affine-subspace-coprime-barrier`, `sharp-costs-semigroups-forgotten-order-v2`, `reflection-positivity-forgotten-order-v2` | Detail: `enriched/problems/opg-subgroup-formed-by-elements-of-order-dividing-n.R1.H2.R2.H1.json`
 - **`mo-410723`** (`pending` / `proof`, 2026-12-08) — Is there a measure for the space of submanifolds?
   - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/mo-410723.json`
 - **`mo-498104`** (`pending` / `proof`, 2026-12-08) — A prototypical problem for transfer matrix calculations in combinatorics
@@ -102,14 +104,18 @@ Updated `2026-12-08T18:50:36Z` (Cycle #498). Each entry includes the Lean 4 theo
 - **`wpc-hilbert-twelfth-problem`** (`pending` / `proof`, 2026-12-08) — Hilbert's twelfth problem (Kronecker's Jugendtraum) for general number fields
   - Repos: `analytic-slice-partition-rank-separations-finite-fields`, `affine-subspace-even-quadratic`, `all-r-lorentz-kkt-hamming-turan`, `hadamard-kronecker-rayleigh-equiangular-lines` | Detail: `enriched/problems/wpc-hilbert-twelfth-problem.json`
   - Lean: `theorem main :     ∀ (K : Type u) [Field K] (_ : NumberField K),       ∃ f : AnalyticGenerator K,         f.isAnalyticOnDomain ∧ f.specialValuesGenerateAllAbelianExtensions`
-- **`oeis-a114784.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of oeis-a114784.R1.H2
-  - Repos: none | Detail: `enriched/problems/oeis-a114784.R1.H2.R1.H1.json`
-- **`arxiv-2407.01341`** (`pending` / `disproof`, 2026-12-08) — The geometric size of the fundamental gap
-  - Repos: `convex-variational-ball-geometry`, `convex-body-affine-volume-geometry`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/arxiv-2407.01341.json`
-  - Lean: `theorem main : ∀ a b : ℝ, -(Real.pi / 2) < a → a < b → b < Real.pi / 2 →     2 * Real.tan ((b - a) / 2) < Real.tan b - Real.tan a`
 
-## Domain: `erdos_combinatorics_graphs` (2426 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2427 enriched items)
 
+- **`wp-brouwer-s-conjecture`** (`pending` / `proof`, 2026-12-08) — Brouwer's conjecture
+  - Repos: `exact-shapiro-cyclic-sums-karamata-muirhead-aczel-vasc-geometry`, `jsp-001003-sums-of-products`, `signed-simplicial-brouwer-chasm`, `nonabelian-clifford-brouwer` | Detail: `enriched/problems/wp-brouwer-s-conjecture.json`
+  - Lean: `theorem main :     ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],       ∀ (t : ℕ) (ht : t ≤ Fintype.card V), 1 ≤ t →         ∑ i : Fin t, (G.isH`
+  - **Open reduction steps remaining (2):** `wp-brouwer-s-conjecture.R1.H2, wp-brouwer-s-conjecture.R1.H3`
+- **`mo-462475`** (`pending` / `proof`, 2026-12-08) — Positive boolean satisfiability problem : finding minimal solutions
+  - Repos: `non-tracial-kms-ancilla-collapse-ricci`, `nonlocal-bochner-davies-d4-minimal-healing`, `all-r-lorentz-kkt-hamming-turan`, `exact-complete-carlen-maas-depolarizing` | Detail: `enriched/problems/mo-462475.json`
+  - Lean: `theorem main :     ∃ (n : ℕ) (C : List (Finset (Fin n))) (T₁ T₂ U₁ U₂ : Finset (Fin n)),       T₁ ≠ T₂ ∧ U₁ ≠ U₂ ∧       -- `T₁` and `T₂` are solutions of minimum cardinality      `
+- **`Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R2.H3.R1.H3.R1.H2.R1.H3.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R2.H3.R1.H3.R1.H2.R1.H3
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-107-happy-ending-chirotope-barriers` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R2.H3.R1.H3.R1.H2.R1.H3.R1.H1.json`
 - **`mo-498104`** (`pending` / `proof`, 2026-12-08) — A prototypical problem for transfer matrix calculations in combinatorics
   - Repos: `lean-transfer-matrix`, `quantum-grassmannian-universal-k-convergence-and-crossover`, `spatial-z2-gibbs-transfer-bridge-v2`, `spectral-graph-extremal-geometry` | Detail: `enriched/problems/mo-498104.json`
 - **`mo-103124`** (`pending` / `proof`, 2026-12-08) — How does this algorithmic proof of Edmonds-Gallai work?
@@ -146,18 +152,13 @@ Updated `2026-12-08T18:50:36Z` (Cycle #498). Each entry includes the Lean 4 theo
   - Repos: `jsp-000419-random-poly-max`, `jsp-000468-hypercube-random`, `jsp-000471-bipartite-subgraphs`, `jsp-000656-list-chromatic-random` | Detail: `enriched/problems/mo-193713.R1.H3.json`
 - **`Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4`** (`step` / `proof`, 2026-12-08) — Step H4 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2
   - Repos: `erdos-107-happy-ending-chirotope-barriers`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.json`
-- **`arxiv-2302.11668`** (`pending` / `proof`, 2026-12-08) — Graphs with minimum fractional domatic number
-  - Repos: `biased-graph-lorentzian-wall-chasm`, `alon-tarsi-short-cycle-cover`, `psd-graph-positivity-clifford-chasm`, `spectral-graph-extremal-geometry` | Detail: `enriched/problems/arxiv-2302.11668.json`
-  - Lean: `theorem main : ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V),     2 < fdn G → (7 : ℝ) / 3 ≤ fdn G`
-  - **Open reduction steps remaining (2):** `arxiv-2302.11668.R1.H1, arxiv-2302.11668.R1.H2`
-- **`mo-291088`** (`pending` / `disproof`, 2026-12-08) — Disjoint union of affine subspaces contains a larger affine subspace
-  - Repos: `affine-subspace-exact-large-q`, `affine-subspace-odd-half-barrier`, `affine-subspace-closure-rigidity`, `affine-subspace-even-quadratic` | Detail: `enriched/problems/mo-291088.json`
-  - Lean: `theorem main : ∃ d : ℕ → ℕ,     (∀ C : ℝ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → C * Real.log (n : ℝ) ≤ (d n : ℝ)) ∧     ∃ N : ℕ, ∀ n : ℕ, N ≤ n → d n < n ∧       ∀ B : Finset (Finset (Cube n))`
-- **`Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1
-  - Repos: `erdos-107-happy-ending-chirotope-barriers`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.json`
 
-## Domain: `general` (2226 enriched items)
+## Domain: `general` (2229 enriched items)
 
+- **`mo-270303`** (`pending` / `proof`, 2026-12-08) — How to calculate the Lauricella function of type A by using matlab?
+  - Repos: `direct-sum-spectral-fanout-memory-v2`, `iterated-sum-product-dimension-v2` | Detail: `enriched/problems/mo-270303.json`
+- **`Arxiv.2607.08366.min_modulus.R2.H2.R1.H3.R1.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of Arxiv.2607.08366.min_modulus.R2.H2.R1.H3
+  - Repos: none | Detail: `enriched/problems/Arxiv.2607.08366.min_modulus.R2.H2.R1.H3.R1.H3.json`
 - **`oeis-a386885.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of oeis-a386885.R1.H1
   - Repos: `jsp-000656-list-chromatic-random` | Detail: `enriched/problems/oeis-a386885.R1.H1.R1.H1.json`
 - **`OeisA38098.conjecture1.R1.H2.R1.H3.R1.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of OeisA38098.conjecture1.R1.H2.R1.H3
@@ -198,14 +199,16 @@ Updated `2026-12-08T18:50:36Z` (Cycle #498). Each entry includes the Lean 4 theo
   - Repos: `hypercube-edge-khitting-q3-hierarchy`, `hypercube-khitting-q4-hierarchy` | Detail: `enriched/problems/opg-mso-alternation-hierarchy-over-pictures.R1.H1.json`
 - **`oeis-a281369.R1.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of A281369: Orbit of 25 under repeated applications of the map m -> A280864(m).
   - Repos: `hypergraph-sre-orbit-phase-transition`, `lattice-gauge-orbit-ricci-lsi-v2` | Detail: `enriched/problems/oeis-a281369.R1.H3.json`
-- **`mo-291809`** (`pending` / `disproof`, 2026-12-08) — Is $c(\mathcal M(X)) = c(X)$ for any first countable regular space?
-  - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `all-r-lorentz-kkt-hamming-turan`, `jrs-antidistinguishability-all-n`, `jsp-000661-local-independence` | Detail: `enriched/problems/mo-291809.json`
-  - Lean: `theorem main : claim`
-- **`Green14.W_3_15.R1.H2.R1.H4.R1.H4`** (`step` / `proof`, 2026-12-08) — Step H4 of Green14.W_3_15.R1.H2.R1.H4
-  - Repos: none | Detail: `enriched/problems/Green14.W_3_15.R1.H2.R1.H4.R1.H4.json`
 
-## Domain: `spectral_matrix_operator_pde` (3842 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3852 enriched items)
 
+- **`wp-brouwer-s-conjecture`** (`pending` / `proof`, 2026-12-08) — Brouwer's conjecture
+  - Repos: `exact-shapiro-cyclic-sums-karamata-muirhead-aczel-vasc-geometry`, `jsp-001003-sums-of-products`, `signed-simplicial-brouwer-chasm`, `nonabelian-clifford-brouwer` | Detail: `enriched/problems/wp-brouwer-s-conjecture.json`
+  - Lean: `theorem main :     ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],       ∀ (t : ℕ) (ht : t ≤ Fintype.card V), 1 ≤ t →         ∑ i : Fin t, (G.isH`
+  - **Open reduction steps remaining (2):** `wp-brouwer-s-conjecture.R1.H2, wp-brouwer-s-conjecture.R1.H3`
+- **`mo-176720`** (`pending` / `proof`, 2026-12-08) — BMO spaces on the torus
+  - Repos: `noncommutative-trace-operator-mean-geometry`, `all-r-lorentz-kkt-hamming-turan`, `quantum-hedetniemi-operator-calculus`, `convex-body-affine-volume-geometry` | Detail: `enriched/problems/mo-176720.json`
+  - Lean: `theorem main : ∀ (u : ℝ → ℝ), (∀ a b : ℝ, IntervalIntegrable u MeasureTheory.volume a b) →     ∀ r M : ℝ, 0 < r → 0 ≤ M → (∀ c d : ℝ, c < d → d - c ≤ r → osc u c d ≤ M) →     ∀ a b`
 - **`mo-498104`** (`pending` / `proof`, 2026-12-08) — A prototypical problem for transfer matrix calculations in combinatorics
   - Repos: `lean-transfer-matrix`, `quantum-grassmannian-universal-k-convergence-and-crossover`, `spatial-z2-gibbs-transfer-bridge-v2`, `spectral-graph-extremal-geometry` | Detail: `enriched/problems/mo-498104.json`
 - **`mo-426090`** (`pending` / `proof`, 2026-12-08) — If $X$ is a Markov process, can we find a mild assumption ensuring that $\frac1t\operatorname E_x\left[\int_0^tc(X_s)\:{\rm d}s\right]\to c(x)$?
@@ -256,12 +259,6 @@ Updated `2026-12-08T18:50:36Z` (Cycle #498). Each entry includes the Lean 4 theo
 - **`arxiv-2407.01341`** (`pending` / `disproof`, 2026-12-08) — The geometric size of the fundamental gap
   - Repos: `convex-variational-ball-geometry`, `convex-body-affine-volume-geometry`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/arxiv-2407.01341.json`
   - Lean: `theorem main : ∀ a b : ℝ, -(Real.pi / 2) < a → a < b → b < Real.pi / 2 →     2 * Real.tan ((b - a) / 2) < Real.tan b - Real.tan a`
-- **`mo-221238`** (`pending` / `proof`, 2026-12-08) — A (non-convex) minimization quadratic programming problem with d constraints
-  - Repos: `convex-body-affine-volume-geometry`, `convex-variational-ball-geometry`, `entropic-games-qre-geometry`, `exact-eigenvalue-localization-spread-polynomial-root-geometry` | Detail: `enriched/problems/mo-221238.json`
-  - Lean: `theorem main :     (∀ (m : ℕ) (p : Fin (m + 1) → Fin m → ℝ) (q : Fin (m + 1) → ℝ) (t : ℝ),       (∀ i : Fin (m + 1),         powerCell p q t i =           {x ∈ closedBox m | ∀ k : `
-- **`mo-53542`** (`pending` / `proof`, 2026-12-08) — $\epsilon$-nets with respect to the cut norm
-  - Repos: `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `convex-body-affine-volume-geometry`, `quantum-entropic-metric-geometry`, `coding-discrete-information-geometry` | Detail: `enriched/problems/mo-53542.json`
-  - Lean: `theorem main : ∀ (n : ℕ) (ε : ℝ) (S : Finset (Fin n → Fin n → ℝ)),     (∀ A : Fin n → Fin n → ℝ, (∀ i j, 0 ≤ A i j ∧ A i j ≤ 1) →       ∃ B ∈ S, cutNorm (fun i j => A i j - B i j) `
 
 ## Domain: `yang_mills_lattice_qft` (529 enriched items)
 
