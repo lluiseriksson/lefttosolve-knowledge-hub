@@ -1,0 +1,36 @@
+{
+  "id": "mo-98861",
+  "title": "Weak Arithmetic Progressions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/98861",
+  "module": "OMAStatements.S_mo_98861",
+  "file": "statements/mo-98861.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-98861.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am studying a special type of a sequence on the naturals which I am calling a weak arithmetic progression. \n\nFormally I call a k-sequence $x_1< x_2 \\cdots< x_k$ a weak arithmetic progression (WAP) if $\\exists d\\in \\mathbb{N}$ such that $x_{i+1}-x_i\\in\\{1,d\\}$. Now supposing all positive integers have been partitioned into two parts is there an upper bound on how many times a segment of $t$ consecutive numbers ($0\\leq t\\leq \\frac{k-1}{2}$) in one part can occur without a WAP occurring in any one part?",
+  "lean": "theorem main : ∀ k t : ℕ, 1 ≤ k → t ≤ (k - 1) / 2 →\n    ∃ B : ℕ, ∀ (N : ℕ) (color : ℕ → Bool) (b : Bool),\n      ¬ HasMonoWAP k N color → (starts N t color b).card ≤ B",
+  "solution": {
+    "problem_id": "mo-98861",
+    "handle": "Interne52105110",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228230",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T15:56:19.242219+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T16:05:41Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2001.04240",
+  "title": "Generalizing the Linearized Doubling approach, I: General theory and new minimal surfaces and self-shrinkers",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2001.04240",
+  "module": "OMAStatements.S_arxiv_2001_04240",
+  "file": "statements/arxiv-2001.04240.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2001.04240.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(Constructions for general backgrounds remain open.) This generalizes our earlier work for $Σ=\\mathbb{S}^2 \\subset N=\\mathbb{S}^3$ providing new constructions even in that case.\n\nIn Part I of this article we generalize the Linearized Doubling (LD) approach, introduced in earlier work by NK, by proving a general theorem stating that if $Σ$ is a closed minimal surface embedded in a Riemannian three-manifold $(N,g)$ and its Jacobi operator has trivial kernel, then given a suitable family of LD solutions on $Σ$, a minimal surface $\\breve{M}$ resembling two copies of $Σ$ joined by many small catenoidal bridges can be constructed by PDE gluing methods. (An LD solution $\\varphi$ on $Σ$ is a singular solution of the Jacobi equation with logarithmic singularities which in the construction are replaced by catenoidal bridges.) We also determine the first nontrivial term in the expansion for the area $|\\breve{M}|$ of $\\breve{M}$ in terms of the sizes of its catenoidal bridges and confirm that it is negative; $|\\breve{M}| < 2 | Σ|$ follows. We demonstrate the applicability of the theorem by first constructing new doublings of the Clifford torus. We then construct in Part II families of LD solutions for general $(O(2)\\times \\mathbb{Z}_2)$-symmetric backgrounds $(Σ, N,g)$. Combining with the theorem in Part I this implies the construction of …",
+  "lean": "theorem main : ∀ (τ r : ℝ), 0 < τ → τ ≤ r →\n    bridgeArea τ r =\n      Real.sqrt (1 - τ ^ 2 / r ^ 2) *\n        (2 * (Real.pi * r ^ 2) + 2 * Real.pi * r * height τ r * deriv (height τ) r)",
+  "solution": {
+    "problem_id": "arxiv-2001.04240",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228191",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-08T15:56:16.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T16:06:05Z"
+}

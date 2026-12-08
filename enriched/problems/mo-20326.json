@@ -1,0 +1,36 @@
+{
+  "id": "mo-20326",
+  "title": "Lacunar series with an interesting (in-formula) symmetry.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/20326",
+  "module": "OMAStatements.S_mo_20326",
+  "file": "statements/mo-20326.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-20326.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "So, I wrote out a table of functions like so:\n\n$\\sum_{n=1}^{\\infty} (-1)^{n+1}q^{n}=$ $+q^{1}$ $-q^{2}$ $+q^{3}$ $-q^{4}$ $+q^{5}$ + $\\ldots$\n\n$\\sum_{n=1}^{\\infty} (-1)^{n}q^{n^{2}}=$ $-q^{1}$ $+q^{4}$ $-q^{9}$ & $+q^{16}$ $-q^{25}$ $\\ldots$\n\n$\\sum_{n=1}^{\\infty} (-1)^{n+1}q^{n^{3}}=$ $+q^{1}$ $-q^{8}$ $+q^{27}$ $-q^{64}$ $+q^{125}$ $\\ldots$\n\n$\\sum_{n=1}^{\\infty} (-1)^{n}q^{n^{4}}=$ $-q^{1}$ & $+q^{16}$ $-q^{81}$ $+q^{256}$ $-q^{625}$ $\\ldots$\n\n$\\sum_{n=1}^{\\infty} (-1)^{n+1}q^{n^{5}}=$ $+q^{1}$ $-q^{32}$ $+q^{243}$ $-q^{1024}$ $+q^{3125}$ $\\ldots$ \n\nAnd noticed that it is possible to rewrite (by transposing the first column so \nit becomes the first row). The essential (though incomplete) statement of the\nsymmetry here is:\n\n$X(q) = \\sum_{m}^{\\infty} \\sum_{n}^{\\infty} (-1)^{m+n} q^{m^{n}} = \\sum_{m}^{\\infty} \\sum_{n}^{\\infty} (-1)^{m+n} q^{n^{m}}$\n\nWriting it out appropriately:\n\n$X(q)=\\sum_{m=0}^{\\infty} (-1)^{m}q^{2^{m}} + \\sum_{m=0}^{\\infty} (-1)^{m+1}q^{3^{m}} + \\sum_{m=0}^{\\infty} (-1)^{m}q^{4^{m}} + \\sum_{m=0}^{\\infty} (-1)^{m+1}q^{5^{m}} + \\ldots$\n\n$X(q) = \\sum_{n=1}^{\\infty} (-1)^{n+1}q^{n} + \\sum_{n=1}^{\\infty} (-1)^{n}q^{n^{2}} + \\sum_{n=1}^{\\infty} (-1)^{n+1}q^{n^{3}} + …",
+  "lean": "theorem main :\n    (∀ (q : ℂ), ‖q‖ < 1 →\n      Summable (fun p : ℕ × ℕ => ‖term q (p.1 + 2) (p.2 + 1)‖) ∧\n        (∑' m : ℕ, ∑' n : ℕ, term q (m + 2) (n + 1)) =\n          ∑' m : ℕ, ∑' n : ℕ, term q (n + 2) (m + 1)) ∧\n    (∀ (q : ℂ), Tendsto (fun r : ℝ => ∑' n : ℕ, (-1 : ℂ) ^ n * q * (r : ℂ) ^ n)\n      (𝓝[<] 1) (𝓝 (q / 2))) ∧\n    abelValue 0 = 0 ∧ Tendsto abelValue (𝓝 0) (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-20326",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228206",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T15:48:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T16:06:21Z"
+}

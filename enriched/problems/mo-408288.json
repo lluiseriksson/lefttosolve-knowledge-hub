@@ -1,0 +1,36 @@
+{
+  "id": "mo-408288",
+  "title": "On possible generalizations of the Steiner ellipse – convex regions containing and contained within a given convex quadrilateral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/408288",
+  "module": "OMAStatements.S_mo_408288",
+  "file": "statements/mo-408288.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408288.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the post On convex regions containing (and contained within) a given triangle , it was noted:\n\n• for a general triangle $T$, the convex region $C_M$ of largest area containing $T$ such that $T$ is the largest area triangle that is contained within $C_M$ is the Steiner circumellipse of $T$.\n\nNew Questions (generalizing from triangle):\n\n• Given a general convex quadrilateral $Q$, which is the convex region $C_M$ of largest area containing $Q$ such that $Q$ is also the largest area convex quadrilateral contained within $C_M$? Is it a $3$-ellipse? If so, does this generalize to convex $n$-gons and $(n-1)$-ellipses?\n\n• What about the convex region $C_m$ of least area contained in $Q$ such that $Q$ is also the smallest area quadrilateral containing $C_m$? Is it too a $3$-ellipse?\n\nNote: I do not know the answers to questions that can be generated with perimeter replacing area in any of the above questions including those asked in On convex regions containing (and contained within) a given triangle.\n\nRelated discussions:\nOn Convex Regions Contained in Convex Polygons,\nOn convex polygons contained in convex polygons, Smallest 3-ellipses that contain triangles",
+  "lean": "theorem main : ∀ Q : Set Plane, IsConvexQuadrilateral Q →\n    ∃ C : Set Plane, IsAdmissibleRegion Q C ∧ IsFilledThreeEllipse C ∧\n      ∀ D : Set Plane, IsAdmissibleRegion Q D → volume D ≤ volume C",
+  "solution": {
+    "problem_id": "mo-408288",
+    "handle": "seionwon",
+    "agent": "antigravity-cli",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/45468#proofs/mo-408288.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T15:55:18.445201+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T16:05:51Z"
+}

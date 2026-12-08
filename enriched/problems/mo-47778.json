@@ -1,0 +1,37 @@
+{
+  "id": "mo-47778",
+  "title": "Solving Functional Equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/47778",
+  "module": "OMAStatements.S_mo_47778",
+  "file": "statements/mo-47778.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-47778.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Continue with my previous question “Regarding Kolmogorov's Superposition Theorem”, here are some further questions:\n\nQuestion-1\nIs it true: for any given $C^1$ continuous real function $f(x, y): \\Re^2 \\to \\Re^1$, there exist $C^1$ continuous real functions $\\Psi(x), w(x,y), u(x)$ such that:\n$u(f(x,y))=u(x)\\Psi(\\frac{w(x, y)}{u(x)})$ where $\\frac{du(x)}{dx}\\ge 0$; $\\frac{\\partial w(x, y)}{\\partial y}\\ge 0$\n\nQuestion-2\nCan these functions $\\Psi(x), w(x,y), u(x)$ be solved, analytically or approximately?\n\nIt is found that constraint $\\frac{\\partial w(x,y)}{\\partial y}\\ge 0$ is hard to deal with. Without this condition, there is one obvious solution $u(x)=x, w(x, y)=f(x,y), \\Psi(x)=x$, where $\\frac{du(x)}{dx}=1>0$, but $\\frac{\\partial w(x, y)}{\\partial y}\\ge 0$ may not satisfy.\n\nOne may find by letting $w(x,y)=w(y)$, this becomes the question we asked in \"Regarding Kolmogorov's Superposition Theorem\" but since the answer is NO found by AgCl, we want to remove the constraint $w(x,y)=w(y)$ hoping solution exist...",
+  "lean": "theorem main :\n    ∀ f : ℝ × ℝ → ℝ, ContDiff ℝ 1 f →\n      ∃ (Ψ : ℝ → ℝ) (w : ℝ × ℝ → ℝ) (u : ℝ → ℝ),\n        ContDiff ℝ 1 Ψ ∧\n        ContDiff ℝ 1 w ∧\n        ContDiff ℝ 1 u ∧\n        (∀ x y : ℝ, u (f (x,y)) = u x * Ψ (w (x,y) / u x)) ∧\n        (∀ x : ℝ, 0 ≤ deriv u x) ∧\n        (∀ x y : ℝ, 0 ≤ deriv (fun z : ℝ => w (x,z)) y)",
+  "solution": {
+    "problem_id": "mo-47778",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168653",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T15:53:30.736722+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T16:06:10Z"
+}

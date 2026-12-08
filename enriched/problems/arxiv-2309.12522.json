@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2309.12522",
+  "title": "K-stability of Casagrande-Druel varieties",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2309.12522",
+  "module": "OMAStatements.S_arxiv_2309_12522",
+  "file": "statements/arxiv-2309.12522.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2309.12522.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that a Casagrande-Druel variety is K-polystable if the double cover and its base space are K-polystable.\n\nWe introduce a new subclass of Fano varieties (Casagrande-Druel varieties), that are $n$-dimensional varieties constructed from Fano double covers of dimension $n-1$. We conjecture that a Casagrande-Druel variety is K-polystable if the double cover and its base space are K-polystable. We prove this for smoothable Casagrande-Druel threefolds, and for Casagrande-Druel varieties constructed from double covers of $\\mathbb{P}^{n-1}$ ramified over smooth hypersurfaces of degree $2d$ with $n>d>\\frac{n}{2}>1$. As an application, we describe the connected components of the K-moduli space parametrizing smoothable K-polystable Fano threefolds in the families 3.9 and 4.2 in the Mori-Mukai classification.",
+  "lean": "theorem main :\n    ∀ n r : ℕ, 1 < (n : ℝ) / 2 → (n : ℝ) / 2 < r → (r : ℝ) < n →\n      k n ((n : ℝ) / r) ((r : ℝ) ^ (n - 1)) (1 / (r : ℝ)) < 1",
+  "solution": {
+    "problem_id": "arxiv-2309.12522",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228248",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-08T15:59:36.855096+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T16:05:57Z"
+}

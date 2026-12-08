@@ -1,0 +1,37 @@
+{
+  "id": "mo-218345",
+  "title": "Problem on differential inclusion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/218345",
+  "module": "OMAStatements.S_mo_218345",
+  "file": "statements/mo-218345.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218345.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a differential inclusion $x'(t)\\in h(x(t))$, is there any condition (of course, I don't want the map to be single-valued) under which we can say that for any trajectory $x(.)$ satisfying the differential inclusion there exist a continuous function $F_{x(.)}(.)$ (i.e. depending on the trajectory x(.)) s.t. $F_{x(.)}(x) \\in h(x)$ and $x'(t) = F_{x(.)}(x(t))$.\n\nI am aware of continuous selection theorems for set-valued maps, but have not seen anything like above.",
+  "lean": "theorem main :\n    ∃ (h : ℝ → Set ℝ) (x : ℝ → ℝ),\n      (∀ y, h y = Set.Icc (-1) 1) ∧\n      (∀ t, HasDerivAt x (deriv x t) t ∧ deriv x t ∈ h (x t)) ∧\n      ¬ ∃ F : ℝ → ℝ, ∀ t, F (x t) = deriv x t",
+  "solution": {
+    "problem_id": "mo-218345",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227294",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T15:56:17.36605+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T16:06:16Z"
+}

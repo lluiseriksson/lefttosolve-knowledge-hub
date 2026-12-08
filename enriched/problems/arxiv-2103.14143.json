@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2103.14143",
+  "title": "The insulated conductivity problem, effective gradient estimates and the maximum principle",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2103.14143",
+  "module": "OMAStatements.S_arxiv_2103_14143",
+  "file": "statements/arxiv-2103.14143.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2103.14143.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In dimensions $n \\ge 3$ it is an open problem to find the optimal bound on the gradient of $u$, the electric field, in the narrow region between the insulating bodies.\n\nWe consider the insulated conductivity problem with two unit balls as insulating inclusions, a distance of order $\\varepsilon$ apart. The solution $u$ represents the electric potential. In dimensions $n \\ge 3$ it is an open problem to find the optimal bound on the gradient of $u$, the electric field, in the narrow region between the insulating bodies. Li-Yang recently proved a bound of order $\\varepsilon^{-(1-γ)/2}$ for some $γ>0$. In this paper we use a direct maximum principle argument to sharpen the Li-Yang estimate for $n \\ge 4$. Our method gives effective lower bounds on the best constant $γ$, which in particular approach $1$ as $n$ tends to infinity.",
+  "lean": "theorem main :\n    (∀ n : ℕ, 4 ≤ n → (∃! γ : ℝ, 0 < γ ∧ f n γ = 0) ∧ ∀ γ : ℝ, 0 < γ → f n γ = 0 → γ < 1) ∧\n    (∀ n : ℕ, 4 ≤ n → ∀ γ γ' : ℝ, 0 < γ → f n γ = 0 → 0 < γ' → f (n + 1) γ' = 0 → γ < γ') ∧\n    (∀ s : ℕ → ℝ, (∀ n : ℕ, 4 ≤ n → 0 < s n ∧ f n (s n) = 0) →\n      Filter.Tendsto s Filter.atTop (nhds 1)) ∧\n    (∀ γ : ℝ, 0 < γ → f 2 γ ≠ 0 ∧ f 3 γ ≠ 0)",
+  "solution": {
+    "problem_id": "arxiv-2103.14143",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228246",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-08T15:59:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T16:06:02Z"
+}

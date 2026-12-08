@@ -1,0 +1,37 @@
+{
+  "id": "mo-435707",
+  "title": "When do two path algebras share an underlying graph?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/435707",
+  "module": "OMAStatements.S_mo_435707",
+  "file": "statements/mo-435707.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-435707.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $Q$ and $Q'$ are two quivers. I am curious as to what relation $\\mathbb{C}Q$ bears to $\\mathbb{C}Q'$ when $Q$ and $Q'$ share the same underlying graph and only differ by direction.\n\nSince quivers and path algebras are in correspondence, surely something may be said about this situation, yet it seems the algebras may be wildly different. Consider for instance $C_4$, the cycle quiver over it has a very different path algebra from the diamond-shaped quiver.",
+  "lean": "theorem main :\n    (∀ (V : Type*) [Finite V] [Quiver V] [∀ a b : V, Subsingleton (a ⟶ b)],\n      FiniteDimensional ℂ (PathSpace V) ↔ ∀ (a : V) (p : Path a a), p.length = 0) ∧\n    (∀ x y : Fin 4,\n      (Nonempty (cyclicSquare.Hom x y) ∨ Nonempty (cyclicSquare.Hom y x)) ↔\n      (Nonempty (orderedSquare.Hom x y) ∨ Nonempty (orderedSquare.Hom y x))) ∧\n    ¬ FiniteDimensional ℂ (@PathSpace _ cyclicSquare) ∧\n    FiniteDimensional ℂ (@PathSpace _ orderedSquare)",
+  "solution": {
+    "problem_id": "mo-435707",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228188",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T15:56:16.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T16:05:43Z"
+}

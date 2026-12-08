@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2610.37520",
+  "title": "Statistical Uniformization of Surfaces by Heat-Kernel Fisher Information",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2610.37520",
+  "module": "OMAStatements.S_arxiv_2610_37520",
+  "file": "statements/arxiv-2610.37520.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2610.37520.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We ask whether maximizing this statistical size among metrics of fixed area in a conformal class recovers the uniformizing metric.\n\nA Brownian particle observed at time $t$ carries information about where it started. On a closed surface this makes the surface itself a statistical model, whose Fisher information pulls back to a heat-smoothed metric $h_t=2tJ_t$; its volume $V_t$ is a normalized Jeffreys volume, and $\\log(V_t/2t)$ is the model-dependent constant in Rissanen's minimum-description-length complexity. We ask whether maximizing this statistical size among metrics of fixed area in a conformal class recovers the uniformizing metric. First, $9(A-2πχt-V_t)/t^2$ converges to the curvature energy $\\int K^2\\,dA$ (the Calabi energy up to a topological constant), uniformly on classes of bounded geometry; hence, within a fixed-area conformal class of bounded geometry containing the uniformizer, approximate maximizers of $V_t$ converge to the constant-curvature metric (on the sphere, to the round metrics). Second, near every flat torus we prove a sharp finite-scale version: for small perturbations whose oscillations are resolved by the diffusion, $t|k|^2\\leθ<τ_*$, the flat-subtracted defect is comparable to $\\|Δf\\|_2^2$, uniformly in the frequency cutoff and over noncollapsing lattices. The explicit threshold $τ_*=4.408\\ldots$ is …",
+  "lean": "theorem main :\n    StrictAntiOn β (Set.Ici (27 / 20)) ∧ β (27 / 20) = 1703360000 / 49235747643 ∧\n      (1703360000 / 49235747643 : ℝ) < 8 / 225",
+  "solution": {
+    "problem_id": "arxiv-2610.37520",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228236",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-08T15:56:16.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T16:05:48Z"
+}

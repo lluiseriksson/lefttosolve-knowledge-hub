@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2010.10766",
+  "title": "Unstable Stokes waves",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2010.10766",
+  "module": "OMAStatements.S_arxiv_2010_10766",
+  "file": "statements/arxiv-2010.10766.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2010.10766.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Therefore, we conjecture that all Stokes waves of sufficiently small amplitude are spectrally unstable.\n\nWe investigate the spectral instability of a $2π/κ$ periodic Stokes wave of sufficiently small amplitude, traveling in water of unit depth, under gravity. Numerical evidence suggests instability whenever the unperturbed wave is resonant with its infinitesimal perturbations. This has not been analytically studied except for the Benjamin--Feir instability in the vicinity of the origin of the complex plane. Here we develop a periodic Evans function approach to give an alternative proof of the Benjamin--Feir instability and, also, a first proof of spectral instability away from the origin. Specifically, we prove instability near the origin for $κ>κ_1:=1.3627827\\dots$ and instability due to resonance of order two so long as an index function is positive. Validated numerics establishes that the index function is indeed positive for some $κ<κ_1$, whereby there exists a Stokes wave that is spectrally unstable even though it is insusceptible to the Benjamin--Feir instability. The proofs involve center manifold reduction, Floquet theory, and methods of ordinary and partial differential equations. Numerical evaluation reveals that the index function remains positive unless $κ=1.8494040\\dots$. Therefore, we conjecture that all Stokes …",
+  "lean": "theorem main : ∀ κ : ℝ, 2 < κ → 0 < ind1 κ",
+  "solution": {
+    "problem_id": "arxiv-2010.10766",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228244",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-08T15:59:38.750289+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T16:06:12Z"
+}
