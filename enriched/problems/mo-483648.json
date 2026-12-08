@@ -1,0 +1,36 @@
+{
+  "id": "mo-483648",
+  "title": "On the relative growth rates of occupancy times in ergodic theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/483648",
+  "module": "OMAStatements.S_mo_483648",
+  "file": "statements/mo-483648.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483648.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X, \\mathcal{F}, \\mu)$ be a general measure space, and let $T: X \\to X$ be a measure-preserving transformation on $X$. Assume that $T$ is ergodic and satisfies the property that, for any set $A \\in \\mathcal{F}$ with $0 < \\mu(A)$, there exists a positive integer $k$ such that $\\mu(A \\cap T^{-k}A) > 0$.\n\nFor any $A \\in \\mathcal{F}$ and $t \\geq 0,~n\\ge 1$, define the set $\\mathcal{B}(A, t)$ as:\n$$\n\\mathcal{B}(A,t,n) := \\left\\{ x \\in X : \\sum_{k=1}^n \\chi_A \\circ T^k(x) \\geq t \\right\\},\n$$\nwhere $\\chi_A$ denotes the characteristic function of the set $A \\in \\mathcal{F}$.\n\nFor $A \\in \\mathcal{F}$ with $0 < \\mu(A) < \\infty$ and $\\alpha \\in (0,1)$, define the sequence $\\theta_n(A, \\alpha)$ as:\n$$\n\\theta_n(A, \\alpha) := \\sup \\left\\{ t \\geq 0 : \\mu_A\\left( \\mathcal{B}(A,t,n) \\right) \\geq \\alpha \\right\\},\n$$\nwhere $\\mu_A(B) = \\frac{\\mu(A \\cap B)}{\\mu(A)}$ for $B \\in \\mathcal{F}$, i.e., $\\mu_A$ is the conditional probability measure induced by $A$.\n\nFor $A, B \\in \\mathcal{F}$ with $0 < \\mu(A) < \\infty$, $0 < \\mu(B) < \\infty$, and $0 < \\alpha < \\beta < 1$, I want to show that:\n$$\n\\liminf_{n \\to \\infty} \\frac{\\theta_n(A, \\alpha)}{\\theta_n(B, \\beta)} \\geq \\frac{\\mu(A)}{\\mu(B)}.\n$$\n\nFirst, …",
+  "lean": "theorem main :\n    ∀ (X : Type) [MeasurableSpace X] (μ : Measure X) (T : X → X), Ergodic T μ →\n      (∀ A : Set X, MeasurableSet A → 0 < μ A →\n        ∃ k : ℕ, 1 ≤ k ∧ 0 < μ (A ∩ T^[k] ⁻¹' A)) →\n      ∀ (A B : Set X), MeasurableSet A → MeasurableSet B →\n        0 < μ A → μ A < ⊤ → 0 < μ B → μ B < ⊤ →\n        ∀ α β : ℝ, 0 < α → α < β → β < 1 →\n          ∀ c : ℝ, c < (μ A).toReal / (μ B).toReal →\n            ∀ᶠ n in Filter.atTop, c ≤ theta μ T A α n / theta μ T B β n",
+  "solution": {
+    "problem_id": "mo-483648",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183147",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T02:07:27.237385+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:34:47Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-365463",
+  "title": "Surjective homomorphisms between braid groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/365463",
+  "module": "OMAStatements.S_mo_365463",
+  "file": "statements/mo-365463.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365463.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There cannot be a surjective homomorphism $B_2 \\to B_n$ for any $n > 2$ because $B_2$ is commutative and $B_n$ is not. It seems plausible that if $m < n$, there cannot be a surjective homomorphism $B_m \\to B_n$.\n\nIf $m>n$, there are surjective maps $B_m \\to B_n$ obtained by forgetting a certain number of strands, but these are not homomorphisms: e.g., if $f: B_3 \\to B_2$ is the map forgetting the third strand, then $f(\\sigma_1 \\sigma_2 \\sigma_1) = \\sigma_1$, but $f(\\sigma_1) \\cdot f(\\sigma_2) \\cdot f(\\sigma_1) = \\sigma_1^2$. Here, $\\sigma_i$ is the braid swapping the $i$-th and the $(i+1)$-st strand using a single positive crossing.\n\nHow do these observations generalize? I.e., under what conditions on $m,n \\geq 2$ does there exist a surjective homomorphism $B_m \\to B_n$? My suspicion is that this requires $m = n$ or, similar to the case of symmetric groups, $(m,n) = (4,3)$, is this true?\n\nI originally posted this on MathSE but since this seems to be sort of hard I thought it would be appropriate to post it on MO. I hope this sort of cross-post is acceptable.\n\nEdit: As pointed out to me in the comments by @YCor, in the case $4 \\neq m > n > 2$ there are indeed no surjective …",
+  "lean": "theorem main : ∀ m n : ℕ, 2 ≤ m → m < n →\n    ¬ ∃ f : BraidGroup m →* BraidGroup n, Function.Surjective f",
+  "solution": {
+    "problem_id": "mo-365463",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168488",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T02:07:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:34:52Z"
+}

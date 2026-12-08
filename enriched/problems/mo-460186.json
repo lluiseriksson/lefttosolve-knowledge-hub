@@ -1,0 +1,37 @@
+{
+  "id": "mo-460186",
+  "title": "Do Fagin's zero-one laws hold on stochastic block model?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/460186",
+  "module": "OMAStatements.S_mo_460186",
+  "file": "statements/mo-460186.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-460186.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n$ be a positive integer (the number of vertices), $k$ be a positive integer (the number of communities), $p = (p_1, . . . , p_k)$ be a probability vector on $[k] := \\{1, . . . , k\\}$ (the prior on the $k$ communities) and $W$ be a $k \\times k$ symmetric matrix with entries in $[0, 1]$ (the connectivity probabilities). The pair $(X, G)$ is drawn under $SBM(n,p,W)$ if $X$ is an $n$- dimensional random vector with i.i.d. components distributed under $p$, and $G$ is an $n$-vertex simple graph where vertices $i$ and $j$ are connected with probability $W(X_i,X_j)$ , independently of other pairs of vertices.\n\nNow, Fagin's zero-one laws say that for a Erdos-Reyni random graph $G(n,p)$, then for any first order logic formula $\\Phi$ in the language of graphs the following holds:\n\n$$\\lim_{n \\rightarrow \\infty} \\mathbb{P}_{g \\sim G(n,p)}[g \\models \\Phi] \\text{ is either } 0 \\text{ or } 1$$\n\nMy question is does the same hold for Stochastic Block Model?\n\nProgress made so far:\n\n• If you force $W(X_i,X_j) \\in (0,1)$ then fagin's argument of extension axioms goes through, and you have a rado graph in the limit and hence the 0-1 laws hold.\n\n• If for some $j$, we have that $\\forall i: (i \\neq …",
+  "lean": "theorem main :\n    ∀ (k : ℕ), 0 < k → ∀ (p : Fin k → ℝ) (W : Fin k → Fin k → ℝ),\n      (∀ i, 0 ≤ p i) → (∑ i, p i) = 1 →\n      (∀ i j, W i j ∈ Set.Icc (0 : ℝ) 1) → (∀ i j, W i j = W j i) →\n      ∀ sentence : FirstOrder.Language.graph.Sentence,\n        Filter.Tendsto (fun n : ℕ => sentenceProbability p W sentence (n + 1))\n          Filter.atTop (nhds (0 : ℝ)) ∨\n        Filter.Tendsto (fun n : ℕ => sentenceProbability p W sentence (n + 1))\n          Filter.atTop (nhds (1 : ℝ))",
+  "solution": {
+    "problem_id": "mo-460186",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223895",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T02:25:42.119232+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:34:43Z"
+}

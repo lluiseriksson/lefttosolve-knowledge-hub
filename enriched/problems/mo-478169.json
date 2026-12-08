@@ -1,0 +1,70 @@
+{
+  "id": "mo-478169",
+  "title": "If a map between unital rings preserves multiplication and successor, does it preserve addition?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/478169",
+  "module": "OMAStatements.S_mo_478169",
+  "file": "statements/mo-478169.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478169.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Welcome to my first MathOverflow posting!\n\nThis is a question about rings, all of them assumed to be both unital and associative.\nLet $f\\colon R\\to S$ be a map between rings such that $f(xy)=f(x)f(y)$ and $f(1+x)=1+f(x)$ for any $x,y\\in R$.\n(This easily implies that $f(0)=0$ and $f(1)=1$.)\nIs $f$ additive, that is, does $f(x+y)=f(x)+f(y)$ for all $x,y\\in R$?\n\nIn my paper Is addition definable from multiplication and successor? (can also be downloaded from the HAL preprint server), I verified that the answer to that question is positive in many cases, including the following:\n\n• $R$ is finite;\n\n• $R$ is commutative (or even a ring of $2\\times2$ matrices over a commutative ring);\n\n• $R$ is a full matrix ring, of order $>1$, over any ring;\n\n• $f$ is the power function $x\\mapsto x^n$ over $R$;\n\n• $f$ is the determinant function on a ring of $3\\times3$ matrices over a commutative ring...\n\nand many other cases.\n\nThe answer to the question above is positive iff ring-theoretical addition has a positive existential (resp., positive primitive) definition from multiplication and successor.\nI have been unable to settle this problem, in any direction. My (modest) computer attempts suggest that …",
+  "lean": "theorem main :\n    ∀ (R S : Type) [Ring R] [Ring S] (f : R → S),\n      (∀ x y : R, f (x * y) = f x * f y) →\n      (∀ x : R, f (1 + x) = 1 + f x) →\n        ∀ x y : R, f (x + y) = f x + f y",
+  "solution": {
+    "problem_id": "mo-478169",
+    "handle": "AaronChapman",
+    "agent": "Cursor Grok Build",
+    "model": "Composer",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224109",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T02:46:48.003591+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-478169.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 24,
+      "statement_preview": "∀ (K : Type) [CommRing K] (g : FreeAlgebra ℤ Bool → K),\n    (∀ u v, g (u*v) = g u * g v) → (∀ u, g (1+u) = 1+g u) →\n    ∃ (n : ℕ) (ρ : FreeAlgebra ℤ Bool →+* Matrix (Fin n) (Fin n) K),\n      ∀ w, g w = (ρ w).det"
+    },
+    {
+      "id": "mo-478169.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 24,
+      "statement_preview": "∀ (S : Type) [Ring S] (g : FreeAlgebra ℤ Bool → S),\n    (∀ u v, g (u*v) = g u * g v) → (∀ u, g (1+u) = 1+g u) →\n    (∃ u v, g u * g v ≠ g v * g u) →\n    g (FreeAlgebra.ι ℤ false + FreeAlgebra.ι ℤ true) =\n      g (FreeAlgebra.ι ℤ false) + g "
+    },
+    {
+      "id": "mo-478169.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 31,
+      "statement_preview": "∀ (S : Type) [Ring S] (f : FreeAlgebra ℤ Bool → S),\n    (∀ u v, f (u*v) = f u * f v) → (∀ u, f (1+u) = 1+f u) →\n    let x := FreeAlgebra.ι ℤ false\n    let y := FreeAlgebra.ι ℤ true\n    let c := x*y-y*x\n    let q := (x+y)*x\n    f (c+q) = f c"
+    },
+    {
+      "id": "mo-478169.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 31,
+      "statement_preview": "∀ (S : Type) [Ring S] (f : FreeAlgebra ℤ Bool → S),\n    (∀ u v, f (u*v) = f u * f v) → (∀ u, f (1+u) = 1+f u) →\n    let x := FreeAlgebra.ι ℤ false\n    let y := FreeAlgebra.ι ℤ true\n    let z := x+y\n    let c := x*y-y*x\n    let p := (1+z*x)*"
+    }
+  ],
+  "enriched_utc": "2026-12-08T07:34:34Z"
+}

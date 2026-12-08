@@ -1,19 +1,20 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 459,
-  "last_cycle_utc": "2026-12-08T07:23:55Z",
-  "last_total_solved": 50265,
+  "cycles_run": 460,
+  "last_cycle_utc": "2026-12-08T07:37:56Z",
+  "last_total_solved": 50271,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16735,
+    "pending": 16737,
     "misstated": 1927,
     "known": 8495,
     "warmup": 82,
-    "step": 19933
+    "step": 19937
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
     "ABC.abc.R1.H2.R1.H1",
+    "ABC.abc.R1.H2.R1.H2.R1.H1",
     "ABC.abc.R1.H2.R2.H1",
     "ABC.abc.R1.H2.R2.H2",
     "ABC.abc.R2.H1",
@@ -32122,6 +32123,7 @@
     "mo-470730",
     "mo-47076",
     "mo-470760",
+    "mo-47078",
     "mo-470839",
     "mo-470850",
     "mo-470889",
@@ -32635,6 +32637,7 @@
     "mo-483398",
     "mo-483436.R1.H1",
     "mo-483445",
+    "mo-483546",
     "mo-48357",
     "mo-483570",
     "mo-483584",
@@ -49862,6 +49865,7 @@
     "opg-4-connected-graphs-are-not-uniquely-hamiltonian.R1.H1",
     "opg-4-flow-conjecture.R1.H1",
     "opg-5-flow-conjecture.R2.H1",
+    "opg-5-flow-conjecture.R2.H1.R1.H2",
     "opg-5-flow-conjecture.R3.H1",
     "opg-a-conjecture-about-direct-product-of-funcoids",
     "opg-a-conjecture-on-iterated-circumcentres",
@@ -50514,21 +50518,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R2.H3"
   ],
   "cycle_history": [
-    {
-      "cycle": 360,
-      "utc": "2026-12-07T03:27:24Z",
-      "total_solved": 47022,
-      "new_absorbed": 78,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 15316,
-        "misstated": 1927,
-        "known": 8266,
-        "warmup": 82,
-        "step": 18338
-      }
-    },
     {
       "cycle": 361,
       "utc": "2026-12-07T03:38:59Z",
@@ -52012,6 +52001,21 @@
         "known": 8495,
         "warmup": 82,
         "step": 19933
+      }
+    },
+    {
+      "cycle": 460,
+      "utc": "2026-12-08T07:37:56Z",
+      "total_solved": 50271,
+      "new_absorbed": 4,
+      "enriched_now": 19,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16737,
+        "misstated": 1927,
+        "known": 8495,
+        "warmup": 82,
+        "step": 19937
       }
     }
   ]

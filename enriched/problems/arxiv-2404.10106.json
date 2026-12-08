@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2404.10106",
+  "title": "Statistics for the triangle density in ERGM and its mean-field approximation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2404.10106",
+  "module": "OMAStatements.S_arxiv_2404_10106",
+  "file": "statements/arxiv-2404.10106.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2404.10106.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Despite a rigorous comparison between these two models is still lacking, we believe that they are asymptotically equivalent in many respects, therefore we formulate conjectures on the edge-triangle model, partially supported by simulations, based on the mean-field investigation.\n\nWe consider the edge-triangle model (or Strauss model), and focus on the asymptotic behavior of the triangle density when the size of the graph increases to infinity. This random graph belongs to the class of exponential random graphs, which follows the statistical mechanics approach of introducing a Hamiltonian to weigh the probability measure on the state space of graphs. In the analyticity region of the free energy, we prove a law of large numbers for the triangle density. Along the critical curve, where analyticity breaks down, we show that the triangle density concentrates with high probability in a neighborhood of its typical value. A predominant part of our work is devoted to the study of a mean-field approximation of the edge-triangle model, where explicit computations are possible. In this setting we can go further, and additionally prove a standard and non-standard central limit theorem at the critical point, together with many concentration results obtained via large deviations and statistical mechanics techniques. Despite a rigorous …",
+  "lean": "theorem main :\n    (∀ α h u₁ u₂ : ℝ, -2 < α → u₁ < u₂ →\n      (∀ u, Maximizes α h u ↔ u = u₁ ∨ u = u₂) →\n      ∀ f : ℝ →ᵇ ℝ,\n        Tendsto (fun n : ℕ => expectation α h (fun G : Graph n => f (triangleDensity G)))\n          atTop (𝓝 ((mass α u₁ * f (u₁ ^ 3) + mass α u₂ * f (u₂ ^ 3)) /\n            (mass α u₁ + mass α u₂)))) ∧\n    (∀ α h u₀ : ℝ, -2 < α → (α, h) ≠ (criticalAlpha, criticalField) →\n      (∀ u, Maximizes α h u ↔ u = u₀) →\n      LawLimit α h (fun n G => (n : ℝ) / Real.sqrt 6 * centered α h G)\n        (gaussianReal 0 (normalVariance α u₀).toNNReal)) ∧\n    (∀ f : ℝ →ᵇ ℝ,\n      Tendsto (fun n : ℕ => expectation criticalAlpha criticalField\n        (fun G : Graph n =>\n          f (Real.sqrt (n : ℝ) * centered criticalAlpha criticalField G)))\n        atTop (𝓝 ((∫ y : ℝ, f y * criticalKernel y) / (∫ y : ℝ, criticalKernel y))))",
+  "solution": {
+    "problem_id": "arxiv-2404.10106",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224072",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-08T02:57:19.974165+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:34:30Z"
+}

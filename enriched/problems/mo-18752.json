@@ -1,0 +1,36 @@
+{
+  "id": "mo-18752",
+  "title": "homotopy type of complement of subspace arrangement",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/18752",
+  "module": "OMAStatements.S_mo_18752",
+  "file": "statements/mo-18752.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-18752.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am studying the homotopy type of a space,and i hope it would be a $K(\\pi,1)$ space.\nnow i have find its covering,once we can say the covering is $K(\\pi,1)$,so is the space\nitself.and the covering is \n\n$\\mathbb{R}^4-M$ where $M=M_1\\cup M_2\\cup M_3\\cup M_4$,\n\n$M_1=\\{(x,y,z,w)|x,y \\in \\mathbb R,z,w \\in\\mathbb Z\\}$\n\n$M_2=\\{(x,y,z,w)|y,z \\in \\mathbb R,x,w \\in\\mathbb Z\\}$\n\n$M_3=\\{(x,y,z,w)|x,w \\in \\mathbb R,y,z \\in\\mathbb Z\\}$\n\n$M_4=\\{(x,y,z,w)|z,w \\in \\mathbb R,x,y \\in\\mathbb Z\\}$\n\nI guess $\\mathbb{R}^4-M$ is $K(\\pi,1)$ space,can someone help prove this?",
+  "lean": "theorem main :\n    let Z : Set ℝ := Set.range (fun k : ℤ => (k : ℝ))\n    let M₁ : Set (Fin 4 → ℝ) := {p | p 2 ∈ Z ∧ p 3 ∈ Z}\n    let M₂ : Set (Fin 4 → ℝ) := {p | p 0 ∈ Z ∧ p 3 ∈ Z}\n    let M₃ : Set (Fin 4 → ℝ) := {p | p 1 ∈ Z ∧ p 2 ∈ Z}\n    let M₄ : Set (Fin 4 → ℝ) := {p | p 0 ∈ Z ∧ p 1 ∈ Z}\n    let X : Type := ↥((M₁ ∪ M₂ ∪ M₃ ∪ M₄)ᶜ)\n    PathConnectedSpace X ∧\n      (∀ (n : ℕ), 2 ≤ n → ∀ x : X, Subsingleton (HomotopyGroup.Pi n X x))",
+  "solution": {
+    "problem_id": "mo-18752",
+    "handle": "Kay0k1",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223829",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T02:11:36.116357+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:34:45Z"
+}

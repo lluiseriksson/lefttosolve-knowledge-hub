@@ -1,0 +1,36 @@
+{
+  "id": "mo-496065",
+  "title": "Upper bounds for Gegenbauer functions of non-integer degree",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/496065",
+  "module": "OMAStatements.S_mo_496065",
+  "file": "statements/mo-496065.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496065.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(Cross posted from MSE https://math.stackexchange.com/questions/5073844/)\n\nLet $C_{\\nu}^{\\lambda} \\colon (-1, 1] \\to \\mathbb{R}$ be the (normalized) Gegenbauer function of order $\\lambda \\geq 0$ and degree $\\nu \\geq 0$, that is,\n\\begin{equation}\nC_{\\nu}^{\\lambda}(x) := {}_2 F_1\\left( \n\\begin{matrix} - \\nu , 2\\lambda + \\nu \\\\\n\\lambda + 1/2\n\\end{matrix};\n(1-x)/2 \\right).\n\\end{equation}\nWhen $\\nu \\in \\mathbb{N}$, it is well-known that $C_{\\nu}^{\\lambda}$ satisfies\n\\begin{equation} \\label{eq:1} \\tag{1}\n\\sup_{x \\in (-1,1]} C_{\\nu}^{\\lambda}(x) = C_{\\nu}^{\\lambda}(1) = 1 .\n\\end{equation}\nMy question is:\ndoes the identity \\eqref{eq:1} hold for non-integer degree $\\nu \\in \\bigcup_{m \\in \\mathbb{N}}[2m, 2m+1]$?\n\nI know that it holds when $\\lambda \\in [0, \\infty)$ and $\\nu \\in [0, 1]$, and it fails when $\\lambda \\in [1/2, \\infty)$ and $\\nu \\in \\bigcup_{m \\in \\mathbb{N}} (2m+1, 2m+2)$. See discussion below for details.\n\nAny help would be appreciated. Thank you in advance.\n\nGraphs\n\nHere is the graph of $C_{\\nu}^{1/2}$, $0 \\leq \\nu \\leq 10$: link (animated gif, 1.9MB).\n\nLimits as $x \\downarrow -1$\n\nWe have\n\\begin{equation}\n\\lim_{x \\downarrow -1} C_{\\nu}^{\\lambda}(x)\n= \\begin{cases}\n(-1)^{\\nu} …",
+  "lean": "theorem main :\n    ∀ ℓ : ℝ, 0 ≤ ℓ → ∀ m : ℕ, ∀ ν : ℝ,\n      ν ∈ Set.Icc (2 * (m : ℝ)) (2 * (m : ℝ) + 1) →\n        gegenbauer ℓ ν 1 = 1 ∧\n        IsGreatest (gegenbauer ℓ ν '' Set.Ioc (-1 : ℝ) 1) 1",
+  "solution": {
+    "problem_id": "mo-496065",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223856",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T01:37:17.262066+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:34:58Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-444091",
+  "title": "When is $\\prod_{i=0}^\\infty (I-x_i x_i^T)=0$ for zero-centered Gaussian $x_i$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/444091",
+  "module": "OMAStatements.S_mo_444091",
+  "file": "statements/mo-444091.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444091.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $x_i\\in \\mathbb{R}^d$ is sampled IID from $\\mathcal{N}(0,H)$. Let $A_i=(I-x_i x_i^T)$ and assume $d$ is large. What are necessary conditions for the following to converge with probability 1?\n\n$$\\prod_{i=0}^\\infty A_i \\overset{p}{\\to} 0$$\n\nConvergence in probability is hard, so optimization literature almost always replaces it with \"convergence in the mean\". I want to bound the size of the \"gap\" caused by this simplification.\n\nBackground:\n\n• Iosif Pinelis found necessary and sufficient conditions here for isotropic $x_i$, no gap\n\n• Jair Taylor suggested $\\det A_i>1 \\text{ a.s.}$, vacuous for Gaussian $x_i$\n\n• \"$d$ is large\" fails to capture the notion of high-dimensionality if we allow some dimensions to have zero variance. Alternative is to say that \"$R$ is large\" where $R$ is \"effective rank\" of Bartlett Section 3.1\n$$R=\\frac{\\operatorname{Tr}(H)^2}{\\operatorname{Tr}(H^2)}$$\n\n• Spectral radius $\\rho$ provides necessary and sufficient conditions for $\\prod_i A_i$ to converge in the mean\n$$\\rho(2H+hh^TH^{-1})<2$$\n\n. where $H$ is diagonal and $h$ is a vector of diagonal entries\n\nUpdate Apr 12 2023\nI see numerical evidence that \"convergence in the mean\" and \"convergence in …",
+  "lean": "theorem main : (∀ (d : ℕ) (Ω : Type*) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (ν : Measure (Fin d → ℝ)) (s : ℝ) (Z : ℕ → Ω → Fin d → ℝ),\n    (∀ n, Measurable (Z n)) → iIndepFun Z μ → (∀ n, μ.map (Z n) = ν) →\n    TendstoInMeasure μ (product s Z) atTop (fun _ => 0) →\n    (∀ u : Fin d → ℝ, (∀ᵐ x ∂ν, dotProduct x u = 0) → u = 0) ∧\n    (Integrable (fun x => Real.log |multiplier s x|) ν →\n      (∀ᵐ x ∂ν, multiplier s x ≠ 0) → (∫ x, Real.log |multiplier s x| ∂ν) ≤ 0)) ∧\n    (∀ (d : ℕ) (h : Fin d → ℝ≥0), (∀ i, 0 < h i) → (∀ i, (h i : ℝ) < 1) →\n      (∑ i, (h i : ℝ)/(1-h i)) = 2 → ∃ δ : ℝ, 0 < δ ∧ ∀ s : ℝ, 1 < s → s < 1+δ →\n      ∀ (Ω : Type*) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n        (Z : ℕ → Ω → Fin d → ℝ), (∀ n, Measurable (Z n)) → iIndepFun Z μ →\n        (∀ n, μ.map (Z n) = Measure.pi (fun i => gaussianReal 0 (h i))) →\n        (∀ᵐ ω ∂μ, Tendsto (fun n => product s Z n ω) atTop (𝓝 0)) ∧\n        ∀ u : Fin d → ℝ, u ≠ 0 → Tendsto\n          (fun n => ∫ ω, ∑ i, ((product s Z n ω).mulVec u i)^2 ∂μ) atTop atTop)",
+  "solution": {
+    "problem_id": "mo-444091",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182609",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T02:07:25.986527+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:34:50Z"
+}

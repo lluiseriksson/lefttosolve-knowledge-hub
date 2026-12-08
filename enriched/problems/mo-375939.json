@@ -1,0 +1,37 @@
+{
+  "id": "mo-375939",
+  "title": "Edges in the convex hull of the union of random polygons",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/375939",
+  "module": "OMAStatements.S_mo_375939",
+  "file": "statements/mo-375939.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375939.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P$ and $Q$ be two convex polygons in $\\mathbb{R}^2$. Given $a > 0$, denote by $aP$ its image under the dilation by $a$ centered around the origin (i.e. the polygon obtained by replacing each vertex $(p_0,p_1)$ by the vertex $(ap_0, ap_1)$). Let $C(P,Q)$ denote the convex hull of the union $P \\cup Q$, and let $N(P,Q)$ denote the number of new edges created (i.e. edges in $C(P, Q)$ which do not appear in $P$ or $Q$). Let $P+Q$ denote the Minkowski sum of the two polygons.\n\nLet a Gaussian random polygon $P$ be the convex hull of $n$ random, independent points in $\\mathbb{R}^2$ sampled according to the standard normal distribution, for some $n$; here $n$ is the ``size\" of the polygon. (Also if $X$ is a Gaussian centered at $0$ with variance $1$, then $|X|$ follows the half-normal distribution).\n\nQuestion: Let $P$ and $Q$ are Gaussian random polygon of fixed size, and let $a,b$ be drawn from the half-normal distribution. Show the following holds (here the expectation is over the distributions from which $P, Q$ are drawn, and the variables $a,b$): $$ \\mathbb{E}(N(aP, bQ))<10$$\n\nAbove $10$ is an arbitrarily chosen constant, the key point is that it does not depend on the number of …",
+  "lean": "theorem main :\n    ∀ n m : ℕ, 2 ≤ n → 2 ≤ m →\n      ∫⁻ ω, ((newEdges ω : ℕ) : ENNReal) ∂(law n m) < 10",
+  "solution": {
+    "problem_id": "mo-375939",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223849",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T01:37:17.66512+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:34:56Z"
+}

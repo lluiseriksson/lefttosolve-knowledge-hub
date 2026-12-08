@@ -1,0 +1,37 @@
+{
+  "id": "mo-422730",
+  "title": "Jacobian ideal as primary idea;",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/422730",
+  "module": "OMAStatements.S_mo_422730",
+  "file": "statements/mo-422730.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-422730.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R = \\mathbb{C}\\{x_1, \\dots,x_n\\}$ be the ring of germs of analytic functions and let $f \\in R$ be a homogeneus polynomial of degree $p$ such that $\\sqrt{Jac(f)}=\\langle x_1, \\dots, x_{n-1}\\rangle \\subset R$. If we know that $Jac(f) \\subset R$ is a primary ideal, can we conclude that $\\sqrt{\\langle \\partial_1 (f), \\dots, \\partial_{n-1}(f) \\rangle}= \\langle x_1, \\dots, x_{n-1}\\rangle$ as well?",
+  "lean": "theorem main :\n    ∀ (k p : ℕ) (f : MvPolynomial (Fin (k + 1)) ℂ),\n      (f ≠ 0 →\n        (f.IsHomogeneous p →\n          ((jacobian (k + 1) f).radical = coordinateIdeal k →\n            ((jacobian (k + 1) f).IsPrimary →\n              (partialJacobian k f).radical = coordinateIdeal k))))",
+  "solution": {
+    "problem_id": "mo-422730",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223906",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T02:25:50.411106+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:34:40Z"
+}

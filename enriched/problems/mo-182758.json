@@ -1,0 +1,37 @@
+{
+  "id": "mo-182758",
+  "title": "Containing a \"fuzzy\" ellipsoid within an ordinary ellipsoid",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/182758",
+  "module": "OMAStatements.S_mo_182758",
+  "file": "statements/mo-182758.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-182758.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the ellipsoid described by the inequality $(x - x_c)^T P^{-1} (x - x_c) \\leq 1$, where the vector $x_c \\in \\mathbb{R}^n$ denotes the center of the ellipsoid and the symmetric positive definite matrix $P \\in \\mathbb{S}^{n \\times n}$ describes its shape. We do not know the parameters $x_c$ and $P$ exactly, but we know \"interval bounds\" for them. Concretely, we are given that $x_c \\in \\mathbf{x_c} \\in \\mathbb{IR}^n$ and $P \\in \\mathbf{P} \\in \\mathbb{IR}^{n \\times n}$, where $\\mathbb{IR} = \\lbrace [x, y] \\mid x, y \\in \\mathbb{R} \\wedge x \\leq y \\rbrace$ denotes the set of all intervals. [1] A point $x \\in \\mathbb{R}^n$ (possibly) belongs to this \"fuzzy\" ellipsoid if there exists a $P \\in \\mathbf{P}$ and $x_c \\in \\mathbf{x_c}$ such that $(x - x_c)^T P^{-1} (x - x_c) \\leq 1$.\n\nThe question is to find \"non-fuzzy\" parameters $x^*_c \\in \\mathbb{R}^n$ and $P^* \\in \\mathbb{S}^{n \\times n}$ such that the ellipsoid defined by these parameters contains all points that possibly belong to the original \"fuzzy\" ellipsoid, and it is minimal. By minimal, I mean that it has the smallest volume possible.\n\nI am also interested in non-optimal, but \"easily\" computable and reasonably small …",
+  "lean": "theorem main : ∀ {n : ℕ} (o r : Vec n) (M R : Mat n)\n    (hr : ∀ i, 0 ≤ r i) (hR : ∀ i j, 0 ≤ R i j) (hM : M.IsHermitian)\n    (hsym : ∀ i j, R i j = R j i) (hne : (shapeBox M R).Nonempty),\n    (∃ Q : Mat n, optimal o r M R o Q) ∧\n    (∀ (c : Vec n) (Q : Mat n), optimal o r M R c Q ↔\n      c = o ∧ Q.PosDef ∧ directional r M R Q ∧\n      ∀ A : Mat n, A.PosDef → directional r M R A → Q.det ≤ A.det) ∧\n    ((∀ s : Fin n → Bool, (signedShape M R s).PosDef) →\n      ∀ (c : Vec n) (Q : Mat n), Q.PosDef → (encloses o r M R c Q ↔\n        ∀ s : Fin n → Bool, ell (signedCenter o r s) (signedShape M R s) ⊆ ell c Q)) ∧\n    (∀ β : ℝ, 0 < β →\n      (cheapShape M R r β).PosDef ∧ encloses o r M R o (cheapShape M R r β))",
+  "solution": {
+    "problem_id": "mo-182758",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223903",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T02:25:48.774081+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:34:41Z"
+}
