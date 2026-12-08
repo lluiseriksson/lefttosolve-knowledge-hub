@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-08T18:21:46Z",
-  "cycle": 23,
+  "updated_utc": "2026-12-08T19:06:55Z",
+  "cycle": 24,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,123 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2352,
-        "projects": 1777
+        "results": 2355,
+        "projects": 1779
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000065",
+          "title": "An upper bound of exp(O(n²/log n)) on the number of Hadamard matrices",
+          "arxiv_cats": [
+            "math.CO",
+            "math.MG"
+          ],
+          "repository": "benblackthorn/formalizations",
+          "trust": "high",
+          "published_at": "2026-12-08T18:52:29Z",
+          "abstract": "The number of labelled Hadamard matrices of order n is at most exp(O(n²/log n)). The same rate bounds the number of t × n integer matrices, t ≤ n, with a prescribed Gram matrix and with each row of squared norm at most K²n, for fixed K ≥ 1. Single-scale bounds on the logarithmic ",
+          "theorem_names": [
+            "HadamardCount.Counting.single_scale_bound",
+            "HadamardCount.Counting.multiscale_bound",
+            "HadamardCount.Counting.butson_cyclotomic_bound",
+            "HadamardCount.Sharpness.singular_gram_lower_bound",
+            "HadamardCount.Sharpness.trace_cap_lower_bound",
+            "HadamardCount.PartialHadamard.partial_hadamard_count"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic",
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "cyclotomic",
+            "hadamard",
+            "matrix",
+            "trace"
+          ],
+          "matched_repos": [
+            "matrix-verification-sharp-constant-and-nonscalar",
+            "noncommutative-trace-operator-mean-geometry",
+            "ym-multiscale-rg-gap",
+            "all-r-lorentz-kkt-hamming-turan",
+            "cyclotomic-galois-equiangular-lines",
+            "exact-eigenvalue-localization-spread-polynomial-root-geometry"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000064",
+          "title": "OEIS A091984: under the Riemann hypothesis, the one-step gap between the li and pi orbits fails at n = 88",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "Dominik-O22/oeis-a091984",
+          "trust": "high",
+          "published_at": "2026-12-08T18:32:45Z",
+          "abstract": "Start at 10^n and iterate x -> pi(x), the prime-counting function, until the orbit reaches 0. Separately iterate x -> floor(li x), with 1 -> 0, until it reaches 0. A comment on OEIS A091984 (the number of steps of the li recurrence) asks whether the li orbit always takes exactly ",
+          "theorem_names": [
+            "A091984.not_main_of_schoenfeldPsi",
+            "A091984.not_main_of_riemannHypothesis",
+            "A091984.liStep_iterate_54_ne_zero",
+            "A091984.primeCounting_iterate_53_of_riemannHypothesis",
+            "A091984.not_gap_88_of_riemannHypothesis"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "prime",
+            "riemann"
+          ],
+          "matched_repos": [
+            "respaldo-riemann-prime-resolvent",
+            "row-sums-method-not-theorem-v2",
+            "one-amos-three-sites-v2",
+            "dobrushin-ising-quasilocal-state-v2",
+            "erdos-222-two-squares-gap-barriers",
+            "recurrence-amos-fh-2d-lgt-v2"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000063",
+          "title": "Bruck loops with abelian inner mapping groups: a short proof",
+          "arxiv_cats": [
+            "math.GR"
+          ],
+          "repository": "nasqret/bruck-palomar",
+          "trust": "high",
+          "published_at": "2026-12-08T18:12:51Z",
+          "abstract": "A Lean formalization of the Phillips--Stanovsky theorem that an arbitrary left Bruck loop with abelian full inner mapping group has an abelian group quotient by its full center, hence central nilpotency class at most two. The development follows a short displacement proof and als",
+          "theorem_names": [
+            "Bruck.Loop.bruck_aim_class_at_most_two",
+            "Bruck.Loop.bruck_central_left_inner_class_at_most_two",
+            "Bruck.Loop.project_eq_one_iff",
+            "Bruck.Loop.project_surjective",
+            "Bruck.Loop.lip",
+            "Bruck.Loop.lip'"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "group"
+          ],
+          "matched_repos": [
+            "affine-subspace-quotient-l1-proj-jbs-c56",
+            "erdos-128-one-fortieth",
+            "one-amos-three-sites-v2",
+            "alon-tarsi-short-cycle-cover",
+            "erdos-396-kummer-carry-divisibility",
+            "erdos86-c4-full-q4"
+          ],
+          "top_repo_score": 6,
+          "priority_score": 68
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-08-000062",
@@ -68,12 +181,12 @@
             "group"
           ],
           "matched_repos": [
-            "npt-bound-entanglement-sharp-dimension-family",
+            "complex-seidel-congruence-classes",
             "sharp-costs-semigroups-forgotten-order-v2",
             "affine-subspace-odd-half-barrier",
             "affine-subspace-quotient-l1-proj-jbs-c56",
             "clifford-odd-spectral-localiser",
-            "non-tracial-asymmetric-quantum-bsm-ricci"
+            "gns-reflection-quotient-v2"
           ],
           "top_repo_score": 7,
           "priority_score": 71
@@ -207,15 +320,15 @@
           "domains": [],
           "matched_keywords": [],
           "matched_repos": [
+            "one-amos-three-sites-v2",
             "orthogonal-povm-born-rigidity-v2",
             "erdos-101-four-collinear-barriers",
+            "lattice-gauge-gibbs-thermolimit-v2",
             "orthogonal-spectral-fanout-memory-v2",
-            "spatial-z2-gibbs-transfer-bridge-v2",
-            "ac0-not-in-bqac0-qpoly-certificates",
-            "conway-golay-srg-complement-quantum-antidistinguishability"
+            "spatial-z2-gibbs-transfer-bridge-v2"
           ],
-          "top_repo_score": 9,
-          "priority_score": 62
+          "top_repo_score": 10,
+          "priority_score": 65
         },
         {
           "platform": "palomar",
@@ -244,10 +357,10 @@
           "matched_repos": [
             "erdos-128-one-fortieth",
             "erdos-12-divisibility-barriers",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-36-minimum-overlap",
             "erdos-lovasz-tihany-4-4-alpha-3-lean4",
-            "all-r-lorentz-kkt-hamming-turan",
-            "erdos-101-four-collinear-barriers"
+            "erdos-lovasz-tihany-4-5-alpha-3-lean4"
           ],
           "top_repo_score": 11,
           "priority_score": 95
@@ -281,15 +394,15 @@
             "ring"
           ],
           "matched_repos": [
-            "qst-resolvent-monotones-complete-convertibility",
-            "abundant-factoring-sharp-exponents-and-endpoint",
+            "erdos-222-two-squares-gap-barriers",
             "affine-subspace-even-quadratic",
             "choi-tensor-power-positivity-and-indecomposability",
+            "complex-seidel-congruence-classes",
             "exact-complete-carlen-maas-depolarizing",
             "jsp-001003-sums-of-products"
           ],
-          "top_repo_score": 8,
-          "priority_score": 89
+          "top_repo_score": 10,
+          "priority_score": 95
         },
         {
           "platform": "palomar",
@@ -320,15 +433,15 @@
             "ring"
           ],
           "matched_repos": [
-            "qst-resolvent-monotones-complete-convertibility",
+            "one-amos-three-sites-v2",
             "hypercube-two-parity-conjecture",
             "jsp-000912-divisor-ratio-sum",
-            "unary-tracker-t-count-lower-bounds",
             "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
-            "alon-tarsi-short-cycle-cover"
+            "alon-tarsi-short-cycle-cover",
+            "alternating-product-free-kernels"
           ],
-          "top_repo_score": 9,
-          "priority_score": 92
+          "top_repo_score": 11,
+          "priority_score": 95
         },
         {
           "platform": "palomar",
@@ -351,12 +464,12 @@
             "graph"
           ],
           "matched_repos": [
+            "erdos-222-two-squares-gap-barriers",
             "three-gap-renyi-spectrum-v2",
             "covering-spectral-gap-dichotomy",
             "erdos-36-minimum-overlap",
             "hypercube-generalized-turan-q4",
-            "hypercube-vertex-turan-q5",
-            "jsp-000753-measurable-differences"
+            "hypercube-vertex-turan-q5"
           ],
           "top_repo_score": 10,
           "priority_score": 80
@@ -396,7 +509,7 @@
             "hypercube-w4-single-edge-q5",
             "affine-subspace-even-quadratic",
             "classical-lie-gauge-matching-chasm",
-            "ac0-not-in-bqac0-qpoly-certificates",
+            "one-amos-three-sites-v2",
             "affine-subspace-odd-half-barrier"
           ],
           "top_repo_score": 14,
@@ -432,14 +545,14 @@
             "ring"
           ],
           "matched_repos": [
+            "one-amos-three-sites-v2",
             "lonely-runner-rational-witnesses",
             "grid-nogo-combinatorial-certificates-v2",
             "row-sums-method-not-theorem-v2",
             "affine-subspace-coprime-barrier",
-            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
-            "lonely-runner-8p-kernels"
+            "exact-eigenvalue-localization-spread-polynomial-root-geometry"
           ],
-          "top_repo_score": 11,
+          "top_repo_score": 13,
           "priority_score": 95
         },
         {
@@ -510,7 +623,7 @@
             "erdos-1033-triangle-degree-sum",
             "erdos-128-one-fortieth",
             "erdos-170-sparse-rulers",
-            "erdos-170-autocorrelation"
+            "erdos-107-happy-ending-chirotope-barriers"
           ],
           "top_repo_score": 15,
           "priority_score": 95
@@ -586,10 +699,10 @@
           "matched_repos": [
             "paper133-hadwiger-4d-polytopes-and-shadow-peeling",
             "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
-            "optimal-cnot-hardness-certificates",
             "covering-spectral-gap-dichotomy",
             "hadwiger-3d-quantitative-stability-and-sharp-regimes",
-            "nearly-optimal-integer-roots-certificates"
+            "optimal-cnot-hardness-certificates-v2",
+            "optimal-transport-sinkhorn-geometry"
           ],
           "top_repo_score": 9,
           "priority_score": 92
@@ -625,11 +738,11 @@
           ],
           "matched_repos": [
             "d4-petrie-ym-vacuum-rigidity",
-            "ternary-cap-set-growth-certificates",
-            "positive-curvature-clique-exclusion-certificates",
             "affine-subspace-factor1-rigidity",
             "all-r-lorentz-kkt-hamming-turan",
-            "equiangular-lines-sharp-fixed-angle-families"
+            "equiangular-lines-sharp-fixed-angle-families",
+            "erdos-128-one-fortieth",
+            "jsp-000853-set-mappings"
           ],
           "top_repo_score": 11,
           "priority_score": 110
@@ -666,14 +779,14 @@
             "sieve"
           ],
           "matched_repos": [
+            "one-amos-three-sites-v2",
             "lonely-runner-rational-witnesses",
+            "clifford-schur-weyl-so6-magic-commutators",
             "row-sums-method-not-theorem-v2",
             "paper138-pinwheel-pspace-density-gate-lifting",
-            "schur-weyl-qudit-maxcut-plateaus",
-            "affine-subspace-coprime-barrier",
-            "all-r-lorentz-kkt-hamming-turan"
+            "schur-weyl-qudit-maxcut-plateaus"
           ],
-          "top_repo_score": 12,
+          "top_repo_score": 13,
           "priority_score": 110
         },
         {
@@ -702,10 +815,10 @@
           "matched_repos": [
             "all-r-lorentz-kkt-hamming-turan",
             "hypercube-w4-single-edge-q5",
-            "npt-bound-entanglement-sharp-dimension-family",
-            "positive-curvature-clique-exclusion-certificates",
-            "extension-complexity-nonadditivity-certificates",
-            "hypercube-single-vertex-conj95-disproof"
+            "hypercube-single-vertex-conj95-disproof",
+            "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse",
+            "nonlocal-bochner-davies-d4-minimal-healing",
+            "one-amos-three-sites-v2"
           ],
           "top_repo_score": 7,
           "priority_score": 71
@@ -737,15 +850,15 @@
             "graph"
           ],
           "matched_repos": [
-            "nearly-optimal-integer-roots-certificates",
             "erdos-36-minimum-overlap",
             "biased-graph-lorentzian-wall-chasm",
             "erdos-1033-triangle-degree-sum",
             "graph-operator-snf-duality-v2",
-            "graph-slepian-area-laws"
+            "graph-slepian-area-laws",
+            "hypercube-two-parity-conjecture"
           ],
-          "top_repo_score": 10,
-          "priority_score": 80
+          "top_repo_score": 9,
+          "priority_score": 77
         },
         {
           "platform": "palomar",
@@ -777,9 +890,9 @@
             "erdos-36-minimum-overlap",
             "erdos-101-four-collinear-barriers",
             "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-12-divisibility-barriers",
-            "erdos-128-sparse-halves",
-            "erdos-1033-triangle-degree-sum"
+            "erdos-128-sparse-halves"
           ],
           "top_repo_score": 13,
           "priority_score": 80
@@ -836,7 +949,7 @@
           "matched_repos": [
             "classical-lie-gauge-matching-chasm",
             "immanant-matching-staircase-chasm",
-            "ac0-not-in-bqac0-qpoly-certificates",
+            "char2-self-reciprocal-kloosterman-v2",
             "erdos128-matching-intersection",
             "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
             "maintenance-not-restoration-ssh-v2"
@@ -877,9 +990,9 @@
             "covering-spectral-gap-dichotomy",
             "alternating-product-free-kernels",
             "higher-dim-sparse-rulers",
+            "spin-product-ising-spectral-law-frustration-collapse",
             "nonabelian-frobenius-seidel-equiangular-lines",
-            "three-gap-renyi-spectrum-v2",
-            "all-r-lorentz-kkt-hamming-turan"
+            "one-amos-three-sites-v2"
           ],
           "top_repo_score": 18,
           "priority_score": 110
@@ -909,11 +1022,11 @@
           ],
           "matched_repos": [
             "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
-            "nearly-optimal-integer-roots-certificates",
             "quantum-k-sudakov-fernique-exact-constant",
             "hypercube-w4-single-edge-q5",
             "alon-tarsi-short-cycle-cover",
-            "deterministic-dlp-optimal-collision-potentials-and-newton-filtering"
+            "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
+            "erdos-128-one-fortieth"
           ],
           "top_repo_score": 13,
           "priority_score": 95
@@ -951,9 +1064,9 @@
           ],
           "matched_repos": [
             "row-sums-method-not-theorem-v2",
-            "unary-tracker-t-count-lower-bounds",
             "erdos-723-projective-plane-kernels",
             "linear-arboricity-forest-barriers",
+            "one-amos-three-sites-v2",
             "coding-theory-delsarte-ml-geometry",
             "grid-nogo-combinatorial-certificates-v2"
           ],
@@ -987,10 +1100,10 @@
           "matched_repos": [
             "exact-2d-su2-wilson-evaluation-v2",
             "number-theory-explicit-envelopes",
-            "physmath-knowledge-tree",
             "ramsey-r45-gluing-kernel",
             "bosonic-coincidence-chasm",
-            "downward-closed-delegation-certificates-v2"
+            "downward-closed-delegation-certificates-v2",
+            "green-problem-22-certified-ramsey-v2"
           ],
           "top_repo_score": 6,
           "priority_score": 83
@@ -1025,9 +1138,7 @@
             "quantum-entropic-metric-geometry",
             "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
             "erdos-19-efl-linear-colorings",
-            "ac0-not-in-bqac0-qpoly-certificates",
-            "grh-lean-linear-window-sharp-bounds",
-            "hitting-time-index-certificates"
+            "linear-arboricity-forest-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 71
@@ -1056,11 +1167,11 @@
           ],
           "matched_repos": [
             "all-r-lorentz-kkt-hamming-turan",
-            "det-matrix-product-verification-certificates",
             "finite-free-otto-villani",
             "lean-transfer-matrix",
             "matrix-logdet-means-resolvent-perron",
-            "orth-matrix-rep-phase-transition"
+            "orth-matrix-rep-phase-transition",
+            "unitary-multiplicative-finite-free-info"
           ],
           "top_repo_score": 8,
           "priority_score": 74
@@ -1128,7 +1239,7 @@
           ],
           "matched_repos": [
             "all-r-lorentz-kkt-hamming-turan",
-            "det-matrix-product-verification-certificates",
+            "complex-seidel-congruence-classes",
             "lean-transfer-matrix",
             "matrix-isoperimetry-block-zeno-v2",
             "nonlinear-choi-degree-d-staircases",
@@ -1156,11 +1267,11 @@
           "matched_keywords": [],
           "matched_repos": [
             "d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc",
-            "npt-bound-entanglement-sharp-fidelity-and-threshold",
             "erdos128-matching-intersection",
             "paper144-pythagorean-hl-pairs",
             "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
-            "ym-d4-zero-margin-osrp-m34-8p8x-direct-1p22e5-su17dk-bbg0605-L10-mc"
+            "ym-d4-zero-margin-osrp-m34-8p8x-direct-1p22e5-su17dk-bbg0605-L10-mc",
+            "analytic-slice-partition-rank-separations-finite-fields"
           ],
           "top_repo_score": 8,
           "priority_score": 59
@@ -1236,7 +1347,7 @@
             "matrix-logdet-means-resolvent-perron",
             "noncommutative-trace-operator-mean-geometry",
             "quantum-hedetniemi-operator-calculus",
-            "clifford-odd-spectral-localiser"
+            "wigner-renyi-duality-hermite-mana-householder-magic"
           ],
           "top_repo_score": 16,
           "priority_score": 95
@@ -1333,11 +1444,11 @@
           ],
           "matched_repos": [
             "erdos-1033-triangle-degree-sum",
+            "one-amos-three-sites-v2",
             "linear-arboricity-forest-barriers",
             "paper134-walled-brauer-classification-npt-bound-entanglement",
             "rooted-tree-majorants-holes-v2",
-            "three-gap-renyi-spectrum-v2",
-            "alon-tarsi-short-cycle-cover"
+            "three-gap-renyi-spectrum-v2"
           ],
           "top_repo_score": 13,
           "priority_score": 95
@@ -1382,122 +1493,12 @@
             "quantum-unitary-channel-entanglement-antidistinguishability",
             "quantum-cloning-estimation-geometry",
             "quantum-coherence-resource-geometry",
+            "one-amos-three-sites-v2",
             "spectral-graph-extremal-geometry",
-            "quantum-entanglement-catalysis-geometry",
-            "quantum-entropic-metric-geometry"
+            "quantum-entanglement-catalysis-geometry"
           ],
           "top_repo_score": 18,
           "priority_score": 125
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000026",
-          "title": "Sharp bounds and extremal configurations for divisible-sum-free sets in the upper half",
-          "arxiv_cats": [
-            "math.NT",
-            "math.CO"
-          ],
-          "repository": "PabloPoletti/Erdos-13-Lean",
-          "trust": "high",
-          "published_at": "2026-12-08T04:53:49Z",
-          "abstract": "Let r >= 3 and let A be a nonempty finite set of positive integers with actual maximum M >= 128 r^2(r+1), contained in (M/2, M]. Assume that no member of A divides a sum of exactly r strictly larger members of A, with repetitions allowed. The formalization proves the upper-half d",
-          "theorem_names": [
-            "E13Paper1.density_gap",
-            "E13Paper1.sharp_and_stability",
-            "E13Paper1.equality_classification",
-            "E13Paper1.attainment",
-            "E13Paper1.ceiling_identity"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "extremal",
-            "sum-free"
-          ],
-          "matched_repos": [
-            "hadwiger-3d-quantitative-stability-and-sharp-regimes",
-            "reinhardt-quantitative-stability-and-bernstein-audit",
-            "jsp-000853-set-mappings",
-            "covering-spectral-gap-dichotomy",
-            "d4-ym-balaban-b2-fluctuation-gap-and-scale-matched-glueball-qmc",
-            "drg-ceiling-breakers-twisted-grassmann-ricci"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000025",
-          "title": "A Group of Voters Can Manipulate the Banks Set",
-          "arxiv_cats": [
-            "cs.GT",
-            "econ.TH",
-            "math.CO"
-          ],
-          "repository": "0xAttrition/banks-group-manipulation",
-          "trust": "high",
-          "published_at": "2026-12-08T04:44:39Z",
-          "abstract": "A Lean 4 proof that the Banks set is not group-strategyproof for Kelly's extension, with strict preferences and an odd number of voters. There is a profile in which a group can misreport so that every member strictly prefers every new winner to every honest winner.",
-          "theorem_names": [
-            "BanksGroup.banks_group_manipulable_strong",
-            "BanksGroup.banks_group_manipulable"
-          ],
-          "domains": [
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "group"
-          ],
-          "matched_repos": [
-            "extension-complexity-nonadditivity-certificates",
-            "strassen-spectral-profile-certificates-v2",
-            "extension-complexity-cartesian-certificates",
-            "ac0-not-in-bqac0-qpoly-certificates",
-            "affine-subspace-odd-half-barrier",
-            "clifford-odd-spectral-localiser"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 71
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000024",
-          "title": "Inverse-Contraction Recurrences and Root Elections",
-          "arxiv_cats": [
-            "math.CO",
-            "cs.DM"
-          ],
-          "repository": "GregoryMorse/dyngraph",
-          "trust": "high",
-          "published_at": "2026-12-08T04:24:16Z",
-          "abstract": "Counts digraphs for which some or every choice of one header per source strongly connected component gives a reducible flow graph when joined to a fresh root. The labeled and permutation-fixed counts are of digraphs, not header assignments; Burnside averaging gives counts up to i",
-          "theorem_names": [
-            "ReducibleFlow.Formal.finRange_nodup",
-            "ReducibleFlow.Formal.nat_member_le_list_sum",
-            "ReducibleFlow.Formal.mem_uniqueList",
-            "ReducibleFlow.Formal.uniqueList_nodup",
-            "ReducibleFlow.Formal.subtypeVertices_complete",
-            "ReducibleFlow.Formal.numeric_cycle_profile_index_positive"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "graph",
-            "matrix"
-          ],
-          "matched_repos": [
-            "rooted-tree-majorants-holes-v2",
-            "vinogradov-two-source-extractors-certificates",
-            "alon-tarsi-short-cycle-cover",
-            "biased-graph-lorentzian-wall-chasm",
-            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
-            "psd-graph-positivity-clifford-chasm"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 95
         }
       ]
     },
@@ -1544,15 +1545,15 @@
             "erdos"
           ],
           "matched_repos": [
+            "erdos-791-additive-2-bases",
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-1159-projective-blocking-caps"
           ],
-          "top_repo_score": 7,
-          "priority_score": 101
+          "top_repo_score": 12,
+          "priority_score": 110
         },
         {
           "platform": "erdosproblems",
@@ -1582,15 +1583,15 @@
             "erdos"
           ],
           "matched_repos": [
+            "erdos-791-additive-2-bases",
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-1159-projective-blocking-caps"
           ],
-          "top_repo_score": 7,
-          "priority_score": 101
+          "top_repo_score": 12,
+          "priority_score": 110
         },
         {
           "platform": "erdosproblems",
@@ -1617,12 +1618,49 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "30",
+          "prize": "$1000",
+          "prize_usd": 1000,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A143824",
+            "A227590",
+            "A003022"
+          ],
+          "tags": [
+            "number theory",
+            "sidon sets",
+            "additive combinatorics"
+          ],
+          "url": "https://www.erdosproblems.com/30",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "sidon"
+          ],
+          "matched_repos": [
+            "erdos-791-additive-2-bases",
+            "dense-sidon-projective-barriers",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 110
         },
         {
           "platform": "erdosproblems",
@@ -1660,6 +1698,40 @@
         },
         {
           "platform": "erdosproblems",
+          "number": "1191",
+          "prize": "$1000",
+          "prize_usd": 1000,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "possible"
+          ],
+          "tags": [
+            "additive combinatorics",
+            "sidon sets"
+          ],
+          "url": "https://www.erdosproblems.com/1191",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "sidon"
+          ],
+          "matched_repos": [
+            "erdos-791-additive-2-bases",
+            "dense-sidon-projective-barriers",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 110
+        },
+        {
+          "platform": "erdosproblems",
           "number": "20",
           "prize": "$1000",
           "prize_usd": 1000,
@@ -1683,44 +1755,7 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 101
-        },
-        {
-          "platform": "erdosproblems",
-          "number": "30",
-          "prize": "$1000",
-          "prize_usd": 1000,
-          "informal_status": "open",
-          "formal_status": "unformalized",
-          "formal_url": "",
-          "oeis": [
-            "A143824",
-            "A227590",
-            "A003022"
-          ],
-          "tags": [
-            "number theory",
-            "sidon sets",
-            "additive combinatorics"
-          ],
-          "url": "https://www.erdosproblems.com/30",
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "sidon"
-          ],
-          "matched_repos": [
-            "dense-sidon-projective-barriers",
-            "erdos-101-four-collinear-barriers",
-            "erdos-1053-multiperfect-smoothness-barriers",
-            "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
             "erdos-12-divisibility-barriers"
           ],
@@ -1753,9 +1788,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
@@ -1786,29 +1821,63 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
         },
         {
           "platform": "erdosproblems",
-          "number": "1191",
-          "prize": "$1000",
-          "prize_usd": 1000,
+          "number": "28",
+          "prize": "$500",
+          "prize_usd": 500,
           "informal_status": "open",
           "formal_status": "unformalized",
           "formal_url": "",
           "oeis": [
-            "possible"
+            "N/A"
           ],
           "tags": [
-            "additive combinatorics",
-            "sidon sets"
+            "number theory",
+            "additive basis"
           ],
-          "url": "https://www.erdosproblems.com/1191",
+          "url": "https://www.erdosproblems.com/28",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-791-additive-2-bases",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-1159-projective-blocking-caps"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 110
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "39",
+          "prize": "$500",
+          "prize_usd": 500,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "number theory",
+            "sidon sets",
+            "additive combinatorics"
+          ],
+          "url": "https://www.erdosproblems.com/39",
           "domains": [
             "erdos_combinatorics_graphs"
           ],
@@ -1817,15 +1886,148 @@
             "sidon"
           ],
           "matched_repos": [
+            "erdos-791-additive-2-bases",
             "dense-sidon-projective-barriers",
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers"
+            "erdos-107-happy-ending-chirotope-barriers"
           ],
-          "top_repo_score": 7,
-          "priority_score": 101
+          "top_repo_score": 12,
+          "priority_score": 110
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "40",
+          "prize": "$500",
+          "prize_usd": 500,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "number theory",
+            "additive basis"
+          ],
+          "url": "https://www.erdosproblems.com/40",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-791-additive-2-bases",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-1159-projective-blocking-caps"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 110
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "41",
+          "prize": "$500",
+          "prize_usd": 500,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "number theory",
+            "sidon sets",
+            "additive combinatorics"
+          ],
+          "url": "https://www.erdosproblems.com/41",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "sidon"
+          ],
+          "matched_repos": [
+            "erdos-791-additive-2-bases",
+            "dense-sidon-projective-barriers",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 110
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "66",
+          "prize": "$500",
+          "prize_usd": 500,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "number theory",
+            "additive basis"
+          ],
+          "url": "https://www.erdosproblems.com/66",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-791-additive-2-bases",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-1159-projective-blocking-caps"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 110
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "138",
+          "prize": "$500",
+          "prize_usd": 500,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L12",
+          "oeis": [
+            "A005346"
+          ],
+          "tags": [
+            "additive combinatorics"
+          ],
+          "url": "https://www.erdosproblems.com/138",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-791-additive-2-bases",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-1159-projective-blocking-caps"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 110
         },
         {
           "platform": "erdosproblems",
@@ -1860,7 +2062,7 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps"
+            "erdos-107-happy-ending-chirotope-barriers"
           ],
           "top_repo_score": 12,
           "priority_score": 110
@@ -1930,8 +2132,8 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers"
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-1159-projective-blocking-caps"
           ],
           "top_repo_score": 8,
           "priority_score": 104
@@ -2001,212 +2203,11 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers"
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-1159-projective-blocking-caps"
           ],
           "top_repo_score": 8,
           "priority_score": 104
-        },
-        {
-          "platform": "erdosproblems",
-          "number": "28",
-          "prize": "$500",
-          "prize_usd": 500,
-          "informal_status": "open",
-          "formal_status": "unformalized",
-          "formal_url": "",
-          "oeis": [
-            "N/A"
-          ],
-          "tags": [
-            "number theory",
-            "additive basis"
-          ],
-          "url": "https://www.erdosproblems.com/28",
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos"
-          ],
-          "matched_repos": [
-            "erdos-101-four-collinear-barriers",
-            "erdos-1053-multiperfect-smoothness-barriers",
-            "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 101
-        },
-        {
-          "platform": "erdosproblems",
-          "number": "39",
-          "prize": "$500",
-          "prize_usd": 500,
-          "informal_status": "open",
-          "formal_status": "unformalized",
-          "formal_url": "",
-          "oeis": [
-            "N/A"
-          ],
-          "tags": [
-            "number theory",
-            "sidon sets",
-            "additive combinatorics"
-          ],
-          "url": "https://www.erdosproblems.com/39",
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "sidon"
-          ],
-          "matched_repos": [
-            "dense-sidon-projective-barriers",
-            "erdos-101-four-collinear-barriers",
-            "erdos-1053-multiperfect-smoothness-barriers",
-            "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 101
-        },
-        {
-          "platform": "erdosproblems",
-          "number": "40",
-          "prize": "$500",
-          "prize_usd": 500,
-          "informal_status": "open",
-          "formal_status": "unformalized",
-          "formal_url": "",
-          "oeis": [
-            "N/A"
-          ],
-          "tags": [
-            "number theory",
-            "additive basis"
-          ],
-          "url": "https://www.erdosproblems.com/40",
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos"
-          ],
-          "matched_repos": [
-            "erdos-101-four-collinear-barriers",
-            "erdos-1053-multiperfect-smoothness-barriers",
-            "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 101
-        },
-        {
-          "platform": "erdosproblems",
-          "number": "41",
-          "prize": "$500",
-          "prize_usd": 500,
-          "informal_status": "open",
-          "formal_status": "unformalized",
-          "formal_url": "",
-          "oeis": [
-            "N/A"
-          ],
-          "tags": [
-            "number theory",
-            "sidon sets",
-            "additive combinatorics"
-          ],
-          "url": "https://www.erdosproblems.com/41",
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "sidon"
-          ],
-          "matched_repos": [
-            "dense-sidon-projective-barriers",
-            "erdos-101-four-collinear-barriers",
-            "erdos-1053-multiperfect-smoothness-barriers",
-            "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 101
-        },
-        {
-          "platform": "erdosproblems",
-          "number": "66",
-          "prize": "$500",
-          "prize_usd": 500,
-          "informal_status": "open",
-          "formal_status": "unformalized",
-          "formal_url": "",
-          "oeis": [
-            "N/A"
-          ],
-          "tags": [
-            "number theory",
-            "additive basis"
-          ],
-          "url": "https://www.erdosproblems.com/66",
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos"
-          ],
-          "matched_repos": [
-            "erdos-101-four-collinear-barriers",
-            "erdos-1053-multiperfect-smoothness-barriers",
-            "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 101
-        },
-        {
-          "platform": "erdosproblems",
-          "number": "138",
-          "prize": "$500",
-          "prize_usd": 500,
-          "informal_status": "open",
-          "formal_status": "Lean",
-          "formal_url": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L12",
-          "oeis": [
-            "A005346"
-          ],
-          "tags": [
-            "additive combinatorics"
-          ],
-          "url": "https://www.erdosproblems.com/138",
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos"
-          ],
-          "matched_repos": [
-            "erdos-101-four-collinear-barriers",
-            "erdos-1053-multiperfect-smoothness-barriers",
-            "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 101
         },
         {
           "platform": "erdosproblems",
@@ -2344,12 +2345,45 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "52",
+          "prize": "$250",
+          "prize_usd": 250,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A263996"
+          ],
+          "tags": [
+            "number theory",
+            "additive combinatorics"
+          ],
+          "url": "https://www.erdosproblems.com/52",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-791-additive-2-bases",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-1159-projective-blocking-caps"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 110
         },
         {
           "platform": "erdosproblems",
@@ -2448,9 +2482,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
@@ -2480,42 +2514,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 101
-        },
-        {
-          "platform": "erdosproblems",
-          "number": "52",
-          "prize": "$250",
-          "prize_usd": 250,
-          "informal_status": "open",
-          "formal_status": "unformalized",
-          "formal_url": "",
-          "oeis": [
-            "A263996"
-          ],
-          "tags": [
-            "number theory",
-            "additive combinatorics"
-          ],
-          "url": "https://www.erdosproblems.com/52",
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos"
-          ],
-          "matched_repos": [
-            "erdos-101-four-collinear-barriers",
-            "erdos-1053-multiperfect-smoothness-barriers",
-            "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
@@ -2545,9 +2546,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
@@ -2618,6 +2619,40 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 110
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "241",
+          "prize": "$100",
+          "prize_usd": 100,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A387704"
+          ],
+          "tags": [
+            "additive combinatorics",
+            "sidon sets"
+          ],
+          "url": "https://www.erdosproblems.com/241",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "sidon"
+          ],
+          "matched_repos": [
+            "erdos-791-additive-2-bases",
+            "dense-sidon-projective-barriers",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers"
           ],
           "top_repo_score": 12,
           "priority_score": 110
@@ -2719,8 +2754,8 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers"
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-1159-projective-blocking-caps"
           ],
           "top_repo_score": 8,
           "priority_score": 104
@@ -2751,8 +2786,8 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers"
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-1159-projective-blocking-caps"
           ],
           "top_repo_score": 8,
           "priority_score": 104
@@ -2784,8 +2819,8 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers"
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-1159-projective-blocking-caps"
           ],
           "top_repo_score": 7,
           "priority_score": 101
@@ -2816,9 +2851,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
@@ -2848,41 +2883,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 101
-        },
-        {
-          "platform": "erdosproblems",
-          "number": "120",
-          "prize": "$100",
-          "prize_usd": 100,
-          "informal_status": "open",
-          "formal_status": "unformalized",
-          "formal_url": "",
-          "oeis": [
-            "N/A"
-          ],
-          "tags": [
-            "combinatorics"
-          ],
-          "url": "https://www.erdosproblems.com/120",
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos"
-          ],
-          "matched_repos": [
-            "erdos-101-four-collinear-barriers",
-            "erdos-1053-multiperfect-smoothness-barriers",
-            "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
@@ -2917,15 +2920,15 @@
             "erdos"
           ],
           "matched_repos": [
+            "erdos-791-additive-2-bases",
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-1159-projective-blocking-caps"
           ],
-          "top_repo_score": 7,
-          "priority_score": 101
+          "top_repo_score": 12,
+          "priority_score": 110
         },
         {
           "platform": "erdosproblems",
@@ -3020,15 +3023,15 @@
             "erdos"
           ],
           "matched_repos": [
+            "erdos-791-additive-2-bases",
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-1159-projective-blocking-caps"
           ],
-          "top_repo_score": 7,
-          "priority_score": 101
+          "top_repo_score": 12,
+          "priority_score": 110
         },
         {
           "platform": "erdosproblems",
@@ -3054,12 +3057,12 @@
             "ramsey"
           ],
           "matched_repos": [
+            "erdos-791-additive-2-bases",
             "erdos-911-size-ramsey-barriers",
             "c89c-ramsey-k6-bilinear-refinement",
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
-            "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps"
+            "erdos-1056-factorial-congruences"
           ],
           "top_repo_score": 12,
           "priority_score": 110
@@ -3093,7 +3096,7 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps"
+            "erdos-107-happy-ending-chirotope-barriers"
           ],
           "top_repo_score": 12,
           "priority_score": 110
@@ -3161,8 +3164,8 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers"
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-1159-projective-blocking-caps"
           ],
           "top_repo_score": 7,
           "priority_score": 101
@@ -3197,9 +3200,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
@@ -3229,9 +3232,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
@@ -3261,9 +3264,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
@@ -3293,9 +3296,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
@@ -3326,9 +3329,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
@@ -3358,9 +3361,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
@@ -3390,9 +3393,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
@@ -3423,9 +3426,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
@@ -3455,9 +3458,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
@@ -3488,9 +3491,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
@@ -3520,9 +3523,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
@@ -3555,9 +3558,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 116
@@ -3590,9 +3593,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 116
@@ -3623,9 +3626,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
@@ -3656,9 +3659,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 101
@@ -3692,9 +3695,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 116
@@ -3728,9 +3731,9 @@
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers",
             "erdos-1159-projective-blocking-caps",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 7,
           "priority_score": 116
@@ -3741,6 +3744,11 @@
       "ok": true,
       "formal_papers_has_yaml": true,
       "formal_papers_commits": [
+        {
+          "sha": "658b2fbcb5",
+          "date": "2026-12-08T14:58:53",
+          "message": "Filter unused PaperLib modules, clarify README accuracy notes, and harden CI/audit checks"
+        },
         {
           "sha": "e40841e338",
           "date": "2026-12-07T07:17:15",
@@ -3779,44 +3787,44 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "92b3777600",
+          "date": "2026-12-08T12:01:22",
+          "message": "feat(ErdosProblems/1079): link Palomar-verified Lean proof of `erdos_1079` (#9305)"
+        },
+        {
+          "sha": "9fcb9e15f5",
+          "date": "2026-12-08T12:01:19",
+          "message": "feat(ErdosProblems/297): link Lean proof of `steinerberger` (#8983)"
+        },
+        {
+          "sha": "aee07dcd6a",
+          "date": "2026-12-08T12:01:17",
+          "message": "feat(ErdosProblems/560): link Lean proofs of `lower_bound` and `upper_bound` (#8982)"
+        },
+        {
+          "sha": "4695b3d9df",
+          "date": "2026-12-08T12:01:15",
+          "message": "feat(ErdosProblems/368): link Lean proof of `subpower` (#8981)"
+        },
+        {
+          "sha": "edbef81ed6",
+          "date": "2026-12-08T12:01:12",
+          "message": "feat(ErdosProblems/205): link Lean proofs of `parts.i`, `parts.ii`, and `parts.iii` (#8980)"
+        },
+        {
+          "sha": "18f6ef9d92",
+          "date": "2026-12-08T12:01:10",
+          "message": "feat(ErdosProblems/500): link Lean proof of `lower_bound` (#8979)"
+        },
+        {
+          "sha": "b64aba2f54",
+          "date": "2026-12-08T12:01:07",
+          "message": "feat(ErdosProblems/1189): link Lean proofs of `variants.sun` and `parts.iv` (#8978)"
+        },
+        {
           "sha": "5cd87816eb",
           "date": "2026-12-08T12:01:05",
           "message": "feat(ErdosProblems/762): link Lean proof of `bounded_clique_number` (#8977)"
-        },
-        {
-          "sha": "e9daa007bf",
-          "date": "2026-12-08T12:01:03",
-          "message": "feat(ErdosProblems/186): link Lean proof of `bosznay` (#8976)"
-        },
-        {
-          "sha": "8688429e5d",
-          "date": "2026-12-08T12:01:01",
-          "message": "feat(ErdosProblems/887): link Lean proof of `rosenfeld_infinite` (#8975)"
-        },
-        {
-          "sha": "7a82e6eb7a",
-          "date": "2026-12-08T12:00:59",
-          "message": "feat(ErdosProblems/285): link Lean proof of `lb` (#8891)"
-        },
-        {
-          "sha": "1e44d80d3e",
-          "date": "2026-12-08T12:00:56",
-          "message": "feat(ErdosProblems/384): link Lean proof of `erdos_384` (#8890)"
-        },
-        {
-          "sha": "7663ee2bbe",
-          "date": "2026-12-08T12:00:54",
-          "message": "feat(ErdosProblems/1100): link Lean proof of `eq_omega` (#8889)"
-        },
-        {
-          "sha": "11ffa7a5d0",
-          "date": "2026-12-08T12:00:51",
-          "message": "feat(ErdosProblems/878): link Lean proof of `iii_all` (#8888)"
-        },
-        {
-          "sha": "c93f1d1c91",
-          "date": "2026-12-08T12:00:49",
-          "message": "feat(ErdosProblems/817): link Lean proof of `bdd_power` (#8887)"
         }
       ]
     }
@@ -3842,15 +3850,15 @@
         "matrix"
       ],
       "matched_repos": [
-        "det-matrix-product-verification-certificates",
         "lean-transfer-matrix",
         "orth-matrix-rep-phase-transition",
         "matrix-isoperimetry-block-zeno-v2",
         "matrix-logdet-means-resolvent-perron",
-        "matrix-verification-sharp-constant-and-nonscalar"
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "kneser-xor-power-cliques"
       ],
-      "top_repo_score": 8,
-      "priority_score": 104
+      "top_repo_score": 7,
+      "priority_score": 101
     }
   ],
   "top_sketch_targets": []
