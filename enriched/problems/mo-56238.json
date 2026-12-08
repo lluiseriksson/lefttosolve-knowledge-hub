@@ -1,0 +1,37 @@
+{
+  "id": "mo-56238",
+  "title": "(Approximate) analytic solutions to the Mathieu equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/56238",
+  "module": "OMAStatements.S_mo_56238",
+  "file": "statements/mo-56238.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-56238.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to solve the driven Mathieu equation\n$x''+\\beta x'+(a-2q\\cos{\\Omega t})\\frac{\\Omega^2}{4}x=f(t)$\nfor both zero and non-zero $\\beta$.\n\nI can write down an analytic solution using the variation of parameters method (writing $x(t)=u_1(t)x_1(t)+u_2(t)x_2(t)$ where $x_1(t)$ and $x_2(t)$ are independent solutions of the un-driven Mathieu equation, leading to $u_1(t)=-\\int^t_\\alpha\\frac{x_2(\\tau)f(\\tau)}{W(\\tau)}{\\rm d}\\tau$ and similar for $u_2(t)$), however that produces intractable integrations. What's the best method for (approximately) solving this ODE?\n\nSo far, I'm using approximate expressions for my solutions, $x_1(t)=\\cos\\omega t(1-\\frac{q}{2}\\cos\\Omega t)$ and $x_2(t)=\\sin\\omega t(1-\\frac{q}{2}\\cos\\Omega t)$ ($\\omega=\\frac{\\Omega}{2}\\sqrt{a+\\frac{q^2}{2}}$,$q<<1$, $\\beta=0$), and then throwing terms away by order of highest powers of $q$ in my integration until Mathematica can handle it. For the simple case $f(t)=\\rm const$ I have to go all the way to $W(t)=\\omega$ before the integral is doable.\n\nIs this in principle the best method of solution or am I missing a trick (I'm an experimental physicist, so my mathematical skills can be somewhat lacking)? How can I assess …",
+  "lean": "theorem main : ∀ (β a q Ω : ℝ) (f : ℝ → ℝ) (z : State), Continuous f →\n    let A := base β a Ω\n    let V := solution A q Ω f z\n    V 0 = z ∧ (∀ t, Summable (fun n ↦ term A q Ω f z n t)) ∧\n    (∀ t, HasDerivAt V (rhs β a q Ω f t (V t)) t) ∧\n    (∀ T H : ℝ, 0 ≤ T → 0 ≤ H → (∀ s, |s| ≤ T → |f s| ≤ H) →\n      let E := Real.exp (T*‖A‖)\n      let K := E^2*(|q| *Ω^2/2)\n      let C := ‖z‖+T*E*H\n      ∀ N : ℕ, ∀ t : ℝ, |t| ≤ T →\n        ‖V t-prop A t (∑ n ∈ Finset.range N, term A q Ω f z n t)‖ ≤\n          E*C*(Real.exp (K*|t|)-∑ n ∈ Finset.range N, (K*|t|)^n/(n.factorial:ℝ))) ∧\n    (∀ (T δ ε : ℝ) (Z Z' : ℝ → State), 0 ≤ T → ‖Z 0-z‖ ≤ δ →\n      (∀ s ∈ Set.Icc 0 T, HasDerivAt Z (Z' s) s ∧ ‖Z' s-rhs β a q Ω f s (Z s)‖ ≤ ε) →\n      ∀ t ∈ Set.Icc 0 T, ‖Z t-V t‖ ≤ gronwallBound δ (‖A‖+|q| *Ω^2/2) ε t) ∧\n    (∀ ω t : ℝ, let m := fun s ↦ 1-q/2*Real.cos (Ω*s)\n      let u := fun s ↦ Real.cos (ω*s)*m s\n      let v := fun s ↦ Real.sin (ω*s)*m s\n      u t*deriv v t-deriv u t*v t = ω*(m t)^2) ∧\n    (∀ F t : ℝ, let κ := a*Ω^2/4\n      let d := κ-Ω^2\n      let b := β*Ω\n      let D := d^2+b^2\n      let c := F/κ\n      let U := (Ω^2*c/2)*d/D\n      let S := (Ω^2*c/2)*b/D\n      let Z := harmonic q Ω c U S\n      κ ≠ 0 → D ≠ 0 → 0 ≤ t →\n        ‖Z t-solution A q Ω (fun _ ↦ F) (Z 0) t‖ ≤\n          gronwallBound 0 (‖A‖+|q| *Ω^2/2) (q^2*Ω^2/2*(|U|+|S|)) t)",
+  "solution": {
+    "problem_id": "mo-56238",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/22562#proofs/mo-56238.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T08:56:36.473504+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:11:08Z"
+}

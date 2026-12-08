@@ -1,0 +1,37 @@
+{
+  "id": "mo-365121",
+  "title": "$3$-variable Jacobi style identity linked to generalised Frobenius partitions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/365121",
+  "module": "OMAStatements.S_mo_365121",
+  "file": "statements/mo-365121.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365121.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was fiddling around with a family of probabilistic models and came across two \"identities\", which appear to be linked to generalized Frobenius partitions (more on this below). I would be grateful if anyone with expertise in this area can answer the following questions:\n\n• Are these known \"identities\"? If so where I find them?\n\n• Are these equivalent to known \"identities\" by some non-trivial means? If so then how?\n\n• Can the sums $S_{\\text{even}}(q,t)$ and $S_{\\text{odd}}(q,t)$ be written as products?\n\nThe identities:\n\n$2\\sum_{m\\in \\mathbb{Z}}S_{\\text{even}}(q,t) q^{m^2+m}z^{2m} = \\prod_{n\\ge 1}(1+tzq^n+z^2q^{2n})(1+tz^{-1}q^{l-1}+z^{-2}q^{2(l-1)}) + \\prod_{n\\ge 1}(1-tzq^n+z^2q^{2n})(1-tz^{-1}q^{l-1}+z^{-2}q^{2(l-1)})$\n\n$2t\\sum_{m\\in \\mathbb{Z}}S_{\\text{odd}}(q,t) q^{(m+1)^2}z^{2m+1} = \\prod_{n\\ge 1}(1+tzq^n+z^2q^{2n})(1+tz^{-1}q^{l-1}+z^{-2}q^{2(l-1)}) - \\prod_{n\\ge 1}(1-tzq^n+z^2q^{2n})(1-tz^{-1}q^{l-1}+z^{-2}q^{2(l-1)})$\n\nWhere:\n\n$S_{\\text{even}}(q,t) = \\sum_{w \\in E}q^{(\\sum_{i \\,\\text{odd}}iw_i + \\sum_{i \\,\\text{even}}i(w_i-1))}t^{2(\\sum_{i \\,\\text{odd}}\\textbf{1}(w_i \\ge 1) + \\sum_{i \\,\\text{even}}\\textbf{1}(w_i = 0))}$\n\n$S_{\\text{odd}}(q,t) = \\sum_{w \\in O}q^{(\\sum_{i …",
+  "lean": "theorem main : ∀ x : ℂ, x ≠ 0 → x + x⁻¹ ≠ 0 →\n    sourceEven x = answer oddPower (x+x⁻¹) ∧\n    sourceOdd x = answer evenPower (x+x⁻¹)",
+  "solution": {
+    "problem_id": "mo-365121",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18682#proofs/mo-365121.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T08:57:36.718961+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:10:51Z"
+}

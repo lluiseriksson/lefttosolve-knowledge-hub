@@ -1,0 +1,36 @@
+{
+  "id": "mo-355623",
+  "title": "How does this calculation of Siegel make sense?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/355623",
+  "module": "OMAStatements.S_mo_355623",
+  "file": "statements/mo-355623.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355623.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading Siegel's paper Zum Beweise des Starkschen Satzes. Let $K$ be an imaginary quadratic field with $d_K=-p$, $p=4k+3$ a prime, and such that $h_K=1$.\n\nLet $f=4m+1$ be a prime inert in $K$, and consider the order $\\mathcal{O}=\\mathbb Z+f\\mathcal O_K$ with conductor $f$. Let $$\\omega=\\frac{fp+\\sqrt{-p}}{2}.$$\nSiegel defines the lattices\n$$\\mathfrak c_k=[f,k-\\omega]\\quad\\text{for } -\\frac{f-1}{2}\\leq k\\leq \\frac{f-1}{2}$$\nand\n$$\\mathfrak{c}_\\infty =[1,-f\\omega].$$ \nThese are proper fractional ideals of $\\mathcal O$, mutually non-homothetic. By a well-known formula relating the class numbers $h_K$ and $h(\\mathcal O)$ we know that $h(\\mathcal O)=f+1$, so the ideals above represent all ideal classes of $\\mathcal O$. A little calculation shows that $N(\\mathfrak{c}_k)=N(\\mathfrak{c}_\\infty)=1$. Indeed\n\n$$N(\\mathfrak c_k)=\\frac{N([f^2,fk-f\\omega])}{f^2}=\\frac{1}{f^2}\\frac{\\text{disc}([f^2,fk-f\\omega])^{1/2}}{\\text{disc}(\\mathcal O)^{1/2}}=\\frac{1}{f^2}\\frac{\\begin{vmatrix}f^2 & fk-f\\omega \\\\ f^2 & fk -f\\overline \\omega\\end{vmatrix}}{\\begin{vmatrix}1 & -f\\omega \\\\ 1& -f\\overline \\omega\\end{vmatrix}}=1.$$\n\nThen Siegel proceeds to calculate the values of the character defined by …",
+  "lean": "theorem main :\n    ∀ (f p k : ℝ), 0 < p → f ≠ 0 →\n      (1 / f ^ 2) * (‖detNum f p k‖ / ‖detDen f p‖) = 1",
+  "solution": {
+    "problem_id": "mo-355623",
+    "handle": "Volkopat",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18741#proofs/mo-355623.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T08:57:43.819392+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:11:05Z"
+}

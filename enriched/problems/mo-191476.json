@@ -1,0 +1,36 @@
+{
+  "id": "mo-191476",
+  "title": "Triviality of local system extension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/191476",
+  "module": "OMAStatements.S_mo_191476",
+  "file": "statements/mo-191476.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-191476.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Take a nice space $X$. Let us call a local system on $X$ a functor from the fundamental groupoid of $X$ to groups, so that $G$ is a local system on $X$ if for each $x \\in X$ there is a group $G_x$ and for each homotopy class of paths $h$ from $x$ to $y$ there is an isomorphism $h_* : G_x \\to G_y$ (plus additional conditions coming from the functor axioms).\n\nA local system morphism $\\alpha : G \\to H$ is a natural transformation between such functors, that is for each $x$ we have a group morphism $\\alpha_x : G_x \\to H_x$ and these are compatible with the isomorphisms $h_*$ so that $h\\alpha_x = \\alpha_yh$. A local system morphism has well-defined kernel and image, which are both local systems. A local system extension is a short exact sequence of local systems\n$$1 \\to A \\to G \\to H \\to 1.$$\n\nQuestion: assume now $A$ is abelian and moreover it is a trivial local system, that is the constant functor with value $A$ at every $x \\in X$. What is the necessary and sufficient condition for such an extension to split, that is when does that projection $G \\to H$ have a right inverse as a local system morphism?\n\nNote that for this extension to split at a single point $x$ it is necessary and …",
+  "lean": "theorem main : ∀ (C : Type u) [Groupoid.{v} C] (A : Type w) [CommGroup A]\n    (G H : C ⥤ GrpCat.{w})\n    (i : (Functor.const C).obj (GrpCat.of A) ⟶ G) (p : G ⟶ H),\n    (∀ x, Function.Injective (i.app x)) →\n    (∀ x, Function.Surjective (p.app x)) →\n    (∀ x (g : G.obj x), p.app x g = 1 ↔ ∃ a : A, i.app x a = g) →\n    ((∃ s : H ⟶ G, s ≫ p = 𝟙 H) ↔\n      ∀ x : C, ∃ σ : H.obj x ⟶ G.obj x,\n        σ ≫ p.app x = 𝟙 (H.obj x) ∧\n        ∀ ℓ : x ⟶ x, H.map ℓ ≫ σ = σ ≫ G.map ℓ)",
+  "solution": {
+    "problem_id": "mo-191476",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206405",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:42:29.080681+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:11:28Z"
+}

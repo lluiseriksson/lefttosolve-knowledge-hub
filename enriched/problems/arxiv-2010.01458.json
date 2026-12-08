@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2010.01458",
+  "title": "The Finite Neuron Method and Convergence Analysis",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2010.01458",
+  "module": "OMAStatements.S_arxiv_2010_01458",
+  "file": "statements/arxiv-2010.01458.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2010.01458.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a general domain $Ω\\subset\\mathbb R^d$ and a partition $\\mathcal T_h$ of $Ω$, it is still an open problem in general how to construct conforming finite element subspace of $H^m(Ω)$ that have adequate approximation properties.\n\nWe study a family of $H^m$-conforming piecewise polynomials based on artificial neural network, named as the finite neuron method (FNM), for numerical solution of $2m$-th order partial differential equations in $\\mathbb{R}^d$ for any $m,d \\geq 1$ and then provide convergence analysis for this method. Given a general domain $Ω\\subset\\mathbb R^d$ and a partition $\\mathcal T_h$ of $Ω$, it is still an open problem in general how to construct conforming finite element subspace of $H^m(Ω)$ that have adequate approximation properties. By using techniques from artificial neural networks, we construct a family of $H^m$-conforming set of functions consisting of piecewise polynomials of degree $k$ for any $k\\ge m$ and we further obtain the error estimate when they are applied to solve elliptic boundary value problem of any order in any dimension. For example, the following error estimates between the exact solution $u$ and finite neuron approximation $u_N$ are obtained. $$ \\|u-u_N\\|_{H^m(Ω)}=\\mathcal O(N^{-{1\\over 2}-{1\\over d}}). $$ Discussions will also be given on the difference and relationship between the …",
+  "lean": "theorem main : ∀ (σ : ℝ → ℂ) (a ξ : ℝ), a ≠ 0 →\n    activationFourier σ a ≠ 0 →\n    Complex.exp ((ξ : ℂ) * Complex.I) =\n      (2 * (Real.pi : ℂ) * activationFourier σ a)⁻¹ *\n        ∫ b : ℝ, σ (a⁻¹ * ξ + b) * Complex.exp (-(a : ℂ) * b * Complex.I)",
+  "solution": {
+    "problem_id": "arxiv-2010.01458",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206561",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T10:42:31.691043+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:11:20Z"
+}

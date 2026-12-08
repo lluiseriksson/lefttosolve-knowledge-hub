@@ -1,0 +1,37 @@
+{
+  "id": "mo-143998",
+  "title": "Quotient categories and essential extension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/143998",
+  "module": "OMAStatements.S_mo_143998",
+  "file": "statements/mo-143998.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-143998.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a right Noetherian positively graded ring. Let $Gr(A)$ be the category of right graded $A$-modules, and $Tors(A)$ be the full subcategory of $Gr(A)$ of torsion modules. Let $QGr(A)$ be the quotient category $Gr(A)/Tors(A)$ and $\\pi:Gr(A)\\to QGr(A)$ the canonical projection. It is known that $\\pi$ preserves injective envelopes.\n\nDoes $\\pi$ preserves essential extensions? Any comments will be grateful.",
+  "lean": "theorem main : ∀ [Abelian C] [Abelian D] (F : C ⥤ D),\n    (∀ (Y : C), ∃ (E : C) (j : Y ⟶ E), InjectiveEnvelope j) →\n    (∀ {X Y : C} (j : X ⟶ Y), InjectiveEnvelope j →\n      InjectiveEnvelope (F.map j)) →\n    ∀ {X Y : C} (i : X ⟶ Y), EssentialMono i → EssentialMono (F.map i)",
+  "solution": {
+    "problem_id": "mo-143998",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206512",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:08.849374+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:11:35Z"
+}

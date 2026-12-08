@@ -1,0 +1,36 @@
+{
+  "id": "mo-151567",
+  "title": "Certain subgroup of automorphism groups of binary codes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/151567",
+  "module": "OMAStatements.S_mo_151567",
+  "file": "statements/mo-151567.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-151567.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $C$ is an binary linear code of length $n$ and dimension $k$ (i.e. it's a $k$-dimensional linear subspace of $\\mathbb{F}_2^n$). As usual, the automorphism group of $C$ is the subgroup of all permutations of the coordinates whose induced linear map maps $C$ into $C$. Another way of describing the automorphism group of $C$ is in terms of generator matrices. Let $M$ be a $k \\times n$ matrix over $\\mathbb{F}_2$ whose rows are a basis for $C$. Then the automorphism group of $C$ is $\\{ (U,P) | U^t M P = M\\}$, where $U$ is an invertible $k \\times k$ matrix, and $P$ is an $n \\times n$ permutation matrix. Suppose that we're interested in the subgroup in which $U$ is also a permutation matrix. How big can this subgroup be? In particular, I started out with $M$ as a systematic generator matrix for the Golay code (i.e. it's left hand $k \\times k$ submatrix is the identity) and calculated the above subgroup. I tried randomly permuting the columns of $M$ and then putting in in reduced row echelon form, and calculated the same subgroup for it. I found, in 20 trials, that almost all the time the subgroup was of order 20 (a semidirect product of the cyclic groups of order 4 and 5), …",
+  "lean": "theorem main : ∀ (k n : ℕ) (M : Fin n → Vec k),\n    Submodule.span (ZMod 2) (Set.range M) = ⊤ →\n    ((Finset.univ : Finset (CoordinateChange k)).sup (fun e => actualOrder (e ∘ M)) =\n      (Finset.univ : Finset (CoordinateChange k)).sup (fun e => columnOrder (e ∘ M))) ∧\n    ((Finset.univ : Finset (Equiv.Perm (Fin n))).sup (reducedOrder M) =\n      (Finset.univ : Finset (Frame M)).sup (fun b => if weight b = 0 then 0 else chartOrder b)) ∧\n    (∀ p : Equiv.Perm (Fin n), ∃! e : CoordinateChange k,\n      (matrixOf (e ∘ M ∘ p)).IsReducedRowEchelon) ∧\n    (∀ r : ℕ, Nat.card {p : Equiv.Perm (Fin n) // reducedOrder M p = r} =\n      ∑ b : Frame M, if chartOrder b = r then weight b else 0) ∧\n    (∑ p : Equiv.Perm (Fin n), reducedOrder M p) = ∑ b : Frame M, weight b * chartOrder b",
+  "solution": {
+    "problem_id": "mo-151567",
+    "handle": "AlexxRussell",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18764#proofs/mo-151567.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T08:57:47.090903+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:10:49Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-462741",
+  "title": "Fourier multiplier on $L^1$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/462741",
+  "module": "OMAStatements.S_mo_462741",
+  "file": "statements/mo-462741.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462741.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On the Wikipedia page,\none can read that an iff condition for L1 boundedness of the Fourier multiplier m(D) is that\n$$\n\\hat m\\quad\\text{ is a Borel measure with finite total mass. }\n$$\nThere is no reference. Is that true ?",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n → ∀ m : EuclideanSpace ℝ (Fin n) → ℂ,\n    MemLp m ∞ volume → (BoundedOnL1 m ↔ FourierIsFiniteMeasure m)",
+  "solution": {
+    "problem_id": "mo-462741",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11831#proofs/mo-462741.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T08:55:36.122751+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:10:52Z"
+}

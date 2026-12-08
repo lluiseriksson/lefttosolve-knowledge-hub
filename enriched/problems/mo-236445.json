@@ -1,0 +1,36 @@
+{
+  "id": "mo-236445",
+  "title": "Limits of quotient groups in the space of marked groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/236445",
+  "module": "OMAStatements.S_mo_236445",
+  "file": "statements/mo-236445.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236445.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the space of marked groups with $m$ generators, suppose that a sequence $(G_i, S_i)$ converges to $(G, S)$. For any $i$, let $K_i$ be a normal subgroup of $G_i$ and assume that $\\bar{S}_i$ is the image of $S_i$ in the quotient group $G_i/K_i$. We know that if the sequence $(G_i/K_i, \\bar{S}_i)$ converges to a marked group $(A, T)$, then $A=G/K$ for some $K\\unlhd G$. My question is this: is it possible to determine $K$ explicitly?\n\nOne special example: Let $G_i=\\mathbb{Z}_4\\ltimes\\mathbb{Z}_{2^{i-1}}$ with the action of $\\mathbb{Z}_4$ as $a\\cdot x=(-1)^ax$. For any f.g abelian group $H$ with $tor(H)=2-group$, the semidirect product $\\mathbb{Z}_4\\ltimes H$ is a limit of $G_i$s. So, there is a marking $S_i$ of $G_i$ and a marking $S$ of $\\mathbb{Z}_4\\ltimes H$, such that $(G_i, S_i)\\to (\\mathbb{Z}_4\\ltimes H, S)$. For any $i$, let $K_i=\\{ 1, (2, 2^{i-2})\\}$. We have $G_i/K_i=Q_{2^i}$, the generalized quaternion group. Hence, if $(G, T)$ is a limit of marked quaternion groups $(Q_{2^i}, \\bar{S}_i)$, then $G=(\\mathbb{Z}_4\\ltimes H)/K$ for some normal subgroup $K$. Can we describe this $K$ explicitly?",
+  "lean": "theorem main :\n    ∀ (m : ℕ) (G A : Type) [Group G] [Group A]\n      (Gi : ℕ → Type) [∀ i, Group (Gi i)] (Ki : ∀ i, Subgroup (Gi i))\n      (g : FreeGroup (Fin m) →* G) (a : FreeGroup (Fin m) →* A)\n      (gi : ∀ i, FreeGroup (Fin m) →* Gi i),\n      Function.Surjective g → Function.Surjective a →\n      (∀ w, ∀ᶠ i in atTop, gi i w = 1 ↔ g w = 1) →\n      (∀ w, ∀ᶠ i in atTop, gi i w ∈ Ki i ↔ a w = 1) →\n      ∃ φ : G →* A, Function.Surjective φ ∧ φ.comp g = a ∧\n        ∀ w, g w ∈ φ.ker ↔ ∀ᶠ i in atTop, gi i w ∈ Ki i",
+  "solution": {
+    "problem_id": "mo-236445",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206544",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:11:04Z"
+}

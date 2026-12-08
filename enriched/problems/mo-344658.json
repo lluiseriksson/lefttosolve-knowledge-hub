@@ -1,0 +1,36 @@
+{
+  "id": "mo-344658",
+  "title": "Sufficient condition for convex conjugate to be second-order differentiable",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/344658",
+  "module": "OMAStatements.S_mo_344658",
+  "file": "statements/mo-344658.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-344658.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:\\mathbb{R}^n\\to (-\\infty,\\infty]$ be a convex lower-semicontinuous function, we then define its conjugate by\n$$\nf^*(y)=\\sup_{x\\in \\mathbb{R}^n}\\{x^Ty-f(x)\\}.\n$$\nThen there exist well-known sufficient conditions such that $f^*$ is Lipschitz differentiable (e.g. $f$ is strongly convex). May I know whether there exist sufficient conditions such that $f^*$ is $C^2$ or even $C^2$ with local Lipschitz 2nd-order derivatives?\n\nThe motivation is that I would like to consider a function of the form:\n$$\nf_\\epsilon(y)=\\sup_{x\\in \\mathbb{R}^n}\\{x^Ty-I_C(x)-\\epsilon g(x)\\},\n$$\nwhere $C$ is a convex set (say a standard simplex). I was wondering under which condition on the convex function $g$ such that $f_\\epsilon$ is a $C^2$-function. \n\nFor $n=1$, $C=[-1,1]$, we know\n$$\n\\sup_{x\\in [-1,1]}\\{x^Ty-\\epsilon|x|^2/2\\}=\n\\begin{cases}\nx^2/(2\\epsilon) &|x|\\le \\epsilon,\\\\\n|x|-\\epsilon/2 &|x|> \\epsilon,\\\\\n\\end{cases}\n$$\nwhich is not $C^2$. But if we choose $g(x)=1-\\sqrt{1-x^2}$ for $x\\in[-1,1]$, we can obtain a smooth function.\n\nSimilarly, for $n=2$, $C=\\{a_1+a_2=1| a_1,a_2\\ge 0\\}$, we can choose $g=x_1\\log(x_1)+x_2\\log(x_2)$ to obtain the smooth entropy function.",
+  "lean": "theorem main : ∀ (ι : Type) [Fintype ι] [Nonempty ι] (ε : ℝ), 0 < ε →\n    (∀ y : ι → ℝ, entropyConjugate ε y = ε * Real.log (∑ i, Real.exp (y i / ε))) ∧\n      ContDiff ℝ ⊤ (entropyConjugate (ι := ι) ε)",
+  "solution": {
+    "problem_id": "mo-344658",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206550",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:07.941842+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:11:39Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-280709",
+  "title": "Birational morphisms from smooth variety to normal are iso in codim 2",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/280709",
+  "module": "OMAStatements.S_mo_280709",
+  "file": "statements/mo-280709.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-280709.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\pi: X \\rightarrow Y$ be a birational surjective morphism. Let us also suppose that $Y$ is normal and $X$ is smooth. Is it true that $\\pi$ becomes the isomorphism after restricting on $\\pi^{-1}(U)$ for some $U \\subset Y$ such that $\\operatorname{codim}(Y \\backslash U) \\geq 2$?",
+  "lean": "theorem main : ∀ (k : Type u) [Field k]\n    (X Y : Scheme.{u}) [IsIntegral X] [IsIntegral Y]\n    (pX : X ⟶ Spec (CommRingCat.of k)) (pY : Y ⟶ Spec (CommRingCat.of k))\n    [Smooth pX] [QuasiCompact pX] [IsSeparated pX]\n    [LocallyOfFiniteType pY] [QuasiCompact pY] [IsSeparated pY]\n    (f : X ⟶ Y) [Surjective f],\n    f ≫ pY = pX →\n    IsIso (f.stalkMap (genericPoint X)) →\n    (∀ y : Y, IsIntegrallyClosed (Y.presheaf.stalk y)) →\n    ∃ U : Y.Opens, IsIso (f ∣_ U) ∧ ∀ y : Y, y ∉ U → 2 ≤ coheight y",
+  "solution": {
+    "problem_id": "mo-280709",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11820#proofs/mo-280709.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T08:55:25.065417+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:11:41Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-250325",
+  "title": "Monoidal properties of cotriple resolutions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/250325",
+  "module": "OMAStatements.S_mo_250325",
+  "file": "statements/mo-250325.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-250325.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "edit: it seems that there are irreparable problems with the question as phrased. I will have to think if it can be rephrased in a meaningful way...\n\n(Co)triples can be used to construct resolutions in a wide variety of contexts. Thinking about this for a bit, I have observed the following:\n\nLet $\\mathcal{C}$ be a category with finite products, and write $\\mathcal{C}'$ for the \"discrete category\" on $\\mathcal{C}$, i.e. the category with the same objects but only identity morphisms. Then $\\mathcal{C}'$ inherits a symmetric monoidal structure from the cartesian product of $\\mathcal{C}$ (edit: this is Not true, as pointed out on the comments) and the canonical functor $\\pi: \\mathcal{C}' \\to \\mathcal{C}$ is (strong) symmetric monoidal. There is an induced adjunction $$\\pi_\\# : Pre(\\mathcal{C}') \\leftrightarrows Pre(\\mathcal{C}): \\pi^*$$\nwhere $\\pi_\\#$ is the left left Kan extension and $\\pi^*$ is pullback and $Pre(\\mathcal{C})$ denotes the category of presheaves. The category $Pre(\\mathcal{C})$ has products so is monoidal, and the category $Pre(\\mathcal{C}')$ inherits a symmetric monoidal structure by Day convolution.\n\nObservation 1: It appears to me that $\\pi^*$, $\\pi_\\#$ are …",
+  "lean": "theorem main :\n    ∀ (C : Type) [Category C] [HasFiniteProducts C]\n      (P : C → C → C)\n      (fst : ∀ X Y, P X Y ⟶ X) (snd : ∀ X Y, P X Y ⟶ Y),\n      (∀ X Y, Nonempty (IsLimit (BinaryFan.mk (fst X Y) (snd X Y)))) →\n      ∃ M : MonoidalCategory (Discrete C),\n        Nonempty (@SymmetricCategory (Discrete C) _ M) ∧\n        ∀ X Y : C, @MonoidalCategoryStruct.tensorObj (Discrete C) _ M.toMonoidalCategoryStruct\n          (Discrete.mk X) (Discrete.mk Y) = Discrete.mk (P X Y)",
+  "solution": {
+    "problem_id": "mo-250325",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206505",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:08.583193+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:11:37Z"
+}

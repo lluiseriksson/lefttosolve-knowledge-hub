@@ -1,0 +1,36 @@
+{
+  "id": "mo-385660",
+  "title": "Clarification about extensions of Ornstein-Uhlenbeck operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/385660",
+  "module": "OMAStatements.S_mo_385660",
+  "file": "statements/mo-385660.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385660.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading stuffs regarding the Ornstein-Uhlenbeck operator and its various extensions to $L^p(\\gamma)$, with $p \\in (1,+\\infty)$ and with $\\gamma$ the standard Gaussian measure on $\\mathbb{R}^d$. On $\\mathcal{C}_c^\\infty(\\mathbb{R}^d)$, this second order differential operator reads as\n\\begin{align*}\n\\mathcal{L}(f)(x) = \\Delta(f)(x) - \\langle x; \\nabla(f)(x) \\rangle.\n\\end{align*}\nNow, I can extend it to a closed densely defined linear operator on $L^p(\\gamma)$ at least in two ways: through the integration by parts formula; for all $f,g \\in \\mathcal{C}_c^{\\infty}(\\mathbb{R}^d)$,\n\\begin{align*}\n\\int_{\\mathbb{R}^d}(-\\mathcal{L}(f)(x))g(x)\\gamma(dx) = \\int_{\\mathbb{R}^d} \\langle \\nabla(f)(x) ; \\nabla(g)(x) \\rangle \\gamma(dx).\n\\end{align*}\nIndeed, thanks to it, the operator is closable on $L^p(\\gamma)$ so that it admits a minimal closed extension denoted by $(\\mathcal{L}_{p,p},\\mathcal{D}(\\mathcal{L}_{p,p}))$.\nNow, I can see the operator $\\mathcal{L}$ as the restriction on $\\mathcal{C}_c^\\infty(\\mathbb{R}^d)$ of the $L^p(\\gamma)$-generator of the Ornstein-Uhlenbeck semigroup which is a contraction Markovian $C_0$-semigroup of operators on $L^p(\\gamma)$. Let's denote it …",
+  "lean": "theorem main : ∀ (d : ℕ) (p : ℝ≥0∞) (hp : 1 < p), p ≠ ⊤ →\n    letI : Fact (1 ≤ p) := ⟨hp.le⟩\n    ∀ T : ℝ≥0 → GaussianLp d p →L[ℝ] GaussianLp d p,\n      IsOUSemigroup T → generatorGraph T = closure (testGraph d p)",
+  "solution": {
+    "problem_id": "mo-385660",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11828#proofs/mo-385660.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T08:55:30.1333+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:10:54Z"
+}

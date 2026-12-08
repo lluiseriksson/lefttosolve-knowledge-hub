@@ -1,0 +1,36 @@
+{
+  "id": "mo-354905",
+  "title": "The fastest growing function of given complexity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/354905",
+  "module": "OMAStatements.S_mo_354905",
+  "file": "statements/mo-354905.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354905.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f$ be a computable function $\\mathbb{N} \\to \\mathbb{N}$\nbe a computable function. Since a program of a computable function is a finite object we can define plain Kolmogorov complexity of $f$ (we can identify programs as Turing machines, for example).\n\nNow I will talk only about total computable functions. \n\n1) Is there a function $f$ with complexity not greater than $d + O(1)$ such that for every $g \\in \\mathcal{F}_d$---the set of function with complexity atmost $d$---and for every $x \\in \\mathbb{N}$ it holds that $f(x) \\ge g(x)$?\n\nMore precisely: Is there $C$ such that for every $d$ there exists $f$ with Kolmogorov complexity at most $d + C$ such that for every $g$ with Kolmogorov complexity at most $d$ and for every $x \\in \\mathbb{N}$ it holds that $f(x) \\ge g(x)$?\n\n2) Is there a function $f$ with complexity not greater than $d + O(1)$ that growing at $\\infty$ faster than any function in $\\mathcal{F}_d$, i.e. there exists $C$ such that for every $g \\in \\mathcal{F}_d$ and for every $x >C$ it holds that $f(x) \\ge g(x)$?\n\n3) Is there a rather small subset $F$ (say, $|F| = \\text{poly}(d)$) of functions with complexity not greater than $d + O(1)$ such that for every $g\\in …",
+  "lean": "theorem main : ∀ U : Machine, optimal U →\n    (∃ c : ℕ, ∀ d : ℕ, ∃ f : ℕ → ℕ, hasComplexity U (d + c) f ∧\n      ∀ g : ℕ → ℕ, hasComplexity U d g → ∀ x : ℕ, g x ≤ f x) ∧\n    (∃ c : ℕ, ∀ d : ℕ, ∃ f : ℕ → ℕ, hasComplexity U (d + c) f ∧\n      ∃ b : ℕ, ∀ g : ℕ → ℕ, hasComplexity U d g → ∀ x > b, g x ≤ f x) ∧\n    (∃ c a k : ℕ, ∀ d : ℕ, ∃ F : Finset (ℕ → ℕ),\n      F.card ≤ a * (d + 1) ^ k ∧\n      (∀ f ∈ F, hasComplexity U (d + c) f) ∧\n      ∀ g : ℕ → ℕ, hasComplexity U d g →\n        ∃ f ∈ F, ∃ b : ℕ, ∀ x > b, g x ≤ f x)",
+  "solution": {
+    "problem_id": "mo-354905",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/11825#proofs/mo-354905.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T08:55:26.209866+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:10:56Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-403114",
+  "title": "Products of manifolds and locally ringed spaces (over $\\mathbb{R}$) coincide?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/403114",
+  "module": "OMAStatements.S_mo_403114",
+  "file": "statements/mo-403114.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403114.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ and $N$ be smooth manifolds. The cartesian product $M\\times N$ has a natural manifold structure. Moreover, $M$ and $N$ can be seen as locally ringed spaces over $\\operatorname{Spec}\\mathbb{R}$ and the fiber product (in this category) $M\\times_{\\operatorname{Spec}\\mathbb{R}}N$ always exists.\n\nI wonder if both products coincide or not. (However, I know that they don't if we take the fiber product on the category of ringed spaces. This is because, in this case, the structure sheaf of the product is the tensor product of the structure sheaves.)\n\nWhat about more general limits? And other kinds of manifolds?",
+  "lean": "theorem main :\n    ∀ f : ℝ × ℝ → ℝ, ContDiff ℝ ∞ f →\n      ∃ (p q : ℕ) (a b : Fin p → ℝ → ℝ) (c d : Fin q → ℝ → ℝ),\n        (∀ i, ContDiff ℝ ∞ (a i)) ∧ (∀ i, ContDiff ℝ ∞ (b i)) ∧\n        (∀ i, ContDiff ℝ ∞ (c i)) ∧ (∀ i, ContDiff ℝ ∞ (d i)) ∧\n        (∑ i, c i 0 * d i 0) ≠ 0 ∧\n        ∀ᶠ z in 𝓝 ((0, 0) : ℝ × ℝ),\n          f z * (∑ i, c i z.1 * d i z.2) = ∑ i, a i z.1 * b i z.2",
+  "solution": {
+    "problem_id": "mo-403114",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206540",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:05.696384+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:10:57Z"
+}

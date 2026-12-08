@@ -1,0 +1,37 @@
+{
+  "id": "mo-277864",
+  "title": "An Optimization Problem for Exponential Polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/277864",
+  "module": "OMAStatements.S_mo_277864",
+  "file": "statements/mo-277864.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277864.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\omega$ be a primitive complex $n^{th}$ root of unity. I am interested in the following quantity\n$$\n\\max_{f(n)\\leq \\ell \\leq g(n)} \\quad \\min_{0<k\\leq n-1} \n\\left| 1+\\omega^k+\\omega^{2k}+\\cdots+\\omega^{(\\ell-1)k}\\right|^2,\n$$\nas $n$ goes to infinity. Note that the optimization simplifies to\n$$\n\\max_{f(n)\\leq \\ell \\leq g(n)} \\quad \\min_{0<k\\leq n-1} \n\\left| \\frac{\\sin (\\pi \\ell k/n)}{\\sin (\\pi k/n)}\\right|^2,\n$$\nand for concreteness case I don't mind taking $f(n)=\\log^2 n, g(n)=\\sqrt{n}-$not the iterated log but square of log.\n\nI know the minimum will in general can be very small (at least for arbitrary sums of roots of unity as in question by Terry Tao) but what if we are free to look at multiple lengths for the sum, and take consecutive powers, things must improve, but how much?\n\nEdit:\nThe related problem\n$$\n\\min_{0<k\\leq n-1}\\quad \\max_{f(n)\\leq \\ell \\leq g(n)} \n\\left| \\frac{\\sin (\\pi \\ell k/n)}{\\sin (\\pi k/n)}\\right|^2,\n$$\nwhich may be easier is also of interest.\n\nOne can take $n$ prime, if it helps.",
+  "lean": "theorem main :\n    ∀ n k ℓ : ℕ, 0 < k → k < n →\n      ‖∑ j ∈ Finset.range ℓ, Complex.exp (2 * Real.pi * Complex.I / n) ^ (j * k)‖ ^ 2 =\n        (Real.sin (Real.pi * ℓ * k / n) / Real.sin (Real.pi * k / n)) ^ 2",
+  "solution": {
+    "problem_id": "mo-277864",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206708",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:45:59.256886+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:11:16Z"
+}

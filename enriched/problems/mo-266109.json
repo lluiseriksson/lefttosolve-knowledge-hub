@@ -1,0 +1,37 @@
+{
+  "id": "mo-266109",
+  "title": "Subgroup structure of certain maximal subgroups of PSL$(3,q)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/266109",
+  "module": "OMAStatements.S_mo_266109",
+  "file": "statements/mo-266109.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266109.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been reading the paper \"On the images of modular and geometric three-dimensional Galois representations\" (see also the earlier arXiv preprint). But there is a detail in section 6.2 case (c) and case (d) that I do not follow, and would be very grateful, if anyone could clarify it.\n\nThe detail in cases (c) and (d) appears to be similar, so I'll just write up the situation for one of them.\n\nLet P(G) be an irreducible subgroup contained in a maximal subgroup of PSL$(3,l)$ that leaves invariant a triangle with coordinates in $\\mathbb{F}_{l}$ and makes all six permutations of its vertices (see Mitchell's paper or Bloom's paper).\n\nThen we have an exact sequence, $1 \\to R \\to P(G) \\to U \\to 1$, with $R$ diagonal and $U$ isomorphic to a subgroup of $S_3$. We want to show that the projective image of the inertia subgroup at $l$, $P(I)$, is contained in $R$. It is claimed that $P(I)$ is cyclic with order greater than or equal to $l - 1 > 3$, and so lies in $R$, as $S_3$ does not have cyclic groups of order greater than 3.\n\nI can see from the description of $P(I)$ in section 5 that it has cyclic quotients of order greater than or equal to $l-1>3$, but not why it is cyclic.\nI don't see …",
+  "lean": "theorem main :\n    ∀ {p : ℕ} (hp : Nat.Prime p)\n      {I G : Type*} [Group I] [Group G] [Fintype G]\n      (P : Subgroup I) [P.Normal] [Fintype P]\n      (hP : IsPGroup p P)\n      (hquot : IsCyclic (I ⧸ P))\n      (hcop : Nat.Coprime p (Fintype.card G))\n      (f : I →* G),\n    IsCyclic f.range",
+  "solution": {
+    "problem_id": "mo-266109",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206547",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:10.265978+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:11:33Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-340082",
+  "title": "Dinitz Conjecture extension to rectangles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/340082",
+  "module": "OMAStatements.S_mo_340082",
+  "file": "statements/mo-340082.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-340082.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Dinitz Conjecture, which was proved later in a more general form by Galvin, stated that given an $n\\times n$ array, its elements could be filled exactly like a latin square, where the elements in each row/column is chosen from a set (list) of $m\\ge n$ symbols.\n\nWhether an extension of this is possible for partial latin rectangles? That is given a rectangle of size $m\\times n,\\ \\ m\\neq n$ and symbols $\\ge max(m,n)$, is it possible to fill $min(m,n)$ symbols in each row and/or column such that the symbols in each row, column as well as diagonal (the places $a_{ij}$ with $j=i$, where $i,j$ denote row and column indices and $a$ denotes the symbol) are distinct?",
+  "lean": "theorem main : ∀ m n p : ℕ, 0 < m → 0 < n → m ≠ n → max m n ≤ p →\n    ∃ fill : Fin m → Fin n → Fin p, RainbowLatin m n p fill",
+  "solution": {
+    "problem_id": "mo-340082",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206573",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:42:31.216854+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:11:22Z"
+}

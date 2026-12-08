@@ -1,0 +1,37 @@
+{
+  "id": "mo-406806",
+  "title": "Orthogonal decomposition of $L^2(SM)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/406806",
+  "module": "OMAStatements.S_mo_406806",
+  "file": "statements/mo-406806.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-406806.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been stuck on the following problem for a long time but I could not get the answer. Would you please help me? I was reading one paper [Paternian Salo Uhlmann: Tensor tomography on the surface] in that authors directly write that The space $L^{2}(S M)$ decomposes orthogonally as a direct sum\n$$\nL^{2}(S M)=\\bigoplus_{k \\in \\mathbb{Z}} H_{k}\n$$\nwhere $H_{k}$ is the eigenspace of $-i V$ corresponding to the eigenvalue $k$. A function $u \\in L^{2}(S M)$ has a Fourier series expansion\n$$\nu=\\sum_{k=-\\infty}^{\\infty} u_{k}\n$$\nI wanted to justify that. Would you please help me? What I know is the following:\n\nTheory: The standard Hilbert space theory that the complex Hilbert space $H$ is said to be a direct-sum of the subspaces $H_{m}, m \\in \\mathbb{Z}^{+}$and we write $H=\\oplus_{m=0}^{\\infty} H_{m}$, if\n\n1.The subspaces $H_{m}$ are closed for every $m$.\n\n2.The subspaces $H_{m}$ are pairwise orthogonal, i.e., if $h \\in H_{m}$ and $g \\in H_{m^{\\prime}}$, then $\\langle f, g\\rangle=0$ whenever $m \\neq m^{\\prime}$\n\n3.Every element $f \\in H$ has a representation of the form\n$$\nf=h_{0}+h_{1}+\\cdots+h_{m}+\\cdots\n$$\nwhere $h_{m} \\in H_{m}\\left(m \\in \\mathbb{Z}^{+}\\right)$and the sum …",
+  "lean": "theorem main :\n    ∀ (boundary : Bool) (M : Type*) [TopologicalSpace M] [T2Space M]\n      [SecondCountableTopology M] [ChartedSpace (SurfaceChart boundary) M]\n      [IsManifold (surfaceModel boundary) ∞ M]\n      [RiemannianBundle (TangentSpace (surfaceModel boundary) : M → Type _)]\n      [IsContMDiffRiemannianBundle (surfaceModel boundary) ∞ Model\n        (TangentSpace (surfaceModel boundary) : M → Type _)]\n      [MeasurableSpace M] [BorelSpace M]\n      (F : OrientedFrame (M := M) (surfaceModel boundary)) (ν : Measure M)\n      [IsLocallyFiniteMeasure ν], IsAreaMeasure (surfaceModel boundary) ν →\n      (∀ k : ℤ, IsClosed (Mode F ν k)) ∧\n      (∀ j k : ℤ, j ≠ k → ∀ u ∈ Mode F ν j, ∀ v ∈ Mode F ν k, inner ℂ u v = 0) ∧\n      (∀ u : Lp ℂ 2 (liouville F ν),\n        ∃ modes : ℤ → Lp ℂ 2 (liouville F ν),\n          (∀ k, modes k ∈ Mode F ν k) ∧ HasSum modes u)",
+  "solution": {
+    "problem_id": "mo-406806",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11830#proofs/mo-406806.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T08:55:33.850593+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:11:11Z"
+}

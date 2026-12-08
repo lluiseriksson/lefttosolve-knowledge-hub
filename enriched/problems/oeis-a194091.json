@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a194091",
+  "title": "A194091: The number of labeled biconnected squaregraphs with perimeter 2*n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 20,
+  "points": 38,
+  "ref": "https://oeis.org/A194091",
+  "module": "OMAStatements.S_oeis_a194091",
+  "file": "statements/oeis-a194091.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a194091.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: The next terms are 23031395, 218862682, 2134993642, 21301755122, 216752986922, 2243977451994, 23590001630055, 251411579942151. · Conjecture: a(n) is also the number of connected 3-noncrossing perfect matchings on [2n] (compare to A005700). · G.f.: A(x) satisfies A(x*T(x)^2) = T(x)-1 where T(x) is the o.g.f. for A005700 (conjectured).",
+  "lean": "theorem main :\n    (∀ n : ℕ, 1 ≤ n → a194091 n = connectedMatchingCount n) ∧\n    PowerSeries.subst (PowerSeries.X * seriesT ^ 2) seriesA = seriesT - 1 ∧\n    a194091 11 = 23031395 ∧\n    a194091 12 = 218862682 ∧\n    a194091 13 = 2134993642 ∧\n    a194091 14 = 21301755122 ∧\n    a194091 15 = 216752986922 ∧\n    a194091 16 = 2243977451994 ∧\n    a194091 17 = 23590001630055 ∧\n    a194091 18 = 251411579942151",
+  "solution": {
+    "problem_id": "oeis-a194091",
+    "handle": "laurilehtinen",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/16526#proofs/oeis-a194091.lean",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-08T08:56:58.225257+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:11:07Z"
+}

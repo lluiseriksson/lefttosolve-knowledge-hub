@@ -1,0 +1,36 @@
+{
+  "id": "mo-454325",
+  "title": "G-topological spaces and locales",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/454325",
+  "module": "OMAStatements.S_mo_454325",
+  "file": "statements/mo-454325.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-454325.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following generalization of topological spaces:\n\nDefinition: Let $X$ be a set. A G-topology on $X$ is given by certain distinguished subsets $U \\subset X$, called admissible open subsets, as well as for each admissible open subset $U \\subset X$ a system of certain distinguished set-theoretic coverings $U = \\bigcup_{i \\in I} U_i$ by other admissible open subsets $U_i \\subset X$, called admissible coverings, in such a way that the following axioms are satisfied:\n\n• The intersection $U \\cap V$ of two admissible open subsets $U, V \\subset X$ is again admissible open.\n\n• For each admissible open subset $U \\subset X$, the trivial covering $\\{U\\}$ of $U$ is admissible.\n\n• If $U$ is an admissible open subset of $X$, $\\{U_i\\}_{i \\in I}$ is an admissible covering of $U$ and for each $i \\in I$ the family $\\{V_{ij}\\}_{j \\in J_i}$ is an admissible covering of $U_i$, then the family $\\{V_{ij}\\}_{i \\in I, j \\in J_i}$ is an admissible covering of $U$.\n\n• If $U, V \\subset X$ are two admissible open subsets of $X$ and $V \\subset U$, and if $\\{U_i\\}_{i \\in I}$ is an admissible covering of $U$, then the family $\\{V \\cap U_i\\}_{i \\in I}$ is an admissible covering of $V$.\n\nThe admissible …",
+  "lean": "theorem main : ∀ (X : Type) (G : GTop X), (∀ U C, G.cov U C → C.Finite) →\n    ∀ S T : Set (Set X), G.IsClosedSieve S → G.IsClosedSieve T → ¬ S ⊆ T →\n      ∃ F : Set (Set X), G.IsPoint F ∧ (S ∩ F).Nonempty ∧ Disjoint F T",
+  "solution": {
+    "problem_id": "mo-454325",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206406",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:42:30.298392+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:11:24Z"
+}

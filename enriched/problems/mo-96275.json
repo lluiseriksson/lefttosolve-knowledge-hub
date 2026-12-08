@@ -1,0 +1,37 @@
+{
+  "id": "mo-96275",
+  "title": "equitable partitions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/96275",
+  "module": "OMAStatements.S_mo_96275",
+  "file": "statements/mo-96275.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-96275.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that if $\\pi$ is an equitable partition of a graph, then the spectrum of the corresponding partition matrix is a subset of the spectrum of the graph's matrix (where the matrix can be the adjacency, Laplacian, or signless Laplacian - under suitable definitions).\n\nWhat I'd like to know is whether it is known under which conditions the smallest eigenvalue of the partition matrix is actually the smallest eigenvalue of the graph. One such example that I am aware of is in this paper, where this result is proved for connected threshold graphs:\nTam, Bit-Shun; Wu, Shu-Hui On the reduced signless Laplacian spectrum of a degree maximal graph. (English) [J] Linear Algebra Appl. 432, No. 7, 1734-1756 (2010)\n\nThanks in advance!",
+  "lean": "theorem main : ∀ (E : Type u) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n    (F : Type v) [AddCommGroup F] [Module ℝ F]\n    (A : E →ₗ[ℝ] E) (B : F →ₗ[ℝ] F) (i : F →ₗ[ℝ] E),\n  A.IsSymmetric → Function.Injective i → A.comp i = i.comp B →\n  ∀ r : ℝ, isEigenvalue B r → (∀ s, isEigenvalue B s → r ≤ s) →\n    ((isEigenvalue A r ∧ ∀ s, isEigenvalue A s → r ≤ s) ↔\n      ∀ (s : ℝ) (x : E), x ∈ i.rangeᗮ → x ≠ 0 → A x = s • x → r ≤ s)",
+  "solution": {
+    "problem_id": "mo-96275",
+    "handle": "Lexovian",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206429",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:42:35.000556+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:11:18Z"
+}

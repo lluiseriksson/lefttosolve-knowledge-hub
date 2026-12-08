@@ -1,0 +1,37 @@
+{
+  "id": "mo-260494",
+  "title": "Rational isotropic space stable by a real split torus",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/260494",
+  "module": "OMAStatements.S_mo_260494",
+  "file": "statements/mo-260494.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260494.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a semisimple algebraic group defined over $\\mathbb{Q}$ and $(\\rho,V)$ be an irreducible $\\mathbb{Q}$-representation of $G$ preserving a sympectic form $w$ defined over $\\mathbb{Q}$. \n\nCan one find a $w$-isotropic subspace $L$ of $V$, defined over $\\mathbb{Q}$ and stabilized by a (one dimensional) real split torus of $G$ ?\n\nI would appreciate any reference to similar questions.",
+  "lean": "theorem main : ∀ (n m : ℕ) (G : Subgroup (GLn n ℂ)),\n    DefinedOverQ G → Semisimple G → ∀ ρ : G →* GLn m ℂ,\n    RationalRepresentation ρ → IrreducibleRepresentation ρ →\n    ∀ J : Mat m ℚ, Symplectic ρ J →\n    ∃ (L : Submodule ℚ (Fin m → ℚ)) (P : GLn n ℝ) (k : Fin n → ℤ),\n      Isotropic J L ∧ SplitTorus G P k ∧\n        ∀ t : ℂˣ, ∀ g : G, ((g : GLn n ℂ) : Mat n ℂ) = torusMatrix P k t →\n          Stable L (ρ g)",
+  "solution": {
+    "problem_id": "mo-260494",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/11817#proofs/mo-260494.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T08:55:23.448079+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:11:14Z"
+}

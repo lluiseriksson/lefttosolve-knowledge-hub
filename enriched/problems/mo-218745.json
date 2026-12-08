@@ -1,0 +1,36 @@
+{
+  "id": "mo-218745",
+  "title": "On discriminants of elliptic curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/218745",
+  "module": "OMAStatements.S_mo_218745",
+  "file": "statements/mo-218745.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218745.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E/\\mathbb{Q}$ be an elliptic curve over $\\mathbb{Q}$ and $\\Delta_E$ denote the discriminant of $E$. We say an elliptic curve has entanglement fields if the intersection of the $m_1$ and $m_2$ division fields $\\mathbb{Q}(E[m_1]) \\, \\cap \\, \\mathbb{Q}(E[m_2])$ is non-trivial where $\\gcd(m_1,m_2) = 1$.\n\nOne can show that if an elliptic curve $E$ has non-square discriminant,then $E$ will always have entanglement fields. Indeed, since $\\mathbb{Q}(\\sqrt{\\Delta_E}) \\subseteq \\mathbb{Q}(E[2])$ and $\\mathbb{Q}(\\sqrt{\\Delta_E})$ is an abelian extension, we have that $\\mathbb{Q}(\\sqrt{\\Delta_E})\\subseteq \\mathbb{Q}(\\zeta_n)$ for some $n$ by Kronecker--Weber. The Weil-pairing tells us that $\\mathbb{Q}(\\zeta_n) \\subseteq \\mathbb{Q}(E[n])$, and so $\\mathbb{Q}(\\sqrt{\\Delta_E}) \\subseteq \\mathbb{Q}(E[2]) \\cap \\mathbb{Q}(E[n])$.\n\nEdit As mentioned below, the above $n$ from Kronecker--Weber could in fact be even. In this case, we do not consider $E$ to have entanglement.\n\nFor a more precise statement see Proposition 22 of Serre's work . \n\nI am giving a presentation on this topic and some related work, and I want to make a ``precise as possible\" statement about the quantity of elliptic curves …",
+  "lean": "theorem main : Filter.Tendsto\n    (fun H : ℕ => ((nonsquareCurves H).card : ℝ) / (curves H).card)\n    Filter.atTop (nhds 1)",
+  "solution": {
+    "problem_id": "mo-218745",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11815#proofs/mo-218745.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T08:55:20.732044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:10:59Z"
+}
