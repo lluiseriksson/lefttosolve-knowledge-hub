@@ -1,0 +1,37 @@
+{
+  "id": "mo-67489",
+  "title": "Shrinking Group Actions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/67489",
+  "module": "OMAStatements.S_mo_67489",
+  "file": "statements/mo-67489.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-67489.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a repost from stackexchange. I didn't get an answer, so I figured I'd ask it here.\n\nSuppose $H\\subset G$ is a subgroup of a topological group $G$, and $Y\\subset X$ is a subspace of a topological space $X$. Suppose we are given a continuous group action $\\rho : G\\times X\\rightarrow X$ on $X$, and suppose that $Y$ is $H$ stable, that is $h.y \\in Y$ for all $h\\in H$ and $y\\in Y$. You can form the quotient spaces $H\\setminus Y$ and $G \\setminus X$, and there is a natural, continuous, in general neither injective nor surjective map $\\theta : H\\setminus Y\\rightarrow G\\setminus X$. I am looking for conditions that assure this is a homeomorphism.\n\nYou can show easily that $\\theta$ is onto $\\mathrm{iff}~Y$ intersects all orbits, and one to one $\\mathrm{iff} ~ \\forall y\\in Y, H.y=G.y\\cap Y$. So I'll suppose these two conditions.\n\n$\\mathrm{QUESTION:}$ When is $\\theta$ a homeomorphism?\n\nAll spaces $X$ I have in mind are Hausdorff, but not necessarily locally compact. Also, the groups $G$ I consider are Lie groups, but I am interested in weaker conditions too, and don't want to restrict myself to that case. I am looking for practical $sufficient$ conditions on $X,Y,H,G$ and …",
+  "lean": "theorem main :\n    ∀ (G X : Type*) [Group G] [TopologicalSpace X] [MulAction G X] [ContinuousConstSMul G X]\n      (H : Subgroup G) (Y : SubMulAction H X),\n      (∀ x : X, ∃ y : Y, x ∈ MulAction.orbit G (y : X)) →\n      (∀ y z : Y, (y : X) ∈ MulAction.orbit G (z : X) → y ∈ MulAction.orbit H z) →\n      Continuous (shrinkMap H Y) ∧ Function.Bijective (shrinkMap H Y) ∧\n      ((IsOpen (Y : Set X) ∨ (IsCompact (Y : Set X) ∧\n        T2Space (Quotient (MulAction.orbitRel G X)))) →\n        ∃ e : Quotient (MulAction.orbitRel H Y) ≃ₜ Quotient (MulAction.orbitRel G X),\n          ⇑e = shrinkMap H Y)",
+  "solution": {
+    "problem_id": "mo-67489",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205626",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:50:37.225597+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T15:23:35Z"
+}

@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-08T15:13:04Z` (Cycle #483).
+Updated `2026-12-08T15:27:08Z` (Cycle #484).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,14 +67,14 @@ Updated `2026-12-08T15:13:04Z` (Cycle #483).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `215` steps solved in last 24h (`4276` total solved steps)
+- **`Erdos1052.erdos_1052`**: `222` steps solved in last 24h (`4276` total solved steps)
 - **`Erdos107.erdos_107`**: `83` steps solved in last 24h (`117` total solved steps)
-- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `36` steps solved in last 24h (`196` total solved steps)
 - **`Green14.W_3_15`**: `34` steps solved in last 24h (`84` total solved steps)
+- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `33` steps solved in last 24h (`196` total solved steps)
 - **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `29` steps solved in last 24h (`93` total solved steps)
 - **`Erdos101.erdos_101`**: `27` steps solved in last 24h (`1373` total solved steps)
-- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `22` steps solved in last 24h (`61` total solved steps)
 - **`Erdos396.erdos_396`**: `19` steps solved in last 24h (`1040` total solved steps)
+- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `19` steps solved in last 24h (`61` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `12` steps solved in last 24h (`139` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `11` steps solved in last 24h (`1065` total solved steps)
 - **`arxiv-2608.04760`**: `11` steps solved in last 24h (`74` total solved steps)
@@ -91,9 +91,9 @@ Updated `2026-12-08T15:13:04Z` (Cycle #483).
 - **`opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form`**: `5` steps solved in last 24h (`10` total solved steps)
 - **`WrittenOnTheWallII.GraphConjecture189.conjecture189`**: `5` steps solved in last 24h (`28` total solved steps)
 - **`Hadamard.HadamardConjecture`**: `5` steps solved in last 24h (`11` total solved steps)
+- **`oeis-a045999`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`arxiv-1908.11300`**: `4` steps solved in last 24h (`8` total solved steps)
 - **`opg-chords-of-longest-cycles`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`wpc-yang-mills-existence-and-mass-gap`**: `4` steps solved in last 24h (`6` total solved steps)
+- **`PartitionParity.bellaiche_nicolas.even`**: `3` steps solved in last 24h (`6` total solved steps)
 - **`oeis-a381616`**: `3` steps solved in last 24h (`5` total solved steps)
-- **`oeis-a014197`**: `3` steps solved in last 24h (`5` total solved steps)
-- **`mo-239499`**: `3` steps solved in last 24h (`4` total solved steps)
