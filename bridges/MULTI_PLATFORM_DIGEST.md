@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #28
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #29
 
-- **Updated (UTC):** `2026-12-08T21:45:38Z`
+- **Updated (UTC):** `2026-12-08T22:29:03Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,207,874` thms / `293,503` defs / `24,166,971` edges | `2026-12-08T19:45:54.888627+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,362` results across `1,781` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,364` results across `1,781` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-08` | `PALOMAR-2026-12-08-000074` | `high` | `analytic-multiplicative-sieve-diophantine-geometry`, `chiral-curvature-rectification-weyl-heisenberg-sylvester-jacobi`, `jsp-001003-sums-of-products` | OEIS A229232 Conjectures 4 and 5 (Primitive Circular Permutations of Finite Fields) |
+| `2026-12-08` | `PALOMAR-2026-12-08-000073` | `high` | `erdos-791-additive-2-bases`, `erdos-222-two-squares-gap-barriers`, `erdos-107-happy-ending-chirotope-barriers` | Proof of Chen's Conjecture on Additive Complements (Erdős Problem 785) |
 | `2026-12-08` | `PALOMAR-2026-12-08-000072` | `high` | `erdos-222-two-squares-gap-barriers`, `erdos-687-jacobsthal-sieve-barriers`, `erdos-107-happy-ending-chirotope-barriers` | Erdős Problem 820 (Power-of-Two Upper Bound Variant) |
 | `2026-12-08` | `PALOMAR-2026-12-08-000071` | `high` | `erdos-222-two-squares-gap-barriers`, `iterated-sum-product-dimension-v2`, `lattice-gauge-block-coercivity-v2` | Disproof of Fuglede's Conjecture in Dimension Two |
 | `2026-12-08` | `PALOMAR-2026-12-08-000070` | `high` | `spectral-graph-extremal-geometry`, `alternating-product-free-kernels`, `biased-graph-lorentzian-wall-chasm` | Green's Open Problem 15 (3-AP-Free Lipschitz Integer Graph) |
@@ -30,8 +32,6 @@
 | `2026-12-08` | `PALOMAR-2026-12-08-000062` | `high` | `complex-seidel-congruence-classes`, `sharp-costs-semigroups-forgotten-order-v2`, `affine-subspace-odd-half-barrier` | Kourovka problem 20.52, a partial result: /G/ - k(G) = 16 * 2^(3^r - 1) for groups of |
 | `2026-12-08` | `PALOMAR-2026-12-08-000061` | `high` | `affine-subspace-even-quadratic`, `affine-subspace-closure-rigidity`, `alon-tarsi-short-cycle-cover` | Weighted directed-triangle covering: the 7/4 bound |
 | `2026-12-08` | `PALOMAR-2026-12-08-000060` | `high` | `biased-graph-lorentzian-wall-chasm`, `drg-ceiling-breakers-twisted-grassmann-ricci`, `hypercube-vertex-turan-q5` | A sharp distance bound for total domination |
-| `2026-12-08` | `PALOMAR-2026-12-08-000059` | `high` | `extremal-polynomial-approximation-geometry`, `noncommutative-trace-operator-mean-geometry`, `linear-arboricity-forest-barriers` | simple stochastic games in P |
-| `2026-12-08` | `PALOMAR-2026-12-08-000058` | `high` | `one-amos-three-sites-v2`, `orthogonal-povm-born-rigidity-v2`, `erdos-101-four-collinear-barriers` | A spaceship of speed c/5 in the Life-like rule B37/S2378 |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 

@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-08T21:45:38Z",
-  "cycle": 28,
+  "updated_utc": "2026-12-08T22:29:03Z",
+  "cycle": 29,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,80 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2362,
+        "results": 2364,
         "projects": 1781
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000074",
+          "title": "OEIS A229232 Conjectures 4 and 5 (Primitive Circular Permutations of Finite Fields)",
+          "arxiv_cats": [
+            "math.NT",
+            "math.CO"
+          ],
+          "repository": "miraleung/formal-conjectures-proofs",
+          "trust": "high",
+          "published_at": "2026-12-08T22:17:20Z",
+          "abstract": "Formal Lean 4 proof of Zhi-Wei Sun's finite-field circular permutation conjectures (`OeisA229232.conjecture_4` and `OeisA229232.conjecture_5` in google-deepmind/formal-conjectures), formalizing Sai Smaran S B's proof (`hexagon:2611.01223v1`). Proves that for every finite field F ",
+          "theorem_names": [
+            "OeisA229232.conjecture_4",
+            "OeisA229232.conjecture_5"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "erdős",
+            "expander",
+            "prime",
+            "sieve"
+          ],
+          "matched_repos": [
+            "analytic-multiplicative-sieve-diophantine-geometry",
+            "chiral-curvature-rectification-weyl-heisenberg-sylvester-jacobi",
+            "jsp-001003-sums-of-products",
+            "all-r-lorentz-kkt-hamming-turan",
+            "alon-tarsi-short-cycle-cover",
+            "direct-sum-spectral-fanout-memory-v2"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 110
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000073",
+          "title": "Proof of Chen's Conjecture on Additive Complements (Erdős Problem 785)",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "miraleung/formal-conjectures-proofs",
+          "trust": "high",
+          "published_at": "2026-12-08T21:54:33Z",
+          "abstract": "Unconditional Lean 4 proof of Erdos785.erdos_785.variants.chen_conjecture from google-deepmind/formal-conjectures, establishing that for infinite sets of positive integers A and B forming an additive complement with limsup A(x)B(x)/x < 3/2, the excess A(x)B(x) - x diverges to inf",
+          "theorem_names": [
+            "Erdos785.erdos_785.variants.chen_conjecture"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős"
+          ],
+          "matched_repos": [
+            "erdos-791-additive-2-bases",
+            "erdos-222-two-squares-gap-barriers",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-128-one-fortieth",
+            "erdos-128-sparse-halves",
+            "erdos-lovasz-tihany-4-4-alpha-3-lean4"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 80
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-08-000072",
@@ -1424,78 +1494,6 @@
           ],
           "top_repo_score": 8,
           "priority_score": 74
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000035",
-          "title": "Quantitative Bounds for Restricted k-Term Progressions",
-          "arxiv_cats": [
-            "math.CO",
-            "math.NT"
-          ],
-          "repository": "anastasiosfragkosmath/restricted-ap",
-          "trust": "high",
-          "published_at": "2026-12-08T06:16:12Z",
-          "abstract": "Lean 4 formalization of the main results of \"Quantitative bounds for restricted k-term progressions\". Let r_{p,k}(n) be the largest density of a subset of F_p^n (p prime, 3 <= k <= p) containing no progression x, x+d, ..., x+(k-1)d whose direction d is a nonzero vector with every",
-          "theorem_names": [
-            "RestrictedAP.restricted_three_ap_bound",
-            "RestrictedAP.restricted_kap_bound_quasipoly",
-            "RestrictedAP.restricted_four_ap_bound_polynomial",
-            "RestrictedAP.restricted_kap_bound_tower",
-            "RestrictedAP.local_cube_inequality",
-            "RestrictedAP.polynomial_constant_partition"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "gowers",
-            "polynomial",
-            "prime"
-          ],
-          "matched_repos": [
-            "grid-nogo-combinatorial-certificates-v2",
-            "four-level-inverse-commutator-cost-v2",
-            "green52-cubelike-subspaces",
-            "affine-subspace-closure-rigidity",
-            "affine-subspace-conic-nonsquare",
-            "affine-subspace-coprime-barrier"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 110
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000034",
-          "title": "Baranyai's theorem with prescribed class sizes",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "wispiANt/lean-proofs",
-          "trust": "high",
-          "published_at": "2026-12-08T06:10:44Z",
-          "abstract": "Baranyai's theorem in its prescribed-class-size form: for any class sizes a_1, ..., a_t summing to C(n, k), the k-subsets of an n-set split into classes of those sizes in which, for n > 0, every vertex has degree floor(k a_i / n) or ceil(k a_i / n). For 0 < k and 0 < n with k div",
-          "theorem_names": [
-            "Baranyai.baranyai"
-          ],
-          "domains": [
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "matrix"
-          ],
-          "matched_repos": [
-            "all-r-lorentz-kkt-hamming-turan",
-            "complex-seidel-congruence-classes",
-            "lean-transfer-matrix",
-            "matrix-isoperimetry-block-zeno-v2",
-            "nonlinear-choi-degree-d-staircases",
-            "orth-matrix-rep-phase-transition"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 71
         }
       ]
     },
