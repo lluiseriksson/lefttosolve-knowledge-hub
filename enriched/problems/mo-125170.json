@@ -1,0 +1,36 @@
+{
+  "id": "mo-125170",
+  "title": "Are isolated knots in tangles the same as ordinary knots?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/125170",
+  "module": "OMAStatements.S_mo_125170",
+  "file": "statements/mo-125170.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-125170.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose you have an arc in a ball with ends fixed on a boundary. In other words, we have an isolated knot on one of the arcs of a tangle. If we glue the ends we get an ordinary knot and clearly isotopic isolated knots, when ends are connected, give the same knot. But is this a bijection, i.e. can we have different knots of the first kind that give the same knot after the ends are glued?\n\nThis seems like it should be obvious, but I did try to google and ask people in my department - neither helped.",
+  "lean": "theorem main :\n    (∀ a b : ProperArc,\n      AmbientIsotopic ∅ (closure a) (closure b) ↔\n        AmbientIsotopic openBallᶜ a.carrier b.carrier) ∧\n    (∀ k : OrdinaryKnot, ∃ a : ProperArc, AmbientIsotopic ∅ (closure a) k.carrier)",
+  "solution": {
+    "problem_id": "mo-125170",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225541",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T06:27:42.524361+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:52:00Z"
+}

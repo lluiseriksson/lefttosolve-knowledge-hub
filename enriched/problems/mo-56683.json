@@ -1,0 +1,37 @@
+{
+  "id": "mo-56683",
+  "title": "When is taking an average (mean) an algebraic operation in the sense of monads?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/56683",
+  "module": "OMAStatements.S_mo_56683",
+  "file": "statements/mo-56683.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-56683.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Taking the average of a sequence of numbers is not an \"algebraic\" operation, in the following sense. Given sequences $X_1,X_2,\\ldots,X_n$ of numbers, one could either take the average of each one, and then average the $n$ results, OR take the concatenation of these sequences and then average that big sequence. The two results are different. (Our term \"algebraic\" here is invoking the definition of monad algebras.) The child cannot correctly calculate the average salary of people in the world by averaging the average salaries of people in each country.\n\nIn order to fix this defect, one could consider sequences of \"weighted values.\" For example, if $(A,+)$ is a commutative monoid and the ring R of real numbers is an $A$-algebra, let us consider the set of \"$A$-weighted real numbers\", an element of which is denoted $a\\cdot b$, where $a\\in A$ is called the weight and $b\\in$ R is called the value. Define the average of a sequence by the formula $$(a_1\\cdot r_1,a_2\\cdot r_2,\\ldots,a_n\\cdot r_n)\\leadsto (\\sum_{i=1}^na_i)\\cdot\\frac{\\sum_{j=1}^n(a_jr_j)}{\\sum_{i=1}^na_i}$$ The weight of this average is the sum of the weights, and the value of this average is the ``usual mean\". Now, given a …",
+  "lean": "theorem main : (∃ xss : List (List ℝ), xss ≠ [] ∧ (∀ xs ∈ xss, xs ≠ []) ∧ mean (xss.map mean) ≠ mean xss.flatten) ∧\n  ∀ (A : Type*) [AddCommMonoid A] (s : A →+ ℝ),\n    (∀ p : A × ℝ, s p.1 ≠ 0 → avg s [p] = p) ∧\n    ∀ xss : List (List (A × ℝ)), (∀ xs ∈ xss, s (xs.map Prod.fst).sum ≠ 0) →\n      avg s (xss.map (avg s)) = avg s xss.flatten",
+  "solution": {
+    "problem_id": "mo-56683",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225056",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T04:36:55.312289+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:51:50Z"
+}

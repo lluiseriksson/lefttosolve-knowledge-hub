@@ -1,0 +1,37 @@
+{
+  "id": "mo-227829",
+  "title": "When can a locally compact group be approximated by discrete subgroups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/227829",
+  "module": "OMAStatements.S_mo_227829",
+  "file": "statements/mo-227829.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-227829.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is about partitioning a (locally) compact group into cells by using discrete subgroups.\n\nLet $G$ be a locally compact group. (I am really most interested in the case where $G$ is a metrizable group.) Say that $G$ is “approximable by discrete subgroups” if there is a sequence of countable/finite locally compact subgroups $G_1 \\subseteq G_2 \\subseteq G_3 \\subseteq ... \\subseteq G$ such that for all $n$, $G/G_n$ is a compact group and $\\bigcup_n G_n$ is dense in $G$.\n\nThis property clearly holds for $(\\mathbb{R}^n,+)$, addition on the torus, and products of finite groups.\n\n• Question 1: Is there a characterization of locally compact groups “approximable by discrete subgroups”? For example, is every metrizable locally compact group “approximable by discrete subgroups”? Every Lie group?\n\nMy motivation is that such groups can be partitioned into cells based on these approximations. This allows me to discretize the group and solve the problem I am currently working on. (I also need to apply other methods to handle points which are close together but in different cells.) I am basically trying to generalize a proof for addition on $\\mathbb{R}^n$ to other locally compact …",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    [LocallyCompactSpace G] [TopologicalSpace.MetrizableSpace G],\n    ApproximableByDiscreteSubgroups G",
+  "solution": {
+    "problem_id": "mo-227829",
+    "handle": "PhantasticUniverse",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225987",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T06:22:00.759315+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:51:24Z"
+}

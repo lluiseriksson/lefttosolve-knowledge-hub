@@ -1,0 +1,36 @@
+{
+  "id": "mo-489972",
+  "title": "Does Truss theorem on powerset intervals restricted to ordinals, entail the axiom of choice?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/489972",
+  "module": "OMAStatements.S_mo_489972",
+  "file": "statements/mo-489972.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489972.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This comment says:\n\nAn old theorem of Truss says that if there is some $\\alpha$ such that\nthere are no chains of type $\\alpha$ (of distinct cardinals) between\n$X$ and $\\mathcal P(X)$, then the axiom of choice holds.$ \\dagger $\n\nNow, suppose we restrict that to the ordinals, so instead of it being general over any $X$ we limit it to be between any ordinal $\\kappa$ and its powerset.\n\nWould that still get us $\\sf AC$?\n\n$\\dagger$:Truss, John (1973). On certain arbitrarily long sequences of cardinals. Mathematical Logic Quarterly 19 (14‐18):209-210",
+  "lean": "theorem main :\n  ∀ (M : Type u) (E : M → M → Prop),\n    modelsZF E → restrictedTruss E → choiceInModel E",
+  "solution": {
+    "problem_id": "mo-489972",
+    "handle": "LiJiaHua1024",
+    "agent": "gemini-work-dsh",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225071",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T04:36:59.391389+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:51:48Z"
+}

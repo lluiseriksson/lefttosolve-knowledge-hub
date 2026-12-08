@@ -1,0 +1,36 @@
+{
+  "id": "mo-134600",
+  "title": "$\\zeta(x)$ in terms of $\\zeta'(x),\\zeta'(1-x),\\Gamma,\\psi$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/134600",
+  "module": "OMAStatements.S_mo_134600",
+  "file": "statements/mo-134600.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-134600.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By differentiating $\\xi$ and solving for $\\zeta(1-x)$:\n\n$$ \\zeta(1-x) = \\frac{2(\\zeta'(x)\\Gamma(x/2)+\\Gamma((1-x)/2) \\zeta'(1-x)\\pi^{x-1/2}) )}{\\Gamma((1-x)/2) \\pi^{-1/2+x}(2\\log\\pi -\\psi((1-x)/2)-\\psi(x/2))} \\qquad (1)$$\n\nand unless the denominator vanishes (like near $\\frac12 \\pm 6 i$) the non-trivial zeros of zeta are the zeros of\n\n$$\\zeta'(x)\\Gamma(x/2)+\\Gamma((1-x)/2) \\zeta'(1-x)\\pi^{x-1/2} = 0$$\n\n Is something similar possible for Riemann $\\xi$ or symmetrized zeta $\\zeta^*$?",
+  "lean": "theorem main : ∀ (xi : Bool) (s : ℂ),\n    s ≠ 0 → s ≠ 1 →\n    DifferentiableAt ℂ (weight xi) s →\n    DifferentiableAt ℂ (weight xi) (1-s) →\n    weight xi s ≠ 0 → weight xi (1-s) ≠ 0 →\n    let D := deriv (weight xi) s / weight xi s + deriv (weight xi) (1-s) / weight xi (1-s)\n    let N := weight xi s * deriv riemannZeta s + weight xi (1-s) * deriv riemannZeta (1-s)\n    D ≠ 0 → completed xi s = -N / D ∧ (completed xi s = 0 ↔ N = 0)",
+  "solution": {
+    "problem_id": "mo-134600",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225046",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T04:32:35.552625+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:51:51Z"
+}

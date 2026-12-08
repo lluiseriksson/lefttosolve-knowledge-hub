@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a328417",
+  "title": "A328417: Numbers k such that A328412(k) sets a new record; numbers k such that (Z/mZ)* = C2 X C(2k) has more solutions for m than all k' < ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 20,
+  "points": 38,
+  "ref": "https://oeis.org/A328417",
+  "module": "OMAStatements.S_oeis_a328417",
+  "file": "statements/oeis-a328417.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a328417.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: this sequence is infinite. That is to say, A328412 is unbounded.",
+  "lean": "theorem main : Set.Infinite {k : ℕ | 1 ≤ k ∧ ∀ j : ℕ, 1 ≤ j → j < k → c j < c k}",
+  "solution": {
+    "problem_id": "oeis-a328417",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225352",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-08T05:04:42.831168+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:51:41Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-33426",
+  "title": "String of integers puzzle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/33426",
+  "module": "OMAStatements.S_mo_33426",
+  "file": "statements/mo-33426.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-33426.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I apologize for not have the math background to put this question in a more formal way. \nI'm looking to create a string of 796 letters (or integers) with certain properties.\n\nBasically, the string is a variation on a De Bruijn sequence B(12,4), except order and repetition within each n-length subsequence are disregarded.\ni.e. ABBB BABA BBBA are each equivalent to {AB}. \nIn other words, the main property of the string involves looking at consecutive groups of 4 letters within the larger string\n(i.e. the 1st through 4th letters, the 2nd through 5th letters, the 3rd through 6th letters, etc)\nAnd then producing the set of letters that comprise each group (repetitions and order disregarded)\n\nFor example, in the string of 9 letters:\n\nA B B A C E B C D\n\nthe first 4-letter groups is: ABBA, which is comprised of the set {AB}\nthe second group is: BBAC, which is comprised of the set {ABC}\nthe third group is: BACE, which is comprised of the set {ABCE}\netc.\n\nThe goal is for every combination of 1-4 letters from a set of N letters to be represented by the 1-4-letter resultant sets of the 4-element groups once and only once in the original string.\n\nFor example, if there is a set of 5 letters {A, …",
+  "lean": "theorem main :\n    ∃ w : Fin 796 → Fin 12,\n      (window w 0).card = 1 ∧ (window w 792).card = 1 ∧\n      ∀ S : Finset (Fin 12), S.Nonempty → S.card ≤ 4 →\n        ∃! i : Fin 793, window w i = S",
+  "solution": {
+    "problem_id": "mo-33426",
+    "handle": "astrosumit-051",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225304",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-08T04:53:35.745346+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:51:42Z"
+}

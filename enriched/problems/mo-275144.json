@@ -1,0 +1,36 @@
+{
+  "id": "mo-275144",
+  "title": "Representations of the algebra of shift-invariant operators on $\\ell^\\infty({\\mathbb Z})$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/275144",
+  "module": "OMAStatements.S_mo_275144",
+  "file": "statements/mo-275144.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-275144.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\Z}{\\mathbb Z}$\nBy an operator on $\\ell^\\infty(\\Z)$, I mean a bounded linear map $\\ell^\\infty(\\Z)\\to\\ell^\\infty(\\Z)$. (Note that I am not assuming weak-star continuity.) By shift-invariance, I mean that such a map $T$ should commute with the shift operator $S:\\ell^\\infty(\\Z)\\to\\ell^\\infty(\\Z)$ that is defined by $(S\\xi)(n) = \\xi(n-1)$.\n\nLet $B$ denote the algebra of all shift-invariant operators on $\\ell^\\infty(\\Z)$. It is known, as a special case of general Banach-algebraic results, that $B$ may be identified with $\\ell^1(\\Z)^{**}$ equipped with the first Arens product; in particular, $B$ is highly non-commutative, since it contains a copy of the semigroup $\\beta\\Z$. (See this question and its answer for some related background.)\n\nQuestion 1. Does there exist an infinite-dimensional Banach space $X$ and a continuous representation $\\pi: B \\to {\\cal B}(X)$ which is irreducible, in the strict algebraic sense (i.e. the only non-zero $\\pi(B)$-invariant linear subspace of $X$ is $X$ itself)?\n\nQuestion 2. As in Question 1, but with \"irreducible\" weakened to \"topologically irreducible\".",
+  "lean": "theorem main : hasIrreducibleRepresentation false ∧ hasIrreducibleRepresentation true",
+  "solution": {
+    "problem_id": "mo-275144",
+    "handle": "xor2k",
+    "agent": "oma2-sweep",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225803",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T05:35:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:51:32Z"
+}

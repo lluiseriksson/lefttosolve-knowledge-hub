@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a338124",
+  "title": "A338124: Place three points evenly spaced around a circle, draw n evenly spaced rays from each of the points, a(n) is the number of edges t",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A338124",
+  "module": "OMAStatements.S_oeis_a338124",
+  "file": "statements/oeis-a338124.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a338124.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "a(n) = 4320-a(n-4)+a(n-12)+a(n-16)+a(n-60)+a(n-64)-a(n-72)-a(n-76), n>78. (conjectured) · From Lars Blomberg, Oct 25 2020: Conjectured for 3 <= n <= 800. Select the row in the table below for which r = n mod m. Then a(n)=(a*n^2 + b*n + c)/d. +===========================================+ | r | m | a | b | c | d | +-------------------------------------------+ | 1, 5 | 12 | 6 | 21 | -3 | 4 | | 2, 10 | 12 | 3 | 3 | 12 | 2 | | 3 | 12 | 6 | 9 | 15 | 4 | | 6 | 12 | 3 | -6 | 48 | 2 | | 7 | 12 | 6 | 21 | 39 | 4 | | 9 | 12 | 6 | 9 | 33 | 4 | | 11 | 12 | 6 | 21 | -9 | 4 | | 4, 20 | 24 | 3 | -6 | 48 | 2 | | 8, 16 | 24 | 3 | -6 | 84 | 2 | | 0 | 120 | 3 | -33 | -12 | 2 | | 12, 36, 84, 108 | 120 | 3 | -33 | 240 | 2 | | 24, 48, 72, 96 | 120 | 3 | -33 | 276 | 2 | | 60 | 120 | 3 | -33 | -48 | 2 | +===========================================+",
+  "lean": "theorem main :\n    (∀ n : ℕ, 78 < n →\n      (edgeCount n : ℤ) = 4320 - (edgeCount (n - 4) : ℤ) + (edgeCount (n - 12) : ℤ) +\n        (edgeCount (n - 16) : ℤ) + (edgeCount (n - 60) : ℤ) + (edgeCount (n - 64) : ℤ) -\n        (edgeCount (n - 72) : ℤ) - (edgeCount (n - 76) : ℤ)) ∧\n    (∀ n : ℕ, 3 ≤ n → n ≤ 800 → satisfiesQuadraticTable n)",
+  "solution": {
+    "problem_id": "oeis-a338124",
+    "handle": "rongou",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/35812#proofs/oeis-a338124.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-08T04:45:32.836097+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a338124.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 3 ≤ n →\n  let meet (a b : ℕ) : Prop :=\n      let x := (12*a+7*n) % (12*n)\n      let y := (12*b+11*n) % (12*n)\n      (12*a≠5*n ∧ 12*a≠7*n) ∧ (12*b≠5*n ∧ 12*b≠7*n) ∧\n        ((0<x ∧ x<y ∧ y<6*n) ∨ (6*n<y ∧ y<x))\n  let pairCount := Na"
+    },
+    {
+      "id": "oeis-a338124.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 3 ≤ n → ¬ n.Prime →\n  let meet (a b : ℕ) : Prop :=\n      let x := (12*a+7*n) % (12*n)\n      let y := (12*b+11*n) % (12*n)\n      (12*a≠5*n ∧ 12*a≠7*n) ∧ (12*b≠5*n ∧ 12*b≠7*n) ∧\n        ((0<x ∧ x<y ∧ y<6*n) ∨ (6*n<y ∧ y<x))\n  let tri"
+    }
+  ],
+  "enriched_utc": "2026-12-08T06:51:44Z"
+}

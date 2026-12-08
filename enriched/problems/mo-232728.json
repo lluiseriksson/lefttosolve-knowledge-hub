@@ -1,0 +1,36 @@
+{
+  "id": "mo-232728",
+  "title": "Proving the non-degeneracy of the critical points of the potential function for a certain vector field with $ n $ point-singularities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/232728",
+  "module": "OMAStatements.S_mo_232728",
+  "file": "statements/mo-232728.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-232728.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is an expansion of another question that I asked over at Math Stack Exchange.\n\nIn what follows, $ \\alpha \\in \\mathbb{R}_{> 1} $ is a constant, $ n $ a fixed integer $ \\geq 2 $, and $ [n] \\stackrel{\\text{df}}{=} \\mathbb{N}_{\\leq n} $.\n\nLet $ \\mathbf{p}_{1},\\ldots,\\mathbf{p}_{n} $ be distinct points in $ \\mathbb{R}^{2} $, and let $ q_{1},\\ldots,q_{n} $ be positive real numbers. Then define a smooth vector field $ \\mathbf{F}: \\mathbb{R}^{2} \\setminus \\{ \\mathbf{p}_{i} \\}_{i \\in [n]} \\to \\mathbb{R}^{2} $ by\n$$\n\\mathbf{F}(\\mathbf{x})\n\\stackrel{\\text{df}}{=}\n\\sum_{i = 1}^{n}\n\\frac{q_{i}}{\\| \\mathbf{x} - \\mathbf{p}_{i} \\|^{\\alpha}} \\cdot\n(\\mathbf{x} - \\mathbf{p}_{i}).\n$$\nOne can interpret $ \\mathbf{F}(\\mathbf{x}) $ as a sum of repulsive central forces exerted by $ \\mathbf{p}_{1},\\ldots,\\mathbf{p}_{n} $ on $ \\mathbf{x} $.\n\nBy a winding-number argument, one can prove there exists an $ \\mathbf{x} \\in \\mathbb{R}^{2} \\setminus \\{ \\mathbf{p}_{i} \\}_{i \\in [n]} $ lying inside the closed convex hull of $ \\{ \\mathbf{p}_{i} \\}_{i \\in [n]} $ such that $ \\mathbf{F}(\\mathbf{x}) = \\mathbf{0} $. The argument runs roughly like this:\n\n• Assume for the sake of contradiction that there is no …",
+  "lean": "theorem main : ∀ α : ℝ, 1 < α → ∀ n : ℕ, 2 ≤ n →\n    ∀ p : Fin n → EuclideanSpace ℝ (Fin 2), Function.Injective p →\n    ∀ q : Fin n → ℝ, (∀ i, 0 < q i) →\n    ∀ c : EuclideanSpace ℝ (Fin 2), IsCriticalPoint α p q c →\n      ∀ᶠ x in 𝓝[≠] c, ¬ IsCriticalPoint α p q x",
+  "solution": {
+    "problem_id": "mo-232728",
+    "handle": "ojasskapre",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225006",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T04:21:45.887975+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:51:58Z"
+}

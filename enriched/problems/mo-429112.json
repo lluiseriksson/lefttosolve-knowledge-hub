@@ -1,0 +1,36 @@
+{
+  "id": "mo-429112",
+  "title": "Ellipse of least perimeter that contains a given triangle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/429112",
+  "module": "OMAStatements.S_mo_429112",
+  "file": "statements/mo-429112.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429112.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This post is related to Smallest 3-ellipses that contain triangles and tries to clarify a basic issue.\n\nQuestion: Given a general triangle T, How does one find and characterize the ellipse of least perimeter that contains T?\n\nNote 1: The ellipse we are looking for is in general not the Steiner circumellipsse (which is the least area containing ellipse for any triangle). Indeed, the Steiner ellipse has its center at the centroid of T and when T is a long and thin isosceles triangle, the least perimeter containing ellipse has center close to the mid point of the altitude of T and not the centroid.\n\nNote 2: That there is no known closed form expression of the perimeter of an ellipse need not rule out a definite answer to above question. From triangles one can go to sets of points on the plane and ask for algorithms that give the least perimeter ellipses that contain the set (least area ellipse containers are addressed in https://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.53.5019)\n\nNote 3: Some experiments indicate that (https://arxiv.org/ftp/arxiv/papers/1802/1802.10447.pdf) the orientations of the least area and least perimeter containing ellipses are quite close for any …",
+  "lean": "theorem main : ∀ v : Triangle, Noncollinear v →\n    (∃ E : Ellipse, Least v E ∧ ∀ F : Ellipse, Least v F → region F = region E) ∧\n    (∀ E : Ellipse, Least v E ↔ Encloses v E ∧ Certificate v E) ∧\n    (∀ E : Ellipse, Least v E → ∀ i, radiusSq (coord E (v i)) = 1)",
+  "solution": {
+    "problem_id": "mo-429112",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226132",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T06:27:39.94297+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:51:28Z"
+}

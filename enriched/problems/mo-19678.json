@@ -1,0 +1,36 @@
+{
+  "id": "mo-19678",
+  "title": "Regular functions on affine schemes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/19678",
+  "module": "OMAStatements.S_mo_19678",
+  "file": "statements/mo-19678.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-19678.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm just learning the language of schemes, so I'm sorry if this seems a little elementary. Consider an affine scheme $\\text{Spec}(R)$. For an ideal $I$ of $R$, denote by $U(I)$ the open subset of $\\text{Spec}(R)$ consisting of prime ideals $p$ that do not contain $I$.\n\nIs the ring of regular functions on $U(I)$ simply $R_I$ (the localization of $R$ with respect to $I$)? If $I$ is a principal ideal, then this is one of the earliest results in Hartschorne. Also, it is easy to see that $R_I$ injects into the ring of regular functions on $U(I)$. My guess is that this injection is not surjective, but I can't seem to come up with any examples. Thanks!",
+  "lean": "theorem main : ¬ ∀ (R : Type) [CommRing R] (I : Ideal R)\n    (σ : ∀ p : PrimeSpectrum R, Localization.AtPrime p.asIdeal),\n    IsRegularOn (U I) σ →\n      ∃ a s : R, s ∈ invertibleOn I ∧ ∀ p ∈ U I,\n        algebraMap R (Localization.AtPrime p.asIdeal) s * σ p =\n          algebraMap R (Localization.AtPrime p.asIdeal) a",
+  "solution": {
+    "problem_id": "mo-19678",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226160",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T06:27:41.407365+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:51:27Z"
+}
