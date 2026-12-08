@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #24
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #25
 
-- **Updated (UTC):** `2026-12-08T19:06:55Z`
+- **Updated (UTC):** `2026-12-08T19:49:10Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,206,007` thms / `293,171` defs / `24,064,434` edges | `2026-12-08T16:45:16.446800+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,355` results across `1,779` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,357` results across `1,779` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-08` | `PALOMAR-2026-12-08-000067` | `high` | `erdos-19-efl-linear-colorings`, `freiman-lev-restricted-sumsets`, `green-problem-22-certified-ramsey-v2` | Green's Open Problem 25 (Upper Bound) |
+| `2026-12-08` | `PALOMAR-2026-12-08-000066` | `high` | `erdos-36-minimum-overlap`, `erdos-128-one-fortieth`, `erdos-723-projective-plane-kernels` | Erdős Problem 21: exact value f(3) = 6 |
 | `2026-12-08` | `PALOMAR-2026-12-08-000065` | `high` | `matrix-verification-sharp-constant-and-nonscalar`, `noncommutative-trace-operator-mean-geometry`, `ym-multiscale-rg-gap` | An upper bound of exp(O(n²/log n)) on the number of Hadamard matrices |
 | `2026-12-08` | `PALOMAR-2026-12-08-000064` | `high` | `respaldo-riemann-prime-resolvent`, `row-sums-method-not-theorem-v2`, `one-amos-three-sites-v2` | OEIS A091984: under the Riemann hypothesis, the one-step gap between the li and pi or |
 | `2026-12-08` | `PALOMAR-2026-12-08-000063` | `high` | `affine-subspace-quotient-l1-proj-jbs-c56`, `erdos-128-one-fortieth`, `one-amos-three-sites-v2` | Bruck loops with abelian inner mapping groups: a short proof |
@@ -30,8 +32,6 @@
 | `2026-12-08` | `PALOMAR-2026-12-08-000055` | `high` | `one-amos-three-sites-v2`, `hypercube-two-parity-conjecture`, `jsp-000912-divisor-ratio-sum` | OEIS A091468: Stephan's formula for unlabeled alternating octopuses |
 | `2026-12-08` | `PALOMAR-2026-12-08-000054` | `high` | `erdos-222-two-squares-gap-barriers`, `three-gap-renyi-spectrum-v2`, `covering-spectral-gap-dichotomy` | The gap-vertex number of generalized Petersen graphs |
 | `2026-12-08` | `PALOMAR-2026-12-08-000053` | `high` | `hypercube-affine-statistics-infimum`, `hypercube-w4-single-edge-q5`, `affine-subspace-even-quadratic` | Universal Lower Bound for Tolerant Tverberg Numbers |
-| `2026-12-08` | `PALOMAR-2026-12-08-000052` | `high` | `one-amos-three-sites-v2`, `lonely-runner-rational-witnesses`, `grid-nogo-combinatorial-certificates-v2` | Lonely runner conjecture (K = 18 companion): tight-orbit lifting, prime two-layer equ |
-| `2026-12-08` | `PALOMAR-2026-12-08-000051` | `high` | `paper138-pinwheel-pspace-density-gate-lifting`, `three-gap-renyi-spectrum-v2`, `hypercube-w4-single-edge-q5` | Transferring Turán densities and extremal structures to single forbidden hypergraphs |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 

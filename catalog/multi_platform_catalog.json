@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-08T19:06:55Z",
-  "cycle": 24,
+  "updated_utc": "2026-12-08T19:49:10Z",
+  "cycle": 25,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,79 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2355,
+        "results": 2357,
         "projects": 1779
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000067",
+          "title": "Green's Open Problem 25 (Upper Bound)",
+          "arxiv_cats": [
+            "math.CO",
+            "math.NT"
+          ],
+          "repository": "miraleung/formal-conjectures-proofs",
+          "trust": "high",
+          "published_at": "2026-12-08T19:40:31Z",
+          "abstract": "Formal Lean 4 proof of the upper bound part of Ben Green's Open Problem 25 (`Green25.green_25.upper` in google-deepmind/formal-conjectures) with the explicit witness k(N) = ceil(N^(23/40)) = o(N / log N). The compared theorem establishes `¬ ∀ᶠ N, Property25 (k N) N` — i.e., that ",
+          "theorem_names": [
+            "Green25.green_25.upper"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "coloring",
+            "erdős",
+            "ring"
+          ],
+          "matched_repos": [
+            "erdos-19-efl-linear-colorings",
+            "freiman-lev-restricted-sumsets",
+            "green-problem-22-certified-ramsey-v2",
+            "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+            "erdos-911-size-ramsey-barriers",
+            "jsp-000935-euclidean-partition"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000066",
+          "title": "Erdős Problem 21: exact value f(3) = 6",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "Inaccessible-Aleph/erdos-21-proofs",
+          "trust": "high",
+          "published_at": "2026-12-08T18:58:48Z",
+          "abstract": "Proves f(3) = 6 (Tripathi, 2014), where for n ≥ 1, f(n) is the minimum cardinality of an n-uniform intersecting family F of finite sets of natural numbers with covering (transversal) number n (every finite set S with |S| ≤ n - 1 is disjoint from some member of F). For n = 3, the ",
+          "theorem_names": [
+            "Erdos21.erdos_21.variants.f_three"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős",
+            "ring"
+          ],
+          "matched_repos": [
+            "erdos-36-minimum-overlap",
+            "erdos-128-one-fortieth",
+            "erdos-723-projective-plane-kernels",
+            "one-amos-three-sites-v2",
+            "erdos-1033-triangle-degree-sum",
+            "erdos-107-happy-ending-chirotope-barriers"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-08-000065",
@@ -1411,94 +1480,6 @@
           ],
           "top_repo_score": 6,
           "priority_score": 53
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000028",
-          "title": "Unconditional Analytic and Circle-Steiner Core of the Miranda-Paolini-Stepanov (2006) Horseshoe Conjecture",
-          "arxiv_cats": [
-            "math.MG",
-            "math.OC",
-            "math.CA"
-          ],
-          "repository": "david44hello/paper_mps-horseshoe-conjecture",
-          "trust": "high",
-          "published_at": "2026-12-08T05:07:41Z",
-          "abstract": "This Palomar submission compares five unconditional analytic and circle-Steiner core theorems from \"The Miranda-Paolini-Stepanov (2006) Horseshoe Conjecture Is True\" (Dave Goel, v1.10, 37 pp.) in Lean 4.35.0 via the standalone Mathlib-only Palomar challenge (lean/RegistryChalleng",
-          "theorem_names": [
-            "MPSHorseshoeRegistry.thm_4_3_Fmaster_admissible",
-            "MPSHorseshoeRegistry.thm_5_2_R_elim",
-            "MPSHorseshoeRegistry.thm_5_3_lambda_star_props",
-            "MPSHorseshoeRegistry.thm_5_4_single_attach",
-            "MPSHorseshoeRegistry.thm_8_1_steiner_surplus"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "hall",
-            "np",
-            "ring",
-            "steiner"
-          ],
-          "matched_repos": [
-            "erdos-1033-triangle-degree-sum",
-            "one-amos-three-sites-v2",
-            "linear-arboricity-forest-barriers",
-            "paper134-walled-brauer-classification-npt-bound-entanglement",
-            "rooted-tree-majorants-holes-v2",
-            "three-gap-renyi-spectrum-v2"
-          ],
-          "top_repo_score": 13,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000027",
-          "title": "Exact independent single-qubit unitary control in arbitrarily large quantum registers, including entangled states, without leakage on an infinite Ammann–Beenker",
-          "arxiv_cats": [
-            "quant-ph",
-            "math.SP"
-          ],
-          "repository": "alexodas/spectral_geometry",
-          "trust": "high",
-          "published_at": "2026-12-08T05:02:04Z",
-          "abstract": "**Choose one qubit, perform any desired quantum gate on it, and leave the rest of the register undisturbed relative to its natural evolution.** The eighteenth theorem proves that this is possible exactly, on the same connected infinite Ammann–Beenker graph, for a register contain",
-          "theorem_names": [
-            "SpectralGeometry.AmmannBeenker.admitted_zero",
-            "SpectralGeometry.AmmannBeenker.mate_involutive",
-            "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five",
-            "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le",
-            "SpectralGeometry.AmmannBeenker.centralLift_admitted",
-            "SpectralGeometry.AmmannBeenker.exact_recurrent_natural_plateau_pairs"
-          ],
-          "domains": [
-            "yang_mills_lattice_qft",
-            "erdos_combinatorics_graphs",
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "coding",
-            "graph",
-            "ideal",
-            "information",
-            "matrix",
-            "np",
-            "spectral",
-            "spectral gap"
-          ],
-          "matched_repos": [
-            "quantum-unitary-channel-entanglement-antidistinguishability",
-            "quantum-cloning-estimation-geometry",
-            "quantum-coherence-resource-geometry",
-            "one-amos-three-sites-v2",
-            "spectral-graph-extremal-geometry",
-            "quantum-entanglement-catalysis-geometry"
-          ],
-          "top_repo_score": 18,
-          "priority_score": 125
         }
       ]
     },
@@ -3787,44 +3768,44 @@
       ],
       "formal_conjectures_commits": [
         {
-          "sha": "92b3777600",
-          "date": "2026-12-08T12:01:22",
-          "message": "feat(ErdosProblems/1079): link Palomar-verified Lean proof of `erdos_1079` (#9305)"
+          "sha": "456aa8e806",
+          "date": "2026-12-08T19:06:36",
+          "message": "feat(ErdosProblems/549): link Palomar formal proof of `erdos_549` (#8752)"
         },
         {
-          "sha": "9fcb9e15f5",
-          "date": "2026-12-08T12:01:19",
-          "message": "feat(ErdosProblems/297): link Lean proof of `steinerberger` (#8983)"
+          "sha": "9c3569ea0a",
+          "date": "2026-12-08T19:01:12",
+          "message": "feat(Wikipedia/HyperperfectNumber): link Palomar formal proof of `two_hyperperfect_characterization` (#8753)"
         },
         {
-          "sha": "aee07dcd6a",
-          "date": "2026-12-08T12:01:17",
-          "message": "feat(ErdosProblems/560): link Lean proofs of `lower_bound` and `upper_bound` (#8982)"
+          "sha": "08291d3bbd",
+          "date": "2026-12-08T17:39:17",
+          "message": "feat(ErdosProblems/291): link Palomar formal proof of `erdos_291.variants.steinerberger_generalization` (#8755"
         },
         {
-          "sha": "4695b3d9df",
-          "date": "2026-12-08T12:01:15",
-          "message": "feat(ErdosProblems/368): link Lean proof of `subpower` (#8981)"
+          "sha": "581b7d12af",
+          "date": "2026-12-08T17:34:51",
+          "message": "feat(ErdosProblems/656): link Palomar formal proof of `erdos_656` (#8768)"
         },
         {
-          "sha": "edbef81ed6",
-          "date": "2026-12-08T12:01:12",
-          "message": "feat(ErdosProblems/205): link Lean proofs of `parts.i`, `parts.ii`, and `parts.iii` (#8980)"
+          "sha": "e2f11510b2",
+          "date": "2026-12-08T17:30:37",
+          "message": "feat(ErdosProblems/914): link Palomar formal proof of `erdos_914.variants.equitable_colouring` (#8769)"
         },
         {
-          "sha": "18f6ef9d92",
-          "date": "2026-12-08T12:01:10",
-          "message": "feat(ErdosProblems/500): link Lean proof of `lower_bound` (#8979)"
+          "sha": "54a564532f",
+          "date": "2026-12-08T16:58:02",
+          "message": "feat(OEIS/234360): link Palomar formal proof of `conjecture_2` (#8754)"
         },
         {
-          "sha": "b64aba2f54",
-          "date": "2026-12-08T12:01:07",
-          "message": "feat(ErdosProblems/1189): link Lean proofs of `variants.sun` and `parts.iv` (#8978)"
+          "sha": "9cf5cfd642",
+          "date": "2026-12-08T14:49:01",
+          "message": "feat(ErdosProblems/97): link Lean proof of `three_equidistant` (#8892)"
         },
         {
-          "sha": "5cd87816eb",
-          "date": "2026-12-08T12:01:05",
-          "message": "feat(ErdosProblems/762): link Lean proof of `bounded_clique_number` (#8977)"
+          "sha": "6a5b92145f",
+          "date": "2026-12-08T12:01:24",
+          "message": "feat(GreensOpenProblems/38): link Palomar-verified Lean proof of `best_upper` (#9307)"
         }
       ]
     }
