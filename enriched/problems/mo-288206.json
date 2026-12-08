@@ -1,0 +1,36 @@
+{
+  "id": "mo-288206",
+  "title": "Distribution of the inner product of Gaussian processes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/288206",
+  "module": "OMAStatements.S_mo_288206",
+  "file": "statements/mo-288206.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288206.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $X(s)$ and $Y(s)$ are second order real Gaussian processes (independent or not), respectively $X\\sim \\mathcal{N}(\\mu_1,\\mathcal{K}_1)$ and $Y\\sim \\mathcal{N}(\\mu_2,\\mathcal{K}_2)$, and $s\\in S\\subset\\Bbb{R}^d$. Assume that $X$ and $Y$ are a.s. $L^2(S)$.\n\nAre there any standard results about the distribution of the inner product of $X$ and $Y$? I.e. define the real random variable \n\n$$\nZ = \\langle X,Y\\rangle_{L^2(S)} = \\int_SX(s)Y(s)ds\n$$ is the distribution of $Z$ related in some nice way to the covariance operators $\\mathcal{K}_j$?",
+  "lean": "theorem main :\n    (∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (X Y : ℕ → Ω → ℝ),\n      (∀ i, Measurable (X i) ∧ Measurable (Y i)) →\n      (∀ᵐ ω ∂μ, Summable (fun i => (X i ω) ^ 2) ∧ Summable (fun i => (Y i ω) ^ 2)) →\n      (∀ n, IsGaussian (μ.map (jointCoordinates X Y n))) →\n      let G := fun n =>\n        multivariateGaussian (meanVector μ (jointCoordinates X Y n))\n          (covMatrix μ (jointCoordinates X Y n))\n      (∀ n, (μ.map (fun ω => pairedSum (jointCoordinates X Y n ω))) =\n        (G n).map pairedSum) ∧\n      ∀ t : ℝ, Tendsto (fun n => ∫ z, productPhase t (pairedSum z) ∂(G n)) atTop\n        (𝓝 (∫ ω, productPhase t (∑' i, X i ω * Y i ω) ∂μ))) ∧\n    (∀ (n : ℕ) (A B : Matrix (Fin n) (Fin n) ℝ),\n      A.PosSemidef → B.PosSemidef → ∀ t : ℝ,\n      (∫ z : EuclideanSpace ℝ (Fin n) × EuclideanSpace ℝ (Fin n),\n        productPhase t (∑ i, z.1 i * z.2 i)\n        ∂((multivariateGaussian 0 A).prod (multivariateGaussian 0 B))) =\n        centeredIndependentCF t A B) ∧\n    (standardPair.map signedCopy = gaussianReal 0 1 ∧\n      covariance Prod.fst signedCopy standardPair = 0 ∧\n      covariance Prod.fst Prod.snd standardPair = 0 ∧\n      (∫ w, (w.1 * signedCopy w) ^ 2 ∂standardPair) = 3 ∧\n      (∫ w, (w.1 * w.2) ^ 2 ∂standardPair) = 1)",
+  "solution": {
+    "problem_id": "mo-288206",
+    "handle": "evstki",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206638",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:06.862302+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:25:02Z"
+}

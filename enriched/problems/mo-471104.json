@@ -1,0 +1,36 @@
+{
+  "id": "mo-471104",
+  "title": "What is final uniformity in general?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/471104",
+  "module": "OMAStatements.S_mo_471104",
+  "file": "statements/mo-471104.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471104.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On any set $X$ a (not necessarily set-indexed) family of functions $(f_i\\colon X\\to Y_i)_{i\\in I}$ to uniform spaces $(Y_i)_{i\\in I}$ induces a coarsest uniformity which makes all $f_i$ uniformly continuous, called the initial uniformity on $X$ with respect to $(f_i)_{i\\in I}$. The initial uniformity has a simple construction: one of its fundamental system of entourages consists of finite intersections of sets of the form $(f_i\\times f_i)^{-1}(E_i)$ where $i\\in I$ and $E_i$ is an entourage of $Y_i$. (This is from Bourbaki's General Topology, Chapter II, Section 2.)\n\nThe existence of final uniformities follows from the existence of initial uniformities and the following result in category theory: a functor $U\\colon\\mathcal C\\to\\operatorname{Set}$ is topological (i.e., every $U$-structured source has an initial lift) if and only if every $U$-structured sink has a final lift. (This is the topological duality theorem in Lowen et al. Categorical Topology.) So, for every set $X$ and every family of functions $(f_i\\colon Y_i\\to X)_{i\\in I}$ from uniform spaces $(Y_i)_{i\\in I}$, there exists a finest uniformity on $X$ which makes all $f_i$ uniformly continuous.\n\nHowever, the proof of the …",
+  "lean": "theorem main :\n    ∀ (X : Type u) (I : Type v) (Y : I → Type w)\n      (U : ∀ i, UniformSpace (Y i)) (f : ∀ i, Y i → X),\n      ∃ V : UniformSpace X,\n        (∀ i, @UniformContinuous (Y i) X (U i) V (f i)) ∧\n        (∀ W : UniformSpace X, (∀ i, @UniformContinuous (Y i) X (U i) W (f i)) →\n          @uniformity X V ≤ @uniformity X W) ∧\n        ∀ R : SetRel X X, R ∈ @uniformity X V ↔\n          ∃ E : ℕ → SetRel X X, IsEntourageChain U f E ∧ E 0 ⊆ R",
+  "solution": {
+    "problem_id": "mo-471104",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206533",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:25:23Z"
+}

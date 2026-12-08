@@ -1,0 +1,36 @@
+{
+  "id": "mo-88129",
+  "title": "When is $\\mathbf{E}^{x}[f(X_t)]$ a continuous function of $x$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/88129",
+  "module": "OMAStatements.S_mo_88129",
+  "file": "statements/mo-88129.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-88129.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be a locally compact Hausdorff space with countable base and $X_t$ be a stochastic process taking values in the one-point compactification of $E$ (with the Borel $\\sigma$-algebra). Let $f$ be a continuous function vanishing at infinity. I'm wondering under what conditions it is true that $x \\mapsto \\mathbf{E}^{x}[f(X_t)]$ is a continuous function?\n\nIf $X_t$ is a Brownian motion on $\\mathbb{R}$, it is straightforward to verify this is true and, in fact, it is true whenever $X_t$ is an Ito diffusion.\n\nAn example where this fails is if we let $E=\\mathbf{R}$ and let $X_t$ be a reflected Brownian motion on $\\{ x: x\\geq 0 \\}$ and be the negative of the absolute value of a Brownian motion in $\\mathbb{R}^3$ on $\\{x : x<0 \\}$.\n\nMore broadly, I'm curious as to what kind of conditions on the sample paths of a Markov process $X$ with continuous paths force it to be a Feller process. The condition I'm asking about seems to be the one that does not come for free if you start with such an $X$.",
+  "lean": "theorem main : ∀ {E : Type*} [TopologicalSpace E] [T2Space E] [LocallyCompactSpace E] [SecondCountableTopology E],\n    (∀ μ : E → ProbabilityMeasure (OnePoint E),\n      Continuous μ ↔ ∀ f : BoundedContinuousFunction (OnePoint E) ℝ, f OnePoint.infty = 0 →\n        Continuous (fun x : E => ∫ y, f y ∂(μ x : Measure (OnePoint E)))) ∧\n    (∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (X : NNReal → E → Ω → OnePoint E),\n      (∀ t x, Measurable (X t x)) →\n      (∀ᵐ ω ∂P, Continuous (fun p : NNReal × E => X p.1 p.2 ω)) →\n      ∀ f : BoundedContinuousFunction (OnePoint E) ℝ, f OnePoint.infty = 0 →\n        Continuous (fun p : NNReal × E => ∫ ω, f (X p.1 p.2 ω) ∂P))",
+  "solution": {
+    "problem_id": "mo-88129",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205460",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:06.804937+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:25:04Z"
+}

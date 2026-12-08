@@ -1,0 +1,37 @@
+{
+  "id": "mo-260431",
+  "title": "VC dimension of axis-parallel boxes on the torus",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/260431",
+  "module": "OMAStatements.S_mo_260431",
+  "file": "statements/mo-260431.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260431.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "First the basic definitions: Let $H$ be a family of sets, and let $P$ be a set of points. Then $H$ is said to shatter $P$ if $\\{ h \\cap P:~h \\in H\\}=2^P$, that is, if every subset of $P$ can be obtained by intersecting $P$ with an element of $H$. The Vapnik-Chervonenkis dimension of $H$ is the maximal cardinality of a point set $P$ that is shattered by $H$. See also https://en.wikipedia.org/wiki/VC_dimension.\n\nLet $A$ be the family of axis-parallel boxes in the $d$-dimensional unit cube $[0,1]^d$ having one vertex at the origin. It is known that the VC dimension of $A$ is $d$. Let $B$ be the family of all axis-parallel boxes in $[0,1]^d$ (not necessarily anchored at the origin). The VC dimension of $B$ is known, it is $2d$.\n\nNow the question: Let $C$ be the class of all axis-parallel boxes on the $d$-dimensional unit torus. You could also thing of $C$ as the class of all sets in $[0,1]^d$ which are the $d$-dimensional Cartesian product of elements of $D$, where $D$ is the collection of all subintervals and all complements of subintervals of $[0,1]^d$. Now, what is the VC dimension of $C$?",
+  "lean": "theorem main :\n    (∃ P : Finset ℝ, P.card = 3 ∧ (P : Set ℝ) ⊆ Set.Icc 0 1 ∧ Shatters D P) ∧\n    (∀ P : Finset ℝ, 4 ≤ P.card → (P : Set ℝ) ⊆ Set.Icc 0 1 → ¬ Shatters D P)",
+  "solution": {
+    "problem_id": "mo-260431",
+    "handle": "User0000003",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206522",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:06.077496+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:25:14Z"
+}

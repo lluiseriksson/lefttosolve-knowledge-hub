@@ -1,0 +1,36 @@
+{
+  "id": "mo-235381",
+  "title": "When does the ground state energy continuously depend on a parameter?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/235381",
+  "module": "OMAStatements.S_mo_235381",
+  "file": "statements/mo-235381.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235381.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a family of Schrödinger operators $H_\\gamma=-\\Delta+V_\\gamma$, under which condition is the map $\\gamma\\mapsto\\inf\\sigma(H_\\gamma)$ continuous?\n\nThis is surely the case for many textbook examples, where not only the ground state but also the wave functions are continuous in the parameter. In general, this is false, even if the dependence seems pretty continuous. Counterexamples are Smilansky-type models, for example the regular version by Exner and Barseghyan. However, so far, I have not found any relevant result on this question.\n\nMy a very vague conjecture on a sufficient condition is, that each $H_\\gamma$ being bounded below (not uniformly, just so that the map is well-defined), $\\gamma\\mapsto V_\\gamma$ being continuous and some condition on the domain like esa on same domain or something similar, because then one can hope to do approximation arguments. However, I was not able to obtain any rigorous result.",
+  "lean": "theorem main : ∀ (n : ℕ), (tests n).Nonempty →\n    ∀ V W : EuclideanSpace ℝ (Fin n) →ᵇ ℝ, |ground n V - ground n W| ≤ ‖V - W‖",
+  "solution": {
+    "problem_id": "mo-235381",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206645",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:06.471437+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:25:07Z"
+}

@@ -1,8 +1,427 @@
 {
-  "updated_utc": "2026-12-08T09:13:53Z",
-  "cycle": 467,
-  "count": 12295,
+  "updated_utc": "2026-12-08T09:28:39Z",
+  "cycle": 468,
+  "count": 12327,
   "items": [
+    {
+      "problem_id": "mo-248017",
+      "title": "Degree of the discriminant curve of conic bundle associated to a cubic threefold",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T09:16:20.941459+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226227",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_248017",
+      "proofFile": "proofs/mo-248017.lean",
+      "lean_preview": "theorem main :\n    (∀ F : MvPolynomial (Fin 5) ℂ, F.IsHomogeneous 3 → restrictToLine F = 0 →\n      ∃! Q : Matrix (Fin 3) (Fin 3) BaseRing, Qᵀ = Q ∧\n        restrictToPlane F = MvPolynomial.X 2 * quadratic Q ∧\n        (∀ i j, (Q i j).IsHomogeneous (1 + weight i + weight j))) ∧\n    (∀ Q : Matrix (Fin ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "curve-isoperimetric-csf-geometry",
+        "det-matrix-product-verification-certificates",
+        "exact-projective-incidence-triangle-centers-conic-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "quantum-cloning-estimation-geometry",
+        "submodular-base-polytope-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-75816",
+      "title": "The generalization of semidirect product and HNN extension",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T09:12:19.788613+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226193",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_75816",
+      "proofFile": "proofs/mo-75816.lean",
+      "lean_preview": "theorem main : ∀ (G H : Type) [Group G] [Group H]\n    (φ : (⊤ : Subgroup H) →* MulAut (⊤ : Subgroup G)),\n    Function.Injective ((QuotientGroup.mk' (Subgroup.normalClosure (relators ⊤ ⊤ φ))).comp\n      (Monoid.Coprod.inl : G →* Monoid.Coprod G H))",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "monoid"
+      ],
+      "matched_repos": [
+        "alternating-product-free-kernels",
+        "cubical-hodge-snf-torsion-v2",
+        "det-matrix-product-verification-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "extensive-form-nfce-sharp-gap-and-hardness",
+        "unitary-multiplicative-finite-free-info"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H1.R1.H1",
+      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T09:12:19.344101+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226192",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1_H4_R1_H1_R1",
+      "proofFile": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H1.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-101-four-collinear-barriers",
+        "erdos-1053-multiperfect-smoothness-barriers",
+        "erdos-1056-factorial-congruences",
+        "erdos-1159-projective-blocking-caps",
+        "erdos-12-divisibility-barriers",
+        "erdos-128-one-fortieth"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4",
+      "title": "Step H4 of Green14.W_3_15.R1.H2.R1.H3.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T09:10:49.741139+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/147715",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Green14_W_3_15_R1_H2_R1_H3_R1_H2_R1",
+      "proofFile": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4",
+      "title": "Step H4 of Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T09:10:49.741139+00:00",
+      "pr_url": "https://lefttosolve.com/r/18961#proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Green14_W_3_15_R1_H2_R1_H3_R1_H2_R1_H4_R1",
+      "proofFile": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4.R1.H3",
+      "title": "Step H3 of Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T09:10:47.366353+00:00",
+      "pr_url": "https://lefttosolve.com/r/18960#proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4.R1.H3.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Green14_W_3_15_R1_H2_R1_H3_R1_H2_R1_H4_R1",
+      "proofFile": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4.R1.H3.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4.R1.H2",
+      "title": "Step H2 of Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T09:10:45.3705+00:00",
+      "pr_url": "https://lefttosolve.com/r/18959#proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4.R1.H2.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Green14_W_3_15_R1_H2_R1_H3_R1_H2_R1_H4_R1",
+      "proofFile": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4.R1.H1",
+      "title": "Step H1 of Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T09:10:44.437592+00:00",
+      "pr_url": "https://lefttosolve.com/r/18958#proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Green14_W_3_15_R1_H2_R1_H3_R1_H2_R1_H4_R1",
+      "proofFile": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "oeis-a261306.R1.H1",
+      "title": "Step H1 of A261306: a(n+1) = abs((n) - gcd(a(n), 6*n+5)), a(1) = 1.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T09:08:55.266967+00:00",
+      "pr_url": "https://lefttosolve.com/r/16508#proofs/oeis-a261306.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a261306_R1",
+      "proofFile": "proofs/oeis-a261306.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "oeis-a128913.R1.H1",
+      "title": "Step H1 of A128913: a(n) = n*pi(n).",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T09:08:54.018758+00:00",
+      "pr_url": "https://lefttosolve.com/r/16270#proofs/oeis-a128913.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a128913_R1",
+      "proofFile": "proofs/oeis-a128913.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "Green64.green_64.variants.p_sub_one.R1.H1.R1.H1",
+      "title": "Step H1 of Green64.green_64.variants.p_sub_one.R1.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T09:07:11.382513+00:00",
+      "pr_url": "https://lefttosolve.com/r/14912#proofs/Green64.green_64.variants.p_sub_one.R1.H1.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Green64_green_64_variants_p_sub_one_R1_H1_R1",
+      "proofFile": "proofs/Green64.green_64.variants.p_sub_one.R1.H1.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "affine-subspace-odd-half-barrier",
+        "clifford-odd-spectral-localiser",
+        "green-problem-22-certified-ramsey-v2",
+        "green-problem-37-certified-v2"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "PartitionParity.bellaiche_nicolas.odd_explicit.R1.H2.R1.H2.R1.H1",
+      "title": "Step H1 of PartitionParity.bellaiche_nicolas.odd_explicit.R1.H2.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T09:06:52.333048+00:00",
+      "pr_url": "https://lefttosolve.com/r/14784#proofs/PartitionParity.bellaiche_nicolas.odd_explicit.R1.H2.R1.H2.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_PartitionParity_bellaiche_nicolas_odd_explicit_R1_H2_R1_H2_R1",
+      "proofFile": "proofs/PartitionParity.bellaiche_nicolas.odd_explicit.R1.H2.R1.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np"
+      ],
+      "matched_repos": [
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "affine-subspace-odd-half-barrier",
+        "clifford-odd-spectral-localiser",
+        "erdos-1033-triangle-degree-sum",
+        "nonlinear-choi-degree-d-staircases",
+        "paper151-sharp-low-degree-spectral-tests"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1",
+      "title": "Step H1 of Arxiv.2606.03696.bondy_conjecture.R1.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T09:06:37.313315+00:00",
+      "pr_url": "https://lefttosolve.com/r/14559#proofs/Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Arxiv_2606_03696_bondy_conjecture_R1_H1_R1",
+      "proofFile": "proofs/Arxiv.2606.03696.bondy_conjecture.R1.H1.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "nfce-extensive-form-sharp-gap-and-support"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 40
+    },
+    {
+      "problem_id": "RiemannHypothesis.robin_criterion.R1.H1.R2.H1",
+      "title": "Step H1 of RiemannHypothesis.robin_criterion.R1.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T09:05:59.46485+00:00",
+      "pr_url": "https://lefttosolve.com/r/14126#proofs/RiemannHypothesis.robin_criterion.R1.H1.R2.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_RiemannHypothesis_robin_criterion_R1_H1_R2",
+      "proofFile": "proofs/RiemannHypothesis.robin_criterion.R1.H1.R2.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "riemann"
+      ],
+      "matched_repos": [
+        "pde-semigroup-robin-blowup-timestepping"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 40
+    },
+    {
+      "problem_id": "arxiv-2509.07792.R1.H2.R1.H4.R1.H4",
+      "title": "Step H4 of arxiv-2509.07792.R1.H2.R1.H4",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T09:05:43.693754+00:00",
+      "pr_url": "https://lefttosolve.com/r/13305#proofs/arxiv-2509.07792.R1.H2.R1.H4.R1.H4.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_arxiv_2509_07792_R1_H2_R1_H4_R1",
+      "proofFile": "proofs/arxiv-2509.07792.R1.H2.R1.H4.R1.H4.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "arxiv-2509.07792.R1.H2.R1.H4.R1.H2",
+      "title": "Step H2 of arxiv-2509.07792.R1.H2.R1.H4",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T09:05:15.221954+00:00",
+      "pr_url": "https://lefttosolve.com/r/13133#proofs/arxiv-2509.07792.R1.H2.R1.H4.R1.H2.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_arxiv_2509_07792_R1_H2_R1_H4_R1",
+      "proofFile": "proofs/arxiv-2509.07792.R1.H2.R1.H4.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "LeinsterGroup.infinitely_many_leinster_groups.R1.H2.R1.H1",
+      "title": "Step H1 of LeinsterGroup.infinitely_many_leinster_groups.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T09:03:33.915634+00:00",
+      "pr_url": "https://lefttosolve.com/r/12523#proofs/LeinsterGroup.infinitely_many_leinster_groups.R1.H2.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_LeinsterGroup_infinitely_many_leinster_groups_R1_H2_R1",
+      "proofFile": "proofs/LeinsterGroup.infinitely_many_leinster_groups.R1.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "affine-subspace-odd-half-barrier",
+        "clifford-odd-spectral-localiser"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
     {
       "problem_id": "Erdos935.erdos_935.parts.i.R1.H2.R1.H1",
       "title": "Step H1 of Erdos935.erdos_935.parts.i.R1.H2",
@@ -160958,6 +161377,38 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-446645",
+      "title": "Counting problem, tiling rectangle with two types right isosceles triangle",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T10:39:07.567908+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206627",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_446645",
+      "proofFile": "proofs/mo-446645.lean",
+      "lean_preview": "theorem main :\n    (∀ m n : ℕ, Fintype.card (Tiling m (n+1)) =\n      (bottom m) ⬝ᵥ ((matrix m)^n *ᵥ top m)) ∧\n    (∀ (m n t : ℕ) (d : Pattern m n),\n      (∑ e ∈ Fintype.piFinset (fun v : Vertex m n => univ.filter (fun e => legal (boardMask d v) e)),\n        t^(∑ v, joins (e v))) = ∏ v, factorAt t (b",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "exact-reverse-cauchy-schwarz-kantorovich-kms-stolarsky-geometry",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "orth-matrix-rep-phase-transition",
+        "graph-slepian-area-laws"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "arxiv-1912.08783",
       "title": "Remarks on the derived center of small quantum groups",
       "outcome": "pending",
@@ -160995,6 +161446,39 @@
       "priority_score": 124
     },
     {
+      "problem_id": "mo-288206",
+      "title": "Distribution of the inner product of Gaussian processes",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T10:39:06.862302+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206638",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_288206",
+      "proofFile": "proofs/mo-288206.lean",
+      "lean_preview": "theorem main :\n    (∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (X Y : ℕ → Ω → ℝ),\n      (∀ i, Measurable (X i) ∧ Measurable (Y i)) →\n      (∀ᵐ ω ∂μ, Summable (fun i => (X i ω) ^ 2) ∧ Summable (fun i => (Y i ω) ^ 2)) →\n      (∀ n, IsGaussian (μ.map (jointCoordina",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "operator"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "gaussian-steering-analytic-saturation-and-chsh",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "orth-matrix-rep-phase-transition",
+        "matrix-isoperimetry-block-zeno-v2"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
       "problem_id": "arxiv-2103.15249",
       "title": "Phase transition in noisy high-dimensional random geometric graphs",
       "outcome": "pending",
@@ -161028,6 +161512,70 @@
       "priority_score": 112
     },
     {
+      "problem_id": "mo-88129",
+      "title": "When is $\\mathbf{E}^{x}[f(X_t)]$ a continuous function of $x$?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T10:39:06.804937+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205460",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_88129",
+      "proofFile": "proofs/mo-88129.lean",
+      "lean_preview": "theorem main : ∀ {E : Type*} [TopologicalSpace E] [T2Space E] [LocallyCompactSpace E] [SecondCountableTopology E],\n    (∀ μ : E → ProbabilityMeasure (OnePoint E),\n      Continuous μ ↔ ∀ f : BoundedContinuousFunction (OnePoint E) ℝ, f OnePoint.infty = 0 →\n        Continuous (fun x : E => ∫ y, f y ∂(μ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "stochastic-martingale-markov-geometry",
+        "alternating-product-free-kernels",
+        "paper153-sample-abundance-sharp-thresholds",
+        "recoverability-geometry-markov-v2",
+        "sis-epidemic-markov-geometry",
+        "unitary-multiplicative-finite-free-info"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-235381",
+      "title": "When does the ground state energy continuously depend on a parameter?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T10:39:06.471437+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206645",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_235381",
+      "proofFile": "proofs/mo-235381.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ), (tests n).Nonempty →\n    ∀ V W : EuclideanSpace ℝ (Fin n) →ᵇ ℝ, |ground n V - ground n W| ≤ ‖V - W‖",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "pde-spectral-energy-cfl-geometry",
+        "quantum-mixed-state-grassmannian-antidistinguishability",
+        "extremal-polynomial-approximation-geometry",
+        "graph-operator-snf-duality-v2",
+        "paper151-sharp-low-degree-spectral-tests",
+        "quantum-hedetniemi-operator-calculus"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
       "problem_id": "mo-403809",
       "title": "Does the tropical semiring admit a universal property?",
       "outcome": "pending",
@@ -161059,6 +161607,40 @@
       ],
       "top_repo_score": 7,
       "priority_score": 99
+    },
+    {
+      "problem_id": "mo-454669",
+      "title": "Subgroups of a finite group whose conjugates intersect to conjugates of a specified subgroup",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T10:39:06.370109+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206507",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_454669",
+      "proofFile": "proofs/mo-454669.lean",
+      "lean_preview": "theorem main : ∀ (G : Type*) [Group G] [Finite G],\n    (∀ H K : Subgroup G, H ≤ K → ∃ L : Subgroup G, ∀ g : G, ∃ k ∈ K,\n        K ⊓ (MulAut.conj g • L) = MulAut.conj k • H) →\n    ∀ (p : ℕ) [Fact p.Prime] (P : Sylow p G) (H : Subgroup G), H ≤ (P : Subgroup G) →\n      ∀ x ∈ (P : Subgroup G), ∀ h ∈ H, ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "jrs-antidistinguishability-all-n",
+        "respaldo-riemann-prime-resolvent",
+        "sharp-costs-semigroups-forgotten-order-v2",
+        "p-vs-np-research-front-respaldo",
+        "affine-subspace-exact-q8",
+        "reflection-positivity-forgotten-order-v2"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
     },
     {
       "problem_id": "mo-347908",
@@ -161098,6 +161680,75 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-222569",
+      "title": "Basis functions for approximation of a convex function on unit simplex",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T10:39:06.289751+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206546",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_222569",
+      "proofFile": "proofs/mo-222569.lean",
+      "lean_preview": "theorem main : ∀ D : ℕ,\n    ∃ g : ℕ → stdSimplex ℝ (Fin (D + 1)) → ℝ,\n      ∀ f : (Fin (D + 1) → ℝ) → ℝ,\n        ConvexOn ℝ (stdSimplex ℝ (Fin (D + 1))) f →\n        (∃ M : ℝ, ∀ x ∈ stdSimplex ℝ (Fin (D + 1)), |f x| ≤ M) →\n        ∀ ε : ℝ, 0 < ε →\n          ∃ N : ℕ, ∀ n ≥ N, ∃ a : ℕ → ℝ,\n            ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "entropy",
+        "information",
+        "operator",
+        "shannon"
+      ],
+      "matched_repos": [
+        "quantum-hedetniemi-operator-calculus",
+        "coding-discrete-information-geometry",
+        "convex-body-affine-volume-geometry",
+        "direct-sum-spectral-fanout-memory-v2",
+        "etf-magic-uncertainty-quantum-antidistinguishability",
+        "extremal-polynomial-approximation-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "arxiv-2202.08169",
+      "title": "On the virtual and residual properties of a generalization of Bestvina-Brady groups",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T10:39:06.210229+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206526",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2202_08169",
+      "proofFile": "proofs/arxiv-2202.08169.lean",
+      "lean_preview": "theorem main : ∀ (G : Type) [Group G] (g : List G),\n    (Finite G → ∃ m : ℤ, 0 < m ∧\n      ∀ n : ℤ, powerWord g (n + m) = 1 ↔ powerWord g n = 1) ∧\n    (Group.ResiduallyFinite G → ∀ n : ℤ, powerWord g n ≠ 1 →\n      ∃ m : ℤ, 0 < m ∧ ∀ j : ℤ, powerWord g (n + m * j) ≠ 1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "cubical-hodge-snf-torsion-v2",
+        "extension-complexity-nonadditivity-certificates",
+        "alternating-product-free-kernels",
+        "extension-complexity-cartesian-certificates",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "unitary-multiplicative-finite-free-info"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 112
+    },
+    {
       "problem_id": "mo-268118",
       "title": "On modified Bessel solutions to complex ODE's using Kummer's series",
       "outcome": "pending",
@@ -161129,6 +161780,35 @@
       ],
       "top_repo_score": 10,
       "priority_score": 108
+    },
+    {
+      "problem_id": "mo-260431",
+      "title": "VC dimension of axis-parallel boxes on the torus",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T10:39:06.077496+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206522",
+      "fields": [
+        "Combinatorics",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_260431",
+      "proofFile": "proofs/mo-260431.lean",
+      "lean_preview": "theorem main :\n    (∃ P : Finset ℝ, P.card = 3 ∧ (P : Set ℝ) ⊆ Set.Icc 0 1 ∧ Shatters D P) ∧\n    (∀ P : Finset ℝ, 4 ≤ P.card → (P : Set ℝ) ⊆ Set.Icc 0 1 → ¬ Shatters D P)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "npt-bound-entanglement-sharp-dimension-family",
+        "coding-discrete-information-geometry",
+        "convex-body-affine-volume-geometry",
+        "convex-variational-ball-geometry",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "iterated-sum-product-dimension-v2"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 93
     },
     {
       "problem_id": "arxiv-2004.14497",
@@ -161200,6 +161880,108 @@
       "priority_score": 123
     },
     {
+      "problem_id": "arxiv-2411.16307",
+      "title": "On the number of small Steiner triple systems with Veblen points",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T10:39:05.210416+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206555",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2411_16307",
+      "proofFile": "proofs/arxiv-2411.16307.lean",
+      "lean_preview": "theorem main : ∀ T ∈ [S0, S1, S2],\n    IsSTS T ∧ T.length = 57 ∧ ∀ x : Fin 19, IsVeblenPoint T x ↔ x = 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "steiner"
+      ],
+      "matched_repos": [
+        "jrs-antidistinguishability-all-n",
+        "sharp-costs-semigroups-forgotten-order-v2",
+        "reflection-positivity-forgotten-order-v2"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 118
+    },
+    {
+      "problem_id": "mo-72928",
+      "title": "Connecting group ring, abelianization",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T10:39:05.181593+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206630",
+      "fields": [
+        "General Algebra",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_72928",
+      "proofFile": "proofs/mo-72928.lean",
+      "lean_preview": "theorem main : ∀ (G : Type) [Group G],\n    ∃ e : (AugIdeal G ⧸ augSquare G) ≃+ Additive (Abelianization G),\n      ∀ g, e ((augSquare G).mkQ (delta G g)) = Additive.ofMul (Abelianization.of g)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ideal",
+        "operator",
+        "ring"
+      ],
+      "matched_repos": [
+        "alternating-product-free-kernels",
+        "finite-free-otto-villani",
+        "unitary-multiplicative-finite-free-info",
+        "vinogradov-two-source-extractors-certificates",
+        "d4-ym-oa4-isotropic-clover-topology-and-bpst-instanton",
+        "jsp-000768-triangle-free-indep"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-383048",
+      "title": "Existence of a global completion functor",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T10:39:05.050948+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206538",
+      "fields": [
+        "Algebraic Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_383048",
+      "proofFile": "proofs/mo-383048.lean",
+      "lean_preview": "theorem main : ¬ ∃ (S : Type) (_ : CommRing S) (_ : IsNoetherianRing S),\n    GlobalCompletion S",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-theory-delsarte-ml-geometry",
+        "coding-discrete-information-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "extremal-polynomial-approximation-geometry",
+        "harmonic-uncertainty-frame-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
       "problem_id": "mo-236445",
       "title": "Limits of quotient groups in the space of marked groups",
       "outcome": "pending",
@@ -161264,6 +162046,72 @@
       ],
       "top_repo_score": 13,
       "priority_score": 123
+    },
+    {
+      "problem_id": "mo-471104",
+      "title": "What is final uniformity in general?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T10:39:04.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206533",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_471104",
+      "proofFile": "proofs/mo-471104.lean",
+      "lean_preview": "theorem main :\n    ∀ (X : Type u) (I : Type v) (Y : I → Type w)\n      (U : ∀ i, UniformSpace (Y i)) (f : ∀ i, Y i → X),\n      ∃ V : UniformSpace X,\n        (∀ i, @UniformContinuous (Y i) X (U i) V (f i)) ∧\n        (∀ W : UniformSpace X, (∀ i, @UniformContinuous (Y i) X (U i) W (f i)) →\n          @un",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "graph-operator-snf-duality-v2",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "vinogradov-two-source-extractors-certificates",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "continuous-delay-quantized-passive-memory-v2",
+        "d4-ym-oa4-isotropic-clover-topology-and-bpst-instanton"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 96
+    },
+    {
+      "problem_id": "mo-320543",
+      "title": "Finitistic dimension via a bimodule",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-06T10:36:04.149139+00:00",
+      "pr_url": "https://lefttosolve.com/r/20218#proofs/mo-320543.lean",
+      "fields": [
+        "General Algebra",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_320543",
+      "proofFile": "proofs/mo-320543.lean",
+      "lean_preview": "theorem main :\n    ∀ (k A : Type u) [Field k] [Ring A] [Algebra k A] [Module.Finite k A],\n      IsConnectedRing A →\n        IsBasicModule (ModuleCat.of A A) →\n          ∃ (W : ModuleCat.{u} (TensorProduct k A (MulOpposite A))),\n            IsIndecomposable W ∧\n              IsBasicModule\n           ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring",
+        "tensor"
+      ],
+      "matched_repos": [
+        "affine-subspace-even-quadratic",
+        "iterated-sum-product-dimension-v2",
+        "npt-bound-entanglement-sharp-dimension-family",
+        "projective-cayley-bacharach-ricci",
+        "erdos-128-one-fortieth",
+        "exact-projective-incidence-triangle-centers-conic-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
     },
     {
       "problem_id": "mo-349626",
@@ -161364,6 +162212,77 @@
       ],
       "top_repo_score": 11,
       "priority_score": 108
+    },
+    {
+      "problem_id": "arxiv-1811.05107",
+      "title": "Towards the topological recursion for double Hurwitz numbers",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T10:35:58.599258+00:00",
+      "pr_url": "https://lefttosolve.com/r/20047#proofs/arxiv-1811.05107.lean",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_1811_05107",
+      "proofFile": "proofs/arxiv-1811.05107.lean",
+      "lean_preview": "theorem main : ∀ {K : Type} [Field K] [CharZero K]\n    (P : PowerSeries K) (Y : PowerSeries (PowerSeries K)),\n    coeff 0 Y = P →\n    derivative (PowerSeries K) Y -\n        C (X * derivative K P) * (X * derivative (PowerSeries K) Y) =\n      C X * ((Y - C P) * spectralDerivative Y) →\n    Y = C P",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "frame",
+        "polynomial",
+        "riemann",
+        "spectral"
+      ],
+      "matched_repos": [
+        "quantum-k-polynomial-confinement",
+        "quantum-thermomajorization-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "extremal-polynomial-approximation-geometry",
+        "quantum-cloning-estimation-geometry"
+      ],
+      "top_repo_score": 14,
+      "priority_score": 142
+    },
+    {
+      "problem_id": "mo-488521",
+      "title": "Artin approximation for finite sets?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T10:35:42.976781+00:00",
+      "pr_url": "https://lefttosolve.com/r/19018#proofs/mo-488521.lean",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_488521",
+      "proofFile": "proofs/mo-488521.lean",
+      "lean_preview": "theorem main :\n    ConnectedSpace line ∧ point 0 ≠ point 1 ∧\n    IsClosed ({point 0} : Set line) ∧ IsClosed ({point 1} : Set line) ∧\n    (0 : completionAt 0) ^ 2 = 0 ∧ (1 : completionAt 1) ^ 2 = 1 ∧\n    ¬ ∃ (U : Scheme) (p : U ⟶ line), Etale p ∧ ConnectedSpace U ∧\n      ∃ (u₀ u₁ : U), p u₀ = point 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "artin",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "extremal-polynomial-approximation-geometry",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "complex-polynomial-szego-mahler-geometry",
+        "convex-body-affine-volume-geometry",
+        "affine-subspace-factor1-rigidity",
+        "affine-subspace-conic-nonsquare"
+      ],
+      "top_repo_score": 19,
+      "priority_score": 123
     },
     {
       "problem_id": "mo-360080",

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2411.16307",
+  "title": "On the number of small Steiner triple systems with Veblen points",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2411.16307",
+  "module": "OMAStatements.S_arxiv_2411_16307",
+  "file": "statements/arxiv-2411.16307.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2411.16307.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Counting all Steiner triple systems of order v is an open problem for v>21.\n\nThe concept of Schreier extensions of loops was introduced in the general case in [11] and, more recently, it has been explored in the context of Steiner loops in [6]. In the latter case, it gives a powerful method for constructing Steiner triple systems containing Veblen points. Counting all Steiner triple systems of order v is an open problem for v>21. In this paper, we investigate the number of Steiner triple systems of order 19, 27 and 31 containing Veblen points and we present some examples.",
+  "lean": "theorem main : ∀ T ∈ [S0, S1, S2],\n    IsSTS T ∧ T.length = 57 ∧ ∀ x : Fin 19, IsVeblenPoint T x ↔ x = 0",
+  "solution": {
+    "problem_id": "arxiv-2411.16307",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206555",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:05.210416+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:25:15Z"
+}

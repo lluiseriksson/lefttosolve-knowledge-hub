@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1811.05107",
+  "title": "Towards the topological recursion for double Hurwitz numbers",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1811.05107",
+  "module": "OMAStatements.S_arxiv_1811_05107",
+  "file": "statements/arxiv-1811.05107.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1811.05107.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this paper, we repackage double Hurwitz numbers as enumerations of branched covers weighted by certain monomials and conjecture that they are governed by the topological recursion.\n\nSingle Hurwitz numbers enumerate branched covers of the Riemann sphere with specified genus, prescribed ramification over infinity, and simple branching elsewhere. They exhibit a remarkably rich structure. In particular, they arise as intersection numbers on moduli spaces of curves and are governed by the topological recursion of Chekhov, Eynard and Orantin. Double Hurwitz numbers are defined analogously, but with prescribed ramification over both zero and infinity. Goulden, Jackson and Vakil have conjectured that double Hurwitz numbers also arise as intersection numbers on moduli spaces. In this paper, we repackage double Hurwitz numbers as enumerations of branched covers weighted by certain monomials and conjecture that they are governed by the topological recursion. Evidence is provided in the form of the associated quantum curve and low genus calculations. We furthermore reduce the conjecture to a weaker one, concerning a certain polynomial structure of double Hurwitz numbers. Via the topological recursion framework, our main conjecture should lead to a direct connection to enumerative geometry, thus shedding light on the aforementioned conjecture of Goulden, Jackson and Vakil.",
+  "lean": "theorem main : ∀ {K : Type} [Field K] [CharZero K]\n    (P : PowerSeries K) (Y : PowerSeries (PowerSeries K)),\n    coeff 0 Y = P →\n    derivative (PowerSeries K) Y -\n        C (X * derivative K P) * (X * derivative (PowerSeries K) Y) =\n      C X * ((Y - C P) * spectralDerivative Y) →\n    Y = C P",
+  "solution": {
+    "problem_id": "arxiv-1811.05107",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20047#proofs/arxiv-1811.05107.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T10:35:58.599258+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:25:26Z"
+}

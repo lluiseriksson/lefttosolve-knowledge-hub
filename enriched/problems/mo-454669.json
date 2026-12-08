@@ -1,0 +1,36 @@
+{
+  "id": "mo-454669",
+  "title": "Subgroups of a finite group whose conjugates intersect to conjugates of a specified subgroup",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/454669",
+  "module": "OMAStatements.S_mo_454669",
+  "file": "statements/mo-454669.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-454669.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have encountered a mysterious condition on finite groups in my research, and would like help understanding it better.\n\nLet $G$ be a finite group, and let $H\\leq K\\leq G$ be a chain of subgroup inclusions. I am interested in whether the following condition holds:\n\nThere exists $L\\leq G$ such that for every conjugate $L^g$ of $L$ in $G$, $K\\cap L^g$ is conjugate to $H$ in $K$.\n\nIn particular, I'm interested in\n\n• necessary and/or sufficient conditions on $H$, $K$, and $G$ for this to hold, and\n\n• necessary and/or sufficient conditions on $G$ for this to hold for all $H\\leq K\\leq G$.\n\nFor instance, a sufficient condition is $H$ being normal in $G$, since in that case we can take $L=H$, and the condition is satisfied. Therefore, if $G$ is Dedekind (i.e., all subgroups are normal), this condition is satisfied for all $H\\leq K\\leq G$. This is a rather restrictive condition, though, and there seem to be other groups (e.g., dihedral groups $D_p$ of order $2p$) for which this holds.\n\nI have run some experiments in Magma to find all groups $G$ of order less than 256 for which this condition holds for all $H\\leq K\\leq G$. Some properties shared by all these groups include:\n\n• They have …",
+  "lean": "theorem main : ∀ (G : Type*) [Group G] [Finite G],\n    (∀ H K : Subgroup G, H ≤ K → ∃ L : Subgroup G, ∀ g : G, ∃ k ∈ K,\n        K ⊓ (MulAut.conj g • L) = MulAut.conj k • H) →\n    ∀ (p : ℕ) [Fact p.Prime] (P : Sylow p G) (H : Subgroup G), H ≤ (P : Subgroup G) →\n      ∀ x ∈ (P : Subgroup G), ∀ h ∈ H, x * h * x⁻¹ ∈ H",
+  "solution": {
+    "problem_id": "mo-454669",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206507",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:06.370109+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:25:09Z"
+}

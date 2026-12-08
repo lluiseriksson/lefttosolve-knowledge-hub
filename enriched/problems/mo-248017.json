@@ -1,0 +1,36 @@
+{
+  "id": "mo-248017",
+  "title": "Degree of the discriminant curve of conic bundle associated to a cubic threefold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/248017",
+  "module": "OMAStatements.S_mo_248017",
+  "file": "statements/mo-248017.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-248017.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X\\subset \\mathbb P^4_{\\mathbb C}$ be a smooth cubic hypersurface and $l_0\\subset X$ a generic line. It is known that the resolution of indeterminacies of the projection $X\\dashrightarrow \\mathbb P^2$ with center $l_0$ yields an ordinary conic bundle $\\widetilde X\\rightarrow \\mathbb P^2$. The discriminant curve of this conic bundle is a smooth quintic. I wanted to see that the degree is $5$ (not using the form of equation...) but it seems not to work and I do not know why: \n\nwe can see the base $\\mathbb P^2$ embedded in $G(3,5)$ (the locus of $2$-planes containing $l_0$), with $\\mathcal O_{\\mathbb P^2}(1)\\simeq \\mathcal O_{G(3,5)}(1)_{|\\mathbb P^2}$, and $\\widetilde X\\subset \\mathbb P(\\mathcal E_{3|\\mathbb P^2})$ given by the vanishing of a $q\\in H^0(\\mathbb P(\\mathcal E_{3|\\mathbb P^2}),\\mathcal O_{\\mathbb P(\\mathcal E_{3|\\mathbb P^2})}(2)\\otimes \\pi^*\\mathcal O_{\\mathbb P^2}(k))$ (for some $k$). Then the discriminant curve has class $c_1(Sym^2\\mathcal E_{3|\\mathbb P^2}(k))$ but since $rank(Sym^2\\mathcal E_{3|\\mathbb P^2})=6$ and $c_1(Sym^2\\mathcal E_{3|\\mathbb P^2})=4c_1(\\mathcal E_3)_{|\\mathbb P^2}$, I cannot see how to get a odd degree on $\\mathbb P^2$. Can someone help me …",
+  "lean": "theorem main :\n    (∀ F : MvPolynomial (Fin 5) ℂ, F.IsHomogeneous 3 → restrictToLine F = 0 →\n      ∃! Q : Matrix (Fin 3) (Fin 3) BaseRing, Qᵀ = Q ∧\n        restrictToPlane F = MvPolynomial.X 2 * quadratic Q ∧\n        (∀ i j, (Q i j).IsHomogeneous (1 + weight i + weight j))) ∧\n    (∀ Q : Matrix (Fin 3) (Fin 3) BaseRing,\n      (∀ i j, (Q i j).IsHomogeneous (1 + weight i + weight j)) →\n      Q.det.IsHomogeneous 5 ∧ (Q.det ≠ 0 → Q.det.totalDegree = 5)) ∧\n    (∀ (Q P : Matrix (Fin 3) (Fin 3) BaseRing) (t : BaseRing),\n      (t • (Pᵀ * Q * P)).det = t^3 * (P.det)^2 * Q.det)",
+  "solution": {
+    "problem_id": "mo-248017",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226227",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T09:16:20.941459+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T09:24:56Z"
+}
