@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-08T16:09:59Z` (Cycle #487). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-08T16:26:58Z` (Cycle #488). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (6393 enriched items)
+## Domain: `algebra_complexity_coding_info` (6394 enriched items)
 
 - **`arxiv-2010.10766`** (`pending` / `proof`, 2026-12-08) — Unstable Stokes waves
   - Repos: `differential-spectral-isoperimetric-geometry`, `affine-subspace-f4-spectral-c54`, `affine-subspace-even-quadratic`, `all-r-lorentz-kkt-hamming-turan` | Detail: `enriched/problems/arxiv-2010.10766.json`
@@ -165,8 +165,15 @@ Updated `2026-12-08T16:09:59Z` (Cycle #487). Each entry includes the Lean 4 theo
   - Repos: `erdos-1033-triangle-degree-sum`, `erdos-911-size-ramsey-barriers`, `erdos-lovasz-tihany-4-4-alpha-3-lean4`, `erdos-128-sparse-halves` | Detail: `enriched/problems/mo-265781.json`
   - Lean: `theorem main :     ∀ (a : ℝ), 0 < a → a < 1 → ∀ (k : ℕ) (ε : ℝ), 0 < ε →       (1 < a * (k : ℝ) →         Filter.Tendsto           (fun n : ℕ => probability n ((n : ℝ) ^ (a - 1))  `
 
-## Domain: `general` (2202 enriched items)
+## Domain: `general` (2203 enriched items)
 
+- **`mo-291809`** (`pending` / `disproof`, 2026-12-08) — Is $c(\mathcal M(X)) = c(X)$ for any first countable regular space?
+  - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `all-r-lorentz-kkt-hamming-turan`, `jrs-antidistinguishability-all-n`, `jsp-000661-local-independence` | Detail: `enriched/problems/mo-291809.json`
+  - Lean: `theorem main : claim`
+- **`Green14.W_3_15.R1.H2.R1.H4.R1.H4`** (`step` / `proof`, 2026-12-08) — Step H4 of Green14.W_3_15.R1.H2.R1.H4
+  - Repos: none | Detail: `enriched/problems/Green14.W_3_15.R1.H2.R1.H4.R1.H4.json`
+- **`Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of Green14.W_3_15.R1.H2.R1.H4.R1.H4
+  - Repos: none | Detail: `enriched/problems/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H3.json`
 - **`arxiv-2309.12522`** (`pending` / `proof`, 2026-12-08) — K-stability of Casagrande-Druel varieties
   - Repos: `submodular-base-polytope-geometry`, `equiangular-lines-sharp-fixed-angle-families`, `alon-tarsi-short-cycle-cover`, `coding-theory-delsarte-ml-geometry` | Detail: `enriched/problems/arxiv-2309.12522.json`
   - Lean: `theorem main :     ∀ n r : ℕ, 1 < (n : ℝ) / 2 → (n : ℝ) / 2 < r → (r : ℝ) < n →       k n ((n : ℝ) / r) ((r : ℝ) ^ (n - 1)) (1 / (r : ℝ)) < 1`
@@ -179,8 +186,6 @@ Updated `2026-12-08T16:09:59Z` (Cycle #487). Each entry includes the Lean 4 theo
 - **`mo-218345`** (`pending` / `proof`, 2026-12-08) — Problem on differential inclusion
   - Repos: `dynamical-contraction-symplectic-geometry`, `ac0-not-in-bqac0-qpoly-certificates`, `continuous-delay-quantized-passive-memory-v2`, `hypercube-w4-single-edge-q5` | Detail: `enriched/problems/mo-218345.json`
   - Lean: `theorem main :     ∃ (h : ℝ → Set ℝ) (x : ℝ → ℝ),       (∀ y, h y = Set.Icc (-1) 1) ∧       (∀ t, HasDerivAt x (deriv x t) t ∧ deriv x t ∈ h (x t)) ∧       ¬ ∃ F : ℝ → ℝ, ∀ t, F (x`
-- **`Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of Green14.W_3_15.R1.H2.R1.H4.R1.H4
-  - Repos: none | Detail: `enriched/problems/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H3.json`
 - **`oeis-a088104.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-08) — Step H2 of oeis-a088104.R1.H2
   - Repos: none | Detail: `enriched/problems/oeis-a088104.R1.H2.R1.H2.json`
 - **`Green14.W_3_15.R2.H2.R2.H4`** (`step` / `proof`, 2026-12-08) — Step H4 of Green14.W_3_15.R2.H2
@@ -210,14 +215,12 @@ Updated `2026-12-08T16:09:59Z` (Cycle #487). Each entry includes the Lean 4 theo
   - Repos: `ac0-not-in-bqac0-qpoly-certificates` | Detail: `enriched/problems/oeis-a370740.R1.H4.json`
 - **`oeis-a058914.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of oeis-a058914.R1.H2
   - Repos: none | Detail: `enriched/problems/oeis-a058914.R1.H2.R1.H1.json`
-- **`mo-312107`** (`pending` / `proof`, 2026-12-08) — Can we represent partitions by mutually parallel lines in the plane?
-  - Repos: `coding-discrete-information-geometry`, `convex-body-affine-volume-geometry`, `convex-variational-ball-geometry`, `discrete-integral-hardy-carleman-hilbert-opial-geometry` | Detail: `enriched/problems/mo-312107.json`
-  - Lean: `theorem main : ∀ n : ℕ, 0 < n → ∀ parts : Fin 3 → Setoid (Fin n), Function.Injective parts →     ((∃ p : Placement n, Faithful parts p) ↔       ∀ color i j, ¬ (parts color).r i j →`
-- **`oeis-a160487.R1.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of A160487: The Lambda triangle.
-  - Repos: `d4-ym-magic-isotropic-lambda`, `erdos-1033-triangle-degree-sum`, `exact-projective-incidence-triangle-centers-conic-geometry`, `lovasz-theta-triangle-free-thresholds` | Detail: `enriched/problems/oeis-a160487.R1.H3.json`
 
 ## Domain: `spectral_matrix_operator_pde` (3823 enriched items)
 
+- **`mo-484945`** (`pending` / `disproof`, 2026-12-08) — Convolution with a weakly singular kernel
+  - Repos: `harmonic-uncertainty-frame-geometry`, `graph-operator-snf-duality-v2`, `quantum-hedetniemi-operator-calculus`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/mo-484945.json`
+  - Lean: `theorem main :     ∀ (d : ℕ) (j : Fin (d + 1)) (f : Space d → ℝ), Integrable f →       ∀ᵐ x ∂(Measure.hausdorffMeasure (d : ℝ)),         ∃ l : ℝ, Tendsto (truncated j f x) (𝓝[>] (0`
 - **`arxiv-2010.10766`** (`pending` / `proof`, 2026-12-08) — Unstable Stokes waves
   - Repos: `differential-spectral-isoperimetric-geometry`, `affine-subspace-f4-spectral-c54`, `affine-subspace-even-quadratic`, `all-r-lorentz-kkt-hamming-turan` | Detail: `enriched/problems/arxiv-2010.10766.json`
   - Lean: `theorem main : ∀ κ : ℝ, 2 < κ → 0 < ind1 κ`
@@ -274,9 +277,6 @@ Updated `2026-12-08T16:09:59Z` (Cycle #487). Each entry includes the Lean 4 theo
 - **`mo-283411`** (`pending` / `proof`, 2026-12-08) — If a timed automaton always terminates, does there exist a trace with a maximum length?
   - Repos: `noncommutative-trace-operator-mean-geometry`, `all-r-lorentz-kkt-hamming-turan`, `quantum-mixed-state-grassmannian-antidistinguishability`, `edge-reconstruction-certificates-v2` | Detail: `enriched/problems/mo-283411.json`
   - Lean: `theorem main :     ∀ (C Q : Type*) [Finite Q] (step : C → C → Prop) (edge : Q → Q → Prop)       (region : C → Q) (start : C),     (∀ c d, step c d → edge (region c) (region d)) →  `
-- **`mo-337264`** (`pending` / `proof`, 2026-12-08) — Limit involving singular kernel: $\lim_{s\to 1}(1-s)\int_{\Omega}\frac{(u(x)-u(y))}{|x-y|^{d+2s}} d y. $
-  - Repos: `quantum-hedetniemi-operator-calculus`, `ternary-cap-set-growth-certificates`, `graph-operator-snf-duality-v2`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/mo-337264.json`
-  - Lean: `theorem main : ∀ u : ℝ → ℝ, ContDiff ℝ 2 u →     (deriv u 0 ≠ 0 → ∀ s : ℝ, 1 / 2 ≤ s → s < 1 →       ¬ IntegrableOn (fun y : ℝ => (u 0 - u y) / |0 - y| ^ (1 + 2 * s)) (Set.Ioo 0 1)`
 
 ## Domain: `yang_mills_lattice_qft` (529 enriched items)
 

@@ -1,8 +1,108 @@
 {
-  "updated_utc": "2026-12-08T16:09:59Z",
-  "cycle": 487,
-  "count": 12752,
+  "updated_utc": "2026-12-08T16:26:55Z",
+  "cycle": 488,
+  "count": 12754,
   "items": [
+    {
+      "problem_id": "mo-484945",
+      "title": "Convolution with a weakly singular kernel",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T16:03:40.298594+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168745",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_484945",
+      "proofFile": "proofs/mo-484945.lean",
+      "lean_preview": "theorem main :\n    ∀ (d : ℕ) (j : Fin (d + 1)) (f : Space d → ℝ), Integrable f →\n      ∀ᵐ x ∂(Measure.hausdorffMeasure (d : ℝ)),\n        ∃ l : ℝ, Tendsto (truncated j f x) (𝓝[>] (0 : ℝ)) (𝓝 l)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "graph-operator-snf-duality-v2",
+        "quantum-hedetniemi-operator-calculus",
+        "functional-operator-fredholm-geometry",
+        "harmonic-uncertainty-legendre-toeplitz",
+        "noncommutative-trace-operator-mean-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-291809",
+      "title": "Is $c(\\mathcal M(X)) = c(X)$ for any first countable regular space?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T16:02:45.260066+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168724",
+      "fields": [
+        "Logic & Foundations",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_291809",
+      "proofFile": "proofs/mo-291809.lean",
+      "lean_preview": "theorem main : claim",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "all-r-lorentz-kkt-hamming-turan",
+        "jrs-antidistinguishability-all-n",
+        "jsp-000661-local-independence",
+        "local-certification-phase-boundary",
+        "submodular-base-polytope-geometry"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "Green14.W_3_15.R1.H2.R1.H4.R1.H4",
+      "title": "Step H4 of Green14.W_3_15.R1.H2.R1.H4",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T16:02:30.923974+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/99180",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Green14_W_3_15_R1_H2_R1_H4_R1",
+      "proofFile": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H4.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H3",
+      "title": "Step H3 of Green14.W_3_15.R1.H2.R1.H4.R1.H4",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T16:02:30.923974+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/150123",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Green14_W_3_15_R1_H2_R1_H4_R1_H4_R1",
+      "proofFile": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H3.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
     {
       "problem_id": "arxiv-2010.10766",
       "title": "Unstable Stokes waves",
@@ -444,25 +544,6 @@
       ],
       "top_repo_score": 7,
       "priority_score": 61
-    },
-    {
-      "problem_id": "Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H3",
-      "title": "Step H3 of Green14.W_3_15.R1.H2.R1.H4.R1.H4",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-08T15:56:16.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/150123",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_Green14_W_3_15_R1_H2_R1_H4_R1_H4_R1",
-      "proofFile": "proofs/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H3.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [],
-      "top_repo_score": 0,
-      "priority_score": 10
     },
     {
       "problem_id": "mo-317288",
@@ -184216,6 +184297,40 @@
       "priority_score": 102
     },
     {
+      "problem_id": "mo-178624",
+      "title": "Definition of 'Koszul Ring' (in BGS)",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T09:50:36.882919+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205628",
+      "fields": [
+        "General Algebra",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_178624",
+      "proofFile": "proofs/mo-178624.lean",
+      "lean_preview": "theorem main : ∀ (A : Type*) [Ring A] (G : ℕ → AddSubgroup A) [GradedRing G],\n    ∃ p : A →+* G 0, Function.Surjective p ∧\n      (∀ x : G 0, p x = x) ∧ (∀ n > 0, ∀ x ∈ G n, p x = 0) ∧\n      (∀ x : A, p x = 0 ↔ DirectSum.decompose G x 0 = 0) ∧\n      Nonempty (A ⧸ RingHom.ker p ≃+* G 0) ∧\n      (letI ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "higher-dim-sparse-rulers",
+        "jrs-antidistinguishability-all-n",
+        "projective-cayley-bacharach-ricci",
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "affine-subspace-quotient-l1-proj-jbs-c56",
+        "all-r-lorentz-kkt-hamming-turan"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "mo-441200",
       "title": "Combinatorial bases of simple Lie algebras",
       "outcome": "pending",
@@ -300276,68 +300391,6 @@
         "jsp-000853-set-mappings",
         "non-tracial-asymmetric-quantum-bsm-ricci",
         "non-tracial-kms-ancilla-collapse-ricci"
-      ],
-      "top_repo_score": 6,
-      "priority_score": 81
-    },
-    {
-      "problem_id": "mo-484945",
-      "title": "Convolution with a weakly singular kernel",
-      "outcome": "pending",
-      "polarity": "disproof",
-      "created_at": "2026-12-04T23:24:38.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168745",
-      "fields": [
-        "Operator Theory",
-        "Harmonic Analysis"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_484945",
-      "proofFile": "proofs/mo-484945.lean",
-      "lean_preview": "theorem main :\n    ∀ (d : ℕ) (j : Fin (d + 1)) (f : Space d → ℝ), Integrable f →\n      ∀ᵐ x ∂(Measure.hausdorffMeasure (d : ℝ)),\n        ∃ l : ℝ, Tendsto (truncated j f x) (𝓝[>] (0 : ℝ)) (𝓝 l)",
-      "open_steps_remaining": [],
-      "domains": [
-        "spectral_matrix_operator_pde"
-      ],
-      "matched_keywords": [
-        "operator"
-      ],
-      "matched_repos": [
-        "harmonic-uncertainty-frame-geometry",
-        "graph-operator-snf-duality-v2",
-        "quantum-hedetniemi-operator-calculus",
-        "functional-operator-fredholm-geometry",
-        "harmonic-uncertainty-legendre-toeplitz",
-        "noncommutative-trace-operator-mean-geometry"
-      ],
-      "top_repo_score": 8,
-      "priority_score": 102
-    },
-    {
-      "problem_id": "mo-291809",
-      "title": "Is $c(\\mathcal M(X)) = c(X)$ for any first countable regular space?",
-      "outcome": "pending",
-      "polarity": "disproof",
-      "created_at": "2026-12-04T23:24:38.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168724",
-      "fields": [
-        "Logic & Foundations",
-        "General Topology"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_291809",
-      "proofFile": "proofs/mo-291809.lean",
-      "lean_preview": "theorem main : claim",
-      "open_steps_remaining": [],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [
-        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
-        "all-r-lorentz-kkt-hamming-turan",
-        "jrs-antidistinguishability-all-n",
-        "jsp-000661-local-independence",
-        "local-certification-phase-boundary",
-        "submodular-base-polytope-geometry"
       ],
       "top_repo_score": 6,
       "priority_score": 81
