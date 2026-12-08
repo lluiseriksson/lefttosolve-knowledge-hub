@@ -1,0 +1,36 @@
+{
+  "id": "mo-435062",
+  "title": "Bounding number of solutions of a congruence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/435062",
+  "module": "OMAStatements.S_mo_435062",
+  "file": "statements/mo-435062.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-435062.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $d$ be a positive integer. Let $f(d,a)$ be the number of values of $x$ in $[1,d]$ such that $$x^{a}\\equiv 1\\pmod{d}.$$ I wanted to know if for some $0<\\epsilon<1$, we can prove the following bound on the sum $$\\sum_{i\\mid\\lambda(d)}\\frac{f(d,i)}{i}\\ll \\lambda(d)^{\\epsilon}$$ where $\\lambda(d)$ is Carmichael's lambda function for almost all $d$. I found a resemblance of my question with Theorem 6 in this paper but couldn't translate those results to my setting.\n\nThanks in advance for any assistance.",
+  "lean": "theorem main :\n    ∃ ε : ℝ, 0 < ε ∧ ε < 1 ∧ ∃ C : ℝ, 0 < C ∧\n      Tendsto (proportion fun d =>\n        weightedCount d ≤ C * (ArithmeticFunction.carmichael d : ℝ) ^ ε)\n        atTop (nhds 1)",
+  "solution": {
+    "problem_id": "mo-435062",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225695",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T05:25:08.940453+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:46:35Z"
+}

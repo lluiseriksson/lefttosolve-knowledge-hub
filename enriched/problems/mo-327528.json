@@ -1,0 +1,37 @@
+{
+  "id": "mo-327528",
+  "title": "Finite generation of kernel of derivations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/327528",
+  "module": "OMAStatements.S_mo_327528",
+  "file": "statements/mo-327528.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-327528.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a finitely generated regular $k$-algebra, $k$ algebraically closed of characteristic zero, elements $x_1,\\dots,x_n\\in A$, such that $dx_1,\\dots,dx_n$ give rise to a trivialization of the cotangent bundle (which I think is called being a regular system of parameters).\n\nThen the derivations $\\partial_{x_1},\\dots,\\partial_{x_n}$ are a trivialization of the tangent bundle. My question is: suppose we take the subalgebra defined to be the kernel of the first $m$ of these, $\\partial_{x_1},\\dots,\\partial_{x_m}$. Is this subalgebra finitely generated? If not, or if the question is difficult, are there nice sufficient conditions guaranteeing finite generation?\n\nNote: I am aware that in general kernels of derivations need not be finitely generated, and of course there is the connection to Hilbert's 14th problem, and so general conditions (outside of integrating to a reductive group action, say) are difficult to come by.\n\nEDIT: As I'm getting no responses, I will state the problem slightly differently: \n\nIf we choose a maximal ideal $\\mathfrak{m}$ of $A$, and complete at it, we get the power series ring $k[[ x_1,\\dots,x_n]]$. Then $A$ embeds into this power series ring naturally, …",
+  "lean": "theorem main : ∀ (k A : Type*) [Field k] [IsAlgClosed k] [CharZero k] [CommRing A]\n    [Algebra k A] [Algebra.FiniteType k A] [IsRegularRing A]\n    (n m : ℕ) (_ : 0 < m) (_ : m ≤ n) (x : Fin n → A)\n    (b : Module.Basis (Fin n) A (Ω[A⁄k])) (_ : ∀ i, b i = D k A (x i))\n    (d : Fin n → Derivation k A A) (_ : ∀ i j, d i (x j) = if i = j then 1 else 0),\n    let B := Algebra.adjoin k (x '' {j | m ≤ j.val})\n    ∀ (I : Ideal A), Module.Finite B (A ⧸ I) →\n      (∀ J : Ideal A, J ≤ I → (∀ i, i.val < m → ∀ a ∈ J, d i a ∈ J) → J = ⊥) →\n      (constants d m).FG",
+  "solution": {
+    "problem_id": "mo-327528",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184207#proofs/mo-327528.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:17:48.128623+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:46:31Z"
+}

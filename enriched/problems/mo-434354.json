@@ -1,0 +1,36 @@
+{
+  "id": "mo-434354",
+  "title": "Hidden vector recovery problem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/434354",
+  "module": "OMAStatements.S_mo_434354",
+  "file": "statements/mo-434354.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-434354.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A certain problem has shown up in my research recently that feels like it could be a preexisting problem in convex geometry, but I am not familiar with the area.\nI'll describe the problem (and a partial solution to it), but I'm more interested in whether this problem is known in the literature than whether this partial solution can be improved --- I'm sure it can, and will spend some time thinking about this myself.\n\nThe problem is as follows.\nI have a \"hidden\" vector $\\vec v\\in\\mathbb{Z}^n$ I wish to recover, and two (public) convex bodies $K_0 \\subseteq K_1$, where\n\n• $\\vec v \\in K_1\\setminus K_0$\n\n• $K_1$ is the fundamental domain of some lattice $L$ (i.e. $L +K_1 = \\mathbb{R}^n$ is a partition, and for any $x\\in\\mathbb{R}^n$ it is contained in a translate $\\ell + K_1$ of $K_1$ by $\\ell\\in L$).\n\nIn both cases (for me) $K_i$ are scaled hypercubes, but this doesn't seem fundamental.\n\nAnyway, one is given an oracle that, on input a linear transformation $T$\n\n• returns $\\bot$ if $T(K_0)$ is not contained in $K_1$, and\n\n• otherwise returns the unique lattice point $\\ell$ such that $T(\\vec v)\\in \\ell + K_1$, i.e. returns $T(\\vec v)$ \"rounded\" to the nearest lattice point of $L$.\n\nIt …",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ a b : ℝ, 0 < a → a < b →\n    ∀ v w : Fin n → ℤ, let x : V n := fun i => v i; let y : V n := fun i => w i;\n    x ∈ cell b \\ innerCube a → y ∈ cell b \\ innerCube a →\n    ∀ o, Reports a b x o → Reports a b y o → v = w",
+  "solution": {
+    "problem_id": "mo-434354",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178821#proofs/mo-434354.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T11:06:47.098403+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:46:46Z"
+}

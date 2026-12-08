@@ -1,0 +1,36 @@
+{
+  "id": "mo-346267",
+  "title": "Collections of points maximally spaced with respect to one another",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/346267",
+  "module": "OMAStatements.S_mo_346267",
+  "file": "statements/mo-346267.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346267.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The icosahedron and dodecahedron are well known to share symmetry groups. This partially accounts for the fact that one can form a type of compound of the two where each of the vertices in the icosahedron are the points, on the same sphere as the vertices of the dodecahedron, which are at a maximal distance from the vertices of the dodecahedron (and similarly the other way around). This fact is easy to see from the image below.\n\n$\\hspace{50 mm}$ \n\nIs there a reference which shows that this is also true for the $E_6$ and $E_6^{*}$ minimal vectors, and the $E_7$ and $E_7^{*}$ minimal vectors (both appropriately scaled to lie on the same sphere)? All of these configurations show up in a few interesting contexts, and it is expected that this has been observed a few times before.\n\nEdit: It would be interesting to see a general method of solving these types of problems if a reference is not available for the other two configurations of points.",
+  "lean": "theorem main :\n    (Farthest sphere7 E7roots = scaled (Real.sqrt (4 / 3)) E7dualMin ∧\n      Farthest sphere7 (scaled (Real.sqrt (4 / 3)) E7dualMin) = E7roots) ∧\n    (Farthest sphere6 E6roots = scaled (Real.sqrt (3 / 2)) E6dualMin ∧\n      Farthest sphere6 (scaled (Real.sqrt (3 / 2)) E6dualMin) = E6roots)",
+  "solution": {
+    "problem_id": "mo-346267",
+    "handle": "CoyStan",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187169",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T08:43:08.825584+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:46:57Z"
+}

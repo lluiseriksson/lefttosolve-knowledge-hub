@@ -1,0 +1,37 @@
+{
+  "id": "mo-281949",
+  "title": "Analytic spread of an ideal after reduction",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/281949",
+  "module": "OMAStatements.S_mo_281949",
+  "file": "statements/mo-281949.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281949.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(R,m)$ be a local ring and $I$ an ideal in $R.$ Let $l(I):=\\dim \\bigoplus_{n\\geq 0}(I^n/mI^n)$ and $x\\in R\\setminus I.$\n\nMy question is \n\nwhat is the relation between $l(I)$ anf $l(I+(x)/(x))?$",
+  "lean": "theorem main : ∀ (R : Type*) [CommRing R] [IsLocalRing R] (I : Ideal R) (x : R),\n    x ∉ I →\n    let q := Ideal.Quotient.mk (Ideal.span {x})\n    let m := IsLocalRing.maximalIdeal R\n    ringKrullDim (Fiber (Ideal.map q I) (Ideal.map q m)) ≤ ringKrullDim (Fiber I m)",
+  "solution": {
+    "problem_id": "mo-281949",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "deepseek/deepseek-v4.1-flash",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227803",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T18:29:52.694479+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:46:28Z"
+}

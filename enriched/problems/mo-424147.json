@@ -1,0 +1,37 @@
+{
+  "id": "mo-424147",
+  "title": "$\\mathbb Z_n[x_1^\\pm,\\dots,x_D^\\pm]$-modules extended from $\\mathbb Z_n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/424147",
+  "module": "OMAStatements.S_mo_424147",
+  "file": "statements/mo-424147.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424147.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n$ be a positive integer and let $\\mathbb Z_n=\\mathbb Z/n \\mathbb Z$. Consider the ring of Laurent polynomials $R=\\mathbb Z_n[x_1^\\pm,\\dots,x_D^\\pm]$. $R$-modules of the form $M=M_0 \\otimes_{\\mathbb Z_n} R$, where $M_0$ is a $\\mathbb Z_n$-module, will be called quasi-free. I'm happy to restrict attention to finitely generated quasi-free modules whenever that makes a difference. I'm interested in answers to several questions about quasi-free modules (or pointers to literature).\n\n• Is there some characterization of quasi-free modules, e.g. in homological terms or expressed by subquotients $p^k M / p^{k+1}M$? Here is a working conjecture that I came up with: if $n=p^t$ for a prime number $p$, then $M$ is quasi-free if and only if $p^k M/p^{k+1}M$ is free over $R/(p)$ for every $k$.\n\n• One source of my interest in descriptions as above is to address questions such as: (a) are summands of quasi-free modules quasi-free? (b) for a short exact sequence $0 \\to A \\to B \\to C \\to 0$ with $C$ quasi-free, is it true that $A$ quasi-free $\\iff$ $B$ quasi-free (if not, do we have at least a one-sided implication)?",
+  "lean": "theorem main :\n    ∀ (n D : ℕ), 0 < n →\n    ∀ (A B C : Type) [AddCommGroup A] [Module (LaurentRing n D) A]\n      [Module.Finite (LaurentRing n D) A]\n      [AddCommGroup B] [Module (LaurentRing n D) B] [Module.Finite (LaurentRing n D) B]\n      [AddCommGroup C] [Module (LaurentRing n D) C] [Module.Finite (LaurentRing n D) C]\n      (f : A →ₗ[LaurentRing n D] B) (g : B →ₗ[LaurentRing n D] C),\n      Function.Injective f → Function.Surjective g → LinearMap.range f = LinearMap.ker g →\n      QuasiFree n D C → (QuasiFree n D A ↔ QuasiFree n D B)",
+  "solution": {
+    "problem_id": "mo-424147",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218425",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T10:31:54.55939+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:46:48Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a214853",
+  "title": "A214853: Fibonacci numbers with only one 0 in the binary representation.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A214853",
+  "module": "OMAStatements.S_oeis_a214853",
+  "file": "statements/oeis-a214853.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a214853.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: the sequence is finite.",
+  "lean": "theorem main : Set.Finite S",
+  "solution": {
+    "problem_id": "oeis-a214853",
+    "handle": "thijsmissiaen",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/144519",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-08T05:27:02.957521+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:46:33Z"
+}

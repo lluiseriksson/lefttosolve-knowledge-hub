@@ -1,0 +1,36 @@
+{
+  "id": "mo-80969",
+  "title": "Can one characterize a permutation character from properties of the character table?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/80969",
+  "module": "OMAStatements.S_mo_80969",
+  "file": "statements/mo-80969.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-80969.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "[code]",
+  "lean": "theorem main :\n    (∀ d : ℕ, ∃ e : Representation ℂ D (Fin d → ℂ) ≃ Representation ℂ Q (Fin d → ℂ),\n      (∀ ρ g, (e ρ).character (elementEquiv g) = ρ.character g) ∧\n      (∀ ρ, Representation.IsIrreducible (e ρ) ↔ Representation.IsIrreducible ρ)) ∧\n    (∀ g : D, quaternionChar (elementEquiv g) = reflectionChar g) ∧\n    permChar D reflectionChar ∧ ¬ permChar Q quaternionChar",
+  "solution": {
+    "problem_id": "mo-80969",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219555",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T12:31:13.901761+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:46:42Z"
+}

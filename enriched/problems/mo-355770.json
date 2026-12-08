@@ -1,0 +1,37 @@
+{
+  "id": "mo-355770",
+  "title": "Can every diffeomorphism be rescaled into a volume preserving one?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/355770",
+  "module": "OMAStatements.S_mo_355770",
+  "file": "statements/mo-355770.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355770.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a cross-post. Let $D \\subseteq \\mathbb{R}^2$ be the closed unit disk, and let $f:D \\to D$ be a diffeomorphism.\n\n Does there exist a smooth $h \\in C^{\\infty}(D)$ such that $h\\cdot f$ is an area-preserving diffeomophism of $D$? \n\n(Clarification: by $h\\cdot f$ I mean multiplication of a scalar by a vector, i.e. $\\big( h\\cdot f\\big) (x):=h(x)\\cdot f(x)$).\n\nClearly, such an $h$ must send the entire boundary $\\partial D$ either to $1$ or to $-1$. Another necessary condition is $\\det\\big(d (h\\cdot f)\\big) = 1$. Since\n\n$$\nd (h\\cdot f)=h df+dh \\otimes f=h df+f \\cdot (\\nabla h)^T,\n$$\n\nthe matrix determinant lemma implies that \n$$\n1=\\det\\big(d (h\\cdot f)\\big)=h^2\\det(df)+(\\nabla h)^T \\operatorname{adj}( hdf ) f. \\tag{1}\n$$\n\nIn fact, I am not even sure whether the PDE $(1)$ always has a solution for every diffeomorphism $f$. (that is even when omitting the requirement that $h\\cdot f$ would be a diffeomorphism, or even a map from $D$ into $D$-when looking only at the PDE with no other restrictions on the result-does there always exist a solution?)",
+  "lean": "theorem main : ∀ f : ℂ → ℂ, IsDiffeoDisk f →\n    ∃ h : ℂ → ℝ, ContDiffOn ℝ ⊤ h D ∧ IsDiffeoDisk (fun x => h x • f x) ∧\n      AreaPreserving (fun x => h x • f x)",
+  "solution": {
+    "problem_id": "mo-355770",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223121",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T00:46:31.541405+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:46:37Z"
+}

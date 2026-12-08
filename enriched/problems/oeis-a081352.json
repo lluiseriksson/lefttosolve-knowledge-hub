@@ -1,0 +1,64 @@
+{
+  "id": "oeis-a081352",
+  "title": "A081352: Main diagonal of square maze arrangement of natural numbers A081349.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 24,
+  "points": 24,
+  "ref": "https://oeis.org/A081352",
+  "module": "OMAStatements.S_oeis_a081352",
+  "file": "statements/oeis-a081352.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a081352.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: let a and b be integers such that 0 < a < b so that 0 < a/b is a proper fraction. Define the map f(a,b,D) = a/b + gcd(a,b)/D. Of course, all such a/b can be partially ordered by value, i.e., 1/2 = 0.5 < 2/3 = 4/6 = 6/9 = 0.6666... < 3/4 = 6/8 = 0.75 < 4/5 = 0.8 etc. The map f appears to specify a total strict order on the co-domain for all a/b that is consistent with the given partial order of the domain, i.e., the partial order remains intact, while equivalent fractions are given a total strict order themselves. Moreover, equivalent fractions are strictly ordered by numerator (or denominator), e.g., 1/2 < 2/4 < 3/6 etc. The conditions are that for n >= 4 all of the fractions with denominator b <= n are listed and the minimum integer value of D to achieve the total strict order of the co-domain is 2*C(n-1,2) - (-1)^(n-1). So, a(n-3) = D for n >= 4. Example: given n = 4, we ha",
+  "lean": "theorem main : ∀ n : ℕ, 4≤n →\n    (∀ D : ℕ, 0 < D → (preserves n D ↔ threshold n ≤ D)) ∧\n    IsLeast {D : ℕ | 0 < D ∧ preserves n D} (threshold n) ∧\n    (threshold n : ℤ) =\n      ((n-3:ℕ)+1:ℤ)*((n-3:ℕ)+2:ℤ)-(-1:ℤ)^(n-3)",
+  "solution": {
+    "problem_id": "oeis-a081352",
+    "handle": "Ciphore",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104647#closed",
+    "points": 2,
+    "contributors": [
+      "bobcy2015",
+      "YevhenDiachenko0"
+    ],
+    "created_at": "2026-12-07T12:57:25.004716+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a081352.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ n : ℕ, 4 ≤ n → ∀ D : ℕ, 0 < D → (preserves n D ↔ threshold n ≤ D)"
+    },
+    {
+      "id": "oeis-a081352.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ n : ℕ, 4 ≤ n → IsLeast {D : ℕ | 0 < D ∧ preserves n D} (threshold n)"
+    },
+    {
+      "id": "oeis-a081352.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ n : ℕ, 4 ≤ n → (threshold n : ℤ) = ((n-3:ℕ)+1:ℤ)*((n-3:ℕ)+2:ℤ)-(-1:ℤ)^(n-3)"
+    }
+  ],
+  "enriched_utc": "2026-12-08T18:46:40Z"
+}

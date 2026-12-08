@@ -1,0 +1,37 @@
+{
+  "id": "mo-317314",
+  "title": "Computing Bohr Radii",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/317314",
+  "module": "OMAStatements.S_mo_317314",
+  "file": "statements/mo-317314.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-317314.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Bohr radius $R$ for $\\mathcal{H}(\\mathbb{D})$ is defined as the radius $$R = \\sup\\limits_{0<r<1} \\Bigl\\{ r\\ \\Big|\\sum\\limits_{k=0}^{\\infty}|a_k|r^k \\leq |f|_\\mathbb{D}, \\text{ for all }f(z)=\\sum\\limits_{k=0}^{\\infty} a_{k}z^{k}\\in\\mathcal{H}(\\mathbb{D}) \\Bigr\\},$$ where $|f|_{\\mathbb{D}}=\\sup\\limits_{z\\in\\mathbb{D}} |f(z)|$, $\\mathcal{H}(\\mathbb{D})$ is the space of functions analytic in $\\mathbb{D}$,\n and $\\sum\\limits_{k=0}^{\\infty}|a_k|r^k$ is known as the majorization of $f$. Harald Bohr and later M. Riesz, I. Shur, and F. Wiener showed that $R=\\frac{1}{3}$, and it is known the only extremal functions satisfying $\\sum\\limits_{k=0}^\\infty |a_k|(\\frac{1}{3})^k=|f|_{\\mathbb{D}}$ are constant. There are several extensions of this result. For instance one can exactly compute the radius in terms of entries in an associated Toeplitz matrix when $\\mathcal{H}(\\mathbb{D})$ is replaced with $\\mathcal{P}_{n}$, polynomials of degree of at most $n$. Another interesting case is for functions on the bi-disk $f\\in\\mathcal{H}(\\mathbb{D}^2)$, where the radius is unknown. \n\nOne interesting question is by which means could one effectively numerically estimate the Bohr radius for the space of …",
+  "lean": "theorem main : ∀ m n : ℕ, 0 < m → 0 < n → (∀ k, ∃ c t, query m n k c t) ∧\n ∀ (c : ℕ → Co m n) (t : ℕ → ℝ), (∀ k, query m n k (c k) (t k)) → Filter.Tendsto t Filter.atTop (nhds (radius m n))",
+  "solution": {
+    "problem_id": "mo-317314",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-317314.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:16:56.508305+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:46:29Z"
+}
