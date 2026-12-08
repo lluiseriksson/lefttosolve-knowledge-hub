@@ -1,0 +1,37 @@
+{
+  "id": "mo-387378",
+  "title": "Computing (relative) cohomology classes on quotient (vector) space via Hodge theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/387378",
+  "module": "OMAStatements.S_mo_387378",
+  "file": "statements/mo-387378.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387378.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am working on a graded vector space $V = \\bigoplus_{i\\in \\mathbb{N}}V_i$ (which is a parabolic Verma module in the sense of [1], but let's ignore such specifics) with a positive definite inner product $(\\cdot, \\cdot):V \\times V \\to \\mathbb{C}$ and a nilpotent operator $\\mathcal{Q}: V_i \\to V_{i+1}$ with adjoint $\\mathcal{Q}^{\\dagger} := \\mathcal{S}:V_i \\to V_{i-1}$. Each $V_i$ is finite dimensional. I want to compute the cohomology classes of $\\mathcal{Q}$ for all $V_i$, that is, I want to find all distinct equivalence classes $[v] \\in \\ker \\mathcal{Q} / \\text{im}\\, \\mathcal{Q}$. Using the Hodge decomposition, the Hodge theorem (corollary 1.1) then states there is a unique mapping between cohomology classes and harmonic elements of the Laplacian $\\Delta = \\{\\mathcal{Q}, \\mathcal{S} \\}: V_i \\to V_i$. Thus, by finding harmonic elements at each level $V_i$, the problem is solved.\n\nNow I want to refine the above setup by working on the quotient space $V_i/W_i$ where $W_i \\subset V_i$ is a linear subspace of the corresponding level $V_i$ such that for $w \\in W_i$ in general then $\\mathcal{Q}(w) \\in W_{i+1}$. Since we have an inner product, we know that $V_i/W_i \\cong W_i^{\\perp}$ …",
+  "lean": "theorem main : ∀ (Q : ∀ i, V i →ₗ[ℂ] V (i + 1)) (W : ∀ i, Submodule ℂ (V i)),\n    (∀ i, Q (i + 1) ∘ₗ Q i = 0) →\n    ∀ (hW : ∀ i, W i ≤ (W (i + 1)).comap (Q i)),\n    ∃ φ : ∀ i, (V i ⧸ W i) ≃ₗ[ℂ] (W i)ᗮ,\n      (∀ i x, φ i ((W i).mkQ x) = (W i)ᗮ.orthogonalProjectionOnto x) ∧\n      (∀ i x, φ (i + 1) ((W i).mapQ (W (i + 1)) (Q i) (hW i) x) =\n        compressedDiff Q W i (φ i x)) ∧\n      (∀ (i : ℕ) (y : (W (i + 1))ᗮ),\n        ((compressedDiff Q W i).adjoint y : V i) = (Q i).adjoint (y : V (i + 1))) ∧\n      (∀ i, compressedDiff Q W i ∘ₗ incomingDiff Q W i = 0) ∧\n      (∀ (i : ℕ) (x : (W i)ᗮ), compressedDiff Q W i x = 0 →\n        ∃! y : (W i)ᗮ, laplacian Q W i y = 0 ∧ x - y ∈ (incomingDiff Q W i).range)",
+  "solution": {
+    "problem_id": "mo-387378",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205743",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:50:38.147049+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:43:23Z"
+}

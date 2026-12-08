@@ -1,0 +1,36 @@
+{
+  "id": "mo-299949",
+  "title": "Diagonal elements of Hermitian matrices with given eigenvalues",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/299949",
+  "module": "OMAStatements.S_mo_299949",
+  "file": "statements/mo-299949.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-299949.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given real vectors $d = (d_1, \\ldots, d_n)$ and $\\lambda = (\\lambda_1, \\ldots, \\lambda_n)$, where I will assume that their coefficients are arranged in non-increasing order, the Schur-Horn theorem says that there exists a Hermitian matrix with the diagonal given by $d$ and spectrum given by $\\lambda$ if and only if $d \\prec \\lambda$, with $\\prec$ denoting majorization (i.e. $ \\sum_{i=1}^n d_i = \\sum_{i=1}^n \\lambda_i$,\nand $ \\sum_{i=1}^k d_i \\leq \\sum_{i=1}^k \\lambda_i$ for all $1 \\leq k < n$). Given a vector of eigenvalues, the Schur-Horn theorem then tells us all of the possible diagonal values that Hermitian matrices with such eigenvalues can take. However, it does not take into consideration the eigenvectors of the matrices, and the subspace which they lie in. My question is about an extension of the theorem which does.\n\nGiven a vector of eigenvalues $\\lambda = (\\lambda_1, \\ldots, \\lambda_r, 0, \\ldots, 0)$ and a subspace $S$ representing the span of the eigenvectors corresponding to non-zero eigenvalues, what diagonal values can Hermitian matrices with this set of eigenvalues and with this column space take?\n\nDoes this set admit an easy characterization?",
+  "lean": "theorem main :\n    ∀ (n r : ℕ) (B : Matrix (Fin n) (Fin r) ℂ) (lam : Fin r → ℝ) (d : Fin n → ℝ),\n      Bᴴ * B = 1 → (∀ j, lam j ≠ 0) →\n      ((∃ W : Matrix (Fin n) (Fin r) ℂ,\n          Wᴴ * W = 1 ∧ W * Wᴴ = B * Bᴴ ∧\n          ∀ i, (W * diagonal (fun j => (lam j : ℂ)) * Wᴴ) i i = (d i : ℂ)) ↔\n        ∃ U : Matrix (Fin r) (Fin r) ℂ,\n          Uᴴ * U = 1 ∧ U * Uᴴ = 1 ∧\n          ∀ i, d i = ∑ j : Fin r, lam j * Complex.normSq ((B * U) i j))",
+  "solution": {
+    "problem_id": "mo-299949",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206006",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:50:38.289652+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:43:07Z"
+}

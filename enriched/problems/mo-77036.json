@@ -1,0 +1,36 @@
+{
+  "id": "mo-77036",
+  "title": "System with invariant measure, but no ergodic measure.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/77036",
+  "module": "OMAStatements.S_mo_77036",
+  "file": "statements/mo-77036.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-77036.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question\n\n• Examples of continuous transformations $T: X \\to X$ such that the family of invariant probability measures $M(T)$ is NOT empty but there is no ergodic measure ($E(T) = \\emptyset$).\n\nNotice that the measures considered are defined over the Borel sets of $X$.\n\n• Example of a dynamical system where the following inequality is strict:\n$$\\sup_{m \\in E(T)} h_m(T) < \\sup_{\\mu \\in M(T)} h_\\mu(T)$$.\n\nBackground\n\nConsider $T(x) = x + 1$ over the set of integers $\\mathbb{Z}$.\nIn this case, $E(T) = M(T) = \\emptyset$. The first question asks for a $\\emptyset = E(T) \\subsetneq M(T)$ example.\n\nIn the locally-compact metrizable case, the set of positive invariant measures $\\mu$ with $0 \\leq \\mu(X) \\leq 1$ is compact (weak* topology) with extremals with total measures equal to $0$ or $1$. That is, according to Krein-Milman Theorem, if $M(T) \\neq \\emptyset$, then $E(T) \\neq \\emptyset$. So, an answer to Question 1 is not supposed to be locally-compact metrizable.\n\n[Edit: The question only makes sense if the $\\sigma$-algebra is fixed.\nSo the post was edited, making $X$ a topological space,\n$T$ continuous and the $\\sigma$-algebra is the family of Borel sets.]",
+  "lean": "theorem main :\n    ∃ (X : Type) (τ : TopologicalSpace X),\n      letI : TopologicalSpace X := τ\n      letI : MeasurableSpace X := borel X\n      ∃ T : X → X, Continuous T ∧\n        (∃ μ : Measure X, IsProbabilityMeasure μ ∧ MeasurePreserving T μ μ) ∧\n        ¬ (∃ ν : Measure X, IsProbabilityMeasure ν ∧ MeasurePreserving T ν ν ∧ Ergodic T ν)",
+  "solution": {
+    "problem_id": "mo-77036",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227467",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-08T14:24:14.013226+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:43:28Z"
+}

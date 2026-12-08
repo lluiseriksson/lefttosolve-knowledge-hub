@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2511.16403",
+  "title": "Realizing Gruenberg-Kegel graphs of $T$-solvable groups with structurally simplified extensions of $T$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2511.16403",
+  "module": "OMAStatements.S_arxiv_2511_16403",
+  "file": "statements/arxiv-2511.16403.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2511.16403.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that a similar result holds in full generality.\n\nGiven a finite group $G$, its prime graph $Γ(G)$ (also known as its Gruenberg-Kegel graph) is the graph whose vertices are the prime divisors of $|G|$ and where edges $\\{p, q\\}$ exist whenever $G$ contains an element of order $pq$. We continue the study of prime graphs for $T$-solvable groups; that is, groups whose composition factors are either abelian or isomorphic to some fixed non-abelian simple group $T$. For a large class of non-abelian simple groups $T$, we prove that the prime graph complements of $T$-solvable groups are always realizable by a solvable group and a quasi simple or almost simple $T$-solvable group acting by automorphisms on a direct product of elementary abelian groups. We conjecture that a similar result holds in full generality. Moreover, we apply our result to classify in purely graph-theoretic terms the prime graph complements of $\\operatorname{PSL}(2,13)$-solvable groups, and indicate other interesting classes of groups matching the assumptions of our main theorem.",
+  "lean": "theorem main : ∀ p q : ℕ, p.Prime → q.Prime → p ≠ q →\n    ∃ (Q : Type) (_ : CommGroup Q) (_ : Finite Q) (φ : Multiplicative (ZMod p) →* MulAut Q),\n      (∀ x : Q, x ^ q = 1) ∧\n      IsFrobeniusComplement\n        (SemidirectProduct.inr :\n          Multiplicative (ZMod p) →* Q ⋊[φ] Multiplicative (ZMod p)).range",
+  "solution": {
+    "problem_id": "arxiv-2511.16403",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227795",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-08T14:26:56.759348+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:43:06Z"
+}

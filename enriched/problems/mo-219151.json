@@ -1,0 +1,36 @@
+{
+  "id": "mo-219151",
+  "title": "When is an intersection of quadrics empty",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/219151",
+  "module": "OMAStatements.S_mo_219151",
+  "file": "statements/mo-219151.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-219151.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there an easy way to tell when the intersection of a set of quadrics (in complex projective space) is empty? Assume you know the quadrics explicitly.",
+  "lean": "theorem main : ∀ (n m : ℕ) (q : Fin m → MvPolynomial (Fin (n+1)) ℂ), (∀ j, (q j).IsHomogeneous 2) →\n    ((¬ ∃ x : Fin (n+1) → ℂ, x ≠ 0 ∧ ∀ j, eval x (q j) = 0) ↔\n    ∀ i : Fin (n+1), X i ∈ (Ideal.span (Set.range q)).radical)",
+  "solution": {
+    "problem_id": "mo-219151",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226703",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T14:24:09.120355+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:43:11Z"
+}

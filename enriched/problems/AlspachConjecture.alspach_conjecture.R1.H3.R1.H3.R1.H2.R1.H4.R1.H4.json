@@ -1,0 +1,38 @@
+{
+  "id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H4",
+  "title": null,
+  "source": null,
+  "kind": "step",
+  "category": null,
+  "fields": [],
+  "tags": [],
+  "difficulty": null,
+  "fame": null,
+  "points": 1,
+  "ref": null,
+  "module": "OMAReductions.R_AlspachConjecture_alspach_conjecture_R1_H3_R1_H3_R1_H2_R1_H4_R1",
+  "file": null,
+  "line": null,
+  "proofFile": "proofs/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H4.lean",
+  "parent": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4",
+  "reduction": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1",
+  "statement": "∀ (n : ℕ), Even n → 16 ≤ n → ∀ [NeZero n],\n    let K := completeGraph (Fin n)\n    let G := fun w : ℕ => circulantGraph (G := Fin n) {d | d.val ∈ (if w=5 ∨ w=6 then insert (w+1) (Finset.Icc 1 (w-1)) else Finset.Icc 1 w)}\n    let R := fun (g : SimpleGraph (Fin n)) (m : Multiset ℕ) => ∃ C : Multiset (Cycle g), IsCycleDecomposition g C ∧ lengths C=m\n    let r := Multiset.replicate (α := ℕ)\n    let F := fun w (b : Multiset ℕ) => ∃ J : K.Subgraph, J.IsPerfectMatching ∧ G w ≤ K \\ J.spanningCoe ∧ R ((K \\ J.spanningCoe) \\ G w) b\n    ∀ w t s h : ℕ, 2≤h → w+3*t+5*s+h=n/2-1 → (w=6 ∧ t=0 ∧ s=0 ∨ w=8 ∧ t=0 ∧ s=1 ∨ (w=4 ∨ w=7) ∧ t=1 ∧ s=0 ∧ h=3) → F w (r (t*n) 3+r (0*n) 4+r (s*n) 5+r h n)",
+  "lean": "",
+  "solution": {
+    "problem_id": "AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H4.R1.H4",
+    "handle": "aliuyar1234",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/87733#closed",
+    "points": 0,
+    "contributors": [
+      "aliuyar1234",
+      "faddat",
+      "wqty123"
+    ],
+    "created_at": "2026-12-08T14:26:57.058291+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:43:40Z"
+}

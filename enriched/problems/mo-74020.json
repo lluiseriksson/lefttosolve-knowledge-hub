@@ -1,0 +1,36 @@
+{
+  "id": "mo-74020",
+  "title": "A nonlinear system with special structure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/74020",
+  "module": "OMAStatements.S_mo_74020",
+  "file": "statements/mo-74020.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-74020.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have an $n \\times n$ uniform grid, covering $[-1,1] \\times [-1,1]$ (typically, n $\\approx$ 500). We have a smooth, differentiable function $z(x,y)$ that we want to determine on the nodes of this grid. At every point, the function $z(x,y)$ satisfies a relation of the form:\n\n$\\displaystyle\\frac{az + b}{cz + d} = \\displaystyle\\frac{z_x}{z_y}$\n\nwhere $z_x$ and $z_y$ are the partial derivatives. Note that the values of $a, b, c, d$ are samples from four known smooth functions (so they are not constant at every point on the grid). How can we solve systems of equations with such structure?\n\n[EDIT 1] (Boundary Condition): The ratio $\\displaystyle\\frac{z_x}{z_y}$ is known at the boundary. Thus, $z$ is known at the boundary.\n\n[EDIT 2] Am I correct in understanding that this is a quasilinear first-order PDE and the method of characteristics will solve it up to level sets of z? Is there a robust way to solve such PDEs in the presence of noise and isolated singularities in a, b, c, d?",
+  "lean": "theorem main :\n    (∀ (a b c d : P → ℝ) (g : ℝ → ℝ) (X : P → P) (L : P → ℝ) (U : Set P),\n      IsOpen U → Differentiable ℝ g → (∀ q ∈ U, DifferentiableAt ℝ L (X q)) →\n      (∀ q ∈ U, L (X q) = q.1) →\n      (∀ q ∈ U, HasDerivAt (fun t => X (q.1,t))\n        (c (X q) * g q.1 + d (X q), -(a (X q) * g q.1 + b (X q))) q.2) →\n      ∃ z : P → ℝ, (∀ s : ℝ, (s,0) ∈ U → z (X (s,0)) = g s) ∧\n        ∀ q ∈ U, let p := X q; DifferentiableAt ℝ z p ∧ z p = g q.1 ∧\n          (c p * z p + d p ≠ 0 → dy z p ≠ 0 → SolvesAt a b c d z p)) ∧\n    -- Identical ratios even on the entire square need not determine any node.\n    (∃ a b c d : P → ℝ, ContDiff ℝ ⊤ a ∧ ContDiff ℝ ⊤ b ∧\n      ContDiff ℝ ⊤ c ∧ ContDiff ℝ ⊤ d ∧ ∀ K : ℝ, ∃ z w : P → ℝ,\n      ContDiff ℝ ⊤ z ∧ ContDiff ℝ ⊤ w ∧ ∀ p : P,\n        SolvesAt a b c d z p ∧ SolvesAt a b c d w p ∧\n        ratio z p = ratio w p ∧ w p - z p = K) ∧\n    -- Uniformly small perturbations of the ratios (in particular at the boundary)\n    -- can mask order-one changes at every grid node, even with invertible ratios.\n    (∀ ε : ℝ, 0 < ε → ∃ a b c d z w : P → ℝ,\n      ContDiff ℝ ⊤ a ∧ ContDiff ℝ ⊤ b ∧ ContDiff ℝ ⊤ c ∧ ContDiff ℝ ⊤ d ∧\n      ContDiff ℝ ⊤ z ∧ ContDiff ℝ ⊤ w ∧\n      ∀ p ∈ square, a p * d p - b p * c p ≠ 0 ∧\n        SolvesAt a b c d z p ∧ SolvesAt a b c d w p ∧\n        |ratio z p - ratio w p| < ε ∧ 1 ≤ |z p - w p|) ∧\n    -- An isolated singular node can make the original quotient unsolvable.\n    (∃ a b c d z : P → ℝ, ContDiff ℝ ⊤ a ∧ ContDiff ℝ ⊤ b ∧\n      ContDiff ℝ ⊤ c ∧ ContDiff ℝ ⊤ d ∧ ContDiff ℝ ⊤ z ∧\n      (∀ p : P, p ≠ (0,0) → SolvesAt a b c d z p) ∧\n      ∀ w : P → ℝ, ¬ SolvesAt a b c d w (0,0))",
+  "solution": {
+    "problem_id": "mo-74020",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205937",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T09:54:48.515349+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:43:15Z"
+}
