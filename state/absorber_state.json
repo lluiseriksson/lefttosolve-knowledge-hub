@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 508,
-  "last_cycle_utc": "2026-12-08T21:02:19Z",
-  "last_total_solved": 50908,
+  "cycles_run": 509,
+  "last_cycle_utc": "2026-12-08T21:15:43Z",
+  "last_total_solved": 50916,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 17024,
+    "pending": 17026,
     "misstated": 1927,
     "known": 8535,
     "warmup": 82,
-    "step": 20247
+    "step": 20253
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -10647,6 +10647,7 @@
     "Erdos366.erdos_366.variants.weaker.R2.H1.R1.H1.R1.H1",
     "Erdos366.erdos_366.variants.weaker.R2.H1.R1.H2",
     "Erdos366.erdos_366.variants.weaker.R2.H1.R2.H1",
+    "Erdos366.erdos_366.variants.weaker.R2.H1.R2.H2.R1.H1",
     "Erdos366.erdos_366.variants.weaker.R2.H2",
     "Erdos366.erdos_366.variants.weaker.R3.H1.R1.H1",
     "Erdos366.erdos_366.variants.weaker.R3.H1.R1.H2.R1.H1",
@@ -12151,6 +12152,7 @@
     "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H1",
     "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R1.H4",
     "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H4.R1.H2.R1.H1",
+    "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H1",
     "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H2",
     "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H4",
     "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H2",
@@ -13466,6 +13468,7 @@
     "Erdos769.erdos_769.variants.growth_rate.R1.H1",
     "Erdos770.Nat.Prime.h_eq_add_one",
     "Erdos770.erdos_770.parts.i.R1.H1",
+    "Erdos770.erdos_770.parts.i.R2.H2",
     "Erdos770.erdos_770.parts.ii.R1.H1",
     "Erdos770.erdos_770.parts.ii.R2.H1",
     "Erdos770.erdos_770.parts.iii.R1.H1.R2.H1",
@@ -15896,6 +15899,7 @@
     "MultivariableMahlerMeasure.boyd_mahler_measure_strict_hierarchy_conjecture.R1.H1",
     "MultivariableMahlerMeasure.lawton_multivariable_mahler_measure_limit",
     "MultivariableMahlerMeasure.smyth_three_variable_linear_mahler_measure",
+    "NLSCritical.NLS_apriori.R1.H2.R1.H3.R1.H2",
     "NavierStokes.navier_stokes_existence_and_smoothness_R3.R1.H1.R1.H1",
     "NavierStokes.navier_stokes_existence_and_smoothness_periodic.R2.H2.R1.H2.R1.H1",
     "NavierStokes.navier_stokes_existence_and_smoothness_periodic.R2.H2.R1.H2.R1.H2.R1.H1.R1.H2",
@@ -16705,6 +16709,7 @@
     "PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow.R1.H2",
     "PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow.R1.H3",
     "PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow.R2.H1",
+    "PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow.R2.H2",
     "PfisterPythagorasNumber.pfister_problem.variants.lower_bound",
     "PfisterPythagorasNumber.pfister_problem.variants.lower_bound.R1.H1",
     "PfisterPythagorasNumber.pfister_problem.variants.lower_bound.R1.H1.R1.H1",
@@ -20884,6 +20889,7 @@
     "mo-119025",
     "mo-119062",
     "mo-119105",
+    "mo-119134",
     "mo-119134.R1.H1",
     "mo-119182",
     "mo-119202",
@@ -30988,6 +30994,7 @@
     "mo-428070",
     "mo-428094",
     "mo-428132",
+    "mo-42815",
     "mo-428193",
     "mo-428212",
     "mo-428237",
@@ -45925,6 +45932,7 @@
     "oeis-a290844.R2.H1",
     "oeis-a290883",
     "oeis-a290935.R1.H1",
+    "oeis-a290935.R1.H2.R1.H1",
     "oeis-a290943",
     "oeis-a290959",
     "oeis-a291056.R1.H1",
@@ -51167,21 +51175,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 409,
-      "utc": "2026-12-07T15:21:26Z",
-      "total_solved": 49237,
-      "new_absorbed": 13,
-      "enriched_now": 28,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 16404,
-        "misstated": 1927,
-        "known": 8397,
-        "warmup": 82,
-        "step": 19334
-      }
-    },
-    {
       "cycle": 410,
       "utc": "2026-12-07T15:33:23Z",
       "total_solved": 49259,
@@ -52664,6 +52657,21 @@
         "known": 8535,
         "warmup": 82,
         "step": 20247
+      }
+    },
+    {
+      "cycle": 509,
+      "utc": "2026-12-08T21:15:43Z",
+      "total_solved": 50916,
+      "new_absorbed": 8,
+      "enriched_now": 11,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 17026,
+        "misstated": 1927,
+        "known": 8535,
+        "warmup": 82,
+        "step": 20253
       }
     }
   ]

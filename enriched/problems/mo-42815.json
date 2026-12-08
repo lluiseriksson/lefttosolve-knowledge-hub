@@ -1,0 +1,36 @@
+{
+  "id": "mo-42815",
+  "title": "How many Hecke operators span the Hecke algebra?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/42815",
+  "module": "OMAStatements.S_mo_42815",
+  "file": "statements/mo-42815.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-42815.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a generalisation of my earlier question about generators for the level 1 Hecke algebra.\n\nLet $\\Gamma$ be a congruence subgroup of $\\operatorname{SL}_2(\\mathbb{Z})$, and $k \\ge 1$ an integer. There's an explicit bound $S$ (the \"Sturm bound\") known such that if $f \\in M_k(\\Gamma)$ (the space of modular forms of weight $k$ and level $\\Gamma$) satisfies $a_n(f) = 0$ for $0 \\le n \\le S$, then $f = 0$, where $a_n(f)$ denote the coefficients of the $q$-expansion of $f$ (at the cusp $\\infty$).\n\nSince $M_k(\\Gamma)$ is finite-dimensional and doesn't contain any nonzero constant functions, there must actually exist some $S'$ such that if $a_n(f) = 0$ for $1 \\le n \\le S'$ (but with no assumption on $a_0(f)$), then in fact $f = 0$. Can one give an effective upper bound on $S'$ (in terms of $k$ and the index $[\\operatorname{SL}_2(\\mathbb{Z}) : \\Gamma]$)? \n\nI'd be interested to know the answer to this even for the special case $\\Gamma = \\Gamma_0(N)$ or $\\Gamma_1(N)$. For these groups it is equivalent to asking that the Hecke algebra acting on $M_k(\\Gamma)$ is spanned by the operators $T_1, \\dots, T_{S'}$ (hence the title of the question).",
+  "lean": "theorem main :\n    ∃ B : ℕ → ℕ → ℕ, Computable₂ B ∧\n      ∀ (Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)),\n        (∃ N : ℕ, 0 < N ∧ CongruenceSubgroup.Gamma N ≤ Γ) →\n        ∀ (k : ℤ), 1 ≤ k →\n          let G := Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) Γ\n          ∀ (f : ModularForm G k),\n            (∀ n : ℕ, 1 ≤ n → n ≤ B k.toNat Γ.index →\n              PowerSeries.coeff n (UpperHalfPlane.qExpansion G.strictWidthInfty ⇑f) = 0) →\n            f = 0",
+  "solution": {
+    "problem_id": "mo-42815",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179985#proofs/mo-42815.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T20:52:10.914693+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:13:30Z"
+}

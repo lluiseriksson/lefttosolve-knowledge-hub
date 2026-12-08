@@ -1,0 +1,54 @@
+{
+  "id": "mo-119134",
+  "title": "Are numbers $h_{r,s} = \\sum_{k} P(r;s;k) \\frac{1}{n^{2k}} \\bigg(1-\\frac{1}{n}\\bigg)^{n-2k}$ irrational?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/119134",
+  "module": "OMAStatements.S_mo_119134",
+  "file": "statements/mo-119134.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-119134.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked this question on MSE and Mike Spivey gave an insightful answer. I decided to put it here nevertheless in case someone else gets interested. If this violates rules on MO, please let me know, I'll delete it.\n\nIn addition to the 3 questions at the end of the problem, I can add one more: is it possible to say something about the general expression of $h_{r,s}$? Thanks.\n\nI came across these numbers in my work some time ago. This type of expressions do not exist in closed form (not to confuse with Vandermonde convolution), I already know that. To simplify I denote \n\n$$P(r;s;k)=\\binom{\\frac{n}{2}+r}{k} \\binom{\\frac{n}{2}-r}{k+s}$$\n\nHere is why I think these numbers are interesting: anyone can see combinatorial structures in algorithms or elsewhere, but these expressions converge.\n\nExperiment 1, $r=0, s=0:$ There are $n$ fair coins, of them half are heads $H$, half are tails $T$. Each coin is flipped w.p. $\\frac{1}{n}$, i.e. proportional to size of the sample. The question is, after the experiment is over, what is the probability that the ratio of $H$/$T$ remains the same, i.e. half and half. The tricky thing is, in order to preserve the ratio, we need to flip an $\\mathit{even}$ …",
+  "lean": "theorem main : ∀ r s : ℕ, ∃ h : ℝ,\n    Tendsto (fun m => netGainProbability m r s) atTop (𝓝 h) ∧ Irrational h",
+  "solution": {
+    "problem_id": "mo-119134",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229285",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T21:05:24.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-119134.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "let f (s : ℕ) : ℝ := Real.exp (-1) * ∑' k : ℕ,\n    1 / ((2 : ℝ) ^ (2*k+s) * (k.factorial : ℝ) * ((k+s).factorial : ℝ))\n  ∀ r s : ℕ, Tendsto (fun m => netGainProbability m r s) atTop (𝓝 (f s))"
+    },
+    {
+      "id": "mo-119134.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "let f (s : ℕ) : ℝ := Real.exp (-1) * ∑' k : ℕ,\n    1 / ((2 : ℝ) ^ (2*k+s) * (k.factorial : ℝ) * ((k+s).factorial : ℝ))\n  ∀ a b : ℤ, a ≠ 0 ∨ b ≠ 0 → Irrational ((a:ℝ)*f 0 + (b:ℝ)*f 1)"
+    }
+  ],
+  "enriched_utc": "2026-12-08T21:13:32Z"
+}

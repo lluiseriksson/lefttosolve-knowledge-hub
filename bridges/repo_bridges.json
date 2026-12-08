@@ -1,14 +1,251 @@
 {
-  "updated_utc": "2026-12-08T21:02:18Z",
-  "cycle": 508,
-  "count": 13034,
+  "updated_utc": "2026-12-08T21:15:43Z",
+  "cycle": 509,
+  "count": 13045,
   "items": [
+    {
+      "problem_id": "mo-119134",
+      "title": "Are numbers $h_{r,s} = \\sum_{k} P(r;s;k) \\frac{1}{n^{2k}} \\bigg(1-\\frac{1}{n}\\bigg)^{n-2k}$ irrational?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T21:05:24.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229285",
+      "fields": [
+        "Probability",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_119134",
+      "proofFile": "proofs/mo-119134.lean",
+      "lean_preview": "theorem main : ∀ r s : ℕ, ∃ h : ℝ,\n    Tendsto (fun m => netGainProbability m r s) atTop (𝓝 h) ∧ Irrational h",
+      "open_steps_remaining": [
+        "mo-119134.R1.H2"
+      ],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np"
+      ],
+      "matched_repos": [
+        "affine-subspace-even-quadratic",
+        "grid-nogo-combinatorial-certificates-v2",
+        "iterated-sum-product-dimension-v2",
+        "jsp-000912-divisor-ratio-sum",
+        "paper153-sample-abundance-sharp-thresholds",
+        "sharp-costs-semigroups-forgotten-order-v2"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "Erdos770.erdos_770.parts.i.R2.H2",
+      "title": "Step H2 of Erdős Problem 770 — i",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T21:05:24.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229259",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos770_erdos_770_parts_i_R2",
+      "proofFile": "proofs/Erdos770.erdos_770.parts.i.R2.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "erdős",
+        "prime"
+      ],
+      "matched_repos": [
+        "erdos-107-happy-ending-chirotope-barriers",
+        "jsp-000853-set-mappings",
+        "erdos-101-four-collinear-barriers",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-1053-multiperfect-smoothness-barriers",
+        "erdos-1056-factorial-congruences"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 64
+    },
+    {
+      "problem_id": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H1",
+      "title": "Step H1 of Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T21:05:24.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229229",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos470_erdos_470_variants_odd_weird_10_pow_21_R1_H1_R2_H4_R1_H1_R3_H2_R1",
+      "proofFile": "proofs/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R3.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "prime"
+      ],
+      "matched_repos": [
+        "erdos-101-four-collinear-barriers",
+        "erdos-1053-multiperfect-smoothness-barriers",
+        "erdos-1056-factorial-congruences",
+        "erdos-107-happy-ending-chirotope-barriers",
+        "erdos-1159-projective-blocking-caps",
+        "erdos-12-divisibility-barriers"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "oeis-a290935.R1.H2.R1.H1",
+      "title": "Step H1 of oeis-a290935.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T21:05:24.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219696",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a290935_R1_H2_R1",
+      "proofFile": "proofs/oeis-a290935.R1.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "NLSCritical.NLS_apriori.R1.H2.R1.H3.R1.H2",
+      "title": "Step H2 of NLSCritical.NLS_apriori.R1.H2.R1.H3",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T21:05:24.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229265",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_NLSCritical_NLS_apriori_R1_H2_R1_H3_R1",
+      "proofFile": "proofs/NLSCritical.NLS_apriori.R1.H2.R1.H3.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "jsp-000853-set-mappings",
+        "pde-spectral-energy-cfl-geometry",
+        "symplectic-shadow-energy-geometry"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow.R2.H2",
+      "title": "Step H2 of Pfister's problem on the Pythagoras number of $\\mathbb{R}(X_1, \\dots, X_n)$ — eq two pow",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T21:05:24.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226517",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_PfisterPythagorasNumber_pfister_problem_variants_eq_two_pow_R2",
+      "proofFile": "proofs/PfisterPythagorasNumber.pfister_problem.variants.eq_two_pow.R2.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "mo-409060",
+      "title": "Equivalence of category of internal groups and the category of groups",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T20:55:43.567009+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183689",
+      "fields": [
+        "Group Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_409060",
+      "proofFile": "proofs/mo-409060.lean",
+      "lean_preview": "theorem main :\n    Nonempty (Σ e : Grp (Type u) ≌ GrpCat.{u},\n      e.functor ⋙ forget GrpCat.{u} ≅ Grp.forget (Type u))",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "alternating-product-free-kernels",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "iterated-sum-product-dimension-v2",
+        "jsp-000853-set-mappings",
+        "spin-product-ising-spectral-law-frustration-collapse"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-454235",
+      "title": "Linear system with matrix as a variable",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T20:55:11.78407+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183106",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_454235",
+      "proofFile": "proofs/mo-454235.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (A : Fin n → Matrix (Fin n) (Fin n) ℂ),\n    (∃ U : Matrix (Fin n) (Fin n) ℂ, Uᴴ * U = 1 ∧ ∀ i, U i ᵥ* A i = 0) ↔\n    (∃ P : Fin n → Matrix (Fin n) (Fin n) ℂ,\n      (∀ i, (P i).PosSemidef ∧ (P i).rank ≤ 1 ∧ P i * A i = 0) ∧\n      ∑ i, P i = 1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "tensor"
+      ],
+      "matched_repos": [
+        "permanent-determinant-tensor-rank-chasm",
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "unitary-gate-magic-hadamard-weighing",
+        "choi-tensor-power-positivity-and-indecomposability",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 123
+    },
     {
       "problem_id": "mo-377725",
       "title": "Is the regular representation of a fusion ring a direct sum of all its irreducible representations?",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-08T20:54:08.000Z",
+      "created_at": "2026-12-08T20:54:08.901058+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229258",
       "fields": [
         "General Algebra"
@@ -39,11 +276,112 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-403921",
+      "title": "Structure of $\\bigwedge^{2}_{\\mathbb{Z}}(A)$ with $A$ a local integral domain",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T20:53:56.115464+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182688",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_403921",
+      "proofFile": "proofs/mo-403921.lean",
+      "lean_preview": "theorem main : ∀ (p : ℕ) [Fact p.Prime],\n    (∃ u : ℤ, IsUnit (u : ℤ_[p]) ∧ IsUnit ((u : ℤ_[p]) ^ 4 - 1)) ↔ 7 ≤ p",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ideal",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "cartier-laurent-residue-certificates-v2",
+        "respaldo-riemann-prime-resolvent",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "jrs-antidistinguishability-all-n",
+        "all-r-lorentz-kkt-hamming-turan"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-59026",
+      "title": "Meaning of Cauchy integral theorem - the (co)homology viewpoint",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T20:53:42.68191+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182567",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_59026",
+      "proofFile": "proofs/mo-59026.lean",
+      "lean_preview": "theorem main : ∀ (f : ℂ → ℂ) (c : ℂ) (R : ℝ), 0 ≤ R → ContinuousOn f (Metric.closedBall c R) →\n    (∀ z ∈ Metric.ball c R, DifferentiableAt ℂ f z) → circleIntegral f c R = 0",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "differential-spectral-isoperimetric-geometry",
+        "alon-tarsi-short-cycle-cover",
+        "affine-subspace-even-quadratic",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
+        "exact-reverse-cauchy-schwarz-kantorovich-kms-stolarsky-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 87
+    },
+    {
+      "problem_id": "mo-42815",
+      "title": "How many Hecke operators span the Hecke algebra?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T20:52:10.914693+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179985#proofs/mo-42815.lean",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_42815",
+      "proofFile": "proofs/mo-42815.lean",
+      "lean_preview": "theorem main :\n    ∃ B : ℕ → ℕ → ℕ, Computable₂ B ∧\n      ∀ (Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)),\n        (∃ N : ℕ, 0 < N ∧ CongruenceSubgroup.Gamma N ≤ Γ) →\n        ∀ (k : ℤ), 1 ≤ k →\n          let G := Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) Γ\n          ∀ (f : ModularForm ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix",
+        "modular form",
+        "operator"
+      ],
+      "matched_repos": [
+        "matrix-verification-sharp-constant-and-nonscalar",
+        "affine-subspace-even-quadratic",
+        "complex-seidel-congruence-classes",
+        "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
+        "quantum-k-sudakov-fernique-exact-constant"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 138
+    },
+    {
       "problem_id": "mo-358467",
       "title": "Existence of a maximal rank CR Lie subalgebra",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-08T20:51:15.000Z",
+      "created_at": "2026-12-08T20:51:19.801776+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227485",
       "fields": [
         "Harmonic Analysis",
@@ -78,42 +416,11 @@
       "priority_score": 135
     },
     {
-      "problem_id": "mo-184818",
-      "title": "A 1-D random variable from a random distribution",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-08T20:51:15.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229223",
-      "fields": [
-        "Probability"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_184818",
-      "proofFile": "proofs/mo-184818.lean",
-      "lean_preview": "theorem main : ∀ μ σ sμ sσ : ℝ, 0 < sμ → 0 < sσ →\n    (∀ x, 0 ≤ mixPDF μ σ sμ sσ x) ∧\n    MeasureTheory.Integrable (mixPDF μ σ sμ sσ) ∧\n    ∫ x, mixPDF μ σ sμ sσ x = 1 ∧\n    MeasureTheory.Integrable (fun x => x * mixPDF μ σ sμ sσ x) ∧\n    ∫ x, x * mixPDF μ σ sμ sσ x = μ ∧\n    MeasureTheory.Integrabl",
-      "open_steps_remaining": [],
-      "domains": [
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "information"
-      ],
-      "matched_repos": [
-        "coding-discrete-information-geometry",
-        "jsp-000419-random-poly-max",
-        "quantum-k-sudakov-fernique-exact-constant",
-        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
-        "proper-delay-majorization-finsler-v2"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 99
-    },
-    {
       "problem_id": "oeis-a324275",
       "title": "A324275: Numbers k for which A324274(k) is 0, i.e., starting squares in A324274 that yield a path of infinite length.",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-08T20:51:15.000Z",
+      "created_at": "2026-12-08T20:51:19.093813+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229203",
       "fields": [
         "Number Theory"
@@ -139,6 +446,78 @@
       ],
       "top_repo_score": 6,
       "priority_score": 94
+    },
+    {
+      "problem_id": "oeis-a309027.R1.H2.R1.H1",
+      "title": "Step H1 of oeis-a309027.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T20:51:18.930824+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228950",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a309027_R1_H2_R1",
+      "proofFile": "proofs/oeis-a309027.R1.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "affine-subspace-even-quadratic",
+        "turan-even-mod3"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "oeis-a349956.R1.H2.R1.H1",
+      "title": "Step H1 of oeis-a349956.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T20:51:18.785237+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228983",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a349956_R1_H2_R1",
+      "proofFile": "proofs/oeis-a349956.R1.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "mo-184818",
+      "title": "A 1-D random variable from a random distribution",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T20:51:16.641112+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229223",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_184818",
+      "proofFile": "proofs/mo-184818.lean",
+      "lean_preview": "theorem main : ∀ μ σ sμ sσ : ℝ, 0 < sμ → 0 < sσ →\n    (∀ x, 0 ≤ mixPDF μ σ sμ sσ x) ∧\n    MeasureTheory.Integrable (mixPDF μ σ sμ sσ) ∧\n    ∫ x, mixPDF μ σ sμ sσ x = 1 ∧\n    MeasureTheory.Integrable (fun x => x * mixPDF μ σ sμ sσ x) ∧\n    ∫ x, x * mixPDF μ σ sμ sσ x = μ ∧\n    MeasureTheory.Integrabl",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "information"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "jsp-000419-random-poly-max",
+        "quantum-k-sudakov-fernique-exact-constant",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "proper-delay-majorization-finsler-v2"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
     },
     {
       "problem_id": "Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H4.R1.H4.R1.H3",
@@ -171,52 +550,11 @@
       "priority_score": 55
     },
     {
-      "problem_id": "oeis-a309027.R1.H2.R1.H1",
-      "title": "Step H1 of oeis-a309027.R1.H2",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-08T20:51:15.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228950",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_oeis_a309027_R1_H2_R1",
-      "proofFile": "proofs/oeis-a309027.R1.H2.R1.H1.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [
-        "affine-subspace-even-quadratic",
-        "turan-even-mod3"
-      ],
-      "top_repo_score": 5,
-      "priority_score": 25
-    },
-    {
-      "problem_id": "oeis-a349956.R1.H2.R1.H1",
-      "title": "Step H1 of oeis-a349956.R1.H2",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-08T20:51:15.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228983",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_oeis_a349956_R1_H2_R1",
-      "proofFile": "proofs/oeis-a349956.R1.H2.R1.H1.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [],
-      "top_repo_score": 0,
-      "priority_score": 10
-    },
-    {
       "problem_id": "oeis-a328029",
       "title": "A328029: Lexicographically earliest permutation of [1,2,...,n] maximizing the determinant of an n X n circulant matrix that uses this permu",
       "outcome": "pending",
       "polarity": "disproof",
-      "created_at": "2026-12-08T20:48:08.000Z",
+      "created_at": "2026-12-08T20:48:11.944202+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229181",
       "fields": [
         "Combinatorics"
@@ -244,6 +582,36 @@
       ],
       "top_repo_score": 7,
       "priority_score": 112
+    },
+    {
+      "problem_id": "Erdos366.erdos_366.variants.weaker.R2.H1.R2.H2.R1.H1",
+      "title": "Step H1 of Erdos366.erdos_366.variants.weaker.R2.H1.R2.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T20:44:28.158674+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177460#proofs/Erdos366.erdos_366.variants.weaker.R2.H1.R2.H2.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos366_erdos_366_variants_weaker_R2_H1_R2_H2_R1",
+      "proofFile": "proofs/Erdos366.erdos_366.variants.weaker.R2.H1.R2.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-101-four-collinear-barriers",
+        "erdos-1053-multiperfect-smoothness-barriers",
+        "erdos-1056-factorial-congruences",
+        "erdos-107-happy-ending-chirotope-barriers",
+        "erdos-1159-projective-blocking-caps",
+        "erdos-12-divisibility-barriers"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
     },
     {
       "problem_id": "mo-58408",
@@ -211484,40 +211852,6 @@
       "priority_score": 123
     },
     {
-      "problem_id": "mo-454235",
-      "title": "Linear system with matrix as a variable",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-06T06:06:08.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183106",
-      "fields": [
-        "General Algebra"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_454235",
-      "proofFile": "proofs/mo-454235.lean",
-      "lean_preview": "theorem main : ∀ (n : ℕ) (A : Fin n → Matrix (Fin n) (Fin n) ℂ),\n    (∃ U : Matrix (Fin n) (Fin n) ℂ, Uᴴ * U = 1 ∧ ∀ i, U i ᵥ* A i = 0) ↔\n    (∃ P : Fin n → Matrix (Fin n) (Fin n) ℂ,\n      (∀ i, (P i).PosSemidef ∧ (P i).rank ≤ 1 ∧ P i * A i = 0) ∧\n      ∑ i, P i = 1)",
-      "open_steps_remaining": [],
-      "domains": [
-        "spectral_matrix_operator_pde",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "matrix",
-        "tensor"
-      ],
-      "matched_repos": [
-        "permanent-determinant-tensor-rank-chasm",
-        "matrix-verification-sharp-constant-and-nonscalar",
-        "unitary-gate-magic-hadamard-weighing",
-        "choi-tensor-power-positivity-and-indecomposability",
-        "lean-transfer-matrix",
-        "matrix-logdet-means-resolvent-perron"
-      ],
-      "top_repo_score": 11,
-      "priority_score": 123
-    },
-    {
       "problem_id": "mo-487279",
       "title": "A possible number theoretical interpretation and probability description for certain random variable",
       "outcome": "pending",
@@ -242099,7 +242433,7 @@
       "title": "Linear eta product identities - how many are there?",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-05T16:26:55.000Z",
+      "created_at": "2026-12-05T16:26:10.000Z",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183676",
       "fields": [
         "Combinatorics",

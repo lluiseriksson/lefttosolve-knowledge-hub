@@ -1,0 +1,36 @@
+{
+  "id": "mo-403921",
+  "title": "Structure of $\\bigwedge^{2}_{\\mathbb{Z}}(A)$ with $A$ a local integral domain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/403921",
+  "module": "OMAStatements.S_mo_403921",
+  "file": "statements/mo-403921.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403921.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to see the structure of $\\bigwedge^{2}_{\\mathbb{Z}}(A)$ where $A$ is a local integral domain with small residue field.\n\nLet $A$ be a local integral domain with maximal ideal $M$, residue field $k$ and its group of units $A^{\\times}$. Now we have that $A$ is an $A^{\\times}$-module where the action is multiplication by a square i.e. $u\\cdot a= u^{2}a$ for all $u\\in A^{\\times}$. Then if we consider $\\bigwedge^{2}_{\\mathbb{Z}}(A)$, we have this induces an action of an $A^{\\times}$-module on $\\bigwedge^{2}_{\\mathbb{Z}}(A)$ , which is given by\n\n$$u\\cdot(a\\wedge b)=u^{2}a\\wedge u^{2}b$$.\n\nI am considering the next quotient\n\n$$\\left(\\bigwedge^{2}_{\\mathbb{Z}}(A)\\right)_{A^{\\times}}= \\frac{\\bigwedge^{2}_{\\mathbb{Z}}(A) }{I}$$\n\nwhere $I=\\langle u^{2}a\\wedge u^{2}b - a\\wedge b\\; |\\; u\\in A^{\\times}\\; a,b\\in A\\rangle$ .\n\nSince $A$ is a local integral domain I am trying to figure out whether the quotient is zero or not. My first idea is checking if the ideal $I$ has an unit and if that depends on the size of the residue field $k$.\n\nI was trying some examples of local integral domains $A$ to see if there is something.\n\nFor $A=\\mathbb{Z}_{p}$ ($p$-adic integers) then, if $u\\in …",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime],\n    (∃ u : ℤ, IsUnit (u : ℤ_[p]) ∧ IsUnit ((u : ℤ_[p]) ^ 4 - 1)) ↔ 7 ≤ p",
+  "solution": {
+    "problem_id": "mo-403921",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182688",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T20:53:56.115464+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:13:35Z"
+}

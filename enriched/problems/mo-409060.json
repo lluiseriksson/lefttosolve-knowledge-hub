@@ -1,0 +1,37 @@
+{
+  "id": "mo-409060",
+  "title": "Equivalence of category of internal groups and the category of groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/409060",
+  "module": "OMAStatements.S_mo_409060",
+  "file": "statements/mo-409060.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409060.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is the category of internal groups in set equivalent to the category of groups or isomorphic to it or are they just equal?\n\nWhen we define an internal group in Set since the product is unique only up to isomorphism we will have internal groups that are not in the traditional form of a group. For example, you would have an internal group whose domain of multiplication is {0,1,2,3} and whose underlying set is {0,1}. However, every internal group would be equivalent to an ordinary group. And therefore the category of internal groups in Set would be equivalent to the category of groups.\n\nIf what I have written is true then there are internal groups that are not groups in the traditional sense. So why everywhere you see the definition of internal group as a first example it is said that an internal group in Set is just a group? Do they have this isomorphism in mind?\n\nI would really appreciate it if someone could help me with this. Thank you.",
+  "lean": "theorem main :\n    Nonempty (Σ e : Grp (Type u) ≌ GrpCat.{u},\n      e.functor ⋙ forget GrpCat.{u} ≅ Grp.forget (Type u))",
+  "solution": {
+    "problem_id": "mo-409060",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183689",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T20:55:43.567009+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:13:34Z"
+}
