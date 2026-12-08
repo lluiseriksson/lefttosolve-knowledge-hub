@@ -1,0 +1,36 @@
+{
+  "id": "mo-378279",
+  "title": "Euler function summation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/378279",
+  "module": "OMAStatements.S_mo_378279",
+  "file": "statements/mo-378279.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-378279.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Haw can I estimate\n$$\n\\min_{q\\le\\sqrt{x}}\\frac{x}{q}\\sum_{\\substack{1\\le a<q,\\\\(a,q)=1}}\\sum_{\\substack{1\\le b<a,\\\\ (b,a)=1}} \\frac{\\varphi(a+bq)}{a(a+bq)},\n$$\nwhere $\\varphi(n)$ is Euler Totient function, as $x$ goes to infinity?",
+  "lean": "theorem main : ∀ x : ℕ, 1 ≤ x → E x 1 = 0 ∧ 1 ≤ Nat.sqrt x ∧\n    ∀ q : ℕ, 0 ≤ E x q",
+  "solution": {
+    "problem_id": "mo-378279",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206501",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:34:22.985939+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T10:19:56Z"
+}

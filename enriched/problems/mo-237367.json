@@ -1,0 +1,36 @@
+{
+  "id": "mo-237367",
+  "title": "Construction of a random variable",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/237367",
+  "module": "OMAStatements.S_mo_237367",
+  "file": "statements/mo-237367.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-237367.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm reading Dirichlet Forms and Symmetric Markov Processes by M. Fukushima, Y. Oshima, and M. Takeda. In Appendix A.2, where they discuss the construction of a random variable, there is the statement:\n\n \"..., we need a non-negative random variable $Z(\\omega)$ on\n $(\\Omega,\\mathcal{M},P_{x})$ which is of exponential distribution with\n mean $1$; independent of $(X_{t})_{t \\ge 0}$ under $P_{x}$ for every\n $x \\in S$ satisfying $Z(\\theta_{s}(\\omega))=(Z(\\omega)-s)\\vee 0$.\"\n\nIn the statement, $(\\Omega, \\mathcal{M}, (X_{t})_{t \\ge 0}, (P_{x})_{x \\in S})$ is a Hunt process with state space $S$ and $(\\theta_{t})_{t \\ge 0}$ is a shift operator of this Hunt process.\n\nThis book says, \n\n \"This requirement is fulfilled by replacing $\\Omega$ by its direct\n with $[0,\\infty)$ if necessary. To see this, let $Z(\\xi)$ be a\n non-negative random variable on $([0,\\infty), \\mathcal{B}([0,\\infty)),\n \\lambda)$ of exponent distribution with mean $1$; $\\lambda(\\left\\{ \\xi\n \\ge 0; Z(\\xi) >a \\right\\})=e^{-a}$, $\\forall a \\ge 0$. We can consider\n the functions $X_{t},\\theta_{t}$ and $Z$ as function on $\\Omega\n \\otimes [0,\\infty)$ by putting $X_{t}(\\omega,\\xi)=X_{t}(\\omega),\n \\theta_{t}(\\omega …",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (θ : ℝ≥0 → Ω → Ω),\n    ∃ Z : Ω × ℝ≥0 → ℝ≥0, Measurable Z ∧\n      (∀ μ : Measure Ω, IsProbabilityMeasure μ →\n        IndepFun Prod.fst Z (μ.prod clockMeasure) ∧\n          ∀ a : ℝ≥0, (μ.prod clockMeasure) {p | a < Z p} =\n            ENNReal.ofReal (Real.exp (-(a : ℝ)))) ∧\n      ∀ (s : ℝ≥0) (ω : Ω) (ξ : ℝ≥0), Z (θ s ω, ξ - s) = Z (ω, ξ) - s",
+  "solution": {
+    "problem_id": "mo-237367",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206444",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:34:30.497718+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T10:20:00Z"
+}

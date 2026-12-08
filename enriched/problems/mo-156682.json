@@ -1,0 +1,36 @@
+{
+  "id": "mo-156682",
+  "title": "Fusion pattern in a cyclic subgroup of order 8",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/156682",
+  "module": "OMAStatements.S_mo_156682",
+  "file": "statements/mo-156682.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-156682.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Can a finite simple group $G$ have an element $x$ of order 8 such that $x^2$ is conjugate to $x^{-2}$ but $x$ is not conjugate to any element of $\\{x^3,x^5,x^7\\}$?\n\nIn other words, does this fusion pattern force a normal subgroup of index 2?\n\nEdit: Noam Elkies gave an example with no normal subgroup of index 2. In his example, the Sylow 2-subgroups have non-trivial proper strongly closed subgroups (direct factors). Is there a non-simple example that at least has no strongly closed subgroups?\n\nI believe any counterexample $G$ has a Sylow 2-subgroup of order at least 128, and $G$ has order at least $10^{10}$. There might be a simple group out there that just works, but I don't think it is in the ATLAS's character tables, and I don't think it is very small.\n\nI believe simple transfer arguments are doomed to fail (examples show $x \\in P \\cap [G,G]$ can occur with this fusion pattern, even though I've always had $P \\cap [G,G] < P$), but I would love to see a technique similar to transfer that works.\n\nSuch an argument would be difficult since in Noam Elkies's example, $P$ is its own hyperfocal subgroup and $P$ has no fusion-normal subgroups (though $P_1 \\times 1$ and $1 \\times P_2$ are …",
+  "lean": "theorem main :\n    ∃ (G : Type) (_ : Group G) (_ : Finite G), IsSimpleGroup G ∧\n      ∃ x : G, orderOf x = 8 ∧ IsConj (x ^ 2) (x ^ 2)⁻¹ ∧\n        ¬ IsConj x (x ^ 3) ∧ ¬ IsConj x (x ^ 5) ∧ ¬ IsConj x (x ^ 7)",
+  "solution": {
+    "problem_id": "mo-156682",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226267",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T09:26:36.212477+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T10:19:54Z"
+}

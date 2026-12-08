@@ -1,0 +1,37 @@
+{
+  "id": "mo-363264",
+  "title": "Distributivity of certain infinite products",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/363264",
+  "module": "OMAStatements.S_mo_363264",
+  "file": "statements/mo-363264.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363264.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a sequence of posets $\\{\\mathbb P_n : n\\in\\omega\\}$ such that for each $n$, $\\mathbb P_{n+1}$ is $|\\mathbb P_n|^+$-distributive. Is $\\prod_{n>0} \\mathbb P_n$ necessarily $|\\mathbb P_0|$-distributive?",
+  "lean": "theorem main :\n    ¬ ∀ P : ℕ → PartOrd.{0},\n      (∀ n, distributive (P (n + 1)) (Order.succ (Cardinal.mk (P n)))) →\n      distributive ((n : ℕ) → P (n + 1)) (Cardinal.mk (P 0))",
+  "solution": {
+    "problem_id": "mo-363264",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206440",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:34:25.393326+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T10:20:17Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-265241",
+  "title": "Isotropy symmetric holomorphic functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/265241",
+  "module": "OMAStatements.S_mo_265241",
+  "file": "statements/mo-265241.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265241.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a bounded homogeneous domain in $\\mathbb{C}^{n}$ and let $z\\in G$.\n\nAssume that $f$ is a holomorphic function on $G$, which is isotropy symmetric, i.e. $f\\circ \\varphi=f$ for any biholomorphism $\\varphi:G\\to G$, such that $\\varphi(z)=z$.\n\nQ1. Is it true that $f$ is a constant function?\n\nSeems to be true for a ball. Note, that the isotropy group of a bounded homogeneous domain is not trivial, as proven here. Edit: due to Holonomia's comment this is true for bounded symmetric domains and false in general. Hence, let me restate the second question:\n\nQ2. Can we characterize bounded symmetric domains as such that any isotropy-invariant holomorphic function on them must be a constant?\n\nNote, that any bounded homogeneous domain can be viewed as a Siegel domain of genus 2, but for a point of a form $(w,0)$ isotropy includes maps $(z,w)\\to (z,e^{i\\theta}w)$, and so any isotropy-symmetric holomorphic function must be independent of second variable. Thus it is enough to answer Q1 and Q2 only for tube domains.\n\n__\n\nQ3. Is there any symmetry condition such that a holomorphic function which satisfy this condition must be a constant?",
+  "lean": "theorem main : ∀ (n : ℕ) (G : Set (Space n)) (z : Space n),\n    IsOpen G → IsPreconnected G → Bornology.IsBounded G → z ∈ G →\n    (∀ x ∈ G, ∀ y ∈ G, ∃ φ, IsBiholomorphism G φ ∧ φ x = y) →\n    (∀ a : ℂ, ‖a‖ = 1 → MapsTo (rotation z a) G G) →\n    ∀ f : Space n → ℂ, AnalyticOnNhd ℂ f G →\n      (∀ φ, IsBiholomorphism G φ → φ z = z → ∀ x ∈ G, f (φ x) = f x) →\n      ∀ x ∈ G, f x = f z",
+  "solution": {
+    "problem_id": "mo-265241",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206584",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:34:28.143254+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T10:20:08Z"
+}

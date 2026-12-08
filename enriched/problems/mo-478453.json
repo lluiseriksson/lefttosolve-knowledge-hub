@@ -1,0 +1,36 @@
+{
+  "id": "mo-478453",
+  "title": "Test probability distributions increasing in convex order on $\\mathbb R^2$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/478453",
+  "module": "OMAStatements.S_mo_478453",
+  "file": "statements/mo-478453.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478453.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Two probability distributions $\\mu, \\nu$ on $\\mathbb R^d$ are said to be increasing in convex order if\n\n$$\\int_{\\mathbb R^d} |x|\\mu(dx) + \\int_{\\mathbb R^d} |x|\\nu(dx)<\\infty$$\n\nand\n\n$$\\int_{\\mathbb R^d} f(x)\\mu(dx) \\le \\int_{\\mathbb R^d} f(x)\\nu(dx),\\quad \\mbox{for all convex function } f:\\mathbb R^d\\to\\mathbb R \\mbox{ of linear growth}.$$\n\nIt is known that for $d=1$, $\\mu, \\nu$ are increasing in convex order iff\n\n$$\\int_{\\mathbb R} (x-K)^+\\mu(dx) \\le \\int_{\\mathbb R} (x-K)^+\\nu(dx),\\quad \\mbox{for all } K\\in\\mathbb R.$$\n\nFor $d=2$, do we still have a similar class of test functions (instead of all convex functions) ensuring that $\\mu, \\nu$ are increasing in convex order?",
+  "lean": "theorem main :\n    ∀ (μ ν : Measure Plane) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν],\n      Integrable (fun x : Plane => ‖x‖) μ →\n      Integrable (fun x : Plane => ‖x‖) ν →\n      ((∀ f : Plane → ℝ, ConvexOn ℝ univ f → LinearGrowth f →\n          (∫ x, f x ∂μ) ≤ ∫ x, f x ∂ν) ↔\n        ∀ (l : ℕ → Plane →L[ℝ] ℝ) (c : ℕ → ℝ) (n : ℕ),\n          (∫ x, affineMax l c n x ∂μ) ≤ ∫ x, affineMax l c n x ∂ν)",
+  "solution": {
+    "problem_id": "mo-478453",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206620",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:34:25.607664+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T10:20:15Z"
+}

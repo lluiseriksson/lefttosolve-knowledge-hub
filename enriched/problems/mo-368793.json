@@ -1,0 +1,37 @@
+{
+  "id": "mo-368793",
+  "title": "Logarithmic Darboux theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/368793",
+  "module": "OMAStatements.S_mo_368793",
+  "file": "statements/mo-368793.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368793.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth complex analytic manifold and $D$ be a normal crossing divisor. Suppose that there is a complex analytic logarithmic symplectic structure on $X$.\n\nIs there a Darboux like theorem that says that the complex analytic log symplectic form on a neighbourhood of a point is $\\sum_{i=1}^r \\frac{dx_i}{x_i}\\wedge dx_{i+r}+\\sum_{j=1}^{2(n-r)-1} dx_{2r+j}\\wedge dx_{2r+j+1}$, where $\\{x_i\\}$'s are some local complex coordinates of $X$ and the divisor is given by the vanishing locus of $x_1\\cdots x_r$?\n\nIf this is a known result an explanation or a reference of the proof will be very helpful.",
+  "lean": "theorem main :\n (∀ p u v : P, ¬ crossing p →\n   omega p (u.1 / p.1, u.2 / p.2) (v.1 / p.1, v.2 / p.2) =\n   (u.1 * v.2 - u.2 * v.1) / (p.1 * p.2)) ∧\n (∀ u v : P, AnalyticAt ℂ (fun p => omega p u v) 0) ∧\n (∀ p u : P, omega p u u = 0) ∧\n (∀ p u : P, (∀ v, omega p u v = 0) → u = 0) ∧\n ¬ ((∀ᶠ p in 𝓝 (0 : P), ¬ crossing p) ∨\n ∃ (f : P → ℂ) (L : P →L[ℂ] ℂ), AnalyticAt ℂ f 0 ∧ HasFDerivAt f L 0 ∧ L ≠ 0 ∧\n (∀ᶠ p in 𝓝 (0 : P), crossing p ↔ f p = 0))",
+  "solution": {
+    "problem_id": "mo-368793",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226263",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T09:26:36.311429+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T10:19:57Z"
+}

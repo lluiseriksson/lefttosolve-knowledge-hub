@@ -1,0 +1,36 @@
+{
+  "id": "mo-431352",
+  "title": "Extending $G$-closed sets to permutation bases of a permutation $RG$-module",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/431352",
+  "module": "OMAStatements.S_mo_431352",
+  "file": "statements/mo-431352.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-431352.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm curious if there are any papers or results about the following scenario:\n\nLet $R$ be a commutative ring (I'm interested in particular in the $R = \\mathbb{Z}$ case, but fields are okay too), $G$ a finite group, and $M$ be a finitely generated permutation $RG$-module. Suppose\n$\\mathcal{B}$ is a set of $R$-linearly independent elements of $M$\nwhich is closed under $G$-multiplication. What properties must be satisfied by $\\mathcal{B}$ for $\\mathcal{B}$ to be extendable to a permutation basis of $M$?\n\nI have some specific cases for when I know a set of this form can be extended to a full permutation basis, and there are plenty of counterexamples one can cook up where a set cannot be extended, but I'm wondering if this has been studied in greater detail. I wasn't able to find anything on a first pass, but this seems like something that likely has been studied before, and such results would help me extend some results to much greater generality!\n\nI wonder as well if there are any analogous results for, in the case where $R$ is a finite field, $p$-permutation modules, i.e. considering $M$ as a permutation $RP$-module for some Sylow $p$-subgroup $P\\leq G$.",
+  "lean": "theorem main : ∀ (R G M : Type*) [CommRing R] [Group G] [Finite G]\n    [AddCommGroup M] [Module R M] [Module.Finite R M]\n    (ρ : Representation R G M),\n    (∃ A, PermutationBasis ρ A ⊤) →\n    ∀ B : Set M, Stable ρ B → LinearIndepOn R id B → (\n      (∃ A : Set M, B ⊆ A ∧ PermutationBasis ρ A ⊤) ↔\n        ∃ (N : Submodule R M) (C : Set M),\n          IsCompl (Submodule.span R B) N ∧ PermutationBasis ρ C N)",
+  "solution": {
+    "problem_id": "mo-431352",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206585",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:34:22.883919+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T10:20:25Z"
+}

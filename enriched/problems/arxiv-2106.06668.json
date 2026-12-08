@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2106.06668",
+  "title": "Spherical CR uniformization of the magic 3-manifold",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2106.06668",
+  "module": "OMAStatements.S_arxiv_2106_06668",
+  "file": "statements/arxiv-2106.06668.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2106.06668.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "These results support our conjecture that the 3-manifold at infinity of the complex hyperbolic triangle group $Δ_{3,n,m;\\infty}$ is the one-cusped hyperbolic 3-manifold from the \"magic\" $6_1^3$ via Dehn fillings with filling slopes $(n-2)$ and $(m-2)$ on the first two cusps of it.\n\nWe show the 3-manifold at infinity of the complex hyperbolic triangle group $Δ_{3,\\infty,\\infty;\\infty}$ is the three-cusped \"magic\" 3-manifold $6_1^3$. We also show the 3-manifold at infinity of the complex hyperbolic triangle group $Δ_{3,4,\\infty;\\infty}$ is the two-cusped 3-manifold $m295$ in the Snappy Census, which is a 3-manifold obtained by Dehn filling on one cusp of $6_1^3$. In particular, hyperbolic 3-manifolds $6_1^3$ and $m295$ admit spherical CR uniformizations. These results support our conjecture that the 3-manifold at infinity of the complex hyperbolic triangle group $Δ_{3,n,m;\\infty}$ is the one-cusped hyperbolic 3-manifold from the \"magic\" $6_1^3$ via Dehn fillings with filling slopes $(n-2)$ and $(m-2)$ on the first two cusps of it.",
+  "lean": "theorem main : Pairwise (fun j k => Disjoint (plusSphere j) (plusSphere k)) ∧\n    Pairwise (fun j k => Disjoint (minusSphere j) (minusSphere k))",
+  "solution": {
+    "problem_id": "arxiv-2106.06668",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19887#proofs/arxiv-2106.06668.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T10:28:06.4445+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T10:20:27Z"
+}

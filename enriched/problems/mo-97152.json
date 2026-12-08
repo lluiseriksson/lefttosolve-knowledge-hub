@@ -1,0 +1,36 @@
+{
+  "id": "mo-97152",
+  "title": "An algorithm for checking if a nonlinear function f is always positive",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/97152",
+  "module": "OMAStatements.S_mo_97152",
+  "file": "statements/mo-97152.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-97152.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there an algorithm to check if a given (possibly nonlinear) function f is always positive?\n\nThe idea that I currently have is to find the roots of the function (using newton-raphson algorithm or similar techniques, see http://en.wikipedia.org/wiki/Root-finding_algorithm) and check for derivatives, or finding the minimum of f, but they don't seems to be the best solution to this problem, also there are a lot of convergence issues with root finding algorithms.\n\nFor example, in Maple, function verify can do this, but I need to implement it in my own program. Maple Help on verify: http://www.maplesoft.com/support/help/Maple/view.aspx?path=verify/function_shells Maple example: assume(x,'real'); verify(x^2+1,0,'greater_than' ); --> returns true, since for every x we have x^2+1 > 0\n\nMirror question on stack-exchange: https://stackoverflow.com/questions/10625585/an-algorithm-for-checking-if-a-nonlinear-function-f-is-always-positive\n\n[edit] Some background on the question: \nThe function $f$ is the right hand-side differential nonlinear model for a circuit. A nonlinear circuit can be modeled as a set of ordinary differential equations by applying modified nodal analysis (MNA), for sake …",
+  "lean": "theorem main : ¬ ∃ tester : Code, ∀ c : Code, ∀ f : ℝ → ℝ,\n    ContinuousOn f (Set.Icc 0 1) → Represents c f →\n    (1 ∈ tester.eval (Encodable.encode c) ∧\n      ∀ x ∈ Set.Icc (0 : ℝ) 1, 0 < f x) ∨\n    (0 ∈ tester.eval (Encodable.encode c) ∧\n      ¬ ∀ x ∈ Set.Icc (0 : ℝ) 1, 0 < f x)",
+  "solution": {
+    "problem_id": "mo-97152",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206485",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:34:30.111481+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T10:20:02Z"
+}
