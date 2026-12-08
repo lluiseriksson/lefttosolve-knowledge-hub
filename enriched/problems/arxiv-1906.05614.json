@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1906.05614",
+  "title": "An Asymmetric Random Rado Theorem: 1-statement",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1906.05614",
+  "module": "OMAStatements.S_arxiv_1906_05614",
+  "file": "statements/arxiv-1906.05614.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1906.05614.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that our $1$-statement in fact unveils the threshold for the asymmetric random Rado property, yielding a counterpart to the so-called {\\em Kohayakawa-Kreuter conjecture} concerning the threshold for the asymmetric random Ramsey problem in graphs.\n\nA classical result by Rado characterises the so-called partition-regular matrices $A$, i.e.\\ those matrices $A$ for which any finite colouring of the positive integers yields a monochromatic solution to the equation $Ax=0$. We study the {\\sl asymmetric} random Rado problem for the (binomial) random set $[n]_p$ in which one seeks to determine the threshold for the property that any $r$-colouring, $r \\geq 2$, of the random set has a colour $i \\in [r]$ admitting a solution for the matrical equation $A_i x = 0$, where $A_1,\\ldots,A_r$ are predetermined partition-regular matrices pre-assigned to the colours involved. We prove a $1$-statement for the asymmetric random Rado property. In the symmetric setting our result retrieves the $1$-statement of the {\\sl symmetric} random Rado theorem established in a combination of results by Rödl and Ruciński~\\cite{RR97} and by Friedgut, Rödl and Schacht~\\cite{FRS10}. We conjecture that our $1$-statement in fact unveils the threshold for the asymmetric random Rado property, yielding a counterpart to the so-called {\\em Kohayakawa-Kreuter …",
+  "lean": "theorem main : ∀ (r : ℕ) (rows cols : Fin (r + 2) → ℕ)\n    (A : ∀ i : Fin (r + 2), Matrix (Fin (rows i)) (Fin (cols i)) ℤ),\n    (∀ i, IsRadoMatrix (A i)) →\n    (∀ i j, i ≤ j → density (A j) ≤ density (A i)) →\n    ∃ c C : ℝ, 0 < c ∧ c < C ∧\n      ∀ p : ℕ → Set.Icc (0 : ℝ) 1,\n        let exponent := -(asymmetricDensity (A 0) (A 1))⁻¹\n        let prob := fun n : ℕ => radoProbability A n (p n).val\n        ((∀ᶠ (n : ℕ) in atTop, C * (n : ℝ) ^ exponent ≤ (p n).val) →\n          Tendsto prob atTop (nhds 1)) ∧\n        ((∀ᶠ (n : ℕ) in atTop, (p n).val ≤ c * (n : ℝ) ^ exponent) →\n          Tendsto prob atTop (nhds 0))",
+  "solution": {
+    "problem_id": "arxiv-1906.05614",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222888",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-08T00:06:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:14:03Z"
+}

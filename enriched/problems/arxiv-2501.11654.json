@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2501.11654",
+  "title": "Helicity-preserving finite element discretization for magnetic relaxation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2501.11654",
+  "module": "OMAStatements.S_arxiv_2501_11654",
+  "file": "statements/arxiv-2501.11654.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2501.11654.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Parker conjecture, which explores whether magnetic fields in perfectly conducting plasmas can develop tangential discontinuities during magnetic relaxation, remains an open question in astrophysics.\n\nThe Parker conjecture, which explores whether magnetic fields in perfectly conducting plasmas can develop tangential discontinuities during magnetic relaxation, remains an open question in astrophysics. Helicity conservation provides a topological barrier during relaxation, preventing topologically nontrivial initial data relaxing to trivial solutions; preserving this mechanism discretely over long time periods is therefore crucial for numerical simulation. This work presents an energy- and helicity-preserving finite element discretization for the magneto-frictional system for investigating the Parker conjecture. The algorithm preserves a discrete version of the topological barrier and a discrete Arnold inequality. We also propose extensions of the notion of helicity and the Arnold inequality to certain kinds of topologically nontrivial domains. Numerical experiments demonstrate that helicity preservation is crucial in obtaining physically meaningful simulations of magnetic relaxation, providing an example where structure-preserving schemes are necessary.",
+  "lean": "theorem main : ∀ {Hcurl Hdiv Hvol : Type*}\n    [NormedAddCommGroup Hcurl] [NormedSpace ℝ Hcurl]\n    [NormedAddCommGroup Hdiv] [InnerProductSpace ℝ Hdiv]\n    [NormedAddCommGroup Hvol] [NormedSpace ℝ Hvol]\n    (curl : Hcurl →L[ℝ] Hdiv) (div : Hdiv →L[ℝ] Hvol)\n    (hcomplex : ∀ e, div (curl e) = 0)\n    (hexact : ∀ b, div b = 0 → ∃ a, curl a = b)\n    (B : ℝ → Hdiv) (E : ℝ → Hcurl) (dB : ℝ → Hdiv)\n    (B₀ : Hdiv) (hB₀ : B 0 = B₀) (hdiv₀ : div B₀ = 0)\n    (hderiv : ∀ t ∈ Ici 0, HasDerivWithinAt B (dB t) (Ici 0) t)\n    (hweak : ∀ t ∈ Ici 0, ∀ C : Hdiv, ⟪dB t, C⟫_ℝ + ⟪curl (E t), C⟫_ℝ = 0),\n    ∀ t ∈ Ici 0, dB t + curl (E t) = 0 ∧\n      div (B t) = div B₀ ∧ div (B t) = 0 ∧ ∃ A, curl A = B t",
+  "solution": {
+    "problem_id": "arxiv-2501.11654",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208640",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T13:07:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:14:15Z"
+}

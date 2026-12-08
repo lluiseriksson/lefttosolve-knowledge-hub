@@ -1,0 +1,36 @@
+{
+  "id": "mo-80532",
+  "title": "Maximum graph cut in directed planar graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/80532",
+  "module": "OMAStatements.S_mo_80532",
+  "file": "statements/mo-80532.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-80532.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Maxcuts are known to be NP-hard. Maxcuts in undirected planar graphs are known to be P.\n\nI think I've seen somewhere an approximate solution to maxcuts in directed planar graphs but I've never heard of an exact algorithm. And I've never seen the answear if it is NP or not.\n\nSo is this problem solvable in polynomial time?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (A : Finset (Fin n × Fin n)),\n  (∀ e ∈ A, e.1 ≠ e.2 ∧ e.swap ∉ A) →\n  (Planar A → Planar (gadget A)) ∧\n  (gadget A).card ≤ 2*A.card+n ∧\n  let offset := ∑ v : Fin n, out A v - 1\n  ∀ k : ℕ,\n    ((∃ s : Finset (LeafVertex n), k + offset ≤ cut (gadget A) s) ↔\n     (∃ s : Finset (Fin n), k ≤ s.card ∧ ∀ e ∈ A, e.1 ∉ s ∨ e.2 ∉ s)) ∧\n    (∀ s : Finset (Fin n),\n      (∃ t : Finset (LeafVertex n), projects s t ∧ cut (gadget A) t = compensated A s) ∧\n      (∀ t : Finset (LeafVertex n), projects s t → cut (gadget A) t ≤ compensated A s))",
+  "solution": {
+    "problem_id": "mo-80532",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222899",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T00:06:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:13:50Z"
+}

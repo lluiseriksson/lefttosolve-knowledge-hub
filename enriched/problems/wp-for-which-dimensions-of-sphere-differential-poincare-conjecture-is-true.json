@@ -1,0 +1,36 @@
+{
+  "id": "wp-for-which-dimensions-of-sphere-differential-poincare-conjecture-is-true",
+  "title": "For which dimensions of sphere differential Poincaré conjecture is true?",
+  "source": "Wikipedia list (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 80,
+  "points": 96,
+  "ref": "https://en.wikipedia.org/wiki/generalized_Poincaré_conjecture",
+  "module": "OMAStatements.S_wp_for_which_dimensions_of_sphere_differential_poincare_conjecture_is_true",
+  "file": "statements/wp-for-which-dimensions-of-sphere-differential-poincare-conjecture-is-true.lean",
+  "line": 0,
+  "proofFile": "proofs/wp-for-which-dimensions-of-sphere-differential-poincare-conjecture-is-true.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    {n : ℕ | DifferentialPoincareConjecture n} = {1, 2, 3, 5, 6, 12, 56, 61} ∨\n    {n : ℕ | DifferentialPoincareConjecture n} = {1, 2, 3, 4, 5, 6, 12, 56, 61}",
+  "solution": {
+    "problem_id": "wp-for-which-dimensions-of-sphere-differential-poincare-conjecture-is-true",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222823",
+    "points": 96,
+    "contributors": null,
+    "created_at": "2026-12-08T00:06:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:13:53Z"
+}

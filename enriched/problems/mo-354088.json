@@ -1,0 +1,36 @@
+{
+  "id": "mo-354088",
+  "title": "Number of $O_K$-submodules of given index (or given elementary divisors)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/354088",
+  "module": "OMAStatements.S_mo_354088",
+  "file": "statements/mo-354088.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354088.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K / \\mathbb{Q}$ be any number field, and $O_K$ its ring of integers. Consider the $O_K$- submodule $M := O_K^d = \\{(x_1, \\ldots, x_d):x_i \\in O_K\\}$, and choose integral ideals $I_1 \\subseteq \\ldots \\subseteq I_d$. Now the question is: how many distinct $O_K$-submodules $N$ does $M$ have such that $M/N \\cong O_K/I_1 \\oplus \\ldots \\oplus O_K/I_d$?\n\nThis is probably elementary, but stripped of all the conveniences I have in case $K=\\mathbb{Q}$, I am not sure how to proceed without invoking too much theory.",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [NumberField K] (d : ℕ)\n    (I : Fin d → Ideal (𝓞 K)) (_ : Monotone I),\n    let R := 𝓞 K\n    let Q := (i : Fin d) → R ⧸ I i\n    Cardinal.mk {N : Submodule R (Fin d → R) //\n      Nonempty (((Fin d → R) ⧸ N) ≃ₗ[R] Q)} *\n      Cardinal.mk (Q ≃ₗ[R] Q) =\n    Cardinal.mk {v : Fin d → Q // Submodule.span R (Set.range v) = ⊤}",
+  "solution": {
+    "problem_id": "mo-354088",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208649",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:07:14.488152+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:14:13Z"
+}

@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 449,
-  "last_cycle_utc": "2026-12-08T00:02:53Z",
-  "last_total_solved": 49763,
+  "cycles_run": 450,
+  "last_cycle_utc": "2026-12-08T00:19:57Z",
+  "last_total_solved": 49784,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16529,
+    "pending": 16539,
     "misstated": 1927,
     "known": 8468,
     "warmup": 82,
-    "step": 19664
+    "step": 19675
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -754,6 +754,7 @@
     "ClassNumberProblem.class_number_problem.variants.imaginary",
     "ClaudesCycles.cube_hamiltonian_arc_decomposition_even",
     "ClaudesCycles.cube_hamiltonian_arc_decomposition_impossible_m2",
+    "CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R2.H2",
     "CohenLenstraHeuristics.cohen_lenstra_imaginary_quadratic_p_sylow_conjecture.R3.H3",
     "CohenLenstraHeuristics.cohen_lenstra_real_quadratic_p_sylow_conjecture.R1.H1",
     "CollatzConjecture.collatz_conjecture.R1.H1.R1.H1.R1.H1",
@@ -6522,6 +6523,7 @@
     "Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H2.R3.H2.R3.H2",
     "Erdos1052.erdos_1052.R2.H2.R1.H3.R3.H2.R3.H2.R3.H3",
     "Erdos1052.erdos_1052.R2.H2.R2.H1.R1.H1.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1",
+    "Erdos1052.erdos_1052.R2.H2.R2.H1.R1.H1.R1.H1.R1.H2.R3.H1",
     "Erdos1052.erdos_1052.R2.H2.R2.H1.R1.H1.R1.H1.R1.H2.R3.H2",
     "Erdos1052.erdos_1052.R2.H2.R2.H1.R1.H1.R1.H1.R1.H2.R3.H3",
     "Erdos1052.erdos_1052.R2.H2.R2.H1.R1.H1.R1.H1.R2.H1",
@@ -7524,8 +7526,11 @@
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H4.R1.H3",
+    "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2",
+    "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H3",
+    "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H3",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1.H2",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2",
@@ -7533,6 +7538,7 @@
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H1.R1.H1",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3",
+    "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.R1.H1",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.R1.H3",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H1.R1.H3",
@@ -17811,6 +17817,7 @@
     "arxiv-1906.01229",
     "arxiv-1906.01636",
     "arxiv-1906.02623",
+    "arxiv-1906.05614",
     "arxiv-1906.05798.R1.H1",
     "arxiv-1906.06174",
     "arxiv-1906.06192",
@@ -21015,6 +21022,7 @@
     "mo-141603",
     "mo-141686",
     "mo-141774",
+    "mo-141797",
     "mo-141868",
     "mo-14189",
     "mo-141895",
@@ -21455,6 +21463,7 @@
     "mo-161311",
     "mo-161315",
     "mo-161366",
+    "mo-161381",
     "mo-161445",
     "mo-161481",
     "mo-161529",
@@ -23098,6 +23107,7 @@
     "mo-227828",
     "mo-227865",
     "mo-227873",
+    "mo-227924",
     "mo-227954",
     "mo-227959",
     "mo-227986",
@@ -26479,6 +26489,7 @@
     "mo-326790",
     "mo-326838",
     "mo-326843",
+    "mo-326854",
     "mo-326890",
     "mo-326903",
     "mo-326914",
@@ -30413,6 +30424,7 @@
     "mo-432854",
     "mo-432901",
     "mo-432947",
+    "mo-432958",
     "mo-432960",
     "mo-432968",
     "mo-432995",
@@ -32691,6 +32703,7 @@
     "mo-495160",
     "mo-495185",
     "mo-495186",
+    "mo-495190.R1.H1.R1.H3",
     "mo-495205",
     "mo-495234",
     "mo-495264",
@@ -33796,6 +33809,7 @@
     "mo-80285",
     "mo-80340",
     "mo-80373",
+    "mo-80532",
     "mo-80562",
     "mo-80619",
     "mo-80683",
@@ -40937,6 +40951,7 @@
     "oeis-a225887",
     "oeis-a225894",
     "oeis-a225895",
+    "oeis-a225913",
     "oeis-a225919",
     "oeis-a225921",
     "oeis-a225922",
@@ -42251,6 +42266,7 @@
     "oeis-a253975",
     "oeis-a254007",
     "oeis-a254041.R1.H1",
+    "oeis-a254041.R1.H2.R1.H1",
     "oeis-a254067",
     "oeis-a254068.R1.H1",
     "oeis-a254074",
@@ -47665,6 +47681,7 @@
     "oeis-a357741.R1.H1",
     "oeis-a357741.R2.H2.R1.H1",
     "oeis-a357741.R2.H4.R1.H2",
+    "oeis-a357741.R2.H4.R1.H3",
     "oeis-a357777",
     "oeis-a357825",
     "oeis-a357958",
@@ -49778,6 +49795,8 @@
     "wp-fatou-conjecture.R1.H1",
     "wp-fatou-conjecture.R1.H2.R1.H1",
     "wp-finding-a-function-to-model-n-step-self-avoiding-walks.R1.H1.R1.H1",
+    "wp-first-order-theories",
+    "wp-for-which-dimensions-of-sphere-differential-poincare-conjecture-is-true",
     "wp-for-which-number-fields-does-hilbert-s-tenth-problem-hold.R1.H1",
     "wp-frankl-conjecture.R1.H1",
     "wp-frankl-conjecture.R1.H2.R1.H1",
@@ -50003,21 +50022,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R2.H3"
   ],
   "cycle_history": [
-    {
-      "cycle": 350,
-      "utc": "2026-12-06T19:36:31Z",
-      "total_solved": 45225,
-      "new_absorbed": 17,
-      "enriched_now": 30,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 14442,
-        "misstated": 1926,
-        "known": 8197,
-        "warmup": 82,
-        "step": 17485
-      }
-    },
     {
       "cycle": 351,
       "utc": "2026-12-06T19:47:43Z",
@@ -51501,6 +51505,21 @@
         "known": 8468,
         "warmup": 82,
         "step": 19664
+      }
+    },
+    {
+      "cycle": 450,
+      "utc": "2026-12-08T00:19:57Z",
+      "total_solved": 49784,
+      "new_absorbed": 19,
+      "enriched_now": 34,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16539,
+        "misstated": 1927,
+        "known": 8468,
+        "warmup": 82,
+        "step": 19675
       }
     }
   ]

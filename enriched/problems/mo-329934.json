@@ -1,0 +1,37 @@
+{
+  "id": "mo-329934",
+  "title": "direct limit in locally convex modules and continuous map",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/329934",
+  "module": "OMAStatements.S_mo_329934",
+  "file": "statements/mo-329934.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-329934.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let we have short exact sequences of LCM over LC algebra $A$ with continuous linear maps\n$$\n0\\to B_j\\;{\\xrightarrow {\\ f_j\\ }}\\;C_j\\;{\\xrightarrow {\\ g_j\\ }}\\;D_j\\to 0.\n$$\nWe can take inductive limit (as TVS) and get:\n$$\n0\\to B\\;{\\xrightarrow {\\ f\\ }}\\;C\\;{\\xrightarrow {\\ g\\ }}\\;D\\to 0.\n$$\nI know, that direct limit preserves exactness. But I would like to know, new maps will remain continuous?",
+  "lean": "theorem main :\n    ∀ {I : Type*} {E F : I → Type*} {V W : Type*}\n      [∀ i, AddCommGroup (E i)] [∀ i, Module ℝ (E i)] [∀ i, TopologicalSpace (E i)]\n      [∀ i, AddCommGroup (F i)] [∀ i, Module ℝ (F i)] [∀ i, TopologicalSpace (F i)]\n      [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]\n      (j : ∀ i, E i →ₗ[ℝ] V) (k : ∀ i, F i →ₗ[ℝ] W)\n      (f : ∀ i, E i →L[ℝ] F i) (g : V →ₗ[ℝ] W),\n      (∀ i, g.comp (j i) = (k i).comp (f i).toLinearMap) →\n      VectorTopology (limitTopology j) ∧ VectorTopology (limitTopology k) ∧\n        @Continuous V W (limitTopology j) (limitTopology k) g",
+  "solution": {
+    "problem_id": "mo-329934",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208654",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:07:14.626895+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:14:12Z"
+}

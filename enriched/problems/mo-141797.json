@@ -1,0 +1,36 @@
+{
+  "id": "mo-141797",
+  "title": "Tiling a rectangle with weighted cells (min-max problem)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/141797",
+  "module": "OMAStatements.S_mo_141797",
+  "file": "statements/mo-141797.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-141797.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been struggling with a research problem. The problem can be formalized as follows:\n\nGiven a $n\\times m$ matrix $A$ containing cells with non-negative integer values, partition it in $J$ rectangles, such that each non-zero cell is covered once (non overlapping cover), and zero cell may or may not be covered by a rectangle. Given that weight of a rectangle is $a \\cdot\\text{perimeter}$ + $b\\cdot \\text{sum_of_cell_values_inside}$, design an algorithm which minimizes the maximum weight of a rectangle.\n\nIdeally we are seeking for an approximation algorithm with at most a poly-logarithmic cost in terms of n or m. That said, ideally, we would like an approximation algorithm with competitive ratio=$2$ and $O(n\\log n+m\\log m)$ time complexity.\n\nI hope anyone can give us some leads for solving this problem\n\nComments:\n\n• It is allowed that either a or b is equal to 0, but not both of them. Setting one of these constants to zero simplifies the problem, so we are actually interested in the general case, 0 < a, b <= 1. Partition means that all the positive cells are covered exactly once, and zero cells are covered at most once.\n\n• J<< n and a and b are just weights whose values range …",
+  "lean": "theorem main :\n  ∀ (n m J : ℕ) (P : Finset Cell) (w : Cell → ℕ) (a b : ℝ≥0)\n    (_support : ∀ p ∈ P, p.1 < n ∧ p.2 < m ∧ 0 < w p)\n    (_weights : a ≤ 1 ∧ b ≤ 1 ∧ (a ≠ 0 ∨ b ≠ 0)),\n    ((answers P w a b n m J).Nonempty ↔ ∃ g : Fin J → Rect, feasible n m P g) ∧\n    (∀ f : Fin J → Rect, f ∈ answers P w a b n m J ↔\n      f ∈ layouts P n m J ∧ ∀ g : Fin J → Rect, feasible n m P g →\n        score P w a b f ≤ score P w a b g) ∧\n    (∀ f : Fin 2 → Rect, feasible n m P f → ∃ x t, cutAllowed n m x t ∧\n      feasible n m P (sweep P n m x t) ∧ score P w a b (sweep P n m x t) ≤ score P w a b f) ∧\n    (∀ f : Fin 3 → Rect, feasible n m P f →\n      AxisGap (fun i => (f i).x₀) (fun i => (f i).x₁) ∨\n      AxisGap (fun i => (f i).y₀) (fun i => (f i).y₁)) ∧\n    (∀ (T : ℝ≥0) (M : ℕ) (sh : Guillotine.Shape),\n      Guillotine.check (Guillotine.singleCheck P w a b T) M sh P = true ↔\n        Guillotine.Fits (Guillotine.One P w a b T) M sh P) ∧\n    (∀ (T : ℝ≥0) (M : ℕ) (sh : Guillotine.Shape),\n      Guillotine.check (Guillotine.singleCheck P w a b T) M sh P = true →\n      ∃ rs : List Rect, rs.length ≤ sh.leaves ∧ rs.Pairwise Rect.apart ∧\n        (∀ r ∈ rs, r.inside n m ∧ r.cost P w a b ≤ T) ∧\n        ∀ p ∈ P, ∃ r ∈ rs, r.contains p) ∧\n    (∀ (T : ℝ≥0) (f : Fin 3 → Rect), feasible n m P f → score P w a b f ≤ T →\n      Guillotine.threeSearch (Guillotine.singleCheck P w a b T) (max n m) P = true)",
+  "solution": {
+    "problem_id": "mo-141797",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222853",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T00:06:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:14:01Z"
+}

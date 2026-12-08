@@ -1,0 +1,36 @@
+{
+  "id": "mo-53075",
+  "title": "Stickelberger's congruence for Gauss sums",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/53075",
+  "module": "OMAStatements.S_mo_53075",
+  "file": "statements/mo-53075.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-53075.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We begin with (unfortunately, quite a bit of) notation necessary to state Stickelberger's congruence:\nFix an integer $k>1$, and let $p$ be a prime number not dividing $k$. Let $r$ be the smallest positive integer such that $p^r\\equiv 1 \\pmod{k}$.\n\nLet $\\zeta_k=e^{2\\pi i/k}$ , and let $K=\\mathbb{Q}(\\zeta_k)$, $M=\\mathbb{Q}(\\zeta_k,\\zeta_p)$. Let $P\\subset O_K$ be a prime above $p$ and $\\mathfrak{p}\\subset O_M$ be a prime above $P$.\n\nFor any integer $a$ we reduce it mod $k$, and write its $p$-adic expansion:\n$$\\bar{a}=a_0+a_1p+a_2p^2+...+a_{r-1}p^{r-1}.$$\n\nNow, define two functions:\n$$s(a)=a_0+....+a_{r-1}$$\n$$t(a)=a_0!...a_{r-1}!$$\n\nIf we define the character $\\chi_P$ on $(O_K/P)^\\times$ by\nsetting $\\chi_P(\\alpha)$, for $\\alpha \\not\\equiv 0 \\bmod P$, to be the unique $k$-th root of unity in $O_K$ satisfying $$\\chi_P(\\alpha)\\equiv \\alpha^{(p^r-1)/k} \\pmod{P},$$\nthen define the Gauss sum $G(\\chi_P^{-a})=\\sum_{\\alpha\\in O_K/P}\\chi_P^{-a}(\\alpha)\\zeta_p^{tr(\\alpha)}$, where $tr(\\alpha)$ is the trace of $\\alpha$ from \n$O_K/P$ to $\\mathbb{Z}/(p)$.\n\nThen Stickelberger's congruence says that\n$$G(\\chi_P^{-a})\\equiv \\frac{(\\zeta_p-1)^{s(a)}}{t(a)} \\pmod{\\mathfrak{p}^{s(a)+1}}.$$\n\nNow, I'd …",
+  "lean": "theorem main : ∀ (k p : ℕ) (hk : 1 < k) (hp : p.Prime) (hpk : ¬ p ∣ k)\n    (K M : Type) [Field K] [NumberField K] [Field M] [NumberField M]\n    [Algebra K M] [IsScalarTower ℚ K M]\n    [IsCyclotomicExtension {k} ℚ K] [IsCyclotomicExtension {p} K M]\n    (ζ : M) (hζ : IsPrimitiveRoot ζ p)\n    (P : Ideal (𝓞 K)) (hP : P.IsPrime) (hpP : (p : 𝓞 K) ∈ P)\n    (Q : Ideal (𝓞 M)) (hQ : Q.IsPrime)\n    (hQP : Q.comap (algebraMap (𝓞 K) (𝓞 M)) = P)\n    (F : Type) [Field F] [Fintype F] [Algebra (ZMod p) F]\n    (reduce : (𝓞 K) →+* F) (hreduce : Function.Surjective reduce)\n    (hker : RingHom.ker reduce = P)\n    (χ : F → 𝓞 K)\n    (hχ : ∀ x ≠ 0, χ x ^ k = 1 ∧\n      reduce (χ x) = x ^ ((p ^ orderOf (p : ZMod k) - 1) / k))\n    (a : ℤ),\n    let r := orderOf (p : ZMod k)\n    let s := ∑ i ∈ Finset.range r, digit k p a i\n    let t := ∏ i ∈ Finset.range r, (digit k p a i).factorial\n    letI : NeZero p := ⟨hp.ne_zero⟩\n    letI : DecidableEq F := Classical.decEq F\n    let z := hζ.toInteger\n    let G := ∑ x : F, if x = 0 then 0 else\n      algebraMap (𝓞 K) (𝓞 M) (χ x ^ (((-a) % (k : ℤ)).toNat)) *\n        z ^ (Algebra.trace (ZMod p) F x).val\n    (t : 𝓞 M) * G - (z - 1) ^ s ∈ Q ^ (s + 1)",
+  "solution": {
+    "problem_id": "mo-53075",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208548",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T13:03:41.874701+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:14:28Z"
+}

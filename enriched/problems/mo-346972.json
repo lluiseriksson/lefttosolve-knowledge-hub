@@ -1,0 +1,37 @@
+{
+  "id": "mo-346972",
+  "title": "How large a subset of $\\mathbb{F}_q^d$ can determine all determinants?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/346972",
+  "module": "OMAStatements.S_mo_346972",
+  "file": "statements/mo-346972.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346972.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Denote by $\\mathbb{F}_q$ a finite field with $q$ elements. For $\\mathcal{P}$ be arbitrary subset of $\\mathbb{F}_q^d.$ We define the set \n\n$$S:= \\left\\{ \\det([x_1,x_2,\\dots,x_d]): x_1,x_2,\\dots,x_d \\in \\mathcal{P}\\right\\},$$ \n\nwhere $[x_1,x_2,\\dots,x_d]$ is $d \\times d$ matrix with $d$ column vectors $x_1,x_2,\\dots,x_d.$ \n\n What is the largest cardinality of $\\mathcal{P}$ such that $S \\neq \\mathbb{F}_q$?\n\n(equivalently, What is the minimum value of $|\\mathcal{P}|$ to make sure that $S=\\mathbb{F}_q?$)\n\nComment: If we consider a subset $\\mathcal{Q}$ of $M_d(\\mathbb{F}_q)$ and \n$$S:=\\left\\{\\det(A): A \\in \\mathcal{Q}\\right\\}.$$\nThen, the minimum of cardinality of $\\mathcal{Q}$ such that $S=\\mathbb{F}_q$ for sure is \n$$N = q^{d^2} - \\dfrac{|\\mathrm{GL}_d(\\mathbb{F}_q)|}{q-1} + 1.$$\n\nHow about the previous question?",
+  "lean": "theorem main :\n    IsLeast {m : ℕ | Covers (ZMod 2) 2 m} (N 2 2) ∧\n    IsLeast {m : ℕ | Covers (ZMod 3) 2 m} (N 3 2)",
+  "solution": {
+    "problem_id": "mo-346972",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186358",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T13:03:44.299131+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:14:18Z"
+}

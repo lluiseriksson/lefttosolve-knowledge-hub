@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a225913",
+  "title": "A225913: Composite numbers coprime to 6 such that A179382(n) = A000265(n-1), the odd part of n-1.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A225913",
+  "module": "OMAStatements.S_oeis_a225913",
+  "file": "statements/oeis-a225913.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a225913.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Inspired by the Conjecture mentioned in A225759.",
+  "lean": "theorem main :\n    IsLeast {n : ℕ | 1 < n ∧ ¬ n.Prime ∧ Nat.Coprime n 6 ∧\n      IsLeast {k : ℕ | 1 ≤ k ∧ (step (2 * n - 1))^[k] 1 = 1} (oddPart (n - 1))} 517",
+  "solution": {
+    "problem_id": "oeis-a225913",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222819",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-08T00:06:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:13:48Z"
+}

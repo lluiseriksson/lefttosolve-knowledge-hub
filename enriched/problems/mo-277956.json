@@ -1,0 +1,36 @@
+{
+  "id": "mo-277956",
+  "title": "At what point does exponential integral coincide with exponential?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/277956",
+  "module": "OMAStatements.S_mo_277956",
+  "file": "statements/mo-277956.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277956.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm looking for the solution to the equation $E_1(x)=e^{-x}$, where $E_1(x)$ is the exponential integral function. The solution is approximately 0.434818204, but is this constant well known/studied?\n\nThe reason I think this constant should be important is that exponential integral, which is upper bounded by $e^{-x}/x$, behaves like $e^{-x}$ for larger $x$ and like $-\\log(x)$ for smaller $x$, so roughly this point (and, for that matter, when $E_1(x)=-\\log(x)$, around $x \\approx 0.676355077$) are natural \"transition points\" to study. Furthermore, the function $x E_1(x)$ is a \"sharpened\" version of $x e^{-x}$ and $x \\log(x)$ and its maximum is attained at the point I'm interested in (whereas maximums of the other two functions are trivially attained at $x=1$ and $x=e$).\n\nIn general the elementary functions $x e^{-x}$ and $x \\log(x)$ are well understood (e.g., Lambert W function tries to capture many complexities of the former), whereas there seems to be not much known about $x E_1(x)$ which exhibits a mixed behavior.",
+  "lean": "theorem main :\n    (∀ x₀ : ℝ, 0 < x₀ → E1 x₀ = Real.exp (-x₀) → ∀ x : ℝ, 0 < x → x * E1 x ≤ x₀ * E1 x₀) ∧\n      ∀ x₀ x₁ : ℝ, 0 < x₀ → 0 < x₁ → E1 x₀ = Real.exp (-x₀) → E1 x₁ = Real.exp (-x₁) →\n        x₀ = x₁",
+  "solution": {
+    "problem_id": "mo-277956",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207695",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:03:43.121228+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:14:23Z"
+}

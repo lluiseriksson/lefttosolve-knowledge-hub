@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2504.21204",
+  "title": "Classification of indecomposable reflexive modules on quotient singularities through Atiyah--Patodi--Singer theory",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2504.21204",
+  "module": "OMAStatements.S_arxiv_2504_21204",
+  "file": "statements/arxiv-2504.21204.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2504.21204.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this article, we prove that irreducible reflexive modules over quotient surface singularities are determined by the rank, first Chern class and the Atiyah-Patodi-Singer $\\tildeξ$-invariant [5], except for the case of rank $2$ indecomposable reflexive modules over dihedral quotient surface singularities $\\mathbb{D}_{n,q}$ with $\\gcd(m,2)=2$, which we conjecture to follow the same pattern.\n\nIn [20] Esnault asked whether on a general quotient surface singularity the rank and the first Chern class distinguish isomorphism classes of indecomposable reflexive modules. Wunram gave a contraexample in [46] showing two different full shaves on a quotient singularity, with the same rank and the same first Chern class. In this article, we prove that irreducible reflexive modules over quotient surface singularities are determined by the rank, first Chern class and the Atiyah-Patodi-Singer $\\tildeξ$-invariant [5], except for the case of rank $2$ indecomposable reflexive modules over dihedral quotient surface singularities $\\mathbb{D}_{n,q}$ with $\\gcd(m,2)=2$, which we conjecture to follow the same pattern. To prove the classification theorem, first we prove that every spherical $3$-manifold with non-trivial fundamental group appears as the link of a quotient surface singularity, and that indecomposable flat vector bundles over spherical …",
+  "lean": "theorem main : ∀ k r s t₁ t₂ : ℕ, 1 < k → 1 ≤ r → s < 2 ^ (k - 1) →\n    1 ≤ t₁ → t₁ ≤ 2 * r → 1 ≤ t₂ → t₂ ≤ 2 * r → t₁ % 2 = t₂ % 2 →\n    apsInvariant k r t₁ s = apsInvariant k r t₂ s → t₁ = t₂",
+  "solution": {
+    "problem_id": "arxiv-2504.21204",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208483",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T13:03:44.212612+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:14:20Z"
+}

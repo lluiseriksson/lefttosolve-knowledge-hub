@@ -1,0 +1,36 @@
+{
+  "id": "mo-325850",
+  "title": "Lower semicontinuous and convex envelope",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/325850",
+  "module": "OMAStatements.S_mo_325850",
+  "file": "statements/mo-325850.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325850.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "L.Ambrosio, in paper [1] writes:\n\nLet $g:\\mathbb{R}\\times\\mathbb{R}^n\\rightarrow\\mathbb{R}$ be a function (...)\n\nfor every $s\\in\\mathbb{R}$, $z\\in\\mathbb{R}^n$; we denote, with a slight abuse of notation, by $g^{**}$ the function defined by\n\n$$g^{**}(s,z) = [g(s,\\cdot)]^{**}(z)$$\n\n(...) where $^{**}$ denotes the lower semicontinous and convex envelope.\n\nMy question is: What exactly does \"lower semicontinuous and convex envelope\" mean? If you calculate the convex envelope of $g(s,\\cdot)$ you end up with a function $C(g)(s,\\cdot):\\mathbb{R}^n\\rightarrow\\mathbb{R}$ which is convex, and therefore lower semicontinuous.\n\n[1] Ambrosio, Luigi, Relaxation of autonomous functionals with discontinuous integrands, Ann. Univ. Ferrara, Nuova Ser., Sez. VII 34, 21-47 (1988). ZBL0691.49011.",
+  "lean": "theorem main :\n    -- Part 1: Fenchel–Moreau envelope identity on any real Hilbert space\n    (∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n        (g : H → EReal),\n        (∃ (a : H) (b : ℝ), ∀ x : H, ((@inner ℝ H _ a x + b : ℝ) : EReal) ≤ g x) →\n        IsConvexEReal (lscConvEnv g) ∧\n        LowerSemicontinuous (lscConvEnv g) ∧\n        (∀ x : H, lscConvEnv g x ≤ g x) ∧\n        (∀ x : H, fenchelConj (fenchelConj g) x = lscConvEnv g x) ∧\n        (∀ x : H, fenchelBiconj g x = lscConvEnv g x)) ∧\n    -- Part 2: Finite-valued functions on ℝⁿ with an affine minorant satisfy g** = convEnv g\n    (∀ (n : ℕ) (g : EuclideanSpace ℝ (Fin n) → ℝ),\n        (∃ (a : EuclideanSpace ℝ (Fin n)) (b : ℝ), ∀ x, @inner ℝ _ _ a x + b ≤ g x) →\n        (∀ x, convEnv (fun z => (g z : EReal)) x ≠ ⊥ ∧\n              convEnv (fun z => (g z : EReal)) x ≠ ⊤) ∧\n        Continuous (fun x => (convEnv (fun z => (g z : EReal)) x).toReal) ∧\n        (∀ x, fenchelConj (fenchelConj (fun z => (g z : EReal))) x =\n              convEnv (fun z => (g z : EReal)) x)) ∧\n    -- Part 3: 1D extended-real counterexample where convEnv g₁ is not lower semicontinuous\n    (convEnv g₁ = g₁ ∧\n      ¬ LowerSemicontinuous (convEnv g₁) ∧\n      lscConvEnv g₁ 0 = 0 ∧ convEnv g₁ 0 = 1 ∧ lscConvEnv g₁ 0 < convEnv g₁ 0) ∧\n    -- Part 4: 2D lower semicontinuous counterexample whose convex envelope is not l.s.c.\n    (LowerSemicontinuous g₂ ∧\n      (∀ y : ℝ, 0 < y → convEnv g₂ (WithLp.toLp 2 ![0, y]) = 0) ∧\n      convEnv g₂ 0 = 1 ∧\n      ¬ LowerSemicontinuous (convEnv g₂) ∧\n      lscConvEnv g₂ 0 = 0 ∧ lscConvEnv g₂ 0 < convEnv g₂ 0)",
+  "solution": {
+    "problem_id": "mo-325850",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208626",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T13:07:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:14:16Z"
+}

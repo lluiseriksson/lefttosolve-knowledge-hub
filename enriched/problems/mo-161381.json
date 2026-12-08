@@ -1,0 +1,37 @@
+{
+  "id": "mo-161381",
+  "title": "What is the combinatorial data classifying non-normal affine toric varieties?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/161381",
+  "module": "OMAStatements.S_mo_161381",
+  "file": "statements/mo-161381.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-161381.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a toric variety is a variety $V$ containing an open dense algebraic torus. Here an algebraic torus means a finite product of copies of the multiplicative group of the ground field (which I take to be algebraically closed). \n\nIt is classical that classifying normal affine toric varieties is the same thing as classifying rational polyhedral cones. The latter is a classical part of discrete and combinatorial geometry. (Apologies for overusing the word \"classical\".)\n\n Question. Is there some combinatorial data which classifies non-normal affine toric varieties?\n\nBackground and what I am not looking for. I am not an algebraic geometer. I work a lot with non-commutative semigroups. So often people asked me what is the classification of finitely generated cancellative commutative monoids, expecting an answer like the group case. The category of affine monoids (=finitely generated submonoids of free abelian groups) is dual to the category of affine toric varieties, hence my question. The normal affine toric varieties correspond to saturated or normal affine monoids (also called integral polyhedral cones by some). For this reason I don't consider affine monoids as an answer to …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (S : AddSubmonoid (Lattice n)),\n      (∃ A : Finset (Lattice n), AddSubmonoid.closure (A : Set (Lattice n)) = S) →\n      ∃! family : Finset (Set (Lattice n)), DescribesHoles S family",
+  "solution": {
+    "problem_id": "mo-161381",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222900",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T00:06:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:13:58Z"
+}

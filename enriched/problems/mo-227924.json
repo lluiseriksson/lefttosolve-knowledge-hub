@@ -1,0 +1,36 @@
+{
+  "id": "mo-227924",
+  "title": "Short Kloosterman sum",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/227924",
+  "module": "OMAStatements.S_mo_227924",
+  "file": "statements/mo-227924.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-227924.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K(m,n,c)=\\sum_{p\\in A}\\exp(2\\pi i(pm+np^{-1}))$, where $m,n\\in\\mathbb{Z}$, $c\\in\\mathbb{N}$, and $A\\subset (\\mathbb{Z}/c\\mathbb{Z})^\\times$.\n\nDoes anybody know any nontrivial bound for this kind of sum. More precisely, is it true that $K(m,n,c)\\ll c^{1/2}$?\n\nThanks.\n\nADD: Sorry for replying too late. My set $A$ has property that there is $K\\in (Z/cZ)*$ such that if $p\\in A$ and $(K-p,c)=1$ then $K-p \\in A$. This is a kind of symmetry around $K$. Furthermore, $|A|\\geq c^{1/2}$.",
+  "lean": "theorem main :\n    ∃ C : ℝ, ∀ (c : ℕ), 1 ≤ c → ∀ (m n : ℤ) (A : Finset (ZMod c)ˣ),\n      (∃ K : ZMod c, ∀ p ∈ A, IsUnit (K - (p : ZMod c)) → ∃ q ∈ A, (q : ZMod c) = K - p) →\n      Real.sqrt c ≤ A.card →\n      ‖Kl c m n A‖ ≤ C * Real.sqrt c",
+  "solution": {
+    "problem_id": "mo-227924",
+    "handle": "PhantasticUniverse",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222847",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T00:06:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:13:52Z"
+}
