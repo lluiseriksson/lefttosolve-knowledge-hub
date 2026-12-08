@@ -1,0 +1,36 @@
+{
+  "id": "mo-45637",
+  "title": "Is there a Whitney-type theorem Cauchy manifolds?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/45637",
+  "module": "OMAStatements.S_mo_45637",
+  "file": "statements/mo-45637.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-45637.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a Cauchy space whose induced topological space is a second-countable Hausdorff space that is locally homeomorphic to $\\mathbb{R}^m$.\n\nDoes it follow that there exists a subspace $N$ of $\\mathbb{R}^n$ and a function $f : M \\to N$ such that $f$ is a Cauchy-continuous bijection whose inverse is also Cauchy-continuous?\n\nIf no, what other conditions would be sufficient/insufficient to conclude this?",
+  "lean": "theorem main :\n    ∀ (X : Type) [TopologicalSpace X] [SecondCountableTopology X] [T2Space X]\n      (m : ℕ) (C : CauchyStructure X), Induces C →\n      (∀ x : X, ∃ (U : Set X) (V : Set (Fin m → ℝ)),\n        IsOpen U ∧ x ∈ U ∧ IsOpen V ∧ Nonempty (U ≃ₜ V)) →\n      ∃ (n : ℕ) (f : X → Fin n → ℝ), Function.Injective f ∧\n        ∀ F : Filter X, C.IsCauchy F ↔ Cauchy (map f F)",
+  "solution": {
+    "problem_id": "mo-45637",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "gpt-6.2-sol, claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176110#proofs/mo-45637.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T11:33:03.968781+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:45:05Z"
+}

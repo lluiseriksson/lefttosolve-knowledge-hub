@@ -1,0 +1,37 @@
+{
+  "id": "mo-51765",
+  "title": "A special class of regular languages: \"circular\" languages. Is it known?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/51765",
+  "module": "OMAStatements.S_mo_51765",
+  "file": "statements/mo-51765.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-51765.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We can define a subclass of the regular languages. Fix an alphabet $\\Sigma$. Define the \"circular\" languages (actually, the name already exists to denote a different thing it seems, used in the field of DNA computing. AFAICT, that's a different class of languages). \n\nA language $L$ is circular if and only if for all words $w \\in \\Sigma$, we have:\n\n$w\\in L$ if and only if, for all integers $k > 0$ we have $w^k\\in L$.\n\nIs this class of languages known? I am interested in:\n\n • a name for it\n\n • decidability of the problem, given an automaton (in particular: a DFA), whether the accepted language obeys to the above definition\n\n • a \"nice\" characterization (e.g. equational?) of the definition.",
+  "lean": "theorem main :\n    ∀ {α : Type u} {σ : Type v}\n      [Fintype α] [Fintype σ] [DecidableEq α] [DecidableEq σ]\n      (M : DFA α σ) [DecidablePred M.accept],\n      circularDecision M = true ↔ Circular M",
+  "solution": {
+    "problem_id": "mo-51765",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207270",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-06T11:20:28.623492+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:45:17Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a207384",
+  "title": "A207384: A206815(n+1)-A206815(n).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A207384",
+  "module": "OMAStatements.S_oeis_a207384",
+  "file": "statements/oeis-a207384.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a207384.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The sequences A206815, A206818, A207384, A207835 illustrate the closeness of {j+pi(j)} to {k+(k+1)/log(k+1)}, as suggested by the prime number theorem and the conjecture that all the terms of A207384 and A207835 are in the set {1,2,3}.",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n → gap n ∈ ({1, 2, 3} : Finset ℕ)",
+  "solution": {
+    "problem_id": "oeis-a207384",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/161582",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-08T00:36:14.772619+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:45:27Z"
+}

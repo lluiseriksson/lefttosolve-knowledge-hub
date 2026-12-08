@@ -1,0 +1,37 @@
+{
+  "id": "mo-466637",
+  "title": "Optimal colorings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/466637",
+  "module": "OMAStatements.S_mo_466637",
+  "file": "statements/mo-466637.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466637.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $G=(V,E)$ is a graph, we call the smallest cardinal $\\kappa$ such that there is a coloring map $c:V\\to \\kappa$ as the chromatic number of $G$ and denote it by $\\chi(G)$.\n\nFor any coloring $c:V(G) \\to \\chi(G)$ we define the set of fibers of $c$ by $\\newcommand{\\Fib}{\\text{Fib}}\\Fib(c) = \\big\\{c^{-1}(\\{\\alpha\\}):\\alpha \\in \\kappa\\big\\}$.\n\nNote that if $V(G)$ is non-empty, then so is every member of\n$\\Fib(c)$.\n\nWe say that a coloring $c_0:V(G) \\to\\chi(G)$ is optimal if $|\\Fib(c_0)\\setminus \\Fib(c)| \\leq |\\Fib(c)\\setminus \\Fib(c_0)|$ for every coloring $c:V(G)\\to \\chi(G)$.\n\nQuestion. Does every graph, finite or infinite, have an optimal coloring?\n\nBackground / Motivation. Every coloring partitions the vertex set of a graph into (independent) sets. Generally, when we deal with partitions of a given set, some partitions can be \"more efficient\" than others in the following sense: Consider $\\omega$ along with the partitions $P = \\big\\{ \\{n\\} : n \\in \\omega \\big\\}$ and\n$Q = \\big\\{ \\{0,1\\} \\big\\} \\cup \\big\\{ \\{n\\} : n \\in \\omega \\setminus \\{0,1\\}\\big\\}$. Even if $|P| = |Q| = \\aleph_0$, partition $Q$ is \"more efficient\" than $P$ because $$|Q \\setminus P| = 1 < 2 = |P \\setminus Q|.$$ My …",
+  "lean": "theorem main : ∀ (V : Type) (G : SimpleGraph V), ∃ (α : Type) (c₀ : G.Coloring α),\n    #α = chi G ∧ ∀ (β : Type) (c : G.Coloring β), #β = chi G →\n      #↥(Fib c₀ \\ Fib c) ≤ #↥(Fib c \\ Fib c₀)",
+  "solution": {
+    "problem_id": "mo-466637",
+    "handle": "h1neolzr7f",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183063",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T00:36:14.813837+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:45:00Z"
+}

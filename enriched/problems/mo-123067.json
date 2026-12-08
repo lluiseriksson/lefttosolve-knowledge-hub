@@ -1,0 +1,37 @@
+{
+  "id": "mo-123067",
+  "title": "Is every bornological space measurable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/123067",
+  "module": "OMAStatements.S_mo_123067",
+  "file": "statements/mo-123067.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-123067.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Every topological space is measurable, since we may canonically equip a topological space with its Borel $\\sigma$-algebra. A bornological space is like a topological space, except the structure described \"bounded\" sets instead of \"open\" sets. Similarly, the morphisms are \"bounded\" instead of \"continuous\".\n\nFormally, that a bornological space is a pair $(X, \\mathbf B)$, where $\\mathbf B$ is a set of subsets of $X$ which covers $X$, is downward-closed, and is closed under finite unions [wiki | nLab]. We may trivially assign a measurable structure to every bornological space by defining simply $\\mathcal B = \\sigma(\\mathbf B)$, the minimal $\\sigma$-algebra which contains the bornology $\\mathbf B$.\n\nWhat kind of measure theory can one do in this setting? For example, are there necessary and sufficient conditions for a bornological space to admit a non-trivial measure? Is there a classification of $\\sigma$-ideals for a bornological space?",
+  "lean": "theorem main : ∀ (X : Type*) [Bornology X] (s : Set X),\n    @MeasurableSet X (MeasurableSpace.generateFrom {t | Bornology.IsBounded t}) s ↔\n      (∃ u : ℕ → Set X, (∀ i, Bornology.IsBounded (u i)) ∧ s = ⋃ i, u i) ∨\n      (∃ u : ℕ → Set X, (∀ i, Bornology.IsBounded (u i)) ∧ sᶜ = ⋃ i, u i)",
+  "solution": {
+    "problem_id": "mo-123067",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207055",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T11:20:30.439412+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:45:15Z"
+}

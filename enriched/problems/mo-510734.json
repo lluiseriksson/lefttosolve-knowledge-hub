@@ -1,0 +1,36 @@
+{
+  "id": "mo-510734",
+  "title": "When is the unit of $\\mathrm{Lan}_F \\dashv F^*$ on $\\mathrm{Set}^C$ pointwise monic?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/510734",
+  "module": "OMAStatements.S_mo_510734",
+  "file": "statements/mo-510734.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-510734.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F : C \\to D$ be a functor between small categories, with the canonical adjunction $\\mathrm{Lan}_F \\dashv F^* : \\mathrm{Set}^C \\to \\mathrm{Set}^D$ and unit $\\eta$. Since monos in $\\mathrm{Set}^C$ are pointwise, and since for $L \\dashv R$ the left adjoint $L$ is faithful iff $\\eta$ is componentwise mono, the question below is equivalent to asking when $\\mathrm{Lan}_F$ is a faithful functor.\n\nQuestion. Is there a packaged structural characterization — preferably comma-category-flavored — of the functors $F$ for which $\\eta_X$ is pointwise monic for every $X \\in \\mathrm{Set}^C$?\n\nThe classical result one notch up says $\\eta$ is iso iff $F$ is fully faithful. I want the monic analog and want to confirm it isn't already written down.\n\nWhy faithfulness alone doesn't suffice. Evaluating at the coyoneda embedding $y(c) = \\mathrm{Hom}_C(c,-)$, the component of $\\eta{y(c)}$ at $c'$ is the hom-action $\\mathrm{Hom}_C(c,c') \\to \\mathrm{Hom}_D(Fc, Fc')$, monic for all $c, c'$ iff $F$ is faithful. One might hope this lifts via density to $\\eta_X$ for general $X$, but pointwise-mono in $\\mathrm{Set}^C$ is preserved by filtered colimits, not arbitrary ones, so the extension is illegitimate. …",
+  "lean": "theorem main :\n    (∀ {C D : Type u} [SmallCategory C] [SmallCategory D] (F : C ⥤ D),\n      (F.Full ∧ F.Faithful → HasMonicUnit F) ∧ (HasMonicUnit F → F.Faithful)) ∧\n    (∃ (C D : Type) (_ : SmallCategory C) (_ : SmallCategory D) (F : C ⥤ D),\n      HasMonicUnit F ∧ ¬ F.Full) ∧\n    (∃ (C D : Type) (_ : SmallCategory C) (_ : SmallCategory D) (F : C ⥤ D),\n      F.Faithful ∧ ¬ HasMonicUnit F)",
+  "solution": {
+    "problem_id": "mo-510734",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207517",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:40:32.708744+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:45:04Z"
+}

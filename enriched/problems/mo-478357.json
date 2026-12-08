@@ -1,0 +1,37 @@
+{
+  "id": "mo-478357",
+  "title": "Can we remove the restriction on a parameter in Talagrand concentration inequality?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/478357",
+  "module": "OMAStatements.S_mo_478357",
+  "file": "statements/mo-478357.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478357.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently I am trying to use Talagrand concentration inequality to do something on graphs. I find a version from the book of Molloy and Reed ''Graph Colouring and Probabilistics Method''. I attached a picture from that book below. I am very confused with that whether the bound $E[X]$ for $t$ is necessary. Can we ignore it when apply Talagrand inequality? If we can do so, is there any publication talking about this?",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Fin n → Type) [∀ i, MeasurableSpace (A i)]\n    (μ : (i : Fin n) → Measure (A i)) [∀ i, IsProbabilityMeasure (μ i)]\n    (X : (∀ i, A i) → ℝ), Measurable X → Integrable X (Measure.pi μ) →\n    (∀ x, 0 ≤ X x) → (∃ x, X x ≠ 0) →\n    ∀ (c r : ℝ), 0 < c → 0 < r → boundedChange X c → certifiable X r →\n    ∀ t : ℝ, 0 ≤ t →\n    let m := ∫ x, X x ∂Measure.pi μ\n    (Measure.pi μ).real {x | t + 60*c*Real.sqrt (r*m) < |X x - m|} ≤\n      4 * Real.exp (-(t^2)/(8*c^2*r*m))",
+  "solution": {
+    "problem_id": "mo-478357",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90415",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:15:54.384844+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:45:18Z"
+}

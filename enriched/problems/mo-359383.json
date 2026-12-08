@@ -1,0 +1,37 @@
+{
+  "id": "mo-359383",
+  "title": "Analogous $H^1$-space for pseudo inner products",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/359383",
+  "module": "OMAStatements.S_mo_359383",
+  "file": "statements/mo-359383.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-359383.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Perhaps this is a naive question but I could not find anything related to this.\n\nImagine we are on a bounded and regular open subset $\\Omega$ of $\\mathbb{R}^3_1$, i.e, $\\mathbb{R}^4$ is considered with a Lorentzian inner product, let's say $ds^2 = -dx_1^2 + \\sum_{i=1}^3dx_i^2.$\n\nIn this setting, is it possible to define analogously $W^{1,2}(\\Omega)$ with inner product\n$$-\\int_{\\Omega}(u')^2 + \\int_{\\Omega}|\\nabla u|^2?$$\n\nIf it is possible, is there analogous Poincaré inequality and Kondrakov immersion theorem's?",
+  "lean": "theorem main : ∀ Ω : Set Space, IsOpen Ω → Bornology.IsBounded Ω →\n    0 < MeasureTheory.volume Ω → MeasureTheory.volume Ω < ⊤ →\n    ¬ (∀ u : Space → ℝ, ContDiff ℝ ⊤ u → 0 ≤ energy Ω u)",
+  "solution": {
+    "problem_id": "mo-359383",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205736",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T11:06:12.696432+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T00:45:22Z"
+}
