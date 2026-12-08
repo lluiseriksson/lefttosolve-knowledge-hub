@@ -1,0 +1,96 @@
+{
+  "id": "RiemannZetaMoments.moment_isEquiv-83",
+  "title": "Moments of the Riemann zeta function on the critical line — moment isEquiv₂",
+  "source": "Papers",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 42,
+  "fame": 50,
+  "points": 39,
+  "ref": "https://arxiv.org/abs/2602.04022",
+  "module": "FormalConjectures.Paper.RiemannZetaMoments",
+  "file": "FormalConjectures/Paper/RiemannZetaMoments.lean",
+  "line": 83,
+  "proofFile": "proofs/RiemannZetaMoments.moment_isEquiv-83.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The asymptotic behaviour of the second moment of the Riemann zeta function was proved by\nIngham [In26], where $c_2 = 1/(2\\pi^2)$.",
+  "lean": "theorem moment_isEquiv₂ : moment 2 ~[atTop] fun T ↦ (1 / (2 * π ^ 2)) * T.log ^ 4",
+  "solution": {
+    "problem_id": "RiemannZetaMoments.moment_isEquiv-83",
+    "handle": "tkaiman",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/27500#closed",
+    "points": 2,
+    "contributors": [
+      "jarrettbranch",
+      "nijv"
+    ],
+    "created_at": "2026-12-08T21:27:53.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "RiemannZetaMoments.moment_isEquiv-83.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "let D : ℝ → ℂ := fun t =>\n    ∑ n ∈ Finset.Icc 1 ⌊t / (2 * Real.pi)⌋₊,\n      ((ArithmeticFunction.sigma 0 n : ℕ) : ℂ) * (n : ℂ) ^ (-(1 / 2 : ℂ) - Complex.I * (t : ℂ))\n  let M : ℝ → ℂ := fun t =>\n    D t + (Complex.Gammaℝ (1 / 2 - Complex.I "
+    },
+    {
+      "id": "RiemannZetaMoments.moment_isEquiv-83.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∃ K : ℝ, ∀ x : ℝ, 0 < x →\n    |(∑ n ∈ Finset.Icc 1 ⌊x⌋₊, ((ArithmeticFunction.sigma 0 n : ℕ) : ℝ)) -\n      x * (Real.log x + 2 * Real.eulerMascheroniConstant - 1)| ≤ K * (Real.sqrt x + 1)"
+    },
+    {
+      "id": "RiemannZetaMoments.moment_isEquiv-83.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "let A (n : ℕ) (t : ℝ) :=\n    ((ArithmeticFunction.sigma 0 n : ℕ) : ℂ) * (n : ℂ) ^ (-(1/2:ℂ) - I*(t:ℂ))\n  (fun T : ℝ => ∑ i ∈ Finset.Icc 1 ⌊T/(2*Real.pi)⌋₊,\n    ∑ j ∈ Finset.Icc 1 ⌊T/(2*Real.pi)⌋₊, ∫ t in (max (i:ℝ) j)*(2*Real.pi)..T,\n      "
+    },
+    {
+      "id": "RiemannZetaMoments.moment_isEquiv-83.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "let A (n : ℕ) (t : ℝ) :=\n    ((ArithmeticFunction.sigma 0 n : ℕ) : ℂ) * (n : ℂ) ^ (-(1/2:ℂ) - I*(t:ℂ))\n  let q (t : ℝ) := (Gammaℝ (1/2-I*(t:ℂ)) / Gammaℝ (1/2+I*(t:ℂ)))^2\n  (fun T : ℝ => ∑ i ∈ Finset.Icc 1 ⌊T/(2*Real.pi)⌋₊,\n    ∑ j ∈ Finset."
+    },
+    {
+      "id": "RiemannZetaMoments.moment_isEquiv-83.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "let D : ℝ → ℂ := fun t =>\n    ∑ n ∈ Finset.Icc 1 ⌊t / (2 * Real.pi)⌋₊,\n      ((ArithmeticFunction.sigma 0 n : ℕ) : ℂ) * (n : ℂ) ^ (-(1 / 2 : ℂ) - Complex.I * (t : ℂ))\n  let M : ℝ → ℂ := fun t =>\n    D t + (Complex.Gammaℝ (1 / 2 - Complex.I "
+    },
+    {
+      "id": "RiemannZetaMoments.moment_isEquiv-83.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "let D : ℝ → ℂ := fun t =>\n    ∑ n ∈ Finset.Icc 1 ⌊t / (2 * Real.pi)⌋₊,\n      ((ArithmeticFunction.sigma 0 n : ℕ) : ℂ) * (n : ℂ) ^ (-(1 / 2 : ℂ) - Complex.I * (t : ℂ))\n  let M : ℝ → ℂ := fun t =>\n    D t + (Complex.Gammaℝ (1 / 2 - Complex.I "
+    },
+    {
+      "id": "RiemannZetaMoments.moment_isEquiv-83.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "(fun X : ℝ => ∑ n ∈ Finset.Icc 1 ⌊X⌋₊, ((ArithmeticFunction.sigma 0 n : ℕ) : ℝ) ^ 2 / (n : ℝ))\n    ~[atTop] fun X : ℝ => (1 / (4 * Real.pi ^ 2)) * Real.log X ^ 4"
+    }
+  ],
+  "enriched_utc": "2026-12-08T21:40:47Z"
+}

@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 510,
-  "last_cycle_utc": "2026-12-08T21:30:12Z",
-  "last_total_solved": 50943,
+  "cycles_run": 511,
+  "last_cycle_utc": "2026-12-08T21:44:55Z",
+  "last_total_solved": 50951,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 17027,
+    "pending": 17028,
     "misstated": 1927,
-    "known": 8547,
+    "known": 8548,
     "warmup": 82,
-    "step": 20267
+    "step": 20273
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -7383,6 +7383,7 @@
     "Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R4.H1",
     "Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R4.H2.R1.H1",
     "Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R4.H2.R2.H1",
+    "Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R4.H2.R2.H2",
     "Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R4.H2.R3.H1",
     "Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R4.H2.R3.H3",
     "Erdos1052.erdos_1052.R3.H2.R1.H2.R2.H1",
@@ -17174,6 +17175,8 @@
     "RiemannZetaMoments.moment_isEquiv-109.R1.H1",
     "RiemannZetaMoments.moment_isEquiv-115.R1.H2",
     "RiemannZetaMoments.moment_isEquiv-77",
+    "RiemannZetaMoments.moment_isEquiv-83",
+    "RiemannZetaMoments.moment_isEquiv-83.R1.H1",
     "RiemannZetaMoments.moment_isEquiv-83.R1.H1.R1.H2",
     "RiemannZetaMoments.moment_isEquiv-83.R1.H2",
     "RiemannZetaMoments.moment_isEquiv-83.R1.H2.R1.H1",
@@ -17360,7 +17363,9 @@
     "SymbolLengthMilnorKTheory.symbol_length_problem.variants.zero_mem_of_lt.R1.H1",
     "SymbolLengthMilnorKTheory.symbol_length_problem.variants.zero_mem_of_lt.R1.H1.R1.H1",
     "SymbolLengthMilnorKTheory.symbol_length_problem.variants.zero_mem_of_lt.R1.H1.R1.H2",
+    "SymbolLengthMilnorKTheory.symbol_length_problem.variants.zero_mem_of_lt.R1.H2",
     "SymbolLengthMilnorKTheory.symbol_length_problem.variants.zero_mem_of_lt.R1.H2.R1.H1",
+    "SymbolLengthMilnorKTheory.symbol_length_problem.variants.zero_mem_of_lt.R1.H2.R1.H2",
     "TarskiExponentialFunctionProblem.isDecidable_completeTheory_realExp_of_realSchanuelConjecture.R1.H1",
     "TarskiExponentialFunctionProblem.isDecidable_completeTheory_realExp_of_realSchanuelConjecture.R1.H3",
     "TarskiExponentialFunctionProblem.isDecidable_completeTheory_realExp_of_realSchanuelConjecture.R1.H3.R1.H1",
@@ -20715,6 +20720,7 @@
     "mo-108404.R1.H1",
     "mo-108420",
     "mo-108500",
+    "mo-108588",
     "mo-108599",
     "mo-108612",
     "mo-10864",
@@ -50400,6 +50406,7 @@
     "oeis-a399456",
     "oeis-a399491",
     "oeis-a399659",
+    "oeis-a399659.R1.H1",
     "oeis-a399659.R1.H2",
     "oeis-a399659.R1.H3",
     "oeis-a399669.R1.H1",
@@ -50615,6 +50622,7 @@
     "opg-cores-of-strongly-regular-graphs",
     "opg-counting-3-colorings-of-the-hex-lattice",
     "opg-covering-designs",
+    "opg-covering-designs.R1.H1",
     "opg-covering-designs.R1.H2",
     "opg-covering-designs.R1.H2.R1.H1",
     "opg-covering-designs.R1.H2.R1.H2",
@@ -51201,21 +51209,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R2.H3"
   ],
   "cycle_history": [
-    {
-      "cycle": 411,
-      "utc": "2026-12-07T15:45:17Z",
-      "total_solved": 49304,
-      "new_absorbed": 46,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 16434,
-        "misstated": 1927,
-        "known": 8398,
-        "warmup": 82,
-        "step": 19370
-      }
-    },
     {
       "cycle": 412,
       "utc": "2026-12-07T15:56:38Z",
@@ -52699,6 +52692,21 @@
         "known": 8547,
         "warmup": 82,
         "step": 20267
+      }
+    },
+    {
+      "cycle": 511,
+      "utc": "2026-12-08T21:44:55Z",
+      "total_solved": 50951,
+      "new_absorbed": 8,
+      "enriched_now": 9,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 17028,
+        "misstated": 1927,
+        "known": 8548,
+        "warmup": 82,
+        "step": 20273
       }
     }
   ]

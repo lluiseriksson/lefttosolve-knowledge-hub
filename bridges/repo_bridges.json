@@ -1,8 +1,227 @@
 {
-  "updated_utc": "2026-12-08T21:30:11Z",
-  "cycle": 510,
-  "count": 13073,
+  "updated_utc": "2026-12-08T21:44:54Z",
+  "cycle": 511,
+  "count": 13082,
   "items": [
+    {
+      "problem_id": "mo-108588",
+      "title": "Axiomatization of the incidence geometry of the Euclidean plane",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T21:27:55.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229344",
+      "fields": [
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_108588",
+      "proofFile": "proofs/mo-108588.lean",
+      "lean_preview": "theorem main :\n    (∀ S : Finset (ℝ × ℝ),\n        (¬ ∃ a b c : ℝ, (a ≠ 0 ∨ b ≠ 0) ∧ ∀ z ∈ S, a * z.1 + b * z.2 = c) →\n        ∃ a b c : ℝ, (a ≠ 0 ∨ b ≠ 0) ∧\n          {z : ℝ × ℝ | z ∈ S ∧ a * z.1 + b * z.2 = c}.ncard = 2) ∧\n    (∃ S : Finset (ℂ × ℂ), S.card = 9 ∧\n        (¬ ∃ a b c : ℂ, (a ≠ 0 ∨ b ≠",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "exact-projective-incidence-triangle-centers-conic-geometry",
+        "special-function-complete-monotonicity-geometry",
+        "noncommutative-trace-operator-mean-geometry",
+        "exact-apollonian-descartes-soddy-ptolemy-casey-inversive-geometry",
+        "quantum-cloning-estimation-geometry",
+        "all-r-lorentz-kkt-hamming-turan"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "oeis-a399659.R1.H1",
+      "title": "Step H1 of A399659: Number of involutions of length n avoiding the patterns 4321 and 4231.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T21:27:55.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/162405",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a399659_R1",
+      "proofFile": "proofs/oeis-a399659.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "jsp-000656-list-chromatic-random"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "RiemannZetaMoments.moment_isEquiv-83",
+      "title": "Moments of the Riemann zeta function on the critical line — moment isEquiv₂",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-08T21:27:53.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/27500",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 42,
+      "module": "FormalConjectures.Paper.RiemannZetaMoments",
+      "proofFile": "proofs/RiemannZetaMoments.moment_isEquiv-83.lean",
+      "lean_preview": "theorem moment_isEquiv₂ : moment 2 ~[atTop] fun T ↦ (1 / (2 * π ^ 2)) * T.log ^ 4",
+      "open_steps_remaining": [
+        "RiemannZetaMoments.moment_isEquiv-83.R1.H1.R1.H1"
+      ],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "riemann",
+        "zeta"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "antidistinguishability-asymptotic-law",
+        "katz-monodromy-padic-quartic-quantum-magic"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "RiemannZetaMoments.moment_isEquiv-83.R1.H1",
+      "title": "Step H1 of Moments of the Riemann zeta function on the critical line — moment isEquiv₂",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T21:27:53.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/160912",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_RiemannZetaMoments_moment_isEquiv_83_R1",
+      "proofFile": "proofs/RiemannZetaMoments.moment_isEquiv-83.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "riemann",
+        "zeta"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "katz-monodromy-padic-quartic-quantum-magic"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R4.H2.R2.H2",
+      "title": "Step H2 of Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R4.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T21:27:51.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/157800",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R3_H2_R1_H2_R1_H2_R4_H2_R2",
+      "proofFile": "proofs/Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R4.H2.R2.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "prime"
+      ],
+      "matched_repos": [
+        "erdos-101-four-collinear-barriers",
+        "erdos-1053-multiperfect-smoothness-barriers",
+        "erdos-1056-factorial-congruences",
+        "erdos-107-happy-ending-chirotope-barriers",
+        "erdos-1159-projective-blocking-caps",
+        "erdos-12-divisibility-barriers"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "opg-covering-designs.R1.H1",
+      "title": "Step H1 of Combinatorial covering designs",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T21:27:51.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167419",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_opg_covering_designs_R1",
+      "proofFile": "proofs/opg-covering-designs.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "design",
+        "ring"
+      ],
+      "matched_repos": [
+        "covering-spectral-gap-dichotomy",
+        "grid-nogo-combinatorial-certificates-v2"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 58
+    },
+    {
+      "problem_id": "SymbolLengthMilnorKTheory.symbol_length_problem.variants.zero_mem_of_lt.R1.H2",
+      "title": "Step H2 of The symbol length of $K^M_n(\\mathbb{C}(x_1, \\dots, x_m))/p$ — zero mem of lt",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T21:27:51.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/8793",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_SymbolLengthMilnorKTheory_symbol_length_problem_variants_zero_mem_of_lt_R1",
+      "proofFile": "proofs/SymbolLengthMilnorKTheory.symbol_length_problem.variants.zero_mem_of_lt.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "SymbolLengthMilnorKTheory.symbol_length_problem.variants.zero_mem_of_lt.R1.H2.R1.H2",
+      "title": "Step H2 of SymbolLengthMilnorKTheory.symbol_length_problem.variants.zero_mem_of_lt.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T21:27:51.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/162322",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_SymbolLengthMilnorKTheory_symbol_length_problem_variants_zero_mem_of_lt_R1_H2_R1",
+      "proofFile": "proofs/SymbolLengthMilnorKTheory.symbol_length_problem.variants.zero_mem_of_lt.R1.H2.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
     {
       "problem_id": "mo-381201",
       "title": "Sequences of sequences of sequences and elementary embeddings",
@@ -203900,6 +204119,41 @@
       ],
       "top_repo_score": 7,
       "priority_score": 99
+    },
+    {
+      "problem_id": "arxiv-2011.04915",
+      "title": "Correlation Decay and the Absence of Zeros Property of Partition Functions",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T07:55:49.403131+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205059",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2011_04915",
+      "proofFile": "proofs/arxiv-2011.04915.lean",
+      "lean_preview": "theorem main :\n    ∀ {V W E F : Type*} [Fintype V] [Fintype W] [Fintype E] [Fintype F]\n      {K : ℕ} (_ : 0 < K) (G : Decoration V E K) (H : Decoration W F K)\n      (_ : G.IsSimple) (_ : H.IsSimple)\n      (_ : G.partition.coeff 0 ≠ 0) (_ : H.partition.coeff 0 ≠ 0) (k : ℕ),\n      inverseRootSum (G.di",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "design",
+        "graph",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "extremal-polynomial-approximation-geometry",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "bosonic-coincidence-chasm",
+        "complex-polynomial-szego-mahler-geometry",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "erdos-128-one-fortieth"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 127
     },
     {
       "problem_id": "mo-309376",

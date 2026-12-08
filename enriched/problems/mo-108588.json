@@ -1,0 +1,36 @@
+{
+  "id": "mo-108588",
+  "title": "Axiomatization of the incidence geometry of the Euclidean plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/108588",
+  "module": "OMAStatements.S_mo_108588",
+  "file": "statements/mo-108588.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-108588.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are several well-known axiomatizations of Euclidean plane geometry, the language of which is usually considered to include at least the relations of\n\n• incidence (point-line, point-segment, or possibly point-circle),\n\n• betweenness (point-point-point), and\n\n• congruence (segment-segment).\n\n(One could define incidence in terms of betweenness---Tarski does this, for example---but I'm interested in the case where these are distinct primitives.)\n\nThese axiomatizations are complete, so a fortiori they generate a complete theory in the language of incidence geometry. But on the face of it, there may be theorems of Euclidean plane geometry whose statements are in the language of incidence geometry, but which cannot be proven without appeal to axioms involving betweenness or congruence.\n\n Are there in fact any such theorems?\n\nAnd if so,\n\n Is there a known 'nice' axiomatization of the incidence geometry of the Euclidean plane, in the language of incidence geometry alone?\n\nI'm not sure how to formalize what I mean by 'nice.' Essentially I want to exclude such answers as \"the set of all theorems of Euclidean geometry in the language of incidence geometry,\" which is a recursively …",
+  "lean": "theorem main :\n    (∀ S : Finset (ℝ × ℝ),\n        (¬ ∃ a b c : ℝ, (a ≠ 0 ∨ b ≠ 0) ∧ ∀ z ∈ S, a * z.1 + b * z.2 = c) →\n        ∃ a b c : ℝ, (a ≠ 0 ∨ b ≠ 0) ∧\n          {z : ℝ × ℝ | z ∈ S ∧ a * z.1 + b * z.2 = c}.ncard = 2) ∧\n    (∃ S : Finset (ℂ × ℂ), S.card = 9 ∧\n        (¬ ∃ a b c : ℂ, (a ≠ 0 ∨ b ≠ 0) ∧ ∀ z ∈ S, a * z.1 + b * z.2 = c) ∧\n        ∀ a b c : ℂ, (a ≠ 0 ∨ b ≠ 0) →\n          {z : ℂ × ℂ | z ∈ S ∧ a * z.1 + b * z.2 = c}.ncard ≠ 2)",
+  "solution": {
+    "problem_id": "mo-108588",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229344",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T21:27:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T21:40:44Z"
+}
