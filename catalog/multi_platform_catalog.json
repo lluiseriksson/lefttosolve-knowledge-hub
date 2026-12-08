@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-08T08:33:55Z",
-  "cycle": 8,
+  "updated_utc": "2026-12-08T09:14:31Z",
+  "cycle": 9,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,75 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2331,
-        "projects": 1758
+        "results": 2333,
+        "projects": 1760
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000043",
+          "title": "Erdős 514: paths of entire functions and universal growth comparisons",
+          "arxiv_cats": [
+            "math.CV",
+            "math.LO"
+          ],
+          "repository": "Svyable/formal-conjectures",
+          "trust": "high",
+          "published_at": "2026-12-08T08:56:26Z",
+          "abstract": "Lean formalization of the Boas escape-path theorem and the negative answer to the power and fixed-divergent-comparison readings of Erdős Problem 514. The project proves a discrete radial-envelope consequence of Hayman's classical theorem by an explicit Laplace-integral constructi",
+          "theorem_names": [
+            "Erdos514.erdos_514.parts.i",
+            "Erdos514.erdos_514.variants.hayman",
+            "Erdos514.erdos_514.parts.iii",
+            "Erdos514.erdos_514.variants.fixed_comparison",
+            "Erdos514.erdos_514.variants.cardinal_threshold"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős"
+          ],
+          "matched_repos": [
+            "erdos-36-minimum-overlap",
+            "erdos-101-four-collinear-barriers",
+            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-sparse-halves",
+            "erdos-1033-triangle-degree-sum"
+          ],
+          "top_repo_score": 13,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000042",
+          "title": "Weak Tiling Problem 4.2: a counterexample with sixty unit intervals",
+          "arxiv_cats": [
+            "math.CA",
+            "math.CO"
+          ],
+          "repository": "pietrobogani/solved-conjectures",
+          "trust": "high",
+          "published_at": "2026-12-08T08:29:45Z",
+          "abstract": "A union of sixty strictly separated open unit intervals weakly tiles its complement by a positive locally finite measure but admits no proper translational tiling of its complement. The formal theorem negates the exact universal proposition of Formal Conjectures' WeakTiling.probl",
+          "theorem_names": [
+            "WeakTiling.problem_4_2_disproof"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "conway-golay-srg-complement-quantum-antidistinguishability",
+            "positive-grassmannian-plucker-chasm",
+            "affine-subspace-cubic-universal-quarter-c55",
+            "jsp-000710-weak-sunflower",
+            "proper-delay-majorization-finsler-v2",
+            "universal-ancilla-collapse-ricci-curvature"
+          ],
+          "top_repo_score": 6,
+          "priority_score": 53
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-08-000041",
@@ -1378,80 +1443,6 @@
           ],
           "top_repo_score": 11,
           "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000004",
-          "title": "Erdős Problem 566 (Disproof of Sparse Ramsey Size Linearity)",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-08T00:45:45Z",
-          "abstract": "Formal Lean 4 disproof of Erdős Problem 566 (`Erdos566.erdos_566` in google-deepmind/formal-conjectures). Shows that there exists a locally sparse graph G (every induced subgraph on k >= 2 vertices has at most 2k - 3 edges) which is not Ramsey size linear, with R(G, K_{2^{570m}})",
-          "theorem_names": [
-            "Erdos566.erdos_566"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "entropy",
-            "erdos",
-            "erdős",
-            "graph",
-            "ramsey"
-          ],
-          "matched_repos": [
-            "jsp-000455-induced-ramsey",
-            "erdos-128-sparse-halves",
-            "erdos-170-sparse-rulers",
-            "openai-erdos-rado-sunflower-certificates",
-            "erdos-19-efl-linear-colorings",
-            "erdos-1033-triangle-degree-sum"
-          ],
-          "top_repo_score": 14,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000003",
-          "title": "Erdős Problem 876, Part (i) (Disproof)",
-          "arxiv_cats": [
-            "math.NT",
-            "math.CO"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-08T00:31:49Z",
-          "abstract": "Formal Lean 4 disproof of Erdős Problem 876, part (i) (`Erdos876.erdos_876.parts.i` in google-deepmind/formal-conjectures). Proves that no infinite subset-sum-free set A = {a_1 < a_2 < ...} of positive integers can satisfy a_{n+1} - a_n < n for all sufficiently large n. Adapts St",
-          "theorem_names": [
-            "Erdos876.erdos_876.parts.i"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "fourier",
-            "frame",
-            "sum-free"
-          ],
-          "matched_repos": [
-            "erdos-12-divisibility-barriers",
-            "erdos-1033-triangle-degree-sum",
-            "erdos-396-kummer-carry-divisibility",
-            "quantum-modular-divergence-geometry",
-            "ternary-cap-set-growth-certificates",
-            "erdos-1-sum-distinct-n9"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 110
         }
       ]
     },

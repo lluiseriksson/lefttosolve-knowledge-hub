@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #8
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #9
 
-- **Updated (UTC):** `2026-12-08T08:33:55Z`
+- **Updated (UTC):** `2026-12-08T09:14:31Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,198,603` thms / `291,164` defs / `24,038,355` edges | `2026-12-08T07:45:11.691120+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,331` results across `1,758` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,333` results across `1,760` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-08` | `PALOMAR-2026-12-08-000043` | `high` | `erdos-36-minimum-overlap`, `erdos-101-four-collinear-barriers`, `discrete-integral-hardy-carleman-hilbert-opial-geometry` | Erdős 514: paths of entire functions and universal growth comparisons |
+| `2026-12-08` | `PALOMAR-2026-12-08-000042` | `high` | `conway-golay-srg-complement-quantum-antidistinguishability`, `positive-grassmannian-plucker-chasm`, `affine-subspace-cubic-universal-quarter-c55` | Weak Tiling Problem 4.2: a counterexample with sixty unit intervals |
 | `2026-12-08` | `PALOMAR-2026-12-08-000041` | `high` | `classical-lie-gauge-matching-chasm`, `immanant-matching-staircase-chasm`, `ac0-not-in-bqac0-qpoly-certificates` | Equation 677 Does Not Imply Equation 255 in General Magmas |
 | `2026-12-08` | `PALOMAR-2026-12-08-000040` | `high` | `covering-spectral-gap-dichotomy`, `alternating-product-free-kernels`, `higher-dim-sparse-rulers` | The Kolountzakis-Lev (2021) level-zero uniform-density problem has a negative answer |
 | `2026-12-08` | `PALOMAR-2026-12-08-000039` | `high` | `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `nearly-optimal-integer-roots-certificates`, `quantum-k-sudakov-fernique-exact-constant` | Deterministic negative-weight shortest paths in nearly linear time via path covers |
@@ -30,8 +32,6 @@
 | `2026-12-08` | `PALOMAR-2026-12-08-000032` | `high` | `direct-sum-spectral-fanout-memory-v2`, `green-problem-22-certified-ramsey-v2`, `matrix-isoperimetry-block-zeno-v2` | Permanental Stars: Direct-Sum Disproof, Transposition-Edge Classification, and Permut |
 | `2026-12-08` | `PALOMAR-2026-12-08-000031` | `high` | `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `matrix-isoperimetry-block-zeno-v2`, `cogentic-discrete-log-certificates` | Linear independence of 1, log 2, (log 2)^2, and pi^2 |
 | `2026-12-08` | `PALOMAR-2026-12-08-000030` | `high` | `erdos-101-four-collinear-barriers`, `erdos-36-minimum-overlap`, `jsp-000853-set-mappings` | The minimum number of distinct circumradii for five points |
-| `2026-12-08` | `PALOMAR-2026-12-08-000029` | `high` | `drg-bannai-ito-quantum-ricci`, `paper149-quantum-rugosity-barriers`, `quantum-channel-discrimination-geometry` | Optimal fixed measurement schedules for quantum Hamming codes |
-| `2026-12-08` | `PALOMAR-2026-12-08-000028` | `high` | `erdos-1033-triangle-degree-sum`, `paper134-walled-brauer-classification-npt-bound-entanglement`, `three-gap-renyi-spectrum-v2` | Unconditional Analytic and Circle-Steiner Core of the Miranda-Paolini-Stepanov (2006) |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
