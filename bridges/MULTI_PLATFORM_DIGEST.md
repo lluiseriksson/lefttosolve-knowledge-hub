@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #25
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #26
 
-- **Updated (UTC):** `2026-12-08T19:49:10Z`
+- **Updated (UTC):** `2026-12-08T20:24:19Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -8,8 +8,8 @@
 | Platform | Scale | Snapshot / Freshness | Role for MSI / `pc-main` / `lenovo-ym` |
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
-| **Prove2Me / Formalpedia** | `1,206,007` thms / `293,171` defs / `24,064,434` edges | `2026-12-08T16:45:16.446800+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,357` results across `1,779` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Prove2Me / Formalpedia** | `1,207,874` thms / `293,503` defs / `24,166,971` edges | `2026-12-08T19:45:54.888627+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
+| **Palomar Registry** | `2,358` results across `1,780` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,7 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-08` | `PALOMAR-2026-12-08-000068` | `high` | `equiangular-lines-sharp-fixed-angle-families`, `number-theory-explicit-envelopes`, `erdos-36-minimum-overlap` | OEIS A394429: the map x -> A257850(x) + A257297(x) has infinitely many cycles of each |
 | `2026-12-08` | `PALOMAR-2026-12-08-000067` | `high` | `erdos-19-efl-linear-colorings`, `freiman-lev-restricted-sumsets`, `green-problem-22-certified-ramsey-v2` | Green's Open Problem 25 (Upper Bound) |
 | `2026-12-08` | `PALOMAR-2026-12-08-000066` | `high` | `erdos-36-minimum-overlap`, `erdos-128-one-fortieth`, `erdos-723-projective-plane-kernels` | Erdős Problem 21: exact value f(3) = 6 |
 | `2026-12-08` | `PALOMAR-2026-12-08-000065` | `high` | `matrix-verification-sharp-constant-and-nonscalar`, `noncommutative-trace-operator-mean-geometry`, `ym-multiscale-rg-gap` | An upper bound of exp(O(n²/log n)) on the number of Hadamard matrices |
@@ -31,30 +32,29 @@
 | `2026-12-08` | `PALOMAR-2026-12-08-000056` | `high` | `erdos-222-two-squares-gap-barriers`, `affine-subspace-even-quadratic`, `choi-tensor-power-positivity-and-indecomposability` | OEIS A000224: solved cases of Ordowski's conjecture on the number of squares mod n |
 | `2026-12-08` | `PALOMAR-2026-12-08-000055` | `high` | `one-amos-three-sites-v2`, `hypercube-two-parity-conjecture`, `jsp-000912-divisor-ratio-sum` | OEIS A091468: Stephan's formula for unlabeled alternating octopuses |
 | `2026-12-08` | `PALOMAR-2026-12-08-000054` | `high` | `erdos-222-two-squares-gap-barriers`, `three-gap-renyi-spectrum-v2`, `covering-spectral-gap-dichotomy` | The gap-vertex number of generalized Petersen graphs |
-| `2026-12-08` | `PALOMAR-2026-12-08-000053` | `high` | `hypercube-affine-statistics-infimum`, `hypercube-w4-single-edge-q5`, `affine-subspace-even-quadratic` | Universal Lower Bound for Tolerant Tverberg Numbers |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
 | Env | Status | Theorem | Matched Repos | Title / Source |
 |---|---|---|---|---|
+| `0df444a` | `Open` | `GlobalTheory.T.annihilationOperator_schroe` | `graph-operator-snf-duality-v2`, `quantum-hedetniemi-operator-calculus`, `respaldo-riemann-prime-resolvent` | T: annihilation Operator schroedinger Functions doubled Pair |
+| `0df444a` | `Open` | `GlobalTheory.FlagModulus.map_conj_smallerU` | `respaldo-riemann-prime-resolvent`, `unitary-gate-magic-hadamard-weighing`, `unitary-multiplicative-finite-free-info` | Flag Modulus: map conj smaller Unitary flag Unipotent haar |
+| `0df444a` | `Open` | `TCS500.Atlas.TCS7314` | `affine-subspace-f4-spectral-c54`, `affine-subspace-factor1-rigidity`, `affine-subspace-closure-rigidity` | Komlós conjecture (TCS-7314) |
+| `0df444a` | `Open` | `GlobalTheory.T.herm_skew_adapted_local_mod` | `respaldo-riemann-prime-resolvent`, `erdos-222-two-squares-gap-barriers`, `jsp-000661-local-independence` | T: herm skew adapted local model two |
+| `0df444a` | `Open` | `GlobalTheory.SplitOnto.exists_of_local` | `respaldo-riemann-prime-resolvent`, `jsp-000661-local-independence`, `split-graph-2pebbling` | Split Onto: exists of local |
+| `0df444a` | `Open` | `GlobalTheory.T.unitaryIdempotentCut_mem_fo` | `nonabelian-fourier-coxeter-ricci`, `respaldo-riemann-prime-resolvent`, `unitary-multiplicative-finite-free-info` | T: unitary Idempotent Cut mem fourier Jacobi bessel Group |
+| `0df444a` | `Open` | `GlobalTheory.VReal.v_real` | `respaldo-riemann-prime-resolvent` | VReal: v real |
+| `0df444a` | `Open` | `PositivityTheory.Sph.Tr.closeSph` | `respaldo-riemann-prime-resolvent` | Tr: close Sph |
+| `0df444a` | `Open` | `GlobalTheory.RegSch.FirstTermCompare.hasIw` | `respaldo-riemann-prime-resolvent`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4` | First Term Compare: has Iw of good |
+| `0df444a` | `Open` | `PositivityTheory.Rg.Rsw.L.ikSch` | `respaldo-riemann-prime-resolvent` | L: ik Sch |
+| `0df444a` | `Open` | `Formalism.L2.Ker.Cd.IntegralLatticeDensity` | `respaldo-riemann-prime-resolvent`, `airr-science-index` | IO: La index finite |
+| `0df444a` | `Open` | `GlobalTheory.AutGrowth.smoothing_rt_Kinf` | `respaldo-riemann-prime-resolvent` | Aut Growth: smoothing rt Kinf |
+| `0df444a` | `Proved` | `GlobalTheory.doubleSum_eq_dotProduct_mapMa` | `iterated-sum-product-dimension-v2`, `alternating-product-free-kernels`, `d4-ym-global-coset-gap-sos-and-l6-isotropy` | Global Theory: double Sum eq dot Product map Matrix mul Vec |
+| `0df444a` | `Proved` | `GlobalTheory.T.weilOperator_first_commutes` | `graph-operator-snf-duality-v2`, `chiral-curvature-rectification-weyl-heisenberg-sylvester-jacobi`, `heisenberg-large-davenport` | T: weil Operator first commutes heisenberg Derivative second |
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.summable_norm_` | `respaldo-riemann-prime-resolvent`, `jsp-000661-local-independence`, `nonabelian-fourier-coxeter-ricci` | Absolute summability of paired Fourier prime-local errors |
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.norm_pairedFou` | `respaldo-riemann-prime-resolvent`, `jsp-000661-local-independence`, `analytic-multiplicative-sieve-diophantine-geometry` | Prime-square comparison of arithmetic and zeta local factors |
-| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.tendsto_integr` | `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `nonabelian-fourier-coxeter-ricci`, `analytic-multiplicative-sieve-diophantine-geometry` | An integrable function has vanishing mass outside growing Fourier boxe |
-| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.sum_bernoulliA` | `iterated-sum-product-dimension-v2`, `erdos-1-sum-distinct-n9`, `erdos-1033-triangle-degree-sum` | The Bernoulli moment of selected coordinates |
-| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.selectedCFZCan` | `respaldo-riemann-prime-resolvent`, `analytic-multiplicative-sieve-diophantine-geometry`, `erdos-687-jacobsthal-sieve-barriers` | Small-prime arithmetic ratios invert the universal zeta factor |
-| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.pairedFourierP` | `alternating-product-free-kernels`, `commutator-euler-dyson-trichotomy`, `exact-quadrature-peano-ostrowski-gruss-euler-maclaurin-geometry` | The paired Fourier local factors have an explicit Euler product |
-| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.norm_pairedFou` | `choi-tensor-power-positivity-and-indecomposability`, `nonabelian-fourier-coxeter-ricci`, `respaldo-riemann-prime-resolvent` | Power decay of a paired prime Fourier coefficient |
-| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.norm_pairedFou` | `respaldo-riemann-prime-resolvent`, `sharp-costs-semigroups-forgotten-order-v2`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4` | Prime-power decay of the paired first-order model |
-| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.norm_normalize` | `nonabelian-fourier-coxeter-ricci`, `respaldo-riemann-prime-resolvent`, `analytic-multiplicative-sieve-diophantine-geometry` | A small-prime zeta correction bound in a Fourier box |
-| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.eventually_uni` | `all-r-lorentz-kkt-hamming-turan`, `jrs-antidistinguishability-all-n`, `nonabelian-fourier-coxeter-ricci` | Uniform finite Fourier correction for all selected CFZ families |
-| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.eventually_uni` | `nonabelian-fourier-coxeter-ricci`, `analytic-multiplicative-sieve-diophantine-geometry`, `boolean-fourier-arrow-geometry` | Uniform finite Fourier correction at a fixed primorial cutoff |
-| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.cutCorrelation` | `gauge-twisted-quantum-max-cut`, `iterated-sum-product-dimension-v2`, `boolean-fourier-arrow-geometry` | Exact Bernoulli expansion of a cut correlation |
-| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.SmoothSieveCut` | `commutator-euler-dyson-trichotomy`, `exact-quadrature-peano-ostrowski-gruss-euler-maclaurin-geometry`, `analytic-multiplicative-sieve-diophantine-geometry` | Integrability of the finite unrestricted Euler integrand |
-| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.SmoothSieveCut` | `nonabelian-fourier-coxeter-ricci`, `analytic-multiplicative-sieve-diophantine-geometry`, `boolean-fourier-arrow-geometry` | Integrability of the derivative-weighted Fourier transform |
-| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.SmoothSieveCut` | `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `nonabelian-fourier-coxeter-ricci`, `analytic-multiplicative-sieve-diophantine-geometry` | The one-pair Fourier integral equals the cutoff normalizer |
-| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.SmoothSieveCut` | `jsp-001003-sums-of-products`, `nonabelian-fourier-coxeter-ricci`, `analytic-multiplicative-sieve-diophantine-geometry` | Regrouping Fourier products with the zeta singular factor |
-| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.SmoothSieveCut` | `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `nonabelian-fourier-coxeter-ricci`, `analytic-multiplicative-sieve-diophantine-geometry` | A Laplace representation of the normalizer Fourier integrand |
-| `777aaa6` | `Open` | `mme_dwz_fourth_value_surplus_witness` | `lean-transfer-matrix`, `orth-matrix-rep-phase-transition`, `matrix-isoperimetry-block-zeno-v2` | DWZ fourth-power surplus certificate witness |
+| `0df444a` | `Proved` | `GlobalTheory.SliceTarget.pA_giA` | `respaldo-riemann-prime-resolvent`, `perron-coupled-slice-vacuum-v2`, `analytic-slice-partition-rank-separations-finite-fields` | Slice Target: p A gi A |
+| `0df444a` | `Proved` | `GlobalTheory.FrameAt.mem_congGrp` | `frame-erasure-grassmannian-geometry`, `harmonic-uncertainty-frame-geometry`, `respaldo-riemann-prime-resolvent` | Frame At: mem cong Grp |
 
 ## DeepMind `formal-papers` Recent Activity
 
