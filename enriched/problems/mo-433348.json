@@ -1,0 +1,36 @@
+{
+  "id": "mo-433348",
+  "title": "Is the limit of compound Poisson random variables a compound Poisson r.v.?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/433348",
+  "module": "OMAStatements.S_mo_433348",
+  "file": "statements/mo-433348.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-433348.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Y$ be an infinitely divisible (I.D.) random variable.\n\nLet $\\nu$ be any measure not necessarily finite: $\\nu(\\mathbb R)\\leq \\infty$. Suppose that $Y \\sim (0, \\nu,0)_0$ according to the notation on Page 39, Equation (8.7), from Sato, Ken-Iti, Lévy processes and infinitely divisible distributions, ZBL0973.60001.\n\nThat is, the Lévy-Khintchine representation of the characteristic function is given by:\n\\begin{equation} \\label{I}\\tag{I}\n\\varphi_Y(z) = \\exp\\left\\{ \\int_{\\mathbb R} [e^{izx} - 1] \\, d\\nu(x) \\right\\}\n\\end{equation}\n\n$\\underline{Remark\\,\\,1:}$\n\nNote that if $\\nu(\\mathbb R)< \\infty$, we can set $\\lambda:=\\nu(\\mathbb R)$ and write: $$ \\varphi_Y(z) = \\exp\\left\\{\\lambda \\int_\\mathbb R [e^{izx} - 1] \\, d\\eta(x) \\right\\}, \\quad d\\eta(x):= d\\nu(x)/\\lambda$$\nIn this case, we have that $\\eta$ is a probability measure ($\\eta(\\mathbb R)=1$) and $Y$ is a compound Poisson random variable $Y \\sim CP(\\lambda, \\eta)$ (See page 18, Equation (4.1) from the Sato's book (reference above) or Updated remark 2 below.).\n\nHowever, in general, we don't have $\\nu(\\mathbb R)< \\infty$. For example, see this question and this other question, where we have infinite mass around zero.\n\nSo my question …",
+  "lean": "theorem main :\n    ∃ (μ : ℕ → ProbabilityMeasure ℝ) (ν : ProbabilityMeasure ℝ),\n      (∀ n, IsCompoundPoisson (μ n : Measure ℝ)) ∧\n      Tendsto μ atTop (𝓝 ν) ∧\n      ¬ IsCompoundPoisson (ν : Measure ℝ)",
+  "solution": {
+    "problem_id": "mo-433348",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208644",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:07:14.935624+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:56:27Z"
+}

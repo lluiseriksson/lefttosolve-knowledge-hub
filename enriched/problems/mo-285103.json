@@ -1,0 +1,37 @@
+{
+  "id": "mo-285103",
+  "title": "Real solution of a complex equation with complex solution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/285103",
+  "module": "OMAStatements.S_mo_285103",
+  "file": "statements/mo-285103.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-285103.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $(M, [\\lambda, \\mu])$ defines an embeddable 3 dimensional CR structure where $\\lambda$ is a real form and $\\mu$ is a complex 1-form.\nBecause $M$ is embeddable, $\\mu=dz$ for some complex variable $z$.\n\nWe also assume that the equation $\\partial_z \\phi=f$ has a complex solution $\\phi$ where $f$ is a non zero complex function.\nCan this equation also have any real solution?",
+  "lean": "theorem main :\n    ∃ f : ℝ × ℝ × ℝ → ℂ,\n      ContDiff ℝ (⊤ : ℕ∞) f ∧\n      f ≠ 0 ∧\n      (∃ φ : ℝ × ℝ × ℝ → ℂ, ContDiff ℝ (⊤ : ℕ∞) φ ∧ ∀ p, wirtingerDeriv φ p = f p) ∧\n      ∀ (U : Set (ℝ × ℝ × ℝ)), IsOpen U → U.Nonempty →\n        ¬ ∃ ψ : ℝ × ℝ × ℝ → ℝ, ContDiffOn ℝ 2 ψ U ∧\n          ∀ p ∈ U, wirtingerDeriv (fun q => (ψ q : ℂ)) p = f p",
+  "solution": {
+    "problem_id": "mo-285103",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208702",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:07:15.349685+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:56:23Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-462388",
+  "title": "Metrisable profinite groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/462388",
+  "module": "OMAStatements.S_mo_462388",
+  "file": "statements/mo-462388.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462388.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I do not understand on page 6 of Galois Cohomology from Serre, the comment after exercise 2) part d). He claims that taking G to be the dual of a countably dimensional vector space over $\\mathbb{F}_p$ yields an example of a profinite group that is separable but not metrisable.\n\nHowever this is nothing else than the product of countably many copies of $\\mathbb{F}_p$ which obviously satisfies the conditions of part (b) (in fact it should be possible to write down a metric explicitly).\n\nI am guessing he meant to hint that an uncountable power of $\\mathbb{F}_p$ gives such an example (e.g. one views the G he writes as discrete group, takes once more the algebraic dual and then gets the group he claims), which indeed works.\n\nAm I misunderstanding something? Is there an errata of this book somewhere?",
+  "lean": "theorem main : ∀ (p : ℕ) (_ : Nat.Prime p),\n    letI : TopologicalSpace (ZMod p) := ⊥\n    MetrizableSpace (ℕ → ZMod p) ∧\n    CompactSpace ((ℕ → Bool) → ZMod p) ∧\n    TotallyDisconnectedSpace ((ℕ → Bool) → ZMod p) ∧\n    SeparableSpace ((ℕ → Bool) → ZMod p) ∧\n    ¬ MetrizableSpace ((ℕ → Bool) → ZMod p)",
+  "solution": {
+    "problem_id": "mo-462388",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208652",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:07:14.930108+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:56:29Z"
+}

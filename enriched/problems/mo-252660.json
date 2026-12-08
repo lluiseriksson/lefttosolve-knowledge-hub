@@ -1,0 +1,36 @@
+{
+  "id": "mo-252660",
+  "title": "Maximizing the sum of a decreasing function over a separated set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/252660",
+  "module": "OMAStatements.S_mo_252660",
+  "file": "statements/mo-252660.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-252660.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix $d>0$. Let $f:[0,\\infty)\\to(0,\\infty)$ be a decreasing function of $x$ for $x\\geq d$. Let $S_d\\subset\\mathbb{R}^n$ represent a set of points containing the origin such that the (Euclidean) distance between each pair of points is at least $d$. I want to compute or upper bound the quantity\n$$\\max_{S_d} \\sum_{x_i\\in S_d} f(\\|x_i\\|_2),$$\nwhere the maximum is taken over all possible $S_d$.\nI am particularly interested in the case where $f(x)=p(x)\\exp(-x^2/\\sigma)$ for some fixed $\\sigma>0$ and some fixed polynomial $p$. I would also be happy with values or (non-asymptotic) upper bounds when $n=2$. Furthermore, it would be interesting to know more about $S_d$. For instance, will it differ from a hexagonal lattice of equilateral triangles?\n\nHere is the stack exchange post for the same question: https://math.stackexchange.com/questions/1976474/maximizing-the-sum-of-a-decreasing-function-over-a-separated-set",
+  "lean": "theorem main : ∀ (n : ℕ) (d : ℝ) (hd : 0 < d) (f : ℝ → ℝ)\n    (_hf : ∀ r ≥ 0, 0 < f r) (hm : AntitoneOn f (Set.Ici d))\n    (S : Set (EuclideanSpace ℝ (Fin n))) (h0 : 0 ∈ S)\n    (hsep : S.Pairwise fun x y => d ≤ dist x y),\n    (∑' x : S, ENNReal.ofReal (f ‖(x : EuclideanSpace ℝ (Fin n))‖)) ≤\n      ∑' k : ℕ, if k = 0 then ENNReal.ofReal (f 0)\n        else ((2 * (k : ℝ≥0∞) + 3) ^ n) * ENNReal.ofReal (f ((k : ℝ) * d))",
+  "solution": {
+    "problem_id": "mo-252660",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208674",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:11:03.455827+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:56:13Z"
+}

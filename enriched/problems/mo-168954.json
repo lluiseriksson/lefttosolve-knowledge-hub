@@ -1,0 +1,36 @@
+{
+  "id": "mo-168954",
+  "title": "How much of general topology can be developed by taking the notion of \"connected set\" as the sole topological primitive",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/168954",
+  "module": "OMAStatements.S_mo_168954",
+  "file": "statements/mo-168954.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-168954.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let X be an infinite regular topological space which is connected and locally connected.\n\nQuestion. If no point of X is a cut point, does X always have base of connected open sets whose complements (with respect to X) are also connected?\n\nThe answer is \"YES\" if X is a real Banach space whose dimension is at least 2. The motivation for this question is to obtain a simple characterization of as large a class of spaces as possible, which have the property that their topology is uniquely determined when the collection of their connected subsets is specified. Note that closed connected sets can be defined in terms of connected sets. They are those connected sets whose union with the singleton of any point not belonging to them is not connected. Then we can take the complements of the closed connected sets to be the base of our topology.",
+  "lean": "theorem main :\n    ¬ ∀ (X : Type) [TopologicalSpace X] [T3Space X] [Infinite X] [ConnectedSpace X]\n        [LocallyConnectedSpace X],\n        (∀ x : X, IsConnected ({x}ᶜ : Set X)) →\n        ∃ B : Set (Set X), TopologicalSpace.IsTopologicalBasis B ∧\n          ∀ U ∈ B, IsPreconnected U ∧ IsPreconnected Uᶜ",
+  "solution": {
+    "problem_id": "mo-168954",
+    "handle": "PhantasticUniverse",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222793",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T23:36:39.875972+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:56:02Z"
+}

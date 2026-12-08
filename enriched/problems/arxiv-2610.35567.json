@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2610.35567",
+  "title": "Higher Spherical Scissors Congruence II: Comodules",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "K-Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2610.35567",
+  "module": "OMAStatements.S_arxiv_2610_35567",
+  "file": "statements/arxiv-2610.35567.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2610.35567.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This allows us to make the first formulation of the conjecture that the higher volume and Dehn invariants are jointly injective.\n\nWe define the higher Dehn invariant on the Euclidean, hyperbolic, and spherical variants of scissors congruence $K$-theory, and prove that it makes these spectra into comodules over the spectral Sah algebra. This allows us to make the first formulation of the conjecture that the higher volume and Dehn invariants are jointly injective.",
+  "lean": "theorem main : ∀ {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]\n    (B : LinearMap.BilinForm ℝ V) (hB : B.IsSymm)\n    (U₁ U₂ U₃ : Submodule ℝ V) (h₁₂ : U₁ ≤ U₂) (h₂₃ : U₂ ≤ U₃)\n    (h₁ : (B.restrict U₁).Nondegenerate) (h₂ : (B.restrict U₂).Nondegenerate),\n    Disjoint (difference B U₂ U₁) (difference B U₃ U₂) ∧\n    difference B U₂ U₁ ⊔ difference B U₃ U₂ = difference B U₃ U₁ ∧\n    difference B (difference B U₃ U₁) (difference B U₂ U₁) = difference B U₃ U₂",
+  "solution": {
+    "problem_id": "arxiv-2610.35567",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208752",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T13:11:01.911069+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:56:18Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2106.10559",
+  "title": "The trace-reinforced ants process does not find shortest paths",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2106.10559",
+  "module": "OMAStatements.S_arxiv_2106_10559",
+  "file": "statements/arxiv-2106.10559.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2106.10559.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(3) In all these cases, we show that the sequence of normalised edge-weights converge to a {\\it deterministic} limit, despite a linear-reinforcement mechanism, and we conjecture that this is a general fact which is valid on all finite graphs.\n\nIn this paper, we study a probabilistic reinforcement-learning model for ants searching for the shortest path(s) between their nest and a source of food. In this model, the nest and the source of food are two distinguished nodes $N$ and $F$ in a finite graph $\\mathcal G$. The ants perform a sequence of random walks on this graph, starting from the nest and stopped when first hitting the source of food. At each step of its random walk, the $n$-th ant chooses to cross a neighbouring edge with probability proportional to the number of preceding ants that crossed that edge at least once. We say that {\\it the ants find the shortest path} if, almost surely as the number of ants grow to infinity, almost all the ants go from the nest to the source of food through one of the shortest paths, without loosing time on other edges of the graph. Our contribution is three-fold: (1) We prove that, if $\\mathcal G$ is a tree rooted at $N$ whose leaves have been merged into node $F$, and with one edge between $N$ and $F$, then the ants indeed find the shortest path. (2) In contrast, we provide three examples …",
+  "lean": "theorem main :\n    ∀ (n k : ℕ) (G : Graph n k) (s f : Fin n), s ≠ f →\n      (∀ v v', Relation.ReflTransGen G.adjacent v v') →\n      G.intoFoodSimple f →\n      ∃ χ : Fin k → ℝ,\n        (∀ᵐ u ∂samples, ∀ e,\n          Tendsto (fun a : ℕ => (G.reinforced s f u a e : ℝ) / a) atTop (𝓝 (χ e))) ∧\n        (¬ G.adjacent s f → ∀ e, 0 < χ e)",
+  "solution": {
+    "problem_id": "arxiv-2106.10559",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222837",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-07T23:47:00.135761+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:55:52Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-110304",
+  "title": "Generalization of Vogt's Theorem for curves in higher dimension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/110304",
+  "module": "OMAStatements.S_mo_110304",
+  "file": "statements/mo-110304.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-110304.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "• The Vogt's theorem for plane curves states that if A and B are endpoints of a spiral arc, \nthe curvature nondecreasing from A to B. The angle $\\beta$ of the tangent to the arc at B with the chord AB is not less than the angle $\\alpha$ of the tangent at A with AB. $\\alpha = \\beta$ only if the curvature is constant.\n\n• Does anyone know of a result which extend this theorem to space curves or curves in higher dimension.\nI have the following conjecture for space curves:\nGiven a regular curve in space $\\gamma : [0, l] \\rightarrow \\mathbb{R}^3$, parametrized by arc-length $s$, let $\\kappa$ and $\\tau$ denote the Euclidean curvature and torsion respectively. Let us assume that $\\kappa$ is non-decreasing and $\\tau$ is non-decreasing. Let $A = \\gamma(0)$ and $B = \\gamma(l)$ and let $\\alpha$ be the angle between the tangent plane at $\\gamma(0)$ and the chord $AB$ and let $\\beta$ be the angle between the tangent plane at $\\gamma(l)$ and the chord $AB$. We claim that $\\alpha \\leq \\beta$ and equality holds only if $\\gamma$ is a circular helix.",
+  "lean": "theorem main : ∀ (L : ℝ) (T N B : ℝ → V) (κ τ : ℝ → ℝ),\n    0 < L → Frenet L T N B κ τ → MonotoneOn κ (Set.Icc 0 L) →\n    MonotoneOn τ (Set.Icc 0 L) → chord L T ≠ 0 →\n    |dot (B 0) (chord L T)| ≤ |dot (B L) (chord L T)| ∧\n    (|dot (B 0) (chord L T)| = |dot (B L) (chord L T)| →\n      ∀ s ∈ Set.Icc 0 L, κ s = κ 0 ∧ τ s = τ 0)",
+  "solution": {
+    "problem_id": "mo-110304",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208664",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:11:04.423487+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:56:09Z"
+}

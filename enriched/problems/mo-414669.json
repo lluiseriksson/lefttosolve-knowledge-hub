@@ -1,0 +1,36 @@
+{
+  "id": "mo-414669",
+  "title": "When is the fat join a monoidal structure?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/414669",
+  "module": "OMAStatements.S_mo_414669",
+  "file": "statements/mo-414669.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-414669.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is about the following general construction.\n\nDefinition:\n\nLet $(\\mathcal C, \\otimes)$ be a cocomplete, monoidal biclosed category whose unit $\\ast$ is terminal. Let $I$ be an \"interval\" in $\\mathcal C$, by which (for now at least), I just mean that $I$ is an object equipped with two maps from the unit, $\\bot, \\top : \\ast \\rightrightarrows I$. Since $\\ast$ is terminal, these two points have a common retract which I'll denote $t : I \\to \\ast$.\n\nFrom this data, define a bifunctor $\\diamondsuit : \\mathcal C \\times \\mathcal C \\to \\mathcal C$ by\n\n$$A \\diamondsuit B = A \\cup_{A \\otimes \\{\\bot\\} \\otimes B} (A \\otimes I \\otimes B) \\cup_{A \\otimes \\{\\top\\} \\otimes B} B$$\n\nThat is, we have two maps $id_A \\otimes \\bot \\otimes id_B, id_A \\otimes \\top \\otimes id_B : A \\otimes B = A \\otimes \\ast \\otimes B \\rightrightarrows A \\otimes I \\otimes B$; we push out the first map along $id_A \\otimes t : A \\otimes B \\to A \\otimes \\ast = A$ and we push out the second along $t \\otimes id_B : A \\otimes B \\to \\ast \\otimes B = B$.\n\nLet's call this bifunctor $\\diamondsuit$ the fat join (with respect to $\\otimes, I$).\n\nNotes:\n\n• For instance, when $(\\mathcal C, \\otimes) = (sSet, \\times)$ and $(I, …",
+  "lean": "theorem main : IsEmpty (leftAssoc ≅ rightAssoc)",
+  "solution": {
+    "problem_id": "mo-414669",
+    "handle": "PhantasticUniverse",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222848",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T23:46:59.598366+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:55:58Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-159093",
+  "title": "Weak convergence in the space of Lipschitz Functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/159093",
+  "module": "OMAStatements.S_mo_159093",
+  "file": "statements/mo-159093.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-159093.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the Banach space $X$ of Lipschitz functions $g:[0,1] \\to \\mathbb{R}$ such that $g(0)=0$, with the norm of $g$ given by its Lipschitz constant, i.e. $||g||_L = \\sup_{x \\neq y } \\frac{g(x)-g(y)}{|x-y|}$. \n\nSuppose that for some constant $K$ we have a bounded sequence of functions $\\{f_n\\} \\subseteq X$ such that $||f_n||_L \\leq K$ for all $n$. By the Arzelà–Ascoli theorem, there is a subsequence which converges (in the $C^0$ norm) to a continuous function $f:[0,1] \\to \\mathbb{R}$. However, this convergence is not necessarily in the $||\\cdot ||_L$ norm. Nevertheless, the function $f$ is Lipschitz and $||f||_L \\leq K$.\n\nWhen could one expect the subsequence of $f_n$ to converge weakly to the function $f$?",
+  "lean": "theorem main :\n    ∀ (K : NNReal) (fs : ℕ → ℝ → ℝ) (f : ℝ → ℝ),\n      (∀ n, LipschitzOnWith K (fs n) (Set.Icc 0 1) ∧ fs n 0 = 0) →\n      (∀ x ∈ Set.Icc (0 : ℝ) 1, Filter.Tendsto (fun n => fs n x) Filter.atTop (nhds (f x))) →\n        LipschitzOnWith K f (Set.Icc 0 1) ∧ f 0 = 0",
+  "solution": {
+    "problem_id": "mo-159093",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207021",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:57:05.690049+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:55:54Z"
+}

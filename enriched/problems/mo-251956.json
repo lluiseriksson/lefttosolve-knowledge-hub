@@ -1,0 +1,36 @@
+{
+  "id": "mo-251956",
+  "title": "When a complex representation which is free on the complement of the origin does exist?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/251956",
+  "module": "OMAStatements.S_mo_251956",
+  "file": "statements/mo-251956.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-251956.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I became interested in the following question and realized that it was asked by Niko Bellic in the comment to previous question of mine. For which finite groups a complex representation which is free on the complement of the origin does exist? Of course it may be a priori irreducible. In other words, how to describe finite matrix groups for which $A-I$ is invertible for all $A\\ne I$ in the group? For Abelian groups only cyclic groups satisfy this property.",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n → ∀ (G : Subgroup (Matrix.GeneralLinearGroup (Fin n) ℂ)), Finite G →\n      (∀ a ∈ G, ∀ b ∈ G, a * b = b * a) →\n      (∀ A ∈ G, A ≠ 1 → IsUnit ((A : Matrix (Fin n) (Fin n) ℂ) - 1)) →\n      IsCyclic G",
+  "solution": {
+    "problem_id": "mo-251956",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208532",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:10:59.724832+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:56:22Z"
+}

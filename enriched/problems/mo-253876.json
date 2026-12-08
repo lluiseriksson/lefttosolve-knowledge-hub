@@ -1,0 +1,36 @@
+{
+  "id": "mo-253876",
+  "title": "A conjecture on antipodes and Jordan curves on the sphere",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/253876",
+  "module": "OMAStatements.S_mo_253876",
+  "file": "statements/mo-253876.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-253876.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I got the following conjecture: Let $C$ be a Jordan curve on the sphere $S:=S^2$ and let $A$ and $B$ be the connected compnents of $S-C$. Then there is a pair of antipodes $a$ and $b$ such that $a\\in A$ and $b\\in B$\n\nI managed to prove it in the case that there is a point $p\\in S-C$ with its antipode on $C$ as follows. Denote by $\\alpha(x)$ the antipode of $x$. Say that $p\\in A$. Define for some positive number $M>>0$ a function $f$ on $S$ such that $f(x)=M. dist(x,C)$ for $x\\in S-A$ and $f(x)=-dist(x,C)$ for $x\\in A$. Define also $g(x)=f(x)-f(\\alpha(x))$. Now, $g(p)<0$. Choose $M$ large enough such that we have a point $q\\in B$ with $g(q)>0$. By a strenghtening of the Jordan curve Theorem, $A$ and $B$ are connected by paths and have $C$ as common boundary. Thus we may pick a path $P$ from $p$ to $q$ such that $P\\cap C=\\{\\alpha(p)\\}$. By the intermediate value theorem, there is $y\\in P$ with $g(y)=0$. As $g(\\alpha(p))\\neq 0$, $y\\notin C$. This implies that $y$ and $\\alpha(y)$ are in different connected components of $S-C$.",
+  "lean": "theorem main : ∀ (c : Circle → Sphere), Topology.IsEmbedding c →\n    ∀ p ∈ (range c)ᶜ, ∀ q ∈ (range c)ᶜ,\n      let A := connectedComponentIn (range c)ᶜ p\n      let B := connectedComponentIn (range c)ᶜ q\n      A ≠ B → A ∪ B = (range c)ᶜ → ∃ a ∈ A, -a ∈ B",
+  "solution": {
+    "problem_id": "mo-253876",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222790",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T23:36:41.140943+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:56:00Z"
+}

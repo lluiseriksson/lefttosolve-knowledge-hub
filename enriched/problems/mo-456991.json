@@ -1,0 +1,36 @@
+{
+  "id": "mo-456991",
+  "title": "Compactness of the unit ball in the space of Radon measures w.r.t. the Kantorovich-Rubinstein norm",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/456991",
+  "module": "OMAStatements.S_mo_456991",
+  "file": "statements/mo-456991.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-456991.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question was posted previously but has not attracted any responses so I am repharising it in a slightly different language hoping to reach a wider community\n\nLet $(X,d)$ be a pointed metric space with base point $x_0$. Denote by $Lip_0(X)$ the set of all Lipschitz functions on $X$ vanishing at $x_0$. The norm in $Lip_0$ is defined as $\\|f\\|_{Lip_0} := Lip(f)$, where $Lip(f)$ denotes the Lipschitz constant.\n\nDenote by $\\mathcal M_0^1(X)$ the space of balanced Radon measures on $X$ with a finite first moment, i.e. such that $\\mu(X)=0$ and\n$$\n\\int_X d(x,x_0) d|\\mu|(x) < +\\infty.\n$$\nThe total variation norm on $\\mathcal M_0^1(X)$ is defined by $\\|\\mu\\|_{\\mathcal M} := |\\mu|(X)$.\n\nAnother norm on $\\mathcal M_0^1(X)$ can be defined using pairings with functions from $Lip_0(X)$\n$$\n\\|\\mu\\|_{KR} := \\sup\\left\\{ \\int f \\, d\\mu \\colon \\|f\\|_{Lip_0} \\leq 1 \\right\\},\n$$\nwhere KR stands for Kantorovich-Rubinstein because of a connection to optimal transport.\n\nIf $X$ is compact then the closed unit ball $\\{\\mu \\in \\mathcal M_0(X) \\colon \\|\\mu\\|_{\\mathcal M} \\leq 1\\}$ is compact w.r.t. the Kantorovich-Rubinstein norm, see Theorem VIII.4.3 in Kantorovich and Akilov. Functional Analysis.\n\nDoes …",
+  "lean": "theorem main :\n    (∀ (X : Type) [MetricSpace X] [MeasurableSpace X] [BorelSpace X] [LocallyCompactSpace X]\n      (x₀ : X), KRCompact X x₀) ∨\n    (∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n      [MeasurableSpace E] [BorelSpace E],\n      KRCompact (Metric.closedBall (0 : E) 1) ⟨0, Metric.mem_closedBall_self zero_le_one⟩) ∨\n    (∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n      [MeasurableSpace E] [BorelSpace E], KRCompact E 0)",
+  "solution": {
+    "problem_id": "mo-456991",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208733",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T13:11:03.893564+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-07T23:56:11Z"
+}
