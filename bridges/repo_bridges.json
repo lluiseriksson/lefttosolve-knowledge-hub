@@ -1,8 +1,94 @@
 {
-  "updated_utc": "2026-12-08T16:58:57Z",
-  "cycle": 490,
-  "count": 12767,
+  "updated_utc": "2026-12-08T17:24:33Z",
+  "cycle": 492,
+  "count": 12770,
   "items": [
+    {
+      "problem_id": "oeis-a114784.R1.H2.R1.H1",
+      "title": "Step H1 of oeis-a114784.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T17:07:29.461663+00:00",
+      "pr_url": "https://lefttosolve.com/r/51507#proofs/oeis-a114784.R1.H2.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a114784_R1_H2_R1",
+      "proofFile": "proofs/oeis-a114784.R1.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3",
+      "title": "Step H3 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T17:07:24.672379+00:00",
+      "pr_url": "https://lefttosolve.com/r/51024#proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1",
+      "proofFile": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-101-four-collinear-barriers",
+        "erdos-1053-multiperfect-smoothness-barriers",
+        "erdos-1056-factorial-congruences",
+        "erdos-1159-projective-blocking-caps",
+        "erdos-12-divisibility-barriers",
+        "erdos-128-one-fortieth"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "mo-454133",
+      "title": "Divide Euclidean space by surfaces",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T17:07:09.2435+00:00",
+      "pr_url": "https://lefttosolve.com/r/50714#proofs/mo-454133.lean",
+      "fields": [
+        "Combinatorics",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_454133",
+      "proofFile": "proofs/mo-454133.lean",
+      "lean_preview": "theorem main : ∀ (k n d : ℕ) (f : Fin n → MvPolynomial (Fin k) ℝ),\n    1 ≤ k → k ≤ n → 1 ≤ d → (∀ i, (f i).totalDegree ≤ d) →\n      Finite (ConnectedComponents (Regions f)) ∧\n        (Nat.card (ConnectedComponents (Regions f)) : ℝ) ≤\n          (4 * Real.exp 1 * d * n / k) ^ k",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "extremal-polynomial-approximation-geometry",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "complex-polynomial-szego-mahler-geometry",
+        "convex-body-affine-volume-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
     {
       "problem_id": "mo-194006",
       "title": "Determining strong base-orderability of a matroid",

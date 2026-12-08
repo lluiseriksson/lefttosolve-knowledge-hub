@@ -1,0 +1,37 @@
+{
+  "id": "mo-454133",
+  "title": "Divide Euclidean space by surfaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/454133",
+  "module": "OMAStatements.S_mo_454133",
+  "file": "statements/mo-454133.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-454133.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that $n$ hyperplanes in $\\mathbb{R}^k$ can divide $\\mathbb{R}^k$ into at most $p$ regions where $p$ is\n\\begin{equation}\n1 + n + C^2_n + \\cdots + C^k_n\n\\end{equation}\nIs there similar result for $n$ degree $d$ hypersurfaces (i.e. defined by degree $d$ polynomial, not necessarily homogeneous)? Or even more, is there any result for $n$ surfaces with multiple degrees?",
+  "lean": "theorem main : ∀ (k n d : ℕ) (f : Fin n → MvPolynomial (Fin k) ℝ),\n    1 ≤ k → k ≤ n → 1 ≤ d → (∀ i, (f i).totalDegree ≤ d) →\n      Finite (ConnectedComponents (Regions f)) ∧\n        (Nat.card (ConnectedComponents (Regions f)) : ℝ) ≤\n          (4 * Real.exp 1 * d * n / k) ^ k",
+  "solution": {
+    "problem_id": "mo-454133",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/50714#proofs/mo-454133.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T17:07:09.2435+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T17:22:38Z"
+}

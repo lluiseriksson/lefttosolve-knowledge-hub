@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-08T16:58:58Z` (Cycle #490). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-08T17:24:34Z` (Cycle #492). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (6399 enriched items)
+## Domain: `algebra_complexity_coding_info` (6400 enriched items)
 
+- **`mo-454133`** (`pending` / `proof`, 2026-12-08) — Divide Euclidean space by surfaces
+  - Repos: `coding-discrete-information-geometry`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `extremal-polynomial-approximation-geometry`, `discrete-integral-hardy-carleman-hilbert-opial-geometry` | Detail: `enriched/problems/mo-454133.json`
+  - Lean: `theorem main : ∀ (k n d : ℕ) (f : Fin n → MvPolynomial (Fin k) ℝ),     1 ≤ k → k ≤ n → 1 ≤ d → (∀ i, (f i).totalDegree ≤ d) →       Finite (ConnectedComponents (Regions f)) ∧      `
 - **`mo-194006`** (`pending` / `proof`, 2026-12-08) — Determining strong base-orderability of a matroid
   - Repos: `vinogradov-two-source-extractors-certificates`, `connectivity-switching-matroid-certificates-v2`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `extension-complexity-cartesian-certificates` | Detail: `enriched/problems/mo-194006.json`
   - Lean: `theorem main : ∀ B₁ B₂ : Finset (Fin 3), B₁.card = 2 → B₂.card = 2 →     ∃ f : Equiv.Perm (Fin 3), B₁.image f = B₂ ∧       ∀ X : Finset (Fin 3), X ⊆ B₁ → ((B₁ \ X) ∪ X.image f).car`
@@ -58,12 +61,11 @@ Updated `2026-12-08T16:58:58Z` (Cycle #490). Each entry includes the Lean 4 theo
   - Lean: `theorem main : ∀ p : ℕ, p.Prime → p % 4 = 1 →     ∃! π : GaussianInt, π.norm = p ∧ (2 * (1 + Zsqrtd.sqrtd) : GaussianInt) ∣ π - 1`
 - **`Erdos114.erdos_114.R1.H2.R1.H3.R1.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of Erdos114.erdos_114.R1.H2.R1.H3
   - Repos: `jsp-000656-list-chromatic-random`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos114.erdos_114.R1.H2.R1.H3.R1.H3.json`
-- **`mo-159431`** (`pending` / `disproof`, 2026-12-08) — MLRP of random variables and order statistics
-  - Repos: `jsp-000419-random-poly-max`, `monotone-splitting-cayley-geometry`, `paper152-monotone-crossing-extremality-rydberg`, `permanent-determinant-tensor-rank-chasm` | Detail: `enriched/problems/mo-159431.json`
-  - Lean: `theorem main :     ∀ (N : ℕ) (f : Fin N → ℝ → ℝ),       (∀ i x, 0 < f i x) →       (∀ i, Integrable (f i)) →       (∀ i, ∫ x : ℝ, f i x = 1) →       (∀ i j : Fin N, i < j → StrictM`
 
-## Domain: `analytic_number_theory_arithmetic` (3629 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3630 enriched items)
 
+- **`oeis-a114784.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of oeis-a114784.R1.H2
+  - Repos: none | Detail: `enriched/problems/oeis-a114784.R1.H2.R1.H1.json`
 - **`arxiv-2407.01341`** (`pending` / `disproof`, 2026-12-08) — The geometric size of the fundamental gap
   - Repos: `convex-variational-ball-geometry`, `convex-body-affine-volume-geometry`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/arxiv-2407.01341.json`
   - Lean: `theorem main : ∀ a b : ℝ, -(Real.pi / 2) < a → a < b → b < Real.pi / 2 →     2 * Real.tan ((b - a) / 2) < Real.tan b - Real.tan a`
@@ -112,12 +114,11 @@ Updated `2026-12-08T16:58:58Z` (Cycle #490). Each entry includes the Lean 4 theo
 - **`mo-491835`** (`pending` / `proof`, 2026-12-08) — Cartan decomposition over rings
   - Repos: `det-matrix-product-verification-certificates`, `cartan-symmetric-space-synchronization`, `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `exact-eigenvalue-localization-spread-polynomial-root-geometry` | Detail: `enriched/problems/mo-491835.json`
   - Lean: `theorem main : ∀ (R : Type) [CommRing R] [IsLocalRing R] [IsReduced R] (n : ℕ)     (g : Matrix (Fin 2) (Fin 2) R[T;T⁻¹]), g.det = 1 →     (∀ P : PrimeSpectrum R, ∃ A B : Matrix (Fi`
-- **`arxiv-2511.16403`** (`pending` / `proof`, 2026-12-08) — Realizing Gruenberg-Kegel graphs of $T$-solvable groups with structurally simplified extensions of $T$
-  - Repos: `det-matrix-product-verification-certificates`, `gauge-baryonic-graph-chasm`, `non-tracial-kms-ancilla-collapse-ricci`, `non-tracial-petz-harmonic-rigidity-many-body-ising-collapse` | Detail: `enriched/problems/arxiv-2511.16403.json`
-  - Lean: `theorem main : ∀ p q : ℕ, p.Prime → q.Prime → p ≠ q →     ∃ (Q : Type) (_ : CommGroup Q) (_ : Finite Q) (φ : Multiplicative (ZMod p) →* MulAut Q),       (∀ x : Q, x ^ q = 1) ∧     `
 
-## Domain: `erdos_combinatorics_graphs` (2405 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2406 enriched items)
 
+- **`Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.json`
 - **`mo-194006`** (`pending` / `proof`, 2026-12-08) — Determining strong base-orderability of a matroid
   - Repos: `vinogradov-two-source-extractors-certificates`, `connectivity-switching-matroid-certificates-v2`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `extension-complexity-cartesian-certificates` | Detail: `enriched/problems/mo-194006.json`
   - Lean: `theorem main : ∀ B₁ B₂ : Finset (Fin 3), B₁.card = 2 → B₂.card = 2 →     ∃ f : Equiv.Perm (Fin 3), B₁.image f = B₂ ∧       ∀ X : Finset (Fin 3), X ⊆ B₁ → ((B₁ \ X) ∪ X.image f).car`
@@ -164,8 +165,6 @@ Updated `2026-12-08T16:58:58Z` (Cycle #490). Each entry includes the Lean 4 theo
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H1.R3.H1.R2.H2.R3.H3.json`
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H2.R1.H3.R1.H2`** (`step` / `proof`, 2026-12-08) — Step H2 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H2.R1.H3
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H2.R1.H3.R1.H2.json`
-- **`Erdos1052.erdos_1052.R2.H1.R2.H1.R3.H3.R3.H3.R41.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Erdos1052.erdos_1052.R2.H1.R2.H1.R3.H3.R3.H3
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R2.H1.R3.H3.R3.H3.R41.H1.json`
 
 ## Domain: `general` (2207 enriched items)
 
