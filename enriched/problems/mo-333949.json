@@ -1,0 +1,36 @@
+{
+  "id": "mo-333949",
+  "title": "Techniques for computing homotopy pullbacks",
+  "source": "MathOverflow (not formalized)",
+  "kind": "unformalized",
+  "category": "unformalized",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 0,
+  "ref": "https://mathoverflow.net/questions/333949",
+  "module": "",
+  "file": "",
+  "line": 0,
+  "proofFile": "proofs/mo-333949.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am in the context of simplicial sets. I have a square diagram that I want to show to be homotopy pullback. What I can grasp is that it is a pullback up to some equivalences in the middle of my reasoning, and I would like to promote this to a real statement.\n\nSo let $p:X \\to Z, q:Y \\to Z$ map of ssets, and $f:P \\to X, g:P\\to Y$ other two maps from the supposed-to-be homotopy pullback. Suppose that for every $x \\in X$, the induced map on homotopy fibers $P \\to Y$ is an equivalence. Furthermore, you can additionally suppose that $p,q$ are Kan fibrations. Is it true that $P$ is the homotopy pullback of the diagram?\n\nTh other point is the following: when the homotopy divers are equivalent to the fibers? Maybe when maximal connected groupoids at the base are contractible?\n\nRelated question: Can homotopy pullbacks of spaces be checked on fibers?\n\nThe difference is that we are not dealing with spaces (=Kan complexes) but with general simplicial sets. Moreover, I'd like to use actual and not homotopical fibers. \n\nReference: http://palmer.wellesley.edu/~ivolic/pdf/Papers/CubicalHomotopyTheory.pdf\n\nProposition 3.3.18. Thanks!",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-333949",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228699",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T18:09:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:17:52Z"
+}

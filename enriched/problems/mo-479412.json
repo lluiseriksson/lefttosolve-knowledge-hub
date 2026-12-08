@@ -1,0 +1,36 @@
+{
+  "id": "mo-479412",
+  "title": "Discrete random walk in an expanding cage (i.e. in a growing domain)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/479412",
+  "module": "OMAStatements.S_mo_479412",
+  "file": "statements/mo-479412.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-479412.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the book \"A guide to First-Passage Processes\" by Sidney Redner, a section is dedicated to the survival probability of a random walker in a growing domain.\n\nFor a fixed-length interval $[0,L]$, the probability that a diffusing particle has remained in the interval asymptotically decays as $e^{-\\pi^2Dt/L^2}$ for large times $t$. The chapter considers cases where the interval expands over time: $L(t)\\propto t^{\\alpha}$.\n\nHowever, the book only looks at continuous space situations. I would be interested to know some of the literature that looks at (continuous time) discrete-space (CTRW) situations. After a brief search, starting from the paper of Redner, I could not find anything.\n\nIs there any work that look at CTRW in 1d on an expanding domain? (of course there is..., but who,where?)\n\nI would be interested to know about e.g. the probability that a walker starting at site $i$ on a lattice of size $N(t)$ reaches either extremities of the lattice where the size of the lattice expands with time.",
+  "lean": "theorem main :\n    (∀ (lower upper : ℝ → ℝ) (z : ℤ) (t : ℝ),\n      Antitone lower → Monotone upper → 0 ≤ t →\n      (walkLaw {ω | Survives lower upper z t ω}).toReal =\n        Real.exp (-t) * ∑' k : ℕ, ((2 : ℝ)⁻¹) ^ k *\n          ∫ a in orderedArrivals k t, (legalCount lower upper z a : ℝ)) ∧\n    (∀ c α : ℝ, 0 < c → 0 < α →\n      (0 < walkLaw {ω | ∀ k, |(site 0 ω k : ℝ)| < radius c α (arrival ω k)} ↔\n        (1 / 2 : ℝ) < α))",
+  "solution": {
+    "problem_id": "mo-479412",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228668",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T18:06:24.777546+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:17:41Z"
+}

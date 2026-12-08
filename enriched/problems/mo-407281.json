@@ -1,0 +1,36 @@
+{
+  "id": "mo-407281",
+  "title": "Determining enriched limit-preserving functors by their global sections",
+  "source": "MathOverflow (not formalized)",
+  "kind": "unformalized",
+  "category": "unformalized",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 0,
+  "ref": "https://mathoverflow.net/questions/407281",
+  "module": "",
+  "file": "",
+  "line": 0,
+  "proofFile": "proofs/mo-407281.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{C}$ be a small 1-category and let $\\mathcal{M}$ be a category enriched over the presheaf category $\\widehat{\\mathcal{C}}$ which is complete as $\\widehat{\\mathcal{C}}$ enriched category. Denote by $\\Gamma = \\mathrm{Hom}(1, -) : \\widehat{\\mathcal{C}} \\rightarrow \\mathrm{Set}$ the global sections functor, by $\\mathrm{Lim}(\\mathcal{M}, \\widehat{\\mathcal{C}})$ the 1-category of enriched limit-preserving functors and their enriched natural transformations and by $\\mathrm{Lim}(\\mathcal{M}_0, \\mathrm{Set})$ the limit preserving functors and natural transformations from the underlying 1-category $\\mathcal{M}_0$ to $\\mathrm{Set}$. Composition with $\\Gamma$ induces a functor $\\Gamma \\circ - : \\mathrm{Lim}(\\mathcal{M}, \\widehat{\\mathcal{C}}) \\rightarrow \\mathrm{Lim}(\\mathcal{M}_0, \\mathrm{Set})$. Is it true that this is an equivalence of 1-categories? I think this holds because of the isomorphisms\n$$\n \\mathrm{Hom}(\\mathbf{y}(c), G(X)) \\cong \\mathrm{Hom}(1 \\times \\mathbf{y}(c), G(X)) \\cong \\mathrm{Hom}(1, G(X)^{\\mathbf{y}(c)}) \\cong \\Gamma(G(X^{\\mathbf{y}(c)}))\n$$\nfor all enriched limit-preserving functors $G : \\mathcal{M} \\rightarrow \\widehat{\\mathcal{C}}$, objects $c \\in …",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-407281",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228682",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T18:03:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:17:48Z"
+}

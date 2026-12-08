@@ -1,0 +1,36 @@
+{
+  "id": "mo-227342",
+  "title": "Showing the positivity of $p$-adic density of zeroes of a polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "unformalized",
+  "category": "unformalized",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 0,
+  "ref": "https://mathoverflow.net/questions/227342",
+  "module": "",
+  "file": "",
+  "line": 0,
+  "proofFile": "proofs/mo-227342.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f \\in \\mathbb{Z}[x_1, \\ldots, x_n]$ and $p$ be a prime. Let $\\nu_t(p)$ denote the number of solutions $\\mathbf{x} \\in ((\\mathbb{Z}/p^t \\mathbb{Z}))^*)^n$\nto the congruence\n$$\nf( \\mathbf{x} ) \\equiv 0 \\ (\\text{mod }{p^t}).\n$$\nWe define (something similar to the $p$-adic density)\n$$\n\\mu(p) = \\lim_{t \\rightarrow \\infty} \\frac{ p^t \\nu_t(p) }{ \\phi(p^t)^n }.\n$$\nCould someone please explain how to show\n$$\n\\mu(p) > 0\n$$\nprovided the equation $f( \\mathbf{x} ) = 0$ has a non-singular solution in $\\mathbb{Z}_p^{\\times}$, the units of $p$-adic integers?\nThank you very much!\n\nPS I asked this question in mathstack exchange https://math.stackexchange.com/questions/1579876/showing-the-positivity-of-p-adic-density-of-zeroes-of-a-polynomial. I wasn't able to get an answer there so I thought I would try it on overflow.\n\nPPS This came up when I was reading an article \"Diophantine equations in the primes\" http://link.springer.com/article/10.1007%2Fs00222-014-0508-1\nI was interested in seeing the details but I couldn't quite figure it out.",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-227342",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228659",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T18:00:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:17:35Z"
+}

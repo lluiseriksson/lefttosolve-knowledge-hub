@@ -1,0 +1,36 @@
+{
+  "id": "mo-392979",
+  "title": "Intersection of $\\mathrm{PGL}_2(q_0)$'s in $\\mathrm{PGL}_2(q_0^3)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "unformalized",
+  "category": "unformalized",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 0,
+  "ref": "https://mathoverflow.net/questions/392979",
+  "module": "",
+  "file": "",
+  "line": 0,
+  "proofFile": "proofs/mo-392979.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\PGL{PGL}\\DeclareMathOperator\\GL{GL}$I would like an explanation for some strange numerology which I encountered when studying intersections of subfield subgroups in $\\PGL_2(q)$. Here's the situation...\n\nLet $G=\\PGL_2(q)$ and let $H=\\PGL_2(q_0)$ with $q=q_0^a$ for $a$ an odd integer at least $3$. Let $H_1$ be a distinct conjugate of $H$ in $G$. I believe that the possible intersections of $H$ and $H_1$ are isomorphic to one of the following:\n$$\n \\{1\\}, \\,\\, C_{q_0-1} \\,\\, C_{q_0+1}\\,\\, \\textrm{or} \\,\\, [q_0].\n$$\nNote that, provided $q_0>3$, there is one conjugacy class of groups of each of these sizes in $H$.\n\nSuppose that $L$ is a subgroup of $H$ of one of the above isomorphism types. Define\n$$\n x(L) = \\{ H_3 \\mid H_3 \\in H^g, \\, H_3 \\cap H=L\\}.\n$$\nNow assume that $q=q_0^3$ with $q_0>3$. Under this assumption we have the following remarkable numerology:\n\n• If $L\\cong C_{q_0-1}$, then $|x(L)|=q_0^2+q_0 = |H: L|$.\n\n• If $L\\cong C_{q_0+1}$, then $|x(L)|=q_0^2-q_0 = |H:L|$.\n\n• If $L\\cong [q_0]$, then $|x(L)|=q_0^2-1 = |H:L|$.\n\nNote that if $L\\cong \\{1\\}$, then $|x(L)|=q_0^6-q_0^3-q_0^2+q_0+1$ which is not such an interesting number. One could extend the …",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-392979",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228678",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T18:03:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:17:46Z"
+}

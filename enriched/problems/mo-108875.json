@@ -1,0 +1,36 @@
+{
+  "id": "mo-108875",
+  "title": "Calculating a specific joint probability involving sums of binomial distributions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "unformalized",
+  "category": "unformalized",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 0,
+  "ref": "https://mathoverflow.net/questions/108875",
+  "module": "",
+  "file": "",
+  "line": 0,
+  "proofFile": "proofs/mo-108875.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following might look like a simple problem - but the question has been unanswered for more than a week on math.stackexchange.com, and I have asked quite a few of the Ph.d. students at our department - hopefully someone will come up with a shamefully simple solution. The problem originates from analyzing a specific attack in relation to a specific cryptographical protocol.\n\nGraph-theoretical interpretation of the problem:\n\nFix a $k \\in \\{0,\\ldots\\}$, and pick an $x \\in \\{0,\\ldots, 2k\\}$ uniformly at random.\n\nConsider the problem of doing a walk in the graph of the type depicted here:\n\nGraph http://sorenhaagerup.dk/files/Diagram1.png\n\n• Flip a coin $x$ times. The number of times to walk along the diagonal is decided by the number of heads.\n\n• Flip a coin $2k+1-x$ times. The number of times to walk right is decided by the number of heads.\n\n• Flip a coin $2k+1-x$ times. The number of times to walk up is decided by the number of heads.\n\nMY QUESTION: \nDoes $g(k,x) = \\frac{1}{4}(1 + \\frac{x}{2k+1})$ bound the probability that we have made at most $k$ steps in both horizontal and vertical direction? (colored red in the figure)\n\nRepresentation of the problem in terms of bit strings and …",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-108875",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228655",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T18:00:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:17:50Z"
+}

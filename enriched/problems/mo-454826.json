@@ -1,0 +1,36 @@
+{
+  "id": "mo-454826",
+  "title": "Fractional Brownian motion covariance with a twist",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/454826",
+  "module": "OMAStatements.S_mo_454826",
+  "file": "statements/mo-454826.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-454826.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H \\in (0, 1)$, $D \\in \\mathbb{R}$ and assume that the following function\n$$\nr ( t, s ) = \\frac{1}{2} \\, \\Big[ t^{2H} + s^{2H} - | t - s |^{2H} \\Big] + D \\, t^H s^H,\n\\quad t, \\, s \\geq 0\n$$\nis positive definite. Then, clearly $D \\geq -1$, since otherwise $r(t, t)$ is negative. It is also clear that if $D \\geq 0$, then this is a covariance of $B_H (t) + \\sqrt{D} \\, t^H \\, \\xi$, where $\\xi$ is independent of $B_H$ standard normal rv. Hence, $r$ is again positive definite.\n\nQuestion: can $D \\in (-1,0)$?\n\nMay be related to A simple decomposition for fractional Brownian motion with parameter $H<1/2$, but I didn't find the connection.\n\nUpdate. If $r$ is to be positive definite, it has to satisfy in particular\n$$\ng(t)=\n\\det\n\\begin{pmatrix}\nr ( t, t ) & r ( t, t + 1 ) \\\\\nr ( t, t + 1 ) & r ( t+1, t+1)\n\\end{pmatrix}\n\\geq 0.\n$$\nExpanding this function near $t = 0$, we obtain\n$$\ng ( t ) \\sim ( 1 + 2 D ) \\, t^{2H} - D \\, t^{3H} -2D \\, t^{H+1}.\n$$\nHence, $D$ has to satisfy $D \\geq -1/2$.\n\nSame approach applied to $3 \\times 3$ matrix $r (t_i, t_j)$ with $t_i \\in \\{ t, t+1, t+2 \\}$ leads to the following lower bound:\n$$\nD \\geq -\\frac{2 + 2^H}{6+2^H},\n$$\nwhich is even better than $D \\geq …",
+  "lean": "theorem main : ∀ (H : ℝ), 0 < H → H < 1 → ∀ (D : ℝ),\n    (∀ (n : ℕ) (t c : Fin n → ℝ), (∀ i, 0 ≤ t i) →\n      0 ≤ ∑ i, ∑ j, c i * c j *\n        ((1 / 2) * ((t i) ^ (2 * H) + (t j) ^ (2 * H) - |t i - t j| ^ (2 * H))\n          + D * (t i) ^ H * (t j) ^ H)) →\n    0 ≤ D",
+  "solution": {
+    "problem_id": "mo-454826",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227629",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T18:00:48.320898+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:17:54Z"
+}

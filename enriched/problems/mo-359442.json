@@ -1,0 +1,37 @@
+{
+  "id": "mo-359442",
+  "title": "What conditions are sufficient for two points to be independent in the Mordell-Weil group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/359442",
+  "module": "OMAStatements.S_mo_359442",
+  "file": "statements/mo-359442.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-359442.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a finite field $\\mathbb{F}_{q}$ and an elliptic surface \n$$\n\\mathcal{E}\\!: y^2 + a_1(t)xy + a_3(t)y = x^3 + a_2(t)x^2 + a_4(t)x + a_6(t),\n$$\nwhere $a_i(t) \\in \\mathbb{F}_{q}[t]$. I am mainly interested in the case when $\\mathcal{E}$ is a rational surface and $\\mathrm{char}(\\mathbb{F}_q) > 3$. Also, let \n$$\nP_0 = \\big( x_0(t), y_0(t) \\big),\\qquad P_1 = \\big( x_1(t), y_1(t) \\big)\n$$\nbe two sections of $\\mathcal{E}$ of infinite order in the Mordell-Weil group $\\mathrm{MW}(\\mathcal{E})$. What conditions are sufficient for $P_0$, $P_1$ to be independent in $\\mathrm{MW}(\\mathcal{E})$?",
+  "lean": "theorem main : ∀ (F : Type*) [Field F] [Finite F]\n    (W : WeierstrassCurve (Polynomial F)),\n    let V := W.map (algebraMap (Polynomial F) (RatFunc F))\n    ∀ [DecidableEq (RatFunc F)] [V.IsElliptic] (P Q : V.toAffine.Point) (p : ℕ) [Fact p.Prime],\n    ∀ (f g : V.toAffine.Point →+ ZMod p),\n    (∀ n : ℤ, n • P = 0 → n = 0) →\n    (∀ n : ℤ, n • Q = 0 → n = 0) →\n    Function.Injective (fun S : V.toAffine.Point => (p : ℤ) • S) →\n    f P * g Q - f Q * g P ≠ 0 →\n    ∀ a b : ℤ, a • P + b • Q = 0 → a = 0 ∧ b = 0",
+  "solution": {
+    "problem_id": "mo-359442",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227667",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T18:00:45.891979+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:17:33Z"
+}

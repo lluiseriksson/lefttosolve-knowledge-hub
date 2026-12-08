@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1806.05168",
+  "title": "Torsion in Khovanov homology of homologically thin knots",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1806.05168",
+  "module": "OMAStatements.S_arxiv_1806_05168",
+  "file": "statements/arxiv-1806.05168.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1806.05168.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that a similar relation exists between the corresponding spectral sequences.\n\nWe prove that every $\\mathbb{Z}_2$H-thin link has no $2^k$-torsion for $k>1$ in its Khovanov homology. Together with previous results by Eun Soo Lee and the author, this implies that integer Khovanov homology of non-split alternating links is completely determined by the Jones polynomial and signature. Our proof is based on establishing an algebraic relation between Bockstein and Turner differentials on Khovanov homology over $\\mathbb{Z}_2$. We conjecture that a similar relation exists between the corresponding spectral sequences.",
+  "lean": "theorem main : ∀ {I W T : Type*} [Fintype I] [AddCommGroup W] [AddCommGroup T]\n    (s : I → W →+ W) (ν : T →+ T)\n    (m : I → Labels W →+ T) (d : I → TwoLabels W →+ T)\n    (hm : ∀ i x, ν (m i x) = m i (lowerOne (s i) x))\n    (hd : ∀ i y, ν (d i y) = d i (lowerTwo (s i) y))\n    (x : I → TwoLabels W) (y : I → Labels W) (B : T),\n    differential m d x y = B + B →\n    ∃ L E : T,\n      differential m d (fun i => lowerTwo (s i) (x i))\n          (fun i => lowerOne (s i) (y i)) = L + L ∧\n      L + ν B = (∑ i, m i (turnerMerge (x i))) +\n          (∑ i, d i (turnerSplit (y i))) + (E + E)",
+  "solution": {
+    "problem_id": "arxiv-1806.05168",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228198",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-08T18:03:28.251472+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:17:45Z"
+}

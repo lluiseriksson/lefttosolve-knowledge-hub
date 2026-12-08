@@ -1,0 +1,36 @@
+{
+  "id": "mo-421444",
+  "title": "Convex optimization over compact sets defined as Aumann set-valued integrals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/421444",
+  "module": "OMAStatements.S_mo_421444",
+  "file": "statements/mo-421444.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-421444.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,P)$ be a probability measure space. Let $K$ be a convex compact subset of $\\mathbb R^d$ and let $F:X \\to 2^{K}$ be a set-valued map. Assume that $F$ is:\n\n• closed (i.e $F(x)$ is closed for every $x \\in X$).\n\n• $P$-integrabily bounded, i.e there exists $h \\in L^1(X \\to \\mathbb R_+,P)$ such that\n$$\n\\|z\\| \\le h(x),\\text{ for every }x \\in X,\\,z \\in F(x).\n$$\n\n• \"totally measurable\".\n\nLet $A \\subseteq \\mathbb R^d$ be the Aumann integral of $F$ over $X$, w.r.t $P$, i.e.,\n$$\nA:=\\int_X F\\,dP = \\left\\{\\int_X f\\,dP \\,\\Big |\\, f \\in \\mathfrak F\\right\\},\n$$\nwhere $\\mathfrak F$ be the collection of functions $f \\in L^1(X \\to \\mathbb R^d,P)$ such that $f(x) \\in F(x)$ for $P$-almost all $x \\in X$.\n\nFrom Theorem 3.11 of Bambucini (1999), we know that $A$ is a convex compact subset of $\\mathbb R^d$.\n\nLet $\\phi:\\mathbb R^d \\to \\mathbb R$ be a Lipschitz-smooth convex function.\n\nQuestion. Is there a general framework for minimizing $\\phi$ over $A$ (preferrably, with rates of convergence) ?\n\nI'm particularly interested in the case where $F(x) = M(x)K$, for some matrix-valued function $M:X \\to \\mathbb R^{n \\times d}$ such that $x \\mapsto \\|M(x)\\|_{op}$ is $P$-integrable.\n\nNote. As a starting …",
+  "lean": "theorem main :\n    ∀ {X : Type*} [MeasurableSpace X] (P : Measure X) [IsProbabilityMeasure P]\n      {d n : ℕ}\n      (M : X → (EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin n)))\n      (K : Set (EuclideanSpace ℝ (Fin d))),\n      StronglyMeasurable M →\n      Integrable (fun x => ‖M x‖) P →\n      K.Nonempty →\n      IsCompact K →\n      Convex ℝ K →\n      ((aumannIntegral P M K).Nonempty ∧\n       Convex ℝ (aumannIntegral P M K) ∧\n       (∀ R : ℝ, 0 ≤ R → (∀ y ∈ K, ‖y‖ ≤ R) →\n         ∀ z₁ ∈ aumannIntegral P M K, ∀ z₂ ∈ aumannIntegral P M K,\n           ‖z₁ - z₂‖ ≤ 2 * R * ∫ x, ‖M x‖ ∂P)) ∧\n      (∀ w : EuclideanSpace ℝ (Fin n),\n        Integrable (fun x => sInf ((fun y => inner ℝ w (M x y)) '' K)) P ∧\n        sInf ((fun z => inner ℝ w z) '' aumannIntegral P M K) =\n          ∫ x, sInf ((fun y => inner ℝ w (M x y)) '' K) ∂P ∧\n        (∀ ε : ℝ, 0 < ε →\n          ∃ f : X → EuclideanSpace ℝ (Fin d),\n            StronglyMeasurable f ∧ (∀ x, f x ∈ K) ∧\n            (∫ x, M x (f x) ∂P) ∈ aumannIntegral P M K ∧\n            inner ℝ w (∫ x, M x (f x) ∂P) ≤\n              (∫ x, sInf ((fun y => inner ℝ w (M x y)) '' K) ∂P) + ε)) ∧\n      (∀ (φ : EuclideanSpace ℝ (Fin n) → ℝ)\n         (g : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))\n         (L : NNReal) (R : ℝ),\n        0 ≤ R →\n        (∀ y ∈ K, ‖y‖ ≤ R) →\n        ConvexOn ℝ Set.univ φ →\n        (∀ x, HasGradientAt φ (g x) x) →\n        LipschitzWith L g →\n        let D : ℝ := 2 * R * ∫ x, ‖M x‖ ∂P\n        (∀ δ : ℝ, 0 < δ →\n          ∃ (z s : ℕ → EuclideanSpace ℝ (Fin n)),\n            (∀ k, z k ∈ aumannIntegral P M K) ∧\n            (∀ k, ∃ f : X → EuclideanSpace ℝ (Fin d),\n              StronglyMeasurable f ∧ (∀ x, f x ∈ K) ∧ s k = ∫ x, M x (f x) ∂P) ∧\n            (∀ k, z (k + 1) =\n              (1 - 2 / ((k : ℝ) + 2)) • z k + (2 / ((k : ℝ) + 2)) • s k) ∧\n            (∀ k, 1 ≤ k → ∀ zStar ∈ aumannIntegral P M K,\n              φ (z k) - φ zStar ≤ (2 * (L : ℝ) * D ^ 2 + δ) / ((k : ℝ) + 2))) ∧\n        (∀ (z s : ℕ → EuclideanSpace ℝ (Fin n)),\n          z 0 ∈ aumannIntegral P M K →\n          (∀ k, s k ∈ aumannIntegral P M K) →\n          (∀ k, ∀ z' ∈ aumannIntegral P M K,\n            inner ℝ (g (z k)) (s k) ≤ inner ℝ (g (z k)) z') →\n          (∀ k, z (k + 1) =\n            (1 - 2 / ((k : ℝ) + 2)) • z k + (2 / ((k : ℝ) + 2)) • s k) →\n          (∀ k, z k ∈ aumannIntegral P M K) ∧\n          (∀ k, 1 ≤ k → ∀ zStar ∈ aumannIntegral P M K,\n            φ (z k) - φ zStar ≤ (2 * (L : ℝ) * D ^ 2) / ((k : ℝ) + 2))))",
+  "solution": {
+    "problem_id": "mo-421444",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227763",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T18:00:49.830876+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:17:39Z"
+}
