@@ -1,14 +1,22 @@
 {
-  "updated_utc": "2026-12-08T14:08:57Z",
-  "cycle": 17,
+  "updated_utc": "2026-12-08T14:48:32Z",
+  "cycle": 18,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
-      "generated_at": "2026-12-08T10:46:14.332609+00:00",
-      "total_theorems": 1201436,
-      "total_definitions": 291373,
-      "total_edges": 24051386,
+      "generated_at": "2026-12-08T13:45:51.621015+00:00",
+      "total_theorems": 1204921,
+      "total_definitions": 293030,
+      "total_edges": 24061760,
       "environments": [
+        {
+          "dir": "0df444a",
+          "toolchain": "leanprover/lean4:v4.33.1",
+          "theorems": 1167971,
+          "definitions": 286100,
+          "solutions": 1185692,
+          "edges": 23884444
+        },
         {
           "dir": "c5ea003",
           "toolchain": "leanprover/lean4:v4.30.0",
@@ -16,14 +24,6 @@
           "definitions": 6068,
           "solutions": 17780,
           "edges": 123348
-        },
-        {
-          "dir": "0df444a",
-          "toolchain": "leanprover/lean4:v4.33.1",
-          "theorems": 1164486,
-          "definitions": 284443,
-          "solutions": 1178216,
-          "edges": 23874070
         },
         {
           "dir": "777aaa6",
@@ -43,10 +43,51 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2342,
-        "projects": 1768
+        "results": 2343,
+        "projects": 1769
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000053",
+          "title": "Universal Lower Bound for Tolerant Tverberg Numbers",
+          "arxiv_cats": [
+            "math.CO",
+            "math.MG",
+            "cs.CG"
+          ],
+          "repository": "truth-mines/tolerant-tverberg-lower-bound",
+          "trust": "high",
+          "published_at": "2026-12-08T14:06:51Z",
+          "abstract": "Standalone Lean 4.35.0 formalization establishing the universal explicit lower bound N(d, k, t) >= k(t + d + 1) - (d - 2) for tolerant Tverberg numbers across all dimensions d >= 2, part counts k >= 3, and tolerances t >= 1, built from the planar base N(2, k, t) >= k(t + 3) and i",
+          "theorem_names": [
+            "TolerantTverberg.exists_no_planar_tolerant_tverberg_partition",
+            "TolerantTverberg.exists_no_tolerant_tverberg_partition",
+            "TolerantTverberg.tolerant_tverberg_threshold_lower_bound",
+            "TolerantTverberg.tolerantTverbergThreshold_ge",
+            "TolerantTverberg.planar_tolerantTverbergThreshold_ge",
+            "TolerantTverberg.planar_triple_unit_tolerance_lower_bound"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "coloring",
+            "hall",
+            "ring"
+          ],
+          "matched_repos": [
+            "hypercube-affine-statistics-infimum",
+            "hypercube-w4-single-edge-q5",
+            "affine-subspace-even-quadratic",
+            "classical-lie-gauge-matching-chasm",
+            "ac0-not-in-bqac0-qpoly-certificates",
+            "affine-subspace-odd-half-barrier"
+          ],
+          "top_repo_score": 14,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-08-000052",
@@ -1457,40 +1498,6 @@
             "number-theory-explicit-envelopes",
             "cartier-laurent-residue-certificates-v2",
             "d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000014",
-          "title": "An exceptional set for sums of polynomial primes of adjacent degrees",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "ryzfsu/polynomial-goldbach-exceptional-set",
-          "trust": "high",
-          "published_at": "2026-12-08T02:47:32Z",
-          "abstract": "For each natural number n ≥ 2, let E(n) be the number of monic polynomials F of degree n over F₃ for which no ordered pair of monic irreducible polynomials of degrees n − 1 and n, respectively, sums to F. Then E(n) ≤ min(3^n, 3^90 n³ √(3^n)). Background. Pollack (IJNT 2011, Theor",
-          "theorem_names": [
-            "AdjacentDegreeExceptionalSet.exceptional_set_sqrt_bound"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "polynomial",
-            "prime",
-            "ring"
-          ],
-          "matched_repos": [
-            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
-            "vinogradov-two-source-extractors-certificates",
-            "asymptotic-spectrum-sharp-spanning-and-poly-mult",
-            "classical-lie-gauge-matching-chasm",
-            "complex-polynomial-szego-mahler-geometry",
-            "jsp-001003-sums-of-products"
           ],
           "top_repo_score": 12,
           "priority_score": 95
@@ -3775,49 +3782,81 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "206ccec408",
+          "date": "2026-12-08T11:59:34",
+          "message": "feat(Wikipedia/GyarfasSumnerConjecture): link Lean proof of `gyarfas_sumner_conjecture.variants.path` (#8814)"
+        },
+        {
+          "sha": "c9649b02d9",
+          "date": "2026-12-08T11:59:31",
+          "message": "feat(Paper/BurningNumberConjecture): link Lean proof of `burning_number_conjecture.variants.path` (#8813)"
+        },
+        {
+          "sha": "5b15f63ed5",
+          "date": "2026-12-08T11:59:29",
+          "message": "feat(Wikipedia/TotalColoringConjecture): link Lean proof of `complete_graph` (#8812)"
+        },
+        {
+          "sha": "a4c95640c9",
+          "date": "2026-12-08T11:59:27",
+          "message": "feat(Wikipedia/ButsonHadamardMatrix): link Lean proof of `butson_prime_divisibility` (#8811)"
+        },
+        {
+          "sha": "6974968f12",
+          "date": "2026-12-08T11:59:26",
+          "message": "feat(Wikipedia/AlonSaksSeymourConjecture): link Lean proof of `graham_pollak` (#8810)"
+        },
+        {
+          "sha": "fa8e8d4ccb",
+          "date": "2026-12-08T11:59:23",
+          "message": "feat(Wikipedia/LeinsterGroup): link Lean proofs of abelian, nonabelian, and dihedral theorems (#8809)"
+        },
+        {
+          "sha": "d7c20431ee",
+          "date": "2026-12-08T11:59:21",
+          "message": "feat(GreensOpenProblems/24): link Lean proofs of `upper_HL` and `lower_HL` (#8803)"
+        },
+        {
           "sha": "78336ffedb",
           "date": "2026-12-08T11:59:19",
           "message": "feat(Paper/CasasAlvero): link Lean proofs of `prime_power` and `double_prime_power` (#8802)"
-        },
-        {
-          "sha": "1628834973",
-          "date": "2026-12-08T11:59:17",
-          "message": "feat(Wikipedia/NoetherProblem): link Lean proofs of `noether_problem.variants.two` and `three` (#8801)"
-        },
-        {
-          "sha": "dd8e35026f",
-          "date": "2026-12-08T11:59:15",
-          "message": "feat(ErdosProblems/767): link Lean proofs of `czipszer` and `posa` (#8799)"
-        },
-        {
-          "sha": "e914f7f08c",
-          "date": "2026-12-08T11:59:13",
-          "message": "feat(ErdosProblems/650): link Lean proof of `erdos_suranyi` (#8798)"
-        },
-        {
-          "sha": "ac9743e8aa",
-          "date": "2026-12-08T11:59:11",
-          "message": "feat(ErdosProblems/507): link Lean proofs of `upper_trivial` and `lower_erdos` (#8797)"
-        },
-        {
-          "sha": "52e487bc60",
-          "date": "2026-12-08T11:59:09",
-          "message": "feat(Wikipedia/PompeiuProblem): link Lean proof of `ball_not_hasPompeiuProperty` (#8796)"
-        },
-        {
-          "sha": "0a73f8bfea",
-          "date": "2026-12-08T11:59:07",
-          "message": "feat(Arxiv/0805.3777): link Lean proof of `isMaxRank_le_two_mul_isGenericRank` (#8795)"
-        },
-        {
-          "sha": "ebeedecb69",
-          "date": "2026-12-08T11:59:05",
-          "message": "feat(GreensOpenProblems/100): link Lean proofs of `sofic_isHyperlinear` and `residuallyFinite_isSofic` (#8794)"
         }
       ]
     }
   },
   "top_open_targets": [
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "dd5e0b76-1bf9-5801-88d4-3972d2a9c7d1",
+      "theorem_name": "TCS500.Atlas.TCS6817",
+      "title": "Directed reachability in polynomial time and polylogarithmic space (TCS-6817)",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@vasek rozhon",
+      "source": "TCS-6817, Directed reachability in polynomial time and polylogarithmic space, formal statement and definitions, https://vaclavrozhon.github.io/atlas/index.html#TCS-6817. Sanjeev Arora; Boaz Barak Computational Complexity: A Modern Approach (web draft), Web draft dated 8 January 2007. Chapter 4, Exercise 9, printed page 89 / PDF page 105, explicitly asks whether PATH is in SC; Section 4.4 establishes NL-completeness, and Section 4.3 discusses the Savitch simulation. https://theory.cs.princeton.edu/complexity/book.pdf. Primary Lean formulation: https://github.com/vaclavrozhon/atlas/blob/59bcdc22affdca1f5b84162a707ff9948f276023/Atlas500/GroupA/Finite.lean (AtlasA.TCS6817).",
+      "url": "https://prove2.me/theorems/dd5e0b76-1bf9-5801-88d4-3972d2a9c7d1",
+      "statement_path": "envs/0df444a/Theorems/hex_dd/hex_5e/Thm_TCS500_Atlas_TCS6817.lean",
+      "created_at": "2026-12-08T04:44:37.399266+00:00",
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity",
+        "group",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "hitting-time-index-certificates",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "extension-complexity-cartesian-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "extremal-polynomial-approximation-geometry",
+        "quantum-k-polynomial-confinement"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 110
+    },
     {
       "platform": "prove2me_formalpedia",
       "env": "777aaa6",
@@ -3851,25 +3890,32 @@
     {
       "platform": "prove2me_formalpedia",
       "env": "0df444a",
-      "id": "fcb7408a-814e-5b7d-962f-d5f2b38251b1",
-      "theorem_name": "Prove2MeNineSpeedTightness.primitive_equality",
-      "title": "Unrestricted primitive classification at one tenth",
+      "id": "ed239314-b224-569e-be48-bc64b3df8adf",
+      "theorem_name": "TCS500.Atlas.TCS6547",
+      "title": "Collision-resistant hashing from one-way functions (TCS-6547)",
       "status": "Open",
       "has_sketch": false,
-      "author": "@cinna-davis",
-      "source": "Goddyn and Wong, Tight Instances of the Lonely Runner, ten-runner census and unrestricted equality question, https://zenodo.org/records/8275490",
-      "url": "https://prove2.me/theorems/fcb7408a-814e-5b7d-962f-d5f2b38251b1",
-      "statement_path": "envs/0df444a/Theorems/hex_fc/hex_b7/Thm_Prove2MeNineSpeedTightness_primitive_equality.lean",
-      "created_at": "2026-12-08T03:56:18.432204+00:00",
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [
-        "lonely-runner-rational-witnesses",
-        "lonely-runner-8p-kernels",
-        "paper134-walled-brauer-classification-npt-bound-entanglement"
+      "author": "@vasek rozhon",
+      "source": "TCS-6547, Collision-resistant hashing from one-way functions, formal statement and definitions, https://vaclavrozhon.github.io/atlas/index.html#TCS-6547. John Rompel One-Way Functions are Necessary and Sufficient for Secure Signatures, STOC 1990, 387–394; full primary PDF introduction, §2.2 target-before-key game and §2.3 nonuniform model checked; Rothblum 2026 §3.1 also records the UOWHF theorem and later full proof https://www.cs.princeton.edu/courses/archive/spr08/cos598D/Rompel.pdf. Primary Lean formulation: https://github.com/vaclavrozhon/atlas/blob/59bcdc22affdca1f5b84162a707ff9948f276023/Atlas500/GroupB/Circuits.lean (Atlas500.B.tcs6547).",
+      "url": "https://prove2.me/theorems/ed239314-b224-569e-be48-bc64b3df8adf",
+      "statement_path": "envs/0df444a/Theorems/hex_ed/hex_23/Thm_TCS500_Atlas_TCS6547.lean",
+      "created_at": "2026-12-08T04:44:37.818198+00:00",
+      "domains": [
+        "algebra_complexity_coding_info"
       ],
-      "top_repo_score": 10,
-      "priority_score": 95
+      "matched_keywords": [
+        "circuit",
+        "group"
+      ],
+      "matched_repos": [
+        "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
+        "airr-science-index",
+        "erdos86-c4-full-q4",
+        "game-equilibrium-offset-oscillation-geometry",
+        "hitting-time-index-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 101
     }
   ],
   "top_sketch_targets": []

@@ -1,13 +1,15 @@
 # Multi-Platform Open Targets & Sketches Queue
 
-Updated `2026-12-08T14:08:57Z` (Cycle #17). Prioritized open theorems, accepted sketch DAG leaves, and high-prize Erdős targets.
+Updated `2026-12-08T14:48:32Z` (Cycle #18). Prioritized open theorems, accepted sketch DAG leaves, and high-prize Erdős targets.
 
 ## 1. Prove2Me / Formalpedia `Open` & `SKETCH_ACCEPTED` Targets
 
+- **[Open `0df444a`] `TCS500.Atlas.TCS6817`** (`hitting-time-index-certificates`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `extension-complexity-cartesian-certificates`) — Directed reachability in polynomial time and polylogarithmic space (TCS-6817)
+  - Path: `envs/0df444a/Theorems/hex_dd/hex_5e/Thm_TCS500_Atlas_TCS6817.lean` | URL: https://prove2.me/theorems/dd5e0b76-1bf9-5801-88d4-3972d2a9c7d1
 - **[Open `777aaa6`] `mme_dwz_fourth_value_surplus_witness`** (`det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `orth-matrix-rep-phase-transition`) — DWZ fourth-power surplus certificate witness
   - Path: `envs/777aaa6/Theorems/hex_6e/hex_43/Thm_mme_dwz_fourth_value_surplus_witness.lean` | URL: https://prove2.me/theorems/6e4324a5-5356-4bd3-9b32-7554b0182fe6
-- **[Open `0df444a`] `Prove2MeNineSpeedTightness.primitive_equality`** (`lonely-runner-rational-witnesses`, `lonely-runner-8p-kernels`, `paper134-walled-brauer-classification-npt-bound-entanglement`) — Unrestricted primitive classification at one tenth
-  - Path: `envs/0df444a/Theorems/hex_fc/hex_b7/Thm_Prove2MeNineSpeedTightness_primitive_equality.lean` | URL: https://prove2.me/theorems/fcb7408a-814e-5b7d-962f-d5f2b38251b1
+- **[Open `0df444a`] `TCS500.Atlas.TCS6547`** (`deterministic-dlp-optimal-collision-potentials-and-newton-filtering`, `airr-science-index`, `erdos86-c4-full-q4`) — Collision-resistant hashing from one-way functions (TCS-6547)
+  - Path: `envs/0df444a/Theorems/hex_ed/hex_23/Thm_TCS500_Atlas_TCS6547.lean` | URL: https://prove2.me/theorems/ed239314-b224-569e-be48-bc64b3df8adf
 
 ## 2. High-Value Open Erdős Problems (With Prize or Repo Bridge)
 
