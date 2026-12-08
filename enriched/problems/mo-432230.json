@@ -1,0 +1,36 @@
+{
+  "id": "mo-432230",
+  "title": "Average of least number of vertices to delete to obtain a caterpillar tree",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/432230",
+  "module": "OMAStatements.S_mo_432230",
+  "file": "statements/mo-432230.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432230.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $t=(V,E)$ be an $n$-vertex (free) tree ($n=|V|$); $V$ is the vertex set, $E$ is the edge set. There are many types of trees, among which we find caterpillar trees. As a friendly reminder, when the leaves of a caterpillar tree are removed you are left with a path graph. Here I'm referring to unlabelled trees only; there is only 1 tree of three vertices, 2 of four vertices, 3 of five vertices, ... These correspond to the sequence A000055.\n\nFor any tree $t$, define the \"caterpillar distance of $t$\", denoted as $cat(t)$, as the minimum amount of vertices to be removed from $t$ to obtain a caterpillar tree. If $t$ is itself a caterpillar tree, then $cat(t)=0$.\n\nI'm posting this question in the hope that it is interesting to the community, and because I don't have the training, or the knowledge, to explore this myself: what is the expected value of $cat(t)$ among all $n$-vertex trees?\n\nI think I can put it a bit more formally. Let $C_n : \\mathcal{T}_n \\rightarrow \\mathbb{N}$ be a uniformly random variable on $\\mathcal{T}_n$, the set of $n$-vertex free trees. For any $t\\in\\mathcal{T}_n$, define said variable as $C_n(t) = cat(t)$. What is the value of $\\mathbb{E}[C_n]$? (where …",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n → ∀ positiveOnly : Bool,\n    freeMean n positiveOnly = weightedMean n positiveOnly",
+  "solution": {
+    "problem_id": "mo-432230",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209032",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T22:02:26.290049+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:13:14Z"
+}

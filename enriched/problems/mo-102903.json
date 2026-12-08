@@ -1,0 +1,36 @@
+{
+  "id": "mo-102903",
+  "title": "GNS construction",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/102903",
+  "module": "OMAStatements.S_mo_102903",
+  "file": "statements/mo-102903.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-102903.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Take a separable Hilbert space $H$ and consider the $C^{\\ast}$-algebra $A:=B(H)$. Forget for a moment that this algebra is of this sort and do the GNS construction for $A$. You will get a much larger Hilbert space $\\mathfrak{H}$ with the property that $A$ can be embedded in $B(\\mathfrak{H})$ but this huge Hilbert space is not needed. Now start with an abstract $C^{\\ast}$-algebra. The question is: under which assumption $A$ can be embedded in $B(H)$ for separable Hilbert space? I'm also interested in the same question for $W^{\\ast}$-algebras.\nI would be also happy if I could see the proof/reference for the proof. I'm pretty convinced that the answer should be known.",
+  "lean": "theorem main : ∀ (A : Type) [NonUnitalCStarAlgebra A] [TopologicalSpace.SeparableSpace A],\n    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (_ : CompleteSpace H)\n      (_ : TopologicalSpace.SeparableSpace H) (π : A →⋆ₙₐ[ℂ] (H →L[ℂ] H)), Isometry π",
+  "solution": {
+    "problem_id": "mo-102903",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227355",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T12:59:56.621411+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:13:30Z"
+}

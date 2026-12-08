@@ -1,0 +1,37 @@
+{
+  "id": "mo-323126",
+  "title": "A concept weaker than geodesibility of flows which is possibly useful in limit cycle theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/323126",
+  "module": "OMAStatements.S_mo_323126",
+  "file": "statements/mo-323126.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323126.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The main objective of this post is to apply the Gauss Bonnet Theorem to count the number of limit cycles of a polynomial vector field as described in this MO post and its linked MO posts But in this current post, we are highly reducing and ignoring the requirement \"Geodesibility\".\n\nLet $X$ be a nonvanishing vector field on a Riemannian surface $(M,g)$.\nFor $q\\in M$, the geodesic curvature of the orbit of$ X$ passing $q$ is denoted by $\\kappa_g(q)$.\n\nDefinition: A non vanishing vector field $X$ on a $2$-manifold $M$ satisfies WG property (weak geodesible) if there is a Riemannian metric $g$ on $M$ such that the smooth function $\\kappa_g(q).|X(q)|$ belongs to the range of the derivation operator $X(u)=X.u=du(X)$. Namely there exist a smooth function $u$ on $M$ with $X.u=\\kappa_g |X|$.\n\nRemark 1: Obviously every geodesible flow is a WG flow.\n\nExample: For the standard metric of $\\mathbb{R}^2$ and vectot field $X=cos(y)\\partial/\\partial_x+ sin(y) \\partial/\\partial_y$ we have $\\kappa_g|X|=sin(y)=X.y$ hence $X$ is a WG flow.\n\nQuestion 1: Is the Vander Pol vector field $(V)$ bellow a WG vector field on $\\mathbb{R}^2\\setminus \\{0\\}$?$$(V)\\;\\;\\;\\begin{cases} …",
+  "lean": "theorem main :\n    IsWG vanDerPol ∧\n    (∃ g : Metric2D, (∀ p ∈ puncturedPlane, gaussianCurvature g p < 0) ∧\n      IsWGWithMetric vanDerPol g) ∧\n    (∃ g : Metric2D, (∀ p ∈ puncturedPlane, 0 < gaussianCurvature g p) ∧\n      IsWGWithMetric vanDerPol g) ∧\n    IsWG nonGeodesibleDeg5",
+  "solution": {
+    "problem_id": "mo-323126",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217492",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T09:12:10.806396+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:13:04Z"
+}

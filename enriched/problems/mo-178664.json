@@ -1,0 +1,36 @@
+{
+  "id": "mo-178664",
+  "title": "Stability of convergence in distribution under randomization",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/178664",
+  "module": "OMAStatements.S_mo_178664",
+  "file": "statements/mo-178664.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-178664.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose you have a sequence of non-negative stochastic processes $(X^n)_{t \\in \\mathbb{R}}$, $n \\geq 1$, with continuous paths and continuous in $t$ such that\n $$\\int_{-\\infty}^{\\infty} X^n_t \\, \\mathrm{d} t =\\int_{m}^{M} X_t^n \\, \\mathrm{d}t < \\infty,$$\nwhere $M = \\sup_{0 \\leq s \\leq T} B_s$ and $m = \\inf_{0 \\leq s \\leq T} B_s$, for a standard Brownian motion $B$ and some fixed $T>0$. Let $Y_t$ be a continuous random variable which also satisfies that $$\\int_{\\infty}^{\\infty} Y_t \\, \\mathrm{d} t = \\int_m^M Y_t \\, \\mathrm{d} t.$$\n\nIs it true (maybe under some additional assumptions) that $$\\int_{-x}^x X^n_t \\, \\mathrm{d} t \\xrightarrow{d} \\int_{-x}^{x} Y_t \\,\\mathrm{d}t $$ for any $x>0$ implies the same convergence in distribution with $x$ replaced by $\\infty$?\n\nEDIT: How about the case where $X_t^n = X_t$ for $n \\geq 1$ where $X_t$ is non-negative and continuous? Does the conclusion hold?",
+  "lean": "theorem main : ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (T : ℝ), 0 < T →\n    ∀ (B : ℝ → Ω → ℝ), (∀ ω, Continuous fun t => B t ω) → (∀ t, Measurable (B t)) →\n    ∀ (X : ℕ → ℝ → Ω → ℝ) (Y : ℝ → Ω → ℝ),\n    (∀ n, Measurable (fun p : ℝ × Ω => X n p.1 p.2)) →\n    (∀ n ω, Continuous fun t => X n t ω) →\n    (∀ n t ω, 0 ≤ X n t ω) →\n    (∀ n ω t, t ∉ Set.Icc (sInf ((fun s => B s ω) '' Set.Icc 0 T))\n        (sSup ((fun s => B s ω) '' Set.Icc 0 T)) → X n t ω = 0) →\n    Measurable (fun p : ℝ × Ω => Y p.1 p.2) →\n    (∀ ω, Continuous fun t => Y t ω) →\n    (∀ ω t, t ∉ Set.Icc (sInf ((fun s => B s ω) '' Set.Icc 0 T))\n        (sSup ((fun s => B s ω) '' Set.Icc 0 T)) → Y t ω = 0) →\n    (∀ x : ℝ, 0 < x → ∀ f : BoundedContinuousFunction ℝ ℝ,\n      Tendsto (fun n => ∫ ω, f (∫ t in Set.Icc (-x) x, X n t ω) ∂P) atTop\n        (𝓝 (∫ ω, f (∫ t in Set.Icc (-x) x, Y t ω) ∂P))) →\n    ∀ f : BoundedContinuousFunction ℝ ℝ,\n      Tendsto (fun n => ∫ ω, f (∫ t, X n t ω) ∂P) atTop\n        (𝓝 (∫ ω, f (∫ t, Y t ω) ∂P))",
+  "solution": {
+    "problem_id": "mo-178664",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227357",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T12:59:54.082667+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:12:52Z"
+}

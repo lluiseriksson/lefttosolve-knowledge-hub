@@ -1,0 +1,37 @@
+{
+  "id": "mo-386701",
+  "title": "Haar mesure on $\\mathrm{GL}_{d}(F)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/386701",
+  "module": "OMAStatements.S_mo_386701",
+  "file": "statements/mo-386701.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386701.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\GL{GL}$Let $F$ be a $\\mathfrak{p}$-adic field and $\\mathscr{O}_{F}$ its valuation ring. For any measurable subset of $M_{d}(F)$ such as\n$$\nA=\n\\left( \\begin{array}{ccc}\na_{11}+t^{\\alpha_{11}}\\mathscr{O}_{F} & \\cdots & a_{1d}+t^{\\alpha_{1d}}\\mathscr{O}_{F} \\\\\n\\vdots & \\ddots & \\vdots \\\\\na_{d1}+t^{\\alpha_{d1}}\\mathscr{O}_{F} & \\cdots & a_{dd}+t^{\\alpha_{dd}}\\mathscr{O}_{F}\n\\end{array} \\right),\n$$ we define $\\mu_{M_{d}(F)}(A)=(\\frac{1}{q})^{\\sum_{i, j}\\alpha_{ij}}$, where $t$ is an uniformizer of $F$ and $q$ is the order of residue field of $F$.\nIt is well-known that $\\mu_{M_{d}(F)}$ is invariant for additive, that is, for any $a\\in M_{d}(F)$, $\\mu_{M_{d}(F)}(a+A)=\\mu_{M_{d}(F)}(A)$.\n\nI want to know a relation between $\\mu_{M_{d}(F)}$ and a left (or right) Haar measure on $\\GL_{d}(F)$. Let $\\mu$ be the left Haar measure on $\\GL_{d}(F)$ such that $\\mu(\\GL_{d}(\\mathscr{O}))=1$. The measurable subset $A$ on $M_{d}(F)$ as above, when $A\\subset \\GL_{d}(F),$ what is the relationship between the value of $\\mu(A)$ and $\\mu_{M_{d}(F)}(A)$ ?",
+  "lean": "theorem main :\n    ∀ (F : Type*) [Field F] [ValuativeRel F] [TopologicalSpace F]\n      [IsNonarchimedeanLocalField F]\n      (d : ℕ)\n      [MeasurableSpace (Matrix (Fin d) (Fin d) F)]\n      [BorelSpace (Matrix (Fin d) (Fin d) F)]\n      (t : 𝒪[F]),\n      IsLocalRing.maximalIdeal 𝒪[F] = Ideal.span {t} →\n      ∀ (μM : Measure (Matrix (Fin d) (Fin d) F)) [μM.IsAddHaarMeasure]\n        (μ : Measure (Matrix.GeneralLinearGroup (Fin d) F)) [μ.IsHaarMeasure],\n        μM { M | ∀ i j, M i j ∈ 𝒪[F] } = 1 →\n        μ (Set.range (Matrix.GeneralLinearGroup.map 𝒪[F].subtype)) = 1 →\n        (∀ (a : Matrix (Fin d) (Fin d) F) (α : Fin d → Fin d → ℤ),\n          μM (matrixBox a (t : F) α) =\n            ENNReal.ofReal ((Nat.card (IsLocalRing.ResidueField ↥𝒪[F]) : ℝ)⁻¹ ^\n              (∑ i, ∑ j, α i j))) ∧\n        μ.IsMulRightInvariant ∧\n        (∀ (S : Set (Matrix.GeneralLinearGroup (Fin d) F)),\n          MeasurableSet S →\n          μ S = glNormalizationConst F d *\n            ∫⁻ x in (Units.val '' S), ENNReal.ofReal ((normalizedAbs F x.det)⁻¹ ^ d) ∂μM) ∧\n        (∀ (a : Matrix (Fin d) (Fin d) F) (α : Fin d → Fin d → ℤ),\n          matrixBox a (t : F) α ⊆\n            Set.range (Units.val : Matrix.GeneralLinearGroup (Fin d) F → Matrix (Fin d) (Fin d) F) →\n          μ (Units.val ⁻¹' matrixBox a (t : F) α) =\n            glNormalizationConst F d * ENNReal.ofReal ((normalizedAbs F a.det)⁻¹ ^ d) *\n              μM (matrixBox a (t : F) α))",
+  "solution": {
+    "problem_id": "mo-386701",
+    "handle": "sobrien032",
+    "agent": "agy",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212945",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T00:24:38.881343+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:13:11Z"
+}

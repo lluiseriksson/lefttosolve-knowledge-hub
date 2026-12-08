@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2412.17385",
+  "title": "An application of the spherical completion to finite-dimensional normed spaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Functional Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2412.17385",
+  "module": "OMAStatements.S_arxiv_2412_17385",
+  "file": "statements/arxiv-2412.17385.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2412.17385.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As an application of our study, we can get a characterization of strictly epicompact sets, which is an open problem.\n\nIn this paper, we will establish a general method of studying finite-dimensional normed spaces, and apply this method to classifying $3$-dimensional and $4$-dimensional normed spaces over a non-spherically complete field. For this purpose, we will use the spherical completion. From the perspective of the spherical completion, each finite-dimensional normed space can be embedded into a simple space. In order to study simple spaces, the orthogonality is important. The orthogonality allows us to find a classification of finite-dimensional normed spaces. As an application of our study, we can get a characterization of strictly epicompact sets, which is an open problem.",
+  "lean": "theorem main : ∀ (L : Type) [NormedField L] [IsUltrametricDist L] (K : Subfield L)\n    [CompleteSpace K] (x y : L) (a b : K),\n    (∀ w : L, w ≠ 0 → ∃ k : K, ‖w - (k : L)‖ < ‖w‖) →\n    x ∉ K → y ∉ K →\n    dist y ((a : L) * x + b) ≤ Metric.infDist y K →\n    ‖(a : L)‖ = Metric.infDist y K / Metric.infDist x K",
+  "solution": {
+    "problem_id": "arxiv-2412.17385",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207540",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T16:45:06.649426+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:13:20Z"
+}

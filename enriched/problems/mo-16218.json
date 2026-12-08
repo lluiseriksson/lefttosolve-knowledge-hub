@@ -1,0 +1,36 @@
+{
+  "id": "mo-16218",
+  "title": "What can I say for free about a module with dominant dimension 2 (other than the double centralizer property)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/16218",
+  "module": "OMAStatements.S_mo_16218",
+  "file": "statements/mo-16218.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-16218.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's say I have my favorite finite dimensional algebra $A$, and favorite module $T$. Now assume that the reason $T$ is my favorite module is that it has a cool property: \n\n• there is an injection $A\\to T$ which is a $\\mathrm{add}(T)$-approximation (that is, any map of $A$ to a summand of $T$ factors through this map).\n\n• better yet, this map extends to a copresentation $0\\to A\\to T\\to T^m$. \n\nKonig, Slungard and Xi define such a module to have dominant dimension 2. This has one cool consequence, the double centralizer property $A=\\mathrm{End}_{\\mathrm{End}_A(T)}(T)$.\n\n Does this condition have any other interesting consequences? Has anything other than the KSX paper been written on this? (Looking on Google Scholar at papers referencing theirs didn't turn up much).",
+  "lean": "theorem main :\n    ∀ (A : Type*) [Ring A]\n    (T : Type u) [AddCommGroup T] [Module A T]\n    (i : A →ₗ[A] T) (m : ℕ) (d : T →ₗ[A] (Fin m → T)),\n    Function.Injective i → LinearMap.range i = LinearMap.ker d →\n    (∀ (S : Type u) [AddCommGroup S] [Module A S],\n      ∀ (j : S →ₗ[A] T) (p : T →ₗ[A] S),\n      p.comp j = LinearMap.id →\n      ∀ f : A →ₗ[A] S, ∃ g : T →ₗ[A] S, g.comp i = f) →\n    (∀ t : T, ∃ g : Module.End A T, g (i 1) = t) ∧\n    (Module.Projective (Module.End A T) T ↔\n      ∃ r : T →ₗ[A] A, r.comp i = LinearMap.id) ∧\n    (Module.Projective (Module.End A T) T ↔\n      ∃ (n : ℕ) (j : A →ₗ[A] (Fin n → T)) (p : (Fin n → T) →ₗ[A] A),\n        p.comp j = LinearMap.id)",
+  "solution": {
+    "problem_id": "mo-16218",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227338",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T12:59:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:12:57Z"
+}

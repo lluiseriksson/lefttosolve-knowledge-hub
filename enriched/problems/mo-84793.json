@@ -1,0 +1,37 @@
+{
+  "id": "mo-84793",
+  "title": "What about replacing $\\{0,1\\}$ in Stone duality with another finite set?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/84793",
+  "module": "OMAStatements.S_mo_84793",
+  "file": "statements/mo-84793.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-84793.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Basically Stone duality or more general the duality between spatial locales and sober spaces is about enriching the set of morphisms $X \\to \\{0,1\\}$ with an additional structure and then finding appropriate conditions for a map $\\mathrm{Hom}(X,\\{0,1\\}) \\to \\mathrm{Hom}(Y,\\{0,1\\})$ to be the pullback of a unique morphism $Y \\to X$. For example in the discrete case, we get the following basic set-theoretic observation:\n\nLet $X,Y$ be sets. A map $\\mathrm{Hom}(X,\\{0,1\\}) \\to \\mathrm{Hom}(Y,\\{0,1\\})$ is the pullback of a morphism iff it preserves arbitrary suprema and finite infima if we endow $\\mathrm{Hom}(X,\\{0,1\\}) \\cong \\mathcal{P}(X)$ with the partial order given by inclusion.\n\nQuestion. Is there a similar statement for the functor $\\mathrm{Hom}(-,\\{0,...,n\\})$, where $n \\geq 1$? That is can we endow these sets with additional structure such that we can find a criterion when a map $\\mathrm{Hom}(X,\\{0,...,n\\}) \\to \\mathrm{Hom}(Y,\\{0,...,n\\})$ is the pullback of a map $Y \\to X$?\n\nFirst observe that there is a natural isomorphism between this functor and $\\mathcal{P}^{[n]}$, which is defined by $\\mathcal{P}^{[n]}(X) := \\{(A_1,...,A_n) : A_1 \\subseteq ... \\subseteq A_n \\subseteq X\\}$ …",
+  "lean": "theorem main : ∀ (n : ℕ), 1 ≤ n → ∀ (X Y : Type)\n    (Φ : (X → Fin (n + 1)) → (Y → Fin (n + 1))),\n    ((∃ g : Y → X, ∀ f, Φ f = f ∘ g) ↔\n    ((∀ (h : Fin (n + 1) → Fin (n + 1)) (f : X → Fin (n + 1)), Φ (h ∘ f) = h ∘ Φ f) ∧\n     (∀ (S : Set (X → Fin (n + 1))) (F : X → Fin (n + 1)),\n        (∀ x, IsLUB ((fun f => f x) '' S) (F x)) →\n          ∀ y, IsLUB ((fun f => Φ f y) '' S) (Φ F y))))",
+  "solution": {
+    "problem_id": "mo-84793",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227369",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T12:59:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:12:58Z"
+}

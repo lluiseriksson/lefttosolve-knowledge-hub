@@ -1,0 +1,36 @@
+{
+  "id": "mo-236784",
+  "title": "Moment map of equivariant line bundles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/236784",
+  "module": "OMAStatements.S_mo_236784",
+  "file": "statements/mo-236784.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236784.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm reading Szabo's `Equivariant Cohomology and Localization of Path Integrals'. I've stumbled upon an equation I can't make sense of, in the discussion about $G$-equivariant line bundles on symplectic manifolds.\n\nEquation 3.27 on page 47 reads as\n\\begin{equation}\nH_V=\\mathcal{L}_V-[\\iota_V,\\nabla]=\\iota_V\\theta=V^{\\mu}\\theta_{\\mu},\n\\end{equation}\nwhere $H_V$ is the moment map evaluated on an element of the Lie algebra of $G$, with associated vector field $V$, and $\\theta$ is the connection 1-form on the line bundle where $\\nabla=d+\\theta$. I am not completely sure how the above equality follows, and it seems to me that there is a sign error. Here is what I have: \n\\begin{equation}\n\\begin{aligned}\nH_V&=\\{d,\\iota_V\\}-[\\iota_V,\\nabla]\\\\\n&=\\{d,\\iota_V\\}-[\\iota_V,d+\\theta]\\\\\n&=d\\iota_V+\\nabla\\iota_V-\\iota_V\\theta.\n\\end{aligned}\n\\end{equation}\n\nI am not sure how the first two terms vanish, and why the last term has a minus sign. Any help would be much appreciated.",
+  "lean": "theorem main : ∀ (A : Type*) [Ring A] (d i : A →+ A) (θ : A),\n    (∀ x : A, i (θ * x) = i θ * x - θ * i x) →\n    let nabla := fun x => d x + θ * x\n    let L := fun x => d (i x) + i (d x)\n    ∀ x : A, L x - (i (nabla x) + nabla (i x)) = -(i θ) * x",
+  "solution": {
+    "problem_id": "mo-236784",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227368",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T12:59:57.490693+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:13:28Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-146421",
+  "title": "Generalised Polya's urn with i.i.d. replacement",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/146421",
+  "module": "OMAStatements.S_mo_146421",
+  "file": "statements/mo-146421.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-146421.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mu$ be a fixed measure (possibly with moment conditions) on $\\mathbb N$ and $X_1,X_2,\\dots$ be i.i.d. samples from $\\mu$. Start with one white and one black ball in the urn. At the $n$-th step, a ball is selected from the urn uniformly at random, then we put back the ball with $X_n$ many balls of the same colour.\n\nLet $Z_n$ be the proportion of black balls at the $n$-th step. Then a martingale argument shows that $Z_n \\rightarrow Z$ as $n \\rightarrow \\infty$ in $L^1$ and a.s.\n\n Is there any way to relate the distribution of $Z$ to $\\mu$?\n\nI have only found generalisations of the urn model where a deterministic number of balls of both colours are put back, depending on the ball drawn (Friedman's urn). Is the urn model described known?",
+  "lean": "theorem main : ∀ (μ : ℕ → ENNReal), (∑' k, μ k = 1) → ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (C : ℕ → Ω → S) (Z : Ω → ℝ), (∀ n, Measurable (C n)) → Measurable Z → (∀ᵐ ω ∂P, C 0 ω = (1,1)) → (∀ n (f : S → ENNReal), ∫⁻ ω, f (C (n+1) ω) ∂P = ∫⁻ ω, step μ f (C n ω) ∂P) → (∀ᵐ ω ∂P, Tendsto (fun n => frac (C n ω)) atTop (𝓝 (Z ω))) → ∀ (g : ℝ → ENNReal), Continuous g → (∀ x, g x ≤ 1) → Tendsto (fun n => ((step μ)^[n] (g ∘ frac)) (1,1)) atTop (𝓝 (∫⁻ ω, g (Z ω) ∂P))",
+  "solution": {
+    "problem_id": "mo-146421",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206269",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:25:22.517615+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:13:24Z"
+}

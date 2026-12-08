@@ -1,0 +1,37 @@
+{
+  "id": "mo-505971",
+  "title": "Subsets of $\\operatorname{SL}_2(\\mathbb{Z})$ closed under inverse, conjugation, and transpose",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/505971",
+  "module": "OMAStatements.S_mo_505971",
+  "file": "statements/mo-505971.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-505971.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the group $G = \\operatorname{SL}_2(\\mathbb{Z})$, there are several basic operations, namely inverse, transpose, and conjugation. Certainly the whole group $G$ is closed under these operations, and there are trivial examples like $\\{\\pm I_{2 \\times 2}\\}$. There are less obvious examples, such as the set of matrices in $G$ with characteristic polynomial $(t-1)^2$. Equivalently, we may define\n\n$$\\displaystyle \\mathcal{B} = \\{B \\in G, \\quad \\operatorname{Tr}(B) = 2\\}.$$\n\nNote that $B \\in \\mathcal{B}$ if and only if $B$ takes the form $B = ATA^{-1}$, with $T$ triangular. From here it is clear that $\\mathcal{B}$ is closed under conjugation and inverse. Since the transpose of a triangular matrix is also triangular, it is also closed under transpose (note that ``triangular\" refers to both upper and lower triangular).\n\nWe say a subset $S \\subseteq G$ is triply good if it is closed under inverse, transpose, and conjugation by $G$. Can we classify all triply good subsets of $G$?",
+  "lean": "theorem main : ∀ S : Set (Matrix.SpecialLinearGroup (Fin 2) ℤ),\n    ((∀ A ∈ S, A⁻¹ ∈ S) ∧ (∀ A ∈ S, ∃ B ∈ S, (B : Matrix (Fin 2) (Fin 2) ℤ) = (A : Matrix (Fin 2) (Fin 2) ℤ).transpose) ∧\n      (∀ A ∈ S, ∀ g : Matrix.SpecialLinearGroup (Fin 2) ℤ, g * A * g⁻¹ ∈ S)) ↔\n    ((∀ A ∈ S, A⁻¹ ∈ S) ∧ (∀ A ∈ S, ∀ g : Matrix.SpecialLinearGroup (Fin 2) ℤ, g * A * g⁻¹ ∈ S))",
+  "solution": {
+    "problem_id": "mo-505971",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227364",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T12:59:59.014585+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:12:39Z"
+}

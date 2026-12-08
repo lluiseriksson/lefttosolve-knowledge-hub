@@ -1,0 +1,37 @@
+{
+  "id": "mo-253081",
+  "title": "Question about GIT: when is the map $\\pi:X//_\\theta G\\rightarrow X//G$ birational?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/253081",
+  "module": "OMAStatements.S_mo_253081",
+  "file": "statements/mo-253081.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-253081.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to ask somebody who is more familiar with the theory of GIT quotients than I am, if there is a nice list of conditions on the action of a reductive group $G$ on an affine variety $X$ over algebraically closed field of char $0$, that imply that the map $\\pi:X/\\!\\!/_\\theta G\\rightarrow X/\\!\\!/G$ is birational. \n\nI can write down the following list, but I'm not satisfied with it because it is essentially a tautology.\n\n1) The union of closed $G$-orbits is dense in $X$.\n\n2) There is a $\\theta$-semistable point in each irreducible component of $X$.\n\nI was thinking may be there is a nice way to check if the orbit of a $\\theta$-semistable point is closed, something like: if the point is $\\theta$-semistable and $-\\theta$-semistable, then the orbit is closed, but I'm not sure if something like that is indeed true.",
+  "lean": "theorem main :\n    ∀ p : Affine4, Semistable character p → Semistable oppositeCharacter p → ClosedOrbit p",
+  "solution": {
+    "problem_id": "mo-253081",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215825",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:02:39.939545+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:13:06Z"
+}

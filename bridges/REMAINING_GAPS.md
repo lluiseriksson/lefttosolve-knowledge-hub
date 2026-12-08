@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-08T13:02:09Z` (Cycle #476).
+Updated `2026-12-08T13:14:03Z` (Cycle #477).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -70,11 +70,11 @@ Updated `2026-12-08T13:02:09Z` (Cycle #476).
 - **`Erdos1052.erdos_1052`**: `211` steps solved in last 24h (`4276` total solved steps)
 - **`Erdos107.erdos_107`**: `83` steps solved in last 24h (`115` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `36` steps solved in last 24h (`196` total solved steps)
-- **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `30` steps solved in last 24h (`93` total solved steps)
+- **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `29` steps solved in last 24h (`93` total solved steps)
+- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `24` steps solved in last 24h (`61` total solved steps)
 - **`Erdos101.erdos_101`**: `23` steps solved in last 24h (`1373` total solved steps)
-- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `23` steps solved in last 24h (`61` total solved steps)
 - **`Green14.W_3_15`**: `22` steps solved in last 24h (`72` total solved steps)
-- **`Erdos396.erdos_396`**: `20` steps solved in last 24h (`1037` total solved steps)
+- **`Erdos396.erdos_396`**: `20` steps solved in last 24h (`1040` total solved steps)
 - **`Erdos1057.erdos_1057.variants.agp_infinite`**: `17` steps solved in last 24h (`25` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `16` steps solved in last 24h (`139` total solved steps)
 - **`arxiv-2608.04760`**: `12` steps solved in last 24h (`74` total solved steps)
@@ -82,8 +82,8 @@ Updated `2026-12-08T13:02:09Z` (Cycle #476).
 - **`arxiv-2509.07792`**: `9` steps solved in last 24h (`10` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `8` steps solved in last 24h (`337` total solved steps)
 - **`Erdos687.erdos_687.variants.maier_pomerance`**: `8` steps solved in last 24h (`36` total solved steps)
-- **`Erdos19.erdos_19`**: `7` steps solved in last 24h (`48` total solved steps)
 - **`RiemannHypothesis.lagarias_criterion`**: `7` steps solved in last 24h (`13` total solved steps)
+- **`Erdos19.erdos_19`**: `6` steps solved in last 24h (`48` total solved steps)
 - **`erdos-132`**: `6` steps solved in last 24h (`17` total solved steps)
 - **`oeis-a263979`**: `6` steps solved in last 24h (`39` total solved steps)
 - **`Hadamard.HadamardConjecture`**: `6` steps solved in last 24h (`11` total solved steps)

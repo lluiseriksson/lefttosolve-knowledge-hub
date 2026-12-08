@@ -1,0 +1,36 @@
+{
+  "id": "orientable-five-cycle-double-cover",
+  "title": "Orientable 5-cycle double cover conjecture (Archdeacon, Jaeger)",
+  "source": "Literature (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 90,
+  "fame": 55,
+  "points": 108,
+  "ref": "https://arxiv.org/abs/2607.16356",
+  "module": "OMAStatements.S_orientable_five_cycle_double_cover",
+  "file": "statements/orientable-five-cycle-double-cover.lean",
+  "line": 0,
+  "proofFile": "proofs/orientable-five-cycle-double-cover.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture (Archdeacon, J. Graph Theory 8 (1984); Jaeger, Nowhere-zero flow problems, 1988): every bridgeless graph has an orientable 5-cycle double cover, i.e. five even subgraphs covering every edge exactly twice that can be oriented so that each is balanced (in-degree = out-degree at every vertex) and the two subgraphs containing an edge traverse it in opposite directions. It is among the strongest forms of the cycle double cover conjecture, whose unoriented version was proved in 2026 (OpenAI; exposition arXiv:2607.16356, which lists this orientable 5-CDC conjecture as open, Conjecture 21). Verified for all snarks on at most 36 vertices (Brinkmann, Goedgebeur, Hägglund and Markström, arXiv:1206.6690).",
+  "lean": "theorem main : ∀ (α β : Type*) (G : Graph α β),\n    G.vertexSet.Finite → G.edgeSet.Finite →\n    (∀ S : Set α,\n      {e | e ∈ G.edgeSet ∧ ∃ x y, G.IsLink e x y ∧ x ∈ S ∧ y ∉ S}.ncard ≠ 1) →\n    ∃ (C : Fin 5 → Set β) (tail head : Fin 5 → β → α),\n      (∀ i, C i ⊆ G.edgeSet) ∧\n      (∀ i, ∀ e ∈ C i, G.IsLink e (tail i e) (head i e)) ∧\n      (∀ i, ∀ x : α,\n        {e | e ∈ C i ∧ tail i e = x}.ncard = {e | e ∈ C i ∧ head i e = x}.ncard) ∧\n      (∀ e ∈ G.edgeSet, {i : Fin 5 | e ∈ C i}.ncard = 2) ∧\n      (∀ e ∈ G.edgeSet, ∀ i j, i ≠ j → e ∈ C i → e ∈ C j →\n        tail i e = head j e ∧ head i e = tail j e)",
+  "solution": {
+    "problem_id": "orientable-five-cycle-double-cover",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224164",
+    "points": 108,
+    "contributors": null,
+    "created_at": "2026-12-08T02:57:22.669377+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:12:41Z"
+}

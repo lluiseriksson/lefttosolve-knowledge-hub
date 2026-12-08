@@ -1,0 +1,37 @@
+{
+  "id": "mo-508534",
+  "title": "Associativity of the Baer sum",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/508534",
+  "module": "OMAStatements.S_mo_508534",
+  "file": "statements/mo-508534.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-508534.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to solve Exercise 2.1.7 from \"Categories and Modules, with K-theory in View\" by A.J. Berrick and M.E. Keating in which we construct the group $\\text{Ext}^1_R(M'',M')$ in the category of right $R$-modules for a ring $R$.\nGiven $$\\mathbf{E}_1 \\; \\; 0 \\rightarrow M' \\xrightarrow{\\alpha_1} M_1 \\xrightarrow{\\beta_1} M'' \\rightarrow 0 $$\nand\n$$\\mathbf{E}_2 \\; \\; 0 \\rightarrow M' \\xrightarrow{\\alpha_2} M_2 \\xrightarrow{\\beta_2} M'' \\rightarrow 0 $$\nshort exact sequences we say that $\\mathbf{E}_1$ and $\\mathbf{E}_2$ are equivalent if there is an isomorphism $\\chi : M_1 \\to M_2$ such that $\\chi \\alpha_1 = \\alpha_2$ and $\\beta_2 \\chi = \\beta_1$. We write $[\\mathbf{E}]$ for the equivalence class of $\\mathbf{E}$ and we define $\\text{Ext}^1_R(M'',M')$ to be the set of all such classes. Given the diagonal homomorphism $ \\Delta'': M'' \\to M''\\oplus M''$ as $\\Delta''(m'') = (m'', m'')$ and the codiagonal homomorphism $\\Sigma' : M'\\oplus M' \\to M'$ ad $\\Sigma' (m',n') = m' + n'$ we define the Baer sum on $\\text{Ext}^1_R(M'',M')$ by $[\\mathbf{E}_1]+ [\\mathbf{E}_2] = [(\\Sigma')_* (\\Delta'')^*(\\mathbf{E}_1 \\oplus \\mathbf{E}_2)]$. We now need to prove that $\\text{Ext}^1_R(M'',M')$ is an …",
+  "lean": "theorem main : ∀ (R A C M1 M2 M3 : Type) [Ring R] [AddCommGroup A] [Module R A]\n    [AddCommGroup C] [Module R C] [AddCommGroup M1] [Module R M1] [AddCommGroup M2]\n    [Module R M2] [AddCommGroup M3] [Module R M3]\n    (E1 : Pre R A C M1) (E2 : Pre R A C M2) (E3 : Pre R A C M3),\n    IsSES E1 → IsSES E2 → IsSES E3 →\n    ∃ χ : BaerX (baer E1 E2) E3 ≃ₗ[R] BaerX E1 (baer E2 E3),\n      (∀ a, χ ((baer (baer E1 E2) E3).α a) = (baer E1 (baer E2 E3)).α a) ∧\n      (∀ x, (baer E1 (baer E2 E3)).β (χ x) = (baer (baer E1 E2) E3).β x)",
+  "solution": {
+    "problem_id": "mo-508534",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227314",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T12:59:54.054213+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:12:55Z"
+}

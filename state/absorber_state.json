@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 476,
-  "last_cycle_utc": "2026-12-08T13:02:09Z",
-  "last_total_solved": 50491,
+  "cycles_run": 477,
+  "last_cycle_utc": "2026-12-08T13:14:03Z",
+  "last_total_solved": 50512,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16831,
+    "pending": 16844,
     "misstated": 1927,
     "known": 8502,
     "warmup": 82,
-    "step": 20056
+    "step": 20064
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -18009,6 +18009,7 @@
     "arxiv-1902.03207.R1.H3",
     "arxiv-1902.03772",
     "arxiv-1902.07301",
+    "arxiv-1902.09203",
     "arxiv-1902.09642",
     "arxiv-1902.10378",
     "arxiv-1903.01420",
@@ -20456,6 +20457,7 @@
     "mo-102700",
     "mo-102729",
     "mo-102819",
+    "mo-102903",
     "mo-102908",
     "mo-102930",
     "mo-102935",
@@ -21778,6 +21780,7 @@
     "mo-162055",
     "mo-162066",
     "mo-162178",
+    "mo-16218",
     "mo-162186",
     "mo-162197",
     "mo-162241",
@@ -22067,6 +22070,7 @@
     "mo-178545",
     "mo-178616",
     "mo-178624",
+    "mo-178664",
     "mo-178682",
     "mo-178688",
     "mo-178694",
@@ -23131,6 +23135,7 @@
     "mo-217873",
     "mo-217990",
     "mo-217995",
+    "mo-218036",
     "mo-218070",
     "mo-218117",
     "mo-218136",
@@ -23765,6 +23770,7 @@
     "mo-236687",
     "mo-236709",
     "mo-236762",
+    "mo-236784",
     "mo-236813",
     "mo-236825",
     "mo-236830",
@@ -29784,6 +29790,7 @@
     "mo-404084",
     "mo-404110",
     "mo-404172",
+    "mo-404174",
     "mo-404249",
     "mo-404289",
     "mo-404347",
@@ -30573,6 +30580,7 @@
     "mo-424176",
     "mo-424268",
     "mo-424284",
+    "mo-424285",
     "mo-424303",
     "mo-424348",
     "mo-424357",
@@ -33278,6 +33286,7 @@
     "mo-496331",
     "mo-496408",
     "mo-496416",
+    "mo-496422",
     "mo-496432",
     "mo-496436",
     "mo-496450",
@@ -33562,6 +33571,7 @@
     "mo-505921",
     "mo-505943",
     "mo-505955",
+    "mo-505971",
     "mo-506004",
     "mo-506044.R1.H1",
     "mo-506044.R2.H2",
@@ -33678,6 +33688,7 @@
     "mo-508509",
     "mo-508521",
     "mo-508524",
+    "mo-508534",
     "mo-508539",
     "mo-508555",
     "mo-508577",
@@ -33695,6 +33706,7 @@
     "mo-508896",
     "mo-508977",
     "mo-508991",
+    "mo-508996.R1.H2",
     "mo-509018",
     "mo-509066",
     "mo-509079",
@@ -34455,6 +34467,7 @@
     "mo-84491",
     "mo-84505",
     "mo-84604",
+    "mo-84793",
     "mo-84850",
     "mo-85023",
     "mo-85040",
@@ -47221,6 +47234,7 @@
     "oeis-a329951",
     "oeis-a330026",
     "oeis-a330070",
+    "oeis-a330073.R1.H1.R1.H1",
     "oeis-a330077.R1.H1",
     "oeis-a330078.R1.H1",
     "oeis-a330080",
@@ -47669,7 +47683,9 @@
     "oeis-a340581",
     "oeis-a340615",
     "oeis-a340706",
+    "oeis-a340708",
     "oeis-a340708.R2.H1",
+    "oeis-a340708.R2.H2",
     "oeis-a340708.R2.H3",
     "oeis-a340708.R2.H4",
     "oeis-a340726",
@@ -50621,6 +50637,8 @@
     "wp-ryser-s-conjecture.R2.H1",
     "wp-sarnak-conjecture.R1.H1",
     "wp-second-neighborhood-problem",
+    "wp-selberg-s-orthogonality-conjecture.R1.H2.R2.H2",
+    "wp-selberg-s-orthogonality-conjecture.R1.H2.R2.H3",
     "wp-singular-cardinals-hypothesis.R1.H1",
     "wp-sister-beiter-conjecture",
     "wp-sister-beiter-conjecture.R1.H1",
@@ -50749,21 +50767,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R2.H3"
   ],
   "cycle_history": [
-    {
-      "cycle": 377,
-      "utc": "2026-12-07T07:18:03Z",
-      "total_solved": 47949,
-      "new_absorbed": 211,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 15717,
-        "misstated": 1927,
-        "known": 8282,
-        "warmup": 82,
-        "step": 18848
-      }
-    },
     {
       "cycle": 378,
       "utc": "2026-12-07T07:40:04Z",
@@ -52247,6 +52250,21 @@
         "known": 8502,
         "warmup": 82,
         "step": 20056
+      }
+    },
+    {
+      "cycle": 477,
+      "utc": "2026-12-08T13:14:03Z",
+      "total_solved": 50512,
+      "new_absorbed": 18,
+      "enriched_now": 33,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16844,
+        "misstated": 1927,
+        "known": 8502,
+        "warmup": 82,
+        "step": 20064
       }
     }
   ]
