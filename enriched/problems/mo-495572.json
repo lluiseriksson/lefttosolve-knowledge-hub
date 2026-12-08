@@ -1,0 +1,37 @@
+{
+  "id": "mo-495572",
+  "title": "Dynamical systems of twisted Ihara zeta functions on graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "unformalized",
+  "category": "unformalized",
+  "fields": [
+    "Combinatorics",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 0,
+  "ref": "https://mathoverflow.net/questions/495572",
+  "module": "",
+  "file": "",
+  "line": 0,
+  "proofFile": "proofs/mo-495572.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A twisted Ihara zeta function of a finite connected graph $\\Gamma$ is sensitive to a quantity known as holonomy. The zeta function can be defined as:\n\n$$\\zeta_{\\Gamma}(u, \\rho) := \\prod_{[P]} \\left(1 - \\rho(P) u^{\\ell(P)}\\right)^{-1}$$\n\nwhere $[P]$ runs over all prime, tail-less, backtrackless cycles in $\\Gamma$, and $\\ell(P)$ is the length of the cycle, with $\\rho(P)$ representing the holonomy around $P$.\n\nWorking with the unitary character $U(1)$, we can form the holonomy representation:\n\n$$\\rho: \\pi_1(\\Gamma) \\to U(1).$$\n\nLet $\\mathrm{Aut}(\\Gamma) \\subset \\mathrm{Aut}(X)$ act by combinatorial automorphism, where $X$ is a stratified 2-complex. If $f\\in \\mathrm{Aut}(\\Gamma) \\subset \\mathrm{Aut}(X)$ acts nontrivially on $\\pi_1(\\Gamma)$ then $\\rho \\mapsto \\rho \\circ f_* $ can shift holonomy angles discretely, hence if $\\rho$ is not fixed under $f_*$ this induces a new zeta function, $\\zeta_{\\Gamma}(u,\\rho \\circ f_*)$, potentially introducing new poles or zeros.\n\nThus one can study composition dynamics $\\rho_n:= \\rho \\circ f_{n*}\\circ \\cdot\\cdot\\cdot \\circ f_{1*}$ for sequences $\\lbrace f_n \\rbrace \\subset \\mathrm{Aut}(\\Gamma)$ and track the evolution of the corresponding zeta …",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-495572",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229561",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T22:06:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T22:12:51Z"
+}

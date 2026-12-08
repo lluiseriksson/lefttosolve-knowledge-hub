@@ -1,0 +1,36 @@
+{
+  "id": "mo-219550",
+  "title": "Primes which have common difference",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/219550",
+  "module": "OMAStatements.S_mo_219550",
+  "file": "statements/mo-219550.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-219550.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given $m,n\\in\\Bbb N$, assume $2<p_1<\\dots<p_n<m$ with each $p_i$ a prime. If $p_i$ are picked randomly, what is average and worst case $d\\in2\\Bbb N$ such that each of $$p_i+d$$ is a prime and what is average and worst case $d$ if we additionally require if $r<p_1+d$ where $r\\in\\Bbb N$ with $m\\leq r$?\n\nAt every given $n\\in\\Bbb N$, what is minimum $d$ that could be needed? For $n=1$, this is twin prime conjecture.",
+  "lean": "theorem main :\n    (∀ d : ℕ, Even d → (5+d).Prime → (7+d).Prime → 6 ∣ d) ∧\n    (5+6 : ℕ).Prime ∧ (7+6 : ℕ).Prime ∧ (11+6 : ℕ).Prime",
+  "solution": {
+    "problem_id": "mo-219550",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202770",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T22:00:32.215878+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T22:13:08Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-302636",
+  "title": "Reconstructing the Green's function of an initial-value problem of partial differential equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/302636",
+  "module": "OMAStatements.S_mo_302636",
+  "file": "statements/mo-302636.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302636.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a partial differential equation that is of the following form:\n\\begin{equation}\n(-\\partial_x^2+g(x))f(x, t)=i\\partial_tf(x, t)\n\\end{equation}\nwhere $g(x)$ is a real function. Suppose that $f(x, t=0)=f_1(x)$ and $f(x, t=T)=f_2(x)$. Is it possible to reconstruct $g(x)$ from $f_1(x)$, $f_2(x)$ and $T$? If so, how to do it and is the solution unique?\n\nThis question can also be formulated in terms of the Green's function of this problem. Here the Green's function $G(x, x', t)$ is defined such that\n\\begin{equation}\n(-\\partial_x^2+g(x))G(x, x', t)=i\\partial_tG(x, x', t)\n\\end{equation}\nwith the initial condition $G(x, x' ,t=0)=\\delta(x-x')$. Then the above problem becomes: from $f_1(x)$, $f_2(x)$ and $T$, is it possible to reconstruct $G(x, x', t)$? If so, how to do it and is the solution unique?\n\nSuch an inverse problem is usually ill-posed, but now there are some constraints on $G(x, x', t)$ (i.e. $G(x, x', t)$ is the solution of the above initial-value problem), maybe it is possible to find such a $G(x, x', t)$ almost uniquely.",
+  "lean": "theorem main :\n    ∀ T : ℝ, 0 < T →\n      (∀ x t : ℝ,\n        - deriv (fun y : ℝ => deriv (fun z : ℝ => f0 z t) y) x\n          + (g0 x : ℂ) * f0 x t = Complex.I * deriv (fun s : ℝ => f0 x s) t) ∧\n      (∀ x t : ℝ,\n        - deriv (fun y : ℝ => deriv (fun z : ℝ => f1 T z t) y) x\n          + (g1 T x : ℂ) * f1 T x t = Complex.I * deriv (fun s : ℝ => f1 T x s) t) ∧\n      (∀ x : ℝ, f0 x 0 = f1 T x 0) ∧\n      (∀ x : ℝ, f0 x T = f1 T x T) ∧\n      (g0 ≠ g1 T)",
+  "solution": {
+    "problem_id": "mo-302636",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18492#proofs/mo-302636.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T21:42:12.169282+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T22:13:27Z"
+}

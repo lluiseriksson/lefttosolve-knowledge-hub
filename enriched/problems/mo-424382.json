@@ -1,0 +1,36 @@
+{
+  "id": "mo-424382",
+  "title": "Construction of a function by transfinite recursion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/424382",
+  "module": "OMAStatements.S_mo_424382",
+  "file": "statements/mo-424382.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424382.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal F:=\\{f_\\xi\\colon \\xi<\\mathfrak c\\}$ be a family of functions from $\\Bbb R$ to $\\Bbb R$ and $K$ be a nonempty perfect set. The question is\n\nConstruct a function $g\\colon \\Bbb R \\to \\Bbb R$ such that $(g+f)[P]\\subsetneq K$ for any $f\\in \\mathcal F$ and for any nonempty prefect set $P$.\n\nHere is my attempt: let $\\mathcal P:=\\{P_\\xi\\colon \\xi<\\mathfrak c\\}$ be the set of all prefect subsets of $\\Bbb R.$\nLet $B$ be a Bernstein subset of $\\Bbb R$ and define, by induction on $\\xi<\\mathfrak c$, a sequence\n$$\nx_\\xi\\in B\\cap P_\\xi\\setminus\\{x_\\zeta\\colon \\zeta<\\xi\\}.\n$$\nPut $D:=\\{x_\\xi\\colon \\xi<\\mathfrak c\\}$. Fix a bijection function $\\Phi\\colon \\mathcal P \\times K \\times\\mathcal F\\to D$.\nBy transfinite induction on $\\eta<\\mathfrak c,$ we construct a sequence $\\langle\\langle g_\\eta,D_\\eta\\rangle\\colon\\eta<\\mathfrak c\\rangle$ satisfying the following inductive\nconditions for every $\\eta<\\mathfrak c$:\n\n(a) $g_\\eta\\colon D_\\eta\\to\\Bbb R$ and $g_{\\zeta}\\subset g_{\\eta}$ for every $\\zeta\\leq\\eta$;\n\n(b) If $x\\in\\Phi(P,K,f)\\cap D_{\\eta}$ then $(g_{\\eta}+f)(x)\\not\\in K$.\n\nIf such a sequence can be found, then $g:=\\bigcup_{\\eta<\\mathfrak c}g_\\eta$ is as needed. Clearly, $g$ is a …",
+  "lean": "theorem main : ∀ (K : Set ℝ), Perfect K → K.Nonempty → K ≠ Set.univ →\n    ∀ (F : Set (ℝ → ℝ)), Cardinal.mk F ≤ Cardinal.continuum →\n    ∃ g : ℝ → ℝ, ∀ f ∈ F, ∀ P : Set ℝ, Perfect P → P.Nonempty →\n      ¬ ((fun x => g x + f x) '' P ⊆ K)",
+  "solution": {
+    "problem_id": "mo-424382",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228939",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T22:06:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T22:13:29Z"
+}

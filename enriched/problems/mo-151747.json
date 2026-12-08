@@ -1,0 +1,37 @@
+{
+  "id": "mo-151747",
+  "title": "Quadratic transformation of hypergeometric function 2F1",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/151747",
+  "module": "OMAStatements.S_mo_151747",
+  "file": "statements/mo-151747.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-151747.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to know whether there is some transformation between\n$_2F_1(a,b;c;x)$ and $_2F_1(a',b';c';x(1-x))$.\n\nHere is an example called the Kummer quadratic transformation, which may be known to most of you. But it involves $x$ and $4x(1-x)$.\n\nhttp://archive.lib.msu.edu/crcmath/math/math/k/k154.htm\n\nThanks.",
+  "lean": "theorem main : ∀ (b x : ℂ), let c := b - 3/2\n  c ≠ 0 → c+1 ≠ 0 → c+2 ≠ 0 → c+3 ≠ 0 →\n  trunc (-2) b c (4*x*(1-x)) 3 = trunc (-4) (2*b) c x 5",
+  "solution": {
+    "problem_id": "mo-151747",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202658",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T21:58:47.970019+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T22:13:22Z"
+}

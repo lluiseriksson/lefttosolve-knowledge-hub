@@ -1,0 +1,36 @@
+{
+  "id": "mo-162254",
+  "title": "explicit characterization of the stochastic integrand",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/162254",
+  "module": "OMAStatements.S_mo_162254",
+  "file": "statements/mo-162254.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-162254.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a cadlag positive supermartingale with the following decomposition:\n\n$$V_t=V_0+\\int_0^tH_sdX_s-K_t$$\n\nwhere $X$ is a cadlag local martingale and $K$ is an adapted increasing process with $K_0=0$. By Theorem 4.52 in \"Limit Theorems for Stochastic Processes\", one has\n\n$$[V,X]_t=\\langle V^c,X^c \\rangle_t+\\sum_{s\\le t}\\Delta V_s\\Delta X_x$$\n\nwhere $[V,X]$ denotes the quadratic co-variation, $V^c$ and $X^c$ denote respectively the continuous local martingale part of $V$ and $X$ and $\\Delta V_t=V_t-V_{t-}$ and $\\Delta X_t=X_t-X_{t-}$. \n\nCould some help me calculate explicitly $[V,X]_t$, $\\langle V^c,X^c \\rangle_t$ and $\\Delta V_s\\Delta X_s$ only by $H$ and $X$? (not involving $K$!) Thanks a lot!",
+  "lean": "theorem main :\n    (∑ i, jumpX i) = 0 ∧\n    (∀ i, 0 ≤ jumpK₁ i ∧ 0 ≤ jumpK₂ i ∧\n      0 < terminalV₁ i ∧ 0 < terminalV₂ i) ∧\n    (∑ i, terminalV₁ i) ≤ 6 ∧ (∑ i, terminalV₂ i) ≤ 6 ∧\n    (∀ i, (terminalV₂ i - 3) * jumpX i -\n      (terminalV₁ i - 3) * jumpX i = 1)",
+  "solution": {
+    "problem_id": "mo-162254",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202707",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T21:59:19.755876+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T22:13:12Z"
+}

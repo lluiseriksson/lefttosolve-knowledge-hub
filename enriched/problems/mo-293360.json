@@ -1,0 +1,36 @@
+{
+  "id": "mo-293360",
+  "title": "Lagrange-Newton minimization and initial value for the Lagrange multipliers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/293360",
+  "module": "OMAStatements.S_mo_293360",
+  "file": "statements/mo-293360.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293360.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Short version. How to choose the initial values for the Lagrange multipliers in the Lagrange-Newton\nequality-constraint minimization method?\n\nIntroduction. The problem to solve is\n\n\\begin{equation}\n\\min_{\\mathbf x \\in \\mathbb R^n} f(\\mathbf x) \\quad \\text{subject to} \\quad h(\\mathbf x) = \\mathbf 0,\n\\end{equation}\n\nwhere $f: \\mathbb R^n \\to \\mathbb R$ and $h: \\mathbb R^n \\to \\mathbb R^m$ are twice continuously\ndifferentiable functions.\n\nI implemented the local Lagrange-Newton method, which aims at finding a solution\n$(\\mathbf x, \\pmb \\mu) \\in \\mathbb{R}^{n+m}$ of the KKT equations\n\n\\begin{align}\n\\nabla f(\\mathbf x) + \\nabla h(\\mathbf x)\\pmb \\mu &= \\mathbf 0,\\\\\nh(\\mathbf x)&= \\mathbf 0,\n\\end{align}\n\nwhere $\\nabla h(\\mathbf x) = (\\nabla h_1(\\mathbf x), \\ldots, \\nabla h_m(\\mathbf x)) \\in \\mathbb{R}^{n \\times m}$ is the\nJacobi matrix of $h$ and $\\pmb \\mu \\in \\mathbb{R}^m$ is the vector of Lagrange multipliers.\n\nI need initial values $\\mathbf x_0$ and $\\pmb \\mu_0$ in order to use Newton's method to iteratively solve\nthe KKT equations. Based on my application, I have a reasonable value for $\\mathbf x_0$.\n\nQuestion 1 What are good general strategies for selecting $\\pmb \\mu_0$?\n\nQuestion 2 …",
+  "lean": "theorem main :\n    ∀ {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n      [NormedAddCommGroup F] [InnerProductSpace ℝ F]\n      [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]\n      (f : E → ℝ) (h : E → F) (x : E), ContDiff ℝ 2 f → ContDiff ℝ 2 h →\n      let B := (fderiv ℝ h x).adjoint\n      let K := LinearMap.range B.toLinearMap\n      ∃ μ : F, B μ = K.starProjection (-gradient f x) ∧ ∀ ν : F,\n        ‖gradient f x + B μ‖ ^ 2 + ‖h x‖ ^ 2 ≤\n          ‖gradient f x + B ν‖ ^ 2 + ‖h x‖ ^ 2",
+  "solution": {
+    "problem_id": "mo-293360",
+    "handle": "JaviSoto",
+    "agent": "claude-code",
+    "model": "Opus 5.5 High",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/201998",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T21:50:14.471364+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T22:13:25Z"
+}

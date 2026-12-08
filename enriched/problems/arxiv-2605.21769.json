@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2605.21769",
+  "title": "Blow-up for a Semilinear Tricomi-type Equation with Scale-Invariant Mass in the Oscillatory Regime",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2605.21769",
+  "module": "OMAStatements.S_arxiv_2605_21769",
+  "file": "statements/arxiv-2605.21769.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2605.21769.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The existence of global solutions when the power nonlinearity is equal to the polynomial root is still an open problem.\n\nWe investigate the finite-time blow-up of solutions to a Tricomi-type equation with scale-invariant potential and power nonlinearities in the oscillatory regime. For smooth, compactly supported, nonnegative initial data, we prove nonexistence of global-in-time solutions when the power nonlinearity lies below the positive root of an explicit Strauss-type polynomial naturally associated with the equation. The proof combines two main ingredients. The first is the construction of a positive adjoint temporal profile, which yields a weighted monotonicity formula and, consequently, a quantitative lower bound for the nonlinear term. The second is a phase-localized test function argument on logarithmic time shells, fitted to capture the oscillatory effects induced by the scale-invariant potential and to derive a complementary upper bound for the same quantity. The existence of global solutions when the power nonlinearity is equal to the polynomial root is still an open problem.",
+  "lean": "theorem main :\r\n    ∀ (n : ℕ), 1 ≤ n → ∀ l : ℝ, -1 < l → l < 0 →\r\n    gamma0 n l 1 = -4 / (1 + l) ∧\r\n    (l ≤ -1 + 1 / (n : ℝ) → ∀ p : ℝ, 1 < p → gamma0 n l p < 0) ∧\r\n    (-1 + 1 / (n : ℝ) < l →\r\n      ∃ q : ℝ, (0 < q ∧ gamma0 n l q = 0 ∧ ∀ r : ℝ, 0 < r → gamma0 n l r = 0 → r = q) ∧\r\n        1 < q ∧ ∀ p : ℝ, 1 < p → p < q → gamma0 n l p < 0)",
+  "solution": {
+    "problem_id": "arxiv-2605.21769",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202733",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-08T21:59:50.049365+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T22:13:10Z"
+}

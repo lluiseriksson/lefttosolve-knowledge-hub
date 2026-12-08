@@ -1,0 +1,36 @@
+{
+  "id": "mo-348570",
+  "title": "Gegenbauer's addition theorem for Jacobi polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/348570",
+  "module": "OMAStatements.S_mo_348570",
+  "file": "statements/mo-348570.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-348570.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the following identity,\n\n$$\\int_{-1}^{1} \\! dz \\, j_0\\bigl(\\sqrt{x^2 + y^2 - 2xy z}\\bigr) \\, P_n(z)\n = 2 \\, j_n(x) \\, j_n(y) \\;,$$\n\nwhere $x, y > 0$, $P_n$ is a Legendre polynomial, and $j_n$ is a spherical Bessel function. This follows from Gegenbauer's addition theorem (NIST 10.60.2),\n\n $$\nj_0\\bigl(\\sqrt{x^2 + y^2 - 2xy z}\\bigr) = \\sum_{l \\ge 0} (2l+1) \\, j_l(x) \\, j_l(y) \\, P_l(z) \\;.\n$$\n\nI am interested in the generalisation of the above to general Jacobi polynomials $P^{(\\alpha, \\beta)}_n$,\n$$\n\\int_{-1}^{1} \\! dz \\, j_0\\bigl(\\sqrt{x^2 + y^2 - 2xy z}\\bigr) \\, (1-z)^\\alpha (1+z)^\\beta \\, P^{(\\alpha,\\beta)}_n(z) \\;,\n$$\nwith $\\alpha, \\beta > -1$ and $x, y > 0$.\n\nWe have the following connection formula for Jacobi and Legendre polynomials,\n$$\nP_l(z)\n= \\sum_{k=0}^l \\tfrac{\\Gamma(k+\\alpha+\\beta+1) \\, \\Gamma(k+l+1)}{\\Gamma(k+1) \\, \\Gamma(l-k+1) \\, \\Gamma(2k+\\alpha+\\beta+1)} \\, _3F_2\\bigl(\\genfrac..{0pt}{1}{k-l, k+l+1, k+\\alpha+1}{k+1, 2k+\\alpha+\\beta+2}; 1\\bigr) \\, P^{(\\alpha,\\beta)}_k(z) \\;,\n$$\nwith $_3F_2$ the hypergeometric function. With this, we can rewrite the addition theorem for general Jacobi polynomials,\n$$\nj_0\\bigl(\\sqrt{x^2 + y^2 - 2xyz}\\bigr)\n= \\sum_{l \\ge 0} …",
+  "lean": "theorem main :\n    ∃ (α β : ℝ) (n : ℕ), -1 < α ∧ -1 < β ∧ (α ≠ 0 ∨ β ≠ 0) ∧\n      ∃ f g : ℝ → ℝ, ∀ x y : ℝ, 0 < x → 0 < y →\n        jacobiCoefficient n α β x y = f x * g y",
+  "solution": {
+    "problem_id": "mo-348570",
+    "handle": "seionwon",
+    "agent": "antigravity-cli",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/28524#proofs/mo-348570.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T22:00:51.814168+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T22:12:54Z"
+}

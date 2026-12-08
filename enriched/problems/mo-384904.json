@@ -1,0 +1,37 @@
+{
+  "id": "mo-384904",
+  "title": "A variant of Borsuk Problem based on 'Least Width'",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/384904",
+  "module": "OMAStatements.S_mo_384904",
+  "file": "statements/mo-384904.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-384904.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definitions: The diameter of a convex region is the greatest distance between any pair of points in the region. The least width of a 2D convex region can be defined as the least distance between any pair of parallel lines (in higher dimensions, hyperplanes) that touch the region.\n\nThe following question is a variant of the Borsuk problem which focusses on diameter (https://en.wikipedia.org/wiki/Borsuk%27s_conjecture):\n\nQuestion: Can every planar convex region with least width = 1 be partitioned into 4 convex pieces such that every piece has least width at least 1/2?\n\nRemarks: If the answer to above is \"yes\", one can ask the generalization: can every d-dimensional convex region with least width = 1 be cut into 2^d convex pieces such that each piece has least width at lest 1/2? If the answer is \"no\", one can ask for a better bound on least width.\n\nOne can also ask, given a general fraction f, to find that number of pieces such that the least width among them is at least f when any convex body with unit least width is partitioned; and perhaps try to extend the Borsuk problem itself by asking given an f, at least how many pieces are needed so that the diameter of each piece is less …",
+  "lean": "theorem main :\n    ∀ K : Set (EuclideanSpace ℝ (Fin 2)),\n      IsCompact K → Convex ℝ K → leastWidth K = 1 →\n        ∃ P : Fin 4 → Set (EuclideanSpace ℝ (Fin 2)),\n          (∀ i, IsCompact (P i) ∧ Convex ℝ (P i)) ∧\n          (⋃ i, P i) = K ∧\n          Pairwise (fun i j => Disjoint (interior (P i)) (interior (P j))) ∧\n          (∀ i, (1 / 2 : ℝ) ≤ leastWidth (P i))",
+  "solution": {
+    "problem_id": "mo-384904",
+    "handle": "Oceanswave",
+    "agent": "antigravity",
+    "model": "Gemini 4",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186019#proofs/mo-384904.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T22:03:27.576638+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T22:13:31Z"
+}

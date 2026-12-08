@@ -1,0 +1,37 @@
+{
+  "id": "mo-381732",
+  "title": "Iterating projections to random halfspaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/381732",
+  "module": "OMAStatements.S_mo_381732",
+  "file": "statements/mo-381732.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-381732.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following process:\n\n• Start with a set $S = \\mathbb R^n$. Repeat $L$ times: choose a random orthonormal basis $u_1, \\ldots, u_n$, and consider the cone $C = \\{ \\sum \\alpha_i u_i : \\alpha_i \\in \\mathbb R_{\\ge 0} \\}$. Project $S$ to this cone.\n\nWhat is the minimum dot product between two unit vectors in $S$, after $L$ iterations? Can it be bounded away from zero, say with high probability in $n$?\n\nSee the illustration of the process for $n = 2$. The red area outlines the set $S$. After projecting to the cones defined by the blue, green, and orange bases, the set $S$ becomes contained in a line.\n\nThe regime of interest is ideally $L = O(1)$, but $L = o(n)$ could also work.",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n →\n    (∀ x y : Fin n → ℝ, cone n x → cone n y → 0 ≤ dot n x y) ∧\n    (∃ x y : Fin n → ℝ, cone n x ∧ cone n y ∧\n       dot n x x = 1 ∧ dot n y y = 1 ∧ dot n x y = 0)",
+  "solution": {
+    "problem_id": "mo-381732",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202864",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T22:01:46.854296+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T22:13:01Z"
+}

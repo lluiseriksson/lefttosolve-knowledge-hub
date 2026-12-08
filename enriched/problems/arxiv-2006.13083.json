@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2006.13083",
+  "title": "Rationality of Equivariant Hilbert Series and Asymptotic Properties",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Commutative Algebra"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2006.13083",
+  "module": "OMAStatements.S_arxiv_2006_13083",
+  "file": "statements/arxiv-2006.13083.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2006.13083.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Furthermore, evidence is obtained to support a conjecture that the Castelnuovo-Mumford regularity and the projective dimension of $\\mathbf{M}_n$ both grow eventually linearly in $n$.\n\nAn FI- or an OI-module $\\mathbf{M}$ over a corresponding noetherian polynomial algebra $\\mathbf{P}$ may be thought of as a sequence of compatible modules $\\mathbf{M}_n$ over a polynomial ring $\\mathbf{P}_n$ whose number of variables depends linearly on $n$. In order to study invariants of the modules $\\mathbf{M}_n$ in dependence of $n$, an equivariant Hilbert series is introduced if $\\mathbf{M}$ is graded. If $\\mathbf{M}$ is also finitely generated, it is shown that this series is a rational function. Moreover, if this function is written in reduced form rather precise information about the irreducible factors of the denominator is obtained. This is key for applications. It follows that the Krull dimension of the modules $\\mathbf{M}_n$ grows eventually linearly in $n$, whereas the multiplicity of $\\mathbf{M}_n$ grows eventually exponentially in $n$. Moreover, for any fixed degree $j$, the vector space dimensions of the degree $j$ components of $\\mathbf{M}_n$ grow eventually polynomially in $n$. As a consequence, any graded Betti number of $\\mathbf{M}_n$ in a fixed homological degree and a fixed internal degree grows eventually polynomially in $n$. …",
+  "lean": "theorem main : ∀ f : Polynomial ℤ, (f.coeff 0 = 0 ∨ f.coeff 0 = 1) →\n    ∀ j : ℤ, ∃ p : Polynomial ℚ, ∃ N : ℕ, ∀ n ≥ N,\n      p.eval (n : ℚ) = (integerCoeff (f ^ n) j : ℚ)",
+  "solution": {
+    "problem_id": "arxiv-2006.13083",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202866",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-08T22:01:53.510877+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T22:12:53Z"
+}

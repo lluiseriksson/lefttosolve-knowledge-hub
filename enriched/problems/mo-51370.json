@@ -1,0 +1,36 @@
+{
+  "id": "mo-51370",
+  "title": "Smooth approximation of the hinge loss function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "unformalized",
+  "category": "unformalized",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 0,
+  "ref": "https://mathoverflow.net/questions/51370",
+  "module": "",
+  "file": "",
+  "line": 0,
+  "proofFile": "proofs/mo-51370.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I came across a paper but the smooth approximation for the hinge loss function is wrong. Can someone guide me to the proper smooth approximation (using polynomials) of the function $$h(x)=\\max(0,1-x)$$ which is exact when $|x| \\ge \\rho$, where $\\rho$ can be made arbitrarily small?",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-51370",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229578",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T22:06:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T22:12:58Z"
+}
