@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-08T05:47:32Z",
-  "cycle": 4,
+  "updated_utc": "2026-12-08T06:30:52Z",
+  "cycle": 5,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,151 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2321,
-        "projects": 1749
+        "results": 2325,
+        "projects": 1752
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000035",
+          "title": "Quantitative Bounds for Restricted k-Term Progressions",
+          "arxiv_cats": [
+            "math.CO",
+            "math.NT"
+          ],
+          "repository": "anastasiosfragkosmath/restricted-ap",
+          "trust": "high",
+          "published_at": "2026-12-08T06:16:12Z",
+          "abstract": "Lean 4 formalization of the main results of \"Quantitative bounds for restricted k-term progressions\". Let r_{p,k}(n) be the largest density of a subset of F_p^n (p prime, 3 <= k <= p) containing no progression x, x+d, ..., x+(k-1)d whose direction d is a nonzero vector with every",
+          "theorem_names": [
+            "RestrictedAP.restricted_three_ap_bound",
+            "RestrictedAP.restricted_kap_bound_quasipoly",
+            "RestrictedAP.restricted_four_ap_bound_polynomial",
+            "RestrictedAP.restricted_kap_bound_tower",
+            "RestrictedAP.local_cube_inequality",
+            "RestrictedAP.polynomial_constant_partition"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "gowers",
+            "polynomial",
+            "prime"
+          ],
+          "matched_repos": [
+            "grid-nogo-combinatorial-certificates-v2",
+            "four-level-inverse-commutator-cost-v2",
+            "green52-cubelike-subspaces",
+            "affine-subspace-closure-rigidity",
+            "affine-subspace-conic-nonsquare",
+            "affine-subspace-coprime-barrier"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 110
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000034",
+          "title": "Baranyai's theorem with prescribed class sizes",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "wispiANt/lean-proofs",
+          "trust": "high",
+          "published_at": "2026-12-08T06:10:44Z",
+          "abstract": "Baranyai's theorem in its prescribed-class-size form: for any class sizes a_1, ..., a_t summing to C(n, k), the k-subsets of an n-set split into classes of those sizes in which, for n > 0, every vertex has degree floor(k a_i / n) or ceil(k a_i / n). For 0 < k and 0 < n with k div",
+          "theorem_names": [
+            "Baranyai.baranyai"
+          ],
+          "domains": [
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "matrix"
+          ],
+          "matched_repos": [
+            "det-matrix-product-verification-certificates",
+            "lean-transfer-matrix",
+            "matrix-isoperimetry-block-zeno-v2",
+            "nonlinear-choi-degree-d-staircases",
+            "orth-matrix-rep-phase-transition",
+            "paper151-sharp-low-degree-spectral-tests"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 71
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000033",
+          "title": "A hyperbola threshold for rank pairs of stable matchings with random constraints",
+          "arxiv_cats": [
+            "math.CO",
+            "math.PR"
+          ],
+          "repository": "skyho0526/pittel-hyperbola",
+          "trust": "high",
+          "published_at": "2026-12-08T05:58:20Z",
+          "abstract": "n men and n women have independent uniformly random preference orders and each pair is admissible independently with probability p. For a stable partial matching M let q(M) and r(M) be its total wife and husband ranks divided by sqrt(p n^3). There exists a threshold sequence pSta",
+          "theorem_names": [
+            "PittelHyperbola.pittel_hyperbola_threshold"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "npt-bound-entanglement-sharp-fidelity-and-threshold",
+            "erdos128-matching-intersection",
+            "paper144-pythagorean-hl-pairs",
+            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+            "ym-d4-zero-margin-osrp-m34-8p8x-direct-1p22e5-su17dk-bbg0605-L10-mc",
+            "analytic-slice-partition-rank-separations-finite-fields"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 56
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000032",
+          "title": "Permanental Stars: Direct-Sum Disproof, Transposition-Edge Classification, and Permutation Isolation",
+          "arxiv_cats": [
+            "math.CO",
+            "math.CA",
+            "math.MG"
+          ],
+          "repository": "truth-mines/permanental-stars",
+          "trust": "high",
+          "published_at": "2026-12-08T05:42:41Z",
+          "abstract": "Standalone Lean 4.35.0 formalization over Mathlib's Matrix.permanent and doublyStochastic establishing four theorems on permanental stars in the Birkhoff polytope Omega_n (matrices B in Omega_n such that per((1 - t) B + t A) <= (1 - t) per(B) + t per(A) for all A in Omega_n and a",
+          "theorem_names": [
+            "PermanentalStars.directSum_disproof",
+            "PermanentalStars.centralBlock_isPermanentalStar",
+            "PermanentalStars.transpositionEdge_classification",
+            "PermanentalStars.topological_isolation"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "birkhoff",
+            "hall",
+            "matrix",
+            "ring"
+          ],
+          "matched_repos": [
+            "direct-sum-spectral-fanout-memory-v2",
+            "green-problem-22-certified-ramsey-v2",
+            "matrix-isoperimetry-block-zeno-v2",
+            "erdos-101-four-collinear-barriers",
+            "ramsey-multiplicity-k7",
+            "classical-lie-gauge-matching-chasm"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 110
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-08-000031",
@@ -1292,168 +1433,6 @@
           ],
           "top_repo_score": 10,
           "priority_score": 65
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-07-000059",
-          "title": "Additive and Combinatorial Number Theory (Erdős #785, #1109, Green #43, Keith Numbers, Manickam–Miklós–Singhi)",
-          "arxiv_cats": [
-            "math.NT",
-            "math.CO"
-          ],
-          "repository": "ChironTheCentaur/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-07T17:33:42Z",
-          "abstract": "Standalone Lean 4 / Mathlib formalizations of seven solved theorems in additive and combinatorial number theory and extremal set theory, matching `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234` verbatim: (1) Erdős #785: Danzer's (1964) ex",
-          "theorem_names": [
-            "Erdos785.erdos_785.variants.danzer",
-            "Erdos785.erdos_785.variants.chen_fang_sharp",
-            "Erdos1109.erdos_1109.variants.erdos_sarkozy_lower",
-            "Erdos1109.erdos_1109.variants.erdos_sarkozy_upper",
-            "Green43.green_43.variants.general_exponent_lt_half",
-            "KeithNumber.klazar_luca_keith_counting_bound"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "extremal",
-            "kei",
-            "prime",
-            "sieve"
-          ],
-          "matched_repos": [
-            "erdos-1033-triangle-degree-sum",
-            "erdos128-matching-intersection",
-            "green-problem-22-certified-ramsey-v2",
-            "grid-nogo-combinatorial-certificates-v2",
-            "affine-subspace-even-quadratic",
-            "erdos-101-four-collinear-barriers"
-          ],
-          "top_repo_score": 9,
-          "priority_score": 107
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-07-000058",
-          "title": "Analytic Number Theory: Large Prime Gaps, Factorial Diophantine Equations, Carmichael Numbers, and Relative Totients (Erdős #4, #5, #399, #1000, #1057)",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "ChironTheCentaur/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-07T17:30:07Z",
-          "abstract": "Standalone Lean 4 / Mathlib formalizations of eight solved analytic and elementary number theory theorems matching `google-deepmind/formal-conjectures` at commit `5df6107b116f0228108cccd7ef0a8158c8aa7234` verbatim: (1) Erdős #4: Rankin's (1938) large prime gap lower bound `p_{n+1",
-          "theorem_names": [
-            "Erdos4.erdos_4.variants.rankin",
-            "Erdos5.erdos_5.variants.westzynthius",
-            "Erdos399.erdos_399.variants.sum_two_squares",
-            "Erdos399.erdos_399.variants.pollack_shapiro",
-            "Erdos1057.erdos_1057.variants.upper_bound",
-            "Erdos1000.erdos_1000.variants.liminf_eq_zero"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "diophantine",
-            "erdos",
-            "erdős",
-            "prime"
-          ],
-          "matched_repos": [
-            "erdos-1033-triangle-degree-sum",
-            "erdos-1056-factorial-congruences",
-            "erdos-128-one-fortieth",
-            "analytic-multiplicative-sieve-diophantine-geometry",
-            "erdos-1-sum-distinct-n9",
-            "erdos-1056-factorial-block-products"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-07-000057",
-          "title": "Extremal Set Families, Monotone Subsequences, and Integer Sequences (Erdős Problems #21, #1023, #1026, #1051, #1213)",
-          "arxiv_cats": [
-            "math.CO",
-            "math.NT"
-          ],
-          "repository": "ChironTheCentaur/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-07T17:11:01Z",
-          "abstract": "Standalone Lean 4 / Mathlib formalizations of nine solved theorems across extremal combinatorics and combinatorial number theory from the Erdős problem collection, matching the statements in google-deepmind/formal-conjectures (commit `c6192bc255fb052e82491bcd884b5a4018d0002a`) ve",
-          "theorem_names": [
-            "Erdos1026.erdos_1026",
-            "Erdos1026.erdos_1026.variants.upper_bound",
-            "Erdos1026.erdos_1026.variants.lower_bound",
-            "Erdos1026.erdos_1026.variants.hanani",
-            "Erdos1023.erdos_1023.variants.erdos_kleitman",
-            "Erdos1023.erdos_1023.variants.hunter"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "extremal",
-            "monotone",
-            "ring"
-          ],
-          "matched_repos": [
-            "erdos-1-sum-distinct-n9",
-            "alternating-product-free-kernels",
-            "erdos-1033-triangle-degree-sum",
-            "erdos-128-one-fortieth",
-            "iterated-sum-product-dimension-v2",
-            "ternary-cap-set-growth-certificates"
-          ],
-          "top_repo_score": 14,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-07-000056",
-          "title": "Alaoglu–Erdős Theorems on Colossally Abundant Numbers and the Six Exponentials Theorem",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "ChironTheCentaur/rh-lab-ca-maximizers",
-          "trust": "high",
-          "published_at": "2026-12-07T16:58:57Z",
-          "abstract": "Complete Lean 4 / Mathlib formalization of the three unconditional solved theorems on colossally abundant numbers in google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/ColossallyAbundantNumber.lean, commit ea8e3e198ded6fc73efb7f5653b74b28ac4ae1a8): (1) there are infi",
-          "theorem_names": [
-            "ColossallyAbundantNumber.infinite_colossallyAbundant",
-            "ColossallyAbundantNumber.alaoglu_erdos_prime_or_semiprime_ratio",
-            "ColossallyAbundantNumber.encard_colossallyAbundant_maximizers_le_four"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "prime"
-          ],
-          "matched_repos": [
-            "erdos-101-four-collinear-barriers",
-            "erdos-1-sum-distinct-n9",
-            "erdos-128-one-fortieth",
-            "erdos-170-autocorrelation",
-            "erdos-170-sparse-rulers",
-            "erdos-128-sparse-halves"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
         }
       ]
     },
