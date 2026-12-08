@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #3
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #4
 
-- **Updated (UTC):** `2026-12-08T00:49:55Z`
+- **Updated (UTC):** `2026-12-08T05:47:32Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -8,8 +8,8 @@
 | Platform | Scale | Snapshot / Freshness | Role for MSI / `pc-main` / `lenovo-ym` |
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
-| **Prove2Me / Formalpedia** | `1,184,954` thms / `287,861` defs / `23,162,856` edges | `2026-12-07T22:45:05.478260+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,293` results across `1,729` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Prove2Me / Formalpedia** | `1,192,658` thms / `289,783` defs / `23,827,986` edges | `2026-12-08T04:45:45.544252+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
+| **Palomar Registry** | `2,321` results across `1,749` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,44 +17,44 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
-| `2026-12-08` | `PALOMAR-2026-12-08-000003` | `high` | `erdos-1033-triangle-degree-sum`, `erdos-396-kummer-carry-divisibility`, `quantum-modular-divergence-geometry` | Erdős Problem 876, Part (i) (Disproof) |
-| `2026-12-08` | `PALOMAR-2026-12-08-000002` | `high` | `erdos-1033-triangle-degree-sum`, `erdos128-matching-intersection`, `biased-graph-lorentzian-wall-chasm` | Erdős Problem 569 |
-| `2026-12-08` | `PALOMAR-2026-12-08-000001` | `high` | `paper150-higher-dim-partitions`, `higher-dim-sparse-rulers`, `jsp-000492-sphere-distances` | Erdős Problem 1066 (Higher-Dimensional Variant Disproof) |
-| `2026-12-07` | `PALOMAR-2026-12-07-000064` | `high` | `polynomial-master-equations-certificates`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `iterated-sum-product-dimension-v2` | An elementary proof of a square-root bound for Hayes characters |
-| `2026-12-07` | `PALOMAR-2026-12-07-000063` | `high` | `direct-sum-spectral-fanout-memory-v2`, `erdos128-matching-intersection`, `iterated-sum-product-dimension-v2` | The He–Tang inequality for hyperbolic densities |
-| `2026-12-07` | `PALOMAR-2026-12-07-000062` | `high` | `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `curve-isoperimetric-csf-geometry`, `jsp-000768-triangle-free-indep` | Engine-free group theory of Section 7: Discrete logarithms on every elliptic curve ov |
-| `2026-12-07` | `PALOMAR-2026-12-07-000061` | `high` | `ternary-cap-set-growth-certificates`, `kneser-xor-power-cliques`, `row-sums-method-not-theorem-v2` | Forbidden subset sums: the quarter limit on n ≡ 6 (mod 12) |
-| `2026-12-07` | `PALOMAR-2026-12-07-000060` | `high` | `canonical-stiefel-lie-synchronization-dichotomy`, `special-function-complete-monotonicity-geometry`, `finite-free-heatflow-geometry` | Clock synchronization and pointed geometry from finite hyperbolic arrival windows |
-| `2026-12-07` | `PALOMAR-2026-12-07-000059` | `high` | `erdos-1033-triangle-degree-sum`, `erdos128-matching-intersection`, `green-problem-22-certified-ramsey-v2` | Additive and Combinatorial Number Theory (Erdős #785, #1109, Green #43, Keith Numbers |
-| `2026-12-07` | `PALOMAR-2026-12-07-000058` | `high` | `erdos-1033-triangle-degree-sum`, `erdos-128-one-fortieth`, `analytic-multiplicative-sieve-diophantine-geometry` | Analytic Number Theory: Large Prime Gaps, Factorial Diophantine Equations, Carmichael |
-| `2026-12-07` | `PALOMAR-2026-12-07-000057` | `high` | `erdos-1-sum-distinct-n9`, `erdos-1033-triangle-degree-sum`, `erdos-128-one-fortieth` | Extremal Set Families, Monotone Subsequences, and Integer Sequences (Erdős Problems # |
-| `2026-12-07` | `PALOMAR-2026-12-07-000056` | `high` | `erdos-101-four-collinear-barriers`, `erdos-1-sum-distinct-n9`, `erdos-128-one-fortieth` | Alaoglu–Erdős Theorems on Colossally Abundant Numbers and the Six Exponentials Theore |
-| `2026-12-07` | `PALOMAR-2026-12-07-000055` | `high` | `erdos-1033-triangle-degree-sum`, `spectral-graph-extremal-geometry`, `classical-lie-gauge-matching-chasm` | Extremal Graph Theory and Ramsey Bounds II (Erdős Problems #127, #191, #667, #1008, # |
-| `2026-12-07` | `PALOMAR-2026-12-07-000054` | `high` | `grid-nogo-combinatorial-certificates-v2`, `jsp-000493-determined-lines`, `erdos-101-four-collinear-barriers` | Planar Point-Line Incidence Geometry: Ordinary Lines, Orchard Problem, and Lattice Co |
-| `2026-12-07` | `PALOMAR-2026-12-07-000053` | `high` | `harmonic-uncertainty-frame-geometry`, `classical-lie-gauge-matching-chasm`, `discrete-integral-hardy-carleman-hilbert-opial-geometry` | Matrices, Tensor Rank, Operator Orbits, and Harmonic Analysis: Butson Hadamard, Pompe |
+| `2026-12-08` | `PALOMAR-2026-12-08-000031` | `high` | `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `matrix-isoperimetry-block-zeno-v2`, `cogentic-discrete-log-certificates` | Linear independence of 1, log 2, (log 2)^2, and pi^2 |
+| `2026-12-08` | `PALOMAR-2026-12-08-000030` | `high` | `erdos-101-four-collinear-barriers`, `erdos-36-minimum-overlap`, `jsp-000853-set-mappings` | The minimum number of distinct circumradii for five points |
+| `2026-12-08` | `PALOMAR-2026-12-08-000029` | `high` | `drg-bannai-ito-quantum-ricci`, `paper149-quantum-rugosity-barriers`, `quantum-channel-discrimination-geometry` | Optimal fixed measurement schedules for quantum Hamming codes |
+| `2026-12-08` | `PALOMAR-2026-12-08-000028` | `high` | `erdos-1033-triangle-degree-sum`, `paper134-walled-brauer-classification-npt-bound-entanglement`, `three-gap-renyi-spectrum-v2` | Unconditional Analytic and Circle-Steiner Core of the Miranda-Paolini-Stepanov (2006) |
+| `2026-12-08` | `PALOMAR-2026-12-08-000027` | `high` | `quantum-unitary-channel-entanglement-antidistinguishability`, `quantum-cloning-estimation-geometry`, `quantum-coherence-resource-geometry` | Exact independent single-qubit unitary control in arbitrarily large quantum registers |
+| `2026-12-08` | `PALOMAR-2026-12-08-000026` | `high` | `hadwiger-3d-quantitative-stability-and-sharp-regimes`, `reinhardt-quantitative-stability-and-bernstein-audit`, `jsp-000853-set-mappings` | Sharp bounds and extremal configurations for divisible-sum-free sets in the upper hal |
+| `2026-12-08` | `PALOMAR-2026-12-08-000025` | `high` | `extension-complexity-nonadditivity-certificates`, `strassen-spectral-profile-certificates-v2`, `extension-complexity-cartesian-certificates` | A Group of Voters Can Manipulate the Banks Set |
+| `2026-12-08` | `PALOMAR-2026-12-08-000024` | `high` | `vinogradov-two-source-extractors-certificates`, `biased-graph-lorentzian-wall-chasm`, `exact-eigenvalue-localization-spread-polynomial-root-geometry` | Inverse-Contraction Recurrences and Root Elections |
+| `2026-12-08` | `PALOMAR-2026-12-08-000023` | `high` | `orth-matrix-rep-phase-transition`, `matrix-verification-sharp-constant-and-nonscalar`, `pascal-repeated-entries-sharp-density` | Explicit restricted isometries with k = m^{2/3-o(1)} |
+| `2026-12-08` | `PALOMAR-2026-12-08-000022` | `high` | `unary-tracker-t-count-lower-bounds`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `erdos-128-one-fortieth` | Two uniform lower bounds for distinct smooth components in consecutive integers |
+| `2026-12-08` | `PALOMAR-2026-12-08-000021` | `high` | `hypercube-two-parity-conjecture`, `npt-bound-entanglement-sharp-dimension-family`, `alternating-product-free-kernels` | Resolution of Open Questions 2, 3, and 4 on Multithreshold Graphs (Puleo 2020) |
+| `2026-12-08` | `PALOMAR-2026-12-08-000020` | `high` | `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `cartier-laurent-residue-certificates-v2`, `erdos-1033-triangle-degree-sum` | Prime sums of prescribed degrees in residue classes |
+| `2026-12-08` | `PALOMAR-2026-12-08-000019` | `high` | `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `erdos-1033-triangle-degree-sum`, `unary-tracker-t-count-lower-bounds` | Sums of two primes of adjacent degrees in Hayes boxes |
+| `2026-12-08` | `PALOMAR-2026-12-08-000018` | `high` | `quantum-hedetniemi-operator-calculus`, `continuous-delay-quantized-passive-memory-v2`, `quantum-coherence-resource-geometry` | Open Quantum Problem 40: the Golden–Thompson inequality (atlas-lean) |
+| `2026-12-08` | `PALOMAR-2026-12-08-000017` | `high` | `quantum-mixed-state-grassmannian-antidistinguishability`, `quantum-k-antidistinguishability-phase-transition`, `paper149-quantum-rugosity-barriers` | Open Quantum Problem 15: the Gurvits–Barnum purity criterion |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
 | Env | Status | Theorem | Matched Repos | Title / Source |
 |---|---|---|---|---|
-| `0df444a` | `Open` | `GlobalTheory.PoinCount.poincare_count` | `respaldo-riemann-prime-resolvent`, `unary-tracker-t-count-lower-bounds` | Poin Count: poincare count |
-| `0df444a` | `Open` | `GlobalTheory.PoinCount.hsn_le_sum` | `direct-sum-spectral-fanout-memory-v2`, `iterated-sum-product-dimension-v2`, `respaldo-riemann-prime-resolvent` | Poin Count: hsn le sum |
-| `0df444a` | `Open` | `GlobalTheory.HeisPure.trace_phase` | `orth-matrix-rep-phase-transition`, `quantum-k-antidistinguishability-phase-transition`, `nine-fourths-phase-certificates` | Heis Pure: trace phase |
-| `0df444a` | `Open` | `GlobalTheory.ChainOnto.RealData.submatrix_` | `respaldo-riemann-prime-resolvent` | Real Data: submatrix symm mul |
-| `0df444a` | `Open` | `GlobalTheory.LatSum.norm_deriv_psi_symplO_` | `direct-sum-spectral-fanout-memory-v2`, `iterated-sum-product-dimension-v2`, `respaldo-riemann-prime-resolvent` | Lat Sum: norm deriv psi sympl O line At |
-| `0df444a` | `Open` | `GlobalTheory.AdSpan.ReVec.L_sympl` | `respaldo-riemann-prime-resolvent` | Re Vec: L sympl |
-| `0df444a` | `Open` | `P2M_GlobalTheory_AdSpan_ReVec_pi_eq_stdL__` | `d4-ym-global-coset-gap-sos-and-l6-isotropy`, `respaldo-riemann-prime-resolvent` | P2 M Global Theory Ad Span Re Vec pi eq std L  e154becd98d1: P2 M Glob |
-| `0df444a` | `Open` | `GlobalTheory.SWLagSame.blk_mul` | `respaldo-riemann-prime-resolvent` | SWLag Same: blk mul |
-| `0df444a` | `Open` | `GlobalTheory.FinPl.RdInt.entry_mem` | `respaldo-riemann-prime-resolvent`, `openai-tape-int-mult-certificates` | Rd Int: entry mem |
-| `0df444a` | `Open` | `GlobalTheory.SWLagTerms.act_lagr` | `respaldo-riemann-prime-resolvent` | SWLag Terms: act lagr |
-| `0df444a` | `Open` | `GlobalTheory.AscFin.CongrOrbit.rowFix_sub_` | `respaldo-riemann-prime-resolvent`, `hypergraph-sre-orbit-phase-transition` | Congr Orbit: row Fix sub one mem |
-| `0df444a` | `Open` | `GlobalTheory.LevelOffS.inK_mem_lev` | `respaldo-riemann-prime-resolvent`, `freiman-lev-restricted-sumsets` | Level Off S: in K mem lev |
-| `0df444a` | `Open` | `GlobalTheory.KapVac.half_adj` | `respaldo-riemann-prime-resolvent` | Kap Vac: half adj |
-| `0df444a` | `Open` | `GlobalTheory.RealDecay.heisO_comm` | `respaldo-riemann-prime-resolvent` | Real Decay: heis O comm |
-| `0df444a` | `Open` | `GlobalTheory.AscFin.AnnPieces.extX_mul_jX` | `respaldo-riemann-prime-resolvent` | Ann Pieces: ext X mul j X |
-| `0df444a` | `Open` | `GlobalTheory.FinPlLoc.idem_smul_mem_latMul` | `respaldo-riemann-prime-resolvent`, `ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4` | Fin Pl Loc: idem smul mem lat Mul at |
-| `0df444a` | `Open` | `GlobalTheory.AdjSrcZero.star_smul_mem_span` | `respaldo-riemann-prime-resolvent` | Adj Src Zero: star smul mem span |
-| `0df444a` | `Open` | `UpperTheory.Lit.Rallis.T.absThetaIntegral_` | `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `respaldo-riemann-prime-resolvent` | T: abs Theta Integral le sobolev Seminorm |
+| `0df444a` | `Open` | `GlobalTheory.PoinAut.poin_aut` | `respaldo-riemann-prime-resolvent` | Poin Aut: poin aut |
+| `0df444a` | `Open` | `GlobalTheory.SeeConjChar.levelCharacter_on` | `gowers-u3-uniformity-quantum-stabilizer-magic`, `border-vp-vnp-residue-certificates`, `cartier-laurent-residue-certificates-v2` | See Conj Char: level Character on stabilizer eq prod residue character |
+| `0df444a` | `Open` | `GlobalTheory.T.standardFrame_mem_hyperspec` | `frame-erasure-grassmannian-geometry`, `harmonic-uncertainty-frame-geometry`, `jsp-000419-random-poly-max` | T: standard Frame mem hyperspecial iff max Compact triv Outside |
+| `0df444a` | `Open` | `GlobalTheory.Core.Mi.colDict_rd_eq_colForm` | `extensive-form-nfce-sharp-gap-and-hardness`, `respaldo-riemann-prime-resolvent`, `nfce-extensive-form-sharp-gap-and-support` | Mi: col Dict rd eq col Form |
+| `0df444a` | `Open` | `GlobalTheory.Asc.FromBes.isTh_and_fl` | `respaldo-riemann-prime-resolvent` | From Bes: is Th and fl |
+| `0df444a` | `Open` | `GlobalTheory.T.conjInstanceCharacter_eq_pr` | `border-vp-vnp-residue-certificates`, `cartier-laurent-residue-certificates-v2`, `respaldo-riemann-prime-resolvent` | T: conj Instance Character eq prod residue Field add Chars |
+| `0df444a` | `Open` | `GlobalTheory.T.leviFactor_scalars_automorp` | `respaldo-riemann-prime-resolvent`, `jordan-spin-factor-and-lie-border-rank` | T: levi Factor scalars automorphic Characters |
+| `0df444a` | `Open` | `GlobalTheory.LocMod.normalFrames_and_baseP` | `respaldo-riemann-prime-resolvent`, `submodular-base-polytope-geometry` | Loc Mod: normal Frames and base Point exist |
+| `0df444a` | `Open` | `GlobalTheory.T.local_level_zero_stabilizer` | `respaldo-riemann-prime-resolvent`, `gowers-u3-uniformity-quantum-stabilizer-magic`, `stabilizer-hypergraph-chromatic-chasm` | T: local level zero stabilizer mem |
+| `0df444a` | `Open` | `Formalism.MainNotions.TestSideCounting.res` | `respaldo-riemann-prime-resolvent` | Test Side Counting: rest Flat of Xi |
+| `0df444a` | `Open` | `GlobalTheory.T.exists_common_denominator_c` | `respaldo-riemann-prime-resolvent`, `ym-d4-zero-margin-osrp-m34-8p8x-direct-1p22e5-su17dk-bbg0605-L10-mc` | T: exists common denominator compact finite Adeles |
+| `0df444a` | `Open` | `PositivityTheory.ThKCT.iwaEx_of` | `respaldo-riemann-prime-resolvent`, `ym-d4-zero-margin-osrp-m34-8p8x-direct-1p22e5-su17dk-bbg0605-L10-mc` | Th KCT: iwa Ex of |
+| `0df444a` | `Open` | `GlobalTheory.T.heisenbergCombination_twoVa` | `extension-complexity-nonadditivity-certificates`, `heisenberg-large-davenport`, `heisenberg-su3-ricci-curvature-chasms` | T: heisenberg Combination two Variable Model and line Extension |
+| `0df444a` | `Open` | `GlobalTheory.T.absoluteThetaIntegral_le_co` | `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `respaldo-riemann-prime-resolvent`, `ym-d4-osrp-m24-10x-unpin-m4-direct-1p89e5-su18dk-c02034-bbg0625-L12-n5` | T: absolute Theta Integral le continuous Seminorm |
+| `0df444a` | `Proved` | `GlobalTheory.PoinAut.one_add_hsn_mul_le` | `respaldo-riemann-prime-resolvent` | Poin Aut: one add hsn mul le |
+| `0df444a` | `Proved` | `GlobalTheory.PoinAut.continuous_coef` | `respaldo-riemann-prime-resolvent`, `continuous-delay-quantized-passive-memory-v2` | Poin Aut: continuous coef |
+| `0df444a` | `Open` | `GlobalTheory.Unf.StepFour.fl_eq_flatBF` | `respaldo-riemann-prime-resolvent` | Step Four: fl eq flat BF |
+| `0df444a` | `Open` | `GlobalTheory.LocMod.Exist.inhabitants` | `respaldo-riemann-prime-resolvent` | Exist: inhabitants |
 
 ## DeepMind `formal-papers` Recent Activity
 
