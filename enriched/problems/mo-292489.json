@@ -1,0 +1,36 @@
+{
+  "id": "mo-292489",
+  "title": "Localization principle in integration over supermanifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/292489",
+  "module": "OMAStatements.S_mo_292489",
+  "file": "statements/mo-292489.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292489.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This post is closely related to the post Localization principle in supersymmetry\nand can be considered as a continuation of it, although independent.\n\nIn § 9.3 of the book \"Mirror symmetry\" (K. Hori et al.) the authors formulate the following general localization principle for computation of integrals over supermanifolds: Assume there is some supersymmetry transformation of variables. Then the integral becomes localized on the field configurations for which the fermionic variables are invariant under the supersymmetry. \n\nI would like to understand this principle in the following example below (which slightly generalizes the example in § 9.3 in the book) and how it should be compatible with Theorem 1 of the paper \"Supersymmetry and Localization\" by Schwarz and Zaboronsky, see arxiv.org/abs/hep-th/9511112\nIn example below the vector field $Q$ is chosen such that the integral should be localized over the empty set, i.e. it should vanish.\n\nLet $M^{1|2}$ be the supermanifold with one even coordinate $x$ and two odd ones $\\psi_1,\\psi_2$. Let $Q$ be an odd vector field on $M$ and $F(x,\\psi_1,\\psi_2)$ be a function on $M$ defined as follows:\n\\begin{eqnarray*}\nQ:=\\psi_1\\partial_x …",
+  "lean": "theorem main :\n    (∀ C : ℝ → ℝ, (∀ x, ∃ K : Set ℝ, IsCompact K ∧ ∀ t : ℝ, t * deriv C x ∈ K) ↔ ∀ x, deriv C x = 0) ∧\n    (∀ (T : ℝ) (H : ℝ → ℝ), 0 < T → Function.Periodic H T → ContDiff ℝ 1 H → (∀ x, H x ≠ 0) →\n      (∫ x in 0..T, coeff (fun y => H y ^ 2 / 2) (fun y => -H y) x) = 0) ∧\n    (∃ f C : ℝ → ℝ, Function.Periodic f (2 * π) ∧ Function.Periodic C (2 * π) ∧ ContDiff ℝ ⊤ f ∧ ContDiff ℝ ⊤ C ∧ (∀ x, C x ≠ 0) ∧\n      (∫ x in 0..2 * π, coeff f C x) ≠ 0) ∧\n    (∀ f : ℝ → ℝ, ∀ c : ℝ, Function.Periodic f (2 * π) → ContDiff ℝ 1 f → c ≠ 0 →\n      (∫ x in 0..2 * π, coeff f (fun _ => c) x) = 0)",
+  "solution": {
+    "problem_id": "mo-292489",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-292489.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:56:56.516907+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:11:38Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-334732",
+  "title": "Suppose that two cohomologous forms agree on every restriction. Do they agree?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "unformalized",
+  "category": "unformalized",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 0,
+  "ref": "https://mathoverflow.net/questions/334732",
+  "module": "",
+  "file": "",
+  "line": 0,
+  "proofFile": "proofs/mo-334732.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\eta$, $\\omega$ be two $(1,1)$-forms on $\\mathbb{C}^m \\times Y$, where $Y$ is a compact Kahler manifold with vanishing first Chern class, i.e., a Calabi-Yau manifold. Suppose that for all $z \\in \\mathbb{C}^m$, $$\\eta \\vert_{\\{ z \\} \\times Y} = \\omega \\vert_{\\{ z \\} \\times Y}.$$ Suppose further that $[\\omega] = [\\eta]$ in $H^2(\\mathbb{C}^m \\times Y )$.\n\nCan we conclude that there is an automorphism $T \\in \\text{Aut}(\\mathbb{C}^m \\times Y)$ such that $T^{\\ast}\\omega = \\eta$ or $T^{\\ast} \\omega$ and $\\eta$ are $\\sqrt{-1} \\partial \\overline{\\partial}$-cohomologous?",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-334732",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229056",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T20:07:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:11:46Z"
+}

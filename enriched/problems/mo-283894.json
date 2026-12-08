@@ -1,0 +1,36 @@
+{
+  "id": "mo-283894",
+  "title": "The minimal injective $R$-resolution of a $D$-module",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/283894",
+  "module": "OMAStatements.S_mo_283894",
+  "file": "statements/mo-283894.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-283894.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The most general version of the question I want to ask is:\n\n Let $R$ be a regular (commutative, Noetherian) ring containing a field $k$ of characteristic $0$, let $D = D(R,k)$ be the ring of $k$-linear differential operators on $R$, let $M$ be a (left) $D$-module, and let $E^{\\bullet}(M)$ be the minimal injective resolution of $M$ as an $R$-module. Is $E^{\\bullet}(M)$ a complex of $D$-modules?\n\nMore specifically, I would be happy with special cases:\n\n Is the answer to the previous question positive if $R = k[x_1, \\ldots, x_n]$ or $k[[x_1, \\ldots, x_n]]$? What if we further require $M$ to be a holonomic (or finite length) $D$-module?\n\nIt is enough to show that if $M \\subset E(M)$ is a chosen injective hull of $M$ as an $R$-module, then $E(M)$ can be given a structure of $D$-module in such a way that the inclusion is $D$-linear. Since $R$ is Gorenstein, each indecomposable summand $E(R/\\mathfrak{p})$ of $E(M)$ is isomorphic as an $R_{\\mathfrak{p}}$-module to the local cohomology $H^h_{\\mathfrak{p} R_{\\mathfrak{p}}}(R_{\\mathfrak{p}})$, a localization of the $D$-module $H^h_{\\mathfrak{p}}(R)$ (here $h$ is the height of $\\mathfrak{p}$), so there is no trouble in abstractly giving …",
+  "lean": "theorem main : ∀ (k : Type u) [Field k] [CharZero k] (M E : Type u)\n    [AddCommGroup M] [Module k M] [Module k[X] M] [IsScalarTower k k[X] M]\n    [AddCommGroup E] [Module k E] [Module k[X] E] [IsScalarTower k k[X] E]\n    [Module.Injective k[X] E] (i : M →ₗ[k[X]] E), Function.Injective i →\n    ∀ d : M →ₗ[k] M, (∀ m, d ((X : k[X]) • m) = (X : k[X]) • d m + m) →\n    ∃ D : E →ₗ[k] E, (∀ e, D ((X : k[X]) • e) = (X : k[X]) • D e + e) ∧ ∀ m, D (i m) = i (d m)",
+  "solution": {
+    "problem_id": "mo-283894",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-283894.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:56:26.580192+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:11:42Z"
+}

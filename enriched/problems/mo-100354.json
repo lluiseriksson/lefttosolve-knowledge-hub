@@ -1,0 +1,36 @@
+{
+  "id": "mo-100354",
+  "title": "Extreme eigenvalues of real symmetric matrix with main diagonal variance twice non-diagonal",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/100354",
+  "module": "OMAStatements.S_mo_100354",
+  "file": "statements/mo-100354.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-100354.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Main question\n\nSuppose there exists a random real symmetric $N \\times N$ matrix $A$ with the main diagonal elements distributed according to $\\mathcal N(\\mu = 0, \\sigma^2 = 4N)$, while all non-diagonal elements are distributed according to $\\mathcal N(0, 2N)$. What are the limits of the eigenvalue spectrum (i.e. the lower limit of the smallest eigenvalue and the upper limit of the largest eigenvalue)?\n\nMore information\n\n$A = X^T W + W^TX$ where each element of $X$ equals $\\pm 1$ and each element of $W$ is independently drawn from $\\mathcal N(0,1)$. Each element of $X^TW$ (and $W^TX$) is the sum of $N$ i.i.d. random variables such that each element is distributed according to $\\mathcal N(0,N)$. Summing $X^T W$ and $W^T X$ will therefore result in the matrix as described in the main question above.\n\nPossible solutions\n\n• Wigner's semicircle law might provide a solution, though the elements of $A$ are not i.i.d. (esp. the difference in variance on the main diagonal)\n\n• Xingzhi Zhan's \"Extremal eigenvalues of real symmetric matrices with entries in an interval\" (SIAM J. Matrix Anal. Appl. Vol. 27, No. 3, pp. 851-860) provides a solution to some extent. The only issue is limiting the …",
+  "lean": "theorem main : ∀ (n : ℕ) (hn : 0 < n) (X : M n),\n    (∀ i j, X i j = 1 ∨ X i j = -1) →\n    (∀ i j k l, covariance (entry X i j) (entry X k l) (stdGaussian (E n)) =\n      (if j=l then gram X i k else 0) + (if j=k then gram X i l else 0) +\n      (if i=l then gram X j k else 0) + (if i=k then gram X j l else 0)) ∧\n    (∀ i j, (stdGaussian (E n)).map (entry X i j) =\n      gaussianReal 0 (if i=j then 4 * n else 2 * n)) ∧\n    (∀ t : ℝ,\n      0 < (stdGaussian (E n)) {w | ∃ v, v ⬝ᵥ v = 1 ∧ t < quad (model X w) v} ∧\n      0 < (stdGaussian (E n)) {w | ∃ v, v ⬝ᵥ v = 1 ∧ quad (model X w) v < t})",
+  "solution": {
+    "problem_id": "mo-100354",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176540#proofs/mo-100354.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T20:00:31.983195+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:11:20Z"
+}

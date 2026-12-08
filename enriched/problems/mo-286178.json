@@ -1,0 +1,36 @@
+{
+  "id": "mo-286178",
+  "title": "How do conformal maps affect curvature?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/286178",
+  "module": "OMAStatements.S_mo_286178",
+  "file": "statements/mo-286178.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-286178.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\overline{M}^{n+1}, \\langle \\cdot, \\cdot \\rangle)$ be a riemannian manifold with riemannian connection $\\overline{\\nabla}$ and consider $M^n \\subset \\overline{M}$ an orientable hypersurface with unit normal vector field $\\nu: M \\to T \\overline{M}$. Given a conformal diffeomorphism $f: \\overline{M} \\to \\overline{M}$ say, with conformal factor $\\mu^2 \\in C^{\\infty}(\\overline{M}, \\mathbb{R}_+)$, i.e.,\n\n\\begin{align*}\n\\langle Df(p) \\cdot v_1, Df(p) \\cdot v_2\\rangle = \\mu^2(p) \\langle v_1, v_2 \\rangle, \\quad \\forall p \\in \\overline{M}, \\, \\forall v_1, v_2 \\in T_p \\overline{M},\n\\end{align*}\nhow can we relate the principal curvatures of $M$ at a point $p$ with those of $f(M)$ at the point $f(p)?$",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ (g h : MetricCoeff n) (μ : E n → ℝ),\n (∀ x, (Matrix.PosDef (g x))) → (∀ i j, ContDiff ℝ ∞ (fun x => g x i j)) → ContDiff ℝ ∞ μ → (∀ x, 0 < μ x) →\n (∀ x, x 0 = 0 → g x 0 0 = 1 ∧ ∀ i : Fin n, g x 0 i.succ = 0) →\n (∀ x i j, h x i j = μ x ^ 2 * g x i j) → ∀ (v : Fin n → ℝ) (k : ℝ),\n principal g v k ↔ principal h v ((k - deriv (fun t => μ (normalLine n t)) 0 / μ 0) / μ 0)",
+  "solution": {
+    "problem_id": "mo-286178",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-286178.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:56:51.286718+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:11:40Z"
+}

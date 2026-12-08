@@ -1,0 +1,36 @@
+{
+  "id": "mo-318992",
+  "title": "Friedlander-Iwaniec Flipping moduli",
+  "source": "MathOverflow (not formalized)",
+  "kind": "unformalized",
+  "category": "unformalized",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 0,
+  "ref": "https://mathoverflow.net/questions/318992",
+  "module": "",
+  "file": "",
+  "line": 0,
+  "proofFile": "proofs/mo-318992.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading section 12 (Flipping Moduli) of the paper \"The polynomial $X^2+Y^4$ captures its primes\" by Friedlander and Iwaniec.\n\nAt page 997, just below equation (12.7) we start estimating the following sum\n$$\nV(f,g)=\\sum_d f(d)\\sum_{\\substack{r_1s_2\\equiv r_2s_1 (d)\\\\}} \\alpha_{r_1,s_1}\\bar{\\alpha}_{r_2,s_2}\\left(\\frac{d}{r_1r_2}\\right)g\\left(\\left|\\frac{s_1}{r_1}-\\frac{s_2}{r_2}\\right|\\right)\n$$\nwhere $R\\leq r\\leq 2R$, $S\\leq s\\leq 2S$ and $f$ is supported on $\\frac{1}{2}D\\leq d\\leq 3D$. They start by reducing the variables $r_1, r_2$ by the common divisor $c=(r_1,r_2)$ and removing the resulting condition $(c,d)=1$ (we know that both $r_1$ and $r_2$ are coprime to $d$, hence so is their gcd) by Mobius inversion, i.e.\n$$\n1_{\\text{gcd}(c,d)=1}=\\sum_{m|\\text{gcd}(c,d)}\\mu(m)\n$$\nUsing these tools we obtain equation (12.8)\n$$\nV(f,g)=\\sum_c\\sum_{m\\mid c}\\mu(m)V_{c,m})(f,g)\n$$\nwhere $V_{c,m}(f,g)$ is defined as \n$$\nV_{c,m}(f,g)=\\sum_d f(dm)\\sum_{\\substack{r_1s_2\\equiv r_2s_1 (dm)\\\\ (r_1,r_2)=1}}\\alpha_{cr_1,s_1}\\bar{\\alpha}_{cr_2,s_2}\\left(\\frac{d}{r_1r_2}\\right)g\\left(\\left|\\frac{s_1}{r_1}-\\frac{s_2}{r_2}\\right|\\right)\n$$\nThey then proceed to obtain a bound for $V_{c,m}(f,g)$. …",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-318992",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229060",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T20:07:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:11:48Z"
+}

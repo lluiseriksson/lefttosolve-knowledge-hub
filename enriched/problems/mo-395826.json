@@ -1,0 +1,36 @@
+{
+  "id": "mo-395826",
+  "title": "Asymptotic behavior of infinite product of cosines",
+  "source": "MathOverflow (not formalized)",
+  "kind": "unformalized",
+  "category": "unformalized",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 0,
+  "ref": "https://mathoverflow.net/questions/395826",
+  "module": "",
+  "file": "",
+  "line": 0,
+  "proofFile": "proofs/mo-395826.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the function\n$$F(z) := \\cos(z) \\cos(z/3) \\cos(z/5) \\cos(z/7) \\cdots$$\nNote that $\\cos(z/n) = 1 - \\frac{z^2}{n^2} + \\cdots$ so the product is absolutely convergent to an entire function.\n\nI would like to know if there has been some study of this function, in particular growth rates on the real axis and in general upper and lower bounds in magnitude on horizontal and vertical lines.\n\nThe motivation is that this function has the same asymptotic number of zeros as the completed zeta function, $\\xi(1/2+ i z)$, but the zeros are much more widely spaced. In fact the zeros are at $\\frac{\\pi}2 m$, $m$ odd, with degree being the number of odd divisors. Therefore I could guess the average behavior to be like that of $\\xi(1/2+iz)$ (which is tightly bounded for $|\\Im(z)|>1$), with the ratio of these two functions converging to 1 on vertical lines, but being unbounded above and below on all horizontal lines.\n\nIf not for this product, is there some similar product of cosines that leads to a nice function? Like how there is the telescoping product\n$$\\prod_{n=1}^{\\infty} \\cos(z/2^n) = \\sin(z) / z$$",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-395826",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229055",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T20:07:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:11:34Z"
+}

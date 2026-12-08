@@ -1,0 +1,37 @@
+{
+  "id": "mo-345774",
+  "title": "Distribution domination for sums of independent random variables in Banach spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/345774",
+  "module": "OMAStatements.S_mo_345774",
+  "file": "statements/mo-345774.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345774.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a Banach space and let $(\\xi_n)$ and $(\\eta_n)$ be independent mean-zero random variables with values in $X$ satisfying\n$$\n\\sum_n \\mathbb P(\\xi_n \\in A) \\leq \\sum_n \\mathbb P(\\eta_n \\in A),\n$$\nfor any Borel set $A\\subset X\\setminus \\{0\\}$.\n\nPlease find sufficient and necessary conditions on $X$ and $1\\leq p<\\infty$ so that there exists a constant $C_{p, X}$ satisfying\n$$\n\\mathbb E \\bigl\\|\\sum_n\\xi_n\\bigr\\|^p \\leq C_{p, X} \\mathbb E \\bigl\\|\\sum_n\\eta_n\\bigr\\|^p.\n$$\n\nThis problem stated for a general Banach space was originally posed here. It turned out that $X$ can not be $\\ell^{\\infty}$ (see this answer) and that $X$ should have a finite cotype due to the Maurey–Pisier theorem (see this answer).",
+  "lean": "theorem main : ∀ {Ω Ω' : Type} [MeasurableSpace Ω] [MeasurableSpace Ω']\n    {μ : Measure Ω} {ν : Measure Ω'} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]\n    {ι κ : Type} [Fintype ι] [Fintype κ] (X : ι → Ω → ℝ) (Y : κ → Ω' → ℝ),\n    iIndepFun X μ → iIndepFun Y ν → (∀ i, Measurable (X i)) → (∀ i, Measurable (Y i)) →\n    (∀ i, MemLp (X i) 4 μ) → (∀ i, MemLp (Y i) 4 ν) →\n    (∀ i, (∫ x, X i x ∂μ) = 0) → (∀ i, (∫ x, Y i x ∂ν) = 0) →\n    aggregate μ X ≤ aggregate ν Y →\n    ((∫ x, (∑ i, X i x)^2 ∂μ) ≤ ∫ x, (∑ i, Y i x)^2 ∂ν) ∧\n    ((∫ x, (∑ i, X i x)^4 ∂μ) ≤ 4 * ∫ x, (∑ i, Y i x)^4 ∂ν)",
+  "solution": {
+    "problem_id": "mo-345774",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176540#proofs/mo-345774.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T20:00:42.689963+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:11:18Z"
+}

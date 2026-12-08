@@ -1,0 +1,36 @@
+{
+  "id": "mo-89035",
+  "title": "Closest Vector Search, Integer programming, Viterbi algorithm",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/89035",
+  "module": "OMAStatements.S_mo_89035",
+  "file": "statements/mo-89035.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-89035.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider some vector $v$, matrix $H$. The problem of finding integer vector $I$,\nsuch that it minimizes |v - H I|^2 - is NP problem. It is obviously equivalent \nto searching closest lattice point \n\nhttp://en.wikipedia.org/wiki/Lattice_problem#Closest_vector_problem_.28CVP.29\n\n(The lattice - spanned by columns of $H$).\n\nI guess it is also called \"interger programming problem\" (not sure).\n\nQuestion 1 Consider $H$ is special matrix \n\na) circulant matrix \nb) Toeplitz\n(may be I need to restrict few-diagonals case)\n matrix $H$. \n\nwhat are effective algorithms to use in this case ? \n\nQuestion 2 My vague feelings that we should use something called \"Viterbi equalizer\" algorithm - is there something like this true ? \n http://www.scholarpedia.org/article/Viterbi_algorithm\n\nhttp://en.wikipedia.org/wiki/Viterbi_algorithm\n\nCommunication background\n\nConsider transmission of sequence of signals (bits) i1, i2, i3,... which are integers.\nAssume that during the transmission signals are distorted: $k$-th received signals is \nobtained as $r(k)=h_0 i_k+ h_1i_{k-1}+...h_{l}i_{k-l} + random_{k}$.\n\nThe part $h_0 i_k+ h_1i_{k-1}+...h_{l}i_{k-l}$ is called ISI (inter-symbol interference).\n(Here $i_m$ - …",
+  "lean": "theorem main : (∀ i j k l : Fin 2,\n    (i.val:ℤ)-j.val=(k.val:ℤ)-l.val → toe i j=toe k l) ∧\n    unattained toe (target toe) ∧ unattained circ (target circ)",
+  "solution": {
+    "problem_id": "mo-89035",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176540#proofs/mo-89035.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T20:00:44.790527+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:11:51Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-348277",
+  "title": "Does every locally convex space with a Schauder basis have the approximation property?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/348277",
+  "module": "OMAStatements.S_mo_348277",
+  "file": "statements/mo-348277.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-348277.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For Banach spaces, the existence of a Schauder basis implies that this space has the approximation property. \n\nSince both the notion of Schauder bases and of the approximation property are well established for locally convex spaces, it seems natural to ask how far the above result can be generalised. It is not so difficult to show that every Frechet space with a Schauder basis has the approximation property. \n\nMy main question is: What is the general situation? \n\nIt seems that the above should also be true for barrelled locally convex spaces. Has this case been considered in the literature?\n\nIs there a locally convex space with a Schauder basis but without the approximation property?",
+  "lean": "theorem main : ∀ {𝕜 : Type u} {E : Type v} [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E]\n    [Module ℝ E] [IsScalarTower ℝ 𝕜 E] [UniformSpace E] [IsUniformAddGroup E] [T2Space E]\n    [ContinuousSMul 𝕜 E] [ContinuousSMul ℝ E] [LocallyConvexSpace 𝕜 E] [BarrelledSpace 𝕜 E]\n    (e : ℕ → E) (f : ℕ → E →L[𝕜] 𝕜),\n    (∀ n m, f n (e m) = if n = m then 1 else 0) →\n    (∀ x : E, Tendsto (fun N : ℕ => ∑ n ∈ Finset.range N, f n x • e n) atTop (𝓝 x)) →\n    ∀ K : Set E, TotallyBounded K → ∀ U ∈ 𝓝 (0 : E),\n      ∃ T : E →L[𝕜] E, FiniteDimensional 𝕜 (LinearMap.range (T : E →ₗ[𝕜] E)) ∧ ∀ x ∈ K, T x - x ∈ U",
+  "solution": {
+    "problem_id": "mo-348277",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227406",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T20:07:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:11:29Z"
+}

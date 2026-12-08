@@ -1,0 +1,37 @@
+{
+  "id": "mo-333080",
+  "title": "The product of Lindelöf spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/333080",
+  "module": "OMAStatements.S_mo_333080",
+  "file": "statements/mo-333080.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-333080.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X= \\prod_{n\\in \\omega} X_n\\subset \\prod_{n\\in \\omega}\\aleph_n$, where $X_n \\subset \\aleph_n$ (where $\\aleph_n$ is the space with order topology) is Lindelöf for each $n\\in \\omega$. My question is this:\n\n Must $X$ be Lindelöf?\n\nThanks for any comment.",
+  "lean": "theorem main :\n    ∀ X : ℕ → Set Ordinal.{0},\n      (∀ n : ℕ, X n ⊆ Set.Iio (Ordinal.omega (n : Ordinal.{0}))) →\n      (∀ n : ℕ, IsLindelof (X n)) →\n      IsLindelof (Set.pi Set.univ X)",
+  "solution": {
+    "problem_id": "mo-333080",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229024",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T20:03:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:11:36Z"
+}

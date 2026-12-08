@@ -1,0 +1,37 @@
+{
+  "id": "mo-431922",
+  "title": "Asymptotic behavior of a dynamical system of density functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/431922",
+  "module": "OMAStatements.S_mo_431922",
+  "file": "statements/mo-431922.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-431922.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On September 24, 2022, I asked the question below on Mathematics Stack Exchange, linked here:\n\nLink to question on Mathematics Stack Exchange.\n\nI received two up-votes, but no comments or answer. I offered a bounty which has now expired.\n\nI am not a mathematician. This question is related to my research as a macroeconomist. If it is inappropriate for this site, I am happy to remove it.\n\nMy Question:\n\nLet $I=[-1,1]$ and let $f:I\\to\\mathbb{R}$ be a density function on $I$, i.e. $f\\ge 0$ and $\\int_I f(x)dx = 1$. If it's helpful, assume $f$ is continuous. Let $\\mu_f = \\int_I xf(x)dx$ be the associated mean. For $\\beta>0$ define $T_\\beta(f):I\\to \\mathbb{R}$ by\n$$\nT(f)(x) = \\left\\{ \\begin{array}{ll}\n2\\left( 1+F(x)-F(2\\beta \\mu_f -x) \\right)f(x) & \\text{ if } x\\le \\beta \\mu_f\\\\\n2\\left( 1+F(2\\beta \\mu_f -x)-F(x) \\right)f(x) & \\text{ if } x> \\beta \\mu_f\n\\end{array}\\right.\n$$\nHere $F(x)=\\int_{-1}^xf(t)dt$ is the distribution function associated with $f$.\nUnless I have made an error, I can show that $T(f)$ is a density on $I$. Also, if it is of interest, I can explain why I want to understand this density.\n\nMy general question is this: what happens to the density upon repeated application of …",
+  "lean": "theorem main :\n    (∀ β : ℝ, 0 < β → β < 1 → ∀ f, Density f → mean (step β f) < mean f) ∨\n    (∀ β : ℝ, 1 < β → ∀ f, Density f → mean f < mean (step β f)) ∨\n    (∀ β : ℝ, 0 < β → β < 1 → ∀ f, Density f → WeakLimit β f 0) ∨\n    (∀ β : ℝ, 1 < β → ∀ f, Density f → WeakLimit β f 1)",
+  "solution": {
+    "problem_id": "mo-431922",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229039",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T20:07:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:11:27Z"
+}

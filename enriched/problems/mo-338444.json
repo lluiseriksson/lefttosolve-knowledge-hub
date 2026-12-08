@@ -1,0 +1,37 @@
+{
+  "id": "mo-338444",
+  "title": "Norm of convolution operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/338444",
+  "module": "OMAStatements.S_mo_338444",
+  "file": "statements/mo-338444.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-338444.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By Young's inequality for any $f\\in L^p(\\mathbf{R})$ the map $T_f:g\\mapsto f\\star g$ is a continuous operator from $L^q(\\mathbf{R})$ to $L^r(\\mathbf{R})$ where $1\\leq p,q,r\\leq \\infty$ satisfy $1+\\frac1r=\\frac1p+\\frac1q$ and we even have\n\n\\begin{align*}\n\\|T_f\\|_{p\\rightarrow r} \\leq \\|f\\|_q.\n\\end{align*}\nIf I am not mistaking in general $\\|T_f\\|_{p\\rightarrow r}$ and $\\|f\\|_{q}$ are not equivalent :\n\n• When $r=q=2$ and $p=1$ we have by Plancherel's formula (for a correctly normalized Fourier transform) $\\| T_f(g)\\|_2 =\\| \\hat{f}\\hat{g}\\|_2$ from which we get $\\|T_f\\|_{2\\rightarrow 2}=\\|\\hat{f}\\|_\\infty$, and $\\|f\\|_1\\lesssim\\|\\hat{f}\\|_\\infty$ is just not reasonable.\n\n• On a more sophisticated level, on the torus I know that the partial Fourier Series $S_N(f)$ corresponding to the Dirichlet kernel $D_N$ converge in $L^p(\\mathbf{T})$ for non extremal values of $p$. The Dirichlet kernel being unbounded in $L^1(\\mathbf{T})$, $\\|D_N\\|_1\\lesssim\\|T_{D_N}\\|_{p\\rightarrow p}$ is not possible because of the Banach-Steinhauss Theorem.\n\nOn the other hand, one can prove that $\\|T_f\\|_{1\\rightarrow 1}$ and $\\|T_f\\|_{\\infty\\rightarrow\\infty}$ are both equivalent to $\\|f\\|_1$.\n\nMy questions :\n\n …",
+  "lean": "theorem main : ∃ k:ℕ→ℝ→ℂ,\n    (∀ j:ℕ, Integrable (k j) ∧ (∫ x,‖k j x‖)=1 ∧\n      ∀ x:ℝ, (k j x).im=0 ∧ ‖k j x‖=(Ico 0 ((2:ℝ)^j)).indicator (fun _=>(2:ℝ)⁻¹^j) x) ∧\n    ∀ (q:ℝ≥0∞) [Fact (1≤q)], q≠⊤ → 1<q.toReal →\n      Tendsto (bound q.toReal) atTop (𝓝 0) ∧\n      ∀ (j:ℕ) (f:Lp ℂ q (volume:Measure ℝ)),\n        MemLp (convolution (k j) f) q volume ∧\n        lpNorm (convolution (k j) f) q volume ≤ bound q.toReal j*lpNorm (f:ℝ→ℂ) q volume",
+  "solution": {
+    "problem_id": "mo-338444",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176540#proofs/mo-338444.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T20:00:40.887718+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:11:14Z"
+}

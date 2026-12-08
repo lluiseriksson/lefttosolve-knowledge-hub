@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a342645",
+  "title": "A342645: Triangle read by rows: T(n,k) gives n! times the coefficient of x^k in the polynomial that describes the number of permutations on",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A342645",
+  "module": "OMAStatements.S_oeis_a342645",
+  "file": "statements/oeis-a342645.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a342645.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: For each m, T(n,n-m) is a polynomial of degree 2m whose leading coefficient is abs(A290030(m)/A053657(m+1)).",
+  "lean": "theorem main :\n    ∀ m : ℕ, ∃ P : ℚ[X], P.natDegree = 2 * m ∧\n      P.leadingCoeff = ((2 : ℚ) ^ m * (m.factorial : ℚ))⁻¹ ∧\n      ∀ n : ℕ, m ≤ n → P.eval (n : ℚ) = triangle n (n - m)",
+  "solution": {
+    "problem_id": "oeis-a342645",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229054",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-08T20:07:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:11:16Z"
+}
