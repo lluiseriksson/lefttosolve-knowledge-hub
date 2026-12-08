@@ -1,0 +1,36 @@
+{
+  "id": "mo-97853",
+  "title": "What are the most general types of curves in $\\mathbb{R}^2$ for which Gauss-Bonnet holds?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/97853",
+  "module": "OMAStatements.S_mo_97853",
+  "file": "statements/mo-97853.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-97853.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to know what is the most general form of the Gauss-Bonnet theorem in the plane for curves. It is well known for that for any piecewise $C^2$ simply connected curve with corners, one has\n\n$\\int_{\\partial \\Omega} \\kappa(y) dS(y) = 2\\pi$,\n\nwhere $\\kappa$ denotes the curvature of the boundary $\\partial \\Omega$. This formula continues to hold for any curve for which $\\hat n \\cdot (1,0)$ (for instance) defines a $BV$ function.\n\nQuestion: I would like to know to what extent this generalizes. For example, if $\\Omega$ is a simply connected, compact set in $\\mathbb{R}^2$ whose boundary has finite length and has generalized curvature $\\kappa \\in L^{\\infty}(\\partial \\Omega)$, does it hold that $\\int_{\\partial \\Omega} \\kappa(y) dS(y) = 2\\pi$? If not, are there counter examples in the plane where this fails?",
+  "lean": "theorem main :\n    ∃ (Ω : Set ℂ) (normal : ℂ → ℂ) (κ : ℂ → ℝ),\n      IsCompact Ω ∧ SimplyConnectedSpace Ω ∧ (interior Ω).Nonempty ∧\n      (∃ f g : ℝ → ℂ, LipschitzWith 1 f ∧ LipschitzWith 1 g ∧\n        frontier Ω = range f ∪ range g) ∧\n      boundaryLength Ω univ < ⊤ ∧\n      Measurable normal ∧ (∀ᵐ z ∂boundaryLength Ω, UnitDiskChartAt Ω (normal z) z) ∧\n      MemLp κ ⊤ (boundaryLength Ω) ∧\n      (∀ X : ℂ → ℂ, ContDiff ℝ 1 X →\n        (∫ z, planeDot (fderiv ℝ X z (normal z * Complex.I)) (normal z * Complex.I)\n          ∂boundaryLength Ω) = ∫ z, κ z * planeDot (X z) (normal z) ∂boundaryLength Ω) ∧\n      2 * Real.pi < ∫ z, κ z ∂boundaryLength Ω",
+  "solution": {
+    "problem_id": "mo-97853",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215798",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T06:58:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:04:41Z"
+}

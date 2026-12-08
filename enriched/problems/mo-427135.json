@@ -1,0 +1,37 @@
+{
+  "id": "mo-427135",
+  "title": "What algebraic properties are preserved by $\\mathbb{N}\\leadsto\\beta\\mathbb{N}$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/427135",
+  "module": "OMAStatements.S_mo_427135",
+  "file": "statements/mo-427135.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427135.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a binary operation $\\star$ on $\\mathbb{N}$, we can naturally extend $\\star$ to a semicontinuous operation $\\widehat{\\star}$ on the set $\\beta\\mathbb{N}$ of ultrafilters on $\\mathbb{N}$ as follows:\n\n$$\\mathcal{U}\\mathbin{\\widehat \\star}\\mathcal{W}:=\\{A:\\{k: \\{a: a\\star k\\in A\\}\\in\\mathcal{U}\\}\\in\\mathcal{W}\\}.$$\n\nIt's a standard (and quite useful!) fact that associativity is preserved under this transformation: if $\\star$ is associative, then so is $\\widehat{\\star}$. On the other hand, commutativity is not preserved. Say that an equational sentence $\\sigma$ involving a single binary function symbol is a $\\beta$-property iff we have $$(\\mathbb{N};\\star)\\models\\sigma\\quad\\implies\\quad (\\beta\\mathbb{N};\\widehat{\\star})\\models\\sigma$$ for every binary operation $\\star$ on $\\mathbb{N}$.\n\nQuestion: Which equational sentences are $\\beta$-properties?\n\nOf course there is no need to restrict attention to equational properties per se (which is why I've used \"$\\implies$\" rather than \"$\\iff$\" in the definition of $\\beta$-property), and we can similarly transform arbitrarily many arbitrary-arity operations on $\\mathbb{N}$; however, already this question seems difficult. I recall seeing a …",
+  "lean": "theorem main : (∀ s t : BTerm ℕ, Preserved s t ↔ Criterion s t) ∧\n    (letI : Mul (Ultrafilter ℕ) := ⟨beta (· + ·)⟩;\n      ¬ IsModularLattice (Con (Ultrafilter ℕ))) ∧\n    (letI : Mul (Ultrafilter ℤ) := ⟨beta (· + ·)⟩;\n      ¬ IsModularLattice (Con (Ultrafilter ℤ)))",
+  "solution": {
+    "problem_id": "mo-427135",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214308",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T05:08:16.064441+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:04:43Z"
+}

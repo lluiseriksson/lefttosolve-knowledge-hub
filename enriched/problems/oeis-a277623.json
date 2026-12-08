@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a277623",
+  "title": "A277623: Each odd term \"t\" of the sequence is followed by t even terms and each odd digit \"k\" of the sequence is followed by k even digits.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A277623",
+  "module": "OMAStatements.S_oeis_a277623",
+  "file": "statements/oeis-a277623.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a277623.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The sequence could be started with the even term a(0) = 0, which would not impose any restriction and thus be followed by the next smallest possible integer, a(1) = 1. The sequence is not a permutation of the positive integers because some numbers (11, 13, 15, 17, 19, 31, ..., 97, 99, 100, 102,..., 110, 111, ..., 119, 130, ...) = A277694 can never occur. (The odd digit 1 must be followed by 1 even digit, etc.) The previous comment shows why odd terms occur late, but probably (I conjecture) any odd term which is not excluded a priori will occur sooner or later.",
+  "lean": "theorem main :\n    ∀ k : ℕ, Odd k →\n      (∃ need : ℕ, need ≤ 9 ∧ (consumeDigits need k).isSome = true) →\n      ∃ n : ℕ, k ∈ (greedyState n).used",
+  "solution": {
+    "problem_id": "oeis-a277623",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223224",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-08T00:58:19.816447+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:04:15Z"
+}

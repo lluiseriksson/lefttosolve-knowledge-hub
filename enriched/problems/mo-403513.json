@@ -1,0 +1,37 @@
+{
+  "id": "mo-403513",
+  "title": "Are there any measurable spaces of functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/403513",
+  "module": "OMAStatements.S_mo_403513",
+  "file": "statements/mo-403513.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403513.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am approaching this question from a probability perspective, and am hoping for some kind of framework to help understand all of this. I believe I may have even asked a similar question on here in the past (so, if I did, sorry).\n\nIn what I'll call \"naive probability\" (in analogy to naive set theory), we can define and construct all kinds of \"random objects\". Specifically, random real numbers are defined in terms of \"random variables\", which are a measurable maps from the sample space under consideration to the real numbers. Similarly, we can define \"random pairs\" $(X,Y)$. The specifics of how we might define a random pair might vary, but at the end of the day, a random pair is a measurable function from the sample space into $\\mathbf{R}^2$ or similar.\n\nAnd this is where my questions sort of begin. In the back of my mind, I have a goal of defining a \"random random variable\". The intuition seems clear enough: a random random variable $X_Y$ would be a mapping $X_Y\\colon \\Omega_Y \\rightarrow (\\Omega_X \\rightarrow \\mathbf{R})$, so that, if we were to condition $X_Y$ on $Y \\in A$, \"it\" is a random variable (on $\\Omega_X$) in its own right.\n\nAnd this does somewhat seem a promising …",
+  "lean": "theorem main : (∀ {Y X : Type} [MeasurableSpace Y] [MeasurableSpace X] [Nonempty X]\n  [StandardBorelSpace X],\n  ∀ κ : Kernel Y X, IsMarkovKernel κ ↔\n    ∃ f : Y → I → X, Measurable f ∧ Measurable (uncurry f) ∧\n      ∀ y, Measure.map (f y) volume = κ y) ∧\n(∃ (μ : Measure Bool) (f g : Bool → Bool → ℝ),\n  IsProbabilityMeasure μ ∧ Measurable (uncurry f) ∧ Measurable (uncurry g) ∧\n  (∀ y, Measure.map (f y) μ = Measure.map (g y) μ) ∧\n  Measure.map (fun x => (f false x, f true x)) μ ≠\n    Measure.map (fun x => (g false x, g true x)) μ)",
+  "solution": {
+    "problem_id": "mo-403513",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223157",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T00:54:27.353687+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:04:19Z"
+}

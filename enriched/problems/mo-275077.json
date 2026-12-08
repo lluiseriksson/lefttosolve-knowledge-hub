@@ -1,0 +1,36 @@
+{
+  "id": "mo-275077",
+  "title": "Algebraic-closures of division rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/275077",
+  "module": "OMAStatements.S_mo_275077",
+  "file": "statements/mo-275077.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-275077.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In what follows, $x$ is always taken to commute with the coefficient ring. This means that for any given polynomial, you can put the coefficients to the right or the left of $x$ as you please. This doesn't make a difference to the ring itself, but it will make a difference for the roots: a right root is an element that yields zero upon evaluation when you write $x$ to the right of the coefficients. (Similarly for left root. I suppose a two-sided root would be an element that is both a right and a left root.) For example, $\\mathrm{j}$ is a right root but not a left root of the following polynomial (working in the quaternions).\n$$\n\\mathrm{i}x-\\mathrm{k}.\n$$\n\n Definition: Let $\\mathbb{K}$ be a ring. Then, $\\mathbb{K}$ is algebraically-closed iff every nonconstant polynomial with coefficients in $\\mathbb{K}$ can be written as a product of polynomials with degree $1$.\n\n Definition: A $\\mathbb{K}$-algebra $\\mathbb{K}\\rightarrow \\mathbb{L}$ is right algebraic over $\\mathbb{K}$ iff every $\\alpha \\in \\mathbb{L}$ is a right root of some $p\\in \\mathbb{K}[x]$.\n\n Definition: A right algebraic-closure of a ring $\\mathbb{K}$ is an algebraically-closed $\\mathbb{K}$-algebra $\\mathbb{K}\\rightarrow …",
+  "lean": "theorem main :\n    ∀ {K : Type} [DivisionRing K],\n      (∃ (L : Type) (_ : Ring L) (f : K →+* L), IsRightAlgClosure f) ∧\n      (∀ (L₁ L₂ : Type) [Ring L₁] [Ring L₂] (f₁ : K →+* L₁) (f₂ : K →+* L₂),\n        IsRightAlgClosure f₁ → IsRightAlgClosure f₂ →\n        ∃ e : L₁ ≃+* L₂, e.toRingHom.comp f₁ = f₂)",
+  "solution": {
+    "problem_id": "mo-275077",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206998",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:57:10.059613+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:04:07Z"
+}

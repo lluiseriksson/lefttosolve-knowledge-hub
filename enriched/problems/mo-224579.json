@@ -1,0 +1,37 @@
+{
+  "id": "mo-224579",
+  "title": "Shape-related vector fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/224579",
+  "module": "OMAStatements.S_mo_224579",
+  "file": "statements/mo-224579.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-224579.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $M$ is a surface in $\\mathbb{R}^{3}$. We denote its shape operator by $S$. A vector field $X$ is shape related to $Y$ if $S(X)=Y$.\n(of course it is not an equivalent relation).\n\nAssume that $X, Y$ are two vector fields on $S^{2}$ with the same singular points. Is there a surface $M$, diffeomorphic to $S^{2}$ via a diffeomorphism $\\phi: M \\to S^{2}$, such that $\\phi^{*} (X)$ is shape related to $\\phi^{*}(Y)$.",
+  "lean": "theorem main :\n    ∀ (X Y : (Fin 3 → ℝ) → (Fin 3 → ℝ)),\n      ContDiff ℝ ∞ X →\n      ContDiff ℝ ∞ Y →\n      IsTangentToSphere X →\n      IsTangentToSphere Y →\n      (∀ x ∈ sphere2, X x = 0 ↔ Y x = 0) →\n      ∃ (U : Set (Fin 3 → ℝ)) (ψ N : (Fin 3 → ℝ) → (Fin 3 → ℝ)),\n        IsEmbeddedSphereWithNormal U ψ N ∧\n        ∀ x ∈ sphere2, fderiv ℝ N x (X x) = fderiv ℝ ψ x (Y x)",
+  "solution": {
+    "problem_id": "mo-224579",
+    "handle": "ACabrejas",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223385",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T01:02:12.622225+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:04:11Z"
+}

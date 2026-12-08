@@ -1,0 +1,36 @@
+{
+  "id": "mo-408496",
+  "title": "Conditional probability of maximum and minimum of Brownian motion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/408496",
+  "module": "OMAStatements.S_mo_408496",
+  "file": "statements/mo-408496.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408496.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to ask for the following problem. Let $(W_t)_{t\\geq 0}$ be the standard Brownian motion. For each $t>0$, we call $$m_t =\\inf_{0 \\leq s \\leq t} W_s, \\qquad M_t = \\sup_{0 \\leq s \\leq t} W_s.$$\nLet $0< \\alpha_1 < \\alpha_2 \\leq 1$ and $0<a_1<a_2$ and $b>0$. Can we prove that\n\\begin{equation} \\label{goal1}\n\\mathbb{P}(m_1\\geq -b \\mid M_{\\alpha_1} \\leq a_1, M_{\\alpha_2} \\leq a_2) \\geq \\mathbb{P}(m_1 \\geq -b \\mid M_1 \\leq a_1)?\n\\end{equation}\nIn fact, I want to prove this for general sequences $0< \\alpha_1 < \\alpha_2<\\ldots<\\alpha_k \\leq 1$ and $0<a_1<a_2<\\ldots<a_k$, i.e.\n\\begin{equation} \\label{goal2}\n\\mathbb{P}(m_1\\geq -b \\mid M_{\\alpha_1} \\leq a_1, \\ldots, M_{\\alpha_k} \\leq a_k) \\geq \\mathbb{P}(m_1 \\geq -b \\mid M_1 \\leq a_1)?\n\\end{equation}\nHeuristically, conditioning on $M_1 \\leq a_1$ would make the Brownian motion go deeper and thus make $m_1$ be smaller than conditioning on $M_{\\alpha_1} \\leq a_1, \\ldots, M_{\\alpha_k} \\leq a_k$ I think.\n\nDo you have any idea/reference to turn this prediction be a rigorous proof, at least for the case $k=2$?\n\nThanks.",
+  "lean": "theorem main :\n    ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (W : ℝ≥0 → Ω → ℝ), IsBrownianReal W P → (∀ ω, Continuous (fun t => W t ω)) →\n      ∀ (α₁ α₂ : ℝ≥0) (a₁ a₂ b : ℝ), 0 < α₁ → α₁ < α₂ → α₂ ≤ 1 → 0 < a₁ → a₁ < a₂ → 0 < b →\n        cond P (maxEvent W 1 a₁) (minEvent W b) ≤\n          cond P (maxEvent W α₁ a₁ ∩ maxEvent W α₂ a₂) (minEvent W b)",
+  "solution": {
+    "problem_id": "mo-408496",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182595",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T00:50:52.967731+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:04:24Z"
+}

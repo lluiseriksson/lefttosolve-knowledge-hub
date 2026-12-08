@@ -1,0 +1,36 @@
+{
+  "id": "mo-215592",
+  "title": "If all balls around fixed basepoints are isometric, are the spaces as well (length spaces)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/215592",
+  "module": "OMAStatements.S_mo_215592",
+  "file": "statements/mo-215592.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-215592.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ and $Y$ be two complete proper length spaces, $x \\in X$ and $y \\in Y$. Assume for every $r>0$ the closed balls $\\overline{B_r(x)}$ and $\\overline{B_r(y)}$ are isometric. \n\nDoes there exist an isometry $X \\to Y$? \n\nRemark: If you add that the isometries between the balls all map $x$ to $y$, you get a pointed isometry between $(X,x)$ and $(Y,y)$.\n\nDefinitions: A metric space is called proper if all closed balls are compact. A metric space is called length space if the distance of two points equals the infimum of the length of curves connecting these points, i.e. $d(x,y) = \\inf \\{ L(c) \\mid c(0) = x, c(1) = y\\}$. \n\nIn fact, for a complete length space, this infimum is a minimum.",
+  "lean": "theorem main :\n    ∀ (X Y : Type u) [MetricSpace X] [MetricSpace Y] [CompleteSpace X] [CompleteSpace Y]\n      [ProperSpace X] [ProperSpace Y] (x : X) (y : Y),\n      IsLengthSpace X → IsLengthSpace Y →\n      (∀ r : ℝ, 0 < r → Nonempty (Metric.closedBall x r ≃ᵢ Metric.closedBall y r)) →\n      Nonempty (X ≃ᵢ Y)",
+  "solution": {
+    "problem_id": "mo-215592",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223031",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T00:50:56.916055+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:04:22Z"
+}

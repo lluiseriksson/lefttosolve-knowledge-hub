@@ -1,0 +1,36 @@
+{
+  "id": "mo-297498",
+  "title": "Non-measurability of time integral of non-jointly measurable process",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/297498",
+  "module": "OMAStatements.S_mo_297498",
+  "file": "statements/mo-297498.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-297498.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm teaching a seminar on probability theory and I want to motivate why joint measurability of a stochastic process is important. The following seems to be the canonical counterexample for a process that is not jointly measurable\n(see Section 19.5 of the book Counterexamples in Probability by Stoyanov (1987)).\n\nLet $X=(X_t)_{t\\in [0,1]}$ be a stochastic process consisting of mutually independent random variables with zero mean and unit variance. We can show that $X$ cannot be jointly measurable, i.e. when regarded as a map \n$\\Omega \\times [0,1]\\to \\mathbb{R}$. However, by a discussion in Probability With a View Towards Statistics by Hoffman-Jorgensen, there is a version $\\tilde X$ of $X$ with Lebesgue-measurable sample paths. In that book, version is defined as follows (paraphrased):\n\n Let $X,\\tilde X: \\Omega\\to S^T$ be $\\mathcal{F}$/$\\Sigma^T$-measurable maps defined on a probability space $(\\Omega,\\mathcal{F},\\mathbb{P})$, where $(S,\\Sigma)$ is a measurable space and $T$ an index set. Then $\\tilde X$ is said to be a version of $X$ if they are equal in law, i.e. $\\mathcal{L}_X=\\mathcal{L}_{\\tilde X}$, where $\\mathcal{L}_X=X_*\\mathbb{P}$, $\\mathcal{L}_{\\tilde X}=\\tilde …",
+  "lean": "theorem main : ∀ (Ω : Type) (m : MeasurableSpace Ω) (Q : @Measure Ω m),\n    @IsProbabilityMeasure Ω m Q →\n    ∀ (X Y : Ω → Time → ℝ),\n      @Measurable Ω (Time → ℝ) m _ X → @Measurable Ω (Time → ℝ) m _ Y →\n      (∀ t, @CenteredUnit Ω m Q (fun ω => X ω t)) →\n      @iIndepFun Ω Time m (fun _ => ℝ) (fun _ => inferInstance) (fun t ω => X ω t) Q →\n      Measure.map X Q = Measure.map Y Q →\n      (∀ ω, NullMeasurable (Y ω) (volume : Measure Time) ∧ Integrable (Y ω) (volume : Measure Time)) →\n      ¬ @Measurable Ω ℝ m _ (fun ω => ∫ t, Y ω t ∂(volume : Measure Time))",
+  "solution": {
+    "problem_id": "mo-297498",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223137",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T00:54:27.774788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:04:17Z"
+}

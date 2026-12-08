@@ -1,0 +1,36 @@
+{
+  "id": "mo-284204",
+  "title": "Looking for an automorphism constructed from Hopf algebraic data",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/284204",
+  "module": "OMAStatements.S_mo_284204",
+  "file": "statements/mo-284204.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-284204.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am in an automorphism quest.\n\nLet $H$ be a quasitrianglar Hopf Algebra with R-matrix $\\mathcal{R} \\in H \\otimes H$. I know that $\\mathcal{R}_{21}^{-1 }$ is a solution of the Yang Baxter equation and \n$$\\mathcal{R}_{21}^{-1} \\Delta \\mathcal{R}_{21} = \\Delta^{op}.$$\nLet $\\cdotp$ be multiplication law on $H^{\\star}$ defined as :\n\\begin{equation}\n\\label{eq1}\n\\alpha \\cdotp \\beta = \\langle \\alpha_{(1)} \\otimes \\beta_{(1)}, \\mathcal{R} \\rangle \\alpha_{(2)} \\star \\beta_{(2)}\n\\end{equation}\nWith $\\star$ the convolution product and $\\Delta^{\\star} (\\alpha) = \\alpha_{(1)} \\otimes \\beta_{(2)}$ the comultiplication on $H^{\\star}$ dual to the multiplication on $H$.\nThe following exchange relation is true : \n$$\n\\beta \\cdotp \\alpha = \\langle \\alpha_{(1)} \\otimes \\beta_{(1)} R\\rangle \\langle \\alpha_{(3)} \\otimes \\beta_{(3)} \\mathcal{R}_{21}^{-1} \\rangle \\alpha_{(2)} \\star \\beta_{(2)}\n$$\n\nThe preceding exchange relation is invariant by the substitution $\\mathcal{R}_{12} \\rightarrow \\mathcal{R}_{21}^{-1}$. This strongly indicates that the algebras obtained by choosing $\\mathcal{R}_{12}$ or $\\mathcal{R}_{21}^{-1}$ in the definition of $\\cdotp$ are isomorphic. \n\nHow can I find such an isomorphism ? …",
+  "lean": "theorem main :\n    ∀ {k H : Type} [Field k] [Ring H] [HopfAlgebra k H] [Module.Finite k H]\n      (q : Quasitriangular k H),\n      let R₂₁Inv : H ⊗[k] H := Algebra.TensorProduct.comm k H H q.RInv\n      ∃ e : Module.Dual k H ≃ₗ[k] Module.Dual k H,\n        e (Coalgebra.counit (R := k) (A := H)) = Coalgebra.counit (R := k) (A := H) ∧\n        ∀ α β : Module.Dual k H,\n          e (twistedMul k H q.R α β) = twistedMul k H R₂₁Inv (e α) (e β)",
+  "solution": {
+    "problem_id": "mo-284204",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221372",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T19:33:28.630239+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:04:35Z"
+}

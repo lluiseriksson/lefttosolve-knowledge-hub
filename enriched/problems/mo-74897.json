@@ -1,0 +1,37 @@
+{
+  "id": "mo-74897",
+  "title": "When can we tell if PROPs, Algebraic Theories, etc. are faithfully detected in a given category?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/74897",
+  "module": "OMAStatements.S_mo_74897",
+  "file": "statements/mo-74897.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-74897.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in understanding a certain phenomenon. I am hoping this sort of problem has been studied before, but I don't know the proper terminology and am having trouble finding answers. I am going to describe a baby case for a PROP, but the same basic question makes sense in many other contexts such as universal algebra, operads, etc. \n\nSuppose that I have a symmetric monoidal category A which I understand fairly well, by which I mean I have at my disposal a nice (finite) presentation of it. For example A could be the universal PROP for commutative Frobenius algebras, so that symmetric monoidal functors from A into a another symmetric monoidal category C are the same as commutative Frobenius algebras in C. For example C could be the category of finite dimensional vector spaces of a field k. In that case such functors are the same as commutative Frobenius algebras over k. \n\nNow I can ask: When is A faithfully represented in C?\n\nThis really could be interpreted in two ways. First we could ask if there is a single faithful representation of A in C, i.e. a faithful functor from A to C. This means that there is a single Frobenius algebra c in C which can detect morphisms in A. In …",
+  "lean": "theorem main :\n    (diagram Diagram.sphere : PresentedHom Wire.empty Wire.empty) ≠ diagram Diagram.twoSpheres ∧\n    (∀ A : FrobeniusObject (FGModuleCat (ZMod 2)),\n      PresentedHom.interpret A (diagram Diagram.sphere) =\n        PresentedHom.interpret A (diagram Diagram.twoSpheres)) ∧\n    Nonempty (FrobeniusObject (FGModuleCat (ZMod 2)))",
+  "solution": {
+    "problem_id": "mo-74897",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215967",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:11:58.936934+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:04:38Z"
+}

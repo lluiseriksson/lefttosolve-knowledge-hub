@@ -1,0 +1,37 @@
+{
+  "id": "mo-323527",
+  "title": "A special connected subset of the Cantor fan",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/323527",
+  "module": "OMAStatements.S_mo_323527",
+  "file": "statements/mo-323527.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323527.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a dense connected subset $X$ of the Cantor fan $$(C\\times [0,1])/(C\\times \\{1\\})$$ such that for every two connected subsets $X_1,X_2\\subseteq X$, the intersection $X_1\\cap X_2$ is connected?\n\nThis would produce a counterexample to Problem 76 in the Houston Problem Book, which is still open I think.\n\nNote that $X$ minus the vertex point must be totally disconnected, having only one point in each blade of the fan. I constructed a connected set with this property by taking the complete Erdös space in the Cantor fan, and moving its points up and down the blades using a sin function to make it dense.\n\nThe Continuum Hypothesis may be necessary to construct an example. For if $X$ is an example then for every two dense connected subsets $X_1,X_2\\subseteq X$ we must have $|X_1\\cap X_2|>1$. Essentially the only example I know like this comes from Miller's biconnected set, which needs the Continuum Hypothesis.",
+  "lean": "theorem main :\n    ∃ X : Set CantorFan, IsConnected X ∧ Dense X ∧\n      ∀ A B : Set CantorFan, A ⊆ X → B ⊆ X → IsConnected A → IsConnected B →\n        IsPreconnected (A ∩ B)",
+  "solution": {
+    "problem_id": "mo-323527",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223044",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T00:50:50.827042+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:04:29Z"
+}

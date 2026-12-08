@@ -1,0 +1,37 @@
+{
+  "id": "mo-412961",
+  "title": "Regularity of $|u|^{\\alpha}$ when $u$ is Schwartz",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/412961",
+  "module": "OMAStatements.S_mo_412961",
+  "file": "statements/mo-412961.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-412961.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $0<\\alpha<1$. Let $D_x^{\\alpha}$ denote the Fourier multiplier given by $\\xi\\to |\\xi|^{\\alpha}$. Suppose $u:\\mathbb{R}^d\\to\\mathbb{C}$ is Schwartz (or even just smooth with compact support). What kind of \"regularity\" does $D_x^{\\alpha}|u|^{\\alpha}$ have? Specifically, I'm interested in knowing if $|u|^{\\alpha}$ belongs to the Sobolev space $W^{\\alpha,p}$.\n\nI found something slightly weaker in a paper on NLS due to Visan, https://arxiv.org/pdf/math/0508298.pdf . In appendix A, they have a proposition which proves the following:\n\nLet $F$ be Holder continuous of order $0<\\alpha<1.$ Then for every $0<\\sigma<\\alpha$, $1<p<\\infty$, and $\\frac{\\sigma}{\\alpha}<s<1$, we have\n\n$$\n\\|D_x^{\\sigma}F(u)\\|_{p}\\lesssim \\||u|^{\\alpha-\\frac{\\sigma}{s}}\\|_{p_1}\\|D_x^{s}u\\|_{\\frac{\\sigma}{s}p_2}^{\\frac{\\sigma}{s}}\n$$\nwhere $\\frac{1}{p}=\\frac{1}{p_1}+\\frac{1}{p_2}$ and $(1-\\frac{\\sigma}{\\alpha s})p_1>1.$\n\nIs anything known at the endpoint $\\alpha=\\sigma$ and $s=1$? In particular, do we have a bound of the form\n$$\n\\|D_x^{\\alpha}F(u)\\|_{p}\\lesssim \\|D_x^1u\\|_{\\alpha p}^{\\alpha}\n$$\nor something close to this?",
+  "lean": "theorem main :\n    ∃ (α p C : ℝ),\n      0 < α ∧ α < 1 ∧ 1 < p ∧ 1 ≤ α * p ∧ 0 < C ∧\n      ∀ (F : ℂ → ℂ),\n        ContDiff ℝ ∞ F →\n        F 0 = 0 →\n        (∀ z w : ℂ, ‖F z - F w‖ ≤ ‖z - w‖ ^ α) →\n        ∀ (u : ℝ → ℂ),\n          ContDiff ℝ ∞ u →\n          HasCompactSupport u →\n          eLpNorm (rieszDeriv α (F ∘ u)) (ENNReal.ofReal p) volume ≤\n            ENNReal.ofReal C * (eLpNorm (rieszDeriv 1 u) (ENNReal.ofReal (α * p)) volume) ^ α",
+  "solution": {
+    "problem_id": "mo-412961",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187191",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T00:50:51.010458+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:04:26Z"
+}

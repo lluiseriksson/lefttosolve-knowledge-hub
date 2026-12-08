@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2112.04275",
+  "title": "Alternating $N$-expansions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2112.04275",
+  "module": "OMAStatements.S_arxiv_2112_04275",
+  "file": "statements/arxiv-2112.04275.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2112.04275.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For other cases we have a more implicit expression that we conjecture gives the invariant density.\n\nWe introduce a family of maps generating continued fractions where the digit $1$ in the numerator is replaced cyclically by some given non-negative integers $(N_1,\\ldots,N_m)$. We prove the convergence of the given algorithm, and study the underlying dynamical system generating such expansions. We prove the existence of a unique absolutely continuous invariant ergodic measure. In special cases, we are able to build the natural extension and give an explicit expression of the invariant measure. For these cases, we formulate a Doeblin-Lenstra type theorem. For other cases we have a more implicit expression that we conjecture gives the invariant density. This conjecture is supported by simulations. For the simulations we use a method that gives us a smooth approximation in every iteration.",
+  "lean": "theorem main : ∀ a₁ a₂ N : ℕ, 0 < N →\n    (∀ x : ℝ, 0 ≤ x →\n      ∫ y in (a₂ : ℝ)..(a₂ : ℝ) + 1, planarDensity N x y = marginal N a₂ x) ∧\n    (∫ x in (a₁ : ℝ)..(a₁ : ℝ) + 1, ∫ y in (a₂ : ℝ)..(a₂ : ℝ) + 1, planarDensity N x y)\n      = logConst N a₁ a₂ ∧\n    ((∫ x in (a₁ : ℝ)..(a₁ : ℝ) + 1, ∫ y in (a₂ : ℝ)..(a₂ : ℝ) + 1, planarDensity N x y) +\n      ∫ x in (a₂ : ℝ)..(a₂ : ℝ) + 1, ∫ y in (a₁ : ℝ)..(a₁ : ℝ) + 1, planarDensity N x y)\n      = 2 * logConst N a₁ a₂ ∧\n    ((∫ x in (a₁ : ℝ)..(a₁ : ℝ) + 1, marginal N a₂ x) +\n      ∫ x in (a₂ : ℝ)..(a₂ : ℝ) + 1, marginal N a₁ x) = 2 * logConst N a₁ a₂",
+  "solution": {
+    "problem_id": "arxiv-2112.04275",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/127065",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-07T20:55:50.830947+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:04:32Z"
+}
