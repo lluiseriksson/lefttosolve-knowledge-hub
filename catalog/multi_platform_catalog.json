@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-08T07:10:13Z",
-  "cycle": 6,
+  "updated_utc": "2026-12-08T07:53:36Z",
+  "cycle": 7,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,52 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2327,
-        "projects": 1754
+        "results": 2328,
+        "projects": 1755
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000038",
+          "title": "A quantitative strengthening of Bush's bound for strength-three covering arrays",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "Justus42/combinatorics-lean",
+          "trust": "high",
+          "published_at": "2026-12-08T07:30:56Z",
+          "abstract": "A covering array CA(N; t, k, q) is an N x k array over q symbols in which, on any t columns, every one of the q^t assignments occurs in some row; so N >= q^t for 1 <= t <= k and q >= 2, with equality exactly for an orthogonal array of index one. For odd q >= 3, Bush (1952) showed",
+          "theorem_names": [
+            "BushExcess.parity_lemma",
+            "BushExcess.coupling_bound",
+            "BushExcess.theoremA_finite",
+            "BushExcess.theoremA_limit",
+            "BushExcess.corollaryB",
+            "BushExcess.theoremD"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "coding",
+            "design",
+            "extremal",
+            "prime",
+            "ring"
+          ],
+          "matched_repos": [
+            "row-sums-method-not-theorem-v2",
+            "unary-tracker-t-count-lower-bounds",
+            "erdos-723-projective-plane-kernels",
+            "coding-theory-delsarte-ml-geometry",
+            "grid-nogo-combinatorial-certificates-v2",
+            "hypercube-two-parity-conjecture"
+          ],
+          "top_repo_score": 14,
+          "priority_score": 110
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-08-000037",
@@ -1406,31 +1448,6 @@
           ],
           "top_repo_score": 12,
           "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-07-000063",
-          "title": "The He–Tang inequality for hyperbolic densities",
-          "arxiv_cats": [
-            "math.CV"
-          ],
-          "repository": "QuanyuTang/he-tang-hyperbolic-density-Palomar",
-          "trust": "high",
-          "published_at": "2026-12-07T18:39:09Z",
-          "abstract": "For two simply connected subdomains of a hyperbolic plane domain H, the sum of the Poincaré densities of H and the component of their intersection at a common point is bounded above by the sum of the Poincaré densities of the two subdomains at that point.",
-          "theorem_names": [
-            "HeTang.ambient_additive"
-          ],
-          "domains": [],
-          "matched_keywords": [],
-          "matched_repos": [
-            "direct-sum-spectral-fanout-memory-v2",
-            "erdos128-matching-intersection",
-            "iterated-sum-product-dimension-v2",
-            "vinogradov-two-source-extractors-certificates"
-          ],
-          "top_repo_score": 5,
-          "priority_score": 50
         }
       ]
     },

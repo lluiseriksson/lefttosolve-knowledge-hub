@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #6
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #7
 
-- **Updated (UTC):** `2026-12-08T07:10:13Z`
+- **Updated (UTC):** `2026-12-08T07:53:36Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,192,658` thms / `289,783` defs / `23,827,986` edges | `2026-12-08T04:45:45.544252+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,327` results across `1,754` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,328` results across `1,755` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,7 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-08` | `PALOMAR-2026-12-08-000038` | `high` | `row-sums-method-not-theorem-v2`, `unary-tracker-t-count-lower-bounds`, `erdos-723-projective-plane-kernels` | A quantitative strengthening of Bush's bound for strength-three covering arrays |
 | `2026-12-08` | `PALOMAR-2026-12-08-000037` | `high` | `exact-2d-su2-wilson-evaluation-v2`, `number-theory-explicit-envelopes`, `physmath-knowledge-tree` | W(3,9) = 77: a Lean proof of a van der Waerden number |
 | `2026-12-08` | `PALOMAR-2026-12-07-000004` | `high` | `quantum-entropic-metric-geometry`, `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `erdos-19-efl-linear-colorings` | On the Inexpressibility of Maximum Latency in TPTL and LHA |
 | `2026-12-08` | `PALOMAR-2026-12-08-000036` | `high` | `det-matrix-product-verification-certificates`, `finite-free-otto-villani`, `lean-transfer-matrix` | Listing all integer matrices with a prescribed row Gram |
@@ -31,7 +32,6 @@
 | `2026-12-08` | `PALOMAR-2026-12-08-000027` | `high` | `quantum-unitary-channel-entanglement-antidistinguishability`, `quantum-cloning-estimation-geometry`, `quantum-coherence-resource-geometry` | Exact independent single-qubit unitary control in arbitrarily large quantum registers |
 | `2026-12-08` | `PALOMAR-2026-12-08-000026` | `high` | `hadwiger-3d-quantitative-stability-and-sharp-regimes`, `reinhardt-quantitative-stability-and-bernstein-audit`, `jsp-000853-set-mappings` | Sharp bounds and extremal configurations for divisible-sum-free sets in the upper hal |
 | `2026-12-08` | `PALOMAR-2026-12-08-000025` | `high` | `extension-complexity-nonadditivity-certificates`, `strassen-spectral-profile-certificates-v2`, `extension-complexity-cartesian-certificates` | A Group of Voters Can Manipulate the Banks Set |
-| `2026-12-08` | `PALOMAR-2026-12-08-000024` | `high` | `vinogradov-two-source-extractors-certificates`, `biased-graph-lorentzian-wall-chasm`, `exact-eigenvalue-localization-spread-polynomial-root-geometry` | Inverse-Contraction Recurrences and Root Elections |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
