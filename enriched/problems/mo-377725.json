@@ -1,0 +1,36 @@
+{
+  "id": "mo-377725",
+  "title": "Is the regular representation of a fusion ring a direct sum of all its irreducible representations?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/377725",
+  "module": "OMAStatements.S_mo_377725",
+  "file": "statements/mo-377725.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377725.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For groups, the regular representation contains each irrep with multiplicity equal to the irrep's dimension.\n\nFor (not necessarily commutative) fusion rings, is there any analogous statement for the regular representation (= fusion matrix)?",
+  "lean": "theorem main : ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (A : Type) [Ring A] [Algebra ℂ A]\n    (b : Module.Basis ι ℂ A) (N : ι → ι → ι → ℕ) (σ : ι → ι) (i0 : ι),\n    b i0 = 1 →\n    (∀ i j, b i * b j = ∑ k, (N i j k : ℂ) • b k) →\n    (∀ i, σ (σ i) = i) →\n    (∀ i j, N i j i0 = if i = σ j then 1 else 0) →\n    (∀ i j k, N i j k = N (σ j) (σ i) (σ k)) →\n    IsSemisimpleRing A ∧\n      ∃ (n : ℕ) (d : Fin n → ℕ), (∀ i, 0 < d i) ∧\n        Nonempty (A ≃ₐ[ℂ] Π i, Matrix (Fin (d i)) (Fin (d i)) ℂ)",
+  "solution": {
+    "problem_id": "mo-377725",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229258",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T20:54:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:58:59Z"
+}

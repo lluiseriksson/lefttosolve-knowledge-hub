@@ -1,0 +1,36 @@
+{
+  "id": "mo-184818",
+  "title": "A 1-D random variable from a random distribution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/184818",
+  "module": "OMAStatements.S_mo_184818",
+  "file": "statements/mo-184818.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-184818.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a random variable $X$ that is drawn from the pdf\n$$\nf(x; \\mu, \\sigma, \\sigma_{\\mu}, \\sigma_{\\sigma}) = \\int_{-\\infty}^{\\infty} \\int_{-\\infty}^{\\infty} \\frac{1}{|\\hat{\\sigma}|\\sqrt{2\\pi }} \\frac{1}{ \\sigma_\\mu\\sqrt{2\\pi}} \\frac{1}{\\sigma_{\\sigma}\\sqrt{2\\pi }} e^{\\frac{-(x-\\hat{\\mu})^2}{2 \\hat{\\sigma}^2}}e^{\\frac{-(\\hat{\\mu}-\\mu)^2}{2\\sigma_{\\mu}^2}} e^{\\frac{-(\\hat{\\sigma}-\\sigma)^2}{2\\sigma_{\\sigma}^2}} d \\hat{\\sigma} d\\hat{\\mu},\n$$\n(with a proper normalization constant).\n\nIn essence, I first draw $\\hat{\\mu}$ from $\\mathcal{N}(\\mu, \\sigma_{\\mu})$ and draw $\\hat{\\sigma}$ from $\\mathcal{N}(\\sigma, \\sigma_{\\sigma})$, and then I draw $X$ from the distribution $\\mathcal{N}(\\hat{\\mu},|\\hat{\\sigma}|)$. \n\nIn general I have not seen much about the problem of random variables drawn from random distributions, and have a number of basic questions about this situation:\n\n• Is the pdf given above the right function to describe the situation under it?\n\n• Is this pdf a known distribution, or can it be manipulated into a known form?\n\n• What are the moments of this function?\n\n• Is there any way to find/estimate the values $\\sigma_{\\mu}$ and $\\sigma_{\\sigma}$?\n\nReally any information about …",
+  "lean": "theorem main : ∀ μ σ sμ sσ : ℝ, 0 < sμ → 0 < sσ →\n    (∀ x, 0 ≤ mixPDF μ σ sμ sσ x) ∧\n    MeasureTheory.Integrable (mixPDF μ σ sμ sσ) ∧\n    ∫ x, mixPDF μ σ sμ sσ x = 1 ∧\n    MeasureTheory.Integrable (fun x => x * mixPDF μ σ sμ sσ x) ∧\n    ∫ x, x * mixPDF μ σ sμ sσ x = μ ∧\n    MeasureTheory.Integrable (fun x => x ^ 2 * mixPDF μ σ sμ sσ x) ∧\n    ∫ x, x ^ 2 * mixPDF μ σ sμ sσ x = μ ^ 2 + sμ ^ 2 + σ ^ 2 + sσ ^ 2",
+  "solution": {
+    "problem_id": "mo-184818",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229223",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T20:51:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T20:59:05Z"
+}
