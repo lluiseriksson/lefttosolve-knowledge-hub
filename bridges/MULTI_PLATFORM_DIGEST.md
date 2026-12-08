@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #26
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #27
 
-- **Updated (UTC):** `2026-12-08T20:24:19Z`
+- **Updated (UTC):** `2026-12-08T21:03:09Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,207,874` thms / `293,503` defs / `24,166,971` edges | `2026-12-08T19:45:54.888627+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,358` results across `1,780` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,360` results across `1,781` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-08` | `PALOMAR-2026-12-08-000070` | `high` | `spectral-graph-extremal-geometry`, `alternating-product-free-kernels`, `biased-graph-lorentzian-wall-chasm` | Green's Open Problem 15 (3-AP-Free Lipschitz Integer Graph) |
+| `2026-12-08` | `PALOMAR-2026-12-08-000069` | `high` | `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `affine-subspace-exact-q8`, `choi-tensor-power-positivity-and-indecomposability` | Period lambda(k) modulo k for integer sequences with e.g.f. G(exp(x) - 1): conjecture |
 | `2026-12-08` | `PALOMAR-2026-12-08-000068` | `high` | `equiangular-lines-sharp-fixed-angle-families`, `number-theory-explicit-envelopes`, `erdos-36-minimum-overlap` | OEIS A394429: the map x -> A257850(x) + A257297(x) has infinitely many cycles of each |
 | `2026-12-08` | `PALOMAR-2026-12-08-000067` | `high` | `erdos-19-efl-linear-colorings`, `freiman-lev-restricted-sumsets`, `green-problem-22-certified-ramsey-v2` | Green's Open Problem 25 (Upper Bound) |
 | `2026-12-08` | `PALOMAR-2026-12-08-000066` | `high` | `erdos-36-minimum-overlap`, `erdos-128-one-fortieth`, `erdos-723-projective-plane-kernels` | Erdős Problem 21: exact value f(3) = 6 |
@@ -30,8 +32,6 @@
 | `2026-12-08` | `PALOMAR-2026-12-08-000058` | `high` | `one-amos-three-sites-v2`, `orthogonal-povm-born-rigidity-v2`, `erdos-101-four-collinear-barriers` | A spaceship of speed c/5 in the Life-like rule B37/S2378 |
 | `2026-12-08` | `PALOMAR-2026-12-08-000057` | `high` | `erdos-128-one-fortieth`, `erdos-12-divisibility-barriers`, `erdos-107-happy-ending-chirotope-barriers` | Erdős Problem 935, parts (i) and (iii), from the abc conjecture |
 | `2026-12-08` | `PALOMAR-2026-12-08-000056` | `high` | `erdos-222-two-squares-gap-barriers`, `affine-subspace-even-quadratic`, `choi-tensor-power-positivity-and-indecomposability` | OEIS A000224: solved cases of Ordowski's conjecture on the number of squares mod n |
-| `2026-12-08` | `PALOMAR-2026-12-08-000055` | `high` | `one-amos-three-sites-v2`, `hypercube-two-parity-conjecture`, `jsp-000912-divisor-ratio-sum` | OEIS A091468: Stephan's formula for unlabeled alternating octopuses |
-| `2026-12-08` | `PALOMAR-2026-12-08-000054` | `high` | `erdos-222-two-squares-gap-barriers`, `three-gap-renyi-spectrum-v2`, `covering-spectral-gap-dichotomy` | The gap-vertex number of generalized Petersen graphs |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
@@ -58,8 +58,8 @@
 
 ## DeepMind `formal-papers` Recent Activity
 
+- `2026-12-08T20:48:16` (`df5466c191`): ci: switch to 96-core runner, unify cache fetcher (--lazy/--strict), and simplify CI (#37)
 - `2026-12-08T14:58:53` (`658b2fbcb5`): Filter unused PaperLib modules, clarify README accuracy notes, and harden CI/audit checks
 - `2026-12-07T07:17:15` (`e40841e338`): check_annotations: sparse-checkout fallback fails silently on git < 2.45 (#6)
 - `2026-12-07T16:23:05` (`c28811be41`): docs(PaperLib): fix theorem name in DualDiscriminator module docstring (#34)
 - `2026-12-07T16:27:26` (`5f21eec943`): docs(README): clarify "Expect Mistakes" refers to formalizations
-- `2026-12-07T13:52:34` (`d081ab71d9`): Merge "docs(PaperLib): fix theorem name in BakerPixley module docstring (#29)" into release

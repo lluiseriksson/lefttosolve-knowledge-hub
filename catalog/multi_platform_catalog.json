@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-08T20:24:19Z",
-  "cycle": 26,
+  "updated_utc": "2026-12-08T21:03:09Z",
+  "cycle": 27,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,87 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2358,
-        "projects": 1780
+        "results": 2360,
+        "projects": 1781
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000070",
+          "title": "Green's Open Problem 15 (3-AP-Free Lipschitz Integer Graph)",
+          "arxiv_cats": [
+            "math.CO",
+            "math.NT"
+          ],
+          "repository": "miraleung/formal-conjectures-proofs",
+          "trust": "high",
+          "published_at": "2026-12-08T20:54:11Z",
+          "abstract": "Formal Lean 4 proof of Ben Green's Open Problem 15 (`Green15.green_15` in google-deepmind/formal-conjectures). The compared Challenge.lean theorem establishes the existential `∃ K : ℝ≥0, ∃ f : ℕ → ℤ, LipschitzWith K f ∧ ...` whose graph {(n, f(n))} in ℤ^2 contains no non-trivial ",
+          "theorem_names": [
+            "Green15.green_15"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "3-ap",
+            "arithmetic progression",
+            "graph",
+            "hall",
+            "lipschitz"
+          ],
+          "matched_repos": [
+            "spectral-graph-extremal-geometry",
+            "alternating-product-free-kernels",
+            "biased-graph-lorentzian-wall-chasm",
+            "finite-free-otto-villani",
+            "gauge-baryonic-graph-chasm",
+            "graph-operator-snf-duality-v2"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 89
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000069",
+          "title": "Period lambda(k) modulo k for integer sequences with e.g.f. G(exp(x) - 1): conjectures of P. Bala in OEIS A004123 and A301921",
+          "arxiv_cats": [
+            "math.NT",
+            "math.CO"
+          ],
+          "repository": "QuantQJ/palomar-oeis-a004123-a301921",
+          "trust": "high",
+          "published_at": "2026-12-08T20:31:12Z",
+          "abstract": "Let G be a power series with integer coefficients and a(n) = n! [x^n] G(exp(x) - 1). The formalization proves that for every integer k >= 1, a(n + lambda(k)) == a(n) (mod k) for all n >= e(k), where lambda(k) is the exponent of the group of units of Z/kZ (the Carmichael function,",
+          "theorem_names": [
+            "OeisA004123A301921.general",
+            "OeisA004123A301921.a004123_exists",
+            "OeisA004123A301921.a004123_periodic",
+            "OeisA004123A301921.a301921_exists",
+            "OeisA004123A301921.a301921_periodic"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "artin",
+            "continued fraction",
+            "group",
+            "prime"
+          ],
+          "matched_repos": [
+            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+            "affine-subspace-exact-q8",
+            "choi-tensor-power-positivity-and-indecomposability",
+            "jrs-antidistinguishability-all-n",
+            "respaldo-riemann-prime-resolvent",
+            "d4-ym-magic-isotropic-lambda"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 89
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-08-000068",
@@ -1416,73 +1493,6 @@
           ],
           "top_repo_score": 12,
           "priority_score": 110
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000031",
-          "title": "Linear independence of 1, log 2, (log 2)^2, and pi^2",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "hodori0719/linear-independence-log2-pi2",
-          "trust": "high",
-          "published_at": "2026-12-08T05:35:30Z",
-          "abstract": "Unconditional Lean 4 / Mathlib formalization of the linear independence of 1, log 2, (log 2)^2, and pi^2 over Q. The proof combines a weight-two Hermite-Pade matrix pencil, mod-p Lucas block diagonalization with kernel-checked LU factorizations and Bezout identities for non-vanis",
-          "theorem_names": [
-            "FourNum.one_log2_log2sq_pisq_linearIndependent"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic",
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "hilbert",
-            "matrix",
-            "operator",
-            "prime"
-          ],
-          "matched_repos": [
-            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
-            "matrix-isoperimetry-block-zeno-v2",
-            "matrix-logdet-means-resolvent-perron",
-            "noncommutative-trace-operator-mean-geometry",
-            "quantum-hedetniemi-operator-calculus",
-            "wigner-renyi-duality-hermite-mana-householder-magic"
-          ],
-          "top_repo_score": 16,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000030",
-          "title": "The minimum number of distinct circumradii for five points",
-          "arxiv_cats": [
-            "math.CO",
-            "math.MG"
-          ],
-          "repository": "CraigVG/erdos-831-lean",
-          "trust": "high",
-          "published_at": "2026-12-08T05:30:14Z",
-          "abstract": "Every five-point set in the real Euclidean plane with no three collinear and no four concyclic determines at least four distinct circumradii. A set attaining four proves that this is the minimum.",
-          "theorem_names": [
-            "Erdos831.Palomar.h_five"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos"
-          ],
-          "matched_repos": [
-            "erdos-101-four-collinear-barriers",
-            "erdos-36-minimum-overlap",
-            "jsp-000853-set-mappings",
-            "jsp-000935-euclidean-partition",
-            "erdos-1-sum-distinct-n9",
-            "erdos-723-projective-plane-kernels"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 80
         }
       ]
     },
@@ -3729,6 +3739,11 @@
       "formal_papers_has_yaml": true,
       "formal_papers_commits": [
         {
+          "sha": "df5466c191",
+          "date": "2026-12-08T20:48:16",
+          "message": "ci: switch to 96-core runner, unify cache fetcher (--lazy/--strict), and simplify CI (#37)"
+        },
+        {
           "sha": "658b2fbcb5",
           "date": "2026-12-08T14:58:53",
           "message": "Filter unused PaperLib modules, clarify README accuracy notes, and harden CI/audit checks"
@@ -3761,11 +3776,6 @@
         {
           "sha": "642cfe616f",
           "date": "2026-12-05T19:04:33",
-          "message": "Project import generated by Copybara."
-        },
-        {
-          "sha": "73c76b4ba5",
-          "date": "2026-12-04T22:43:36",
           "message": "Project import generated by Copybara."
         }
       ],
