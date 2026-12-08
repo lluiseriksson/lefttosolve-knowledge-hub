@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2002.03957",
+  "title": "On the cohomology groups of real Lagrangians in Calabi-Yau threefolds",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2002.03957",
+  "module": "OMAStatements.S_arxiv_2002_03957",
+  "file": "statements/arxiv-2002.03957.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2002.03957.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Furthermore, we show that the integral cohomology groups $H^j(\\breve{L}_{\\mathbb{R}},\\mathbb{Z})$ of $\\breve{L}_{\\mathbb{R}}$ are $2$-primary for $j \\neq 0,3$; we conjecture that this holds in much greater generality.\n\nThe quintic threefold $X$ is the most studied Calabi-Yau $3$-fold in the mathematics literature. In this paper, using Čech-to-derived spectral sequences, we investigate the mod $2$ and integral cohomology groups of a real Lagrangian $\\breve{L}_{\\mathbb{R}}$, obtained as the fixed locus of an anti-symplectic involution in the mirror to $X$. We show that $\\breve{L}_{\\mathbb{R}}$ is the disjoint union of a $3$-sphere and a rational homology sphere. Analysing the mod $2$ cohomology further, we deduce a correspondence between the mod $2$ Betti numbers of $\\breve{L}_{\\mathbb{R}}$ and certain counts of integral points on the base of a singular torus fibration on $X$. By work of Batyrev, this identifies the mod $2$ Betti numbers of $\\breve{L}_{\\mathbb{R}}$ with certain Hodge numbers of $X$. Furthermore, we show that the integral cohomology groups $H^j(\\breve{L}_{\\mathbb{R}},\\mathbb{Z})$ of $\\breve{L}_{\\mathbb{R}}$ are $2$-primary for $j \\neq 0,3$; we conjecture that this holds in much greater generality.",
+  "lean": "theorem main :\n    (faces 2).card = 10 ∧ Fintype.card (InteriorPoint 2) = 4 ∧\n    (faces 3).card = 10 ∧ Fintype.card (InteriorPoint 3) = 6",
+  "solution": {
+    "problem_id": "arxiv-2002.03957",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18937#proofs/arxiv-2002.03957.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T10:11:37.906046+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:30:35Z"
+}

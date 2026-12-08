@@ -1,0 +1,37 @@
+{
+  "id": "mo-281253",
+  "title": "the size of a down-set?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/281253",
+  "module": "OMAStatements.S_mo_281253",
+  "file": "statements/mo-281253.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281253.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm reading a research article lately, and got confused about a question. \nSo, the fundamental theorem of Kruskal and Katona states that if each set in a given set system $\\mathcal{A}$ has $k$ elements and $|\\mathcal{A}|=m$, then the lower shadow of $\\mathcal{A}$ is at least as large as the lower shadow of the initial segment of length $m$ of $N^{(k)}$ in the colex order. Here, $N^{(k)}$ is the family of all $k$-element sets of all the natural numbers. Then, the article mentioned that, as an easy consequence of this Kruskal-Katona theorem, we have the following lemma:\n\nIf $\\mathcal{F}$ is a down-set, $||\\mathcal{F}|| \\leq || \\mathcal{I}(|\\mathcal{F}|) ||$. Here, $\\mathcal{I}(m)$ is the initial segment of length $m$ of $N^{(<\\inf)}$ in the colex order. Here, $N^{(<\\inf)}$ is the family of all the finite subsets of all natural numbers. I did not see the reasoning behind this. Could anyone give me a hint of this? Many thanks for your time and attention.",
+  "lean": "theorem main : ∀ F I : Finset (Finset ℕ),\n    IsLowerSet (F : Set (Finset ℕ)) →\n    (∀ s ∈ I, ∀ t : Finset ℕ, toColex t < toColex s → t ∈ I) →\n    I.card = F.card →\n    ∑ A ∈ F, A.card ≤ ∑ A ∈ I, A.card",
+  "solution": {
+    "problem_id": "mo-281253",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/94571",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-06T17:23:07.500726+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:30:55Z"
+}

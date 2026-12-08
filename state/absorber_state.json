@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 473,
-  "last_cycle_utc": "2026-12-08T11:19:53Z",
-  "last_total_solved": 50398,
+  "cycles_run": 474,
+  "last_cycle_utc": "2026-12-08T11:34:49Z",
+  "last_total_solved": 50406,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16780,
+    "pending": 16783,
     "misstated": 1927,
     "known": 8495,
     "warmup": 82,
-    "step": 20021
+    "step": 20026
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -1077,6 +1077,7 @@
     "Conway99Graph.conway99Graph.R1.H2",
     "CramerConjecture.cramer_conjecture.R1.H2",
     "CramerConjecture.cramer_conjecture.R2.H1",
+    "CramerConjecture.cramer_conjecture.R2.H2.R1.H1",
     "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H1.R1.H2",
     "CramerConjecture.cramer_conjecture.variants.baker_harman_pintz.R1.H2",
     "CramerConjecture.cramer_conjecture.variants.conditional_rh",
@@ -7618,6 +7619,7 @@
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H3.R1.H4",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1",
+    "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1",
@@ -14731,6 +14733,7 @@
     "Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H1.R1.H4.R1.H1",
     "Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H1.R1.H4.R1.H2",
     "Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H1.R1.H4.R1.H3",
+    "Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H2.R1.H3",
     "Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4",
     "Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4.R1.H1",
     "Green14.W_3_15.R1.H2.R1.H3.R1.H2.R1.H4.R1.H2",
@@ -14744,6 +14747,7 @@
     "Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H2.R1.H3",
     "Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H2.R1.H4",
     "Green14.W_3_15.R2.H1",
+    "Green14.W_3_15.R2.H2.R2.H4.R1.H1",
     "Green14.W_3_15.R2.H2.R2.H4.R1.H2",
     "Green14.W_3_15.R2.H2.R2.H4.R1.H4",
     "Green14.W_3_16.R2.H1",
@@ -21724,6 +21728,7 @@
     "mo-160935",
     "mo-160949",
     "mo-161031",
+    "mo-161038",
     "mo-161087",
     "mo-161089",
     "mo-16110",
@@ -29099,6 +29104,7 @@
     "mo-385193",
     "mo-385193.R1.H1",
     "mo-385193.R1.H2",
+    "mo-385211",
     "mo-385215",
     "mo-385217",
     "mo-385349",
@@ -33420,6 +33426,7 @@
     "mo-503528",
     "mo-503550",
     "mo-503562",
+    "mo-503569",
     "mo-503572",
     "mo-503574",
     "mo-503589",
@@ -37731,6 +37738,7 @@
     "oeis-a103176",
     "oeis-a103225",
     "oeis-a103274.R1.H1",
+    "oeis-a103274.R1.H2.R1.H1",
     "oeis-a103287",
     "oeis-a103290",
     "oeis-a103513.R1.H1",
@@ -50654,21 +50662,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 374,
-      "utc": "2026-12-07T06:10:39Z",
-      "total_solved": 47577,
-      "new_absorbed": 3,
-      "enriched_now": 18,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 15534,
-        "misstated": 1927,
-        "known": 8280,
-        "warmup": 82,
-        "step": 18661
-      }
-    },
-    {
       "cycle": 375,
       "utc": "2026-12-07T06:22:21Z",
       "total_solved": 47653,
@@ -52151,6 +52144,21 @@
         "known": 8495,
         "warmup": 82,
         "step": 20021
+      }
+    },
+    {
+      "cycle": 474,
+      "utc": "2026-12-08T11:34:49Z",
+      "total_solved": 50406,
+      "new_absorbed": 8,
+      "enriched_now": 23,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16783,
+        "misstated": 1927,
+        "known": 8495,
+        "warmup": 82,
+        "step": 20026
       }
     }
   ]

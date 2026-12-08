@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.27799",
+  "title": "Relative Logarithmic AKSZ Descent on Joyce Generalized Corners",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.27799",
+  "module": "OMAStatements.S_arxiv_2609_27799",
+  "file": "statements/arxiv-2609.27799.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.27799.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "General nonlinear continuum pushforward, existence of the intrinsic multiplicative trace, and loop-level logarithmic graph integrals remain open.\n\nWe study resolution-independent relative logarithmic source complexes for AKSZ-BV-BFV theory on face-oriented Joyce manifolds with generalized corners. Under the geometric hypotheses (G1)-(G3), the Dupont-Panzer-Pym total relative logarithmic complexes of admitted smooth monoidal resolutions represent $j_!Ω_{X^\\circ}^\\bullet$ and carry the same compactly supported derived trace. The comparison is deliberately unfiltered: it identifies total relative cocycle classes through the common interior, but not individual resolved faces, separate BFV descendants, nonlinear mapping spaces, or absolute regularized integrals. For the intrinsic $b$-source ${}^{b}T[1]X$ we formulate the additional Stokes and transfer data needed to recover strict facewise structures. A multiplicative regularized Stokes trace system on Joyce's face category gives the presymplectic intrinsic BV-BFV identity and incidence descent. The finite datum (G4) is a linear subdivision/aggregation transfer criterion; (G5) is a separate cyclic field-level criterion for classical abelian BF theory. Neither is a general existence theorem, and no general strict multiplicative intrinsic trace is constructed here. We prove the …",
+  "lean": "theorem main :\n    (∀ v : ℤ × ℤ × ℤ, ∃ a b c d e, combination a b c d e = v) ∧\n    (2 • q₁ + q₃ = 2 • q₂ + q₄) ∧\n    (2 • q₁ + q₄ = q₂ + 2 • q₅) ∧\n    (∀ a b c d e : ℤ, combination a b c d e = 0 ↔\n      ∃! coeff : ℤ × ℤ,\n        a = 2 * coeff.1 + 2 * coeff.2 ∧\n        b = -2 * coeff.1 - coeff.2 ∧\n        c = coeff.1 ∧\n        d = -coeff.1 + coeff.2 ∧\n        e = -2 * coeff.2)",
+  "solution": {
+    "problem_id": "arxiv-2609.27799",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18897#proofs/arxiv-2609.27799.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T10:10:54.662249+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:30:43Z"
+}

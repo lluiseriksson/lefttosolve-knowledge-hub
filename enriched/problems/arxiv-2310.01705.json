@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2310.01705",
+  "title": "Obstructions to free periodicity and symmetric L-space knots",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 39,
+  "ref": "https://arxiv.org/abs/2310.01705",
+  "module": "OMAStatements.S_arxiv_2310_01705",
+  "file": "statements/arxiv-2310.01705.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2310.01705.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that any periodic or freely periodic L-space knot must be an iterated torus knot.\n\nWe investigate a polynomial factorization problem that naturally arises from Hartley's factorization condition on the Alexander polynomial of freely periodic knots. We give a number-theoretic interpretation of this factorization condition, which allows for efficient computation. As an application, we prove that any polynomial which is not a product of cyclotomic polynomials can be the Alexander polynomial of a freely p-periodic knot for only finitely many p. As a demonstration of the computational efficiency of these methods, we also show that the Alexander polynomial of any freely-periodic L-space knot with genus at most 16 must be a product of cyclotomic polynomials. We conjecture that any periodic or freely periodic L-space knot must be an iterated torus knot.",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (Δ : ℤ[X]), 2 ≤ n → IsHartley n Δ →\n      (∃ c : ℤ, |Δ.leadingCoeff| = c ^ n) ∧ (∃ d : ℤ, |Δ.coeff 0| = d ^ n)) ∧\n    (IsHartley 2 Δ₀ ∧\n      Δ₀ = f₁ * f₂ ∧\n      Δ₀.comp (X ^ 2) = (h₁ * h₂) * (h₁ * h₂).comp (-X) ∧\n      h₁ * h₂ = 2 * X ^ 6 - 3 * X ^ 5 - 2 * X ^ 4 + 7 * X ^ 3 - 2 * X ^ 2 - 3 * X + 2 ∧\n      f₁.comp (X ^ 2) = -(h₁ * h₁.comp (-X)) ∧\n      f₂.comp (X ^ 2) = -(h₂ * h₂.comp (-X)) ∧\n      (¬ ∃ g : ℤ[X], f₁.comp (X ^ 2) = g * g.comp (-X)) ∧\n      (¬ ∃ g : ℤ[X], f₂.comp (X ^ 2) = g * g.comp (-X)))",
+  "solution": {
+    "problem_id": "arxiv-2310.01705",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/96888",
+    "points": 39,
+    "contributors": null,
+    "created_at": "2026-12-06T20:26:36.476379+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:30:45Z"
+}

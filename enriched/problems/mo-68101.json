@@ -1,0 +1,36 @@
+{
+  "id": "mo-68101",
+  "title": "p-groups realisable as 1+J,where J is a nilpotent finite F-Algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/68101",
+  "module": "OMAStatements.S_mo_68101",
+  "file": "statements/mo-68101.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-68101.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There is a functor F: {finite nilpotent Algebra over a finite field F} -> {finite p-groups}\nsending J to 1+J.(You can think of J as the Jacobsonradical of 1F+J) and sending f:A->B to F(f):1+A -> 1+B with F(f)(1+a)=1+f(b).\nI want to know which classes of p-groups are realisable as 1+J and maybe if you see some interesting properties of the functor F.\nFor example if J^2 = 0,then G=1+J is elementary abelian and if J^3=0 then G=1+J is special.\nSuch realisations could be interesting since,we have for example in general G' $\\leq $ 1+J^2 and a series 1+J $\\leq$ 1+J^2 ... $\\leq$ 1+J^k =0 and there it is known that the characters of 1+J are induced from linear characters of a subgroup 1+A where A is a subalgebra of J.",
+  "lean": "theorem main : ∀ (F : Type) [Field F] [Fintype F] (A : Type) [Ring A] [Algebra F A] [Finite A]\n    (J : NonUnitalSubalgebra F A), (∀ x ∈ J, IsNilpotent x) →\n    IsEmpty (onePlus J ≃* Multiplicative (ZMod 8))",
+  "solution": {
+    "problem_id": "mo-68101",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/95888",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-06T18:57:47.689954+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:30:50Z"
+}

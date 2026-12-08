@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1905.10319",
+  "title": "When is the $q$-multiplicity of a weight a power of $q$?",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 37,
+  "ref": "https://arxiv.org/abs/1905.10319",
+  "module": "OMAStatements.S_arxiv_1905_10319",
+  "file": "statements/arxiv-1905.10319.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1905.10319.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conclude by using these results to compute the associated $q$-multiplicity for the pairs of weights considered, and conjecture that in all cases the $q$-multiplicity of such pairs of weights is given by a power of $q$.\n\nBerenshtein and Zelevinskii provided an exhaustive list of pairs of weights $(λ,μ)$ of simple Lie algebras $\\mathfrak{g}$ (up to Dynkin diagram isomorphism) for which the multiplicity of the weight $μ$ in the representation of $\\mathfrak{g}$ with highest weight $λ$ is equal to one. Using Kostant's weight multiplicity formula we describe and enumerate the contributing terms to the multiplicity for subsets of these pairs of weights and show that, in these cases, the cardinality of these contributing sets is enumerated by (multiples of) Fibonacci numbers. We conclude by using these results to compute the associated $q$-multiplicity for the pairs of weights considered, and conjecture that in all cases the $q$-multiplicity of such pairs of weights is given by a power of $q$.",
+  "lean": "theorem main : ∀ (r : ℕ) (i j : Fin r), i < j →\n    kostantQ r (fun t => if i ≤ t ∧ t ≤ j then 1 else 0) =\n      Polynomial.X * (1 + Polynomial.X) ^ ((j : ℕ) - (i : ℕ))",
+  "solution": {
+    "problem_id": "arxiv-1905.10319",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/95975",
+    "points": 37,
+    "contributors": null,
+    "created_at": "2026-12-06T19:07:17.759098+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:30:48Z"
+}

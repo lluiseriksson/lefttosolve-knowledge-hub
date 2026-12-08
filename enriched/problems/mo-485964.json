@@ -1,0 +1,37 @@
+{
+  "id": "mo-485964",
+  "title": "Is there a structural way to show that Ridge regression is equal to a weighted average of lower dimensional models?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/485964",
+  "module": "OMAStatements.S_mo_485964",
+  "file": "statements/mo-485964.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-485964.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be an $n \\times k$ matrix. An interesting result of Leamer and Chamberlain (1976) establishes that the Ridge estimator satisfies the following identity\n\\begin{equation}\\label{eq:1}\n\\hat{\\beta}_\\lambda = (X'X + \\lambda I)^{-1} X' y = \\sum_{I \\subset 2^k} \\lambda^{k - |I|} \\frac{\\det X(I)' X(I) }{\\det X'X + \\lambda I} \\hat{\\beta}(I),\n\\end{equation}\nwhere $X(I)$ denotes the $n \\times |I|$ matrix of $X$ with column index in $I$ and $\\hat{\\beta}(I)$ is the corresponding OLS estimator based on the covariates in $I$.\n\nI was wondering if there is a structural way of proving this identity using the theory of determinantal processes? Specifically, consider the matrix $K = X(X'X + \\lambda)^{-1} X'$. Notice that $K y$ gives the predicted value of $y$ based on the Ridge estimator. It can be easily shown that the eigenvalues of $K$ are given by $\\mu_i/(\\mu_i + \\lambda) \\in [0,1]$, where $\\mu_j$ are the eigenvalues of $X'X$. Hence $K$ defines a determinantal process.\n\nLet $U D (D + \\lambda I)^{-1} U'$ be the singular value decomposition of $K$, and similarly let $U U'$ be the decomposition of $X (X'X)^{-1} X'$. A way to sample from this process $K$ is to first select covariate $i$ with …",
+  "lean": "theorem main : ∀ (n k : ℕ) (X : Matrix (Fin n) (Fin k) ℝ) (y : Fin n → ℝ) (lam : ℝ), 0 < lam →\n    (∀ S : Finset (Fin k), 0 ≤ weight X lam S) ∧\n    ∑ S : Finset (Fin k), weight X lam S = 1 ∧\n    ridge X y lam = ∑ S : Finset (Fin k), weight X lam S • subsetOLS X y S",
+  "solution": {
+    "problem_id": "mo-485964",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206208",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:12:03.87677+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:30:21Z"
+}

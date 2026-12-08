@@ -1,0 +1,36 @@
+{
+  "id": "mo-385211",
+  "title": "Foundational question: to nonunitial commutative rings correspond to schemes?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/385211",
+  "module": "OMAStatements.S_mo_385211",
+  "file": "statements/mo-385211.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385211.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Affine schemes correspond to unitial commutative rings, of course.\n\nFurther, let us draw upon the Gelfand correspondence, where commutative $C^*$-algebras are dual to compact hausdorff spaces. If we lax the condition that these $C^*$-algebras be unitial, then then the correspondence is with locally compact hausdorff spaces instead. The functionals on a locally compact hausdorff space are required to have compact support.\n\nMy question:\n\nIs there a way of viewing general schemes as corresponding to unitless rings, in a way extending the correspondence between rings and affine schemes?\n\nThe proposed correspondence would be this: write a scheme $X$ as a filtered colimit of affine schemes $\\text{colim}_I X_i$. Then consider $\\text{lim}_I \\mathcal{O}_{X_i}(X_i)$ in the category of $\\textit{unitless}$ rings.\n\nI have slight suspicions that this approach works, given that projective space has simply a field as its global sections.\n\nPerhaps there is some necessary condition on the maps, such as locally unit preserving. And for that matter, what is the new definition of prime ideal? It would seem that we want all primes to be proper still, but usually that is related to $1 \\notin …",
+  "lean": "theorem main : ¬ Nonempty (Scheme.{u} ≌ UnitlessCommRingᵒᵖ)",
+  "solution": {
+    "problem_id": "mo-385211",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with claude-sonnet-5-5 subagents",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226652",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T11:18:49.152516+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:30:19Z"
+}

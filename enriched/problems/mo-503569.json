@@ -1,0 +1,37 @@
+{
+  "id": "mo-503569",
+  "title": "Finite index subgroups of transcendental Galois groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/503569",
+  "module": "OMAStatements.S_mo_503569",
+  "file": "statements/mo-503569.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503569.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $K/k$ is a transcendental field extension with both fields algebraically closed (I'm most interested in the case when $\\text{char}(k) > 0$). Consider the automorphism group $G = \\text{Aut}(K/k)$. In this setup, we know that $K^G = k$. My question is: does $G$ have any proper subgroups of finite index?\n\nSince $k$ is algebraically closed, we have automatically that if $H \\subset G$ has finite index, then $K^H = k$. But since there need not be a Galois correspondence between fixed fields and subgroups of $G$, this alone does not necessarily imply that $H = G$.",
+  "lean": "theorem main : ∀ (k : Type u) (K : Type v) [Field k] [Field K] [Algebra k K]\n    [IsAlgClosed k] [IsAlgClosed K], ¬ Algebra.IsAlgebraic k K →\n    ∀ H : Subgroup (K ≃ₐ[k] K), H.FiniteIndex → H = ⊤",
+  "solution": {
+    "problem_id": "mo-503569",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226510",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T11:13:22.112879+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:30:15Z"
+}

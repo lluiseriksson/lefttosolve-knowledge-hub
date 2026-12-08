@@ -1,0 +1,36 @@
+{
+  "id": "mo-321979",
+  "title": "Automorphism group of a torsor",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/321979",
+  "module": "OMAStatements.S_mo_321979",
+  "file": "statements/mo-321979.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321979.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a site $C$ and an object $U$, let $G$ be a sheaf of groups on this site and let $F$ be $G$-torsor, see the Stacks Project for the general definition.\n\nBy restriction on the over category $C/U$ (also a site with obvious topology), we get a $G|_U$-torsor $F|_U$ on $C/U$.\n\nI want to first confirm if it is true that the automorphism group of the trivial $G|_U$-torsor is identified with the group $G(U)$, the set (group) of global sections of the sheaf $G|_U$. And second, is there a nice description (in nice cases) of the automorphism group of the $G|_U$-torsor $F|_U$ on $C/U$ for a general $G$-torsor $F$? In my application, the group is highly non-commutative.\n\n$\\mathbf{Edit}:$ I think the answer to the first question is affirmative. For the second, I think in nice cases, $G(U)$ should be a subgroup of the automorphism group of $G|_U$-torsor $F|_U$. E.g. I think any $GL_n$-torsor (corresponds to a rank $n$ vector bundle on $U$) if the site is a category of schemes with e.g. Zariski topology should be a bitorsor (I hope this to be correct)—it has actions by $GL_n$ from left and right, and the two actions commute, Then any element in $GL_n(U)$ will give an automorphism of $F|_U$ by …",
+  "lean": "theorem main : ∀ (C : Type u) [Category.{v} C] (J : GrothendieckTopology C)\n    (G : Cᵒᵖ ⥤ GrpCat.{w}) (P : Cᵒᵖ ⥤ Type w),\n    Presheaf.IsSheaf J G → Presheaf.IsSheaf J P →\n    (∀ X : C, ∃ S ∈ J X, ∀ {Y : C} (f : Y ⟶ X), S f → Nonempty (P.obj (op Y))) →\n    ∀ (T : Torsor G P) (U : C),\n    ∃ e : AdjointSections T U ≃ Automorphisms T U,\n      (∀ a I p, (e a).val I p = T.move p (a.val I p)) ∧\n      (∀ a b d, (∀ I p, d.val I p = a.val I p * b.val I p) ↔\n        ∀ I p, (e d).val I p = (e a).val I ((e b).val I p)) ∧\n      (∀ p : P.obj (op U), Function.Bijective\n        (fun a : AdjointSections T U => a.val (Over.mk (𝟙 U)) p))",
+  "solution": {
+    "problem_id": "mo-321979",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/94879",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-06T17:47:54.709675+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:30:53Z"
+}

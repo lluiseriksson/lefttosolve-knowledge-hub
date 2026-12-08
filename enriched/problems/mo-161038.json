@@ -1,0 +1,36 @@
+{
+  "id": "mo-161038",
+  "title": "Has this chain complex associated with a simplicial complex been studied before?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/161038",
+  "module": "OMAStatements.S_mo_161038",
+  "file": "statements/mo-161038.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-161038.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have stumbled upon a construction that has probably been noticed before, and I wonder if anyone can point me to a reference.\n\nSuppose that $K$ is a simplicial complex. Let $P(K)$ be the free abelian group on the set of simplices of $K$, all dimensions together. View it as a Grothendieck group of subcomplexes, so that for example the boundary $\\partial \\sigma$ of a simplex $\\sigma$ appears in it as an alternating sum of the proper faces of $\\sigma$. The open simplices $int (\\sigma) =\\sigma-\\partial \\sigma$ form another basis. Do not think about orientations.\n\nLet $I$ be the involution of $P(K)$ given by $\\sigma\\mapsto (-1)^m\\ int\\ (\\sigma)$ where $m$ is the dimension of $\\sigma$.\n\nIt appears that the homology of the $2$-periodic chain complex given by $1-I:P(K)\\to P(K)$ and $1+I:P(K)\\to P(K)$ is isomorphic to the mod $2$ homology of $K$ made $2$-periodic.\n\nEDIT: In case the slightly vague reference to a \"Grothendieck group\" is confusing, let me be more explicit: $P(K)$ has a basis consisting of the simplices of the complex. If $\\sigma$ is a $p$-simplex of $K$, then the map $I$ takes the basis element $\\sigma$ to the sum of $2^{p+1}-1$ terms $(-1)^{dim\\ \\tau}\\tau$, one term for …",
+  "lean": "theorem main : ∀ (V : Type) (K : AbstractSimplicialComplex V) (x : K.faces →₀ ℤ),\n    I K (I K x) = x",
+  "solution": {
+    "problem_id": "mo-161038",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226580",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T11:18:52.060324+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:30:17Z"
+}
