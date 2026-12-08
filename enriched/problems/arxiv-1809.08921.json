@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1809.08921",
+  "title": "Almost Global Homotopy Theory",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1809.08921",
+  "module": "OMAStatements.S_arxiv_1809_08921",
+  "file": "statements/arxiv-1809.08921.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1809.08921.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Moreover, in light of the results in this paper, we ask whether we have the conjecture that the globalness of a cohomology theory is completely determined by the formal component of its divisible group and when the $\\acute{e}$tale component of it varies the globalness does not change.\n\nIn this paper we develop the definition of a global orthogonal spectrum and its unitary version. It relates $G-$equivariant spectra by equivariant weak equivalence in a coherent way. This category of global spectra has a model structure Quillen equivalent to the global model structure on orthogonal spectra. We also show that there is a large family of equivariant cohomology theories, including quasi-elliptic cohomology, that can be globalized in the new context. Starting from one global ring spectrum, we can construct infinitely many distinct global ring spectra. Moreover, in light of the results in this paper, we ask whether we have the conjecture that the globalness of a cohomology theory is completely determined by the formal component of its divisible group and when the $\\acute{e}$tale component of it varies the globalness does not change.",
+  "lean": "theorem main : ∀ (G H V W : Type*) [Group G] [Group H]\n    [TopologicalSpace G] [TopologicalSpace H] [IsTopologicalGroup G] [IsTopologicalGroup H]\n    [CompactSpace G] [CompactSpace H]\n    [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n    [NormedAddCommGroup W] [InnerProductSpace ℝ W]\n    (ρ : G →* (V ≃ₗᵢ[ℝ] V)) (τ : H →* (W ≃ₗᵢ[ℝ] W)),\n    Function.Injective ρ → Function.Injective τ →\n    Continuous (fun p : G × V => ρ p.1 p.2) →\n    Continuous (fun p : H × W => τ p.1 p.2) →\n    (IsomorphicInD ρ τ ↔ ∃ (u : G ≃ₜ* H) (f : V ≃ₗᵢ[ℝ] W),\n      ∀ g v, f (ρ g v) = τ (u g) (f v))",
+  "solution": {
+    "problem_id": "arxiv-1809.08921",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206051",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T10:16:17.955446+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T10:48:46Z"
+}

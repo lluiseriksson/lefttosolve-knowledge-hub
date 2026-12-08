@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a400888",
+  "title": "A400888: Contents of the quarter-turn corrected Stern vectors associated with the column words of the Gosper-Lafitte triangle.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 19,
+  "ref": "https://oeis.org/A400888",
+  "module": "OMAStatements.S_oeis_a400888",
+  "file": "statements/oeis-a400888.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a400888.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Every positive integer divides some term of this unbounded sequence. Every positive even integer occurs infinitely often as a term. It is conjectured that the sequence is surjective onto the positive integers.",
+  "lean": "theorem main : ∀ m : ℕ, 0 < m → ∃ n : ℕ, a n = m",
+  "solution": {
+    "problem_id": "oeis-a400888",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225348",
+    "points": 19,
+    "contributors": null,
+    "created_at": "2026-12-08T05:04:39.095349+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T10:48:54Z"
+}

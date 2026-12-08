@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-08T10:38:09Z` (Cycle #470). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-08T10:51:35Z` (Cycle #471). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (6206 enriched items)
+## Domain: `algebra_complexity_coding_info` (6215 enriched items)
 
 - **`opg-ptas-for-feedback-arc-set-in-tournaments.R1.H2`** (`step` / `proof`, 2026-12-08) — Step H2 of PTAS for feedback arc set in tournaments
   - Repos: `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `extremal-polynomial-approximation-geometry`, `openai-strongly-polynomial-lp-certificates`, `quantum-k-polynomial-confinement` | Detail: `enriched/problems/opg-ptas-for-feedback-arc-set-in-tournaments.R1.H2.json`
@@ -59,7 +59,7 @@ Updated `2026-12-08T10:38:09Z` (Cycle #470). Each entry includes the Lean 4 theo
   - Repos: `affine-subspace-even-quadratic`, `dynamical-contraction-symplectic-geometry`, `extensive-form-nfce-sharp-gap-and-hardness`, `affine-subspace-f4-spectral-c54` | Detail: `enriched/problems/mo-260494.json`
   - Lean: `theorem main : ∀ (n m : ℕ) (G : Subgroup (GLn n ℂ)),     DefinedOverQ G → Semisimple G → ∀ ρ : G →* GLn m ℂ,     RationalRepresentation ρ → IrreducibleRepresentation ρ →     ∀ J : `
 
-## Domain: `analytic_number_theory_arithmetic` (3542 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3546 enriched items)
 
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H3.R1.H2.R41.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H3.R1.H2
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H3.R1.H2.R41.H3.json`
@@ -107,8 +107,12 @@ Updated `2026-12-08T10:38:09Z` (Cycle #470). Each entry includes the Lean 4 theo
 - **`mo-115253.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Which integer polynomials represent fewer primes, in terms of order of magnitude, when shifted by a constant integer?
   - Repos: `quantum-k-sudakov-fernique-exact-constant`, `respaldo-riemann-prime-resolvent`, `sharp-costs-semigroups-forgotten-order-v2`, `nearly-optimal-integer-roots-certificates` | Detail: `enriched/problems/mo-115253.R1.H1.json`
 
-## Domain: `erdos_combinatorics_graphs` (2336 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2338 enriched items)
 
+- **`Erdos1052.erdos_1052.R2.H1.R3.H1.R1.H3.R2.H3.R41.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Erdos1052.erdos_1052.R2.H1.R3.H1.R1.H3.R2.H3
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R3.H1.R1.H3.R2.H3.R41.H1.json`
+- **`Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R2.H3.R1.H2.R41.H2`** (`step` / `proof`, 2026-12-08) — Step H2 of Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R2.H3.R1.H2
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R2.H2.R2.H3.R1.H2.R41.H2.json`
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R3.H2.R3.H3.R1.H4.R3.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R3.H2.R3.H3.R1.H4
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R3.H2.R3.H3.R1.H4.R3.H3.json`
 - **`Erdos396.erdos_396.R2.H2.R1.H2.R2.H3.R3.H3.R3.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Erdos396.erdos_396.R2.H2.R1.H2.R2.H3.R3.H3
@@ -146,12 +150,8 @@ Updated `2026-12-08T10:38:09Z` (Cycle #470). Each entry includes the Lean 4 theo
   - Lean: `theorem main : ∃ (H : Type u) (_ : Group H) (X : SimpleGraph H), X.Connected ∧     (∀ g x y : H, X.Adj x y ↔ X.Adj (g*x) (g*y)) ∧ Infinite X.end ∧     ∀ e : X.end, ∃ K : Finset H, `
 - **`Erdos5.erdos_5.variants.dense.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Erdős Problem 5 — dense
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-1033-triangle-degree-sum`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos5.erdos_5.variants.dense.R1.H1.json`
-- **`Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R3.H2.R2.H2.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-08) — Step H2 of Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R3.H2.R2.H2.R1.H2
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1033-triangle-degree-sum`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R2.H1.R3.H2.R2.H2.R1.H2.R1.H2.json`
-- **`Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.json`
 
-## Domain: `general` (2126 enriched items)
+## Domain: `general` (2129 enriched items)
 
 - **`oeis-a073117.R2.H2.R1.H2`** (`step` / `proof`, 2026-12-08) — Step H2 of oeis-a073117.R2.H2
   - Repos: none | Detail: `enriched/problems/oeis-a073117.R2.H2.R1.H2.json`
@@ -199,7 +199,7 @@ Updated `2026-12-08T10:38:09Z` (Cycle #470). Each entry includes the Lean 4 theo
 - **`wpc-illumination-conjecture.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of wpc-illumination-conjecture.R1.H2
   - Repos: `convex-body-affine-volume-geometry`, `convex-variational-ball-geometry`, `jsp-000853-set-mappings`, `quantum-entropic-metric-geometry` | Detail: `enriched/problems/wpc-illumination-conjecture.R1.H2.R1.H1.json`
 
-## Domain: `spectral_matrix_operator_pde` (3711 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3713 enriched items)
 
 - **`mo-248017`** (`pending` / `proof`, 2026-12-08) — Degree of the discriminant curve of conic bundle associated to a cubic threefold
   - Repos: `curve-isoperimetric-csf-geometry`, `det-matrix-product-verification-certificates`, `exact-projective-incidence-triangle-centers-conic-geometry`, `coding-theory-delsarte-ml-geometry` | Detail: `enriched/problems/mo-248017.json`

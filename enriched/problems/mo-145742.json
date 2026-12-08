@@ -1,0 +1,37 @@
+{
+  "id": "mo-145742",
+  "title": "Weak relative compactness in $L^1_{loc}$.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/145742",
+  "module": "OMAStatements.S_mo_145742",
+  "file": "statements/mo-145742.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-145742.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In my work I stumbled upon a proposition (without proof, alas), which I can't really prove.\n\nSuppose we have a family of functions $\\left\\{\\phi_\\epsilon (t,x,v)\\right\\}_{\\epsilon\\in(0,1]}$, and $M(v)$ - a good function (think $M(v) =e^{-|v|^2}$). $t>0$, $x,v\\in \\Bbb R^3$. Also, $\\phi_\\varepsilon\\in C(\\Bbb R_+; L^1_{loc}(\\Bbb R^3\\times \\Bbb R^3))$.\n\nWe have a previous result: $\\exists C>0$ such that\n$$\\iint_{\\Bbb R^3\\times\\Bbb R^3}(\\phi_\\epsilon(t,x,v))^2M(v)dv\\,dx<C\\quad\\forall t>0,$$\ni.e. this family is bounded in $L^\\infty (\\Bbb R_+;L^2(Mdv\\,dx))$.\n\nBasing on this, the authors of the article claim that another family of functions,$$\\left\\{2\\phi_\\epsilon(t,x,v)+\\epsilon(\\phi_\\epsilon(t,x,v))^2\\right\\}_{\\epsilon\\in(0,1]}$$\nis weakly relatively compact in $L^1_{loc}(dt\\,dx; L^1(M dv))$.\n\nMaybe the particular form of $\\phi_\\epsilon$ is useful here (the equation where it comes from), though I doubt it. I know that bounded sets in $L^p$ for $1<p<\\infty$ are weakly precompact, but here I have $p=\\infty$.\n\nOn a bright side, I have the continuous inclusion $L^2(Mdv)\\subset L^1(Mdv)$, which allows to prove that the new family is included into $L^1_{loc}(dt\\,dx; L^1(M dv))$. Banach–Alaoglu …",
+  "lean": "theorem main :\n  ∀ (ν : Measure Velocity), IsFiniteMeasure ν → 0 < ν Set.univ →\n    ∃ (φ : ℝ → ℝ → Phase → ℝ) (C : ℝ), 0 < C ∧\n      (∀ ε ∈ Set.Ioc (0 : ℝ) 1, ∀ t x, φ ε t x = φ ε 0 x) ∧\n      (∀ ε ∈ Set.Ioc (0 : ℝ) 1, ∀ t, MeasureTheory.LocallyIntegrable (φ ε t)) ∧\n      (∀ ε ∈ Set.Ioc (0 : ℝ) 1, ∀ t > 0,\n        MeasureTheory.MemLp (φ ε t) 2 (phaseMeasure ν) ∧\n          (∫ x, φ ε t x ^ 2 ∂phaseMeasure ν) < C) ∧\n      ∃ (F : ℝ → WeakSpace ℝ (MeasureTheory.Lp ℝ 1 (boxMeasure ν))),\n        (∀ ε ∈ Set.Ioc (0 : ℝ) 1, (weakToL1 (F ε) : ℝ × Phase → ℝ) =ᵐ[boxMeasure ν]\n          transformed φ ε) ∧\n        ¬ IsCompact (closure (F '' Set.Ioc (0 : ℝ) 1))",
+  "solution": {
+    "problem_id": "mo-145742",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206291",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:20:01.338236+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T10:48:44Z"
+}

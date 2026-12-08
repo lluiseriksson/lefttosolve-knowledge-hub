@@ -1,0 +1,36 @@
+{
+  "id": "mo-232332",
+  "title": "Étale coverings of cubics and gluings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/232332",
+  "module": "OMAStatements.S_mo_232332",
+  "file": "statements/mo-232332.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-232332.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the plane nodal cubic $X$ given by the equation $y^2=x^2(x+1)$ over a field $k.$ It is not too hard to show that $Y$ has a finite étale covering $X$ of degree $2.$ One does this in the following manner. Take two copies of the normalization $\\pi:\\tilde{X} \\rightarrow X,$ call them $\\tilde{X_1}$ and $\\tilde{X_2}$ respectively. The fiber $\\pi^{-1}(0)$ of the singularity consists of two points $x_1$ and $x_2.$ Call the corresponding points in $\\tilde{X_1}$ by $y_1,y_2$ and the corresponding points in $\\tilde{X_2}$ by $z_1,z_2.$ We then glue $\\tilde{X_1}$ and $\\tilde{X_2}$ along these points, so that $y_1$ is glued along $z_2$ and $y_2$ is glued along $z_1.$ One shows that this is étale without too much pain. \n\nI'm curious, if we instead glue $y_1$ along $z_1$ and $y_2$ along $z_2,$ how would this change the result? Would we still get a non-trivial étale covering?",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k], (2 : k) ≠ 0 →\n      Algebra.Etale (nodeRing k) (gluedRing k) ∧\n      Module.Finite (nodeRing k) (gluedRing k) ∧\n      (∀ p : PrimeSpectrum (nodeRing k),\n        Module.finrank p.asIdeal.ResidueField (p.asIdeal.Fiber (gluedRing k)) = 2) ∧\n      ¬ Nonempty (gluedRing k ≃ₐ[nodeRing k] (nodeRing k × nodeRing k))",
+  "solution": {
+    "problem_id": "mo-232332",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with gpt-6.2-sol subagents",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/105100",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-07T06:36:11.635799+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T10:49:03Z"
+}

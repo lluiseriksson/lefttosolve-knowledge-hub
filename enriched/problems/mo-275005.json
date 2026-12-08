@@ -1,0 +1,37 @@
+{
+  "id": "mo-275005",
+  "title": "Localization of the injective hull",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/275005",
+  "module": "OMAStatements.S_mo_275005",
+  "file": "statements/mo-275005.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-275005.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a Noetherian commutative ring. Let $E(M)$ denote the injective hull of $M$. I want to show that $E(M)_\\mathfrak{p}\\simeq E(M_\\mathfrak{p})$ for any $\\mathfrak{p}\\in \\text{Spec}(R)$. \n\nTo do so I was trying to use the characterization of the injective hull, $M\\subseteq E$ is an essential extension and $E$ is an injective $R$-module. It is easy to see that $M_\\mathfrak{p}\\subseteq E(M)_\\mathfrak{p}$, and that the latter is an injective $R_\\mathfrak{p}$-module. But I'm struggling to see that the extension is essential. My naive attempt: Let $0\\neq \\frac{x}{s}\\in E(M)_\\mathfrak{p}$, where $s\\not\\in\\mathfrak{p}$. Since $M\\subseteq E(M)$ is essential, there is $r\\in R$ such that $rx\\in M$ and $rx\\neq 0$. Then:\n$$\\dfrac{r}{1}\\cdot \\dfrac{x}{s}=\\dfrac{rx}{s}\\in M_\\mathfrak{p}$$\nbut I'm not assure $rx/s\\neq 0$. Is this a good strategy? Is there another way of proving the result I'm looking for? Thanks in advance.",
+  "lean": "theorem main : ∀ {R M E : Type u} [CommRing R] [IsNoetherianRing R]\n    [AddCommGroup M] [Module R M] [AddCommGroup E] [Module R E]\n    (i : M →ₗ[R] E) (hi : IsInjectiveHull i) (p : Ideal R) [p.IsPrime],\n    IsInjectiveHull (LocalizedModule.map p.primeCompl i) ∧\n      ∀ {H : Type u} [AddCommGroup H] [Module (Localization.AtPrime p) H]\n        (j : LocalizedModule p.primeCompl M →ₗ[Localization.AtPrime p] H),\n        IsInjectiveHull j →\n          ∃ e : LocalizedModule p.primeCompl E ≃ₗ[Localization.AtPrime p] H,\n            ∀ m, e (LocalizedModule.map p.primeCompl i m) = j m",
+  "solution": {
+    "problem_id": "mo-275005",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with gpt-6.2-sol subagents",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/105186",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-07T06:36:47.477095+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T10:49:02Z"
+}

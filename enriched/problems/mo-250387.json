@@ -1,0 +1,36 @@
+{
+  "id": "mo-250387",
+  "title": "Group of units of a valuation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/250387",
+  "module": "OMAStatements.S_mo_250387",
+  "file": "statements/mo-250387.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-250387.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let K be a field. Then a subring R of K is called a valuation ring if for all $x \\in K^*,$ either $x \\in R$ or $x^{-1} \\in R$ (or both). \n\nIt can be shown that for any valuation $v$ on $K,$ the ring $\\Theta_v = \\{x \\in K: v(x) \\geq 0\\}$ is a valuation ring of K. Conversely, given a valuation ring $\\Theta$ of $K,$ there is a valuation $v$ on $K$ such that $\\Theta = \\Theta_v.$ \n\nMy question is, whether it is possible to do the same for groups instead of rings. More precisely, given a subgroup $G \\leq K^*,$ when is $G$ the group of units of a valuation on $K$ (which axioms does $G$ have to satisfy?), i.e. when is there a valuation $v$ on $K$ such that\n$G = \\{x \\in K: v(x) = 0\\}.$\n\nMy attempt was to adapt the proof of the above result. So let $G \\leq K^*.$ The value group of the looked-for valuation must be (isomorphic to) the quotient group $\\Gamma:=K^*/G.$ One may rewrite this group additively (I'll do this because valuations are usually written additively) by defining $xG+yG:=xyG.$ The main problem is to make $\\Gamma$ an ordered group (this is where the axiom $x \\in K$ or $x^{-1}$ comes into play for the \"ring case\")\n\nOne may then proceed by defining $v: K \\to \\Gamma \\cup …",
+  "lean": "theorem main : ∀ (K : Type u) [Field K] (G : Subgroup Kˣ),\n    (∃ (Γ : Type u) (_ : LinearOrderedCommGroupWithZero Γ) (v : Valuation K Γ),\n        ∀ x : Kˣ, x ∈ G ↔ v (x : K) = 1) ↔\n    ((∀ x : Kˣ, x ∈ G ∨ InM G (x : K) ∨ InM G ((x : K)⁻¹)) ∧\n      ∀ x y : K, InM G x → InM G y → InM G (x + y))",
+  "solution": {
+    "problem_id": "mo-250387",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206231",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:16:17.87758+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T10:48:50Z"
+}
