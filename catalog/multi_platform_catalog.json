@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-08T10:24:21Z",
-  "cycle": 11,
+  "updated_utc": "2026-12-08T11:05:26Z",
+  "cycle": 12,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,92 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2335,
-        "projects": 1762
+        "results": 2337,
+        "projects": 1764
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000047",
+          "title": "Waiting and smoothing of Muskat corners",
+          "arxiv_cats": [
+            "math.AP"
+          ],
+          "repository": "lukasliehr/Muskat-Corners",
+          "trust": "high",
+          "published_at": "2026-12-08T10:39:50Z",
+          "abstract": "A Lean 4 formalization of the main results of the paper \"Waiting and smoothing of Muskat corners\" by K. Buck, J. Gómez-Serrano, L. Liehr, B. Pineau and M. A. Taylor on corners of the fluid interface in the two-dimensional Muskat problem for bounded Lipschitz graphs. For one fluid",
+          "theorem_names": [
+            "Muskat.pressure_criterion",
+            "Muskat.obtuse_corner_smooths",
+            "Muskat.exact_initial_data_release_time",
+            "Muskat.pressure_coordinate_exists",
+            "Muskat.pressure_amplification_up_to_release",
+            "Muskat.tangent_rigidity_and_last_contact_angle"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "dirichlet",
+            "graph",
+            "lipschitz"
+          ],
+          "matched_repos": [
+            "d4-petrie-ym-vacuum-rigidity",
+            "ternary-cap-set-growth-certificates",
+            "positive-curvature-clique-exclusion-certificates",
+            "affine-subspace-factor1-rigidity",
+            "equiangular-lines-sharp-fixed-angle-families",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 110
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000046",
+          "title": "Lonely runner conjecture: base cases up to five runners, prime reflection, deletion formula, and tight-orbit polynomial method",
+          "arxiv_cats": [
+            "math.NT",
+            "math.CO"
+          ],
+          "repository": "silverdavi/lonely-runner-palomar",
+          "trust": "high",
+          "published_at": "2026-12-08T10:33:02Z",
+          "abstract": "Lean 4 + Mathlib formalization of unconditional theorems on the lonely runner conjecture (LRC): (1) first-principles proofs of LRC(0), LRC(1), LRC(2), LRC(3), and LRC(4) (1 to 5 runners, together with HypH 4 and HypH 5); (2) prime-reflection bounded-speed theorems proving LRC(n) ",
+          "theorem_names": [
+            "LonelyRunner.lrc_zero",
+            "LonelyRunner.lrc_one",
+            "LonelyRunner.lrc_two",
+            "LonelyRunner.lrc_three",
+            "LonelyRunner.lrc_four",
+            "LonelyRunner.hypH_four"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "polynomial",
+            "prime",
+            "schur",
+            "sieve"
+          ],
+          "matched_repos": [
+            "lonely-runner-rational-witnesses",
+            "row-sums-method-not-theorem-v2",
+            "paper138-pinwheel-pspace-density-gate-lifting",
+            "schur-weyl-qudit-maxcut-plateaus",
+            "affine-subspace-coprime-barrier",
+            "alternating-product-free-kernels"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 110
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-08-000045",
@@ -1372,70 +1454,6 @@
           ],
           "top_repo_score": 7,
           "priority_score": 71
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000008",
-          "title": "The minimum size of edge-maximal 3-uniform hypertrees",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "thriller1982/edge-maximal-hypertree",
-          "trust": "high",
-          "published_at": "2026-12-08T01:37:49Z",
-          "abstract": "The minimum number of edges in an edge-maximal 3-uniform hypertree in the sense of Katona and Szabó is n²/8 + o(n²), refuting their proposed n²/4 − O(n) lower bound. Semicycle saturation alone implies 40m + 15n ≥ 5n². A construction for every n > 2601 attains the leading term wit",
-          "theorem_names": [
-            "Hypertree.sharp_asymptotic",
-            "Hypertree.conjecture10_false",
-            "Hypertree.saturated_lower_15",
-            "Hypertree.saturated_edge_stability",
-            "Hypertree.Portal.Reuse.diagonal_power_upper"
-          ],
-          "domains": [],
-          "matched_keywords": [],
-          "matched_repos": [
-            "asymptotic-spectrum-sharp-spanning-and-poly-mult",
-            "conway-golay-srg-complement-quantum-antidistinguishability",
-            "hadwiger-3d-quantitative-stability-and-sharp-regimes",
-            "hypercube-edge-khitting-q3-hierarchy",
-            "paper152-monotone-crossing-extremality-rydberg",
-            "analytic-slice-partition-rank-separations-finite-fields"
-          ],
-          "top_repo_score": 6,
-          "priority_score": 53
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000007",
-          "title": "Erdős Problem 623: the Erdős–Hajnal set-mapping theorem below ℵ_ω",
-          "arxiv_cats": [
-            "math.LO",
-            "math.CO"
-          ],
-          "repository": "liuhua3251/erdos-623-erdos-hajnal",
-          "trust": "high",
-          "published_at": "2026-12-08T01:20:24Z",
-          "abstract": "A complete Lean 4 / Mathlib proof of the solved variant of Erdős Problem 623 recorded in google-deepmind/formal-conjectures: for every set X with ℵ₀ ≤ |X| < ℵ_ω there is a map f from the finite subsets of X to X with f(A) ∉ A for every finite A and no infinite independent set, th",
-          "theorem_names": [
-            "Erdos623.erdos_623.variants.lt_aleph_omega"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős"
-          ],
-          "matched_repos": [
-            "erdos-142-ap-free-behrend-barriers",
-            "erdos-170-sparse-rulers",
-            "erdos-128-sparse-halves",
-            "erdos-170-autocorrelation",
-            "erdos-36-minimum-overlap",
-            "erdos-723-projective-plane-kernels"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 80
         }
       ]
     },

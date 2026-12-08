@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #11
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #12
 
-- **Updated (UTC):** `2026-12-08T10:24:21Z`
+- **Updated (UTC):** `2026-12-08T11:05:26Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,198,603` thms / `291,164` defs / `24,038,355` edges | `2026-12-08T07:45:11.691120+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,335` results across `1,762` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,337` results across `1,764` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-08` | `PALOMAR-2026-12-08-000047` | `high` | `d4-petrie-ym-vacuum-rigidity`, `ternary-cap-set-growth-certificates`, `positive-curvature-clique-exclusion-certificates` | Waiting and smoothing of Muskat corners |
+| `2026-12-08` | `PALOMAR-2026-12-08-000046` | `high` | `lonely-runner-rational-witnesses`, `row-sums-method-not-theorem-v2`, `paper138-pinwheel-pspace-density-gate-lifting` | Lonely runner conjecture: base cases up to five runners, prime reflection, deletion f |
 | `2026-12-08` | `PALOMAR-2026-12-08-000045` | `high` | `hypercube-w4-single-edge-q5`, `npt-bound-entanglement-sharp-dimension-family`, `positive-curvature-clique-exclusion-certificates` | Arbitrary dimension drop of self-conformal attractors on the line |
 | `2026-12-08` | `PALOMAR-2026-12-08-000044` | `high` | `nearly-optimal-integer-roots-certificates`, `erdos-36-minimum-overlap`, `biased-graph-lorentzian-wall-chasm` | Some Generalizations of the Bridge and Torch Problem |
 | `2026-12-08` | `PALOMAR-2026-12-08-000043` | `high` | `erdos-36-minimum-overlap`, `erdos-101-four-collinear-barriers`, `discrete-integral-hardy-carleman-hilbert-opial-geometry` | Erdős 514: paths of entire functions and universal growth comparisons |
@@ -30,8 +32,6 @@
 | `2026-12-08` | `PALOMAR-2026-12-08-000036` | `high` | `det-matrix-product-verification-certificates`, `finite-free-otto-villani`, `lean-transfer-matrix` | Listing all integer matrices with a prescribed row Gram |
 | `2026-12-08` | `PALOMAR-2026-12-08-000035` | `high` | `grid-nogo-combinatorial-certificates-v2`, `four-level-inverse-commutator-cost-v2`, `green52-cubelike-subspaces` | Quantitative Bounds for Restricted k-Term Progressions |
 | `2026-12-08` | `PALOMAR-2026-12-08-000034` | `high` | `det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `matrix-isoperimetry-block-zeno-v2` | Baranyai's theorem with prescribed class sizes |
-| `2026-12-08` | `PALOMAR-2026-12-08-000033` | `high` | `npt-bound-entanglement-sharp-fidelity-and-threshold`, `erdos128-matching-intersection`, `paper144-pythagorean-hl-pairs` | A hyperbola threshold for rank pairs of stable matchings with random constraints |
-| `2026-12-08` | `PALOMAR-2026-12-08-000032` | `high` | `direct-sum-spectral-fanout-memory-v2`, `green-problem-22-certified-ramsey-v2`, `matrix-isoperimetry-block-zeno-v2` | Permanental Stars: Direct-Sum Disproof, Transposition-Edge Classification, and Permut |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
