@@ -1,0 +1,36 @@
+{
+  "id": "mo-429519",
+  "title": "Large deviations for sequences that are not sums of iid",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/429519",
+  "module": "OMAStatements.S_mo_429519",
+  "file": "statements/mo-429519.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429519.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $(S_n)_n$ is a sequence of real random variables. Denote their cumulant generating functions by $K_n(t) = \\log\\mathbb{E}\\left[\\mathrm{e}^{t S_n}\\right]$, and assume that each $K_n$ is finite for all $t$. Suppose also that for all $t$ the limit $K(t) = \\lim_n \\frac{1}{n}K_n(t)$ exists and is finite.\n\nIs it true that when $K$ is strictly convex then $\\frac{1}{n}S_n$ satisfies a large deviation principle with rate $K^\\star$, the Legendre transform of $K$? That is, is it true that $\\mathbb{P}[S_n \\geq n a] = \\mathrm{e}^{-n K^\\star(a)+o(n)}$ for all $a > \\lim_n\\frac{1}{n}\\mathbb{E}[S_n]$?\n\nNote 1: The case of sums of iid is the case that $K=\\frac{1}{n}K_n$ for all $n$, in which case the statement is true.\n\nNote 2: The assumptions on the convergence of $\\frac{1}{n}K_n$ imply that the limit $\\lim_n\\frac{1}{n}\\mathbb{E}[S_n]$ also exists.\nNote 3: The upper bound $\\mathbb{P}[S_n \\geq n a] \\leq \\mathrm{e}^{-n K^\\star(a)+o(n)}$ follows easily from the Chernoff bound.",
+  "lean": "theorem main :\n    ∀ (μ : ℕ → Measure ℝ), (∀ n, 0 < n → IsProbabilityMeasure (μ n)) →\n      (∀ (n : ℕ) (t : ℝ), 0 < n → Integrable (fun x => Real.exp (t*x)) (μ n)) →\n      ∀ K : ℝ → ℝ,\n      (∀ t, Tendsto (fun n => cgf id (μ n) t / (n : ℝ)) atTop (𝓝 (K t))) →\n      StrictConvexOn ℝ Set.univ K →\n      hasLDP μ K ∧\n      ∃ m : ℝ, Tendsto (fun n => (∫ x, x ∂μ n) / (n : ℝ)) atTop (𝓝 m) ∧\n        ∀ a > m, Tendsto (fun n => scaledLog n (μ n (Ici ((n : ℝ) * a))))\n          atTop (𝓝 (-legendre K a))",
+  "solution": {
+    "problem_id": "mo-429519",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223039",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T00:50:56.009451+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:24:36Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-413303",
+  "title": "Birch's theorem for quartic forms in many variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/413303",
+  "module": "OMAStatements.S_mo_413303",
+  "file": "statements/mo-413303.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-413303.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to understand the application of the Hardy-Littlewood Circle Method to Birch's celebrated theorem on forms in many variables, namely the statement that the point counting function for a smooth projective hypersurface of degree $d$ in $\\mathbb{P}^N$ defined over $\\mathbb{Q}$ satisfies the usual asymptotic if $N\\gg_d 1$ (and in particular that such surfaces satisfy the Hasse principle). I am following an exposition of the quartic case in Timothy Browning's Quantitative Arithmetic of Projective Varieties, Chapter 8. Unless I am highly mistaken, the proof presented there requires at least some modifications, and I would like to confirm whether I am right when I say this.\n\nMy question concerns the minor arcs estimate. This depends on Lemma 8.7, which gives an estimate\n$$S\\left(\\frac{a}{q}+z\\right)\\ll_\\varepsilon B^{n+\\varepsilon}q^{-\\frac{n}{24}}\\min\\{1,|z|B^4\\}^{-\\frac{n}{24}}$$\nfor the relevant exponential sum. This yields (at the end of section 8.2.1) the estimate\n$$\\int_{\\mathfrak{m}(\\Delta)}|S(\\alpha)|\\mathrm{d}\\alpha\\ll_\\varepsilon\\sum_{q\\leq B^2}q^{1-\\frac{n}{24}}\\int_{-\\frac{1}{qB^2}}^{\\frac{1}{qB^2}}\\min\\{1,|z|B^4\\}^{-\\frac{n}{24}}\\mathrm{d}z(*)$$\nfrom where the …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (_ : 48 < n),\n      let p : ℝ := (n : ℝ) / 24\n      (∀ B η : ℝ, 0 < B → 0 < η →\n        ¬ IntegrableOn (fun z : ℝ => (min 1 (|z| * B ^ 4)) ^ (-p)) (Ioo (-η) η)) ∧\n      (∀ B Δ : ℝ, 2 ≤ B → 0 < Δ → Δ < 1 →\n        ∃ r : ℚ, r.num = 1 ∧ r.den = ⌊B ^ Δ⌋₊ + 1 ∧\n          B ^ Δ < (r.den : ℝ) ∧ (r.den : ℝ) ≤ B ^ 2 ∧\n          (∃ η : ℝ, 0 < η ∧ Ioo (-η) η ⊆ minorOffsets B (B ^ Δ) r) ∧\n          (∫⁻ z in minorOffsets B (B ^ Δ) r,\n            ENNReal.ofReal ((min 1 (|z| * B ^ 4)) ^ (-p))) = ⊤) ∧\n      (∀ (B Δ ε K : ℝ) (S : ℝ → ℂ), 2 ≤ B → 0 < Δ → 0 ≤ K →\n        (∀ (r : ℚ) (x : ℝ), (r.den : ℝ) ≤ B ^ 2 →\n          |x - (r : ℝ)| ≤ 1 / ((r.den : ℝ) * B ^ 2) →\n          ‖S x‖ ≤ K * B ^ ((n : ℝ) + ε) * (weyl B r x) ^ p) →\n        (∫⁻ x in minor B (B ^ Δ), ENNReal.ofReal ‖S x‖) ≤\n          ENNReal.ofReal ((16 * (3 : ℝ) ^ p / (1 - (2 : ℝ) ^ (2 - p))) * K *\n            B ^ ((n : ℝ) - 4 - Δ * (p - 2) + ε)))",
+  "solution": {
+    "problem_id": "mo-413303",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213440",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:59:13.15773+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:24:53Z"
+}

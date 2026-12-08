@@ -1,0 +1,36 @@
+{
+  "id": "mo-284126",
+  "title": "Is there an underlying geometric reason for the rigidity of complex geometry?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/284126",
+  "module": "OMAStatements.S_mo_284126",
+  "file": "statements/mo-284126.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-284126.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question stems from a discussion with a friend about the apparent jump in rigidity of smooth geometry to complex geometry. The word rigidity here is somewhat vague; I mean this in the sense it imposes significantly more restrictions on behavior of these objects (as H. R. Miller once said in a lecture, \"groups are rigid, but spaces are squishy\"). \n\nIn complex analysis, asking for a complex derivative is an incredibly restrictive condition. Not only are these functions everywhere analytic, but we get results such as Cauchy's theorem, Liouville's theorem, and Hadamard factorization as \"basic\" consequences. The theory of functions of a complex variable has a very different character to functions of a real variable.\n\nIf we're building a manifold, and require the charts to produce holomorphic transition maps, we get a similarly restrictive condition. These manifolds behave more like algebraic varieties over $\\mathbb{C}$ than smooth manifolds. Complex manifolds are automatically smooth and canonically oriented. Most spheres fail to be complex manifolds (except $S^2$, the Riemann sphere), hinting that complex structure is a somehow \"rare\" phenomenon.\n\nUltimately, I want to know what …",
+  "lean": "theorem main : ∀ f : ℂ → ℂ, Differentiable ℂ f → Bornology.IsBounded (Set.range f) → ∀ z w : ℂ, f z = f w",
+  "solution": {
+    "problem_id": "mo-284126",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225819",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T05:35:37.206031+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:24:38Z"
+}

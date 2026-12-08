@@ -1,0 +1,37 @@
+{
+  "id": "mo-243711",
+  "title": "Countably decomposable von Neumann algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/243711",
+  "module": "OMAStatements.S_mo_243711",
+  "file": "statements/mo-243711.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-243711.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A von Neumann algebra is countably decomposable if every family of mutually orthogonal nonzero projections is countable. Even a singly-generated von Neumann algebra need not be countably decomposable; for instance, consider multiplication by $x$ on the nonseparable Hilbert space $l^2[0,1]$. However, every self-adjoint element is approximated in norm by elements of finite-dimensional (and hence countably decomposable) subalgebras.\n\n Let $(x_n)$ be a sequence of positive elements of an arbitrary von Neumann algebra $\\mathcal{M}$ which increase weak* to $1$ and let $\\epsilon > 0$. Can we find a countably decomposable subalgebra $\\mathcal{M}_0$ and a sequence $(y_n)$ in $\\mathcal{M}_0$ such that $\\|x_n - y_n\\| \\leq \\epsilon$ for all $n$?\n\nI will accept an answer in the case where $\\mathcal{M} = B(H)$ (for nonseparable $H$, of course).",
+  "lean": "theorem main :\n    ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n      (M : VonNeumannAlgebra H) (x : ℕ → H →L[ℂ] H),\n      (∀ n, x n ∈ M) → (∀ n, 0 ≤ x n) → Monotone x →\n      (∀ v w : H, Tendsto (fun n => inner ℂ (x n v) w) atTop (𝓝 (inner ℂ v w))) →\n      ∀ ε : ℝ, 0 < ε →\n        ∃ M₀ : VonNeumannAlgebra H, M₀ ≤ M ∧ CountablyDecomposable M₀ ∧\n          ∃ y : ℕ → H →L[ℂ] H, (∀ n, y n ∈ M₀) ∧ ∀ n, ‖x n - y n‖ ≤ ε",
+  "solution": {
+    "problem_id": "mo-243711",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223104",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T00:50:54.67834+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:24:29Z"
+}

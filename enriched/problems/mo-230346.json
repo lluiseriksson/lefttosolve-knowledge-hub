@@ -1,0 +1,37 @@
+{
+  "id": "mo-230346",
+  "title": "Pairing for non-uniformizable Anderson T-motives",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/230346",
+  "module": "OMAStatements.S_mo_230346",
+  "file": "statements/mo-230346.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-230346.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be an Anderson T-motive (the simplest case, i.e. abelian in the meaning of [G] Goss, Basic structures of function field arithmetic, Def. 5.4.12, over $A^1$, having $N=0$), and let $H_1(E)$ ([G], 5.9.11.3) be its lattice - more exactly, the lattice of the associated T-module $E$, and $H^1(M):=M\\{T\\}^\\tau$ from [G], 5.9.11.2.\n\nIf $M$ is uniformizable then there exists a perfect pairing between $H_1(E)$ and $H^1(M)$. If $M$ is not uniformizable then there exists a map $H_1(E) \\to Hom \\ ( H^1(M), \\Bbb F_q[T] )$. What is known on it: is it an iso-, epi-, monomorphism, or none of these properties?",
+  "lean": "theorem main :\n  ∀ (K : Type) [NormedField K] [CompleteSpace K] [IsAlgClosed K]\n    [CharP K 2] [IsUltrametricDist K] [Algebra Base K], completionData K →\n    let θ : K := algebraMap Base K (HahnSeries.single (-1 : ℤ) 1)\n\n    let A : Matrix (Fin 2) (Fin 2) K := !![θ, θ^6; (θ^2)⁻¹, 0]\n    (∀ y, rowSol θ A y → y = 0) ∧ (∃ x, colSol θ A x ∧ x ≠ 0) ∧\n    (∃ y, rowSol θ A.transpose y ∧ y ≠ 0) ∧ (∀ x, colSol θ A.transpose x → x = 0)",
+  "solution": {
+    "problem_id": "mo-230346",
+    "handle": "queelius",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223391",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T01:06:32.834859+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:24:28Z"
+}

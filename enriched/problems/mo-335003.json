@@ -1,0 +1,37 @@
+{
+  "id": "mo-335003",
+  "title": "Rational curves on ruled surfaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/335003",
+  "module": "OMAStatements.S_mo_335003",
+  "file": "statements/mo-335003.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-335003.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be a ruled surface (over an algebraically closed field) with an $\\mathbb{P}^1$-bundle $\\pi\\!: S \\to E$ onto an elliptic curve $E$. What is the classification of (possibly singular) irreducible rational curves on $S$? Are they only fibres of $\\pi$?",
+  "lean": "theorem main : ∀ (k : Type u) [Field k] [IsAlgClosed k]\n    (S E P : Scheme.{u}) (π : S ⟶ E) (p : E ⟶ FieldSpec k) (q : P ⟶ FieldSpec k),\n    IsIntegral S → topologicalKrullDim S = 2 → Smooth (π ≫ p) → IsProper (π ≫ p) →\n    IsEllipticCurve p → IsProjectiveLine q → IsProjectiveLineBundle π p q →\n    ∀ Z : Set S, IsRationalSubcurve (π ≫ p) Z ↔ IsClosedFibre π p Z",
+  "solution": {
+    "problem_id": "mo-335003",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/11876#proofs/mo-335003.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:09:57.54666+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:24:51Z"
+}

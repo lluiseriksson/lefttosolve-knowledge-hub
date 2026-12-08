@@ -1,0 +1,37 @@
+{
+  "id": "mo-282050",
+  "title": "Permutations of points in the projective plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/282050",
+  "module": "OMAStatements.S_mo_282050",
+  "file": "statements/mo-282050.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282050.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p_1,...,p_7\\in\\mathbb{P}^{2}$ be seven general points in the projective plane $\\mathbb{P}^{2}$ over the complex numbers.\n\nLet $f$ be an automorphism of $\\mathbb{P}^{2}$ inducing a permutation of $\\{p_1,...,p_7\\}$. \n\nDoes this imply that $f$ is the identity on $\\mathbb{P}^{2}$ ?",
+  "lean": "theorem main :\n  ∃ P : CoordinatePolynomial,\n    P ≠ 0 ∧ (∃ p : Lifts, MvPolynomial.eval (fun ij => p ij.1 ij.2) P ≠ 0) ∧\n    ∀ p : Lifts, MvPolynomial.eval (fun ij => p ij.1 ij.2) P ≠ 0 →\n      ∃ hp : ∀ i, p i ≠ 0, ProjectiveRigidity p hp",
+  "solution": {
+    "problem_id": "mo-282050",
+    "handle": "PhantasticUniverse",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223574",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T01:11:18.78689+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:24:33Z"
+}

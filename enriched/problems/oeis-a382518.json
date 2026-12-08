@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a382518",
+  "title": "A382518: Let N = A001481(n), the n-th number that is the sum of two nonnegative squares. a(n) is the index of the first lattice-edge sequen",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A382518",
+  "module": "OMAStatements.S_oeis_a382518",
+  "file": "statements/oeis-a382518.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a382518.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture 1: bin #1 contains the orthogonal and 45-degree diagonal lattice edges. · Conjecture 2: After chessboard coloring the lattice, bin #3 contains only lattice edges that connect black and white points.",
+  "lean": "theorem main :\n    ∃ bin : ℕ → ℕ, greedy bin ∧\n      (∀ d : ℕ, 0 < d → bin (d ^ 2) = 1 ∧ bin (2 * d ^ 2) = 1) ∧\n      (∀ n : ℕ, bin n = 3 → Odd n)",
+  "solution": {
+    "problem_id": "oeis-a382518",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/157660",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-08T05:35:36.897806+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:24:59Z"
+}

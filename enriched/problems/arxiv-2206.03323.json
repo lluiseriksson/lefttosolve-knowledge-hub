@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2206.03323",
+  "title": "Fully reducible simple Venn diagrams",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2206.03323",
+  "module": "OMAStatements.S_arxiv_2206_03323",
+  "file": "statements/arxiv-2206.03323.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2206.03323.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For example, we show that a simple $m$-dimensional $n$-Venn diagram is fully reducible if $n\\leq m+1$ and conjecture that the converse is also true.\n\nWe generalize Venn diagrams in spaces of arbitrary dimension $\\geq 2$ and study simple Venn diagrams with the reducing property. Three equivalent conditions for a simple Venn diagram to reduce it completely and a classification of those diagrams is discussed. For example, we show that a simple $m$-dimensional $n$-Venn diagram is fully reducible if $n\\leq m+1$ and conjecture that the converse is also true. An application of the generalized Venn diagrams and some more open problems are given.",
+  "lean": "theorem main : ∀ (m n : ℕ) (X : Type u) [TopologicalSpace X]\n    (surfaces : Fin n → Set X) (sides : Fin n → Bool → Set X),\n    2 ≤ m → 0 < n → n ≤ m + 1 → IsAmbient m X →\n    (∀ i, IsSurface m (surfaces i) ∧ TwoSides (surfaces i) (sides i false) (sides i true)) →\n    (∀ selected : Finset (Fin n), 2 ≤ selected.card →\n      IsFiniteUnionOfSurfaces (m + 1 - selected.card) (⋂ i ∈ selected, surfaces i)) →\n    HasVennRegions m sides Finset.univ →\n    ∀ selected : Finset (Fin n), selected.Nonempty → HasVennRegions m sides selected",
+  "solution": {
+    "problem_id": "arxiv-2206.03323",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225790",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-08T05:35:36.521619+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:25:01Z"
+}

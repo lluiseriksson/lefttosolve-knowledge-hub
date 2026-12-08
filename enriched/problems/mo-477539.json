@@ -1,0 +1,37 @@
+{
+  "id": "mo-477539",
+  "title": "Cohomologically trivial modules over finite $p$-groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/477539",
+  "module": "OMAStatements.S_mo_477539",
+  "file": "statements/mo-477539.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-477539.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a finitely generated $\\mathbb{Z}_pG$-module, where $G$ is a finite $p$-group and $\\mathbb{Z}_p$ is the ring of $p$-adic integers; assume moreover that $A$ is cohomologically trivial, that is, the Tate cohomology groups $H^n(H,A)$ vanish for all $H\\leq G$ and all integers $n$. I have (essentially) three closely related questions.\n\nFirstly, denote by\n$T(A)$ the torsion submodule of $A$, that is, $T(A)$ is formed by all the $a\\in A$ such that $p^n a=0$ for some integer $n\\geq 0$; observe that $T(A)$ is $\\mathbb{Z}_pG$-submodule of $A$.\n\nDoes there exist such a $A$ so that $T(A)$ is not a direct factor of $A$?\n\nObserve that if not, then we would have $A=T(A)\\oplus F$ for some free $Z_pG$-module $F$; the latter follows from the fact that the torsion-free $Z_pG$-modules are projective (a result that goes back at least to Nakayama; see e.g., Serre's \"Corps Locaux\") and that $Z_pG$ is a local ring. It is readily seen that the above question amounts to asking if there exists such a module $A$ with T(A) not cohomologically trivial.\n\nMy second question is about the indecomposable $A$'s. Is it true that every such $A$, cohomologically trivial and indecomposable, has rank $1$ over …",
+  "lean": "theorem main :\n    (∃ (p : ℕ) (_ : Fact p.Prime) (G : Type) (_ : Group G) (_ : Finite G) (_ : IsPGroup p G)\n      (V : Type) (_ : AddCommGroup V) (_ : Module ℤ_[p] V) (ρ : Representation ℤ_[p] G V),\n      Module.Finite ℤ_[p] V ∧ IsCohomologicallyTrivial ρ ∧\n      ¬ ∃ F : Subrepresentation ρ, IsCompl (torsionSub p V) F.toSubmodule) ∧\n    ¬ (∀ (p : ℕ) (_ : Fact p.Prime) (G : Type) (_ : Group G) (_ : Finite G) (_ : IsPGroup p G)\n      (V : Type) (_ : AddCommGroup V) (_ : Module ℤ_[p] V) (ρ : Representation ℤ_[p] G V),\n      Module.Finite ℤ_[p] V → IsCohomologicallyTrivial ρ → IsIndecomposable ρ →\n      ∃ v : V, Submodule.span ℤ_[p] (Set.range fun g => ρ g v) = ⊤)",
+  "solution": {
+    "problem_id": "mo-477539",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225871",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T05:35:39.232041+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T06:24:55Z"
+}
