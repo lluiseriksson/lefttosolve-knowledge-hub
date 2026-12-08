@@ -1,0 +1,36 @@
+{
+  "id": "mo-236390",
+  "title": "The Quantum Group ${\\cal O}_q(SL(n))$, for $q>1$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/236390",
+  "module": "OMAStatements.S_mo_236390",
+  "file": "statements/mo-236390.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236390.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the quantum group ${\\cal O}_q(SL(n))$, $q\\in \\mathbb{R}$, I have read, without a proof, that for $p>1$, there exists a $q\\in (0,1)$ such that \n$$\n{\\cal O}_p(SL(n)) \\simeq {\\cal O}_q(SL(n)).\n$$\nWhat is this isomorphism, i.e. how does it act specifically on the standard generators $x_{ij}$? Moreover, for the compact real form ${\\cal O}_q(SU(n))$, does this isomorphism still hold?",
+  "lean": "theorem main : ∀ (n : ℕ) (_ : 2 ≤ n) (p : ℝ), 1 < p → ∃ q : ℝ, q = p⁻¹ ∧ q ∈ Set.Ioo 0 1 ∧\n (∀ (A : Type*) [Ring A] [Algebra ℂ A] (x : Matrix (Fin n) (Fin n) A), SL p x ↔ SL q (flip x)) ∧\n (∀ (A : Type*) [Ring A] [StarRing A] [Algebra ℂ A] (x : Matrix (Fin n) (Fin n) A), SU p x ↔ SU q (flip x)) ∧\n (∀ (A : Type*) (x : Matrix (Fin n) (Fin n) A), flip (flip x) = x)",
+  "solution": {
+    "problem_id": "mo-236390",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184207#proofs/mo-236390.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T13:16:46.563475+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:49:43Z"
+}

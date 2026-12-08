@@ -1,0 +1,37 @@
+{
+  "id": "mo-258751",
+  "title": "Homomorphisms from binary polyhedral group to compact Lie groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/258751",
+  "module": "OMAStatements.S_mo_258751",
+  "file": "statements/mo-258751.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-258751.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Are homomorphisms from binary polyhedral groups to (simple and simply connected) compact Lie groups classified? \n\nFor cyclic groups, the result is well known (see e.g. Kac's \"Infinite dimensional Lie algebras\", section 8.6.\n\nFrom the binary icosahedral to E8, there is a work by Frey.\n\nAre there some results for binary dihedral groups, say?\n\nAny binary polyhedral group comes with a standard embedding into SU(2). You can then compose it with a homomorphism from SU(2) to the compact Lie group, which is characterized by a nilpotent orbit by Jacobson-Morozov, which are of course classified. So this construction gives a nice subset. \nBut how general is it?\n\nAny information would be appreciated.",
+  "lean": "theorem main :\n    ∀ ψ : QuaternionGroup 2 →* SU2,\n      ∃ φ : SU2 →* SU2, Continuous φ ∧ ∀ g : QuaternionGroup 2, ψ g = φ (iota g)",
+  "solution": {
+    "problem_id": "mo-258751",
+    "handle": "FarzanAhmedHossain",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/21248#proofs/mo-258751.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T13:39:37.144399+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:49:27Z"
+}

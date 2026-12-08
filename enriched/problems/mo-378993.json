@@ -1,0 +1,37 @@
+{
+  "id": "mo-378993",
+  "title": "Fourier Transform ; half space elliptic baby problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/378993",
+  "module": "OMAStatements.S_mo_378993",
+  "file": "statements/mo-378993.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-378993.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am attempting to look at some Liouville type theorems via a Fourier analysis approach and\nafter looking at a baby problem I seem to be very confused. I assume this doesn't count as a research problem (but the original questions might be).\n\nSo here is the baby problem. Consider $ \\Delta \\phi(x,y)=0$ for $ (x,y) \\in R^2_+=R \\times (0,\\infty)$ with $ \\phi(x,0)=0$. I will impose the a gradient bound like $ | \\nabla \\phi(x,y)| \\le C y^{-\\alpha}$ where $ \\alpha \\in (0,1)$. So $ | \\phi(x,y)| \\le C_1 y^{1-\\alpha}$.\n\nSo without the gradient bound one clearly has solutions like $ \\phi(x,y)= C y$ and after imposing the bound one sees they must have $ C=0$. So with this explicit solution if we take a Fourier transform in $x$ we arrive at $ \\hat{\\phi}(\\xi,y)= C y \\delta_0(\\xi)$ where $ \\delta_0$ is the Dirac mass at $0$.\n\nOkay we now move on to the equation and assume $ \\phi$ is generic (so not the explicit solution above). Taking a Fourier transform in $x$ we arrive at\n$$ \\partial_{yy} \\hat{\\phi}(\\xi,y) = \\xi^2 \\hat{\\phi}(\\xi,y) $$ and solving this ode gives\n$$ \\hat{\\phi}(\\xi,y)= A(\\xi) e^{\\xi y} + B(\\xi) e^{-\\xi y} $$ for $ \\xi \\neq0 $ and $ \\hat{\\phi}(0,y)=C_1 y + C_2$. (I am being quite …",
+  "lean": "theorem main :\n    (∀ c y : ℝ, 𝓕 (((c*y : ℝ) : ℂ) • (volume : Measure ℝ).toTemperedDistribution) =\n      ((c*y : ℝ) : ℂ) • delta (0 : ℝ)) ∧\n    (∀ (c : ℝ) (g : 𝓢(ℝ, ℂ)),\n      let a := fun y : ℝ ↦ (((c*y : ℝ) : ℂ) • delta (0 : ℝ)) g\n      a 0 = 0 ∧ (∀ y, HasDerivAt a ((c : ℂ) * g 0) y) ∧\n      (∀ y, deriv (deriv a) y = 0) ∧ (g 0 = 0 → ∀ y, a y = 0)) ∧\n    (∀ (u : ℂ → ℝ) (α C : ℝ), 0 < α → α < 1 → 0 ≤ C →\n      HarmonicOnNhd u {z | 0 < z.im} → ContinuousOn u {z | 0 ≤ z.im} →\n      (∀ a : ℝ, u (a : ℂ) = 0) →\n      (∀ z : ℂ, 0 < z.im → ‖fderiv ℝ u z‖ ≤ C * z.im ^ (-α)) →\n      ∀ z : ℂ, 0 ≤ z.im → u z = 0)",
+  "solution": {
+    "problem_id": "mo-378993",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21540#proofs/mo-378993.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T13:39:41.928944+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:49:28Z"
+}

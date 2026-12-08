@@ -1,0 +1,36 @@
+{
+  "id": "mo-423860",
+  "title": "Matroid of monomials of linear forms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/423860",
+  "module": "OMAStatements.S_mo_423860",
+  "file": "statements/mo-423860.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423860.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the linear matroid $M(k, d)$ on the monomials of degree $d$ in $k$ general linear forms $L_1, \\ldots, L_k$ in two variables, over $\\mathbb{C}$. For simplicity take $k=3$ and the forms $X, Y, X+Y$, which are already general after acting by $PGL_2$. These give\n\n$$M(3, d) = \\{X^a Y^b (X+Y)^c : 0 \\leq a, b, c \\text{ and } a+b+c = d\\}.$$\nThe ground set is effectively a big standard simplex,\n$$L(3, d) = \\{(a, b, c) : 0 \\leq a, b, c \\text{ and } a+b+c = d\\}.$$\n\nQuestion: Is there a simple combinatorial description of the rank function of this matroid?\n\n(I have tagged this question as algebraic-geometry as well as matroids because this comes from some calculations involving linear series on $\\mathbb{P}^1$.)\n\nThere are various minimal relations / circuits such as\n\n$$X^n + Y^n = \\sum_{i=0}^{\\lfloor n/2 \\rfloor} (-1)^i c_i X^i Y^i (X+Y)^{n-2i}$$\nwhere $c_i = \\binom{n-i}{i} + \\binom{n-i-1}{i-1}$ and $c_0 = 1$; see http://oeis.org/A157000.\n\nActually, this relation can be deduced to exist by triangularity+symmetry considerations without explicitly finding the coefficients.\n\nSimilarly, any $d'+2$ elements having a gcd of degree $d-d'$ must be linearly dependent: they live in a copy of …",
+  "lean": "theorem main : ∀ (d : ℕ) (s : Finset (Exponents d)),\n    Module.finrank ℂ (Submodule.span ℂ (binary '' (s : Set (Exponents d)))) =\n      s.powerset.sup (fun t => if matchingBalance t = 0 then 0 else t.card)",
+  "solution": {
+    "problem_id": "mo-423860",
+    "handle": "AlexxRussell",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19000#proofs/mo-423860.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T13:43:39.698392+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:49:33Z"
+}

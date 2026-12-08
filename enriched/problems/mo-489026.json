@@ -1,0 +1,36 @@
+{
+  "id": "mo-489026",
+  "title": "A class of curves in $\\mathrm{SO}(3)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/489026",
+  "module": "OMAStatements.S_mo_489026",
+  "file": "statements/mo-489026.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489026.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\SO{SO}$Let $G=\\SO(3)$ be the group of proper rotations of the sphere, and\n$g_j:\\mathbf{R}\\to G$, $1\\leq j\\leq n$ some $1$-parametric subgroups\n(parametrized with unit speed). Let $\\alpha_j$ be real numbers, and consider curves $g:\\mathbf{R}\\to G$ of the form\n$$g(t)=g_1(\\alpha_1t)g_2(\\alpha_2t)\\ldots g_n(\\alpha_nt).$$\n\n• What can be said about the uniform closure of this class (for all $n$, $\\{g_j\\},\\{\\alpha_k\\}$)? For fixed $n$, we have finite-parametric family, so it probably satisfies some reasonable (algebraic) ODE. What is this ODE?\n\n• When $\\alpha_j$ are commensurable the image of $g$ is an algebraic curve. Of what degree? Is it true that right and left translations of these images are dense in the set of all curves, for generic $\\alpha_j$?\n\n• Suppose that $\\alpha_j$ are integers, then our curves are periodic with period $2\\pi$. Is the set of all such curves (with arbitrary $n$ and integers $\\alpha_j$ dense in the set of all $2\\pi$-periodic curves with $g(0)=I$?\n\nMotivation of these questions comes from the history of astronomy.\nPlato (or Eudoxus) stated the problem of describing the motions of\nthe planets by \"combinations\" of uniform circular motions. …",
+  "lean": "theorem main : ∀ (l : List (ℝ × Axis)) (i j : Fin 3),\n    ode (freqs (l.map Prod.fst)) (fun t => ((rotations l t i j : ℝ) : ℂ)) = 0",
+  "solution": {
+    "problem_id": "mo-489026",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184207#proofs/mo-489026.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:19:51.783604+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:50:23Z"
+}

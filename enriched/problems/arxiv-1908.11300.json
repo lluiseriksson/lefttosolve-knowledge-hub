@@ -1,0 +1,167 @@
+{
+  "id": "arxiv-1908.11300",
+  "title": "On graceful difference labelings of disjoint unions of circuits",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1908.11300",
+  "module": "OMAStatements.S_arxiv_1908_11300",
+  "file": "statements/arxiv-1908.11300.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1908.11300.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that all disjoint unions of circuits have a gdl, except in two particular cases.\n\nA graceful difference labeling (gdl for short) of a directed graph G with vertex set V is a bijection f between V and {1,...,|V|} such that, when each arc uv is assigned the difference label f(v)-f(u), the resulting arc labels are distinct. We conjecture that all disjoint unions of circuits have a gdl, except in two particular cases. We prove partial results which support this conjecture.",
+  "lean": "theorem main : ∀ ks : List ℕ, (∀ k ∈ ks, 2 ≤ k) →\n    (HasGDL ks ↔ ¬ ((ks : Multiset ℕ) = {3} ∨ (ks : Multiset ℕ) = {2, 3}))",
+  "solution": {
+    "problem_id": "arxiv-1908.11300",
+    "handle": "Andyi955",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19127#reductions/arxiv-1908.11300.R2.lean#closed",
+    "points": 5,
+    "contributors": [
+      "Andyi955"
+    ],
+    "created_at": "2026-12-08T13:43:22.913287+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "arxiv-1908.11300.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (c4 : Bool) (t3 : ℕ) (odd5 : List ℕ),\n    (∀ k ∈ odd5, 5 ≤ k ∧ k % 2 = 1) → 4 ≤ t3 + odd5.length →\n    (odd5 = [] ∨\n      (let p := (if c4 then [(48,14),(25,5),(38,6),(27,5),(28,6),(41,7),(54,8),(31,5),(32,6),(33,5),(34,6),(47,7)]\n       "
+    },
+    {
+      "id": "arxiv-1908.11300.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (odd5 : List ℕ),\n    (∀ k ∈ odd5, 5 ≤ k ∧ k % 2 = 1) →\n    24 ≤ odd5.length → odd5.length ≠ 28 → odd5.length ≠ 32 →\n    OMA.S_arxiv_1908_11300.HasGDL (3 :: odd5)"
+    },
+    {
+      "id": "arxiv-1908.11300.R2.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "(∀ n : ℕ, 2 ≤ n → OMA.S_arxiv_1908_11300.HasGDL (List.replicate n 3)) →\n  (∀ n : ℕ, 1 ≤ n → OMA.S_arxiv_1908_11300.HasGDL (4 :: List.replicate n 3)) →\n  ∀ (c4 : Bool) (t3 : ℕ) (odd5 : List ℕ),\n    (∀ k ∈ odd5, 5 ≤ k ∧ k % 2 = 1) → 4 ≤ t3 + "
+    },
+    {
+      "id": "arxiv-1908.11300.R2.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "(∀ n : ℕ, 2 ≤ n → OMA.S_arxiv_1908_11300.HasGDL (List.replicate n 3)) →\n  (∀ n : ℕ, 1 ≤ n → OMA.S_arxiv_1908_11300.HasGDL (4 :: List.replicate n 3)) →\n  ∀ (c4 : Bool) (t3 : ℕ) (odd5 : List ℕ),\n    (∀ k ∈ odd5, 5 ≤ k ∧ k % 2 = 1) → 4 ≤ t3 + "
+    },
+    {
+      "id": "arxiv-1908.11300.R1.H1.R4.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ ks : List ℕ, 3 ≤ ks.length → (∀ k ∈ ks, 3 ≤ k ∧ k % 2 = 1) →\n    2 ≤ ks.count 3 →\n    (¬ ∃ (M : ℕ) (entries : List (ℕ × ℕ)),\n      2 ≤ M ∧ ks.Perm ((entries.map fun p => 2 * p.1 + 1) ++ [2 * M + 1]) ∧\n        (entries.map Prod.snd).Nodup "
+    },
+    {
+      "id": "arxiv-1908.11300.R1.H1.R4.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ ks : List ℕ, 3 ≤ ks.length → (∀ k ∈ ks, 3 ≤ k ∧ k % 2 = 1) →\n    ks.count 3 ≤ 1 →\n    (¬ ∃ (M : ℕ) (entries : List (ℕ × ℕ)),\n      2 ≤ M ∧ ks.Perm ((entries.map fun p => 2 * p.1 + 1) ++ [2 * M + 1]) ∧\n        (entries.map Prod.snd).Nodup "
+    },
+    {
+      "id": "arxiv-1908.11300.R1.H1.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ ks : List ℕ, 5 ≤ ks.length → 3 ∈ ks →\n    (∀ k ∈ ks, 3 ≤ k ∧ k % 2 = 1) → OMA.S_arxiv_1908_11300.HasGDL ks"
+    },
+    {
+      "id": "arxiv-1908.11300.R1.H1.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ ks : List ℕ, 5 ≤ ks.length → (∀ k ∈ ks, 5 ≤ k ∧ k % 2 = 1) →\n    OMA.S_arxiv_1908_11300.HasGDL ks"
+    },
+    {
+      "id": "arxiv-1908.11300.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ ks : List ℕ, ks.Pairwise (· ≤ ·) → 3 ≤ ks.length → 24 < ks.sum →\n    (∀ k ∈ ks, 3 ≤ k ∧ k % 2 = 1) → 3 ∈ ks → (∃ k ∈ ks, 5 ≤ k) →\n    (∀ m : ℕ, 6 ≤ m → ks ≠ [3,3,2*m+1]) → HasGDL ks"
+    },
+    {
+      "id": "arxiv-1908.11300.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ ks : List ℕ, ks.Pairwise (· ≤ ·) → 3 ≤ ks.length → 24 < ks.sum →\n    (∀ k ∈ ks, 5 ≤ k ∧ k % 2 = 1) → HasGDL ks"
+    },
+    {
+      "id": "arxiv-1908.11300.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ a b : ℕ, 3 ≤ a → a % 2 = 1 → 3 ≤ b → b % 2 = 1 → HasGDL [4, a, b]"
+    },
+    {
+      "id": "arxiv-1908.11300.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ ks : List ℕ, 3 ≤ ks.length → (∀ k ∈ ks, 3 ≤ k ∧ k % 2 = 1) → HasGDL (4 :: ks)"
+    },
+    {
+      "id": "arxiv-1908.11300.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ n : ℕ, 10 ≤ n → HasGDL (List.replicate n 3)"
+    },
+    {
+      "id": "arxiv-1908.11300.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ ks : List ℕ, 3 ≤ ks.length → (∀ k ∈ ks, 3 ≤ k ∧ k % 2 = 1) →\n    (∃ k ∈ ks, 5 ≤ k) → HasGDL ks"
+    },
+    {
+      "id": "arxiv-1908.11300.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 44,
+      "statement_preview": "∀ ks : List ℕ, 3 ≤ ks.length → (∀ k ∈ ks, 3 ≤ k ∧ k % 2 = 1) →\n    OMA.S_arxiv_1908_11300.HasGDL ks"
+    },
+    {
+      "id": "arxiv-1908.11300.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 44,
+      "statement_preview": "∀ ks : List ℕ, 2 ≤ ks.length → (∀ k ∈ ks, 3 ≤ k ∧ k % 2 = 1) →\n    OMA.S_arxiv_1908_11300.HasGDL (4 :: ks)"
+    }
+  ],
+  "enriched_utc": "2026-12-08T13:49:56Z"
+}

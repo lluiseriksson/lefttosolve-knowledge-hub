@@ -1,0 +1,37 @@
+{
+  "id": "mo-324707",
+  "title": "Duality in Hopf algebras and Milnor-Moore paper",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/324707",
+  "module": "OMAStatements.S_mo_324707",
+  "file": "statements/mo-324707.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-324707.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am going through Milnor and Moore - On the structure of Hopf algebras (MSN) (I have already posted one question on that, another one is coming). \nMy question is about Proposition 4.9, more specifically about the proof. It is stated that it is in parts already proved, but I am struggling with seeing what is going on in the proof that a) implies b), namely that:\n\nLet $A$, $B$, $C$ be connected Hopf algebras over $K$ and $i:A\\to B$, $\\pi :B\\to C$ be morphisms of Hopf algebras. Then a) implies b), where:\n\na) $i$ is a left normal monomorphism of algebras, $C=K\\otimes_A B$ and the sequences $0\\to A\\to B$, $B\\to C\\to 0$ are split exact as sequences of graded $K$-modules,\n\nb) $\\pi$ is a right normal epimorphism of coalgebras, $A\\Box_C K$, and the sequences as above are split exact as sequences of graded $K$-modules.\n\nI will be very grateful for any help in seeing how the implication is proven.",
+  "lean": "theorem main : ∀ (K A B C : Type*) [CommRing K]\n    [Ring A] [Algebra K A] [Coalgebra K A]\n    [Ring B] [Algebra K B] [Coalgebra K B]\n    [Ring C] [Algebra K C] [Coalgebra K C]\n    (G : ℕ → Submodule K A) (H : ℕ → Submodule K B) (J : ℕ → Submodule K C)\n    [GradedAlgebra G] [GradedAlgebra H] [GradedAlgebra J],\n    ConnectedHopf G → ConnectedHopf H → ConnectedHopf J →\n    ∀ (i : HopfHom G H) (p : HopfHom H J),\n    (LeftNormalMono i.toAlgHom ∧ IsQuotient i.toAlgHom p.toAlgHom ∧\n      GradedSplit G H J i.toAlgHom p.toAlgHom) →\n    (RightNormalEpi p.toAlgHom ∧ IsCotensor i.toAlgHom p.toAlgHom ∧\n      GradedSplit G H J i.toAlgHom p.toAlgHom)",
+  "solution": {
+    "problem_id": "mo-324707",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21464#proofs/mo-324707.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:39:39.988307+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:50:10Z"
+}

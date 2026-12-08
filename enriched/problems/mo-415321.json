@@ -1,0 +1,36 @@
+{
+  "id": "mo-415321",
+  "title": "Coordinates on quotient manifold $\\mathrm{SO}(3)/\\Gamma$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/415321",
+  "module": "OMAStatements.S_mo_415321",
+  "file": "statements/mo-415321.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415321.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\SO{SO}$Say I have coordinates for $\\SO(3,\\mathbb{R})$, e.g., a parametrization by Euler angles. Is there a reasonable way to explicitly prescribe coordinates on the quotient manifold $\\SO(3,\\mathbb{R})/\\Gamma$ where $\\Gamma$ is a discrete subgroup?",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    (Γ : Subgroup G) (hΓ : IsDiscrete (Γ : Set G))\n    (c : OpenPartialHomeomorph G (EuclideanSpace ℝ (Fin 3))) (a : G), a ∈ c.source →\n    ∃ d : OpenPartialHomeomorph (G ⧸ Γ) (EuclideanSpace ℝ (Fin 3)),\n      ∃ U : Set G, IsOpen U ∧ a ∈ U ∧ U ⊆ c.source ∧\n        d.source = (QuotientGroup.mk : G → G ⧸ Γ) '' U ∧ d.target = c '' U ∧\n        ∀ x ∈ U, d (QuotientGroup.mk x) = c x",
+  "solution": {
+    "problem_id": "mo-415321",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184207#proofs/mo-415321.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:19:02.79687+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:50:31Z"
+}

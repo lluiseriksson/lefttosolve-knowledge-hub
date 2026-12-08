@@ -1,0 +1,37 @@
+{
+  "id": "mo-459636",
+  "title": "Can the set of parafinite congruences be descriptive-set-theoretically complicated?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/459636",
+  "module": "OMAStatements.S_mo_459636",
+  "file": "statements/mo-459636.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459636.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix an algebra $\\mathfrak{A}$ with underlying set $\\mathbb{N}$ and finite language $\\Sigma$. The set of congruences on $\\mathfrak{A}$ is a closed subset $C_\\mathfrak{A}$ of $2^\\mathbb{N}$ (with the usual topology).\n\nGiven an equivalence relation $E\\subseteq\\mathbb{N}^2$, let $\\sim_E$ be the largest congruence of $\\mathfrak{A}$ contained in $E$. Say that a congruence $\\sim$ is parafinite iff $\\sim=\\sim_E$ for some $E$ with finitely many classes. Prima facie, the set $P_\\mathfrak{A}$ of parafinite congruences is quite complicated, namely $\\Sigma^1_1$: the key point (bringing this down from $\\Sigma^1_2$) is that $\\sim=\\sim_E$ iff for every $(a,b)\\in E\\setminus\\sim$ there is a \"proof\" in an appropriate sense that identifying $a$ and $b$ in an $\\mathfrak{A}$-congruence would force an identification of $E$-distinct elements.\n\nI'm curious whether this bound can be improved. To start with an ambitious question:\n\nCan $P_\\mathfrak{A}$ be non-Borel?\n\nEven a much weaker result, though, would be interesting to me:\n\nCan $P_\\mathfrak{A}$ be non-$\\Sigma^0_2$?\n\nThe point here is that $\\Sigma^0_2$ is the complexity of telling whether an equivalence relation has finitely many classes. So at the very …",
+  "lean": "theorem main : Nonempty (A ≃ ℕ) ∧ ∃ op : A → A → A, ¬ ∃ F : ℕ → Set RelCode, (∀ i, IsClosed (F i)) ∧ {r | Para op r} = ⋃ i, F i",
+  "solution": {
+    "problem_id": "mo-459636",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184207#proofs/mo-459636.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:19:49.962056+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:50:26Z"
+}

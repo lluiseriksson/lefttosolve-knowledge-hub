@@ -1,0 +1,37 @@
+{
+  "id": "mo-215010",
+  "title": "The Spectrum of certain differential operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/215010",
+  "module": "OMAStatements.S_mo_215010",
+  "file": "statements/mo-215010.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-215010.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We fix a Hilbert space isomorphism $\\phi:H^{1}\\to H^{2}$. Here by $H^{s},\\;s=1,2,\\;$ we mean the sobolev space on $\\mathbb{R}^{2}$ or $S^{2}$.\n\nWe consider the following polynomial vector field on $\\mathbb{R}^{2}$ $$ \\begin{cases} \\dot x=ax+by+cx^{2}+dxy+ey^{2}\\\\\\dot y=a'x+b'y+c'x^{2}+d'xy+e'y^{2} \\end{cases}$$\n\nUsing Poincare compactification, the above vector field can be considered as an analytic vector field on $S^{2}$. These vector fields define derivations on the plane and sphere, repectively. In both cases this operator is denoted by $D:H^{2} \\to H^{1}$.\n\nMy question is about the spectrum of $\\phi \\circ D$ as a bounded operator on $H^{2}$:\n\n Can one compute this spectrum in terms of the coefficient of the above vector field? Is it true to say that the number of connected components of the spectrum is finite? Are there any relation between the dynamics of the vector field and the topology-geometric properties of the spectrum? Does the number of limit cycles of the above quadratic polynomial system effect on the shape of the spectrum? More generally, are there some results about some relations between the dynamical behaviour of an arbitrary vector field $X$ and the spectrum …",
+  "lean": "theorem main : planeAnswer ∧ sphereAnswer ∧ angularGeometry ∧ IsConnected segment01 ∧\n    ∀ n, ∃ U : Set ℂ, IsOpen U ∧ spike n ∈ U ∧\n      U ∩ (segment01 ∪ range spike) = {spike n}",
+  "solution": {
+    "problem_id": "mo-215010",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/23975#proofs/mo-215010.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:42:10.351452+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:49:45Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-354928",
+  "title": "Left and right topological K-theory of Banach algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/354928",
+  "module": "OMAStatements.S_mo_354928",
+  "file": "statements/mo-354928.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354928.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us consider the topological $K$-functor on the category of Banach algebras as described in page $18$ of \"Introduction to the Baum–Connes conjecture\" by Alain Valette.\nThe definition is based on invertible groups $\\mathrm{GL}_n(A)$where $A$ is a Banach algebra.\n\n What would we obtain if we replace these invertible groups with the space (semigroup) of right or left invertible matrices? Is the resulting structures somehow the same as standard $k$ groups defined with full invertible group $\\mathrm{GL}_n(A)$?\n\nThe motivation comes from the following situation: \nOne can find in the literature the concepts left and right topological stable rank which are based on left or right invertibility of a certain element $\\sum_{i=1}^n a_i a_i^*$ associated to an $n$-tuple $(a_1,a_2,\\ldots,a_n)$ in a $C^*$-algebra. With this motivation we try to consider the left and right K-theories on category of Banach algebras. Does this trivially leads us to the standard K-theory?",
+  "lean": "theorem main : ∀ side : Side,\n    (∀ (A : Type u) [NormedRing A] [CompleteSpace A],\n      Equivalence (fun (a b : Sigma (fun n => OneSidedSet (R := Square A n) side)) =>\n        StableConnected (fun _ => OneSidedSet side) a.2.val b.2.val) ∧\n      (∀ (n m : ℕ) (a c : Square A n) (b d : Square A m),\n        StableConnected (fun _ => OneSidedSet side) a b →\n        StableConnected (fun _ => OneSidedSet side) c d →\n        StableConnected (fun _ => OneSidedSet side) (a * c) (b * d)) ∧\n      (∀ (n : ℕ) (a : Square A n), IsUnit a →\n        connectedComponentIn (OneSidedSet side) a =\n          connectedComponentIn (UnitSet (Square A n)) a) ∧\n      (∀ (n m : ℕ) (a : Square A n) (b : Square A m), IsUnit a → IsUnit b →\n        (StableConnected (fun _ => OneSidedSet side) a b ↔\n          StableConnected (fun k => UnitSet (Square A k)) a b)) ∧\n      (∀ [PreconnectedSpace A] (n : ℕ) (a b : Square A n),\n        a ∈ OneSidedSet side → b ∈ OneSidedSet side →\n        StableConnected (fun _ => OneSidedSet side) (a * b) (b * a)) ∧\n      (∀ (n : ℕ) (a : Square A n), a ∈ OneSidedSet side →\n        (StableHasInverse side a ↔ IsUnit a)) ∧\n      (ComparisonSurjective A side ↔ StablyFinite A)) ∧\n    ¬ ComparisonSurjective SequenceOperators side",
+  "solution": {
+    "problem_id": "mo-354928",
+    "handle": "AlexxRussell",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19100#proofs/mo-354928.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T13:39:09.716356+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:49:35Z"
+}

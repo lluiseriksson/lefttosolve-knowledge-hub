@@ -1,0 +1,36 @@
+{
+  "id": "mo-402311",
+  "title": "Spectrum of a Lax Pair and conservation laws of a PDE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/402311",
+  "module": "OMAStatements.S_mo_402311",
+  "file": "statements/mo-402311.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402311.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to ask a question that I had asked a few days ago on the site math.stackexchange\nand I still have not received an answer.\n\nIf we have a Lax operator, we know that the spectrum of this operator is conserved over time.\n\nSuppose that we have an equation that admits $L_u$ as a Lax operator, then can we say that all the conservation laws of this equation can be written in terms of the spectrum of $L_u$ ? Especially if $L_u$ has a discrete spectrum ?\n\nThanks in advance.",
+  "lean": "theorem main :\n    (∀ a t, Function.Periodic (wave a t) period) ∧\n    (∀ a t x, deriv (fun s ↦ wave a s x) t = deriv (wave a t) x) ∧\n    (∀ a t x (f : ℝ → ℂ), Differentiable ℝ f → Differentiable ℝ (deriv f) →\n      deriv (fun s ↦ lax (wave a s) f x) t =\n        deriv (lax (wave a t) f) x - lax (wave a t) (deriv f) x) ∧\n    (∀ a t, periodicSpectrum (wave a t) = {z | ∃ n : ℤ, z = (n : ℂ) * Complex.I}) ∧\n    (∀ g : ℝ → ℝ, Function.Periodic g period → ∀ t : ℝ,\n      energy (fun x ↦ g (x+t)) = energy g) ∧\n    (∀ a t, energy (wave a t) = a ^ 2 * Real.pi) ∧\n    ¬ ∃ F : Set ℂ → ℝ, ∀ a t, energy (wave a t) = F (periodicSpectrum (wave a t))",
+  "solution": {
+    "problem_id": "mo-402311",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21721#proofs/mo-402311.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T13:39:46.128716+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:49:50Z"
+}

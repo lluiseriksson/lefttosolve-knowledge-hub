@@ -1,0 +1,36 @@
+{
+  "id": "mo-395782",
+  "title": "Birth of chaos due to nonautonomous perturbation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/395782",
+  "module": "OMAStatements.S_mo_395782",
+  "file": "statements/mo-395782.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-395782.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\sigma, b>0$. I want to study the dynamics of the map\n$$ T \\colon \\mathbb{N} \\times \\mathbb{S}^1 \\times \\mathbb{R} \\to \\mathbb{S}^1 \\times \\mathbb{R}$$ such that\n$$T_{\\sigma,b}(n,\\theta,y) = (\\theta+by,\\frac{y}{2}+\\sigma g(n) \\sin(2\\pi\\theta)) $$\nwhere\n$$ g(n) = n \\pmod 2 $$\nThis map is obtained by periodically kicking the autonomous dynamical system $T_{0,b}.$\n\nWe are interested in characterizing the pullback attractor of $T_{\\sigma,b}$ for all values of parameters. Numerical simulations showed that for small values of parameters the pullback attractor is an invariant closed curve. What is interesting, though, is that if I increase $\\sigma$ (or $b$), the invariant curve is broken and we see the generation of a chaotic attractor.\n\nI was able to prove the existence for small value of $b,\\sigma$ of the invariant closed curve.\nWhat I can not do is understand why such curve disappears in favour of a chaotic attractor.\nIn particular, I am looking for references helping me to answer the following questions:\n\n$(1)$ what is the geometrical mechanism leading to the distruction of the invariant curve ;\n\n$(2)$ How can one prove the existence of a chaotic attractor for some values of …",
+  "lean": "theorem main :\n    (∀ b σ : ℝ, ∀ z, scale b (step b σ false (step b σ true z)) = F (b*σ) (scale b z)) ∧\n    (∀ k : ℝ, IsCompact (attractor k) ∧ (F k '' attractor k = attractor k) ∧\n      ∀ B : ℝ, ∃ N : ℕ, ∀ n ≥ N, ∀ z : Cyl, |z.2| ≤ B → (F k)^[n] z ∈ strip k) ∧\n    (∀ k : ℝ, ∀ U : Set Cyl, IsOpen U → attractor k ⊆ U → ∀ B : ℝ,\n      ∃ N : ℕ, ∀ n ≥ N, ∀ z : Cyl, |z.2| ≤ B → (F k)^[n] z ∈ U) ∧\n    (∀ k : ℝ, 100 ≤ k → (∀ d : ℤ → Bool, ∃ x u : ℤ → ℝ, Codes k d x u ∧\n      ∀ n, (((x n : ℝ) : AddCircle (1:ℝ)),u n) ∈ attractor k) ∧\n      (∃ δ : ℝ, 0 < δ ∧ ∀ n : ℕ, 0 < n → ∃ P : (Fin n → Bool) → Cyl,\n        (∀ w, P w ∈ attractor k ∧ (F k)^[n] (P w) = P w) ∧\n        ∀ v w, v ≠ w → ∃ j < n, δ ≤ dist ((F k)^[j] (P v)) ((F k)^[j] (P w))) ∧\n      ENNReal.log 2 ≤ Dynamics.coverEntropy (F k) (attractor k)) ∧\n    (∀ A : ℝ, ∃ k : ℝ, A ≤ k ∧ 100 ≤ k ∧\n      (interior (attractor k)).Nonempty ∧\n      ∃ t u r : ℝ, 0 < r ∧ ∀ x v : ℝ, |x| ≤ r → |v| ≤ r →\n        (((t+x : ℝ) : AddCircle (1:ℝ)),u+v) ∈ attractor k)",
+  "solution": {
+    "problem_id": "mo-395782",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/22337#proofs/mo-395782.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T13:43:52.875248+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:49:54Z"
+}

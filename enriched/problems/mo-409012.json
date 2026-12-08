@@ -1,0 +1,36 @@
+{
+  "id": "mo-409012",
+  "title": "An exact solution to a homogeneous linear second order differential eq. with variable coefficients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/409012",
+  "module": "OMAStatements.S_mo_409012",
+  "file": "statements/mo-409012.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409012.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Our differential equation\n\nOr in words: $$ \\Bigg[\\frac{\\partial^2}{\\partial u^2} +\\frac{h_+^2 \\omega \\sin(\\omega u) \\cos(\\omega u)}{1-h_+^2\\cos^2(\\omega u)} \\frac{\\partial}{\\partial u} + \\frac{k_x^2 }{4(1+h_+ \\cos(\\omega u))}+ \\frac{ k_y^2}{4(1-h_+ \\cos(\\omega u))} + \\frac{m^2}{4} \\Bigg] \\phi = 0$$\n\nI got a particularly difficult equation from my project (for the interested: below this paragraph I explain how I got it). I have tried to rescale the equation with $e^{c(z)}$, with $c(z)$ a function of $z$. I also tried to do a coordinate transformation: $\\cos(\\omega u) = z$. Both of these didn't work and gave more singular points. I also tried brute forcing my way to the Heun's equation. But all to no avail. I'd really appreciate help!\n\nI am working on a project where I try to find the wave operator for a real scalar field in a gravitational plus-polarized perturbed background. I used the Hamiltonian and mode operators $\\phi$ and $\\pi$.",
+  "lean": "theorem main : ∀ h ω kx ky m a b c : ℝ, c ∈ Ioo a b →\n    (∀ t ∈ Icc a b, 1 - h^2 * cos (ω*t)^2 ≠ 0) →\n    ∀ z : State,\n      let clamp := fun t : ℝ ↦ max a (min b t)\n      let A := fun t : ℝ ↦ system (damping h ω (clamp t)) (potential h ω kx ky m (clamp t))\n      let S := fun t : ℝ ↦ ∑' n, term A c z n t\n      let φ := fun t : ℝ ↦ (S t).1\n      (∀ t ∈ Icc a b, Summable (fun n ↦ term A c z n t)) ∧ S c = z ∧\n      (∀ t ∈ Ioo a b, HasDerivAt φ (S t).2 t ∧\n        deriv (deriv φ) t + (damping h ω t : ℂ) * deriv φ t +\n          (potential h ω kx ky m t : ℂ) * φ t = 0) ∧\n      (∀ ψ : ℝ → ℂ, ψ c = z.1 → deriv ψ c = z.2 →\n        (∀ t ∈ Ioo a b, DifferentiableAt ℝ ψ t ∧ DifferentiableAt ℝ (deriv ψ) t ∧\n          deriv (deriv ψ) t + (damping h ω t : ℂ) * deriv ψ t +\n            (potential h ω kx ky m t : ℂ) * ψ t = 0) →\n        EqOn ψ φ (Ioo a b))",
+  "solution": {
+    "problem_id": "mo-409012",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21555#proofs/mo-409012.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T13:39:44.775664+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:50:06Z"
+}

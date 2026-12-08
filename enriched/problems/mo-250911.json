@@ -1,0 +1,36 @@
+{
+  "id": "mo-250911",
+  "title": "Boltzmann equation and the meaning of the marginals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/250911",
+  "module": "OMAStatements.S_mo_250911",
+  "file": "statements/mo-250911.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-250911.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question related to the boltzmann equation and the meaning\nof the marginals. \n\nLet me first introdiuce the model and notation :\n\n(see for example https://arxiv.org/abs/1208.5753)\n\nWe study the evolution of a gaz of particles $Z_{N}(t)=(X_{1}(t),V_{1}(t),X_{2}(t),V_{2}(t)...X_{N}(t),V_{N}(t))$\nevolving according to a Hamilton Jacobi equation with a defined hamiltonien\n$H$. Because of the indistinguability we focus on \n\n$$\n\\mu_{N}(t)=\\frac{1}{N}\\sum_{i}\\delta_{X_{i}(t),V_{i}(t)}\n$$\n\nAt $t=0$, the exact initial is not known, but is chosen randomly\naccording to a $N$ particles distributions $f_{N}(X_{1},V_{1},X_{2},V_{2},...)$. \n\nThe probability of finding the particles for $t>0$, evolving after\nthe initials condition is then given by a $f_{N}(Z_{N},t)$ which\nfollow the Liouville equation. We then define de first marginal :\n\n$$\nf_{N}^{(1)}(X_{1},V_{1},t)=\\int f_{N}(X_{1},V_{1},X_{2},V_{2},...,X_{N},V_{N})dX_{2}dV_{2}...dX_{N}dV_{N}\n$$\n\nNow here is my question : Can we justify the statement : `` $f_{N}^{(1)}$\nis the related distribution of the empirical measure $\\mu_{N}$.'' ?\nAnd is it really the object physics use '' ?\n\nWhy is it not obvious ? $f^{(1)}$ is a microscopic …",
+  "lean": "theorem main :\n    ∀ {d N : ℕ} (f : Config d N → ℝ≥0∞) (φ : Phase d → ℝ≥0∞),\n    Measurable f → Measurable φ →\n    (∀ (σ : Equiv.Perm (Fin (N + 1))) (ω : Config d N), f (ω ∘ σ) = f ω) →\n    (∫⁻ ω, f ω ∂(configMeasure d N) = 1) →\n    ∫⁻ ω, empirical φ ω ∂((configMeasure d N).withDensity f)\n      = ∫⁻ z, φ z * firstMarginal f z ∂(volume : Measure (Phase d))",
+  "solution": {
+    "problem_id": "mo-250911",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "deepseek-v4.1-flash+kimi-k3.1-pro+claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18472#proofs/mo-250911.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T13:39:33.153432+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:50:13Z"
+}

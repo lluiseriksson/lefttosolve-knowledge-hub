@@ -1,0 +1,36 @@
+{
+  "id": "mse-2280024",
+  "title": "Is there a known optimal strategy for Go Fish?",
+  "source": "Mathematics Stack Exchange (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Game Theory & Economics"
+  ],
+  "tags": [],
+  "difficulty": 50,
+  "fame": 23,
+  "points": 35,
+  "ref": "https://math.stackexchange.com/questions/2280024/is-there-a-known-optimal-strategy-for-go-fish",
+  "module": "OMAStatements.S_mse_2280024",
+  "file": "statements/mse-2280024.lean",
+  "line": 0,
+  "proofFile": "proofs/mse-2280024.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the two-player game of Go Fish, using a standard desk of 52 cards, where a set consists of all four cards of a given rank, is there a known optimal strategy?\n\nWhen I play, if I can ask for a rank that I know the other player has, then I'll ask for it; but if not, I'll ask for the rank that I have asked for least-recently, on the grounds that my opponent has had most time to pick up that rank.\n\nHowever, it might be better to bias the choice towards ranks I already have three or two cards of.",
+  "lean": "theorem main :\n    (∀ d p starter,\n      let b := (play d p 2809 1 (newSession d starter)).board\n      (∀ c, ∃ seat, b.location c = .book seat) ∧ score b false + score b true = 13) ∧\n    (∀ starter, (optimalKeys starter false).Nonempty ∧ (optimalKeys starter true).Nonempty ∧\n      ∀ J ∈ optimalKeys starter false, ∀ K ∈ optimalKeys starter true,\n        let p := Certificate.realVec (policyWeight starter false J)\n        let q := Certificate.realVec (policyWeight starter true K)\n        let v : ℝ := gameValue starter\n        p ∈ stdSimplex ℝ Policy ∧ q ∈ stdSimplex ℝ Policy ∧\n        (∀ p' ∈ stdSimplex ℝ Policy, Certificate.expectedPayoff (payoffMatrix starter) p' q ≤ v) ∧\n        (∀ q' ∈ stdSimplex ℝ Policy, v ≤ Certificate.expectedPayoff (payoffMatrix starter) p q'))",
+  "solution": {
+    "problem_id": "mse-2280024",
+    "handle": "AlexxRussell",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20504#proofs/mse-2280024.lean",
+    "points": 35,
+    "contributors": null,
+    "created_at": "2026-12-08T13:41:06.770841+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:50:00Z"
+}

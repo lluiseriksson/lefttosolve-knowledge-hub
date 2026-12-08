@@ -1,0 +1,37 @@
+{
+  "id": "mo-498549",
+  "title": "Integral polytopes of given genus",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/498549",
+  "module": "OMAStatements.S_mo_498549",
+  "file": "statements/mo-498549.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498549.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n \\geq 1$ be an integer. An integral polytope $\\Delta \\subseteq \\mathbb{R}^n$ is the convex hull in $\\mathbb{R}^n$ of a finite set of points of $\\mathbb{Z}^n$. Two such polytopes $\\Delta$ and $\\Delta'$ are said to be equivalent if there exist $A \\in \\mathrm{GL}_n(\\mathbb{Z})$ and $\\mathbf{b} \\in \\mathbb{Z}^n$ such that $\\Delta' = A \\cdot \\Delta + \\mathbf{b}$. For every integral polytope $\\Delta \\subseteq \\mathbb{R}^n$, we write $L^\\ast(\\Delta) := \\#(\\Delta^\\circ \\cap \\mathbb{Z}^n)$ for the number of interior integral points in $\\Delta$. When $n=2$, this number is sometimes called the genus of $\\Delta$, because it equals the genus of a generic curve defined in $\\mathbb{G}_m^2$ by a Laurent polynomial with Newton polygon $\\Delta$.\n\nSince the work of Hensley and Lagarias and Ziegler it is known that for every pair of integers $n,k \\geq 1$, the number $N(n,k)$ of equivalence classes of integral polytopes $\\Delta \\subseteq \\mathbb{R}^n$ such that $L^\\ast(\\Delta) = k$ is finite. More precisely, each such polytope $\\Delta$ is contained in a hypercube of side length $n \\cdot n! \\cdot k \\cdot (7 (k+1))^{n 2^{n+1}}$. Hence, we can bound $N(n,k)$ by the number of subsets of integral …",
+  "lean": "theorem main : ∀ (m k : ℕ), 1 ≤ k → let B := side (m+1) k\n  (∀ P, Eligible (m+1) k P → ∃ s : Finset ((Fin m → Fin (B+1)) × Fin (B+1)),\n    EquivP P (convexHull ℝ ((fun p : (Fin m → Fin (B+1)) × Fin (B+1) => boxPt p.1 p.2) '' (s : Set _)))) →\n  ∃ reps : Finset (Set (Pt (m+1))), reps.card ≤ (1+(B+1)^2)^((B+1)^m) ∧\n    ∀ P, Eligible (m+1) k P → ∃ Q ∈ reps, EquivP P Q",
+  "solution": {
+    "problem_id": "mo-498549",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184207#proofs/mo-498549.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:20:07.085763+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:50:21Z"
+}

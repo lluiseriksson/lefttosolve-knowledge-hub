@@ -1,0 +1,36 @@
+{
+  "id": "mo-495456",
+  "title": "Is there a locally compact Hausdorff cofibrant replacement for any topological space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/495456",
+  "module": "OMAStatements.S_mo_495456",
+  "file": "statements/mo-495456.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495456.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathrm{Top}$ be the category of topological spaces equipped with the Serre--Quillen model structure.\n\nFor a topological space $X$ and an abelian sheaf $\\mathcal{E}$, we can define the sheaf cohomology $H^p(X;\\mathcal{E})$ as $H^p({R\\eta_{X_{\\mathrm{cof}}}}_*i^*\\mathcal{E}) = H^p({R\\eta_{X_{\\mathrm{cof}}}}_*RHom({\\eta_{X_\\mathrm{cof}}}^*\\Bbbk,i^*\\mathcal{E}))$ where $\\Bbbk$ is the coefficient ring, $i:X_{\\mathrm{cof}}\\to X$ is a cofibrant replacement of $X$ in the model category $\\mathrm{Top}$ and $\\eta_{X_{\\mathrm{cof}}}$ is the unique continuous map from $X_{\\mathrm{cof}}$ to the singleton $*$. Now this will give a correct definition of the sheaf cohomology in the sense that this is weak homotopy invariant and coincides with the singular cohomology with local coefficients when $\\mathcal{E}$ is a local system in general (not only for locally contractible cases).\n\nNow I want to define the sheaf homology $H_p(X;\\mathcal{E})$ as $H^{-p}(R{\\eta_{X_{\\mathrm{cof}}}}_!({\\eta_{X_{\\mathrm{cof}}}}^!\\Bbbk\\otimes ^L i^*\\mathcal{E}))$ and expect to coincide with the singular homology in general. However, as far as I know, for the six functor formalism to behave well, the spaces should be …",
+  "lean": "theorem main :\n    ∃ (X : Type) (t : TopologicalSpace X),\n      letI := t\n      ¬ HasLocallyCompactCofibrantReplacement X",
+  "solution": {
+    "problem_id": "mo-495456",
+    "handle": "AlexxRussell",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19117#proofs/mo-495456.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:39:11.707909+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:50:17Z"
+}

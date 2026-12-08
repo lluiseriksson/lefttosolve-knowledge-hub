@@ -1,0 +1,36 @@
+{
+  "id": "mo-218785",
+  "title": "How to derive explicit bound for the solution of following equation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/218785",
+  "module": "OMAStatements.S_mo_218785",
+  "file": "statements/mo-218785.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218785.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's have equation\n$$\ny''(t) + \\left(\\frac{3}{16t^{2}} + \\frac{a}{t} -\\frac{b}{t^{\\frac{5}{4}}}cos(2t)\\right)y(t) = 0, \\quad t \\in (1, \\infty), \\quad a, b > 0\n$$\nHow to derive explicit upper bound for the solution $y(t)$ of this equation for case $a << b, b >> 1$? Numerical simulations show that it is bounded from above as $|y(t)| < e^{\\left(\\frac{b}{\\sqrt{a}}\\right)^{n}}$, where $n$ is different for a different $a$ at constant $b$ (but approximately constant for different $b$ at constant $a$).\n\nI can show that up to the moment of time for which $\\frac{b}{t^{\\frac{5}{4}}}$ is more than one (or before $\\frac{a}{t}$ becomes larger than $\\frac{b}{t^{\\frac{5}{4}}}$), there is growth of solution, while after the moment of time $T$, $\\frac{b}{T^{\\frac{5}{4}}} = 1$, the growth terminates. Thus the solution is bounded from above. But I can't evaluate an explicit form of upper bound.",
+  "lean": "theorem main :\n    ∀ (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (y : ℝ → ℝ) (hy : IsSolution a b y) (hne : ∃ t₀ : ℝ, 1 < t₀ ∧ y t₀ ≠ 0),\n     \n    ¬ ∃ M : ℝ, ∀ t : ℝ, 1 < t → |y t| ≤ M",
+  "solution": {
+    "problem_id": "mo-218785",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18436#proofs/mo-218785.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:39:31.686877+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:50:16Z"
+}

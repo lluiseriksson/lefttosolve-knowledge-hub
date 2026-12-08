@@ -1,0 +1,37 @@
+{
+  "id": "mo-150245",
+  "title": "Hopf bifurcation for systems where the dynamics is homogeneous of degree 1",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/150245",
+  "module": "OMAStatements.S_mo_150245",
+  "file": "statements/mo-150245.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-150245.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider dynamical system in dimension 3\n$$x'(t)=f(x(t),d)$$\nwhere the dynamics f is homogeneous of degree 1 and there is exactly one\nline of equilibrium points. This line is independent of the parameter d\nThe linearized system ha one zero eigenvalue and we assume that,\nthe other two eigenvalues are \n$$\\lambda (d)= \\mu (d) \\pm i\\nu (d).$$\nAssume that, at d=d_0, two purely imaginary eigenvalues appear with.\n$$\\mu (d_0)=0, \\quad and \\quad\\mu' (d_0)\\not = 0.$$\n\nIn the books on bifurcations (e .g. the book of Kuznetsov)\nthis case is studied as the so called Fold-Hopf bifurcation\nwhich may give rise to quite complex dynamics.\n\nHowever my nonlinear system is very special. Indeed the dynamics is homogeneous of degree 1.\nIs this case already known in the literature or easy to study?\nI guess that the homogeneity assumption should allow to simplify the analysis\nbut I do not know how and I do not know any reference in the literature.",
+  "lean": "theorem main :\n    ∀ (F : ℝ → Phase → Phase) (v e : Phase) (A : ℝ → Phase →L[ℝ] Phase)\n      (μ ν : ℝ → ℝ) (d₀ : ℝ),\n    (∀ d, Homogeneous (F d)) → v ≠ 0 →\n    (∀ d x, F d x = 0 ↔ ∃ r : ℝ, x = r • v) → (∃ r : ℝ, e = r • v) →\n    (∀ d, HasFDerivAt (F d) (A d) e) →\n    (∀ d, (A d).toLinearMap.charpoly = X * ((X - C (μ d))^2 + C ((ν d)^2))) →\n    μ d₀ = 0 → ν d₀ ≠ 0 → DifferentiableAt ℝ μ d₀ → deriv μ d₀ ≠ 0 →\n    ∀ d : ℝ,\n      (∀ (γ : ℝ → Phase), IntegralCurve (F d) γ → ∀ (l : Phase →L[ℝ] ℝ) (t : ℝ),\n        0 < l (γ t) →\n        let u := fun s : ℝ ↦ (l (γ s))⁻¹ • γ s\n        l (u t) = 1 ∧ HasDerivAt u (F d (u t) - l (F d (u t)) • u t) t ∧\n        HasDerivAt (fun s ↦ l (γ s)) (l (γ t) * l (F d (u t))) t) ∧\n      (∀ (γ : ℝ → Phase), IntegralCurve (F d) γ → ∀ T : ℝ, 0 < T →\n        Function.Periodic γ T → (∃ t, γ t ≠ 0) → ∀ ε > (0 : ℝ),\n        ∃ η : ℝ → Phase, IntegralCurve (F d) η ∧ Function.Periodic η T ∧\n        range η ≠ range γ ∧ ∀ t, ‖η t - γ t‖ < ε) ∧\n      (DifferentiableAt ℝ (F d) 0 → ∀ x, F d x = fderiv ℝ (F d) 0 x)",
+  "solution": {
+    "problem_id": "mo-150245",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21539#proofs/mo-150245.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:39:40.940128+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:50:08Z"
+}

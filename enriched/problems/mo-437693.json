@@ -1,0 +1,36 @@
+{
+  "id": "mo-437693",
+  "title": "Kleisli is initial, a coherence issue",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/437693",
+  "module": "OMAStatements.S_mo_437693",
+  "file": "statements/mo-437693.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437693.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Usually, when proving that the Kleisli adjunction of a monad $M$ is initial in the category of all adjunctions splitting the monad, we hide coherences under the carpet.\nOr so did I, until I got stubborn and tried to prove the result \"for real\" (and feed it to a proof assistant, so even realer).\n\nLet's define a category as follows: fix a monad $M$ on a category $\\cal C$ and define $Split(M)$;\n\n• an object in $Split(M)$ is an adjunction $(F\\dashv G)$ such that the induced monad is $M$; in agda pseudocode,\n [code] \n\n• A morphism between $(F\\dashv G)$ and $F'\\dashv G')$ is a functor $H$ compatible with all I defined above:\n [code] \n\nClearly, I have to take into account these maps $\\beta$ and $\\gamma : HF\\cong F'$, and agda is quite unforgiving about their presence in each and every proof. Evidently, this poses many coherence problems here and there, and even though it's practically evident how to define a unique functor $(F_T\\dashv G_T)\\to (L\\dashv R)$ that is a morphism in the above sense, $\\beta$ and $\\gamma$ get in the way a lot. So much that I got stuck into a point where I suspect I have to require that the commutativity I need is, indeed, true.\n\nLong story made very short, I …",
+  "lean": "theorem main : ∃ (C : Type 1) (c : Category.{0} C) (T : CategoryTheory.Monad C)\n    (D : Type 1) (d : Category.{0} D) (L : C ⥤ D) (R : D ⥤ C) (a : L ⊣ R),\n    Nonempty (T ≅ a.toMonad) ∧ ∃ p q : Arrow T L, ¬ ∃ i : p.H ≅ q.H,\n      ∀ X, i.hom.app ((Kleisli.Adjunction.toKleisli T).obj X) ≫ q.γ.hom.app X = p.γ.hom.app X",
+  "solution": {
+    "problem_id": "mo-437693",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184207#proofs/mo-437693.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:19:48.669856+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:50:27Z"
+}

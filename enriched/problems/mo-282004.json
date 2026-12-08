@@ -1,0 +1,36 @@
+{
+  "id": "mo-282004",
+  "title": "Truncation and connected cover of spectra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/282004",
+  "module": "OMAStatements.S_mo_282004",
+  "file": "statements/mo-282004.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282004.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be an $n$-connective spectrum for some $n\\in \\mathbb{Z}$. Is then $[X, Y] = [X, Y\\langle n\\rangle]$ for all spectra $Y$, where $Y\\langle n\\rangle$ denotes the $n$-connective cover of $Y$?\n\nDually, if $Y$ is $n$-truncated, i.e. $\\pi_k(Y) = 0$ for all $k > n$, is then $[X, Y] = [X_{\\leq n}, Y]$ for all spectra $X$, where $X_{\\leq n}$ denotes the truncation of $Y$?\n\nIn other words, are taking the connected cover respectively truncation a right respectively left adjoint?\n\nWhat about the mapping spectra?\n\n\\edit: I mixed up the second part as noted in the comments.",
+  "lean": "theorem main : ∀ {C : Type*} [Category C] [Preadditive C] [Limits.HasZeroObject C] [HasShift C ℤ] [∀ i : ℤ, (shiftFunctor C i).Additive] [Pretriangulated C] (t : TStructure C),\n  (∀ (n : ℤ) (X Y : C) (k : ℕ),\n  (t.le (-n) X → Function.Bijective (fun f : X⟦(k : ℤ)⟧ ⟶ (t.truncLT (1-n)).obj Y => f ≫ (t.truncLTι (1-n)).app Y)) ∧\n  (t.ge (-n) Y → Function.Bijective (fun f : (t.truncGE (-n)).obj X ⟶ Y⟦-(k : ℤ)⟧ => (t.truncGEπ (-n)).app X ≫ f))) ∧\n  (∀ (A : C), t.le 0 A → t.ge 0 A → ¬ Limits.IsZero A →\n  (¬ Function.Surjective (fun f : A⟦(-1 : ℤ)⟧ ⟶ (t.truncLT 1).obj (A⟦(-1 : ℤ)⟧) => f ≫ (t.truncLTι 1).app _)) ∧\n  (¬ Function.Surjective (fun f : (t.truncGE 0).obj (A⟦(1 : ℤ)⟧) ⟶ A⟦(1 : ℤ)⟧ => (t.truncGEπ 0).app _ ≫ f)))",
+  "solution": {
+    "problem_id": "mo-282004",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184207#proofs/mo-282004.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:17:21.111047+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:50:33Z"
+}

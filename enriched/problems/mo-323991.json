@@ -1,0 +1,37 @@
+{
+  "id": "mo-323991",
+  "title": "Singular homology: Lifting simplices gives map in homology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/323991",
+  "module": "OMAStatements.S_mo_323991",
+  "file": "statements/mo-323991.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323991.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a space, $k=k_1+\\dotsb+k_r$ and let $G:=\\mathfrak{S}_{k_1}\\times\\dotsb\\times \\mathfrak{S}_{k_r}$ act freely on the right on $X$. Fix a commutative ring $R$ and another space $Y$.\n\nThen the singular complex $S_\\bullet(X)$ (over $R$) is a right $RG$-module. On the other hand, $S_\\bullet(Y)^{\\otimes k}$ is a left $RG$-module by permuting the factors.\n\nStarting with a simplex $\\sigma$ in $X/G$, we can choose a lift $\\tilde{\\sigma}$ in $X$. Consider now the following map\n\n$$S_q(X/G)\\times \\prod_{i=1}^r S_{p_i}(Y) \\to (S(X)\\otimes_G S(Y)^{\\otimes d})_{q+\\sum k_ip_i},$$\n$$(\\sigma,a_1,\\dotsc,a_r)\\mapsto \\tilde{\\sigma}\\otimes_G(a_1^{\\otimes k_1}\\otimes\\dotsb\\otimes a_r^{\\otimes k_r}).$$\n\nIf $R=\\mathbb{Z}/2$ and $k=k_1=2$, then it is clear to me that this map sends tuples of cycles to cycles and tuples of cycles and boundaries to boundaries and thus, induce a map in homology. I am wondering if in general we get an induced map\n\n$$H_q(X/G)\\times \\prod_{i=1}^r H_{p_i}(Y) \\to H_{q+\\sum k_ip_i}(S(X)\\otimes_G S(Y)^{\\otimes d})$$\n\n(Edit: I think it is clear if $\\# G=k_1!\\dotsm k_r!$ is invertible in $R$. However, I am especially interested in the case $R=\\mathbb{Z}/2$)",
+  "lean": "theorem main :\n    ∀ (r : ℕ) (k : Fin r → ℕ) (R : Type) [CommRing R]\n      (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y]\n      [MulAction (BlockGroup k)ᵐᵒᵖ X] [ContinuousConstSMul (BlockGroup k)ᵐᵒᵖ X]\n      [IsCancelSMul (BlockGroup k)ᵐᵒᵖ X]\n      (q : ℕ) (p : Fin r → ℕ)\n      (L : Simplex (Orbit k X) q → Simplex X q),\n      (∀ s, (projection k X).comp (L s) = s) →\n      ∃ f : singHomology R (Orbit k X) q → (∀ i, singHomology R Y (p i)) →\n          tensorHomology (k := k) (R := R) (X := X) (Y := Y) (q + ∑ i, k i * p i),\n        ∀ (z : singCycles R (Orbit k X) q) (a : ∀ i, singCycles R Y (p i)),\n          ∃ h : liftTensor L z.val (fun i => (a i).val) ∈\n              tensorCycles (q + ∑ i, k i * p i),\n            f (singClass z) (fun i => singClass (a i)) =\n              Quotient.mk _ ⟨liftTensor L z.val (fun i => (a i).val), h⟩",
+  "solution": {
+    "problem_id": "mo-323991",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/21463#proofs/mo-323991.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T13:39:39.110902+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:50:12Z"
+}

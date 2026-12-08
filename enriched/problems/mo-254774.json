@@ -1,0 +1,37 @@
+{
+  "id": "mo-254774",
+  "title": "Maximality of the maximal tensor product of C*-algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/254774",
+  "module": "OMAStatements.S_mo_254774",
+  "file": "statements/mo-254774.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-254774.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given two C*-algebras $A$ and $B$, the maximal tensor product $A\\otimes_{max}B$ is bigger than the minimal tensor product $A\\otimes_{min}B$ in the sense that there exists an epimorphism $$A\\otimes_{max}B \\to A\\otimes_{min}B,$$ which is the identity map on the respective copies of the algebraic tensor product $A\\otimes_{alg}B$.\n\nIn case $A$ and $B$ are unital C*-algebras, the amalgamated free product $A{*}_{\\mathbb C}B$ is even bigger than $A\\otimes_{max}B$ according to the exact same criteria described above (notice that $A{*}_{\\mathbb C}B$ contains a cannonical copy of the vector space $A\\otimes_{alg}B$). This is of course due to the fact that, within the free product, the elements of $A$ are not required to commute with those of $B$.\n\nMy question is whether $A\\otimes_{max}B$ is still maximal if we weaken the condition of commutativity of elements by replacing it with the commutativity of sets.\n\n Question: Suppose that $C$ is a C*-algebra containing copies of $A$ and $B$, such that $C$ coincides with the closed linear span of $$AB = \\{ab:a\\in A,\\ b\\in B\\}$$ as well as that of $BA$. In symbols $C=\\overline{\\hbox{span}}\\,AB=\\overline{\\hbox{span}}\\,BA$. Suppose moreover that there …",
+  "lean": "theorem main : ∀ (A D : Type) [CStarAlgebra A] [CStarAlgebra D] [Nontrivial A]\n    (s : ℕ → A) (_ : ∀ i j, star (s i) * s j = if i = j then 1 else 0)\n    (u v : A →⋆ₐ[ℂ] D) (_ : ∀ a b, Commute (u a) (v b))\n    (_ : (products u v).topologicalClosure = ⊤)\n    (_ : ∀ (E : Type) [CStarAlgebra E] (f g : A →⋆ₐ[ℂ] E),\n      (∀ a b, Commute (f a) (g b)) → ∃! h : D →⋆ₐ[ℂ] E, h.comp u = f ∧ h.comp v = g),\n    ∃ (C : Type) (_ : CStarAlgebra C) (i k : A →⋆ₐ[ℂ] C) (φ : C →⋆ₐ[ℂ] D),\n      Function.Injective i ∧ Function.Injective k ∧\n      (products i k).topologicalClosure = ⊤ ∧ (products k i).topologicalClosure = ⊤ ∧\n      (∀ a b, φ (i a * k b) = u a * v b) ∧ ¬ Function.Injective φ",
+  "solution": {
+    "problem_id": "mo-254774",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184207#proofs/mo-254774.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:17:13.405652+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:49:31Z"
+}

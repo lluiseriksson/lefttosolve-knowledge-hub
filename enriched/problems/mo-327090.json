@@ -1,0 +1,37 @@
+{
+  "id": "mo-327090",
+  "title": "Flow lines of a real analytic vector field convergent to a point",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/327090",
+  "module": "OMAStatements.S_mo_327090",
+  "file": "statements/mo-327090.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-327090.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a real analytic vector field defined on an open connected subset $U$ of $\\mathbb{R}^n$. Let $p \\in \\mathbb{R}^n \\setminus U$. Let $L$ be union of the flow lines $\\ell$ of $X$ such that $p$ is in the closure (in $\\mathbb{R}^n$) of $\\ell$. Sometimes this is known as ''the set of separatrices convergent to $p$''.\n\n Does the set $L$ have any kind of structure? Is it subanalytic, analytic? Or what other conditions should be added to $X$ or $U$ to know that this is the case?",
+  "lean": "theorem main : generalStructure ∧ sharpness ∧ radialFacts ∧ realization ∧ irregularity",
+  "solution": {
+    "problem_id": "mo-327090",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/23820#proofs/mo-327090.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:42:06.699415+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:49:58Z"
+}

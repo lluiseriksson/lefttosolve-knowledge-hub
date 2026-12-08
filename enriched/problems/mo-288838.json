@@ -1,0 +1,36 @@
+{
+  "id": "mo-288838",
+  "title": "Indecomposable representations of quivers of finite fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/288838",
+  "module": "OMAStatements.S_mo_288838",
+  "file": "statements/mo-288838.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288838.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a path algebra $A=KQ$ with a wild quiver $Q$ over a finite field.\nThere should be only a finite number of indecomposable modules of a given dimension for the algebra $A$. Are there example of such $Q$ where all indecomposables have been classified?\nLet $Q$ be the $n$-Kroenecker quiver for $n \\geq 2$ and let $K$ be a field with $q$ elements. Let $a_{n,s,q}$ be the number of indecompoable represenations of this quiver of dimension $s$. Is $a_{n,s,q}$ known (at least for special values)?",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [Fintype K] (n m : ℕ),\n    Nat.card (Quotient (Setoid.comap\n        (Subtype.val : {A : KronRep K n 1 m // Indecomposable K A} → KronRep K n 1 m)\n        (isoSetoid K n 1 m)))\n      * ∏ i ∈ Finset.range m, (Fintype.card K ^ (i + 1) - 1)\n    = ∏ i ∈ Finset.range m, (Fintype.card K ^ (n - i) - 1)",
+  "solution": {
+    "problem_id": "mo-288838",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227453",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:27:18.469445+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T13:50:20Z"
+}
