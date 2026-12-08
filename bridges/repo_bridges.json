@@ -1,8 +1,140 @@
 {
-  "updated_utc": "2026-12-08T16:45:15Z",
-  "cycle": 489,
-  "count": 12765,
+  "updated_utc": "2026-12-08T16:58:57Z",
+  "cycle": 490,
+  "count": 12767,
   "items": [
+    {
+      "problem_id": "mo-194006",
+      "title": "Determining strong base-orderability of a matroid",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T16:51:23.480507+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170193",
+      "fields": [
+        "Combinatorics",
+        "Computational Complexity"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_194006",
+      "proofFile": "proofs/mo-194006.lean",
+      "lean_preview": "theorem main : ∀ B₁ B₂ : Finset (Fin 3), B₁.card = 2 → B₂.card = 2 →\n    ∃ f : Equiv.Perm (Fin 3), B₁.image f = B₂ ∧\n      ∀ X : Finset (Fin 3), X ⊆ B₁ → ((B₁ \\ X) ∪ X.image f).card = 2",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity",
+        "matroid",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "vinogradov-two-source-extractors-certificates",
+        "connectivity-switching-matroid-certificates-v2",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "extension-complexity-cartesian-certificates",
+        "extension-complexity-nonadditivity-certificates",
+        "extremal-polynomial-approximation-geometry"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "Erdos142.erdos_142.variants.lower.R4.H1.R6.H2.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2",
+      "title": "Step H2 of Erdos142.erdos_142.variants.lower.R4.H1.R6.H2.R1.H1.R1.H2.R1.H2.R1.H4",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T16:50:45.94375+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170024",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos142_erdos_142_variants_lower_R4_H1_R6_H2_R1_H1_R1_H2_R1_H2_R1_H4_R1",
+      "proofFile": "proofs/Erdos142.erdos_142.variants.lower.R4.H1.R6.H2.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "group"
+      ],
+      "matched_repos": [
+        "erdos-101-four-collinear-barriers",
+        "erdos-1033-triangle-degree-sum",
+        "erdos-1053-multiperfect-smoothness-barriers",
+        "erdos-1056-factorial-congruences",
+        "erdos-1159-projective-blocking-caps",
+        "erdos-12-divisibility-barriers"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "mo-86476",
+      "title": "Bounds on an exponential sum related to an equidistribution question",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T16:31:31.24136+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228366",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_86476",
+      "proofFile": "proofs/mo-86476.lean",
+      "lean_preview": "theorem main :\n    ∀ α β : ℝ, α ≠ 0 → β ≠ 0 →\n      Asymptotics.IsBigO atTop (S α β) (fun N : ℕ => Real.log N)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "row-sums-method-not-theorem-v2",
+        "d4-ym-magic-isotropic-lambda",
+        "direct-sum-spectral-fanout-memory-v2",
+        "erdos-lovasz-tihany-4-4-alpha-3-lean4",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "alon-tarsi-short-cycle-cover"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 87
+    },
+    {
+      "problem_id": "arxiv-2407.01341",
+      "title": "The geometric size of the fundamental gap",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T16:31:27.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228373",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2407_01341",
+      "proofFile": "proofs/arxiv-2407.01341.lean",
+      "lean_preview": "theorem main : ∀ a b : ℝ, -(Real.pi / 2) < a → a < b → b < Real.pi / 2 →\n    2 * Real.tan ((b - a) / 2) < Real.tan b - Real.tan a",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "dirichlet",
+        "eigenvalue",
+        "laplacian",
+        "operator"
+      ],
+      "matched_repos": [
+        "convex-variational-ball-geometry",
+        "convex-body-affine-volume-geometry",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "functional-operator-fredholm-geometry",
+        "magnetic-laplacian-frustration-geometry",
+        "extensive-form-nfce-sharp-gap-and-hardness"
+      ],
+      "top_repo_score": 15,
+      "priority_score": 127
+    },
     {
       "problem_id": "mo-221238",
       "title": "A (non-convex) minimization quadratic programming problem with d constraints",
@@ -187411,38 +187543,6 @@
       "priority_score": 97
     },
     {
-      "problem_id": "Erdos142.erdos_142.variants.lower.R4.H1.R6.H2.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2",
-      "title": "Step H2 of Erdos142.erdos_142.variants.lower.R4.H1.R6.H2.R1.H1.R1.H2.R1.H2.R1.H4",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-06T08:43:28.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170024",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_Erdos142_erdos_142_variants_lower_R4_H1_R6_H2_R1_H1_R1_H2_R1_H2_R1_H4_R1",
-      "proofFile": "proofs/Erdos142.erdos_142.variants.lower.R4.H1.R6.H2.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [
-        "erdos_combinatorics_graphs",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "erdos",
-        "group"
-      ],
-      "matched_repos": [
-        "erdos-101-four-collinear-barriers",
-        "erdos-1033-triangle-degree-sum",
-        "erdos-1053-multiperfect-smoothness-barriers",
-        "erdos-1056-factorial-congruences",
-        "erdos-1159-projective-blocking-caps",
-        "erdos-12-divisibility-barriers"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 61
-    },
-    {
       "problem_id": "arxiv-2608.04760.R2.H2.R2.H4.R1.H1",
       "title": "Step H1 of arxiv-2608.04760.R2.H2.R2.H4",
       "outcome": "step",
@@ -294491,42 +294591,6 @@
       ],
       "top_repo_score": 14,
       "priority_score": 123
-    },
-    {
-      "problem_id": "mo-194006",
-      "title": "Determining strong base-orderability of a matroid",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-05T00:56:31.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170193",
-      "fields": [
-        "Combinatorics",
-        "Computational Complexity"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_194006",
-      "proofFile": "proofs/mo-194006.lean",
-      "lean_preview": "theorem main : ∀ B₁ B₂ : Finset (Fin 3), B₁.card = 2 → B₂.card = 2 →\n    ∃ f : Equiv.Perm (Fin 3), B₁.image f = B₂ ∧\n      ∀ X : Finset (Fin 3), X ⊆ B₁ → ((B₁ \\ X) ∪ X.image f).card = 2",
-      "open_steps_remaining": [],
-      "domains": [
-        "erdos_combinatorics_graphs",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "complexity",
-        "matroid",
-        "polynomial"
-      ],
-      "matched_repos": [
-        "vinogradov-two-source-extractors-certificates",
-        "connectivity-switching-matroid-certificates-v2",
-        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
-        "extension-complexity-cartesian-certificates",
-        "extension-complexity-nonadditivity-certificates",
-        "extremal-polynomial-approximation-geometry"
-      ],
-      "top_repo_score": 8,
-      "priority_score": 117
     },
     {
       "problem_id": "mo-446409",
@@ -409213,11 +409277,11 @@
     },
     {
       "problem_id": "Erdos963.erdos_963.parts.ii.R1.H4.R1.H2.R1.H1.R1.H2",
-      "title": "Step H2 of Erdos963.erdos_963.parts.ii.R1.H4.R1.H2.R1.H1",
+      "title": "",
       "outcome": "step",
       "polarity": "proof",
       "created_at": "2026-11-30T02:59:19.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/92166",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/92166#closed",
       "fields": [],
       "difficulty": null,
       "module": "OMAReductions.R_Erdos963_erdos_963_parts_ii_R1_H4_R1_H2_R1_H1_R1",
@@ -409239,11 +409303,11 @@
         "erdos-12-divisibility-barriers"
       ],
       "top_repo_score": 8,
-      "priority_score": 49
+      "priority_score": 64
     },
     {
       "problem_id": "Erdos963.erdos_963.parts.ii.R1.H4.R1.H2.R1.H1.R1.H2.R1.H1",
-      "title": "Step H1 of Erdos963.erdos_963.parts.ii.R1.H4.R1.H2.R1.H1.R1.H2",
+      "title": "",
       "outcome": "step",
       "polarity": "proof",
       "created_at": "2026-11-30T02:59:19.000Z",
@@ -409269,11 +409333,11 @@
         "erdos-12-divisibility-barriers"
       ],
       "top_repo_score": 8,
-      "priority_score": 49
+      "priority_score": 64
     },
     {
       "problem_id": "Erdos963.erdos_963.parts.ii.R1.H4.R1.H2.R1.H1.R1.H2.R1.H2",
-      "title": "Step H2 of Erdos963.erdos_963.parts.ii.R1.H4.R1.H2.R1.H1.R1.H2",
+      "title": "",
       "outcome": "step",
       "polarity": "proof",
       "created_at": "2026-11-30T02:59:19.000Z",
@@ -409299,7 +409363,7 @@
         "erdos-12-divisibility-barriers"
       ],
       "top_repo_score": 8,
-      "priority_score": 49
+      "priority_score": 64
     },
     {
       "problem_id": "mo-435104",

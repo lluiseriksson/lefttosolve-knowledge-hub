@@ -1,0 +1,36 @@
+{
+  "id": "mo-86476",
+  "title": "Bounds on an exponential sum related to an equidistribution question",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/86476",
+  "module": "OMAStatements.S_mo_86476",
+  "file": "statements/mo-86476.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-86476.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The short version:\n\n Given non-zero real numbers $\\alpha$ and $\\beta$, can one prove the following estimate in a simple manner? Or does it follow from a well-known result on exponential sums? $$ \\sum_{n=1}^N \\frac{1}{\\sqrt{n}}e(\\alpha n + \\beta n \\log n) = O_{\\alpha,\\beta}(\\log N) $$ \n (Here $e(x)=e^{2 \\pi i x}$) And, if so, can one replace big-O with little-o for certain $\\alpha$ and $\\beta$?\n\nThe background:\n\nThis peculiar question came from my recent study of the van der Corput transform (also called Process B or the method of van der Corput). The transform says that given sufficiently \"nice\" functions $f$ and $g$, with $f$ strictly increasing, $$\\sum_{a\\le n \\le b} g(n) e(f(n)) \\approx \\sum_{f'(a)\\le \\nu \\le f'(b)} \\frac{g(x_\\nu)}{\\sqrt{f''(x_\\nu)}} e(f(x_\\nu)-\\nu x_\\nu +\\tfrac{1}{8})$$\nwhere $f'(x_\\nu)=\\nu$.\n\nThe error term in this transformation has been the subject of much study, but the simplest and most traditional is written as $$O( \\lambda^{-1/2} + \\log(f'(b)-f'(a)+1))$$ where $f''(x) \\asymp \\lambda$ on $[a,b]$ (for example, Theorem 8.16 in Iwaniec and Kowalski).\n\nOut of curiosity, I considered the case when $g(n) = 1$, $f(n) = k(\\tfrac{3}{2})^n$, $a=1$, and $b=x$. If …",
+  "lean": "theorem main :\n    ∀ α β : ℝ, α ≠ 0 → β ≠ 0 →\n      Asymptotics.IsBigO atTop (S α β) (fun N : ℕ => Real.log N)",
+  "solution": {
+    "problem_id": "mo-86476",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228366",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T16:31:31.24136+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T16:55:40Z"
+}

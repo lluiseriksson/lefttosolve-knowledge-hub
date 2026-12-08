@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2407.01341",
+  "title": "The geometric size of the fundamental gap",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2407.01341",
+  "module": "OMAStatements.S_arxiv_2407_01341",
+  "file": "statements/arxiv-2407.01341.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2407.01341.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question concerning the rigidity of the inequality, raised by Yau in 1990, was left open.\n\nThe fundamental gap conjecture proved by Andrews and Clutterbuck in 2011 provides the sharp lower bound for the difference between the first two Dirichlet Laplacian eigenvalues in terms of the diameter of a convex set in $\\mathbb{R}^N$. The question concerning the rigidity of the inequality, raised by Yau in 1990, was left open. Going beyond rigidity, our main result strengthens Andrews-Clutterbuck inequality, by quantifying geometrically the excess of the gap compared to the diameter in terms of flatness. The proof relies on a localized, variational interpretation of the fundamental gap, allowing a dimension reduction via the use of convex partitions à la Payne-Weinberger: the result stems by combining a new sharp result for one dimensional Schrödinger eigenvalues with measure potentials, with a thorough analysis of the geometry of the partition into convex cells. As a by-product of our approach, we obtain a quantitative form of Payne-Weinberger inequality for the first nontrivial Neumann eigenvalue of a convex set in $\\mathbb{R}^N$, thus proving, in a stronger version, a conjecture from 2007 by Hang-Wang.",
+  "lean": "theorem main : ∀ a b : ℝ, -(Real.pi / 2) < a → a < b → b < Real.pi / 2 →\n    2 * Real.tan ((b - a) / 2) < Real.tan b - Real.tan a",
+  "solution": {
+    "problem_id": "arxiv-2407.01341",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228373",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-08T16:31:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T16:55:42Z"
+}
