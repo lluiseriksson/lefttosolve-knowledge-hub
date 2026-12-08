@@ -1,8 +1,165 @@
 {
-  "updated_utc": "2026-12-08T18:21:11Z",
-  "cycle": 496,
-  "count": 12825,
+  "updated_utc": "2026-12-08T18:35:55Z",
+  "cycle": 497,
+  "count": 12829,
   "items": [
+    {
+      "problem_id": "oeis-a386885.R1.H1.R1.H1",
+      "title": "Step H1 of oeis-a386885.R1.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T18:20:41.973688+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228718",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a386885_R1_H1_R1",
+      "proofFile": "proofs/oeis-a386885.R1.H1.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "jsp-000656-list-chromatic-random"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "mo-498104",
+      "title": "A prototypical problem for transfer matrix calculations in combinatorics",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T18:20:37.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228709",
+      "fields": [
+        "Combinatorics",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "",
+      "proofFile": "proofs/mo-498104.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "artin",
+        "eigenvalue",
+        "eigenvector",
+        "graph",
+        "matrix",
+        "ring"
+      ],
+      "matched_repos": [
+        "lean-transfer-matrix",
+        "quantum-grassmannian-universal-k-convergence-and-crossover",
+        "spatial-z2-gibbs-transfer-bridge-v2",
+        "spectral-graph-extremal-geometry",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "graph-slepian-area-laws"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 153
+    },
+    {
+      "problem_id": "mo-248276",
+      "title": "Some equalities involving prime powers",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T18:20:37.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228712",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "",
+      "proofFile": "proofs/mo-248276.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "affine-subspace-coprime-barrier",
+        "affine-subspace-factor1-rigidity",
+        "respaldo-riemann-prime-resolvent",
+        "affine-subspace-exact-q7",
+        "affine-subspace-exact-q8",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "oeis-a089705",
+      "title": "A089705: Smallest n-digit prime in which the unit place digit is 1 and the k-th most significant digit is prime (2,3,5,7) if k is prime els",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T18:18:39.40458+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173121",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a089705",
+      "proofFile": "proofs/oeis-a089705.lean",
+      "lean_preview": "theorem main :\n    ∀ n m : ℕ, 2 ≤ n → IsLeast {x : ℕ | admissible n x} m →\n      ∀ k : ℕ, 2 ≤ k → k < n → ¬ k.Prime → digit m k = 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "all-r-lorentz-kkt-hamming-turan",
+        "jrs-antidistinguishability-all-n"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "mo-103124",
+      "title": "How does this algorithmic proof of Edmonds-Gallai work?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T18:17:12.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228708",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "",
+      "proofFile": "proofs/mo-103124.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "graph",
+        "ring"
+      ],
+      "matched_repos": [
+        "hypercube-two-parity-conjecture",
+        "turan-parity-cone",
+        "hypercube-vertex-q4-q5",
+        "hypercube-vertex-turan-q5",
+        "spectral-graph-extremal-geometry",
+        "affine-subspace-even-quadratic"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 123
+    },
     {
       "problem_id": "OeisA38098.conjecture1.R1.H2.R1.H3.R1.H3",
       "title": "Step H3 of OeisA38098.conjecture1.R1.H2.R1.H3",
@@ -271158,7 +271315,7 @@
     },
     {
       "problem_id": "Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H2.R1.H3.R1.H1.R1.H1",
-      "title": "Step H1 of Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H2.R1.H3.R1.H1",
+      "title": "",
       "outcome": "step",
       "polarity": "proof",
       "created_at": "2026-12-05T06:45:36.000Z",
@@ -271184,7 +271341,7 @@
         "erdos-1159-projective-blocking-caps"
       ],
       "top_repo_score": 10,
-      "priority_score": 55
+      "priority_score": 70
     },
     {
       "problem_id": "mo-492261",
@@ -292202,35 +292359,6 @@
       "module": "OMAStatements.S_oeis_a263427",
       "proofFile": "proofs/oeis-a263427.lean",
       "lean_preview": "theorem main : ∀ k ∈ ({2, 3, 6, 7, 8, 9} : Finset ℕ), ∀ p q : ℕ, p.Prime → q.Prime →\n    r k p = r k q → p = q",
-      "open_steps_remaining": [],
-      "domains": [
-        "analytic_number_theory_arithmetic"
-      ],
-      "matched_keywords": [
-        "prime"
-      ],
-      "matched_repos": [
-        "respaldo-riemann-prime-resolvent",
-        "all-r-lorentz-kkt-hamming-turan",
-        "jrs-antidistinguishability-all-n"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 97
-    },
-    {
-      "problem_id": "oeis-a089705",
-      "title": "A089705: Smallest n-digit prime in which the unit place digit is 1 and the k-th most significant digit is prime (2,3,5,7) if k is prime els",
-      "outcome": "pending",
-      "polarity": "disproof",
-      "created_at": "2026-12-05T02:45:54.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/173121",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 45,
-      "module": "OMAStatements.S_oeis_a089705",
-      "proofFile": "proofs/oeis-a089705.lean",
-      "lean_preview": "theorem main :\n    ∀ n m : ℕ, 2 ≤ n → IsLeast {x : ℕ | admissible n x} m →\n      ∀ k : ℕ, 2 ≤ k → k < n → ¬ k.Prime → digit m k = 0",
       "open_steps_remaining": [],
       "domains": [
         "analytic_number_theory_arithmetic"

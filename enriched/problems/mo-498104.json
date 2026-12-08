@@ -1,0 +1,37 @@
+{
+  "id": "mo-498104",
+  "title": "A prototypical problem for transfer matrix calculations in combinatorics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "unformalized",
+  "category": "unformalized",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 0,
+  "ref": "https://mathoverflow.net/questions/498104",
+  "module": "",
+  "file": "",
+  "line": 0,
+  "proofFile": "proofs/mo-498104.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a directed graph with self-loops on the positive integers: for every $n$, $G$ has the directed edges $(n,n)$ and $(n, n+1)$; additionally, if $n$ is even, $G$ has the directed edge $(n, n/2)$.\n\nThe prototypical question in transfer-matrix problems would be counting walks of $G$ starting from $1$. Since this is usually too hard in real applications, let's concentrate on simpler problems:\n\nQ1. Let $G_k$ be the induced subgraph of $G$ on $1 \\cdots k$. Does the largest eigenvalue of the adjacency matrix of $G_k$ converge to the exponential growth rate of walks on $G$?\n\nQ2. Is there a similar convergence of eigenvectors, i.e. for a fixed index $m$ and $k \\rightarrow \\infty$, when the eigenvectors of $G_k$ are normalized such that their sum of elements is $1$, would its value on $m$ correspond to the frequency of $m$ appearing in a typical walk of $G$?\n\nQ3. Assuming Q2, the limiting eigenvector $v$ has $v_{m+1}/v_{m}$ approaching $\\alpha \\approx 0.6747$. Is it possible to bound $\\alpha$?\n\nEDIT: The largest eigenvalue of truncated adjacency matrices does not necessarily converge to the exponential growth rate of walks. If $g_{n,k}$ is the number of walks of $G$ starting from …",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-498104",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228709",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-08T18:20:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:32:20Z"
+}

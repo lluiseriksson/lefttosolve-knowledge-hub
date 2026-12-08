@@ -1,9 +1,13 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-08T18:21:11Z` (Cycle #496). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-08T18:35:55Z` (Cycle #497). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (6420 enriched items)
+## Domain: `algebra_complexity_coding_info` (6422 enriched items)
 
+- **`mo-498104`** (`pending` / `proof`, 2026-12-08) — A prototypical problem for transfer matrix calculations in combinatorics
+  - Repos: `lean-transfer-matrix`, `quantum-grassmannian-universal-k-convergence-and-crossover`, `spatial-z2-gibbs-transfer-bridge-v2`, `spectral-graph-extremal-geometry` | Detail: `enriched/problems/mo-498104.json`
+- **`mo-103124`** (`pending` / `proof`, 2026-12-08) — How does this algorithmic proof of Edmonds-Gallai work?
+  - Repos: `hypercube-two-parity-conjecture`, `turan-parity-cone`, `hypercube-vertex-q4-q5`, `hypercube-vertex-turan-q5` | Detail: `enriched/problems/mo-103124.json`
 - **`mo-426090`** (`pending` / `proof`, 2026-12-08) — If $X$ is a Markov process, can we find a mild assumption ensuring that $\frac1t\operatorname E_x\left[\int_0^tc(X_s)\:{\rm d}s\right]\to c(x)$?
   - Repos: `all-r-lorentz-kkt-hamming-turan`, `graph-operator-snf-duality-v2`, `jrs-antidistinguishability-all-n`, `jsp-000419-random-poly-max` | Detail: `enriched/problems/mo-426090.json`
 - **`mo-333949`** (`pending` / `proof`, 2026-12-08) — Techniques for computing homotopy pullbacks
@@ -52,15 +56,16 @@ Updated `2026-12-08T18:21:11Z` (Cycle #496). Each entry includes the Lean 4 theo
 - **`mo-86537`** (`pending` / `proof`, 2026-12-08) — An elementary linear algebra problem
   - Repos: `affine-subspace-finite-fields`, `affine-subspace-closure-rigidity`, `extremal-polynomial-approximation-geometry`, `quantum-cloning-estimation-geometry` | Detail: `enriched/problems/mo-86537.json`
   - Lean: `theorem main :     ∀ (K : Type*) [Field K] (n n₀ n₁ : ℕ) (W : Submodule K (Matrix (Fin n) (Fin n₀) K)),       (n₀ ≤ n₁ → closure n₁ W = (W : Set (Matrix (Fin n) (Fin n₀) K))) ∧    `
-- **`mo-484027`** (`pending` / `proof`, 2026-12-08) — Explicit rate of decay of the positive standing wave of the subcritical nonlinear Schrödinger equation
-  - Repos: `harmonic-uncertainty-frame-geometry`, `affine-subspace-even-quadratic`, `asymptotic-spectrum-sharp-spanning-and-poly-mult`, `coding-discrete-information-geometry` | Detail: `enriched/problems/mo-484027.json`
-  - Lean: `theorem main : ∀ (N : ℕ) (p μ : ℝ) (Q V : ℝ → ℝ), 2 ≤ N → 2 < p →     (N = 2 ∨ p < 2*(N:ℝ)/((N:ℝ)-2)) → 0 < μ →     (∀ r ≥ 0, 0 < Q r) → ContinuousOn Q (Set.Ici 0) → ContinuousOn V`
-- **`mo-38413`** (`pending` / `disproof`, 2026-12-08) — Commutator subgroup of a surface group
-  - Repos: `universal-commutator-closure-ricci`, `curve-isoperimetric-csf-geometry`, `jrs-antidistinguishability-all-n`, `vinogradov-two-source-extractors-certificates` | Detail: `enriched/problems/mo-38413.json`
-  - Lean: `theorem main : ∀ g n : ℕ, (1 ≤ g → ∀ p : Surface g n,     (p ∈ surfaceBoundary g n →       Subgroup.closure (torusLoopClasses p) = commutator (FundamentalGroup (Surface g n) p)))`
 
-## Domain: `analytic_number_theory_arithmetic` (3643 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3645 enriched items)
 
+- **`mo-498104`** (`pending` / `proof`, 2026-12-08) — A prototypical problem for transfer matrix calculations in combinatorics
+  - Repos: `lean-transfer-matrix`, `quantum-grassmannian-universal-k-convergence-and-crossover`, `spatial-z2-gibbs-transfer-bridge-v2`, `spectral-graph-extremal-geometry` | Detail: `enriched/problems/mo-498104.json`
+- **`mo-248276`** (`pending` / `proof`, 2026-12-08) — Some equalities involving prime powers
+  - Repos: `affine-subspace-coprime-barrier`, `affine-subspace-factor1-rigidity`, `respaldo-riemann-prime-resolvent`, `affine-subspace-exact-q7` | Detail: `enriched/problems/mo-248276.json`
+- **`oeis-a089705`** (`pending` / `disproof`, 2026-12-08) — A089705: Smallest n-digit prime in which the unit place digit is 1 and the k-th most significant digit is prime (2,3,5,7) if k is prime els
+  - Repos: `respaldo-riemann-prime-resolvent`, `all-r-lorentz-kkt-hamming-turan`, `jrs-antidistinguishability-all-n` | Detail: `enriched/problems/oeis-a089705.json`
+  - Lean: `theorem main :     ∀ n m : ℕ, 2 ≤ n → IsLeast {x : ℕ | admissible n x} m →       ∀ k : ℕ, 2 ≤ k → k < n → ¬ k.Prime → digit m k = 0`
 - **`mo-168464`** (`pending` / `proof`, 2026-12-08) — Does this kind of non-noetherian bimodule exist?
   - Repos: `all-r-lorentz-kkt-hamming-turan`, `det-matrix-product-verification-certificates`, `jrs-antidistinguishability-all-n`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-168464.json`
   - Lean: `theorem main : ∃ (R S M : Type) (_ : Ring R) (_ : Ring S) (_ : IsSimpleRing R)     (_ : IsSimpleRing S) (_ : AddCommGroup M) (_ : Module R M) (_ : Module Sᵐᵒᵖ M)     (_ : SMulCommC`
@@ -102,17 +107,13 @@ Updated `2026-12-08T18:21:11Z` (Cycle #496). Each entry includes the Lean 4 theo
   - Lean: `theorem main : ∀ a b : ℝ, -(Real.pi / 2) < a → a < b → b < Real.pi / 2 →     2 * Real.tan ((b - a) / 2) < Real.tan b - Real.tan a`
 - **`oeis-a355521.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of A355521: Primes that cannot be represented as 2*p+q where p, q and (2*p^2+q^2)/3 are prime.
   - Repos: `respaldo-riemann-prime-resolvent` | Detail: `enriched/problems/oeis-a355521.R1.H1.json`
-- **`mo-97040`** (`pending` / `proof`, 2026-12-08) — Optimization problem arising from the study of zeta zeros
-  - Repos: `paper151-sharp-low-degree-spectral-tests`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `extremal-polynomial-approximation-geometry`, `jsp-000419-random-poly-max` | Detail: `enriched/problems/mo-97040.json`
-  - Lean: `theorem main :     ∃ c₀ r₀ : ℝ, ∃ f₀ : ℝ → ℝ,       1/2 < c₀ ∧ c₀ < 10309527/20000000 ∧ IsGLB trialParameters c₀ ∧       Admissible r₀ f₀ ∧ score c₀ r₀ f₀ = 1 ∧       (∀ x ∈ Ioo (0`
-- **`oeis-a276034.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of A276034: a(n) is the number of decompositions of 2n into an unordered sum of two primes in A274987.
-  - Repos: `direct-sum-spectral-fanout-memory-v2`, `iterated-sum-product-dimension-v2`, `vinogradov-two-source-extractors-certificates` | Detail: `enriched/problems/oeis-a276034.R1.H1.json`
-- **`arxiv-2306.10633`** (`pending` / `proof`, 2026-12-08) — Area Variations under Legendrian Constraint
-  - Repos: `graph-slepian-area-laws`, `offdiag-ramsey-multiplicity-k4-k5`, `respaldo-riemann-prime-resolvent`, `coadjoint-flag-manifold-synchronization` | Detail: `enriched/problems/arxiv-2306.10633.json`
-  - Lean: `theorem main :     (∀ s : ℝ, HasDerivAt F (arctan s / (1 + s ^ 2) ^ ((3 : ℝ) / 2)) s) ∧     StrictAntiOn F (Set.Iic 0) ∧ StrictMonoOn F (Set.Ici 0) ∧     ∀ s : ℝ, 1 ≤ F s ∧ F s ≤ π`
 
-## Domain: `erdos_combinatorics_graphs` (2422 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2424 enriched items)
 
+- **`mo-498104`** (`pending` / `proof`, 2026-12-08) — A prototypical problem for transfer matrix calculations in combinatorics
+  - Repos: `lean-transfer-matrix`, `quantum-grassmannian-universal-k-convergence-and-crossover`, `spatial-z2-gibbs-transfer-bridge-v2`, `spectral-graph-extremal-geometry` | Detail: `enriched/problems/mo-498104.json`
+- **`mo-103124`** (`pending` / `proof`, 2026-12-08) — How does this algorithmic proof of Edmonds-Gallai work?
+  - Repos: `hypercube-two-parity-conjecture`, `turan-parity-cone`, `hypercube-vertex-q4-q5`, `hypercube-vertex-turan-q5` | Detail: `enriched/problems/mo-103124.json`
 - **`mo-108875`** (`pending` / `proof`, 2026-12-08) — Calculating a specific joint probability involving sums of binomial distributions
   - Repos: `biased-graph-lorentzian-wall-chasm`, `graph-operator-snf-duality-v2`, `graph-slepian-area-laws`, `jsp-000419-random-poly-max` | Detail: `enriched/problems/mo-108875.json`
 - **`Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H2.R1.H3.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H2.R1.H3
@@ -154,14 +155,11 @@ Updated `2026-12-08T18:21:11Z` (Cycle #496). Each entry includes the Lean 4 theo
   - Lean: `theorem main : ∃ d : ℕ → ℕ,     (∀ C : ℝ, ∃ N : ℕ, ∀ n : ℕ, N ≤ n → C * Real.log (n : ℝ) ≤ (d n : ℝ)) ∧     ∃ N : ℕ, ∀ n : ℕ, N ≤ n → d n < n ∧       ∀ B : Finset (Finset (Cube n))`
 - **`Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.json`
-- **`mo-194006`** (`pending` / `proof`, 2026-12-08) — Determining strong base-orderability of a matroid
-  - Repos: `vinogradov-two-source-extractors-certificates`, `connectivity-switching-matroid-certificates-v2`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `extension-complexity-cartesian-certificates` | Detail: `enriched/problems/mo-194006.json`
-  - Lean: `theorem main : ∀ B₁ B₂ : Finset (Fin 3), B₁.card = 2 → B₂.card = 2 →     ∃ f : Equiv.Perm (Fin 3), B₁.image f = B₂ ∧       ∀ X : Finset (Fin 3), X ⊆ B₁ → ((B₁ \ X) ∪ X.image f).car`
-- **`Erdos142.erdos_142.variants.lower.R4.H1.R6.H2.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2`** (`step` / `proof`, 2026-12-08) — Step H2 of Erdos142.erdos_142.variants.lower.R4.H1.R6.H2.R1.H1.R1.H2.R1.H2.R1.H4
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1033-triangle-degree-sum`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos142.erdos_142.variants.lower.R4.H1.R6.H2.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2.json`
 
-## Domain: `general` (2219 enriched items)
+## Domain: `general` (2220 enriched items)
 
+- **`oeis-a386885.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of oeis-a386885.R1.H1
+  - Repos: `jsp-000656-list-chromatic-random` | Detail: `enriched/problems/oeis-a386885.R1.H1.R1.H1.json`
 - **`OeisA38098.conjecture1.R1.H2.R1.H3.R1.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of OeisA38098.conjecture1.R1.H2.R1.H3
   - Repos: none | Detail: `enriched/problems/OeisA38098.conjecture1.R1.H2.R1.H3.R1.H3.json`
 - **`oeis-a014197.R1.H1.R3.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of oeis-a014197.R1.H1
@@ -205,11 +203,11 @@ Updated `2026-12-08T18:21:11Z` (Cycle #496). Each entry includes the Lean 4 theo
   - Lean: `theorem main : claim`
 - **`Green14.W_3_15.R1.H2.R1.H4.R1.H4`** (`step` / `proof`, 2026-12-08) — Step H4 of Green14.W_3_15.R1.H2.R1.H4
   - Repos: none | Detail: `enriched/problems/Green14.W_3_15.R1.H2.R1.H4.R1.H4.json`
-- **`Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of Green14.W_3_15.R1.H2.R1.H4.R1.H4
-  - Repos: none | Detail: `enriched/problems/Green14.W_3_15.R1.H2.R1.H4.R1.H4.R1.H3.json`
 
-## Domain: `spectral_matrix_operator_pde` (3838 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3839 enriched items)
 
+- **`mo-498104`** (`pending` / `proof`, 2026-12-08) — A prototypical problem for transfer matrix calculations in combinatorics
+  - Repos: `lean-transfer-matrix`, `quantum-grassmannian-universal-k-convergence-and-crossover`, `spatial-z2-gibbs-transfer-bridge-v2`, `spectral-graph-extremal-geometry` | Detail: `enriched/problems/mo-498104.json`
 - **`mo-426090`** (`pending` / `proof`, 2026-12-08) — If $X$ is a Markov process, can we find a mild assumption ensuring that $\frac1t\operatorname E_x\left[\int_0^tc(X_s)\:{\rm d}s\right]\to c(x)$?
   - Repos: `all-r-lorentz-kkt-hamming-turan`, `graph-operator-snf-duality-v2`, `jrs-antidistinguishability-all-n`, `jsp-000419-random-poly-max` | Detail: `enriched/problems/mo-426090.json`
 - **`mo-168464`** (`pending` / `proof`, 2026-12-08) — Does this kind of non-noetherian bimodule exist?
@@ -264,9 +262,6 @@ Updated `2026-12-08T18:21:11Z` (Cycle #496). Each entry includes the Lean 4 theo
 - **`mo-53542`** (`pending` / `proof`, 2026-12-08) — $\epsilon$-nets with respect to the cut norm
   - Repos: `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `convex-body-affine-volume-geometry`, `quantum-entropic-metric-geometry`, `coding-discrete-information-geometry` | Detail: `enriched/problems/mo-53542.json`
   - Lean: `theorem main : ∀ (n : ℕ) (ε : ℝ) (S : Finset (Fin n → Fin n → ℝ)),     (∀ A : Fin n → Fin n → ℝ, (∀ i j, 0 ≤ A i j ∧ A i j ≤ 1) →       ∃ B ∈ S, cutNorm (fun i j => A i j - B i j) `
-- **`mo-484945`** (`pending` / `disproof`, 2026-12-08) — Convolution with a weakly singular kernel
-  - Repos: `harmonic-uncertainty-frame-geometry`, `graph-operator-snf-duality-v2`, `quantum-hedetniemi-operator-calculus`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/mo-484945.json`
-  - Lean: `theorem main :     ∀ (d : ℕ) (j : Fin (d + 1)) (f : Space d → ℝ), Integrable f →       ∀ᵐ x ∂(Measure.hausdorffMeasure (d : ℝ)),         ∃ l : ℝ, Tendsto (truncated j f x) (𝓝[>] (0`
 
 ## Domain: `yang_mills_lattice_qft` (529 enriched items)
 

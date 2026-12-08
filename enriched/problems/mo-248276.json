@@ -1,0 +1,36 @@
+{
+  "id": "mo-248276",
+  "title": "Some equalities involving prime powers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "unformalized",
+  "category": "unformalized",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 0,
+  "ref": "https://mathoverflow.net/questions/248276",
+  "module": "",
+  "file": "",
+  "line": 0,
+  "proofFile": "proofs/mo-248276.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p,a,b,x,y$ be positive integers where $p$ is an odd prime; $x$ and $y$ are odd; $p,x$ and $y$ are all coprime. I'm interested in finding examples of such numbers that satisfy this equation:\n\\begin{equation}\\label{e:a} p^a.x.y - x - y = p^b.\\end{equation}\nNotice that you can rewrite this equation as follows:\n$$(xp^a-1)(yp^a-1) = p^{a+b}+1.$$\n\n• First line of inquiry: let's fix $b$ and consider what solutions might be possible. It has been suggested to me that there are likely to be many (an infinite number?) of examples with $a>1$, but for $a=1$ perhaps only a finite number. Can anyone give me a proof/ reference/ counter-example for this assertion?\n\n• Second line of inquiry: for the application I have in mind, I'd be very interested in lower bounds on the number $b$ in terms of the prime $p$. Is it possible that such a lower bound exists? And, if so, what might its form be?\n\n• Third line of inquiry: in light of the second displayed equation above, one might also consider the following question:\n\nGiven $a>1$, $c>2a$, are there only finitely many primes $p$ such that\n$p^c+1$ has a factor congruent to $-1$ modulo $p^a$?",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-248276",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228712",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T18:20:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:32:23Z"
+}
