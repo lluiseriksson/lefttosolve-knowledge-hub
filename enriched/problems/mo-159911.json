@@ -1,0 +1,36 @@
+{
+  "id": "mo-159911",
+  "title": "Showing coercivity condition for an energy functional",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 33,
+  "ref": "https://mathoverflow.net/questions/159911",
+  "module": "OMAStatements.S_mo_159911",
+  "file": "statements/mo-159911.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-159911.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the energy functional $e(\\cdot)$ \n\\begin{align*}\ne(f,Q)&=\\int_a^b \\bigg\\{f^4\\bigg[1+\\|\\frac{d}{dr}Q\\|^2+f^2\\dot f^2\\bigg]\\bigg\\} \\,dr,\n\\end{align*}\nover the space of \n\\begin{equation*} \n{\\mathcal E}:=\\left\\{ (Q, f) : \n\\begin{array}{l}\nQ \\in W^{1,4}([a,b],{\\bf SO}(n)),\\\\\nQ(a)=Q(b)=I,\\\\\nf \\in W^{1,4}[a,b],\\\\\n\\dot f>0 \\mbox{ ${\\cal L}^1$-a.e. on $(a,b)$},\\\\\nf(a)=a, f(b)=b. \n\\end{array}\n\\right\\}\n\\end{equation*} \nIt is easy to show that, energy functional $e(\\cdot)$ is coercive when $Q\\in W^{1,2}$ and $f\\in W^{1,2}$, in another words, there exists $d=d(n, a, b)>0$ such that\n\\begin{equation*} \ne(f, Q) \\ge d ( \\|Q\\|^2_{W^{1,2}} + \\|f\\|^2_{W^{1,2}}).\n\\end{equation*}\nNow my question is: \nThe energy functional $e(\\cdot)$ is coercive on the space $\\mathcal E$ or not? In another words could we find $\\gamma=\\gamma(n, a, b)>0$ such that\n\\begin{equation*} \ne(f, Q) \\ge \\gamma ( \\|Q\\|^4_{W^{1,4}} + \\|f\\|^4_{W^{1,4}}).\n\\end{equation*}\nfor all $(f, Q)\\in \\mathcal E$.",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n → ∀ (a b : ℝ), a < b →\n      ∃ γ : ℝ, 0 < γ ∧\n        ∀ (Q dQ : ℝ → Mat n) (f df : ℝ → ℝ), Admissible a b Q dQ f df →\n          γ * (matrixSobolevFourth a b Q dQ + scalarSobolevFourth a b f df) ≤\n            energy a b f df dQ",
+  "solution": {
+    "problem_id": "mo-159911",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with gpt-6.2-sol subagents",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104175",
+    "points": 33,
+    "contributors": null,
+    "created_at": "2026-12-07T05:34:41.91104+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:02:33Z"
+}

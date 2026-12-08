@@ -1,0 +1,37 @@
+{
+  "id": "mo-435102",
+  "title": "Canonicity in split sequence in cotangent spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/435102",
+  "module": "OMAStatements.S_mo_435102",
+  "file": "statements/mo-435102.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-435102.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a locally ringed space. We have for a point $p$ the exact sequence\n$$0\\to \\mathfrak{m}_p^2\\to \\mathfrak{m}_p\\to \\mathfrak{m}_p/\\mathfrak{m}_p^2 \\to 0$$\nwhere $\\mathfrak{m}_p$ is the maximal ideal of the stalk $\\mathcal{O}_{X,p}$. ¿Is it possible to make this sequence split in a \"canonical\" way under some possible additional hypothesis?\n\nThe intuition behind this is the following. An element of $\\mathfrak{m}_p$ is a pair $(U,f)$ with $U$ an open neighbourhood of $p$ and $f\\in \\mathcal{O}_X(U)$, so a splitting of this sequence could be reinterpreted as extending a cotangent vector to a function on a neighbourhood of $p$ in a (hopefully canonical) way. In case that the answer to the first question is negative, ¿taking as a criteria making this \"extension\" the nicest possible can we do it in a canonical way? I hope this is not too vague.\n\nAn example could be to consider $\\mathbb{R}$ and extend $f+\\mathfrak{m}_p^2\\in T_p^*\\mathbb{R}$ to $t\\mapsto f'(p)t$.",
+  "lean": "theorem main :\n    ∃ σ : Jet ≃ₐ[ℚ] Jet,\n      σ x = x + x ^ 2 ∧\n      (∀ z : Jet, x ^ 2 * σ z = x ^ 2 * z) ∧\n      ∀ y : Jet, y - x ∈ (Ideal.span {x}) ^ 2 → σ y ≠ y",
+  "solution": {
+    "problem_id": "mo-435102",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206034",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:16:10.470939+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:02:16Z"
+}

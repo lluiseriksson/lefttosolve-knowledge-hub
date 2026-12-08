@@ -1,0 +1,37 @@
+{
+  "id": "mo-312044",
+  "title": "The preimage of bounded real intervals under homomorphisms on hyperbolic groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/312044",
+  "module": "OMAStatements.S_mo_312044",
+  "file": "statements/mo-312044.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-312044.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a hyperbolic group with a fixed (finite, symmetric) generating set and suppose that $\\varphi : G \\to \\mathbb{R}$ is a group homomorphism. Write $W_n = \\{ g \\in G: |g|=n\\}$, where $|g|$ denotes the word length of $g \\in G$.\n\nM. Coornaert proved that the growth of $W_n$ is purely exponential i.e there exists $\\lambda, C>1$ such that\n$$\\frac{1}{C}\\lambda^n \\le \\#W_n \\le C \\lambda^n$$\nfor all $n \\in \\mathbb{Z}_{\\ge 0}$ and where $\\#W_n$ denotes the cardinality of $W_n$.\n\nFix $M \\in \\mathbb{R}$. I'm interested in the growth rate of the quantity\n$$\\#(\\varphi^{-1}([-M,M]) \\cap W_n)$$\nand in particular how this compares to the growth rate of $\\#W_n$. It seems plausible to me that the above quanitity takes up an asymptotically vanishing proportion of $\\#W_n$ i.e\n$$ \\frac{\\#(\\varphi^{-1}([-M,M]) \\cap W_n)}{\\#W_n} \\rightarrow 0.$$\n\nHowever, I am unable to prove this or to provide a counterexample. Is anything known about this problem? \n\nAny thoughts and/or suggestions would be greatly appreciated. Many thanks.",
+  "lean": "theorem main : ∀ {G : Type*} [Group G] (S : Finset G),\n    (∀ g ∈ S, g⁻¹ ∈ S) → Subgroup.closure (S : Set G) = ⊤ → WordHyperbolic S →\n    (∃ C r : ℝ, 1 < C ∧ 1 < r ∧ ∀ n : ℕ,\n      r ^ n / C ≤ (({g : G | wordLength S g = n}).ncard : ℝ) ∧\n      (({g : G | wordLength S g = n}).ncard : ℝ) ≤ C * r ^ n) →\n    ∀ M : ℝ, 0 ≤ M →\n      ¬ ∀ φ : Additive G →+ ℝ,\n        Tendsto (fun n : ℕ =>\n          (({g : G | wordLength S g = n ∧ φ (Additive.ofMul g) ∈ Icc (-M) M}).ncard : ℝ) /\n          (({g : G | wordLength S g = n}).ncard : ℝ)) atTop (nhds 0)",
+  "solution": {
+    "problem_id": "mo-312044",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206019",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:16:10.458789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:02:18Z"
+}

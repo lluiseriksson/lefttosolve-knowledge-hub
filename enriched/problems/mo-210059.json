@@ -1,0 +1,37 @@
+{
+  "id": "mo-210059",
+  "title": "Sum of two parts of a continuous stochastic process",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/210059",
+  "module": "OMAStatements.S_mo_210059",
+  "file": "statements/mo-210059.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-210059.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a centered continuous stochastic process which is square integrable on $[0,2]\\times \\Omega$ and the basis of $L^2(0,2)$ is $\\{e_i\\}$. By using Karhunen-Leove Theorem one can write for all $t\\in[0,2]$,\n$$X_t=\\sum_{i\\geq 1}\\left(\\int_0^2X_te_i(t)dt\\right) e_i(t), in\\; L^2(\\Omega).$$\n\nLet us define another stochastic process $Y$ on $[0,1]\\times \\Omega'$, which is defined as $$Y_t=X_t+X_{t+1},\\; \\; \\forall t\\in [0,1].$$\n\nThen using the above expansion of $X$, we can easily write for all $t\\in[0,1],\n$$$Y_t=\\sum_{i\\geq 1}\\left(\\int_0^2X_te_i(t)dt\\right) \\left(e_i(t)+e_i(t+1)\\right).$$\n\nThis expression have a similar type of expression as that of Karhunen-Leove expansion of $Y$.\nBut to show that, this is actually K-L expansion, we need to show that \n $\\left\\{e_i(t)+e_i(t+1)\\right\\}$ is a basis for $L^2[0,1]$.\n\nHere is I am getting stuck: Could anyone please guide me: how to check whether $\\left\\{e_i(t)+e_i(t+1)\\right\\}$ is a basis for $L^2[0,1] or not.\nThanks.",
+  "lean": "theorem main :\n  ∀ (ι : Type) [Countable ι] (b : HilbertBasis ι ℝ (IntervalL2 2)),\n    ∃ c : HilbertBasis ι ℝ (IntervalL2 1),\n      ∀ i, ∀ᵐ t ∂intervalMeasure 1, c i t = b i t + b i (t + 1)",
+  "solution": {
+    "problem_id": "mo-210059",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with gpt-6.2-sol subagents",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104593",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-07T05:54:57.031626+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:02:28Z"
+}

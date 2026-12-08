@@ -1,0 +1,37 @@
+{
+  "id": "mo-81109",
+  "title": "Non-regular (Non-coherent) subdivisions of a polygon.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/81109",
+  "module": "OMAStatements.S_mo_81109",
+  "file": "statements/mo-81109.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-81109.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are many papers and books which study about the regular subdivision of a convex lattice polytope.\nMy question is about \"Non\"-regular subdivisions of a 2-dimensional convex lattice polygon.\n\nI came up with some statements about them and wonder what is the significance of the study about them.\n\nMy background is algebraic geometry and tropical geometry.\nIs there any significance of such subdivision in terms of algebraic geometry?",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (A : Fin n → Point) (T : Finset (Finset (Fin n))),\n      Triangulates A T → (Coherent A T ↔ HasConvexSupport A T)) ∧\n    Triangulates points triangles ∧ ¬ Coherent points triangles",
+  "solution": {
+    "problem_id": "mo-81109",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206029",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:16:17.473556+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:01:58Z"
+}

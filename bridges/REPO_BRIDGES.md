@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-08T10:51:35Z` (Cycle #471). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-08T11:04:56Z` (Cycle #472). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (6215 enriched items)
+## Domain: `algebra_complexity_coding_info` (6224 enriched items)
 
+- **`mo-328668`** (`pending` / `disproof`, 2026-12-08) — Dual Steenrod squares
+  - Repos: `iterated-sum-product-dimension-v2`, `det-matrix-product-verification-certificates`, `alternating-product-free-kernels`, `extensive-form-nfce-sharp-gap-and-hardness` | Detail: `enriched/problems/mo-328668.json`
+  - Lean: `theorem main :     ∀ (V : Type) [AddCommGroup V] [Module (ZMod 2) V]       [FiniteDimensional (ZMod 2) V],     ∃ D : Module.Dual (ZMod 2) V →ₗ[ZMod 2]         Module.Dual (ZMod 2) `
 - **`opg-ptas-for-feedback-arc-set-in-tournaments.R1.H2`** (`step` / `proof`, 2026-12-08) — Step H2 of PTAS for feedback arc set in tournaments
   - Repos: `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `extremal-polynomial-approximation-geometry`, `openai-strongly-polynomial-lp-certificates`, `quantum-k-polynomial-confinement` | Detail: `enriched/problems/opg-ptas-for-feedback-arc-set-in-tournaments.R1.H2.json`
 - **`mo-483530`** (`pending` / `disproof`, 2026-12-08) — Is there a Cayley graph with end space infinite and discrete?
@@ -55,11 +58,8 @@ Updated `2026-12-08T10:51:35Z` (Cycle #471). Each entry includes the Lean 4 theo
 - **`mo-280709`** (`pending` / `proof`, 2026-12-08) — Birational morphisms from smooth variety to normal are iso in codim 2
   - Repos: `coding-discrete-information-geometry`, `coding-theory-delsarte-ml-geometry`, `convex-body-affine-volume-geometry`, `curve-isoperimetric-csf-geometry` | Detail: `enriched/problems/mo-280709.json`
   - Lean: `theorem main : ∀ (k : Type u) [Field k]     (X Y : Scheme.{u}) [IsIntegral X] [IsIntegral Y]     (pX : X ⟶ Spec (CommRingCat.of k)) (pY : Y ⟶ Spec (CommRingCat.of k))     [Smooth p`
-- **`mo-260494`** (`pending` / `disproof`, 2026-12-08) — Rational isotropic space stable by a real split torus
-  - Repos: `affine-subspace-even-quadratic`, `dynamical-contraction-symplectic-geometry`, `extensive-form-nfce-sharp-gap-and-hardness`, `affine-subspace-f4-spectral-c54` | Detail: `enriched/problems/mo-260494.json`
-  - Lean: `theorem main : ∀ (n m : ℕ) (G : Subgroup (GLn n ℂ)),     DefinedOverQ G → Semisimple G → ∀ ρ : G →* GLn m ℂ,     RationalRepresentation ρ → IrreducibleRepresentation ρ →     ∀ J : `
 
-## Domain: `analytic_number_theory_arithmetic` (3546 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3550 enriched items)
 
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H3.R1.H2.R41.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H3.R1.H2
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R3.H3.R1.H2.R41.H3.json`
@@ -151,7 +151,7 @@ Updated `2026-12-08T10:51:35Z` (Cycle #471). Each entry includes the Lean 4 theo
 - **`Erdos5.erdos_5.variants.dense.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Erdős Problem 5 — dense
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-1033-triangle-degree-sum`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos5.erdos_5.variants.dense.R1.H1.json`
 
-## Domain: `general` (2129 enriched items)
+## Domain: `general` (2132 enriched items)
 
 - **`oeis-a073117.R2.H2.R1.H2`** (`step` / `proof`, 2026-12-08) — Step H2 of oeis-a073117.R2.H2
   - Repos: none | Detail: `enriched/problems/oeis-a073117.R2.H2.R1.H2.json`
@@ -199,7 +199,7 @@ Updated `2026-12-08T10:51:35Z` (Cycle #471). Each entry includes the Lean 4 theo
 - **`wpc-illumination-conjecture.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of wpc-illumination-conjecture.R1.H2
   - Repos: `convex-body-affine-volume-geometry`, `convex-variational-ball-geometry`, `jsp-000853-set-mappings`, `quantum-entropic-metric-geometry` | Detail: `enriched/problems/wpc-illumination-conjecture.R1.H2.R1.H1.json`
 
-## Domain: `spectral_matrix_operator_pde` (3713 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3720 enriched items)
 
 - **`mo-248017`** (`pending` / `proof`, 2026-12-08) — Degree of the discriminant curve of conic bundle associated to a cubic threefold
   - Repos: `curve-isoperimetric-csf-geometry`, `det-matrix-product-verification-certificates`, `exact-projective-incidence-triangle-centers-conic-geometry`, `coding-theory-delsarte-ml-geometry` | Detail: `enriched/problems/mo-248017.json`
@@ -261,7 +261,7 @@ Updated `2026-12-08T10:51:35Z` (Cycle #471). Each entry includes the Lean 4 theo
   - Repos: `graph-operator-snf-duality-v2`, `linear-swap-regret-polyhedral-certificates`, `quantum-entropic-metric-geometry`, `quantum-hedetniemi-operator-calculus` | Detail: `enriched/problems/arxiv-2608.01446.json`
   - Lean: `theorem main : ∀ (G N : Type*) [MetricSpace G] [TopologicalSpace N]     (π : G → N), IsCoveringMap π → ∀ (K : Set G), IsCompact K →     ∃ r₀ > (0 : ℝ), ∀ g ∈ K, ∀ r < r₀,       Top`
 
-## Domain: `yang_mills_lattice_qft` (513 enriched items)
+## Domain: `yang_mills_lattice_qft` (514 enriched items)
 
 - **`mo-362157`** (`pending` / `disproof`, 2026-12-08) — $SL_2(\mathbb{Z}_p)$ extension of a local field
   - Repos: `lie-lindblad-milnor-spin-parity`, `respaldo-riemann-prime-resolvent`, `classical-lie-gauge-matching-chasm`, `extension-complexity-nonadditivity-certificates` | Detail: `enriched/problems/mo-362157.json`

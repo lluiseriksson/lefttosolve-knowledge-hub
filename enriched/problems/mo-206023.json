@@ -1,0 +1,36 @@
+{
+  "id": "mo-206023",
+  "title": "Element Analytic, C*-dynamical system",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/206023",
+  "module": "OMAStatements.S_mo_206023",
+  "file": "statements/mo-206023.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-206023.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "good night...\nI was looking into the Pedersen Book, $C^{*}$-Algebras and their automorphism \ngroups, and found the definition of analytic elements $x\\in A$, where $(A,\\alpha)$ is a $C^{*}-$dynamical system.\n\nWe say that an element $x\\in A$ is analytic for $\\alpha$ if the function $t\\mapsto \\alpha_{t}(x)$ has an extension, necessarily unique, to an analytic (entire) vector-valued function $\\zeta\\rightarrow \\alpha_{\\zeta}(x)$, $\\zeta\\in\\mathbb{C}$. If $x\\in A$ then \n$$x_n=\\sqrt{\\frac{n}{\\pi}}\\int_{\\mathbb{R}}\\alpha_t(x)exp(-nt^{2})dt$$\nis analytic for $\\alpha$.\n\nAnd it's not clear for me that $x_n$ is well defined, i.e., why $x_n\\in A$? and how is the integral defined:\n\n$[1]$ The integration theory for vector-valued functions in a general Banach space, with Riemann sums, or \n\n$[2]$ The Lebesgue integral for Banach spaces is the Bochner integral. \n\n$\\alpha_t(x_n)$ extends to\n$$\\alpha_{\\zeta}(x_n)=\\sqrt{\\frac{n}{\\pi}}\\int_{\\mathbb{R}}\\alpha_t(x)exp(-n(t-\\zeta)^{2})dt$$\n\nAnalyticity of $\\alpha_{\\zeta}(x_n)$ is automatic because $\\alpha_t(x)exp(-n(t-\\zeta)^{2})$ is continuous and the Fundamental Theorem of Calculus?\n\nI hope you answer me, i really thanks full. Do you recommend some …",
+  "lean": "theorem main :\n    ∀ (A : Type) [NonUnitalCStarAlgebra A] (α : ℝ → A ≃⋆ₐ[ℂ] A),\n      (∀ x, α 0 x = x) →\n      (∀ s t x, α (s + t) x = α s (α t x)) →\n      (∀ x, Continuous (fun t ↦ α t x)) →\n      ∀ (x : A) (n : ℕ), 0 < n →\n        (∀ ζ : ℂ, Integrable (integrand α x n ζ) ∧ RiemannAgrees (integrand α x n ζ)) ∧\n        AnalyticOnNhd ℂ (smear α x n) univ ∧\n        (∀ s : ℝ, smear α x n (s : ℂ) = α s (smear α x n 0)) ∧\n        (∀ F : ℂ → A, AnalyticOnNhd ℂ F univ →\n          (∀ s : ℝ, F (s : ℂ) = α s (smear α x n 0)) → F = smear α x n)",
+  "solution": {
+    "problem_id": "mo-206023",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with gpt-6.2-sol subagents",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104531",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-07T05:54:27.337471+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:02:30Z"
+}

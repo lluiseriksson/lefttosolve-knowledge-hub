@@ -1,0 +1,36 @@
+{
+  "id": "mo-126421",
+  "title": "Bi-invariant Riemannian metrics on So(n)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/126421",
+  "module": "OMAStatements.S_mo_126421",
+  "file": "statements/mo-126421.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-126421.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Defining the inner product - 1/2 tr(XY) on the lie algebra so(n)(skew symmetric matrices) is one way to introduce a bi-invariant metric on So(n) since the inner product is ad-invariant. Are there any other non-trivial differentiable bi-invariant metrics on So(n)?\nAlso, is the above defined metric equivalent to the metric induced on So(n) when it is seen as a fiber bundle over So(n-1)?\nAny inputs will be helpful.",
+  "lean": "theorem main : ∀ n : ℕ, ∀ B : LinearMap.BilinForm ℝ (so n), IsBiInvariantMetric n B →\n    ∃ c : ℝ, ∀ X Y : so n,\n      B X Y = c * (-(1 / 2) * trace ((X : Matrix (Fin n) (Fin n) ℝ) * (Y : Matrix (Fin n) (Fin n) ℝ)))",
+  "solution": {
+    "problem_id": "mo-126421",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206048",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:16:15.159822+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:02:04Z"
+}

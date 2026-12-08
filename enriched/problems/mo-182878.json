@@ -1,0 +1,37 @@
+{
+  "id": "mo-182878",
+  "title": "Computing basis of a lower set given basis of complementary upper set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/182878",
+  "module": "OMAStatements.S_mo_182878",
+  "file": "statements/mo-182878.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-182878.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a poset $P$, $U\\subseteq P$ is an upper set when for all $x\\in U$, we have $y\\ge x$ implies $y\\in U$. Any subset of $P$ generates an upper set, and the basis of an upper set $U$ is the smallest set which generates it, or the set of minimal elements of $U$.\n\nSimilarly, a lower set which contains $x$ also contains all $y\\le x$, and its basis is the set of its maximal elements. The complement of an upper set is always a lower set. \n\nMy question is: given the basis of an upper set in the poset $(2^{[n]},\\subseteq)$, is there a good way to determine the basis of the lower set which is its complement? Can it be described with some mathematical formula, or is there at least an algorithm to do so that is asymptotically better than brute force?",
+  "lean": "theorem main : ∀ {n : ℕ} (B : Finset (Finset (Fin n))) (x : Finset (Fin n)),\n    ((∀ b ∈ B, ¬ b ⊆ x) ∧\n      (∀ y, x ⊆ y → (∀ b ∈ B, ¬ b ⊆ y) → y = x)) ↔\n    xᶜ ∈ candidates B ∧\n      ∀ s ∈ candidates B, s ⊆ xᶜ → s = xᶜ",
+  "solution": {
+    "problem_id": "mo-182878",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206032",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:16:12.099958+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:02:13Z"
+}

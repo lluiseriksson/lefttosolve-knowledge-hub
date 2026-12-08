@@ -1,0 +1,37 @@
+{
+  "id": "mo-328668",
+  "title": "Dual Steenrod squares",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/328668",
+  "module": "OMAStatements.S_mo_328668",
+  "file": "statements/mo-328668.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-328668.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix the ground ring $\\mathbb{F}_2$ and let $X$ be a space with finite homology. Then we have an isomorphism $\\Phi^i_X:H_i(X)\\to H^i(X)^*,a\\mapsto \\langle-,a\\rangle$ which allows us to define the dual Steenrod squares\n$$\\mathrm{Sq}_r:H_i(X)\\stackrel{\\Phi_X^i}{\\to} H^i(X)^*\\stackrel{(\\mathrm{Sq}^r)^*}{\\to} H^{i-r}(X)^*\\stackrel{(\\Phi^{i-r}_X)^{-1}}{\\to} H_{i-r}(X).$$\nI want to understand which formulae they satisfy. Many things seem easy: For example, the “dual” Cartan formula needs the comultiplication $\\Delta:H_i(X)\\to \\bigoplus_{p+q=i}H_p(X)\\otimes H_q(X)$ which is dual to the cup product, and one should get\n$$\\Delta_{i-r}\\circ \\mathrm{Sq}_r = \\sum_{p+q=r}(\\mathrm{Sq}_p\\otimes\\mathrm{Sq}_q)\\circ \\Delta_i.$$\nWhat I am now trying to dualise is\n$$\\mathrm{Sq}^nx = x\\smile x ~~~\\text{ for }|x|=n.$$\nThe right hand side is obviously the cup product precomposed with the diagonal $\\nabla:H^n(X)\\to H^n(X)^{\\otimes 2}\\subseteq \\bigoplus_{p+q=2n}H^p(X)\\otimes H^q(X)$. We can find a map which is dual to this diagonal and of the form\n$$D:\\bigoplus_{p+q=2n}H_p(X)\\otimes H_q(X)\\to H_n(X),a\\otimes b\\mapsto a\\,\\# \\,b.$$\nWe then should get for $a\\in H_{2n}(X)$ the statement\n$$\\mathrm{Sq}_n(a) = …",
+  "lean": "theorem main :\n    ∀ (V : Type) [AddCommGroup V] [Module (ZMod 2) V]\n      [FiniteDimensional (ZMod 2) V],\n    ∃ D : Module.Dual (ZMod 2) V →ₗ[ZMod 2]\n        Module.Dual (ZMod 2) V →ₗ[ZMod 2] Module.Dual (ZMod 2) V,\n      ∀ (a b : Module.Dual (ZMod 2) V) (x : V),\n        D a b x = a x * b x",
+  "solution": {
+    "problem_id": "mo-328668",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226191",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T10:54:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T11:02:23Z"
+}
