@@ -1,0 +1,36 @@
+{
+  "id": "mo-322449",
+  "title": "Regularity of optimal transport of Gaussian mixtures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/322449",
+  "module": "OMAStatements.S_mo_322449",
+  "file": "statements/mo-322449.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322449.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In one of the problems that I am working on, I came across the topic of smoothness of optimal transport for Gaussian mixtures. In particular, let $P=P_\\theta=\\sum_{i=1}^k \\frac{1}{k}\\mathcal{N}(x| \\theta_i, \\sigma^2 I)$ be a Gaussian $k$-mixture distribution where each $\\theta_i \\in \\mathbb{R}^d$ and $\\sigma>0$ . Let the target distribution $Q=\\sum_{i=1}^k \\frac{1}{k}\\mathcal{N}(x| \\mu_i, \\sigma^2 I)$ also be a $k$-Gaussian mixture. We know that the standard Wasserstein-$2$ loss is given by\n$$\nW_2^2(P_\\theta, Q)= \\inf_{T: T\\#P_\\theta = Q}E\\|X-T(X)\\|^2= \\sup_{f,g:f(x)+g(y) \\leq \\|x-y\\|^2} E_{P_\\theta}[f(X)]+E_Q[g(Y)].\n$$\nFurthermore, we know that the optimal transport map $T$ and the optimal dual function $f$ are related to the convex Kantorovich potential $u$ via\n$$\nT(x) =\\nabla u(x)= x- \\frac{\\nabla f(x)}{2}.\n$$\n\nSo my question is regarding the smoothness of the map $T$. In particular, I am looking for bounds on the spectral norm of the Jacobian of $T$, or equivalently Hessian of the convex potential $u$:\n$$\n\\| E_X[\\nabla T(X)] \\|_2=\\| E_X[\\nabla^2 u(X)] \\|_2 \\leq \\text{ something}, \\quad X \\sim \\mathcal{N}(x| \\theta_i, \\sigma^2 I), i \\in [k].\n$$\n\nTo the best of my knowledge, …",
+  "lean": "theorem main :\n    (∀ q : ℝ, q < 1/2 →\n      (∫ z, exp (q*z^2)*gaussianPDFReal 0 1 z) = (√(1-2*q))⁻¹) ∧\n    (∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (G : Ω → ℝ) (q M : ℝ), 0 < q → 0 < M →\n      Integrable (fun ω => (G ω)^2) μ →\n      Integrable (fun ω => exp (q*(G ω)^2)) μ →\n      (∫ ω, exp (q*(G ω)^2) ∂μ) ≤ M →\n      (∫ ω, (G ω)^2 ∂μ) ≤ log M/q) ∧\n    (∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (A C G : Ω → ℝ) (s D L : ℝ), 0 < s → 0 ≤ D →\n      Integrable (fun ω => (A ω)^2) μ →\n      Integrable (fun ω => (C ω)^2) μ →\n      Integrable (fun ω => (G ω)^2) μ →\n      Integrable (fun ω => A ω*C ω) μ →\n      Integrable (fun ω => A ω*G ω) μ →\n      (∫ ω, (A ω)^2 ∂μ) = s^2 →\n      (∀ᵐ ω ∂μ, |C ω| ≤ D/2) →\n      (∫ ω, (G ω)^2 ∂μ) ≤ L →\n      |∫ ω, A ω*(C ω+s*G ω) ∂μ|/s^2 ≤ D/(2*s)+√L)",
+  "solution": {
+    "problem_id": "mo-322449",
+    "handle": "DDDOH",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179675#proofs/mo-322449.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T08:45:43.057257+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:57:21Z"
+}

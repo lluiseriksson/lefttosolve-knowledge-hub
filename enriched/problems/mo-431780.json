@@ -1,0 +1,37 @@
+{
+  "id": "mo-431780",
+  "title": "Lattice reduction of basis with non-integer coefficients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/431780",
+  "module": "OMAStatements.S_mo_431780",
+  "file": "statements/mo-431780.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-431780.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have an ordered basis $\\{b_1, \\dots, b_n\\}$ of a lattice in $\\mathbb{R}^n$, but I do not assume that $b_i \\in \\mathbb{Z}^n$ for all $1 \\leq i \\leq n$.\nI would like to perform lattice reduction: for instance, I would like to get a reduced basis in the sense of the Lenstra–Lenstra–Lovász lattice reduction algorithm (LLL-algorithm), which, as far as I understand, still makes sense if the basis does not have integer coefficients.\nSo far, in examples, I have been applying the LLL-algorithm to such instances quite successfully, but I haven't been able to find any theoretical analyses of lattice reduction algorithms for the case where the basis does not have integer coefficients.\nThe closest thing I found is the floating point extensions of the LLL-algorithm (e.g., Floating-point LLL revisited. PQ Nguên, D Stehlé), but, as far as I can tell, these assume that the input of the algorithm is a floating point approximation of a basis with integer coefficients.\n\nMy question is: Have people consider the problem of lattice reduction for bases with non-integer coefficients? Are there adaptations of the LLL-algorithm with complexity guarantees that work in this case?",
+  "lean": "theorem main : ∀ (n : ℕ) (B : Mat n), B.det ≠ 0 →\n  (∃ lam : ℝ, 0 < lam ∧ Coercive B lam) ∧\n    ∀ lam δ : ℝ, 0 < lam → Coercive B lam → (1 : ℝ)/4 < δ → δ < 1 →\n    ∀ (A : Mat n) (s : ℕ), Run δ B A s →\n      lam ^ (n*(n-1)/2) ≤ potential A ∧ potential A ≤ δ^s * potential B",
+  "solution": {
+    "problem_id": "mo-431780",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206811",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:49:55.520792+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:57:35Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-50572",
+  "title": "Optimally directing switches for a random walk",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/50572",
+  "module": "OMAStatements.S_mo_50572",
+  "file": "statements/mo-50572.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-50572.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If you are sometimes called upon directing a random walk in a directed graph, how should you direct it so as to maximize the probability it goes where you want?\n\nFormal statement\n\nMore specifically, suppose you are given a directed graph $G$ with edge weights, two designated vertices $s$ and $t$, and a subset of the vertices $S$. The edges weights represent the transition probabilities of the random walk, the vertex $s$ the start, the vertex $t$ the target, and the set $S$ the set of switches. You are guaranteed that the weights on the out-edges of any node are non-negative and sum to one, that $t$ is absorbing (i.e., $t$ has one out-edge directed towards itself), and that the out-degree of any vertex in $S$ is exactly two.\n\nA random walk is taken on $G$, starting at $s$. For any given vertex not in $S$, the weight on an out-edge is the probability that the walk will travel in that direction. Every time that the walk reaches a switch (a vertex in $S$), you are allowed to choose which of the two edges the walk will travel along (and you are allowed probabilistic strategies). How should you direct the path if you want to maximize the probability that the walk ends up at your target …",
+  "lean": "theorem main :\n    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SwitchGraph V) (s : V),\n      (∀ x, Relation.ReflTransGen (fun a b => b ∈ G.edges a) s x ∧\n        Relation.ReflTransGen (fun a b => b ∈ G.edges a) x G.target) ∧\n      ∃ p q : Policy V,\n        (∀ x ∈ G.switches, ∀ p' : Policy V,\n          (∀ y ∈ G.switches, y ≠ x → p' y = p y) → reach G p' s ≤ reach G p s) ∧\n        reach G p s < reach G q s",
+  "solution": {
+    "problem_id": "mo-50572",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206949",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:53:35.33771+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:57:26Z"
+}

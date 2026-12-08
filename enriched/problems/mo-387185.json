@@ -1,0 +1,36 @@
+{
+  "id": "mo-387185",
+  "title": "Volume and basis for integer lattice subject to sparse constraint",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/387185",
+  "module": "OMAStatements.S_mo_387185",
+  "file": "statements/mo-387185.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387185.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k<n$ be integers. Let $A\\in \\mathbb{Z}^{k \\times n}$ be a sparse matrix, meaning that the number of nonzero entries in every row and every column is at most $O(1)$. Further, assume that there is an $O(1)$ bound on the absolute value of all nonzero entries. Let $\\Lambda$ be the lattice $\\{v \\in \\mathbb{Z}^n \\mid Av=0\\}$.\n\nDoes the sparsity of $A$ imply any useful bounds on the volume of the lattice $\\Lambda$?\n\nMore strongly, does it imply the existence of a lattice basis for $\\Lambda$ with better properties than one might expect by just applying the LLL algorithm? For example, can one give useful bounds on the norm of all vectors in the basis tighter than one would expect for an LLL-reduced basis?",
+  "lean": "theorem main : ∀ (m : ℕ),\n    (∀ i : Fin m,\n      (Finset.univ.filter (fun j : Fin (m+1) => A m i j ≠ 0)).card ≤ 2) ∧\n    (∀ j : Fin (m+1),\n      (Finset.univ.filter (fun i : Fin m => A m i j ≠ 0)).card ≤ 2) ∧\n    (∀ v : Fin (m+1) → ℤ, (A m).mulVec v = 0 →\n      ∃ c : ℤ, v = c • g m) ∧\n    (∀ v : Fin (m+1) → ℤ, (A m).mulVec v = 0 → v ≠ 0 →\n      (∑ i : Fin (m+1), (v i)^2) ≥ (4 : ℤ)^m) ∧\n    (A m).mulVec (g m) = 0",
+  "solution": {
+    "problem_id": "mo-387185",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206107",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:53:35.206399+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:57:27Z"
+}

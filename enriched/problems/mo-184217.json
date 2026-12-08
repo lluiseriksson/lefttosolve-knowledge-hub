@@ -1,0 +1,36 @@
+{
+  "id": "mo-184217",
+  "title": "Asymptotic results for functions of order statistics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/184217",
+  "module": "OMAStatements.S_mo_184217",
+  "file": "statements/mo-184217.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-184217.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are $n$ ($n \\ge 3$) iid random variables $\\{ {c_i}\\} _{i = 1}^n$ on the interval $[\\underline c,\\bar c]$ ($\\underline c>0$). The cdf $F(\\cdot)$ and pdf $f(\\cdot)$ are unkown to us, but we konw that $\\frac{{F(\\cdot)}}{{f(\\cdot)}}$ is increasing. With ${c_{(i)}}$ denoting the $i$-th order statistic (i.e., the $i$-th smallest among $\\{ {c_i}\\} _{i = 1}^n$), we have two complex random variables \n${\\kern 80pt}$\n $X = {\\left( {1 - \\frac{{{c_{(3)}}}}{r}} \\right)^2}$ and \n $Y = \\frac{{(1 + \\theta)S_1^2}}{2} + \\frac{{{{[{{({S_2} - \\theta {S_1})}^ + }]}^2}}}{{2(1 - \\theta )}}$, \n\nwhere $\\theta \\in (0,1)$ and $r > \\bar c + \\frac{{F(\\bar c)}}{{f(\\bar c)}}$ are constants,\n ${S_j} = 1 - \\frac{{{c_{(j)}}}}{r} - \\frac{{F({c_{(j)}})}}{{r{\\kern 1pt} f({c_{(j)}})}} (j=1,2)$, and\n ${(x)^+} = \\left\\{{\\begin{array}{*{20}{c}} x&{x>0}\\\\0&{x\\le0}\\end{array}}\\right.$.\n\n${\\kern 15pt}$ I have proved that $E[Y]>E[X]$. By numerical simulations with uniform distributions, exponential distributions and normal distributions, I observe that as the sample size $n$ increases, $X$ and $Y$ will stochastically move closer to each other (i.e., $E[Y-X]$ becomes closer to $0$ or $\\frac{{E[Y]}}{{E[X]}}$ becomes …",
+  "lean": "theorem main :\n    (∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n        (C : ℕ → Ω → ℝ) (hC : ∀ i, Measurable (C i)) (hInd : iIndepFun C μ)\n        (a b r θ : ℝ) (ha : 0 < a) (hab : a < b) (hθ0 : 0 < θ) (hθ1 : θ < 1)\n        (F f : ℝ → ℝ) (hF : Monotone F) (hfMeas : Measurable f) (hf : Integrable f)\n        (hIntegral : ∀ x ∈ Icc a b, F x = ∫ z in a..x, f z)\n        (hmass : ∀ x ∈ Ioo a b, 0 < F x)\n        (hfpos : ∀ x ∈ Ioo a b, 0 < f x)\n        (hMon : MonotoneOn (fun x ↦ F x / f x) (Icc a b))\n        (hr : b + F b / f b < r)\n        (hCDF : ∀ i z, μ (C i ⁻¹' Iic z) = ENNReal.ofReal (F z))\n        (hRange : ∀ i, ∀ᵐ w ∂μ, C i w ∈ Icc a b),\n        let X := firstPayoffSequence a r C\n        let Y := secondPayoffSequence a r θ F f C\n        let l := (1 - a / r) ^ 2\n        (∀ᵐ w ∂μ, Tendsto (fun n ↦ X n w) atTop (𝓝 l) ∧\n          Tendsto (fun n ↦ Y n w) atTop (𝓝 l)) ∧\n        Tendsto (fun n ↦ ∫ w, X n w ∂μ) atTop (𝓝 l) ∧\n        Tendsto (fun n ↦ ∫ w, Y n w ∂μ) atTop (𝓝 l) ∧\n        Tendsto (fun n ↦ ∫ w, Y n w - X n w ∂μ) atTop (𝓝 0) ∧\n        Tendsto (fun n ↦ (∫ w, Y n w ∂μ) / (∫ w, X n w ∂μ)) atTop (𝓝 1)) ∧\n    (∀ (q dq : ℝ → ℝ) (u m : ℝ), Continuous q → Continuous dq →\n        (∀ z, HasDerivAt q (dq z) z) →\n        (∫ z in 0..u, q z + z * dq z) = u * q u ∧\n        (∫ z in 0..u, (q z + z * dq z - m) ^ 2) =\n          u * (q u - m) ^ 2 + ∫ z in 0..u, (z * dq z) ^ 2) ∧\n    (∀ (θ d : ℝ), θ < 1 →\n        Monotone (fun y ↦ pairedPayoff θ (y + d) y - ((y + d) ^ 2 + y ^ 2) / 2) ∧\n        ∀ y z : ℝ, y < z → 0 < θ * d - (1 - θ) * y →\n          pairedPayoff θ (y + d) y - ((y + d) ^ 2 + y ^ 2) / 2 <\n            pairedPayoff θ (z + d) z - ((z + d) ^ 2 + z ^ 2) / 2)",
+  "solution": {
+    "problem_id": "mo-184217",
+    "handle": "DDDOH",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179675#proofs/mo-184217.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T08:45:00.118509+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:57:22Z"
+}

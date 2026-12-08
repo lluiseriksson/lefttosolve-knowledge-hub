@@ -1,0 +1,36 @@
+{
+  "id": "mo-265373",
+  "title": "Number of labelings of symmetric hexagonal tilings P(a,b,c) with j descents",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/265373",
+  "module": "OMAStatements.S_mo_265373",
+  "file": "statements/mo-265373.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265373.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am searching for the Number of labelings of symmetric hexagonal tilings\n\nIf the hexagon is of the form P(n,n,n) then the coefficients can be found here \nA217311\n\nI am looking for the coefficients of P(4,2,4)\n\nAfter doing some research I found P(2,3,2),P(3,3,4),P(3,4,4)... and some others but not the one I am looking for\n\nI took the img from\nhttps://arxiv.org/pdf/cond-mat/0004145.pdf\n\nmathworld states that\n\nhttp://mathworld.wolfram.com/PlanePartition.html\n\nUsing the above formula I can only calculate the first term which is 1764.\n\nHow can i find the other terms? How can I find j descents?\n\ncan anybody help me find the coefficients for P(4,2,4)?\n\nthanx",
+  "lean": "theorem main :\r\n    ∃ enumerated : List (List Tile), enumerated.Nodup ∧\r\n      (∀ ts, ts ∈ enumerated ↔ LabeledTiling ts) ∧\r\n      ∀ j : Nat, enumerated.countP (fun ts => descentNumber ts == j) =\r\n        (MO265373.coefficients[j]?).getD 0",
+  "solution": {
+    "problem_id": "mo-265373",
+    "handle": "ccsi010",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179703#proofs/mo-265373.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T08:47:31.232286+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:57:53Z"
+}

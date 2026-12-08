@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 465,
-  "last_cycle_utc": "2026-12-08T08:46:48Z",
-  "last_total_solved": 50314,
+  "cycles_run": 466,
+  "last_cycle_utc": "2026-12-08T09:00:18Z",
+  "last_total_solved": 50320,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16749,
+    "pending": 16752,
     "misstated": 1927,
     "known": 8495,
     "warmup": 82,
-    "step": 19968
+    "step": 19971
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -22138,6 +22138,7 @@
     "mo-183138",
     "mo-183158",
     "mo-18372",
+    "mo-184217",
     "mo-184228",
     "mo-184345",
     "mo-184359",
@@ -24633,6 +24634,7 @@
     "mo-265318",
     "mo-265321",
     "mo-265360",
+    "mo-265373",
     "mo-265382",
     "mo-265384",
     "mo-265387",
@@ -26623,6 +26625,7 @@
     "mo-322371",
     "mo-322375",
     "mo-322446",
+    "mo-322449",
     "mo-322491.R1.H1.R1.H2",
     "mo-322495",
     "mo-322503",
@@ -50507,6 +50510,7 @@
     "wpc-graph-isomorphism-in-p.R1.H1",
     "wpc-hilbert-twelfth-problem",
     "wpc-illumination-conjecture.R1.H1",
+    "wpc-illumination-conjecture.R1.H2.R1.H1",
     "wpc-jones-unknot.R1.H1",
     "wpc-k-server-conjecture",
     "wpc-k-server-conjecture.R1.H1",
@@ -50546,7 +50550,9 @@
     "wpc-smale-6-central-configurations.R1.H1",
     "wpc-smale-6-central-configurations.R1.H2.R1.H1",
     "wpc-smale-6-central-configurations.R2.H1",
+    "wpc-smale-6-central-configurations.R2.H1.R1.H1",
     "wpc-smale-6-central-configurations.R2.H1.R1.H2",
+    "wpc-smale-6-central-configurations.R2.H2.R1.H1",
     "wpc-smale-6-central-configurations.R3.H1",
     "wpc-smale-7-log-energy",
     "wpc-vp-vs-vnp.R1.H1",
@@ -50561,21 +50567,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R2.H3"
   ],
   "cycle_history": [
-    {
-      "cycle": 366,
-      "utc": "2026-12-07T04:37:44Z",
-      "total_solved": 47242,
-      "new_absorbed": 24,
-      "enriched_now": 34,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 15404,
-        "misstated": 1927,
-        "known": 8268,
-        "warmup": 82,
-        "step": 18468
-      }
-    },
     {
       "cycle": 367,
       "utc": "2026-12-07T04:49:02Z",
@@ -52059,6 +52050,21 @@
         "known": 8495,
         "warmup": 82,
         "step": 19968
+      }
+    },
+    {
+      "cycle": 466,
+      "utc": "2026-12-08T09:00:18Z",
+      "total_solved": 50320,
+      "new_absorbed": 6,
+      "enriched_now": 21,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16752,
+        "misstated": 1927,
+        "known": 8495,
+        "warmup": 82,
+        "step": 19971
       }
     }
   ]

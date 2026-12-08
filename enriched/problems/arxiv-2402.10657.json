@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2402.10657",
+  "title": "Existence of a minimizer to the particle number-Casimir functional for the Einstein-Vlasov system",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2402.10657",
+  "module": "OMAStatements.S_arxiv_2402_10657",
+  "file": "statements/arxiv-2402.10657.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2402.10657.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Furthermore, our analysis leads us to propose a new stability criterion for static solutions: We conjecture that a static solution for which the Casimir-binding energy is positive is stable for mass-preserving perturbations.\n\nIn 2001 Wolansky \\cite{Wol} introduced a particle number-Casimir functional for the Einstein-Vlasov system. Two open questions are associated with this functional. First, a meaningful variational problem should be formulated and the existence of a minimizer to this problem should be established. The second issue is to show that a minimizer, for some choice of the parameters, is a static solution of the Einstein-Vlasov system. In the present work we solve the first problem by proving the existence of a minimizer to the particle number-Casimir functional. On the technical side, it is a main achievement that we are able to bypass the non-compactness of minimizing sequences by new arguments in both $v$-space and $x$-space, which might have several further applications. We note that such compactness results for the Einstein-Vlasov system have been absent in the literature, whereas similar results have been known in the Newtonian case. We also provide arguments which give strong support that minimizers corresponding to small masses are static solutions of the Einstein-Vlasov system. Furthermore, our analysis …",
+  "lean": "theorem main : ∀ (ρ : ℝ → ℝ)\n    (hρ : ∀ r : ℝ, 0 ≤ r → 0 ≤ ρ r)\n    (hInt : IntegrableOn (fun t => t ^ 2 * ρ t) (Ioi (0 : ℝ)))\n    (hMass : 0 < totalMass ρ),\n    let M := totalMass ρ\n    let σM := criticalDensity M\n    (∀ σ : ℝ, (∀ t : ℝ, 0 ≤ t → ρ t ≤ σ) → σ ≤ σM →\n      ∀ r : ℝ, 0 < r → 2 * enclosedMass ρ r / r ≤ (σ / σM) ^ ((1 : ℝ) / 3)) ∧\n    (∀ σ : ℝ, (∀ t : ℝ, 0 ≤ t → ρ t ≤ σ) → σ < σM →\n      ∀ r : ℝ, 0 < r → 2 * enclosedMass ρ r / r ≤ (σ / σM) ^ ((1 : ℝ) / 3) ∧\n        (σ / σM) ^ ((1 : ℝ) / 3) < 1) ∧\n    ((∀ t : ℝ, 0 ≤ t → ρ t ≤ σM) → ∀ r : ℝ, 0 < r → 2 * enclosedMass ρ r / r = 1 → r = 2 * M)",
+  "solution": {
+    "problem_id": "arxiv-2402.10657",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206748",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T10:45:59.388357+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:57:51Z"
+}

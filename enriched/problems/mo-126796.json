@@ -1,0 +1,36 @@
+{
+  "id": "mo-126796",
+  "title": "Master theorem for probabilistically inspired recurrences",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/126796",
+  "module": "OMAStatements.S_mo_126796",
+  "file": "statements/mo-126796.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-126796.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a general solution for multi-variable recurrences of the following form which come from Markov chain analysis?\n\n$f(i,j,k) = p_1 f(i-1, j,k) + p_2 f(i, j-1,k) + p_3 f(i,j,k-1) + p_4 f(i-1,j-1,k) + \\dots$ $\\dots +p_7f(i-1,j-1,j-1)$ \n\nwhere $\\sum p_\\ell = 1$ and the base cases which are for $f(i,j,0), f(i,0,k)$, $f(0,j,k$) are all either $1$ or $0$. The $p_\\ell$ can themselves be linear functions of $i,j,k$.",
+  "lean": "theorem main :\n    (∀ (p : Point → Move → ℝ) (b : Point → ℝ), ∃! f, IsSolution p b f) ∧\n    (∀ (p : Point → Move → ℝ) (b f : Point → ℝ), IsSolution p b f → ∀ s,\n      f s = ∑ w : Fin (height s) → Move, weight p (height s) s w * b (endpoint (height s) s w) ∧\n      f s = ∑ z ∈ exits s, hit p s z * b z ∧\n      (fun u : GridMatrix.Cell s => f u.val) =\n        (1-GridMatrix.transition s p)⁻¹ *ᵥ GridMatrix.boundaryTerm s p b) ∧\n    (∀ (p : Point → Move → ℝ), (∀ s, GridWalk.interior s → ∀ m, 0≤p s m) →\n      (∀ s, GridWalk.interior s → ∑ m,p s m=1) → ∀ s,\n      (∀ z, 0≤hit p s z) ∧ (∑ z ∈ exits s,hit p s z)=1 ∧\n      (∀ z ∈ exits s, ¬GridWalk.interior z) ∧\n      ∀ b : Point → ℝ, (∀ z, ¬GridWalk.interior z → 0≤b z ∧ b z≤1) →\n        0 ≤ solution p b s ∧ solution p b s≤1) ∧\n    (∀ (p : Move → ℝ) (b f : Point → ℝ), IsSolution (fun _ => p) b f →\n      ∀ s, GridWalk.interior s →\n        f s = ∑ d ∈ Iic s, GridGreen.green p d * GridGreen.lastStep p b (s-d)) ∧\n    (∀ (p : Move → ℝ) (j : ℕ) (d : Point),\n      (GridGreen.stepPolynomial p ^ j).coeff d = ∑ k ∈ piAntidiag univ j,\n        if GridGreen.displacement k = d then GridGreen.weight p k else 0) ∧\n    (∀ (c : ℝ) (a : ℝ × ℝ × ℝ), (∀ s, GridWalk.interior s →\n      0 ≤ GridAffine.affine c a s ∧ GridAffine.affine c a s ≤ 1) → a=(0,0,0)) ∧\n    (∀ (top : Point), GridWalk.interior top → ∀ (c : ℝ) (a : ℝ × ℝ × ℝ) (l h : ℝ),\n      (∀ s, GridAffine.inBox top s → l ≤ GridAffine.affine c a s ∧ GridAffine.affine c a s ≤ h) ↔\n      (∀ s, GridAffine.corner top s → l ≤ GridAffine.affine c a s ∧ GridAffine.affine c a s ≤ h))",
+  "solution": {
+    "problem_id": "mo-126796",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206673",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:46:05.478662+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:57:46Z"
+}

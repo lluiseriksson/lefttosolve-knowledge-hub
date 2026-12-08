@@ -1,9 +1,15 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-08T08:46:48Z` (Cycle #465). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-08T09:00:18Z` (Cycle #466). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (6138 enriched items)
+## Domain: `algebra_complexity_coding_info` (6146 enriched items)
 
+- **`mo-322449`** (`pending` / `proof`, 2026-12-08) — Regularity of optimal transport of Gaussian mixtures
+  - Repos: `optimal-transport-sinkhorn-geometry`, `direct-sum-spectral-fanout-memory-v2`, `exact-reverse-cauchy-schwarz-kantorovich-kms-stolarsky-geometry`, `ising-hubbard-spectral-geometry` | Detail: `enriched/problems/mo-322449.json`
+  - Lean: `theorem main :     (∀ q : ℝ, q < 1/2 →       (∫ z, exp (q*z^2)*gaussianPDFReal 0 1 z) = (√(1-2*q))⁻¹) ∧     (∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure `
+- **`mo-184217`** (`pending` / `proof`, 2026-12-08) — Asymptotic results for functions of order statistics
+  - Repos: `antidistinguishability-asymptotic-law`, `asymptotic-spectrum-sharp-spanning-and-poly-mult`, `jsp-000419-random-poly-max`, `monotone-splitting-cayley-geometry` | Detail: `enriched/problems/mo-184217.json`
+  - Lean: `theorem main :     (∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]         (C : ℕ → Ω → ℝ) (hC : ∀ i, Measurable (C i)) (hInd : iIndepFun C μ)         (`
 - **`mo-400787`** (`pending` / `proof`, 2026-12-08) — Density of invariant measure of stochastic differential equation
   - Repos: `convex-body-affine-volume-geometry`, `graph-operator-snf-duality-v2`, `jrs-antidistinguishability-all-n`, `quantum-hedetniemi-operator-calculus` | Detail: `enriched/problems/mo-400787.json`
   - Lean: `theorem main :     (∀ (X : Type*) [MeasurableSpace X] (μ ν : Measure X) [IsFiniteMeasure μ] [SFinite ν]       (K : Kernel X X) (p : X × X → ℝ≥0∞), Measurable p →       (∀ x, K x = `
@@ -54,14 +60,8 @@ Updated `2026-12-08T08:46:48Z` (Cycle #465). Each entry includes the Lean 4 theo
   - Lean: `theorem main :     ∀ {Item Sheet TypeIndex : Type*} [Fintype Item] [Fintype TypeIndex]       (sheet : Item → Sheet) (kind : Sheet → TypeIndex)       (w h : Item → ℝ) (minW maxW min`
 - **`opg-ptas-for-feedback-arc-set-in-tournaments.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of PTAS for feedback arc set in tournaments
   - Repos: `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `extremal-polynomial-approximation-geometry`, `openai-strongly-polynomial-lp-certificates`, `quantum-k-polynomial-confinement` | Detail: `enriched/problems/opg-ptas-for-feedback-arc-set-in-tournaments.R1.H1.json`
-- **`oeis-a354753`** (`pending` / `disproof`, 2026-12-08) — A354753: a(1) = 1, a(2) = 2; for n > 2, a(n) is the smallest positive number that shares a factor with a(n-1) and the product a(n) * a(n-1)
-  - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `alternating-product-free-kernels`, `det-matrix-product-verification-certificates`, `jrs-antidistinguishability-all-n` | Detail: `enriched/problems/oeis-a354753.json`
-  - Lean: `theorem main : Set.BijOn term {n : ℕ | 0 < n} {n : ℕ | 0 < n}`
-- **`mo-19678`** (`pending` / `proof`, 2026-12-08) — Regular functions on affine schemes
-  - Repos: `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `convex-body-affine-volume-geometry`, `online-learning-bandits-games-geometry`, `affine-subspace-conic-nonsquare` | Detail: `enriched/problems/mo-19678.json`
-  - Lean: `theorem main : ¬ ∀ (R : Type) [CommRing R] (I : Ideal R)     (σ : ∀ p : PrimeSpectrum R, Localization.AtPrime p.asIdeal),     IsRegularOn (U I) σ →       ∃ a s : R, s ∈ invertibleO`
 
-## Domain: `analytic_number_theory_arithmetic` (3511 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3514 enriched items)
 
 - **`PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H1.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H1.R1.H1
   - Repos: none | Detail: `enriched/problems/PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H1.R1.H1.R1.H1.json`
@@ -108,7 +108,7 @@ Updated `2026-12-08T08:46:48Z` (Cycle #465). Each entry includes the Lean 4 theo
 - **`oeis-a270616.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of A270616: Number of ordered ways to write n as the sum of a positive square, the square of a triangular number, and a generalized pentagonal
   - Repos: `respaldo-riemann-prime-resolvent`, `classical-lie-gauge-matching-chasm`, `direct-sum-spectral-fanout-memory-v2`, `exact-classical-algebraic-curves-evolutes-pedals-envelopes` | Detail: `enriched/problems/oeis-a270616.R1.H1.json`
 
-## Domain: `erdos_combinatorics_graphs` (2312 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2316 enriched items)
 
 - **`Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.json`
@@ -153,8 +153,17 @@ Updated `2026-12-08T08:46:48Z` (Cycle #465). Each entry includes the Lean 4 theo
   - Repos: `drg-bannai-ito-quantum-ricci`, `gowers-u3-uniformity-quantum-stabilizer-magic`, `noncommuting-block-quantum-diffusion-v2`, `paper146-quantum-texture-barriers` | Detail: `enriched/problems/mo-68274.json`
   - Lean: `theorem main :     ∃ q : ℂ, q ≠ 1 ∧ (∃ n : ℕ, 0 < n ∧ q ^ n = 1) ∧       ∃ (H : Type) (_ : Ring H) (_ : Algebra ℂ H),         FiniteDimensional ℂ H ∧ Nonempty (HopfAlgebra ℂ H) ∧  `
 
-## Domain: `general` (2100 enriched items)
+## Domain: `general` (2105 enriched items)
 
+- **`mo-265373`** (`pending` / `proof`, 2026-12-08) — Number of labelings of symmetric hexagonal tilings P(a,b,c) with j descents
+  - Repos: `ac0-not-in-bqac0-qpoly-certificates`, `extensive-form-nfce-sharp-gap-and-hardness`, `jsp-000656-list-chromatic-random`, `nfce-extensive-form-sharp-gap-and-support` | Detail: `enriched/problems/mo-265373.json`
+  - Lean: `theorem main :     ∃ enumerated : List (List Tile), enumerated.Nodup ∧       (∀ ts, ts ∈ enumerated ↔ LabeledTiling ts) ∧       ∀ j : Nat, enumerated.countP (fun ts => descentNu`
+- **`wpc-smale-6-central-configurations.R2.H2.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of wpc-smale-6-central-configurations.R2.H2
+  - Repos: `jsp-000853-set-mappings` | Detail: `enriched/problems/wpc-smale-6-central-configurations.R2.H2.R1.H1.json`
+- **`wpc-smale-6-central-configurations.R2.H1.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of wpc-smale-6-central-configurations.R2.H1
+  - Repos: none | Detail: `enriched/problems/wpc-smale-6-central-configurations.R2.H1.R1.H1.json`
+- **`wpc-illumination-conjecture.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of wpc-illumination-conjecture.R1.H2
+  - Repos: `convex-body-affine-volume-geometry`, `convex-variational-ball-geometry`, `jsp-000853-set-mappings`, `quantum-entropic-metric-geometry` | Detail: `enriched/problems/wpc-illumination-conjecture.R1.H2.R1.H1.json`
 - **`WeierstrassCurve.Affine.Rat.weakBSD.R3.H4.R2.H1.R1.H2.R1.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of WeierstrassCurve.Affine.Rat.weakBSD.R3.H4.R2.H1.R1.H2
   - Repos: `affine-subspace-closure-rigidity`, `affine-subspace-conic-nonsquare`, `affine-subspace-coprime-barrier`, `affine-subspace-even-quadratic` | Detail: `enriched/problems/WeierstrassCurve.Affine.Rat.weakBSD.R3.H4.R2.H1.R1.H2.R1.H3.json`
 - **`wp-unique-games-conjecture.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of wp-unique-games-conjecture.R1.H2.R1.H1.R1.H2.R1.H1
@@ -192,19 +201,12 @@ Updated `2026-12-08T08:46:48Z` (Cycle #465). Each entry includes the Lean 4 theo
   - Lean: `theorem main :     (∀ (m n : ℕ), 0 < n →       (m.choose 2 : ℝ) * conflictProb n -           (m : ℝ) * ((m - 1).choose 2 : ℝ) * conflictProb n ^ 2         ≤ mean (fun z : Placement`
 - **`ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R4.H1.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R4.H1
   - Repos: none | Detail: `enriched/problems/ChowlaLiouvilleConjecture.chowla_liouville_conjecture.R1.H3.R4.H1.R1.H1.json`
-- **`InscribedSquare.inscribed_square_problem.R2.H2`** (`step` / `proof`, 2026-12-08) — Step H2 of Inscribed square problem
-  - Repos: `jsp-000853-set-mappings`, `quantum-entropic-metric-geometry` | Detail: `enriched/problems/InscribedSquare.inscribed_square_problem.R2.H2.json`
-- **`opg-saturated-k-sperner-systems-of-minimum-size.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Saturated $k$-Sperner Systems of Minimum Size
-  - Repos: `erdos-36-minimum-overlap` | Detail: `enriched/problems/opg-saturated-k-sperner-systems-of-minimum-size.R1.H1.json`
-- **`oeis-a179831`** (`pending` / `proof`, 2026-12-08) — A179831: Quadrisection of the fourth central column of triangle A122242, a(n) = A179830((4*n)+1).
-  - Repos: `exact-projective-incidence-triangle-centers-conic-geometry`, `coding-discrete-information-geometry`, `convex-body-affine-volume-geometry`, `convex-variational-ball-geometry` | Detail: `enriched/problems/oeis-a179831.json`
-  - Lean: `theorem main :     entry 164 = false ∧     ((Finset.range 164).filter fun i => entry (i + 1) = false).card = 119 ∧     ∀ n : ℕ, 164 < n → entry n = true`
-  - **Open reduction steps remaining (2):** `oeis-a179831.R1.H1, oeis-a179831.R1.H2`
-- **`OeisA245212.conjecture.R1.H1.R2.H3.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of OeisA245212.conjecture.R1.H1.R2.H3
-  - Repos: none | Detail: `enriched/problems/OeisA245212.conjecture.R1.H1.R2.H3.R1.H1.json`
 
-## Domain: `spectral_matrix_operator_pde` (3674 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3681 enriched items)
 
+- **`mo-322449`** (`pending` / `proof`, 2026-12-08) — Regularity of optimal transport of Gaussian mixtures
+  - Repos: `optimal-transport-sinkhorn-geometry`, `direct-sum-spectral-fanout-memory-v2`, `exact-reverse-cauchy-schwarz-kantorovich-kms-stolarsky-geometry`, `ising-hubbard-spectral-geometry` | Detail: `enriched/problems/mo-322449.json`
+  - Lean: `theorem main :     (∀ q : ℝ, q < 1/2 →       (∫ z, exp (q*z^2)*gaussianPDFReal 0 1 z) = (√(1-2*q))⁻¹) ∧     (∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure `
 - **`BealConjecture.beal_conjecture.R1.H1.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of BealConjecture.beal_conjecture.R1.H1.R1.H2
   - Repos: `affine-subspace-coprime-barrier`, `direct-sum-spectral-fanout-memory-v2`, `iterated-sum-product-dimension-v2`, `jsp-000656-list-chromatic-random` | Detail: `enriched/problems/BealConjecture.beal_conjecture.R1.H1.R1.H2.R1.H1.json`
 - **`mo-400787`** (`pending` / `proof`, 2026-12-08) — Density of invariant measure of stochastic differential equation
@@ -261,11 +263,8 @@ Updated `2026-12-08T08:46:48Z` (Cycle #465). Each entry includes the Lean 4 theo
 - **`mo-501435`** (`pending` / `disproof`, 2026-12-08) — Monge‒Ampère equation with gradient term and measure-valued right-hand side: Aleksandrov estimate and comparison principle
   - Repos: `convex-body-affine-volume-geometry`, `quantum-k-sudakov-fernique-exact-constant`, `d4-ym-gradient-flow`, `graph-operator-snf-duality-v2` | Detail: `enriched/problems/mo-501435.json`
   - Lean: `theorem main :     ∀ (n : ℕ) (_ : 0 < n) (Ω : Set (Point n)) (_ : IsOpen Ω)       (K : ℝ) (u v : Point n → ℝ),       ConvexOn ℝ Ω u → ConvexOn ℝ Ω v →       ContinuousOn u (closure`
-- **`mo-446408`** (`pending` / `proof`, 2026-12-08) — Proof of the Hirzebruch-Riemann-Roch theorem using the Atiyah-Singer index theorem
-  - Repos: `d4-ym-magic-isotropic-lambda`, `heisenberg-su3-ricci-curvature-chasms`, `nonabelian-hypercube-plaquette-curvature`, `openai-omega-nine-fourths-lower-bound-certificates` | Detail: `enriched/problems/mo-446408.json`
-  - Lean: `theorem main : ∀ (n : ℕ) (V : Type) [AddCommGroup V] [Module ℂ V]     (e d : Fin n → Module.End ℂ V)     (_ : ∀ i j, e i * d j + d j * e i = if i = j then 1 else 0)     (A : Matrix`
 
-## Domain: `yang_mills_lattice_qft` (511 enriched items)
+## Domain: `yang_mills_lattice_qft` (512 enriched items)
 
 - **`PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H1.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H1.R1.H1
   - Repos: none | Detail: `enriched/problems/PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H1.R1.H1.R1.H1.json`

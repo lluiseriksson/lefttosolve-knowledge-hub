@@ -1,0 +1,36 @@
+{
+  "id": "mo-202089",
+  "title": "Time to generate a filled-in sub-checkered board",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/202089",
+  "module": "OMAStatements.S_mo_202089",
+  "file": "statements/mo-202089.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-202089.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Take an $m \\times n$ checkered board and one-at-a-time add a piece to an empty square. At what point are you guaranteed to have an $s \\times t$ sub-board where all of its squares are filled?\n\nHere I don't demand that the $s$ rows or $t$ columns be adjacent. Any selection of $s$ rows and $t$ creates a sub-board -- namely, the $s \\cdot t$ intersection squares.\n\nThanks!",
+  "lean": "theorem main :\n    -- (1) Exact threshold for s = 1: z(m, n; 1, t) = m * (t - 1) + 1\n    (∀ m n t : ℕ, 1 ≤ t → t ≤ n →\n      (∀ E : Finset (Fin m × Fin n), m * (t - 1) < E.card → HasSubboard E 1 t) ∧\n      (∃ E : Finset (Fin m × Fin n), E.card = m * (t - 1) ∧ ¬ HasSubboard E 1 t)) ∧\n    -- (2) General Kővári–Sós–Turán upper bound (double-counting, explicit real-power, and symmetric)\n    (∀ m n s t : ℕ, 1 ≤ s → 1 ≤ t →\n      ∀ E : Finset (Fin m × Fin n), ¬ HasSubboard E s t →\n        (∑ c : Fin n, Nat.choose ((E.filter (fun p => p.2 = c)).card) s ≤\n          (t - 1) * Nat.choose m s) ∧\n        ((E.card : ℝ) ≤\n          ((t : ℝ) - 1) ^ (1 / (s : ℝ)) * (m : ℝ) * (n : ℝ) ^ (1 - 1 / (s : ℝ)) +\n            ((s : ℝ) - 1) * (n : ℝ)) ∧\n        ((E.card : ℝ) ≤\n          ((s : ℝ) - 1) ^ (1 / (t : ℝ)) * (n : ℝ) * (m : ℝ) ^ (1 - 1 / (t : ℝ)) +\n            ((t : ℝ) - 1) * (m : ℝ))) ∧\n    -- (3) Sharper Reiman bound for s = t = 2\n    (∀ m n : ℕ, 0 < n →\n      ∀ E : Finset (Fin m × Fin n), ¬ HasSubboard E 2 2 →\n        (E.card : ℝ) ≤\n          ((n : ℝ) / 2) * (1 + Real.sqrt (1 + 4 * (m : ℝ) * ((m : ℝ) - 1) / (n : ℝ)))) ∧\n    -- (4) Exact Fano-plane sharpness: z(7, 7; 2, 2) = 22\n    ((∀ E : Finset (Fin 7 × Fin 7), 22 ≤ E.card → HasSubboard E 2 2) ∧\n      (∃ E : Finset (Fin 7 × Fin 7), E.card = 21 ∧ ¬ HasSubboard E 2 2))",
+  "solution": {
+    "problem_id": "mo-202089",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206774",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T10:45:59.689419+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:57:49Z"
+}

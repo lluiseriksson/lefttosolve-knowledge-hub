@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-08T08:46:48Z` (Cycle #465).
+Updated `2026-12-08T09:00:18Z` (Cycle #466).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -42,6 +42,8 @@ Updated `2026-12-08T08:46:48Z` (Cycle #465).
   - Open step: `mse-511808.R1.H2`
 - **`mo-244828`** (1 open steps remaining; repos: quantum-k-antidistinguishability-phase-transition, complex-antidistinguishability-phase-transition, hypergraph-sre-orbit-phase-transition, orth-matrix-rep-phase-transition, grid-nogo-combinatorial-certificates-v2, jsp-000419-random-poly-max)
   - Open step: `mo-244828.R1.H3`
+- **`mo-259626`** (1 open steps remaining; repos: exact-eigenvalue-localization-spread-polynomial-root-geometry, extremal-polynomial-approximation-geometry, complex-polynomial-szego-mahler-geometry, convex-variational-ball-geometry, curve-isoperimetric-csf-geometry, quantum-entropic-metric-geometry)
+  - Open step: `mo-259626.R1.H1`
 - **`oeis-a293659`** (1 open steps remaining; repos: ac0-not-in-bqac0-qpoly-certificates, submodular-base-polytope-geometry)
   - Open step: `oeis-a293659.R1.H2`
 - **`oeis-a335360`** (1 open steps remaining; repos: paper150-higher-dim-partitions)
@@ -62,25 +64,22 @@ Updated `2026-12-08T08:46:48Z` (Cycle #465).
   - Open step: `oeis-a398550.R1.H1`
 - **`oeis-a205493`** (1 open steps remaining; repos: affine-subspace-f4-spectral-c54, clifford-odd-spectral-localiser, covering-spectral-gap-dichotomy, det-matrix-product-verification-certificates, differential-spectral-isoperimetric-geometry, direct-sum-spectral-fanout-memory-v2)
   - Open step: `oeis-a205493.R1.H2`
-- **`oeis-a366032`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, affine-subspace-odd-half-barrier, clifford-odd-spectral-localiser, nearly-optimal-integer-roots-certificates, ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4)
-  - Open step: `oeis-a366032.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `239` steps solved in last 24h (`4274` total solved steps)
+- **`Erdos1052.erdos_1052`**: `238` steps solved in last 24h (`4274` total solved steps)
 - **`Erdos107.erdos_107`**: `79` steps solved in last 24h (`107` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `40` steps solved in last 24h (`199` total solved steps)
-- **`Erdos101.erdos_101`**: `40` steps solved in last 24h (`1371` total solved steps)
+- **`Erdos101.erdos_101`**: `39` steps solved in last 24h (`1371` total solved steps)
 - **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `32` steps solved in last 24h (`93` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `23` steps solved in last 24h (`61` total solved steps)
 - **`Erdos1057.erdos_1057.variants.agp_infinite`**: `21` steps solved in last 24h (`25` total solved steps)
 - **`Erdos396.erdos_396`**: `19` steps solved in last 24h (`1040` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `16` steps solved in last 24h (`139` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `14` steps solved in last 24h (`1065` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `13` steps solved in last 24h (`84` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `13` steps solved in last 24h (`1065` total solved steps)
 - **`Green14.W_3_19`**: `13` steps solved in last 24h (`29` total solved steps)
 - **`arxiv-2608.04760`**: `12` steps solved in last 24h (`74` total solved steps)
-- **`AlspachConjecture.alspach_conjecture.variants.even`**: `11` steps solved in last 24h (`69` total solved steps)
 - **`Erdos19.erdos_19`**: `8` steps solved in last 24h (`46` total solved steps)
 - **`Erdos687.erdos_687.variants.maier_pomerance`**: `8` steps solved in last 24h (`36` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `7` steps solved in last 24h (`335` total solved steps)
@@ -91,9 +90,10 @@ Updated `2026-12-08T08:46:48Z` (Cycle #465).
 - **`oeis-a263979`**: `7` steps solved in last 24h (`39` total solved steps)
 - **`Hadamard.HadamardConjecture`**: `6` steps solved in last 24h (`11` total solved steps)
 - **`mo-264127`**: `5` steps solved in last 24h (`8` total solved steps)
+- **`AlspachConjecture.alspach_conjecture.variants.even`**: `5` steps solved in last 24h (`69` total solved steps)
 - **`oeis-a208242`**: `5` steps solved in last 24h (`5` total solved steps)
 - **`Erdos1135.erdos_1135`**: `5` steps solved in last 24h (`37` total solved steps)
 - **`Erdos827.erdos_827.variants.n_five_le`**: `5` steps solved in last 24h (`16` total solved steps)
+- **`wpc-smale-6-central-configurations`**: `4` steps solved in last 24h (`7` total solved steps)
 - **`oeis-a088647`**: `4` steps solved in last 24h (`6` total solved steps)
 - **`wpc-yang-mills-existence-and-mass-gap`**: `4` steps solved in last 24h (`5` total solved steps)
-- **`erdos-132`**: `4` steps solved in last 24h (`15` total solved steps)
