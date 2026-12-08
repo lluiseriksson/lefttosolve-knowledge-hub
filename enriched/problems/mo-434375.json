@@ -1,0 +1,37 @@
+{
+  "id": "mo-434375",
+  "title": "Equivariant K-theory for products of groups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/434375",
+  "module": "OMAStatements.S_mo_434375",
+  "file": "statements/mo-434375.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-434375.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a $(G \\times H)$-space. What is known about the connection between the groups $K_G(X)$, $K_H(X)$ and $K_{G \\times H}(X)$? The $G$ and $H$ action on $X$ come from the canonical inclusions $G \\to G \\times H$ and $H \\to G \\times H$.\n\nThere is the Künneth theorem relating $K_G(X)$, $K_H(Y)$ and $K_{G \\times H}(X \\times Y)$, where $X$ is a $G$-space and $Y$ is a $H$-space. This only reduces to the above case when either $G$ or $H$ acts trivially (and the corresponding $X$ or $Y$ is a point).\n\nI can't find anything in the literature, for K-theory or equivariant cohomology. Is there a specific reason why it is so hard to get information about $K_{G \\times H}(X)$ from $K_G(X)$ and $K_H(X)$?",
+  "lean": "theorem main : ∃ A B : Action V V,\n    (∃ e : V ≃ V, ∀ (g : C) x, e (A.act (g,0) x) = B.act (g,0) (e x)) ∧\n    (∃ e : V ≃ V, ∀ (h : C) x, e (A.act (0,h) x) = B.act (0,h) (e x)) ∧\n    Module.finrank ℤ (K0 A) = 1 ∧ Module.finrank ℤ (K0 B) = 4 ∧\n    ¬ Nonempty (K0 A ≃+ K0 B)",
+  "solution": {
+    "problem_id": "mo-434375",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226766",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T11:47:36.726455+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T12:46:19Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-85267",
+  "title": "bielliptic surfaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/85267",
+  "module": "OMAStatements.S_mo_85267",
+  "file": "statements/mo-85267.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-85267.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definition:\nA surface is called $S$ bielliptic if $S \\cong (E \\times F) /G$, where $E,F$ are elliptic curves and $G$ is a finite group of translations of $E$ acting on $F$ such that $F /G \\cong \\mathbb{P}^1$.\n\nHow can $F /G \\cong \\mathbb{P}^1$? Can you give an example with an geometric intuition?\n\nThanks \n\nPeter",
+  "lean": "theorem main :\n    curve.IsElliptic ∧ Function.Surjective coordinate ∧\n    (∀ P Q : Point, coordinate P = coordinate Q ↔ relation P Q) ∧\n    (∃ e : Quot relation ≃ OnePoint ℂ, ∀ P, e (Quot.mk relation P) = coordinate P) ∧\n    ∃ T : Point, T ≠ 0 ∧ T + T = 0 ∧ Function.Involutive (diagonal T) ∧\n      ∀ P : Point × Point, diagonal T P ≠ P",
+  "solution": {
+    "problem_id": "mo-85267",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226676",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T11:47:33.242452+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T12:46:48Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-448810",
+  "title": "Integrating over a fundamental domain in $\\text{SL}(d,\\mathbb R)$ under $\\text{SL}(d,\\mathbb Z)$ action and the choice of the fundamental domain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/448810",
+  "module": "OMAStatements.S_mo_448810",
+  "file": "statements/mo-448810.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-448810.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{F}$ be a fundamental domain in $\\text{SL}(d,\\mathbb R)$ under $\\text{SL}(d,\\mathbb Z)$ action. It is well known that there exists a unique $\\text{SL}(d,\\mathbb R)$-invariant probability measure on $\\text{SL}(d,\\mathbb R)/\\text{SL}(d,\\mathbb Z)$ (also called Haar measure).\n\nChoose a Haar measure $\\mu$ on $\\text{SL}(d,\\mathbb R)$ and (the induced) Haar measure $\\tilde{\\mu}$ on $\\text{SL}(d,\\mathbb R)/\\text{SL}(d,\\mathbb Z)$ so that\n$$\\mu(\\mathcal{F})= \\tilde{\\mu}(\\text{SL}(d,\\mathbb R)/\\text{SL}(d,\\mathbb Z))=1.$$\n\nThe choice of the fundamental domain $\\mathcal{F}$ is not unique, but I wonder how much it could affect the integration. Suppose I choose two fundamental domains $\\mathcal{F}$ and $\\mathcal{F}'$ and they satisfy\n$$\\mu(\\mathcal{F})=\\mu(\\mathcal{F}')= \\tilde{\\mu}(\\text{SL}(d,\\mathbb R)/\\text{SL}(d,\\mathbb Z))=1.$$\n\nMy question is\n\nLet $f$ be a nonnegative measurable function on $\\text{SL}(d,\\mathbb R)$. Is it possible that $\\int_\\mathcal{F} f d\\mu<\\infty$ but $\\int_\\mathcal{F'} f d\\mu=\\infty$? or they must be both finite or infinite?\n\nI couldn't think of a proof or counterexample for this. Partial solution with proofs for some special classes of functions will …",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 2 ≤ d → ∀ (μ : Measure (G d)) [μ.IsHaarMeasure] [μ.IsMulRightInvariant]\n      (F : Set (G d)), fundamental d μ F → μ F = 1 →\n      ∃ F' : Set (G d), fundamental d μ F' ∧ μ F' = 1 ∧\n        ∃ f : G d → ℝ≥0∞, Measurable f ∧ (∀ x, f x < ∞) ∧\n          (∫⁻ x in F, f x ∂μ) < ∞ ∧ (∫⁻ x in F', f x ∂μ) = ∞",
+  "solution": {
+    "problem_id": "mo-448810",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226970",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T11:52:13.231506+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T12:46:42Z"
+}

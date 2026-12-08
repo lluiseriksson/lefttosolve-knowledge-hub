@@ -1,0 +1,37 @@
+{
+  "id": "mo-373895",
+  "title": "What does go wrong in Cellular homology if one considers projective limits of celullar complexes instead of CW-complexes?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/373895",
+  "module": "OMAStatements.S_mo_373895",
+  "file": "statements/mo-373895.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373895.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a nice topological space $X$ (e.g. the 3-sphere) and consider inside a decreasing sequence of compact subsets $(K_n)_{n\\in\\mathbb N}$ such that $K_\\infty:=\\bigcap_{n\\in \\mathbb N} K_n$ is 0-dimensional. Assume further more that you have a filtration of CW-complexes $(\\mathcal S_n)_{n\\in \\mathbb N}$, each on $X\\setminus Int(K_n)$ for all $n\\in \\mathbb N$. Now consider the projective limit of the system\n$$ X/K_{n+1} \\xrightarrow{\\pi_{n+1,n}} X/K_n$$\nwhere $X/K_n := K/\\sim$ with $x\\sim y$ identifying elements of the same connected components of $K_n$. We can thus define $X':=\\varprojlim X/K_n$ which comes with a natural map $X\\rightarrow X'$. Assuming $X$ and the $K_n$ are nice enough (like $X$ compact and for any neighborhood $\\mathcal U$ of any given $x\\in K_\\infty$ there exists an $n$ big enough so that the connected component of $x$ in $K_n$ is a subset of $\\mathcal U$), the map $X\\rightarrow X'$ is an homeomorphism.\n\nNow, one could try to define a \" pro-cellular\" homology for such a projective limit of CW-complexes : $X^{(0)}$ would be the 0-dimensional subset of $X$ given by all the vertices of the CW-complexes plus $K_{\\infty}$, then $X^{(1)}$ is given by all the …",
+  "lean": "theorem main :\n    (∀ n, IsCompact (K n) ∧ IsConnected (K n) ∧ K (n+1) ⊆ K n) ∧\n    (⋂ n, K n) = {p} ∧\n    (∀ n x y, q n x = q n y ↔ x = y ∨ (x ∈ K n ∧ y ∈ K n)) ∧\n    (∃ h : X ≃ₜ Limit, ∀ x n, ((h x).val n).val = q n x) ∧\n    Joined p (vertex 0) ∧\n    cycle.sum (fun _ a => a) = 0 ∧\n    cycle ∉ Submodule.span ℤ (Set.range boundary)",
+  "solution": {
+    "problem_id": "mo-373895",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226640",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T11:47:34.297005+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T12:46:46Z"
+}

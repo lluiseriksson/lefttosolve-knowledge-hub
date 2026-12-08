@@ -1,0 +1,36 @@
+{
+  "id": "mo-164532",
+  "title": "Algorithms to find the solutions of a homogenous matrix equations for non-commutative rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/164532",
+  "module": "OMAStatements.S_mo_164532",
+  "file": "statements/mo-164532.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-164532.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In one paper from 1980 I found a note that there are no known algorithms for solving\nhomogenous matrix equations $x \\cdot M = 0$ for matrices which elements belong to a non-commutative ring.\n(The non-commutative ring is the ring which elemens are linear operators with addition and composition operations.)\n\nAre there any algorithms for solving such homogenous equations?\n\nIs there any progress in this direction?",
+  "lean": "theorem main :\n  ∀ {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {m n : ℕ}\n    (M : Matrix (Fin m) (Fin n) (Module.End K V)),\n      ∃ e : LeftSolutions M ≃ (((Fin m → V) ⧸ LinearMap.range (operatorBlock M)) →ₗ[K] V),\n        ∀ x : LeftSolutions M,\n          (e x).comp (LinearMap.range (operatorBlock M)).mkQ = operatorRow x.1",
+  "solution": {
+    "problem_id": "mo-164532",
+    "handle": "manolosake",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226967",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T11:52:17.659564+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T12:46:11Z"
+}

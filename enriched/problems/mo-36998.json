@@ -1,0 +1,36 @@
+{
+  "id": "mo-36998",
+  "title": "Ordering of completely bounded maps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/36998",
+  "module": "OMAStatements.S_mo_36998",
+  "file": "statements/mo-36998.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-36998.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let A be a C*-algebra, let H be a Hilbert space, and let $T:A\\rightarrow B(H)$ be a completely bounded (cb) map (that is, the dilations to maps $M_n(A)\\rightarrow M_n(B(H))$ are uniformly bounded). We can write T has $T_1-T_2+iT_3-iT_4$ where each $T_i$ is completely positive. If $T$ is hermitian in that $T(x^*)^* = T(x)$ for all $x\\in A$, then $T=T_1-T_2$. We can order the hermitian cb maps $A\\rightarrow B(H)$ by saying that $T\\geq S$ if $T-S$ is completely positive.\n\nI'm interested in criteria by which we can recognise that $T\\geq S$. Even special cases would be good (for example, I'm happy to assume that $T$ is completely positive).\n\nAn old paper of Arveson (\"Subalgebras of C*-algebras\") shows that if T and S are both completely positive, and T has the minimal Stinespring dilation $T(x) = V^*\\pi(x)V$, then $T\\geq S\\geq 0$ if and only if $S(x) = V^*\\pi(x)AV$ where $0\\leq A\\leq1$ is a positive operator in the commutant of $\\pi(A)$. This is nice, but suppose all I know is that $T(x)=V^*\\pi(x)V$ and $S(x) = U^*\\pi(x)U$ (notice that the representation $\\pi$ is the same). Can I \"see\" if $T\\geq S$ by looking at $U$ and $V$? What if S is only cb, so $S(x)=A\\pi(x)B$? Maybe that's too …",
+  "lean": "theorem main : ∀ (d : ℕ) (T S : ℂ →ₗ[ℂ] Matrix (Fin d) (Fin d) ℂ),\n    CompletelyPositive (T - S) ↔ ((T - S) 1).PosSemidef",
+  "solution": {
+    "problem_id": "mo-36998",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226047",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T11:57:35.303597+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T12:46:32Z"
+}

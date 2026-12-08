@@ -1,0 +1,37 @@
+{
+  "id": "mo-469655",
+  "title": "Cubing the cube - as 'perfectly' as possible",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/469655",
+  "module": "OMAStatements.S_mo_469655",
+  "file": "statements/mo-469655.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-469655.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Ref: https://en.wikipedia.org/wiki/Squaring_the_square\n\nA perfect cubing of a cube is a partition of the cube into some finite number of smaller cubes that are pair-wise non-congruent. The above page gives a nice proof that perfect cubing is impossible.\n\n• How to cut a cube into the least number of cubes so that only 2 of the smaller cubes are mutually congruent?\n\nNote: Whether this construction is possible or not, we can replace 2 with 3, 4... to generate other questions (obviously, if 8 of the smaller cubes can be congruent, the problem becomes trivial). Alternatively, one can consider 2 pairs of mutually congruent cubes etc.\n\nThese questions could have analogs in higher dimensions.",
+  "lean": "theorem main : ∃ n : ℕ, IsLeast {m | AdmitsDissection m} n",
+  "solution": {
+    "problem_id": "mo-469655",
+    "handle": "zhoubobby",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176462#proofs/mo-469655.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T11:43:32.142009+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T12:46:57Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-512520",
+  "title": "Does a nonconstant quotient of finite sums of real powers of meromorphic functions have a pole?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/512520",
+  "module": "OMAStatements.S_mo_512520",
+  "file": "statements/mo-512520.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512520.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a compact Riemann surface, and let\n\n$$\nG_1,\\ldots,G_m\\in\\mathscr M(X)\\setminus\\{0\\}.\n$$\n\nConsider a nonconstant multivalued function\n\n$$\nH=\\frac{R}{Q},\n$$\n\nwhere $R$ and $Q$ are finite $\\mathbb C$-linear combinations of monomials\nof the form\n\n$$\n\\prod_{j=1}^m G_j^{\\alpha_j},\n\\qquad\n\\alpha_j\\in\\mathbb R,\n$$\n\nand where the real powers are defined after choosing branches on a simply\nconnected open set avoiding the zeros and poles of the $G_j$'s. Assume that\n$Q$ does not vanish identically on the chosen determination.\n\nIs it true that there exist a point $p\\in X$, a local parameter $t$ at\n$p$, a sector $S$ with vertex at $t=0$, and a local determination of\n$H$ on $S$ such that\n\n$$\nH(t)=t^\\nu u(t),\n\\qquad\n\\nu<0,\n$$\n\nwhere\n\n$$\nu(t)=C+o(1),\n\\qquad\nC\\in\\mathbb C^*?\n$$\n\nNotice that $H$ is not assumed to be meromorphic on $X$: when irrational\nreal exponents occur, the real powers generally have nontrivial monodromy\nand are only locally or sectorially defined.",
+  "lean": "theorem main : ∀ [T2Space X] [SecondCountableTopology X] [CompactSpace X]\n    [ConnectedSpace X] [IsManifold 𝓘(ℂ, ℂ) ω X]\n    (m k l : ℕ) (G : Fin m → X → ℂ)\n    (hMeromorphic : ∀ j x, MeromorphicAt (inChart (G j) x) (chartAt ℂ x x))\n    (hNonzero : ∀ j, ∃ x, AnalyticAt ℂ (inChart (G j) x) (chartAt ℂ x x) ∧ G j x ≠ 0)\n    (c : Fin k → ℂ) (a : Fin k → Fin m → ℝ)\n    (d : Fin l → ℂ) (e : Fin l → Fin m → ℝ)\n    (b : X × (Fin m → ℂ)) (hb : b ∈ logCover G)\n    (hDenominator : powerSum d e b.2 ≠ 0)\n    (hNonconstant : ∃ b' ∈ connectedComponentIn (logCover G) b,\n      powerSum d e b'.2 ≠ 0 ∧\n      powerSum c a b'.2 / powerSum d e b'.2 ≠ powerSum c a b.2 / powerSum d e b.2),\n    ∃ (p : X) (θ r angle ν : ℝ) (logs : ℂ → Fin m → ℂ) (u : ℂ → ℂ) (C : ℂ),\n      0 < r ∧ 0 < angle ∧ angle < Real.pi ∧ ν < 0 ∧ C ≠ 0 ∧\n      MapsTo (fun z => chartAt ℂ p p + Complex.exp ((θ : ℂ) * Complex.I) * z)\n        (Metric.ball (0 : ℂ) r) (chartAt ℂ p).target ∧\n      (∀ j, AnalyticOnNhd ℂ (fun z => logs z j) (sector r angle)) ∧\n      (∀ z ∈ sector r angle,\n        (fromLocalCoordinate p θ z, logs z) ∈ connectedComponentIn (logCover G) b ∧\n        powerSum d e (logs z) ≠ 0 ∧\n        powerSum c a (logs z) / powerSum d e (logs z) =\n          Complex.exp ((ν : ℂ) * Complex.log z) * u z) ∧\n      Tendsto u (𝓝[sector r angle] 0) (𝓝 C)",
+  "solution": {
+    "problem_id": "mo-512520",
+    "handle": "zhoubobby",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176462#proofs/mo-512520.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T11:43:54.826739+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T12:46:50Z"
+}

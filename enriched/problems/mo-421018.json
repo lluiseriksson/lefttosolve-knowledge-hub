@@ -1,0 +1,36 @@
+{
+  "id": "mo-421018",
+  "title": "Second order differential operator with a Lipschitz coefficient",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/421018",
+  "module": "OMAStatements.S_mo_421018",
+  "file": "statements/mo-421018.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-421018.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $a(x) \\in W^{1, \\infty}(\\mathbb{R})$ be real-valued such that $a(x) \\ge a_0 > 0$. Let $A^2$ denote the second order differential operator $A^2 : = -\\partial_x (a(x) \\partial_x) + 1 : L^2(\\mathbb{R}) \\to L^2(\\mathbb{R})$. Equipped with the domain $H^2(\\mathbb{R})$, this operator is positive, bounded below, and clearly symmetric. It is also self-adjoint because it can be shown to have closed range, and thus $A^2$ is surjective by its strict positivity.\n\nIf we take $A$ to be the positive square root of $A^2$ (as defined by the spectral theorem), one can show that $D(A) = H^1(\\mathbb{R})$ (this follows from the well known fact that $D(A)$ is the form domain associated to $A^2$).\n\nSuppose $v \\in L^2(\\mathbb{R})$ has the property that there exsits $v^*$ so that for all $u \\in H^2(\\mathbb{R})$, one has\n\n$$ \\langle v , A^2u \\rangle_{L^2} = \\langle v^*, A u \\rangle_{L^2}. $$\n\nI would like to conclude that $v \\in H^1(\\mathbb{R})$.\n\nAssuming the above property of $v$, it would suffice to show that $A : H^2 \\to H^1$ is surjective. For then one immediately has $v \\in D(A^*) = D(A) = H^1$. But I'm not sure if this surjectivity holds, or if there is another style of argument I should use. I …",
+  "lean": "theorem main :\n    ∀ (𝕜 E : Type*) [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]\n      (H1 H2 : Submodule 𝕜 E) (h21 : H2 ≤ H1)\n      (A : H1 →ₗ[𝕜] E) (B : H2 →ₗ[𝕜] H1) (A2 : H2 →ₗ[𝕜] E),\n      (∀ u : H2, (B u : E) = A ⟨u, h21 u.property⟩) →\n      (∀ u : H2, A2 u = A (B u)) →\n      (∀ x y : H1, inner 𝕜 (A x) (y : E) = inner 𝕜 (x : E) (A y)) →\n      Function.Surjective A2 →\n      ∀ v : E, (∃ vstar : E, ∀ u : H2,\n        inner 𝕜 v (A2 u) = inner 𝕜 vstar (A ⟨u, h21 u.property⟩)) →\n        v ∈ H1",
+  "solution": {
+    "problem_id": "mo-421018",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226756",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T11:47:33.409982+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T12:46:23Z"
+}

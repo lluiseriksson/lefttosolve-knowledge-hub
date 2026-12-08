@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a188145",
+  "title": "A188145: Solutions of the equation n\" - n' - n = 0, where n' and n\" are the first and second arithmetic derivatives (see A003415).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A188145",
+  "module": "OMAStatements.S_oeis_a188145",
+  "file": "statements/oeis-a188145.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a188145.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Solutions of the similar equation n\"-n'+n=0 are 30, 858, 1722, etc., apparently Giuga numbers whose derivative is a prime number. In fact the equation can be rewritten as n'=n+n\" and if n\"=1 it is the conjecture in A007850.",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n →\n    (arithDeriv (arithDeriv n) + n = arithDeriv n ↔ IsGiuga n ∧ (arithDeriv n).Prime)",
+  "solution": {
+    "problem_id": "oeis-a188145",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226628",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-08T11:52:13.326791+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T12:46:38Z"
+}

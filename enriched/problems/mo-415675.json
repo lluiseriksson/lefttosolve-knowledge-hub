@@ -1,0 +1,37 @@
+{
+  "id": "mo-415675",
+  "title": "A functor preserving adjunction between functor categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/415675",
+  "module": "OMAStatements.S_mo_415675",
+  "file": "statements/mo-415675.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415675.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the following problem. Let $\\mathcal{C}_0$, $\\mathcal{C}$ be small categories and $\\mathcal{D}$, $\\mathcal{E}$ be locally small categories. Let $Q\\colon \\mathcal{C}_0\\to \\mathcal{C}$ be a functor and let\n$$\nQ_!\\colon [\\mathcal{C}_0,\\mathcal{D}]\\rightleftarrows [\\mathcal{C}_0,\\mathcal{D}]\\colon Q^\\ast\n$$\nbe a corresponding adjunction between functor categories, where the right adjoint is the pullback and the left adjoint is the left Kan extension along $Q$. Similarly, we have the adjunction\n$$\nQ_!\\colon [\\mathcal{C}_0,\\mathcal{E}]\\rightleftarrows [\\mathcal{C}_0,\\mathcal{E}]\\colon Q^\\ast.\n$$\n\nFurther on, let $F\\colon \\mathcal{D}\\to \\mathcal{E}$ be a functor. Now the question is: if I know that the following diagram is commutative (note the direction of arrows), where $F_\\ast$ denotes composition with $F$\n$\\require{AMScd}$\n\\begin{CD}\n[\\mathcal{C}_0,\\mathcal{D}] @<{Q^\\ast}<<[\\mathcal{C},\\mathcal{D}]\\\\\n@V F_\\ast V V @VV F_\\ast V\\\\\n[\\mathcal{C}_0,\\mathcal{E}] @<{Q^\\ast}<< [\\mathcal{C},\\mathcal{E}]\n\\end{CD}\n\nunder what conditions I can derive that the following diagram is also commutative?\n$\\require{AMScd}$\n\\begin{CD}\n[\\mathcal{C}_0,\\mathcal{D}] @>Q_!>> …",
+  "lean": "theorem main :\n    ∀ (C₀ : Type u₀) (C : Type u) [SmallCategory C₀] [SmallCategory C]\n      (D : Type uD) [Category.{vD} D] (E : Type uE) [Category.{vE} E]\n      (Q : C₀ ⥤ C) (F : D ⥤ E)\n      [∀ X : C₀ ⥤ D, Q.HasLeftKanExtension X]\n      [∀ X : C₀ ⥤ E, Q.HasLeftKanExtension X],\n      (IsIso (comparison Q F) ↔ ∀ X : C₀ ⥤ D,\n        (Q.leftKanExtension X ⋙ F).IsLeftKanExtension\n          (whiskerRight (Q.leftKanExtensionUnit X) F ≫ (Functor.associator _ _ _).hom)) ∧\n      ((∀ X : C₀ ⥤ D, Q.HasPointwiseLeftKanExtension X) →\n        (∀ (X : C₀ ⥤ D) (c : C), PreservesColimit (CostructuredArrow.proj Q c ⋙ X) F) →\n        IsIso (comparison Q F))",
+  "solution": {
+    "problem_id": "mo-415675",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226995",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T11:52:13.249099+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T12:46:54Z"
+}

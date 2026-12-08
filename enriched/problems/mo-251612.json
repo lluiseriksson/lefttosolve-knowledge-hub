@@ -1,0 +1,36 @@
+{
+  "id": "mo-251612",
+  "title": "Is there an Ax-Grothendieck result for entire functions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/251612",
+  "module": "OMAStatements.S_mo_251612",
+  "file": "statements/mo-251612.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-251612.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Ax-Grothendieck result states that any polynomial injective function from $\\mathbb{C}^n$ to itself is surjective. Is there such a statement for entire functions ?",
+  "lean": "theorem main : ∀ f : ℂ → ℂ, Differentiable ℂ f → Function.Injective f → Function.Surjective f",
+  "solution": {
+    "problem_id": "mo-251612",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227078",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T11:57:34.874269+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T12:46:52Z"
+}

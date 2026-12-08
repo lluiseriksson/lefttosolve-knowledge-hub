@@ -1,0 +1,36 @@
+{
+  "id": "mo-195190",
+  "title": "\"Prime\" fusion rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/195190",
+  "module": "OMAStatements.S_mo_195190",
+  "file": "statements/mo-195190.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-195190.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Surely this concept is known! (But I don't recall seeing it - maybe under another name? But \"prime\" is the obvious name choice.)\n\nExample. Open the Gepner/Kapustin paper at http://arxiv.org/abs/hep-th/9410089. Let $F$ be the Fibonacci category and $O$ the other :-) (Table 1). The fusion rules are $e*e=e,e*g=g,g*g=e+g$ and $E*E=E,E*M=M,M*M=E$ respectively (m \"minus one\", g \"golden\"). Now you can simply take the direct products $O\\bigotimes{O}$, $O\\bigotimes{F}$, $F\\bigotimes{F}$ by multiplying pairs of irreps, for example: $<g,M>*<g,E>=<e,M>+<g,M>$ The result are entries 1,2,3 of Table 3.\n\nSome questions.\n\n1. $O\\in{}SU(2)_1, F\\in{}SU(2)_3/Z_2$. (Read $\\in$ as \"realized by\".) Entries 1 and 3 above are \"squares\" of these values as expected, but entry 2 is $SU(2)_3$. I assume this is isomorph (or whatchacallit) to $SU(2)_1\\bigotimes{SU(2)_3/Z_2}$?\n\n2. The classification of fusion rings throws a lot around with Galois groups (of whatever :-). I assume these Galois groups are also direct products?\n\n3. More important (but just for me :-). Are the 6j symbols (or better: the F symbols) also simple products $6j(aA,bB,...)=6j(a,b...)*6j(A,B,...)$? This would probably be true (modulo quantum …",
+  "lean": "theorem main : ∀ k : ℕ, Odd k →\n    ∃ e : Fin (k + 1) ≃ ZMod 2 × {a : Fin (k + 1) // Even (a : ℕ)},\n      ∀ a b c : Fin (k + 1),\n        N k a b c = (if (e a).1 + (e b).1 = (e c).1 then 1 else 0) *\n          N k (e a).2.1 (e b).2.1 (e c).2.1",
+  "solution": {
+    "problem_id": "mo-195190",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226990",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T11:52:12.83435+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T12:46:14Z"
+}

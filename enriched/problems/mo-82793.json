@@ -1,0 +1,36 @@
+{
+  "id": "mo-82793",
+  "title": "Are there existing resources on modular-esque recurrence relations?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/82793",
+  "module": "OMAStatements.S_mo_82793",
+  "file": "statements/mo-82793.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-82793.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does anyone know where I would be able to get information on analyzing a class of polynomial recurrence relations of a form like this?\n\n$\\begin{align*}\nf_{n,k}(x) & =a(x)f_{n-1,k}(x)+b(x)f_{n-2,k}(x) & n\\equiv1\\,\\mbox{(mod k)}\\\\\n & =f_{n-1,k}(x)+a(x)b(x)f_{n-2,k}(x) & n\\equiv2\\,\\mbox{(mod k)}\\\\\n & =f_{n-1,k}(x)+b(x)f_{n-2,k}(x) & \\mbox{o.w.}\\end{align*}$\n\nMy preliminary work suggests that for all $k$, it should collapse down into a single second-order recurrence relation:\n\n$\\begin{align*}\nf_{n,k} & =a_k(x)f_{n-k,k}+b_k(x)f_{n-2k,k}(x)\\end{align*}$\n\nwith the original recurrence divided into $k$ separate solutions each defined by initial conditions $f_{j,k}(x)$ and $f_{j+k,k}(x)$, $0\\leq j < k$, where the functions $a_k(x)$ and $b_k(x)$ are themselves defined by a specific pair of recurrence relations in $k$. But the modular structure's giving me troubles in proving either the collapse or, given the collapse, the validity of the recurrences potentially defining $a_k(x)$ and $b_k(x)$ through any sort of inductive approach, and I haven't had any luck digging up any references to a recurrence structure of even a vaguely similar form. Even just something similar in nature could give me …",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R] (a b : R) (k : ℕ), 2 ≤ k →\n    ∃ A B : R, B = (-1) ^ (k + 1) * a * b ^ k ∧\n      ∀ f : ℕ → R,\n        (∀ n : ℕ, 2 ≤ n → f n = (if n % k = 1 then a else 1) * f (n - 1) +\n            (if n % k = 1 then b else if n % k = 2 % k then a * b else b) * f (n - 2)) →\n        ∀ n : ℕ, 2 * k ≤ n → f n = A * f (n - k) + B * f (n - 2 * k)",
+  "solution": {
+    "problem_id": "mo-82793",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226939",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T11:52:17.214538+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T12:46:33Z"
+}
