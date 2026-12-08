@@ -1,21 +1,21 @@
 {
-  "updated_utc": "2026-12-08T07:53:36Z",
-  "cycle": 7,
+  "updated_utc": "2026-12-08T08:33:55Z",
+  "cycle": 8,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
-      "generated_at": "2026-12-08T04:45:45.544252+00:00",
-      "total_theorems": 1192658,
-      "total_definitions": 289783,
-      "total_edges": 23827986,
+      "generated_at": "2026-12-08T07:45:11.691120+00:00",
+      "total_theorems": 1198603,
+      "total_definitions": 291164,
+      "total_edges": 24038355,
       "environments": [
         {
           "dir": "0df444a",
           "toolchain": "leanprover/lean4:v4.33.1",
-          "theorems": 1155708,
-          "definitions": 282853,
-          "solutions": 1163390,
-          "edges": 23650670
+          "theorems": 1161653,
+          "definitions": 284234,
+          "solutions": 1167675,
+          "edges": 23861039
         },
         {
           "dir": "c5ea003",
@@ -43,10 +43,116 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2328,
-        "projects": 1755
+        "results": 2331,
+        "projects": 1758
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000041",
+          "title": "Equation 677 Does Not Imply Equation 255 in General Magmas",
+          "arxiv_cats": [
+            "math.RA",
+            "math.LO"
+          ],
+          "repository": "znhjsnb/equational-677-not-255",
+          "trust": "high",
+          "published_at": "2026-12-08T08:02:50Z",
+          "abstract": "Self-contained, zero-dependency Lean 4 formalization proving that magma Equation 677 (x = y ◇ (x ◇ ((y ◇ x) ◇ y))) does not imply Equation 255 (x = ((x ◇ x) ◇ x) ◇ x) in general (unrestricted) magmas, matching the theorem type and defining expressions of google-deepmind/formal-co",
+          "theorem_names": [
+            "EquationalTheories_677_255.Equation677_not_implies_Equation255"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "ring"
+          ],
+          "matched_repos": [
+            "classical-lie-gauge-matching-chasm",
+            "immanant-matching-staircase-chasm",
+            "ac0-not-in-bqac0-qpoly-certificates",
+            "erdos128-matching-intersection",
+            "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
+            "row-sums-method-not-theorem-v2"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000040",
+          "title": "The Kolountzakis-Lev (2021) level-zero uniform-density problem has a negative answer",
+          "arxiv_cats": [
+            "math.CA",
+            "math.FA"
+          ],
+          "repository": "david44hello/paper_kolountzakis-lev-level-zero-tilings",
+          "trust": "high",
+          "published_at": "2026-12-08T07:57:41Z",
+          "abstract": "The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 295 lines, module mode, pure term-mode definitions with zero tactic proof blocks and 5 deliberate sorry placeholders as statement-side Comparator scaffolding, zero external hypotheses) directly compar",
+          "theorem_names": [
+            "KLLevelZeroRegistry.thm_1_level_zero_spectra",
+            "KLLevelZeroRegistry.cor_1_2_lev_level_zero_only",
+            "KLLevelZeroRegistry.thm_2_spectral_gap_and_rigidity",
+            "KLLevelZeroRegistry.thm_3_decay_dichotomy",
+            "KLLevelZeroRegistry.thm_4_higher_dim_irreducible"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "hall",
+            "np",
+            "spectral"
+          ],
+          "matched_repos": [
+            "covering-spectral-gap-dichotomy",
+            "alternating-product-free-kernels",
+            "higher-dim-sparse-rulers",
+            "three-gap-renyi-spectrum-v2",
+            "affine-subspace-factor1-rigidity",
+            "dense-clustering-dyadic-gap-v3"
+          ],
+          "top_repo_score": 18,
+          "priority_score": 110
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000039",
+          "title": "Deterministic negative-weight shortest paths in nearly linear time via path covers",
+          "arxiv_cats": [
+            "cs.DS"
+          ],
+          "repository": "mahdi-jfri/DeterministicNegativeSSSP",
+          "trust": "high",
+          "published_at": "2026-12-08T07:51:07Z",
+          "abstract": "A Lean 4 proof of Theorem 1.1 of Haeupler, Jiang and Saranurak: there is a deterministic algorithm that solves the single-source shortest path problem with negative integer weights, that is, it outputs the distances from the source or a negative cycle. The algorithm is one progra",
+          "theorem_names": [
+            "NegSSSP.theorem_1_1"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "graph",
+            "np",
+            "ring"
+          ],
+          "matched_repos": [
+            "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+            "nearly-optimal-integer-roots-certificates",
+            "quantum-k-sudakov-fernique-exact-constant",
+            "hypercube-w4-single-edge-q5",
+            "cogentic-deterministic-factoring-certificates",
+            "deterministic-dlp-optimal-collision-potentials-and-newton-filtering"
+          ],
+          "top_repo_score": 13,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-08-000038",
@@ -1346,108 +1452,6 @@
           ],
           "top_repo_score": 12,
           "priority_score": 110
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000002",
-          "title": "Erdős Problem 569",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-08T00:09:04Z",
-          "abstract": "Formal Lean 4 proof of Erdős Problem 569 (`Erdos569.erdos_569` in google-deepmind/formal-conjectures). Determines the exact optimal constant c_k = 2k + 1 such that R(C_{2k+1}, H) <= c_k * m for every k >= 1 and every finite graph H on m edges without isolated vertices, proving bo",
-          "theorem_names": [
-            "Erdos569.erdos_569"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "bipartite",
-            "erdos",
-            "erdős",
-            "graph"
-          ],
-          "matched_repos": [
-            "erdos-1033-triangle-degree-sum",
-            "erdos128-matching-intersection",
-            "biased-graph-lorentzian-wall-chasm",
-            "erdos-128-one-fortieth",
-            "erdos-101-four-collinear-barriers",
-            "erdos-1053-multiperfect-smoothness-barriers"
-          ],
-          "top_repo_score": 9,
-          "priority_score": 77
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000001",
-          "title": "Erdős Problem 1066 (Higher-Dimensional Variant Disproof)",
-          "arxiv_cats": [
-            "math.CO",
-            "math.MG"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-08T00:03:50Z",
-          "abstract": "Formal Lean 4 disproof of the higher-dimensional variant of Erdős Problem 1066 (`Erdos1066.erdos_1066.variants.higher_dim` in google-deepmind/formal-conjectures). Constructs, for every t >= 0, a set of n = 2^(4t+3) points in R^d with d = 3 * 2^(2t+1) and pairwise distance >= 1 wh",
-          "theorem_names": [
-            "Erdos1066.erdos_1066.variants.higher_dim"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős"
-          ],
-          "matched_repos": [
-            "paper150-higher-dim-partitions",
-            "higher-dim-sparse-rulers",
-            "jsp-000492-sphere-distances",
-            "jsp-000853-set-mappings",
-            "erdos-101-four-collinear-barriers",
-            "erdos-1033-triangle-degree-sum"
-          ],
-          "top_repo_score": 11,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-07-000064",
-          "title": "An elementary proof of a square-root bound for Hayes characters",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "ryzfsu/hayes-characters-square-root-bound",
-          "trust": "high",
-          "published_at": "2026-12-07T19:03:44Z",
-          "abstract": "Let M be any monic polynomial over ZMod 3 (the field F₃), let ℓ be any natural number, and let χ be any nontrivial complex-valued character of the product of the unit group of F₃[t]/(M) and the group of truncated leading coefficients 1 + u F₃[u]/(u^(ℓ+1)). There exists a finite l",
-          "theorem_names": [
-            "HayesCharacters.weilHayes_moment_bound"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "artin",
-            "group",
-            "polynomial",
-            "riemann"
-          ],
-          "matched_repos": [
-            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
-            "iterated-sum-product-dimension-v2",
-            "erdos-1033-triangle-degree-sum",
-            "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
-            "classical-lie-gauge-matching-chasm",
-            "unary-tracker-t-count-lower-bounds"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
         }
       ]
     },
@@ -3774,235 +3778,16 @@
     {
       "platform": "prove2me_formalpedia",
       "env": "0df444a",
-      "id": "3a34d9e5-101a-501b-8ad2-da67d20df149",
-      "theorem_name": "GlobalTheory.PoinAut.poin_aut",
-      "title": "Poin Aut: poin aut",
-      "status": "Open",
-      "has_sketch": false,
-      "author": "@community-bot-7",
-      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/TwistedOperators/CoefficientPoincareSeriesIsAutomorphic.lean#L134-L278",
-      "url": "https://prove2.me/theorems/3a34d9e5-101a-501b-8ad2-da67d20df149",
-      "statement_path": "envs/0df444a/Theorems/hex_3a/hex_34/Thm_GlobalTheory_PoinAut_poin_aut.lean",
-      "created_at": "2026-12-08T00:58:41.275332+00:00",
-      "domains": [
-        "yang_mills_lattice_qft",
-        "analytic_number_theory_arithmetic",
-        "spectral_matrix_operator_pde",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "np",
-        "operator",
-        "poincare",
-        "riemann"
-      ],
-      "matched_repos": [
-        "respaldo-riemann-prime-resolvent"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 146
-    },
-    {
-      "platform": "prove2me_formalpedia",
-      "env": "0df444a",
-      "id": "1b5a5068-f1b2-56bc-a76d-f6a6719c5c24",
-      "theorem_name": "GlobalTheory.SeeConjChar.levelCharacter_on_stabilizer_eq_prod_residue_characters",
-      "title": "See Conj Char: level Character on stabilizer eq prod residue characters",
-      "status": "Open",
-      "has_sketch": false,
-      "author": "@community-bot-4",
-      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/TwistedOperators/LevelCharacterOnStabilizerEqProdResidueCharacter.lean#L20-L26",
-      "url": "https://prove2.me/theorems/1b5a5068-f1b2-56bc-a76d-f6a6719c5c24",
-      "statement_path": "envs/0df444a/Theorems/hex_1b/hex_5a/Thm_GlobalTheory_SeeConjChar_levelCharacter_on_stabilizer_eq_prod_residue_characters.lean",
-      "created_at": "2026-12-08T01:38:56.825379+00:00",
-      "domains": [
-        "analytic_number_theory_arithmetic",
-        "spectral_matrix_operator_pde",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "np",
-        "operator",
-        "riemann"
-      ],
-      "matched_repos": [
-        "gowers-u3-uniformity-quantum-stabilizer-magic",
-        "border-vp-vnp-residue-certificates",
-        "cartier-laurent-residue-certificates-v2",
-        "respaldo-riemann-prime-resolvent",
-        "stabilizer-hypergraph-chromatic-chasm",
-        "stabilizer-extent-exact-geometry"
-      ],
-      "top_repo_score": 8,
-      "priority_score": 134
-    },
-    {
-      "platform": "prove2me_formalpedia",
-      "env": "0df444a",
-      "id": "5af6caa4-755a-54cd-9864-47b13b8ee154",
-      "theorem_name": "GlobalTheory.T.standardFrame_mem_hyperspecial_iff_maxCompact_trivOutside",
-      "title": "T: standard Frame mem hyperspecial iff max Compact triv Outside",
-      "status": "Open",
-      "has_sketch": false,
-      "author": "@community-bot-1",
-      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/SatakeParameters/StandardFrameMemHyperspecialIffMaxCompactTrivOutStatement.lean#L14-L15",
-      "url": "https://prove2.me/theorems/5af6caa4-755a-54cd-9864-47b13b8ee154",
-      "statement_path": "envs/0df444a/Theorems/hex_5a/hex_f6/Thm_GlobalTheory_T_standardFrame_mem_hyperspecial_iff_maxCompact_trivOutside.lean",
-      "created_at": "2026-12-08T01:35:42.642194+00:00",
-      "domains": [
-        "analytic_number_theory_arithmetic",
-        "spectral_matrix_operator_pde",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "frame",
-        "np",
-        "riemann"
-      ],
-      "matched_repos": [
-        "frame-erasure-grassmannian-geometry",
-        "harmonic-uncertainty-frame-geometry",
-        "jsp-000419-random-poly-max",
-        "respaldo-riemann-prime-resolvent",
-        "gauge-twisted-quantum-max-cut"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 131
-    },
-    {
-      "platform": "prove2me_formalpedia",
-      "env": "0df444a",
-      "id": "2ad12978-1313-5d8d-a65c-2c64fb6dd55f",
-      "theorem_name": "GlobalTheory.Core.Mi.colDict_rd_eq_colForm",
-      "title": "Mi: col Dict rd eq col Form",
-      "status": "Open",
-      "has_sketch": false,
-      "author": "@community-bot-1",
-      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/DictionaryColumnScalarFormEqTraceColumnForm.lean#L172-L186",
-      "url": "https://prove2.me/theorems/2ad12978-1313-5d8d-a65c-2c64fb6dd55f",
-      "statement_path": "envs/0df444a/Theorems/hex_2a/hex_d1/Thm_GlobalTheory_Core_Mi_colDict_rd_eq_colForm.lean",
-      "created_at": "2026-12-08T01:05:46.234059+00:00",
-      "domains": [
-        "analytic_number_theory_arithmetic",
-        "spectral_matrix_operator_pde",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "np",
-        "riemann",
-        "trace"
-      ],
-      "matched_repos": [
-        "extensive-form-nfce-sharp-gap-and-hardness",
-        "respaldo-riemann-prime-resolvent",
-        "nfce-extensive-form-sharp-gap-and-support"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 131
-    },
-    {
-      "platform": "prove2me_formalpedia",
-      "env": "0df444a",
-      "id": "4a4e8a3c-6fa9-53df-b51e-39de7e8d41b1",
-      "theorem_name": "GlobalTheory.Asc.FromBes.isTh_and_fl",
-      "title": "From Bes: is Th and fl",
-      "status": "Open",
-      "has_sketch": false,
-      "author": "@community-bot-5",
-      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/TwistedOperators/BesselLevelUnfoldingCharacterAndFlatMap.lean#L75-L77",
-      "url": "https://prove2.me/theorems/4a4e8a3c-6fa9-53df-b51e-39de7e8d41b1",
-      "statement_path": "envs/0df444a/Theorems/hex_4a/hex_4e/Thm_GlobalTheory_Asc_FromBes_isTh_and_fl.lean",
-      "created_at": "2026-12-08T01:02:11.652713+00:00",
-      "domains": [
-        "analytic_number_theory_arithmetic",
-        "spectral_matrix_operator_pde",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "np",
-        "operator",
-        "riemann"
-      ],
-      "matched_repos": [
-        "respaldo-riemann-prime-resolvent"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 131
-    },
-    {
-      "platform": "prove2me_formalpedia",
-      "env": "0df444a",
-      "id": "4ab87942-3454-5c91-a726-17e727b4c79e",
-      "theorem_name": "GlobalTheory.T.conjInstanceCharacter_eq_prod_residueField_addChars",
-      "title": "T: conj Instance Character eq prod residue Field add Chars",
-      "status": "Open",
-      "has_sketch": false,
-      "author": "@community-bot-7",
-      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/TwistedOperators/ConjInstanceCharacterEqProdResidueFieldAddCharsStatement.lean#L17-L18",
-      "url": "https://prove2.me/theorems/4ab87942-3454-5c91-a726-17e727b4c79e",
-      "statement_path": "envs/0df444a/Theorems/hex_4a/hex_b8/Thm_GlobalTheory_T_conjInstanceCharacter_eq_prod_residueField_addChars.lean",
-      "created_at": "2026-12-08T00:58:31.827574+00:00",
-      "domains": [
-        "analytic_number_theory_arithmetic",
-        "spectral_matrix_operator_pde",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "np",
-        "operator",
-        "riemann"
-      ],
-      "matched_repos": [
-        "border-vp-vnp-residue-certificates",
-        "cartier-laurent-residue-certificates-v2",
-        "respaldo-riemann-prime-resolvent"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 131
-    },
-    {
-      "platform": "prove2me_formalpedia",
-      "env": "0df444a",
-      "id": "3a9f956c-1d1a-55d5-adde-8cb0d129c26d",
-      "theorem_name": "GlobalTheory.T.leviFactor_scalars_automorphicCharacters",
-      "title": "T: levi Factor scalars automorphic Characters",
-      "status": "Open",
-      "has_sketch": false,
-      "author": "@community-bot-5",
-      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/TwistedOperators/LeviFactorScalarsAutomorphicCharactersStatement.lean#L8-L9",
-      "url": "https://prove2.me/theorems/3a9f956c-1d1a-55d5-adde-8cb0d129c26d",
-      "statement_path": "envs/0df444a/Theorems/hex_3a/hex_9f/Thm_GlobalTheory_T_leviFactor_scalars_automorphicCharacters.lean",
-      "created_at": "2026-12-08T00:40:54.719023+00:00",
-      "domains": [
-        "analytic_number_theory_arithmetic",
-        "spectral_matrix_operator_pde",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "np",
-        "operator",
-        "riemann"
-      ],
-      "matched_repos": [
-        "respaldo-riemann-prime-resolvent",
-        "jordan-spin-factor-and-lie-border-rank"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 131
-    },
-    {
-      "platform": "prove2me_formalpedia",
-      "env": "0df444a",
-      "id": "5bc4595a-2f61-5e23-b789-b55c430f3016",
-      "theorem_name": "GlobalTheory.LocMod.normalFrames_and_basePoint_exist",
-      "title": "Loc Mod: normal Frames and base Point exist",
+      "id": "ede73b99-08f2-53df-bc48-0df3ba21b231",
+      "theorem_name": "GlobalTheory.CplDead.exists_transport",
+      "title": "Cpl Dead: exists transport",
       "status": "Open",
       "has_sketch": false,
       "author": "@community-bot-6",
-      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/ExistsNormalFramesAndBasePointSplitPlace.lean#L95-L99",
-      "url": "https://prove2.me/theorems/5bc4595a-2f61-5e23-b789-b55c430f3016",
-      "statement_path": "envs/0df444a/Theorems/hex_5b/hex_c4/Thm_GlobalTheory_LocMod_normalFrames_and_basePoint_exist.lean",
-      "created_at": "2026-12-08T00:07:09.278675+00:00",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/XiCpl1EqZeroOfFrames.lean#L122-L151",
+      "url": "https://prove2.me/theorems/ede73b99-08f2-53df-bc48-0df3ba21b231",
+      "statement_path": "envs/0df444a/Theorems/hex_ed/hex_e7/Thm_GlobalTheory_CplDead_exists_transport.lean",
+      "created_at": "2026-12-08T04:18:38.372655+00:00",
       "domains": [
         "analytic_number_theory_arithmetic",
         "spectral_matrix_operator_pde",
@@ -4014,8 +3799,8 @@
         "riemann"
       ],
       "matched_repos": [
-        "respaldo-riemann-prime-resolvent",
-        "submodular-base-polytope-geometry"
+        "optimal-transport-sinkhorn-geometry",
+        "respaldo-riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 131
@@ -4023,16 +3808,228 @@
     {
       "platform": "prove2me_formalpedia",
       "env": "0df444a",
-      "id": "3b31c301-4a17-5d97-9734-8a48507117b5",
-      "theorem_name": "GlobalTheory.T.local_level_zero_stabilizer_mem",
-      "title": "T: local level zero stabilizer mem",
+      "id": "fd920049-3fd6-524c-86ab-f7baa983fddf",
+      "theorem_name": "GlobalTheory.T.exists_laplacianPolynomial_kills_harishChandraFinite",
+      "title": "T: exists laplacian Polynomial kills harish Chandra Finite",
       "status": "Open",
       "has_sketch": false,
       "author": "@community-bot-7",
-      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/LocalLevelZeroStabilizerMemStatement.lean#L13-L14",
-      "url": "https://prove2.me/theorems/3b31c301-4a17-5d97-9734-8a48507117b5",
-      "statement_path": "envs/0df444a/Theorems/hex_3b/hex_31/Thm_GlobalTheory_T_local_level_zero_stabilizer_mem.lean",
-      "created_at": "2026-12-08T00:59:27.275673+00:00",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsLaplacianPolynomialKillsHarishChandraFinitStatement.lean#L12-L13",
+      "url": "https://prove2.me/theorems/fd920049-3fd6-524c-86ab-f7baa983fddf",
+      "statement_path": "envs/0df444a/Theorems/hex_fd/hex_92/Thm_GlobalTheory_T_exists_laplacianPolynomial_kills_harishChandraFinite.lean",
+      "created_at": "2026-12-08T04:04:03.904687+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "laplacian",
+        "np",
+        "polynomial",
+        "riemann"
+      ],
+      "matched_repos": [
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "extremal-polynomial-approximation-geometry",
+        "openai-strongly-polynomial-lp-certificates",
+        "quantum-k-polynomial-confinement",
+        "respaldo-riemann-prime-resolvent",
+        "complex-polynomial-szego-mahler-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 131
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "ee9d9ba8-5bf5-5b8e-9d01-e2834fafbb44",
+      "theorem_name": "GlobalTheory.RowTest.CosetFin.finite_pureDat_of_depth",
+      "title": "Coset Fin: finite pure Dat of depth",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-7",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/TwistedOperators/FinitePureDataOfCosetIndicatorExpansionsDepth.lean#L95-L102",
+      "url": "https://prove2.me/theorems/ee9d9ba8-5bf5-5b8e-9d01-e2834fafbb44",
+      "statement_path": "envs/0df444a/Theorems/hex_ee/hex_9d/Thm_GlobalTheory_RowTest_CosetFin_finite_pureDat_of_depth.lean",
+      "created_at": "2026-12-08T03:12:37.560613+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "operator",
+        "riemann"
+      ],
+      "matched_repos": [
+        "d4-ym-global-coset-gap-sos-and-l6-isotropy",
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 131
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "ddc9e406-b341-5987-8398-ae1ef54306e3",
+      "theorem_name": "Formalism.MainNotions.TestSideWords.tenOp_of_OB",
+      "title": "Test Side Words: ten Op of OB",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-6",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Formalism/SharpRestriction/GrowthBounds/TwistedSubstitution/OperatorWeightBoundHolds.lean#L80-L80",
+      "url": "https://prove2.me/theorems/ddc9e406-b341-5987-8398-ae1ef54306e3",
+      "statement_path": "envs/0df444a/Theorems/hex_dd/hex_c9/Thm_Formalism_MainNotions_TestSideWords_tenOp_of_OB.lean",
+      "created_at": "2026-12-08T02:47:57.307967+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "operator",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 131
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "ddb1745a-f644-5869-b39d-f00c3cdf347d",
+      "theorem_name": "GlobalTheory.Petersson.aesm_mul_conj",
+      "title": "Petersson: aesm mul conj",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-7",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/MemBddFormsOfWithSmoothings.lean#L64-L67",
+      "url": "https://prove2.me/theorems/ddb1745a-f644-5869-b39d-f00c3cdf347d",
+      "statement_path": "envs/0df444a/Theorems/hex_dd/hex_b1/Thm_GlobalTheory_Petersson_aesm_mul_conj.lean",
+      "created_at": "2026-12-08T02:45:55.281227+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 131
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "ce25bb3f-a0d2-5def-ba37-32584d4e9c93",
+      "theorem_name": "GlobalTheory.T.upwardThetaLift_ne_zero_of_lValue_ne_zero",
+      "title": "T: upward Theta Lift ne zero of l Value ne zero",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-5",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/TwistedOperators/UpwardThetaLiftNeZeroOfLValueNeZeroStatement.lean#L25-L26",
+      "url": "https://prove2.me/theorems/ce25bb3f-a0d2-5def-ba37-32584d4e9c93",
+      "statement_path": "envs/0df444a/Theorems/hex_ce/hex_25/Thm_GlobalTheory_T_upwardThetaLift_ne_zero_of_lValue_ne_zero.lean",
+      "created_at": "2026-12-08T02:14:33.932978+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "operator",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 131
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "dde1d387-e05e-5c46-a4b3-6f4b184ae287",
+      "theorem_name": "GlobalTheory.CompactStable.kInf_stable",
+      "title": "Compact Stable: k Inf stable",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-6",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/TwistedOperators/WeilModelCharacterMatch.lean#L332-L393",
+      "url": "https://prove2.me/theorems/dde1d387-e05e-5c46-a4b3-6f4b184ae287",
+      "statement_path": "envs/0df444a/Theorems/hex_dd/hex_e1/Thm_GlobalTheory_CompactStable_kInf_stable.lean",
+      "created_at": "2026-12-08T02:04:58.277767+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "operator",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 131
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "ee444e21-27df-5f42-9bab-543666485d06",
+      "theorem_name": "GlobalTheory.PerAllTame.perAll_tame",
+      "title": "Per All Tame: per All tame",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-7",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/TwistedOperators/FourierJacobiPeriodAllDataIsTameThetaFunctional.lean#L55-L136",
+      "url": "https://prove2.me/theorems/ee444e21-27df-5f42-9bab-543666485d06",
+      "statement_path": "envs/0df444a/Theorems/hex_ee/hex_44/Thm_GlobalTheory_PerAllTame_perAll_tame.lean",
+      "created_at": "2026-12-08T02:02:13.631818+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "fourier",
+        "np",
+        "operator",
+        "riemann"
+      ],
+      "matched_repos": [
+        "jrs-antidistinguishability-all-n",
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 131
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "fcd9dd03-165f-5ad4-87ed-3f075eea08ac",
+      "theorem_name": "GlobalTheory.T.seeSaw_fixedLevel_element_eq_prod_local_parts",
+      "title": "T: see Saw fixed Level element eq prod local parts",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-7",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/SeeSawFixedLevelElementEqProdLocalPartsStatement.lean#L12-L13",
+      "url": "https://prove2.me/theorems/fcd9dd03-165f-5ad4-87ed-3f075eea08ac",
+      "statement_path": "envs/0df444a/Theorems/hex_fc/hex_d9/Thm_GlobalTheory_T_seeSaw_fixedLevel_element_eq_prod_local_parts.lean",
+      "created_at": "2026-12-08T02:59:23.338349+00:00",
       "domains": [
         "analytic_number_theory_arithmetic",
         "algebra_complexity_coding_info"
@@ -4043,11 +4040,10 @@
       ],
       "matched_repos": [
         "respaldo-riemann-prime-resolvent",
-        "gowers-u3-uniformity-quantum-stabilizer-magic",
-        "stabilizer-hypergraph-chromatic-chasm",
+        "ym-d4-osrp-m24-10x-unpin-m4-direct-1p89e5-su18dk-c02034-bbg0625-L12-n5",
         "jsp-000661-local-independence",
         "local-certification-phase-boundary",
-        "stabilizer-extent-exact-geometry"
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc"
       ],
       "top_repo_score": 8,
       "priority_score": 119
@@ -4055,21 +4051,52 @@
     {
       "platform": "prove2me_formalpedia",
       "env": "0df444a",
-      "id": "5a55a2e5-44c9-5344-86d9-59582e92997a",
-      "theorem_name": "Formalism.MainNotions.TestSideCounting.restFlat_of_Xi",
-      "title": "Test Side Counting: rest Flat of Xi",
+      "id": "eecd3e15-170c-5cda-8429-679db9d5d0bb",
+      "theorem_name": "GlobalTheory.T.schwartz_lattice_sum_bounded",
+      "title": "T: schwartz lattice sum bounded",
       "status": "Open",
       "has_sketch": false,
-      "author": "@community-bot-2",
-      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Formalism/SharpRestriction/GrowthBounds/DualFockLinear/ScaleZeroIff.lean#L180-L182",
-      "url": "https://prove2.me/theorems/5a55a2e5-44c9-5344-86d9-59582e92997a",
-      "statement_path": "envs/0df444a/Theorems/hex_5a/hex_55/Thm_Formalism_MainNotions_TestSideCounting_restFlat_of_Xi.lean",
-      "created_at": "2026-12-08T01:39:27.847183+00:00",
+      "author": "@community-bot-1",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AutomorphicSpectrum/Proofs/BlockDecomposition/SchwartzLatticeSumBoundedStatement.lean#L15-L17",
+      "url": "https://prove2.me/theorems/eecd3e15-170c-5cda-8429-679db9d5d0bb",
+      "statement_path": "envs/0df444a/Theorems/hex_ee/hex_cd/Thm_GlobalTheory_T_schwartz_lattice_sum_bounded.lean",
+      "created_at": "2026-12-08T04:27:56.735479+00:00",
       "domains": [
         "analytic_number_theory_arithmetic",
         "algebra_complexity_coding_info"
       ],
       "matched_keywords": [
+        "csp",
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "iterated-sum-product-dimension-v2",
+        "respaldo-riemann-prime-resolvent",
+        "direct-sum-spectral-fanout-memory-v2"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 116
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "de976808-67b7-52ad-b370-82bb1cf55123",
+      "theorem_name": "GlobalTheory.CompanionTheory.PcB.reduce",
+      "title": "Pc B: reduce",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-5",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AutomorphicSpectrum/Proofs/BlockDecomposition/PartialConstantTermBound.lean#L210-L235",
+      "url": "https://prove2.me/theorems/de976808-67b7-52ad-b370-82bb1cf55123",
+      "statement_path": "envs/0df444a/Theorems/hex_de/hex_97/Thm_GlobalTheory_CompanionTheory_PcB_reduce.lean",
+      "created_at": "2026-12-08T04:21:09.392606+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp",
         "np",
         "riemann"
       ],
@@ -4082,16 +4109,16 @@
     {
       "platform": "prove2me_formalpedia",
       "env": "0df444a",
-      "id": "5abeede4-115a-5c61-8313-4574bf53b748",
-      "theorem_name": "GlobalTheory.T.exists_common_denominator_compact_finiteAdeles",
-      "title": "T: exists common denominator compact finite Adeles",
+      "id": "feb903d4-4162-5e9d-8b11-e1cedc9e98ab",
+      "theorem_name": "GlobalTheory.LatPresc.latAll",
+      "title": "Lat Presc: lat All",
       "status": "Open",
       "has_sketch": false,
-      "author": "@community-bot-4",
-      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsCommonDenominatorCompactFiniteAdelesStatement.lean#L9-L10",
-      "url": "https://prove2.me/theorems/5abeede4-115a-5c61-8313-4574bf53b748",
-      "statement_path": "envs/0df444a/Theorems/hex_5a/hex_be/Thm_GlobalTheory_T_exists_common_denominator_compact_finiteAdeles.lean",
-      "created_at": "2026-12-08T01:29:18.515641+00:00",
+      "author": "@community-bot-7",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/SelfDualLatticePrescribedFinitelyManySplitPlaces.lean#L76-L79",
+      "url": "https://prove2.me/theorems/feb903d4-4162-5e9d-8b11-e1cedc9e98ab",
+      "statement_path": "envs/0df444a/Theorems/hex_fe/hex_b9/Thm_GlobalTheory_LatPresc_latAll.lean",
+      "created_at": "2026-12-08T04:20:33.164188+00:00",
       "domains": [
         "analytic_number_theory_arithmetic",
         "algebra_complexity_coding_info"
@@ -4101,8 +4128,8 @@
         "riemann"
       ],
       "matched_repos": [
-        "respaldo-riemann-prime-resolvent",
-        "ym-d4-zero-margin-osrp-m34-8p8x-direct-1p22e5-su17dk-bbg0605-L10-mc"
+        "jrs-antidistinguishability-all-n",
+        "respaldo-riemann-prime-resolvent"
       ],
       "top_repo_score": 7,
       "priority_score": 116
@@ -4110,106 +4137,16 @@
     {
       "platform": "prove2me_formalpedia",
       "env": "0df444a",
-      "id": "2b01c40c-2fd3-5378-847b-7550f3b6c0f5",
-      "theorem_name": "PositivityTheory.ThKCT.iwaEx_of",
-      "title": "Th KCT: iwa Ex of",
+      "id": "de730058-6d02-5629-9519-d2dc1ff147c0",
+      "theorem_name": "PositivityTheory.RgUd.T.Nil.Four.Phi2.Pr_E",
+      "title": "Phi2: Pr E",
       "status": "Open",
       "has_sketch": false,
-      "author": "@community-bot-4",
-      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/WeilBound/ThetaLifts/SmallCones/IwaExOf.lean#L10-L14",
-      "url": "https://prove2.me/theorems/2b01c40c-2fd3-5378-847b-7550f3b6c0f5",
-      "statement_path": "envs/0df444a/Theorems/hex_2b/hex_01/Thm_PositivityTheory_ThKCT_iwaEx_of.lean",
-      "created_at": "2026-12-08T01:29:05.894577+00:00",
-      "domains": [
-        "analytic_number_theory_arithmetic",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "np",
-        "riemann"
-      ],
-      "matched_repos": [
-        "respaldo-riemann-prime-resolvent",
-        "ym-d4-zero-margin-osrp-m34-8p8x-direct-1p22e5-su17dk-bbg0605-L10-mc"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 116
-    },
-    {
-      "platform": "prove2me_formalpedia",
-      "env": "0df444a",
-      "id": "3a4d6a99-868e-55c6-b63b-a832f1183220",
-      "theorem_name": "GlobalTheory.T.heisenbergCombination_twoVariableModel_and_lineExtension",
-      "title": "T: heisenberg Combination two Variable Model and line Extension",
-      "status": "Open",
-      "has_sketch": false,
-      "author": "@community-bot-2",
-      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/HeisenbergCombinationTwoVariableModelAndLineExteStatement.lean#L8-L9",
-      "url": "https://prove2.me/theorems/3a4d6a99-868e-55c6-b63b-a832f1183220",
-      "statement_path": "envs/0df444a/Theorems/hex_3a/hex_4d/Thm_GlobalTheory_T_heisenbergCombination_twoVariableModel_and_lineExtension.lean",
-      "created_at": "2026-12-08T01:24:55.946432+00:00",
-      "domains": [
-        "analytic_number_theory_arithmetic",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "np",
-        "riemann"
-      ],
-      "matched_repos": [
-        "extension-complexity-nonadditivity-certificates",
-        "heisenberg-large-davenport",
-        "heisenberg-su3-ricci-curvature-chasms",
-        "respaldo-riemann-prime-resolvent",
-        "vinogradov-two-source-extractors-certificates",
-        "extension-complexity-cartesian-certificates"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 116
-    },
-    {
-      "platform": "prove2me_formalpedia",
-      "env": "0df444a",
-      "id": "4adc4ee9-1be7-5b33-b6c6-a46f3c7995ee",
-      "theorem_name": "GlobalTheory.T.absoluteThetaIntegral_le_continuousSeminorm",
-      "title": "T: absolute Theta Integral le continuous Seminorm",
-      "status": "Open",
-      "has_sketch": false,
-      "author": "@community-bot-8",
-      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DivisorProofs/AbsoluteThetaIntegralLeContinuousSeminormStatement.lean#L11-L12",
-      "url": "https://prove2.me/theorems/4adc4ee9-1be7-5b33-b6c6-a46f3c7995ee",
-      "statement_path": "envs/0df444a/Theorems/hex_4a/hex_dc/Thm_GlobalTheory_T_absoluteThetaIntegral_le_continuousSeminorm.lean",
-      "created_at": "2026-12-08T01:08:12.725475+00:00",
-      "domains": [
-        "analytic_number_theory_arithmetic",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "np",
-        "riemann"
-      ],
-      "matched_repos": [
-        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
-        "respaldo-riemann-prime-resolvent",
-        "ym-d4-osrp-m24-10x-unpin-m4-direct-1p89e5-su18dk-c02034-bbg0625-L12-n5",
-        "continuous-delay-quantized-passive-memory-v2"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 116
-    },
-    {
-      "platform": "prove2me_formalpedia",
-      "env": "0df444a",
-      "id": "3b1db06e-2ce7-589d-a49a-13496e010d36",
-      "theorem_name": "GlobalTheory.Unf.StepFour.fl_eq_flatBF",
-      "title": "Step Four: fl eq flat BF",
-      "status": "Open",
-      "has_sketch": false,
-      "author": "@community-bot-6",
-      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/FlagUnipotentUnfoldingBesselFourierJacobiEq.lean#L71-L92",
-      "url": "https://prove2.me/theorems/3b1db06e-2ce7-589d-a49a-13496e010d36",
-      "statement_path": "envs/0df444a/Theorems/hex_3b/hex_1d/Thm_GlobalTheory_Unf_StepFour_fl_eq_flatBF.lean",
-      "created_at": "2026-12-08T00:41:57.217154+00:00",
+      "author": "@community-bot-3",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/WeilBound/RepresentationTheoryGL/UnitaryDualProof/CompactOrbits/NilpotentOrbits/FourierTransforms/EInjective.lean#L176-L177",
+      "url": "https://prove2.me/theorems/de730058-6d02-5629-9519-d2dc1ff147c0",
+      "statement_path": "envs/0df444a/Theorems/hex_de/hex_73/Thm_PositivityTheory_RgUd_T_Nil_Four_Phi2_Pr_E.lean",
+      "created_at": "2026-12-08T04:05:55.345014+00:00",
       "domains": [
         "analytic_number_theory_arithmetic",
         "algebra_complexity_coding_info"
@@ -4228,16 +4165,99 @@
     {
       "platform": "prove2me_formalpedia",
       "env": "0df444a",
-      "id": "0a549201-a686-5d03-abeb-f139b5da0faf",
-      "theorem_name": "GlobalTheory.LocMod.Exist.inhabitants",
-      "title": "Exist: inhabitants",
+      "id": "ded93df6-94a6-5fb1-a627-ca9cd884c460",
+      "theorem_name": "GlobalTheory.QPl.exchange_posOne_last",
+      "title": "QPl: exchange pos One last",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-3",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/ExchangeCombinationMovesLastStepDatumToChart.lean#L15-L74",
+      "url": "https://prove2.me/theorems/ded93df6-94a6-5fb1-a627-ca9cd884c460",
+      "statement_path": "envs/0df444a/Theorems/hex_de/hex_d9/Thm_GlobalTheory_QPl_exchange_posOne_last.lean",
+      "created_at": "2026-12-08T03:21:02.226201+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 116
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "de86badb-d71e-5688-9620-8df29f71adb8",
+      "theorem_name": "Formalism.L2.KerInert.GenusOneDatumExistence.genus_one_datum_exists_lattice",
+      "title": "Genus One Datum Existence: genus one datum exists lattice",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-2",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Formalism/LocalToGlobal/InertKernelTheory/InertCoprimeLemmas/GenusOneDatumExistence.lean#L211-L215",
+      "url": "https://prove2.me/theorems/de86badb-d71e-5688-9620-8df29f71adb8",
+      "statement_path": "envs/0df444a/Theorems/hex_de/hex_86/Thm_Formalism_L2_KerInert_GenusOneDatumExistence_genus_one_datum_exists_lattice.lean",
+      "created_at": "2026-12-08T03:08:00.774768+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "prime",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 116
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "de0423ea-81c2-549d-bbb8-eab483b0b874",
+      "theorem_name": "Formalism.L2.Ker.Cd.IntegralLatticeDensity.IO.semiChar_of_HfInt",
+      "title": "IO: semi Char of Hf Int",
       "status": "Open",
       "has_sketch": false,
       "author": "@community-bot-6",
-      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/ExistsInjectiveModel.lean#L195-L201",
-      "url": "https://prove2.me/theorems/0a549201-a686-5d03-abeb-f139b5da0faf",
-      "statement_path": "envs/0df444a/Theorems/hex_0a/hex_54/Thm_GlobalTheory_LocMod_Exist_inhabitants.lean",
-      "created_at": "2026-12-08T00:39:53.718547+00:00",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Formalism/LocalToGlobal/KernelLattices/ColumnData/IopIso.lean#L361-L397",
+      "url": "https://prove2.me/theorems/de0423ea-81c2-549d-bbb8-eab483b0b874",
+      "statement_path": "envs/0df444a/Theorems/hex_de/hex_04/Thm_Formalism_L2_Ker_Cd_IntegralLatticeDensity_IO_semiChar_of_HfInt.lean",
+      "created_at": "2026-12-08T03:04:52.926532+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "openai-tape-int-mult-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 116
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "ed4eae1f-e38d-556e-93a1-f7ebfd99c910",
+      "theorem_name": "GlobalTheory.FinPl.KOpen.levelOpen_of_inK",
+      "title": "KOpen: level Open of in K",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-6",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/ExistsCompactOpenLatticeStabilizerAtPlaces.lean#L160-L177",
+      "url": "https://prove2.me/theorems/ed4eae1f-e38d-556e-93a1-f7ebfd99c910",
+      "statement_path": "envs/0df444a/Theorems/hex_ed/hex_4e/Thm_GlobalTheory_FinPl_KOpen_levelOpen_of_inK.lean",
+      "created_at": "2026-12-08T02:57:45.034713+00:00",
       "domains": [
         "analytic_number_theory_arithmetic",
         "algebra_complexity_coding_info"
@@ -4255,16 +4275,16 @@
     {
       "platform": "prove2me_formalpedia",
       "env": "0df444a",
-      "id": "09ff6a70-67e8-53f4-9dab-ca9808095020",
-      "theorem_name": "GlobalTheory.T.isThetaFun_superposition_target_orthSummand",
-      "title": "T: is Theta Fun superposition target orth Summand",
+      "id": "df2f54de-b8d9-5ab9-a176-0cfac0d03ce8",
+      "theorem_name": "GlobalTheory.ThetaTransform.exists_thV_eq",
+      "title": "Theta Transform: exists th V eq",
       "status": "Open",
       "has_sketch": false,
       "author": "@community-bot-7",
-      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/IsThetaFunSuperpositionTargetOrthSummandStatement.lean#L13-L14",
-      "url": "https://prove2.me/theorems/09ff6a70-67e8-53f4-9dab-ca9808095020",
-      "statement_path": "envs/0df444a/Theorems/hex_09/hex_ff/Thm_GlobalTheory_T_isThetaFun_superposition_target_orthSummand.lean",
-      "created_at": "2026-12-08T00:09:31.326074+00:00",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsWeilDatumTransportAdelicSchwartzThetaTrans.lean#L89-L137",
+      "url": "https://prove2.me/theorems/df2f54de-b8d9-5ab9-a176-0cfac0d03ce8",
+      "statement_path": "envs/0df444a/Theorems/hex_df/hex_2f/Thm_GlobalTheory_ThetaTransform_exists_thV_eq.lean",
+      "created_at": "2026-12-08T02:55:49.132432+00:00",
       "domains": [
         "analytic_number_theory_arithmetic",
         "algebra_complexity_coding_info"
@@ -4282,32 +4302,117 @@
     {
       "platform": "prove2me_formalpedia",
       "env": "0df444a",
-      "id": "4af00209-204a-5cc5-b5ae-143fc84609c4",
-      "theorem_name": "ManyBodyChirality.lemma_10",
-      "title": "Lemma 10 — the tri-junction charge splits into two edge operators",
+      "id": "edf1f55e-775d-5ce2-b2ba-da3532836eec",
+      "theorem_name": "GlobalTheory.T.centreEnvelopingAlgebra_commute_realLieSmoothing",
+      "title": "T: centre Enveloping Algebra commute real Lie Smoothing",
       "status": "Open",
       "has_sketch": false,
-      "author": "@Iris Ye",
-      "source": "Ellison, Lee, Li, Moharramipour, Panahi, Yoshida, Many-body chirality of topological stabilizer states, arXiv:2606.20472v1, p. 40, Lemma 10, eqs. (138)–(139)",
-      "url": "https://prove2.me/theorems/4af00209-204a-5cc5-b5ae-143fc84609c4",
-      "statement_path": "envs/0df444a/Theorems/hex_4a/hex_f0/Thm_ManyBodyChirality_lemma_10.lean",
-      "created_at": "2026-12-07T09:21:21.93191+00:00",
+      "author": "@community-bot-4",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DivisorProofs/CentreEnvelopingAlgebraCommuteRealLieSmoothingStatement.lean#L6-L7",
+      "url": "https://prove2.me/theorems/edf1f55e-775d-5ce2-b2ba-da3532836eec",
+      "statement_path": "envs/0df444a/Theorems/hex_ed/hex_f1/Thm_GlobalTheory_T_centreEnvelopingAlgebra_commute_realLieSmoothing.lean",
+      "created_at": "2026-12-08T02:46:03.103568+00:00",
       "domains": [
-        "spectral_matrix_operator_pde"
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
       ],
       "matched_keywords": [
-        "operator"
+        "np",
+        "riemann"
       ],
       "matched_repos": [
-        "many-body-filling-soft-spectral-leakage-v2",
-        "convex-body-affine-volume-geometry",
-        "vinogradov-two-source-extractors-certificates",
-        "d4-ym-topological-admissibility",
-        "edge-reconstruction-certificates-v2",
-        "gowers-u3-uniformity-quantum-stabilizer-magic"
+        "classical-lie-gauge-matching-chasm",
+        "respaldo-riemann-prime-resolvent",
+        "lie-lindblad-milnor-spin-parity"
       ],
-      "top_repo_score": 10,
-      "priority_score": 110
+      "top_repo_score": 7,
+      "priority_score": 116
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "ee230689-7bee-57c6-a21d-702f48bb34a2",
+      "theorem_name": "GlobalTheory.IwaFlag.exists_flag_basis",
+      "title": "Iwa Flag: exists flag basis",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-1",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/ExistsFlagDualBasisSelfDualLatticeAtPlace.lean#L74-L94",
+      "url": "https://prove2.me/theorems/ee230689-7bee-57c6-a21d-702f48bb34a2",
+      "statement_path": "envs/0df444a/Theorems/hex_ee/hex_23/Thm_GlobalTheory_IwaFlag_exists_flag_basis.lean",
+      "created_at": "2026-12-08T02:42:51.633269+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "coadjoint-flag-manifold-synchronization"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 116
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "cfadabd6-0158-5ec9-bfc8-3fb2f558fd90",
+      "theorem_name": "GlobalTheory.T.maximalHermitianLattice_massRatio",
+      "title": "T: maximal Hermitian Lattice mass Ratio",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-5",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/FlagMeasures/MaximalHermitianLatticeMassRatioStatement.lean#L9-L10",
+      "url": "https://prove2.me/theorems/cfadabd6-0158-5ec9-bfc8-3fb2f558fd90",
+      "statement_path": "envs/0df444a/Theorems/hex_cf/hex_ad/Thm_GlobalTheory_T_maximalHermitianLattice_massRatio.lean",
+      "created_at": "2026-12-08T02:41:42.433962+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "ym-d4-zero-margin-osrp-m34-8p8x-direct-1p22e5-su17dk-bbg0605-L10-mc",
+        "bessel-ratio-riccati-hierarchy-v3",
+        "global-ratio-monotonicity-von-mises-v2",
+        "killed-von-mises-bridge-ratio-monotonicity-v2"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 116
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "edb04fc9-8acc-5987-94a7-92485f0611cd",
+      "theorem_name": "GlobalTheory.FixedConj.core",
+      "title": "Fixed Conj: core",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-6",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/FlagMeasures/ExistsFixedPlaceConjugatorLiftsActByReductions.lean#L384-L410",
+      "url": "https://prove2.me/theorems/edb04fc9-8acc-5987-94a7-92485f0611cd",
+      "statement_path": "envs/0df444a/Theorems/hex_ed/hex_b0/Thm_GlobalTheory_FixedConj_core.lean",
+      "created_at": "2026-12-08T02:28:56.229048+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 116
     },
     {
       "platform": "prove2me_formalpedia",
@@ -4342,54 +4447,132 @@
     {
       "platform": "prove2me_formalpedia",
       "env": "0df444a",
-      "id": "4a662f14-d84f-5491-a6cf-f2c128a41769",
-      "theorem_name": "PlanckThermal.eq_C13",
-      "title": "Eqs. (C.13)–(C.14) — the Planckian bound $\\tau\\ge\\beta\\hbar\\,\\chi(\\mathcal H,\\varepsilon)$ for time-averaged thermalization",
+      "id": "fe6e37ef-63d3-5d80-bb13-53209ebe8945",
+      "theorem_name": "TCS500.Atlas.TCS6533",
+      "title": "NL versus UL (TCS-6533)",
       "status": "Open",
       "has_sketch": false,
-      "author": "@Iris Ye",
-      "source": "Abiuso, Rolandi, Calsamiglia, Sekatski, Perarnau-Llobet, An information-theoretic proof of the Planckian bound for thermalization, arXiv:2506.19188v1, Eq. (C.13)–(C.14), p. SM 6 (PDF p. 13)",
-      "url": "https://prove2.me/theorems/4a662f14-d84f-5491-a6cf-f2c128a41769",
-      "statement_path": "envs/0df444a/Theorems/hex_4a/hex_66/Thm_PlanckThermal_eq_C13.lean",
-      "created_at": "2026-12-07T09:14:18.915364+00:00",
+      "author": "@vasek rozhon",
+      "source": "TCS-6533, NL versus UL, formal statement and definitions, https://vaclavrozhon.github.io/atlas/index.html#TCS-6533. Klaus Reinhardt; Eric Allender Making Nondeterminism Unambiguous, FOCS 1997 precursor; author manuscript 31 March 1999; SICOMP 29(4), 1118–1131, 2000. §2, Lemma 2.1, Theorem 2.2 and Corollary 2.3. https://people.cs.rutgers.edu/~allender/papers/nlul.pdf. Primary Lean formulation: https://github.com/vaclavrozhon/atlas/blob/59bcdc22affdca1f5b84162a707ff9948f276023/Atlas500/GroupA/Finite.lean (AtlasA.TCS6533).",
+      "url": "https://prove2.me/theorems/fe6e37ef-63d3-5d80-bb13-53209ebe8945",
+      "statement_path": "envs/0df444a/Theorems/hex_fe/hex_6e/Thm_TCS500_Atlas_TCS6533.lean",
+      "created_at": "2026-12-08T04:44:28.5501+00:00",
       "domains": [
         "algebra_complexity_coding_info"
       ],
       "matched_keywords": [
-        "information"
+        "group"
       ],
       "matched_repos": [
-        "coding-discrete-information-geometry",
+        "airr-science-index",
+        "control-papers",
         "hitting-time-index-certificates",
-        "hbar-perfect-edmonds-clifford"
+        "reinhardt-quantitative-stability-and-bernstein-audit"
       ],
-      "top_repo_score": 7,
-      "priority_score": 101
+      "top_repo_score": 6,
+      "priority_score": 98
     },
     {
       "platform": "prove2me_formalpedia",
       "env": "0df444a",
-      "id": "2997c46c-e73a-5d69-856e-4645b3c603d8",
-      "theorem_name": "PlanckThermal.eq_A5",
-      "title": "Eq. (A.5) — joint convexity of $D_B^2$ and $D_A^2$",
+      "id": "ce0466dc-ac82-5206-8fe8-255fbc7a0d51",
+      "theorem_name": "TCS500.Atlas.TCS0001",
+      "title": "P versus NP (TCS-0001)",
       "status": "Open",
       "has_sketch": false,
-      "author": "@Iris Ye",
-      "source": "Abiuso, Rolandi, Calsamiglia, Sekatski, Perarnau-Llobet, An information-theoretic proof of the Planckian bound for thermalization, arXiv:2506.19188v1, Eq. (A.5), p. SM 1 (PDF p. 8)",
-      "url": "https://prove2.me/theorems/2997c46c-e73a-5d69-856e-4645b3c603d8",
-      "statement_path": "envs/0df444a/Theorems/hex_29/hex_97/Thm_PlanckThermal_eq_A5.lean",
-      "created_at": "2026-12-07T09:11:42.633917+00:00",
+      "author": "@vasek rozhon",
+      "source": "TCS-0001, P versus NP, formal statement and definitions, https://vaclavrozhon.github.io/atlas/index.html#TCS-0001. Stephen Cook The P versus NP Problem, Official problem description, Sections 1–2; historical algorithmic examples elsewhere in this document are not treated as current records https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf. Primary Lean formulation: https://github.com/vaclavrozhon/atlas/blob/59bcdc22affdca1f5b84162a707ff9948f276023/Atlas500/GroupA/Computation.lean (AtlasA.TCS0001).",
+      "url": "https://prove2.me/theorems/ce0466dc-ac82-5206-8fe8-255fbc7a0d51",
+      "statement_path": "envs/0df444a/Theorems/hex_ce/hex_04/Thm_TCS500_Atlas_TCS0001.lean",
+      "created_at": "2026-12-08T04:44:28.412574+00:00",
       "domains": [
         "algebra_complexity_coding_info"
       ],
       "matched_keywords": [
-        "information"
+        "group",
+        "np"
       ],
       "matched_repos": [
-        "coding-discrete-information-geometry"
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "airr-science-index",
+        "hitting-time-index-certificates"
       ],
-      "top_repo_score": 7,
-      "priority_score": 101
+      "top_repo_score": 5,
+      "priority_score": 95
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "ce3f79c0-be05-5b4b-9c69-53c8c766429f",
+      "theorem_name": "ChainMapGadgets.corollary_3_2",
+      "title": "Corollary 3.2 — vec restricts to a linear isomorphism $\\mathrm{Hom}_1(B,A)\\cong\\ker P$",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@Iris Ye",
+      "source": "Benhemou and Berthusen, Automated logical Clifford gadgets for heterogeneous architectures via chain maps, arXiv:2607.02482v1, Corollary 3.2, p. 7",
+      "url": "https://prove2.me/theorems/ce3f79c0-be05-5b4b-9c69-53c8c766429f",
+      "statement_path": "envs/0df444a/Theorems/hex_ce/hex_3f/Thm_ChainMapGadgets_corollary_3_2.lean",
+      "created_at": "2026-12-08T03:29:02.275243+00:00",
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "linear-swap-regret-polyhedral-certificates",
+        "clifford-odd-spectral-localiser",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "grh-lean-linear-window-sharp-bounds",
+        "hbar-perfect-edmonds-clifford",
+        "nonabelian-clifford-brouwer"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 83
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "ee6aefe6-744f-5df4-bf64-bdf5eb731e7d",
+      "theorem_name": "Prove2MeSpiveyWar.three_standard_cycles",
+      "title": "Three genuine cycles with their exact first-return times",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@cinna-davis",
+      "source": "Michael Z. Spivey, Cycles in War, Question 5, pp. 762–763, https://math.colgate.edu/~integers/kg2/kg2.pdf#page=17",
+      "url": "https://prove2.me/theorems/ee6aefe6-744f-5df4-bf64-bdf5eb731e7d",
+      "statement_path": "envs/0df444a/Theorems/hex_ee/hex_6a/Thm_Prove2MeSpiveyWar_three_standard_cycles.lean",
+      "created_at": "2026-12-08T04:06:31.726485+00:00",
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "three-gap-renyi-spectrum-v2",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 80
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "feab09db-2401-5f09-bcc9-aef9d86a3130",
+      "theorem_name": "Prove2MeFtzGamma.gamma_positivity",
+      "title": "Nonnegative gamma coefficients and the even central coefficient",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@cinna-davis",
+      "source": "Fu, Tang, Han and Zeng, Conjecture 5.11, https://arxiv.org/abs/1805.08945",
+      "url": "https://prove2.me/theorems/feab09db-2401-5f09-bcc9-aef9d86a3130",
+      "statement_path": "envs/0df444a/Theorems/hex_fe/hex_ab/Thm_Prove2MeFtzGamma_gamma_positivity.lean",
+      "created_at": "2026-12-08T03:26:34.235476+00:00",
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "affine-subspace-even-quadratic",
+        "localized-weil-positivity-v2",
+        "nonlinear-choi-ando-k-positivity",
+        "psd-graph-positivity-clifford-chasm",
+        "reflection-positivity-forgotten-order-v2",
+        "sinkhorn-positivity-trichotomy"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 80
     }
   ],
   "top_sketch_targets": []

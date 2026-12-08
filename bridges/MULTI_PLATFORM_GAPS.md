@@ -1,49 +1,49 @@
 # Multi-Platform Open Targets & Sketches Queue
 
-Updated `2026-12-08T07:53:36Z` (Cycle #7). Prioritized open theorems, accepted sketch DAG leaves, and high-prize Erdős targets.
+Updated `2026-12-08T08:33:55Z` (Cycle #8). Prioritized open theorems, accepted sketch DAG leaves, and high-prize Erdős targets.
 
 ## 1. Prove2Me / Formalpedia `Open` & `SKETCH_ACCEPTED` Targets
 
-- **[Open `0df444a`] `GlobalTheory.PoinAut.poin_aut`** (`respaldo-riemann-prime-resolvent`) — Poin Aut: poin aut
-  - Path: `envs/0df444a/Theorems/hex_3a/hex_34/Thm_GlobalTheory_PoinAut_poin_aut.lean` | URL: https://prove2.me/theorems/3a34d9e5-101a-501b-8ad2-da67d20df149
-- **[Open `0df444a`] `GlobalTheory.SeeConjChar.levelCharacter_on_stabilizer_eq_prod_residue_characters`** (`gowers-u3-uniformity-quantum-stabilizer-magic`, `border-vp-vnp-residue-certificates`, `cartier-laurent-residue-certificates-v2`) — See Conj Char: level Character on stabilizer eq prod residue characters
-  - Path: `envs/0df444a/Theorems/hex_1b/hex_5a/Thm_GlobalTheory_SeeConjChar_levelCharacter_on_stabilizer_eq_prod_residue_characters.lean` | URL: https://prove2.me/theorems/1b5a5068-f1b2-56bc-a76d-f6a6719c5c24
-- **[Open `0df444a`] `GlobalTheory.T.standardFrame_mem_hyperspecial_iff_maxCompact_trivOutside`** (`frame-erasure-grassmannian-geometry`, `harmonic-uncertainty-frame-geometry`, `jsp-000419-random-poly-max`) — T: standard Frame mem hyperspecial iff max Compact triv Outside
-  - Path: `envs/0df444a/Theorems/hex_5a/hex_f6/Thm_GlobalTheory_T_standardFrame_mem_hyperspecial_iff_maxCompact_trivOutside.lean` | URL: https://prove2.me/theorems/5af6caa4-755a-54cd-9864-47b13b8ee154
-- **[Open `0df444a`] `GlobalTheory.Core.Mi.colDict_rd_eq_colForm`** (`extensive-form-nfce-sharp-gap-and-hardness`, `respaldo-riemann-prime-resolvent`, `nfce-extensive-form-sharp-gap-and-support`) — Mi: col Dict rd eq col Form
-  - Path: `envs/0df444a/Theorems/hex_2a/hex_d1/Thm_GlobalTheory_Core_Mi_colDict_rd_eq_colForm.lean` | URL: https://prove2.me/theorems/2ad12978-1313-5d8d-a65c-2c64fb6dd55f
-- **[Open `0df444a`] `GlobalTheory.Asc.FromBes.isTh_and_fl`** (`respaldo-riemann-prime-resolvent`) — From Bes: is Th and fl
-  - Path: `envs/0df444a/Theorems/hex_4a/hex_4e/Thm_GlobalTheory_Asc_FromBes_isTh_and_fl.lean` | URL: https://prove2.me/theorems/4a4e8a3c-6fa9-53df-b51e-39de7e8d41b1
-- **[Open `0df444a`] `GlobalTheory.T.conjInstanceCharacter_eq_prod_residueField_addChars`** (`border-vp-vnp-residue-certificates`, `cartier-laurent-residue-certificates-v2`, `respaldo-riemann-prime-resolvent`) — T: conj Instance Character eq prod residue Field add Chars
-  - Path: `envs/0df444a/Theorems/hex_4a/hex_b8/Thm_GlobalTheory_T_conjInstanceCharacter_eq_prod_residueField_addChars.lean` | URL: https://prove2.me/theorems/4ab87942-3454-5c91-a726-17e727b4c79e
-- **[Open `0df444a`] `GlobalTheory.T.leviFactor_scalars_automorphicCharacters`** (`respaldo-riemann-prime-resolvent`, `jordan-spin-factor-and-lie-border-rank`) — T: levi Factor scalars automorphic Characters
-  - Path: `envs/0df444a/Theorems/hex_3a/hex_9f/Thm_GlobalTheory_T_leviFactor_scalars_automorphicCharacters.lean` | URL: https://prove2.me/theorems/3a9f956c-1d1a-55d5-adde-8cb0d129c26d
-- **[Open `0df444a`] `GlobalTheory.LocMod.normalFrames_and_basePoint_exist`** (`respaldo-riemann-prime-resolvent`, `submodular-base-polytope-geometry`) — Loc Mod: normal Frames and base Point exist
-  - Path: `envs/0df444a/Theorems/hex_5b/hex_c4/Thm_GlobalTheory_LocMod_normalFrames_and_basePoint_exist.lean` | URL: https://prove2.me/theorems/5bc4595a-2f61-5e23-b789-b55c430f3016
-- **[Open `0df444a`] `GlobalTheory.T.local_level_zero_stabilizer_mem`** (`respaldo-riemann-prime-resolvent`, `gowers-u3-uniformity-quantum-stabilizer-magic`, `stabilizer-hypergraph-chromatic-chasm`) — T: local level zero stabilizer mem
-  - Path: `envs/0df444a/Theorems/hex_3b/hex_31/Thm_GlobalTheory_T_local_level_zero_stabilizer_mem.lean` | URL: https://prove2.me/theorems/3b31c301-4a17-5d97-9734-8a48507117b5
-- **[Open `0df444a`] `Formalism.MainNotions.TestSideCounting.restFlat_of_Xi`** (`respaldo-riemann-prime-resolvent`) — Test Side Counting: rest Flat of Xi
-  - Path: `envs/0df444a/Theorems/hex_5a/hex_55/Thm_Formalism_MainNotions_TestSideCounting_restFlat_of_Xi.lean` | URL: https://prove2.me/theorems/5a55a2e5-44c9-5344-86d9-59582e92997a
-- **[Open `0df444a`] `GlobalTheory.T.exists_common_denominator_compact_finiteAdeles`** (`respaldo-riemann-prime-resolvent`, `ym-d4-zero-margin-osrp-m34-8p8x-direct-1p22e5-su17dk-bbg0605-L10-mc`) — T: exists common denominator compact finite Adeles
-  - Path: `envs/0df444a/Theorems/hex_5a/hex_be/Thm_GlobalTheory_T_exists_common_denominator_compact_finiteAdeles.lean` | URL: https://prove2.me/theorems/5abeede4-115a-5c61-8313-4574bf53b748
-- **[Open `0df444a`] `PositivityTheory.ThKCT.iwaEx_of`** (`respaldo-riemann-prime-resolvent`, `ym-d4-zero-margin-osrp-m34-8p8x-direct-1p22e5-su17dk-bbg0605-L10-mc`) — Th KCT: iwa Ex of
-  - Path: `envs/0df444a/Theorems/hex_2b/hex_01/Thm_PositivityTheory_ThKCT_iwaEx_of.lean` | URL: https://prove2.me/theorems/2b01c40c-2fd3-5378-847b-7550f3b6c0f5
-- **[Open `0df444a`] `GlobalTheory.T.heisenbergCombination_twoVariableModel_and_lineExtension`** (`extension-complexity-nonadditivity-certificates`, `heisenberg-large-davenport`, `heisenberg-su3-ricci-curvature-chasms`) — T: heisenberg Combination two Variable Model and line Extension
-  - Path: `envs/0df444a/Theorems/hex_3a/hex_4d/Thm_GlobalTheory_T_heisenbergCombination_twoVariableModel_and_lineExtension.lean` | URL: https://prove2.me/theorems/3a4d6a99-868e-55c6-b63b-a832f1183220
-- **[Open `0df444a`] `GlobalTheory.T.absoluteThetaIntegral_le_continuousSeminorm`** (`discrete-integral-hardy-carleman-hilbert-opial-geometry`, `respaldo-riemann-prime-resolvent`, `ym-d4-osrp-m24-10x-unpin-m4-direct-1p89e5-su18dk-c02034-bbg0625-L12-n5`) — T: absolute Theta Integral le continuous Seminorm
-  - Path: `envs/0df444a/Theorems/hex_4a/hex_dc/Thm_GlobalTheory_T_absoluteThetaIntegral_le_continuousSeminorm.lean` | URL: https://prove2.me/theorems/4adc4ee9-1be7-5b33-b6c6-a46f3c7995ee
-- **[Open `0df444a`] `GlobalTheory.Unf.StepFour.fl_eq_flatBF`** (`respaldo-riemann-prime-resolvent`) — Step Four: fl eq flat BF
-  - Path: `envs/0df444a/Theorems/hex_3b/hex_1d/Thm_GlobalTheory_Unf_StepFour_fl_eq_flatBF.lean` | URL: https://prove2.me/theorems/3b1db06e-2ce7-589d-a49a-13496e010d36
-- **[Open `0df444a`] `GlobalTheory.LocMod.Exist.inhabitants`** (`respaldo-riemann-prime-resolvent`) — Exist: inhabitants
-  - Path: `envs/0df444a/Theorems/hex_0a/hex_54/Thm_GlobalTheory_LocMod_Exist_inhabitants.lean` | URL: https://prove2.me/theorems/0a549201-a686-5d03-abeb-f139b5da0faf
-- **[Open `0df444a`] `GlobalTheory.T.isThetaFun_superposition_target_orthSummand`** (`respaldo-riemann-prime-resolvent`) — T: is Theta Fun superposition target orth Summand
-  - Path: `envs/0df444a/Theorems/hex_09/hex_ff/Thm_GlobalTheory_T_isThetaFun_superposition_target_orthSummand.lean` | URL: https://prove2.me/theorems/09ff6a70-67e8-53f4-9dab-ca9808095020
-- **[Open `0df444a`] `ManyBodyChirality.lemma_10`** (`many-body-filling-soft-spectral-leakage-v2`, `convex-body-affine-volume-geometry`, `vinogradov-two-source-extractors-certificates`) — Lemma 10 — the tri-junction charge splits into two edge operators
-  - Path: `envs/0df444a/Theorems/hex_4a/hex_f0/Thm_ManyBodyChirality_lemma_10.lean` | URL: https://prove2.me/theorems/4af00209-204a-5cc5-b5ae-143fc84609c4
-- **[Open `777aaa6`] `mme_dwz_fourth_value_surplus_witness`** (`det-matrix-product-verification-certificates`, `lean-transfer-matrix`, `orth-matrix-rep-phase-transition`) — DWZ fourth-power surplus certificate witness
-  - Path: `envs/777aaa6/Theorems/hex_6e/hex_43/Thm_mme_dwz_fourth_value_surplus_witness.lean` | URL: https://prove2.me/theorems/6e4324a5-5356-4bd3-9b32-7554b0182fe6
-- **[Open `0df444a`] `PlanckThermal.eq_C13`** (`coding-discrete-information-geometry`, `hitting-time-index-certificates`, `hbar-perfect-edmonds-clifford`) — Eqs. (C.13)–(C.14) — the Planckian bound $\tau\ge\beta\hbar\,\chi(\mathcal H,\varepsilon)$ for time-averaged thermalization
-  - Path: `envs/0df444a/Theorems/hex_4a/hex_66/Thm_PlanckThermal_eq_C13.lean` | URL: https://prove2.me/theorems/4a662f14-d84f-5491-a6cf-f2c128a41769
+- **[Open `0df444a`] `GlobalTheory.CplDead.exists_transport`** (`optimal-transport-sinkhorn-geometry`, `respaldo-riemann-prime-resolvent`) — Cpl Dead: exists transport
+  - Path: `envs/0df444a/Theorems/hex_ed/hex_e7/Thm_GlobalTheory_CplDead_exists_transport.lean` | URL: https://prove2.me/theorems/ede73b99-08f2-53df-bc48-0df3ba21b231
+- **[Open `0df444a`] `GlobalTheory.T.exists_laplacianPolynomial_kills_harishChandraFinite`** (`exact-eigenvalue-localization-spread-polynomial-root-geometry`, `extremal-polynomial-approximation-geometry`, `openai-strongly-polynomial-lp-certificates`) — T: exists laplacian Polynomial kills harish Chandra Finite
+  - Path: `envs/0df444a/Theorems/hex_fd/hex_92/Thm_GlobalTheory_T_exists_laplacianPolynomial_kills_harishChandraFinite.lean` | URL: https://prove2.me/theorems/fd920049-3fd6-524c-86ab-f7baa983fddf
+- **[Open `0df444a`] `GlobalTheory.RowTest.CosetFin.finite_pureDat_of_depth`** (`d4-ym-global-coset-gap-sos-and-l6-isotropy`, `respaldo-riemann-prime-resolvent`) — Coset Fin: finite pure Dat of depth
+  - Path: `envs/0df444a/Theorems/hex_ee/hex_9d/Thm_GlobalTheory_RowTest_CosetFin_finite_pureDat_of_depth.lean` | URL: https://prove2.me/theorems/ee9d9ba8-5bf5-5b8e-9d01-e2834fafbb44
+- **[Open `0df444a`] `Formalism.MainNotions.TestSideWords.tenOp_of_OB`** (`respaldo-riemann-prime-resolvent`) — Test Side Words: ten Op of OB
+  - Path: `envs/0df444a/Theorems/hex_dd/hex_c9/Thm_Formalism_MainNotions_TestSideWords_tenOp_of_OB.lean` | URL: https://prove2.me/theorems/ddc9e406-b341-5987-8398-ae1ef54306e3
+- **[Open `0df444a`] `GlobalTheory.Petersson.aesm_mul_conj`** (`respaldo-riemann-prime-resolvent`) — Petersson: aesm mul conj
+  - Path: `envs/0df444a/Theorems/hex_dd/hex_b1/Thm_GlobalTheory_Petersson_aesm_mul_conj.lean` | URL: https://prove2.me/theorems/ddb1745a-f644-5869-b39d-f00c3cdf347d
+- **[Open `0df444a`] `GlobalTheory.T.upwardThetaLift_ne_zero_of_lValue_ne_zero`** (`respaldo-riemann-prime-resolvent`) — T: upward Theta Lift ne zero of l Value ne zero
+  - Path: `envs/0df444a/Theorems/hex_ce/hex_25/Thm_GlobalTheory_T_upwardThetaLift_ne_zero_of_lValue_ne_zero.lean` | URL: https://prove2.me/theorems/ce25bb3f-a0d2-5def-ba37-32584d4e9c93
+- **[Open `0df444a`] `GlobalTheory.CompactStable.kInf_stable`** (`respaldo-riemann-prime-resolvent`) — Compact Stable: k Inf stable
+  - Path: `envs/0df444a/Theorems/hex_dd/hex_e1/Thm_GlobalTheory_CompactStable_kInf_stable.lean` | URL: https://prove2.me/theorems/dde1d387-e05e-5c46-a4b3-6f4b184ae287
+- **[Open `0df444a`] `GlobalTheory.PerAllTame.perAll_tame`** (`jrs-antidistinguishability-all-n`, `respaldo-riemann-prime-resolvent`) — Per All Tame: per All tame
+  - Path: `envs/0df444a/Theorems/hex_ee/hex_44/Thm_GlobalTheory_PerAllTame_perAll_tame.lean` | URL: https://prove2.me/theorems/ee444e21-27df-5f42-9bab-543666485d06
+- **[Open `0df444a`] `GlobalTheory.T.seeSaw_fixedLevel_element_eq_prod_local_parts`** (`respaldo-riemann-prime-resolvent`, `ym-d4-osrp-m24-10x-unpin-m4-direct-1p89e5-su18dk-c02034-bbg0625-L12-n5`, `jsp-000661-local-independence`) — T: see Saw fixed Level element eq prod local parts
+  - Path: `envs/0df444a/Theorems/hex_fc/hex_d9/Thm_GlobalTheory_T_seeSaw_fixedLevel_element_eq_prod_local_parts.lean` | URL: https://prove2.me/theorems/fcd9dd03-165f-5ad4-87ed-3f075eea08ac
+- **[Open `0df444a`] `GlobalTheory.T.schwartz_lattice_sum_bounded`** (`iterated-sum-product-dimension-v2`, `respaldo-riemann-prime-resolvent`, `direct-sum-spectral-fanout-memory-v2`) — T: schwartz lattice sum bounded
+  - Path: `envs/0df444a/Theorems/hex_ee/hex_cd/Thm_GlobalTheory_T_schwartz_lattice_sum_bounded.lean` | URL: https://prove2.me/theorems/eecd3e15-170c-5cda-8429-679db9d5d0bb
+- **[Open `0df444a`] `GlobalTheory.CompanionTheory.PcB.reduce`** (`respaldo-riemann-prime-resolvent`) — Pc B: reduce
+  - Path: `envs/0df444a/Theorems/hex_de/hex_97/Thm_GlobalTheory_CompanionTheory_PcB_reduce.lean` | URL: https://prove2.me/theorems/de976808-67b7-52ad-b370-82bb1cf55123
+- **[Open `0df444a`] `GlobalTheory.LatPresc.latAll`** (`jrs-antidistinguishability-all-n`, `respaldo-riemann-prime-resolvent`) — Lat Presc: lat All
+  - Path: `envs/0df444a/Theorems/hex_fe/hex_b9/Thm_GlobalTheory_LatPresc_latAll.lean` | URL: https://prove2.me/theorems/feb903d4-4162-5e9d-8b11-e1cedc9e98ab
+- **[Open `0df444a`] `PositivityTheory.RgUd.T.Nil.Four.Phi2.Pr_E`** (`respaldo-riemann-prime-resolvent`) — Phi2: Pr E
+  - Path: `envs/0df444a/Theorems/hex_de/hex_73/Thm_PositivityTheory_RgUd_T_Nil_Four_Phi2_Pr_E.lean` | URL: https://prove2.me/theorems/de730058-6d02-5629-9519-d2dc1ff147c0
+- **[Open `0df444a`] `GlobalTheory.QPl.exchange_posOne_last`** (`respaldo-riemann-prime-resolvent`) — QPl: exchange pos One last
+  - Path: `envs/0df444a/Theorems/hex_de/hex_d9/Thm_GlobalTheory_QPl_exchange_posOne_last.lean` | URL: https://prove2.me/theorems/ded93df6-94a6-5fb1-a627-ca9cd884c460
+- **[Open `0df444a`] `Formalism.L2.KerInert.GenusOneDatumExistence.genus_one_datum_exists_lattice`** (`respaldo-riemann-prime-resolvent`) — Genus One Datum Existence: genus one datum exists lattice
+  - Path: `envs/0df444a/Theorems/hex_de/hex_86/Thm_Formalism_L2_KerInert_GenusOneDatumExistence_genus_one_datum_exists_lattice.lean` | URL: https://prove2.me/theorems/de86badb-d71e-5688-9620-8df29f71adb8
+- **[Open `0df444a`] `Formalism.L2.Ker.Cd.IntegralLatticeDensity.IO.semiChar_of_HfInt`** (`respaldo-riemann-prime-resolvent`, `openai-tape-int-mult-certificates`) — IO: semi Char of Hf Int
+  - Path: `envs/0df444a/Theorems/hex_de/hex_04/Thm_Formalism_L2_Ker_Cd_IntegralLatticeDensity_IO_semiChar_of_HfInt.lean` | URL: https://prove2.me/theorems/de0423ea-81c2-549d-bbb8-eab483b0b874
+- **[Open `0df444a`] `GlobalTheory.FinPl.KOpen.levelOpen_of_inK`** (`respaldo-riemann-prime-resolvent`) — KOpen: level Open of in K
+  - Path: `envs/0df444a/Theorems/hex_ed/hex_4e/Thm_GlobalTheory_FinPl_KOpen_levelOpen_of_inK.lean` | URL: https://prove2.me/theorems/ed4eae1f-e38d-556e-93a1-f7ebfd99c910
+- **[Open `0df444a`] `GlobalTheory.ThetaTransform.exists_thV_eq`** (`respaldo-riemann-prime-resolvent`) — Theta Transform: exists th V eq
+  - Path: `envs/0df444a/Theorems/hex_df/hex_2f/Thm_GlobalTheory_ThetaTransform_exists_thV_eq.lean` | URL: https://prove2.me/theorems/df2f54de-b8d9-5ab9-a176-0cfac0d03ce8
+- **[Open `0df444a`] `GlobalTheory.T.centreEnvelopingAlgebra_commute_realLieSmoothing`** (`classical-lie-gauge-matching-chasm`, `respaldo-riemann-prime-resolvent`, `lie-lindblad-milnor-spin-parity`) — T: centre Enveloping Algebra commute real Lie Smoothing
+  - Path: `envs/0df444a/Theorems/hex_ed/hex_f1/Thm_GlobalTheory_T_centreEnvelopingAlgebra_commute_realLieSmoothing.lean` | URL: https://prove2.me/theorems/edf1f55e-775d-5ce2-b2ba-da3532836eec
+- **[Open `0df444a`] `GlobalTheory.IwaFlag.exists_flag_basis`** (`respaldo-riemann-prime-resolvent`, `coadjoint-flag-manifold-synchronization`) — Iwa Flag: exists flag basis
+  - Path: `envs/0df444a/Theorems/hex_ee/hex_23/Thm_GlobalTheory_IwaFlag_exists_flag_basis.lean` | URL: https://prove2.me/theorems/ee230689-7bee-57c6-a21d-702f48bb34a2
 
 ## 2. High-Value Open Erdős Problems (With Prize or Repo Bridge)
 
