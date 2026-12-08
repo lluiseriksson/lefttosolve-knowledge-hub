@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-08T13:29:00Z",
-  "cycle": 16,
+  "updated_utc": "2026-12-08T14:08:57Z",
+  "cycle": 17,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,50 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2341,
-        "projects": 1767
+        "results": 2342,
+        "projects": 1768
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000052",
+          "title": "Lonely runner conjecture (K = 18 companion): tight-orbit lifting, prime two-layer equivalence, dyadic critical-split, and bounded speeds beyond 2K",
+          "arxiv_cats": [
+            "math.NT",
+            "math.CO"
+          ],
+          "repository": "silverdavi/lonely-runner-k18-palomar",
+          "trust": "high",
+          "published_at": "2026-12-08T13:22:18Z",
+          "abstract": "Lean 4 + Mathlib formalization of 9 unconditional theorems accompanying the 19-runner (K = 18) lonely runner conjecture manuscript: (1) tight-orbit polynomial-method theorems for K = 18 (tight_18_325 at Q0 = 325 and tight_18_343 at Q0 = 343): for every modulus Q >= Q0 coprime to ",
+          "theorem_names": [
+            "LonelyRunner.tight_18_325",
+            "LonelyRunner.tight_18_343",
+            "LonelyRunner.lrc_pred_prime_iff_heavyPairs",
+            "LonelyRunner.dyadic_critical_odd_mod4_eq_3",
+            "LonelyRunner.dyadic_critical_odd_le_5000",
+            "LonelyRunner.dyadic_critical_mixed_ge_19"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "polynomial",
+            "prime",
+            "ring"
+          ],
+          "matched_repos": [
+            "lonely-runner-rational-witnesses",
+            "grid-nogo-combinatorial-certificates-v2",
+            "row-sums-method-not-theorem-v2",
+            "affine-subspace-coprime-barrier",
+            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+            "lonely-runner-8p-kernels"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-08-000051",
@@ -1454,34 +1494,6 @@
           ],
           "top_repo_score": 12,
           "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000013",
-          "title": "Order-204 Tournament with Mutually Disjoint Banks, Slater, Copeland, Bipartisan, and Markov Sets",
-          "arxiv_cats": [
-            "cs.GT",
-            "math.CO"
-          ],
-          "repository": "0xAttrition/five-way-disjoint-tournament",
-          "trust": "high",
-          "published_at": "2026-12-08T02:41:28Z",
-          "abstract": "A Lean 4 proof, without Mathlib, that there is a tournament of order 204 whose Banks, Slater, Copeland, bipartisan, and Markov sets are nonempty and pairwise disjoint. To our knowledge this is the first explicit example. An earlier order-177 tournament separates the first four. M",
-          "theorem_names": [
-            "FiveWayDisjoint.exists_five_way_disjoint_tournament_order_204"
-          ],
-          "domains": [],
-          "matched_keywords": [],
-          "matched_repos": [
-            "physmath-knowledge-tree",
-            "ac0-not-in-bqac0-qpoly-certificates",
-            "five-level-inverse-commutator-cost-v2",
-            "maintenance-not-restoration-ssh-v2",
-            "markov-perturbation-variance-geometry",
-            "recoverability-geometry-markov-v2"
-          ],
-          "top_repo_score": 6,
-          "priority_score": 53
         }
       ]
     },
@@ -3763,44 +3775,44 @@
       ],
       "formal_conjectures_commits": [
         {
-          "sha": "9923c3c6c8",
-          "date": "2026-12-08T11:58:59",
-          "message": "feat(WrittenOnTheWallII/GraphConjecture13): link Lean proof of `conjecture13` (#8784)"
+          "sha": "78336ffedb",
+          "date": "2026-12-08T11:59:19",
+          "message": "feat(Paper/CasasAlvero): link Lean proofs of `prime_power` and `double_prime_power` (#8802)"
         },
         {
-          "sha": "1752233a47",
-          "date": "2026-12-08T11:58:57",
-          "message": "feat(WrittenOnTheWallII/GraphConjecture33): link Lean proof of `conjecture33` (#8783)"
+          "sha": "1628834973",
+          "date": "2026-12-08T11:59:17",
+          "message": "feat(Wikipedia/NoetherProblem): link Lean proofs of `noether_problem.variants.two` and `three` (#8801)"
         },
         {
-          "sha": "8b8da7332a",
-          "date": "2026-12-08T11:58:55",
-          "message": "feat(WrittenOnTheWallII/GraphConjecture25): link Lean proof of `conjecture25` (#8782)"
+          "sha": "dd8e35026f",
+          "date": "2026-12-08T11:59:15",
+          "message": "feat(ErdosProblems/767): link Lean proofs of `czipszer` and `posa` (#8799)"
         },
         {
-          "sha": "c7a37c984e",
-          "date": "2026-12-08T11:58:52",
-          "message": "feat(Wikipedia/MinimalPrime): link Lean proofs of `base_ten_minimal_primes_eq` and `base_ten_minimal_primes_ca"
+          "sha": "e914f7f08c",
+          "date": "2026-12-08T11:59:13",
+          "message": "feat(ErdosProblems/650): link Lean proof of `erdos_suranyi` (#8798)"
         },
         {
-          "sha": "7618d18e78",
-          "date": "2026-12-08T11:58:50",
-          "message": "feat(Wikipedia/SmithNumber): link Lean proof of `mcdaniel_infinitely_many_smith_numbers` (#8779)"
+          "sha": "ac9743e8aa",
+          "date": "2026-12-08T11:59:11",
+          "message": "feat(ErdosProblems/507): link Lean proofs of `upper_trivial` and `lower_erdos` (#8797)"
         },
         {
-          "sha": "56d1ea5a0a",
-          "date": "2026-12-08T11:58:47",
-          "message": "feat(Arxiv/2607.05349): link Lean proofs of `hasFiniteConcentration_of_hasMicroscopicWeighting` and `hasMicros"
+          "sha": "52e487bc60",
+          "date": "2026-12-08T11:59:09",
+          "message": "feat(Wikipedia/PompeiuProblem): link Lean proof of `ball_not_hasPompeiuProperty` (#8796)"
         },
         {
-          "sha": "7aa1acc92d",
-          "date": "2026-12-08T11:58:45",
-          "message": "feat(ErdosProblems/264): link Lean proofs of `ko_tao_neg` and `parts.i` (#8777)"
+          "sha": "0a73f8bfea",
+          "date": "2026-12-08T11:59:07",
+          "message": "feat(Arxiv/0805.3777): link Lean proof of `isMaxRank_le_two_mul_isGenericRank` (#8795)"
         },
         {
-          "sha": "03c457b2fc",
-          "date": "2026-12-08T11:58:43",
-          "message": "feat(Wikipedia/PetersenColoringConjecture): link Lean proof of `normal_five_edge_coloring` (#8776)"
+          "sha": "ebeedecb69",
+          "date": "2026-12-08T11:59:05",
+          "message": "feat(GreensOpenProblems/100): link Lean proofs of `sofic_isHyperlinear` and `residuallyFinite_isSofic` (#8794)"
         }
       ]
     }

@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #16
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #17
 
-- **Updated (UTC):** `2026-12-08T13:29:00Z`
+- **Updated (UTC):** `2026-12-08T14:08:57Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,201,436` thms / `291,373` defs / `24,051,386` edges | `2026-12-08T10:46:14.332609+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,341` results across `1,767` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,342` results across `1,768` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,7 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-08` | `PALOMAR-2026-12-08-000052` | `high` | `lonely-runner-rational-witnesses`, `grid-nogo-combinatorial-certificates-v2`, `row-sums-method-not-theorem-v2` | Lonely runner conjecture (K = 18 companion): tight-orbit lifting, prime two-layer equ |
 | `2026-12-08` | `PALOMAR-2026-12-08-000051` | `high` | `paper138-pinwheel-pspace-density-gate-lifting`, `three-gap-renyi-spectrum-v2`, `hypercube-w4-single-edge-q5` | Transferring Turán densities and extremal structures to single forbidden hypergraphs |
 | `2026-12-08` | `PALOMAR-2026-12-08-000050` | `high` | `erdos-36-minimum-overlap`, `erdos-911-size-ramsey-barriers`, `erdos-1033-triangle-degree-sum` | Erdős Problem 21: Erdős–Lovász lower bound (8/3)n - 3 ≤ f(n) |
 | `2026-12-08` | `PALOMAR-2026-12-08-000049` | `high` | `coding-discrete-information-geometry`, `coding-theory-delsarte-ml-geometry`, `erdos-128-one-fortieth` | Random stable looptrees |
@@ -31,7 +32,6 @@
 | `2026-12-08` | `PALOMAR-2026-12-08-000040` | `high` | `covering-spectral-gap-dichotomy`, `alternating-product-free-kernels`, `higher-dim-sparse-rulers` | The Kolountzakis-Lev (2021) level-zero uniform-density problem has a negative answer |
 | `2026-12-08` | `PALOMAR-2026-12-08-000039` | `high` | `deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds`, `nearly-optimal-integer-roots-certificates`, `quantum-k-sudakov-fernique-exact-constant` | Deterministic negative-weight shortest paths in nearly linear time via path covers |
 | `2026-12-08` | `PALOMAR-2026-12-08-000038` | `high` | `row-sums-method-not-theorem-v2`, `unary-tracker-t-count-lower-bounds`, `erdos-723-projective-plane-kernels` | A quantitative strengthening of Bush's bound for strength-three covering arrays |
-| `2026-12-08` | `PALOMAR-2026-12-08-000037` | `high` | `exact-2d-su2-wilson-evaluation-v2`, `number-theory-explicit-envelopes`, `physmath-knowledge-tree` | W(3,9) = 77: a Lean proof of a van der Waerden number |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
