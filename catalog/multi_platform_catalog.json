@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-08T15:27:42Z",
-  "cycle": 19,
+  "updated_utc": "2026-12-08T16:10:43Z",
+  "cycle": 20,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,88 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2344,
-        "projects": 1770
+        "results": 2346,
+        "projects": 1772
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000056",
+          "title": "OEIS A000224: solved cases of Ordowski's conjecture on the number of squares mod n",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "liuhua3251/oeis-a000224-ordowski",
+          "trust": "high",
+          "published_at": "2026-12-08T15:52:22Z",
+          "abstract": "A complete Lean 4 / Mathlib proof of seven statements about a(n), the number of squares modulo n (OEIS A000224): the counting definition a(n) and the general conjecture come from google-deepmind/formal-conjectures, and the seven compared theorem statements are recorded in liuhua3",
+          "theorem_names": [
+            "OeisA224.a_prime",
+            "OeisA224.a_prime_pow",
+            "OeisA224.a_two_pow",
+            "OeisA224.conjecture.variants.odd_prime",
+            "OeisA224.conjecture.variants.even",
+            "OeisA224.conjecture.variants.prime_pow"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "group",
+            "prime",
+            "ring"
+          ],
+          "matched_repos": [
+            "qst-resolvent-monotones-complete-convertibility",
+            "abundant-factoring-sharp-exponents-and-endpoint",
+            "affine-subspace-even-quadratic",
+            "choi-tensor-power-positivity-and-indecomposability",
+            "exact-complete-carlen-maas-depolarizing",
+            "jsp-001003-sums-of-products"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 89
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000055",
+          "title": "OEIS A091468: Stephan's formula for unlabeled alternating octopuses",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "liuhua3251/oeis-a091468-alternating-octopi",
+          "trust": "high",
+          "published_at": "2026-12-08T15:22:01Z",
+          "abstract": "A complete Lean 4 / Mathlib proof of Conjecture 86 of Ralf Stephan's \"Prove or disprove. 100 conjectures from the OEIS\" (2004): for n ≥ 1 the number a(n) of unlabeled alternating octopuses with n black and n white nodes (OEIS A091468) is 3 b(n) − 2, where b(n) is the number of ne",
+          "theorem_names": [
+            "OeisA91468.a_initial_values",
+            "OeisA91468.b_initial_values",
+            "OeisA91468.octopuses_initial_values",
+            "OeisA91468.octopuses_eq_card_quot",
+            "OeisA91468.octopuses_formula",
+            "OeisA91468.octopuses_eq_zero"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "coloring",
+            "graph",
+            "ring"
+          ],
+          "matched_repos": [
+            "qst-resolvent-monotones-complete-convertibility",
+            "hypercube-two-parity-conjecture",
+            "jsp-000912-divisor-ratio-sum",
+            "unary-tracker-t-count-lower-bounds",
+            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+            "alon-tarsi-short-cycle-cover"
+          ],
+          "top_repo_score": 9,
+          "priority_score": 92
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-08-000054",
@@ -1426,77 +1504,6 @@
           ],
           "top_repo_score": 10,
           "priority_score": 65
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000017",
-          "title": "Open Quantum Problem 15: the Gurvits–Barnum purity criterion",
-          "arxiv_cats": [
-            "quant-ph",
-            "math.FA"
-          ],
-          "repository": "VictorLiwentao/fc-palomar-proofs",
-          "trust": "high",
-          "published_at": "2026-12-08T03:14:28Z",
-          "abstract": "A state rho on C^N ⊗ C^M with purity tr rho^2 <= 1/(NM - 1) is separable, so it is absolutely separable (Gurvits and Barnum 2002, Corollary 3). Antony Lewis's Lean proof of the Gurvits–Barnum separable ball is vendored, strengthened to traceless perturbations, and bridged to the ",
-          "theorem_names": [
-            "OpenQuantumProblem15.separability_from_spectrum.variants.purity"
-          ],
-          "domains": [
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "trace"
-          ],
-          "matched_repos": [
-            "quantum-mixed-state-grassmannian-antidistinguishability",
-            "quantum-k-antidistinguishability-phase-transition",
-            "paper149-quantum-rugosity-barriers",
-            "quantum-divergence-synchronization-dichotomy",
-            "quantum-k-extendibility-geometry",
-            "quantum-modular-divergence-geometry"
-          ],
-          "top_repo_score": 11,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000016",
-          "title": "The singularity probability of a random cubic graph (Theorem 1.1)",
-          "arxiv_cats": [
-            "math.CO",
-            "math.PR"
-          ],
-          "repository": "yuhaolei-ctrl/sharp-singularity-lean",
-          "trust": "high",
-          "published_at": "2026-12-08T02:58:40Z",
-          "abstract": "Let A_n be the adjacency matrix of a uniformly random simple cubic graph on n labelled vertices (n even), and X the number of pairs of twins (distinct vertices with the same three neighbours). The accompanying paper proves P(det A_n = 0, X = 0) = o(1/n) and P(det A_n = 0) = (8/9 ",
-          "theorem_names": [
-            "SharpSingularity.singular_prob_cubic",
-            "SharpSingularity.singular_twinFree_prob_cubic",
-            "SharpSingularity.twin_prob_cubic",
-            "SharpSingularity.isSingular_of_hasTwins",
-            "SharpSingularity.lifting_congruences",
-            "SharpSingularity.totient_le_liftedWitnessCount"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "graph",
-            "matrix"
-          ],
-          "matched_repos": [
-            "det-matrix-product-verification-certificates",
-            "affine-subspace-even-quadratic",
-            "d4-ym-global-coset-gap-sos-and-l6-isotropy",
-            "matrix-verification-sharp-constant-and-nonscalar",
-            "three-gap-renyi-spectrum-v2",
-            "covering-spectral-gap-dichotomy"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
         }
       ]
     },
@@ -3778,44 +3785,44 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "37acd5118f",
+          "date": "2026-12-08T12:00:09",
+          "message": "feat(ErdosProblems/120): link Lean proof of `finite_set` (#8842)"
+        },
+        {
+          "sha": "386e37bba1",
+          "date": "2026-12-08T12:00:06",
+          "message": "feat(ErdosProblems/189): link Lean proof of `square` (#8841)"
+        },
+        {
+          "sha": "1f962348d5",
+          "date": "2026-12-08T12:00:04",
+          "message": "feat(ErdosProblems/775): link Lean proof of `moon_moser` (#8838)"
+        },
+        {
+          "sha": "d9eeb863cc",
+          "date": "2026-12-08T12:00:02",
+          "message": "feat(ErdosProblems/1022): link Lean proof of `lovasz` (#8837)"
+        },
+        {
+          "sha": "74cba57559",
+          "date": "2026-12-08T11:59:59",
+          "message": "feat(ErdosProblems/1028): link Lean proofs of `lower_bound`, `upper_bound`, and `erdos_spencer` (#8836)"
+        },
+        {
+          "sha": "91118465df",
+          "date": "2026-12-08T11:59:57",
+          "message": "feat(ErdosProblems/185): link Lean proof of `moser` (#8834)"
+        },
+        {
+          "sha": "495a18d2e7",
+          "date": "2026-12-08T11:59:55",
+          "message": "feat(ErdosProblems/761): link Lean proof of `parts_ii_imp_i` (#8833)"
+        },
+        {
           "sha": "165245a7bb",
           "date": "2026-12-08T11:59:53",
           "message": "feat(WrittenOnTheWallII/GraphConjecture18): link Lean proof of `conjecture18` (#8832)"
-        },
-        {
-          "sha": "2cffb82f7e",
-          "date": "2026-12-08T11:59:50",
-          "message": "feat(ErdosProblems/1010): link Lean proof of `rademacher` (#8830)"
-        },
-        {
-          "sha": "23fd6d6257",
-          "date": "2026-12-08T11:59:47",
-          "message": "feat(ErdosProblems/1098): link Lean proof of `center_finiteIndex` (#8829)"
-        },
-        {
-          "sha": "d9bd2a9570",
-          "date": "2026-12-08T11:59:46",
-          "message": "feat(Wikipedia/PierceBirkhoff): link Lean proof of `pierce_birkhoff_conjecture_dim_one` (#8827)"
-        },
-        {
-          "sha": "c21cc968d1",
-          "date": "2026-12-08T11:59:44",
-          "message": "feat(Wikipedia/BergeFulkersonConjecture): link Lean proof of `petersen` (#8826)"
-        },
-        {
-          "sha": "b1984db85b",
-          "date": "2026-12-08T11:59:42",
-          "message": "feat(ErdosProblems/1186): link Lean proofs of `van_der_waerden` and `probabilistic` (#8820)"
-        },
-        {
-          "sha": "c8ecdabe21",
-          "date": "2026-12-08T11:59:40",
-          "message": "feat(WrittenOnTheWallII/GraphConjecture17): link Lean proof of `conjecture17` (#8819)"
-        },
-        {
-          "sha": "a769979e1a",
-          "date": "2026-12-08T11:59:38",
-          "message": "feat(WrittenOnTheWallII/GraphConjecture5): link Lean proof of `conjecture5` (#8818)"
         }
       ]
     }

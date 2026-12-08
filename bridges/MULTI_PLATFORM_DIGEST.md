@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #19
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #20
 
-- **Updated (UTC):** `2026-12-08T15:27:42Z`
+- **Updated (UTC):** `2026-12-08T16:10:43Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,204,921` thms / `293,030` defs / `24,061,760` edges | `2026-12-08T13:45:51.621015+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,344` results across `1,770` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,346` results across `1,772` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-08` | `PALOMAR-2026-12-08-000056` | `high` | `qst-resolvent-monotones-complete-convertibility`, `abundant-factoring-sharp-exponents-and-endpoint`, `affine-subspace-even-quadratic` | OEIS A000224: solved cases of Ordowski's conjecture on the number of squares mod n |
+| `2026-12-08` | `PALOMAR-2026-12-08-000055` | `high` | `qst-resolvent-monotones-complete-convertibility`, `hypercube-two-parity-conjecture`, `jsp-000912-divisor-ratio-sum` | OEIS A091468: Stephan's formula for unlabeled alternating octopuses |
 | `2026-12-08` | `PALOMAR-2026-12-08-000054` | `high` | `three-gap-renyi-spectrum-v2`, `covering-spectral-gap-dichotomy`, `erdos-36-minimum-overlap` | The gap-vertex number of generalized Petersen graphs |
 | `2026-12-08` | `PALOMAR-2026-12-08-000053` | `high` | `hypercube-affine-statistics-infimum`, `hypercube-w4-single-edge-q5`, `affine-subspace-even-quadratic` | Universal Lower Bound for Tolerant Tverberg Numbers |
 | `2026-12-08` | `PALOMAR-2026-12-08-000052` | `high` | `lonely-runner-rational-witnesses`, `grid-nogo-combinatorial-certificates-v2`, `row-sums-method-not-theorem-v2` | Lonely runner conjecture (K = 18 companion): tight-orbit lifting, prime two-layer equ |
@@ -30,8 +32,6 @@
 | `2026-12-08` | `PALOMAR-2026-12-08-000044` | `high` | `nearly-optimal-integer-roots-certificates`, `erdos-36-minimum-overlap`, `biased-graph-lorentzian-wall-chasm` | Some Generalizations of the Bridge and Torch Problem |
 | `2026-12-08` | `PALOMAR-2026-12-08-000043` | `high` | `erdos-36-minimum-overlap`, `erdos-101-four-collinear-barriers`, `discrete-integral-hardy-carleman-hilbert-opial-geometry` | Erdős 514: paths of entire functions and universal growth comparisons |
 | `2026-12-08` | `PALOMAR-2026-12-08-000042` | `high` | `conway-golay-srg-complement-quantum-antidistinguishability`, `positive-grassmannian-plucker-chasm`, `affine-subspace-cubic-universal-quarter-c55` | Weak Tiling Problem 4.2: a counterexample with sixty unit intervals |
-| `2026-12-08` | `PALOMAR-2026-12-08-000041` | `high` | `classical-lie-gauge-matching-chasm`, `immanant-matching-staircase-chasm`, `ac0-not-in-bqac0-qpoly-certificates` | Equation 677 Does Not Imply Equation 255 in General Magmas |
-| `2026-12-08` | `PALOMAR-2026-12-08-000040` | `high` | `covering-spectral-gap-dichotomy`, `alternating-product-free-kernels`, `higher-dim-sparse-rulers` | The Kolountzakis-Lev (2021) level-zero uniform-density problem has a negative answer |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
