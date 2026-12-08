@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2008.04827",
+  "title": "The 4-D Gaussian Random Vector Maximum Conjecture and the 3-D Simplex Mean Width Conjecture",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2008.04827",
+  "module": "OMAStatements.S_arxiv_2008_04827",
+  "file": "statements/arxiv-2008.04827.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2008.04827.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This latter conjecture is a long-standing open problem in convex geometry, which asserts that among all simplices inscribed into the three-dimensional unit Euclidean ball the regular simplex has the maximal mean width.\n\nWe prove the four-dimensional Gaussian random vector maximum conjecture. This conjecture asserts that among all centered Gaussian random vectors $X=(X_1,X_2,X_3,X_4)$ with $E[X_i^2]=1$, $1\\le i\\le 4$, the expectation $E[\\max(X_1,X_2,X_3,X_4)]$ is maximal if and only if all off-diagonal elements of the covariance matrix equal $-\\frac{1}{3}$. As a direct consequence, we resolve the three-dimensional simplex mean width conjecture. This latter conjecture is a long-standing open problem in convex geometry, which asserts that among all simplices inscribed into the three-dimensional unit Euclidean ball the regular simplex has the maximal mean width.",
+  "lean": "theorem main :\n    ∀ A : CorrelationMatrix,\n      (∀ B : CorrelationMatrix, meanMaximum B ≤ meanMaximum A) ↔\n      ∀ i j : Fin 4, i ≠ j → A.val i j = -(1 / 3 : ℝ)",
+  "solution": {
+    "problem_id": "arxiv-2008.04827",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166057",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-08T17:57:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:03:08Z"
+}

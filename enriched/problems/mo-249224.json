@@ -1,0 +1,36 @@
+{
+  "id": "mo-249224",
+  "title": "asymptotic with a very degenerate stationary phase",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/249224",
+  "module": "OMAStatements.S_mo_249224",
+  "file": "statements/mo-249224.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249224.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $f(x_1,x_2)\\in C^\\infty_c(\\mathbb R^2)$. I wonder how one may derive the asymptotic expansion of the following integral when the real paramter $\\lambda\\rightarrow \\infty$:\n\\begin{equation}\n\\int_{\\mathbb R^2}e^{i\\lambda x_1x_2(x_1+x_2)}f(x_1,x_2) dx_1 dx_2.\n\\end{equation}\nNote that the origin is the only critical point of the phase function $\\phi(x_1,x_2)=x_1x_2(x_1+x_2)$, but it is a very degenerate one as the Hessian matrix $\\big(\\frac{\\partial^2 \\phi}{\\partial x_i\\partial x_j}\\big)$ is zero at the origin. Actually, the Milnor number that describes the singularity of $\\phi$ at the origin is $4$.\n\n[EDIT: I have found an answer for this question myself. When the phase function $\\phi$ is as simple as stated above, the integral's asymptotic behavior can be written down in a clean manner. The real complexity shows up when there is some perturbation in the phase, that is, when the phase is of the form $\\Phi(x_1,x_2)=x_1x_2(x_1+x_2)+ax_1x_2+bx_1+cx_2$, with $a,b,c$ denoting the control parameters. In the latter case, an asymptotic $\\lambda$-expansion that is uniform in $a,b,c$ is very hard to get and seems not existent in the literature yet.]",
+  "lean": "theorem main : ∀ f : ℝ × ℝ → ℂ, ContDiff ℝ (⊤ : ℕ∞) f → HasCompactSupport f →\n    ∃ C : ℝ, ∀ lam : ℝ, 0 < lam →\n      ‖∫ p : ℝ × ℝ, Complex.exp (Complex.I * ((lam * (p.1 * p.2 * (p.1 + p.2)) : ℝ) : ℂ)) * f p‖\n        ≤ C * lam ^ (-(2 / 3 : ℝ))",
+  "solution": {
+    "problem_id": "mo-249224",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228384",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T17:57:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:03:06Z"
+}

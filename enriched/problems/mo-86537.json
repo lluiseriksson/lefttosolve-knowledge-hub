@@ -1,0 +1,37 @@
+{
+  "id": "mo-86537",
+  "title": "An elementary linear algebra problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/86537",
+  "module": "OMAStatements.S_mo_86537",
+  "file": "statements/mo-86537.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-86537.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a field, and let $E$ be the algebra of $n\\times n$ matrices over $K$. Let $V_0$ and $V_1$ be the (left) $E$-modules of matrices of size $n\\times n_0$ and $n\\times n_1$. Let $W \\subseteq V_0$ be a $K$-linear subspace, and define\n$$\\overline W := \\{ v\\in V_0 \\:|\\: f(v)\\in f(W) \\mbox{ for all } f\\in \\mathrm{Hom}_E(V_0,V_1) \\} $$\nIs there a method to compute $\\overline W$? More precisely: \n\n Given a $K$-basis $w_1,\\ldots,w_s$ of $W$, is there an algorithm that produces a $K$-basis of $\\overline W$?\n\nThis problem arises in the computation of certain cohomology groups attached to abelian varieties over number fields. In practice, the relevant fields are $K = \\mathbb Q$ and $K = \\mathbb Q_\\ell$. Here are a few loose remarks: \n\n(0) The problem is only interesting if the inequalities $0 < n_1 < n_0$ hold.\n\n(1) One can always assume that $W$ generates $V_0$ as an $E$-module. Instead of a basis of $\\overline W$, one can also ask for a finite list of $E$-module homomorphisms $f_i:V_0\\to V_1$ which cut $\\overline W$ out. Such homomorphisms are given by $n_0\\times n_1$-matrices. \n\n(2) The problem depends on the field $K$, in the sense that the formation of $\\overline W$ does not in …",
+  "lean": "theorem main :\n    ∀ (K : Type*) [Field K] (n n₀ n₁ : ℕ) (W : Submodule K (Matrix (Fin n) (Fin n₀) K)),\n      (n₀ ≤ n₁ → closure n₁ W = (W : Set (Matrix (Fin n) (Fin n₀) K))) ∧\n      (n₁ = 0 → closure n₁ W = Set.univ)",
+  "solution": {
+    "problem_id": "mo-86537",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228084",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T17:44:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T18:03:12Z"
+}
