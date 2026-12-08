@@ -1,0 +1,36 @@
+{
+  "id": "mo-491457",
+  "title": "Selecting Frobenius elements for CM elliptic curves via congruence conditions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/491457",
+  "module": "OMAStatements.S_mo_491457",
+  "file": "statements/mo-491457.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491457.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E/\\mathbb{Q}$ be an elliptic curve with complex multiplication (CM) defined over $\\mathbb{Q}$. For a prime $p$ of good reduction, the Frobenius endomorphism $\\pi_p \\in \\mathcal{O}_K$ (where $K$ is the CM field) satisfies the characteristic equation\n$$\nx^2 + a_p x + p = 0,\n$$\nand has norm $N(\\pi_p) = p$. Among the two roots of this equation (which are algebraic integers of norm $p$), only one corresponds to the Frobenius element, and we want to select the correct one.\n\nIn the specific case of $E : y^2 = x^3 - x$, which has CM by $\\mathbb{Z}[i]$, the correct choice of $\\pi_p$ for ordinary primes $p$ is determined by the congruence condition\n$$\n\\pi_p \\equiv 1 \\pmod{2(1+i)},\n$$\ntogether with $N(\\pi_p) = p$. This uniquely selects $\\pi_p$, and we then have\n$$\n|E(\\mathbb{F}_p)| = N(\\pi_p - 1).\n$$\n\nMy question is: In the general case of a CM elliptic curve $E/\\mathbb{Q}$, is there an analogous congruence condition (modulo a suitable ideal in $\\mathcal{O}_K$) that selects the correct root $\\pi_p \\in \\mathcal{O}_K$ with $N(\\pi_p) = p$, such that\n$$\n|E(\\mathbb{F}_p)| = N(\\pi_p - 1)?\n$$",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → p % 4 = 1 →\n    ∃! π : GaussianInt, π.norm = p ∧ (2 * (1 + Zsqrtd.sqrtd) : GaussianInt) ∣ π - 1",
+  "solution": {
+    "problem_id": "mo-491457",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228085",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T15:40:38.718902+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T15:51:38Z"
+}

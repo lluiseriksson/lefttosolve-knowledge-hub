@@ -1,0 +1,36 @@
+{
+  "id": "mo-339783",
+  "title": "Maximally nodal degree 6 Fano threefolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/339783",
+  "module": "OMAStatements.S_mo_339783",
+  "file": "statements/mo-339783.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339783.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a complete intersection of a quadric and a cubic in $\\mathbb{P}^5$. In the smooth case it is a so-called Fano threefold of index one and degree six.\n\nI would like to consider the case when $X$ has only ordinary double points as singularities. The question is: what's maximal number of ordinary double points that $X$ can have?\n\nHere is a lower bound. The threefold $X$ defined by the following two equations\n$$\nx_0^2 + x_1^2 + x_2^2 - x_3^2 - x_4^2 - x_5^2 = (x_0 + x_1 + x_2 - x_3 - x_4 - x_5)^2\n$$\n$$\nx_0^3 + x_1^3 + x_2^3 - x_3^3 - x_4^3 - x_5^3 = (x_0 + x_1 + x_2 - x_3 - x_4 - x_5)^3\n$$\nhas $34$ ordinary double points. (I found these by projecting a $5$-dimensional Segre cubic with $35$ ordinary double points from one of them.) The singularities are located at points $[x_0, ..., x_5]$ such that all $x_i$'s are $0$ or $1$, and the number of $1$'s among $x_0, x_1, x_2$ is either equal to or one more than the number of $1$'s among $x_3, x_4, x_5$.\n\nCan there be more than $34$?\n\nAnother question: is $X$ necessarily a rational variety when the number of ordinary double points is large enough?",
+  "lean": "theorem main :\n    (∀ b, Listed b →\n      eval (pt b) F = 0 ∧ eval (pt b) G = 0 ∧\n        ∀ i j, eval (pt b) (pderiv i F) * eval (pt b) (pderiv j G) -\n          eval (pt b) (pderiv j F) * eval (pt b) (pderiv i G) = 0) ∧\n    Nat.card {b // Listed b} = 34 ∧\n    ∀ b b', Listed b → Listed b' → ∀ c : ℂ, pt b' = c • pt b → b' = b",
+  "solution": {
+    "problem_id": "mo-339783",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228091",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T15:40:43.369445+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T15:51:40Z"
+}

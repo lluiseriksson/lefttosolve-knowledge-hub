@@ -1,8 +1,262 @@
 {
-  "updated_utc": "2026-12-08T15:41:11Z",
-  "cycle": 485,
-  "count": 12717,
+  "updated_utc": "2026-12-08T15:55:02Z",
+  "cycle": 486,
+  "count": 12727,
   "items": [
+    {
+      "problem_id": "mo-339783",
+      "title": "Maximally nodal degree 6 Fano threefolds",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T15:40:43.369445+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228091",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_339783",
+      "proofFile": "proofs/mo-339783.lean",
+      "lean_preview": "theorem main :\n    (∀ b, Listed b →\n      eval (pt b) F = 0 ∧ eval (pt b) G = 0 ∧\n        ∀ i j, eval (pt b) (pderiv i F) * eval (pt b) (pderiv j G) -\n          eval (pt b) (pderiv j F) * eval (pt b) (pderiv i G) = 0) ∧\n    Nat.card {b // Listed b} = 34 ∧\n    ∀ b b', Listed b → Listed b' → ∀ c : ℂ, ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "special-function-complete-monotonicity-geometry",
+        "erdos128-matching-intersection",
+        "hitting-time-index-certificates",
+        "coding-theory-delsarte-ml-geometry",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "erdos-1033-triangle-degree-sum"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 90
+    },
+    {
+      "problem_id": "Green21.green_21.variants.milicevic",
+      "title": "Ben Green's Open Problem 21 — milicevic",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T15:40:41.461893+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227941",
+      "fields": [
+        "Combinatorics",
+        "Number Theory"
+      ],
+      "difficulty": 47,
+      "module": "FormalConjectures.GreensOpenProblems.«21»",
+      "proofFile": "proofs/Green21.green_21.variants.milicevic.lean",
+      "lean_preview": "theorem green_21.variants.milicevic : ∀ k : ℕ, ∃ K : ℕ, ∀ r : ℕ, 0 < r →\n    ∀ a : Fin k → ZMod (2 ^ r), ∃ col : ZMod (2 ^ r) → Fin K,\n      ∀ x : Fin k → ZMod (2 ^ r), (∀ i j, col (x i) = col (x j)) →\n        ∑ i, a i * x i = 0 → ∀ i, 2 ^ (r - maxDepth a) ∣ (x i).val",
+      "open_steps_remaining": [
+        "Green21.green_21.variants.milicevic.R1.H1",
+        "Green21.green_21.variants.milicevic.R1.H2"
+      ],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "chromatic",
+        "colouring",
+        "np",
+        "ring"
+      ],
+      "matched_repos": [
+        "all-r-lorentz-kkt-hamming-turan",
+        "green-problem-22-certified-ramsey-v2",
+        "iterated-sum-product-dimension-v2",
+        "jrs-antidistinguishability-all-n",
+        "jsp-000465-compactness-disproof",
+        "non-tracial-kms-ancilla-collapse-ricci"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 115
+    },
+    {
+      "problem_id": "RamanujanTau.lehmer_ramanujan_tau.R1.H4.R1.H2.R1.H2.R2.H1",
+      "title": "Step H1 of RamanujanTau.lehmer_ramanujan_tau.R1.H4.R1.H2.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T15:40:40.342346+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228050",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_RamanujanTau_lehmer_ramanujan_tau_R1_H4_R1_H2_R1_H2_R2",
+      "proofFile": "proofs/RamanujanTau.lehmer_ramanujan_tau.R1.H4.R1.H2.R1.H2.R2.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "prime",
+        "ramanujan"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "ramanujan-fp-nullity-isogeny"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "mo-491457",
+      "title": "Selecting Frobenius elements for CM elliptic curves via congruence conditions",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T15:40:38.718902+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228085",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_491457",
+      "proofFile": "proofs/mo-491457.lean",
+      "lean_preview": "theorem main : ∀ p : ℕ, p.Prime → p % 4 = 1 →\n    ∃! π : GaussianInt, π.norm = p ∧ (2 * (1 + Zsqrtd.sqrtd) : GaussianInt) ∣ π - 1",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "elliptic",
+        "frobenius",
+        "ideal",
+        "prime"
+      ],
+      "matched_repos": [
+        "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
+        "nonabelian-frobenius-seidel-equiangular-lines",
+        "vinogradov-two-source-extractors-certificates",
+        "curve-isoperimetric-csf-geometry",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "gaussian-elliptic-wick-spectral-turan"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 138
+    },
+    {
+      "problem_id": "oeis-a352057.R1.H1.R1.H3.R1.H1",
+      "title": "Step H1 of oeis-a352057.R1.H1.R1.H3",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T15:37:32.038242+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228016",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a352057_R1_H1_R1_H3_R1",
+      "proofFile": "proofs/oeis-a352057.R1.H1.R1.H3.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "Green14.W_3_15.R2.H2.R2.H3.R1.H4.R9.H1.R9.H1",
+      "title": "Step H1 of Green14.W_3_15.R2.H2.R2.H3.R1.H4.R9.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T15:37:31.923054+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227979",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Green14_W_3_15_R2_H2_R2_H3_R1_H4_R9_H1_R9",
+      "proofFile": "proofs/Green14.W_3_15.R2.H2.R2.H3.R1.H4.R9.H1.R9.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "Erdos114.erdos_114.R1.H2.R1.H3.R1.H3",
+      "title": "Step H3 of Erdos114.erdos_114.R1.H2.R1.H3",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T15:37:31.424026+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226327",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos114_erdos_114_R1_H2_R1_H3_R1",
+      "proofFile": "proofs/Erdos114.erdos_114.R1.H2.R1.H3.R1.H3.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "jsp-000656-list-chromatic-random",
+        "erdos-101-four-collinear-barriers",
+        "erdos-1053-multiperfect-smoothness-barriers",
+        "erdos-1056-factorial-congruences",
+        "erdos-1159-projective-blocking-caps",
+        "erdos-12-divisibility-barriers"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 64
+    },
+    {
+      "problem_id": "Green14.W_3_15.R2.H2.R2.H3.R1.H4.R9.H2.R9.H4",
+      "title": "Step H4 of Green14.W_3_15.R2.H2.R2.H3.R1.H4.R9.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T15:37:30.929536+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227968",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Green14_W_3_15_R2_H2_R2_H3_R1_H4_R9_H2_R9",
+      "proofFile": "proofs/Green14.W_3_15.R2.H2.R2.H3.R1.H4.R9.H2.R9.H4.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "mo-159431",
+      "title": "MLRP of random variables and order statistics",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T15:37:30.524421+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142178",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_159431",
+      "proofFile": "proofs/mo-159431.lean",
+      "lean_preview": "theorem main :\n    ∀ (N : ℕ) (f : Fin N → ℝ → ℝ),\n      (∀ i x, 0 < f i x) →\n      (∀ i, Integrable (f i)) →\n      (∀ i, ∫ x : ℝ, f i x = 1) →\n      (∀ i j : Fin N, i < j → StrictMLRP (f i) (f j)) →\n      ∀ i j : Fin N, i < j → ∀ r s : Fin N, r < s →\n        rankProb f i r / rankProb f i s > rankPro",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "monotone"
+      ],
+      "matched_repos": [
+        "jsp-000419-random-poly-max",
+        "monotone-splitting-cayley-geometry",
+        "paper152-monotone-crossing-extremality-rydberg",
+        "permanent-determinant-tensor-rank-chasm",
+        "sharp-costs-semigroups-forgotten-order-v2",
+        "hypercube-statistics-q5"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
     {
       "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R1.H1.R41.H1",
       "title": "Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H3.R1.H1",
@@ -183119,6 +183373,39 @@
       ],
       "top_repo_score": 5,
       "priority_score": 93
+    },
+    {
+      "problem_id": "mo-216313",
+      "title": "Using compactness method to prove the existence of a pathwise solution to an SPDE",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T09:50:36.897162+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205602",
+      "fields": [
+        "Probability",
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_216313",
+      "proofFile": "proofs/mo-216313.lean",
+      "lean_preview": "theorem main : ∀ {Ω E : Type*} [MeasurableSpace Ω],\n    ∀ (μ : Measure Ω) [MetricSpace E] [MeasurableSpace E] [BorelSpace E]\n      [SecondCountableTopology E] [Nonempty E],\n    (u : ℕ → Ω → E) → (Sol : Ω → E → Prop) → (∀ n, Measurable (u n)) →\n    (∀ᵐ w ∂μ, ∀ s : ℕ → ℕ, StrictMono s → ∃ r : ℕ → ℕ, S",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp"
+      ],
+      "matched_repos": [
+        "row-sums-method-not-theorem-v2",
+        "affine-subspace-even-quadratic",
+        "pde-semigroup-robin-blowup-timestepping",
+        "unitary-multiplicative-finite-free-info",
+        "quantum-k-subcritical-convergence",
+        "ac0-not-in-bqac0-qpoly-certificates"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
     },
     {
       "problem_id": "mo-441200",

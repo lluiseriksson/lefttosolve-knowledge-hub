@@ -1,0 +1,36 @@
+{
+  "id": "mo-159431",
+  "title": "MLRP of random variables and order statistics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/159431",
+  "module": "OMAStatements.S_mo_159431",
+  "file": "statements/mo-159431.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-159431.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have $N$ independent random variables $X_1, \\cdots, X_N$ drawn from $f_1 > \\cdots > f_N$ where $f_i > f_j$ indicates that $f_i$ and $f_j$ satisfy the monotone likelihood ratio property (MLRP). That is, $\\forall a<b$ $$ \\frac{f_j (a)}{f_j (b)} > \\frac{f_i(a)}{f_i(b)}$$.\n\nNow suppose that for every realization of the random variables $x_1, \\cdots, x_n$ we construct a statistic $O_i$ containing the rank order position of each variable. That is, if we have $N=4$ $x_1= 100$ $x_2= 5$ $x_3= 99$ $x_4 = 2$ then $o_1 = 1$ $o_2 = 3$ $o_3 = 2$ $o_4 = 4$. \n\nIs it true that for $i<j$ $O_i>O_j$ in the MLRP sense? I have a feeling that if it's true it must be known in the stats/probability literature. \n\nThanks a lot.",
+  "lean": "theorem main :\n    ∀ (N : ℕ) (f : Fin N → ℝ → ℝ),\n      (∀ i x, 0 < f i x) →\n      (∀ i, Integrable (f i)) →\n      (∀ i, ∫ x : ℝ, f i x = 1) →\n      (∀ i j : Fin N, i < j → StrictMLRP (f i) (f j)) →\n      ∀ i j : Fin N, i < j → ∀ r s : Fin N, r < s →\n        rankProb f i r / rankProb f i s > rankProb f j r / rankProb f j s",
+  "solution": {
+    "problem_id": "mo-159431",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142178",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T15:37:30.524421+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T15:51:44Z"
+}

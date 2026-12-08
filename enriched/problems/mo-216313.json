@@ -1,0 +1,37 @@
+{
+  "id": "mo-216313",
+  "title": "Using compactness method to prove the existence of a pathwise solution to an SPDE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/216313",
+  "module": "OMAStatements.S_mo_216313",
+  "file": "statements/mo-216313.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-216313.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For given initial data $u_0\\in H^k$ for some $k$, I want to prove the existence of solution to some PDE with multiplicative white noise. I modify the SPDE by regularizing it and then use the compactness method(finding a subsequence) to obtain the solution. What I want to prove is that for $a.e.\\omega\\in\\Omega$, there is a $$u(\\omega,t,x)\\in C([0,T]; H^k)\\ for\\ some\\ T>0.$$ \n\nLet us consider the pathwise solution. I mean, the stochastic basis is given in advance.\n\nEven though for fixed $\\omega\\in\\Omega$, I have found one subsequence of the approximate solution which is strong convergence in the space and time variables, i.e, strong convergence in $x$ and $t$, I can not obtain that for $a.e.\\omega\\in\\Omega$, there is a solution because for different $\\omega\\in\\Omega$, the convergent subsequence is different.\n\nSo, what condition should be verified to obtain that for $a.e.\\omega\\in\\Omega$, there is a solution $u(\\omega,t,x)$?",
+  "lean": "theorem main : ∀ {Ω E : Type*} [MeasurableSpace Ω],\n    ∀ (μ : Measure Ω) [MetricSpace E] [MeasurableSpace E] [BorelSpace E]\n      [SecondCountableTopology E] [Nonempty E],\n    (u : ℕ → Ω → E) → (Sol : Ω → E → Prop) → (∀ n, Measurable (u n)) →\n    (∀ᵐ w ∂μ, ∀ s : ℕ → ℕ, StrictMono s → ∃ r : ℕ → ℕ, StrictMono r ∧\n      ∃ x, Tendsto (fun n => u (s (r n)) w) atTop (𝓝 x)) →\n    (∀ᵐ w ∂μ, ∀ (s : ℕ → ℕ) (x : E), StrictMono s →\n      Tendsto (fun n => u (s n) w) atTop (𝓝 x) → Sol w x) →\n    (∀ᵐ w ∂μ, ∀ x y, Sol w x → Sol w y → x = y) →\n    ∃ U : Ω → E, AEMeasurable U μ ∧ ∀ᵐ w ∂μ, Sol w (U w) ∧\n      Tendsto (fun n => u n w) atTop (𝓝 (U w))",
+  "solution": {
+    "problem_id": "mo-216313",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205602",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:50:36.897162+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T15:51:47Z"
+}
