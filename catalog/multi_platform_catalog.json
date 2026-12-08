@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-08T12:50:07Z",
-  "cycle": 15,
+  "updated_utc": "2026-12-08T13:29:00Z",
+  "cycle": 16,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,47 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2340,
+        "results": 2341,
         "projects": 1767
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000051",
+          "title": "Transferring Turán densities and extremal structures to single forbidden hypergraphs",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "xliu2022/singleton-transfer-lean",
+          "trust": "high",
+          "published_at": "2026-12-08T12:53:36Z",
+          "abstract": "Given a nonempty finite family of r-uniform hypergraphs with edges, r at least three, the same single forbidden hypergraph realizes the transformed Turán density, the canonical homeomorphism of extremal limit spaces, recovery and lifting of finite near-extremal graphs, and equali",
+          "theorem_names": [
+            "SingletonTransfer.StructureRegistry.structural_transfer",
+            "SingletonTransfer.StructureRegistry.stability_spectrum"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "extremal",
+            "graph",
+            "hypergraph",
+            "ring",
+            "turán"
+          ],
+          "matched_repos": [
+            "paper138-pinwheel-pspace-density-gate-lifting",
+            "three-gap-renyi-spectrum-v2",
+            "hypercube-w4-single-edge-q5",
+            "immanant-hurwitz-stability",
+            "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+            "extremal-polynomial-approximation-geometry"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-08-000050",
@@ -1445,37 +1482,6 @@
           ],
           "top_repo_score": 6,
           "priority_score": 53
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000012",
-          "title": "A counterexample to the k = 4 case of Yuster's directed cycle conjecture",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "wispiANt/lean-proofs",
-          "trust": "high",
-          "published_at": "2026-12-08T02:22:43Z",
-          "abstract": "There is a finite loopless digraph D in which the minimum number of arcs meeting every directed 4-cycle exceeds twice the maximum number of pairwise arc-disjoint directed 4-cycles. This disproves the k = 4 case of Yuster's Conjecture 1.5. The original proof constructs a finite-fi",
-          "theorem_names": [
-            "YusterC4.disproof"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "graph",
-            "ring"
-          ],
-          "matched_repos": [
-            "alon-tarsi-short-cycle-cover",
-            "erdos-36-minimum-overlap",
-            "covering-spectral-gap-dichotomy",
-            "finite-field-affine-stats-2d-fiber-c57"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 86
         }
       ]
     },
@@ -3757,44 +3763,44 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "9923c3c6c8",
+          "date": "2026-12-08T11:58:59",
+          "message": "feat(WrittenOnTheWallII/GraphConjecture13): link Lean proof of `conjecture13` (#8784)"
+        },
+        {
+          "sha": "1752233a47",
+          "date": "2026-12-08T11:58:57",
+          "message": "feat(WrittenOnTheWallII/GraphConjecture33): link Lean proof of `conjecture33` (#8783)"
+        },
+        {
+          "sha": "8b8da7332a",
+          "date": "2026-12-08T11:58:55",
+          "message": "feat(WrittenOnTheWallII/GraphConjecture25): link Lean proof of `conjecture25` (#8782)"
+        },
+        {
+          "sha": "c7a37c984e",
+          "date": "2026-12-08T11:58:52",
+          "message": "feat(Wikipedia/MinimalPrime): link Lean proofs of `base_ten_minimal_primes_eq` and `base_ten_minimal_primes_ca"
+        },
+        {
+          "sha": "7618d18e78",
+          "date": "2026-12-08T11:58:50",
+          "message": "feat(Wikipedia/SmithNumber): link Lean proof of `mcdaniel_infinitely_many_smith_numbers` (#8779)"
+        },
+        {
+          "sha": "56d1ea5a0a",
+          "date": "2026-12-08T11:58:47",
+          "message": "feat(Arxiv/2607.05349): link Lean proofs of `hasFiniteConcentration_of_hasMicroscopicWeighting` and `hasMicros"
+        },
+        {
+          "sha": "7aa1acc92d",
+          "date": "2026-12-08T11:58:45",
+          "message": "feat(ErdosProblems/264): link Lean proofs of `ko_tao_neg` and `parts.i` (#8777)"
+        },
+        {
           "sha": "03c457b2fc",
           "date": "2026-12-08T11:58:43",
           "message": "feat(Wikipedia/PetersenColoringConjecture): link Lean proof of `normal_five_edge_coloring` (#8776)"
-        },
-        {
-          "sha": "5fceaa77cd",
-          "date": "2026-12-08T11:58:41",
-          "message": "feat(Arxiv/2605.12342): link Lean proofs of `rank_3_3`, `rank_4_3`, `rank_4_4` (#8775)"
-        },
-        {
-          "sha": "a1277e97fa",
-          "date": "2026-12-08T11:58:39",
-          "message": "feat(Wikipedia/GaussCircleProblem): link Lean proof of `exact_form_floor` (#8698)"
-        },
-        {
-          "sha": "d061a3a6bc",
-          "date": "2026-12-08T11:58:37",
-          "message": "feat(Wikipedia/GaussCircleProblem): link Lean proof of `error_le` (#8693)"
-        },
-        {
-          "sha": "923cc46c97",
-          "date": "2026-12-08T11:58:35",
-          "message": "feat(Wikipedia/GaussCircleProblem): link Lean proof of `error_not_isLittleO` (#8381)"
-        },
-        {
-          "sha": "0215257029",
-          "date": "2026-12-08T11:58:33",
-          "message": "feat(Wikipedia/ColossallyAbundantNumber): link Lean proofs of `encard_colossallyAbundant_maximizers_le_four` a"
-        },
-        {
-          "sha": "d8346a0220",
-          "date": "2026-12-08T11:58:31",
-          "message": "feat(Wikipedia/DirichletDivisorProblem): link Lean proofs of `divisor_error_dirichlet` and `divisor_error_hard"
-        },
-        {
-          "sha": "a75bd3f4e3",
-          "date": "2026-12-08T11:58:29",
-          "message": "feat(Wikipedia/ColossallyAbundantNumber): link a Lean proof of `infinite_colossallyAbundant` (#8348)"
         }
       ]
     }
