@@ -1,0 +1,36 @@
+{
+  "id": "mo-409505",
+  "title": "Irreducibility in a category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/409505",
+  "module": "OMAStatements.S_mo_409505",
+  "file": "statements/mo-409505.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409505.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is the \"minimal\" categorical structure necessary to define the notion of a \"prime\" or \"irreducible\" object in a category that would correspond to the idea of irreducibility (up to \"unit\" objects and permutation) arising in such diverse places as modules, natural numbers, ideal theory etc.?",
+  "lean": "theorem main : ∀ (t : C → C → C) (e : C),\n    (∀ {A B D E}, Nonempty (A ≅ B) → Nonempty (D ≅ E) → Nonempty (t A D ≅ t B E)) →\n    (∀ A B D, Nonempty (t (t A B) D ≅ t A (t B D))) →\n    (∀ A, Nonempty (t e A ≅ A)) →\n    (∀ A B, Nonempty (t A B ≅ t B A)) →\n    ∃ m : CommMonoid (Quotient (isoRel C)), letI := m;\n      let unitObj := fun A => ∃ B, Nonempty (t A B ≅ e)\n      let factor := fun A D => ∃ B, Nonempty (D ≅ t A B)\n      (1 = cl e) ∧ (∀ A B, cl A * cl B = cl (t A B)) ∧\n      (∀ A, IsUnit (cl A) ↔ unitObj A) ∧\n      (∀ A D, cl A ∣ cl D ↔ factor A D) ∧\n      (∀ P, Irreducible (cl P) ↔ ¬unitObj P ∧ ∀ A B, Nonempty (P ≅ t A B) → unitObj A ∨ unitObj B) ∧\n      (∀ P, (¬IsUnit (cl P) ∧ ∀ a b, cl P ∣ a*b → cl P ∣ a ∨ cl P ∣ b) ↔\n        ¬unitObj P ∧ ∀ A B, factor P (t A B) → factor P A ∨ factor P B)",
+  "solution": {
+    "problem_id": "mo-409505",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228966",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T19:42:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:46:40Z"
+}

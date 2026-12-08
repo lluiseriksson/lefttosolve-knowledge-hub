@@ -1,0 +1,36 @@
+{
+  "id": "mo-385900",
+  "title": "Convolution of Wiener measure and measure on $W_0^{1,2}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/385900",
+  "module": "OMAStatements.S_mo_385900",
+  "file": "statements/mo-385900.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385900.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ by a process adapted to the filtration of a standard Brownian motion. Suppose that the Doleans Dade martingale exists and is a martingale. $F$ is a measure on $W_0^{1,2}$, call it $\\nu$. Let $\\mu_0$ be the standard Wiener measure on $C[0,T]$ and by Girsanov let $\\mu^\\ast=M(T)\\mu_0$ be the measure on $C[0,T]$ given by Girsanov. Define the map\n\n$$f:C[0,T]\\times W_0^{1,2}[0,T]\\to C[0,T]$$\n\nby $$f(\\phi,\\psi)=\\phi+\\psi. $$\n\nThen is the pushforward measure $\\mu$ defined by\n\n$$\\mu(A):=(\\mu_0,\\nu)(f^{-1}(A))$$\n\nfor Borel $A\\subset C[0,T]$ the measure $$\\mu=\\mu^\\ast?$$\n\nThis seems very reasonable, I would like a reference if possible, or disproof.",
+  "lean": "theorem main : ∀ (μ : Measure P) [IsProbabilityMeasure μ], μ.map inc = W →\n  (∫⁻ p, density (inc p) ∂μ) = 1 ∧\n  ((μ.prod (N.map drift)).map (fun p => p.1 + p.2)) ≠ μ.withDensity (fun p => density (inc p))",
+  "solution": {
+    "problem_id": "mo-385900",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-385900.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:57:59.861671+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:46:32Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-417515",
+  "title": "Existence of ground state solutions for the critical exponent",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/417515",
+  "module": "OMAStatements.S_mo_417515",
+  "file": "statements/mo-417515.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-417515.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been recently reading Kwong's paper on the uniqueness of positive solutions for the equation $\\Delta u-u+u^p=0$ in $\\mathbb{R}^n$.\n\nThe authors show that the above equation has a unique positive radial solution such that $u>0$ and $u'(r)<0$ under the assumption that $1<p<\\frac{n+2}{n-2}$ when $n\\geq 3.$\n\nI was wondering if this equation or its radial solutions have been studied in the case when $p=\\frac{n+2}{n-2}.$ In particular, can one expect to show the same result as Kwong in this case?",
+  "lean": "theorem main : ∀ n : ℕ, 3 ≤ n → ∃! u : ℝ → ℝ, Ground n u ∧ Function.Even u",
+  "solution": {
+    "problem_id": "mo-417515",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-417515.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:58:38.91972+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:46:26Z"
+}

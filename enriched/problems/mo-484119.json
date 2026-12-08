@@ -1,0 +1,36 @@
+{
+  "id": "mo-484119",
+  "title": "When does a lax monad morphism induce a functor between categories of algebras that preserves reflexive coequalisers?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/484119",
+  "module": "OMAStatements.S_mo_484119",
+  "file": "statements/mo-484119.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-484119.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be a monad on a category $\\mathbf C$. If $\\mathbf C$ is cocomplete, and the category of algebras $\\mathbf C^S$ admits reflexive coequalisers, then $\\mathbf C^S$ is cocomplete. Thus, it is existence of reflexive coequalisers that is the central question in establishing cocompleteness of categories of algebras. There are various theorems giving sufficient conditions for categories of algebras to admit reflexive coequalisers (for instance, see this nLab page). For the purposes of this question, let us assume that the categories involved are locally presentable, and the monads are accessible (i.e. preserve $\\kappa$-filtered colimits for some cardinal $\\kappa$).\n\nNow suppose we have a lax morphism of monads $(F, \\varphi) : (\\mathbf C, S) \\to (\\mathbf D, T)$, comprising a functor $F \\colon \\mathbf C \\to \\mathbf D$ and a natural transformation $\\varphi : TF \\Rightarrow SF$ satisfying compatibility conditions with the units and multiplications of $S$ and $T$. Recall that such morphisms induce functors $\\mathbf C^S \\to \\mathbf D^T$ between the categories of algebras that commute with the forgetful functors.\n\nQuestion. Are there reasonable sufficient conditions on a lax morphism of …",
+  "lean": "theorem main : ∀ [IsLocallyPresentable.{w} C] [IsLocallyPresentable.{w} D]\n    (S : Monad C) (T : Monad D)\n    [Functor.IsAccessible.{w} (S : C ⥤ C)] [Functor.IsAccessible.{w} (T : D ⥤ D)]\n    (F : C ⥤ D) (m : LaxMonadMorphism S T F)\n    [PreservesColimitsOfShape WalkingReflexivePair (S : C ⥤ C)]\n    [PreservesColimitsOfShape WalkingReflexivePair (T : D ⥤ D)]\n    [PreservesColimitsOfShape WalkingReflexivePair F],\n    PreservesColimitsOfShape WalkingReflexivePair m.algebraFunctor",
+  "solution": {
+    "problem_id": "mo-484119",
+    "handle": "Interne52105110",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228869",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T19:34:53.291054+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:46:42Z"
+}

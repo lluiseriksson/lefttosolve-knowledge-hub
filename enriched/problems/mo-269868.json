@@ -1,0 +1,37 @@
+{
+  "id": "mo-269868",
+  "title": "Does the Fourier transform preserve the separation property?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/269868",
+  "module": "OMAStatements.S_mo_269868",
+  "file": "statements/mo-269868.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269868.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The space of Schwartz functions on the plane is denoted by $\\mathcal{S}$.\nThe usual multiplication and the convolution multiplication on $\\mathcal{S}$ are denoted by $m_1$ and $m_2$, respectively.\n\nThe Fourier transform $\\mathcal{F}$ on $\\mathcal{S}$ give a bijective correspondence between the $m_1$-subalgebras of $\\mathcal{S}$ and $m_2$- subalgebras of $\\mathcal{S}$.\n\nWe say that a subset $A$ of $\\mathcal{S}$ separates compact subsets of $\\mathbb{R}^2$ if for every disjoint compact set $K_1,K_2, \\ldots,K_n$, there exist a function $f\\in A$ such that $f(K_i) \\cap f(K_j)$ is null, for $i\\neq j$.\n\n Is it true to say that the Fourier transform gives a bijective correspondence between separating $m_1$-subalgebras of $\\mathcal{S}$ and its $m_2$ separating subalgebras?\n\nThe question is motivated by the following post:\n\nAre these function spaces appropriate to be considered as the domain of certain differential operator?",
+  "lean": "theorem main :\n    (∀ A : Set SPlane, IsM1Subalgebra A →\n      (SeparatesCompacts A ↔ SeparatesCompacts ((𝓕 : SPlane → SPlane) '' A))) ∧\n    (∀ B : Set SPlane, IsM2Subalgebra B →\n      (SeparatesCompacts B ↔ SeparatesCompacts ((𝓕⁻ : SPlane → SPlane) '' B)))",
+  "solution": {
+    "problem_id": "mo-269868",
+    "handle": "Interne52105110",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228904",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T19:29:55.399087+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:46:08Z"
+}

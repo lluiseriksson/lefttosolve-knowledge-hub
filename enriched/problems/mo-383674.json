@@ -1,0 +1,36 @@
+{
+  "id": "mo-383674",
+  "title": "Which stationary varifolds have non-integer density?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/383674",
+  "module": "OMAStatements.S_mo_383674",
+  "file": "statements/mo-383674.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-383674.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A central object in geometric measure theory are the generalised, and weakly defined minimal surfaces called stationary varifolds. Let me recall some definitions. Given an open subset $U \\subset \\mathbf{R}^{n+k}$,\n\n• an $n$-dimensional rectifiable varifold is a pair $V = (M,\\theta)$ consisting of an $n$-rectifiable subset $M \\subset U$ and a function $\\theta \\in L^1_{\\mathrm{loc}}(M;[0,\\infty))$, where the integrability is measured with respect to the restriction of the $n$-dimensional Hausdorff measure $\\mathcal{H}^n$ to $M$;\n\n• its mass is the Radon measure $\\lVert V \\rVert$ defined by $\\langle \\lVert V \\rVert , \\varphi \\rangle = \\int_{M \\cap U} \\varphi(x) \\theta(x) \\, \\mathrm{d} \\mathcal{H}^n(x)$ for all $\\varphi \\in C_c^1(U)$, and we may assume that $M = \\mathrm{spt} \\lVert V \\rVert$;\n\n• when the function $\\theta$ (also called the density function) takes integer values, then the varifold $V$ is called integral;\n\n• the varifold $V$ is called stationary if for the flow $(\\Phi_t)$ of any all compactly supported vector fields $X \\in C_c^1(U;\\mathbf{R}^{n+k})$, $\\frac{\\mathrm{d}}{\\mathrm{d} t}(\\Phi_t)_* \\lVert V \\rVert = 0$ at time $t = 0$, where $(\\Phi_t)_*$ denotes the …",
+  "lean": "theorem main : ∃ w : Fin 3 → ℝ → ℝ, (∃ d > (0:ℝ), ∀ i t, d ≤ w i t) ∧ (∀ i, Integrable (w i) len) ∧ stationary w ∧ ¬ ∃ m : Fin 3 → ℝ → ℝ, (∀ i, Integrable (m i) len) ∧ (∀ i, ∀ᵐ t ∂len, ∃ n : ℕ, m i t = n) ∧ (0 < ∫ t, m 0 t ∂len) ∧ stationary m",
+  "solution": {
+    "problem_id": "mo-383674",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-383674.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T07:57:55.736389+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:46:36Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-470174",
+  "title": "Cohomology of a differentiable stack: evaluation at a point",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/470174",
+  "module": "OMAStatements.S_mo_470174",
+  "file": "statements/mo-470174.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470174.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm reading these Behrend's notes on cohomology of stacks, and I can't get over a detail in the fourth page.\n\nLet $X_\\bullet=(X_1\\rightrightarrows X_0)$ be a Lie groupoid and let $\\mathcal{N}$ be its nerve. By applying the $k$-differential forms (contravariant) functor $\\Omega^k$ to the nerve $\\mathcal{N}$ we get a semicosimplicial abelian group\n\n$$\\Omega^q(X_0)\\rightrightarrows\\Omega^q(X_1) \\rightarrow\\rightrightarrows \\cdots$$\n\n(sorry I can't stack three arrows)\n\nthat induces a cochain complex in the usual way. The author calls this cochain complex the \"Cěch complex\" and its cohomologies are called the \"Cěch cohomologies\".\n\nA $2$-isomorphism $\\theta:f\\Rightarrow g$ between two morphisms of Lie groupoids $f,g:X_\\bullet\\to Y_\\bullet$ induces an homotopy between the Cěch complexes $$\\theta^\\ast:\\Omega^q(Y_{p+1})\\to \\Omega^q(X_{p})$$\ndefined as follows:\n\n$$(\\theta^\\ast\\omega)(\\phi_1,...,\\phi_{p}):=\\sum_{i=0}^p (-)^i\\omega((f(\\phi_1),...,f(\\phi_{i-1}),f(\\phi_{i-1})\\theta(\\phi_i)g(\\phi_{i+1}),g(\\phi_{i+1}),..,g(\\phi_p))$$\n\nI want to stress that in this definition, we are evaluating the differential forms at some precise points.\n\nUntil now everything is clear. Then the author basically …",
+  "lean": "theorem main : ∀ (C : Type u) [Category.{v} C] (F : Cᵒᵖ ⥤ AddCommGrpCat.{w})\n    (p : ℕ) (X Y : C) (h : Fin (p+1) → (X ⟶ Y)),\n    ∃ H : F.obj (op Y) ⟶ F.obj (op X), ∀ (T : C) (a : T ⟶ X),\n      H ≫ F.map a.op = ∑ i, ((-1 : ℤ) ^ i.val) • F.map ((a ≫ h i).op)",
+  "solution": {
+    "problem_id": "mo-470174",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-470174.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:58:55.699019+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:46:22Z"
+}

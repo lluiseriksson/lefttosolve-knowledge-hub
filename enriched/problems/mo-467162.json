@@ -1,0 +1,36 @@
+{
+  "id": "mo-467162",
+  "title": "Planar compact connected set whose boundary has a finite length is arcwise connected",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/467162",
+  "module": "OMAStatements.S_mo_467162",
+  "file": "statements/mo-467162.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467162.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K \\subset \\mathbb{R}^{2}$ be a compact connected set such that $\\mathcal{H}^{1}(\\partial K)<+\\infty$. Is $K$ arcwise connected?",
+  "lean": "theorem main :\n    ∀ K : Set (EuclideanSpace ℝ (Fin 2)),\n      IsCompact K → IsConnected K →\n      MeasureTheory.Measure.hausdorffMeasure 1 (frontier K) < ⊤ →\n      ∀ x ∈ K, ∀ y ∈ K, x ≠ y →\n        ∃ p : Path x y, Function.Injective p ∧ Set.range p ⊆ K",
+  "solution": {
+    "problem_id": "mo-467162",
+    "handle": "dynamicwebpaige",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228982",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T19:42:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:46:14Z"
+}

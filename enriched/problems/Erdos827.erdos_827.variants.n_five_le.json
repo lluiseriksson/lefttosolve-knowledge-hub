@@ -1,0 +1,347 @@
+{
+  "id": "Erdos827.erdos_827.variants.n_five_le",
+  "title": "Erdős Problem 827 — n five le",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 31,
+  "fame": 55,
+  "points": 14,
+  "ref": "https://www.erdosproblems.com/827",
+  "module": "FormalConjectures.ErdosProblems.«827»",
+  "file": "FormalConjectures/ErdosProblems/827.lean",
+  "line": 108,
+  "proofFile": "proofs/Erdos827.erdos_827.variants.n_five_le.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Martínez and Roldán-Pensado [MaRo15, Theorem 1.2] show that $n_5 \\leq 37$.",
+  "lean": "theorem erdos_827.variants.n_five_le : n 5 ≤ 37",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H2.R1.H4.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ {X S : Finset ℝ²}, InGeneralPosition (X : Set ℝ²) →\n  S ⊆ X → 17 ≤ S.card → ∀ (u v : ℝ² → ℝ) {A : ℝ}, 0 < A →\n  (∀ x ∈ S, u x * v x = 1) →\n  (∀ x y : ℝ², (u x-u y)^2+(v x-v y)^2 = A*dist x y^2) →\n  ∃ Y ⊆ X, Y.card = 5 ∧ HasDistinctCircumr"
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H2.R1.H4.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  let mult := fun (a : ℝ²) (T : Finset ℝ²) => ((X.powersetCard 3).filter (fun U => a ∈ U ∧\n      ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card\n  let N := ∑ a ∈ X, ∑"
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H2.R1.H4.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), InGeneralPosition (X : Set ℝ²) →\n  let apex := fun Q : Finset ℝ² => X.filter (fun a => a ∉ Q ∧\n    ∃ r : ℝ, ∃ b₁ b₂ b₃ b₄ : ℝ², Q = {b₁,b₂,b₃,b₄} ∧\n      OnCircleOfRadius {a,b₁,b₂} r ∧ OnCircleOfRadius {a,b₂,b₃} r ∧\n     "
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H2.R1.H4.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  let Def' := ∑ B ∈ X.powersetCard 2, (34 - ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ\n    ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧\n      ∃ r, OnCircle"
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1.R1.H4.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  let EX := ∑ a ∈ X, ∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),\n    (((X.powersetCard 3).filter (fun U => a ∈ U ∧\n      ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card "
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1.R1.H4.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), InGeneralPosition (X : Set ℝ²) →\n  let apex := fun Q : Finset ℝ² => X.filter (fun a => a ∉ Q ∧\n    ∃ r : ℝ, ∃ b₁ b₂ b₃ b₄ : ℝ², Q = {b₁,b₂,b₃,b₄} ∧\n      OnCircleOfRadius {a,b₁,b₂} r ∧ OnCircleOfRadius {a,b₂,b₃} r ∧\n     "
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1.R1.H4.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  let EX := ∑ a ∈ X, ∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),\n    (((X.powersetCard 3).filter (fun U => a ∈ U ∧\n      ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card "
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H1.R1.H2.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  let adj (P : Finset ℝ²) := ((((X.powersetCard 3).filter (P ⊆ ·)) ×ˢ\n    ((X.powersetCard 3).filter (P ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧\n      ∃ r, OnCircleOfRadius x.1 r "
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H1.R1.H2.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  let adj (P : Finset ℝ²) := ((((X.powersetCard 3).filter (P ⊆ ·)) ×ˢ\n    ((X.powersetCard 3).filter (P ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧\n      ∃ r, OnCircleOfRadius x.1 r "
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  ∀ a ∈ X, ∀ r : ℝ,\n  let F := ((X.erase a).powersetCard 2).filter (fun B => OnCircleOfRadius (insert a B) r)\n  13 ≤ F.card →\n  (∀ b c d : ℝ², b ≠ c → b ≠ d → c ≠ d →\n    {b,"
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  ∀ a ∈ X, ∀ r : ℝ,\n  let F := ((X.erase a).powersetCard 2).filter (fun B => OnCircleOfRadius (insert a B) r)\n  13 ≤ F.card → F.card ≤ 15 →\n  (∀ b c d : ℝ², b ≠ c → b ≠ d → c"
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  38 * (X.filter (fun x => x ∉ convexHull ℝ ((X.erase x : Finset ℝ²) : Set ℝ²))).card ≤\n    222 + ∑ B ∈ X.powersetCard 2, (34 - ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ\n     "
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  (∃ Y ⊆ X, Y.card = 5 ∧ HasDistinctCircumradii Y) ∨\n  23310 + 21 * (∑ B ∈ X.powersetCard 2, (34 - ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ\n    ((X.powersetCard 3).filter (B "
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  23310 + 21 * (∑ B ∈ X.powersetCard 2, (34 - ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ\n    ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧\n      ∃ r, OnCirc"
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  let EX := ∑ a ∈ X, ∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),\n    (((X.powersetCard 3).filter (fun U => a ∈ U ∧\n      ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card "
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  let T3 := X.powersetCard 3\n  let adj := ((T3 ×ˢ T3).filter fun x => x.2 ≠ x.1 ∧ (x.1 ∩ x.2).card = 2 ∧ ∃ r, OnCircleOfRadius x.1 r ∧ OnCircleOfRadius x.2 r).card\n  let E1 :"
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  let T3 := X.powersetCard 3\n  let adj := ((T3 ×ˢ T3).filter fun x => x.2 ≠ x.1 ∧ (x.1 ∩ x.2).card = 2 ∧ ∃ r, OnCircleOfRadius x.1 r ∧ OnCircleOfRadius x.2 r).card\n  let E1 :"
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  38 * (X.filter (fun x => x ∉ convexHull ℝ ((X.erase x : Finset ℝ²) : Set ℝ²))).card ≤\n    222 + ∑ B ∈ X.powersetCard 2, (34 - ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ\n     "
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  (∃ Y ⊆ X, Y.card = 5 ∧ HasDistinctCircumradii Y) ∨\n  23310 + 21 * (∑ B ∈ X.powersetCard 2, (34 - ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ\n    ((X.powersetCard 3).filter (B "
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  23310 + 21 * (∑ B ∈ X.powersetCard 2, (34 - ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ\n    ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧\n      ∃ r, OnCirc"
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  let EX := ∑ a ∈ X, ∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),\n    (((X.powersetCard 3).filter (fun U => a ∈ U ∧\n      ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card "
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H1.R1.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  let Def := ∑ B ∈ X.powersetCard 2, (34 - ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ\n    ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧\n      ∃ r, OnCircleO"
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H1.R1.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  let Def := ∑ B ∈ X.powersetCard 2, (34 - ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ\n    ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧\n      ∃ r, OnCircleO"
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H1.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  (∃ Y ⊆ X, Y.card = 5 ∧ HasDistinctCircumradii Y) ∨\n  778554 ≤ 46 * ((X.powersetCard 4).filter (fun Q => ¬ HasDistinctCircumradii Q)).card +\n    ∑ a ∈ X, ∑ T ∈ (X.powersetCa"
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H1.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  (∑ a ∈ X, ∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),\n    (((X.powersetCard 3).filter (fun U => a ∈ U ∧\n      ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card - 1)) +\n "
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H1.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  23310 + 21 * (∑ B ∈ X.powersetCard 2, (34 - ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ\n    ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧\n      ∃ r, OnCirc"
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  (∀ a ∈ X, ∀ r s : ℝ,\n    13 ≤ (((X.erase a).powersetCard 2).filter (fun B => OnCircleOfRadius (insert a B) r)).card →\n    13 ≤ (((X.erase a).powersetCard 2).filter (fun B ="
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H2.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), InGeneralPosition (X : Set ℝ²) →\n  ((X.powersetCard 4).filter (fun Q => ∃ a ∈ X, a ∉ Q ∧ ∃ r : ℝ, ∃ b₁ b₂ b₃ b₄ : ℝ²,\n      Q = {b₁, b₂, b₃, b₄} ∧ OnCircleOfRadius {a, b₁, b₂} r ∧ OnCircleOfRadius {a, b₂, b₃} r ∧\n      On"
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H2.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  ∑ a ∈ X, (((X.erase a).powersetCard 4).filter (fun Q => ∃ r : ℝ, ∃ b₁ b₂ b₃ b₄ : ℝ²,\n      Q = {b₁, b₂, b₃, b₄} ∧ OnCircleOfRadius {a, b₁, b₂} r ∧ OnCircleOfRadius {a, b₂, "
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  38 * (X.filter (fun x => x ∉ convexHull ℝ ((X.erase x : Finset ℝ²) : Set ℝ²))).card ≤\n    222 + ∑ B ∈ X.powersetCard 2, (34 - ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ\n     "
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  23310 + 21 * (∑ B ∈ X.powersetCard 2, (34 - ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ\n    ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧\n      ∃ r, OnCirc"
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  17 ≤ (X.filter (fun x => x ∉ convexHull ℝ ((X.erase x : Finset ℝ²) : Set ℝ²))).card →\n  413 ≤ ∑ B ∈ X.powersetCard 2, (34 - ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ\n    ((X"
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  23310 + 21 * (∑ B ∈ X.powersetCard 2, (34 - ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ\n    ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧\n      ∃ r, OnCirc"
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  23310 ≤ ∑ a ∈ X, ∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),\n    (((X.powersetCard 3).filter (fun U => a ∈ U ∧\n      ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card - "
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R3.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  23310 ≤ ∑ a ∈ X, ∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),\n    (((X.powersetCard 3).filter (fun U => a ∈ U ∧\n      ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card - "
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  ∀ a ∈ X, ∀ r s : ℝ, r ≠ s →\n    13 ≤ (((X.erase a).powersetCard 2).filter (fun B => OnCircleOfRadius (insert a B) r)).card →\n    13 ≤ (((X.erase a).powersetCard 2).filter ("
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  ∀ a ∈ X, ∀ b ∈ X, a ≠ b → ∀ r s : ℝ,\n    13 ≤ (((X.erase a).powersetCard 2).filter (fun B => OnCircleOfRadius (insert a B) r)).card →\n    13 ≤ (((X.erase b).powersetCard 2)"
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  ∀ a ∈ X, let F (r : ℝ) := (((X.erase a).powersetCard 2).filter (fun B => OnCircleOfRadius (insert a B) r))\n  ∀ (s : ℝ), 13 ≤ (F s).card → ∀ D ∈ (X.erase a).powersetCard 2, "
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  ∀ a ∈ X, let F (r : ℝ) := (((X.erase a).powersetCard 2).filter (fun B => OnCircleOfRadius (insert a B) r))\n  ∀ (s : ℝ), 13 ≤ (F s).card → ∀ D ∈ (X.erase a).powersetCard 2, "
+    },
+    {
+      "id": "Erdos827.erdos_827.variants.n_five_le.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →\n  ∀ a ∈ X, ∀ r, 13 ≤ (((X.erase a).powersetCard 2).filter\n    (fun B => OnCircleOfRadius (insert a B) r)).card →\n  ∀ K ⊆ X, a ∈ K → K.card = 4 →\n    (∀ T ⊆ K, T.card = 3 → On"
+    }
+  ],
+  "enriched_utc": "2026-12-08T19:48:41Z"
+}

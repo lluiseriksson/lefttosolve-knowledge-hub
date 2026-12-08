@@ -1,0 +1,36 @@
+{
+  "id": "mo-409865",
+  "title": "Simplicial spaces and reflexive coequalisers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/409865",
+  "module": "OMAStatements.S_mo_409865",
+  "file": "statements/mo-409865.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409865.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X_\\bullet$ be a simplicial space. Consider the reflexive coequaliser of $X_1\\rightrightarrows X_0$, which we call $X$. Then we clearly have a map $\\varphi\\colon |X_\\bullet|\\to X$, where $|X_\\bullet|=\\int^{n\\in \\Delta}X_n\\times \\Delta^n$ is the geometric realisation.\n\nCan one give a useful criterion which ensures that $\\varphi$ is a (weak) equivalence? (If possible, one which does not involve an ‘extra degeneracy’ $s_{-1}\\colon X_n\\to X_{n+1}$) I am willing to assume that $X_\\bullet$ is proper, so $|X_\\bullet|$ should calculate the homotopy colimit of $X_\\bullet$, whereas $X$ is the strict colimit. However, we clearly need more than that. Can we formulate a condition for (some of) the face and degeneracy maps?",
+  "lean": "theorem main : ∀ (A : Space) (s : C(Q A,V A)), (∀ z, q A (.mk 0) (s z) = z) → (∀ (m n : S) (f : m ⟶ n) x, q A m (A.map f.op x) = q A n x) → ∀ (h : ∀ n : S, C(unitInterval × A.obj (op n), A.obj (op n))), (∀ (m n : S) (f : m ⟶ n) u x, h m (u,A.map f.op x) = A.map f.op (h n (u,x))) → (∀ n x, h n (0,x) = x) → (∀ n x, h n (1,x) = A.map (SimplexCategory.const n (.mk 0) 0).op (s (q A n x))) → ∃ e : ContinuousMap.HomotopyEquiv (R A) (Q A), ∀ (n : S) x t, e (Quot.mk _ (⟨n,x,t⟩ : Cells A)) = q A n x",
+  "solution": {
+    "problem_id": "mo-409865",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-409865.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:58:34.98753+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:46:28Z"
+}

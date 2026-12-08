@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a147300",
+  "title": "A147300: a(n) = smallest value of parameter m such that the function rad(m*n*(n - m)) has minimal value n=2,3,4,..., 0 < m < n where the fu",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A147300",
+  "module": "OMAStatements.S_oeis_a147300",
+  "file": "statements/oeis-a147300.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a147300.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The function rad(k) is used in ABC conjecture applications.",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n →\n    0 < a n ∧ a n < n ∧\n    (∀ m : ℕ, 0 < m → m < n →\n      rad (a n * n * (n - a n)) ≤ rad (m * n * (n - m))) ∧\n    (∀ m : ℕ, 0 < m → m < n →\n      rad (m * n * (n - m)) = rad (a n * n * (n - a n)) → a n ≤ m) ∧\n    a n ≤ n / 2 ∧\n    (Even n → rad (a n * n * (n - a n)) = rad n ∧\n      ∀ m : ℕ, 0 < m → m < n →\n        (rad (m * n * (n - m)) = rad (a n * n * (n - a n)) ↔\n          m.primeFactors ⊆ n.primeFactors ∧ (n - m).primeFactors ⊆ n.primeFactors))",
+  "solution": {
+    "problem_id": "oeis-a147300",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228927",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-08T19:34:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:46:18Z"
+}

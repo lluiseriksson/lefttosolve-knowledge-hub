@@ -1,0 +1,36 @@
+{
+  "id": "mo-378384",
+  "title": "Isotopy classes of small codimension embeddings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/378384",
+  "module": "OMAStatements.S_mo_378384",
+  "file": "statements/mo-378384.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-378384.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M^n$ be a smooth closed, oriented $n$-manifold.\nLet $S_0,S_1\\subset M^n$ two connected, compact and (positively) oriented submanifolds of $M$ of codimension $k$ diffeomorphic to $S$.\n\n• Suppose $k=1$, $\\partial S_i = \\emptyset$, under which assumptions $S_0$ is isotopic to $S_1$? Is there a set of complete invariants, e.g. refining the homotopy class $[S_i] \\in [S, M]$ ?\n\nI am aware this is a general question. However, this should be easier than the usual knot-theoretical setting (i.e. $k=2$). For example, if $\\dim M = 3$, and $\\pi_1 S_0\\hookrightarrow \\pi_1 M$ then it's enough for $S_1$ to be homotopic to $S_1$ for being isotopic see Ian Agol's answer.\nReferences are welcome too.\n\n• Suppose $k = 0$, $\\partial S_i \\neq \\emptyset$. Under which assumptions $S_0$ is isotopic to $S_1$? What is an example when they are not isotopic? Is this case easier or more difficult than the $k=1$ case?\n\nHere again, my hopes for a classification stems from Palais' theorem which asserts that if $S_i\\simeq \\mathbb{D}^n$ then $S_1$ is always isotopic to $S_0$. So in some degree of generality we have a nice answer.\n\nI'm particularly interested in the following weaker case:\n\n• Suppose $k=0$, and …",
+  "lean": "theorem main : Prod.swap '' horizontal = vertical ∧\n  Prod.swap '' (interior horizontal)ᶜ = (interior vertical)ᶜ ∧\n  ¬ (∃ H : C(unitInterval × Torus, Torus),\n  (∀ x, H (0,x) = x) ∧ (∀ t : unitInterval, ∃ e : Torus ≃ₜ Torus, ∀ x, H (t,x) = e x) ∧\n  (fun x => H (1,x)) '' horizontal = vertical)",
+  "solution": {
+    "problem_id": "mo-378384",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-378384.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:57:34.279958+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:46:38Z"
+}

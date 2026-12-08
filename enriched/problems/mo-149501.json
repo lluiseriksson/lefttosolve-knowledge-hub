@@ -1,0 +1,36 @@
+{
+  "id": "mo-149501",
+  "title": "Is the set of focal points of a submanifold on a normal geodesic discrete?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/149501",
+  "module": "OMAStatements.S_mo_149501",
+  "file": "statements/mo-149501.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-149501.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a complete riemannian manifold, $L$ a smooth submanifold of $M$ and $\\gamma$ a geodesic with $\\gamma'(0)$ normal to $L$. A focal point of $L$ is a critical value of the normal exponential $\\exp:\\nu L\\to M$. So the question is: is the set of focal points $\\gamma(t)$ of $L$ discrete?\n\nI know that's related to the Morse index theorem, but all the versions of it I've found are too general and do not contain a conclusion about finiteness.",
+  "lean": "theorem main : ¬ (∀ t : ℝ, focal (0,1/2,t) → ∃ ε > (0:ℝ), ∀ s : ℝ, focal (0,1/2,s) → |s-t| < ε → s = t)",
+  "solution": {
+    "problem_id": "mo-149501",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228913",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-08T19:34:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:46:16Z"
+}

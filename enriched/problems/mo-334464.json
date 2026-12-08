@@ -1,0 +1,36 @@
+{
+  "id": "mo-334464",
+  "title": "Does every multiplicative function have a logarithmic average?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/334464",
+  "module": "OMAStatements.S_mo_334464",
+  "file": "statements/mo-334464.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334464.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it true that for every completely multiplicative function $f:\\mathbb N\\to\\mathbb C$\n with $|f(n)|=1$ for all $n$, the logarithmic average\n $$\\lim_{N\\to\\infty}\\frac1{\\log N}\\sum_{n=1}^N\\frac1nf(n)\\quad\\text{exists?}$$\n\nIn Elliott's book \"Probabilistic number theory\", a theorem attributed to Delange, Wirsing, Halasz (Theorem 6.3) describes exactly when a multiplicative function taking values in the unit disk has a (Cesaro) mean, and what is the value of the mean when it exists.\nIt seems that the main obstacle to the existence of the (Cesaro) mean exist are the multiplicative functions $n^{it}$. On the other hand, it is easy to check that the logarithmic average of any such function exists (and is 0). \n\nIf the series $\\sum_{p\\text{ prime}}\\frac{1-f(p)}p$ converges, then the answer is yes (this follows from the aforementioned theorem). On the other hand, an application of the Turan-Kubillius inequality shows that if for some $\\epsilon>0$ the set $S:=\\{p\\text{ prime}:|f(p)-1|>\\epsilon\\}$ is divergent (in the sense that $\\sum_{p\\in S}\\frac1p=\\infty$), then again the answer to the question is yes (and the limit is $0$).\nHowever I don't see how to handle the general case.",
+  "lean": "theorem main :\n    ∀ f : ℕ → ℂ,\n      (∀ m n : ℕ, 1 ≤ m → 1 ≤ n → f (m * n) = f m * f n) →\n      (∀ n : ℕ, 1 ≤ n → ‖f n‖ = 1) →\n      ∃ L : ℂ, Filter.Tendsto (logAvg f) Filter.atTop (nhds L)",
+  "solution": {
+    "problem_id": "mo-334464",
+    "handle": "rodolfoquint",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/88936",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-06T08:00:04.797318+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:46:51Z"
+}

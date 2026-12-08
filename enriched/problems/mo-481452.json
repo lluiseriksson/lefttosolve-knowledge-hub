@@ -1,0 +1,37 @@
+{
+  "id": "mo-481452",
+  "title": "Discriminants and lattices in Algebraic geometry vs Geometry of numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/481452",
+  "module": "OMAStatements.S_mo_481452",
+  "file": "statements/mo-481452.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481452.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(Post-writing, this question ended up being way more rambly than I intended. Sorry for that. There's a lot of closely related ideas I'm trying to unravel and it's hard to extract an individual question from all this. see end of the question for a few focused points.)\n\nI have a somewhat open-ended question so I hope it fits the forum. For reference, I got decent background in algebraic geometry (on the level of, say, Hartshorne's text) and I generally tend to be a geometric thinker. More recently I've also been trying to get into number theory, where the geometric intuition is proving extremely useful.\n\nHowever there is one seemingly basic aspect of the theory that I cannot fit into my mental model, yet becomes crucial in more advanced applications: that is Minkowski theory aka \"geometry of numbers\". Its premise is to consider the Minkowski space $K_\\mathbb{R} := K\\otimes_\\mathbb{Q}\\mathbb{R}$, and embed various sets (mainly fractional ideals) into it as lattices (discrete cocompact subgroups). There also appears to be a multiplicative variant, with the logarithmic embedding. This is used for one in proofs of Dirichlet's two basic theorems of algebraic number theory (finiteness of …",
+  "lean": "theorem main : ∀ (K : Type*) [Field K] [NumberField K],\n    ∃ D : ℤ, (D : ℝ) = ((2 : ℝ) ^ InfinitePlace.nrComplexPlaces K * integerCovolume K) ^ 2 ∧\n      D = |discr K| ∧ ∀ p : ℤ, Prime p →\n        (¬ p ∣ D ↔ ∀ (P : Ideal (RingOfIntegers K)) (_ : P.IsPrime),\n          (p : RingOfIntegers K) ∈ P → Algebra.IsUnramifiedAt ℤ P)",
+  "solution": {
+    "problem_id": "mo-481452",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-481452.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T07:59:01.560355+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:46:20Z"
+}
