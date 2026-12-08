@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-08T20:35:37Z` (Cycle #506).
+Updated `2026-12-08T20:48:34Z` (Cycle #507).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,8 +67,8 @@ Updated `2026-12-08T20:35:37Z` (Cycle #506).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `227` steps solved in last 24h (`4280` total solved steps)
-- **`Erdos107.erdos_107`**: `88` steps solved in last 24h (`122` total solved steps)
+- **`Erdos1052.erdos_1052`**: `226` steps solved in last 24h (`4280` total solved steps)
+- **`Erdos107.erdos_107`**: `89` steps solved in last 24h (`123` total solved steps)
 - **`Green14.W_3_15`**: `40` steps solved in last 24h (`91` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `33` steps solved in last 24h (`196` total solved steps)
 - **`Erdos101.erdos_101`**: `27` steps solved in last 24h (`1373` total solved steps)
@@ -87,10 +87,10 @@ Updated `2026-12-08T20:35:37Z` (Cycle #506).
 - **`AlspachConjecture.alspach_conjecture`**: `6` steps solved in last 24h (`87` total solved steps)
 - **`Erdos19.erdos_19`**: `6` steps solved in last 24h (`48` total solved steps)
 - **`erdos-132`**: `6` steps solved in last 24h (`17` total solved steps)
+- **`WrittenOnTheWallII.GraphConjecture189.conjecture189`**: `5` steps solved in last 24h (`28` total solved steps)
 - **`Erdos64.erdos_64`**: `5` steps solved in last 24h (`18` total solved steps)
 - **`mo-264127`**: `5` steps solved in last 24h (`11` total solved steps)
 - **`opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form`**: `5` steps solved in last 24h (`10` total solved steps)
-- **`WrittenOnTheWallII.GraphConjecture189.conjecture189`**: `4` steps solved in last 24h (`28` total solved steps)
 - **`oeis-a075788`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`oeis-a014197`**: `4` steps solved in last 24h (`6` total solved steps)
 - **`Erdos114.erdos_114`**: `4` steps solved in last 24h (`8` total solved steps)

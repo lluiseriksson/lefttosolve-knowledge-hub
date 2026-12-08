@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 506,
-  "last_cycle_utc": "2026-12-08T20:35:37Z",
-  "last_total_solved": 50897,
+  "cycles_run": 507,
+  "last_cycle_utc": "2026-12-08T20:48:34Z",
+  "last_total_solved": 50900,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 17023,
+    "pending": 17019,
     "misstated": 1927,
-    "known": 8530,
+    "known": 8535,
     "warmup": 82,
-    "step": 20242
+    "step": 20244
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -7690,6 +7690,7 @@
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H1.R1.H1",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H1.R1.H2",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H1.R1.H3",
+    "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1.R1.H4",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H3",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H2",
@@ -25974,6 +25975,7 @@
     "mo-295822",
     "mo-29586",
     "mo-295866",
+    "mo-295900",
     "mo-295932",
     "mo-295937",
     "mo-296077",
@@ -50672,6 +50674,7 @@
     "opg-monadic-second-order-logic-with-cardinality-predicates",
     "opg-monochromatic-reachability-vs-rainbow-triangles.R1.H1",
     "opg-monochromatic-reachability-vs-rainbow-triangles.R1.H2.R1.H1",
+    "opg-monochromatic-reachability-vs-rainbow-triangles.R1.H2.R1.H2.R1.H1",
     "opg-monochromatic-reachability-vs-rainbow-triangles.R2.H1",
     "opg-monochromatic-reachability-vs-rainbow-triangles.R2.H2.R1.H1",
     "opg-monochromatoc-reachability-in-arc-colored-digraphs.R1.H1",
@@ -51155,21 +51158,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R2.H3"
   ],
   "cycle_history": [
-    {
-      "cycle": 407,
-      "utc": "2026-12-07T14:58:20Z",
-      "total_solved": 49222,
-      "new_absorbed": 14,
-      "enriched_now": 29,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 16399,
-        "misstated": 1927,
-        "known": 8396,
-        "warmup": 82,
-        "step": 19325
-      }
-    },
     {
       "cycle": 408,
       "utc": "2026-12-07T15:09:44Z",
@@ -52653,6 +52641,21 @@
         "known": 8530,
         "warmup": 82,
         "step": 20242
+      }
+    },
+    {
+      "cycle": 507,
+      "utc": "2026-12-08T20:48:34Z",
+      "total_solved": 50900,
+      "new_absorbed": 3,
+      "enriched_now": 4,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 17019,
+        "misstated": 1927,
+        "known": 8535,
+        "warmup": 82,
+        "step": 20244
       }
     }
   ]

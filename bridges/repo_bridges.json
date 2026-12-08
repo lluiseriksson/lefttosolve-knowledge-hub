@@ -1,8 +1,151 @@
 {
-  "updated_utc": "2026-12-08T20:35:37Z",
-  "cycle": 506,
-  "count": 13021,
+  "updated_utc": "2026-12-08T20:48:33Z",
+  "cycle": 507,
+  "count": 13025,
   "items": [
+    {
+      "problem_id": "mo-58408",
+      "title": "Number of $k$-partitions of $n$ into odd prime parts",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T20:42:03.152915+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181647",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_58408",
+      "proofFile": "proofs/mo-58408.lean",
+      "lean_preview": "theorem main : ∀ s : Multiset ℕ, (∀ q ∈ s, q.Prime ∧ Odd q) → s.sum % 2 = Multiset.card s % 2",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+        "paper150-higher-dim-partitions",
+        "affine-subspace-odd-half-barrier",
+        "analytic-slice-partition-rank-separations-finite-fields",
+        "antidistinguishability-asymptotic-law"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-295900",
+      "title": "Local isometry of complete length spaces that is not a covering map",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T20:41:47.51872+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229212",
+      "fields": [
+        "General Topology",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_295900",
+      "proofFile": "proofs/mo-295900.lean",
+      "lean_preview": "theorem main :\n    ∀ (E X : Type) [MetricSpace E] [MetricSpace X] [CompleteSpace E] [CompleteSpace X]\n      (π : E → X),\n      IsLengthSpace E → IsLengthSpace X →\n      Function.Surjective π → IsLocalIsometry π →\n      IsCoveringMap π",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp",
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "convex-body-affine-volume-geometry",
+        "convex-variational-ball-geometry",
+        "special-function-complete-monotonicity-geometry",
+        "curve-isoperimetric-csf-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "opg-monochromatic-reachability-vs-rainbow-triangles.R1.H2.R1.H2.R1.H1",
+      "title": "Step H1 of opg-monochromatic-reachability-vs-rainbow-triangles.R1.H2.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T20:41:47.338514+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229193",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_opg_monochromatic_reachability_vs_rainbow_triangles_R1_H2_R1_H2_R1",
+      "proofFile": "proofs/opg-monochromatic-reachability-vs-rainbow-triangles.R1.H2.R1.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "chromatic",
+        "graph"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "oeis-a217494.R2.H1",
+      "title": "Step H1 of A217494: Primes of the form 2*n^2 + 34*n + 15.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T20:40:42.210772+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181437",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a217494_R2",
+      "proofFile": "proofs/oeis-a217494.R2.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1.R1.H4",
+      "title": "Step H4 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-08T20:34:01.736575+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177692#proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1.R1.H4.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H1_R1",
+      "proofFile": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1.R1.H4.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-107-happy-ending-chirotope-barriers",
+        "erdos-101-four-collinear-barriers",
+        "erdos-1053-multiperfect-smoothness-barriers",
+        "erdos-1056-factorial-congruences",
+        "erdos-1159-projective-blocking-caps",
+        "erdos-12-divisibility-barriers"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 49
+    },
     {
       "problem_id": "Erdos325.erdos_325.variants.wooley.R2.H1",
       "title": "Step H1 of Erdős Problem 325 — wooley",
@@ -63907,7 +64050,7 @@
     {
       "problem_id": "mo-359116",
       "title": "Proof that Littlewood-Paley vertical square function is NOT bounded on L^infinity",
-      "outcome": "pending",
+      "outcome": "known",
       "polarity": "proof",
       "created_at": "2026-12-07T09:11:09.963912+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/108132",
@@ -63936,7 +64079,7 @@
         "weak-bsd-elliptic-descent-selmer"
       ],
       "top_repo_score": 8,
-      "priority_score": 117
+      "priority_score": 102
     },
     {
       "problem_id": "mo-504729",
@@ -201895,6 +202038,40 @@
       "priority_score": 168
     },
     {
+      "problem_id": "mo-227350",
+      "title": "a variational problem related to weighted logarithmic capacity",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T07:55:53.429819+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177185#proofs/mo-227350.lean",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_227350",
+      "proofFile": "proofs/mo-227350.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ), 2 ≤ n → ∀ x : Fin n → ℂ, (∀ i, ‖x i‖ = 1) → (∑ i, x i) = 0 →\n  ‖staircase x‖ ^ 2 ≤ ‖staircase (fun _ : Fin n => 1)‖",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "schur"
+      ],
+      "matched_repos": [
+        "dyson-commutator-polya-schur-clifford-magic",
+        "clifford-schur-weyl-so6-magic-commutators",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "extremal-polynomial-approximation-geometry",
+        "immanant-matching-staircase-chasm",
+        "schur-weyl-qudit-maxcut-plateaus"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 123
+    },
+    {
       "problem_id": "mo-343787",
       "title": "Asymmetric universal property for tensor products",
       "outcome": "pending",
@@ -215810,38 +215987,6 @@
       ],
       "top_repo_score": 12,
       "priority_score": 153
-    },
-    {
-      "problem_id": "mo-58408",
-      "title": "Number of $k$-partitions of $n$ into odd prime parts",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-06T05:16:11.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181647",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_58408",
-      "proofFile": "proofs/mo-58408.lean",
-      "lean_preview": "theorem main : ∀ s : Multiset ℕ, (∀ q ∈ s, q.Prime ∧ Odd q) → s.sum % 2 = Multiset.card s % 2",
-      "open_steps_remaining": [],
-      "domains": [
-        "analytic_number_theory_arithmetic"
-      ],
-      "matched_keywords": [
-        "prime"
-      ],
-      "matched_repos": [
-        "respaldo-riemann-prime-resolvent",
-        "asymptotic-spectrum-sharp-spanning-and-poly-mult",
-        "paper150-higher-dim-partitions",
-        "affine-subspace-odd-half-barrier",
-        "analytic-slice-partition-rank-separations-finite-fields",
-        "antidistinguishability-asymptotic-law"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 99
     },
     {
       "problem_id": "arxiv-2307.02560",
@@ -238016,29 +238161,6 @@
       ],
       "top_repo_score": 7,
       "priority_score": 118
-    },
-    {
-      "problem_id": "oeis-a217494.R2.H1",
-      "title": "Step H1 of A217494: Primes of the form 2*n^2 + 34*n + 15.",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-05T17:42:13.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181437",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_oeis_a217494_R2",
-      "proofFile": "proofs/oeis-a217494.R2.H1.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [
-        "analytic_number_theory_arithmetic"
-      ],
-      "matched_keywords": [
-        "prime"
-      ],
-      "matched_repos": [],
-      "top_repo_score": 0,
-      "priority_score": 25
     },
     {
       "problem_id": "oeis-a218754.R1.H1",
