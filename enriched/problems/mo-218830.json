@@ -1,0 +1,37 @@
+{
+  "id": "mo-218830",
+  "title": "Counting square zero forms over finite fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/218830",
+  "module": "OMAStatements.S_mo_218830",
+  "file": "statements/mo-218830.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218830.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be an odd prime and let $R=\\Lambda_{\\mathbb{F}_p}[x_1,\\dots,x_n]$ be the exterior algebra on $n$ generators over the finite field with $p$ elements. This is a graded-commutative ring.\n\n Is there a formula for the number of homogeneous degree $m$ elements in $R$, which square to zero?\n\nMore specifically, if we call this number $c_{p,n,m}$, I have some obscure reason to conjecture that it is of the form \n$$\nc_{p,n,m} = \\sum_{i=0}^{l} a_i p^{f_i(n)} \n$$\n\nFor some fixed rational numbers $a_i$ and integer valued (rational) polynomials $f_i$. In particular, this would imply that for a fixed $n$, this number is a polynomial in $p$. \n\n Is it known to be true (or false)?\n\nIn the simplest case $m=2$, the problem reduces to counting anti-symmetric matrices of rank 2, which has a closed form formula confirming the conjecture. \nThe next interesting case is $m=4$ (the odd ones being trivial), for which I already have no idea what the answer is.\n\nEdit: (some more details on the $m=2$ case)\n\nSince $p$ is odd, there is a 1-1 correspondence between 2-forms and anti-symmetric matrices. Using the canonical form for 2-forms \n\n$$\\omega = x_1\\wedge x_2+x_3\\wedge x_4 +...+ x_{2k-1}\\wedge …",
+  "lean": "theorem main :\n    ∀ m : ℕ, ∃ (k : ℕ) (a : Fin k → ℚ) (e : Fin k → ℤ → ℤ),\n      (∀ i : Fin k, ∃ f : Polynomial ℚ, ∀ z : ℤ, f.eval (z : ℚ) = (e i z : ℚ)) ∧\n        ∀ p n : ℕ, p.Prime → Odd p →\n          (squareZeroCount p n m : ℚ) = ∑ i : Fin k, a i * (p : ℚ) ^ (e i (n : ℤ))",
+  "solution": {
+    "problem_id": "mo-218830",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223563",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T01:14:45.77759+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:49:05Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-179208",
+  "title": "Non-linearly isomorphic non-equivalent $G-$representations?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/179208",
+  "module": "OMAStatements.S_mo_179208",
+  "file": "statements/mo-179208.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-179208.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be an algebraic group (or a group scheme) over a field $\\Bbbk$, and let $V$ be an algebraic $G-$representation (I mean, corresponding to a homomorphism of $\\Bbbk-$group schemes $G\\rightarrow \\mathrm{GL}(n,\\Bbbk)$). Then $V$ can be seen as a scheme (isomorphic to $\\mathbb{A}^n_{\\Bbbk}$) with an action of $G$ by algebraic automorphisms. Question:\n\n Is there an example of non-equivalent $G-$representations $V,V'$ that are $G-$equivariantly isomorphic as schemes over $\\Bbbk$?\n\nI would be most curious of an exmple (if it exists) with $\\Bbbk=\\mathbb{C}$ and $G$ reductive.",
+  "lean": "theorem main : ∀ (k : Type*) [Field k] (G : Type*) [Group G] (n m : ℕ)\n    (ρ : G →* Matrix (Fin n) (Fin n) k) (ρ' : G →* Matrix (Fin m) (Fin m) k)\n    (φ : MvPolynomial (Fin m) k ≃ₐ[k] MvPolynomial (Fin n) k),\n    (∀ (g : G) (q : MvPolynomial (Fin m) k),\n      linAct (ρ g) (φ q) = φ (linAct (ρ' g) q)) →\n    ∃ (P : Matrix (Fin m) (Fin n) k) (Q : Matrix (Fin n) (Fin m) k),\n      P * Q = 1 ∧ Q * P = 1 ∧ ∀ g : G, P * ρ g = ρ' g * P",
+  "solution": {
+    "problem_id": "mo-179208",
+    "handle": "ACabrejas",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223486",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T01:06:32.650311+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:49:17Z"
+}

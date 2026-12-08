@@ -1,0 +1,36 @@
+{
+  "id": "mo-365050",
+  "title": "Asymptotics of a quotient related to a simple random walk",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/365050",
+  "module": "OMAStatements.S_mo_365050",
+  "file": "statements/mo-365050.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365050.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\lambda_0 < \\lambda_1$ and $\\lambda_0 \\lambda_1 > 1$ (i.e. at least $\\lambda_1 > 1$). Further, let $S_n$ denote a simple random walk with increment distribution $$ P(X = 0)= P(X= 1) = 1/2.$$\n\nNote that, using the SLLN, one can easily prove that (as $n \\to \\infty$) $$ \\lambda_0^{S_n} \\lambda_1^{n-S_n} \\to \\infty \\ \\ a.s.$$\n\nNow, my goal is to find a deterministic sequence $(a_n)_n$ such that $$ E \\left[ \\frac{\\lambda_0^{S_n} \\lambda_1^{n-S_n}} {\\left(\\sum_{k=0}^{n-1} \\lambda_0^{S_k} \\lambda_1^{k-S_k}\\right)^2}\\right] \\Big{/} a_n \\longrightarrow c \\tag{1} $$\nfor some constant $c > 0$ as $n \\to \\infty$. To put it shortly, I am interested in the asymptotic behavior of the stated expectation.\n\nMy (not very educated) guess for such a sequence is $$ a_n = E \\left[ \\frac{1}{\\lambda_0^{S_n} \\lambda_1^{n-S_n}}\\right].$$ The reason for this guess is that in a deterministic case (for any $\\lambda > 0$), we have as $n \\to \\infty$ that $$ \\frac{\\lambda^n}{\\sum_{k=0}^{n-1} \\lambda^k} \\to c> 0.$$\n\nI am looking for ideas on how to handle the expectation in (1) and deduce such a \"normalizing\" sequence. Handling the expression in (1) seems quite complicated... Any ideas are much appreciated!",
+  "lean": "theorem main :\n    ∀ a b : ℝ, 0 < a → a < b → 1 < a * b →\n      ∃ c : ℝ, 0 < c ∧\n        Filter.Tendsto\n          (fun n : ℕ => quotientExpectation a b n / guessedNormalizer a b n)\n          Filter.atTop (nhds c)",
+  "solution": {
+    "problem_id": "mo-365050",
+    "handle": "PhantasticUniverse",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223746",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T01:25:46.200661+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:48:47Z"
+}

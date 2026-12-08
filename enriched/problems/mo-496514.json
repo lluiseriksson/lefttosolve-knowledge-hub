@@ -1,0 +1,37 @@
+{
+  "id": "mo-496514",
+  "title": "Does a random rooted tree with sufficiently many leaves almost surely contain a specific rooted tree as a subtree?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/496514",
+  "module": "OMAStatements.S_mo_496514",
+  "file": "statements/mo-496514.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496514.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{T}_n$ be the set of rooted, unlabeled trees with $n$ leaves, where each vertex either has no child or has at least two children. Let $\\mathcal{T} = \\bigcup_{n \\ge 2} \\mathcal{T}_n$.\n\nFor example, $\\mathcal{T}_4$ contains exactly the five trees shown below.\n\nFor any vertex $v$ in a tree $T \\in \\mathcal{T}$, the subtree rooted at $v$, denoted $T_v$, is the tree induced by $v$ and all of its descendants.\n\nLet $K$ be the unique tree in $\\mathcal{T}_2$, which consists of a root with two children.\n\nAmong the five trees in $\\mathcal{T}_4$, only the second, the fourth and the last contain $K$ as a subtree. Therefore, assuming a uniform probability distribution over $\\mathcal{T}_4$, the probability that a randomly chosen tree contains $K$ as a subtree is $3/5$.\n\nThis leads to the following question: For this specific tree $K$, does the probability that a random tree from $\\mathcal{T}_n$ contains $K$ as a subtree approach 1 as $n \\to \\infty$?\n\nMore generally, is it true that for any given tree $K \\in \\mathcal{T}$, a tree chosen uniformly at random from $\\mathcal{T}_n$ contains $K$ as a subtree with probability tending to 1 as $n \\to \\infty$? (In other words, do almost all …",
+  "lean": "theorem main : ∀ (K : RootedTree) (m : ℕ), 2 ≤ m → HasLeaves K m →\n    Tendsto (fun n : ℕ => ((shapesContaining n K).ncard : ℝ) / (allShapes n).ncard)\n      atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-496514",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223844",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T01:37:16.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:48:42Z"
+}

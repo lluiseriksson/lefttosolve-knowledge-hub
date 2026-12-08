@@ -1,0 +1,36 @@
+{
+  "id": "mo-343913",
+  "title": "Is the inverse of a measurably parametrised family of bijections between standard Borel spaces measurably parametrised?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/343913",
+  "module": "OMAStatements.S_mo_343913",
+  "file": "statements/mo-343913.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343913.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that a measurable bijection $f \\colon [0,1] \\to [0,1]$ has a measurable inverse. (Here, all measurability is simply with respect to the Borel $\\sigma$-algebra of $[0,1]$.)\n\nNow fix an arbitrary measurable space $(\\Omega,\\mathcal{F})$, and let $(f_\\omega)_{\\omega \\in \\Omega}$ be a family of bijections $f_\\omega \\colon [0,1] \\to [0,1]$ such that the map $(\\omega,x) \\mapsto f_\\omega(x)$ is $(\\mathcal{F}\\otimes\\mathcal{B}([0,1]),\\mathcal{B}([0,1]))$-measurable. Is it necessarily the case that the map $(\\omega,x) \\mapsto f_\\omega^{-1}(x)$ is $(\\mathcal{F}\\otimes\\mathcal{B}([0,1]),\\mathcal{B}([0,1]))$-measurable?",
+  "lean": "theorem main : ¬ (∀ (Ω : Type) [MeasurableSpace Ω]\n    (f : Ω → (Set.Icc (0 : ℝ) 1 ≃ Set.Icc (0 : ℝ) 1)),\n    Measurable (fun q : Ω × Set.Icc (0 : ℝ) 1 => f q.1 q.2) →\n    Measurable (fun q : Ω × Set.Icc (0 : ℝ) 1 => (f q.1).symm q.2))",
+  "solution": {
+    "problem_id": "mo-343913",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223740",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T01:21:18.112404+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:48:55Z"
+}

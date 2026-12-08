@@ -1,0 +1,61 @@
+{
+  "id": "mo-202008",
+  "title": "Integral identity related with cubic analogue of arithmetic-geometric mean",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/202008",
+  "module": "OMAStatements.S_mo_202008",
+  "file": "statements/mo-202008.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-202008.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is re-post from MSE as I did not get an answer there.\n\nLet $a,b$ be positive real numbers and we define two sequences $\\{a_{n}\\},\\{b_{n}\\}$ as follows:\n$$a_{0}=a,b_{0}=b,a_{n+1}=\\frac{a_{n}+2b_{n}}{3},b_{n+1}=\\sqrt[3]{\\frac{(a_{n}^{2}+a_{n}b_{n}+b_{n}^{2})b_{n}}{3}}\\tag{1}$$\nThen it is not so difficult to show that both the sequences $\\{a_{n}\\},\\{b_{n}\\}$ tend to a common limit which may be denoted by $M_{3}(a,b)$, the cubic arithmetic geometric mean of $a$ and $b$. It also turns out that there is an integral representation of this cubic arithmetic geometric mean. Let us define\n$$I(a,b)=\\int_{0}^{\\infty}\\frac{t\\,dt}{\\sqrt[3]{(t^{3}+a^{3})(t^{3}+b^{3})^{2}}}\\tag{2}$$ Then we have the relation $$M_{3}(a, b) = \\frac{I(1, 1)}{I(a, b)}\\tag{3}$$\nThe above result $(3)$ can be proved easily if we can show that $$I(a_{n},b_{n})=I(a_{n+1},b_{n+1})\\tag{4}$$\nGiven the definition $(2)$ of integral $I(a,b)$ how do I go about proving the identity $(4)$?",
+  "lean": "theorem main :\n    ∀ (a b : ℝ), 0 < a → 0 < b → ∀ n : ℕ,\n      let s := (cubicStep^[n]) (a,b)\n      let s' := (cubicStep^[n+1]) (a,b)\n      IntegrableOn (integrand s) (Set.Ioi 0) ∧\n        IntegrableOn (integrand s') (Set.Ioi 0) ∧\n        (∫ t in Set.Ioi (0 : ℝ), integrand s t) = ∫ t in Set.Ioi (0 : ℝ), integrand s' t",
+  "solution": {
+    "problem_id": "mo-202008",
+    "handle": "PhantasticUniverse",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223397",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T01:06:34.230272+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-202008.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (a b : ℝ), 0 < a → 0 < b → ∀ n : ℕ,\n    let s := (cubicStep^[n]) (a,b)\n    IntegrableOn (integrand s) (Set.Ioi 0)"
+    },
+    {
+      "id": "mo-202008.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (a b : ℝ), 0 < a → 0 < b → ∀ n : ℕ,\n    let s' := (cubicStep^[n+1]) (a,b)\n    IntegrableOn (integrand s') (Set.Ioi 0)"
+    },
+    {
+      "id": "mo-202008.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (a b : ℝ), 0 < a → 0 < b → ∀ n : ℕ,\n    let s := (cubicStep^[n]) (a,b)\n    let s' := (cubicStep^[n+1]) (a,b)\n    (∫ t in Set.Ioi (0 : ℝ), integrand s t) = ∫ t in Set.Ioi (0 : ℝ), integrand s' t"
+    }
+  ],
+  "enriched_utc": "2026-12-08T07:49:15Z"
+}

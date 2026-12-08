@@ -1,0 +1,36 @@
+{
+  "id": "mo-317049",
+  "title": "Integral of Gromov product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/317049",
+  "module": "OMAStatements.S_mo_317049",
+  "file": "statements/mo-317049.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-317049.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a geodesic, hyperbolic metric space $(X,d)$. For $x,y \\in X$, consider $D(x,y)$ the infimum, over all $1$-Lipschitz paths $p:[a,b] \\rightarrow X$ from $x$ to $y$, of the integral $\\int_a^b e^{-(x|y)_{p(t)}}dt$, where $(x|y)_{p(t)}$ is the Gromov product.\n\nIs the function $D(x,y)$ metrically proper ? More precisely, does there exist constants $A,B > 0$ such that $D(x,y) \\geq Ad(x,y)-B$ ? Has this quantity already been studied ?",
+  "lean": "theorem main :\n    ¬ (∀ (X : Type*) [MetricSpace X], IsGeodesic X → IsGromovHyperbolic X →\n      ∃ A B : ℝ, 0 < A ∧ 0 < B ∧ ∀ x y : X,\n        A * dist x y - B ≤ weightedPathInf x y)",
+  "solution": {
+    "problem_id": "mo-317049",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223626",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T01:14:46.159213+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:49:00Z"
+}

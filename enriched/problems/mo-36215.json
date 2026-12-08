@@ -1,0 +1,36 @@
+{
+  "id": "mo-36215",
+  "title": "Exponential tails for a functional of a subcritical branching process.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/36215",
+  "module": "OMAStatements.S_mo_36215",
+  "file": "statements/mo-36215.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-36215.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(m_i, i \\in \\mathbb{N})$ be positive weights with $\\sum_{i \\in \\mathbb{N}} m_i^2 < 0.1$.\nConsider a subcritical branching process in discrete time and continuous space, \nstarted from some initial mass $x>0$, and with branching mechanism as follows: \ngiven mass $m$ in generation $n$, generation $n+1$ has total mass\n$$\n\\sum_{i \\in \\mathbb{N}} m_i N_i,\n$$\nwhere the $N_i$ are independent and $N_i$ has distribution $\\mathrm{Poisson}(m\\cdot m_i)$. (One can think of a total number $N_i$ of copies of mass $m_i$ in generation $n+1$.)\n\nLet $Z_n$ be the total mass at level $n$. Does $\\sum_{n=0}^{\\infty} Z_n^{1/2}$ then have exponential tails?",
+  "lean": "theorem main : ∀ (m : ℕ → ℝ≥0), (∀ i, 0 < m i) →\n    Summable (fun i => (m i : ℝ)^2) → (∑' i, (m i : ℝ)^2) < 1/10 →\n    ∀ (x : ℝ≥0), 0 < x →\n    ∀ (P : Measure (ℕ → ℝ≥0)) [IsProbabilityMeasure P],\n    (∀ᵐ z ∂P, z 0 = x) →\n    (∀ n (F : (Fin (n+1) → ℝ≥0) → ℝ≥0∞ → ℝ≥0∞),\n      Measurable (Function.uncurry F) →\n      (∫⁻ z, F (fun j => z j.val) (z (n+1)) ∂P) =\n        ∫⁻ z, (∫⁻ v, F (fun j => z j.val) (offspring m v) ∂counts m (z n)) ∂P) →\n    ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ t : ℝ, 0 ≤ t →\n      P {z | ENNReal.ofReal t < ∑' n, ENNReal.ofReal (Real.sqrt (z n : ℝ))} ≤\n        ENNReal.ofReal (C * Real.exp (-(c*t)))",
+  "solution": {
+    "problem_id": "mo-36215",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223726",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T01:25:46.477388+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:48:45Z"
+}

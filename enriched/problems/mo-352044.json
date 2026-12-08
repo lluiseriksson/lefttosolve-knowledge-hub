@@ -1,0 +1,37 @@
+{
+  "id": "mo-352044",
+  "title": "To choose a set of $n$ rectangles which together form largest number of rectangular layouts",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/352044",
+  "module": "OMAStatements.S_mo_352044",
+  "file": "statements/mo-352044.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352044.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question: Given a number $n$, find that set of $n$ rectangular tiles of any area and perimeter (the tiles in the set could be any type of rectangles; one could choose some of them as identical, some as squares...) which together form the largest possible number of rectangular layouts with different perimeters.\nEach of the big rectangular layouts should use all $n$ rectangular tiles in the chosen set and the tiles should be arranged without holes or overlaps. Equivalently, one could try, given a number $m$, to find a set of $n$ rectangular tiles which give exactly $m$ layouts and with $n$ minimal.\n\nSimple Example: Let $n =4$. Choosing $4$ unit squares as the tile set, we can form $2$ different rectangular layouts with them - the $2\\times 2$ square and the $4\\times 1$ rectangle. But, if we choose a set of two $4\\times 1$ rectangles and two $2\\times 1$ rectangles, we can form $3$ different rectangular layouts - a $12\\times 1$, a $4\\times 3$ and a $6\\times 2$. That is clearly better than the $4$ unit squares.\n\nReference: this problem is attempted on page 5 of this document. We could find no final answer: the attempt is based on the theory of Highly Composite Numbers. An assumption …",
+  "lean": "theorem main : ∀ n : ℕ, 0<n →\n    (∀ (T : Tiles ℝ n) (g : Diagram n) (x y : Gap n → ℝ), Fits T g x y →\n      rim T g = 2*((∑ j, x j)+(∑ j, y j))) ∧\n    (∃ I : Tiles ℕ n, Positive (integerTiles I) ∧\n      (perimeters (integerTiles I)).card = program n ∧\n      ∀ T : Tiles ℝ n, Positive T → (perimeters T).card ≤ (perimeters (integerTiles I)).card) ∧\n    program n ≤ 4^n",
+  "solution": {
+    "problem_id": "mo-352044",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223610",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T01:14:44.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:49:08Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-351520",
+  "title": "Real Rank of $M_n(A)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/351520",
+  "module": "OMAStatements.S_mo_351520",
+  "file": "statements/mo-351520.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-351520.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The real rank for C*-algebras was defined by Brown-Pedersen in [1] as a noncommutative analog of covering dimension. Given a unital C*-algebra $A$, its real rank $\\mathrm{rr}(A)$ is the smallest natural number $n$ (possibly $n=0$) such that for every $n+1$-tuple $(x_0,\\ldots,x_n)$ of selfadjoint elements in $A$ and every $\\varepsilon>0$ there exists an $n+1$-tuple $(y_0,\\ldots,y_n)$ of selfadjoint elements in $A$ such that $\\|x_k-y_k\\|<\\varepsilon$ for $k=0,\\ldots,n$ and such that $\\sum_k y_k^*y_k$ is invertible. If no such $n$ exists, one sets $\\mathrm{rr}(A)=\\infty$. If $A$ is nonunital, one sets $\\mathrm{rr}(A)=\\mathrm{rr}(\\widetilde{A})$ for the minimal unitization $\\widetilde{A}$.\n\n Question: Do we have $\\mathrm{rr}(M_n(A))\\leq\\mathrm{rr}(A)$?\n\nIt seems that this ought to be true, but I couldn't find such a statement anywhere. For the stable rank (which is defined analogous to the real rank, but using not necessarily selfadjoint tuples) Rieffel proved the formula $\\mathrm{sr}(M_n(A))=\\lceil \\frac{\\mathrm{sr}(A)-1}{n}\\rceil+1$. Rieffel's method does not seem to generalize to the real rank. In fact, I can show that for the real rank there cannot be a formula computing the real …",
+  "lean": "theorem main :\n    (∀ (A : Type) [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] (n : ℕ), 1 ≤ n →\n      realRank (CStarMatrix (Fin n) (Fin n) A) ≤ realRank A) ∧\n    (∀ (B : Type) [NonUnitalCStarAlgebra B] [PartialOrder B] [StarOrderedRing B] (n : ℕ),\n      1 ≤ n → realRankNU (CStarMatrix (Fin n) (Fin n) B) ≤ realRankNU B)",
+  "solution": {
+    "problem_id": "mo-351520",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223547",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T01:11:20.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:49:10Z"
+}

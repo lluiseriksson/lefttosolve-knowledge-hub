@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 460,
-  "last_cycle_utc": "2026-12-08T07:37:56Z",
-  "last_total_solved": 50271,
+  "cycles_run": 461,
+  "last_cycle_utc": "2026-12-08T07:52:00Z",
+  "last_total_solved": 50276,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16737,
+    "pending": 16739,
     "misstated": 1927,
     "known": 8495,
     "warmup": 82,
-    "step": 19937
+    "step": 19940
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -9905,8 +9905,10 @@
     "Erdos188.erdos_188.variants.nonempty",
     "Erdos189.erdos_189.variants.parallelogram",
     "Erdos189.erdos_189.variants.square",
+    "Erdos19.erdos_19.R1.H1.R1.H1.R1.H1",
     "Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H1",
     "Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H2",
+    "Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H3",
     "Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H4",
     "Erdos19.erdos_19.R1.H1.R1.H1.R1.H2.R1.H1",
     "Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2",
@@ -24306,6 +24308,7 @@
     "mo-257807",
     "mo-257820",
     "mo-257853",
+    "mo-257859",
     "mo-257866",
     "mo-257897",
     "mo-257899",
@@ -36359,6 +36362,7 @@
     "oeis-a064671",
     "oeis-a064708.R1.H1.R1.H1",
     "oeis-a064708.R1.H1.R1.H4.R1.H1",
+    "oeis-a064708.R1.H2.R1.H2",
     "oeis-a064757",
     "oeis-a064796",
     "oeis-a064796.R1.H1",
@@ -48756,6 +48760,7 @@
     "oeis-a373634.R1.H1",
     "oeis-a373646.R1.H1",
     "oeis-a373650",
+    "oeis-a373698",
     "oeis-a373725",
     "oeis-a373737",
     "oeis-a373738",
@@ -50519,21 +50524,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 361,
-      "utc": "2026-12-07T03:38:59Z",
-      "total_solved": 47068,
-      "new_absorbed": 46,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 15336,
-        "misstated": 1927,
-        "known": 8266,
-        "warmup": 82,
-        "step": 18364
-      }
-    },
-    {
       "cycle": 362,
       "utc": "2026-12-07T03:50:44Z",
       "total_solved": 47103,
@@ -52016,6 +52006,21 @@
         "known": 8495,
         "warmup": 82,
         "step": 19937
+      }
+    },
+    {
+      "cycle": 461,
+      "utc": "2026-12-08T07:52:00Z",
+      "total_solved": 50276,
+      "new_absorbed": 5,
+      "enriched_now": 20,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16739,
+        "misstated": 1927,
+        "known": 8495,
+        "warmup": 82,
+        "step": 19940
       }
     }
   ]

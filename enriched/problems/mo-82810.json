@@ -1,0 +1,61 @@
+{
+  "id": "mo-82810",
+  "title": "Idempotent non-associative algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/82810",
+  "module": "OMAStatements.S_mo_82810",
+  "file": "statements/mo-82810.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-82810.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is inspired by that question by Andreas Thom. \n\nLet $L$ be a finitely generated Lie ring (or Lie algebra over a field) such that $L=[L,L]$, that is the Abelianization of $L$ is 0. Is it true that $L$ is generated as an ideal by one element? \n\nIf the answer is \"no\", can we consider the universal enveloping algebra of the counterexample to get a counterexample to the question about associative rings? \n\nSame question can be asked for Jordan rings and other classical non-associative rings. \n\n Update Consider the same question for arbitrary (non-associative) rings. That case should be easier.",
+  "lean": "theorem main :\n    (∀ (L : Type) [LieRing L], LieGeneration ℤ L) ∧\n    (∀ (K L : Type) [Field K] [LieRing L] [LieAlgebra K L], LieGeneration K L) ∧\n    (∀ (A : Type) [NonUnitalNonAssocRing A], NonassociativeGeneration A)",
+  "solution": {
+    "problem_id": "mo-82810",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223632",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T01:14:46.125311+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-82810.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (L : Type) [LieRing L], LieGeneration ℤ L"
+    },
+    {
+      "id": "mo-82810.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (K L : Type) [Field K] [LieRing L] [LieAlgebra K L], LieGeneration K L"
+    },
+    {
+      "id": "mo-82810.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (A : Type) [NonUnitalNonAssocRing A], NonassociativeGeneration A"
+    }
+  ],
+  "enriched_utc": "2026-12-08T07:49:02Z"
+}

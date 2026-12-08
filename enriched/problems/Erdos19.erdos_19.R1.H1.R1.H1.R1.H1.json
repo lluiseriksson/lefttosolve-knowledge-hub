@@ -1,0 +1,37 @@
+{
+  "id": "Erdos19.erdos_19.R1.H1.R1.H1.R1.H1",
+  "title": null,
+  "source": null,
+  "kind": "step",
+  "category": null,
+  "fields": [],
+  "tags": [],
+  "difficulty": null,
+  "fame": null,
+  "points": 4,
+  "ref": null,
+  "module": "OMAReductions.R_Erdos19_erdos_19_R1_H1_R1_H1_R1",
+  "file": null,
+  "line": null,
+  "proofFile": "proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.lean",
+  "parent": "Erdos19.erdos_19.R1.H1.R1.H1",
+  "reduction": "Erdos19.erdos_19.R1.H1.R1.H1.R1",
+  "statement": "∀ (n : ℕ) (L : Finset (Finset (Fin n))),\n    8 ≤ n → n ≤ 10 →\n    (∀ a ∈ L, 2 ≤ a.card) →\n    (∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1) →\n    (∀ i j : Fin n, i ≠ j → ∃ e ∈ L, i ∈ e ∧ j ∈ e) →\n    (∃ S ⊆ L, (∀ a ∈ L, 3 ≤ a.card → a ∈ S) ∧\n      ∀ a ∈ S, n ≤ ((S.erase a).filter fun b => (a ∩ b).Nonempty).card) →\n    n < L.card →\n    3 ≤ (L.filter fun b => 3 ≤ b.card).card →\n    (∀ b ∈ L, b.card + 4 ≤ n) →\n    ((L.filter fun b => 3 ≤ b.card).card = 3 →\n      ∀ a ∈ L.filter (fun b => 3 ≤ b.card), ∀ b ∈ L.filter (fun b => 3 ≤ b.card),\n        (a ∩ b).Nonempty) →\n    ∃ c : L → Fin n, ∀ A B : L, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B",
+  "lean": "",
+  "solution": {
+    "problem_id": "Erdos19.erdos_19.R1.H1.R1.H1.R1.H1",
+    "handle": "parker-spec",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171887#reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.lean#closed",
+    "points": 0,
+    "contributors": [
+      "rterzini",
+      "tharunekam"
+    ],
+    "created_at": "2026-12-08T07:27:46.56038+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:49:21Z"
+}

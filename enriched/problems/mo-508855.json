@@ -1,0 +1,37 @@
+{
+  "id": "mo-508855",
+  "title": "Replacing the diameter with Gaussian widths in Talagrand's $\\gamma_2$-functional",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/508855",
+  "module": "OMAStatements.S_mo_508855",
+  "file": "statements/mo-508855.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-508855.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(T,d)$ be the simplex of $\\mathbb{R}^m$ endowed with the Euclidean distance. We define the Gaussian width as the function $w(T)=\\mathsf{E}\\sup_{t\\in T}\\langle t,g\\rangle$ where $g=(g_i)_{i\\leq m}$ is a vector of independent standard normal r.v.s. It is known that $w(T)\\leq L\\sqrt{\\log m}$.\n\nNow let us say that a sequence $(A_n)_{n\\geq 0}$ is an admissible partition sequence, if $\\operatorname{card}A_n\\leq N_n$ where $N_n=2^{2^n}$ and $N_0=1$, and each $A\\in A_{n+1}$ is contained in some $B\\in A_n$. We write $A_n(t)$ to denote the unique element of $A_n$ that contains $t\\in T$. What can we say about the quantity\n\\begin{equation}\nS(T)=\\inf\\sup_{t\\in T}\\sum_{n\\geq 0}2^{n/2}w(A_n(t))\n\\end{equation}\nwhere the infimum is over all admissible partition sequences.\n\nThe interpretation here is that $S(T)$ resembles the Talagrand functional $\\gamma_2(T)=\\inf\\sup_{t\\in T}\\sum_{n\\geq 0}2^{n/2}\\sup_{t_1,t_2\\in A_n(t)}\\|t_1-t_2\\|_2$, but where the diameter is replaced with the Gaussian width. The difficulty here is that, although the geometry of the simplex provides us with a clear method to bound $w(T)$, it need not be that the sets of the partition sequence have the same geometry. So the …",
+  "lean": "theorem main : ∃ C p : ℝ, 0 < C ∧ 0 < p ∧ ∀ m : ℕ, 0 < m →\n    partitionInfimum (fun A : Set (Simplex m) => ENNReal.ofReal (width A)) ≤\n      ENNReal.ofReal (C * Real.log (m : ℝ) ^ p) *\n        partitionInfimum (Metric.ediam : Set (Simplex m) → ℝ≥0∞)",
+  "solution": {
+    "problem_id": "mo-508855",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223450",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T01:06:36.071516+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:49:12Z"
+}

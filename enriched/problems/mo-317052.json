@@ -1,0 +1,36 @@
+{
+  "id": "mo-317052",
+  "title": "Optimal placement of points on sphere to minimize size of projections",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/317052",
+  "module": "OMAStatements.S_mo_317052",
+  "file": "statements/mo-317052.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-317052.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While studying some physical problem we stumbled across a geometrical problem, to which we could not find any solution.\n\nConsider a unit sphere in 3D and a collection of $N$ points on its surface.\nNow you choose a direction to project the sphere to a 2D-plane, which yields a unit circle and points inside it. We then calculate the maximal distance of the points to the center of the circle, which is what we call the \"size of the projection\" (i.e., the smallest radius $r$ such that all points lie inside the circle with radius $r$).\n\nNow, for a fixed placement of $N$ points, one can find the direction of projection that that minimizes the maximum over the distances, see this figure:\n\nWe are now interested in the worst placement of the point, that maximizes this minimal distance.\n\nMore formally, if we parameterize the direction of the projection by a unit vector $\\vec{n}$, the distance of a point $\\vec{p}$ to the center of the projected circle is given by\n$$\nd_{\\vec{n}}(\\vec{p}) = \\sqrt{1-(\\vec{p}\\cdot\\vec{n})^2} = |\\vec{p} \\times \\vec{n}|\n$$\nand we are looking for the quantity\n$$\nB(n):=\\max_{\\{\\vec{p}_i\\}_{i=1}^N} \\min_{\\vec{n}} \\max_i d_\\vec{n}(\\vec{p}_i).\n$$\n\nSome edge cases (see …",
+  "lean": "theorem main : ∀ N : ℕ, 1 ≤ N → B N = Real.cos (Real.pi / (2 * N))",
+  "solution": {
+    "problem_id": "mo-317052",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223691",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T01:25:45.515355+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:48:50Z"
+}

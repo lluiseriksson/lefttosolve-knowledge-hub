@@ -1,0 +1,37 @@
+{
+  "id": "mo-359588",
+  "title": "Continuous functions on a compact $T_1$ space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/359588",
+  "module": "OMAStatements.S_mo_359588",
+  "file": "statements/mo-359588.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-359588.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a compact $T_1$ topological space consisting of more than one point, and suppose that $X$ is locally compact (i.e. every point has a local base of compact neighbourhoods), second countable, and is a Baire space. Does $X$ admit a non-constant continuous function into the real numbers? \n\n[In C$^*$-algebra terms, let $A$ be a non-primitive separable C$^*$-algebra whose primitive ideal space is compact and $T_1$. Does the multiplier algebra of $A$ have non-trivial centre?]",
+  "lean": "theorem main : ¬ (∀ (X : Type) [TopologicalSpace X] [CompactSpace X] [T1Space X]\n    [LocallyCompactSpace X] [SecondCountableTopology X] [BaireSpace X] [Nontrivial X],\n    ∃ f : X → ℝ, Continuous f ∧ ∃ a b : X, f a ≠ f b)",
+  "solution": {
+    "problem_id": "mo-359588",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223701",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T01:25:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:48:53Z"
+}
