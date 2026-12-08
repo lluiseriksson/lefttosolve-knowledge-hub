@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2605.25322",
+  "title": "Merge Trees of Length-Filtered Lattice Knot Spaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 40,
+  "ref": "https://arxiv.org/abs/2605.25322",
+  "module": "OMAStatements.S_arxiv_2605_25322",
+  "file": "statements/arxiv-2605.25322.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2605.25322.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Unbounded minimax excess and analogous barriers in continuous ropelength-filtered knot spaces remain open.\n\nWe study length-filtered BFACF graphs of self-avoiding polygons in the simple cubic lattice, emphasizing the birth and merging of connected components and the minimax length required to connect prescribed states. For the published shortest-layer censuses of $4_1$ and $6_3$, we compute BFACF merge trees: the former has four components at length 30 merging at 32, while the latter has twelve components at 40, two at 42, and one at 44. Completeness for the entire minimal layer is conditional on the published populations exhausting it (and on 40 being minimal for $6_3$). For one trefoil chirality, we certify six selected nonminimal components born at length 26, with merge heights 28 or 30 relative to the minimal branch. We characterize eventual connectivity of capped BFACF graphs in terms of bounded birth levels of strong local-minimum components. An explicit 64-edge Hamiltonian lattice unknot has no neutral or shortening BFACF move, and a verified BFACF path gives exact merge height 66 with the square. Our main new construction is a block substitution: every vertex of an arbitrary lattice polygon $Q$ is replaced by a $5\\times5\\times5$ Hamiltonian block with face-centred ports. For every knot type $K$ and every lattice polygon …",
+  "lean": "theorem main : ∀ (n m : ℕ) (s : ℕ → Fin 3 → ℤ), 2 ≤ m → IsPolygon n s →\n    IsPolygon (m * n) (dilate m s) ∧ ¬ HasShorteningMove (m * n) (dilate m s)",
+  "solution": {
+    "problem_id": "arxiv-2605.25322",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/96944",
+    "points": 40,
+    "contributors": null,
+    "created_at": "2026-12-06T20:27:25.274016+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:04:59Z"
+}

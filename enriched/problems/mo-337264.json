@@ -1,0 +1,36 @@
+{
+  "id": "mo-337264",
+  "title": "Limit involving singular kernel: $\\lim_{s\\to 1}(1-s)\\int_{\\Omega}\\frac{(u(x)-u(y))}{|x-y|^{d+2s}} d y. $",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/337264",
+  "module": "OMAStatements.S_mo_337264",
+  "file": "statements/mo-337264.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337264.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega\\subset \\Bbb R^d$ be a bounded $C^1$ domain. Let $u:\\Bbb R^d\\to \\Bbb R$ be a function in $C^2_b(\\Bbb R^d)$. I would like to compute the following limit: for $x\\in \\partial \\Omega$\n\n$$L= \\lim_{s\\to 1}(1-s)\\int_{\\Omega}\\frac{(u(x)-u(y))}{|x-y|^{d+2s}} d y. $$\n\nHere is what I did so far: \n\nLet $r>0$ be arbitrarily small enough. Then as $u$ is bounded, we have\n\n$$\\begin{align}&\\lim_{s\\to 1}(1-s)\\int_{\\Omega\\cap \\{|x-y|\\geq r\\}}\\frac{|u(x)-u(y)|}{|x-y|^{d+2s}}dy\\\\&\\leq C \\lim_{s\\to 1}(1-s)\\int_{|x-y|\\geq r}\\frac{dy}{|x-y|^{d+2s}} \\\\&= Cc_d\\lim_{s\\to 1}(1-s) \\int_r^\\infty t^{-2s-1} dt= 0. \\end{align}$$\n\nso that \n\n$$L= \\lim_{s\\to 1}(1-s)\\int_{\\Omega \\cap B_r(x)}\\frac{(u(x)-u(y))}{|x-y|^{d+2s}} d y. $$\n\nUsing the fundamental theorem of calculus and the relation $\\nabla [|x|^\\alpha]= \\alpha x|x|^{\\alpha-2}$, \n\n$$\\begin{align}&(1-s)\\int_{\\Omega \\cap B_r(x)}\\frac{(u(x)-u(y))}{|x-y|^{d+2s}} d y\\\\ & = -\\int_0^1 dt (1-s)\\int_{\\Omega \\cap B_r(x)}\\frac{\\nabla u(x+ t(y-x))\\cdot (y-x)}{|x-y|^{d+2s}}dy\\\\&= \\int_0^1 dt\\frac{ (1-s)}{d-2(1-s))}\\int_{\\Omega \\cap B_r(x)} \\nabla u(x+ t(y-x))\\cdot \\nabla_y [|x-y|^{-d+2(1-s)}]dy \\end{align}$$\n\nTherefore my initial question could be resumed to …",
+  "lean": "theorem main : ∀ u : ℝ → ℝ, ContDiff ℝ 2 u →\n    (deriv u 0 ≠ 0 → ∀ s : ℝ, 1 / 2 ≤ s → s < 1 →\n      ¬ IntegrableOn (fun y : ℝ => (u 0 - u y) / |0 - y| ^ (1 + 2 * s)) (Set.Ioo 0 1)) ∧\n    (deriv u 0 = 0 →\n      Tendsto (fun s : ℝ => (1 - s) * ∫ y in Set.Ioo (0 : ℝ) 1, (u 0 - u y) / |0 - y| ^ (1 + 2 * s))\n        (𝓝[<] 1) (𝓝 (-(deriv (deriv u) 0) / 4)))",
+  "solution": {
+    "problem_id": "mo-337264",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227614",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T13:54:56.317515+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:04:53Z"
+}

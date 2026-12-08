@@ -1,0 +1,37 @@
+{
+  "id": "mo-431501",
+  "title": "The logistic elliptic equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/431501",
+  "module": "OMAStatements.S_mo_431501",
+  "file": "statements/mo-431501.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-431501.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Studying the Fisher-KPP evolution equation I came across the steady state elliptic problem which can be written in the following form:\n\n$$\n\\begin{cases} -d\\Delta Y(x)=r(x)Y(x)\\left (1-\\dfrac{Y(x)}{K(x)}\\right ),\\ x\\in\\Omega \\\\ \\dfrac{\\partial Y}{\\partial \\nu}=0, \\ x\\in\\partial\\Omega\\end{cases}\n$$\n\nHereabove $\\Omega\\subset\\mathbb{R}^N$ is a bounded smooth domain and $K\\in L^{\\infty}(\\Omega)$ is the carrying capacity. $r=r(x)$ is a function from $L^{\\infty}(\\Omega)$ and $d>0$ is a positive constant. We assume that there are two constants $k_0, r_0>0$ such that $K(x)>k_0$ and $r(x)>r_0$ for almost all $x\\in\\Omega$.\n\nSince for the logistic equation from ODE $y'(t)=ry(t)\\left (1-\\dfrac{y(t)}{k}\\right )$ the stationary solution $y(t)=k>0$ for all $t\\geq 0$ is the unique strict positive and globally asimptotically stable I think the for the spatial model this will hold too. So presumably there will be a unique strict positive solution $Y$ for the elliptic problem which is globally asimptotically stable. I cannot prove this. For any advice I will be thankful.\n\nI know that some monotone techniques will be useful here but I cannot see how. I tried to use upper and lower solutions for this …",
+  "lean": "theorem main : ∀ (N : ℕ) (Ω : Set (Fin N → ℝ)), IsOpen Ω → Bornology.IsBounded Ω →\n    ∀ (d : ℝ), 0 < d → ∀ (r K : (Fin N → ℝ) → ℝ), Measurable r → Measurable K →\n    (∃ M : ℝ, ∀ x, |r x| ≤ M) → (∃ M : ℝ, ∀ x, |K x| ≤ M) →\n    ∀ (r₀ k₀ : ℝ), 0 < r₀ → 0 < k₀ → (∀ x, r₀ < r x) → (∀ x, k₀ < K x) →\n    ∀ (Y₁ Y₂ : (Fin N → ℝ) → ℝ), (∀ x, 0 < Y₁ x) → (∀ x, 0 < Y₂ x) →\n    IsWeakSol Ω d r K Y₁ → IsWeakSol Ω d r K Y₂ → ∀ x ∈ Ω, Y₁ x = Y₂ x",
+  "solution": {
+    "problem_id": "mo-431501",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227538",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:54:52.107474+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:04:14Z"
+}

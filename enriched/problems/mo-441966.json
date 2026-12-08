@@ -1,0 +1,36 @@
+{
+  "id": "mo-441966",
+  "title": "The property of subgroups of a finite solvable group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/441966",
+  "module": "OMAStatements.S_mo_441966",
+  "file": "statements/mo-441966.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-441966.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Syl{Syl}$$G$ is a finite solvable group and $G=PQR$, where $P\\in \\Syl_{p}(G)$, $Q\\in \\Syl_{q}(G)$, $R\\in \\Syl_{2}(G)$ and $|R|=2$. Suppose that $C_P(R)=P$ and $C_Q(R)=1$.\n\nSince $|R|=2$, we have that $N_G(R)=C_G(R)=PR$.\n\nSet $R^G=\\langle R^g\\mid g\\in G\\rangle$. Can we get that $R^G\\leq QR$ ?",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Finite G], IsSolvable G → ∀ (p q : ℕ) [Fact p.Prime] [Fact q.Prime],\n      p ≠ 2 → q ≠ 2 → ∀ (P : Sylow p G) (Q : Sylow q G) (R : Sylow 2 G),\n      Nat.card R = 2 →\n      (P : Set G) * (Q : Set G) * (R : Set G) = Set.univ →\n      (P : Subgroup G) ⊓ Subgroup.centralizer (R : Set G) = P →\n      (Q : Subgroup G) ⊓ Subgroup.centralizer (R : Set G) = ⊥ →\n      (Subgroup.normalClosure (R : Set G) : Set G) ⊆ (Q : Set G) * (R : Set G)",
+  "solution": {
+    "problem_id": "mo-441966",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/94419",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-06T17:13:07.15184+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:05:02Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-290345",
+  "title": "How big may the maximum set of entire function be?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/290345",
+  "module": "OMAStatements.S_mo_290345",
+  "file": "statements/mo-290345.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-290345.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us consider an entire function of several complex variables $f(z_1,\\dots,z_n)$ and its modulus maximum\n$$M(r,f):=\\max \\{ |f(z_1,\\dots,z_n)|: |z_1|\\le r,\\dots,|z_n| \\le r \\} $$ with $r\\ge 0$. How big may the set\n$\\{(z_1,\\dots,z_n):|f(z_1,\\dots,z_n)|=M(r,f), |z_1|=r,\\dots,|z_n|=r\\} $ (It is well known that the maximum is attained on the skeleton of the polycylinder.) be? \n\nIn the one-dimensional case the answer is known. \nLet $\\nu(r; g)$ denote the number of maximum modulus points of an entire function $f(z)$ on the circle $|z|=r$.In 1964 Erdos set up the question whether it\nis possible to find an entire function $f(z)\\neq c z^n$ with $\\nu(r; f)$ unbounded. In 1968\nF.Herzog and G.Piranian [The counting function for points of maximum modulus.\nIn:Proc.Symp.PureMath.(1968),v.11.Entire Functions and Related Parts\nAnalysis, AMS, p. 240-243\n] gave a positive answer to this question.They\nconstructed an entire function $f(z)$ of infinite order with $\\nu(r, f) \\to \\infty$ as $r \\to \\infty$.\nE. Ciechanowicz and I. Marchenko [A note on the separated maximum modulus points of meromorphic functions. (English) Zbl 1295.30069\nAnn. Pol. Math. 110, No. 3, 295-310 (2014)\n] proved the sharp upper …",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n → ∃ f : (Fin n → ℂ) → ℂ,\n    Differentiable ℂ f ∧ (∃ a b, f a ≠ f b) ∧\n    ∀ r : ℝ, 0 ≤ r → maximumSet f r = skeleton n r",
+  "solution": {
+    "problem_id": "mo-290345",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/202524",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T09:58:46.797349+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:04:47Z"
+}

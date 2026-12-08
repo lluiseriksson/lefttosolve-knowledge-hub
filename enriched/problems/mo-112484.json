@@ -1,0 +1,36 @@
+{
+  "id": "mo-112484",
+  "title": "Comparing ideal class numbers of different orders",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/112484",
+  "module": "OMAStatements.S_mo_112484",
+  "file": "statements/mo-112484.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-112484.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P$ be a monic irreducible integral polynomial. Let $K=\\mathbf Q[X]/(P)$ be the associated number field, $\\mathcal O$ be its ring of integers and $R$ be the order $\\mathbf Z[X]/(P)$.\n(In general, $\\mathcal O$ and $R$ do not coincide.) Both $R$ and $\\mathcal O$ have finite number of ideal classes.\n\nMy question is: how do these class numbers compare?\n\nIt seems to me that $\\cdot \\otimes_{R}\\mathcal O$ gives a natural map from ideal classes in $R$ to ideal classes in $\\mathcal O$ which is surjective if I am not wrong.\nBut, for example, in the case where the class number of $\\mathcal O$ is 1, can we control the class number in $R$?\n\nAlso: I know how to make pari/gp compute the class number in $\\mathcal O$. Is there a way to have it compute the class number in $R$?",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [NumberField K] (θ : NumberField.RingOfIntegers K),\n    IntermediateField.adjoin ℚ {(θ : K)} = ⊤ →\n    Function.Surjective\n      (ClassGroup.extendedHom (Algebra.adjoin ℤ {θ}) (NumberField.RingOfIntegers K))",
+  "solution": {
+    "problem_id": "mo-112484",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227590",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T13:54:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:04:30Z"
+}

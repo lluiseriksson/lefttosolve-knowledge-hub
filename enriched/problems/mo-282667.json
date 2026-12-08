@@ -1,0 +1,36 @@
+{
+  "id": "mo-282667",
+  "title": "Are there two non-isomorphic finitely presented groups which are retracts of each other?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/282667",
+  "module": "OMAStatements.S_mo_282667",
+  "file": "statements/mo-282667.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282667.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "According to answers to this Math Overflow question, there is an infinite rank abelian group $A$ such that $A\\cong A^3$ but $A\\not\\cong A^2.$ Clearly $A$ is an retract of $A^2$ while $A^2$ is an retract of $A^3\\cong A$. Therefore, $A$ and $A^2$ are non-isomorphic groups which are retracts of each other. \n\nAre there two finitely presented groups $G$ and $H$, such that $G\\not \\cong H$ which are retracts of each other? \n\nThank you in advance.",
+  "lean": "theorem main : ∃ (G H : Type) (_ : Group G) (_ : Group H),\n    Group.IsFinitelyPresented G ∧ Group.IsFinitelyPresented H ∧ IsEmpty (G ≃* H) ∧\n    IsRetract G H ∧ IsRetract H G",
+  "solution": {
+    "problem_id": "mo-282667",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227438",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:48:08.442665+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:04:24Z"
+}

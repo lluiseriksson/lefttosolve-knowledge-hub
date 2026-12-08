@@ -1,0 +1,36 @@
+{
+  "id": "mo-390035",
+  "title": "When does Haar measure decompose into products of such?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/390035",
+  "module": "OMAStatements.S_mo_390035",
+  "file": "statements/mo-390035.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-390035.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We get a \"nice\" Haar measure on $G=SL(2,R)$ in Iwasawa coordinates $G=NAK$ as follows: $dg=dx {dy\\over y^2} dk$. Here $N=\\{ n_x\\}$, $A=\\{a_y\\}$ and $K=SO(2)$. Note that $dg=dn\\, da\\, dk$ is a product of Haar measures on the three subgroups.\n\nQuestion: In what generality does this happen? If I have some nice Lie group $G$, and I have, say, a local bijection $H\\times K\\to G$ (in a neighborhood of $e$), is $dg=dh\\, dk$? (No in general; e.g. $\\bar N\\times A\\times N\\to G=SL(2,R)$. Haar measure is a mess involving all three variables.)\n\nThanks!",
+  "lean": "theorem main : ∀ {H K G : Type*} [Group H] [Group K] [Group G]\n    [TopologicalSpace H] [TopologicalSpace K] [TopologicalSpace G]\n    [IsTopologicalGroup H] [IsTopologicalGroup K] [IsTopologicalGroup G]\n    [SecondCountableTopology H] [SecondCountableTopology K] [LocallyCompactSpace K]\n    [MeasurableSpace H] [MeasurableSpace K] [MeasurableSpace G]\n    [BorelSpace H] [BorelSpace K] [BorelSpace G]\n    (ν : Measure H) (η : Measure K) [ν.IsHaarMeasure] [η.IsHaarMeasure]\n    [SFinite ν] [SFinite η]\n    (i : H →* G) (j : K →* G) (e : H × K ≃ₜ G) (φ : K → H → H),\n    (∀ h k, e (h, k) = i h * j k) →\n    (∀ k, Measurable (φ k)) →\n    (∀ k h, j k * i h = i (φ k h) * j k) →\n    ((Measure.map e (ν.prod η)).IsHaarMeasure ↔ ∀ k, MeasurePreserving (φ k) ν ν)",
+  "solution": {
+    "problem_id": "mo-390035",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205925",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T09:58:44.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:04:26Z"
+}

@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-08T13:53:32Z` (Cycle #479).
+Updated `2026-12-08T14:08:28Z` (Cycle #480).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,12 +67,12 @@ Updated `2026-12-08T13:53:32Z` (Cycle #479).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `212` steps solved in last 24h (`4276` total solved steps)
-- **`Erdos107.erdos_107`**: `83` steps solved in last 24h (`115` total solved steps)
+- **`Erdos1052.erdos_1052`**: `211` steps solved in last 24h (`4276` total solved steps)
+- **`Erdos107.erdos_107`**: `85` steps solved in last 24h (`117` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `35` steps solved in last 24h (`196` total solved steps)
 - **`Green14.W_3_15`**: `34` steps solved in last 24h (`84` total solved steps)
 - **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `29` steps solved in last 24h (`93` total solved steps)
-- **`Erdos101.erdos_101`**: `25` steps solved in last 24h (`1373` total solved steps)
+- **`Erdos101.erdos_101`**: `24` steps solved in last 24h (`1373` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `24` steps solved in last 24h (`61` total solved steps)
 - **`Erdos396.erdos_396`**: `21` steps solved in last 24h (`1040` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `14` steps solved in last 24h (`139` total solved steps)
@@ -86,13 +86,13 @@ Updated `2026-12-08T13:53:32Z` (Cycle #479).
 - **`erdos-132`**: `6` steps solved in last 24h (`17` total solved steps)
 - **`oeis-a263979`**: `6` steps solved in last 24h (`39` total solved steps)
 - **`Hadamard.HadamardConjecture`**: `6` steps solved in last 24h (`11` total solved steps)
+- **`Erdos827.erdos_827.variants.n_five_le`**: `5` steps solved in last 24h (`21` total solved steps)
+- **`mo-264127`**: `5` steps solved in last 24h (`11` total solved steps)
 - **`opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form`**: `5` steps solved in last 24h (`10` total solved steps)
 - **`WrittenOnTheWallII.GraphConjecture189.conjecture189`**: `5` steps solved in last 24h (`28` total solved steps)
 - **`arxiv-1908.11300`**: `4` steps solved in last 24h (`8` total solved steps)
-- **`mo-264127`**: `4` steps solved in last 24h (`10` total solved steps)
 - **`opg-chords-of-longest-cycles`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`wpc-yang-mills-existence-and-mass-gap`**: `4` steps solved in last 24h (`6` total solved steps)
-- **`wpc-smale-6-central-configurations`**: `4` steps solved in last 24h (`7` total solved steps)
 - **`oeis-a088647`**: `4` steps solved in last 24h (`6` total solved steps)
 - **`oeis-a071636`**: `4` steps solved in last 24h (`4` total solved steps)
 - **`SerreMultiplicityConjectures.intersectionMultiplicity_nonneg`**: `4` steps solved in last 24h (`7` total solved steps)

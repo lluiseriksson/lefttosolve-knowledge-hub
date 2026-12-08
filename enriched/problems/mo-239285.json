@@ -1,0 +1,36 @@
+{
+  "id": "mo-239285",
+  "title": "Automorphism group of a structure without the SAP",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/239285",
+  "module": "OMAStatements.S_mo_239285",
+  "file": "statements/mo-239285.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-239285.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A few years ago, a number of examples were given of Fraisse structures without the SAP in answer to the question raised in A Fraïssé class without the strong amalgamation property. \nIt is well known that any closed subgroup of the full permutation group of the integers is the automorphism group of some Fraisse limit, which may or may not have the SAP, but this limit is far from unique.\n\nFor example, if one partitions the integers into pairs and considers the group of all permutations that send pairs to pairs and respect the natural ordering on each pair then one gets a group of permutations isomorphic to the full permutation group. The age of the original structure does not have the SAP because it has non-trivial algebraicity (if you know where the bottom element of a pair goes, you know where the top element goes too). However, the full permutation group is the automorphism group of the empty structure which, of course, has the SAP.\n\nMy question is: Is every non-locally-compact, closed subgroup of the full permutation group isomorphic to the group of automorphisms of the limit of some Fraisse structure with the SAP?\n\nSince the SAP allows the construction of very many …",
+  "lean": "theorem main : ∃ G : Subgroup (Equiv.Perm X), ClosedPerm G ∧ Unbounded G ∧ ∀ M : Presentation, Homogeneous M → Strong M → ¬ Nonempty (G ≃* aut M)",
+  "solution": {
+    "problem_id": "mo-239285",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184207#proofs/mo-239285.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:17:09.006276+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:04:34Z"
+}

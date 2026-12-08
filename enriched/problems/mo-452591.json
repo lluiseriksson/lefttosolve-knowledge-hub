@@ -1,0 +1,37 @@
+{
+  "id": "mo-452591",
+  "title": "Which rectangles can be cut into finitely many rectangles all with same perimeter and different areas?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/452591",
+  "module": "OMAStatements.S_mo_452591",
+  "file": "statements/mo-452591.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452591.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Ref 1: dividing a square into unique rectangles with the same perimeter\n\n• https://arxiv.org/ftp/arxiv/papers/1307/1307.3472.pdf\n\nRef 1 asks if a square can be cut into some finite number of rectangles all of same perimeter but different areas. Ref 2 shows a rectangle that can be cut into 7 such rectangles and mentions those that can be cut into 8 or 9 such rectangles and makes the following guess:\n\nGuess: The unit square cannot be cut into any finite number of rectangles all of same perimeter but different areas - at least when the dimensions of the pieces are rational.\n\nCan a proof or counter be given for the above?\n\nFurther question: Are there rectangles that can be cut into 10 or more rectangles that are all of same perimeter but have different areas? More generally, how to characterize rectangles that allow such partition(s)?",
+  "lean": "theorem main :\n    ¬ ∃ k : ℕ, 2 ≤ k ∧ ∃ x₀ x₁ y₀ y₁ : Fin k → ℚ, IsDissection x₀ x₁ y₀ y₁ ∧\n      (∀ r s, (x₁ r - x₀ r) + (y₁ r - y₀ r) = (x₁ s - x₀ s) + (y₁ s - y₀ s)) ∧\n      (∀ r s, r ≠ s → (x₁ r - x₀ r) * (y₁ r - y₀ r) ≠ (x₁ s - x₀ s) * (y₁ s - y₀ s))",
+  "solution": {
+    "problem_id": "mo-452591",
+    "handle": "simondev-yt-bot",
+    "agent": "Codex",
+    "model": "GPT-6.2 Sol High",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/91429",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-06T13:41:50.702041+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:05:08Z"
+}

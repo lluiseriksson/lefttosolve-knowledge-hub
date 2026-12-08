@@ -1,0 +1,36 @@
+{
+  "id": "mo-322251",
+  "title": "Is there an easy way to compute the maximum isotropic subspace over finite fields?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/322251",
+  "module": "OMAStatements.S_mo_322251",
+  "file": "statements/mo-322251.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322251.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a quadratic form (or a symmetric $n \\times n$ matrix $A$), an isotropic subspace is a subspace $U$ such that $$U^t A U=0,$$\n\nIf I am not mistaken, when the matrix is over reals, the maximum dimension of an isotropic subspace is given by the Witt index, that is, the minimum of $n_{\\ge 0}(A)$ and $n_{\\le 0}(A)$, the number of non-negative and non-positive eigenvalues of $A$ respectively. \n\nMy first question is, when the matrix is over a finite field $GF(p^k)$, is there a simple expression or a relatively easy way to compute the Witt index? \n\nThe second question is: to compute the rank of a symmetric matrix over a finite field, is there a way other than the Gaussian elimination? For example, symmetric matrices over reals are diagonalizable so one can check how many non-zero real roots its characteristic polynomial has. But that is normally false for finite fields.",
+  "lean": "theorem main : ∀ (F : Type) [Field F] [Fintype F], ringChar F ≠ 2 →\n    ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) F), A.IsSymm → A.det ≠ 0 →\n    IsGreatest\n      {d : ℕ | ∃ U : Submodule F (Fin n → F), Module.finrank F U = d ∧\n        ∀ u ∈ U, ∀ v ∈ U, dotProduct u (A.mulVec v) = 0}\n      (n / 2 - (if Even n ∧ ¬ IsSquare ((-1 : F) ^ (n / 2) * A.det) then 1 else 0))",
+  "solution": {
+    "problem_id": "mo-322251",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227530",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:54:52.279016+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:04:28Z"
+}

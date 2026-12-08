@@ -1,0 +1,36 @@
+{
+  "id": "mo-218369",
+  "title": "Laurent and power series over the field with one element?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/218369",
+  "module": "OMAStatements.S_mo_218369",
+  "file": "statements/mo-218369.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218369.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question. Is there a suitable notion of the Laurent series ring $\\mathbb{F}_1((t))$ and power series ring $\\mathbb{F}_1[[t]]$ in some framework for the field with one element $\\mathbb{F}_1$? \n\nFor example, the category of monoids is one way to 'model' algebras over field with one element or $\\mathbb{F}_1$, due to A. Deitmar building on the ideas of K. Kato. The $\\mathbb{F}_1$-algebras or affine $\\mathbb{F}_1$-schemes are monoids and the base change functor to $\\mathbb{Z}$-algebras sends a monoid $A$ to the monoid algebra $\\mathbb{Z}[A]$. There is a notion of 'monoidal space' analogous to ringed space and a notion of $\\mathbb{F}_1$-scheme that is a gluing of affine $\\mathbb{F}_1$-schemes.\n\nIn this category, we can think of $\\mathbb{F}_1[t]$ as $\\mathbb{N}$, for instance by thinking of it as the free monoid on one generator.",
+  "lean": "theorem main : (∀ j : ℕ → P, (∀ n m, n ≤ m → jet n (j m) = j n) →\n    ∃! p : P, ∀ n, jet n p = j n) ∧ ∀ (M : Type*) [CommMonoidWithZero M],\n    (∀ a : M, ∃! f : P →*₀ M, f t = a) ∧\n    (∀ f : P →*₀ M, IsUnit (f t) ↔ ∃! g : L →*₀ M,\n      ∀ n : ℕ, g (mon n) = f (t ^ n))",
+  "solution": {
+    "problem_id": "mo-218369",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184207#proofs/mo-218369.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:16:40.146774+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:04:39Z"
+}

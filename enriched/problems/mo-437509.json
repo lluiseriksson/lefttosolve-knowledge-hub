@@ -1,0 +1,37 @@
+{
+  "id": "mo-437509",
+  "title": "Closed form for the A347205",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/437509",
+  "module": "OMAStatements.S_mo_437509",
+  "file": "statements/mo-437509.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437509.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $q(n)$ be A007814, i.e., number of trailing zeros in the binary representation of $n$. Here\n$$q(2n+1)=0, q(2n)=q(n)+1$$\n\nLet $\\operatorname{wt}(n)$ be A000120, i.e., number of $1$'s in binary expansion of $n$ (or the binary weight of $n$). Here\n$$\\operatorname{wt}(2n+1)=\\operatorname{wt}(n)+1,\\operatorname{wt}(2n)=\\operatorname{wt}(n),\\operatorname{wt}(0)=0$$\n\nLet\n$$\\ell(n)=\\left\\lfloor\\log_2 n\\right\\rfloor$$\n\nLet $f(n)$ be A054429, i.e., simple self-inverse permutation of natural numbers: list each block of $2^n$ numbers (from $2^n$ to $2^{n+1} - 1$) in reverse order. Here\n$$f(n)=3\\cdot2^{\\ell(n)}-n-1$$\n\nLet\n$$g(n,m)=2(f(n+2^{\\ell(n)+1})+2^{\\ell(n)+2}(2^m-1))$$\n\nLet $h(n)$ be A059893, i.e., reverse the order of all but the most significant bit in binary expansion of $n$: if $n = 1ab\\cdots yz$ then $h(n) = 1zy\\cdots ba$.\n\nLet $a(n)$ be A347205. Here\n$$a(2n+1)=a(n), a(2n)=a(n)+a(n-2^{q(n)}), a(0)=1$$\n\nLet $T(n,k)$ be an integer coefficients described in my previous question.\n\nI conjecture that\n$$a(g(n,m))=\\frac{1}{(\\operatorname{wt}(n)+1)!}\\sum\\limits_{k=1}^{\\operatorname{wt}(n)+2}(m+1)^{k-1}T(h(n),\\operatorname{wt}(n)-k+3)$$\n\nIs there a way to prove it?",
+  "lean": "theorem main : ∀ n m : ℕ, 0 < n →\n    let w := true :: lowBits (Nat.log2 n) n\n    let z := w.map (fun b => !b) ++ [false] ++ List.replicate (m + 1) true\n    let r := w.count true\n    (aBits z.length z : ℚ) = (1 / (Nat.factorial (r + 1) : ℚ)) *\n      (∑ k ∈ Finset.Icc 1 (r + 2),\n        ((m + 1 : ℕ) : ℚ) ^ (k - 1) * ((row w.length w).coeff (r + 2 - k) : ℚ))",
+  "solution": {
+    "problem_id": "mo-437509",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166221",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:58:47.176969+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:04:41Z"
+}
