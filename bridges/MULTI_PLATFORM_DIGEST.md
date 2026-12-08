@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #22
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #23
 
-- **Updated (UTC):** `2026-12-08T17:37:13Z`
+- **Updated (UTC):** `2026-12-08T18:21:46Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,206,007` thms / `293,171` defs / `24,064,434` edges | `2026-12-08T16:45:16.446800+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,351` results across `1,776` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,352` results across `1,777` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,7 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-08` | `PALOMAR-2026-12-08-000062` | `high` | `npt-bound-entanglement-sharp-dimension-family`, `sharp-costs-semigroups-forgotten-order-v2`, `affine-subspace-odd-half-barrier` | Kourovka problem 20.52, a partial result: /G/ - k(G) = 16 * 2^(3^r - 1) for groups of |
 | `2026-12-08` | `PALOMAR-2026-12-08-000061` | `high` | `affine-subspace-even-quadratic`, `affine-subspace-closure-rigidity`, `alon-tarsi-short-cycle-cover` | Weighted directed-triangle covering: the 7/4 bound |
 | `2026-12-08` | `PALOMAR-2026-12-08-000060` | `high` | `biased-graph-lorentzian-wall-chasm`, `drg-ceiling-breakers-twisted-grassmann-ricci`, `hypercube-vertex-turan-q5` | A sharp distance bound for total domination |
 | `2026-12-08` | `PALOMAR-2026-12-08-000059` | `high` | `extremal-polynomial-approximation-geometry`, `noncommutative-trace-operator-mean-geometry`, `linear-arboricity-forest-barriers` | simple stochastic games in P |
@@ -31,7 +32,6 @@
 | `2026-12-08` | `PALOMAR-2026-12-08-000050` | `high` | `erdos-36-minimum-overlap`, `erdos-911-size-ramsey-barriers`, `erdos-1033-triangle-degree-sum` | Erdős Problem 21: Erdős–Lovász lower bound (8/3)n - 3 ≤ f(n) |
 | `2026-12-08` | `PALOMAR-2026-12-08-000049` | `high` | `coding-discrete-information-geometry`, `coding-theory-delsarte-ml-geometry`, `erdos-128-one-fortieth` | Random stable looptrees |
 | `2026-12-08` | `PALOMAR-2026-12-08-000048` | `high` | `paper133-hadwiger-4d-polytopes-and-shadow-peeling`, `deterministic-dlp-optimal-collision-potentials-and-newton-filtering`, `optimal-cnot-hardness-certificates` | lean-hadwiger |
-| `2026-12-08` | `PALOMAR-2026-12-08-000047` | `high` | `d4-petrie-ym-vacuum-rigidity`, `ternary-cap-set-growth-certificates`, `positive-curvature-clique-exclusion-certificates` | Waiting and smoothing of Muskat corners |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 

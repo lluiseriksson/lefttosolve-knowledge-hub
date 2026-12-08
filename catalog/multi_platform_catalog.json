@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-08T17:37:13Z",
-  "cycle": 22,
+  "updated_utc": "2026-12-08T18:21:46Z",
+  "cycle": 23,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,41 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2351,
-        "projects": 1776
+        "results": 2352,
+        "projects": 1777
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000062",
+          "title": "Kourovka problem 20.52, a partial result: |G| - k(G) = 16 * 2^(3^r - 1) for groups of odd order",
+          "arxiv_cats": [
+            "math.GR"
+          ],
+          "repository": "arielbenavi/kourovka-20-52",
+          "trust": "high",
+          "published_at": "2026-12-08T17:40:53Z",
+          "abstract": "A partial result on problem 20.52 of the Kourovka Notebook (D. MacHale). For a finite group G of odd order, |G| - k(G) is a multiple of 16, where k(G) is the number of conjugacy classes (Burnside). The problem asks whether every multiple 16m, m > 0, is attained by a non-abelian g",
+          "theorem_names": [
+            "Kourovka2052.kourovka_20_52_family"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "group"
+          ],
+          "matched_repos": [
+            "npt-bound-entanglement-sharp-dimension-family",
+            "sharp-costs-semigroups-forgotten-order-v2",
+            "affine-subspace-odd-half-barrier",
+            "affine-subspace-quotient-l1-proj-jbs-c56",
+            "clifford-odd-spectral-localiser",
+            "non-tracial-asymmetric-quantum-bsm-ricci"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 71
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-08-000061",
@@ -1466,44 +1497,6 @@
             "psd-graph-positivity-clifford-chasm"
           ],
           "top_repo_score": 10,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000023",
-          "title": "Explicit restricted isometries with k = m^{2/3-o(1)}",
-          "arxiv_cats": [
-            "math.FA",
-            "cs.IT"
-          ],
-          "repository": "ckuemmerle/ExplicitRIPTwoThirds",
-          "trust": "high",
-          "published_at": "2026-12-08T04:18:38Z",
-          "abstract": "Lean 4 / Mathlib formalization of the paper \"Explicit restricted isometries with k = m^{2/3-o(1)}\" by Christian Kümmerle and Dustin G. Mixon. Restricted isometry measures how well a matrix preserves the lengths of sparse vectors; deterministic constructions are studied as measure",
-          "theorem_names": [
-            "KM.main_theorem",
-            "KM.unsigned_barrier",
-            "KM.construction_barrier",
-            "KM.construction_barrier_host"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "frame",
-            "graph",
-            "matrix"
-          ],
-          "matched_repos": [
-            "orth-matrix-rep-phase-transition",
-            "matrix-verification-sharp-constant-and-nonscalar",
-            "pascal-repeated-entries-sharp-density",
-            "det-matrix-product-verification-certificates",
-            "erdos-128-sparse-halves",
-            "erdos-170-sparse-rulers"
-          ],
-          "top_repo_score": 12,
           "priority_score": 95
         }
       ]
@@ -3786,44 +3779,44 @@
       ],
       "formal_conjectures_commits": [
         {
-          "sha": "b9c9557d03",
-          "date": "2026-12-08T12:00:45",
-          "message": "feat(ErdosProblems/408): link Lean proof of `pillai` (#8885)"
+          "sha": "5cd87816eb",
+          "date": "2026-12-08T12:01:05",
+          "message": "feat(ErdosProblems/762): link Lean proof of `bounded_clique_number` (#8977)"
         },
         {
-          "sha": "35ce29abe3",
-          "date": "2026-12-08T12:00:42",
-          "message": "feat(ErdosProblems/305): link Lean proof of `prime_lower_bound` (#8884)"
+          "sha": "e9daa007bf",
+          "date": "2026-12-08T12:01:03",
+          "message": "feat(ErdosProblems/186): link Lean proof of `bosznay` (#8976)"
         },
         {
-          "sha": "3f932e04b5",
-          "date": "2026-12-08T12:00:39",
-          "message": "feat(ErdosProblems/611): link Lean proofs of `bollobas_erdos` and `bollobas_erdos_sharp` (#8858)"
+          "sha": "8688429e5d",
+          "date": "2026-12-08T12:01:01",
+          "message": "feat(ErdosProblems/887): link Lean proof of `rosenfeld_infinite` (#8975)"
         },
         {
-          "sha": "33f9e58e91",
-          "date": "2026-12-08T12:00:37",
-          "message": "feat(ErdosProblems/742): link Lean proof of `plesnik_bound` (#8857)"
+          "sha": "7a82e6eb7a",
+          "date": "2026-12-08T12:00:59",
+          "message": "feat(ErdosProblems/285): link Lean proof of `lb` (#8891)"
         },
         {
-          "sha": "99536fcf7e",
-          "date": "2026-12-08T12:00:34",
-          "message": "feat(ErdosProblems/821): link Lean proof of `pillai` (#8856)"
+          "sha": "1e44d80d3e",
+          "date": "2026-12-08T12:00:56",
+          "message": "feat(ErdosProblems/384): link Lean proof of `erdos_384` (#8890)"
         },
         {
-          "sha": "a9a7c9f1ce",
-          "date": "2026-12-08T12:00:32",
-          "message": "feat(ErdosProblems/882): link Lean proofs of `erdos_882` and `greedy` (#8855)"
+          "sha": "7663ee2bbe",
+          "date": "2026-12-08T12:00:54",
+          "message": "feat(ErdosProblems/1100): link Lean proof of `eq_omega` (#8889)"
         },
         {
-          "sha": "d5b97bc765",
-          "date": "2026-12-08T12:00:30",
-          "message": "feat(ErdosProblems/556): link Lean proof of `odd_lower_bound` (#8854)"
+          "sha": "11ffa7a5d0",
+          "date": "2026-12-08T12:00:51",
+          "message": "feat(ErdosProblems/878): link Lean proof of `iii_all` (#8888)"
         },
         {
-          "sha": "ffdd8feb5f",
-          "date": "2026-12-08T12:00:28",
-          "message": "feat(ErdosProblems/83): link Lean proof of `extremal` (#8853)"
+          "sha": "c93f1d1c91",
+          "date": "2026-12-08T12:00:49",
+          "message": "feat(ErdosProblems/817): link Lean proof of `bdd_power` (#8887)"
         }
       ]
     }
