@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-08T06:30:52Z",
-  "cycle": 5,
+  "updated_utc": "2026-12-08T07:10:13Z",
+  "cycle": 6,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,115 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2325,
-        "projects": 1752
+        "results": 2327,
+        "projects": 1754
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000037",
+          "title": "W(3,9) = 77: a Lean proof of a van der Waerden number",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "kbuehler17/vdw-3-9-lean",
+          "trust": "high",
+          "published_at": "2026-12-08T06:54:39Z",
+          "abstract": "A Lean 4 proof that the van der Waerden number W(3,9) equals 77: every red/blue colouring of 1..77 contains a red 3-term arithmetic progression or a blue 9-term arithmetic progression, and an explicit colouring of 1..76 avoids both. The upper bound is an exhaustive search tree (1",
+          "theorem_names": [
+            "Green14.W_3_9"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "arithmetic progression",
+            "colouring",
+            "ring",
+            "van der waerden"
+          ],
+          "matched_repos": [
+            "exact-2d-su2-wilson-evaluation-v2",
+            "number-theory-explicit-envelopes",
+            "physmath-knowledge-tree",
+            "ramsey-r45-gluing-kernel",
+            "bosonic-coincidence-chasm",
+            "delegation-downward-closed-certificates"
+          ],
+          "top_repo_score": 6,
+          "priority_score": 83
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-07-000004",
+          "title": "On the Inexpressibility of Maximum Latency in TPTL and LHA",
+          "arxiv_cats": [
+            "cs.LO",
+            "cs.FL"
+          ],
+          "repository": "ankpradh/maxlat-inexpressibility",
+          "trust": "high",
+          "published_at": "2026-12-08T06:29:15Z",
+          "abstract": "Maximum latency with bound δ > 0 is the property that every packet entering a queue departs within δ time units of its arrival, or equivalently that the cumulative arrival and departure counts satisfy a(t) ≤ d(t + δ) at every time t. This Lean development proves that the property",
+          "theorem_names": [
+            "MaxLatInexpressibility.tptl_not_expresses_maxLatency",
+            "MaxLatInexpressibility.tptl_nonStrict_not_expresses_maxLatency",
+            "MaxLatInexpressibility.mtl_not_expresses_maxLatency",
+            "MaxLatInexpressibility.mtl_nonStrict_not_expresses_maxLatency",
+            "MaxLatInexpressibility.stl_not_expresses_maxLatency",
+            "MaxLatInexpressibility.stl_real_endpoints_not_expresses_maxLatency"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "ring"
+          ],
+          "matched_repos": [
+            "quantum-entropic-metric-geometry",
+            "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+            "erdos-19-efl-linear-colorings",
+            "ac0-not-in-bqac0-qpoly-certificates",
+            "grh-lean-linear-window-sharp-bounds",
+            "hitting-time-index-certificates"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 71
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000036",
+          "title": "Listing all integer matrices with a prescribed row Gram",
+          "arxiv_cats": [
+            "math.CO",
+            "math.MG"
+          ],
+          "repository": "benblackthorn/formalizations",
+          "trust": "high",
+          "published_at": "2026-12-08T06:24:02Z",
+          "abstract": "A deterministic program lists every integer matrix with a given row Gram exactly once. The allowed entries may be unrestricted integers, signs, or ternary values, subject to an optional magnitude bound. Lean checks the output, time and space of the program on the random-access ma",
+          "theorem_names": [
+            "HadamardCount.Listing.Machine.listing_theorem"
+          ],
+          "domains": [
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "hadamard",
+            "matrix"
+          ],
+          "matched_repos": [
+            "det-matrix-product-verification-certificates",
+            "finite-free-otto-villani",
+            "lean-transfer-matrix",
+            "matrix-logdet-means-resolvent-perron",
+            "orth-matrix-rep-phase-transition",
+            "unitary-multiplicative-finite-free-info"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 74
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-08-000035",
@@ -1326,113 +1431,6 @@
           ],
           "top_repo_score": 5,
           "priority_score": 50
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-07-000062",
-          "title": "Engine-free group theory of Section 7: Discrete logarithms on every elliptic curve over F_p (p > 3)",
-          "arxiv_cats": [
-            "math.GR",
-            "math.NT",
-            "cs.CR"
-          ],
-          "repository": "sulmone/ai-research",
-          "trust": "high",
-          "published_at": "2026-12-07T18:33:37Z",
-          "abstract": "Unconditional Lean 4.35.0 formalization of the engine-free finite abelian group theory in Section 7 of \"Discrete logarithms on every elliptic curve over F_p (p > 3), conditional on counting-engine hypotheses\": existence and decoding soundness of anchored Stage II label systems (P",
-          "theorem_names": [
-            "Section7.Challenge.summand_iff",
-            "Section7.Challenge.isCompl_iff_isComplement'",
-            "Section7.Challenge.labels_lift",
-            "Section7.Challenge.prop_7_2",
-            "Section7.Challenge.prop_7_2_system",
-            "Section7.Challenge.prop_7_3"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "coding",
-            "elliptic",
-            "group",
-            "hall",
-            "prime"
-          ],
-          "matched_repos": [
-            "alternating-product-free-kernels",
-            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
-            "curve-isoperimetric-csf-geometry",
-            "jsp-000768-triangle-free-indep",
-            "ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4",
-            "affine-subspace-coprime-barrier"
-          ],
-          "top_repo_score": 9,
-          "priority_score": 107
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-07-000061",
-          "title": "Forbidden subset sums: the quarter limit on n ≡ 6 (mod 12)",
-          "arxiv_cats": [
-            "math.CO",
-            "math.NT"
-          ],
-          "repository": "wispiANt/lean-proofs",
-          "trust": "high",
-          "published_at": "2026-12-07T18:21:03Z",
-          "abstract": "Let F(M, n) be the largest size of a set A ⊆ {1, …, M} with no subset of distinct elements summing to n. Along n ≡ 6 (mod 12), F(⌊2n/3⌋, n)/n tends to 1/4. This answers Problem 9.1 of Mateo Matijasevick for q = 4 and c = 2/3, where arXiv:2611.17205v1 gave the bounds 1/4 and 5/18.",
-          "theorem_names": [
-            "EStarQuarterLimit.quarter_limit_filter"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "kneser",
-            "subset sum"
-          ],
-          "matched_repos": [
-            "ternary-cap-set-growth-certificates",
-            "kneser-xor-power-cliques",
-            "row-sums-method-not-theorem-v2",
-            "erdos-128-one-fortieth",
-            "jsp-000853-set-mappings",
-            "jsp-001003-sums-of-products"
-          ],
-          "top_repo_score": 11,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-07-000060",
-          "title": "Clock synchronization and pointed geometry from finite hyperbolic arrival windows",
-          "arxiv_cats": [
-            "math.DG"
-          ],
-          "repository": "VanGogh7777/c179-lean",
-          "trust": "high",
-          "published_at": "2026-12-07T18:00:04Z",
-          "abstract": "For one conull set of port pairs in a compact hyperbolic host with canonical chart area, the complete anonymous clock window identifies the clocks on the nonnegative half-line. A separate calibrated geometry window gives a finite pointed cover from containment, or a pointed isome",
-          "theorem_names": [
-            "C179Geometry.clock_then_pointed_geometry",
-            "C179Geometry.proposition8",
-            "C179Geometry.presented_cover_converse",
-            "C179Geometry.two_sided_pointed_isometry"
-          ],
-          "domains": [],
-          "matched_keywords": [],
-          "matched_repos": [
-            "canonical-stiefel-lie-synchronization-dichotomy",
-            "special-function-complete-monotonicity-geometry",
-            "finite-free-heatflow-geometry",
-            "coadjoint-flag-manifold-synchronization",
-            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
-            "exact-apollonian-descartes-soddy-ptolemy-casey-inversive-geometry"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 65
         }
       ]
     },
