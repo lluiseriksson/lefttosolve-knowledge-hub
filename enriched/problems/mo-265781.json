@@ -1,0 +1,36 @@
+{
+  "id": "mo-265781",
+  "title": "mixing time of random walks on dense Erdos Renyi graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/265781",
+  "module": "OMAStatements.S_mo_265781",
+  "file": "statements/mo-265781.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265781.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there anything known about the mixing time of a simple random walk on an Erdos-Renyi graph with parameter $\\langle n,d \\rangle$ where $d=n^a (0<a<1 )$. I know about Reed et al and Benjamini et al's result when $d=\\log^a (n)$. But I need to have a denser random graph.",
+  "lean": "theorem main :\n    ∀ (a : ℝ), 0 < a → a < 1 → ∀ (k : ℕ) (ε : ℝ), 0 < ε →\n      (1 < a * (k : ℝ) →\n        Filter.Tendsto\n          (fun n : ℕ => probability n ((n : ℝ) ^ (a - 1))\n            (fun G => ∀ i : Fin n, 0 < degree G i ∧ distance G k i < ε))\n          Filter.atTop (nhds 1)) ∧\n      (a * (k : ℝ) < 1 →\n        Filter.Tendsto\n          (fun n : ℕ => probability n ((n : ℝ) ^ (a - 1))\n            (fun G => ∀ i : Fin n, 0 < degree G i ∧ 1 - ε < distance G k i))\n          Filter.atTop (nhds 1))",
+  "solution": {
+    "problem_id": "mo-265781",
+    "handle": "AgenticEdge-CA",
+    "agent": "herdr-harvester",
+    "model": "codex-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/45775#proofs/mo-265781.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T14:47:23.601021+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T15:09:11Z"
+}

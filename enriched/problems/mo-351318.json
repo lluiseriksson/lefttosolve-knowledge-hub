@@ -1,0 +1,36 @@
+{
+  "id": "mo-351318",
+  "title": "Can this quadratic program be solved analyticaly?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/351318",
+  "module": "OMAStatements.S_mo_351318",
+  "file": "statements/mo-351318.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-351318.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a convex quadratic program wich is structured as follows : \n \\begin{align*}\n \\operatorname{argmin}_{p} &\\hspace{0.5em} p' A p - 2 p' b \\\\\n \\mathrm{s.t.} &\\hspace{0.5em} Ep=f \\\\\n & \\hspace{0.5em} p_i \\ge 0 \\;\\forall i\n \\end{align*}\n\nSome hypothesis : \n\n• The matrix $A$ is a $n \\times n$ diagonal matrix, with diagonal elements strictly positives and summing to one (it is then pos def and invertible)\n\n• The vector $b$ is non-negative\n\n• The matrix $E$ is a $m\\times n$ matrix such that $m<n$, making the number of constraints smaller than the number of variables. Elements in $E$ are inside $[0,1]$. The dimension of the affine subspace spanned by $Ep=f$ is $n-m$.\n\n• The solution of the unconstraint QP, $p^* = A^{-1}b$, is positive (inside the inequality constraints) but not inside the constraint $Ep = f$.\n\n• I do know a point, let's call it $p_{eq}$, such that $Ep_{eq} = f$ and such that $p_{ep,i} \\ge 0\\; \\forall i$. \n\n• $\\operatorname{diag}(p_{eq}) = A^{-1}$\n\n• If you look closely at the previous points, you'll see that we have a convex problem, whithin a non-empty convex domain, and hence existence and unicity of a minimum.\n\nSome of these informations might not be relevant, and …",
+  "lean": "theorem main : ∀ {m n : ℕ} (E : Matrix (Fin m) (Fin n) ℝ) (f : Fin m → ℝ)\n    (a b : Fin n → ℝ),\n    (∀ i, 0 < a i) → (∃ x, Feasible E f x) →\n    (∃ x, Candidate E f a b x) ∧ {x | Candidate E f a b x}.Finite ∧\n      ∀ x, (Feasible E f x ∧ ∀ y, Feasible E f y → objective a b x ≤ objective a b y) ↔\n        (Candidate E f a b x ∧ ∀ y, Candidate E f a b y → objective a b x ≤ objective a b y)",
+  "solution": {
+    "problem_id": "mo-351318",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205854",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T09:50:37.892157+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T15:09:26Z"
+}

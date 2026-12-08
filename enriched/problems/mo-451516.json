@@ -1,0 +1,37 @@
+{
+  "id": "mo-451516",
+  "title": "Rotation number for multicomponent Schrödinger equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/451516",
+  "module": "OMAStatements.S_mo_451516",
+  "file": "statements/mo-451516.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-451516.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Rotation number for Schrödinger equation of the form\n\\begin{equation}\n-x''(t) +q(t) x(t) = E x(t)\n\\end{equation}\n\nwas defined in R. Johnson J. Moser \"The rotation number for almost periodic potentials\" as\n\\begin{equation}\n\\phi = \\lim_{t \\rightarrow \\infty} \\frac{\\arg(x'(t)+i x(t))}{t}.\n\\end{equation}\n\nIt is related to the asymptotics of zeros of $x(t)$. More importantly, it is used in the stability and bifurcation analysis of the equation. In particular, there is KAM-like analysis of the equation, which exhibits Arnold-like tongues as a function of parameters.\n\nQuestion: How to define rotation number(s) for the multicomponent Schrodinger equation of the form\n\n\\begin{equation}\ni\\frac{df_a}{dt} = \\sum_b H(t)_{a,b}f_b?\n\\end{equation}\n\nWe can assume that the $n$-dimensional matrix $H$ is Hermitian, so the dynamics happens on the unit sphere.\n\nI am not sure, but it may be easier to generalize Lyapunov exponents, rather than rotation number.\n\nI do not know what was the original definition of Lyapunov's exponents for Schrödinger operators, but they are used in a number of recent papers:\n\n• J. Puig C. Simo \"Analytic families of reducible linear quasi-periodic differential equations\"\n\n• D. …",
+  "lean": "theorem main :\n    DeterminantAngle ∧\n    MeanRotationError ∧\n    DrivenEvolution ∧\n    DrivenInitial ∧\n    DrivenResonance ∧\n    DistancePreservation ∧\n    VanishingGrowth ∧\n    TrajectoryCertificate ∧\n    MeanRotation ∧\n    FourierCertificate",
+  "solution": {
+    "problem_id": "mo-451516",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25688#proofs/mo-451516.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T14:49:19.602451+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T15:09:17Z"
+}

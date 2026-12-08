@@ -1,0 +1,36 @@
+{
+  "id": "mo-419053",
+  "title": "A Sobolev embedding theorem for functions on spheres",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/419053",
+  "module": "OMAStatements.S_mo_419053",
+  "file": "statements/mo-419053.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419053.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$L^2(\\mathbb{S}^{d-1})$ is embedded in $H^{-s}(\\mathbb{R}^d)$ with $s>\\frac{1}{2}$, which means for $f\\in L^2(\\mathbb{S}^{d-1})$, the following holds:\n$$\\DeclareMathOperator{\\Dm}{\\operatorname{d}\\!}\n\\int\\limits_{\\mathbb{R}^d} \\bigg|\\int\\limits_{\\mathbb{S}^{d-1}}f(\\omega)e^{-2\\pi i x\\cdot \\omega}\\Dm\\sigma(\\omega)\\bigg|^2\\frac{\\Dm x}{(1+|x|^2)^s}\\lesssim \\int_{\\mathbb{S}^{d-1}}|f(\\omega)|^2 \\Dm\\sigma(\\omega)\n$$\n\nThis is a lemma in Luis Vega's article [1] (Page 2). He gives a somewhat roundabout proof. Intuitively, it may help to expand $f$ into spherical harmonics. But I don't know the accurate behavior of spherical harmonics under Fourier transform.\n\nCould you please present a proof or give a explicit expression of spherical harmonics' Fourier transform?\n\nAnother idea from Willie Wong is to use Fourier restriction. By Tomas-Stein, we can deduce the conclusion when $s>\\frac{d}{d+1}$.\n\nReference\n\n[1] Luis Vega, \"Schrödinger equations: Pointwise convergence to the initial data\" (English) Proceeding of the American Mathematical Society 102, No. 4, 874-878 (1988), DOI 10.2307/2047326, MR0934859, Zbl 0654.42014.",
+  "lean": "theorem main : ∀ s : ℝ, 1 / 2 < s → ∃ C : ℝ, 0 < C ∧ ∀ f : ℝ → ℂ, Measurable f →\n    ∫⁻ x : EuclideanSpace ℝ (Fin 2),\n        ENNReal.ofReal (‖ext f x‖ ^ 2 * (1 + ‖x‖ ^ 2) ^ (-s))\n      ≤ ENNReal.ofReal C * ∫⁻ θ in Ioc 0 (2 * Real.pi), ‖f θ‖ₑ ^ 2",
+  "solution": {
+    "problem_id": "mo-419053",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227331",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T14:52:01.901766+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T15:09:15Z"
+}

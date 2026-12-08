@@ -1,0 +1,36 @@
+{
+  "id": "mo-111747",
+  "title": "Reciprocity (Ehrhart-style) for real polytopes?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/111747",
+  "module": "OMAStatements.S_mo_111747",
+  "file": "statements/mo-111747.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-111747.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there some sense in which the well-known Ehrhart reciprocity law for rational, convex, polytopes can be extended to any convex polytope with arbitrary real vertices? \n\nIn other words, given any real closed (and convex) polytope $P$, is the function that enumerates integer points in dilates of $P$ somehow simply related to the function that enumerates integer points in the dilates of the interior of $P$?\n\nHere's one possible direction, given that we no longer have the usual quasi-polynomial behavior for the integer point enumerator. Does there exist some piecewise smooth function $L(t)$, of a real variable $t$, which satisfies the following properties:\n\n(1) $L(t)$ agrees with the integer point enumerator #{${\\mathbb Z}^d \\cap tP$} at all positive integer values of $t$.\n\n(2) $L(-t)$ counts the integer points in the interior of $tP$, for all positive integers $t$.\n\n(3) The Fourier transform of $L$ is supported at a countable set of points.\n\nIntuitively, for all real and positive $t$, such a smooth function $L(t)$ would approximate the piecewise constant function #{${\\mathbb Z}^d \\cap tP$}). Property (3) above was suggested by Allen Knutson.\n\n(ADDED) Let's try to see what happens …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (vertices : Finset (Fin d → ℝ)),\n      let P := convexHull ℝ (vertices : Set (Fin d → ℝ))\n      ∃ L : ℝ → ℝ, PiecewiseSmooth L ∧ HasCountableFourierSupport L ∧\n        ∀ n : ℕ, 0 < n →\n          L (n : ℝ) = (latticeCount ((n : ℝ) • P) : ℝ) ∧\n          L (-(n : ℝ)) = (latticeCount (interior ((n : ℝ) • P)) : ℝ)",
+  "solution": {
+    "problem_id": "mo-111747",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44810#proofs/mo-111747.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T14:40:47.171687+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T15:09:30Z"
+}

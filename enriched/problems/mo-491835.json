@@ -1,0 +1,37 @@
+{
+  "id": "mo-491835",
+  "title": "Cartan decomposition over rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/491835",
+  "module": "OMAStatements.S_mo_491835",
+  "file": "statements/mo-491835.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491835.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a local reduced ring, $G$ split semisimple simply connected over $R$ and $g\\in G(R[t,t^{-1}])$. Assume that there exists a dominant cocharacter $\\lambda\\in X_{*}(T)^{+}$ such that for every $x\\in Spec(R)$, $g_{\\vert k(x)}\\in G(k_x[t])t^{\\lambda}G(k_{x}[t])$. Can we see explicitely that $g\\in G(R[t])t^{\\lambda}G(R[t])$?\n\nEven the $SL_2$ is not so clear.",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R] [IsLocalRing R] [IsReduced R] (n : ℕ)\n    (g : Matrix (Fin 2) (Fin 2) R[T;T⁻¹]), g.det = 1 →\n    (∀ P : PrimeSpectrum R, ∃ A B : Matrix (Fin 2) (Fin 2) (P.asIdeal.ResidueField)[X],\n      A.det = 1 ∧ B.det = 1 ∧\n      g.map (AddMonoidAlgebra.mapRingHom ℤ (algebraMap R P.asIdeal.ResidueField)) =\n        A.map (toLaurent (R := P.asIdeal.ResidueField)) *\n          !![(T (n : ℤ) : P.asIdeal.ResidueField[T;T⁻¹]), 0; 0, T (-(n : ℤ))] *\n          B.map (toLaurent (R := P.asIdeal.ResidueField))) →\n    ∃ A B : Matrix (Fin 2) (Fin 2) R[X], A.det = 1 ∧ B.det = 1 ∧\n      g = A.map (toLaurent (R := R)) * !![(T (n : ℤ) : R[T;T⁻¹]), 0; 0, T (-(n : ℤ))] *\n          B.map (toLaurent (R := R))",
+  "solution": {
+    "problem_id": "mo-491835",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227351",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T14:51:57.583318+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T15:09:13Z"
+}

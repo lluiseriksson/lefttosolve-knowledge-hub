@@ -1,0 +1,37 @@
+{
+  "id": "mo-312486",
+  "title": "Kernel of multiplication in noncommutative 2-torus",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/312486",
+  "module": "OMAStatements.S_mo_312486",
+  "file": "statements/mo-312486.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-312486.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is $\\Omega^1 (A_{\\theta})$, that is, what is the kernel of the multiplication map $m:A_{\\theta} \\otimes A_{\\theta} \\to A_{\\theta}$ where $A_{\\theta}$ is the noncommutative 2-torus with parameter $\\theta$. Is this known to be isomorphic to anything else more well known?\n\nDoes the answer to the question above carry over to the following pre-$C^*$-algebra formulation of $A_{\\theta}$? Consider $\\mathit{l}^1(\\mathbb{Z}^2,c)$ with twisted convolution and $c$ a continuous cocycle. What is the kernel of the multiplication map $m: \\mathit{l}^1(\\mathbb{Z}^2,c) \\otimes \\mathit{l}^1(\\mathbb{Z}^2,c) \\to \\mathit{l}^1(\\mathbb{Z}^2,c)$?",
+  "lean": "theorem main : ∀ (k A : Type*) [Field k] [Ring A] [Algebra k A],\n    ∃ e : LinearMap.ker (LinearMap.mul' k A) ≃ₗ[k] A ⊗[k] (A ⧸ k ∙ (1 : A)),\n      ∀ x, e x = ((k ∙ (1 : A)).mkQ.lTensor A) x.val",
+  "solution": {
+    "problem_id": "mo-312486",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "deepseek/deepseek-v4.1-flash",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227809",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T14:48:18.282122+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T15:09:22Z"
+}

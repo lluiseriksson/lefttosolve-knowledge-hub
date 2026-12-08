@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 482,
-  "last_cycle_utc": "2026-12-08T14:46:04Z",
-  "last_total_solved": 50669,
+  "cycles_run": 483,
+  "last_cycle_utc": "2026-12-08T15:13:04Z",
+  "last_total_solved": 50681,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16918,
+    "pending": 16924,
     "misstated": 1927,
     "known": 8506,
     "warmup": 82,
-    "step": 20143
+    "step": 20149
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -13965,6 +13965,7 @@
     "Erdos915.erdos_915.variants.edge_disjoint",
     "Erdos917.erdos_917.parts.i",
     "Erdos917.erdos_917.parts.ii.R1.H1",
+    "Erdos917.erdos_917.parts.ii.R2.H2",
     "Erdos917.erdos_917.parts.ii.R2.H3",
     "Erdos917.erdos_917.parts.iii",
     "Erdos917.erdos_917.variants.dirac",
@@ -20694,6 +20695,7 @@
     "mo-111585",
     "mo-111586",
     "mo-111620",
+    "mo-111747",
     "mo-111770",
     "mo-111771",
     "mo-111814",
@@ -24825,6 +24827,7 @@
     "mo-265669",
     "mo-265674",
     "mo-265780",
+    "mo-265781",
     "mo-265784",
     "mo-265797",
     "mo-265816",
@@ -26481,6 +26484,7 @@
     "mo-312425",
     "mo-312462",
     "mo-312483",
+    "mo-312486",
     "mo-312554",
     "mo-312603",
     "mo-312612",
@@ -30462,6 +30466,7 @@
     "mo-418999",
     "mo-419004",
     "mo-419021",
+    "mo-419053",
     "mo-419060",
     "mo-419063",
     "mo-419082",
@@ -31747,6 +31752,7 @@
     "mo-451483",
     "mo-451503",
     "mo-451506",
+    "mo-451516",
     "mo-451543",
     "mo-451557",
     "mo-451681",
@@ -33286,6 +33292,7 @@
     "mo-491712",
     "mo-491730",
     "mo-491817",
+    "mo-491835",
     "mo-491917",
     "mo-491918",
     "mo-491943",
@@ -36121,6 +36128,7 @@
     "oeis-a034699",
     "oeis-a034836",
     "oeis-a034863",
+    "oeis-a034878.R2.H2.R1.H1",
     "oeis-a034917",
     "oeis-a034918.R1.H1",
     "oeis-a034918.R1.H2.R1.H1",
@@ -36535,6 +36543,7 @@
     "oeis-a058814",
     "oeis-a058887.R1.H1",
     "oeis-a058914.R1.H1",
+    "oeis-a058914.R1.H2.R1.H1",
     "oeis-a058927",
     "oeis-a058928",
     "oeis-a058953",
@@ -39332,6 +39341,7 @@
     "oeis-a160481",
     "oeis-a160487",
     "oeis-a160487.R1.H1",
+    "oeis-a160487.R1.H3",
     "oeis-a160595.R1.H1.R1.H1",
     "oeis-a160648",
     "oeis-a160686",
@@ -47036,6 +47046,7 @@
     "oeis-a319894",
     "oeis-a319903",
     "oeis-a319927",
+    "oeis-a319940.R1.H3",
     "oeis-a320031",
     "oeis-a320047",
     "oeis-a320051",
@@ -50385,6 +50396,7 @@
     "opg-every-metamonovalued-funcoid-is-monovalued",
     "opg-every-metamonovalued-reloid-is-monovalued",
     "opg-every-prism-over-a-3-connected-planar-graph-is-hamiltonian",
+    "opg-exact-colorings-of-graphs.R2.H1.R1.H2",
     "opg-extremal-problem-on-the-number-of-tree-endomorphism",
     "opg-finite-satisfiability-of-positive-horn-logic-entailment",
     "opg-fixed-point-logic-with-counting",
@@ -50428,6 +50440,7 @@
     "opg-jones-conjecture.R1.H3",
     "opg-jones-conjecture.R1.H4",
     "opg-jorgensens-conjecture.R1.H1",
+    "opg-kneser-poulsen-conjecture.R1.H1",
     "opg-laplacian-degrees-of-a-graph",
     "opg-large-acyclic-induced-subdigraph-in-a-planar-oriented-graph",
     "opg-linear-size-circuits-for-stable-0-1-2-sorting.R1.H1",
@@ -50921,21 +50934,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R2.H3"
   ],
   "cycle_history": [
-    {
-      "cycle": 383,
-      "utc": "2026-12-07T09:19:53Z",
-      "total_solved": 48403,
-      "new_absorbed": 97,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 16034,
-        "misstated": 1927,
-        "known": 8309,
-        "warmup": 82,
-        "step": 18958
-      }
-    },
     {
       "cycle": 384,
       "utc": "2026-12-07T09:41:47Z",
@@ -52419,6 +52417,21 @@
         "known": 8506,
         "warmup": 82,
         "step": 20143
+      }
+    },
+    {
+      "cycle": 483,
+      "utc": "2026-12-08T15:13:04Z",
+      "total_solved": 50681,
+      "new_absorbed": 13,
+      "enriched_now": 15,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16924,
+        "misstated": 1927,
+        "known": 8506,
+        "warmup": 82,
+        "step": 20149
       }
     }
   ]
