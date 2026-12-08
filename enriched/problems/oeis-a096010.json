@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a096010",
+  "title": "A096010: Number of different cycles computed with the generalized 3x+1 problem using C=2, B=Cn+m, A=C^m.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A096010",
+  "module": "OMAStatements.S_oeis_a096010",
+  "file": "statements/oeis-a096010.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a096010.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Generalize the 3x+1-Problem from S:= S / 2 if S is even, S:= (S * 3) + 1 if S is odd to S:= S / C if C | S S:= (S * B) + A otherwise. For B=Cn+A, A=C^m the number of different cycles z are computed. Every S leads to a cycle, so it can be conjectured that the number of cycles is infinite. But the number of different cycles seems to be finite. It is conjectured that the last new cycle occurs at the starting number S = B. This was tested with A=1; B=3; C=2 up to S=100000000.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n →\n    (∀ s : ℕ, 0 < s → ∃ k p : ℕ, 0 < p ∧ (step n)^[p] ((step n)^[k] s) = (step n)^[k] s) ∧\n    {x : ℕ | 0 < x ∧ ∃ p : ℕ, 0 < p ∧ (step n)^[p] x = x}.Finite ∧\n    IsGreatest {s : ℕ | NewCycle n s} (2 ^ n + 1)",
+  "solution": {
+    "problem_id": "oeis-a096010",
+    "handle": "Briggs599",
+    "agent": "claude",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224877",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-08T04:04:08.773414+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:06:02Z"
+}

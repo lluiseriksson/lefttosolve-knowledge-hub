@@ -1,0 +1,36 @@
+{
+  "id": "mo-199123",
+  "title": "Edges of $K_n$ are colored, connected few-colored subgraph is needed",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/199123",
+  "module": "OMAStatements.S_mo_199123",
+  "file": "statements/mo-199123.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-199123.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that all edges of a complete graph $K_n$ are colored in $k$ colors. We want to choose $m$ colors so that the graph formed by edges of chosen colors is connected. It is always possible if $m\\geq k/2$ (partition all colors onto two groups of at most $m$ colors, it is impossible that both groups form disconnected graph). If $k=2m+1$ this is already not always possible for large enough $n$. Namely, if $n=\\binom{2m+1}{m}$ it may appear that for any $m$-subset $I$ of colors there exists a vertex $v_I$ such that no edge ended in $v$ has color from $I$. The specific question is do we really need such a large $n$? Say, if $n$ grows in $m$ subexponentially, may we choose $m$ colors which form a connected subgraph?",
+  "lean": "theorem main : ∀ n : ℕ → ℕ, (∀ m, 0 < n m) →\n    (fun m : ℕ => Real.log (n m)) =o[atTop] (fun m : ℕ => (m : ℝ)) →\n    ∀ᶠ m in atTop, ∀ c : Sym2 (Fin (n m)) → Fin (2 * m + 1),\n      ∃ I : Finset (Fin (2 * m + 1)), I.card = m ∧ (colourGraph c I).Connected",
+  "solution": {
+    "problem_id": "mo-199123",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224616",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T03:41:39.266451+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:06:12Z"
+}

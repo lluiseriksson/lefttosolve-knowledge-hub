@@ -1,0 +1,37 @@
+{
+  "id": "mo-401977",
+  "title": "What are the \"local degrees of freedom\" in the space of smooth functions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/401977",
+  "module": "OMAStatements.S_mo_401977",
+  "file": "statements/mo-401977.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401977.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C^k$ be the set of $k$th-order smooth real functions $f:\\mathbb{R}\\to\\mathbb{R}$, and $C^\\infty$ the set of smooth real functions. One can specify an $f\\in C^k$ by specifying all its derivatives at a point, giving the $k$th derivative $f^{(k)}$ at all points (which may be an arbitrary $C^0$ function), and then integrating. So there's a \"free choice\" at every point of the $k$th derivative. On the other hand, to choose an analytic ($C^\\omega$) function, it already suffices to give all its derivatives at one point; there's no further free choice.\n\nMy question is: is there an analogous way of understanding $C^\\infty$ functions? Can a $C^\\infty$ function be given by specifying all its derivatives at one point, and some further data at all other points? Informally, how can we understand the \"free choices\" that can be made at each point when choosing a smooth function, or, how does one \"steer\" a smooth function? I'd appreciate any references (especially if they address the intuitive high-level question).\n\nMore detail:\n\nAnother motivation: It would be cool if there were a natural notion of a random smooth walk. We can say, a random $C^k$ walk comes from integrating a Weiner process …",
+  "lean": "theorem main : ∀ (f h : ℝ → ℝ), ContDiff ℝ ∞ f → ContDiff ℝ ∞ h →\n    ∀ (a b : ℝ) (U : Set ℝ), IsOpen U → b ∈ U → b ≠ a →\n    ∃ g : ℝ → ℝ, ContDiff ℝ ∞ g ∧ g =ᶠ[nhds b] h ∧ Set.EqOn g f Uᶜ ∧\n      (∀ n : ℕ, iteratedDeriv n g a = iteratedDeriv n f a)",
+  "solution": {
+    "problem_id": "mo-401977",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224795",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T03:58:29.361368+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:06:04Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-389503",
+  "title": "Zero derivative on a connected set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/389503",
+  "module": "OMAStatements.S_mo_389503",
+  "file": "statements/mo-389503.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-389503.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I apologize in advance for this (not really research level) question whose answer should be well known. Complex differentiability of a function $f:A\\to\\mathbb C$ for $A\\subseteq \\mathbb C$ without isolated points is defined as usual as the convegence of difference quotients $$f'(a)=\\lim\\limits_{A\\ni z\\to a}\\frac{f(z)-f(a)}{z-a}.$$ Assume that $f$ is differentiable at every point of a connected set $A$ with $f'(a)=0$ for every $a\\in A$. Does this imply that $f$ is constant?\n\n(Of course, there are many easy situations, e.g., if $A$ is open or a not too irregular curve. It would also help if the convergence of the difference quotients would be in some sense uniform.)",
+  "lean": "theorem main :\n    ∀ (A : Set ℂ) (f : A → ℂ),\n      IsConnected A →\n      (∀ a ∈ A, a ∈ closure (A \\ {a})) →\n      (∀ a : A, Tendsto (fun z : A => (f z - f a) / ((z : ℂ) - (a : ℂ))) (𝓝[≠] a) (𝓝 0)) →\n        ∃ c : ℂ, ∀ z : A, f z = c",
+  "solution": {
+    "problem_id": "mo-389503",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118573",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T04:17:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:05:51Z"
+}

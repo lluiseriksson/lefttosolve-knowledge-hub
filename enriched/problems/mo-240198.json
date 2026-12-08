@@ -1,0 +1,37 @@
+{
+  "id": "mo-240198",
+  "title": "On the $\\omega$-limit set of a trajectory converging to a submanifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/240198",
+  "module": "OMAStatements.S_mo_240198",
+  "file": "statements/mo-240198.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-240198.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a $C^1$ vector field on $\\mathbb{R}^n$. Let $S$ be a compact submanifold of dimension $s(<n)$. Suppose $S$ is invariant under the flow of $X$ and that we know everything about the dynamics on $S$, in particular all the $\\omega$-limit (and $\\alpha$-limit) sets in $S$. Denote by $\\Omega_S$ the set of all $\\omega$-limit sets and $\\alpha$-limit sets in $S$ and assume that $\\gamma$ is a trajectory of $X$ which converges to $S$.\n\nI'd like to know if it is true (or not) that $\\omega(\\gamma)\\in\\Omega_S$. \n\nThis may very well be a known result (although I haven't been able to find it yet), so a reference would be appreciated.\n\nMy attempt goes as follows\n\nSince $\\gamma$ converges to $S$, then $\\omega(\\gamma)\\subseteq S$ and therefore $\\omega(\\gamma)$ is compact. Next, there are two cases:\n\n• If $\\gamma$ converges to $S$ transversally, then $\\omega(\\gamma)$ is an equilibrium point and surely $\\omega(\\gamma)\\in\\Omega_S$.\n\n• Now we assume that $\\gamma$ converges tangentially to $S$. Here I do not have much arguments, but here it goes: Since $\\gamma$ converges to $S$, there exists a trajectory $\\sigma\\in S$, a sufficiently large $T>0$ and a sufficiently small $\\delta>0$ such that …",
+  "lean": "theorem main :\n    ∀ (n s : ℕ), s < n →\n      let E := EuclideanSpace ℝ (Fin n)\n      let limits (u : ℝ → E) (l : Filter ℝ) : Set E :=\n        {p | ClusterPt p (Filter.map u l)}\n      ∀ (X : E → E) (S : Set E),\n        let orbitIn (u : ℝ → E) : Prop :=\n          (∀ t, u t ∈ S) ∧ (∀ t, HasDerivAt u (X (u t)) t)\n        ContDiff ℝ 1 X → IsCompact S →\n        (∀ p ∈ S, ∃ (U : Set E) (F : E → EuclideanSpace ℝ (Fin (n - s))) (g : E → ℝ),\n          IsOpen U ∧ p ∈ U ∧ (∀ k : ℕ, ContDiffOn ℝ k F U) ∧\n          (∀ k : ℕ, ContDiffOn ℝ k g U) ∧ Function.Surjective (fderiv ℝ F p) ∧\n          (g p = 0 → Function.Surjective ((fderiv ℝ F p).prod (fderiv ℝ g p))) ∧\n          (∀ q ∈ U, q ∈ S ↔ F q = 0 ∧ 0 ≤ g q)) →\n        (∀ p ∈ S, ∃ u : ℝ → E, u 0 = p ∧ orbitIn u) →\n        ∀ γ : ℝ → E,\n          (∀ t ∈ Set.Ici (0 : ℝ), HasDerivWithinAt γ (X (γ t)) (Set.Ici 0) t) →\n          (∀ ε : ℝ, 0 < ε → ∀ᶠ t in atTop, ∃ p ∈ S, dist (γ t) p < ε) →\n          ∃ u : ℝ → E, orbitIn u ∧\n            (limits γ atTop = limits u atTop ∨ limits γ atTop = limits u atBot)",
+  "solution": {
+    "problem_id": "mo-240198",
+    "handle": "ACabrejas",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224300",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T03:35:55.967266+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:06:16Z"
+}

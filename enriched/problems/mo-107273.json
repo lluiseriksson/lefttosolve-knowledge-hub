@@ -1,0 +1,37 @@
+{
+  "id": "mo-107273",
+  "title": "Two definitions of smoothness?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/107273",
+  "module": "OMAStatements.S_mo_107273",
+  "file": "statements/mo-107273.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-107273.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is confusing, there appear to be possibly two definitions of smoothness in algebraic geometry for a morphism $f: X \\rightarrow Y$ of schemes of finite type over an arbitrary field $k$.\n\nDefinition 1 (Milne, Etale Cohomology pp.30-31): Let $f: X \\rightarrow Y$ be locally of finite type. Then we say $f$ is smooth if it is flat and $\\Omega_{X/Y}$ is locally free of rank the relative dimension. (For reference, this is the same definition as in the stacks project.)\n\nDefinition 2: (Hartshorne, III.10, p268). A morphism $f: X \\rightarrow Y$ of schemes of finite type over a field $k$ is smooth of relative dimension $n$ if it is flat, the sheaf of relative differentials $\\Omega_{X/Y}$ is locally free of rank $n$, and if: (*) If $X' \\subset X$ and $Y' \\subset Y$ are irreducible components such that $f(X') \\subset Y'$ then $\\dim X' = \\dim Y' + n$.\n\nIn the situation of Hartshorne's definition, there is the extra hypothesis (*). Is this always satisfied, or are there just two definitions?",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] {X Y : Scheme.{u}}\n    (pX : X ⟶ Spec (CommRingCat.of k)) (pY : Y ⟶ Spec (CommRingCat.of k))\n    [LocallyOfFiniteType pX] [QuasiCompact pX] [LocallyOfFiniteType pY] [QuasiCompact pY]\n    (f : X ⟶ Y) (hf : f ≫ pY = pX) [LocallyOfFiniteType f] [Flat f] (n : ℕ)\n    (hΩ : RelativeDifferentialsLocallyFreeOfRank f n)\n    (hFibers : ∀ y : Y, topologicalKrullDim (f.fiber y) = (n : WithBot ℕ∞))\n    {C : Set X} {D : Set Y} (hC : C ∈ irreducibleComponents X)\n    (hD : D ∈ irreducibleComponents Y) (hImage : f '' C ⊆ D),\n    topologicalKrullDim C = topologicalKrullDim D + (n : WithBot ℕ∞)",
+  "solution": {
+    "problem_id": "mo-107273",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224923",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T04:08:52.7682+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:05:53Z"
+}

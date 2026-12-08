@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1908.03865",
+  "title": "Linking of three triangles in 3-space",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1908.03865",
+  "module": "OMAStatements.S_arxiv_1908_03865",
+  "file": "statements/arxiv-1908.03865.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1908.03865.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that it can be algorithmically checked if an (ordered or unordered) triple of triangles is combinatorially isotopic to a triple of triangles having pairwise disjoint convex hulls. We also conjecture that any unordered triple of pairwise disjoint triangles in 3-space belongs to one of the 5 types of such triples listed in the paper.\n\nTwo triples of triangles having pairwise disjoint outlines in 3-space are called combinatorially isotopic if one triple can be obtained from the other by a continuous motion during which the outlines of the triangles remain pairwise disjoint. We conjecture that it can be algorithmically checked if an (ordered or unordered) triple of triangles is combinatorially isotopic to a triple of triangles having pairwise disjoint convex hulls. We also conjecture that any unordered triple of pairwise disjoint triangles in 3-space belongs to one of the 5 types of such triples listed in the paper. We present an elementary proof that triples of different types are not combinatorially isotopic.",
+  "lean": "theorem main : ∀ L : Fin 3 → Set E, IsTriangleSet L →\n    IsTrivial L ∨ IsBorromean L ∨ IsOfType 1 L ∨ IsOfType 2 L ∨ IsOfType 3 L",
+  "solution": {
+    "problem_id": "arxiv-1908.03865",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224641",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-08T03:41:39.885728+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:06:11Z"
+}

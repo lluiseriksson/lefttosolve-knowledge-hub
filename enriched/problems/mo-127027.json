@@ -1,0 +1,36 @@
+{
+  "id": "mo-127027",
+  "title": "K-equivalence does not depend on the choice of the third variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/127027",
+  "module": "OMAStatements.S_mo_127027",
+  "file": "statements/mo-127027.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-127027.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By K-equivalent of two smooth varieties $X,Y$, we mean there exist a smooth variety $Z$, and birational morphism $q: Z \\to X,\\quad p: Z \\to Y$ , such that $q^* \\omega_X \\cong p^* \\omega_Y$.\n\nSuppose $X,Y$ are K-equivalent, if one has another smooth variety $W$, and birational morphism $t : W \\to X$, $s: W \\to Y$, would it be $t^* \\omega_X \\cong s^* \\omega_Y$? And why?",
+  "lean": "theorem main : ∀ X Y : Surface,\n  (∃ (Z : Surface) (q : Map Z X) (p : Map Z Y), pull q (canonical X) = pull p (canonical Y)) →\n  ∀ (W : Surface) (t : Map W X) (s : Map W Y), pull t (canonical X) = pull s (canonical Y)",
+  "solution": {
+    "problem_id": "mo-127027",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224469",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T03:31:20.908237+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:06:18Z"
+}

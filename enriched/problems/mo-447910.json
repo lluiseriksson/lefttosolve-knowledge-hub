@@ -1,0 +1,36 @@
+{
+  "id": "mo-447910",
+  "title": "*-homomorphisms from $L^\\infty(0, 1)$ to itself that acts as the identity on continuous functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/447910",
+  "module": "OMAStatements.S_mo_447910",
+  "file": "statements/mo-447910.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447910.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\pi: L^\\infty([0, 1], \\lambda) \\rightarrow L^\\infty([0, 1], \\lambda)$ be a *-homomorphism (where $\\lambda$ is the Lebesgue measure on $[0, 1]$), not necessarily normal (otherwise the question is trivial). Suppose further that $\\pi|_{C([0, 1])} = Id_{C([0, 1])}$. Is it possible for $\\pi$ to be not normal or equivalently for $\\pi$ to not be the identity map?",
+  "lean": "theorem main :\n    ∃ π : Lp ℂ ⊤ μ →ₗ[ℂ] Lp ℂ ⊤ μ,\n      (∀ f : Lp ℂ ⊤ μ, π (star f) = star (π f)) ∧\n      (∀ f g h : Lp ℂ ⊤ μ, (h : ℝ →ₘ[μ] ℂ) = (f : ℝ →ₘ[μ] ℂ) * (g : ℝ →ₘ[μ] ℂ) →\n        (π h : ℝ →ₘ[μ] ℂ) = (π f : ℝ →ₘ[μ] ℂ) * (π g : ℝ →ₘ[μ] ℂ)) ∧\n      (∀ f : Lp ℂ ⊤ μ, (∃ φ : ℝ → ℂ, Continuous φ ∧ ⇑f =ᵐ[μ] φ) → π f = f) ∧\n      π ≠ LinearMap.id",
+  "solution": {
+    "problem_id": "mo-447910",
+    "handle": "longvvy",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224964",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T04:08:51.840367+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:05:56Z"
+}

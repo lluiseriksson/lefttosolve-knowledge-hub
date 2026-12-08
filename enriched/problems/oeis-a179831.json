@@ -1,0 +1,61 @@
+{
+  "id": "oeis-a179831",
+  "title": "A179831: Quadrisection of the fourth central column of triangle A122242, a(n) = A179830((4*n)+1).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A179831",
+  "module": "OMAStatements.S_oeis_a179831",
+  "file": "statements/oeis-a179831.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a179831.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: the last zero (119th) occurs at n=164, after which only ones occur.",
+  "lean": "theorem main :\n    entry 164 = false ∧\n    ((Finset.range 164).filter fun i => entry (i + 1) = false).card = 119 ∧\n    ∀ n : ℕ, 164 < n → entry n = true",
+  "solution": {
+    "problem_id": "oeis-a179831",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142385",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-08T06:52:54.194098+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a179831.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "entry 164 = false"
+    },
+    {
+      "id": "oeis-a179831.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "((Finset.range 164).filter fun i => entry (i + 1) = false).card = 119"
+    },
+    {
+      "id": "oeis-a179831.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ n : ℕ, 164 < n → entry n = true"
+    }
+  ],
+  "enriched_utc": "2026-12-08T07:05:48Z"
+}

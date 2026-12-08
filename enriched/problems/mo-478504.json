@@ -1,0 +1,36 @@
+{
+  "id": "mo-478504",
+  "title": "Analytic continuation of a bi-holomorphic automorphism on an irreducible bounded symmetric domain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/478504",
+  "module": "OMAStatements.S_mo_478504",
+  "file": "statements/mo-478504.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478504.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I need your help.\n\nLet $\\Omega \\subseteq \\mathbb{C}^n$ be a type $IV_n$ Cartan domain, i.e;\n\n$\\Omega$ =$\\{ z \\in \\mathbb{C}^n$: $1-2Q(z,\\bar z)+|Q(z, z)|^2>0,\\qquad Q(z, \\bar z)<1 \\}$\nwhere $Q(z,w)= \\sum_{i=1}^n z_i w_i$.\n\nIt is known that any bi-holomorphic automorphism $\\phi \\in Aut(\\Omega)$ is extend continuously to a neighbourhood of $\\overline \\Omega$.\n\nIt is known that any bi-holomorphic automorphism of unit ball $B_n = \\{z=(z_1, \\cdots z_n) \\in \\mathbb{C}^n: \\sum_i |z_i|^2 < 1\\} $ $\\subseteq \\mathbb{C}^n$ can be extend analytically to a neighbourhood of $\\overline B_n$. Also, it is known that Cartan domains are unit ball in some Banach space.\n\nSo my question is : Can we extend $\\phi$ analytically on a neighbourhood of $\\overline \\Omega$ ?\n\nAny type of references or answer will be a great help to me. Thanks!",
+  "lean": "theorem main :\n    ∀ (n : ℕ), (0 < n →\n      ∀ φ : (Fin n → ℂ) → (Fin n → ℂ),\n        (IsBiholomorphicAutomorphism (cartanDomain n) φ →\n          ∃ (U : Set (Fin n → ℂ)) (F : (Fin n → ℂ) → (Fin n → ℂ)),\n            IsOpen U ∧ closure (cartanDomain n) ⊆ U ∧\n              AnalyticOnNhd ℂ F U ∧ Set.EqOn F φ (cartanDomain n)))",
+  "solution": {
+    "problem_id": "mo-478504",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224720",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T03:50:23.774279+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:06:09Z"
+}

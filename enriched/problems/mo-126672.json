@@ -1,0 +1,36 @@
+{
+  "id": "mo-126672",
+  "title": "2d bin packing problem, with opportunity to optimize the size of the bin",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/126672",
+  "module": "OMAStatements.S_mo_126672",
+  "file": "statements/mo-126672.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-126672.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been tasked with optimizing a manufacturing process. It is a non-trivial, NP hard problem. The problem is similar to the 2d bin packing problem, but we are trying to optimize the size of the bins.\n\nThe Problem:\n\nSmall rectangular shapes must be packed into larger rectangles in an optimal way. There are nesting algorithms to do this optimization where the large rectangle dimensions are inputs. However, we want to optimize the dimensions of the large rectangles.\n\nThe inputs are:\n\n-A list of unique small rectangles. The list includes the dimensions of the small rectangles, a number that represents the rectangle’s frequency of usage relative to the other small rectangles, and the orientation (whether or not it can be rotated 90 degrees)\n\n-The maximum number of large rectangle dimensions. And the minimum and maximum dimensions of the large rectangles.\n\nThe output is an optimized list of large rectangle dimensions.\n\nProof One way to prove the validity of the result is by creating a nest of the small rectangles within the large rectangles. Here is a paper and an open source project that provides a solution to the 2d bin packing problem that we are currently using to nest. We are …",
+  "lean": "theorem main :\n    ∀ {Item Sheet TypeIndex : Type*} [Fintype Item] [Fintype TypeIndex]\n      (sheet : Item → Sheet) (kind : Sheet → TypeIndex)\n      (w h : Item → ℝ) (minW maxW minH maxH : TypeIndex → ℝ),\n      (∀ i, 0 < w i) → (∀ i, 0 < h i) →\n      (∀ p : Packing Item TypeIndex,\n        Feasible sheet kind w h minW maxW minH maxH p →\n        ∃ q : Packing Item TypeIndex, Feasible sheet kind w h minW maxW minH maxH q ∧\n          OnGrid w h minW minH q ∧\n          (∀ i, q.x i ≤ p.x i ∧ q.y i ≤ p.y i) ∧\n          (∀ t, q.width t ≤ p.width t ∧ q.height t ≤ p.height t)) ∧\n      (∀ cost : (TypeIndex → ℝ) → (TypeIndex → ℝ) → ℝ,\n        (∀ W W' H H' : TypeIndex → ℝ, W ≤ W' → H ≤ H' → cost W H ≤ cost W' H') →\n        (∃ p : Packing Item TypeIndex, Feasible sheet kind w h minW maxW minH maxH p) →\n        ∃ q : Packing Item TypeIndex, Feasible sheet kind w h minW maxW minH maxH q ∧\n          OnGrid w h minW minH q ∧\n          ∀ p : Packing Item TypeIndex, Feasible sheet kind w h minW maxW minH maxH p →\n            cost q.width q.height ≤ cost p.width p.height)",
+  "solution": {
+    "problem_id": "mo-126672",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175722#proofs/mo-126672.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T06:48:33.110468+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:06:19Z"
+}

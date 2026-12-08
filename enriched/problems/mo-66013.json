@@ -1,0 +1,36 @@
+{
+  "id": "mo-66013",
+  "title": "A general question about strictly non-palindromic numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/66013",
+  "module": "OMAStatements.S_mo_66013",
+  "file": "statements/mo-66013.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-66013.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a definition, see the wikipedia page: http://en.wikipedia.org/wiki/Strictly_non-palindromic_number\n\nSo according to the wikipedia page, under properties, all strictly non-palindromic numbers with three exceptions are primes. \n\nSo I have some questions about these numbers. First, what is their relative density in the primes? Does the sum of their reciprocals converge? If not, then do they contain arbitrarily long arithmetic progressions? Are they known to be an additive basis of any order?",
+  "lean": "theorem main :\n    Summable (fun n : {n : ℕ // StrictlyNonPalindromic n} => (1 : ℝ) / ((n : ℕ) : ℝ))",
+  "solution": {
+    "problem_id": "mo-66013",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224943",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T04:08:52.170271+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:05:55Z"
+}

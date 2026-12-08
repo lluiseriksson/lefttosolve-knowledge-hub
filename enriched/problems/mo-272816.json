@@ -1,0 +1,37 @@
+{
+  "id": "mo-272816",
+  "title": "Is there a reason nice coset representatives exist for Leech or E_8 lattice modulo 2?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/272816",
+  "module": "OMAStatements.S_mo_272816",
+  "file": "statements/mo-272816.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272816.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Lambda$ be the Leech lattice. There is a nice set of coset representatives for $\\Lambda/2 \\Lambda$ given by short vectors [Conway and Sloane, Ch. 10, Theorem 28 or Ch. 23, Theorem 3]. The proof uses the identity: $\\lvert \\Lambda(0)\\rvert + \\lvert \\Lambda(4)\\rvert/2 + \\lvert \\Lambda(6)\\rvert/2 + \\lvert \\Lambda(8)\\rvert/48 = \\lvert \\Lambda/2 \\Lambda \\rvert$. Here $\\Lambda(m)$ is the set of norm $m$ vectors of $\\Lambda$.\n\nHere is the corresponding easier statement for the $E_8$ root Lattice (This is assuming my calculations are correct, because I have not seen this in print): \n\nA full set of coset representatives for $E_8/2E_8$ consists of the zero vector, norm $2$ vectors chosen up to sign, and one norm $4$ vector chosen from each ``coordinate frame\" of size $16$. Here a coordinate frame means a set of eight orthogonal norm $4$ lattice vectors and their negatives. The proof uses the identiy: $\\lvert E_8(0)\\rvert + \\lvert E_8(2)\\rvert/2 + \\lvert E_8(4)\\rvert/16 = \\lvert E_8/2E_8 \\rvert$.\n\nA similar statement is known for the Complex Leech lattice [R. Wilson, J. Alg. 84 (1983) 151-- 188]. \n\nHere are my questions: \n\n• Is there any ``reason\" behind these facts? \n\n• Are there other …",
+  "lean": "theorem main :\n    (∃ S, IsNiceChoice S) ∧ ∀ S, IsNiceChoice S → IsCosetReps S",
+  "solution": {
+    "problem_id": "mo-272816",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224762",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T03:54:24.396433+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T07:06:07Z"
+}
