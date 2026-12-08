@@ -1,0 +1,36 @@
+{
+  "id": "mo-236223",
+  "title": "Two natural maps asssociated with the nerve of a cover",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/236223",
+  "module": "OMAStatements.S_mo_236223",
+  "file": "statements/mo-236223.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236223.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a nice (e.g. paracompact, locally contractible) topological space, and let $\\mathcal{U}=\\{U_i\\}_{i\\in I}$ be an open cover of $X$. Also denote by $N$ the (topological realization of) the nerve of $\\mathcal{U}$. I am going to describe two maps from the singular cohomology of $N$ to the singular cohomology of $X$ (with real coefficients). My question is: do these maps coincide? I would be very surprised if they don't, and in fact I think that I could carry through a complete proof of this fact. Nevertheless, the only ideas that came to my mind would probably lead to a rather painful and not very instructive proof, so I was wondering if there could be any result in the literature (or any clever idea) that could help me avoiding unnecessary calculations.\n\nThe first map is well-known: Any partition of unity $\\{\\rho_i\\}_{i\\in I}$ subordinate to $\\mathcal{U}$ induces a map $f\\colon X\\to N$ defined by $f(x)=\\sum_{i\\in I} \\rho_i(x)\\cdot i$. Distinct partitions of unity induce homotopic maps, so $f$ induces a well-defined map\n$$\nf^*\\colon H^*(N)\\to H^*(X)\n$$\nwhich does not depend on $\\{\\rho_i\\}_{i\\in I}$.\n\nThe second map makes use of a double complex. First of all, for every …",
+  "lean": "theorem main : ∀ {X I : Type*} [TopologicalSpace X] [LinearOrder I]\n    (hX : SingularSheafComparisonIsIso X)\n    (U : I → Set X) (hOpen : ∀ i, IsOpen (U i)) (hCover : ⋃ i, U i = univ)\n    (ρ : PartitionOfUnity I X) (hρ : ρ.IsSubordinate U)\n    (n : ℕ) (a : Cochain (Nerve U) n) (ha : coboundary a = 0),\n    ∃ b : TotalPrimitive U n, ∀ p q (h : p + q = n) (t : Tuple I p)\n      (x : intersection U t),\n      germEq x\n        (fun s => restrictionColumn (fun σ => a ((nerveMap U ρ hρ).comp σ)) p q h t s -\n          constantRow U a p q h t x s)\n        (fun s => horizontal b p q h t x s + (-1 : ℝ) ^ p * vertical b p q h t x s)",
+  "solution": {
+    "problem_id": "mo-236223",
+    "handle": "xor2k",
+    "agent": "oma2-sweep",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228319",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T16:17:39.23048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T16:37:56Z"
+}

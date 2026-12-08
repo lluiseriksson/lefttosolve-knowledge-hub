@@ -1,0 +1,36 @@
+{
+  "id": "mo-221238",
+  "title": "A (non-convex) minimization quadratic programming problem with d constraints",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/221238",
+  "module": "OMAStatements.S_mo_221238",
+  "file": "statements/mo-221238.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-221238.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Minimize $0<\\omega_{dd}<2$ subject to\n$$\\sum_{j=1}^{d}(\\omega_{dj} - \\omega_{ij})^{2} \\geq 4, i=0,1,...,d-1,$$\nwhere $-2<\\omega_{ij}<2$ is known for $0 \\leq i \\leq d-1$ and $1 \\leq j \\leq d$, and $-2<\\omega_{dj}<2$ may vary for $1 \\leq j \\leq d$.\n\nI happen to know that the matrix of $\\omega_{ij}$'s for $1 \\leq i,j \\leq d$ is lower triangular (and we can set also set $\\omega_{0,j}=0,\\forall 1 \\leq j \\leq d$ and $\\omega_{1,1}=2,\\omega_{1,j}=0,\\forall j>1$) and $\\omega_{ij}>0$ for $d<8$, which may be helpful for choosing a technique (I'm also interested generally when it is not lower triangular as well). I keep coming back to this problem for applications in geometry research and am not an optimization/programming expert. Does anyone have a way to program this quadratic program, or have an idea for techniques or algorithms I could apply from the theory of optimization or quadratic programming?",
+  "lean": "theorem main :\n    (∀ (m : ℕ) (p : Fin (m + 1) → Fin m → ℝ) (q : Fin (m + 1) → ℝ) (t : ℝ),\n      (∀ i : Fin (m + 1),\n        powerCell p q t i =\n          {x ∈ closedBox m | ∀ k : Fin (m + 1),\n            2 * ∑ j : Fin m, (p k j - p i j) * x j ≤\n              (∑ j : Fin m, p k j ^ 2) - (∑ j : Fin m, p i j ^ 2) +\n                (t - q k) ^ 2 - (t - q i) ^ 2}) ∧\n      (∀ i : Fin (m + 1), Convex ℝ (powerCell p q t i) ∧ IsCompact (powerCell p q t i)) ∧\n      (closedBox m = ⋃ i : Fin (m + 1), powerCell p q t i) ∧\n      ((∃ x ∈ closedBox m, ∀ i : Fin (m + 1), 4 ≤ sqDist x (p i) + (t - q i) ^ 2) ↔\n        ∃ i : Fin (m + 1), ∃ x ∈ (powerCell p q t i).extremePoints ℝ,\n          4 ≤ sqDist x (p i) + (t - q i) ^ 2)) ∧\n    (∀ (m : ℕ), 1 ≤ m → ∀ (p : Fin (m + 1) → Fin m → ℝ),\n      let M := sSup (minSqDist p '' closedBox m)\n      (∃ i : Fin (m + 1), ∃ x ∈ (powerCell p 0 0 i).extremePoints ℝ, minSqDist p x = M) ∧\n      0 < M ∧\n      {t : ℝ | ∃ x, Feasible p 0 x t}.Nonempty ∧\n      sInf {t : ℝ | ∃ x, Feasible p 0 x t} = Real.sqrt (max 0 (4 - M))) ∧\n    (sInf {t : ℝ | ∃ x, Feasible baseSites2 0 x t} = 0) ∧\n    ((∀ x t, 0 < x 0 → Feasible baseSites2 0 x t → Real.sqrt 3 ≤ t) ∧\n      Feasible baseSites2 0 (fun _ => 1) (Real.sqrt 3))",
+  "solution": {
+    "problem_id": "mo-221238",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227757",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T16:20:51.92239+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T16:37:54Z"
+}

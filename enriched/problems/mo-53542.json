@@ -1,0 +1,37 @@
+{
+  "id": "mo-53542",
+  "title": "$\\epsilon$-nets with respect to the cut norm",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/53542",
+  "module": "OMAStatements.S_mo_53542",
+  "file": "statements/mo-53542.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-53542.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The cut norm $||A||\\_C$ of a real matrix $A = (a_{i,j}) \\in \\mathcal{R}^{n\\times n}$ is the maximum over all $I \\subseteq [n], J \\subseteq [n]$ of the quantity $\\left|\\sum_{i \\in I, j \\in J}a_{i,j}\\right|$. \n\nDefine the distance between two matrices $A$ and $B$ to be $d_C(A,B) = ||A-B||\\_C$\n\n What is the cardinality of the smallest $\\epsilon$-net of the metric space $([0,1]^{n\\times n}, d_C)$?\n\ni.e. the size of the smallest subset $S \\subset \\mathcal{R}_+^{n\\times n}$ such that for all $A \\in [0,1]^{n\\times n}$, there exists an $A' \\in S$ such that $d_C(A, A') \\leq \\epsilon$. (Note that I am allowing the entries in the net-matrices to lie outside the bounded range $[0,1]$)\n\nI am interested in both upper bounds and lower bounds. \n\nEdit: I have now cross-posted this question on the cstheory stack exchange.",
+  "lean": "theorem main : ∀ (n : ℕ) (ε : ℝ) (S : Finset (Fin n → Fin n → ℝ)),\n    (∀ A : Fin n → Fin n → ℝ, (∀ i j, 0 ≤ A i j ∧ A i j ≤ 1) →\n      ∃ B ∈ S, cutNorm (fun i j => A i j - B i j) ≤ ε) →\n    2 ^ n ≤ S.card * ∑ i ∈ Finset.range (⌊4 * ε / n⌋₊ + 1), n.choose i",
+  "solution": {
+    "problem_id": "mo-53542",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228280",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T16:17:38.60805+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T16:38:01Z"
+}

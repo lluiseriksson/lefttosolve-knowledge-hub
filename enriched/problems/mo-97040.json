@@ -1,0 +1,36 @@
+{
+  "id": "mo-97040",
+  "title": "Optimization problem arising from the study of zeta zeros",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 42,
+  "points": 56,
+  "ref": "https://mathoverflow.net/questions/97040",
+  "module": "OMAStatements.S_mo_97040",
+  "file": "statements/mo-97040.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-97040.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivation: The following problem arose in [1] while studying the vertical distribution of the zeros of the Riemann zeta-function. At the time, my collaborators and I were unable to solve it and I have never been able to derive a \"satisfying answer.\"\n\nSet-up: Let $r\\ge 1$ and let $f \\in L^2[0,1]$ be a continuous real-valued function of bounded variation on $[0,1]$, normalized so that\n$$ \\int_0^1(1-u)^{r^2-1}f(u)^2 du = 1. $$\nFurther define $M(c)=M(c,f,r)$ as\n$$ M(c):=c+\\frac{2 r}{\\pi}\\int_0^1 (1-u)^{r^2-1}f(u) \\int_0^u \\frac{\\sin(\\pi c v)}{v} f(u-v) \\ dv \\ du.$$\n\nQuestion: How does one choose $r$ and $f$ optimally so that\n$$ M(c) >1$$\nfor $c$ as small as possible? \n\nAn argument of Conrey, Ghosh, and Gonek [2] can be used to show that $M(c)<1$ if $c<\\frac{1}{2}$ for any such $f$ and $r$. In [1], choosing $f$ to be a polynomial of low degree ($\\le 6$) and using Mathematica to numerically optimize the $r$ and the coefficients, we were able to find $f$ and $r$ such that $M(.5155)>1$.\n\nIn the special case when $r=1$, Montgomery and Odlyzko [3] observed that this optimization problem had already been solved using prolate spheroidal wave functions (see comments below). Here is how they …",
+  "lean": "theorem main :\n    ∃ c₀ r₀ : ℝ, ∃ f₀ : ℝ → ℝ,\n      1/2 < c₀ ∧ c₀ < 10309527/20000000 ∧ IsGLB trialParameters c₀ ∧\n      Admissible r₀ f₀ ∧ score c₀ r₀ f₀ = 1 ∧\n      (∀ x ∈ Ioo (0 : ℝ) 1, (1-c₀) * weight r₀ x * f₀ x =\n        r₀ * ∫ y in (0 : ℝ)..1, weight r₀ (max x y) * c₀ *\n           Real.sinc (Real.pi * c₀ * (x-y)) * f₀ y) ∧\n      (∀ c : ℝ, 0 < c → (Feasible c ↔ c₀ < c)) ∧\n      (∀ c : ℝ, c₀ < c → 1 < score c r₀ f₀)",
+  "solution": {
+    "problem_id": "mo-97040",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228255",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-08T16:17:38.792082+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T16:37:58Z"
+}

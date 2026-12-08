@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 488,
-  "last_cycle_utc": "2026-12-08T16:26:58Z",
-  "last_total_solved": 50718,
+  "cycles_run": 489,
+  "last_cycle_utc": "2026-12-08T16:45:16Z",
+  "last_total_solved": 50729,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16945,
+    "pending": 16951,
     "misstated": 1927,
     "known": 8509,
     "warmup": 82,
-    "step": 20162
+    "step": 20167
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -7988,6 +7988,7 @@
     "Erdos114.erdos_114.R1.H2.R1.H2.R1.H3",
     "Erdos114.erdos_114.R1.H2.R1.H2.R1.H4",
     "Erdos114.erdos_114.R1.H2.R1.H3.R1.H1.R1.H1",
+    "Erdos114.erdos_114.R1.H2.R1.H3.R1.H2",
     "Erdos114.erdos_114.R1.H2.R1.H3.R1.H3",
     "Erdos114.erdos_114.R1.H2.R1.H3.R1.H4",
     "Erdos114.erdos_114.variants.large_n",
@@ -22983,6 +22984,7 @@
     "mo-209079",
     "mo-209080",
     "mo-209129",
+    "mo-209190",
     "mo-209264",
     "mo-209304",
     "mo-209380",
@@ -23328,6 +23330,7 @@
     "mo-221131",
     "mo-221170",
     "mo-221236",
+    "mo-221238",
     "mo-221280",
     "mo-221284",
     "mo-221293",
@@ -23833,6 +23836,7 @@
     "mo-235978",
     "mo-236048",
     "mo-236152",
+    "mo-236223",
     "mo-236278",
     "mo-236297",
     "mo-236328",
@@ -24895,6 +24899,7 @@
     "mo-266630",
     "mo-266649",
     "mo-266659",
+    "mo-266673",
     "mo-266678",
     "mo-266711",
     "mo-266717",
@@ -34127,6 +34132,7 @@
     "mo-53488",
     "mo-53505",
     "mo-53541",
+    "mo-53542",
     "mo-53739",
     "mo-53847",
     "mo-53890",
@@ -34878,6 +34884,7 @@
     "mo-96688",
     "mo-96858",
     "mo-96878",
+    "mo-97040",
     "mo-97104",
     "mo-97152",
     "mo-97210",
@@ -44796,6 +44803,7 @@
     "oeis-a281284",
     "oeis-a281312.R1.H1.R1.H1",
     "oeis-a281312.R1.H2",
+    "oeis-a281369.R1.H3",
     "oeis-a281387",
     "oeis-a281428",
     "oeis-a281440",
@@ -48449,6 +48457,7 @@
     "oeis-a355414",
     "oeis-a355448",
     "oeis-a355461",
+    "oeis-a355521.R1.H1",
     "oeis-a355585",
     "oeis-a355870",
     "oeis-a355872",
@@ -50249,6 +50258,7 @@
     "oeis-a401268.R1.H1",
     "oeis-a401268.R1.H4",
     "oeis-a401314.R1.H1",
+    "oeis-a401365.R1.H1",
     "oeis-a401368.R1.H1",
     "oeis-a401377",
     "oeis-a401408",
@@ -50498,6 +50508,7 @@
     "opg-monochromatoc-reachability-in-arc-colored-digraphs.R1.H1",
     "opg-monochromatoc-reachability-in-arc-colored-digraphs.R1.H2.R1.H1",
     "opg-monotone-4-term-arithmetic-progressions",
+    "opg-mso-alternation-hierarchy-over-pictures.R1.H1",
     "opg-multicolour-erdos-hajnal-conjecture.R1.H1",
     "opg-nearly-spanning-regular-subgraphs",
     "opg-nearly-spanning-regular-subgraphs.R1.H1",
@@ -50973,21 +50984,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R2.H3"
   ],
   "cycle_history": [
-    {
-      "cycle": 389,
-      "utc": "2026-12-07T10:51:15Z",
-      "total_solved": 48703,
-      "new_absorbed": 30,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 16201,
-        "misstated": 1927,
-        "known": 8322,
-        "warmup": 82,
-        "step": 19078
-      }
-    },
     {
       "cycle": 390,
       "utc": "2026-12-07T11:03:15Z",
@@ -52471,6 +52467,21 @@
         "known": 8509,
         "warmup": 82,
         "step": 20162
+      }
+    },
+    {
+      "cycle": 489,
+      "utc": "2026-12-08T16:45:16Z",
+      "total_solved": 50729,
+      "new_absorbed": 11,
+      "enriched_now": 11,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16951,
+        "misstated": 1927,
+        "known": 8509,
+        "warmup": 82,
+        "step": 20167
       }
     }
   ]
