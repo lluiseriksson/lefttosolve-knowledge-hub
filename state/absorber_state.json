@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 451,
-  "last_cycle_utc": "2026-12-08T00:34:26Z",
-  "last_total_solved": 49796,
+  "cycles_run": 452,
+  "last_cycle_utc": "2026-12-08T00:53:04Z",
+  "last_total_solved": 49804,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16544,
+    "pending": 16547,
     "misstated": 1927,
     "known": 8469,
     "warmup": 82,
-    "step": 19681
+    "step": 19686
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -7531,6 +7531,7 @@
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H3",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4",
+    "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H1",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H3",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1.H1",
@@ -14303,6 +14304,7 @@
     "GoldbachConjecture.goldbach.R1.H1",
     "GoldbachConjecture.goldbach.R2.H1",
     "GoldbachConjecture.goldbach.R2.H2.R1.H1.R1.H1",
+    "GoldbachConjecture.goldbach.R2.H2.R1.H1.R1.H2.R3.H4",
     "GoldbachConjecture.goldbach.R3.H2",
     "GoodmanConjecture.goodman_conjecture.R1.H1",
     "Goormaghtigh.goormaghtigh_conjecture.R1.H1.R1.H1",
@@ -21583,6 +21585,7 @@
     "mo-16608",
     "mo-166080",
     "mo-166116",
+    "mo-166201",
     "mo-166228",
     "mo-166285",
     "mo-166303",
@@ -31655,6 +31658,7 @@
     "mo-466554",
     "mo-466573",
     "mo-466606",
+    "mo-466637",
     "mo-466716",
     "mo-466728",
     "mo-466776",
@@ -34419,6 +34423,7 @@
     "mse-5011183",
     "mse-5025318",
     "mse-5038841.R1.H1",
+    "mse-5042058.R1.H2",
     "mse-5049175.R1.H1",
     "mse-5049175.R1.H2.R1.H1",
     "mse-5049175.R1.H2.R1.H2.R1.H1",
@@ -40119,6 +40124,7 @@
     "oeis-a207323",
     "oeis-a207363",
     "oeis-a207375",
+    "oeis-a207384",
     "oeis-a207385",
     "oeis-a207386",
     "oeis-a207388",
@@ -49473,6 +49479,7 @@
     "opg-closing-lemma-for-diffeomorphism-dynamical-systems.R1.H1",
     "opg-coloring-and-immersion.R1.H1",
     "opg-coloring-random-subgraphs.R1.H1",
+    "opg-coloring-random-subgraphs.R2.H2",
     "opg-coloring-the-odd-distance-graph",
     "opg-coloring-the-union-of-degenerate-graphs.R1.H1",
     "opg-coloring-the-union-of-degenerate-graphs.R1.H1.R1.H1",
@@ -49514,6 +49521,7 @@
     "opg-directed-cycle-of-length-twice-the-minimum-outdegree.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
     "opg-directed-cycle-of-length-twice-the-minimum-outdegree.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
     "opg-directed-cycle-of-length-twice-the-minimum-outdegree.R2.H1",
+    "opg-directed-cycle-of-length-twice-the-minimum-outdegree.R3.H1",
     "opg-distribution-and-upper-bound-of-mimic-numbers",
     "opg-do-any-three-longest-paths-in-a-connected-graph-have-a-vertex-in-common.R2.H1",
     "opg-do-any-three-longest-paths-in-a-connected-graph-have-a-vertex-in-common.R2.H1.R1.H1",
@@ -50036,21 +50044,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R2.H3"
   ],
   "cycle_history": [
-    {
-      "cycle": 352,
-      "utc": "2026-12-06T19:58:50Z",
-      "total_solved": 45362,
-      "new_absorbed": 81,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 14490,
-        "misstated": 1926,
-        "known": 8198,
-        "warmup": 82,
-        "step": 17573
-      }
-    },
     {
       "cycle": 353,
       "utc": "2026-12-06T20:09:58Z",
@@ -51534,6 +51527,21 @@
         "known": 8469,
         "warmup": 82,
         "step": 19681
+      }
+    },
+    {
+      "cycle": 452,
+      "utc": "2026-12-08T00:53:04Z",
+      "total_solved": 49804,
+      "new_absorbed": 8,
+      "enriched_now": 23,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16547,
+        "misstated": 1927,
+        "known": 8469,
+        "warmup": 82,
+        "step": 19686
       }
     }
   ]
