@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-08T05:46:45Z` (Cycle #453).
+Updated `2026-12-08T06:01:14Z` (Cycle #454).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -46,6 +46,8 @@ Updated `2026-12-08T05:46:45Z` (Cycle #453).
   - Open step: `oeis-a293659.R1.H2`
 - **`oeis-a335360`** (1 open steps remaining; repos: paper150-higher-dim-partitions)
   - Open step: `oeis-a335360.R1.H2`
+- **`mo-109906`** (1 open steps remaining; repos: extremal-polynomial-approximation-geometry, jrs-antidistinguishability-all-n, asymptotic-spectrum-sharp-spanning-and-poly-mult, exact-eigenvalue-localization-spread-polynomial-root-geometry, openai-simple-polytope-diameter-certificates, openai-strongly-polynomial-lp-certificates)
+  - Open step: `mo-109906.R1.H3`
 - **`Green4.large_green_4`** (1 open steps remaining; repos: alternating-product-free-kernels, det-matrix-product-verification-certificates, green-problem-22-certified-ramsey-v2, heisenberg-large-davenport, jsp-000853-set-mappings, unitary-multiplicative-finite-free-info)
   - Open step: `Green4.large_green_4.R2.H2`
 - **`Erdos881.erdos_881`** (1 open steps remaining; repos: erdos-723-projective-plane-kernels, jsp-000853-set-mappings, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-1053-multiperfect-smoothness-barriers, erdos-1056-factorial-congruences)
@@ -62,25 +64,23 @@ Updated `2026-12-08T05:46:45Z` (Cycle #453).
   - Open step: `oeis-a205493.R1.H2`
 - **`oeis-a366032`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, affine-subspace-odd-half-barrier, clifford-odd-spectral-localiser, nearly-optimal-integer-roots-certificates, ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4)
   - Open step: `oeis-a366032.R1.H2`
-- **`oeis-a244349`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, affine-subspace-exact-q8, jrs-antidistinguishability-all-n, jsp-000753-measurable-differences, jsp-000853-set-mappings, nearly-optimal-integer-roots-certificates)
-  - Open step: `oeis-a244349.R1.H1`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `311` steps solved in last 24h (`4269` total solved steps)
+- **`Erdos1052.erdos_1052`**: `300` steps solved in last 24h (`4270` total solved steps)
+- **`Erdos107.erdos_107`**: `65` steps solved in last 24h (`93` total solved steps)
 - **`Erdos101.erdos_101`**: `64` steps solved in last 24h (`1370` total solved steps)
-- **`Erdos107.erdos_107`**: `61` steps solved in last 24h (`89` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `44` steps solved in last 24h (`194` total solved steps)
 - **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `34` steps solved in last 24h (`93` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `28` steps solved in last 24h (`1065` total solved steps)
-- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `23` steps solved in last 24h (`64` total solved steps)
-- **`Erdos396.erdos_396`**: `23` steps solved in last 24h (`1040` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `26` steps solved in last 24h (`1065` total solved steps)
+- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `23` steps solved in last 24h (`62` total solved steps)
+- **`Erdos396.erdos_396`**: `21` steps solved in last 24h (`1040` total solved steps)
 - **`AlspachConjecture.alspach_conjecture.variants.even`**: `21` steps solved in last 24h (`69` total solved steps)
 - **`Erdos1057.erdos_1057.variants.agp_infinite`**: `21` steps solved in last 24h (`25` total solved steps)
 - **`Green14.W_3_19`**: `18` steps solved in last 24h (`29` total solved steps)
-- **`RamseyNumbers.ramsey_number_four_five`**: `15` steps solved in last 24h (`138` total solved steps)
+- **`RamseyNumbers.ramsey_number_four_five`**: `16` steps solved in last 24h (`139` total solved steps)
+- **`AlspachConjecture.alspach_conjecture`**: `13` steps solved in last 24h (`84` total solved steps)
 - **`arxiv-2608.04760`**: `12` steps solved in last 24h (`74` total solved steps)
-- **`AlspachConjecture.alspach_conjecture`**: `11` steps solved in last 24h (`82` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `9` steps solved in last 24h (`335` total solved steps)
 - **`oeis-a350400`**: `9` steps solved in last 24h (`9` total solved steps)
 - **`Erdos687.erdos_687.variants.maier_pomerance`**: `8` steps solved in last 24h (`36` total solved steps)

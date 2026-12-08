@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a389940",
+  "title": "A389940: Numbers k for which a sphere of radius k is a member of at least 1 set of 4 spheres of coprime positive integer radii which are ta",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A389940",
+  "module": "OMAStatements.S_oeis_a389940",
+  "file": "statements/oeis-a389940.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a389940.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is unknown if specific terms can otherwise be found algorithmically, though it is conjectured that the general increase in gap size between successive terms as n increases continues to infinity.",
+  "lean": "theorem main :\n    admissibleRadii.Infinite ∧\n      ∀ B : ℕ, ∃ N : ℕ, ∀ a b : ℕ,\n        N ≤ a → a < b → a ∈ admissibleRadii → b ∈ admissibleRadii →\n        Disjoint (Set.Ioo a b) admissibleRadii → B < b - a",
+  "solution": {
+    "problem_id": "oeis-a389940",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224176",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-08T02:57:24.927423+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:58:00Z"
+}

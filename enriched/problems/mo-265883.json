@@ -1,0 +1,36 @@
+{
+  "id": "mo-265883",
+  "title": "Is “factoring through a dendrite loop” preserved under deletion?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/265883",
+  "module": "OMAStatements.S_mo_265883",
+  "file": "statements/mo-265883.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265883.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definition 1. A dendrite $X$ is a 1 dimensional retract of the closed unit disk. Equivalently, $X$ is a compact, locally path connected, and uniquely arcwise connected metric space.\n\nDefinition 2. The path $\\alpha :[0,1]\\rightarrow l_{2}$ “factors through a dendrite loop” if there exists a dendrite $X$, a loop $\\gamma :[0,1]\\rightarrow X$ (with $\\gamma (0)=\\gamma (1)$), and a map $\\pi :X\\rightarrow l_{2}$ such that $\\alpha =\\pi \\gamma$.\n\nQuestion. Suppose both the path $\\alpha :[0,1]\\rightarrow l_{2}$ and also the concatenated path $\\alpha \\ast \\beta :[0,1]\\rightarrow l_{2}$ can be factored through dendrite loops. Can $\\beta $ be factored through a dendrite loop?\n\nThe following comments are intended to absorb some of the difficulties, and point to where the remaining difficulties lie.\n\nThe image of $\\alpha$ can be an arbitrary Peano continuum embedded in Hilbert space $l_{2}$. However, all the difficult issues are present in the special case of the unit disk or unit cube.\n\nDeclare $\\alpha :[0,1]\\rightarrow l_{2}$ “trivial” if $\\alpha $ factors through a dendrite loop. An elementary argument shows if the trivial loops $\\alpha _{n} \\rightarrow \\alpha $ uniformly then $\\alpha $ is …",
+  "lean": "theorem main :\n    ∀ (x y z : L2) (α : Path x y) (β : Path y z),\n      FactorsThroughDendriteLoop (⇑α) →\n      FactorsThroughDendriteLoop (⇑(α.trans β)) →\n      FactorsThroughDendriteLoop (⇑β)",
+  "solution": {
+    "problem_id": "mo-265883",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223613",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T01:14:46.220394+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:58:18Z"
+}

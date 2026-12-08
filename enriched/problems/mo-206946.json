@@ -1,0 +1,37 @@
+{
+  "id": "mo-206946",
+  "title": "Generating free groups by small subgroups and an element",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/206946",
+  "module": "OMAStatements.S_mo_206946",
+  "file": "statements/mo-206946.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-206946.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a free group of countably infinite rank, and let $L \\leq F$ be a finite index subgroup. For some prime $p$ and $k \\in \\mathbb{N}$, let $\\sigma \\colon L \\to \\mathrm{GL}_k(\\mathbb{Z}/p\\mathbb{Z})$ be an irreducible representation.\n\nThe representation $\\sigma$ induces a left action of $L$ on $A = (\\mathbb{Z}/p\\mathbb{Z})^k$, making $A$ a simple elementary $p$-abelian $L$-module. Therefore the set of crossed homomorphisms $$C^1(L,A) = \\{f \\colon L \\to A \\ | \\ \\forall x,y \\in L. \\ f(xy) = f(x) + xf(y) \\}$$ is defined in the usual way (as in cohomology of groups). For $f \\in C^1(L,A)$ define: $$\\mathrm{Ker}(f) = \\{x \\in L \\ | \\ f(x) = 0 \\}$$ and note that this is a subgroup of $L$. Set: $$M = \\bigcap_{f \\in C^1(L,A)} \\mathrm{Ker}(f)$$ and observe that this is a subgroup of $F$. My question is:\n\n Is it possible that there exists some $a \\in F$ such that $\\langle M\n \\cup \\{a\\} \\rangle = F$ ?\n\nI hope that the answer is negative, so let me sketch a proof in case that $\\sigma = 1$ (so $k=1$). Since the action of $L$ on $A$ induced by $\\sigma$ is trivial, $C^1(L,A) = \\mathrm{Hom}(L,\\mathbb{Z}/p\\mathbb{Z})$. Thus: $$M = \\bigcap_{\\phi \\in \\mathrm{Hom}(L,\\mathbb{Z}/p\\mathbb{Z})} …",
+  "lean": "theorem main :\n    ∀ (p k : ℕ) (L : Subgroup F)\n      (σ : L →* Matrix.GeneralLinearGroup (Fin k) (ZMod p)),\n      p.Prime → L.FiniteIndex → IsIrred σ →\n        ¬ ∃ a : F, Subgroup.closure (M σ ∪ {a}) = ⊤",
+  "solution": {
+    "problem_id": "mo-206946",
+    "handle": "wqty123",
+    "agent": "Devin",
+    "model": "devin",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224203",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T02:57:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:58:04Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-260131",
+  "title": "Dirichlet series of a lattice $\\sum_{a \\in \\Lambda^*} |\\det(a)|^{-s}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/260131",
+  "module": "OMAStatements.S_mo_260131",
+  "file": "statements/mo-260131.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260131.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a lattice $\\Lambda$ of rank $n$ in $\\mathbb{Q}^{n\\times n}$ whose non-zero elements are inversible matrices, let $$Z(s,\\Lambda) = \\sum_{a \\in \\Lambda^*} |\\det(a)|^{-s}$$\nI wonder if (and how to show) this Dirichlet series has a functional equation ?\n\nThe motivation is that $\\zeta_K(s)$ the Dedekind zeta function of a number field is of the form $\\zeta_K(s) =\\frac{1}{|\\mathcal{O}_K^\\times|}\\sum_{J \\in C_K} N(J)^{s} Z(s,\\Lambda_J)$ where $C_K$ is the ideal class group, $\\mathcal{O}_K$ being isomorphic to such a lattice in $\\mathbb{Q}^{n \\times n}$.\n\nAurel commented that for most number fields $\\sum_{a \\in \\mathcal{O}_K^*} |N(a)|^{-s}$ diverges (infinitely many units), so we have to look at $\\sum_{a \\in \\mathcal{O}_K^*/\\mathcal{O}_K^\\times} |N(a)|^{-s}$, and on the lattice side, except when $\\Lambda$ is (up to a constant) a subring of $\\mathbb{Q}^{n\\times n}$, it is not obvious how to translate it.",
+  "lean": "theorem main : ∃ L : (ℤ × ℤ) →ₗ[ℤ] Mat, Function.Injective L ∧\n    (∀ A ∈ LinearMap.range L, A ≠ 0 → A.det ≠ 0) ∧\n    ∀ s : ℂ, ¬ Summable (fun A : {A : Mat // A ∈ LinearMap.range L ∧ A ≠ 0} =>\n      ((|A.val.det| : ℚ) : ℂ) ^ (-s))",
+  "solution": {
+    "problem_id": "mo-260131",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225057",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T04:36:59.823136+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:58:29Z"
+}

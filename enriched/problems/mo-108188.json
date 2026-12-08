@@ -1,0 +1,37 @@
+{
+  "id": "mo-108188",
+  "title": "Tensorial decomposition of $B(H)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/108188",
+  "module": "OMAStatements.S_mo_108188",
+  "file": "statements/mo-108188.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-108188.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H$ be an infinite-dimensional Hilbert space and let $\\mathcal{B}(H)$ be the (C*/W*-)algebra of bounded operators on it. Actually, you may forget about the involution in $\\mathcal{B}(H)$ because I am interested in $\\mathcal{B}(H)$ only as a Banach algebra (operator algebra).\n\nDo there exist two infinite-dimensional Banach algebras $A, B$ such that $\\mathcal{B}(H)$ is isomorphic as a Banach algebra to the projective tensor product $A\\otimes_\\gamma B$?\n\nYou may also replace the projective tensor product by any other Banach algebra tensor product which arises from a reasonable crossnorm (so the vNA tensor product is not good).",
+  "lean": "theorem main :\n    ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H],\n      ¬ FiniteDimensional ℂ H →\n      ∃ (A B : ComplexBanachAlgebra.{u}),\n        ¬ FiniteDimensional ℂ A.Carrier ∧ ¬ FiniteDimensional ℂ B.Carrier ∧\n        ∃ f : (A.Carrier ⊗[ℂ] B.Carrier) →ₙₐ[ℂ] (H →L[ℂ] H),\n          DenseRange f ∧ ∃ C : ℝ, 0 < C ∧ ∀ t,\n            projectiveNorm t ≤ C * ‖f t‖ ∧ ‖f t‖ ≤ C * projectiveNorm t",
+  "solution": {
+    "problem_id": "mo-108188",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225502",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T05:10:15.697576+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:58:26Z"
+}

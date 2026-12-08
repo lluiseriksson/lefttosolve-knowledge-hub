@@ -1,0 +1,36 @@
+{
+  "id": "mo-472171",
+  "title": "15-game graph contains a Hamiltonian path ? Lovász conjecture for groupoids, loops, quasigroups , etc?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/472171",
+  "module": "OMAStatements.S_mo_472171",
+  "file": "statements/mo-472171.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-472171.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Typically Cayley graphs are defined for groups and generators sets S. But basically one only needs some set S and another set V and partially defined operation SxV->V, then one defines graph with vertices V and one have an edge between $v_1,v_2$ if there exists $s \\in S: v_1=sv_2$. So for definition nothing is required - neither associativity, neither identity and so definition works various types of algebraic structures: groupoids, monoids, quasigroups, etc...\n\nThe famous Lovász conjecture predicts existence of the Hamiltonian path for Cayley graphs of arbitrary finite groups.\n\nQuestion 1: Are there any results or expectations when we somehow relax group condition to groupoid, loop, semigroup, or whatever...\n\nQuestion 2: In particular graphs of states/transitions for famous 15-game or its NxN analogs, or other sliding puzzles or M13 Mathieu groupoid by Conway - are they expected to contain a Hamiltonian path ?\n\nQuestion 3: One can also take Octonions, Sedenions, Pathions, Chingons (etc. by Cayley–Dickson construction ) take their units and construct \"Cayley\" graphs from these units - same question .\n\nAll graphs are considered undirected. (Any information for directed graphs is …",
+  "lean": "theorem main :\n    ∃ start finish : solvableComponent,\n      ∃ path : solvableComponent.toSimpleGraph.Walk start finish, path.IsHamiltonian",
+  "solution": {
+    "problem_id": "mo-472171",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225933",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T05:50:29.699949+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:57:59Z"
+}

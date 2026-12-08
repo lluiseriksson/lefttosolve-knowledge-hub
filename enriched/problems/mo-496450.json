@@ -1,0 +1,36 @@
+{
+  "id": "mo-496450",
+  "title": "Positive rank in the family of elliptic curves $y^2 = x^3 - a^2$ via Pell's equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/496450",
+  "module": "OMAStatements.S_mo_496450",
+  "file": "statements/mo-496450.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496450.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am working on the elliptic curve\n\n$$\nE_k: y^2 = x^3 - a_k^2\n$$\n\nThis elliptic curve is deeply connected with the Pell’s equation:\n\n$$\na_k^2 - 3b_k^2 = 1\n$$\n\nWe know that\n\n$$\na_k + \\sqrt{3} b_k = (2 + \\sqrt{3})^k\n$$\n\nSubstituting the value of $a_k$ into the elliptic curve\n\n$$\ny^2 = x^3 - a_k^2\n$$\n\nwe obtain a solution $(x, y)$ of the form:\n\n$$\n\\left[ a_k^2 + b_k^2, \\ \\pm b_k(3a_k^2 - b_k^2) \\right]\n$$\n\nI believe this family of elliptic curves $E_k$ always has positive rank.\n\nI am adding one more thing\n\n$E_k : y²=x³-a_k $\n\nHere $a_k$ must be positive integer and same condition ( $a_k$ Get by Pell's equation )\n\nThis $E_k$ also have have positive rank",
+  "lean": "theorem main :\n    ∀ k : ℕ, 1 ≤ k → ∃ P : (E k).toAffine.Point, addOrderOf P = 0",
+  "solution": {
+    "problem_id": "mo-496450",
+    "handle": "PhantasticUniverse",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224889",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T04:04:07.755683+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:58:31Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-50243",
+  "title": "questions on central simple algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/50243",
+  "module": "OMAStatements.S_mo_50243",
+  "file": "statements/mo-50243.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-50243.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $A$ is a finite dimensional central simple algebra over a field $F$, $B$ is a simple subalgebra of $A$. $C$ is the centralizer of $B$ in $A$.\n\nFrom Wedderburd-Artin theorem and the double centralizer theorem We know \n\n• $A\\cong M_n(\\Delta_A)$，where $\\Delta_A$ is a central division algebra over $F$\n\n• $B\\cong M_m(\\Delta_B)$ ,where $\\Delta_B$ is a division algebra over $F$\n\n• $C\\cong M_k(\\Delta_C)$ ,where $\\Delta_C$ is a division algebra over $F$\n\nso what is the relationship between $\\Delta_A$, $\\Delta_B$ and $\\Delta_C$, and $m,n,k$?\n\nif we write their schur index, the dimension of a division algebra over its maximal subfield, as $Ind_A$, $Ind_B$, $Ind_C$, what is the relationship between these three numbers?",
+  "lean": "theorem main :\n    ∀ {F A ΔA ΔB ΔC : Type} [Field F] [Ring A] [Algebra F A]\n      [IsSimpleRing A] [Algebra.IsCentral F A] [Module.Finite F A]\n      (B : Subalgebra F A) [IsSimpleRing B]\n      {n m k : ℕ}\n      [DivisionRing ΔA] [Algebra F ΔA]\n      [DivisionRing ΔB] [Algebra F ΔB]\n      [DivisionRing ΔC] [Algebra F ΔC]\n      (_eA : A ≃ₐ[F] Matrix (Fin n) (Fin n) ΔA)\n      (_eB : B ≃ₐ[F] Matrix (Fin m) (Fin m) ΔB)\n      (_eC : Subalgebra.centralizer F (B : Set A) ≃ₐ[F] Matrix (Fin k) (Fin k) ΔC)\n      (KA : Subalgebra F ΔA) (KB : Subalgebra F ΔB) (KC : Subalgebra F ΔC),\n      IsMaximalSubfield KA → IsMaximalSubfield KB → IsMaximalSubfield KC →\n        m ^ 2 * Module.finrank F ΔB * (k ^ 2 * Module.finrank F ΔC) =\n            n ^ 2 * Module.finrank F ΔA ∧\n          m * k * Module.finrank KB ΔB * Module.finrank KC ΔC *\n              Module.finrank F ↥(B ⊓ Subalgebra.centralizer F (B : Set A)) =\n            n * Module.finrank KA ΔA",
+  "solution": {
+    "problem_id": "mo-50243",
+    "handle": "ACabrejas",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223710",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-08T01:21:17.958041+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:58:16Z"
+}

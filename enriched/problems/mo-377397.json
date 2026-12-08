@@ -1,0 +1,36 @@
+{
+  "id": "mo-377397",
+  "title": "Explicit bound for sum of Kloosterman sums",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/377397",
+  "module": "OMAStatements.S_mo_377397",
+  "file": "statements/mo-377397.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377397.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What are the best fully explicit upper bounds one can give for the sum\n$$\\left\\lvert \\sum_{n=N}^{\\infty} \\frac{S(a,b;n)}{n} \\,I_1\\!\\left(\\frac{4 \\pi \\sqrt{|ab|}}{n}\\right) \\right\\lvert$$\nwhere $S(a,b;n) = \\sum_{\\gcd(k,n)=1} e^{2 \\pi i (ak+bk')/n}$ is the ordinary Kloosterman sum?\n\nAs a generalization one may consider any sufficiently regular function $f(C/n)$ instead of the Bessel function.\n\nA trivial bound follows from using Weil's bound $|S(a,b;n)| \\le \\tau(n) \\sqrt{\\gcd(a,b,n)} \\sqrt{n}$, plugging in an explicit bound for $\\tau(n)$, and summing the series (see for example Brisebarre and Philibert), but this is quite pessimistic.\n\nThe problem of bounding such sums is discussed in Sarnak and Tsimerman, On Linnik and Selberg's conjecture about sums of Kloosterman sums. As far as I can tell, there are no published bounds (other than the trivial one) with fully explicit constants.\n\nFor motivation, see: https://arxiv.org/abs/2011.14671",
+  "lean": "theorem main :\n    ∀ (a b : ℤ) (N : ℕ), 1 ≤ N →\n      let K := 4 * Real.pi * Real.sqrt (Int.natAbs (a * b) : ℝ)\n      let g := Nat.gcd a.natAbs b.natAbs\n      Summable (fun k : ℕ => term a b K (N + k)) ∧\n      ‖∑' k : ℕ, term a b K (N + k)‖ ≤\n        K / 2 * Real.exp (K / N) * Real.sqrt g *\n          (3 * Real.log N + 9) / Real.sqrt N ∧\n      ∀ M θ : ℝ, 0 ≤ M → 0 ≤ θ → θ < 1 →\n        (∀ x : ℕ, 1 ≤ x → ‖partialSum a b x‖ ≤ M * (x : ℝ) ^ θ) →\n        ‖∑' k : ℕ, term a b K (N + k)‖ ≤\n          M * K * Real.exp (K / N) * (N : ℝ) ^ (θ - 1) * (1 / 2 + 1 / (1 - θ))",
+  "solution": {
+    "problem_id": "mo-377397",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/223377",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T01:02:11.062779+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T05:58:22Z"
+}
