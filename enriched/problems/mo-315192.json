@@ -1,0 +1,36 @@
+{
+  "id": "mo-315192",
+  "title": "$M$ is a manifold and isometrically embedded in $X$, homotopy type of $M$ is determined by polyhedrons $P$ s.t. $M\\subseteq P \\subseteq X$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/315192",
+  "module": "OMAStatements.S_mo_315192",
+  "file": "statements/mo-315192.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-315192.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is the setting.\n\n$M$ is a compact, connected Riemannian manifold without boundary. and it is isometrically embedded in some larger metric space $X$ ($X$ is not necessarily manifold). So, one can just say $M\\subseteq X$.\n\nThen, if every polyhedron $P$ such that $M\\subseteq P \\subseteq X$ can be retracted to $M$ in $X$, can we say $X$ itself is homotopy equivalent to $M$?\n\nThis question is motivated by the Proposition 3.2 of the paper \"On neighborhoods of the Kuratowski imbedding beyond the first extremum of the diameter functinoal\" by Mikhail Katz.\nHere is the link. https://eudml.org/doc/211844\n\nI tried some searching. It seems that theory of ANR (absolute neighborhood retract) is related, but I'm not sure. Is this already well-known fact? If so, what is good reference for this?",
+  "lean": "theorem main : ∀ (n : ℕ) (M X : Type) [MetricSpace M] [MetricSpace X]\n    [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold (𝓘(ℝ, EuclideanSpace ℝ (Fin n))) ∞ M]\n    [Bundle.RiemannianBundle (fun x : M => TangentSpace (𝓘(ℝ, EuclideanSpace ℝ (Fin n))) x)]\n    [IsRiemannianManifold (𝓘(ℝ, EuclideanSpace ℝ (Fin n))) M] [CompactSpace M] [ConnectedSpace M]\n    (i : M → X), Isometry i → (∀ (P : Set X) (h : Set.range i ⊆ P), IsPolyhedron P →\n      ∃ r : C(P, M), ∀ m, r ⟨i m, h ⟨m, rfl⟩⟩ = m) → Nonempty (ContinuousMap.HomotopyEquiv X M)",
+  "solution": {
+    "problem_id": "mo-315192",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206979",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:57:05.623468+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:44:29Z"
+}

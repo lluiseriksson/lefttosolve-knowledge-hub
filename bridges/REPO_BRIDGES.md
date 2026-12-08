@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-08T08:33:13Z` (Cycle #464). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-08T08:46:48Z` (Cycle #465). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (6130 enriched items)
+## Domain: `algebra_complexity_coding_info` (6138 enriched items)
 
 - **`mo-400787`** (`pending` / `proof`, 2026-12-08) — Density of invariant measure of stochastic differential equation
   - Repos: `convex-body-affine-volume-geometry`, `graph-operator-snf-duality-v2`, `jrs-antidistinguishability-all-n`, `quantum-hedetniemi-operator-calculus` | Detail: `enriched/problems/mo-400787.json`
@@ -61,8 +61,12 @@ Updated `2026-12-08T08:33:13Z` (Cycle #464). Each entry includes the Lean 4 theo
   - Repos: `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `convex-body-affine-volume-geometry`, `online-learning-bandits-games-geometry`, `affine-subspace-conic-nonsquare` | Detail: `enriched/problems/mo-19678.json`
   - Lean: `theorem main : ¬ ∀ (R : Type) [CommRing R] (I : Ideal R)     (σ : ∀ p : PrimeSpectrum R, Localization.AtPrime p.asIdeal),     IsRegularOn (U I) σ →       ∃ a s : R, s ∈ invertibleO`
 
-## Domain: `analytic_number_theory_arithmetic` (3505 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3511 enriched items)
 
+- **`PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H1.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H1.R1.H1
+  - Repos: none | Detail: `enriched/problems/PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H1.R1.H1.R1.H1.json`
+- **`BealConjecture.beal_conjecture.R1.H1.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of BealConjecture.beal_conjecture.R1.H1.R1.H2
+  - Repos: `affine-subspace-coprime-barrier`, `direct-sum-spectral-fanout-memory-v2`, `iterated-sum-product-dimension-v2`, `jsp-000656-list-chromatic-random` | Detail: `enriched/problems/BealConjecture.beal_conjecture.R1.H1.R1.H2.R1.H1.json`
 - **`Erdos1065.erdos_1065.parts.i.R1.H2.R1.H2`** (`step` / `proof`, 2026-12-08) — Step H2 of Erdos1065.erdos_1065.parts.i.R1.H2
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos1065.erdos_1065.parts.i.R1.H2.R1.H2.json`
 - **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H1.R1.H4`** (`step` / `proof`, 2026-12-08) — Step H4 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H2.R1.H1
@@ -103,12 +107,8 @@ Updated `2026-12-08T08:33:13Z` (Cycle #464). Each entry includes the Lean 4 theo
   - Repos: `finite-field-affine-stats-2d-fiber-c57`, `affine-subspace-conic-nonsquare`, `affine-subspace-coprime-barrier`, `affine-subspace-factor1-rigidity` | Detail: `enriched/problems/WeierstrassCurve.Affine.NumberField.weakBSD.R2.H1.R3.H2.R1.H2.json`
 - **`oeis-a270616.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of A270616: Number of ordered ways to write n as the sum of a positive square, the square of a triangular number, and a generalized pentagonal
   - Repos: `respaldo-riemann-prime-resolvent`, `classical-lie-gauge-matching-chasm`, `direct-sum-spectral-fanout-memory-v2`, `exact-classical-algebraic-curves-evolutes-pedals-envelopes` | Detail: `enriched/problems/oeis-a270616.R1.H1.json`
-- **`Erdos1052.erdos_1052.R2.H1.R3.H1.R2.H3.R2.H3.R41.H2`** (`step` / `proof`, 2026-12-08) — Step H2 of Erdos1052.erdos_1052.R2.H1.R3.H1.R2.H3.R2.H3
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R3.H1.R2.H3.R2.H3.R41.H2.json`
-- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H4.R1.H3.R2.H3.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H4.R1.H3.R2.H3
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H4.R1.H3.R2.H3.R1.H1.json`
 
-## Domain: `erdos_combinatorics_graphs` (2311 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2312 enriched items)
 
 - **`Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-1159-projective-blocking-caps` | Detail: `enriched/problems/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.R1.H2.R1.H1.json`
@@ -153,8 +153,17 @@ Updated `2026-12-08T08:33:13Z` (Cycle #464). Each entry includes the Lean 4 theo
   - Repos: `drg-bannai-ito-quantum-ricci`, `gowers-u3-uniformity-quantum-stabilizer-magic`, `noncommuting-block-quantum-diffusion-v2`, `paper146-quantum-texture-barriers` | Detail: `enriched/problems/mo-68274.json`
   - Lean: `theorem main :     ∃ q : ℂ, q ≠ 1 ∧ (∃ n : ℕ, 0 < n ∧ q ^ n = 1) ∧       ∃ (H : Type) (_ : Ring H) (_ : Algebra ℂ H),         FiniteDimensional ℂ H ∧ Nonempty (HopfAlgebra ℂ H) ∧  `
 
-## Domain: `general` (2092 enriched items)
+## Domain: `general` (2100 enriched items)
 
+- **`WeierstrassCurve.Affine.Rat.weakBSD.R3.H4.R2.H1.R1.H2.R1.H3`** (`step` / `proof`, 2026-12-08) — Step H3 of WeierstrassCurve.Affine.Rat.weakBSD.R3.H4.R2.H1.R1.H2
+  - Repos: `affine-subspace-closure-rigidity`, `affine-subspace-conic-nonsquare`, `affine-subspace-coprime-barrier`, `affine-subspace-even-quadratic` | Detail: `enriched/problems/WeierstrassCurve.Affine.Rat.weakBSD.R3.H4.R2.H1.R1.H2.R1.H3.json`
+- **`wp-unique-games-conjecture.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of wp-unique-games-conjecture.R1.H2.R1.H1.R1.H2.R1.H1
+  - Repos: `entropic-games-qre-geometry`, `online-learning-bandits-games-geometry` | Detail: `enriched/problems/wp-unique-games-conjecture.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1.json`
+- **`wp-singular-cardinals-hypothesis.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Is $2^{\aleph_\omega} < \aleph_{\omega_1}$ when $\aleph_\omega$ is a strong limit cardinal?
+  - Repos: `direct-sum-spectral-fanout-memory-v2`, `iterated-sum-product-dimension-v2`, `openai-omega-nine-fourths-lower-bound-certificates` | Detail: `enriched/problems/wp-singular-cardinals-hypothesis.R1.H1.json`
+- **`mo-321955`** (`pending` / `proof`, 2026-12-08) — Lower bound to $\epsilon$-expansion of a subset of a half-sphere
+  - Repos: `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `curve-isoperimetric-csf-geometry`, `coding-discrete-information-geometry`, `convex-body-affine-volume-geometry` | Detail: `enriched/problems/mo-321955.json`
+  - Lean: `theorem main : ∀ (d : ℕ) (_ : 0 < d) (p : Sphere d) (S : Set (Sphere d)),     MeasurableSet S → S ⊆ dome p →     (∃ B : Set (Sphere d), MeasurableSet B ∧       area B / area (d := `
 - **`mo-404902`** (`pending` / `proof`, 2026-12-08) — Derived category supported in a Serre subcategory of a locally noetherian category
   - Repos: `boolean-fourier-arrow-geometry` | Detail: `enriched/problems/mo-404902.json`
   - Lean: `theorem main :     ∀ {C : Type u} [Category.{v} C] [Abelian C] [IsGrothendieckAbelian.{w} C],       HasNoetherianUnions C → ∀ {X Y : C} [IsNoetherianObject Y] (f : X ⟶ Y) [Epi f], `
@@ -193,19 +202,11 @@ Updated `2026-12-08T08:33:13Z` (Cycle #464). Each entry includes the Lean 4 theo
   - **Open reduction steps remaining (2):** `oeis-a179831.R1.H1, oeis-a179831.R1.H2`
 - **`OeisA245212.conjecture.R1.H1.R2.H3.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of OeisA245212.conjecture.R1.H1.R2.H3
   - Repos: none | Detail: `enriched/problems/OeisA245212.conjecture.R1.H1.R2.H3.R1.H1.json`
-- **`mo-125170`** (`pending` / `disproof`, 2026-12-08) — Are isolated knots in tangles the same as ordinary knots?
-  - Repos: `affine-subspace-closure-rigidity`, `gksl-closure-healing-thermal-ricci`, `local-certification-phase-boundary`, `mito-polariton-resource-boundary-certificates` | Detail: `enriched/problems/mo-125170.json`
-  - Lean: `theorem main :     (∀ a b : ProperArc,       AmbientIsotopic ∅ (closure a) (closure b) ↔         AmbientIsotopic openBallᶜ a.carrier b.carrier) ∧     (∀ k : OrdinaryKnot, ∃ a : Pro`
-- **`WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H4.R3.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H4
-  - Repos: `affine-subspace-closure-rigidity`, `affine-subspace-conic-nonsquare`, `affine-subspace-coprime-barrier`, `affine-subspace-even-quadratic` | Detail: `enriched/problems/WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R3.H4.R3.H1.json`
-- **`mo-222438`** (`pending` / `proof`, 2026-12-08) — smooth topos as generalized smooth space
-  - Repos: `differential-spectral-isoperimetric-geometry`, `coding-discrete-information-geometry`, `control-papers`, `convex-body-affine-volume-geometry` | Detail: `enriched/problems/mo-222438.json`
-  - Lean: `theorem main : ¬ ∃ (Ω : Type) (O : Dif Ω) (t : Ω), ∀ (X Y : Type) (A : Dif X) (B : Dif Y) (i : X → Y), Smooth A B i → Function.Injective i → ∃ c : Y → Ω, Smooth B O c ∧ ∀ (Z : Type`
-- **`Arxiv.2610.08796.exists_isPolyTime_bayesNash.R3.H1.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of Arxiv.2610.08796.exists_isPolyTime_bayesNash.R3.H1
-  - Repos: `jsp-000656-list-chromatic-random` | Detail: `enriched/problems/Arxiv.2610.08796.exists_isPolyTime_bayesNash.R3.H1.R1.H1.json`
 
-## Domain: `spectral_matrix_operator_pde` (3669 enriched items)
+## Domain: `spectral_matrix_operator_pde` (3674 enriched items)
 
+- **`BealConjecture.beal_conjecture.R1.H1.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of BealConjecture.beal_conjecture.R1.H1.R1.H2
+  - Repos: `affine-subspace-coprime-barrier`, `direct-sum-spectral-fanout-memory-v2`, `iterated-sum-product-dimension-v2`, `jsp-000656-list-chromatic-random` | Detail: `enriched/problems/BealConjecture.beal_conjecture.R1.H1.R1.H2.R1.H1.json`
 - **`mo-400787`** (`pending` / `proof`, 2026-12-08) — Density of invariant measure of stochastic differential equation
   - Repos: `convex-body-affine-volume-geometry`, `graph-operator-snf-duality-v2`, `jrs-antidistinguishability-all-n`, `quantum-hedetniemi-operator-calculus` | Detail: `enriched/problems/mo-400787.json`
   - Lean: `theorem main :     (∀ (X : Type*) [MeasurableSpace X] (μ ν : Measure X) [IsFiniteMeasure μ] [SFinite ν]       (K : Kernel X X) (p : X × X → ℝ≥0∞), Measurable p →       (∀ x, K x = `
@@ -263,12 +264,11 @@ Updated `2026-12-08T08:33:13Z` (Cycle #464). Each entry includes the Lean 4 theo
 - **`mo-446408`** (`pending` / `proof`, 2026-12-08) — Proof of the Hirzebruch-Riemann-Roch theorem using the Atiyah-Singer index theorem
   - Repos: `d4-ym-magic-isotropic-lambda`, `heisenberg-su3-ricci-curvature-chasms`, `nonabelian-hypercube-plaquette-curvature`, `openai-omega-nine-fourths-lower-bound-certificates` | Detail: `enriched/problems/mo-446408.json`
   - Lean: `theorem main : ∀ (n : ℕ) (V : Type) [AddCommGroup V] [Module ℂ V]     (e d : Fin n → Module.End ℂ V)     (_ : ∀ i j, e i * d j + d j * e i = if i = j then 1 else 0)     (A : Matrix`
-- **`mo-508103`** (`pending` / `disproof`, 2026-12-08) — Transcendental elements in matrix rings
-  - Repos: `det-matrix-product-verification-certificates`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `extremal-polynomial-approximation-geometry`, `lean-transfer-matrix` | Detail: `enriched/problems/mo-508103.json`
-  - Lean: `theorem main :     ∀ (K : Type u) [Field K] (A : Type v) [Ring A] [Algebra K A]       (n : ℕ), 0 < n →       (∃ x : Matrix (Fin n) (Fin n) A, Transcendental K x) →       ∃ a : A, T`
 
-## Domain: `yang_mills_lattice_qft` (510 enriched items)
+## Domain: `yang_mills_lattice_qft` (511 enriched items)
 
+- **`PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H1.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-08) — Step H1 of PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H1.R1.H1
+  - Repos: none | Detail: `enriched/problems/PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H1.R1.H1.R1.H1.json`
 - **`mo-227829`** (`pending` / `disproof`, 2026-12-08) — When can a locally compact group be approximated by discrete subgroups?
   - Repos: `lie-lindblad-milnor-spin-parity`, `classical-lie-gauge-matching-chasm`, `coding-discrete-information-geometry`, `jrs-antidistinguishability-all-n` | Detail: `enriched/problems/mo-227829.json`
   - Lean: `theorem main : ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]     [LocallyCompactSpace G] [TopologicalSpace.MetrizableSpace G],     ApproximableByDiscreteSubgro`
@@ -327,7 +327,4 @@ Updated `2026-12-08T08:33:13Z` (Cycle #464). Each entry includes the Lean 4 theo
 - **`mo-514746`** (`pending` / `proof`, 2026-12-07) — Simple Lie algebras from 2-step nilpotent Lie algebras
   - Repos: `lie-lindblad-milnor-spin-parity`, `classical-lie-gauge-matching-chasm`, `openai-simple-polytope-diameter-certificates`, `radical-turnpike-galois-barriers-and-sdp` | Detail: `enriched/problems/mo-514746.json`
   - Lean: `theorem main :     ∀ (g : Type) [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]       [LieAlgebra.IsSimple ℂ g],       ∃ (h : Type) (_ : LieRing h) (_ : LieAlgebra ℂ h),      `
-- **`mo-419145`** (`pending` / `disproof`, 2026-12-07) — Equivalence of categories of modules over $U(\mathfrak{g})$ on which $Z(\mathfrak{g})$ acts by central characters
-  - Repos: `vinogradov-two-source-extractors-certificates`, `action-memory-diamond-passive-networks-v2`, `d4-ym-magic-isotropic-lambda`, `lie-lindblad-milnor-spin-parity` | Detail: `enriched/problems/mo-419145.json`
-  - Lean: `theorem main :     ∀ (g : Type) [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]       [LieAlgebra.IsSemisimple ℂ g] [Nontrivial g]       (H : LieSubalgebra ℂ g) [H.IsCartanSub`
 

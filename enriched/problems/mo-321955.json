@@ -1,0 +1,36 @@
+{
+  "id": "mo-321955",
+  "title": "Lower bound to $\\epsilon$-expansion of a subset of a half-sphere",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/321955",
+  "module": "OMAStatements.S_mo_321955",
+  "file": "statements/mo-321955.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321955.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Below are two known lemmas on a $d$-dimensional sphere (related to the isoperimetric inequality). I would like to know: does a similar statement like this holds for a $d$-dimensional dome also (i.e. half the sphere) \n\nLemma 1: Suppose $s$ is a subset of the $d$-sphere with normalised measure $\\mu(s)=1/2$. The $\\epsilon$-expansion of the set $s$ is then at least as large as the $\\epsilon$-expansion of a half sphere, if we use the geodesic metric.\n\nLemma 2: An $\\epsilon$-expansion of a half sphere in the geodesic metric has a normalised measure $\\geq 1-\\sqrt{\\pi/8} \\exp(-d \\epsilon^2/2)$\n\nDefinition used: $\\epsilon$-expansion of a set $s$ contains all points that are at most $\\epsilon$ units away from $s$ according to a specified metric. \n\nSuppose we don't have a sphere to begin with, but a $d$-dimensional dome or half a sphere instead. We can keep using the geodesic metric. Then we take a subset $s'$ of this dome with normalised measure $\\mu(s')=0.5$. What is the normalised measure of the $\\epsilon$-expansion of this set $s'$? Can it be lower-bounded by some function $f(d, \\epsilon)$ just like lemma 2 for the sphere?\n\nAny leads on this problem would be much appreciated! Thank you …",
+  "lean": "theorem main : ∀ (d : ℕ) (_ : 0 < d) (p : Sphere d) (S : Set (Sphere d)),\n    MeasurableSet S → S ⊆ dome p →\n    (∃ B : Set (Sphere d), MeasurableSet B ∧\n      area B / area (d := d) univ = area S / area (dome p) ∧\n      ∀ ε : ℝ, 0 ≤ ε → area (expand B ε) / area (d := d) univ =\n        area (dome p ∩ expand S ε) / area (dome p)) ∧\n    ((∀ (B : Set (Sphere d)), MeasurableSet B → area B / area (d := d) univ = 1/2 →\n        ∀ ε : ℝ, 0 ≤ ε → area (expand (dome p) ε) ≤ area (expand B ε)) →\n      (∀ ε : ℝ, 0 ≤ ε → bound d ε ≤ area (expand (dome p) ε) / area (d := d) univ) →\n      area S / area (dome p) = 1/2 → ∀ ε : ℝ, 0 ≤ ε →\n        bound d ε ≤ area (dome p ∩ expand S ε) / area (dome p))",
+  "solution": {
+    "problem_id": "mo-321955",
+    "handle": "brownjasonlee",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179447#proofs/mo-321955.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T08:33:01.957291+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:44:20Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-225017",
+  "title": "Memorylessness of residence times for a Markov process",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/225017",
+  "module": "OMAStatements.S_mo_225017",
+  "file": "statements/mo-225017.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-225017.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm stuck on the trivial problem of showing memorylessness of holding (residence) times for a continuous time homogeneous Markov chain on finite state space.\n\nI have a homogeneous Markov process $x(t), x(0)=x_0$ on finite state space defined in the usual way. I use a sequence of times $\\{t_n, t_0 = 0\\}$ and states $\\{x_n\\}$ to construct the chain, so that:\n$$\n\\begin{aligned}\n\\mathbb{P}\\left[ x(t_{n+1})=x_{n+1}\\big\\vert x(t_n)=x_n,\\dots,x(0)=x_0 \\right] &= \\mathbb{P}\\left[x_{n+1},t_{n+1}\\big\\vert x_n,t_n,\\dots,x_0\\right] \\\\&=\\mathbb{P}\\left[ x(t_{n+1})=x_{n+1} \\big\\vert x(t_n)=x_n\\right]\\\\&=\\mathbb{P}\\left[x_{n+1},t_{n+1}\\big\\vert x_n,t_n\\right],\n\\end{aligned}\n$$\nwith the Markov property satisfied. I can further write:\n$$\n\\mathbb{P}\\left[x_{n+1},t_{n+1}\\big\\vert x_n,t_n,\\dots,x_0\\right] = \\mathbb{P}\\left[x_{n+1} \\big\\vert x_n,t_n,\\dots,x_0\\right]\\mathbb{P}\\left[t_{n+1}\\big\\vert x_n,t_n,\\dots,x_0\\right],\n$$\nto obtain the Markov property for $\\{t_n\\}$:\n$$\n\\mathbb{P}\\left[t_{n+1}\\big\\vert x_n,t_n,\\dots,x_0\\right] = \\mathbb{P}\\left[t_{n+1}\\big\\vert x_n,t_n\\right].\n$$\nI now consider a sequence of holding times $\\{h_k:t_n=\\sum_{i=1}^nh_i\\}$ and look at the cumulative distribution of …",
+  "lean": "theorem main : ∀ {Ω E : Type*} [MeasurableSpace Ω] [Fintype E] (P : Measure Ω) [IsProbabilityMeasure P] (X : ℝ → Ω → E) (i : E),\n (∀ᵐ w ∂P, X 0 w = i) → (∀ u ≥ 0, ∀ j, MeasurableSet {w | X u w = j}) →\n (∀ w u, 0 ≤ u → ∃ b > u, ∀ v ∈ Ico u b, X v w = X u w) →\n ∀ (q : E → Finset ℝ → (ℝ → E) → ENNReal),\n   (∀ s ≥ 0, ∀ (A B : Finset ℝ) (f g : ℝ → E), s ∈ A →\n     (∀ u ∈ A, u ∈ Icc 0 s) → (∀ v ∈ B, 0 ≤ v) →\n     P (cyl X 0 A f ∩ cyl X s B g) = P (cyl X 0 A f) * q (f s) B g) →\n   ∀ s ≥ 0, ∀ t ≥ 0, P (stay X i (s+t)) = P (stay X i s) * P (stay X i t)",
+  "solution": {
+    "problem_id": "mo-225017",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206982",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T10:57:05.831789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:44:21Z"
+}

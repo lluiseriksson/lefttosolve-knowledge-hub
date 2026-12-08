@@ -1,0 +1,36 @@
+{
+  "id": "mo-482783",
+  "title": "What are the algebras of the powerset intersection (oplax) monad?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/482783",
+  "module": "OMAStatements.S_mo_482783",
+  "file": "statements/mo-482783.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-482783.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The assignment $X\\mapsto\\mathcal{P}(X)$ and $f\\mapsto f_*$ (direct images) defines a functor $\\mathcal{P}\\colon\\mathsf{Sets}\\to\\mathsf{Sets}$.\n\nThis functor has a monad structure whose multiplication $\\mathcal{P}(\\mathcal{P}(X))\\to\\mathcal{P}(X)$is given by the union operation\n$$\\mathcal{U}\\mapsto\\bigcup_{U\\in\\mathcal{U}}U$$\nand whose unit $X\\to\\mathcal{P}(X)$ is given by the map $x\\mapsto\\{x\\}$, and the algebras for this monad are suplattices.\n\nIf we replace the union $\\bigcup\\colon\\mathcal{P}(\\mathcal{P}(X))$ with the intersection $\\bigcap\\colon\\mathcal{P}(\\mathcal{P}(X))$, we get an oplax monad in the 2-category of relations $\\mathbf{Rel}$: left unitality holds on the nose, but associativity and right unitality only hold weakly (Clowder, Items 2, 3, and 4 of Proposition 2.3.7.1.2) in that we have\n$$\\bigcap_{A\\in\\mathcal{A}}\\left(\\bigcap_{U\\in A}U\\right)\\subset\\bigcap_{U\\in\\bigcap_{A\\in\\mathcal{A}}A}U$$\nfor each $\\mathcal{A}\\in\\mathcal{P}(\\mathcal{P}(\\mathcal{P}(X)))$ and\n$$\\bigcap_{\\{x\\}\\in\\chi_{X}(U)}\\{x\\}\\subset U$$\nfor each $U\\in\\mathcal{P}(X)$.\n\nThe algebras for this oplax monad consist of pairs $(X,R)$ with $X$ a set and $R\\colon\\mathcal{P}(X)\\to X$ a relation satisfying …",
+  "lean": "theorem main : ∀ X : Type u,\n    (∃ f : Set X → X, (∀ x : X, f {x} = x) ∧\n      (∀ U : Set (Set X), f (⋂₀ U) = f (f '' U))) ↔ Nonempty X ∧ Subsingleton X",
+  "solution": {
+    "problem_id": "mo-482783",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205157",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:53:35.792815+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:44:43Z"
+}

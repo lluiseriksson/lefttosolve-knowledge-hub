@@ -1,0 +1,36 @@
+{
+  "id": "mo-453833",
+  "title": "Conditional evaluation of random functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/453833",
+  "module": "OMAStatements.S_mo_453833",
+  "file": "statements/mo-453833.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453833.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hypothesis\n\nI expect for a continuous stochastic process $(Z(x))_{x\\in \\mathbb{R}^n}$\n$$\n\\begin{aligned}\n&\\mathbb{P}[Z(x) \\in A\\mid Z(X_n),\\dots, Z(X_1),Z(x_0)]\\\\\n&= \\bigl((y_n,\\dots, y_1)\\mapsto \\mathbb{P}[Z(x)\\in A\\mid Z(y_n),\\dots, Z(y_1),Z(x_0)]\\bigr)(X_n,\\dots,X_1)\n\\end{aligned}\n$$\nfor $X_n$ measurable with regards to the filtration\n$$\n\\mathcal{F}_{n-1} = \\sigma(Z(x_0),Z(X_1)\\dots, Z(X_{n-1})).\n$$\n\nMotivation\n\nLet $(Z(x))_{x\\in \\mathbb{R}^n}$ be a random function (also known as random field, or random process), i.e. a collection of random variables, but also $Z\\in C(\\mathbb{R}^n)$ almost surely. The construction of this is not completely trivial, but let us take this as a given.\n\nNow if one were to simulate such a random function at a discrete number of points $x_1,\\dots, x_n$, one is\ninterested in the marginal distribution, i.e. we want to know\n$$\n\\mathbb{E}[f(Z(x_1), \\dots, Z(x_n))]\n$$\nfor all $f$. What now happens in Bayesian Optimization, is that we sample our random function at some point $x_0$, i.e. we obtain $Z(x_0)$, then we want to know the conditional distribution of $Z(x)$ given $Z(x_0)$. I.e.\n$$\n\\mathbb{E}[f(Z(x))\\mid Z(x_0)]\n$$\nThis is not a huge problem if we …",
+  "lean": "theorem main : let μ : Measure ℝ := volume.restrict (Icc (0 : ℝ) 1)\nlet X : ℝ → ℝ := fieldAt 0\n(∀ ω, Continuous (fun x => fieldAt x ω)) ∧\nMeasurable X ∧\n∃ p : ℝ → ℝ → ℝ, Measurable (Function.uncurry p) ∧\n    (∀ y, p y =ᵐ[μ] μ[eventIndicator | observations (fun _ => y)]) ∧\n    (¬ (fun ω => p (X ω) ω) =ᵐ[μ] μ[eventIndicator | observations X])",
+  "solution": {
+    "problem_id": "mo-453833",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206980",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:57:05.770914+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:44:23Z"
+}

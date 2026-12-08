@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1907.10868",
+  "title": "A motivic global Torelli theorem for isogenous K3 surfaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1907.10868",
+  "module": "OMAStatements.S_arxiv_1907_10868",
+  "file": "statements/arxiv-1907.10868.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1907.10868.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We ask whether, more generally, twisted derived equivalent hyper-Kaehler varieties have isomorphic Chow motives as (Frobenius) algebra objects and in particular isomorphic graded rational cohomology algebras.\n\nWe prove that the Chow motives of twisted derived equivalent K3 surfaces are isomorphic, not only as Chow motives (due to Huybrechts), but also as Frobenius algebra objects. Combined with a recent result of Huybrechts, we conclude that two complex projective K3 surfaces are isogenous (i.e. their second rational cohomology groups are Hodge isometric) if and only if their Chow motives are isomorphic as Frobenius algebra objects; this can be regarded as a motivic Torelli-type theorem. We ask whether, more generally, twisted derived equivalent hyper-Kaehler varieties have isomorphic Chow motives as (Frobenius) algebra objects and in particular isomorphic graded rational cohomology algebras. In the appendix, we justify introducing the notion of \"Frobenius algebra object\" by showing the existence of an infinite family of K3 surfaces whose Chow motives are pairwise non-isomorphic as Frobenius algebra objects but isomorphic as algebra objects. In particular, K3 surfaces in that family are pairwise non-isogenous but have isomorphic rational Hodge algebras.",
+  "lean": "theorem main : (∀ j : ℕ, ¬ ∃ x y : ℚ, (x, y) ≠ (0, 0) ∧\n      x ^ 2 + y ^ 2 = ((2 * m j ^ 4 + 1 : ℕ) : ℚ)) ∧\n    (∀ j k : ℕ, j ≠ k → ¬ ∃ x y : ℚ, (x, y) ≠ (0, 0) ∧\n      x ^ 2 + y ^ 2 = ((2 * m j ^ 4 + 1 : ℕ) : ℚ) / ((2 * m k ^ 4 + 1 : ℕ) : ℚ))",
+  "solution": {
+    "problem_id": "arxiv-1907.10868",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206925",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T10:53:35.901616+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:44:39Z"
+}

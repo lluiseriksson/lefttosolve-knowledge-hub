@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 464,
-  "last_cycle_utc": "2026-12-08T08:33:13Z",
-  "last_total_solved": 50309,
+  "cycles_run": 465,
+  "last_cycle_utc": "2026-12-08T08:46:48Z",
+  "last_total_solved": 50314,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16748,
+    "pending": 16749,
     "misstated": 1927,
     "known": 8495,
     "warmup": 82,
-    "step": 19964
+    "step": 19968
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -518,6 +518,7 @@
     "BatemanHornConjecture.bateman_horn_conjecture.R1.H2.R1.H1",
     "BatemanHornConjecture.bateman_horn_conjecture.R1.H2.R1.H2.R1.H1",
     "BatemanHornConjecture.bateman_horn_conjecture.R1.H3.R1.H1",
+    "BealConjecture.beal_conjecture.R1.H1.R1.H2.R1.H1",
     "BealConjecture.beal_conjecture.R1.H2.R1.H1.R1.H1",
     "BealConjecture.beal_conjecture.R1.H2.R1.H1.R1.H2",
     "BealConjecture.beal_conjecture.R1.H2.R1.H1.R1.H3",
@@ -16678,6 +16679,7 @@
     "PoincareConjecture.poincare_conjecture.variants.smooth_implication.R1.H1.R1.H2",
     "PoincareConjecture.poincare_conjecture.variants.smooth_known_cases.R1.H1",
     "PoincareConjecture.poincare_conjecture.variants.smooth_known_cases.R3.H3.R1.H2",
+    "PoincareConjecture.poincare_conjecture.variants.smooth_other_cases.R1.H1.R1.H1.R1.H1",
     "PollocksConjecture.pollock_tetrahedral.R1.H2",
     "PollocksConjecture.pollock_tetrahedral.R2.H1",
     "PollocksConjecture.pollock_tetrahedral.ncard_exceptions",
@@ -26594,6 +26596,7 @@
     "mo-321906",
     "mo-321935",
     "mo-321948",
+    "mo-321955",
     "mo-321979",
     "mo-321982",
     "mo-321989",
@@ -50434,6 +50437,7 @@
     "wp-ryser-s-conjecture.R2.H1",
     "wp-sarnak-conjecture.R1.H1",
     "wp-second-neighborhood-problem",
+    "wp-singular-cardinals-hypothesis.R1.H1",
     "wp-sister-beiter-conjecture",
     "wp-sister-beiter-conjecture.R1.H1",
     "wp-sister-beiter-conjecture.R1.H2",
@@ -50460,6 +50464,7 @@
     "wp-unfriendly-partition-conjecture.R2.H1",
     "wp-unfriendly-partition-conjecture.R2.H2.R1.H1",
     "wp-unique-games-conjecture.R1.H1",
+    "wp-unique-games-conjecture.R1.H2.R1.H1.R1.H2.R1.H1.R1.H1",
     "wp-unique-games-conjecture.R1.H2.R1.H2",
     "wp-universal-point-sets-of-subquadratic-size-for-planar-graphs",
     "wp-values-of-the-van-der-waerden-numbers",
@@ -50556,21 +50561,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R2.H3"
   ],
   "cycle_history": [
-    {
-      "cycle": 365,
-      "utc": "2026-12-07T04:26:03Z",
-      "total_solved": 47218,
-      "new_absorbed": 49,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 15400,
-        "misstated": 1927,
-        "known": 8268,
-        "warmup": 82,
-        "step": 18448
-      }
-    },
     {
       "cycle": 366,
       "utc": "2026-12-07T04:37:44Z",
@@ -52054,6 +52044,21 @@
         "known": 8495,
         "warmup": 82,
         "step": 19964
+      }
+    },
+    {
+      "cycle": 465,
+      "utc": "2026-12-08T08:46:48Z",
+      "total_solved": 50314,
+      "new_absorbed": 5,
+      "enriched_now": 20,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16749,
+        "misstated": 1927,
+        "known": 8495,
+        "warmup": 82,
+        "step": 19968
       }
     }
   ]

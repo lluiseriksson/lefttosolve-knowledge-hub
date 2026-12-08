@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1801.07200",
+  "title": "Blob algebra approach to modular representation theory",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1801.07200",
+  "module": "OMAStatements.S_arxiv_1801_07200",
+  "file": "statements/arxiv-1801.07200.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1801.07200.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that for $\\tilde{A}_n$ there is an equivalence of categories between the characteristic $p$ diagrammatic Hecke category and a \"blob category\" that we introduce (using certain quotients of KLR algebras called \\emph{generalized blob algebras}).\n\nTwo decades ago P. Martin and D. Woodcock made a surprising and prophetic link between statistical mechanics and representation theory. They observed that the decomposition numbers of the blob algebra (that appeared in the context of transfer matrix algebras) are Kazhdan-Lusztig polynomials in type $\\tilde{A}_1$. In this paper we take that observation far beyond its original scope. We conjecture that for $\\tilde{A}_n$ there is an equivalence of categories between the characteristic $p$ diagrammatic Hecke category and a \"blob category\" that we introduce (using certain quotients of KLR algebras called \\emph{generalized blob algebras}). Using alcove geometry we prove the \"graded degree\" part of this equivalence for all $n$ and all prime numbers $p$. If our conjecture was verified, it would imply that the graded decomposition numbers of the generalized blob algebras in characteristic $p$ give the $p$-Kazhdan Lusztig polynomials in type $\\tilde{A}_n$. We prove this for $\\tilde{A}_1$, the only case where the $p$-Kazhdan Lusztig polynomials are known.",
+  "lean": "theorem main :\n    ∀ {n l e : ℕ} (_ : 0 < n) (_ : 0 < l) (_ : 0 < e)\n      (charge : Fin l → ℤ) (_ : ValidCharge e charge) (tableau : Fin n → Fin l)\n      (k : ℕ) (_ : k ≤ n) (i j : Fin l) (_ : i < j),\n      (∃ m : ℤ, onWall e charge (height tableau k) i j m) ↔\n        addableResidue e charge (height tableau k) i =\n          addableResidue e charge (height tableau k) j",
+  "solution": {
+    "problem_id": "arxiv-1801.07200",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206080",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-06T10:53:35.978025+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:44:36Z"
+}

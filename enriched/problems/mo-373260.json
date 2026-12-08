@@ -1,0 +1,37 @@
+{
+  "id": "mo-373260",
+  "title": "\"Relative compactness of a family of probability measures\" and relative compactness & sequential compactness of sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/373260",
+  "module": "OMAStatements.S_mo_373260",
+  "file": "statements/mo-373260.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373260.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm studying Billingsley's convergence of probability measures, and wondering why the definition of \"Relative compactness of a family of probability measures\" reasonable.\n\nIn the discussion the set $X$ is always assumed to be a metric space, and let $\\mathcal{P}(X)$ be the space of all Borel probability measures on $X$ equipped with weak convergence topology.\n\n• In Billingsley's textbook, a family of Borel probability measures $M\\subset\\mathcal{P}(X)$ is said to be relatively compact if every sequence in $M$ has a convergent subsequence with limit in $\\mathcal{P}(X)$.\n\nHere we also have relative compactness and sequential compactness for general topological spaces:\n\n• A set $A\\subset X$ is relatively compact if $\\bar{A}$ is compact.\n\n• A set $A\\subset X$ is sequentially compact if every sequence in $A$ has a convergent subsequence with limit in $A$.\n\nBillingsley's relative compactness is different from the relative compactness in general topology (and also from sequential compactness), so I cannot see why we say such families of measures are relatively compact. So far, I have found a related question, which assumes $X$ is a polish space.\n\nProkhorov's Theorem : The Statement. …",
+  "lean": "theorem main :\n    ∀ (X : Type) [MetricSpace X] [TopologicalSpace.SeparableSpace X] [MeasurableSpace X]\n      [BorelSpace X] (M : Set (ProbabilityMeasure X)),\n      BillingsleyRelCompact M ↔ IsCompact (closure M)",
+  "solution": {
+    "problem_id": "mo-373260",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206020",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:53:35.836027+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:44:41Z"
+}

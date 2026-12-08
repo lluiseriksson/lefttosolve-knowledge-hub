@@ -1,0 +1,36 @@
+{
+  "id": "mo-39063",
+  "title": "The order of the Jacobi method for Hermitian matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/39063",
+  "module": "OMAStatements.S_mo_39063",
+  "file": "statements/mo-39063.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-39063.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H$ be an $n\\times n$ Hermitian matrix. The Jacobi method is an iterative method for finding the spectrum of $H$. It is described in every book on numerical linear algebra.\n\nPrinciple: At step $k$, the matrix has become $H^k$. You choose a pair $(i,j)$ with $1\\le i,j\\le n$ and $i\\ne j $. Then you conjugate $H^k$ by a rotation in the plane of coordinates $(x_i,x_j)$, in such a way that the new matrix $H^{k+1}$ has a zero entry in position $(i,j)$. Of course, after several other steps, this entry will be again nonzero.\n\nLet us recall that the Frobenius norm is $\\|M\\|:=\\sqrt{\\sum_{i,j}|m_{ij}|^2}$. The norm $e_k$ of the off-diagonal part of $H^k$ is called the error. It is non-increasing. This question is about the order at which $e_k\\rightarrow0$.\n\nThere are at least three strategies for the choice of $(i,j)$ at each step, and I shall concentrate on the optimal one, in which we choose the entry that has the largest modulus among the off-diagonal ones. Every book presents and proves the first-order convergence, thanks to the inequality\n$$e_{k+1}\\le\\rho e_k, \\qquad \\rho:=\\sqrt{1-\\frac{2}{n(n-1)}}.$$\nWhen the eigenvalues of $H$ are simple, advanced books (see [1,2]) give also a …",
+  "lean": "theorem main :\n    (∀ n : ℕ, 2 ≤ n → ∀ A₀ : Matrix (Fin n) (Fin n) ℂ,\n      A₀.IsHermitian → ∃ T : StandardJacobiTrajectory n, T.matrix 0 = A₀) ∧\n    (∀ n : ℕ, 3 ≤ n → ∀ T : StandardJacobiTrajectory n,\n      (T.matrix 0).charpoly.Separable →\n      (∃ C : ℝ, 0 < C ∧ ∀ᶠ k in atTop,\n        error (T.matrix (k + (n.choose 2 - 1))) ≤ C * error (T.matrix k) ^ 2) ∧\n      HasROrderAtLeast (fun k => error (T.matrix k))\n        ((2 : ℝ) ^ ((n.choose 2 - 1 : ℕ) : ℝ)⁻¹) ∧\n      (2 : ℝ) ^ (n.choose 2 : ℝ)⁻¹ < (2 : ℝ) ^ ((n.choose 2 - 1 : ℕ) : ℝ)⁻¹)",
+  "solution": {
+    "problem_id": "mo-39063",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194872",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:53:35.792693+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T08:44:45Z"
+}
