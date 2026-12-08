@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2507.16484",
+  "title": "On finite precision block Lanczos computations",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2507.16484",
+  "module": "OMAStatements.S_arxiv_2507_16484",
+  "file": "statements/arxiv-2507.16484.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2507.16484.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While in the single-vector case these conditions are always satisfiable, as shown by Greenbaum based on results by Paige, the question of whether they can always be satisfied in the block case remains open.\n\nIn her seminal 1989 work, Greenbaum demonstrated that the results produced by the finite precision Lanczos algorithm after $k$ iterations can be interpreted as exact Lanczos results applied to a larger matrix, whose eigenvalues lie in small intervals around those of the original matrix. This establishes a mathematical model for finite precision Lanczos computations. In this paper, we extend these ideas to the block Lanczos algorithm. We generalize the continuation process and show that it can be completed in a finite number of iterations using carefully constructed perturbations. The block tridiagonal matrices produced after $k$ iterations can then be interpreted as arising from the exact block Lanczos algorithm applied to a larger model matrix. We derive sufficient conditions under which the required perturbations remain small, ensuring that the eigenvalues of the model matrix stay close to those of the original matrix. While in the single-vector case these conditions are always satisfiable, as shown by Greenbaum based on results by Paige, the question of whether they can always be satisfied in the block case remains open. …",
+  "lean": "theorem main : continuationBounds",
+  "solution": {
+    "problem_id": "arxiv-2507.16484",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208503",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-06T12:55:42.197387+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:17:42Z"
+}

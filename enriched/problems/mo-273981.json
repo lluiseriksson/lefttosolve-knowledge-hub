@@ -1,0 +1,37 @@
+{
+  "id": "mo-273981",
+  "title": "Is this scheme reduced?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/273981",
+  "module": "OMAStatements.S_mo_273981",
+  "file": "statements/mo-273981.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-273981.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $O=\\mathbb C[X]$ and denote by $SL_r(O)_1\\subset SL_r(O)$ the set of matrices of this form $$I_r+XM(X), \\text{ for some matrix } M(X)$$\n\nConsider the involution $\\sigma$ on $SL_r(O)_1$ given by $M(X)\\rightarrow ^tM(-X)^{-1}$. \n\n Quastion: Is $SL_r(O)_1^\\sigma$ (the fixed locus) reduced? \n\nMy idea was to write this group as direct limit of schemes $V_N^\\sigma\\subset SL_r(O)_1^\\sigma$ consisting of matrices of degree in $X$ at most $N$ and than show that $V_N$ is reduced. $V_N^\\sigma$ can be seen as subschemes of the locus $V_N$ of matrices of degree at most $N$ whose equation is $$^tM(-X)M(X)=1$$ \n\nIs this $V_N^\\sigma$ reduced?",
+  "lean": "theorem main :\n    ∀ (r N : ℕ),\n      IsReduced (MvPolynomial (CoeffIdx r N) ℂ ⧸ involutionIdeal r N)",
+  "solution": {
+    "problem_id": "mo-273981",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209674",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T14:26:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:17:32Z"
+}

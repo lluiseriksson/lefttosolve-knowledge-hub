@@ -1,0 +1,36 @@
+{
+  "id": "mo-86097",
+  "title": "Construction of reals extended to Cesàro sequences",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/86097",
+  "module": "OMAStatements.S_mo_86097",
+  "file": "statements/mo-86097.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-86097.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The real numbers can be constructed as the set of Cauchy sequences (e.g. 3, 3.1, 3.14, 3.141, 3.1415,…) under the equivalence relation that their difference tends to 0.\n\n• Real numbers are equivalence classes of real number sequences, $a = (a_1, a_2, a_3, \\dots)$\n\n• These sequences must be Cauchy:\n\n• you give me an $\\epsilon > 0$\n\n• I can give you can $N > 0$ such that\n\n• if you give me any $n > N $\n\n• we have $|a_n - a_m| < \\epsilon$\n\n• Equivalence relation: $a \\equiv b$ if for any $\\epsilon > 0$, there exist $N > 0$ with $|a_n - b_n|< \\epsilon$ for all $n > N$.\n\nThen we have to check these have the properties of the real numbers we like: $(a+b)+c = a + (b+c)$, least upper bound property, etc.\n\nOh, I tried writing the definition of Cauchy sequence as a \"game\". Any leads on that are welcome in the comments.\n\nI had been reading about the divergent sequences [1 - 2 + 3 - 4 + …][4] and how to add them. The partial sums are 1, -1, 2, -2, 3, -3, … which diverge. We can try averaging the partial sums and get 1, 0, 2/3, 0, 3/5, 0, 5/7, 0,… which still doesn't converge.\nMaybe instead use the simpler example 1 -1 + 1 -1+… whose partial sums are 1,0,1,0,1,0 and we \"claim\" the sum should be …",
+  "lean": "theorem main :\n    (∃ e : (cesaroSpace ⧸ cesaroZeroSubmodule) ≃ₗ[ℚ] ℝ,\n      ∀ a : cesaroSpace,\n        Filter.Tendsto (fun n => (cesaroMean a.1 n : ℝ)) Filter.atTop\n          (nhds (e (Submodule.Quotient.mk a)))) ∧\n    (∃ f : (cesaroSpace ⧸ nullSeqSubmodule) →ₗ[ℚ] ℝ,\n      Function.Surjective f ∧\n      Uncountable (LinearMap.ker f) ∧\n      ∀ a : cesaroSpace,\n        Filter.Tendsto (fun n => (cesaroMean a.1 n : ℝ)) Filter.atTop\n          (nhds (f (Submodule.Quotient.mk a)))) ∧\n    Uncountable (cesaroSpace ⧸ cauchySubmodule)",
+  "solution": {
+    "problem_id": "mo-86097",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207310",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T11:20:29.562609+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:17:43Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-442137",
+  "title": "Adjunctions that are easier to prove in one direction",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/442137",
+  "module": "OMAStatements.S_mo_442137",
+  "file": "statements/mo-442137.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-442137.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that there are (at least) $4$ equivalent characterizations of an adjunction:\n\n• An antiparallel pair of functors $F:\\mathcal{C}\\rightleftarrows\\mathcal{D}:G$ together with a natural transformation $\\eta:1_\\mathcal{C}\\Rightarrow G\\circ F$ satisfying an appropriate universal property.\n\n• An antiparallel pair of functors $F:\\mathcal{C}\\rightleftarrows\\mathcal{D}:G$ together with a natural transformation $\\epsilon:F\\circ G\\Rightarrow 1_\\mathcal{D}$ satisfying an appropriate universal property.\n\n• An antiparallel pair of functors $F:\\mathcal{C}\\rightleftarrows\\mathcal{D}:G$ together with functions $f_{C,D}:{\\bf Hom}_\\mathcal{C}(C,G(D))\\leftrightarrows{\\bf Hom}_\\mathcal{D}(F(C),D):g_{C,D}$ which are natural in $C$ and $D$, in the appropriate sense.\n\n• An antiparallel pair of functors $F:\\mathcal{C}\\rightleftarrows\\mathcal{D}:G$ together with natural transformations $\\eta:1_\\mathcal{C}\\Rightarrow G\\circ F$ and $\\epsilon:F\\circ G\\Rightarrow1_\\mathcal{D}$ satisfying the triangle identities.\n\nWhat are some examples of adjunctions that are significantly easier to prove using one characterization over the others?\n\nAn example I recently encountered is showing that, given an …",
+  "lean": "theorem main : ∀ (f : A → B),\n    Nonempty ((exImage f).toFunctor ⊣ (substSet f).toFunctor) ∧\n    Nonempty ((substSet f).toFunctor ⊣ (allImage f).toFunctor)",
+  "solution": {
+    "problem_id": "mo-442137",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206520",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:39:06.91073+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:17:47Z"
+}

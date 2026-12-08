@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2404.07210",
+  "title": "Sampling recovery on function classes with a structural condition",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2404.07210",
+  "module": "OMAStatements.S_arxiv_2404_07210",
+  "file": "statements/arxiv-2404.07210.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2404.07210.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Sampling recovery on smoothness classes is an area of active research, some problems, especially in the case of mixed smoothness classes, are still open.\n\nSampling recovery on some function classes is studied in this paper. Typically, function classes are defined by imposing smoothness conditions. It was understood in nonlinear approximation that structural conditions in the form of control of the number of big coefficients of an expansion of a function with respect to a given system of functions plays an important role. Sampling recovery on smoothness classes is an area of active research, some problems, especially in the case of mixed smoothness classes, are still open. It was discovered recently that universal sampling discretization and nonlinear sparse approximations are useful in the sampling recovery problem. This motivated us to systematically study sampling recovery on function classes with a structural condition. Some results in this direction are already known. In particular, the classes defined by conditions on coefficients with indices from the domains, which are differences of two dyadic cubes are studied in the recent author's papers. In this paper we concentrate on studying function classes defined by conditions on coefficients with indices from the domains, which are differences of two dyadic hyperbolic crosses.",
+  "lean": "theorem main : ∀ {ι : Type} [DecidableEq ι] (layer kept : Finset ι)\n    (c : ι → ℂ) (v j d : ℕ) (a b β : ℝ),\n    1 ≤ d → 0 < a → 0 < β → β ≤ 1 →\n    kept ⊆ layer → kept.card = min v layer.card →\n    (∀ i ∈ layer \\ kept, ∀ k ∈ kept, ‖c i‖ ≤ ‖c k‖) →\n    (∑ i ∈ layer, ‖c i‖ ^ β) ≤ layerBound a b d j ^ β →\n    (∑ i ∈ layer \\ kept, ‖c i‖) ≤\n      ((v : ℝ) + 1) ^ (1 - 1 / β) * layerBound a b d j",
+  "solution": {
+    "problem_id": "arxiv-2404.07210",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208823",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T13:19:53.261833+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:17:40Z"
+}

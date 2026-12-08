@@ -1,0 +1,36 @@
+{
+  "id": "mo-202527",
+  "title": "Kernel of the Radon transform",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/202527",
+  "module": "OMAStatements.S_mo_202527",
+  "file": "statements/mo-202527.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-202527.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following generalized version of the Radon transform. Let $X,Y,Z$ be compact smooth manifolds. Let $p\\colon Z\\to X$, $q\\colon Z\\to Y$ be smooth maps. Let $m$ be a fixed smooth density (measure) on $Z$.\n\nConsider the linear operator (Radon transform)\n$$R\\colon C^\\infty(X)\\to \\mathcal{M}^{-\\infty}(Y),$$\nwhere the target space denotes the space of generalized densities on $Y$, given by\n$$R(\\phi)=q_*(m\\cdot p^*(\\phi)),$$\nwhere $p^*$ denotes pull-back on functions, and $q_*$ denotes the push-forward on (generalized) densities. One may assume for simplicity that $q$ is a submersion. Then $R$ takes values in smooth densities.\n\nQuestion. Is it known that if $\\dim X> \\dim Y$ then $Ker(R)$ is non-trivial, and in fact infinite dimensional?\n\nEDIT: all known to me classical Radon transforms have such a form, e. g. the Radon transform on the sphere and between real or complex Grassmann manifolds.",
+  "lean": "theorem main :\n    ∀ {EX HX X EY HY Y EZ HZ Z : Type}\n      [NormedAddCommGroup EX] [NormedSpace ℝ EX] [FiniteDimensional ℝ EX]\n      [TopologicalSpace HX] (IX : ModelWithCorners ℝ EX HX) [IX.Boundaryless]\n      [TopologicalSpace X] [CompactSpace X] [T2Space X] [ConnectedSpace X] [Nonempty X]\n      [ChartedSpace HX X] [IsManifold IX ∞ X]\n      [NormedAddCommGroup EY] [NormedSpace ℝ EY] [FiniteDimensional ℝ EY]\n      [TopologicalSpace HY] (IY : ModelWithCorners ℝ EY HY) [IY.Boundaryless]\n      [TopologicalSpace Y] [CompactSpace Y] [T2Space Y] [ConnectedSpace Y] [Nonempty Y]\n      [ChartedSpace HY Y] [IsManifold IY ∞ Y]\n      [NormedAddCommGroup EZ] [NormedSpace ℝ EZ] [FiniteDimensional ℝ EZ]\n      [MeasurableSpace EZ] [BorelSpace EZ]\n      [TopologicalSpace HZ] (IZ : ModelWithCorners ℝ EZ HZ) [IZ.Boundaryless]\n      [TopologicalSpace Z] [CompactSpace Z] [T2Space Z] [ConnectedSpace Z] [Nonempty Z]\n      [ChartedSpace HZ Z] [IsManifold IZ ∞ Z]\n      [MeasurableSpace Z] [BorelSpace Z]\n      (p : Z → X) (q : Z → Y) (m : Measure Z),\n      Module.finrank ℝ EX > Module.finrank ℝ EY →\n      0 < Module.finrank ℝ EY →\n      (hp : Manifold.IsSubmersion IZ IX ∞ p) → Function.Surjective p →\n      (hq : Manifold.IsSubmersion IZ IY ∞ q) → Function.Surjective q →\n      (hm : IsSmoothPositiveDensity IZ m) →\n        (∃ φ : X → ℝ, InRadonKernel IX IY p q m φ ∧ φ ≠ 0) ∧\n        ¬ FiniteDimensional ℝ\n          (radonKernelSubmodule IX IY IZ p hp.contMDiff.continuous q hq.contMDiff.continuous m\n            hm.1)",
+  "solution": {
+    "problem_id": "mo-202527",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209523",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:17:59.559504+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:17:34Z"
+}

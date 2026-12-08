@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 499,
-  "last_cycle_utc": "2026-12-08T19:06:21Z",
-  "last_total_solved": 50794,
+  "cycles_run": 500,
+  "last_cycle_utc": "2026-12-08T19:20:39Z",
+  "last_total_solved": 50802,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 16988,
+    "pending": 16990,
     "misstated": 1927,
     "known": 8512,
     "warmup": 82,
-    "step": 20192
+    "step": 20198
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -4319,6 +4319,7 @@
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R1.H2.R2.H2.R41.H2",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R1.H2.R2.H2.R41.H3",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R2.H1.R1.H1.R1.H2",
+    "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R2.H1.R1.H1.R1.H2.R1.H1",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R2.H1.R1.H1.R1.H3",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R2.H1.R1.H1.R1.H4",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R2.H1.R1.H1.R1.H4.R1.H1",
@@ -5049,6 +5050,7 @@
     "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R2.H3.R2.H1.R1.H2",
     "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R2.H3.R2.H2.R1.H1",
     "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R2.H3.R3.H1",
+    "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R3.H2.R1.H2.R2.H2",
     "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3",
     "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1",
     "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2",
@@ -34465,6 +34467,7 @@
     "mo-72699.R1.H1",
     "mo-72699.R1.H2",
     "mo-7279",
+    "mo-72924",
     "mo-72928",
     "mo-72978",
     "mo-73004",
@@ -40667,6 +40670,7 @@
     "oeis-a197702",
     "oeis-a197879",
     "oeis-a197918",
+    "oeis-a198015",
     "oeis-a198016",
     "oeis-a198060",
     "oeis-a198256",
@@ -50436,6 +50440,7 @@
     "opg-bouchets-6-flow-conjecture.R2.H1",
     "opg-caccetta-haggkvist-conjecture.R1.H1",
     "opg-caccetta-haggkvist-conjecture.R1.H2.R1.H1",
+    "opg-caccetta-haggkvist-conjecture.R1.H2.R1.H2.R1.H1",
     "opg-caccetta-haggkvist-conjecture.R2.H1",
     "opg-caccetta-haggkvist-conjecture.R2.H2.R1.H1",
     "opg-caccetta-haggkvist-conjecture.R3.H1",
@@ -51057,21 +51062,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R2.H3"
   ],
   "cycle_history": [
-    {
-      "cycle": 400,
-      "utc": "2026-12-07T13:36:07Z",
-      "total_solved": 49120,
-      "new_absorbed": 48,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 16384,
-        "misstated": 1927,
-        "known": 8375,
-        "warmup": 82,
-        "step": 19259
-      }
-    },
     {
       "cycle": 401,
       "utc": "2026-12-07T13:47:43Z",
@@ -52555,6 +52545,21 @@
         "known": 8512,
         "warmup": 82,
         "step": 20192
+      }
+    },
+    {
+      "cycle": 500,
+      "utc": "2026-12-08T19:20:39Z",
+      "total_solved": 50802,
+      "new_absorbed": 5,
+      "enriched_now": 20,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 16990,
+        "misstated": 1927,
+        "known": 8512,
+        "warmup": 82,
+        "step": 20198
       }
     }
   ]

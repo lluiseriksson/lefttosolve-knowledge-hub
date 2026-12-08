@@ -1,0 +1,37 @@
+{
+  "id": "mo-286824",
+  "title": "Proving that a certain function (related to a volume of a region) has a bounded derivative",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/286824",
+  "module": "OMAStatements.S_mo_286824",
+  "file": "statements/mo-286824.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-286824.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a homogeneous form in $n$ variables with integer coefficients. \nLet $D$ be a closed box in $\\mathbb{R}^n$ (product of closed and bounded intervals). Assume that the partial $\\partial F/\\partial x_1 \\not = 0$ for all points in $D$. For $\\mu \\in \\mathbb{R}$ let us denote $W(\\mu) = \\{ \\mathbf{x} \\in \\mathbb{R}^n : F(\\mathbf{x}) = \\mu \\} \\cap D.$ If $\\{\\mathbf{x} \\in \\mathbb{R}^n : F(\\mathbf{x}) = \\mu \\}$ has a non-singular point inside $D$ then $W(\\mu)$ has positive $(n-1)$-dimensional measure. We then define local coordinates $u_2, .., u_n$ on $W(\\mu)$ so that the Jacobian\n$$\nj = \\det{ (\\ \\partial (F, u_2, ..., u_n) / \\partial (x_1, ..., x_n) \\ )}\n$$ \nis non-zero (in the paper they seem to pick $u_i = x_i$ for each $2 \\leq i \\leq n$). \nI am interested in the function\n$$\nG(\\mu) = \\int_{W(\\mu)} \\frac{1}{j} \\ d \\mathbf{u},\n$$\nand I want to show that this function has a bounded derivative. \n(Here I can further assume that $D$ doesn't contain any \"bad\" points of $F$ to make the analysis easier.) \nSince there exists $C > 0$ such that once $|\\mu| > C$ then $W(\\mu)$ is an empty set, $G(\\mu)$ has a compact support. I would greatly appreciate if someone could point out how I can …",
+  "lean": "theorem main :\n    (∀ x y : ℝ, deriv (fun x => x + y) x = 1) ∧\n    ¬ DifferentiableAt ℝ sliceDensity 1",
+  "solution": {
+    "problem_id": "mo-286824",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206556",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T10:42:34.589329+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:17:46Z"
+}

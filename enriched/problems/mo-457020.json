@@ -1,0 +1,36 @@
+{
+  "id": "mo-457020",
+  "title": "Blow up for certain classes of distributions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/457020",
+  "module": "OMAStatements.S_mo_457020",
+  "file": "statements/mo-457020.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-457020.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb D$ be the open unit disc centered at the origin and let $u \\in H^{-N}(\\mathbb D)$ be a distribution for some natural number $N>0$. Suppose that $$u|_{\\mathbb D\\setminus \\{0\\}} \\in C^{\\infty}(\\mathbb D\\setminus \\{0\\}).$$\nWhat is the least $k\\in \\mathbb N$ such that\n$$ \\int_{\\mathbb D\\setminus \\{0\\}} |x|^{2k}|u|^2\\,dx <\\infty,$$\nfor any such distribution $u$? ($k$ should depend on $N$).",
+  "lean": "theorem main : ∀ k : ℕ,\n    ¬ IntervalIntegrable (fun r : ℝ => r^(2*k+1)/(1-r^2))\n      MeasureTheory.volume (1/2) 1",
+  "solution": {
+    "problem_id": "mo-457020",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208935",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:28:07.847372+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:17:38Z"
+}

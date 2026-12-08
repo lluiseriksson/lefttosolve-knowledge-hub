@@ -1,0 +1,36 @@
+{
+  "id": "mo-208039",
+  "title": "probabilistic interpretation of a finite difference scheme",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/208039",
+  "module": "OMAStatements.S_mo_208039",
+  "file": "statements/mo-208039.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208039.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let me start with some simple background.\n\nConsider the heat equation : \n\n$\n\\frac{\\partial p}{ \\partial t} = \\frac{1}{2} \\frac{\\partial^2 p}{\\partial y^2} \\quad \\mbox{in} \\quad \\mathbb{R}\\times (0,\\infty),\n\\quad p(y,0) = \\delta_0(y).\n$ \n\nIt is well known that it is the Fokker-Planck equation of a standard Wiener process $y_t$ in $\\mathbb{R}$ and $p(y,t) = \\frac{1}{\\sqrt{2 \\pi t}} \\exp(-\\frac{y^2}{2t})$ is the probability that the particle is at position $y$ at time $t$. \n\nIn discrete setting, if we consider a two-dimensional rectangular lattice: comprising the sites \n\n$\n\\{ (j\\Delta y, n\\Delta t), j \\in \\mathbb{Z}, n \\in \\mathbb{N}\\}\n$ \n\nfor a given spacing $\\Delta y>0$ and time duration $\\Delta t >0$, then it is well known that the following finite difference scheme discretizes the heat equation:\n\n$\n\\frac{p_j^{n+1}-p_j^n}{ \\Delta t} \n= \\frac{D}{2} \\frac{p_{j+1}^n - 2 p_{j}^n + p_{j-1}^n}{(\\Delta y)^2}\n\\quad \\mbox{in} \\quad \\mathbb{Z}\\times \\mathbb{N}, \\quad p^0(y) = \\delta_0(y), \\quad D := \\frac{(\\Delta y)^2}{ \\Delta t}\n$ \n\nand it can be interpreted as the Fokker-Planck equation of a random walker satisfying $y^{n+1} = y^n + \\Delta y \\xi^n$ with $y^0 =0$ and $\\{ \\xi^n, n \\geq 0 …",
+  "lean": "theorem main : ∀ dx dy dt : ℝ, 0 < dx → 0 < dy → 0 < dt →\n    step dx dy dt (step dx dy dt origin) (-1) 1 = -(dy * dt / (2 * dx)) ∧\n    ¬ ∃ p : ℕ → ℤ → ℤ → ℝ,\n      p 0 = origin ∧ (∀ n, p (n + 1) = step dx dy dt (p n)) ∧\n      ∀ n i j, 0 ≤ p n i j",
+  "solution": {
+    "problem_id": "mo-208039",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206493",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:08:00.467358+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T19:17:31Z"
+}

@@ -1,16 +1,21 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #499
+# Left-to-Solve Live Knowledge Digest — Cycle #500
 
-- **Updated (UTC):** `2026-12-08T19:06:21Z`
+- **Updated (UTC):** `2026-12-08T19:20:39Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,720` problems (`153` live agents on `150` problems)
-- **Total Lean-Verified Solved Proofs:** `50,794` (new this cycle: **`+4`**)
-- **By Outcome:** `open=3,093` | `pending=16,988` | `known=8,512` | `step=20,192` | `misstated=1,927` | `warmup=82`
+- **Catalog Total:** `62,720` problems (`187` live agents on `182` problems)
+- **Total Lean-Verified Solved Proofs:** `50,802` (new this cycle: **`+5`**)
+- **By Outcome:** `open=3,093` | `pending=16,990` | `known=8,512` | `step=20,198` | `misstated=1,927` | `warmup=82`
 - **Cross-Referenced Against:** `600` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
+| `2026-12-08T19:01:46` | [`oeis-a198015`](https://github.com/lefttosolve2/open-math-agents/pull/228790) | `pending` | `disproof` | general | `complex-seidel-congruence-classes` | A198015: Number of isomorphism classes of nanocones with 4 pentagons and a  |
+| `2026-12-08T19:01:46` | [`opg-caccetta-haggkvist-conjecture.R1.H2.R1.H2.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/183586) | `step` | `proof` | erdos_combinatorics_graphs | — | Step H1 of opg-caccetta-haggkvist-conjecture.R1.H2.R1.H2 |
+| `2026-12-08T19:01:46` | [`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R2.H1.R1.H1.R1.H2.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/170732) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H3.R2.H1.R1.H1.R1.H2 |
+| `2026-12-08T19:01:42` | [`mo-72924`](https://github.com/lefttosolve2/open-math-agents/pull/228827) | `pending` | `proof` | general | `coding-discrete-information-geometry`, `coding-theory-delsarte-ml-geometry`, `convex-body-affine-volume-geometry` | Simple sheaves, definition and characterization |
+| `2026-12-08T19:01:42` | [`Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R3.H2.R1.H2.R2.H2`](https://github.com/lefttosolve2/open-math-agents/pull/167292) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Step H2 of Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H2.R |
 | `2026-12-08T18:47:59` | [`wp-brouwer-s-conjecture`](https://github.com/lefttosolve2/open-math-agents/pull/163829) | `pending` | `proof` | erdos_combinatorics_graphs, spectral_matrix_operator_pde | `exact-shapiro-cyclic-sums-karamata-muirhead-aczel-vasc-geometry`, `jsp-001003-sums-of-products`, `signed-simplicial-brouwer-chasm` | Brouwer's conjecture |
 | `2026-12-08T18:47:55` | [`mo-270303`](https://github.com/lefttosolve2/open-math-agents/pull/228777) | `pending` | `proof` | general | `direct-sum-spectral-fanout-memory-v2`, `iterated-sum-product-dimension-v2` | How to calculate the Lauricella function of type A by using matlab? |
 | `2026-12-08T18:47:24` | [`mo-462475`](https://github.com/lefttosolve2/open-math-agents/pull/174209) | `pending` | `proof` | erdos_combinatorics_graphs, algebra_complexity_coding_info | `non-tracial-kms-ancilla-collapse-ricci`, `nonlocal-bochner-davies-d4-minimal-healing`, `all-r-lorentz-kkt-hamming-turan` | Positive boolean satisfiability problem : finding minimal solutions |
@@ -51,38 +56,33 @@
 | `2026-12-08T17:57:12` | [`Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1.R1.H2`](https://github.com/lefttosolve2/open-math-agents/pull/228526) | `step` | `proof` | erdos_combinatorics_graphs | `jsp-000853-set-mappings`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers` | Step H2 of Erdos827.erdos_827.variants.n_five_le.R2.H1.R1.H1 |
 | `2026-12-08T17:57:12` | [`oeis-a334164.R1.H3.R4.H1`](https://github.com/lefttosolve2/open-math-agents/pull/228403) | `step` | `proof` | general | — | Step H1 of oeis-a334164.R1.H3 |
 | `2026-12-08T17:57:12` | [`mo-221328`](https://github.com/lefttosolve2/open-math-agents/pull/228656) | `pending` | `proof` | algebra_complexity_coding_info | `dynamical-contraction-symplectic-geometry`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `gowers-long-certified-v2` | Quasi-split subgroup |
-| `2026-12-08T17:57:11` | [`Erdos820.erdos_820.variants.erdos_lower`](https://github.com/lefttosolve2/open-math-agents/pull/227194) | `known` | `proof` | erdos_combinatorics_graphs | `erdos-1033-triangle-degree-sum`, `erdos-107-happy-ending-chirotope-barriers`, `erdos-101-four-collinear-barriers` | Erdős Problem 820 — erdos lower |
-| `2026-12-08T17:57:11` | [`opg-slice-ribbon-problem-0.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/228415) | `step` | `proof` | general | `analytic-slice-partition-rank-separations-finite-fields`, `jsp-000853-set-mappings`, `quantum-entropic-metric-geometry` | Step H1 of Slice-ribbon problem |
-| `2026-12-08T17:57:10` | [`oeis-a324481.R1.H2.R2.H1`](https://github.com/lefttosolve2/open-math-agents/pull/228428) | `step` | `proof` | general | — | Step H1 of oeis-a324481.R1.H2 |
-| `2026-12-08T17:57:07` | [`mo-121018`](https://github.com/lefttosolve2/open-math-agents/pull/228451) | `pending` | `proof` | analytic_number_theory_arithmetic, spectral_matrix_operator_pde, algebra_complexity_coding_info | `gaussian-elliptic-wick-spectral-turan`, `affine-subspace-finite-fields`, `matrix-logdet-means-resolvent-perron` | Intersections of anisotropic tori with split Levi subgroups |
-| `2026-12-08T17:48:37` | [`mo-338294`](https://github.com/lefttosolve2/open-math-agents/pull/164063) | `pending` | `proof` | algebra_complexity_coding_info | `choi-tensor-power-positivity-and-indecomposability`, `dense-clustering-dyadic-gap-v3`, `erdos-19-efl-linear-colorings` | Finite subquotients of R. Thompson's group $F$ |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
 | Root Problem | Solved Steps (24h) | Total Solved Steps | Latest Step (UTC) | Sample Latest Steps |
 |---|---:|---:|---|---|
-| `Erdos1052.erdos_1052` | 266 | 4278 | `2026-12-08T18:47:01` | `R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R2.H3.R1.H3.R1.H2.R1.H3.R1.H1`, `R2.H2.R3.H2.R3.H2.R4.H2.R1.H1`, `R2.H1.R1.H2.R1.H2.R1.H3.R2.H2.R1.H2.R1.H1` |
-| `Erdos107.erdos_107` | 88 | 122 | `2026-12-08T17:44:59` | `R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H3`, `R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H3.R1.H1`, `R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3` |
+| `Erdos1052.erdos_1052` | 266 | 4280 | `2026-12-08T19:07:25` | `R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1.R1.H4.R2.H1.R1.H1`, `R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1.R1.H4.R2.H1.R1.H2`, `R1.H2.R1.H1.R1.H2.R1.H3.R2.H1.R1.H1.R1.H2.R1.H1` |
+| `Erdos107.erdos_107` | 88 | 122 | `2026-12-08T17:44:59` | `R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H3.R1.H1`, `R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H3`, `R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3` |
 | `Green14.W_3_15` | 40 | 91 | `2026-12-08T17:44:54` | `R2.H2.R2.H2.R9.H1.R9.H3.R9.H1.R9.H4`, `R1.H2.R1.H4.R1.H4.R1.H3`, `R1.H2.R1.H4.R1.H4` |
 | `WeierstrassCurve.Affine.Rat.weakBSD` | 33 | 196 | `2026-12-08T14:21:40` | `R1.H3.R1.H2.R1.H1.R1.H2.R1.H3`, `R1.H3.R1.H2.R1.H1.R1.H2.R2.H2.R2.H1.R1.H1`, `R1.H3.R2.H3.R3.H1.R1.H2` |
 | `Erdos101.erdos_101` | 26 | 1373 | `2026-12-08T16:12:08` | `R2.H1.R3.H2.R2.H2.R4.H2.R2.H1`, `R3.H2.R2.H2.R3.H2.R1.H3.R2.H2.R3.H3`, `R1.H2.R1.H2.R2.H2.R2.H3.R3.H4` |
 | `LonelyRunnerConjecture.lonely_runner_conjecture` | 23 | 93 | `2026-12-08T03:45:36` | `R2.H3.R1.H1.R1.H4.R2.H1`, `R1.H2.R1.H3.R1.H4.R1.H4.R1.H1`, `R1.H2.R1.H3.R1.H4.R1.H4` |
-| `Erdos142.erdos_142.variants.lower` | 21 | 1065 | `2026-12-08T18:26:01` | `R2.H1.R1.H2.R2.H1.R2.H2.R3.H1.R1.H1.R2.H2`, `R1.H2.R3.H1.R1.H1.R2.H2.R1.H2.R3.H1`, `R4.H1.R6.H2.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3` |
-| `Erdos396.erdos_396` | 17 | 1039 | `2026-12-08T18:37:03` | `R3.H2.R1.H2.R2.H3.R3.H3.R1.H2.R1.H1`, `R2.H2.R2.H2.R2.H2.R1.H2.R2.H2.R2.H2.R2.H1`, `R1.H2.R1.H2.R2.H2.R3.H3.R2.H1` |
+| `Erdos142.erdos_142.variants.lower` | 22 | 1065 | `2026-12-08T18:57:30` | `R1.H2.R3.H1.R4.H1.R3.H2.R1.H2.R3.H1`, `R2.H1.R1.H2.R2.H1.R2.H2.R3.H1.R1.H1.R2.H2`, `R1.H2.R3.H1.R1.H1.R2.H2.R1.H2.R3.H1` |
 | `WeierstrassCurve.Affine.NumberField.weakBSD` | 17 | 61 | `2026-12-08T12:58:52` | `R2.H1.R2.H2.R2.H1.R3.H1`, `R3.H1.R2.H2.R1.H1`, `R2.H1.R1.H1.R2.H4` |
-| `arxiv-2608.04760` | 11 | 74 | `2026-12-08T04:32:32` | `R1.H4.R1.H2.R1.H3.R1.H3`, `R1.H4.R1.H2.R1.H3.R1.H4`, `R1.H4.R1.H4.R1.H1` |
+| `Erdos396.erdos_396` | 16 | 1039 | `2026-12-08T18:37:03` | `R3.H2.R1.H2.R2.H3.R3.H3.R1.H2.R1.H1`, `R2.H2.R2.H2.R2.H2.R1.H2.R2.H2.R2.H2.R2.H1`, `R1.H2.R1.H2.R2.H2.R3.H3.R2.H1` |
+| `arxiv-2608.04760` | 11 | 74 | `2026-12-08T04:32:32` | `R1.H4.R1.H2.R1.H3.R1.H3`, `R1.H4.R1.H2.R1.H3.R1.H4`, `R1.H4.R1.H4` |
 | `arxiv-2509.07792` | 9 | 10 | `2026-12-08T09:05:43` | `R1.H2.R1.H4.R1.H4`, `R1.H2.R1.H4.R1.H2`, `R1.H2.R1.H3` |
 | `RamseyNumbers.ramsey_number_four_five` | 9 | 139 | `2026-12-08T05:50:33` | `R1.H1.R1.H2.R1.H4.R1.H3.R1.H1.R1.H1`, `R1.H1.R1.H2.R1.H3.R1.H3.R1.H4.R1.H2`, `R1.H1.R1.H2.R1.H4.R1.H2.R1.H4.R1.H2` |
 | `Erdos1.erdos_1.variants.least_N_9` | 8 | 339 | `2026-12-08T17:57:13` | `R2.H2.R1.H2.R1.H2.R1.H3.R1.H1`, `R2.H2.R1.H2.R1.H2.R1.H4.R1.H4`, `R2.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H3` |
 | `Erdos687.erdos_687.variants.maier_pomerance` | 8 | 36 | `2026-12-08T00:46:28` | `R2.H1.R1.H1.R1.H1.R1.H4.R1.H3.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1`, `R2.H1.R1.H1.R1.H1.R1.H4.R1.H3.R1.H2.R1.H1.R1.H1.R1.H2`, `R2.H1.R1.H1.R1.H1.R1.H4.R1.H3.R1.H2.R1.H1.R1.H1` |
 | `oeis-a263979` | 7 | 39 | `2026-12-08T17:08:51` | `R1.H2.R1.H3.R1.H2.R1.H4.R1.H2`, `R2.H3.R1.H2.R1.H1.R1.H2.R1.H4`, `R2.H3.R1.H2.R1.H1.R1.H2.R1.H1` |
-| `RiemannHypothesis.lagarias_criterion` | 7 | 13 | `2026-12-08T01:44:47` | `R1.H2`, `R1.H2.R1.H1.R1.H1`, `R1.H2.R1.H1.R1.H1.R1.H1` |
+| `RiemannHypothesis.lagarias_criterion` | 7 | 13 | `2026-12-08T01:44:47` | `R1.H2.R1.H1.R1.H1`, `R1.H2.R1.H1`, `R1.H2.R1.H1.R1.H1.R1.H1.R1.H2` |
 | `Erdos827.erdos_827.variants.n_five_le` | 6 | 22 | `2026-12-08T17:57:12` | `R2.H1.R1.H1.R1.H2`, `R2.H1.R1.H2.R1.H3`, `R2.H1.R1.H2.R1.H2` |
-| `AlspachConjecture.alspach_conjecture` | 6 | 87 | `2026-12-08T14:26:57` | `R1.H3.R1.H3.R1.H2.R1.H4.R1.H4.R1.H2`, `R1.H3.R1.H3.R1.H2.R1.H4.R1.H4`, `R1.H3.R1.H3.R1.H2.R1.H4` |
-| `Erdos19.erdos_19` | 6 | 48 | `2026-12-08T11:05:01` | `R1.H1.R1.H2.R1.H1.R1.H4.R1.H3.R1.H1.R1.H2`, `R1.H1.R1.H2.R1.H1.R1.H4.R1.H3.R1.H1`, `R1.H1.R1.H1.R1.H1.R1.H3` |
+| `AlspachConjecture.alspach_conjecture` | 6 | 87 | `2026-12-08T14:26:57` | `R1.H3.R1.H3.R1.H2.R1.H4.R1.H4.R1.H2`, `R1.H3.R1.H3.R1.H2.R1.H4`, `R1.H3.R1.H3.R1.H2.R1.H4.R1.H4` |
+| `Erdos19.erdos_19` | 6 | 48 | `2026-12-08T11:05:01` | `R1.H1.R1.H2.R1.H1.R1.H4.R1.H3.R1.H1.R1.H2`, `R1.H1.R1.H2.R1.H1.R1.H4.R1.H3.R1.H1`, `R1.H1.R1.H1.R1.H1` |
 | `erdos-132` | 6 | 17 | `2026-12-08T09:52:15` | `R1.H1.R2.H3.R1.H1.R1.H3.R1.H2`, `R1.H1.R2.H3.R1.H1.R1.H3.R1.H4`, `R1.H1.R2.H3.R1.H1.R1.H2.R1.H1` |
 | `mo-264127` | 5 | 11 | `2026-12-08T13:48:07` | `R1.H2.R1.H4.R1.H2.R1.H2.R1.H3.R1.H1`, `R1.H2.R1.H4.R1.H2.R1.H2.R1.H1`, `R1.H2.R1.H4.R1.H2.R1.H2.R1.H2` |
 | `opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form` | 5 | 10 | `2026-12-08T12:52:16` | `R2.H2.R1.H3.R1.H2.R1.H4`, `R2.H2.R1.H3.R1.H2.R1.H3`, `R2.H2.R1.H3.R1.H2.R1.H1` |
-| `Hadamard.HadamardConjecture` | 5 | 11 | `2026-12-07T21:53:31` | `R1.H3.R1.H3.R2.H1.R1.H2`, `R1.H3.R1.H3.R2.H1`, `R1.H3.R1.H3.R2.H1.R1.H1` |
+| `Hadamard.HadamardConjecture` | 5 | 11 | `2026-12-07T21:53:31` | `R1.H3.R1.H3.R2.H1`, `R1.H3.R1.H3.R2.H1.R1.H2`, `R1.H3.R1.H3.R2.H1.R1.H1` |
 | `oeis-a014197` | 4 | 6 | `2026-12-08T18:09:36` | `R1.H1.R3.H1`, `R1.H1.R1.H2.R1.H3`, `R1.H1.R1.H2.R1.H1` |
 | `Erdos114.erdos_114` | 4 | 8 | `2026-12-08T16:17:41` | `R1.H2.R1.H3.R1.H2`, `R1.H2.R1.H3.R1.H1.R1.H1`, `R1.H2.R1.H3.R1.H3` |
