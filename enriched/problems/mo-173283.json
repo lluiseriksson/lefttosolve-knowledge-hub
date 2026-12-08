@@ -1,0 +1,36 @@
+{
+  "id": "mo-173283",
+  "title": "Variant form of the gronwall inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 30,
+  "ref": "https://mathoverflow.net/questions/173283",
+  "module": "OMAStatements.S_mo_173283",
+  "file": "statements/mo-173283.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-173283.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know the following statement for gronwall inequality: \nGiven $f$ non negative and absolutely continuous on $[0;T]$ and $\\phi \\in L^1(0;T)$if we have,\n$f' \\leq \\phi f$ and $f(0)=0$ then $f=0$\n\nNow is it still true if we have $f'(t) \\leq \\phi(t) sup_{s \\in [0;t]}f(s)$ ?\n\nIn fact I have an inequality that looks like this:\n$f(t) \\leq \\int_0^t \\phi(s)sup_{x \\in [0;s]}f(x) ds$ and I was wondering if i could still deduce that f is 0\n\nThanks for any response if anyone did already encounter this !",
+  "lean": "theorem main : ∀ (T : ℝ) (f φ : ℝ → ℝ), ContinuousOn f (Icc 0 T) →\n    (∀ t ∈ Icc 0 T, 0 ≤ f t) → IntegrableOn φ (Icc 0 T) →\n    (∀ t ∈ Icc 0 T, f t ≤ ∫ s in (0)..t, φ s * sSup (f '' Icc 0 s)) →\n    ∀ t ∈ Icc 0 T, f t = 0",
+  "solution": {
+    "problem_id": "mo-173283",
+    "handle": "rodolfoquint",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/89874",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-06T10:01:06.005688+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:19:38Z"
+}

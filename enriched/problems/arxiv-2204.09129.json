@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2204.09129",
+  "title": "Small Shadows of Lattice Polytopes",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 38,
+  "ref": "https://arxiv.org/abs/2204.09129",
+  "module": "OMAStatements.S_arxiv_2204_09129",
+  "file": "statements/arxiv-2204.09129.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2204.09129.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However, it is an open question whether the monotone diameter, the shortest guaranteed length of a monotone path, of a $d$-dimensional lattice polytope $P = \\{\\mathbf{x}: A\\mathbf{x} \\leq \\mathbf{b}\\} \\subseteq [0,k]^{n}$ is bounded by a polynomial in $d$ and $k$.\n\nThe diameter of the graph of a $d$-dimensional lattice polytope $P \\subseteq [0,k]^{n}$ is known to be at most $dk$ due to work by Kleinschmidt and Onn. However, it is an open question whether the monotone diameter, the shortest guaranteed length of a monotone path, of a $d$-dimensional lattice polytope $P = \\{\\mathbf{x}: A\\mathbf{x} \\leq \\mathbf{b}\\} \\subseteq [0,k]^{n}$ is bounded by a polynomial in $d$ and $k$. This question is of particular interest in linear optimization, since paths traced by the Simplex method must be monotone. We introduce partial results in this direction including a monotone diameter bound of $3d$ for $k = 2$, a monotone diameter bound of $(d-1)m+1$ for $d$-dimensional $(m+1)$-level polytopes, a pivot rule such that the Simplex method is guaranteed to take at most $dnk||A||_{\\infty}$ non-degenerate steps to solve a LP on $P$, and a bound of $dk$ for lengths of paths from certain fixed starting points. Finally, we present a constructive approach to a diameter bound of $(3/2)dk$ and describe how to translate this final bound into an algorithm …",
+  "lean": "theorem main : ∃ C e : ℕ, ∀ (I : Type) [Fintype I] (k : ℕ) (S : Set (Point I)),\n    S.Finite → inLatticeBox S k → ∀ (f : Form I) (start : Point I), vertex S start →\n    ∃ (m : ℕ) (p : ℕ → Point I),\n      m ≤ C * (Module.finrank ℝ (vectorSpan ℝ S) + k + 1) ^ e ∧\n      p 0 = start ∧ (∀ j < m, edge S (p j) (p (j+1)) ∧ improves f (p j) (p (j+1))) ∧\n      (∀ z ∈ S, ¬ improves f (p m) z)",
+  "solution": {
+    "problem_id": "arxiv-2204.09129",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/90591",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-06T11:45:49.095899+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:19:36Z"
+}

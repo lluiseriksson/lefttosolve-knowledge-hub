@@ -1,0 +1,36 @@
+{
+  "id": "mo-244891",
+  "title": "Concentration of functional of Gaussian random variable",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/244891",
+  "module": "OMAStatements.S_mo_244891",
+  "file": "statements/mo-244891.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244891.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have two Gaussian distributions \n$p(x) = \\frac{1}{(2\\pi)^{d/2}|\\Sigma_p|^{1/2}}\\exp(-\\frac{1}{2}x^\\top \\Sigma_p^{-1} x)$ and $q(x) = \\frac{1}{(2\\pi)^{d/2}|\\Sigma_q|^{1/2}}\\exp(-\\frac{1}{2}x^\\top \\Sigma_q^{-1} x)$. \n\nThe ratio between them is defined as $r(x) = \\frac{p(x)}{q(x)} = \\frac{|\\Sigma_q|^{1/2}}{|\\Sigma_p|^{1/2}}\\exp(-\\frac{1}{2}x^\\top (\\Sigma_p^{-1} - \\Sigma_q^{-1})x)$. \n\nWe can see that $E_{x \\sim q(x)}[\\exp(-\\frac{1}{2}x^\\top (\\Sigma_p^{-1} - \\Sigma_q^{-1})x)]= \\frac{|\\Sigma_p|^{1/2}}{|\\Sigma_q|^{1/2}}$.\n\nNow I want to approximate the expectation using sample averages, that is given $n$ i.i.d samples $\\{x_i\\}_{i=1}^{n}$ from $q(x)$, I want to get the concentration inequality for\n$\n P\\Big(\\big|\\frac{1}{n}\\sum_{i=1}^n\\exp(-\\frac{1}{2}x_i^\\top (\\Sigma_p^{-1} - \\Sigma_q^{-1})x_i) - \\frac{|\\Sigma_p|^{1/2}}{|\\Sigma_q|^{1/2}}\\big|\\geq t\\Big) \\leq ?\n$ \n\nI'm willing to assume that $\\|\\Sigma_p\\|_{\\max}$, $\\|\\Sigma_q\\|_{\\max}$ is bounded where $\\|\\cdot\\|_{\\max}$ is the largest element in absolute value. And furthermore, we can assume that $\\|\\Sigma_p^{-1} - \\Sigma_q^{-1}\\|_1$ is bounded, where $\\|\\cdot\\|_1$ is the sum of absolute values.",
+  "lean": "theorem main : ∀ (d n : ℕ) (P Q : Matrix (Fin d) (Fin d) ℝ),\n    P.PosDef → Q.PosDef → 0 < n →\n    let ν := multivariateGaussian 0 Q\n    let μ := Measure.pi (fun _ : Fin n ↦ ν)\n    let m := Real.sqrt P.det / Real.sqrt Q.det\n    (∫ x, weight P Q x ∂ν) = m →\n    ∀ (R t : ℝ), 0 < R → 0 < t →\n    μ.real {samples | t ≤ |(∑ i, weight P Q (samples i)) / (n : ℝ) - m|} ≤\n      R ^ 2 / ((n : ℝ) * t ^ 2) +\n        4 * (∫ x, max (weight P Q x - R) 0 ∂ν) / t",
+  "solution": {
+    "problem_id": "mo-244891",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206122",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T09:54:50.391118+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:19:33Z"
+}

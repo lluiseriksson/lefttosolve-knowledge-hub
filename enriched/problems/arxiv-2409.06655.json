@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2409.06655",
+  "title": "The structure of Hurwitz numbers with fixed ramification profile and varying genus",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 39,
+  "ref": "https://arxiv.org/abs/2409.06655",
+  "module": "OMAStatements.S_arxiv_2409_06655",
+  "file": "statements/arxiv-2409.06655.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2409.06655.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We prove that orbifold Hurwitz numbers can also be expressed as a linear combination of exponentials and conjecture that monotone Hurwitz numbers share a similar structure, but with the inclusion of an additional linear term.\n\nIn 1891, Hurwitz introduced the enumeration of genus $g$, degree $d$, branched covers of the Riemann sphere with simple ramification over prescribed points and no branching elsewhere. He showed that for fixed degree $d$, the enumeration possesses a remarkable structure. More precisely, it can be expressed as a linear combination of exponentials $m^{2g-2+2d}$, where $m$ ranges over the integers from $1$ to $\\binom{d}{2}$. In this paper, we generalise this structural result to Hurwitz numbers that enumerate branched covers which also have a prescribed ramification profile over one point. Our proof fundamentally uses the infinite wedge space, in particular the connected correlators of products of $\\mathcal{E}$-operators. The recent study of Hurwitz numbers has often focussed on their structure with fixed genus and varying ramification profile. Our main result is orthogonal to this, allowing for the explicit calculation and the asymptotic analysis of Hurwitz numbers in large genus. We pose the broad question of which other enumerative problems exhibit analogous structure. We prove that orbifold Hurwitz …",
+  "lean": "theorem main : ∀ (k : ℤ) (l r : List (ℤ × ℤ)) (x y : ℤ × ℤ),\n    0 < x.1 → 0 < x.2 → y.1 ≤ 0 → 0 ≤ y.2 → (0 ≤ y.1 → 0 < y.2) →\n    score (k + bracket x y) (l ++ (x + y) :: r) = score k (l ++ x :: y :: r) ∧\n    ∃ t : ℤ, 0 < t ∧\n      score k (l ++ y :: x :: r) = score k (l ++ x :: y :: r) - 2 * t",
+  "solution": {
+    "problem_id": "arxiv-2409.06655",
+    "handle": "poyih",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/198447",
+    "points": 39,
+    "contributors": null,
+    "created_at": "2026-12-06T09:58:47.407547+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:19:40Z"
+}

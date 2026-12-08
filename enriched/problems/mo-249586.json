@@ -1,0 +1,36 @@
+{
+  "id": "mo-249586",
+  "title": "Selberg Zeta Function and Fenchel-Nielsen Coordinates",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/249586",
+  "module": "OMAStatements.S_mo_249586",
+  "file": "statements/mo-249586.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249586.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "According to Uniformization theorem every compact Riemann surface $\\Sigma$ of genus $g\\ge2$ is isomorphic to a space that can be obtained by the action of a Fuchsian group on upper half plane $\\mathbb{H}$\n\n$$\\Sigma\\simeq\\frac{\\mathbb{H}}{\\Gamma}$$ \n\nOn the Teichmüller or moduli space of such Riemann surfaces, one can consider Fenchel-Nielsen coordinates $\\{\\ell_a,\\tau_a\\}_{a=1}^{3g-3}$.\n\nOn the other hand, Selberg zeta function for a compact Riemann surface can be written as:\n\n$$Z(s)\\equiv\\prod_{\\{\\gamma_p\\}}\\prod_{n}\\left(1-e^{-(n+s)\\ell_{\\gamma_p}}\\right)$$\n\nIn which $\\{\\gamma_p\\}$ is the set of primitive elements of Fuchsian group $\\Gamma$ and $\\ell_{\\gamma_p}$ is the length of the corresponding simple closed geodesic with respect to hyperbolic metric on $\\Sigma$ induced from Poincare metric on $\\mathbb{H}$. There are several questions:\n\n• What is the number of primitive elements of $\\Gamma$? \n(There are supposedly infinitely many simple closed geodesics on $\\Sigma$ so it should be infinite.)\n\n• What is the number of generators of $\\Gamma$?\n\n• Is there any relation between number of generators of $\\Gamma$ and genus of the surface? \n\n• There are some quantities on the Riemann …",
+  "lean": "theorem main :\n    ∀ g : ℕ, 2 ≤ g → Set.Infinite {x : SurfaceGroup g | Primitive x} ∧\n      IsLeast {n : ℕ | ∃ f : Fin n → SurfaceGroup g,\n        Subgroup.closure (Set.range f) = ⊤} (2 * g)",
+  "solution": {
+    "problem_id": "mo-249586",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206139",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T09:54:51.875269+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:19:24Z"
+}

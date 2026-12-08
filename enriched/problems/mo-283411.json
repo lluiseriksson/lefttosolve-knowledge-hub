@@ -1,0 +1,36 @@
+{
+  "id": "mo-283411",
+  "title": "If a timed automaton always terminates, does there exist a trace with a maximum length?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/283411",
+  "module": "OMAStatements.S_mo_283411",
+  "file": "statements/mo-283411.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-283411.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a theoretical question regarding timed automata and I would like to know if someone has already given an answer to it, since that would be useful for my research. So my question is the following:\n\n Assume that you have a timed automaton that has an accepting state $q_f$ (that has no successors) and you know that all the traces of the configuration $(q,\\delta)$ (for a location $q$ of the automaton and a clock valuation $\\delta$) always terminate, that is they lead to $q_f$. Does that mean that there exists a trace of that has a maximal length (e.g the computation tree of $(q,\\delta)$ has a finite depth)?",
+  "lean": "theorem main :\n    ∀ (C Q : Type*) [Finite Q] (step : C → C → Prop) (edge : Q → Q → Prop)\n      (region : C → Q) (start : C),\n    (∀ c d, step c d → edge (region c) (region d)) →\n    (∀ c q, edge (region c) q → ∃ d, step c d ∧ region d = q) →\n    (¬ ∃ f : ℕ → C, f 0 = start ∧ ∀ n, step (f n) (f (n + 1))) →\n    ∃ n, HasTrace step start n ∧ ∀ m, HasTrace step start m → m ≤ n",
+  "solution": {
+    "problem_id": "mo-283411",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227691",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T14:09:18.902048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:19:16Z"
+}

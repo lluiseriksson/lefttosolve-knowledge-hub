@@ -1,0 +1,37 @@
+{
+  "id": "mo-385762",
+  "title": "$\\ell_\\infty$-norm covering number of RKHS ball $\\{f\\in\\mathcal{H}: \\|f\\|_\\mathcal{H} \\leq R\\}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/385762",
+  "module": "OMAStatements.S_mo_385762",
+  "file": "statements/mo-385762.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385762.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For any $\\epsilon \\in (0,1)$, let $N_\\infty(\\epsilon, \\mathcal{H}, R)$ denote the $\\epsilon$-covering number of the RKHS norm ball $\\{f\\in\\mathcal{H}: \\|f\\|_\\mathcal{H} \\leq R\\}$ with respect to the $\\ell_\\infty$-norm. What are some reference where I can find upperbound for $\\log {N_\\infty(\\epsilon, \\mathcal{H}, R)}$?\n\nI am currently reading this paper (link) and in Lemma D.2 in page 59, they give bounds under three different conditions for eigenvalue decay of $\\mathcal{H}$. But the assumption seems quite restrictive and I would like the avoid this assumption.\n\nHere is Assumption 4.3\n\nHere is Equation (2.3) from the paper.",
+  "lean": "theorem main :\n  ∀ {X H : Type} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n    (feature : X → H)\n    (_ : Function.Injective (value feature))\n    (R κ δ η : ℝ) (_ : 0 ≤ R) (_ : ∀ x, ‖feature x‖ ≤ κ)\n    (S : Finset X) (_ : ∀ x, ∃ s ∈ S, ‖feature x - feature s‖ ≤ δ)\n    (Q : Finset ℝ) (_ : ∀ z : ℝ, |z| ≤ κ * R → ∃ q ∈ Q, |z - q| ≤ η),\n    ∃ centers : Finset H,\n      centers.card ≤ Q.card ^ S.card ∧\n      (∀ g ∈ centers, ‖g‖ ≤ R) ∧\n      ∀ f : H, ‖f‖ ≤ R → ∃ g ∈ centers,\n        ∀ x, |value feature f x - value feature g x| ≤ 2 * η + 2 * R * δ",
+  "solution": {
+    "problem_id": "mo-385762",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227669",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T14:09:19.426227+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:19:18Z"
+}

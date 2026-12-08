@@ -1,0 +1,36 @@
+{
+  "id": "mo-237194",
+  "title": "Deformation of a Hopf algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/237194",
+  "module": "OMAStatements.S_mo_237194",
+  "file": "statements/mo-237194.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-237194.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A deformation of a Hopf algebra is defined as follows.\n\nOn page 171 of the book a guide to quantum groups, Remark 2, it is said that Any deformation of a Hopf algebra $A$ as a bialgebra is automatically a Hopf algebra. \n\nNow we consider a deformation (mod $h^{n+1}$) of a Hopf algebra $A$. It is defined on page 172 of the book: a guide to quantum groups.\n\nMy question is: is a deformation (mod $h^{n+1}$) of a Hopf algebra $A$ as a bialgebra also automatically a Hopf algebra? Thank you very much.",
+  "lean": "theorem main : ∀ (k : Type) [CommRing k] (n : ℕ) (B : Type) [Ring B]\n    [Bialgebra (Trunc k n) B] (S0 : B →ₗ[Trunc k n] B),\n    (∀ b : B, LinearMap.mul' (Trunc k n) B (S0.rTensor B (comul (R := Trunc k n) b))\n        - algebraMap (Trunc k n) B (counit (R := Trunc k n) b)\n        ∈ hIdeal k n • (⊤ : Submodule (Trunc k n) B)) →\n    (∀ b : B, LinearMap.mul' (Trunc k n) B (S0.lTensor B (comul (R := Trunc k n) b))\n        - algebraMap (Trunc k n) B (counit (R := Trunc k n) b)\n        ∈ hIdeal k n • (⊤ : Submodule (Trunc k n) B)) →\n    ∃ S : B →ₗ[Trunc k n] B,\n      (∀ b : B, LinearMap.mul' (Trunc k n) B (S.rTensor B (comul (R := Trunc k n) b))\n          = algebraMap (Trunc k n) B (counit (R := Trunc k n) b)) ∧\n      (∀ b : B, LinearMap.mul' (Trunc k n) B (S.lTensor B (comul (R := Trunc k n) b))\n          = algebraMap (Trunc k n) B (counit (R := Trunc k n) b))",
+  "solution": {
+    "problem_id": "mo-237194",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227480",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T14:09:16.980563+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-08T14:19:35Z"
+}
