@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-08T21:03:09Z",
-  "cycle": 27,
+  "updated_utc": "2026-12-08T21:45:38Z",
+  "cycle": 28,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,82 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2360,
+        "results": 2362,
         "projects": 1781
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000072",
+          "title": "Erdős Problem 820 (Power-of-Two Upper Bound Variant)",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "miraleung/formal-conjectures-proofs",
+          "trust": "high",
+          "published_at": "2026-12-08T21:34:41Z",
+          "abstract": "Formal Lean 4 proof of the power-of-two upper bound variant of Erdős Problem 820 (`Erdos820.erdos_820.variants.two_pow_upper` in google-deepmind/formal-conjectures). The compared Challenge theorem proves that there exists an unspecified positive constant c > 0 such that for every",
+          "theorem_names": [
+            "Erdos820.erdos_820.variants.two_pow_upper"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős",
+            "hall",
+            "sieve"
+          ],
+          "matched_repos": [
+            "erdos-222-two-squares-gap-barriers",
+            "erdos-687-jacobsthal-sieve-barriers",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-128-one-fortieth",
+            "erdos-36-minimum-overlap",
+            "erdos-791-additive-2-bases"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000071",
+          "title": "Disproof of Fuglede's Conjecture in Dimension Two",
+          "arxiv_cats": [
+            "math.CA",
+            "math.CO",
+            "math.FA"
+          ],
+          "repository": "miraleung/formal-conjectures-proofs",
+          "trust": "high",
+          "published_at": "2026-12-08T21:14:43Z",
+          "abstract": "Formal Lean 4 disproof of 2-dimensional Fuglede's conjecture (`Fuglede.FugledeConjecture.variants.dim_2`, establishing `¬ FugledeConjectureFor 2` in google-deepmind/formal-conjectures). The compared Challenge theorem proves `¬ FugledeConjectureFor 2`, refuting the equivalence bet",
+          "theorem_names": [
+            "Fuglede.FugledeConjecture.variants.dim_2"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "hall",
+            "ring",
+            "spectral"
+          ],
+          "matched_repos": [
+            "erdos-222-two-squares-gap-barriers",
+            "iterated-sum-product-dimension-v2",
+            "lattice-gauge-block-coercivity-v2",
+            "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+            "barba-ehlich-wojtas-orthogonal-l1-l4-duality",
+            "higher-dim-sparse-rulers"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 110
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-08-000070",
@@ -1424,75 +1496,6 @@
           ],
           "top_repo_score": 7,
           "priority_score": 71
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000033",
-          "title": "A hyperbola threshold for rank pairs of stable matchings with random constraints",
-          "arxiv_cats": [
-            "math.CO",
-            "math.PR"
-          ],
-          "repository": "skyho0526/pittel-hyperbola",
-          "trust": "high",
-          "published_at": "2026-12-08T05:58:20Z",
-          "abstract": "n men and n women have independent uniformly random preference orders and each pair is admissible independently with probability p. For a stable partial matching M let q(M) and r(M) be its total wife and husband ranks divided by sqrt(p n^3). There exists a threshold sequence pSta",
-          "theorem_names": [
-            "PittelHyperbola.pittel_hyperbola_threshold"
-          ],
-          "domains": [],
-          "matched_keywords": [],
-          "matched_repos": [
-            "d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc",
-            "erdos128-matching-intersection",
-            "paper144-pythagorean-hl-pairs",
-            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
-            "ym-d4-zero-margin-osrp-m34-8p8x-direct-1p22e5-su17dk-bbg0605-L10-mc",
-            "analytic-slice-partition-rank-separations-finite-fields"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 59
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000032",
-          "title": "Permanental Stars: Direct-Sum Disproof, Transposition-Edge Classification, and Permutation Isolation",
-          "arxiv_cats": [
-            "math.CO",
-            "math.CA",
-            "math.MG"
-          ],
-          "repository": "truth-mines/permanental-stars",
-          "trust": "high",
-          "published_at": "2026-12-08T05:42:41Z",
-          "abstract": "Standalone Lean 4.35.0 formalization over Mathlib's Matrix.permanent and doublyStochastic establishing four theorems on permanental stars in the Birkhoff polytope Omega_n (matrices B in Omega_n such that per((1 - t) B + t A) <= (1 - t) per(B) + t per(A) for all A in Omega_n and a",
-          "theorem_names": [
-            "PermanentalStars.directSum_disproof",
-            "PermanentalStars.centralBlock_isPermanentalStar",
-            "PermanentalStars.transpositionEdge_classification",
-            "PermanentalStars.topological_isolation"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "birkhoff",
-            "hall",
-            "matrix",
-            "ring"
-          ],
-          "matched_repos": [
-            "direct-sum-spectral-fanout-memory-v2",
-            "green-problem-22-certified-ramsey-v2",
-            "linear-arboricity-forest-barriers",
-            "matrix-isoperimetry-block-zeno-v2",
-            "erdos-101-four-collinear-barriers",
-            "ramsey-multiplicity-k7"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 110
         }
       ]
     },
@@ -3739,6 +3742,16 @@
       "formal_papers_has_yaml": true,
       "formal_papers_commits": [
         {
+          "sha": "2ec1cade71",
+          "date": "2026-12-08T20:49:21",
+          "message": "Clarify paper-wide and per-declaration axiom evidence (#10)"
+        },
+        {
+          "sha": "b07227148b",
+          "date": "2026-12-08T20:48:55",
+          "message": "scripts: parse on Python 3.10/3.11; fix DOI fallback URL (#5)"
+        },
+        {
           "sha": "df5466c191",
           "date": "2026-12-08T20:48:16",
           "message": "ci: switch to 96-core runner, unify cache fetcher (--lazy/--strict), and simplify CI (#37)"
@@ -3767,16 +3780,6 @@
           "sha": "d081ab71d9",
           "date": "2026-12-07T13:52:34",
           "message": "Merge \"docs(PaperLib): fix theorem name in BakerPixley module docstring (#29)\" into release"
-        },
-        {
-          "sha": "91adefe646",
-          "date": "2026-12-05T22:49:55",
-          "message": "Add GitHub Pages deploy workflow"
-        },
-        {
-          "sha": "642cfe616f",
-          "date": "2026-12-05T19:04:33",
-          "message": "Project import generated by Copybara."
         }
       ],
       "formal_conjectures_commits": [
