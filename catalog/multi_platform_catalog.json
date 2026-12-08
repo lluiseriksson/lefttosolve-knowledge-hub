@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-08T16:10:43Z",
-  "cycle": 20,
+  "updated_utc": "2026-12-08T16:59:39Z",
+  "cycle": 21,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,118 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2346,
-        "projects": 1772
+        "results": 2349,
+        "projects": 1775
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000059",
+          "title": "simple stochastic games in P",
+          "arxiv_cats": [
+            "cs.CC",
+            "cs.GT"
+          ],
+          "repository": "IsaacRudich/SimpleStochasticGamesInP",
+          "trust": "high",
+          "published_at": "2026-12-08T16:40:01Z",
+          "abstract": "A Lean 4 proof that simple stochastic games, restricted to stopping games, are solved in polynomial time by a Turing machine. The polynomial-time solvability of simple stochastic games is already stated in OpenAI's preprint \"Strongly polynomial linear programming\" (24 November 20",
+          "theorem_names": [
+            "SSG.ssg_in_P",
+            "SSG.ssgStrict_in_P",
+            "SSG.encode_length",
+            "SSG.encode_injective",
+            "SSG.ssg_values_in_P",
+            "SSG.encodeSolution_length"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "coding",
+            "extremal",
+            "np",
+            "operator",
+            "polynomial",
+            "ring"
+          ],
+          "matched_repos": [
+            "extremal-polynomial-approximation-geometry",
+            "noncommutative-trace-operator-mean-geometry",
+            "linear-arboricity-forest-barriers",
+            "all-r-lorentz-kkt-hamming-turan",
+            "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+            "exact-eigenvalue-localization-spread-polynomial-root-geometry"
+          ],
+          "top_repo_score": 13,
+          "priority_score": 110
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000058",
+          "title": "A spaceship of speed c/5 in the Life-like rule B37/S2378",
+          "arxiv_cats": [
+            "nlin.CG",
+            "math.CO"
+          ],
+          "repository": "joelcanary/b37s2378-c5-spaceship-lean",
+          "trust": "high",
+          "published_at": "2026-12-08T16:15:53Z",
+          "abstract": "In a Life-like cellular automaton B/R on the square lattice, a live cell survives when its number of live neighbours (among eight) is in R and a dead cell is born when it is in B; Conway's Game of Life is B3/S23. A spaceship is a finite configuration that returns to itself, moved",
+          "theorem_names": [
+            "C5Spaceship.c5_spaceship",
+            "C5Spaceship.b37s2378_c5_spaceship"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "orthogonal-povm-born-rigidity-v2",
+            "erdos-101-four-collinear-barriers",
+            "orthogonal-spectral-fanout-memory-v2",
+            "spatial-z2-gibbs-transfer-bridge-v2",
+            "ac0-not-in-bqac0-qpoly-certificates",
+            "conway-golay-srg-complement-quantum-antidistinguishability"
+          ],
+          "top_repo_score": 9,
+          "priority_score": 62
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000057",
+          "title": "Erdős Problem 935, parts (i) and (iii), from the abc conjecture",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "max-otc/crx-erdos-935",
+          "trust": "high",
+          "published_at": "2026-12-08T16:09:22Z",
+          "abstract": "A Lean 4 proof that the abc conjecture, in the form ABC.abc of formal-conjectures, implies parts (i) and (iii) of Erdős Problem 935 in their formal-conjectures form. With Q₂ the powerful part of an integer: for every ε > 0 and ℓ ≥ 1, Q₂(n(n+1)⋯(n+ℓ)) < n^(2+ε) for all large n; an",
+          "theorem_names": [
+            "Erdos935.erdos_935.parts.i_of_abc",
+            "Erdos935.erdos_935.parts.iii_of_abc"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "abc",
+            "erdos",
+            "erdős"
+          ],
+          "matched_repos": [
+            "erdos-128-one-fortieth",
+            "erdos-12-divisibility-barriers",
+            "erdos-36-minimum-overlap",
+            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
+            "all-r-lorentz-kkt-hamming-turan",
+            "erdos-101-four-collinear-barriers"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-08-000056",
@@ -1405,105 +1513,6 @@
           ],
           "top_repo_score": 9,
           "priority_score": 92
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000020",
-          "title": "Prime sums of prescribed degrees in residue classes",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "ryzfsu/polynomial-prime-sums-prescribed-degrees",
-          "trust": "high",
-          "published_at": "2026-12-08T03:41:23Z",
-          "abstract": "Let M and A be arbitrary polynomials over the field with three elements, and let m and n be natural numbers. Suppose M is monic, 1 ≤ m < n, and 16 · 2^{ω(M)} · m² ≤ 3^{max(m − deg M, 0)}, where ω(M) is the number of distinct monic irreducible factors of M. Then there exist monic ",
-          "theorem_names": [
-            "PrescribedPrimeSums.prime_sums_in_residue_class"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "np",
-            "polynomial",
-            "prime",
-            "ring"
-          ],
-          "matched_repos": [
-            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
-            "cartier-laurent-residue-certificates-v2",
-            "erdos-1033-triangle-degree-sum",
-            "vinogradov-two-source-extractors-certificates",
-            "erdos-1-sum-distinct-n9",
-            "jsp-000419-random-poly-max"
-          ],
-          "top_repo_score": 13,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000019",
-          "title": "Sums of two primes of adjacent degrees in Hayes boxes",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "ryzfsu/hayes-box-prime-sums-adjacent-degrees",
-          "trust": "high",
-          "published_at": "2026-12-08T03:36:16Z",
-          "abstract": "Let $`M`$ be a monic polynomial over $`\\mathbb F_3[t]`$. Write $`\\omega(M)`$ for the number of distinct monic irreducible factors of $`M`$. All subtraction in natural-number exponents and coefficient indices is truncated at zero.  For every polynomial $`A`$ and every natural numb",
-          "theorem_names": [
-            "HayesBoxPrimeSums.prime_sums_in_residue_classes_and_hayes_boxes"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "np",
-            "polynomial",
-            "prime",
-            "ring"
-          ],
-          "matched_repos": [
-            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
-            "erdos-1033-triangle-degree-sum",
-            "unary-tracker-t-count-lower-bounds",
-            "vinogradov-two-source-extractors-certificates",
-            "abundant-factoring-sharp-exponents-and-endpoint",
-            "cartier-laurent-residue-certificates-v2"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000018",
-          "title": "Open Quantum Problem 40: the Golden–Thompson inequality (atlas-lean)",
-          "arxiv_cats": [
-            "math.FA",
-            "math-ph",
-            "quant-ph"
-          ],
-          "repository": "VictorLiwentao/fc-palomar-proofs",
-          "trust": "high",
-          "published_at": "2026-12-08T03:30:54Z",
-          "abstract": "For positive definite complex matrices A and B, tr exp(log A + log B) <= tr(AB), with exp and log taken by the continuous functional calculus. This is the case n = m = 1 of the lower bound in Open Quantum Problem 40, the Golden–Thompson inequality (Golden 1965, Thompson 1965). Th",
-          "theorem_names": [
-            "OpenQuantumProblem40.refined_bmv.variants.golden_thompson"
-          ],
-          "domains": [],
-          "matched_keywords": [],
-          "matched_repos": [
-            "quantum-hedetniemi-operator-calculus",
-            "continuous-delay-quantized-passive-memory-v2",
-            "quantum-coherence-resource-geometry",
-            "quantum-marginal-monogamy-geometry",
-            "bound-entanglement-quantum-ricci-curvature",
-            "d4-ym-sun-quantum-phase"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 65
         }
       ]
     },
@@ -3785,44 +3794,44 @@
       ],
       "formal_conjectures_commits": [
         {
-          "sha": "37acd5118f",
-          "date": "2026-12-08T12:00:09",
-          "message": "feat(ErdosProblems/120): link Lean proof of `finite_set` (#8842)"
+          "sha": "a9a7c9f1ce",
+          "date": "2026-12-08T12:00:32",
+          "message": "feat(ErdosProblems/882): link Lean proofs of `erdos_882` and `greedy` (#8855)"
         },
         {
-          "sha": "386e37bba1",
-          "date": "2026-12-08T12:00:06",
-          "message": "feat(ErdosProblems/189): link Lean proof of `square` (#8841)"
+          "sha": "d5b97bc765",
+          "date": "2026-12-08T12:00:30",
+          "message": "feat(ErdosProblems/556): link Lean proof of `odd_lower_bound` (#8854)"
         },
         {
-          "sha": "1f962348d5",
-          "date": "2026-12-08T12:00:04",
-          "message": "feat(ErdosProblems/775): link Lean proof of `moon_moser` (#8838)"
+          "sha": "ffdd8feb5f",
+          "date": "2026-12-08T12:00:28",
+          "message": "feat(ErdosProblems/83): link Lean proof of `extremal` (#8853)"
         },
         {
-          "sha": "d9eeb863cc",
-          "date": "2026-12-08T12:00:02",
-          "message": "feat(ErdosProblems/1022): link Lean proof of `lovasz` (#8837)"
+          "sha": "c829c86f9c",
+          "date": "2026-12-08T12:00:26",
+          "message": "feat(ErdosProblems/798): link Lean proof of `lower_bound` (#8852)"
         },
         {
-          "sha": "74cba57559",
-          "date": "2026-12-08T11:59:59",
-          "message": "feat(ErdosProblems/1028): link Lean proofs of `lower_bound`, `upper_bound`, and `erdos_spencer` (#8836)"
+          "sha": "5b4934c6ae",
+          "date": "2026-12-08T12:00:24",
+          "message": "feat(ErdosProblems/743): link Lean proof of `bollobas` (#8851)"
         },
         {
-          "sha": "91118465df",
-          "date": "2026-12-08T11:59:57",
-          "message": "feat(ErdosProblems/185): link Lean proof of `moser` (#8834)"
+          "sha": "06fd7142a6",
+          "date": "2026-12-08T12:00:22",
+          "message": "feat(ErdosProblems/683): link Lean proof of `sylvester_schur` (#8850)"
         },
         {
-          "sha": "495a18d2e7",
-          "date": "2026-12-08T11:59:55",
-          "message": "feat(ErdosProblems/761): link Lean proof of `parts_ii_imp_i` (#8833)"
+          "sha": "56c4ae0f8c",
+          "date": "2026-12-08T12:00:19",
+          "message": "feat(ErdosProblems/823): link Lean proof of `totient` (#8849)"
         },
         {
-          "sha": "165245a7bb",
-          "date": "2026-12-08T11:59:53",
-          "message": "feat(WrittenOnTheWallII/GraphConjecture18): link Lean proof of `conjecture18` (#8832)"
+          "sha": "a50195ff03",
+          "date": "2026-12-08T12:00:17",
+          "message": "feat(Wikipedia/LinearArboricityConjecture): link Lean proof of `cubic` (#8845)"
         }
       ]
     }
