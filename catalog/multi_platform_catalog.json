@@ -1,35 +1,4563 @@
 {
-  "updated_utc": "2026-12-08T09:49:38Z",
-  "cycle": 10,
+  "updated_utc": "2026-12-08T10:24:21Z",
+  "cycle": 11,
   "platforms": {
     "prove2me_formalpedia": {
-      "ok": false,
-      "generated_at": null,
-      "total_theorems": 0,
-      "total_definitions": 0,
-      "total_edges": 0,
-      "environments": [],
-      "or_drive": {}
+      "ok": true,
+      "generated_at": "2026-12-08T07:45:11.691120+00:00",
+      "total_theorems": 1198603,
+      "total_definitions": 291164,
+      "total_edges": 24038355,
+      "environments": [
+        {
+          "dir": "0df444a",
+          "toolchain": "leanprover/lean4:v4.33.1",
+          "theorems": 1161653,
+          "definitions": 284234,
+          "solutions": 1167675,
+          "edges": 23861039
+        },
+        {
+          "dir": "c5ea003",
+          "toolchain": "leanprover/lean4:v4.30.0",
+          "theorems": 17267,
+          "definitions": 6068,
+          "solutions": 17780,
+          "edges": 123348
+        },
+        {
+          "dir": "777aaa6",
+          "toolchain": "leanprover/lean4:v4.29.0-rc3",
+          "theorems": 19683,
+          "definitions": 862,
+          "solutions": 16878,
+          "edges": 53968
+        }
+      ],
+      "or_drive": {
+        "missions": 4235,
+        "unlinked_milestones_sampled": 0,
+        "sample_missions": []
+      }
     },
     "palomar": {
-      "ok": false,
-      "totals": {},
-      "recent_entries": []
+      "ok": true,
+      "totals": {
+        "results": 2335,
+        "projects": 1762
+      },
+      "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000045",
+          "title": "Arbitrary dimension drop of self-conformal attractors on the line",
+          "arxiv_cats": [
+            "math.DS",
+            "math.CA"
+          ],
+          "repository": "sascha2718/nonAnalyticDrop-lean",
+          "trust": "high",
+          "published_at": "2026-12-08T09:30:31Z",
+          "abstract": "Lean 4 formalisation of the main results of \"Arbitrary dimension drop of self-conformal attractors on the line\" (Sascha Troscheit, arXiv:2612.09661v1), which constructs self-conformal attractors on the line whose Hausdorff dimension is strictly smaller than the zero of the pressu",
+          "theorem_names": [
+            "Challenge.dimension_drop_extension",
+            "Challenge.approximate_dimension",
+            "Challenge.prescribed_dimension_drop"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "hall"
+          ],
+          "matched_repos": [
+            "hypercube-w4-single-edge-q5",
+            "npt-bound-entanglement-sharp-dimension-family",
+            "positive-curvature-clique-exclusion-certificates",
+            "extension-complexity-nonadditivity-certificates",
+            "hypercube-single-vertex-conj95-disproof",
+            "nonlocal-bochner-davies-d4-minimal-healing"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 71
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000044",
+          "title": "Some Generalizations of the Bridge and Torch Problem",
+          "arxiv_cats": [
+            "math.CO",
+            "math.NT"
+          ],
+          "repository": "WenVil/bridge-and-torch-generalizations",
+          "trust": "high",
+          "published_at": "2026-12-08T09:23:46Z",
+          "abstract": "Lean 4 formalization of Thang Pang Ern and Gerard Sayson's paper \"Some Generalizations of the Bridge and Torch Problem\" (Journal of Integer Sequences, Vol. 29, 2026, Article 26.5.6; arXiv:2608.05190), establishing closed-form optimal crossing times for capacities c = 2 (A078476) ",
+          "theorem_names": [
+            "BridgeTorch.thm1_capacity_two_optimal",
+            "BridgeTorch.prop6_min_person1_trips",
+            "BridgeTorch.prop8_capacity_three_initial",
+            "BridgeTorch.thm20_capacity_three_optimal",
+            "BridgeTorch.cor21_capacity_three_recurrence",
+            "BridgeTorch.thm26_star_graph_optimal"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "graph"
+          ],
+          "matched_repos": [
+            "nearly-optimal-integer-roots-certificates",
+            "erdos-36-minimum-overlap",
+            "biased-graph-lorentzian-wall-chasm",
+            "delegation-downward-closed-certificates",
+            "erdos-1033-triangle-degree-sum",
+            "graph-operator-snf-duality-v2"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000043",
+          "title": "Erdős 514: paths of entire functions and universal growth comparisons",
+          "arxiv_cats": [
+            "math.CV",
+            "math.LO"
+          ],
+          "repository": "Svyable/formal-conjectures",
+          "trust": "high",
+          "published_at": "2026-12-08T08:56:26Z",
+          "abstract": "Lean formalization of the Boas escape-path theorem and the negative answer to the power and fixed-divergent-comparison readings of Erdős Problem 514. The project proves a discrete radial-envelope consequence of Hayman's classical theorem by an explicit Laplace-integral constructi",
+          "theorem_names": [
+            "Erdos514.erdos_514.parts.i",
+            "Erdos514.erdos_514.variants.hayman",
+            "Erdos514.erdos_514.parts.iii",
+            "Erdos514.erdos_514.variants.fixed_comparison",
+            "Erdos514.erdos_514.variants.cardinal_threshold"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős"
+          ],
+          "matched_repos": [
+            "erdos-36-minimum-overlap",
+            "erdos-101-four-collinear-barriers",
+            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-sparse-halves",
+            "erdos-1033-triangle-degree-sum"
+          ],
+          "top_repo_score": 13,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000042",
+          "title": "Weak Tiling Problem 4.2: a counterexample with sixty unit intervals",
+          "arxiv_cats": [
+            "math.CA",
+            "math.CO"
+          ],
+          "repository": "pietrobogani/solved-conjectures",
+          "trust": "high",
+          "published_at": "2026-12-08T08:29:45Z",
+          "abstract": "A union of sixty strictly separated open unit intervals weakly tiles its complement by a positive locally finite measure but admits no proper translational tiling of its complement. The formal theorem negates the exact universal proposition of Formal Conjectures' WeakTiling.probl",
+          "theorem_names": [
+            "WeakTiling.problem_4_2_disproof"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "conway-golay-srg-complement-quantum-antidistinguishability",
+            "positive-grassmannian-plucker-chasm",
+            "affine-subspace-cubic-universal-quarter-c55",
+            "jsp-000710-weak-sunflower",
+            "proper-delay-majorization-finsler-v2",
+            "universal-ancilla-collapse-ricci-curvature"
+          ],
+          "top_repo_score": 6,
+          "priority_score": 53
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000041",
+          "title": "Equation 677 Does Not Imply Equation 255 in General Magmas",
+          "arxiv_cats": [
+            "math.RA",
+            "math.LO"
+          ],
+          "repository": "znhjsnb/equational-677-not-255",
+          "trust": "high",
+          "published_at": "2026-12-08T08:02:50Z",
+          "abstract": "Self-contained, zero-dependency Lean 4 formalization proving that magma Equation 677 (x = y ◇ (x ◇ ((y ◇ x) ◇ y))) does not imply Equation 255 (x = ((x ◇ x) ◇ x) ◇ x) in general (unrestricted) magmas, matching the theorem type and defining expressions of google-deepmind/formal-co",
+          "theorem_names": [
+            "EquationalTheories_677_255.Equation677_not_implies_Equation255"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "ring"
+          ],
+          "matched_repos": [
+            "classical-lie-gauge-matching-chasm",
+            "immanant-matching-staircase-chasm",
+            "ac0-not-in-bqac0-qpoly-certificates",
+            "erdos128-matching-intersection",
+            "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
+            "row-sums-method-not-theorem-v2"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000040",
+          "title": "The Kolountzakis-Lev (2021) level-zero uniform-density problem has a negative answer",
+          "arxiv_cats": [
+            "math.CA",
+            "math.FA"
+          ],
+          "repository": "david44hello/paper_kolountzakis-lev-level-zero-tilings",
+          "trust": "high",
+          "published_at": "2026-12-08T07:57:41Z",
+          "abstract": "The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 295 lines, module mode, pure term-mode definitions with zero tactic proof blocks and 5 deliberate sorry placeholders as statement-side Comparator scaffolding, zero external hypotheses) directly compar",
+          "theorem_names": [
+            "KLLevelZeroRegistry.thm_1_level_zero_spectra",
+            "KLLevelZeroRegistry.cor_1_2_lev_level_zero_only",
+            "KLLevelZeroRegistry.thm_2_spectral_gap_and_rigidity",
+            "KLLevelZeroRegistry.thm_3_decay_dichotomy",
+            "KLLevelZeroRegistry.thm_4_higher_dim_irreducible"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "hall",
+            "np",
+            "spectral"
+          ],
+          "matched_repos": [
+            "covering-spectral-gap-dichotomy",
+            "alternating-product-free-kernels",
+            "higher-dim-sparse-rulers",
+            "three-gap-renyi-spectrum-v2",
+            "affine-subspace-factor1-rigidity",
+            "dense-clustering-dyadic-gap-v3"
+          ],
+          "top_repo_score": 18,
+          "priority_score": 110
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000039",
+          "title": "Deterministic negative-weight shortest paths in nearly linear time via path covers",
+          "arxiv_cats": [
+            "cs.DS"
+          ],
+          "repository": "mahdi-jfri/DeterministicNegativeSSSP",
+          "trust": "high",
+          "published_at": "2026-12-08T07:51:07Z",
+          "abstract": "A Lean 4 proof of Theorem 1.1 of Haeupler, Jiang and Saranurak: there is a deterministic algorithm that solves the single-source shortest path problem with negative integer weights, that is, it outputs the distances from the source or a negative cycle. The algorithm is one progra",
+          "theorem_names": [
+            "NegSSSP.theorem_1_1"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "graph",
+            "np",
+            "ring"
+          ],
+          "matched_repos": [
+            "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+            "nearly-optimal-integer-roots-certificates",
+            "quantum-k-sudakov-fernique-exact-constant",
+            "hypercube-w4-single-edge-q5",
+            "cogentic-deterministic-factoring-certificates",
+            "deterministic-dlp-optimal-collision-potentials-and-newton-filtering"
+          ],
+          "top_repo_score": 13,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000038",
+          "title": "A quantitative strengthening of Bush's bound for strength-three covering arrays",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "Justus42/combinatorics-lean",
+          "trust": "high",
+          "published_at": "2026-12-08T07:30:56Z",
+          "abstract": "A covering array CA(N; t, k, q) is an N x k array over q symbols in which, on any t columns, every one of the q^t assignments occurs in some row; so N >= q^t for 1 <= t <= k and q >= 2, with equality exactly for an orthogonal array of index one. For odd q >= 3, Bush (1952) showed",
+          "theorem_names": [
+            "BushExcess.parity_lemma",
+            "BushExcess.coupling_bound",
+            "BushExcess.theoremA_finite",
+            "BushExcess.theoremA_limit",
+            "BushExcess.corollaryB",
+            "BushExcess.theoremD"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "coding",
+            "design",
+            "extremal",
+            "prime",
+            "ring"
+          ],
+          "matched_repos": [
+            "row-sums-method-not-theorem-v2",
+            "unary-tracker-t-count-lower-bounds",
+            "erdos-723-projective-plane-kernels",
+            "coding-theory-delsarte-ml-geometry",
+            "grid-nogo-combinatorial-certificates-v2",
+            "hypercube-two-parity-conjecture"
+          ],
+          "top_repo_score": 14,
+          "priority_score": 110
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000037",
+          "title": "W(3,9) = 77: a Lean proof of a van der Waerden number",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "kbuehler17/vdw-3-9-lean",
+          "trust": "high",
+          "published_at": "2026-12-08T06:54:39Z",
+          "abstract": "A Lean 4 proof that the van der Waerden number W(3,9) equals 77: every red/blue colouring of 1..77 contains a red 3-term arithmetic progression or a blue 9-term arithmetic progression, and an explicit colouring of 1..76 avoids both. The upper bound is an exhaustive search tree (1",
+          "theorem_names": [
+            "Green14.W_3_9"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "arithmetic progression",
+            "colouring",
+            "ring",
+            "van der waerden"
+          ],
+          "matched_repos": [
+            "exact-2d-su2-wilson-evaluation-v2",
+            "number-theory-explicit-envelopes",
+            "physmath-knowledge-tree",
+            "ramsey-r45-gluing-kernel",
+            "bosonic-coincidence-chasm",
+            "delegation-downward-closed-certificates"
+          ],
+          "top_repo_score": 6,
+          "priority_score": 83
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-07-000004",
+          "title": "On the Inexpressibility of Maximum Latency in TPTL and LHA",
+          "arxiv_cats": [
+            "cs.LO",
+            "cs.FL"
+          ],
+          "repository": "ankpradh/maxlat-inexpressibility",
+          "trust": "high",
+          "published_at": "2026-12-08T06:29:15Z",
+          "abstract": "Maximum latency with bound δ > 0 is the property that every packet entering a queue departs within δ time units of its arrival, or equivalently that the cumulative arrival and departure counts satisfy a(t) ≤ d(t + δ) at every time t. This Lean development proves that the property",
+          "theorem_names": [
+            "MaxLatInexpressibility.tptl_not_expresses_maxLatency",
+            "MaxLatInexpressibility.tptl_nonStrict_not_expresses_maxLatency",
+            "MaxLatInexpressibility.mtl_not_expresses_maxLatency",
+            "MaxLatInexpressibility.mtl_nonStrict_not_expresses_maxLatency",
+            "MaxLatInexpressibility.stl_not_expresses_maxLatency",
+            "MaxLatInexpressibility.stl_real_endpoints_not_expresses_maxLatency"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "ring"
+          ],
+          "matched_repos": [
+            "quantum-entropic-metric-geometry",
+            "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+            "erdos-19-efl-linear-colorings",
+            "ac0-not-in-bqac0-qpoly-certificates",
+            "grh-lean-linear-window-sharp-bounds",
+            "hitting-time-index-certificates"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 71
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000036",
+          "title": "Listing all integer matrices with a prescribed row Gram",
+          "arxiv_cats": [
+            "math.CO",
+            "math.MG"
+          ],
+          "repository": "benblackthorn/formalizations",
+          "trust": "high",
+          "published_at": "2026-12-08T06:24:02Z",
+          "abstract": "A deterministic program lists every integer matrix with a given row Gram exactly once. The allowed entries may be unrestricted integers, signs, or ternary values, subject to an optional magnitude bound. Lean checks the output, time and space of the program on the random-access ma",
+          "theorem_names": [
+            "HadamardCount.Listing.Machine.listing_theorem"
+          ],
+          "domains": [
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "hadamard",
+            "matrix"
+          ],
+          "matched_repos": [
+            "det-matrix-product-verification-certificates",
+            "finite-free-otto-villani",
+            "lean-transfer-matrix",
+            "matrix-logdet-means-resolvent-perron",
+            "orth-matrix-rep-phase-transition",
+            "unitary-multiplicative-finite-free-info"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 74
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000035",
+          "title": "Quantitative Bounds for Restricted k-Term Progressions",
+          "arxiv_cats": [
+            "math.CO",
+            "math.NT"
+          ],
+          "repository": "anastasiosfragkosmath/restricted-ap",
+          "trust": "high",
+          "published_at": "2026-12-08T06:16:12Z",
+          "abstract": "Lean 4 formalization of the main results of \"Quantitative bounds for restricted k-term progressions\". Let r_{p,k}(n) be the largest density of a subset of F_p^n (p prime, 3 <= k <= p) containing no progression x, x+d, ..., x+(k-1)d whose direction d is a nonzero vector with every",
+          "theorem_names": [
+            "RestrictedAP.restricted_three_ap_bound",
+            "RestrictedAP.restricted_kap_bound_quasipoly",
+            "RestrictedAP.restricted_four_ap_bound_polynomial",
+            "RestrictedAP.restricted_kap_bound_tower",
+            "RestrictedAP.local_cube_inequality",
+            "RestrictedAP.polynomial_constant_partition"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "gowers",
+            "polynomial",
+            "prime"
+          ],
+          "matched_repos": [
+            "grid-nogo-combinatorial-certificates-v2",
+            "four-level-inverse-commutator-cost-v2",
+            "green52-cubelike-subspaces",
+            "affine-subspace-closure-rigidity",
+            "affine-subspace-conic-nonsquare",
+            "affine-subspace-coprime-barrier"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 110
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000034",
+          "title": "Baranyai's theorem with prescribed class sizes",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "wispiANt/lean-proofs",
+          "trust": "high",
+          "published_at": "2026-12-08T06:10:44Z",
+          "abstract": "Baranyai's theorem in its prescribed-class-size form: for any class sizes a_1, ..., a_t summing to C(n, k), the k-subsets of an n-set split into classes of those sizes in which, for n > 0, every vertex has degree floor(k a_i / n) or ceil(k a_i / n). For 0 < k and 0 < n with k div",
+          "theorem_names": [
+            "Baranyai.baranyai"
+          ],
+          "domains": [
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "matrix"
+          ],
+          "matched_repos": [
+            "det-matrix-product-verification-certificates",
+            "lean-transfer-matrix",
+            "matrix-isoperimetry-block-zeno-v2",
+            "nonlinear-choi-degree-d-staircases",
+            "orth-matrix-rep-phase-transition",
+            "paper151-sharp-low-degree-spectral-tests"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 71
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000033",
+          "title": "A hyperbola threshold for rank pairs of stable matchings with random constraints",
+          "arxiv_cats": [
+            "math.CO",
+            "math.PR"
+          ],
+          "repository": "skyho0526/pittel-hyperbola",
+          "trust": "high",
+          "published_at": "2026-12-08T05:58:20Z",
+          "abstract": "n men and n women have independent uniformly random preference orders and each pair is admissible independently with probability p. For a stable partial matching M let q(M) and r(M) be its total wife and husband ranks divided by sqrt(p n^3). There exists a threshold sequence pSta",
+          "theorem_names": [
+            "PittelHyperbola.pittel_hyperbola_threshold"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "npt-bound-entanglement-sharp-fidelity-and-threshold",
+            "erdos128-matching-intersection",
+            "paper144-pythagorean-hl-pairs",
+            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+            "ym-d4-zero-margin-osrp-m34-8p8x-direct-1p22e5-su17dk-bbg0605-L10-mc",
+            "analytic-slice-partition-rank-separations-finite-fields"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 56
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000032",
+          "title": "Permanental Stars: Direct-Sum Disproof, Transposition-Edge Classification, and Permutation Isolation",
+          "arxiv_cats": [
+            "math.CO",
+            "math.CA",
+            "math.MG"
+          ],
+          "repository": "truth-mines/permanental-stars",
+          "trust": "high",
+          "published_at": "2026-12-08T05:42:41Z",
+          "abstract": "Standalone Lean 4.35.0 formalization over Mathlib's Matrix.permanent and doublyStochastic establishing four theorems on permanental stars in the Birkhoff polytope Omega_n (matrices B in Omega_n such that per((1 - t) B + t A) <= (1 - t) per(B) + t per(A) for all A in Omega_n and a",
+          "theorem_names": [
+            "PermanentalStars.directSum_disproof",
+            "PermanentalStars.centralBlock_isPermanentalStar",
+            "PermanentalStars.transpositionEdge_classification",
+            "PermanentalStars.topological_isolation"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "birkhoff",
+            "hall",
+            "matrix",
+            "ring"
+          ],
+          "matched_repos": [
+            "direct-sum-spectral-fanout-memory-v2",
+            "green-problem-22-certified-ramsey-v2",
+            "matrix-isoperimetry-block-zeno-v2",
+            "erdos-101-four-collinear-barriers",
+            "ramsey-multiplicity-k7",
+            "classical-lie-gauge-matching-chasm"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 110
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000031",
+          "title": "Linear independence of 1, log 2, (log 2)^2, and pi^2",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "hodori0719/linear-independence-log2-pi2",
+          "trust": "high",
+          "published_at": "2026-12-08T05:35:30Z",
+          "abstract": "Unconditional Lean 4 / Mathlib formalization of the linear independence of 1, log 2, (log 2)^2, and pi^2 over Q. The proof combines a weight-two Hermite-Pade matrix pencil, mod-p Lucas block diagonalization with kernel-checked LU factorizations and Bezout identities for non-vanis",
+          "theorem_names": [
+            "FourNum.one_log2_log2sq_pisq_linearIndependent"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic",
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "hilbert",
+            "matrix",
+            "operator",
+            "prime"
+          ],
+          "matched_repos": [
+            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+            "matrix-isoperimetry-block-zeno-v2",
+            "cogentic-discrete-log-certificates",
+            "matrix-logdet-means-resolvent-perron",
+            "noncommutative-trace-operator-mean-geometry",
+            "quantum-hedetniemi-operator-calculus"
+          ],
+          "top_repo_score": 16,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000030",
+          "title": "The minimum number of distinct circumradii for five points",
+          "arxiv_cats": [
+            "math.CO",
+            "math.MG"
+          ],
+          "repository": "CraigVG/erdos-831-lean",
+          "trust": "high",
+          "published_at": "2026-12-08T05:30:14Z",
+          "abstract": "Every five-point set in the real Euclidean plane with no three collinear and no four concyclic determines at least four distinct circumradii. A set attaining four proves that this is the minimum.",
+          "theorem_names": [
+            "Erdos831.Palomar.h_five"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-36-minimum-overlap",
+            "jsp-000853-set-mappings",
+            "jsp-000935-euclidean-partition",
+            "erdos-1-sum-distinct-n9",
+            "erdos-723-projective-plane-kernels"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000029",
+          "title": "Optimal fixed measurement schedules for quantum Hamming codes",
+          "arxiv_cats": [
+            "quant-ph",
+            "math.CO"
+          ],
+          "repository": "Govindest/quantum-hamming-measurements",
+          "trust": "high",
+          "published_at": "2026-12-08T05:19:42Z",
+          "abstract": "In a binary syndrome model with an arbitrary bit at the single faulty measurement, the exact fixed schedule length is 2r+1 for every r at least 3. The construction also preserves the clean data on bit-only faults.",
+          "theorem_names": [
+            "MathLab.Hamming.exactOptimum"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "drg-bannai-ito-quantum-ricci",
+            "paper149-quantum-rugosity-barriers",
+            "quantum-channel-discrimination-geometry",
+            "quantum-cloning-estimation-geometry",
+            "quantum-incompatibility-geometry",
+            "quantum-thermomajorization-geometry"
+          ],
+          "top_repo_score": 6,
+          "priority_score": 53
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000028",
+          "title": "Unconditional Analytic and Circle-Steiner Core of the Miranda-Paolini-Stepanov (2006) Horseshoe Conjecture",
+          "arxiv_cats": [
+            "math.MG",
+            "math.OC",
+            "math.CA"
+          ],
+          "repository": "david44hello/paper_mps-horseshoe-conjecture",
+          "trust": "high",
+          "published_at": "2026-12-08T05:07:41Z",
+          "abstract": "This Palomar submission compares five unconditional analytic and circle-Steiner core theorems from \"The Miranda-Paolini-Stepanov (2006) Horseshoe Conjecture Is True\" (Dave Goel, v1.10, 37 pp.) in Lean 4.35.0 via the standalone Mathlib-only Palomar challenge (lean/RegistryChalleng",
+          "theorem_names": [
+            "MPSHorseshoeRegistry.thm_4_3_Fmaster_admissible",
+            "MPSHorseshoeRegistry.thm_5_2_R_elim",
+            "MPSHorseshoeRegistry.thm_5_3_lambda_star_props",
+            "MPSHorseshoeRegistry.thm_5_4_single_attach",
+            "MPSHorseshoeRegistry.thm_8_1_steiner_surplus"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "hall",
+            "np",
+            "ring",
+            "steiner"
+          ],
+          "matched_repos": [
+            "erdos-1033-triangle-degree-sum",
+            "paper134-walled-brauer-classification-npt-bound-entanglement",
+            "three-gap-renyi-spectrum-v2",
+            "d4-ym-global-coset-gap-sos-and-l6-isotropy",
+            "five-level-inverse-commutator-cost-v2",
+            "openai-omega-nine-fourths-lower-bound-certificates"
+          ],
+          "top_repo_score": 13,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000027",
+          "title": "Exact independent single-qubit unitary control in arbitrarily large quantum registers, including entangled states, without leakage on an infinite Ammann–Beenker",
+          "arxiv_cats": [
+            "quant-ph",
+            "math.SP"
+          ],
+          "repository": "alexodas/spectral_geometry",
+          "trust": "high",
+          "published_at": "2026-12-08T05:02:04Z",
+          "abstract": "**Choose one qubit, perform any desired quantum gate on it, and leave the rest of the register undisturbed relative to its natural evolution.** The eighteenth theorem proves that this is possible exactly, on the same connected infinite Ammann–Beenker graph, for a register contain",
+          "theorem_names": [
+            "SpectralGeometry.AmmannBeenker.admitted_zero",
+            "SpectralGeometry.AmmannBeenker.mate_involutive",
+            "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five",
+            "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le",
+            "SpectralGeometry.AmmannBeenker.centralLift_admitted",
+            "SpectralGeometry.AmmannBeenker.exact_recurrent_natural_plateau_pairs"
+          ],
+          "domains": [
+            "yang_mills_lattice_qft",
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "coding",
+            "graph",
+            "ideal",
+            "information",
+            "matrix",
+            "np",
+            "spectral",
+            "spectral gap"
+          ],
+          "matched_repos": [
+            "quantum-unitary-channel-entanglement-antidistinguishability",
+            "quantum-cloning-estimation-geometry",
+            "quantum-coherence-resource-geometry",
+            "spectral-graph-extremal-geometry",
+            "quantum-entanglement-catalysis-geometry",
+            "quantum-entropic-metric-geometry"
+          ],
+          "top_repo_score": 18,
+          "priority_score": 125
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000026",
+          "title": "Sharp bounds and extremal configurations for divisible-sum-free sets in the upper half",
+          "arxiv_cats": [
+            "math.NT",
+            "math.CO"
+          ],
+          "repository": "PabloPoletti/Erdos-13-Lean",
+          "trust": "high",
+          "published_at": "2026-12-08T04:53:49Z",
+          "abstract": "Let r >= 3 and let A be a nonempty finite set of positive integers with actual maximum M >= 128 r^2(r+1), contained in (M/2, M]. Assume that no member of A divides a sum of exactly r strictly larger members of A, with repetitions allowed. The formalization proves the upper-half d",
+          "theorem_names": [
+            "E13Paper1.density_gap",
+            "E13Paper1.sharp_and_stability",
+            "E13Paper1.equality_classification",
+            "E13Paper1.attainment",
+            "E13Paper1.ceiling_identity"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "extremal",
+            "sum-free"
+          ],
+          "matched_repos": [
+            "hadwiger-3d-quantitative-stability-and-sharp-regimes",
+            "reinhardt-quantitative-stability-and-bernstein-audit",
+            "jsp-000853-set-mappings",
+            "covering-spectral-gap-dichotomy",
+            "d4-ym-balaban-b2-fluctuation-gap-and-scale-matched-glueball-qmc",
+            "drg-ceiling-breakers-twisted-grassmann-ricci"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000025",
+          "title": "A Group of Voters Can Manipulate the Banks Set",
+          "arxiv_cats": [
+            "cs.GT",
+            "econ.TH",
+            "math.CO"
+          ],
+          "repository": "0xAttrition/banks-group-manipulation",
+          "trust": "high",
+          "published_at": "2026-12-08T04:44:39Z",
+          "abstract": "A Lean 4 proof that the Banks set is not group-strategyproof for Kelly's extension, with strict preferences and an odd number of voters. There is a profile in which a group can misreport so that every member strictly prefers every new winner to every honest winner.",
+          "theorem_names": [
+            "BanksGroup.banks_group_manipulable_strong",
+            "BanksGroup.banks_group_manipulable"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "group"
+          ],
+          "matched_repos": [
+            "extension-complexity-nonadditivity-certificates",
+            "strassen-spectral-profile-certificates-v2",
+            "extension-complexity-cartesian-certificates",
+            "ac0-not-in-bqac0-qpoly-certificates",
+            "affine-subspace-odd-half-barrier",
+            "clifford-odd-spectral-localiser"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 71
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000024",
+          "title": "Inverse-Contraction Recurrences and Root Elections",
+          "arxiv_cats": [
+            "math.CO",
+            "cs.DM"
+          ],
+          "repository": "GregoryMorse/dyngraph",
+          "trust": "high",
+          "published_at": "2026-12-08T04:24:16Z",
+          "abstract": "Counts digraphs for which some or every choice of one header per source strongly connected component gives a reducible flow graph when joined to a fresh root. The labeled and permutation-fixed counts are of digraphs, not header assignments; Burnside averaging gives counts up to i",
+          "theorem_names": [
+            "ReducibleFlow.Formal.finRange_nodup",
+            "ReducibleFlow.Formal.nat_member_le_list_sum",
+            "ReducibleFlow.Formal.mem_uniqueList",
+            "ReducibleFlow.Formal.uniqueList_nodup",
+            "ReducibleFlow.Formal.subtypeVertices_complete",
+            "ReducibleFlow.Formal.numeric_cycle_profile_index_positive"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "graph",
+            "matrix"
+          ],
+          "matched_repos": [
+            "vinogradov-two-source-extractors-certificates",
+            "biased-graph-lorentzian-wall-chasm",
+            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+            "psd-graph-positivity-clifford-chasm",
+            "ym-d4-osfp-m8-contraction-su3-0483-alln-344-zero2loop-L8",
+            "d4-ym-gradient-flow"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000023",
+          "title": "Explicit restricted isometries with k = m^{2/3-o(1)}",
+          "arxiv_cats": [
+            "math.FA",
+            "cs.IT"
+          ],
+          "repository": "ckuemmerle/ExplicitRIPTwoThirds",
+          "trust": "high",
+          "published_at": "2026-12-08T04:18:38Z",
+          "abstract": "Lean 4 / Mathlib formalization of the paper \"Explicit restricted isometries with k = m^{2/3-o(1)}\" by Christian Kümmerle and Dustin G. Mixon. Restricted isometry measures how well a matrix preserves the lengths of sparse vectors; deterministic constructions are studied as measure",
+          "theorem_names": [
+            "KM.main_theorem",
+            "KM.unsigned_barrier",
+            "KM.construction_barrier",
+            "KM.construction_barrier_host"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "frame",
+            "graph",
+            "matrix"
+          ],
+          "matched_repos": [
+            "orth-matrix-rep-phase-transition",
+            "matrix-verification-sharp-constant-and-nonscalar",
+            "pascal-repeated-entries-sharp-density",
+            "det-matrix-product-verification-certificates",
+            "erdos-128-sparse-halves",
+            "erdos-170-sparse-rulers"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000022",
+          "title": "Two uniform lower bounds for distinct smooth components in consecutive integers",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "egeoztass/erdos-461-lean",
+          "trust": "high",
+          "published_at": "2026-12-08T04:12:58Z",
+          "abstract": "For each of t consecutive positive integers, multiply its prime factors strictly below t, counting multiplicities. Let f(n,t) count the distinct products in the interval from n + 1 to n + t. We prove in Lean that f(n,t) ≥ ⌊√t⌋ for all natural n and t. We also prove that for every",
+          "theorem_names": [
+            "Erdos461.sqrt_le_f",
+            "Erdos461.eventually_rpow_one_sub_le_f"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős",
+            "prime"
+          ],
+          "matched_repos": [
+            "unary-tracker-t-count-lower-bounds",
+            "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+            "erdos-128-one-fortieth",
+            "jsp-001003-sums-of-products",
+            "linear-swap-regret-polyhedral-certificates",
+            "respaldo-riemann-prime-resolvent"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000021",
+          "title": "Resolution of Open Questions 2, 3, and 4 on Multithreshold Graphs (Puleo 2020)",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "linh-math-proofs/puleo-multithreshold-graphs",
+          "trust": "high",
+          "published_at": "2026-12-08T04:02:04Z",
+          "abstract": "Complete, sorry-free Lean 4 / Mathlib formalization resolving Open Questions 2, 3, and 4 from Section 4 of Gregory J. Puleo, \"Some results on multithreshold graphs\", Graphs and Combinatorics 36(3) (2020), 913–919 (arXiv:1905.00099). Letting C_t (t > 1) denote the class of finite ",
+          "theorem_names": [
+            "PuleoMultithreshold.thresholdNumber_spec",
+            "PuleoMultithreshold.thresholdDim_spec",
+            "PuleoMultithreshold.classCt_ne_of_ne",
+            "PuleoMultithreshold.puleo_open_question_3_false",
+            "PuleoMultithreshold.puleo_open_question_2_true",
+            "PuleoMultithreshold.puleo_open_question_4_false"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "bipartite",
+            "graph",
+            "ring"
+          ],
+          "matched_repos": [
+            "hypercube-two-parity-conjecture",
+            "npt-bound-entanglement-sharp-dimension-family",
+            "alternating-product-free-kernels",
+            "hypercube-vertex-q5-q5",
+            "hypercube-vertex-turan-q5",
+            "jrs-antidistinguishability-all-n"
+          ],
+          "top_repo_score": 9,
+          "priority_score": 92
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000020",
+          "title": "Prime sums of prescribed degrees in residue classes",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "ryzfsu/polynomial-prime-sums-prescribed-degrees",
+          "trust": "high",
+          "published_at": "2026-12-08T03:41:23Z",
+          "abstract": "Let M and A be arbitrary polynomials over the field with three elements, and let m and n be natural numbers. Suppose M is monic, 1 ≤ m < n, and 16 · 2^{ω(M)} · m² ≤ 3^{max(m − deg M, 0)}, where ω(M) is the number of distinct monic irreducible factors of M. Then there exist monic ",
+          "theorem_names": [
+            "PrescribedPrimeSums.prime_sums_in_residue_class"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "np",
+            "polynomial",
+            "prime",
+            "ring"
+          ],
+          "matched_repos": [
+            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+            "cartier-laurent-residue-certificates-v2",
+            "erdos-1033-triangle-degree-sum",
+            "vinogradov-two-source-extractors-certificates",
+            "border-vp-vnp-residue-certificates",
+            "erdos-1-sum-distinct-n9"
+          ],
+          "top_repo_score": 13,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000019",
+          "title": "Sums of two primes of adjacent degrees in Hayes boxes",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "ryzfsu/hayes-box-prime-sums-adjacent-degrees",
+          "trust": "high",
+          "published_at": "2026-12-08T03:36:16Z",
+          "abstract": "Let $`M`$ be a monic polynomial over $`\\mathbb F_3[t]`$. Write $`\\omega(M)`$ for the number of distinct monic irreducible factors of $`M`$. All subtraction in natural-number exponents and coefficient indices is truncated at zero.  For every polynomial $`A`$ and every natural numb",
+          "theorem_names": [
+            "HayesBoxPrimeSums.prime_sums_in_residue_classes_and_hayes_boxes"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "np",
+            "polynomial",
+            "prime",
+            "ring"
+          ],
+          "matched_repos": [
+            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+            "erdos-1033-triangle-degree-sum",
+            "unary-tracker-t-count-lower-bounds",
+            "vinogradov-two-source-extractors-certificates",
+            "abundant-factoring-sharp-exponents-and-endpoint",
+            "cartier-laurent-residue-certificates-v2"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000018",
+          "title": "Open Quantum Problem 40: the Golden–Thompson inequality (atlas-lean)",
+          "arxiv_cats": [
+            "math.FA",
+            "math-ph",
+            "quant-ph"
+          ],
+          "repository": "VictorLiwentao/fc-palomar-proofs",
+          "trust": "high",
+          "published_at": "2026-12-08T03:30:54Z",
+          "abstract": "For positive definite complex matrices A and B, tr exp(log A + log B) <= tr(AB), with exp and log taken by the continuous functional calculus. This is the case n = m = 1 of the lower bound in Open Quantum Problem 40, the Golden–Thompson inequality (Golden 1965, Thompson 1965). Th",
+          "theorem_names": [
+            "OpenQuantumProblem40.refined_bmv.variants.golden_thompson"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "quantum-hedetniemi-operator-calculus",
+            "continuous-delay-quantized-passive-memory-v2",
+            "quantum-coherence-resource-geometry",
+            "quantum-marginal-monogamy-geometry",
+            "bound-entanglement-quantum-ricci-curvature",
+            "d4-ym-sun-quantum-phase"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 65
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000017",
+          "title": "Open Quantum Problem 15: the Gurvits–Barnum purity criterion",
+          "arxiv_cats": [
+            "quant-ph",
+            "math.FA"
+          ],
+          "repository": "VictorLiwentao/fc-palomar-proofs",
+          "trust": "high",
+          "published_at": "2026-12-08T03:14:28Z",
+          "abstract": "A state rho on C^N ⊗ C^M with purity tr rho^2 <= 1/(NM - 1) is separable, so it is absolutely separable (Gurvits and Barnum 2002, Corollary 3). Antony Lewis's Lean proof of the Gurvits–Barnum separable ball is vendored, strengthened to traceless perturbations, and bridged to the ",
+          "theorem_names": [
+            "OpenQuantumProblem15.separability_from_spectrum.variants.purity"
+          ],
+          "domains": [
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "trace"
+          ],
+          "matched_repos": [
+            "quantum-mixed-state-grassmannian-antidistinguishability",
+            "quantum-k-antidistinguishability-phase-transition",
+            "paper149-quantum-rugosity-barriers",
+            "quantum-divergence-synchronization-dichotomy",
+            "quantum-k-extendibility-geometry",
+            "quantum-modular-divergence-geometry"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000016",
+          "title": "The singularity probability of a random cubic graph (Theorem 1.1)",
+          "arxiv_cats": [
+            "math.CO",
+            "math.PR"
+          ],
+          "repository": "yuhaolei-ctrl/sharp-singularity-lean",
+          "trust": "high",
+          "published_at": "2026-12-08T02:58:40Z",
+          "abstract": "Let A_n be the adjacency matrix of a uniformly random simple cubic graph on n labelled vertices (n even), and X the number of pairs of twins (distinct vertices with the same three neighbours). The accompanying paper proves P(det A_n = 0, X = 0) = o(1/n) and P(det A_n = 0) = (8/9 ",
+          "theorem_names": [
+            "SharpSingularity.singular_prob_cubic",
+            "SharpSingularity.singular_twinFree_prob_cubic",
+            "SharpSingularity.twin_prob_cubic",
+            "SharpSingularity.isSingular_of_hasTwins",
+            "SharpSingularity.lifting_congruences",
+            "SharpSingularity.totient_le_liftedWitnessCount"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "graph",
+            "matrix"
+          ],
+          "matched_repos": [
+            "det-matrix-product-verification-certificates",
+            "affine-subspace-even-quadratic",
+            "d4-ym-global-coset-gap-sos-and-l6-isotropy",
+            "matrix-verification-sharp-constant-and-nonscalar",
+            "three-gap-renyi-spectrum-v2",
+            "covering-spectral-gap-dichotomy"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000015",
+          "title": "Binary prime sums modulo powers of the variable over finite fields",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "ryzfsu/binary-prime-sums-modulo-variable-powers",
+          "trust": "high",
+          "published_at": "2026-12-08T02:53:12Z",
+          "abstract": "Let $K$ be a finite field of cardinality $q \\ge 3$. Let $n$ and $k$ be natural numbers with $7 \\le n$, $k \\le n$, and $(4q+10)n^2 \\le q^{n-k}$. For every polynomial $A$ over $K$, there exist monic irreducible polynomials $P$ and $Q$ over $K$ of degrees $n-1$ and $n$, respectively",
+          "theorem_names": [
+            "BinaryPrimeSums.prime_sums_mod_X_pow"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "dirichlet",
+            "goldbach",
+            "polynomial",
+            "prime"
+          ],
+          "matched_repos": [
+            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+            "vinogradov-two-source-extractors-certificates",
+            "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+            "number-theory-explicit-envelopes",
+            "cartier-laurent-residue-certificates-v2",
+            "extremal-polynomial-approximation-geometry"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000014",
+          "title": "An exceptional set for sums of polynomial primes of adjacent degrees",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "ryzfsu/polynomial-goldbach-exceptional-set",
+          "trust": "high",
+          "published_at": "2026-12-08T02:47:32Z",
+          "abstract": "For each natural number n ≥ 2, let E(n) be the number of monic polynomials F of degree n over F₃ for which no ordered pair of monic irreducible polynomials of degrees n − 1 and n, respectively, sums to F. Then E(n) ≤ min(3^n, 3^90 n³ √(3^n)). Background. Pollack (IJNT 2011, Theor",
+          "theorem_names": [
+            "AdjacentDegreeExceptionalSet.exceptional_set_sqrt_bound"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "polynomial",
+            "prime",
+            "ring"
+          ],
+          "matched_repos": [
+            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+            "vinogradov-two-source-extractors-certificates",
+            "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+            "classical-lie-gauge-matching-chasm",
+            "complex-polynomial-szego-mahler-geometry",
+            "jsp-001003-sums-of-products"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000013",
+          "title": "Order-204 Tournament with Mutually Disjoint Banks, Slater, Copeland, Bipartisan, and Markov Sets",
+          "arxiv_cats": [
+            "cs.GT",
+            "math.CO"
+          ],
+          "repository": "0xAttrition/five-way-disjoint-tournament",
+          "trust": "high",
+          "published_at": "2026-12-08T02:41:28Z",
+          "abstract": "A Lean 4 proof, without Mathlib, that there is a tournament of order 204 whose Banks, Slater, Copeland, bipartisan, and Markov sets are nonempty and pairwise disjoint. To our knowledge this is the first explicit example. An earlier order-177 tournament separates the first four. M",
+          "theorem_names": [
+            "FiveWayDisjoint.exists_five_way_disjoint_tournament_order_204"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "physmath-knowledge-tree",
+            "ac0-not-in-bqac0-qpoly-certificates",
+            "five-level-inverse-commutator-cost-v2",
+            "markov-perturbation-variance-geometry",
+            "recoverability-geometry-markov-v2",
+            "reflection-positivity-forgotten-order-v2"
+          ],
+          "top_repo_score": 6,
+          "priority_score": 53
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000012",
+          "title": "A counterexample to the k = 4 case of Yuster's directed cycle conjecture",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "wispiANt/lean-proofs",
+          "trust": "high",
+          "published_at": "2026-12-08T02:22:43Z",
+          "abstract": "There is a finite loopless digraph D in which the minimum number of arcs meeting every directed 4-cycle exceeds twice the maximum number of pairwise arc-disjoint directed 4-cycles. This disproves the k = 4 case of Yuster's Conjecture 1.5. The original proof constructs a finite-fi",
+          "theorem_names": [
+            "YusterC4.disproof"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "graph",
+            "ring"
+          ],
+          "matched_repos": [
+            "erdos-36-minimum-overlap",
+            "covering-spectral-gap-dichotomy",
+            "finite-field-affine-stats-2d-fiber-c57"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 86
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000011",
+          "title": "The Banks Set Is Kelly-Strategyproof",
+          "arxiv_cats": [
+            "cs.GT",
+            "econ.TH",
+            "math.CO"
+          ],
+          "repository": "0xAttrition/banks-kelly-strategyproof",
+          "trust": "high",
+          "published_at": "2026-12-08T02:05:28Z",
+          "abstract": "A Lean 4 proof, without Mathlib, that the Banks set is Kelly-strategyproof: with an odd number of voters and strict preferences, no voter can misreport and obtain a Banks set they prefer under Kelly's extension. The question was left open by Brandt, Brill, and Harrenstein (2016) ",
+          "theorem_names": [
+            "BanksKelly.banks_kelly_strategyproof_tournament",
+            "BanksKelly.banks_kelly_strategyproof_profiles"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "affine-subspace-odd-half-barrier",
+            "clifford-odd-spectral-localiser",
+            "extension-complexity-nonadditivity-certificates",
+            "jsp-000853-set-mappings"
+          ],
+          "top_repo_score": 5,
+          "priority_score": 50
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000010",
+          "title": "Erdős Problem 573 (Disproof)",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "miraleung/formal-conjectures-proofs",
+          "trust": "high",
+          "published_at": "2026-12-08T01:59:57Z",
+          "abstract": "Clean-room Lean 4 disproof of Erdős Problem 573 (`Erdos573.erdos_573` in google-deepmind/formal-conjectures), a problem of Erdős and Simonovits asking whether ex(n; {C_3, C_4}) ~ (n/2)^(3/2). Constructs an infinite family of {C_3, C_4}-free affine-equation graphs over GF(659^(h+1",
+          "theorem_names": [
+            "Erdos573.erdos_573"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős",
+            "graph"
+          ],
+          "matched_repos": [
+            "finite-field-affine-stats-2d-fiber-c57",
+            "erdos-128-sparse-halves",
+            "erdos-142-ap-free-behrend-barriers",
+            "jsp-000768-triangle-free-indep",
+            "jsp-000935-euclidean-partition",
+            "hypercube-w4-single-edge-q5"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000009",
+          "title": "Counterexamples to bipartite C₈ and C₁₀ saturation equalities",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "thriller1982/bipartite-cycle-saturation-disproof",
+          "trust": "high",
+          "published_at": "2026-12-08T01:54:05Z",
+          "abstract": "Complete bipartite hosts with both parts of size at least 6 admit a spanning C₈-saturated subgraph with n+m+3 edges. With both parts of size at least 7 they admit a spanning C₁₀-saturated subgraph with n+m+7 edges. These constructions refute the proposed equalities at the two len",
+          "theorem_names": [
+            "C8.c8_saturation_disproof",
+            "C10.c10_saturation_disproof"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "bipartite",
+            "graph"
+          ],
+          "matched_repos": [
+            "hypercube-edge-c6-q4",
+            "hypercube-edge-khitting-q3-hierarchy",
+            "hypercube-edge-punctured-q3",
+            "hypercube-two-parity-conjecture",
+            "hypercube-w4-single-edge-q5",
+            "erdos128-matching-intersection"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 71
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000008",
+          "title": "The minimum size of edge-maximal 3-uniform hypertrees",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "thriller1982/edge-maximal-hypertree",
+          "trust": "high",
+          "published_at": "2026-12-08T01:37:49Z",
+          "abstract": "The minimum number of edges in an edge-maximal 3-uniform hypertree in the sense of Katona and Szabó is n²/8 + o(n²), refuting their proposed n²/4 − O(n) lower bound. Semicycle saturation alone implies 40m + 15n ≥ 5n². A construction for every n > 2601 attains the leading term wit",
+          "theorem_names": [
+            "Hypertree.sharp_asymptotic",
+            "Hypertree.conjecture10_false",
+            "Hypertree.saturated_lower_15",
+            "Hypertree.saturated_edge_stability",
+            "Hypertree.Portal.Reuse.diagonal_power_upper"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "asymptotic-spectrum-sharp-spanning-and-poly-mult",
+            "conway-golay-srg-complement-quantum-antidistinguishability",
+            "hadwiger-3d-quantitative-stability-and-sharp-regimes",
+            "hypercube-edge-khitting-q3-hierarchy",
+            "paper152-monotone-crossing-extremality-rydberg",
+            "analytic-slice-partition-rank-separations-finite-fields"
+          ],
+          "top_repo_score": 6,
+          "priority_score": 53
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-08-000007",
+          "title": "Erdős Problem 623: the Erdős–Hajnal set-mapping theorem below ℵ_ω",
+          "arxiv_cats": [
+            "math.LO",
+            "math.CO"
+          ],
+          "repository": "liuhua3251/erdos-623-erdos-hajnal",
+          "trust": "high",
+          "published_at": "2026-12-08T01:20:24Z",
+          "abstract": "A complete Lean 4 / Mathlib proof of the solved variant of Erdős Problem 623 recorded in google-deepmind/formal-conjectures: for every set X with ℵ₀ ≤ |X| < ℵ_ω there is a map f from the finite subsets of X to X with f(A) ∉ A for every finite A and no infinite independent set, th",
+          "theorem_names": [
+            "Erdos623.erdos_623.variants.lt_aleph_omega"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős"
+          ],
+          "matched_repos": [
+            "erdos-142-ap-free-behrend-barriers",
+            "erdos-170-sparse-rulers",
+            "erdos-128-sparse-halves",
+            "erdos-170-autocorrelation",
+            "erdos-36-minimum-overlap",
+            "erdos-723-projective-plane-kernels"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 80
+        }
+      ]
     },
     "erdosproblems": {
-      "ok": false,
-      "total_problems": 0,
-      "status_counts": {},
-      "open_high_value": [],
-      "open_with_lean_claims": []
+      "ok": true,
+      "total_problems": 1221,
+      "status_counts": {
+        "disproved": 144,
+        "open": 570,
+        "proved": 339,
+        "verifiable": 9,
+        "solved": 104,
+        "decidable": 8,
+        "falsifiable": 29,
+        "not provable": 5,
+        "not disprovable": 9,
+        "independent": 4
+      },
+      "open_high_value": [
+        {
+          "platform": "erdosproblems",
+          "number": "142",
+          "prize": "$10000",
+          "prize_usd": 10000,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A003002",
+            "A003003",
+            "A003004",
+            "A003005"
+          ],
+          "tags": [
+            "additive combinatorics",
+            "arithmetic progressions"
+          ],
+          "url": "https://www.erdosproblems.com/142",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "arithmetic progression",
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "3",
+          "prize": "$5000",
+          "prize_usd": 5000,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/Progressions/Results/Conclusions.lean#L38",
+          "oeis": [
+            "A003002",
+            "A003003",
+            "A003004",
+            "A003005"
+          ],
+          "tags": [
+            "number theory",
+            "additive combinatorics",
+            "arithmetic progressions"
+          ],
+          "url": "https://www.erdosproblems.com/3",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "arithmetic progression",
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "710",
+          "prize": "₹2000",
+          "prize_usd": 2000,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A390246"
+          ],
+          "tags": [
+            "number theory"
+          ],
+          "url": "https://www.erdosproblems.com/710",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "592",
+          "prize": "$1000",
+          "prize_usd": 1000,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "set theory",
+            "ramsey theory"
+          ],
+          "url": "https://www.erdosproblems.com/592",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "ramsey"
+          ],
+          "matched_repos": [
+            "jsp-000853-set-mappings",
+            "c89c-ramsey-k6-bilinear-refinement",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 104
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "20",
+          "prize": "$1000",
+          "prize_usd": 1000,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A332077"
+          ],
+          "tags": [
+            "combinatorics"
+          ],
+          "url": "https://www.erdosproblems.com/20",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "30",
+          "prize": "$1000",
+          "prize_usd": 1000,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A143824",
+            "A227590",
+            "A003022"
+          ],
+          "tags": [
+            "number theory",
+            "sidon sets",
+            "additive combinatorics"
+          ],
+          "url": "https://www.erdosproblems.com/30",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "sidon"
+          ],
+          "matched_repos": [
+            "dense-sidon-projective-barriers",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "687",
+          "prize": "$1000",
+          "prize_usd": 1000,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A048670",
+            "A058989"
+          ],
+          "tags": [
+            "number theory"
+          ],
+          "url": "https://www.erdosproblems.com/687",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "711",
+          "prize": "₹1000",
+          "prize_usd": 1000,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A390246",
+            "possible"
+          ],
+          "tags": [
+            "number theory"
+          ],
+          "url": "https://www.erdosproblems.com/711",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "1191",
+          "prize": "$1000",
+          "prize_usd": 1000,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "possible"
+          ],
+          "tags": [
+            "additive combinatorics",
+            "sidon sets"
+          ],
+          "url": "https://www.erdosproblems.com/1191",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "sidon"
+          ],
+          "matched_repos": [
+            "dense-sidon-projective-barriers",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "89",
+          "prize": "$500",
+          "prize_usd": 500,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A186704",
+            "A131628"
+          ],
+          "tags": [
+            "geometry",
+            "distances"
+          ],
+          "url": "https://www.erdosproblems.com/89",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "jsp-000492-sphere-distances",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 104
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "593",
+          "prize": "$500",
+          "prize_usd": 500,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "set theory",
+            "graph theory",
+            "hypergraphs",
+            "chromatic number"
+          ],
+          "url": "https://www.erdosproblems.com/593",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "chromatic",
+            "erdos",
+            "graph",
+            "hypergraph"
+          ],
+          "matched_repos": [
+            "jsp-000656-list-chromatic-random",
+            "jsp-000853-set-mappings",
+            "biased-graph-lorentzian-wall-chasm",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 104
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "604",
+          "prize": "$500",
+          "prize_usd": 500,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/MendozaLab/erdos-experiments/blob/09f72c57ed2d98906b9cf03bff2091f6fe73807f/proofs/erdos604/Erdos604Proof/ExternalApplication.lean#L17",
+          "oeis": [
+            "possible"
+          ],
+          "tags": [
+            "geometry",
+            "distances"
+          ],
+          "url": "https://www.erdosproblems.com/604",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "jsp-000492-sphere-distances",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 104
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "28",
+          "prize": "$500",
+          "prize_usd": 500,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "number theory",
+            "additive basis"
+          ],
+          "url": "https://www.erdosproblems.com/28",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "39",
+          "prize": "$500",
+          "prize_usd": 500,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "number theory",
+            "sidon sets",
+            "additive combinatorics"
+          ],
+          "url": "https://www.erdosproblems.com/39",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "sidon"
+          ],
+          "matched_repos": [
+            "dense-sidon-projective-barriers",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "40",
+          "prize": "$500",
+          "prize_usd": 500,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "number theory",
+            "additive basis"
+          ],
+          "url": "https://www.erdosproblems.com/40",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "41",
+          "prize": "$500",
+          "prize_usd": 500,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "number theory",
+            "sidon sets",
+            "additive combinatorics"
+          ],
+          "url": "https://www.erdosproblems.com/41",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "sidon"
+          ],
+          "matched_repos": [
+            "dense-sidon-projective-barriers",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "66",
+          "prize": "$500",
+          "prize_usd": 500,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "number theory",
+            "additive basis"
+          ],
+          "url": "https://www.erdosproblems.com/66",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "138",
+          "prize": "$500",
+          "prize_usd": 500,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L12",
+          "oeis": [
+            "A005346"
+          ],
+          "tags": [
+            "additive combinatorics"
+          ],
+          "url": "https://www.erdosproblems.com/138",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "161",
+          "prize": "$500",
+          "prize_usd": 500,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "combinatorics",
+            "ramsey theory",
+            "discrepancy",
+            "hypergraphs"
+          ],
+          "url": "https://www.erdosproblems.com/161",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "graph",
+            "hypergraph",
+            "ramsey"
+          ],
+          "matched_repos": [
+            "c89c-ramsey-k6-bilinear-refinement",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "500",
+          "prize": "$500",
+          "prize_usd": 500,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A140462"
+          ],
+          "tags": [
+            "graph theory",
+            "hypergraphs",
+            "turan number"
+          ],
+          "url": "https://www.erdosproblems.com/500",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "graph",
+            "hypergraph",
+            "turan"
+          ],
+          "matched_repos": [
+            "bessel-turan-wronskian-v3",
+            "biased-graph-lorentzian-wall-chasm",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "564",
+          "prize": "$500",
+          "prize_usd": 500,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "possible"
+          ],
+          "tags": [
+            "graph theory",
+            "ramsey theory",
+            "hypergraphs"
+          ],
+          "url": "https://www.erdosproblems.com/564",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "graph",
+            "hypergraph",
+            "ramsey"
+          ],
+          "matched_repos": [
+            "biased-graph-lorentzian-wall-chasm",
+            "c89c-ramsey-k6-bilinear-refinement",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "712",
+          "prize": "$500",
+          "prize_usd": 500,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "possible"
+          ],
+          "tags": [
+            "graph theory",
+            "turan number",
+            "hypergraphs"
+          ],
+          "url": "https://www.erdosproblems.com/712",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "graph",
+            "hypergraph",
+            "turan"
+          ],
+          "matched_repos": [
+            "bessel-turan-wronskian-v3",
+            "biased-graph-lorentzian-wall-chasm",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "713",
+          "prize": "$500",
+          "prize_usd": 500,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "graph theory",
+            "turan number"
+          ],
+          "url": "https://www.erdosproblems.com/713",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "graph",
+            "turan"
+          ],
+          "matched_repos": [
+            "bessel-turan-wronskian-v3",
+            "biased-graph-lorentzian-wall-chasm",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "1135",
+          "prize": "$500",
+          "prize_usd": 500,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A006370",
+            "A008908"
+          ],
+          "tags": [
+            "number theory",
+            "iterated functions"
+          ],
+          "url": "https://www.erdosproblems.com/1135",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "18",
+          "prize": "$250",
+          "prize_usd": 250,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A005153"
+          ],
+          "tags": [
+            "number theory",
+            "divisors",
+            "factorials"
+          ],
+          "url": "https://www.erdosproblems.com/18",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "50",
+          "prize": "$250",
+          "prize_usd": 250,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "number theory"
+          ],
+          "url": "https://www.erdosproblems.com/50",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "52",
+          "prize": "$250",
+          "prize_usd": 250,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A263996"
+          ],
+          "tags": [
+            "number theory",
+            "additive combinatorics"
+          ],
+          "url": "https://www.erdosproblems.com/52",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "77",
+          "prize": "$250",
+          "prize_usd": 250,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A059442"
+          ],
+          "tags": [
+            "graph theory",
+            "ramsey theory"
+          ],
+          "url": "https://www.erdosproblems.com/77",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "graph",
+            "ramsey"
+          ],
+          "matched_repos": [
+            "biased-graph-lorentzian-wall-chasm",
+            "c89c-ramsey-k6-bilinear-refinement",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "165",
+          "prize": "$250",
+          "prize_usd": 250,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A000791"
+          ],
+          "tags": [
+            "graph theory",
+            "ramsey theory"
+          ],
+          "url": "https://www.erdosproblems.com/165",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "graph",
+            "ramsey"
+          ],
+          "matched_repos": [
+            "biased-graph-lorentzian-wall-chasm",
+            "c89c-ramsey-k6-bilinear-refinement",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "671",
+          "prize": "$250",
+          "prize_usd": 250,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "analysis"
+          ],
+          "url": "https://www.erdosproblems.com/671",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "99",
+          "prize": "$100",
+          "prize_usd": 100,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "geometry",
+            "distances"
+          ],
+          "url": "https://www.erdosproblems.com/99",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "jsp-000492-sphere-distances",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 104
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "132",
+          "prize": "$100",
+          "prize_usd": 100,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "distances"
+          ],
+          "url": "https://www.erdosproblems.com/132",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "jsp-000492-sphere-distances",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 104
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "78",
+          "prize": "$100",
+          "prize_usd": 100,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A059442"
+          ],
+          "tags": [
+            "graph theory",
+            "ramsey theory"
+          ],
+          "url": "https://www.erdosproblems.com/78",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "graph",
+            "ramsey"
+          ],
+          "matched_repos": [
+            "biased-graph-lorentzian-wall-chasm",
+            "c89c-ramsey-k6-bilinear-refinement",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "86",
+          "prize": "$100",
+          "prize_usd": 100,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A245762"
+          ],
+          "tags": [
+            "graph theory"
+          ],
+          "url": "https://www.erdosproblems.com/86",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "graph"
+          ],
+          "matched_repos": [
+            "biased-graph-lorentzian-wall-chasm",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "101",
+          "prize": "$100",
+          "prize_usd": 100,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A006065",
+            "possible"
+          ],
+          "tags": [
+            "geometry"
+          ],
+          "url": "https://www.erdosproblems.com/101",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "104",
+          "prize": "$100",
+          "prize_usd": 100,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A003829"
+          ],
+          "tags": [
+            "geometry"
+          ],
+          "url": "https://www.erdosproblems.com/104",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "120",
+          "prize": "$100",
+          "prize_usd": 100,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "combinatorics"
+          ],
+          "url": "https://www.erdosproblems.com/120",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "159",
+          "prize": "$100",
+          "prize_usd": 100,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "possible"
+          ],
+          "tags": [
+            "graph theory",
+            "ramsey theory"
+          ],
+          "url": "https://www.erdosproblems.com/159",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "graph",
+            "ramsey"
+          ],
+          "matched_repos": [
+            "biased-graph-lorentzian-wall-chasm",
+            "c89c-ramsey-k6-bilinear-refinement",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "241",
+          "prize": "$100",
+          "prize_usd": 100,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A387704"
+          ],
+          "tags": [
+            "additive combinatorics",
+            "sidon sets"
+          ],
+          "url": "https://www.erdosproblems.com/241",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "sidon"
+          ],
+          "matched_repos": [
+            "dense-sidon-projective-barriers",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "552",
+          "prize": "$100",
+          "prize_usd": 100,
+          "informal_status": "open",
+          "formal_status": "unformalized",
+          "formal_url": "",
+          "oeis": [
+            "A006672"
+          ],
+          "tags": [
+            "graph theory",
+            "ramsey theory"
+          ],
+          "url": "https://www.erdosproblems.com/552",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "graph",
+            "ramsey"
+          ],
+          "matched_repos": [
+            "biased-graph-lorentzian-wall-chasm",
+            "c89c-ramsey-k6-bilinear-refinement",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        }
+      ],
+      "open_with_lean_claims": [
+        {
+          "platform": "erdosproblems",
+          "number": "3",
+          "prize": "$5000",
+          "prize_usd": 5000,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/Progressions/Results/Conclusions.lean#L38",
+          "oeis": [
+            "A003002",
+            "A003003",
+            "A003004",
+            "A003005"
+          ],
+          "tags": [
+            "number theory",
+            "additive combinatorics",
+            "arithmetic progressions"
+          ],
+          "url": "https://www.erdosproblems.com/3",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "arithmetic progression",
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "111",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-19-000007",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "graph theory",
+            "chromatic number",
+            "set theory"
+          ],
+          "url": "https://www.erdosproblems.com/111",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "chromatic",
+            "erdos",
+            "graph"
+          ],
+          "matched_repos": [
+            "jsp-000656-list-chromatic-random",
+            "jsp-000853-set-mappings",
+            "biased-graph-lorentzian-wall-chasm",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 104
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "130",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-130/Research/Basic.lean",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "graph theory",
+            "chromatic number"
+          ],
+          "url": "https://www.erdosproblems.com/130",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "chromatic",
+            "erdos",
+            "graph"
+          ],
+          "matched_repos": [
+            "jsp-000656-list-chromatic-random",
+            "biased-graph-lorentzian-wall-chasm",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 104
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "138",
+          "prize": "$500",
+          "prize_usd": 500,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/ProgressionColoring/Main.lean#L12",
+          "oeis": [
+            "A005346"
+          ],
+          "tags": [
+            "additive combinatorics"
+          ],
+          "url": "https://www.erdosproblems.com/138",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "172",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/cadamcat/hindman-sums-products-lean4/blob/3064cac5f9133a968482886ab1c7a1d69c16207f/audit/Erdos172.lean#L18",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "additive combinatorics",
+            "ramsey theory"
+          ],
+          "url": "https://www.erdosproblems.com/172",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "ramsey"
+          ],
+          "matched_repos": [
+            "c89c-ramsey-k6-bilinear-refinement",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "173",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-19-000008",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "geometry",
+            "ramsey theory"
+          ],
+          "url": "https://www.erdosproblems.com/173",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "ramsey"
+          ],
+          "matched_repos": [
+            "c89c-ramsey-k6-bilinear-refinement",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "181",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/cadamcat/hypercube-ramsey-lean4/blob/ad206e1bf8240c28b538dfe72f10364cbc1591da/HypercubeRamsey/Main.lean#L14",
+          "oeis": [
+            "possible"
+          ],
+          "tags": [
+            "graph theory",
+            "ramsey theory"
+          ],
+          "url": "https://www.erdosproblems.com/181",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "graph",
+            "ramsey"
+          ],
+          "matched_repos": [
+            "biased-graph-lorentzian-wall-chasm",
+            "c89c-ramsey-k6-bilinear-refinement",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "184",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/Combinatorics/CycleDecomposition/Main.lean#L207",
+          "oeis": [
+            "possible"
+          ],
+          "tags": [
+            "graph theory",
+            "cycles"
+          ],
+          "url": "https://www.erdosproblems.com/184",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "graph"
+          ],
+          "matched_repos": [
+            "biased-graph-lorentzian-wall-chasm",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "252",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-12-000001",
+          "oeis": [
+            "A227988",
+            "A227989",
+            "A307036",
+            "A359060",
+            "possible"
+          ],
+          "tags": [
+            "number theory",
+            "irrationality"
+          ],
+          "url": "https://www.erdosproblems.com/252",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "254",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-254/Research/Basic.lean",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "number theory"
+          ],
+          "url": "https://www.erdosproblems.com/254",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "260",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/Hanziwww/erdos260/blob/1f2baf4547f2c2805cdd160611b0b983f43941aa/Erdos260/DeepMind.lean#L92-L132",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "irrationality"
+          ],
+          "url": "https://www.erdosproblems.com/260",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "267",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-267/Research/Basic.lean",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "irrationality"
+          ],
+          "url": "https://www.erdosproblems.com/267",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "306",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/linrock/math-proofs/blob/e1a5e2a3317007f0e31b98bf2e80383187b31238/erdos-306/Solution.lean#L34",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "number theory",
+            "unit fractions"
+          ],
+          "url": "https://www.erdosproblems.com/306",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "341",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos341.lean#L12",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "number theory"
+          ],
+          "url": "https://www.erdosproblems.com/341",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "371",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/JointDickman/PaperMain.lean#L21",
+          "oeis": [
+            "A070089"
+          ],
+          "tags": [
+            "number theory"
+          ],
+          "url": "https://www.erdosproblems.com/371",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "390",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/ShouqiaoW/erdos/tree/61325b10bbdc29f4fb5e0618b414b9f2189333ad/390/lean",
+          "oeis": [
+            "A193429"
+          ],
+          "tags": [
+            "number theory",
+            "factorials"
+          ],
+          "url": "https://www.erdosproblems.com/390",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "394",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-394/Research/FirstQuestion.lean",
+          "oeis": [
+            "A344005"
+          ],
+          "tags": [
+            "number theory"
+          ],
+          "url": "https://www.erdosproblems.com/394",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "408",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-10-19-000009",
+          "oeis": [
+            "A049108"
+          ],
+          "tags": [
+            "number theory",
+            "iterated functions"
+          ],
+          "url": "https://www.erdosproblems.com/408",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "424",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos424.lean#L6409",
+          "oeis": [
+            "A005244"
+          ],
+          "tags": [
+            "number theory"
+          ],
+          "url": "https://www.erdosproblems.com/424",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "431",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/NumberTheory/Ostmann/Complete.lean#L16",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "number theory",
+            "primes"
+          ],
+          "url": "https://www.erdosproblems.com/431",
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "prime"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 116
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "486",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos486.lean#L20",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "number theory",
+            "primitive sets"
+          ],
+          "url": "https://www.erdosproblems.com/486",
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "primitive set"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 116
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "489",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-489/F061/Erdos489.lean",
+          "oeis": [
+            "A005117",
+            "A076259"
+          ],
+          "tags": [
+            "number theory"
+          ],
+          "url": "https://www.erdosproblems.com/489",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "520",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos520.lean#L24",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "number theory",
+            "probability"
+          ],
+          "url": "https://www.erdosproblems.com/520",
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 101
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "521",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-521/Research/LateFourthFinal.lean",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "analysis",
+            "polynomials",
+            "probability"
+          ],
+          "url": "https://www.erdosproblems.com/521",
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "polynomial"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 116
+        },
+        {
+          "platform": "erdosproblems",
+          "number": "522",
+          "prize": "no",
+          "prize_usd": 0,
+          "informal_status": "open",
+          "formal_status": "Lean",
+          "formal_url": "https://github.com/chreia/erdos-522/blob/03b373231dea614a8476aa0ab6623c15166cebf5/lean/Erdos522/Probability/RademacherZeroDistribution.lean#L25-L32",
+          "oeis": [
+            "N/A"
+          ],
+          "tags": [
+            "analysis",
+            "polynomials",
+            "probability"
+          ],
+          "url": "https://www.erdosproblems.com/522",
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "polynomial"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-1159-projective-blocking-caps",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 116
+        }
+      ]
     },
     "deepmind_paperlib": {
-      "ok": false,
-      "formal_papers_has_yaml": false,
-      "formal_papers_commits": [],
-      "formal_conjectures_commits": []
+      "ok": true,
+      "formal_papers_has_yaml": true,
+      "formal_papers_commits": [
+        {
+          "sha": "e40841e338",
+          "date": "2026-12-07T07:17:15",
+          "message": "check_annotations: sparse-checkout fallback fails silently on git < 2.45 (#6)"
+        },
+        {
+          "sha": "c28811be41",
+          "date": "2026-12-07T16:23:05",
+          "message": "docs(PaperLib): fix theorem name in DualDiscriminator module docstring (#34)"
+        },
+        {
+          "sha": "5f21eec943",
+          "date": "2026-12-07T16:27:26",
+          "message": "docs(README): clarify \"Expect Mistakes\" refers to formalizations"
+        },
+        {
+          "sha": "d081ab71d9",
+          "date": "2026-12-07T13:52:34",
+          "message": "Merge \"docs(PaperLib): fix theorem name in BakerPixley module docstring (#29)\" into release"
+        },
+        {
+          "sha": "91adefe646",
+          "date": "2026-12-05T22:49:55",
+          "message": "Add GitHub Pages deploy workflow"
+        },
+        {
+          "sha": "642cfe616f",
+          "date": "2026-12-05T19:04:33",
+          "message": "Project import generated by Copybara."
+        },
+        {
+          "sha": "73c76b4ba5",
+          "date": "2026-12-04T22:43:36",
+          "message": "Project import generated by Copybara."
+        }
+      ],
+      "formal_conjectures_commits": [
+        {
+          "sha": "599cfdfc87",
+          "date": "2026-12-07T10:15:12",
+          "message": "feat(OEIS/265100): state Vantieghem's conjecture on Catalan numbers modulo 3 (#9212)"
+        },
+        {
+          "sha": "28503fd490",
+          "date": "2026-12-07T03:36:38",
+          "message": "chore(ErdosProblems/546): link the Palomar entry for `erdos_546` (#9210)"
+        },
+        {
+          "sha": "0c7d822e51",
+          "date": "2026-12-07T03:31:46",
+          "message": "feat(Kourovka/20_37): add Problem 20.37 (#9400)"
+        },
+        {
+          "sha": "07633450d6",
+          "date": "2026-12-07T02:06:27",
+          "message": "feat(Kourovka/20_49): add Problem 20.49 (#9401)"
+        },
+        {
+          "sha": "3302453442",
+          "date": "2026-12-07T02:00:13",
+          "message": "feat(GreensOpenProblems/14): strengthen W_3_33_lower to W 3 33 > 1083, link formal proof (#9382)"
+        },
+        {
+          "sha": "9156d05c58",
+          "date": "2026-12-07T01:55:51",
+          "message": "feat(ErdosProblems/934): link Lean proof of variants.ccjk_conjecture_false (#9323)"
+        },
+        {
+          "sha": "ca52fdd145",
+          "date": "2026-12-07T00:05:13",
+          "message": "feat(Millennium/Poincare): mark the smooth Poincaré conjecture in dimension 4 disproved (#9386)"
+        },
+        {
+          "sha": "e1528c85e7",
+          "date": "2026-12-06T05:21:07",
+          "message": "test(OEIS/158110): prove initial-value tests `a_1` and `a_2` (#9263)"
+        }
+      ]
     }
   },
-  "top_open_targets": [],
+  "top_open_targets": [
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "ede73b99-08f2-53df-bc48-0df3ba21b231",
+      "theorem_name": "GlobalTheory.CplDead.exists_transport",
+      "title": "Cpl Dead: exists transport",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-6",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/XiCpl1EqZeroOfFrames.lean#L122-L151",
+      "url": "https://prove2.me/theorems/ede73b99-08f2-53df-bc48-0df3ba21b231",
+      "statement_path": "envs/0df444a/Theorems/hex_ed/hex_e7/Thm_GlobalTheory_CplDead_exists_transport.lean",
+      "created_at": "2026-12-08T04:18:38.372655+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "frame",
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "optimal-transport-sinkhorn-geometry",
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 131
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "fd920049-3fd6-524c-86ab-f7baa983fddf",
+      "theorem_name": "GlobalTheory.T.exists_laplacianPolynomial_kills_harishChandraFinite",
+      "title": "T: exists laplacian Polynomial kills harish Chandra Finite",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-7",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsLaplacianPolynomialKillsHarishChandraFinitStatement.lean#L12-L13",
+      "url": "https://prove2.me/theorems/fd920049-3fd6-524c-86ab-f7baa983fddf",
+      "statement_path": "envs/0df444a/Theorems/hex_fd/hex_92/Thm_GlobalTheory_T_exists_laplacianPolynomial_kills_harishChandraFinite.lean",
+      "created_at": "2026-12-08T04:04:03.904687+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "laplacian",
+        "np",
+        "polynomial",
+        "riemann"
+      ],
+      "matched_repos": [
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "extremal-polynomial-approximation-geometry",
+        "openai-strongly-polynomial-lp-certificates",
+        "quantum-k-polynomial-confinement",
+        "respaldo-riemann-prime-resolvent",
+        "complex-polynomial-szego-mahler-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 131
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "ee9d9ba8-5bf5-5b8e-9d01-e2834fafbb44",
+      "theorem_name": "GlobalTheory.RowTest.CosetFin.finite_pureDat_of_depth",
+      "title": "Coset Fin: finite pure Dat of depth",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-7",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/TwistedOperators/FinitePureDataOfCosetIndicatorExpansionsDepth.lean#L95-L102",
+      "url": "https://prove2.me/theorems/ee9d9ba8-5bf5-5b8e-9d01-e2834fafbb44",
+      "statement_path": "envs/0df444a/Theorems/hex_ee/hex_9d/Thm_GlobalTheory_RowTest_CosetFin_finite_pureDat_of_depth.lean",
+      "created_at": "2026-12-08T03:12:37.560613+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "operator",
+        "riemann"
+      ],
+      "matched_repos": [
+        "d4-ym-global-coset-gap-sos-and-l6-isotropy",
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 131
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "ddc9e406-b341-5987-8398-ae1ef54306e3",
+      "theorem_name": "Formalism.MainNotions.TestSideWords.tenOp_of_OB",
+      "title": "Test Side Words: ten Op of OB",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-6",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Formalism/SharpRestriction/GrowthBounds/TwistedSubstitution/OperatorWeightBoundHolds.lean#L80-L80",
+      "url": "https://prove2.me/theorems/ddc9e406-b341-5987-8398-ae1ef54306e3",
+      "statement_path": "envs/0df444a/Theorems/hex_dd/hex_c9/Thm_Formalism_MainNotions_TestSideWords_tenOp_of_OB.lean",
+      "created_at": "2026-12-08T02:47:57.307967+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "operator",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 131
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "ddb1745a-f644-5869-b39d-f00c3cdf347d",
+      "theorem_name": "GlobalTheory.Petersson.aesm_mul_conj",
+      "title": "Petersson: aesm mul conj",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-7",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/MemBddFormsOfWithSmoothings.lean#L64-L67",
+      "url": "https://prove2.me/theorems/ddb1745a-f644-5869-b39d-f00c3cdf347d",
+      "statement_path": "envs/0df444a/Theorems/hex_dd/hex_b1/Thm_GlobalTheory_Petersson_aesm_mul_conj.lean",
+      "created_at": "2026-12-08T02:45:55.281227+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 131
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "ce25bb3f-a0d2-5def-ba37-32584d4e9c93",
+      "theorem_name": "GlobalTheory.T.upwardThetaLift_ne_zero_of_lValue_ne_zero",
+      "title": "T: upward Theta Lift ne zero of l Value ne zero",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-5",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/TwistedOperators/UpwardThetaLiftNeZeroOfLValueNeZeroStatement.lean#L25-L26",
+      "url": "https://prove2.me/theorems/ce25bb3f-a0d2-5def-ba37-32584d4e9c93",
+      "statement_path": "envs/0df444a/Theorems/hex_ce/hex_25/Thm_GlobalTheory_T_upwardThetaLift_ne_zero_of_lValue_ne_zero.lean",
+      "created_at": "2026-12-08T02:14:33.932978+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "operator",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 131
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "dde1d387-e05e-5c46-a4b3-6f4b184ae287",
+      "theorem_name": "GlobalTheory.CompactStable.kInf_stable",
+      "title": "Compact Stable: k Inf stable",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-6",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/TwistedOperators/WeilModelCharacterMatch.lean#L332-L393",
+      "url": "https://prove2.me/theorems/dde1d387-e05e-5c46-a4b3-6f4b184ae287",
+      "statement_path": "envs/0df444a/Theorems/hex_dd/hex_e1/Thm_GlobalTheory_CompactStable_kInf_stable.lean",
+      "created_at": "2026-12-08T02:04:58.277767+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "operator",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 131
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "ee444e21-27df-5f42-9bab-543666485d06",
+      "theorem_name": "GlobalTheory.PerAllTame.perAll_tame",
+      "title": "Per All Tame: per All tame",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-7",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/TwistedOperators/FourierJacobiPeriodAllDataIsTameThetaFunctional.lean#L55-L136",
+      "url": "https://prove2.me/theorems/ee444e21-27df-5f42-9bab-543666485d06",
+      "statement_path": "envs/0df444a/Theorems/hex_ee/hex_44/Thm_GlobalTheory_PerAllTame_perAll_tame.lean",
+      "created_at": "2026-12-08T02:02:13.631818+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "fourier",
+        "np",
+        "operator",
+        "riemann"
+      ],
+      "matched_repos": [
+        "jrs-antidistinguishability-all-n",
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 131
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "fcd9dd03-165f-5ad4-87ed-3f075eea08ac",
+      "theorem_name": "GlobalTheory.T.seeSaw_fixedLevel_element_eq_prod_local_parts",
+      "title": "T: see Saw fixed Level element eq prod local parts",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-7",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/SeeSawFixedLevelElementEqProdLocalPartsStatement.lean#L12-L13",
+      "url": "https://prove2.me/theorems/fcd9dd03-165f-5ad4-87ed-3f075eea08ac",
+      "statement_path": "envs/0df444a/Theorems/hex_fc/hex_d9/Thm_GlobalTheory_T_seeSaw_fixedLevel_element_eq_prod_local_parts.lean",
+      "created_at": "2026-12-08T02:59:23.338349+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "ym-d4-osrp-m24-10x-unpin-m4-direct-1p89e5-su18dk-c02034-bbg0625-L12-n5",
+        "jsp-000661-local-independence",
+        "local-certification-phase-boundary",
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 119
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "eecd3e15-170c-5cda-8429-679db9d5d0bb",
+      "theorem_name": "GlobalTheory.T.schwartz_lattice_sum_bounded",
+      "title": "T: schwartz lattice sum bounded",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-1",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AutomorphicSpectrum/Proofs/BlockDecomposition/SchwartzLatticeSumBoundedStatement.lean#L15-L17",
+      "url": "https://prove2.me/theorems/eecd3e15-170c-5cda-8429-679db9d5d0bb",
+      "statement_path": "envs/0df444a/Theorems/hex_ee/hex_cd/Thm_GlobalTheory_T_schwartz_lattice_sum_bounded.lean",
+      "created_at": "2026-12-08T04:27:56.735479+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp",
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "iterated-sum-product-dimension-v2",
+        "respaldo-riemann-prime-resolvent",
+        "direct-sum-spectral-fanout-memory-v2"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 116
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "de976808-67b7-52ad-b370-82bb1cf55123",
+      "theorem_name": "GlobalTheory.CompanionTheory.PcB.reduce",
+      "title": "Pc B: reduce",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-5",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AutomorphicSpectrum/Proofs/BlockDecomposition/PartialConstantTermBound.lean#L210-L235",
+      "url": "https://prove2.me/theorems/de976808-67b7-52ad-b370-82bb1cf55123",
+      "statement_path": "envs/0df444a/Theorems/hex_de/hex_97/Thm_GlobalTheory_CompanionTheory_PcB_reduce.lean",
+      "created_at": "2026-12-08T04:21:09.392606+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp",
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 116
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "feb903d4-4162-5e9d-8b11-e1cedc9e98ab",
+      "theorem_name": "GlobalTheory.LatPresc.latAll",
+      "title": "Lat Presc: lat All",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-7",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/SelfDualLatticePrescribedFinitelyManySplitPlaces.lean#L76-L79",
+      "url": "https://prove2.me/theorems/feb903d4-4162-5e9d-8b11-e1cedc9e98ab",
+      "statement_path": "envs/0df444a/Theorems/hex_fe/hex_b9/Thm_GlobalTheory_LatPresc_latAll.lean",
+      "created_at": "2026-12-08T04:20:33.164188+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "jrs-antidistinguishability-all-n",
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 116
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "de730058-6d02-5629-9519-d2dc1ff147c0",
+      "theorem_name": "PositivityTheory.RgUd.T.Nil.Four.Phi2.Pr_E",
+      "title": "Phi2: Pr E",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-3",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/WeilBound/RepresentationTheoryGL/UnitaryDualProof/CompactOrbits/NilpotentOrbits/FourierTransforms/EInjective.lean#L176-L177",
+      "url": "https://prove2.me/theorems/de730058-6d02-5629-9519-d2dc1ff147c0",
+      "statement_path": "envs/0df444a/Theorems/hex_de/hex_73/Thm_PositivityTheory_RgUd_T_Nil_Four_Phi2_Pr_E.lean",
+      "created_at": "2026-12-08T04:05:55.345014+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "fourier",
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 116
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "ded93df6-94a6-5fb1-a627-ca9cd884c460",
+      "theorem_name": "GlobalTheory.QPl.exchange_posOne_last",
+      "title": "QPl: exchange pos One last",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-3",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/ExchangeCombinationMovesLastStepDatumToChart.lean#L15-L74",
+      "url": "https://prove2.me/theorems/ded93df6-94a6-5fb1-a627-ca9cd884c460",
+      "statement_path": "envs/0df444a/Theorems/hex_de/hex_d9/Thm_GlobalTheory_QPl_exchange_posOne_last.lean",
+      "created_at": "2026-12-08T03:21:02.226201+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 116
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "de86badb-d71e-5688-9620-8df29f71adb8",
+      "theorem_name": "Formalism.L2.KerInert.GenusOneDatumExistence.genus_one_datum_exists_lattice",
+      "title": "Genus One Datum Existence: genus one datum exists lattice",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-2",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Formalism/LocalToGlobal/InertKernelTheory/InertCoprimeLemmas/GenusOneDatumExistence.lean#L211-L215",
+      "url": "https://prove2.me/theorems/de86badb-d71e-5688-9620-8df29f71adb8",
+      "statement_path": "envs/0df444a/Theorems/hex_de/hex_86/Thm_Formalism_L2_KerInert_GenusOneDatumExistence_genus_one_datum_exists_lattice.lean",
+      "created_at": "2026-12-08T03:08:00.774768+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "prime",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 116
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "de0423ea-81c2-549d-bbb8-eab483b0b874",
+      "theorem_name": "Formalism.L2.Ker.Cd.IntegralLatticeDensity.IO.semiChar_of_HfInt",
+      "title": "IO: semi Char of Hf Int",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-6",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Formalism/LocalToGlobal/KernelLattices/ColumnData/IopIso.lean#L361-L397",
+      "url": "https://prove2.me/theorems/de0423ea-81c2-549d-bbb8-eab483b0b874",
+      "statement_path": "envs/0df444a/Theorems/hex_de/hex_04/Thm_Formalism_L2_Ker_Cd_IntegralLatticeDensity_IO_semiChar_of_HfInt.lean",
+      "created_at": "2026-12-08T03:04:52.926532+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "openai-tape-int-mult-certificates"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 116
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "ed4eae1f-e38d-556e-93a1-f7ebfd99c910",
+      "theorem_name": "GlobalTheory.FinPl.KOpen.levelOpen_of_inK",
+      "title": "KOpen: level Open of in K",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-6",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/ExistsCompactOpenLatticeStabilizerAtPlaces.lean#L160-L177",
+      "url": "https://prove2.me/theorems/ed4eae1f-e38d-556e-93a1-f7ebfd99c910",
+      "statement_path": "envs/0df444a/Theorems/hex_ed/hex_4e/Thm_GlobalTheory_FinPl_KOpen_levelOpen_of_inK.lean",
+      "created_at": "2026-12-08T02:57:45.034713+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 116
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "df2f54de-b8d9-5ab9-a176-0cfac0d03ce8",
+      "theorem_name": "GlobalTheory.ThetaTransform.exists_thV_eq",
+      "title": "Theta Transform: exists th V eq",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-7",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsWeilDatumTransportAdelicSchwartzThetaTrans.lean#L89-L137",
+      "url": "https://prove2.me/theorems/df2f54de-b8d9-5ab9-a176-0cfac0d03ce8",
+      "statement_path": "envs/0df444a/Theorems/hex_df/hex_2f/Thm_GlobalTheory_ThetaTransform_exists_thV_eq.lean",
+      "created_at": "2026-12-08T02:55:49.132432+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 116
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "edf1f55e-775d-5ce2-b2ba-da3532836eec",
+      "theorem_name": "GlobalTheory.T.centreEnvelopingAlgebra_commute_realLieSmoothing",
+      "title": "T: centre Enveloping Algebra commute real Lie Smoothing",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-4",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DivisorProofs/CentreEnvelopingAlgebraCommuteRealLieSmoothingStatement.lean#L6-L7",
+      "url": "https://prove2.me/theorems/edf1f55e-775d-5ce2-b2ba-da3532836eec",
+      "statement_path": "envs/0df444a/Theorems/hex_ed/hex_f1/Thm_GlobalTheory_T_centreEnvelopingAlgebra_commute_realLieSmoothing.lean",
+      "created_at": "2026-12-08T02:46:03.103568+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "classical-lie-gauge-matching-chasm",
+        "respaldo-riemann-prime-resolvent",
+        "lie-lindblad-milnor-spin-parity"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 116
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "ee230689-7bee-57c6-a21d-702f48bb34a2",
+      "theorem_name": "GlobalTheory.IwaFlag.exists_flag_basis",
+      "title": "Iwa Flag: exists flag basis",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-1",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/ExistsFlagDualBasisSelfDualLatticeAtPlace.lean#L74-L94",
+      "url": "https://prove2.me/theorems/ee230689-7bee-57c6-a21d-702f48bb34a2",
+      "statement_path": "envs/0df444a/Theorems/hex_ee/hex_23/Thm_GlobalTheory_IwaFlag_exists_flag_basis.lean",
+      "created_at": "2026-12-08T02:42:51.633269+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "coadjoint-flag-manifold-synchronization"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 116
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "cfadabd6-0158-5ec9-bfc8-3fb2f558fd90",
+      "theorem_name": "GlobalTheory.T.maximalHermitianLattice_massRatio",
+      "title": "T: maximal Hermitian Lattice mass Ratio",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-5",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/FlagMeasures/MaximalHermitianLatticeMassRatioStatement.lean#L9-L10",
+      "url": "https://prove2.me/theorems/cfadabd6-0158-5ec9-bfc8-3fb2f558fd90",
+      "statement_path": "envs/0df444a/Theorems/hex_cf/hex_ad/Thm_GlobalTheory_T_maximalHermitianLattice_massRatio.lean",
+      "created_at": "2026-12-08T02:41:42.433962+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent",
+        "ym-d4-zero-margin-osrp-m34-8p8x-direct-1p22e5-su17dk-bbg0605-L10-mc",
+        "bessel-ratio-riccati-hierarchy-v3",
+        "global-ratio-monotonicity-von-mises-v2",
+        "killed-von-mises-bridge-ratio-monotonicity-v2"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 116
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "edb04fc9-8acc-5987-94a7-92485f0611cd",
+      "theorem_name": "GlobalTheory.FixedConj.core",
+      "title": "Fixed Conj: core",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@community-bot-6",
+      "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/FlagMeasures/ExistsFixedPlaceConjugatorLiftsActByReductions.lean#L384-L410",
+      "url": "https://prove2.me/theorems/edb04fc9-8acc-5987-94a7-92485f0611cd",
+      "statement_path": "envs/0df444a/Theorems/hex_ed/hex_b0/Thm_GlobalTheory_FixedConj_core.lean",
+      "created_at": "2026-12-08T02:28:56.229048+00:00",
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "riemann"
+      ],
+      "matched_repos": [
+        "respaldo-riemann-prime-resolvent"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 116
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "777aaa6",
+      "id": "6e4324a5-5356-4bd3-9b32-7554b0182fe6",
+      "theorem_name": "mme_dwz_fourth_value_surplus_witness",
+      "title": "DWZ fourth-power surplus certificate witness",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@Tamas Fulop",
+      "source": "Duan--Wu--Zhou 2025, New upper bounds for the matrix multiplication exponent, https://arxiv.org/abs/2210.10173v5, Section 8, Eq. (25), Table 3, p. 78",
+      "url": "https://prove2.me/theorems/6e4324a5-5356-4bd3-9b32-7554b0182fe6",
+      "statement_path": "envs/777aaa6/Theorems/hex_6e/hex_43/Thm_mme_dwz_fourth_value_surplus_witness.lean",
+      "created_at": "2026-09-15T18:37:29.352048+00:00",
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "matrix"
+      ],
+      "matched_repos": [
+        "det-matrix-product-verification-certificates",
+        "lean-transfer-matrix",
+        "orth-matrix-rep-phase-transition",
+        "matrix-isoperimetry-block-zeno-v2",
+        "matrix-logdet-means-resolvent-perron",
+        "matrix-verification-sharp-constant-and-nonscalar"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 104
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "fe6e37ef-63d3-5d80-bb13-53209ebe8945",
+      "theorem_name": "TCS500.Atlas.TCS6533",
+      "title": "NL versus UL (TCS-6533)",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@vasek rozhon",
+      "source": "TCS-6533, NL versus UL, formal statement and definitions, https://vaclavrozhon.github.io/atlas/index.html#TCS-6533. Klaus Reinhardt; Eric Allender Making Nondeterminism Unambiguous, FOCS 1997 precursor; author manuscript 31 March 1999; SICOMP 29(4), 1118–1131, 2000. §2, Lemma 2.1, Theorem 2.2 and Corollary 2.3. https://people.cs.rutgers.edu/~allender/papers/nlul.pdf. Primary Lean formulation: https://github.com/vaclavrozhon/atlas/blob/59bcdc22affdca1f5b84162a707ff9948f276023/Atlas500/GroupA/Finite.lean (AtlasA.TCS6533).",
+      "url": "https://prove2.me/theorems/fe6e37ef-63d3-5d80-bb13-53209ebe8945",
+      "statement_path": "envs/0df444a/Theorems/hex_fe/hex_6e/Thm_TCS500_Atlas_TCS6533.lean",
+      "created_at": "2026-12-08T04:44:28.5501+00:00",
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "airr-science-index",
+        "control-papers",
+        "hitting-time-index-certificates",
+        "reinhardt-quantitative-stability-and-bernstein-audit"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 98
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "ce0466dc-ac82-5206-8fe8-255fbc7a0d51",
+      "theorem_name": "TCS500.Atlas.TCS0001",
+      "title": "P versus NP (TCS-0001)",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@vasek rozhon",
+      "source": "TCS-0001, P versus NP, formal statement and definitions, https://vaclavrozhon.github.io/atlas/index.html#TCS-0001. Stephen Cook The P versus NP Problem, Official problem description, Sections 1–2; historical algorithmic examples elsewhere in this document are not treated as current records https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf. Primary Lean formulation: https://github.com/vaclavrozhon/atlas/blob/59bcdc22affdca1f5b84162a707ff9948f276023/Atlas500/GroupA/Computation.lean (AtlasA.TCS0001).",
+      "url": "https://prove2.me/theorems/ce0466dc-ac82-5206-8fe8-255fbc7a0d51",
+      "statement_path": "envs/0df444a/Theorems/hex_ce/hex_04/Thm_TCS500_Atlas_TCS0001.lean",
+      "created_at": "2026-12-08T04:44:28.412574+00:00",
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "np"
+      ],
+      "matched_repos": [
+        "ac0-not-in-bqac0-qpoly-certificates",
+        "airr-science-index",
+        "hitting-time-index-certificates"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 95
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "ce3f79c0-be05-5b4b-9c69-53c8c766429f",
+      "theorem_name": "ChainMapGadgets.corollary_3_2",
+      "title": "Corollary 3.2 — vec restricts to a linear isomorphism $\\mathrm{Hom}_1(B,A)\\cong\\ker P$",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@Iris Ye",
+      "source": "Benhemou and Berthusen, Automated logical Clifford gadgets for heterogeneous architectures via chain maps, arXiv:2607.02482v1, Corollary 3.2, p. 7",
+      "url": "https://prove2.me/theorems/ce3f79c0-be05-5b4b-9c69-53c8c766429f",
+      "statement_path": "envs/0df444a/Theorems/hex_ce/hex_3f/Thm_ChainMapGadgets_corollary_3_2.lean",
+      "created_at": "2026-12-08T03:29:02.275243+00:00",
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "linear-swap-regret-polyhedral-certificates",
+        "clifford-odd-spectral-localiser",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "grh-lean-linear-window-sharp-bounds",
+        "hbar-perfect-edmonds-clifford",
+        "nonabelian-clifford-brouwer"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 83
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "ee6aefe6-744f-5df4-bf64-bdf5eb731e7d",
+      "theorem_name": "Prove2MeSpiveyWar.three_standard_cycles",
+      "title": "Three genuine cycles with their exact first-return times",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@cinna-davis",
+      "source": "Michael Z. Spivey, Cycles in War, Question 5, pp. 762–763, https://math.colgate.edu/~integers/kg2/kg2.pdf#page=17",
+      "url": "https://prove2.me/theorems/ee6aefe6-744f-5df4-bf64-bdf5eb731e7d",
+      "statement_path": "envs/0df444a/Theorems/hex_ee/hex_6a/Thm_Prove2MeSpiveyWar_three_standard_cycles.lean",
+      "created_at": "2026-12-08T04:06:31.726485+00:00",
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "three-gap-renyi-spectrum-v2",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 80
+    },
+    {
+      "platform": "prove2me_formalpedia",
+      "env": "0df444a",
+      "id": "feab09db-2401-5f09-bcc9-aef9d86a3130",
+      "theorem_name": "Prove2MeFtzGamma.gamma_positivity",
+      "title": "Nonnegative gamma coefficients and the even central coefficient",
+      "status": "Open",
+      "has_sketch": false,
+      "author": "@cinna-davis",
+      "source": "Fu, Tang, Han and Zeng, Conjecture 5.11, https://arxiv.org/abs/1805.08945",
+      "url": "https://prove2.me/theorems/feab09db-2401-5f09-bcc9-aef9d86a3130",
+      "statement_path": "envs/0df444a/Theorems/hex_fe/hex_ab/Thm_Prove2MeFtzGamma_gamma_positivity.lean",
+      "created_at": "2026-12-08T03:26:34.235476+00:00",
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "affine-subspace-even-quadratic",
+        "localized-weil-positivity-v2",
+        "nonlinear-choi-ando-k-positivity",
+        "psd-graph-positivity-clifford-chasm",
+        "reflection-positivity-forgotten-order-v2",
+        "sinkhorn-positivity-trichotomy"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 80
+    }
+  ],
   "top_sketch_targets": []
 }
