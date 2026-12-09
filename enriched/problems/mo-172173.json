@@ -1,0 +1,36 @@
+{
+  "id": "mo-172173",
+  "title": "questions about the \"relative fundamental group\" of SGA 1 Expose XIII",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/172173",
+  "module": "OMAStatements.S_mo_172173",
+  "file": "statements/mo-172173.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-172173.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\LL}{\\mathbb{L}}$\n\nI'm reading SGA 1, obtained from http://arxiv.org/abs/math/0206203\n\nMy questions regard 4.5 and 4.5.1 (page 309) of Expose XIII.\n\nFollowing \"Exemples 4.4\" in Expose XIII, let $f : X\\rightarrow S$ be such that $S$ is connected, and $X$ is the complement of a normal crossings divisor in a smooth scheme $Z$ over $S$, such that $Z/S$ has \"fibres geometriques séparables connexes\", which I assume means \"separated connected geometric fibers\". Let $\\LL$ be a set of primes which are not the residue characteristics of any point of $S$. Further, assume we have a section $g : S\\rightarrow X$.\n\nLet $s$ be a geometric point of $S$, then we have a split exact sequence\n$$1\\rightarrow\\pi_1^\\LL(X_s,g(s))\\rightarrow\\pi_1'(X,g(s))\\rightarrow\\pi_1(S,s)\\rightarrow 1$$\nwhich is split by the section $g_* : \\pi_1(S,s)\\rightarrow \\pi_1'(X,g(s))$. Here, $\\pi_1'(X,g(s))$ is the quotient of $\\pi_1(X,g(s))$ by the image of the kernel of the natural map $\\pi_1(X_s,g(s))\\rightarrow \\pi_1^\\LL(X_s,g(s))$ in $\\pi_1(X,g(s))$.\n\nThe section $g_*$ gives an action of $\\pi_1(S,s)$ on $\\pi_1^\\LL(X,g(s))$ by conjugation, which corresponds to a Pro-object in the category of finite etale group …",
+  "lean": "theorem main : ∃ (p : ℕᵒᵖ ⥤ Type) (c : Type),\n    ¬ Function.Surjective\n      (fun (g : (n : ℕ) × (p.obj (op n) → c)) (s : p.sections) => g.2 (s.1 (op g.1)))",
+  "solution": {
+    "problem_id": "mo-172173",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235538",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T15:46:56.77308+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:38:27Z"
+}

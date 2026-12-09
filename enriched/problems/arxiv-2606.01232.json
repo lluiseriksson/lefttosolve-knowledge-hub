@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2606.01232",
+  "title": "Residual-Weighted Randomized Jacobi: Sharpened Bounds via Residual Concentration and Asynchronous Extension",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2606.01232",
+  "module": "OMAStatements.S_arxiv_2606_01232",
+  "file": "statements/arxiv-2606.01232.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2606.01232.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture a feedback-damping mechanism, test its predictions, and find that sufficiently small fixed steps and an adaptive IPR-driven step-size rule removed the instability in every run, at a cost in speed.\n\nWe study randomized stationary methods for symmetric positive definite linear systems in which component $j$ is selected with probability proportional to $|r_j|^\\ell$. This family interpolates between uniform sampling on the nonzero residual components ($\\ell \\to 0^+$) and Gauss--Southwell relaxation ($\\ell \\to \\infty$). For $\\ell = 2$ we sharpen the one-step analysis using the inverse participation ratio (IPR) of the residual, $ν^2(r) = n\\|r\\|_4^4/\\|r\\|_2^4$, which is $1$ for a uniform residual and approaches $n$ as it concentrates. The resulting bound multiplies the guaranteed expected-progress coefficient of uniform sampling by the IPR (and the expected progress, for constant-diagonal $A$). We extend the analysis to asynchronous execution via the Avron--Druinsky--Gupta (ADG) framework, obtaining, under an a priori envelope on the IPR, an epoch-based reduction bound in which the IPR controls both the progress coefficient and the certified delay window. Synchronous runs on three structured problems and eight Matrix Market matrices support the sharpened bound, and shared-memory experiments show an IPR trajectory nearly …",
+  "lean": "theorem main : ∀ (n : ℕ) (r : Fin n → ℝ), r ≠ 0 →\n    (1 ≤ ipr r ∧ (ipr r = 1 ↔ ∀ i j, |r i| = |r j|)) ∧\n    (ipr r ≤ n ∧ (ipr r = n ↔ ∃! j, r j ≠ 0)) ∧\n    (∀ c : ℝ, c ≠ 0 → ipr (c • r) = ipr r) ∧\n    (∀ (d : Fin n → ℝ) (D : ℝ), (∀ j, 0 < d j) → (∀ j, d j ≤ D) →\n      ipr r * (∑ j, r j ^ 2) / (n * D) ≤ (∑ j, r j ^ 4 / d j) / (∑ j, r j ^ 2))",
+  "solution": {
+    "problem_id": "arxiv-2606.01232",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114131",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-09T20:29:11.557326+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:37:57Z"
+}

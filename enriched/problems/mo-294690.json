@@ -1,0 +1,37 @@
+{
+  "id": "mo-294690",
+  "title": "An ideal that there exists a unique ideal maximal with respect to not containing it",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/294690",
+  "module": "OMAStatements.S_mo_294690",
+  "file": "statements/mo-294690.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-294690.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $I$ be a non-zero ideal of a commutative ring with identity. Is there any equivalent condition to the property that there exists a unique ideal maximal with respect to not containing $I$?\n\nFor example if $(R, m)$ is a local ring, then $m$ has this property if and only if $m$ is a principal ideal.",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R] (I : Ideal R), I ≠ ⊥ → I.FG →\n    ((∃! J : Ideal R, Maximal (fun K : Ideal R => ¬ I ≤ K) J) ↔\n      ∃ y : R, I = Ideal.span {y} ∧ ∀ a b : R, a + b ∣ y → a ∣ y ∨ b ∣ y)",
+  "solution": {
+    "problem_id": "mo-294690",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235539",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T15:47:14.878779+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:38:24Z"
+}

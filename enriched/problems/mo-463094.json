@@ -1,0 +1,36 @@
+{
+  "id": "mo-463094",
+  "title": "Existence of a almost increase $\\omega_1^{\\omega_1}$ sequence mod $[\\omega_1]^{<\\omega_1}$ with length $\\omega_2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/463094",
+  "module": "OMAStatements.S_mo_463094",
+  "file": "statements/mo-463094.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463094.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In my textbook, the author said that the sequence below is satisfied the requirement.\n$$\\text{For }\\alpha<\\omega_1,\\forall\\gamma<\\omega_1,g_\\alpha(\\gamma)=\\alpha, \\text{For }\\omega_1\\le\\alpha<\\omega_2,\\text{Let }h_\\alpha\\colon\\omega_1\\rightarrow\\alpha\\text{ is a bijection},\\forall\\gamma<\\omega_1,g_\\alpha(\\gamma)=\\operatorname{ot}(h_\\alpha[\\gamma])$$\not means the ordinal type of a ordinal number set under $\\in$ order.\n\nI want to ask why when $\\alpha\\ge\\omega_1,\\beta<\\alpha$, there is $g_\\alpha$ almost larger than $g_\\beta$ mod ideal $[\\omega_1]^{<\\omega_1}$.",
+  "lean": "theorem main : ∃ g : Ordinal.{0} → Ordinal.{0} → Ordinal.{0},\n    (∀ α, α < Ordinal.omega 2 → ∀ γ, γ < Ordinal.omega 1 → g α γ < Ordinal.omega 1) ∧\n    ∀ β α, β < α → α < Ordinal.omega 2 →\n      {γ : Ordinal.{0} | γ < Ordinal.omega 1 ∧ ¬ g β γ < g α γ}.Countable",
+  "solution": {
+    "problem_id": "mo-463094",
+    "handle": "Interne52105110",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235615",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T15:54:47.555019+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:38:16Z"
+}

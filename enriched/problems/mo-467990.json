@@ -1,0 +1,37 @@
+{
+  "id": "mo-467990",
+  "title": "What are compact manifolds such that GROWTH (of spheres volumes) is well approximated by the Gaussian normal distribution?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/467990",
+  "module": "OMAStatements.S_mo_467990",
+  "file": "statements/mo-467990.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467990.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider some compact Riemannian manifold $M$. Fix some point $p$.\nConsider a \"sub-sphere of radius $r$\" - i.e. set of points on distance $r$ from $p$.\nConsider growth function $g(r)$ to be volume of such submanifold.\n\nQuestion: What are the compact manifolds/(other metric spaces) such that growth is well approximated by the Gaussian normal distribution ?\n\nFor example is it true for homogeneous spaces for compact groups of large enough dimension ?\nFor submanifolds in such spaces defined by algebraic equations ? I.e. hypersurfaces in $CP^{n}$ with respect to standard Fubini-Study metric ? Is it related to positive curvature ?\n\nExample: Consider $M$ to be standard d-dimensional sphere $S^{d}$, take d=20 for example , growth is proportional $sin(r)^{d-1}$ which is well approximated by the Gaussian - see figure below. Examples for other $d$ can be found in : https://www.kaggle.com/code/alexandervc/gaussian-for-spheres (Thanks to Leonid Petrov for suggestion)\n\nAnother examples can be tori $T^d$, actually not only with Euclidian metric, but also for $L_1$-metric (Manhattan distance) - which can be seen as limit metric for the lattice distance (lattice step tends to zero).\n\nMotivation: …",
+  "lean": "theorem main : ∀ h : ℝ → ℝ, Continuous h → (∃ C : ℝ, ∀ x, |h x| ≤ C) →\n    Tendsto (fun d : ℕ =>\n      (∫ r in (0:ℝ)..π, h (√(d:ℝ) * (r - π / 2)) * sin r ^ (d - 1)) /\n        ∫ r in (0:ℝ)..π, sin r ^ (d - 1)) atTop\n      (𝓝 ((∫ x : ℝ, h x * exp (-(x ^ 2 / 2))) / ∫ x : ℝ, exp (-(x ^ 2 / 2))))",
+  "solution": {
+    "problem_id": "mo-467990",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235392",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T15:15:43.104695+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:38:30Z"
+}

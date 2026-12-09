@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2302.01446",
+  "title": "The Generic Failure of Lower-semicontinuity for the Linear Distortion Functional",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Complex Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2302.01446",
+  "module": "OMAStatements.S_arxiv_2302_01446",
+  "file": "statements/arxiv-2302.01446.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2302.01446.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Gehring and Iwaniec we show the jump up in the limit can be arbitrarily large and give conjecturally sharp bounds : for each $α<\\sqrt{2}$ there is ${f_{n}}\\to {f}$ locally uniformly with $f$ affine and \\[ α\\; \\limsup_{n\\to\\infty} H( {f_{n}}) < H( {f}) \\] We conjecture $\\sqrt{2}$ to be best possible.\n\nWe consider the convexity properties of distortion functionals, particularly the linear distortion, defined for homeomorphisms of domains in Euclidean $n$-spaces, $n\\geq 3$. The inner and outer distortion functionals are lower semi-continuous in all dimensions and so for the curve modulus or analytic definitions of quasiconformality it ifollows that if $ \\{ f_{n} \\}_{n=1}^{\\infty} $ is a sequence of $K$-quasiconformal mappings (here $K$ depends on the particular distortion functional but is the same for every element of the sequence) which converges locally uniformly to a mapping $f$, then this limit function is also $K$-quasiconformal.Despite a widespread belief that this was also true for the geometric definition of quasiconformality (defined through the linear distortion $H({f_{n}})$), T. Iwaniec gave a specific and surprising example to show that the linear distortion functional is not always lower semicontinuous on uniformly converging sequences of quasiconformal mappings. Here we show that this failure of lower semicontinuity …",
+  "lean": "theorem main :\n    ∀ (f : ℕ → Space → Space) (A : Space ≃L[ℝ] Space) (b : Space) (K : ℝ),\n      0 ≤ K →\n      (∀ n, IsOpenEmbedding (f n) ∧ boundedDistortion (f n)) →\n      (∀ K' > K, ∀ᶠ n in atTop, essentialDistortionLE (f n) K') →\n      TendstoLocallyUniformly f (fun x => A x + b) atTop →\n      essentialDistortionLE (fun x => A x + b) (2*K)",
+  "solution": {
+    "problem_id": "arxiv-2302.01446",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235626",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-09T15:54:47.551562+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:38:18Z"
+}

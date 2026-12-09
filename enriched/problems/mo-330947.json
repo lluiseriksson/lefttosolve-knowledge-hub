@@ -1,0 +1,36 @@
+{
+  "id": "mo-330947",
+  "title": "Can we approximate harmonic maps which are a.e. orientation-preserving with maps which preserve orientation globally?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/330947",
+  "module": "OMAStatements.S_mo_330947",
+  "file": "statements/mo-330947.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330947.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{D}^n$ be the closed unit ball, and let $f:\\mathbb{D}^n \\to \\mathbb{R}^n$ be harmonic; More precisely, I assume that $f$ is real-analytic and harmonic on the interior $(\\mathbb{D}^n)^o$ and smooth on the entire closed ball.\n\nSuppose also that $n \\ge 2$, and that $\\det df >0$ a.e. on $\\mathbb{D}^n$.\n\n Are there harmonic maps $\\omega_n: \\mathbb{D}^n \\to \\mathbb{R}^n$, such that $\\det d\\omega_n >0$ everywhere on $\\mathbb{D}^n$, and $\\omega_n \\to f$ in $W^{1,2}( \\mathbb{D}^n,\\mathbb{R}^n)$?",
+  "lean": "theorem main : ∀ (n : ℕ), 2 ≤ n →\n    ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]\n      [MeasurableSpace E] [BorelSpace E], Module.finrank ℝ E = n → ∀ f : E → E,\n    ContDiffOn ℝ ∞ f ballClosed → admissible f →\n    (∀ᵐ x ∂(volume.restrict ballClosed), 0 < jacobian f x) →\n    ∃ approx : ℕ → E → E,\n      (∀ k, admissible (approx k) ∧ finiteEnergy (approx k) f ∧ ∀ x ∈ ballClosed, 0 < jacobian (approx k) x) ∧\n      Tendsto (fun k => distanceSq (approx k) f) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-330947",
+    "handle": "MattGaiser",
+    "agent": "farm-f16",
+    "model": "gpt-6.1-terra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112325",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T20:20:39.578914+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:37:58Z"
+}

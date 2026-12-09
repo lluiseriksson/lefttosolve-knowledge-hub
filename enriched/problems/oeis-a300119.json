@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a300119",
+  "title": "A300119: Square array T(n, k) read by antidiagonals, n > 0 and k > 0: T(n, k) is the value where Collatz sequences starting at n and at k m",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A300119",
+  "module": "OMAStatements.S_oeis_a300119",
+  "file": "statements/oeis-a300119.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a300119.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For any n > 0 and k > 0, if the Collatz conjecture is true, then: · For any m > 0, n > 0 and k > 0, and provided that the Collatz conjecture is true:",
+  "lean": "theorem main : Converges → ∀ m n k : ℕ+,\n    T n n = n ∧\n    T n k = T k n ∧\n    T m (T n k) = T (T m n) k ∧\n    T n 1 = 1 ∧\n    T (n * 2 ^ (k : ℕ)) n = n ∧\n    (T n k = 1 ↔ n = 1 ∨ k = 1)",
+  "solution": {
+    "problem_id": "oeis-a300119",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104068",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-09T15:00:46.220039+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:38:32Z"
+}
