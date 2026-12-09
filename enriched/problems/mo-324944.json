@@ -1,0 +1,37 @@
+{
+  "id": "mo-324944",
+  "title": "Which cubic graphs can be orthogonally embedded in $\\mathbb R^3$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/324944",
+  "module": "OMAStatements.S_mo_324944",
+  "file": "statements/mo-324944.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-324944.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By an orthogonal embedding of a finite simple graph I mean an embedding in $\\mathbb R^3$ such that each edge is parallel to one of the three axis. To avoid trivialities, let's require that (the embeddings of) two edges may not have any points in common, except obviously a shared vertex. It is clear that orthogonal embeddings can only exist for triangle-free graphs, i.e. graphs of girth at least $4$.\n\nHere are examples of such embeddings for the Dodecahedral Graph (take a regular dodecahedron and \"flatten\" some edges to \"fit\" it onto one of the inscribed cubes), the Truncated Octahedral Graph and the Nauru Graph $GP(12,5)$. \n For the Nauru Graph, note that the plane drawing (credits to the Wolfram page) is indeed a projection of a lattice structure existing in $\\mathbb R^3$. (This would not be the case for the following plane drawing of $K_{3,3}$.) \n\nSuch an embedding of a triangle-free cubic graph should exist at least if the graph is planar, which should be easy to show by starting with a polyhedron embedded in $\\mathbb R^3$ and then \"flattening\" parts of that polyhedron in appropriate ways (like for the dodecahedron or the truncated octahedron above), though I have no idea how …",
+  "lean": "theorem main :\n    (∀ (V : Type) (G : SimpleGraph V) (f : V → Fin 3 → ℝ), IsOrthEmbedding G f →\n      ∀ p q : V, p ≠ q → ∀ a b c : V, a ≠ b → a ≠ c → b ≠ c →\n        G.Adj p a → G.Adj p b → G.Adj p c → G.Adj q a → G.Adj q b → G.Adj q c → False) ∧\n    (∀ k : ℕ, 2 ≤ k → ∀ f : ZMod (2 * k) → Fin 3 → ℝ, ¬ IsOrthEmbedding (mobiusLadder k) f)",
+  "solution": {
+    "problem_id": "mo-324944",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236013",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:15:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:27:11Z"
+}

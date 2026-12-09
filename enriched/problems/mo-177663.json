@@ -1,0 +1,36 @@
+{
+  "id": "mo-177663",
+  "title": "symmetric monoidal dagger endofunctor categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/177663",
+  "module": "OMAStatements.S_mo_177663",
+  "file": "statements/mo-177663.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-177663.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Take an arbitrary category $C$, and consider $End(C)$, any endofunctor category consisting of some or all endofunctors of $C$.\nI have several related questions:\n\n• What restrictions must we impose on the base category $C$ such that $End(C)$ has a symmetric monoidal product?\n\n• What restrictions must we impose on the functors $F \\in Ob(End(C))$ for $End(C)$ to have a symmetric monoidal product?\n\nI am also interested in the same two questions when we are interested in dagger compactness, ie, there is an endo functor $\\dagger : End(C) \\rightarrow End(C)$, where $\\dagger$ is identity on objects but flips all the natural transformations in $End(C)$, ie all its arrows. $\\dagger \\circ \\dagger = Id_{End(C)}$.\n\nI am trying to build Abramsky, Coecke's semantic category for quantum protocols (also Selinger's construction) in terms endofunctor categories on arbitrary base categories.",
+  "lean": "theorem main :\n    -- 1(a): Pointwise symmetric monoidal structure on End(C) for any symmetric monoidal C\n    (∀ C : SymMonCat,\n      ∃ E : SymMonCat,\n        ∃ (eObj : E.Obj ≃ Endofunctor C.toSmallCat),\n          (∀ F G : E.Obj, eObj (E.tensorObj F G) = ptTensorEndo C (eObj F) (eObj G)) ∧\n          eObj E.unit = constEndo C.toSmallCat C.unit ∧\n          ∀ F G : E.Obj, Nonempty (E.Hom F G ≃ NatTrans (eObj F) (eObj G))) ∧\n    -- 1(b): Coherent involutive commutativity of translation endofunctors under composition\n    (∀ (C : SymMonCat) (A B : C.Obj),\n      ∃ s : NatIso (compEndo (leftTensorEndo C A) (leftTensorEndo C B))\n                   (compEndo (leftTensorEndo C B) (leftTensorEndo C A)),\n        ∀ X : C.Obj, C.comp (s.hom.app X) (s.inv.app X) = C.id (C.tensorObj B (C.tensorObj A X)) ∧\n          ∀ Y : C.Obj, ∀ (f : C.Hom X Y),\n            C.comp (C.tensorHom (C.id B) (C.tensorHom (C.id A) f)) (s.hom.app X) =\n              C.comp (s.hom.app Y) (C.tensorHom (C.id A) (C.tensorHom (C.id B) f))) ∧\n    -- 1(c): Negative witness — composition on End(BoolDiscCat) is not symmetric\n    (∃ F G : Endofunctor BoolDiscCat, IsEmpty (NatTrans (compEndo F G) (compEndo G F))) ∧\n    -- 2(a): Negative witness — componentwise dagger fails naturality on non-dagger endofunctors\n    (∃ (F G : Endofunctor BoolPairDagCat.toSmallCat) (η : NatTrans F G),\n      ¬ (∀ {X Y : BoolPairDagCat.Obj} (f : BoolPairDagCat.Hom X Y),\n          BoolPairDagCat.comp (F.map f) (BoolPairDagCat.dag (η.app X)) =\n            BoolPairDagCat.comp (BoolPairDagCat.dag (η.app Y)) (G.map f))) ∧\n    -- 2(b): Positive — dagger symmetric monoidal structure on End_†(C) with componentwise †\n    (∀ C : DaggerSymMonCat,\n      ∃ E : DaggerSymMonCat,\n        ∃ (eObj : E.Obj ≃ DaggerEndofunctor C.toDaggerCat)\n          (eHom : ∀ F G : E.Obj, E.Hom F G ≃ NatTrans (eObj F).toEndofunctor (eObj G).toEndofunctor),\n          (∀ F G : E.Obj, eObj (E.tensorObj F G) = ptTensorDaggerEndo C (eObj F) (eObj G)) ∧\n          eObj E.unit = constUnitDaggerEndo C ∧\n          (∀ (F G : E.Obj) (η : E.Hom F G) (X : C.Obj),\n            (eHom G F (E.dag η)).app X = C.dag ((eHom F G η).app X))) ∧\n    -- 3(a): Positive — dagger compact closed structure on End_†(C) when C is unitary dagger compact\n    (∀ C : DaggerCompactCat, IsUnitaryDaggerCat C.toDaggerSymMonCat.toDaggerCat →\n      ∃ E : DaggerCompactCat,\n        ∃ (eObj : E.Obj ≃ DaggerEndofunctor C.toDaggerSymMonCat.toDaggerCat)\n          (eHom : ∀ F G : E.Obj, E.Hom F G ≃ NatTrans (eObj F).toEndofunctor (eObj G).toEndofunctor),\n          (∀ F G : E.Obj,\n            eObj (E.tensorObj F G) = ptTensorDaggerEndo C.toDaggerSymMonCat (eObj F) (eObj G)) ∧\n          eObj E.unit = constUnitDaggerEndo C.toDaggerSymMonCat ∧\n          (∀ (F G : E.Obj) (η : E.Hom F G) (X : C.Obj),\n            (eHom G F (E.dag η)).app X = C.dag ((eHom F G η).app X)) ∧\n          (∀ F : E.Obj, ∀ X : C.Obj, (eObj (E.dual F)).obj X = C.dual ((eObj F).obj X))) ∧\n    -- 3(b): Negative witness — without unitarity, ",
+  "solution": {
+    "problem_id": "mo-177663",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236122",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:19:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:27:27Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-377654",
+  "title": "Do Frobenius algebras have a lattice basis and what lattices do appear?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/377654",
+  "module": "OMAStatements.S_mo_377654",
+  "file": "statements/mo-377654.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377654.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be for simplicity be the field with two or three elements (or alternatively we could restrict to ideals containing only the field elements $-1$ or $1$ as coefficients).\nA (commutative) Frobenius algebra is here a finite dimensional $K$-algebra of the form $A=K[x_1,...,x_n]/I$ for $n \\geq 1$ where $I$ is an ideal of $K[x_1,...,x_n]$ contained in $J^2$ where $J=\\langle x_1,...,x_n\\rangle$ such that $A$ has a 1-dimensional socle (basically this means that there is a \"unique\" largest non-zero monomial modulo $I$).\n\nQuestion 1: Does $A$ have a canonical $K$-basis (containing the elements $1,x_1,...,x_n$) of monomials such that those monomials form a lattice under the canonical ordering of monomials?\n\nMaybe one has to restrict further on the algebra to obtain a nice (uniqueness) result.\nNote that the number of elements of the possible lattice is equal to the vector space dimension of the algebra.\n\nFor example the algebra $K[x_1,x_2]/(x_1^3-x_2^2,x_1 x_2)$ has the canonical basis $1, x_1,x_2,x_1^2,x_1^3 (=x_2^2)$ consisting of 5 elements and the resulting lattice is the pentagon lattice with the cover relations $1>x_1,$ $1>x_2$, $x_1>x_1^2$, $x_1^2>x_1^3$, …",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime], (p = 2 ∨ p = 3) →\n      ∀ (n : ℕ), 1 ≤ n →\n        ∀ (I : Ideal (MvPolynomial (Fin n) (ZMod p))),\n          I ≤ (varIdeal (ZMod p) n) ^ 2 →\n          FiniteDimensional (ZMod p) (MvPolynomial (Fin n) (ZMod p) ⧸ I) →\n          Module.finrank (ZMod p) (socle I) = 1 →\n          ∃ S : Set (Fin n →₀ ℕ),\n            (0 : Fin n →₀ ℕ) ∈ S ∧\n            (∀ i : Fin n, Finsupp.single i 1 ∈ S) ∧\n            IsMonomialLattice S ∧\n            LinearIndependent (ZMod p)\n              (fun m : S => Ideal.Quotient.mk I (monomial m.1 (1 : ZMod p))) ∧\n            Submodule.span (ZMod p)\n              (Set.range (fun m : S => Ideal.Quotient.mk I (monomial m.1 (1 : ZMod p)))) = ⊤",
+  "solution": {
+    "problem_id": "mo-377654",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225639",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T13:58:25.998118+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:26:32Z"
+}

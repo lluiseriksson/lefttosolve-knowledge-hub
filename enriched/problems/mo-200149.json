@@ -1,0 +1,37 @@
+{
+  "id": "mo-200149",
+  "title": "How can you see the minimal relations on a quiver from its bimodule resolution?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/200149",
+  "module": "OMAStatements.S_mo_200149",
+  "file": "statements/mo-200149.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-200149.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that you are given an algebra $KQ/I$, coming from a quiver Q, of finite global dimension. Suppose also that you know its minimal bimodule resolution over its enveloping algebra. Can you get a minimal set of relations on your algebra from this resolution? Or is there more assumptions needed on $KQ/I$ in which it is possible?\n\nThank you!",
+  "lean": "theorem main :\n    -- (1) Exact telescoping identity d_1(delta(r)) = r tensor e_v - e_u tensor r\n    (∀ (Q : FinQuiver) (u v : Fin Q.numVerts) (r : PPoly Q u v) (t : Term0 Q u v),\n      b0Coeff (d1 (foxDeriv r)) t = b0Coeff (boundary0 r) t) ∧\n    -- (2) Exact bimodule Leibniz rule on paths and polynomials\n    (∀ (Q : FinQuiver) (u v w : Fin Q.numVerts) (p : Path Q u v) (q : Path Q v w),\n      foxDerivPath (pathComp p q) =\n        rightMul1 (foxDerivPath p) q ++ leftMul1 p (foxDerivPath q)) ∧\n    (∀ (Q : FinQuiver) (u v w : Fin Q.numVerts) (p : Path Q u v) (r : PPoly Q v w)\n       (t : Term1 Q u w),\n      b1Coeff (foxDeriv (polyLeftMul p r)) t =\n        b1Coeff (leftMul1 p (foxDeriv r)) t +\n        (r.map (fun qc => qc.2 * b1Coeff (rightMul1 (foxDerivPath p) qc.1) t)).foldr (· + ·) 0) ∧\n    -- (3) Exact simple-module reduction & admissibility-minimality theorem\n    (∀ (Q : FinQuiver) (u v : Fin Q.numVerts) (r : PPoly Q u v) (a : Fin (Q.numArrs u v)),\n      simpRed1 (foxDeriv r) a = pCoeff r (Path.cons a (Path.nil v))) ∧\n    (∀ (Q : FinQuiver) (u v : Fin Q.numVerts) (r : PPoly Q u v),\n      IsAdmissiblePoly r → InRadBimod1 (foxDeriv r)) ∧\n    -- (4a) Finite global dimension positive witness: A_3 with relation a_01 * a_12\n    (∃ (r : PPoly quiverA3 ⟨0, by decide⟩ ⟨2, by decide⟩)\n       (t : Term1 quiverA3 ⟨0, by decide⟩ ⟨2, by decide⟩),\n      IsAdmissiblePoly r ∧ InRadBimod1 (foxDeriv r) ∧ b1Coeff (foxDeriv r) t ≠ 0) ∧\n    -- (4b) Infinite global dimension positive witness: Loop1 with relation x^2\n    (∃ (r : PPoly quiverLoop1 ⟨0, by decide⟩ ⟨0, by decide⟩)\n       (t : Term1 quiverLoop1 ⟨0, by decide⟩ ⟨0, by decide⟩),\n      IsAdmissiblePoly r ∧ InRadBimod1 (foxDeriv r) ∧ b1Coeff (foxDeriv r) t ≠ 0) ∧\n    -- (4c) Non-admissible counterexample: A_2 with linear relation a_01\n    (∃ (r : PPoly quiverA2 ⟨0, by decide⟩ ⟨1, by decide⟩),\n      ¬ InRadBimod1 (foxDeriv r))",
+  "solution": {
+    "problem_id": "mo-200149",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236120",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:19:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:27:24Z"
+}

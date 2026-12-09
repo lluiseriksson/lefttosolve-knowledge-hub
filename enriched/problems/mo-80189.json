@@ -1,0 +1,37 @@
+{
+  "id": "mo-80189",
+  "title": "Parametrizing derivations from the algebra of smooth functions on a manifold to its dual",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/80189",
+  "module": "OMAStatements.S_mo_80189",
+  "file": "statements/mo-80189.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-80189.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\Der}{\\operatorname{Der}}$\n$\\newcommand{\\Real}{{\\mathbb R}}$\n\n(Disclaimer: I fear this question may be a bit too basic for MO, but in my defence I have essentially zero differential geometry in my mathematical toolkit. In any case, it is the toy case of something I need in a stalled bit of research. If you think the question belongs elsewhere then let me know.)\n\nLet $M$ be a compact connected smooth oriented manifold -- I have in mind the case of a compact connected Lie group, but would like to avoid using the group structure for now. Let $A=C^\\infty(M)$ with its usual Fréchet algebra structure, and let $A'$ denote its strong dual. I am trying to understand the space $\\Der(A,A')$ of continuous derivations $A\\to A'$; more concretely, the space of all continuous bilinear forms $D: A\\times A \\to\\Real$ which satisfy\n$$ D(fg)(h)=D(g)(hf)+D(f)(gh) \\quad\\hbox{for all $f,g,h\\in A$.} $$\n\nIn particular: given $D$ as above, I would like to show there exists a continuous derivation $\\widetilde{D}: A\\to A$ and some $\\Psi\\in A'$ such that\n$$ D(a)(b) = \\Psi(b\\widetilde{D}(a)) \\quad\\hbox{for all $a,b\\in A$.} $$\n\nI suspect this can be deduced from e.g. the calculation of Hochschild …",
+  "lean": "theorem main :\n    ¬ ∀ D : (ℝ × ℝ → ℝ) → (ℝ × ℝ → ℝ) → ℝ,\n      -- `D` is bilinear on `A × A`\n      ((∀ f f' g, IsSmoothPer f → IsSmoothPer f' → IsSmoothPer g → D (f + f') g = D f g + D f' g) ∧\n        (∀ (c : ℝ) f g, IsSmoothPer f → IsSmoothPer g → D (c • f) g = c * D f g) ∧\n        (∀ f g g', IsSmoothPer f → IsSmoothPer g → IsSmoothPer g' → D f (g + g') = D f g + D f g') ∧\n        (∀ (c : ℝ) f g, IsSmoothPer f → IsSmoothPer g → D f (c • g) = c * D f g)) →\n      -- `D` is continuous\n      (∃ (k : ℕ) (C : ℝ), ∀ f g, IsSmoothPer f → IsSmoothPer g → ∀ M N : ℝ, Bd k f M → Bd k g N →\n        |D f g| ≤ C * M * N) →\n      -- the derivation identity `D(fg)(h) = D(g)(hf) + D(f)(gh)`\n      (∀ f g h, IsSmoothPer f → IsSmoothPer g → IsSmoothPer h →\n        D (f * g) h = D g (h * f) + D f (g * h)) →\n      -- the hoped-for conclusion: a continuous derivation `Dt : A → A` and a continuous `Ψ ∈ A'`\n      ∃ (Dt : (ℝ × ℝ → ℝ) → (ℝ × ℝ → ℝ)) (Ψ : (ℝ × ℝ → ℝ) → ℝ),\n        (∀ f, IsSmoothPer f → IsSmoothPer (Dt f)) ∧\n        (∀ f f', IsSmoothPer f → IsSmoothPer f' → Dt (f + f') = Dt f + Dt f') ∧\n        (∀ (c : ℝ) f, IsSmoothPer f → Dt (c • f) = c • Dt f) ∧\n        (∀ f g, IsSmoothPer f → IsSmoothPer g → Dt (f * g) = f * Dt g + g * Dt f) ∧\n        (∀ m : ℕ, ∃ (k : ℕ) (C : ℝ), ∀ f, IsSmoothPer f → ∀ M : ℝ, Bd k f M → Bd m (Dt f) (C * M)) ∧\n        (∀ f f', IsSmoothPer f → IsSmoothPer f' → Ψ (f + f') = Ψ f + Ψ f') ∧\n        (∀ (c : ℝ) f, IsSmoothPer f → Ψ (c • f) = c * Ψ f) ∧\n        (∃ (k : ℕ) (C : ℝ), ∀ f, IsSmoothPer f → ∀ M : ℝ, Bd k f M → |Ψ f| ≤ C * M) ∧\n        (∀ a b, IsSmoothPer a → IsSmoothPer b → D a b = Ψ (b * Dt a))",
+  "solution": {
+    "problem_id": "mo-80189",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236011",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:15:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:27:59Z"
+}

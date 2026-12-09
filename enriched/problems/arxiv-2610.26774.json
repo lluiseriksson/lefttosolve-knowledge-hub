@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2610.26774",
+  "title": "Weights of KZ motives and quantum groups",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2610.26774",
+  "module": "OMAStatements.S_arxiv_2610_26774",
+  "file": "statements/arxiv-2610.26774.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2610.26774.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We formulate conjectures relating the weight filtrations of KZ motives to structures in quantum-group representation theory, particularly tilting modules and the Jantzen and Andersen filtrations, and provide evidence for these conjectures.\n\nThe Knizhnik--Zamolodchikov (KZ) connection is defined on the constant bundle determined by $n$ finite-dimensional irreducible representations of a simple Lie algebra $\\mathfrak{g}$ and a nonzero complex parameter $κ$, over the configuration space of $n$ distinct points on the affine line. Work of Schechtman--Varchenko and Looijenga shows that, when $κ$ is rational, the resulting local systems admit natural motivic realizations, called KZ motives. The Kazhdan--Lusztig equivalence identifies the local systems underlying these motivic variations with certain representations of the pure braid group arising from the corresponding Lusztig quantum group at a root of unity. We formulate conjectures relating the weight filtrations of KZ motives to structures in quantum-group representation theory, particularly tilting modules and the Jantzen and Andersen filtrations, and provide evidence for these conjectures. Our methods use a new deformation of the representation ring that records the first moments of the weight filtration, together with Schmid's theorem on limiting mixed Hodge structures and …",
+  "lean": "theorem main : ∀ (K δ : ℕ), 1 ≤ δ → δ < K →\n    ∀ (N : ℕ) (A : Fin N → Fin N → ℤ),\n      (∀ p q r : Fin N, p < q → q < r → A p r = A p q + A q r) →\n      ∑ r : Fin N, (∏ p ∈ Finset.univ.filter (· < r), Q K δ (A p r + 1)) *\n          (∏ q ∈ Finset.univ.filter (r < ·), Q K δ (A r q)) =\n        ∑ r : Fin N, (∏ p ∈ Finset.univ.filter (· < r), Q K δ (A p r)) *\n          (∏ q ∈ Finset.univ.filter (r < ·), Q K δ (A r q + 1))",
+  "solution": {
+    "problem_id": "arxiv-2610.26774",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/37285#proofs/arxiv-2610.26774.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-09T13:43:35.451644+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:26:56Z"
+}

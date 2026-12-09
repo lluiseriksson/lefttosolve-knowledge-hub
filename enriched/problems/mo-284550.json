@@ -1,0 +1,37 @@
+{
+  "id": "mo-284550",
+  "title": "Evaluate $\\sum_{\\sigma} (2\\pi i)^{-n}\\oint \\frac{f_{\\sigma(1)}(u)\\dots f_{\\sigma_n(1)}(u)}{(u_2 - u_1)\\dots (u_n - u_{n-1})}du_1\\dots du_n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/284550",
+  "module": "OMAStatements.S_mo_284550",
+  "file": "statements/mo-284550.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-284550.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a probability theory paper I found this rather pleasant result:\n\n Theorem 4.1 Let $n \\geq 2$ and $f_1, \\dots, f_n : \\mathbb{C} \\to \\mathbb{C}$ be meromorphic with possible poles at $\\{ \\mathfrak{p}_1, \\dots, \\mathfrak{p}_n \\} $ Then we have identity\n $$ \\sum_{\\sigma \\in S^{cyc}(n)} \\frac{1}{(2\\pi \\mathbf{i})^n }\\oint \\dots \\oint \\frac{f_{\\sigma(1)}(u_1)\\dots f_{\\sigma_n(n)}(u_n) }{(u_2 - u_1)\\dots (u_n - u_{n-1})}\\;du_1 \\dots du_n\n= \\frac{1}{2\\pi \\mathbf{i} }\\oint f_1(u)\\dots f_n(u) du $$\n\nIt is proven with a lengthy induction process. The authors obtain the result they needed. I wondered if there is more conceptual argument (perhaps using divisors) and could this be generalized beyond cyclic permutations.\n\n• Interlacing adjacent levels of β-Jacobi corners processes Vadim Gorin, Lingfu Zhang\n\nIs there a name for when contour integrals simplify under permutation group action in this way?",
+  "lean": "theorem main : ∀ (n : ℕ) (r : Fin (n + 2) → ℝ), 0 < r 0 → StrictMono r →\n    ∀ (f : Fin (n + 2) → ℂ → ℂ),\n    (∀ i, ∃ c : ℤ →₀ ℂ, ∀ u : ℂ, u ≠ 0 → f i u = c.sum (fun m a => a * u ^ m)) →\n    ∀ ρ : ℝ, 0 < ρ →\n    (∑ s : Fin (n + 2), chainInt n r f (Equiv.addRight s)\n        = (2 * π * Complex.I)⁻¹ * ∮ u in C(0, ρ), ∏ k, f k u) ∧\n    (∑ σ : Equiv.Perm (Fin (n + 2)), chainInt n r f σ\n        = (Nat.factorial (n + 1) : ℂ) * ((2 * π * Complex.I)⁻¹ * ∮ u in C(0, ρ), ∏ k, f k u))",
+  "solution": {
+    "problem_id": "mo-284550",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236016",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:15:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:27:38Z"
+}

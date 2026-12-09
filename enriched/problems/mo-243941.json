@@ -1,0 +1,36 @@
+{
+  "id": "mo-243941",
+  "title": "Norm of projection onto functions of mean zero",
+  "source": "MathOverflow (not formalized)",
+  "kind": "unformalized",
+  "category": "unformalized",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 0,
+  "ref": "https://mathoverflow.net/questions/243941",
+  "module": "",
+  "file": "",
+  "line": 0,
+  "proofFile": "proofs/mo-243941.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a finite set and consider the space $\\ell^2(X;Y)$ of functions $\\zeta:X\\to Y$, where $Y$ is a fixed Banach space. It decomposes into a direct sum of constant function and its complement $\\ell_{2,0}(X;Y)$, the subspace of functions satisfying $$\\sum_{x\\in X} \\zeta(x)=0.$$\nThe projection $Q$ onto $\\ell^{2,0}(X;Y)$ is $$Q\\zeta(x)=\\zeta(x)-|X|^{-1}\\sum_{s\\in X} \\zeta(s).$$\nFor $Y$ a Hilbert space $Q$ is an orthogonal projection. \n\nQuestion: For which Banach spaces $Y$ does $Q$ have norm 1?",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-243941",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131006",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:19:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:27:18Z"
+}

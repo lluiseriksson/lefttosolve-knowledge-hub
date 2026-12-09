@@ -1,0 +1,37 @@
+{
+  "id": "mo-302981",
+  "title": "Categorical features of Hilbert spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/302981",
+  "module": "OMAStatements.S_mo_302981",
+  "file": "statements/mo-302981.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302981.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does the category of Hilbert spaces and bounded maps have any particular categorical feature which can be studied systematically?\n\nI mean, I know that it's a $*$-category, but it seems to have much more structure as an additive category: kernels, cokernels, sums, etc. However, it is not abelian nor exact.",
+  "lean": "theorem main :\n    ∀ {𝕜 : Type u} [RCLike 𝕜]\n    {H K : Type v} [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]\n    [NormedAddCommGroup K] [InnerProductSpace 𝕜 K] [CompleteSpace K]\n    (T : H →L[𝕜] K),\n    ∃ (L : Type v) (_ : NormedAddCommGroup L) (_ : InnerProductSpace 𝕜 L)\n      (_ : CompleteSpace L) (ι : L →L[𝕜] H),\n      T.comp ι = 0 ∧ (ContinuousLinearMap.adjoint ι).comp ι = 1 ∧\n      ∀ (X : Type v) [NormedAddCommGroup X] [InnerProductSpace 𝕜 X] [CompleteSpace X]\n        (f : X →L[𝕜] H), T.comp f = 0 → ∃! g : X →L[𝕜] L, ι.comp g = f",
+  "solution": {
+    "problem_id": "mo-302981",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224432",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T13:55:25.035003+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:26:47Z"
+}

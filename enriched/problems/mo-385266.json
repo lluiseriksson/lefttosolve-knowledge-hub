@@ -1,0 +1,37 @@
+{
+  "id": "mo-385266",
+  "title": "A question regarding base change of a smooth algebra via completion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/385266",
+  "module": "OMAStatements.S_mo_385266",
+  "file": "statements/mo-385266.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385266.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(R,m)$ be an excellent Noetherian local ring. Let $S$ be a smooth (i.e. $R \\rightarrow S$ is flat and has geometrically regular fibers) Noetherian $R$-algebra. Let $T$ be the $m S$-adic completion of $S$. Then by the universality of the tensor product construction, there is a natural map $\\hat{R} \\otimes_R S \\rightarrow T$. My question is: Does this map have to be flat?",
+  "lean": "theorem main :\n    ∀ (R : Type u) (S : Type v) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]\n      [CommRing S] [Algebra R S] [IsNoetherianRing S],\n      IsExcellentLocalRing R → RegularAlgebra R S → (comparisonMap R S).toRingHom.Flat",
+  "solution": {
+    "problem_id": "mo-385266",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228439",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:11:42.488396+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:27:53Z"
+}

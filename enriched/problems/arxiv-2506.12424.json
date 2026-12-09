@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2506.12424",
+  "title": "Layered tree-independence number and clique-based separators",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2506.12424",
+  "module": "OMAStatements.S_arxiv_2506_12424",
+  "file": "statements/arxiv-2506.12424.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2506.12424.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we conjecture that every fractionally tree-independence-number-fragile graph class has bounded independence degeneracy.\n\nMotivated by a question of Galby, Munaro, and Yang (SoCG 2023) asking whether every graph class of bounded layered tree-independence number admits clique-based separators of sublinear weight, we investigate relations between layered tree-independence number, weight of clique-based separators, clique cover degeneracy and independence degeneracy. In particular, we provide a number of results bounding these parameters on geometric intersection graphs. For example, we show that the layered tree-independence number is $\\mathcal{O}(g)$ for $g$-map graphs, $\\mathcal{O}(\\frac{r}{\\tanh r})$ for hyperbolic uniform disk graphs with radius $r$, and $\\mathcal{O}(1)$ for spherical uniform disk graphs with radius $r$. Our structural results have algorithmic consequences. In particular, we obtain a number of subexponential or quasi-polynomial-time algorithms for weighted problems such as \\textsc{Max Weight Independent Set} and \\textsc{Min Weight Feedback Vertex Set} on several geometric intersection graphs. Finally, we conjecture that every fractionally tree-independence-number-fragile graph class has bounded independence degeneracy.",
+  "lean": "theorem main :\n    ∀ C : ∀ n : ℕ, SimpleGraph (Fin n) → Prop,\n      FractionallyTreeIndependenceFragile C →\n        ∃ k : ℕ, ∀ n (G : SimpleGraph (Fin n)), C n G →\n          IndependenceDegeneracyAtMost G k",
+  "solution": {
+    "problem_id": "arxiv-2506.12424",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235965",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-09T17:11:41.461822+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:26:22Z"
+}

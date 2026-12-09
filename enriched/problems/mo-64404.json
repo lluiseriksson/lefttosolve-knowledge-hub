@@ -1,0 +1,36 @@
+{
+  "id": "mo-64404",
+  "title": "Is there some short formula for the \"defect\" of Hilbert function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/64404",
+  "module": "OMAStatements.S_mo_64404",
+  "file": "statements/mo-64404.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-64404.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X\\subset\\Bbb P^n_{\\Bbb C}$ be a connected, Cohen Macaulay sub-scheme. (Possibly singular, reducible or non-reduced.) For $k\\gg0$ the numbers $h^0(\\mathcal{O}_X(k))$ depend polynomially on $k$. Denote this polynomial by $P(k):\\stackrel{k\\gg0}{=}h^0(\\mathcal{O}_X(k))$ .\n\nWhat is the geometric meaning of the \"total defect\" $\\sum_{k\\ge0}\\Big(h^0(\\mathcal{O}_X(k))-P(k)\\Big)$?\n\ne.g. if $X\\subset\\Bbb P^n_{\\Bbb C}$ is a hypersurface of degree $d$ then this total defect is ${d\\choose{n}}$, which can be interpreted in various ways. (Arithmetic genus, Euler characteristic etc.) Similarly for complete intersections. Is there some general statement? A reference?\n\nI guess this defect is constant under flat deformations of $X$ in $\\Bbb P^n$, and I'm interested in the smoothable case. So probably can assume $X$ smooth? (Does this help?)\n\nupd. (I guess it helps.) In my case the embedding of $X$ is projectively normal. (Alternatively, $\\mathcal{O}_X(k)$ is normally generated.)",
+  "lean": "theorem main : ∀ n d : ℕ, 2 ≤ n → 1 ≤ d → ∀ N : ℕ, d ≤ N →\n    ∑ k ∈ Finset.range N, (HF n d k - P n d k) = (d.choose n : ℚ)",
+  "solution": {
+    "problem_id": "mo-64404",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/37118#proofs/mo-64404.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T13:42:19.317274+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:27:03Z"
+}

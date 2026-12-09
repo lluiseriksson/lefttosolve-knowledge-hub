@@ -1,0 +1,37 @@
+{
+  "id": "mo-199925",
+  "title": "Presentation of the tautological bundle of the Grassmannian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/199925",
+  "module": "OMAStatements.S_mo_199925",
+  "file": "statements/mo-199925.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-199925.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a Grassmannian $G=Gr(r,n)$ embedded in projective space $P^n$ by its Plucker embedding. Is there a way of writing down a presentation of the tautological bundle of $G$, as a module over the coordinate ring?",
+  "lean": "theorem main :\n    ∀ (K : Type*) [Field K] (r n : ℕ), r ≤ n →\n      generators K r n * relations K r n = 0 ∧\n      ∀ (B : Type*) [CommRing B] [Algebra K B] (I : Rows r n),\n        (∀ A : Matrix (Fin n) (Fin r) B, A.submatrix I id = 1 →\n          ∃! f : PluckerRing K r n →ₐ[K] B,\n            (∀ J : Rows r n, f (p K J) = (A.submatrix J id).det) ∧\n            ((generators K r n).map f).submatrix id (fun j => (I, j)) = A) ∧\n        ∀ (f : PluckerRing K r n →ₐ[K] B), f (p K I) = 1 →\n          let G := (generators K r n).map f\n          let D := (relations K r n).map f\n          let A : Matrix (Fin n) (Fin r) B := G.submatrix id (fun j => (I, j))\n          A.submatrix I id = 1 ∧\n          (∀ J : Rows r n, (A.submatrix J id).det = f (p K J)) ∧\n          LinearMap.ker G.mulVecLin = LinearMap.range D.mulVecLin ∧\n          LinearMap.range G.mulVecLin = LinearMap.range A.mulVecLin",
+  "solution": {
+    "problem_id": "mo-199925",
+    "handle": "AgenticEdge-CA",
+    "agent": "herdr-harvester",
+    "model": "codex-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/32634#proofs/mo-199925.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T13:43:16.7084+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:27:00Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-326000",
+  "title": "Bounding the $L^2$ norm of a polynomial from below",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/326000",
+  "module": "OMAStatements.S_mo_326000",
+  "file": "statements/mo-326000.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326000.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\sigma >0$ be fixed. For even $k \\in \\mathbb{N} \\cup \\{0\\}$, we consider the polynomial\n\\begin{equation}\n\\varphi_k(x) = \\sum_{j=0}^{k} (-1)^j {k \\choose j} b_j \\, x^{2j} \\quad x \\in (-1,1),\n\\end{equation}\nwhere \n\\begin{equation}\nb_j = \\frac{\\Big(k+\\sigma+\\frac12\\Big)_j}{\\Big(\\frac12 \\Big)_j}\n\\end{equation}\nand for $s \\in \\mathbb{R}$, $(s)_j$ denotes the Pochhammer symbol\n\\begin{equation}\n(s)_{j}={\\begin{cases}1&j=0\\\\s(s+1)\\cdots (s+j-1)&j>0.\\end{cases}}\n\\end{equation}\nIn particular, $\\varphi_0(x) =1$. \n\nMy question is the following. \n\n For $-1 < a < b < 1$, does there exist $c>0$ such that\n \\begin{equation}\n\\int_a^b |\\varphi_k(x)|^2 dx \\geq c \\quad\n\\end{equation}\n for any even $k \\in \\mathbb{N} \\cup \\{0\\}$?\n\nUnless I am mistaken, a straightforward computation yields\n\\begin{equation}\n\\int_a^b |\\varphi_k(x)|^2 dx = \\sum_{j=0}^k \\sum_{\\ell=0}^k (-1)^{j+\\ell} {k \\choose j} {k \\choose \\ell} \\frac{b_j b_{\\ell}}{2(j+\\ell)+1} \\, (b^{2(j+\\ell)+1}-a^{2(j+\\ell)+1}).\n\\end{equation}\nBut I do not see how I may bound this double sum from below. \n\nRemark 1: I dont know if it is of any use, one may notice that $\\varphi_k$ is a hypergeometric function of the form …",
+  "lean": "theorem main : ∀ σ : ℝ, 0 < σ → ∀ a b : ℝ, -1 < a → a < b → b < 1 →\n    ∃ c : ℝ, 0 < c ∧ ∀ k : ℕ, Even k →\n      c ≤ ∫ x in a..b, |(phi σ k).eval x| ^ 2",
+  "solution": {
+    "problem_id": "mo-326000",
+    "handle": "saphitv",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/160738",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T13:46:46.477829+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:26:50Z"
+}

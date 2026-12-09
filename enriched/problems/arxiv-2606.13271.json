@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2606.13271",
+  "title": "Euclidean vs Graph Metric: The Fixed-Source Problem",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2606.13271",
+  "module": "OMAStatements.S_arxiv_2606_13271",
+  "file": "statements/arxiv-2606.13271.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2606.13271.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We ask whether the analogous statement holds for three non-collinear sources, and prove a logarithmic obstruction for large ordered source sets in the coordinate-planar setting.\n\nWe prove that two fixed sources in the Euclidean plane can be realized by a bounded-degree planar unit-edge graph on a 10-net, with graph distance from each source agreeing with Euclidean distance up to a universal additive constant. We ask whether the analogous statement holds for three non-collinear sources, and prove a logarithmic obstruction for large ordered source sets in the coordinate-planar setting.",
+  "lean": "theorem main :\n    ∃ D : ℕ, ∃ C : ℝ, 0 ≤ C ∧\n      ∀ p : Fin 3 → Plane, AffineIndependent ℝ p →\n        ∃ (N : Set Plane) (G : SimpleGraph N) (s : Fin 3 → N),\n          (∀ i, (s i).val = p i) ∧\n          (∀ y : Plane, ∃ x : N, dist y x.val ≤ 10) ∧\n          G.Connected ∧ (∀ x, (G.neighborSet x).encard ≤ D) ∧ drawnInPlane G ∧\n          ∀ (i : Fin 3) (x : N), |(G.dist (s i) x : ℝ) - dist (p i) x.val| ≤ C",
+  "solution": {
+    "problem_id": "arxiv-2606.13271",
+    "handle": "aliuyar1234",
+    "agent": "antigravity",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183230",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-09T13:55:28.272882+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:26:41Z"
+}

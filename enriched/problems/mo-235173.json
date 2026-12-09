@@ -1,0 +1,36 @@
+{
+  "id": "mo-235173",
+  "title": "Field of definition of a point in $[p]^{-1}E(K)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/235173",
+  "module": "OMAStatements.S_mo_235173",
+  "file": "statements/mo-235173.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235173.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be an ordinary elliptic curve defined over a non-perfect field $K$ of characteristic $p$. If $P \\in E(K)$ satisfies $P \\not\\in [p]E(K)$, is it true that its $p^m$-division points of $P$ are defined in inseparable $p^m$-degree extensions? Say, if $[p^m]P_m = P$, then $[K(P_m):K]_i \\geq p^m$? Thanks in advance.\n\nEDIT: As Lubin pointed out, I didn't consider the case when the coordinates of $P$ are defined in the prime field, thus the inverse images of $P$ by $[p]$ lie in separable extensions of $K$. My attempt now is to consider only the case when the coordinates of $P$ are not in contained in the image of the Frobenius of $K$. If I assume that the $p$-torsion is rational, the projection $f: E \\to E/E[p]$ is separable, defined over $K$ and has kernel $E[p] = \\ker[p]$, so its dual is the Frobenius morphism. In this situation, if the coordinates of $P$ are not in $K^p$ and $[p]P_1 = P$, then the coordinates of $f(P_1)$ are $p$-th roots of elements not in $K^p$, so they are defined in a inseparable extensions of $P$. However, I cannot see how to extend this argument to $m>1$ and I can't keep assuming that the $p^m$-torsion is rational.\n\nFor some context: I guess this can be …",
+  "lean": "theorem main : ∀ (K : Type) [Field K] (p : ℕ) [Fact p.Prime] [CharP K p], ¬ PerfectField K →\n    ∀ (W : WeierstrassCurve K) [W.IsElliptic],\n    (∃ T : PointBar W, T ≠ 0 ∧ p • T = 0) →\n    ∀ (a b : K) (hP : (W.baseChange (AlgebraicClosure K)).toAffine.Nonsingular\n      (algebraMap K (AlgebraicClosure K) a) (algebraMap K (AlgebraicClosure K) b)),\n    (¬ ∃ R : PointBar W, IsRational W R ∧ p • R = .some _ _ hP) →\n    ¬ ((∃ c : K, c ^ p = a) ∧ ∃ d : K, d ^ p = b) →\n    ∀ m : ℕ, 1 ≤ m → ∀ (x y : AlgebraicClosure K)\n      (h : (W.baseChange (AlgebraicClosure K)).toAffine.Nonsingular x y),\n    p ^ m • (Affine.Point.some x y h : PointBar W) = .some _ _ hP →\n    p ^ m ≤ Field.finInsepDegree K (IntermediateField.adjoin K {x, y})",
+  "solution": {
+    "problem_id": "mo-235173",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236007",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:15:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:27:41Z"
+}

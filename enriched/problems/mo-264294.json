@@ -1,0 +1,37 @@
+{
+  "id": "mo-264294",
+  "title": "Does twisted arrows commute with the simplicial nerve construction?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/264294",
+  "module": "OMAStatements.S_mo_264294",
+  "file": "statements/mo-264294.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264294.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{C}$ be a simplicial category, and let $N(\\mathcal{C})$ be its simplicial nerve. We can form the category of twisted arrows as a simplicial category $TwArr(\\mathcal{C})$\n\nNow Lurie's Higher Algebra gives the construction of Twisted Arrows for a quasi-category, $X$, $\\mathrm{TwArr}(X)$. \n\nIt is fairly clear to see that we get a map $N(TwArr(\\mathcal{C}))\\to \\mathrm{TwArr}(N(\\mathcal{C}))$. When, if ever, is this map an equivalence of quasicategories?\nIn Higher Algebra Lurie shows this to be true for ordinary categories, but I can't find a reference in the literature for simplicial categories.",
+  "lean": "theorem main :\n    (∀ C : SmallCat, Nonempty (SSetIso (nerve (twArrCat C)) (simpTwArr (nerve C)))) ∧\n    (∀ (C : SimpCat1), IsDiscreteSimpCat C →\n      ∀ {X Y X' Y' : C.Obj} (f : (C.Map X Y).V) (g : (C.Map X' Y').V),\n        Nonempty (StrictTwHom C f g ≃ HtpyTwHom C f g)) ∧\n    ((StrictTwHom intervalSimpCat (X := false) (Y := true) (X' := false) (Y' := true) false true → False) ∧\n     Nonempty (HtpyTwHom intervalSimpCat (X := false) (Y := true) (X' := false) (Y' := true) false true) ∧\n     ¬ (∀ y : HtpyTwHom intervalSimpCat (X := false) (Y := true) (X' := false) (Y' := true) false true,\n          ∃ x : StrictTwHom intervalSimpCat (X := false) (Y := true) (X' := false) (Y' := true) false true,\n            strictToHtpy intervalSimpCat x = y)) ∧\n    (∃ (f g : TwObj arrowCat) (_ : TwHom f g), f ≠ g)",
+  "solution": {
+    "problem_id": "mo-264294",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236121",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:19:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:27:30Z"
+}

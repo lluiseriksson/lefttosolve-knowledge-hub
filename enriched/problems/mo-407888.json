@@ -1,0 +1,36 @@
+{
+  "id": "mo-407888",
+  "title": "CW structure on $\\mathrm{PU}(3)$/Heisenberg group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/407888",
+  "module": "OMAStatements.S_mo_407888",
+  "file": "statements/mo-407888.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-407888.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\SU{SU}\\DeclareMathOperator\\PU{PU}$Consider the quotient space $\\PU(3)/H=\\SU(3)/G_{81}$ where\n\n• $H$ is the Heisenberg group of order 27\n\n• $G_{81}$ is the No. 9 group of order 81 (see https://groupprops.subwiki.org/wiki/SmallGroup(81,9)) which can be realized as a subgroup of $\\SU(3)$, hence acts on $\\SU(3)$ via left multiplication.\n\nNamely,\n$$G_{81}=\\langle a,b,c\\mid a^3=b^3=c^9=1,[a,c]=1,[a,b]=c^{-3},[b,c]=a^{-1}\\rangle$$\nwhere $a=\\left(\\begin{array}{ccc}1&&\\\\&\\zeta_3&\\\\&&\\zeta_3^2\\end{array}\\right)$,\n$b=\\left(\\begin{array}{ccc}&1&\\\\&&1\\\\1&&\\end{array}\\right)$,\nand\n$c=\\left(\\begin{array}{ccc}\\zeta_9&&\\\\&\\zeta_9&\\\\&&\\zeta_9^{-2}\\end{array}\\right)$.\n\nQuestion: What is the CW structure of the space $\\PU(3)/H=\\SU(3)/G_{81}$?\n\n(Thank you for your comments/references/answers. Add: The goal is simply to construct a CW structure on SU(3) such that the cells are sent to cells under the group action of G_{81}, so one can further calculate the cohomology of the space SU(3)/G_{81} with twisted coefficients.)\n\nEdit:\n\nAs some background, one of our goals here is to understand the Schwarz genus of the degree 9 cover $PU(3)/\\langle c\\rangle\\to PU(3)/H$. In particular, we …",
+  "lean": "theorem main :\n    a ∈ Matrix.specialUnitaryGroup (Fin 3) ℂ ∧ b ∈ Matrix.specialUnitaryGroup (Fin 3) ℂ ∧\n      c ∈ Matrix.specialUnitaryGroup (Fin 3) ℂ ∧\n      a ^ 3 = 1 ∧ b ^ 3 = 1 ∧ c ^ 9 = 1 ∧ a * c = c * a ∧\n      a * b * a⁻¹ * b⁻¹ = c⁻¹ ^ 3 ∧ b * c * b⁻¹ * c⁻¹ = a⁻¹",
+  "solution": {
+    "problem_id": "mo-407888",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/37286#proofs/mo-407888.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T13:43:38.084714+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:26:53Z"
+}

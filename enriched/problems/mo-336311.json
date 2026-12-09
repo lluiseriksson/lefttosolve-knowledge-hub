@@ -1,0 +1,36 @@
+{
+  "id": "mo-336311",
+  "title": "Specialization of an irreducible polynomial and monogeneous ring of integers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/336311",
+  "module": "OMAStatements.S_mo_336311",
+  "file": "statements/mo-336311.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-336311.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P\\in\\mathbb{Q}[X_1,\\ldots,X_n][T]$ be an irreducible polynomial, which is monic in $T$ of degree $d\\geq 1$.\n\nFor $x=(x_1,\\ldots,x_n)\\in \\mathbb{Q}^n$, let $P_x=P(x_1,\\ldots,x_n,T)$. \n\nIt is well-known that there the set $U$ of $x\\in\\mathbb{Q}^n$ such that $P_x$ is irreducible is Zariski dense. For $x\\in U$, let $\\alpha_x\\in\\mathbb{C}$ be any root of $P_x$.\n\nQuestion. Can we choose $x\\in U$ and $a\\in\\mathbb{Z}$ such that the ring of integers of $\\mathbb{Q}(a\\alpha_x)(=\\mathbb{Q}(\\alpha_x))$ is $\\mathbb{Z}[a\\alpha_x]$ ?\n\nIn fact, it is known that $U\\cap\\mathbb{Z}^n$ is infinite, so another variant of the question would be:\n\nQuestion'. If $P\\in\\mathbb{Z}[X_1,\\ldots,X_n][T]$ (and satisfies the assumptions above), can we choose $x\\in U \\cap\\mathbb{Z}^n$ such that the ring of integers of $\\mathbb{Q}(\\alpha_x)$ is $\\mathbb{Z}[\\alpha_x]$ ?\n\nI have no intuition whatsoever of what the answer could be.\n\nI know that the answer is yes for the generic polynomial $T^d+X_{d-1}T^{d-1}+\\cdots+X_1T+X_0$ (take $x=(rad(d),0,\\ldots,0)\\in\\mathbb{Z}^d$, where $rad(d)$ is the product of the distinct prime divisors of $d$)\n\nI really doubt the answer is yes in general, but I would be extremely happy if …",
+  "lean": "theorem main :\n ∃ P : (ℚ[X])[X], P.Monic ∧ P.natDegree = 2 ∧ Irreducible P ∧\n (∃ Q : (ℤ[X])[X], Q.map (Polynomial.mapRingHom (Int.castRingHom ℚ)) = P) ∧\n (∀ x : ℚ, let p := P.map (Polynomial.evalRingHom x)\n   Irreducible p ∧ ∀ α : ℂ, (p.map (algebraMap ℚ ℂ)).IsRoot α →\n   ∀ a : ℤ, a ≠ 0 → ∃ β : ℂ,\n     β ∈ IntermediateField.adjoin ℚ ({(a : ℂ) * α} : Set ℂ) ∧\n     IsIntegral ℤ β ∧ β ∉ Algebra.adjoin ℤ ({(a : ℂ) * α} : Set ℂ))",
+  "solution": {
+    "problem_id": "mo-336311",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228868",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T13:58:25.662838+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:26:35Z"
+}
