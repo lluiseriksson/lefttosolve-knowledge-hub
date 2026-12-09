@@ -1,0 +1,36 @@
+{
+  "id": "mo-334720",
+  "title": "Fundamental group of formal punctured disc and punctured affine line",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/334720",
+  "module": "OMAStatements.S_mo_334720",
+  "file": "statements/mo-334720.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334720.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On a course that ended some time ago, I was handed the following problem:\n\n Problem: Compute $\\pi_1^{ét} (\\mathbb{A}^1_{\\mathbb C} \\setminus \\{ 0 \\}, \\overline x)$.\n\n Hint: Find all finite algebraic extensions of $\\mathbb{C}((t))$.\n\nIt's easy to compute the absolute Galois group of $\\mathbb{C}((t))$. Also, I know there are at least two different ways to compute $\\pi_1^{ét} (\\mathbb{A}^1_{\\mathbb C} \\setminus \\{ 0 \\})$:\n\n• by using the comparison with the profinite completion of the topological fundamental group,\n\n• by using Hurwitz formula (cf. here).\n\nHowever, I wonder, if it is possible to formally finish this proof using the above hint. \n\n Question: is it possible to show directly that $\\mathbb{A}^1_{\\mathbb C} \\setminus \\{ 0 \\}$ and $\\DeclareMathOperator{\\Spec}{Spec} \\Spec \\mathbb{C}((t))$ have the same étale fundamental group?\n\nThe intuition is clear: $\\DeclareMathOperator{\\Spec}{Spec} \\Spec \\mathbb{C}((t)) = \\Spec \\mathbb C[[t]] \\setminus \\{ (t) \\}$ is a \"formal\" punctured disc and thus should \"morally\" have the same homotopy type as $\\mathbb{A}^1_{\\mathbb C} \\setminus \\{ 0 \\}$. But is it possible to formalize this intuition (possibly even using some higher machinery from …",
+  "lean": "theorem main :\n    (∀ n : ℕ, n ≠ 0 → Irreducible ((Polynomial.X : ℂ⸨X⸩[X]) ^ n - Polynomial.C tt)) ∧\n    (∀ (L : Type) [Field L] [Algebra ℂ⸨X⸩ L] [FiniteDimensional ℂ⸨X⸩ L],\n      Nonempty (L ≃ₐ[ℂ⸨X⸩]\n        AdjoinRoot ((Polynomial.X : ℂ⸨X⸩[X]) ^ (Module.finrank ℂ⸨X⸩ L) - Polynomial.C tt)))",
+  "solution": {
+    "problem_id": "mo-334720",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235047",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T14:39:35.557075+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:13:49Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2502.11805",
+  "title": "Empirical plunge profiles of time-frequency localization operators",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Functional Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2502.11805",
+  "module": "OMAStatements.S_arxiv_2502_11805",
+  "file": "statements/arxiv-2502.11805.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2502.11805.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For time-frequency localization operators, related to the short-time Fourier transform, with symbol $RΩ$, we work out the exact large $R$ eigenvalue behavior for rotationally invariant $Ω$ and conjecture that the same relation holds for all scaled symbols $R Ω$ as long as the window is the standard Gaussian. Specifically, we conjecture that the $k$-th eigenvalue of the localization operator with symbol $RΩ$ converges to $\\frac{1}{2}\\operatorname{erfc}\\big( \\sqrt{2π}\\frac{k-R^2|Ω|}{R|\\partial Ω|} \\big)$ as $R \\to \\infty$.\n\nFor time-frequency localization operators, related to the short-time Fourier transform, with symbol $RΩ$, we work out the exact large $R$ eigenvalue behavior for rotationally invariant $Ω$ and conjecture that the same relation holds for all scaled symbols $R Ω$ as long as the window is the standard Gaussian. Specifically, we conjecture that the $k$-th eigenvalue of the localization operator with symbol $RΩ$ converges to $\\frac{1}{2}\\operatorname{erfc}\\big( \\sqrt{2π}\\frac{k-R^2|Ω|}{R|\\partial Ω|} \\big)$ as $R \\to \\infty$. To support the conjecture, we compute the eigenvalues of discrete frame multipliers with various symbols using LTFAT and find that they agree with the behavior of the conjecture to a large degree.",
+  "lean": "theorem main :\n    ∀ Ω : Set ℂ, Ω.Nonempty → IsCompact Ω → closure (interior Ω) = Ω →\n      0 < μH[1] (frontier Ω) → μH[1] (frontier Ω) ≠ ⊤ →\n      ∃ C R₀ : ℝ, 0 < C ∧ 0 < R₀ ∧ ∀ R : ℝ, R₀ ≤ R → ∀ k : ℕ,\n        |eigenvalue ((fun z : ℂ => (R : ℂ) * z) '' Ω) k -\n          (1 / 2 : ℝ) * erfc (Real.sqrt (2 * Real.pi) *\n            ((k : ℝ) - R ^ 2 * (volume Ω).toReal) /\n            (R * (μH[1] (frontier Ω)).toReal))| ≤ C / R",
+  "solution": {
+    "problem_id": "arxiv-2502.11805",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235173",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-09T14:07:43.882507+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:14:03Z"
+}

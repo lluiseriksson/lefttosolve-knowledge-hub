@@ -1,0 +1,36 @@
+{
+  "id": "mo-133908",
+  "title": "descent for formally smooth maps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/133908",
+  "module": "OMAStatements.S_mo_133908",
+  "file": "statements/mo-133908.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-133908.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:X\\rightarrow Y$ a morphism between schemes and $Y'\\rightarrow Y$ a fpqc morphism\nsuch that the base change $f'$ of $f$ to $Y'$ is formally smooth, does it imply that $f$ is formally smooth?",
+  "lean": "theorem main :\n    ∀ (X Y Y' : Scheme.{u}) (f : X ⟶ Y) (g : Y' ⟶ Y),\n      Presieve.singleton g ∈ Scheme.fpqcPrecoverage Y →\n      FormallySmooth (pullback.snd f g) → FormallySmooth f",
+  "solution": {
+    "problem_id": "mo-133908",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225565",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:07:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:14:15Z"
+}

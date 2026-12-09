@@ -1,0 +1,36 @@
+{
+  "id": "mo-140202",
+  "title": "Self-adjointness of a perturbed quantum mechanical Hamiltonian specified in an infinite matrix form",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/140202",
+  "module": "OMAStatements.S_mo_140202",
+  "file": "statements/mo-140202.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-140202.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider an operator $H$ on the Hilbert space $\\ell_2$ given as an infinite matrix with two pieces, one diagonal and one arbitrary:\n$H_{ij}=E_i\\delta_{ij}+V_{ij}$. This has a physical meaning in quantum mechanics: I am considering a perturbed Hamiltonian $H=H_0+V$ in the basis of eigenvectors of $H_0$; $E_i$ are the eigenvalues of $H_0$ (assumed known and forming an increasing sequence tending to $+\\infty$, so that $H_0$ is unbounded) and $V_{ij}$ are matrix elements of $V$ in this basis.\n\nI am interested in two questions.\n\n(1) What are conditions on $V_{ij}$ guaranteeing that $H$ be self-adjoint?\n\nI am familiar with the discussion in Reed and Simon vol.2 about the self-adjointness of various Schroedinger operators. But there $H_0$ is usually the Laplacian or the harmonic oscillator Hamiltonian, and $V$ is a potential. I would be interested in criteria for more general Hamiltonians given as matrices as above. \n\n(2) Consider a truncation of H of the form: $H_N=P_N H P_N$ where $P_N$ is the projector on the subspace spanned by the first $N$ eigenvectors of $H_0$ (i.e. restrict indices $i,j$ to run from $1$ to $N$). What are conditions guaranteeing that for $N\\to\\infty$ the …",
+  "lean": "theorem main : ∀ (E : ℕ → ℝ) (V : dom E →ₗ[ℂ] L2) (a b : ℝ), 0 ≤ a → a < 1 → 0 ≤ b →\n    (∀ x : dom E, ‖V x‖ ≤ a * ‖H0 E x‖ + b * ‖(x : L2)‖) →\n    (∀ x y : dom E, inner ℂ (V x) (y : L2) = inner ℂ (x : L2) (V y)) →\n    IsSelfAdjoint (LinearPMap.mk (dom E) (H0 E + V) : L2 →ₗ.[ℂ] L2)",
+  "solution": {
+    "problem_id": "mo-140202",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233703",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T08:32:59.455072+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:13:31Z"
+}

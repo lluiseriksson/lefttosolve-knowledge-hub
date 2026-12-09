@@ -1,0 +1,37 @@
+{
+  "id": "mo-209676",
+  "title": "Vanishing of finite difference operators by composition under a cyclic condition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/209676",
+  "module": "OMAStatements.S_mo_209676",
+  "file": "statements/mo-209676.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-209676.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider $n$ finite difference operators $D_1, \\ldots, D_n$\nacting on real-valued functions $f_1 (y), \\ldots , f_n (y)$ \nof a variable $y$, with the following properties:\n\n(i) $D_i f_i (y) = 0$ for all $y$ and $i=1,\\ldots , n$, \n\n(ii) Commutation relation: $D_i D_j = D_j D_i$ for all $i,j=1,\\ldots , n$, \n\n(iii) Finite difference product rule:\n$$\n D_i ( fg ) = f D_i g + g D_i f + D_i f D_i g, \\qquad\n i=1,\\ldots , n. \n$$ \n(iv) Cyclic vanishing condition:\n$$ \n( D_{i_1} f_{i_2} ) \\times ( D_{i_2} f_{i_3} ) \\times \\cdots \\times ( D_{i_{m-1}} f_{i_m} ) \\times ( D_{i_m} f_{i_1} ) = 0, \n$$ \n for all sequences $i_1,\\ldots ,i_m \\in \\{ 1, \\ldots , n \\}$ \n and all $m \\geq 1$. \n\nWe would like to prove that\n$$ \n{\\bf D_1 \\cdots D_n ( f_1 \\cdots f_n ) = 0} \\qquad \\qquad (1) \n$$ \n for all $n\\geq 1$.\n The cases $n=1,2,3$ are treated below by hand computation.\n\nMore generally, can (1) be proved for all $n\\geq 1$\n in an automated way, using a symbolic computing tool/language,\n based on the above conditions (i)-(ii)-(iii)-(iv) ? \n\nFor example, is there a way to completely expand\n$$ \nD_1 \\cdots D_n(f_1 \\cdots f_n)\n$$ \naccording to the finite difference chain rule (iii),\nby taking into account the …",
+  "lean": "theorem main :\n    ∀ (Y : Type) (n : ℕ), 0 < n →\n      ∀ (D : Fin n → AddMonoid.End (Y → ℝ)) (f : Fin n → Y → ℝ),\n        (∀ i, D i (f i) = 0) →\n        (∀ i j, D i * D j = D j * D i) →\n        (∀ i g h, D i (g * h) = g * D i h + h * D i g + D i g * D i h) →\n        (∀ i is, pathProduct (fun a b => D a (f b)) i is i = 0) →\n        ((List.finRange n).map D).prod (∏ i, f i) = 0",
+  "solution": {
+    "problem_id": "mo-209676",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235153",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T14:39:31.868964+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:13:51Z"
+}

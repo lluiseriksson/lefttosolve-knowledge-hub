@@ -1,0 +1,37 @@
+{
+  "id": "mo-152100",
+  "title": "Global sections of exceptional divisor in normalized blow-up",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/152100",
+  "module": "OMAStatements.S_mo_152100",
+  "file": "statements/mo-152100.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-152100.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(R, \\mathfrak{m})$ be a Noetherian normal local domain and $I$ an $R$-ideal. Write $X$ for the normalization of $\\mathrm{Proj}(R[It])$ and $E$ for the effective Cartier divisor defined by the invertible ideal sheaf $I\\mathcal{O}_X$.\nWe may place suitable hypothesis on $R$ (excellent / essentially of finite type over a field / that completion has no nilpotents) to guarantee that $X$ is of finite type over $\\mathrm{Spec}(R)$.\n\nOne sees from the exact sequence $0 \\to I\\mathcal{O}_X \\to \\mathcal{O}_X \\to \\mathcal{O}_E \\to 0$ that $\\mathrm{H}^0(E, \\mathcal{O}_E) \\supseteq R/\\overline{I}$, where \n$\\overline{I}$ denotes the integral closure of $I$. \nIs it true that $\\mathrm{H}^0(E, \\mathcal{O}_E) = R/\\overline{I}$? I am specifically interested in the case: $\\dim R = 2$, $I$ is \n$\\mathfrak{m}$-primary and $R$ is not pseudorational. (If $R$ is pseudorational, then the answer is positive.) \n\nAny help/reference will be appreciated.\n\nThanks; Manoj.",
+  "lean": "theorem main :\n    ∀ [IsDomain R] [IsIntegrallyClosed R] [IsNoetherianRing R] [IsLocalRing R]\n      (I : Ideal R) (hI : I ≠ ⊥),\n    QuasiCompact (normalizedBlowupMap I hI) → LocallyOfFiniteType (normalizedBlowupMap I hI) →\n    ∃ e : (R ⧸ idealIntegralClosure I) ≃+*\n        Γ(exceptionalDivisor (normalizedBlowupMap I hI) I, ⊤),\n      e.toRingHom.comp (Ideal.Quotient.mk (idealIntegralClosure I)) =\n        restrictToDivisor (normalizedBlowupMap I hI) I",
+  "solution": {
+    "problem_id": "mo-152100",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225595",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:07:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:14:20Z"
+}

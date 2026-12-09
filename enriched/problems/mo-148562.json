@@ -1,0 +1,36 @@
+{
+  "id": "mo-148562",
+  "title": "trigonometric polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/148562",
+  "module": "OMAStatements.S_mo_148562",
+  "file": "statements/mo-148562.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-148562.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Can anyone tell me the following statement is true or not? Thank you.\n\nThere are two polynomials:\n\\begin{align}\np(r,\\theta)\n&=\\sin(n_0\\theta) + \\sum_{j=1}^{\\ell}a_j r^{n_j}\\sin(n_j\\theta),\n\\quad r>0\\\\\n\\widetilde{p}(r,\\theta)\n&=\\sin(n_0\\theta) \n+ \\sum_{j=1}^{\\ell}\\widetilde{a}_j r^{\\widetilde{n}_j}\\sin(\\widetilde{n}_j\\theta),\n\\quad r>0\n\\end{align}\nwhere \n$1\\le n_0 < n_1 <\\cdots<n_{\\ell}$,\n$1\\le n_0 < \\widetilde{n}_1 <\\cdots<\\widetilde{n}_{\\ell}$.$\\quad$\n$n_j,\\ \\widetilde{n}_j\\in\\mathbb{N}$,\n\n$a_{\\ell}, \\widetilde{a}_{\\ell}>0$,\n$a_j\\geq0$, $\\widetilde{a}_j\\geq0$, $j=1,\\cdots,\\ell-1$.\n\nIf these two polynomials are different, then can there exists point $(r_0,\\theta_0)$ such that\n$$\np(r_0,\\theta_0)\\cdot \\widetilde{p}(r_0,\\theta_0)<0.\n$$\n\nThe following is the original problem: \n$$\n\\sum_{k=1}^{\\infty} {\\sigma_k}\n\\frac{\\sum_{j=1}^{\\ell}a_js^{n_j}}\n{\\sum_{j=1}^{\\ell}a_js^{n_j}+\\lambda_k}\n=\\sum_{k=1}^{\\infty} \\widetilde{\\sigma}_k\n\\frac{\\sum_{j=1}^{\\ell}a_js^{\\widetilde{n}_j}}\n{\\sum_{j=1}^{\\ell}a_js^{\\widetilde{n}_j}+\\widetilde{\\lambda}_k},\\quad\n\\forall |s|<\\epsilon.\n$$\nwhere \n$$a_j>0, \nn_j,\\ \\widetilde{n}_j\\in\\mathbb{N},\n1\\leq n_1<n_2<\\cdots<n_{\\ell},\n1\\leq …",
+  "lean": "theorem main :\n    ∀ (l n₀ : ℕ) (n m : Fin (l + 1) → ℕ) (a b : Fin (l + 1) → ℝ),\n      1 ≤ n₀ → StrictMono n → StrictMono m →\n      (∀ j, n₀ < n j) → (∀ j, n₀ < m j) →\n      (∀ j, 0 ≤ a j) → (∀ j, 0 ≤ b j) →\n      0 < a (Fin.last l) → 0 < b (Fin.last l) →\n      (∃ r > 0, ∃ θ, trig n₀ n a r θ ≠ trig n₀ m b r θ) →\n      ∃ r > 0, ∃ θ, trig n₀ n a r θ * trig n₀ m b r θ < 0",
+  "solution": {
+    "problem_id": "mo-148562",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235042",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T14:39:29.795491+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:13:57Z"
+}

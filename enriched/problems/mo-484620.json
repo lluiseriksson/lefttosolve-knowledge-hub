@@ -1,0 +1,37 @@
+{
+  "id": "mo-484620",
+  "title": "Order of certain points of elliptic curves over $\\overline {\\mathbb{F}_{p}}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/484620",
+  "module": "OMAStatements.S_mo_484620",
+  "file": "statements/mo-484620.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-484620.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p\\neq 2$ be a prime number, $E$ an elliptic curve over $\\overline {\\mathbb{F}_{p}}$ defined by the equation $y^{2}=x(x-1)(x-\\lambda)$, and $f: E \\rightarrow \\mathbb{P}^{1}$ the double covering that is ramified over $0, 1, \\infty, \\lambda$.\n\nWe know that $f^{-1}(\\lambda)\\in E(\\overline {\\mathbb{F}_{p}})$ are $2$-torsion points of $E$.\n\nCan we know some information about the orders of $f^{-1}(\\pm\\lambda^{n})$ for $n\\in \\mathbb{N}$? For example, is the order of any element of $f^{-1}(\\pm\\lambda^{n})$ prime to $p$ if $E$ is ordinary?",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime], p ≠ 2 →\n      ∀ lam : AlgebraicClosure (ZMod p), lam ≠ 0 → lam ≠ 1 →\n        IsOrdinary p (legendre lam) →\n          ∀ n : ℕ, ∀ P : (legendre lam).toAffine.Point,\n            (P.xRep = ![lam ^ n, 1] ∨ P.xRep = ![-(lam ^ n), 1]) →\n              Nat.Coprime (addOrderOf P) p",
+  "solution": {
+    "problem_id": "mo-484620",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178972#proofs/mo-484620.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T15:58:44.879595+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:13:39Z"
+}

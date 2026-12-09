@@ -1,0 +1,36 @@
+{
+  "id": "mo-164844",
+  "title": "Chern classes of reduced space for Hamiltonian circle action",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/164844",
+  "module": "OMAStatements.S_mo_164844",
+  "file": "statements/mo-164844.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-164844.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question about Chern class of symplectic reduction.\n\nLet $(M,\\omega)$ be a smooth compact symplectic manifold with a Hamiltonian circle action.\nLet $H : M \\rightarrow \\mathbb{R}$ be the corresponding moment map.\nWhen $0$ is a regular value of $H$, how can I prove that a Kirwan map $\\kappa : H^*_{S^1}(M) \\rightarrow H^*(H^{-1}(0)/S^1)$ maps the equivariant first Chern class of $M$ to the first Chern class of $H^{-1}(0)/S^1$? \n\nI saw this argument in the paper \"Floer homology on the extended moduli space\" by Manolescu and Woodward (Lemma 4.4), but the precise proof is not involved.\nPerhaps (I guess) the proof of the statement seems to be an exercise, but I don't know what I missed. \n\nThank you in advance.",
+  "lean": "theorem main :\n    ∀ {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M]\n      [SecondCountableTopology M] [CompactSpace M]\n      [ChartedSpace (Coordinates (2 * n)) M] [IsManifold (Model n) ∞ M]\n      (A : HamiltonianCircleAction (n := n) (M := M)),\n      RegularZero A →\n      ∀ (J : CompatibleComplexStructure A)\n        (equivariantForm : DifferentialForm (manifoldPlots (n := n) (M := M)) 2)\n        (coefficient : M → ℝ) (reducedForm : DifferentialForm (levelPlots A) 2),\n        IsAmbientChernRepresentative J equivariantForm coefficient →\n        IsReducedChernRepresentative J reducedForm →\n        IsKirwanImage (A := A) equivariantForm coefficient reducedForm",
+  "solution": {
+    "problem_id": "mo-164844",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229727",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T17:07:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:14:17Z"
+}

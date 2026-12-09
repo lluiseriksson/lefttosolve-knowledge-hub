@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a342594",
+  "title": "A342594: Earliest occurrence of the next distinct width pattern (as listed in A342592) in the symmetric representation of sigma(n) not yet ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A342594",
+  "module": "OMAStatements.S_oeis_a342594",
+  "file": "statements/oeis-a342594.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a342594.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: If for some number n the symmetric representation of sigma(n) has the symmetric width pattern w in row n of A342592 then infinitely many numbers have that width pattern w.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → Set.Infinite {m : ℕ | 1 ≤ m ∧ pattern m = pattern n}",
+  "solution": {
+    "problem_id": "oeis-a342594",
+    "handle": "pat198707",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111638",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-09T16:59:42.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:14:39Z"
+}

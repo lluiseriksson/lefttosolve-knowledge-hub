@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-09T17:02:52Z` (Cycle #530).
+Updated `2026-12-09T17:15:38Z` (Cycle #531).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,13 +67,13 @@ Updated `2026-12-09T17:02:52Z` (Cycle #530).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos107.erdos_107`**: `224` steps solved in last 24h (`332` total solved steps)
-- **`Erdos1052.erdos_1052`**: `165` steps solved in last 24h (`4318` total solved steps)
-- **`mo-234062`**: `44` steps solved in last 24h (`45` total solved steps)
+- **`Erdos107.erdos_107`**: `223` steps solved in last 24h (`332` total solved steps)
+- **`Erdos1052.erdos_1052`**: `168` steps solved in last 24h (`4330` total solved steps)
+- **`mo-234062`**: `47` steps solved in last 24h (`48` total solved steps)
 - **`Green14.W_3_15`**: `40` steps solved in last 24h (`117` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `37` steps solved in last 24h (`172` total solved steps)
 - **`mo-264127`**: `27` steps solved in last 24h (`37` total solved steps)
-- **`Erdos396.erdos_396`**: `22` steps solved in last 24h (`1041` total solved steps)
+- **`Erdos396.erdos_396`**: `23` steps solved in last 24h (`1042` total solved steps)
 - **`Erdos19.erdos_19`**: `21` steps solved in last 24h (`61` total solved steps)
 - **`Erdos114.erdos_114`**: `18` steps solved in last 24h (`26` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `17` steps solved in last 24h (`67` total solved steps)

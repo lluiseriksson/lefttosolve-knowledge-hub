@@ -1,0 +1,37 @@
+{
+  "id": "mo-160791",
+  "title": "Number of standard Young tableaux with fixed corner entry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "unformalized",
+  "category": "unformalized",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 0,
+  "ref": "https://mathoverflow.net/questions/160791",
+  "module": "",
+  "file": "",
+  "line": 0,
+  "proofFile": "proofs/mo-160791.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a partition $\\lambda=(\\lambda_1\\geq \\lambda_2\\geq\\ldots\\geq \\lambda_k)$ of $n$, let the set of standard Young tableau of shape $\\lambda$ be denoted by $SYT(\\lambda)$ with boxes at $(i,j)$ denoted by $B_{ij}$ taking in distinct values in $\\{1,2,\\ldots,n\\}$. Also let $f_\\lambda:=|SYT(\\lambda)|$. Finally, let $N_{ij}(k)$ be the set of young tableau of shape $\\lambda$ with $B_{ij}=k$. We will exclusively be talking about boxes on the right edge of the Young tableaux (boxes that have no boxes directly south or east of them). We will call these corner boxes. In the diagram below, 8,9 and 10 are corner boxes. On the other hand, 5 and 6 are not corners. \n\nThe usual branching rule says that \n\n$$f_\\lambda=\\sum_{\\mu\\rightarrow\\lambda}f_\\mu,$$\n\nwhere the sum is taken over all partitions $\\mu$ of $n-1$ that are contained ($\\rightarrow$) in $\\lambda$. It is easy to see that when $(i,j)$ is a corner box, $N_{ij}(n)=f_{\\lambda- (i,j)}$, the number of SYT of shape $\\lambda$ minus the corner box in question. This kind of reasoning can be extended to $N_{ij}(n-1),N(n-2)$. Unfortunately, $N_{ij}(n-k)$ becomes exceeding difficult to compute for $k>2$. \n\nI would like to ask what is known about …",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-160791",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110933",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-09T17:07:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:14:29Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-212231",
+  "title": "Existence of martingales given some constraint on laws",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/212231",
+  "module": "OMAStatements.S_mo_212231",
+  "file": "statements/mo-212231.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-212231.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X=(X)_{0\\le t\\le 1}$ be a continuous martingale starting at $0$, then denote by $\\mu$ and $\\nu$ the probability laws of $\\int_0^1X_t \\mathrm{d}t$ and $X_1$. Then it is easy to see that the couple $(\\mu,\\nu)$ is increasing in convex order, i.e. \n\n$$\\int_{\\mathbb{R}}f(x)\\mathrm{d}\\mu(x)~~\\le~~\\int_{\\mathbb{R}}f(x)\\mathrm{d}\\nu(x)$$\n\nholds for all convex functions $f:\\mathbb{R}\\to \\mathbb{R}$ of linear growth, see also \"Peacocks and Associated Martingales, with Explicit Constructions\" for further details. Now my question is given by probability measures $\\mu$ and $\\nu$ on $\\mathbb{R}$, could we give some conditions on the couple $(\\mu,\\nu)$ such that there exists a continuous martingale $X=(X)_{0\\le t\\le 1}$ satisfying\n\n$$X_1\\sim\\mu~~\\mbox{and}~~ \\int_0^1X_t\\mathrm{d}t\\sim\\nu ?$$",
+  "lean": "theorem main : ∀ {Ω : Type*} [m : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P] (F : Filtration ℝ m) (B : ℝ → Ω → ℝ), Martingale B F P → (∀ᵐ w ∂P, Continuous (fun t => B t w)) → (∀ t ≤ 0, ∀ w, B t w = 0) → ∀ (a : ℝ), 0 < a → a ≤ 1 → ∀ (μ ν : Measure ℝ), HasLaw (B 1) μ P → HasLaw (fun w => a * ∫ t in (0:ℝ)..1, B t w) ν P → ∃ (G : Filtration ℝ m) (X : ℝ → Ω → ℝ), Martingale X G P ∧ (∀ᵐ w ∂P, Continuous (fun t => X t w)) ∧ (∀ w, X 0 w = 0) ∧ HasLaw (X 1) μ P ∧ HasLaw (fun w => ∫ t in (0:ℝ)..1, X t w) ν P",
+  "solution": {
+    "problem_id": "mo-212231",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235906",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T16:17:22.512695+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:13:36Z"
+}

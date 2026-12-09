@@ -1,0 +1,36 @@
+{
+  "id": "mo-124660",
+  "title": "Correspondences of schemes induced by a finite Galois extension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/124660",
+  "module": "OMAStatements.S_mo_124660",
+  "file": "statements/mo-124660.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-124660.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to do the first exercises of the Mazza-Voevodsky-Weibel book Lecture Notes on Motivic Cohomology, which are some elementary results about correspondences between schemes.\n\nRecall that if $X$ and $Y$ are smooth schemes over $k$, a correspondence $Z=\\sum_{i}n_i Z_i \\in \\mathrm{Cor}_k(X, Y)$ is a formal sum of irreducible closed subsets of $X \\times Y$, with each projection morphism $\\mathrm{pr}_1 : Z_i \\rightarrow X$ finite and surjective. \n\nHere I am trying to prove the following (Exercise 1.11, page 21) : \n\n Let $k$ be a perfect field, $L/k$ a\n finite Galois extension of Galois\n group $G$, and $S=\\mathrm{spec}(k)$,\n $T=\\mathrm{spec}(L)$. Then there\n exists a canonical isomorphism\n $\\mathrm{Cor}_k(T, T) \\approx \\mathbb{Z}[G]$ and under this\n identification, the morphism $T \\rightarrow S \\rightarrow T$ is the\n element $\\sum_{g \\in G}{g} \\in \\mathbb{Z}[G]$. Moreover, for all\n smooth scheme $Y$ over $k$,\n $\\mathrm{Cor}_k(S, Y) \\approx \\mathrm{Cor}_k(T, Y)^{G}$.\n\nHere is my attempt : \n\nAn element $g \\in G$, i.e. $L \\xrightarrow{g} L$, induces a scheme morphism $T \\xrightarrow{\\tilde{g}} T$, whose graph $\\Gamma_{\\tilde{g}} \\subset T \\times_k T$ is a correspondence in …",
+  "lean": "theorem main : ∀ (k L : Type*) [Field k] [Field L] [Algebra k L] [FiniteDimensional k L]\n    [IsGalois k L],\n    ∃ e : (L ≃ₐ[k] L) ≃ TopologicalSpace.IrreducibleCloseds (PrimeSpectrum (L ⊗[k] L)),\n      (∀ g, (e g : Set (PrimeSpectrum (L ⊗[k] L))) =\n        PrimeSpectrum.zeroLocus (RingHom.ker (graphMap k L g) : Set (L ⊗[k] L))) ∧\n      IsReduced (L ⊗[k] L)",
+  "solution": {
+    "problem_id": "mo-124660",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235124",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T14:07:39.712902+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:14:06Z"
+}

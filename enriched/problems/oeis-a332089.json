@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a332089",
+  "title": "A332089: Irregular table read by rows, where row n lists the lexicographically first superpermutation of minimal length over {1, ..., n}.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 20,
+  "points": 38,
+  "ref": "https://oeis.org/A332089",
+  "module": "OMAStatements.S_oeis_a332089",
+  "file": "statements/oeis-a332089.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a332089.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In March 2014, Ben Chaffin showed that minimal superpermutations of order n = 5 have length 153, and found all 8 distinct superpermutations of this kind; the (non-palindromic) lexicographically first one is row 5 of this table. For n = 6, Robin Houston has found a few months later several superpermutations of length 872 (one less than the previously conjectured minimal length), but we still don't know which is the shortest (and/or lexico-first) superpermutation for that case.",
+  "lean": "theorem main :\n    ∃ w : List (Fin 6),\n      IsSuperpermutation 6 w ∧\n      w.length = 872 ∧\n      w.length < ∑ k ∈ Finset.Icc 1 6, Nat.factorial k",
+  "solution": {
+    "problem_id": "oeis-a332089",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233474",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-09T14:15:57.249885+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:14:01Z"
+}

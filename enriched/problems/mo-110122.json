@@ -1,0 +1,37 @@
+{
+  "id": "mo-110122",
+  "title": "Covering of the torus with simply connected open sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/110122",
+  "module": "OMAStatements.S_mo_110122",
+  "file": "statements/mo-110122.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-110122.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know this might sound like standard qualifying exam exercise in algebraic topology, so I apologize from start if this post might be inappropriate. The thing is, I've been doing some elementary combinatorial topology around Sperner's Lemma/Brouwer's fixed point theorem and came across the following result, which I don't really know how to prove in its full generality, since I'm kind of new to algebraic topology arguments... so I would really appreciate a full proof which I could understand by following Hatcher or something.\n\nIt goes like this:\n\nProve that it is impossible to cover the $n$-dimensional torus with $n$ simply-connected open sets. However, show one can do it with $n+1$. \n\nThe reason I'm asking this is related to Sperner's Lemma. The above has a cute consequence that no matter how you cover the $n$-dimensional cube with open sets, there will always be a path from one face to its opposite lying entirely in one of the open sets. As mentioned, I only managed to do this with Sperner, so I'm taking it as a non-trivial result... \n\nPS. I know how to do first part for the $n=2$ case using van Kampen's theorem. I don't see how to do it for higher $n$'s...",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n →\n    (¬ ∃ U : Fin n → Set (UnitAddTorus (Fin n)), IsSimplyConnectedOpenCover U) ∧\n      ∃ U : Fin (n + 1) → Set (UnitAddTorus (Fin n)), IsSimplyConnectedOpenCover U",
+  "solution": {
+    "problem_id": "mo-110122",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230446",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:07:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:14:11Z"
+}

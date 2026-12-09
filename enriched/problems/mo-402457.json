@@ -1,0 +1,36 @@
+{
+  "id": "mo-402457",
+  "title": "Invariant measure on affine charts of complex Grassmannian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/402457",
+  "module": "OMAStatements.S_mo_402457",
+  "file": "statements/mo-402457.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402457.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the complex Grassmannian $U(n)/U(k)\\times U(n-k)$ with it's $U(n)$-invariant measure. The affine chart corresponding to $i_1, \\ldots, i_k$ is given by $n\\times k$ matrices for which the submatrix given by columns corresponding to $i_1, \\ldots, i_k$ is the $k\\times k$ identity matrix $E_k$.\n\nConsider for example the chart given by $1, \\ldots, k$ which consists of matrices $(I_k | X),$ where $X$ is arbitrary $k\\times (n-k)$ complex matrix. The span of it's rows defines an open subset of $Gr(n, k)$ and the assignment $X \\mapsto \\mathrm{rowspan}\\, (I_k|X)$ is bijective.\n\nWhat is the formula for the restriction of the invariant measure in terms of entries of $X$?",
+  "lean": "theorem main : ∀ (k m : ℕ) (g : Matrix (Fin k ⊕ Fin m) (Fin k ⊕ Fin m) ℂ),\n    g ∈ Matrix.unitaryGroup (Fin k ⊕ Fin m) ℂ →\n    ∀ s : Set (Fin k → Fin m → ℂ), MeasurableSet s →\n    (∀ X ∈ s, (g.toBlocks₁₁ + Matrix.of X * g.toBlocks₂₁).det ≠ 0) →\n    (volume.withDensity (density k m)) (transition k m g '' s) =\n      (volume.withDensity (density k m)) s",
+  "solution": {
+    "problem_id": "mo-402457",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233954",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T10:07:58.323461+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:13:27Z"
+}

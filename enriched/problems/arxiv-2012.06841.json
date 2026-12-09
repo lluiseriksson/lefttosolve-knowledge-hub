@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2012.06841",
+  "title": "The hull metric on Coxeter groups",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2012.06841",
+  "module": "OMAStatements.S_arxiv_2012_06841",
+  "file": "statements/arxiv-2012.06841.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2012.06841.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the analogous inequalities hold in arbitrary (not-necessarily-finite) Coxeter groups $W$, and prove this for the hyperoctahedral groups $B_n$ and all right-angled Coxeter groups.\n\nWe reinterpret an inequality, due originally to Sidorenko, for linear extensions of posets in terms of convex subsets of the symmetric group $\\mathfrak{S}_n$. We conjecture that the analogous inequalities hold in arbitrary (not-necessarily-finite) Coxeter groups $W$, and prove this for the hyperoctahedral groups $B_n$ and all right-angled Coxeter groups. Our proof for $B_n$ (and new proof for $\\mathfrak{S}_n$) use a combinatorial insertion map closely related to the well-studied promotion operator on linear extensions; this map may be of independent interest. We also note that the inequalities in question can be interpreted as a triangle inequalities, so that convex hulls can be used to define a new invariant metric on $W$ whenever our conjecture holds. Geometric properties of this metric are an interesting direction for future research.",
+  "lean": "theorem main : ∀ (B : Type) [Finite B] (M : CoxeterMatrix B) (W : Type) [Group W]\n    (cs : CoxeterSystem M W) (u v w : W),\n    (conv (cay cs) {u, v, w}).encard ≤\n      (conv (cay cs) {u, v}).encard * (conv (cay cs) {v, w}).encard",
+  "solution": {
+    "problem_id": "arxiv-2012.06841",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/79062",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-09T15:00:45.691847+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:13:46Z"
+}
