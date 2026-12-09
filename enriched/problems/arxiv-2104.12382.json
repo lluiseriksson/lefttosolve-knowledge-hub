@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2104.12382",
+  "title": "Nonrigidity of flat ribbons",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2104.12382",
+  "module": "OMAStatements.S_arxiv_2104_12382",
+  "file": "statements/arxiv-2104.12382.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2104.12382.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In particular, we first investigate to which extent the ruled structure determines a flat ribbon: in other words, we ask whether for a given curve $γ$ and ruling angle (angle between the ruling line and the curve's tangent) there exists a well-defined flat ribbon.\n\nWe study ribbons of vanishing Gaussian curvature, i.e., flat ribbons, constructed along a curve in $\\mathbb{R}^{3}$. In particular, we first investigate to which extent the ruled structure determines a flat ribbon: in other words, we ask whether for a given curve $γ$ and ruling angle (angle between the ruling line and the curve's tangent) there exists a well-defined flat ribbon. It turns out that the answer is positive only up to an initial condition, expressed by a choice of normal vector at a point. We then study the set of infinitely narrow flat ribbons along a fixed curve $γ$ in terms of energy. By extending a well-known formula for the bending energy of the rectifying developable, introduced in the literature by Sadowsky in 1930, we obtain an upper bound for the difference between the bending energies of two solutions of the initial value problem. We finally draw further conclusions under some additional assumptions on the ruling angle and the curve $γ$.",
+  "lean": "theorem main : Determination",
+  "solution": {
+    "problem_id": "arxiv-2104.12382",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232042",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-09T05:06:12.975803+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:15:13Z"
+}

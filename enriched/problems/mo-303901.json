@@ -1,0 +1,36 @@
+{
+  "id": "mo-303901",
+  "title": "Closedness of the partial order in complete Hausdorff semitopological semilattices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/303901",
+  "module": "OMAStatements.S_mo_303901",
+  "file": "statements/mo-303901.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303901.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "First some definitions.\n\nA semilattice is a commutative semigroup consisting of idempotents (i.e., elements such that $xx=x$). A typical example of a semilattice is the unit interval endowed with the operation of maximum or minimum.\n\nEach semilattice $X$ carries a natural partial order $\\le$ defined by $x\\le y$ iff $xy=x$. \n\nA subset $C\\subset X$ is called a chain if $xy\\in\\{x,y\\}$ for any $x,y\\in C$ (which means that $x,y$ are comparable in the partial order $\\le$).\n\nA topologized semilattice is a semilattice endowed with a topology. A topologized semilattice $X$ is called a (semi)topological semilattice if the semilattice operation $X\\times X\\to X$, $(x,y)\\mapsto xy$, is (separately) continuous. \n\nA topologized semilattice $X$ is called complete if each non-empty chain $C\\subset X$ has $\\inf C\\in\\bar C$ and $\\sup C\\in\\bar C$. Here by $\\bar C$ we denote the closure of $C$ in $X$.\n\nIt is clear that for any Hausdorff topological semilattice $X$ the partial order $\\{(x,y)\\in X\\times X:xy=x\\}$ is a closed subset of $X\\times X$. \n\n Problem 1. Is the partial order $\\le$ of a complete Hausdorff semitopological semilattice $X$ closed in $X\\times X$?\n\nRemark 1. This problem was considered …",
+  "lean": "theorem main :\n    ∀ (X : Type u) [TopologicalSpace X] [T2Space X] [SemilatticeInf X],\n      (∀ a : X, Continuous fun x : X => a ⊓ x) →\n      IsCompleteTopologizedSemilattice X →\n      IsClosed {p : X × X | p.1 ≤ p.2}",
+  "solution": {
+    "problem_id": "mo-303901",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232051",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:06:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:14:21Z"
+}

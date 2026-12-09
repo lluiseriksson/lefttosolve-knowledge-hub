@@ -1,0 +1,37 @@
+{
+  "id": "mo-252787",
+  "title": "Is there a relation between Projection formula and Verdier duality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/252787",
+  "module": "OMAStatements.S_mo_252787",
+  "file": "statements/mo-252787.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-252787.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For suitable settings, $f\\colon X\\to Y$, $F,G$ we have projection formula and Verdier duality: \n\nProjection formula: $Rf_!(F\\otimes^\\mathbb{L}f^{-1}G)\\cong Rf_!F\\otimes^{\\mathbb{L}}G$\n\nVerdier Duality:$Rf_* R\\mathrm{Hom}(F,f^!G)\\cong R\\mathrm{Hom}(Rf_!F,G)$,\n\nIt seems Verdier Duality is very similar to projection formula. ($\\otimes^{\\mathbb{L}}$ replaced by $R\\mathrm{Hom}$)\n\nIs there some relation between these two formulas? For example, can we deduce one from another?",
+  "lean": "theorem main :\n    ∀ {C : Type*} [Category C] [MonoidalCategory C] [SymmetricCategory C] [MonoidalClosed C]\n    (M N L R : C ⥤ C) (adjMN : M ⊣ N) (adjLR : L ⊣ R)\n    (proj : ∀ X : C, (M ⋙ tensorLeft X ⋙ L) ≅ tensorLeft (L.obj X))\n    (F G : C),\n    Nonempty (N.obj ((ihom F).obj (R.obj G)) ≅ (ihom (L.obj F)).obj G)",
+  "solution": {
+    "problem_id": "mo-252787",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18487#proofs/mo-252787.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T01:00:50.80061+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:14:56Z"
+}

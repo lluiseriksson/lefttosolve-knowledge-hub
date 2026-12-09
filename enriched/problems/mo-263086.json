@@ -1,0 +1,37 @@
+{
+  "id": "mo-263086",
+  "title": "Multiplicativity of $\\zeta$-function regularized determinant",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/263086",
+  "module": "OMAStatements.S_mo_263086",
+  "file": "statements/mo-263086.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-263086.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a selfadjoint elliptic differential operator on a compact manifold. In mathematical physics and differential topology one often defines its determinant using the $\\zeta$-function regularization which will be denoted below by $\\det_\\zeta(A)$.\n\nQUESTION. Let $A,B$ be two commuting selfadjoint elliptic differential operators. Then their product $AB$ is also selfadjoint and elliptic. Is it true that\n$\\det_\\zeta(AB)=\\det_\\zeta(A)\\det_\\zeta(B)?$\n\nThis question is closely related to this one $\\zeta$-function regularized determinants",
+  "lean": "theorem main :\n    ∀ [T2Space M] [CompactSpace M] [IsManifold (𝓘(ℝ, Coordinates d)) ∞ M]\n      [FiniteDimensional ℂ F] [MeasurableSpace M] [BorelSpace M] [CompleteSpace H],\n      IsSmoothBundle d F V →\n      ∀ (μ : Measure M) (j : SmoothSections d F V →ₗ[ℂ] H)\n        (A B : Module.End ℂ (SmoothSections d F V)),\n        IsL2Realization μ j →\n        IsEllipticDifferential A → IsEllipticDifferential B →\n        HasSelfAdjointClosure j A → HasSelfAdjointClosure j B →\n        Commute A B →\n        ∀ a b ab : ℂ, HasZetaDeterminant A a → HasZetaDeterminant B b →\n          HasZetaDeterminant (A * B) ab → ab = a * b",
+  "solution": {
+    "problem_id": "mo-263086",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230454",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T01:24:33.285876+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:14:42Z"
+}

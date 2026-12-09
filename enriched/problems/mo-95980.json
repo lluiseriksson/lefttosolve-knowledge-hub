@@ -1,0 +1,36 @@
+{
+  "id": "mo-95980",
+  "title": "Topological invariance for formally étale morphisms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/95980",
+  "module": "OMAStatements.S_mo_95980",
+  "file": "statements/mo-95980.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-95980.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $f:X_0\\rightarrow X$ is a closed immersion of locally noetherian schemes such that the topological spaces of $X_0$ and $X$ are identical (or, more generally, if $f$ is a universal homeomorphism), then it is known (see e.g. SGA1, Thm I.8.2, or, more generally, SGA1, Thm. IX.4.10) that pullback along $f$ induces an equivalence between the categories of etale $X$-schemes and etale $X_0$-schemes.\n\nThe main property of étale morphisms is the \"infinitesimal lifting criterion\", after which the definition of formally étale morphisms is modeled. \n\nIs a \"topological invariance result\" as above also true for the categories of formally étale $X_0$- and $X$-schemes?",
+  "lean": "theorem main :\n    ∀ (X₀ X : Scheme.{u}) (f : X₀ ⟶ X),\n      (((IsLocallyNoetherian X₀ ∧ IsLocallyNoetherian X ∧ IsClosedImmersion f ∧\n          IsHomeomorph f) ∨ universalHomeomorphism f) →\n        ∃ e : FormallyEtaleOver X ≌ FormallyEtaleOver X₀,\n          Nonempty\n            ((e.functor ⋙ MorphismProperty.Over.forget formallyEtale ⊤ X₀) ≅\n              (MorphismProperty.Over.forget formallyEtale ⊤ X ⋙ Over.pullback f)))",
+  "solution": {
+    "problem_id": "mo-95980",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high); gpt-6.2-sol (medium)",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19815#proofs/mo-95980.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T00:56:47.619389+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:15:08Z"
+}

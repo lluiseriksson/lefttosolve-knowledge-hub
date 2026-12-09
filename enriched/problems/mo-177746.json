@@ -1,0 +1,37 @@
+{
+  "id": "mo-177746",
+  "title": "A Zero-Multiplicity Problem Related to Foulkes' Conjecture",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/177746",
+  "module": "OMAStatements.S_mo_177746",
+  "file": "statements/mo-177746.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-177746.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm a combinatorialist that is interested in estimating multiplicities of irreps of $1^{S_{kn}}_{S_k \\wr S_n}$ (the action of symmetric group on uniform partitions). I'm aware of the difficulty (or perhaps not) and would be content with decent estimates for small $k$, since a good concrete estimate would have an application to an extremal uniform set partition problem. Let $f^\\lambda$ be the dimension of the Specht module $S^\\lambda$ and let $m_\\lambda$ be its multiplicity in the irrep decomposition of $1^{S_{kn}}_{S_k \\wr S_n}$. It's not hard to see that\n\n$$ \\sum_{\\lambda \\vdash kn} m_\\lambda~f^\\lambda = |S_{kn}/(S_{k} \\wr S_n)|.$$\n\nFor $k = 2$ it is known that $0 \\leq m_\\lambda \\leq 1$ and $m_\\lambda = 1$ iff $\\lambda \\vdash 2n$ is of the form $2\\mu := (2\\mu_1,2\\mu_2,\\cdots,2\\mu_s)$ for some $\\mu = (\\mu_1,\\mu_2,\\cdots,\\mu_s) \\vdash n$ (in other words, $1^{S_{2n}}_{S_2 \\wr S_n}$ is multiplicity-free whose support are those shapes $2\\mu$). Note that any $\\lambda \\vdash 2n$ with more than $n$ parts must occur with multiplicity zero. It seems to me that this should hold in general, that is, I'd like to know the following.\n\n(Conjecture) Let $\\lambda = …",
+  "lean": "theorem main : ∀ (k n r : ℕ) (l : Fin r → ℕ), (∀ i, 0 < l i) → Antitone l →\n    ∑ i, l i = k * n → n < r → ∀ t : Cell l ≃ Fin (k * n),\n    Module.finrank ℂ (Submodule.map (rowSum t ∘ₗ colSum t)\n      (Finsupp.supported ℂ ℂ {s : Setoid (Fin (k * n)) | IsUniform k n s})) = 0",
+  "solution": {
+    "problem_id": "mo-177746",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230326",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T00:59:39.79324+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:15:03Z"
+}

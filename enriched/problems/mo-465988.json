@@ -1,0 +1,37 @@
+{
+  "id": "mo-465988",
+  "title": "Perturbation method for time-periodic singular system of ODEs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/465988",
+  "module": "OMAStatements.S_mo_465988",
+  "file": "statements/mo-465988.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-465988.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am studying a problem arising in physics, and I managed to simplify it to a differential system (initial value problem) of the form:\n$$ \n\\begin{cases}\n\\dot{x} = \\epsilon f_1(x,y,t) + \\epsilon^2 f_2(x,y,t) + \\mathcal O\\left(\\epsilon^3\\right),\\\\\n\\epsilon \\dot{y} = g_0(x,y,t) + \\epsilon g_1(x,y,t) + \\epsilon^2 g_2(x,y,t) + \\mathcal O\\left(\\epsilon^3\\right)\n\\end{cases}\n$$\nwhere $0<\\epsilon\\ll 1$ is a small parameter, $x$ and $y$ are real-valued functions, the $f_i$ and $g_i$ are $\\mathcal O(1)$ and $2\\pi$-periodic in $t$. I have the actual expressions for these functions, but I don't think this is relevant here, they are just very nonlinear in all the variables.\n\nI want to find an asymptotic solution of this system valid up to $\\mathcal O\\left(\\epsilon^2\\right)$, under the initial condition $x(0)=1$, $y(0)=0$. I actually am interested in the long-time behaviour of $\\langle x \\rangle(t) = \\frac{1}{2\\pi}\\int_t^{t+2\\pi} x(s)~{\\rm d}s$, and I have reasons to believe this requires an asymptotic analysis up to $\\epsilon^2$.\n\nAfter some research, I found that this is a mix of 1) a singular system of ODE, what is sometimes referred to as a Tikhonov problem in the literature (see e.g. this …",
+  "lean": "theorem main :\n    (∀ ε : ℝ, 0 < ε → ε ≤ 1/1000 →\n      (∀ y : ℝ, (Real.tanh y=0 ↔ y=0)) ∧\n      (∀ σ : ℝ, (σ=1 ∨ σ = -1) →\n        (∀ y, |fast σ ε y-Real.tanh y| ≤ ε^3 ∧ |ε*fast σ ε y-ε*Real.tanh y| ≤ ε^4) ∧\n        slow σ ε 0=1 ∧ σ*layer ε 0=0 ∧\n        ∀ t, HasDerivAt (fun s ↦ σ*layer ε s) (fast σ ε (σ*layer ε t)/ε) t ∧\n          HasDerivAt (slow σ ε) (ε*fast σ ε (σ*layer ε t)) t) ∧\n      (∀ t : ℝ, 1 ≤ t → ε*t ≤ avg (slow 1 ε) t-avg (slow (-1) ε) t) ∧\n      1 ≤ avg (slow 1 ε) (1/ε)-avg (slow (-1) ε) (1/ε)) ∧\n    (∀ ε f fy f₂ g gy g₁ y C H full : ℝ, 0 ≤ ε → 0 ≤ C → gy ≠ 0 →\n      let h := -g₁/gy\n      |h| ≤ H → y=ε*h →\n      |g-(gy*y+ε*g₁)| ≤ C*(y^2+ε*|y|+ε^2) →\n      |full-(ε*(f+fy*y)+ε^2*f₂)| ≤ C*(ε*y^2+ε^2*|y|+ε^3) →\n      |g| ≤ C*(H^2+H+1)*ε^2 ∧ |full-drift ε f fy f₂ h| ≤ C*(H^2+H+1)*ε^3) ∧\n    (∀ v : ℝ → ℝ, Continuous v → Function.Periodic v period →\n      Function.Periodic (primitive v) period ∧ ∀ t, HasDerivAt (primitive v) (v t-avg v 0) t) ∧\n    (∀ (ε f fx g fbar gbar ux vx t : ℝ) (Z U V : ℝ → ℝ),\n      HasDerivAt Z (ε*fbar+ε^2*gbar) t →\n      HasDerivAt U (f-fbar+ux*(ε*fbar+ε^2*gbar)) t →\n      HasDerivAt V (g+fx*U t-ux*fbar-gbar+vx*(ε*fbar+ε^2*gbar)) t →\n      HasDerivAt (fun s ↦ Z s+ε*U s+ε^2*V s)\n        (ε*f+ε^2*(g+fx*U t)+ε^3*(ux*gbar+vx*fbar+ε*vx*gbar)) t) ∧\n    ∀ (ε K κ D T : ℝ), 0 < ε → ε ≤ 1 → 0 < K → 0 < κ → 0 ≤ D →\n      0 ≤ T → ε*T ≤ D → ∀ (x y X h : ℝ → ℝ) (F G : ℝ → ℝ → ℝ → ℝ) (A : ℝ → ℝ → ℝ),\n      Tracking ε K κ T x y X h F G A →\n      (∀ t ∈ Icc 0 T, |y t-ε*h t| ≤ ε*K*Real.exp (-κ*t/ε)+K*ε^2/κ ∧\n        |x t-X t| ≤ ε^2*upper K κ D) ∧\n      ∀ t : ℝ, 0 ≤ t → t+period ≤ T → |avg x t-avg X t| ≤ ε^2*upper K κ D",
+  "solution": {
+    "problem_id": "mo-465988",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/23519#proofs/mo-465988.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T00:56:51.659724+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:15:06Z"
+}

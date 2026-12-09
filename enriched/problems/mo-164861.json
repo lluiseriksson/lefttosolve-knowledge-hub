@@ -1,0 +1,36 @@
+{
+  "id": "mo-164861",
+  "title": "What is the space of pairwise distances associated with $n$-tuples of points on a circle?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/164861",
+  "module": "OMAStatements.S_mo_164861",
+  "file": "statements/mo-164861.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-164861.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{T}^n$ be the $n$-dimensional torus with coordinates $\\mathbf{z}=(z_1,\\dots,z_n)$ (so that each $z_i\\in[-\\pi,\\pi)$ is a coordinate on a one-dimensional circle). For each $\\mathbf{z}\\in\\mathbb{T}^n$, define $R(\\mathbf{z})$ to be the set of pairwise distances between the coordinates $z_i$, i.e. each $R(\\mathbf{z})$ is a set of $n\\choose 2$ numbers $d_{ij}$ with $d_{ij}\\in[0,\\pi]$.\n\nDefine $\\mathcal{M}^n$ as $\\mathbb{T}^n\\setminus \\sim $ where $\\mathbf{u}\\sim \\mathbf{v}$ iff $R(\\mathbf{u})=R(\\mathbf{v})$ (as unordered sets).\n\nIs $\\mathcal{M}^n$ some well-known object? As a manifold, are there some \"nice\" coordinates on it? (For $n=2$ this is just the interval $[0,\\pi]$ but already for $n=3$ it seems to be somewhat nontrivial).",
+  "lean": "theorem main :\n    (∀ n : ℕ, ∃ cells : Finset (Finset (Fin (n.choose 2) → ℚ)),\n      spectra n = ⋃ s ∈ cells, convexHull ℝ\n        ((fun v : Fin (n.choose 2) → ℚ => fun i => (v i : ℝ)) '' (s : Set _))) ∧\n    Nonempty (spectra 3 ≃ₜ gapTriangle) ∧\n    ∃ h : exceptional ∈ spectra 4,\n      ¬ ∃ (U : TopologicalSpace.Opens (spectra 4))\n          (W : TopologicalSpace.Opens {v : Fin 3 → ℝ | 0 ≤ v 0}),\n        (⟨exceptional, h⟩ : spectra 4) ∈ U ∧ Nonempty (U ≃ₜ W)",
+  "solution": {
+    "problem_id": "mo-164861",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232045",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:06:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:14:18Z"
+}

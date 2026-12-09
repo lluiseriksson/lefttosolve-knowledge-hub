@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a233293",
+  "title": "A233293: Smallest number that is the largest value in the Collatz (3x + 1) trajectories of exactly n initial values. (a(n)=0 if no such num",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A233293",
+  "module": "OMAStatements.S_oeis_a233293",
+  "file": "statements/oeis-a233293.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a233293.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "No number that is the largest value in the 3x + 1 trajectories of exactly 2, 4, 5, 7, or 10 initial values exists, so a(n) = 0 at n = 2, 4, 5, 7, and 10; for all other values of n up to 3000, a(n) > 0. Conjecture: a(n) > 0 for all n > 10.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 10 < n → ∃ m : ℕ, {x : ℕ | 0 < x ∧ IsMaxOfTrajectory x m}.ncard = n",
+  "solution": {
+    "problem_id": "oeis-a233293",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230577",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-09T01:33:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:14:38Z"
+}

@@ -1,0 +1,179 @@
+{
+  "id": "oeis-a376118",
+  "title": "A376118: Cryptarithmically unique palindromic primes.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A376118",
+  "module": "OMAStatements.S_oeis_a376118",
+  "file": "statements/oeis-a376118.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a376118.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Number of terms < 100^k: 1, 1, 1, 1, 1, 4, 16, 19, (92), (249), (416), (1093)... . The numbers in brackets are conjectured based on the calculated terms with 1, 2, or 3 distinct digits and the vanishing combinatorial probability of terms with 4 or more distinct digits at these lengths.",
+  "lean": "theorem main :\n    Set.ncard {p : ℕ | IsTerm p ∧ p < 100 ^ 9} = 92 ∧\n    Set.ncard {p : ℕ | IsTerm p ∧ p < 100 ^ 10} = 249 ∧\n    Set.ncard {p : ℕ | IsTerm p ∧ p < 100 ^ 11} = 416 ∧\n    Set.ncard {p : ℕ | IsTerm p ∧ p < 100 ^ 12} = 1093",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a376118.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "Set.ncard {p : ℕ | IsTerm p ∧ p < 100^10} = 249"
+    },
+    {
+      "id": "oeis-a376118.R1.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "Set.ncard {p : ℕ | IsTerm p ∧ (Nat.digits 10 p).length = 21 ∧\n  (Nat.digits 10 p).toFinset.card ≤ 2} = 167"
+    },
+    {
+      "id": "oeis-a376118.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ p : ℕ, IsTerm p → (Nat.digits 10 p).length = 21 →\n  (Nat.digits 10 p).toFinset.card ≤ 2"
+    },
+    {
+      "id": "oeis-a376118.R1.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "Set.ncard {p : ℕ | IsTerm p ∧ p < 100^11} = 416"
+    },
+    {
+      "id": "oeis-a376118.R1.H4.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "Set.ncard {p : ℕ | IsTerm p ∧ (Nat.digits 10 p).length = 23 ∧\n  (Nat.digits 10 p).toFinset.card ≤ 2} = 674"
+    },
+    {
+      "id": "oeis-a376118.R1.H4.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "Set.ncard {p : ℕ | IsTerm p ∧ (Nat.digits 10 p).length = 23 ∧\n  3 ≤ (Nat.digits 10 p).toFinset.card} = 3"
+    },
+    {
+      "id": "oeis-a376118.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Set.ncard {p : Nat | IsTerm p ∧ p < 10^16} = 19"
+    },
+    {
+      "id": "oeis-a376118.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "Set.ncard {p : Nat | IsTerm p ∧ (Nat.digits 10 p).length = 17 ∧\n    (Nat.digits 10 p).toFinset.card ≤ 3} = 73"
+    },
+    {
+      "id": "oeis-a376118.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : Nat, IsTerm p → (Nat.digits 10 p).length = 17 →\n    (Nat.digits 10 p).toFinset.card ≠ 4"
+    },
+    {
+      "id": "oeis-a376118.R1.H1.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : Nat, IsTerm p → (Nat.digits 10 p).length = 17 →\n    (Nat.digits 10 p).toFinset.card < 5"
+    },
+    {
+      "id": "oeis-a376118.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ h : Fin 5, oddTerms h.val = ∅"
+    },
+    {
+      "id": "oeis-a376118.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ j : Fin 7, (fewDigits (j.val+5)).card =\n    ([3,12,3,73,157,167,677] : List ℕ)[j.val]!"
+    },
+    {
+      "id": "oeis-a376118.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ h : ℕ, 5 ≤ h → h ≤ 11 → ∀ t ∈ shapes (h+1) 0,\n    3 < t.dedup.length → (primeClass (mirror t)).card ≠ 1"
+    },
+    {
+      "id": "oeis-a376118.R3.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "92 ≤ Set.ncard {p : Nat | IsTerm p ∧ p < 100^9} ∧\n  157 ≤ Set.ncard {p : Nat | IsTerm p ∧ 100^9 ≤ p ∧ p < 100^10} ∧\n  167 ≤ Set.ncard {p : Nat | IsTerm p ∧ 100^10 ≤ p ∧ p < 100^11} ∧\n  677 ≤ Set.ncard {p : Nat | IsTerm p ∧ 100^11 ≤ p ∧ p < "
+    },
+    {
+      "id": "oeis-a376118.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "Set.ncard {p : Nat | IsTerm p ∧ p < 100^12} ≤ 1093"
+    },
+    {
+      "id": "oeis-a376118.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "(Set.ncard {p : ℕ | IsTerm p ∧ p < 100 ^ 9} = 92)"
+    },
+    {
+      "id": "oeis-a376118.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "(Set.ncard {p : ℕ | IsTerm p ∧ p < 100 ^ 10} = 249)"
+    },
+    {
+      "id": "oeis-a376118.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "(Set.ncard {p : ℕ | IsTerm p ∧ p < 100 ^ 11} = 416)"
+    },
+    {
+      "id": "oeis-a376118.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "(Set.ncard {p : ℕ | IsTerm p ∧ p < 100 ^ 12} = 1093)"
+    }
+  ],
+  "enriched_utc": "2026-12-09T05:17:53Z"
+}

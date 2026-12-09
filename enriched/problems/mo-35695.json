@@ -1,0 +1,36 @@
+{
+  "id": "mo-35695",
+  "title": "Is the infimum of the Ky Fan metric achieved?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/35695",
+  "module": "OMAStatements.S_mo_35695",
+  "file": "statements/mo-35695.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-35695.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the probability space $(\\Omega, {\\cal B}, \\lambda)$ where\n$\\Omega=(0,1)$, ${\\cal B}$ is the Borel sets, and $\\lambda$ is Lebesgue measure.\n\nFor random variables $W,Z$ on this space, we define the Ky Fan metric by\n\n$$\\alpha(W,Z) = \\inf \\lbrace \\epsilon > 0: \\lambda(|W-Z| \\geq \\epsilon) \\leq \\epsilon\\rbrace.$$\n\nConvergence in this metric coincides with convergence in probability.\n\nFix the random variable $X(\\omega)=\\omega$, so the law of $X$ is Lebesgue measure,\nthat is, ${\\cal L}(X)=\\lambda$.\n\n Question: For any probability measure $\\mu$ on $\\mathbb R$, does there exist\n a random variable $Y$ on $(\\Omega, {\\cal B}, \\lambda)$ with law $\\mu$ so that\n $\\alpha(X,Y) = \\inf \\lbrace \\alpha(X,Z) : {\\cal L}(Z) = \\mu\\rbrace$ ?\n\nNotes:\n\n• By Lemma 3.2 of Cortissoz,\nthe infimum above is $d_P(\\lambda,\\mu)$:\nthe Lévy-Prohorov distance between the two laws.\n\n• The infimum is achieved if we allowed to choose both random variables.\nThat is, there exist $X_1$ and $Y_1$ on $(\\Omega, {\\cal B}, \\lambda)$\nwith ${\\cal L}(X_1) = \\lambda$, ${\\cal L}(Y_1) = \\mu$, and\n$\\alpha(X_1,Y_1) = d_P(\\lambda,\\mu)$.\nBut in my problem, I want to fix the random variable $X$.\n\n• Why the result may be true: …",
+  "lean": "theorem main :\n    ∀ μ : Measure ℝ, IsProbabilityMeasure μ →\n      ∃ Y : ℝ → ℝ, Measurable Y ∧ lam.map Y = μ ∧\n        ∀ Z : ℝ → ℝ, Measurable Z → lam.map Z = μ → kyFan id Y ≤ kyFan id Z",
+  "solution": {
+    "problem_id": "mo-35695",
+    "handle": "dynamicwebpaige",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232069",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-09T05:01:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:14:24Z"
+}

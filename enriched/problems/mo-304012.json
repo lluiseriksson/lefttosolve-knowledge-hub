@@ -1,0 +1,37 @@
+{
+  "id": "mo-304012",
+  "title": "Does $G$ have a normal abelian Sylow $2$-subgroup?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/304012",
+  "module": "OMAStatements.S_mo_304012",
+  "file": "statements/mo-304012.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304012.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group. Let $|G|=2^\\alpha n$ where $(2,n)=1$ and $\\alpha$ is a positive integer. Suppose that $\\def\\cd{\\operatorname{cd}} n=\\max \\cd(G)$, and $n^2>\\frac{1}{2}|G|$, where $\\cd(G)$ is the set of all degrees of irreducible $\\mathbb{C}$-characters. \n\n Question: Does $G$ have a normal abelian Sylow $2$-subgroup?\n\nIn the case $G''=1$, the answer is yes. Since $n\\in \\cd(G)$, we know $F(G)= O_2(G)$. Then $|G:F(G)|\\leqslant n$ and $\\max \\cd(F(G))\\leqslant n/|G:F(G)|$ by [1, Lemma 12.25]. Hence, $|G:F(G)|=n$ and $F(G)=O_2(G)\\in \\operatorname{Syl}_2(G)$. Further, $F(G)$ is abelian.\n\nIn the case $G''\\neq1$, we don't know the answer. We hope someone will give us some suggestions. \n\n[1] Isaacs, I. Martin, Character theory of finite groups., New York, NY: Dover Publications, Inc. xii, 303 p. (1994). ZBL0849.20004.",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Fintype G] (α n : ℕ), 0 < α → Odd n →\n    Fintype.card G = 2 ^ α * n →\n    (∃ V : FDRep ℂ G, CategoryTheory.Simple V ∧ Module.finrank ℂ V = n) →\n    (∀ V : FDRep ℂ G, CategoryTheory.Simple V → Module.finrank ℂ V ≤ n) →\n    Fintype.card G < 2 * n ^ 2 →\n    ∃ P : Sylow 2 G, (P : Subgroup G).Normal ∧ ∀ x ∈ (P : Subgroup G), ∀ y ∈ (P : Subgroup G),\n      x * y = y * x",
+  "solution": {
+    "problem_id": "mo-304012",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230247",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T01:17:48.440193+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:14:53Z"
+}

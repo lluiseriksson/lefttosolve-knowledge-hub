@@ -1,0 +1,36 @@
+{
+  "id": "mo-447533",
+  "title": "Epstein zeta function for non-fundamental discriminant to L-series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/447533",
+  "module": "OMAStatements.S_mo_447533",
+  "file": "statements/mo-447533.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447533.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Q(x,y) = ax^2+b xy + cy^2$ be a primitive integral positive-definite quadratic form, with associated number field $K$. If $D=b^2-4ac$ is a fundamental discriminant, then it's well-known that $$\\zeta_Q(s) = \\sum_{(x,y)\\in \\mathbb{Z}^2-0} \\frac{1}{Q(x,y)^s}$$\nis essentially partial zeta series $\\zeta_K(I,s)$ for an ideal class of $K$, so $\\zeta_Q(s)$ is a linear combination of Artin L-function for characters of $\\text{Gal}(L/K)$, here $L$ is Hilbert class field of $K$.\n\nIf $D$ is not fundamental, let $\\mathcal{O}$ be the associated non-maximal order. I think $\\zeta_Q(s)$ is still of the following form\n$$\\tag{*}\\zeta_Q(s) = \\sum_i f_i(s) L(\\chi_i,s)$$\nhere $f_i(s)$ is a certain finite Euler product, and $L(\\chi_i,s)$ are Artin L-function with $\\chi_i$ character of $\\text{Gal}(L/K)$, with $L$ the ring class field of $\\mathcal{O}$.\n\nQuestion: is $(*)$ true in general? how to explicitly find the $f_i(s)$?\n\nI think an explicit form of $f_i$ would likely to be complicated, so proving their existence is already nice enough.\n\nAs an example of $(*)$: let $Q(x,y) = x^2 + 4y^2, K = \\mathbb{Q}(\\sqrt{-1}), \\mathcal{O} = \\mathbb{Z}[2\\sqrt{-1}]$, ring class field $L$ is same as $K$, so there …",
+  "lean": "theorem main :\n    ∀ {K L : Type*} [Field K] [Field L] [NumberField K] [NumberField L]\n      [Algebra K L] [IsGalois K L] (a b c : ℤ) (f : ℕ),\n    Int.gcd (Int.gcd a b : ℤ) c = 1 →\n    (∀ v : ℤ × ℤ, v ≠ 0 → 0 < quadraticForm a b c v) →\n    Module.finrank ℚ K = 2 →\n    1 < f →\n    b ^ 2 - 4 * a * c = (f : ℤ) ^ 2 * NumberField.discr K →\n    IsRingClassField (K := K) (L := L) f →\n    ∃ S : Finset (ArtinCharacter K L), ∃ F : ArtinCharacter K L → ℂ → ℂ,\n      (∀ χ ∈ S, IsFiniteEulerProduct (F χ)) ∧\n      ∀ s : ℂ, 1 < s.re →\n        epsteinZeta a b c s = ∑ χ ∈ S, F χ s * artinL χ s",
+  "solution": {
+    "problem_id": "mo-447533",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232024",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:01:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:14:15Z"
+}

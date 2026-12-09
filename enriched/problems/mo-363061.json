@@ -1,0 +1,36 @@
+{
+  "id": "mo-363061",
+  "title": "Subharmonic functions with reasonably non absolute continuous laplacian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/363061",
+  "module": "OMAStatements.S_mo_363061",
+  "file": "statements/mo-363061.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363061.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does it exist a compact supported measure $\\mu$ in the plane $\\Bbb R^2$ with the following two properties?\n\n1) Points have $\\mu$-measure zero,\n\n2) If $\\Delta u=\\mu$, then the polar set of $u$ has positive $\\mu$-measure.\n\n($\\Delta$ is the laplacian and the polar set of $u$ is the set of the points where $u=-\\infty$).\n\nNOTE\n\na) Condition 2) is independent of the choice of $u$ because the polar set does not change by addition of a harmonic function.\n\nb) $\\mu$ cannot be absolutely continuous with respect to the Lebesgue measure because polar sets of subharmonic functions have zero Lebesgue measure.",
+  "lean": "theorem main : ∃ μ : Measure ℂ, IsFiniteMeasure μ ∧ (∃ K : Set ℂ, IsCompact K ∧ μ Kᶜ = 0) ∧\n    (∀ z : ℂ, μ {z} = 0) ∧\n    0 < μ {z : ℂ | ∫⁻ w, ENNReal.ofReal (-Real.log ‖z - w‖) ∂μ = ⊤}",
+  "solution": {
+    "problem_id": "mo-363061",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232062",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T05:06:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:14:13Z"
+}

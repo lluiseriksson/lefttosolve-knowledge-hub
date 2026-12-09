@@ -1,0 +1,36 @@
+{
+  "id": "mo-461957",
+  "title": "On the convergence of isometries",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/461957",
+  "module": "OMAStatements.S_mo_461957",
+  "file": "statements/mo-461957.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-461957.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Proposition: Let $(M,g)$ be a closed, compact Riemannian manifold. Let $f_n:M\\to M$ be a sequence of isometries satisfying\n$$\n\\|f_n - \\iota\\|_{L^2} \\le \\frac{1}{n},\n$$\nwhere $\\iota:M\\to M$ is the identity. Prove that there exists for every $k\\in\\mathbb{N}$ a constant $c_n$, such that\n$$\n\\|f_n - \\iota\\|_{C^k} \\le \\frac{c_k}{n},\n$$\nwhere the $C^k$-norm can be defined via local charts.\nI.e., the $L^2$ convergence of isometries implies their $C^k$ convergence at the same rate.\n\nThis is not a surprising statement, given that it holds for Killing fields (because they form a finite-dimensional space).\nI managed to prove this proposition, but I find the proof too complicated. Is there a simple argument?",
+  "lean": "theorem main :\n    ∀ [T2Space M] [CompactSpace M] [MeasurableSpace M] [BorelSpace M],\n    ∀ (g : SmoothMetric d M) (μ : Measure M), IsMetricVolume g μ →\n    ∀ (A : ChartCover d M) (p : ℕ) (e : M → Model p),\n      ContMDiff 𝓘(ℝ, Model d) 𝓘(ℝ, Model p) ∞ e →\n      Topology.IsEmbedding e →\n      (∀ x : M, Function.Injective (mfderiv 𝓘(ℝ, Model d) 𝓘(ℝ, Model p) e x)) →\n    ∀ (f : ℕ → (M ≃ₘ⟮𝓘(ℝ, Model d), 𝓘(ℝ, Model d)⟯ M)),\n      (∀ m, PreservesMetric g (f m)) →\n      (∀ m, l2Displacement g μ (f m) ≤ 1 / ((m + 1 : ℕ) : ℝ≥0∞)) →\n      ∀ k : ℕ, ∃ C : ℝ≥0, ∀ m,\n        ckDisplacement A e k (f m) ≤ (C : ℝ≥0∞) / ((m + 1 : ℕ) : ℝ≥0∞)",
+  "solution": {
+    "problem_id": "mo-461957",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232023",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T05:01:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:14:27Z"
+}

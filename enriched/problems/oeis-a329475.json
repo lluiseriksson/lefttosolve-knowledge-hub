@@ -1,0 +1,93 @@
+{
+  "id": "oeis-a329475",
+  "title": "A329475: a(n) = Sum_{k=0..n} C(n,k)^2*T(k)*T(n-k), where T(k) = A002426(k) is the coefficient of x^k in the expansion of (x^2+x+1)^k.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 30,
+  "ref": "https://oeis.org/A329475",
+  "module": "OMAStatements.S_oeis_a329475",
+  "file": "statements/oeis-a329475.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a329475.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The author introduced this sequence in arXiv:1911.05456 and made the following conjecture. · Conjecture: Let p be an odd prime and let S = Sum_{k=0..p-1}a(k)/(-4)^k. If p == 1 (mod 12) and p = x^2 + 9*y^2 with x and y integers, then S == 4*x^2-2*p (mod p^2). If p == 5 (mod 12) and p = x^2 + y^2 with x == y (mod 3), then S == 4*x*y (mod p^2). If p == 3 (mod 4), then S == 0 (mod p^2).",
+  "lean": "theorem main :\n    (∀ p : ℕ, p.Prime → p % 12 = 1 → ∀ x y : ℤ, (p : ℤ) = x ^ 2 + 9 * y ^ 2 →\n      S p = ((4 * x ^ 2 - 2 * p : ℤ) : ZMod (p ^ 2))) ∧\n    (∀ p : ℕ, p.Prime → p % 12 = 5 → ∀ x y : ℤ, (p : ℤ) = x ^ 2 + y ^ 2 → x ≡ y [ZMOD 3] →\n      S p = ((4 * x * y : ℤ) : ZMod (p ^ 2))) ∧\n    (∀ p : ℕ, p.Prime → p % 4 = 3 → S p = 0)",
+  "solution": {
+    "problem_id": "oeis-a329475",
+    "handle": "antanairesis",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/49759#proofs/oeis-a329475.lean",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-09T01:24:30.434974+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a329475.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ p : ℕ, p.Prime →\n    S p = ∑ n ∈ Finset.range p,\n      (Nat.choose (2 * n) n : ZMod (p ^ 2)) *\n        (∑ k ∈ Finset.range (n + 1), (n.choose k : ZMod (p ^ 2)) ^ 3) *\n        ((-16 : ZMod (p ^ 2)) ^ n)⁻¹"
+    },
+    {
+      "id": "oeis-a329475.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ p : ℕ, p.Prime → p % 12 = 1 → ∀ x y : ℤ, (p : ℤ) = x ^ 2 + 9 * y ^ 2 →\n    (∑ n ∈ Finset.range p,\n      (Nat.choose (2 * n) n : ZMod (p ^ 2)) *\n        (∑ k ∈ Finset.range (n + 1), (n.choose k : ZMod (p ^ 2)) ^ 3) *\n        ((-16 : ZMod ("
+    },
+    {
+      "id": "oeis-a329475.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ p : ℕ, p.Prime → p % 12 = 5 → ∀ x y : ℤ, (p : ℤ) = x ^ 2 + y ^ 2 →\n    x ≡ y [ZMOD 3] →\n    (∑ n ∈ Finset.range p,\n      (Nat.choose (2 * n) n : ZMod (p ^ 2)) *\n        (∑ k ∈ Finset.range (n + 1), (n.choose k : ZMod (p ^ 2)) ^ 3) *\n     "
+    },
+    {
+      "id": "oeis-a329475.R2.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ p : ℕ, p.Prime → p % 4 = 3 →\n    (∑ n ∈ Finset.range p,\n      (Nat.choose (2 * n) n : ZMod (p ^ 2)) *\n        (∑ k ∈ Finset.range (n + 1), (n.choose k : ZMod (p ^ 2)) ^ 3) *\n        ((-16 : ZMod (p ^ 2)) ^ n)⁻¹) = 0"
+    },
+    {
+      "id": "oeis-a329475.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∀ p : ℕ, p.Prime → p % 12 = 1 → ∀ x y : ℤ, (p : ℤ) = x ^ 2 + 9 * y ^ 2 →\n    S p = ((4 * x ^ 2 - 2 * p : ℤ) : ZMod (p ^ 2))"
+    },
+    {
+      "id": "oeis-a329475.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∀ p : ℕ, p.Prime → p % 12 = 5 → ∀ x y : ℤ, (p : ℤ) = x ^ 2 + y ^ 2 → x ≡ y [ZMOD 3] →\n    S p = ((4 * x * y : ℤ) : ZMod (p ^ 2))"
+    },
+    {
+      "id": "oeis-a329475.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∀ p : ℕ, p.Prime → p % 4 = 3 → S p = 0"
+    }
+  ],
+  "enriched_utc": "2026-12-09T05:14:47Z"
+}

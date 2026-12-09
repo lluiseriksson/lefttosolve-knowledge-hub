@@ -1,0 +1,37 @@
+{
+  "id": "mo-269434",
+  "title": "Action of the monodromy on the cycle made of the real points",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/269434",
+  "module": "OMAStatements.S_mo_269434",
+  "file": "statements/mo-269434.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269434.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f : \\Bbb C^n \\to \\Bbb C$ be a polynomial function with real coefficients.\nLet $X_t = f^{-1}(t)$ denote the fiber above some $t \\in \\Bbb C$. Let assume that the set of real points of $X_t$, for $t > 0$ small enough, is compact and has dimension $n-1$. It defines a $(n-1)$-cycle, say $\\gamma$, in $X_t$.\n\nIf we follow a loop in $\\Bbb C$ around zero, this induces a map on the homology group $H_{n-1}(X_t)$. Is it true that $\\gamma$ is a fixed point of this map? (Or that the orbit under the action of this map is finite?)",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (f : MvPolynomial (Fin (d + 1)) ℝ),\n      (∃ ε : ℝ, 0 < ε ∧ ∀ t ∈ Set.Ioo 0 ε,\n        IsCompact {x | realEval f x = t} ∧\n        (Set.Nonempty {x | realEval f x = t}) ∧\n        ∀ x, realEval f x = t → fderiv ℝ (realEval f) x ≠ 0) →\n      ∃ δ : ℝ, 0 < δ ∧ ∀ t ∈ Set.Ioo 0 δ,\n        ∀ (T : CircleTransport f t) (c : (homology d).obj (TopCat.of (RealFiber f t))),\n          IsRealFundamentalClass f t c →\n          (homology d).map (TopCat.ofHom (endpoint T))\n              ((homology d).map (TopCat.ofHom (realInclusion f t)) c) =\n            (homology d).map (TopCat.ofHom (realInclusion f t)) c",
+  "solution": {
+    "problem_id": "mo-269434",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230457",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T01:24:33.15801+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:14:45Z"
+}
