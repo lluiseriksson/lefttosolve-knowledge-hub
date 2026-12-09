@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2001.10447",
+  "title": "Nonexistence of subcritical solitary waves",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2001.10447",
+  "module": "OMAStatements.S_arxiv_2001_10447",
+  "file": "statements/arxiv-2001.10447.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2001.10447.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a longstanding open problem, and even in the irrotational case there are only partial results relying on sign conditions or smallness assumptions.\n\nWe prove the nonexistence of two-dimensional solitary gravity water waves with subcritical wave speeds and an arbitrary distribution of vorticity. This is a longstanding open problem, and even in the irrotational case there are only partial results relying on sign conditions or smallness assumptions. As a corollary, we obtain a relatively complete classification of solitary waves: they must be supercritical, symmetric, and monotonically decreasing on either side of a central crest. The proof introduces a new function which is related to the so-called flow force and has several surprising properties. In addition to solitary waves, our nonexistence result applies to \"half-solitary\" waves (e.g. bores) which decay in only one direction.",
+  "lean": "theorem main : ∀ (h H hp Hp hq Ω : ℝ → ℝ) (R : ℝ),\n    ContinuousOn h (Icc 0 1) → ContinuousOn H (Icc 0 1) →\n    ContinuousOn hp (Icc 0 1) → ContinuousOn Hp (Icc 0 1) →\n    ContinuousOn hq (Icc 0 1) → ContinuousOn Ω (Icc 0 1) →\n    (∀ p ∈ Ioo 0 1, HasDerivAt h (hp p) p) →\n    (∀ p ∈ Ioo 0 1, HasDerivAt H (Hp p) p) →\n    (∀ p ∈ Icc 0 1, 0 < hp p ∧ 0 < Hp p) →\n    (∀ p ∈ Icc 0 1, -Ω p + Ω 1 + R = 1 / (2 * Hp p ^ 2) + H 1) →\n    h 0 = 0 → H 0 = 0 →\n    2 * (flowForce h hp hq Ω R - flowForce H Hp 0 Ω R) =\n      -(h 1 - H 1) ^ 2 +\n        ∫ p in (0 : ℝ)..1, (hp p - Hp p) ^ 2 / (hp p * Hp p ^ 2) - hq p ^ 2 / hp p",
+  "solution": {
+    "problem_id": "arxiv-2001.10447",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204219",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-08T23:02:59.202161+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T07:01:37Z"
+}

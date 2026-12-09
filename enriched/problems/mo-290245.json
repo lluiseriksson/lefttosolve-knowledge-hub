@@ -1,0 +1,37 @@
+{
+  "id": "mo-290245",
+  "title": "Non-linear first order ODE $ \\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{Axy \\ + \\ By^2 \\ + \\ Cy}{Dxy \\ + Ey \\ +\\ Fx \\ + G}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/290245",
+  "module": "OMAStatements.S_mo_290245",
+  "file": "statements/mo-290245.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-290245.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to solve an ODE which has the following form:\n$$ \\dfrac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{Axy \\ + \\ By^2 \\ + \\ Cy}{Dxy \\ + Ey \\ +\\ Fx \\ + G}$$ with an initial condition $y(x_0) = y_0 \\\\ $. \n\nThe approaches I could think of to solve this equation were to \n\n• Approximate it to a Darboux equation, but the approximations are not desirable. \n\n• Write $x = \\dfrac{x}{z}$ and $y = \\dfrac{y}{z} $ to get homogeneous degree on the right side, but I am unable to progress further. \n\nAre there any methods to find explicit closed form solutions for such equations?",
+  "lean": "theorem main :\n    ∀ A B C D E F G y₀ : ℝ, B ≠ D →\n      B * (B - D) * y₀ + A * E - B * F + F * D + C * (B - D) = 0 →\n        ∀ x : ℝ, D * x * line A B D y₀ x + E * line A B D y₀ x + F * x + G ≠ 0 →\n          deriv (line A B D y₀) x =\n            (A * x * line A B D y₀ x + B * line A B D y₀ x ^ 2 + C * line A B D y₀ x) /\n              (D * x * line A B D y₀ x + E * line A B D y₀ x + F * x + G)",
+  "solution": {
+    "problem_id": "mo-290245",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204332",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T23:11:14.873076+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T07:01:14Z"
+}

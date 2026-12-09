@@ -1,8 +1,126 @@
 {
-  "updated_utc": "2026-12-09T06:50:17Z",
-  "cycle": 527,
-  "count": 13590,
+  "updated_utc": "2026-12-09T07:03:22Z",
+  "cycle": 528,
+  "count": 13606,
   "items": [
+    {
+      "problem_id": "mo-281138.R1.H4",
+      "title": "Step H4 of Random arithmetic formulas",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-09T06:48:55.766059+00:00",
+      "pr_url": "https://lefttosolve.com/r/55782#proofs/mo-281138.R1.H4.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_mo_281138_R1",
+      "proofFile": "proofs/mo-281138.R1.H4.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "jsp-000419-random-poly-max",
+        "noncommutative-trace-operator-mean-geometry"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "mo-291122",
+      "title": "Subgroups of $\\mathbb{Z}^{n}$ with rotational symmetries",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-09T06:48:28.164058+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219001",
+      "fields": [
+        "Number Theory",
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_291122",
+      "proofFile": "proofs/mo-291122.lean",
+      "lean_preview": "theorem main :\n    ∀ n m : ℕ, 0 < m → m < n →\n      ∃ C X₀ : ℝ, 0 < C ∧ 1 ≤ X₀ ∧ ∀ X : ℝ, X₀ ≤ X →\n        (admissible n m X).Finite ∧ (Nat.card (admissible n m X) : ℝ) ≤ C * X ^ (n - 1)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "affine-subspace-even-quadratic",
+        "complex-seidel-congruence-classes",
+        "quantum-k-sudakov-fernique-exact-constant",
+        "affine-subspace-exact-q13",
+        "permanent-determinant-tensor-rank-chasm",
+        "affine-subspace-closure-rigidity"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "AlspachConjecture.alspach_conjecture.variants.even.R1.H1.R1.H1",
+      "title": "Step H1 of AlspachConjecture.alspach_conjecture.variants.even.R1.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-09T06:48:11.617083+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218920",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_AlspachConjecture_alspach_conjecture_variants_even_R1_H1_R1",
+      "proofFile": "proofs/AlspachConjecture.alspach_conjecture.variants.even.R1.H1.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "alspach-circulant-cycle-kernels",
+        "alon-tarsi-short-cycle-cover",
+        "turan-even-mod3",
+        "affine-subspace-even-quadratic"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 49
+    },
+    {
+      "problem_id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2",
+      "title": "Step H2 of WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H2.R2.H1.R1.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-09T06:48:07.797342+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218916",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R1_H2_R1_H2_R1_H2_R2_H1_R1_H1_R1",
+      "proofFile": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "elliptic",
+        "euler",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "affine-subspace-conic-nonsquare",
+        "affine-subspace-coprime-barrier",
+        "affine-subspace-even-quadratic",
+        "affine-subspace-factor1-rigidity",
+        "affine-subspace-exact-q7",
+        "affine-subspace-exact-q8"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
     {
       "problem_id": "mo-97496",
       "title": "Monads and Comonads that interact",
@@ -19251,6 +19369,35 @@
       "priority_score": 81
     },
     {
+      "problem_id": "mo-290245",
+      "title": "Non-linear first order ODE $ \\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{Axy \\ + \\ By^2 \\ + \\ Cy}{Dxy \\ + Ey \\ +\\ Fx \\ + G}$",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T23:11:14.873076+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204332",
+      "fields": [
+        "Harmonic Analysis",
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_290245",
+      "proofFile": "proofs/mo-290245.lean",
+      "lean_preview": "theorem main :\n    ∀ A B C D E F G y₀ : ℝ, B ≠ D →\n      B * (B - D) * y₀ + A * E - B * F + F * D + C * (B - D) = 0 →\n        ∀ x : ℝ, D * x * line A B D y₀ x + E * line A B D y₀ x + F * x + G ≠ 0 →\n          deriv (line A B D y₀) x =\n            (A * x * line A B D y₀ x + B * line A B D y₀ x ^ 2 + ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse",
+        "harmonic-uncertainty-frame-geometry",
+        "non-tracial-asymmetric-quantum-bsm-ricci",
+        "coding-theory-delsarte-ml-geometry",
+        "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
+        "downward-closed-delegation-certificates-v2"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 93
+    },
+    {
       "problem_id": "mo-116019",
       "title": "Condition number of matrix after partial orthogonalization",
       "outcome": "pending",
@@ -19283,6 +19430,42 @@
       ],
       "top_repo_score": 9,
       "priority_score": 120
+    },
+    {
+      "problem_id": "mo-219726",
+      "title": "model theory of non-reduced schemes",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T23:11:08.679969+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204317",
+      "fields": [
+        "Algebraic Geometry",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_219726",
+      "proofFile": "proofs/mo-219726.lean",
+      "lean_preview": "theorem main : ∀ (k : Type u) [Field k] (n m : ℕ)\n    (E : Finset (MvPolynomial (Fin n) k)) (F : Finset (MvPolynomial (Fin m) k)),\n    let es : Set (MvPolynomial (Fin n) k) := ↑E\n    let fs : Set (MvPolynomial (Fin m) k) := ↑F\n    let A := MvPolynomial (Fin n) k ⧸ Ideal.span es\n    let B := MvPolyno",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "boolean",
+        "ideal",
+        "polynomial",
+        "ring"
+      ],
+      "matched_repos": [
+        "boolean-fourier-arrow-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse",
+        "special-function-complete-monotonicity-geometry",
+        "submodular-base-polytope-geometry",
+        "exact-complete-carlen-maas-depolarizing"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
     },
     {
       "problem_id": "arxiv-2309.01170",
@@ -19388,6 +19571,35 @@
       "priority_score": 108
     },
     {
+      "problem_id": "mo-258066",
+      "title": "Finitistic dimension of Nakayama algebras",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T23:10:30.514266+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204243",
+      "fields": [
+        "General Algebra",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_258066",
+      "proofFile": "proofs/mo-258066.lean",
+      "lean_preview": "theorem main : ∀ n, 2 ≤ n → ∀ F G, Kup n F → Kup n G → (∀ a, F a % n = G a % n) → ∀ d, Bound F d ↔ Bound G d",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc",
+        "projective-cayley-bacharach-ricci",
+        "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4",
+        "ym-d4-zero-margin-osrp-m34-8p8x-direct-1p22e5-su17dk-bbg0605-L10-mc"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
       "problem_id": "mo-374305",
       "title": "Sequences with high densities of primes: how to boost them to get even more and larger primes",
       "outcome": "pending",
@@ -19461,6 +19673,72 @@
       "priority_score": 138
     },
     {
+      "problem_id": "mo-360037",
+      "title": "The category of finite flat group schemes",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T23:09:33.954337+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229844",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_360037",
+      "proofFile": "proofs/mo-360037.lean",
+      "lean_preview": "theorem main :\n    ∀ (S : Scheme.{u}) [IsLocallyNoetherian S], Nonempty (Abelian (FiniteFlatGroupSchemes S))",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "prime"
+      ],
+      "matched_repos": [
+        "submodular-base-polytope-geometry",
+        "coding-theory-delsarte-ml-geometry",
+        "coding-discrete-information-geometry",
+        "curve-isoperimetric-csf-geometry",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
+      "problem_id": "mo-375536",
+      "title": "Cutting convex regions into equal diameter and equal least width pieces",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T23:09:33.305421+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167651",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_375536",
+      "proofFile": "proofs/mo-375536.lean",
+      "lean_preview": "theorem main : ∀ n : ℕ, 1 ≤ n → ∀ C : Set (EuclideanSpace ℝ (Fin 2)),\n    Convex ℝ C → Bornology.IsBounded C → (interior C).Nonempty →\n    (∃ P : Fin n → Set (EuclideanSpace ℝ (Fin 2)),\n        (∀ i, Convex ℝ (P i)) ∧ (∀ i, (interior (P i)).Nonempty) ∧\n        (⋃ i, P i) = C ∧\n        Pairwise (fun ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "quantum-entropic-metric-geometry",
+        "paper150-higher-dim-partitions",
+        "coding-discrete-information-geometry",
+        "convex-body-affine-volume-geometry",
+        "convex-variational-ball-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
       "problem_id": "mo-481940",
       "title": "Covering categories with posets",
       "outcome": "pending",
@@ -19489,6 +19767,41 @@
       ],
       "top_repo_score": 7,
       "priority_score": 99
+    },
+    {
+      "problem_id": "arxiv-2608.08902",
+      "title": "Modular resurgent structures for vectors",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T23:03:23.907601+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204233",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2608_08902",
+      "proofFile": "proofs/arxiv-2608.08902.lean",
+      "lean_preview": "theorem main : ∀ {N : ℕ} [NeZero N] (ω : ZMod N → ℂ) (c : ℕ → ℕ → ℂ) (s : ℂ),\n    (∀ a, ¬ IsUnit a → ω a = 0) →\n    ((∀ χ : DirichletCharacter ℂ N, Summable (term c s χ)) →\n      Summable (term c s ω) ∧\n      (∑' m, term c s ω m) =\n        (N.totient : ℂ)⁻¹ *\n          ∑ χ : DirichletCharacter ℂ N, ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "dirichlet",
+        "frame",
+        "modular form"
+      ],
+      "matched_repos": [
+        "quantum-modular-divergence-geometry",
+        "non-tracial-asymmetric-quantum-bsm-ricci",
+        "quantum-k-sudakov-fernique-exact-constant",
+        "etf-magic-uncertainty-quantum-antidistinguishability",
+        "quantum-baudoin-garofalo-hypocoercivity",
+        "quantum-bohr-radius-purity-duality"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 127
     },
     {
       "problem_id": "arxiv-2511.22346",
@@ -19561,6 +19874,62 @@
       "priority_score": 117
     },
     {
+      "problem_id": "arxiv-2309.05808",
+      "title": "Geodesics on Regular Constant Distance Surfaces",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-08T23:03:11.49605+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204227",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2309_05808",
+      "proofFile": "proofs/arxiv-2309.05808.lean",
+      "lean_preview": "theorem main : ∃ r : UnitSphere → ℝ, Continuous r ∧\n    ∀ p, IsMaxOn r Set.univ p → projectionAtMaximum p",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "coding-discrete-information-geometry",
+        "convex-body-affine-volume-geometry",
+        "convex-variational-ball-geometry",
+        "optimal-transport-sinkhorn-geometry",
+        "special-function-complete-monotonicity-geometry"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 97
+    },
+    {
+      "problem_id": "mo-74725",
+      "title": "Fibres of a morphism and residue field",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T23:03:06.132391+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204226",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_74725",
+      "proofFile": "proofs/mo-74725.lean",
+      "lean_preview": "theorem main : ∀ (X S : Scheme.{u}) (f : X ⟶ S) (s : S) (x : f.fiber s),\n    IsIso ((f.fiberι s).residueFieldMap x)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "finite-field-affine-stats-2d-fiber-c57",
+        "quantum-entropic-metric-geometry",
+        "stabilizer-extent-exact-geometry",
+        "alon-tarsi-short-cycle-cover",
+        "association-scheme-inducibility-lean4",
+        "cartier-laurent-residue-certificates-v2"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 87
+    },
+    {
       "problem_id": "mo-25242",
       "title": "Multiplicity of zero (higher dimensional analog)",
       "outcome": "pending",
@@ -19588,6 +19957,34 @@
       ],
       "top_repo_score": 11,
       "priority_score": 93
+    },
+    {
+      "problem_id": "arxiv-2001.10447",
+      "title": "Nonexistence of subcritical solitary waves",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T23:02:59.202161+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204219",
+      "fields": [
+        "PDEs"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2001_10447",
+      "proofFile": "proofs/arxiv-2001.10447.lean",
+      "lean_preview": "theorem main : ∀ (h H hp Hp hq Ω : ℝ → ℝ) (R : ℝ),\n    ContinuousOn h (Icc 0 1) → ContinuousOn H (Icc 0 1) →\n    ContinuousOn hp (Icc 0 1) → ContinuousOn Hp (Icc 0 1) →\n    ContinuousOn hq (Icc 0 1) → ContinuousOn Ω (Icc 0 1) →\n    (∀ p ∈ Ioo 0 1, HasDerivAt h (hp p) p) →\n    (∀ p ∈ Ioo 0 1, HasDeri",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "heat-kernel-induced-gravity-v2",
+        "affine-subspace-even-quadratic",
+        "cartan-symmetric-space-synchronization",
+        "d4-ym-emt-wf4-universality-and-suzuki-gradient-flow",
+        "d4-ym-gradient-flow",
+        "d4-ym-sun-involution-flow"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 85
     },
     {
       "problem_id": "arxiv-2610.04944",
@@ -19691,6 +20088,38 @@
       "priority_score": 102
     },
     {
+      "problem_id": "mo-429496",
+      "title": "Calculating the minimum distance between points using p norm",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T23:02:23.101579+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204199",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_429496",
+      "proofFile": "proofs/mo-429496.lean",
+      "lean_preview": "theorem main : ∀ x : ℝ,\n    (∀ z : ℝ, |x| + |x - 1| ≤ |z| + |z - 1|) ↔ 0 ≤ x ∧ x ≤ 1",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "convex-body-affine-volume-geometry",
+        "convex-variational-ball-geometry",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "noncommutative-trace-operator-mean-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
       "problem_id": "arxiv-2606.08257",
       "title": "Infinity-harmonic functions in the plane: Regularity by injectivity",
       "outcome": "pending",
@@ -19723,6 +20152,38 @@
       ],
       "top_repo_score": 7,
       "priority_score": 118
+    },
+    {
+      "problem_id": "arxiv-2511.14757",
+      "title": "A weak convergence approach to the large deviations of the dynamic Schrödinger problem",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T23:02:15.420404+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204160",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_2511_14757",
+      "proofFile": "proofs/arxiv-2511.14757.lean",
+      "lean_preview": "theorem main :\n    ∀ (d : ℕ) (η s : ℝ), 0 < η → s < 1 →\n    ∀ x y : EuclideanSpace ℝ (Fin d),\n    let p := fun z : EuclideanSpace ℝ (Fin d) =>\n      (2 * Real.pi * η * (1 - s)) ^ (-(d : ℝ) / 2) *\n        Real.exp (-(‖z - y‖ ^ 2) / (2 * η * (1 - s)))\n    η • gradient (fun z => Real.log (p z)) x = (1 ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "frame"
+      ],
+      "matched_repos": [
+        "d4-ym-gradient-flow",
+        "quantum-grassmannian-universal-k-convergence-and-crossover",
+        "spatial-z2-gibbs-transfer-bridge-v2",
+        "alon-tarsi-short-cycle-cover",
+        "affine-subspace-exact-large-q",
+        "convex-variational-ball-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 103
     },
     {
       "problem_id": "arxiv-2507.15589",
@@ -19787,6 +20248,140 @@
       ],
       "top_repo_score": 11,
       "priority_score": 123
+    },
+    {
+      "problem_id": "mo-182360",
+      "title": "A special non vanishing vector field on $S^{3}$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T23:01:37.22488+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204139",
+      "fields": [
+        "Dynamical Systems",
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_182360",
+      "proofFile": "proofs/mo-182360.lean",
+      "lean_preview": "theorem main : ∀ a b c d k : ℝ, 0 < k → a^2+b^2+c^2+d^2 = 1 →\n    (a*(-b)+b*a+c*(-k*d)+d*(k*c) = 0) ∧\n    (-b ≠ 0 ∨ a ≠ 0 ∨ -k*d ≠ 0 ∨ k*c ≠ 0) ∧\n    ∀ t : ℝ,\n      (a*Real.cos t-b*Real.sin t)^2 + (a*Real.sin t+b*Real.cos t)^2 = a^2+b^2 ∧\n      (c*Real.cos (k*t)-d*Real.sin (k*t))^2 + (c*Real.sin (k*",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "kronecker"
+      ],
+      "matched_repos": [
+        "dynamical-contraction-symplectic-geometry",
+        "hadamard-kronecker-rayleigh-equiangular-lines",
+        "d4-ym-topological-admissibility",
+        "d4-ym-magic-isotropic-lambda",
+        "hypercube-two-parity-conjecture",
+        "non-tracial-asymmetric-quantum-bsm-ricci"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-229106",
+      "title": "Sample integer points of cross-polytope uniformly",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T23:01:28.022581+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229846",
+      "fields": [
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_229106",
+      "proofFile": "proofs/mo-229106.lean",
+      "lean_preview": "theorem main : ∀ d r : ℕ,\n    Set.ncard {x : Fin d → ℤ | ∑ i, |x i| ≤ (r : ℤ)} = count d r ∧\n    ∀ j : ℤ, |j| ≤ (r : ℤ) →\n      Set.ncard {x : Fin (d + 1) → ℤ | ∑ i, |x i| ≤ (r : ℤ) ∧ x 0 = j} = count d (r - j.natAbs)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "coding-discrete-information-geometry",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "extremal-polynomial-approximation-geometry",
+        "complex-polynomial-szego-mahler-geometry",
+        "convex-body-affine-volume-geometry",
+        "convex-variational-ball-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-243633",
+      "title": "Geometrical point of view of the harmonic constraints ($\\Delta g_{ij}=0$) in General Relativity",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T22:55:03.31439+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228935",
+      "fields": [
+        "Differential Geometry",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_243633",
+      "proofFile": "proofs/mo-243633.lean",
+      "lean_preview": "theorem main :\n    (∀ (i j : Fin 4) (x : ℝ), LB (fun _ => 1) (metric (fun _ => 1) i j) x = 0) ∧\n    (∀ y : ℝ, 0 < y → LB (deriv Real.log) (metric (deriv Real.log) 1 1) y = 4 / y ^ 2 ∧\n      LB (deriv Real.log) (metric (deriv Real.log) 1 1) y ≠ 0)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "operator",
+        "tensor"
+      ],
+      "matched_repos": [
+        "noncommutative-trace-operator-mean-geometry",
+        "harmonic-uncertainty-frame-geometry",
+        "quantum-entropic-metric-geometry",
+        "differential-spectral-isoperimetric-geometry",
+        "functional-operator-fredholm-geometry",
+        "tropical-kleene-spectral-geometry"
+      ],
+      "top_repo_score": 16,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-292843",
+      "title": "Regularized linear vs. RKHS-regression",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-08T22:55:02.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229759",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_292843",
+      "proofFile": "proofs/mo-292843.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (_ : 0 < n) (K : Matrix (Fin n) (Fin n) ℝ) (_ : K.PosSemidef)\n    (Y : Fin n → ℝ) (lam : ℝ) (_ : 0 < lam),\n    (∀ b, kernelObj K Y lam ((K + (lam * n) • (1 : Matrix (Fin n) (Fin n) ℝ))⁻¹ *ᵥ Y)\n        ≤ kernelObj K Y lam b) ∧\n    (∀ a, (∀ b, ridgeObj K Y lam a ≤ ridgeObj K Y",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "np"
+      ],
+      "matched_repos": [
+        "direct-sum-spectral-fanout-memory-v2",
+        "iterated-sum-product-dimension-v2",
+        "lean-transfer-matrix",
+        "matrix-logdet-means-resolvent-perron",
+        "orth-matrix-rep-phase-transition",
+        "paper144-pythagorean-hl-pairs"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
     },
     {
       "problem_id": "mo-485601",
@@ -79414,40 +80009,6 @@
       "priority_score": 76
     },
     {
-      "problem_id": "mo-291122",
-      "title": "Subgroups of $\\mathbb{Z}^{n}$ with rotational symmetries",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-07T11:29:11.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219001",
-      "fields": [
-        "Number Theory",
-        "Group Theory"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_291122",
-      "proofFile": "proofs/mo-291122.lean",
-      "lean_preview": "theorem main :\n    ∀ n m : ℕ, 0 < m → m < n →\n      ∃ C X₀ : ℝ, 0 < C ∧ 1 ≤ X₀ ∧ ∀ X : ℝ, X₀ ≤ X →\n        (admissible n m X).Finite ∧ (Nat.card (admissible n m X) : ℝ) ≤ C * X ^ (n - 1)",
-      "open_steps_remaining": [],
-      "domains": [
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "group",
-        "ring"
-      ],
-      "matched_repos": [
-        "affine-subspace-even-quadratic",
-        "complex-seidel-congruence-classes",
-        "quantum-k-sudakov-fernique-exact-constant",
-        "affine-subspace-exact-q13",
-        "permanent-determinant-tensor-rank-chasm",
-        "affine-subspace-closure-rigidity"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 99
-    },
-    {
       "problem_id": "mo-254595",
       "title": "Extending a Baire-to-Baire-Kernel to a Borel-to-Borel Kernel",
       "outcome": "pending",
@@ -81616,34 +82177,6 @@
       "priority_score": 46
     },
     {
-      "problem_id": "AlspachConjecture.alspach_conjecture.variants.even.R1.H1.R1.H1",
-      "title": "Step H1 of AlspachConjecture.alspach_conjecture.variants.even.R1.H1",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-07T11:06:01.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218920",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_AlspachConjecture_alspach_conjecture_variants_even_R1_H1_R1",
-      "proofFile": "proofs/AlspachConjecture.alspach_conjecture.variants.even.R1.H1.R1.H1.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [
-        "erdos_combinatorics_graphs"
-      ],
-      "matched_keywords": [
-        "graph"
-      ],
-      "matched_repos": [
-        "alspach-circulant-cycle-kernels",
-        "alon-tarsi-short-cycle-cover",
-        "turan-even-mod3",
-        "affine-subspace-even-quadratic"
-      ],
-      "top_repo_score": 8,
-      "priority_score": 49
-    },
-    {
       "problem_id": "oeis-a360209.R1.H2",
       "title": "Step H2 of A360209: Lexicographically earliest infinite sequence of distinct positive numbers such that, for n > 2, a(n) shares a factor with a(n-2) +",
       "outcome": "step",
@@ -81814,40 +82347,6 @@
       ],
       "top_repo_score": 12,
       "priority_score": 108
-    },
-    {
-      "problem_id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2",
-      "title": "Step H2 of WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H2.R2.H1.R1.H1",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-07T11:05:57.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218916",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_WeierstrassCurve_Affine_Rat_weakBSD_R1_H2_R1_H2_R1_H2_R2_H1_R1_H1_R1",
-      "proofFile": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R1.H2.R2.H1.R1.H1.R1.H2.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [
-        "analytic_number_theory_arithmetic",
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "elliptic",
-        "euler",
-        "prime",
-        "ring"
-      ],
-      "matched_repos": [
-        "affine-subspace-conic-nonsquare",
-        "affine-subspace-coprime-barrier",
-        "affine-subspace-even-quadratic",
-        "affine-subspace-factor1-rigidity",
-        "affine-subspace-exact-q7",
-        "affine-subspace-exact-q8"
-      ],
-      "top_repo_score": 7,
-      "priority_score": 61
     },
     {
       "problem_id": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H2.R1.H2.R3.H2.R2.H2.R1.H1",

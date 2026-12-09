@@ -1,0 +1,36 @@
+{
+  "id": "mo-74725",
+  "title": "Fibres of a morphism and residue field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/74725",
+  "module": "OMAStatements.S_mo_74725",
+  "file": "statements/mo-74725.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-74725.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If I have a morphism of schemes $f: X \\rightarrow S$ and a point $s$ in $S$, then I can consider the fibre $X_s$ over that point.\n\nIf $x$ is a point in $X$ which is also (topologically) in $X_s$, is then the residue field of $x$ as point in $X$ and as point in $X_s$ the same?\n\nOf course, I tried to solve it locally, but was confused by the many localizations and possible isos.\nPerhaps you can give a hint if the statement is true and a short note how to show it.\n\nThanks!",
+  "lean": "theorem main : ∀ (X S : Scheme.{u}) (f : X ⟶ S) (s : S) (x : f.fiber s),\n    IsIso ((f.fiberι s).residueFieldMap x)",
+  "solution": {
+    "problem_id": "mo-74725",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204226",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T23:03:06.132391+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T07:01:34Z"
+}

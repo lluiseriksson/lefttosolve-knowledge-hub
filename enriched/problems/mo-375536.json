@@ -1,0 +1,36 @@
+{
+  "id": "mo-375536",
+  "title": "Cutting convex regions into equal diameter and equal least width pieces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/375536",
+  "module": "OMAStatements.S_mo_375536",
+  "file": "statements/mo-375536.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375536.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The diameter of a convex region is the greatest distance between any pair of points in the region.\nThe least width of a 2D convex region can be defined as the least distance between any pair of parallel lines that touch the region.\n\n• Given a positive integer $n$, can every 2D convex region $C$ be divided into $n$ convex pieces, all of the same diameter? The pieces ought to be non-degenerate and have finite area.\n\n• If the answer to 1 is yes, how does one minimize the common diameter of the $n$ pieces?\n\n• For any $n$, can any $C$ be divided into $n$ convex nondegenerate pieces, all of the same least width?\n\n• If 4 has a \"yes\" answer, how does one maximize the common least width of the $n$ pieces?\n\nThese questions have obvious analogs in higher dimensions and other geometries.\n\nNote added on 15th November 2020: As I have just come to know, both question 1 and 3 (existence of partitions into n pieces all of same diameter and into n pieces all of equal least width) have affirmative answers. Partitions that equalize both diameter and least width among n pieces exist at least for prime power n. These follow from the work of Avvakumov, Akopyan and Karasev: Convex fair partitions into an …",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → ∀ C : Set (EuclideanSpace ℝ (Fin 2)),\n    Convex ℝ C → Bornology.IsBounded C → (interior C).Nonempty →\n    (∃ P : Fin n → Set (EuclideanSpace ℝ (Fin 2)),\n        (∀ i, Convex ℝ (P i)) ∧ (∀ i, (interior (P i)).Nonempty) ∧\n        (⋃ i, P i) = C ∧\n        Pairwise (fun i j => Disjoint (interior (P i)) (interior (P j))) ∧\n        ∃ d : ℝ, ∀ i, Metric.diam (P i) = d) ∧\n    (∃ P : Fin n → Set (EuclideanSpace ℝ (Fin 2)),\n        (∀ i, Convex ℝ (P i)) ∧ (∀ i, (interior (P i)).Nonempty) ∧\n        (⋃ i, P i) = C ∧\n        Pairwise (fun i j => Disjoint (interior (P i)) (interior (P j))) ∧\n        ∃ w : ℝ, ∀ i, leastWidth (P i) = w)",
+  "solution": {
+    "problem_id": "mo-375536",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167651",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T23:09:33.305421+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T07:01:26Z"
+}

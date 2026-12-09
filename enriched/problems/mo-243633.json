@@ -1,0 +1,37 @@
+{
+  "id": "mo-243633",
+  "title": "Geometrical point of view of the harmonic constraints ($\\Delta g_{ij}=0$) in General Relativity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/243633",
+  "module": "OMAStatements.S_mo_243633",
+  "file": "statements/mo-243633.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-243633.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What does it mean, from the geometrical point of view, use (in General Relativity) of the constraints on the metric tensor's coefficients such that $\\Delta g_{ij}=0$? (where $\\Delta$ is the Beltrami-Laplace Operator, $g_{ij}$ the metric tensor).\n\nWith $\\Delta g_{ij}=0$, I mean the Laplace-Beltrami operator, applied componentwise to the components of the metric tensor.\n\nThank you in advance!",
+  "lean": "theorem main :\n    (∀ (i j : Fin 4) (x : ℝ), LB (fun _ => 1) (metric (fun _ => 1) i j) x = 0) ∧\n    (∀ y : ℝ, 0 < y → LB (deriv Real.log) (metric (deriv Real.log) 1 1) y = 4 / y ^ 2 ∧\n      LB (deriv Real.log) (metric (deriv Real.log) 1 1) y ≠ 0)",
+  "solution": {
+    "problem_id": "mo-243633",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228935",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T22:55:03.31439+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T07:01:50Z"
+}

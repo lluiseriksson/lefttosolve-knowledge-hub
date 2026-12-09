@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2608.08902",
+  "title": "Modular resurgent structures for vectors",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2608.08902",
+  "module": "OMAStatements.S_arxiv_2608_08902",
+  "file": "statements/arxiv-2608.08902.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2608.08902.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Moreover, we conjecture that certain vectors of $q$-series with modular resurgent asymptotics are vector-valued quantum modular forms and can be reconstructed via median resummation.\n\nBuilding on prior results [1], we introduce vector-valued modular resurgent series, whose components exhibit a single infinite tower of singularities in the Borel plane, trivial secondary resurgent series, and Stokes constants given by linear combinations of the coefficients of a vector of $L$-functions. We extend the paradigm of modular resurgence to this setting, emphasizing the role of the Stokes constants and the interplay between the associated vectors of $q$-series and Dirichlet series, and describing the resulting symmetry relating canonical pairs of vector-valued modular resurgent series. Moreover, we conjecture that certain vectors of $q$-series with modular resurgent asymptotics are vector-valued quantum modular forms and can be reconstructed via median resummation. Finally, we show that vectors of $q$-Pochhammer symbols, previously considered in [2], and Eichler integrals of vector-valued modular forms of weight $1/2$ and $3/2$ can be studied within the framework of vector-valued modular resurgence. While the first case amounts to a convenient repackaging of scalar modular resurgence, the second involves a non-trivial representation of …",
+  "lean": "theorem main : ∀ {N : ℕ} [NeZero N] (ω : ZMod N → ℂ) (c : ℕ → ℕ → ℂ) (s : ℂ),\n    (∀ a, ¬ IsUnit a → ω a = 0) →\n    ((∀ χ : DirichletCharacter ℂ N, Summable (term c s χ)) →\n      Summable (term c s ω) ∧\n      (∑' m, term c s ω m) =\n        (N.totient : ℂ)⁻¹ *\n          ∑ χ : DirichletCharacter ℂ N, coefficient ω χ * ∑' m, term c s χ m) ∧\n    (∀ χ : DirichletCharacter ℂ N,\n      ((Function.Even ω ∧ χ.Odd) ∨ (Function.Odd ω ∧ χ.Even)) →\n        coefficient ω χ = 0)",
+  "solution": {
+    "problem_id": "arxiv-2608.08902",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204233",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-08T23:03:23.907601+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T07:01:29Z"
+}

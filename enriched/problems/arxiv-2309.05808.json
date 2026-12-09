@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2309.05808",
+  "title": "Geodesics on Regular Constant Distance Surfaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2309.05808",
+  "module": "OMAStatements.S_arxiv_2309_05808",
+  "file": "statements/arxiv-2309.05808.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2309.05808.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question whether for any C^2 convex surface S0, there is a surface S whose projection to S0 preserves geodesics is open.\n\nSuppose that the surfaces K0 and Kr are the boundaries of two convex, complete, connected C^2 bodies in R^3. Assume further that the (Euclidean) distance between any point x in Kr and K0 is always r (r > 0). For x in Kr, let Π(x) denote the nearest point to x in K0. We show that the projection Π preserves geodesics in these surfaces if and only if both surfaces are concentric spheres or co-axial round cylinders. This is optimal in the sense that the main step to establish this result is false for C^{1,1} surfaces. Finally, we give a non-trivial example of a geodesic preserving projection of two C^2 non-constant distance surfaces. The question whether for any C^2 convex surface S0, there is a surface S whose projection to S0 preserves geodesics is open.",
+  "lean": "theorem main : ∃ r : UnitSphere → ℝ, Continuous r ∧\n    ∀ p, IsMaxOn r Set.univ p → projectionAtMaximum p",
+  "solution": {
+    "problem_id": "arxiv-2309.05808",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204227",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-08T23:03:11.49605+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T07:01:32Z"
+}

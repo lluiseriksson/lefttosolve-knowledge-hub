@@ -1,0 +1,37 @@
+{
+  "id": "mo-258066",
+  "title": "Finitistic dimension of Nakayama algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/258066",
+  "module": "OMAStatements.S_mo_258066",
+  "file": "statements/mo-258066.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-258066.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a connected (quiver) nonselfinjective Nakayama algebra with a circle as a quiver and at least two points.\nSuch an algebra is determined by the (Kupisch) sequence $[c_0,c_1,...,c_{n-1}]$, when the algebra has $n$ simples and $c_i$ is the dimension of the projective module at point $i$. We can furthermore always rotate and assume $c_{n-1}=c_0+1$.\nCall two Kupisch series (and the corresponding Nakayama algebras) $[c_0,c_1,...,c_{n-1}]$ and $[e_0,e_1,...,e_{m-1}]$ in the same difference class in case $n=m$ and $e_i=c_i$ mod $n$ for all $i$.\nI can prove that the dominant dimension is always the same for two algebras in the same difference class. Now the same seems to hold for the finitistic dimension, but to prove that I have to use the result about the dominant dimension. Is there a more direct proof? Note also that the global or Gorenstein dimension is not independent of the difference class.",
+  "lean": "theorem main : ∀ n, 2 ≤ n → ∀ F G, Kup n F → Kup n G → (∀ a, F a % n = G a % n) → ∀ d, Bound F d ↔ Bound G d",
+  "solution": {
+    "problem_id": "mo-258066",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204243",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T23:10:30.514266+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T07:01:21Z"
+}

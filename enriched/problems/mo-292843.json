@@ -1,0 +1,36 @@
+{
+  "id": "mo-292843",
+  "title": "Regularized linear vs. RKHS-regression",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/292843",
+  "module": "OMAStatements.S_mo_292843",
+  "file": "statements/mo-292843.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292843.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm studying the difference between regularization in RKHS regression and linear regression, but I have a hard time grasping the crucial difference between the two.\n\nGiven input-output pairs $(x_i,y_i)$, I want to estimate a function $f(\\cdot)$ as follows\n\\begin{equation}f(x)\\approx u(x)=\\sum_{i=1}^m \\alpha_i K(x,x_i),\\end{equation}\nwhere $K(\\cdot,\\cdot)$ is a kernel function. The coefficients $\\alpha_m$ can either be found by solving\n\\begin{equation}\n {\\displaystyle \\min _{\\alpha\\in R^{n}}{\\frac {1}{n}}\\|Y-K\\alpha\\|_{R^{n}}^{2}+\\lambda \\alpha^{T}K\\alpha},\\end{equation}\nwhere, with some abuse of notation, the $i,j$'th entry of the kernel matrix $K$ is ${\\displaystyle K(x_{i},x_{j})} $. This gives\n\\begin{equation}\n\\alpha^*=(K+\\lambda nI)^{-1}Y.\n\\end{equation}\nAlternatively, we could treat the problem as a normal ridge regression/linear regression problem:\n\\begin{equation}\n {\\displaystyle \\min _{\\alpha\\in R^{n}}{\\frac {1}{n}}\\|Y-K\\alpha\\|_{R^{n}}^{2}+\\lambda \\alpha^{T}\\alpha},\\end{equation}\nwith solution\n\\begin{equation}\n{\\alpha^*=(K^{T}K +\\lambda nI)^{-1}K^{T}Y}.\n\\end{equation}\n\nWhat would be the crucial difference between these two approaches and their solutions?",
+  "lean": "theorem main : ∀ (n : ℕ) (_ : 0 < n) (K : Matrix (Fin n) (Fin n) ℝ) (_ : K.PosSemidef)\n    (Y : Fin n → ℝ) (lam : ℝ) (_ : 0 < lam),\n    (∀ b, kernelObj K Y lam ((K + (lam * n) • (1 : Matrix (Fin n) (Fin n) ℝ))⁻¹ *ᵥ Y)\n        ≤ kernelObj K Y lam b) ∧\n    (∀ a, (∀ b, ridgeObj K Y lam a ≤ ridgeObj K Y lam b) ↔\n        a = (Kᵀ * K + (lam * n) • (1 : Matrix (Fin n) (Fin n) ℝ))⁻¹ *ᵥ (Kᵀ *ᵥ Y)) ∧\n    ((K + (lam * n) • (1 : Matrix (Fin n) (Fin n) ℝ))⁻¹ *ᵥ Y =\n        (Kᵀ * K + (lam * n) • (1 : Matrix (Fin n) (Fin n) ℝ))⁻¹ *ᵥ (Kᵀ *ᵥ Y) ↔\n      K *ᵥ Y = Y) ∧\n    (∀ (v : Fin n → ℝ) (μ : ℝ), K *ᵥ v = μ • v →\n      v ⬝ᵥ ((K + (lam * n) • (1 : Matrix (Fin n) (Fin n) ℝ))⁻¹ *ᵥ Y) = (v ⬝ᵥ Y) / (μ + lam * n) ∧\n      v ⬝ᵥ ((Kᵀ * K + (lam * n) • (1 : Matrix (Fin n) (Fin n) ℝ))⁻¹ *ᵥ (Kᵀ *ᵥ Y)) =\n        μ * (v ⬝ᵥ Y) / (μ ^ 2 + lam * n))",
+  "solution": {
+    "problem_id": "mo-292843",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229759",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-08T22:55:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T07:01:53Z"
+}
