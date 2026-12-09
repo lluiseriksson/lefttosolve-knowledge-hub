@@ -1,0 +1,36 @@
+{
+  "id": "mo-452983",
+  "title": "Embeddings of symplectic group into the orthogonal group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/452983",
+  "module": "OMAStatements.S_mo_452983",
+  "file": "statements/mo-452983.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452983.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{sp}$ denote the complex symplectic Lie algebra and $\\mathfrak{so}$ the complex orthogonal one. Do we have an embedding\n$$\n\\mathfrak{sp}_{2n-2} \\hookrightarrow \\mathfrak{so}_{2n}?\n$$\nIn other words, we are asking if we have an embedding of type $C_{n-1}$ into type $D_n$.\n\nI suspect not, but cannot think of an argument.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 4 ≤ n →\n      ¬ ∃ f : LieAlgebra.Symplectic.sp (Fin (n - 1)) ℂ →ₗ⁅ℂ⁆\n          LieAlgebra.Orthogonal.so (Fin (2 * n)) ℂ,\n        Function.Injective f",
+  "solution": {
+    "problem_id": "mo-452983",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229175",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T07:03:51.336947+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:42:03Z"
+}

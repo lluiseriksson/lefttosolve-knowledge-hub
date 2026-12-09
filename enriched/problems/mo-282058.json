@@ -1,0 +1,37 @@
+{
+  "id": "mo-282058",
+  "title": "Equivalent Idempotents in the Ellis Semigroup",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/282058",
+  "module": "OMAStatements.S_mo_282058",
+  "file": "statements/mo-282058.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282058.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,T)$ be a dynamical system where $T$ is a (at least countably infinite) group acting on a compact Hausdorf space $X$, and let $E(X)$ be the Ellis semigroup of this system (if we abuse notation and take $T\\subset X^X$, where the latter is with the topology of pointwise convergence, then $E(X):=\\overline{T}$, and can be shown to be a sub-semigroup of $X^X$ with respect to composition of functions). \nWe have that minimal (edit: right) ideals in $E(X)$ exist, and have idempotents (elements such that $u\\circ u= u$). We define two idempotents $u,v$ to be equivalent iff $u\\circ v=v, \\ v\\circ u=u$ (i.e. $u\\circ v(x)=v(x)\\ \\forall x\\in X$, etc). \n\nSuppose $E(X)$ has three minimal ideals, we have that there are 3 distinct equivalent idempotents belonging to each of the ideals (call them $u,v,w$). \nDo we have that there is $x\\in X$ such that $ux\\neq vx\\neq wx\\neq ux$ (again abusing notation a bit)? I think the answer should be 'no', but any thoughts/references would be appreciated.",
+  "lean": "theorem main :\n    ∀ (X T : Type) [TopologicalSpace X] [CompactSpace X] [T2Space X]\n      [Group T] [Infinite T] [MulAction T X] [ContinuousConstSMul T X] [FaithfulSMul T X]\n      (I₁ I₂ I₃ : Set (X → X)) (u v w : X → X),\n      IsMinimalLeftIdeal (EllisSemigroup X T) I₁ →\n      IsMinimalLeftIdeal (EllisSemigroup X T) I₂ →\n      IsMinimalLeftIdeal (EllisSemigroup X T) I₃ →\n      I₁ ≠ I₂ → I₂ ≠ I₃ → I₁ ≠ I₃ →\n      (∀ I : Set (X → X), IsMinimalLeftIdeal (EllisSemigroup X T) I →\n        I = I₁ ∨ I = I₂ ∨ I = I₃) →\n      u ∈ I₁ → v ∈ I₂ → w ∈ I₃ →\n      u ≠ v → v ≠ w → u ≠ w →\n      EquivIdempotents u v → EquivIdempotents v w → EquivIdempotents u w →\n      ∃ x : X, u x ≠ v x ∧ v x ≠ w x ∧ u x ≠ w x",
+  "solution": {
+    "problem_id": "mo-282058",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233192",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T07:16:53.435634+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:41:48Z"
+}

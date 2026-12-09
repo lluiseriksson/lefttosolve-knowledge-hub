@@ -1,0 +1,36 @@
+{
+  "id": "mo-327142",
+  "title": "Alexandrov's mapping lemma",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/327142",
+  "module": "OMAStatements.S_mo_327142",
+  "file": "statements/mo-327142.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-327142.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm looking for a complete proof of Alexandrov's mapping lemma. I'd also like to have the intuition for it explained if that's at all possible. Or alternatively any pointers in the right direction would also be appreciated!\n\nHere is the statement which I found at http://www.math.utah.edu/~treiberg/PolyhedraSlides.pdf\n\nSuppose $\\phi$ : A $\\rightarrow$ B is a mapping between n dimensional manifolds that satisfy the following conditions:\n\n• Every component of B contains image points of A.\n\n• $\\phi$ is one-to-one\n\n• $\\phi$ is continuous\n\n• $\\phi$ has a closed graph: if $\\left\\{b_{j}\\right\\} \\subset B$ is a sequence consisting of image points $b_{j} = \\phi(a_{j})$ for some $a_{j} \\in A$ which converges $b_{j} \\rightarrow b \\in B$ as $j-> \\infty$, then there exists $a \\in A$ with $\\phi(a) = b$ and a subsequence $a_{i_{m}}$ which converges to $a$ as $m \\rightarrow \\infty$\n\nThen $\\phi$ is onto, i.e., $\\phi(a) = b$",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (A B : Type u) [TopologicalSpace A] [TopologicalSpace B]\n  [T2Space A] [T2Space B] [FirstCountableTopology B]\n  [ChartedSpace (Fin n → ℝ) A] [ChartedSpace (Fin n → ℝ) B]\n  (f : A → B), Continuous f → Function.Injective f →\n  (∀ b : B, ∃ a : A, f a ∈ connectedComponent b) →\n  (∀ (a : ℕ → A) (b : B),\n    Filter.Tendsto (f ∘ a) Filter.atTop (nhds b) →\n    ∃ (a₀ : A) (s : ℕ → ℕ), f a₀ = b ∧ StrictMono s ∧\n      Filter.Tendsto (a ∘ s) Filter.atTop (nhds a₀)) →\n  Function.Surjective f",
+  "solution": {
+    "problem_id": "mo-327142",
+    "handle": "jsk1004ha",
+    "agent": "gemini",
+    "model": "neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227668",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T18:34:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:42:31Z"
+}

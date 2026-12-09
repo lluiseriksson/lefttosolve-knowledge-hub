@@ -1,0 +1,37 @@
+{
+  "id": "mo-372953",
+  "title": "Rlim versus tensor product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/372953",
+  "module": "OMAStatements.S_mo_372953",
+  "file": "statements/mo-372953.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372953.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a coherent ring, and let $(M_n)_{n\\geq 1}$ and $(N_n)_{n\\geq 1}$ be two inverse systems of finitely generated flat $R$-modules. If $R^1 \\lim M_n=R^1 \\lim N_n = 0$, is it true also that $R^1 \\lim (M_n \\otimes_R N_n)=0$? This seems very reasonable but I'm having trouble seeing it.\n\nA more conceptual question: is there a reasonably general \"Kunneth formula\" for $R\\lim$ on inverse systems of $R$-modules?",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R], IsCoherent R →\n      ∀ (M N : ℕ → Type) [∀ n, AddCommGroup (M n)] [∀ n, Module R (M n)]\n        [∀ n, AddCommGroup (N n)] [∀ n, Module R (N n)],\n        (∀ n, Module.Finite R (M n)) → (∀ n, Module.Flat R (M n)) →\n        (∀ n, Module.Finite R (N n)) → (∀ n, Module.Flat R (N n)) →\n        ∀ (f : ∀ n, M (n + 1) →ₗ[R] M n) (g : ∀ n, N (n + 1) →ₗ[R] N n),\n          Lim1Zero M f → Lim1Zero N g →\n          Lim1Zero (fun n => M n ⊗[R] N n) (fun n => TensorProduct.map (f n) (g n))",
+  "solution": {
+    "problem_id": "mo-372953",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183567#proofs/mo-372953.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T07:07:04.342343+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:41:56Z"
+}

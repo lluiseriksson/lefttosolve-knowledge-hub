@@ -1,0 +1,37 @@
+{
+  "id": "mo-308087",
+  "title": "Polychromatic number of plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/308087",
+  "module": "OMAStatements.S_mo_308087",
+  "file": "statements/mo-308087.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-308087.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\chi$ be the least size of a partition of plane into pieces each of which omits unit distance. Let $\\chi_p$ be the least size of a partition of plane into pieces each of which omits some distance. So $\\chi_p \\leq \\chi$. It is known that $4 \\leq \\chi_p \\leq 6$ - See Theorem 4.2 and Problem 6.1 in A. Soifer, The mathematical coloring book. The proof of $\\chi_p \\geq 4$ given in Soifer's book (due to Alexei Merkov) makes a clever use of translations of Mosers spindle which was the finite configuration used earlier for a proof of $\\chi \\geq 4$. In view of the recent discovery of finite unit distance planar graphs witnessing $\\chi \\geq 5$, I have been wondering if someone has tried to use them to improve the lower bound for $\\chi_p$ as well. So the question is:\nIs $\\chi_p \\geq 5$?",
+  "lean": "theorem main : ∀ (f : EuclideanSpace ℝ (Fin 2) → Fin 4) (d : Fin 4 → ℝ), (∀ c, 0 < d c) →\n    ∃ x y : EuclideanSpace ℝ (Fin 2), f x = f y ∧ dist x y = d (f x)",
+  "solution": {
+    "problem_id": "mo-308087",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233594",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T07:54:15.631051+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:42:20Z"
+}

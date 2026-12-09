@@ -1,0 +1,36 @@
+{
+  "id": "mo-368471",
+  "title": "A relation between norm and spectral radius for some matrix operators on Banach spaces $\\ell^{p}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/368471",
+  "module": "OMAStatements.S_mo_368471",
+  "file": "statements/mo-368471.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368471.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A=(a_{i,j})_{i,j=1}^{\\infty}$ be a semi-infinite matrix with real entries. Suppose further that $A$ and $A^{T}$ (matrix transpose) represent bounded operators on $\\ell^{p}$ for $p\\geq1$. Denote further the spectral radius of $A^{T}A$ as\n$$\n r_{p}(A^{T}A):=\\sup\\{|\\lambda| \\mid \\lambda\\in\\sigma(A^{T}A)\\},\n$$\nwhere $\\sigma(A^{T}A)$ is the spectrum of $A^{T}A$ regarded as an operator on $\\ell^{p}$.\n\nIt is well-known that, if $p=2$, then $r_{2}(A^{T}A)=\\|A\\|_{\\ell^{2}\\to\\ell^{2}}^{2}$ since $A^{T}A$ is self-adjoint and $\\|A^{T}A\\|_{\\ell^{2}\\to\\ell^{2}}=\\|A\\|_{\\ell^{2}\\to\\ell^{2}}^{2}$.\n\nIs there an $\\ell^{p}$-variant of the equality for general $p\\geq1$? That is, can be the spectral radius $r_{p}(A^{T}A)$ related to the norm $\\|A\\|_{\\ell^{p}\\to\\ell^{p}}$ or perhaps\nto $\\|A\\|_{\\ell^{p}\\to\\ell^{p}}$ and $\\|A^{T}\\|_{\\ell^{q}\\to\\ell^{q}}$, where $q$ is the dual conjugate to $p$ ($1/q+1/p=1$)?\n\nA modification of the claim or imposing additional conditions on $A$ is possible. I do not have a clear picture about the relation. I just would like to know if there are certain results of this kind. Thank you.",
+  "lean": "theorem main : ∀ (p : ENNReal) [Fact (1 ≤ p)], 1 < p → p ≠ ⊤ → p ≠ 2 →\n    spectralRadius ℝ (mop p (Matrix.transpose !![1, 1; 0, 0]) * mop p !![1, 1; 0, 0])\n        = ENNReal.ofReal (‖mop p !![1, 1; 0, 0]‖ * ‖mop p (Matrix.transpose !![1, 1; 0, 0])‖) ∧\n    spectralRadius ℝ (mop p (Matrix.transpose !![1, 1; 0, 0]) * mop p !![1, 1; 0, 0])\n        ≠ ENNReal.ofReal (‖mop p !![1, 1; 0, 0]‖ ^ 2)",
+  "solution": {
+    "problem_id": "mo-368471",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229235",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T18:34:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:41:45Z"
+}

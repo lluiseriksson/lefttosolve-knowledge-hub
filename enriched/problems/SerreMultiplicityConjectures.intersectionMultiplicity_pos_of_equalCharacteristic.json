@@ -1,0 +1,73 @@
+{
+  "id": "SerreMultiplicityConjectures.intersectionMultiplicity_pos_of_equalCharacteristic",
+  "title": "Serre's multiplicity conjectures — intersectionMultiplicity pos of equalCharacteristic",
+  "source": "Wikipedia",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Algebraic Geometry",
+    "Commutative Algebra"
+  ],
+  "tags": [],
+  "difficulty": 43,
+  "fame": 85,
+  "points": 44,
+  "ref": "https://en.wikipedia.org/wiki/Serre%27s_multiplicity_conjectures",
+  "module": "FormalConjectures.Wikipedia.SerreMultiplicityConjectures",
+  "file": "FormalConjectures/Wikipedia/SerreMultiplicityConjectures.lean",
+  "line": 132,
+  "proofFile": "proofs/SerreMultiplicityConjectures.intersectionMultiplicity_pos_of_equalCharacteristic.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Serre proved the positivity conjecture when $R$ is of equal characteristic, that is, when $R$\ncontains a field [Se00].",
+  "lean": "theorem intersectionMultiplicity_pos_of_equalCharacteristic (k : Type*) [Field k] [Algebra k R]\n    (h : IsFiniteLength R (M ⊗[R] N))\n    (hdim : Module.supportDim R M + Module.supportDim R N = ringKrullDim R) :\n    0 < intersectionMultiplicity R M N",
+  "solution": {
+    "problem_id": "SerreMultiplicityConjectures.intersectionMultiplicity_pos_of_equalCharacteristic",
+    "handle": "treybeathard-jpg",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/21771#closed",
+    "points": 2,
+    "contributors": [
+      "LordMike",
+      "peters"
+    ],
+    "created_at": "2026-12-09T18:27:38.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "SerreMultiplicityConjectures.intersectionMultiplicity_pos_of_equalCharacteristic.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (A : Type) [CommRing A] [IsLocalRing A] [IsNoetherianRing A],\n    IsNoetherianRing (AdicCompletion (maximalIdeal A) A) ∧\n    ∀ (I : Ideal A),\n      ringKrullDim (AdicCompletion (maximalIdeal A) A ⧸\n        I.map (algebraMap A (AdicComplet"
+    },
+    {
+      "id": "SerreMultiplicityConjectures.intersectionMultiplicity_pos_of_equalCharacteristic.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (R : Type) [CommRing R] [IsRegularLocalRing R]\n    (M₁ M₂ M₃ N : Type) [AddCommGroup M₁] [Module R M₁] [Module.Finite R M₁]\n    [AddCommGroup M₂] [Module R M₂] [Module.Finite R M₂]\n    [AddCommGroup M₃] [Module R M₃] [Module.Finite R M₃]\n"
+    },
+    {
+      "id": "SerreMultiplicityConjectures.intersectionMultiplicity_pos_of_equalCharacteristic.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (S : Type) [CommRing S] [IsRegularLocalRing S] [IsAdicComplete (maximalIdeal S) S]\n    (k : Type) [Field k] [Algebra k S],\n    ∃ (K : Type) (_ : Field K) (n : ℕ),\n      Nonempty (MvPowerSeries (Fin n) K ≃+* S)"
+    },
+    {
+      "id": "SerreMultiplicityConjectures.intersectionMultiplicity_pos_of_equalCharacteristic.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (K : Type) [Field K] (n : ℕ) [IsRegularLocalRing (MvPowerSeries (Fin n) K)]\n    (P Q : Ideal (MvPowerSeries (Fin n) K)) [P.IsPrime] [Q.IsPrime],\n    IsFiniteLength (MvPowerSeries (Fin n) K)\n      ((MvPowerSeries (Fin n) K ⧸ P) ⊗[MvPowerSe"
+    }
+  ],
+  "enriched_utc": "2026-12-09T18:42:33Z"
+}

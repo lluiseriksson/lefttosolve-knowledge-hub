@@ -1,0 +1,36 @@
+{
+  "id": "mo-92098",
+  "title": "Radial part for O(n) invariant differential operators acting on symmetric matrices ?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/92098",
+  "module": "OMAStatements.S_mo_92098",
+  "file": "statements/mo-92098.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-92098.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the vector space of symmetric matrices. O(n) acts on it by conjugation $gMg^t$.\n\nQuestion informally: consider invariant differential operators what is known about their radial parts ? \n(Is there something nice like Harish-Chandra's homomorphism (this MO quest.))\n\nMore precisely: a) Consider O(n) invariant differential operator with CONSTANT COEFFICIENTS D. It can be identified with some symmetric polynomial. Can we write down its radial part in terms of this polynom ? (In Harish-Chandra's case the answer is this polynom conjugated by the Vandermonde (this MO quest.)). \n\nb) Very particularly take $D=det(\\partial_{ij}) $ what is its radial part ? (This operator enters\nCapelly and Cayley identities).\n\nc) If it is not with constant coefficients what can be said ?",
+  "lean": "theorem main : ∀ (n : ℕ), 1 ≤ n → ∀ f : ℝ → ℝ, Differentiable ℝ f →\n    Differentiable ℝ (deriv f) → ∀ x : Fin n → ℝ,\n      (hessian (fun y => f (∑ i, y i ^ 2)) x).det =\n        (2 * deriv f (∑ i, x i ^ 2)) ^ (n - 1) *\n          (4 * deriv (deriv f) (∑ i, x i ^ 2) * (∑ i, x i ^ 2) + 2 * deriv f (∑ i, x i ^ 2))",
+  "solution": {
+    "problem_id": "mo-92098",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/37119#proofs/mo-92098.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T13:42:20.48765+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:42:10Z"
+}

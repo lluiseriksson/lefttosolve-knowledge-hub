@@ -1,0 +1,37 @@
+{
+  "id": "mo-184908",
+  "title": "What is known about the chromatic number for minimum-distance graphs in higher dimensions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/184908",
+  "module": "OMAStatements.S_mo_184908",
+  "file": "statements/mo-184908.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-184908.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a set of points in $\\mathbb{R}^d$ with minimum distance $a$, the minimum-distance graph connect two points iff they are at distance $a$. We can also view it as the tangency graph for a set of unit balls, so the upper bound for the chromatic number is obviously the one-side kissing number.\n\nIt is known that for large dimensions, the chromatic number for unit-distance graphs has an exponential lower bound (Frankl and Wilson), and the chromatic number for largest-distance graphs has a sub-exponential lower bound (Kahn and Kalai). \n\nWhat is the best known bound for the chromatic number for minimum-distance graphs? Is there already a (sub-)exponential lower bound or a polynomial upper bound?",
+  "lean": "theorem main :\n    (∀ d m : ℕ, 0 < d → BoundsHemisphere d m →\n      ∀ (n : ℕ) (x : Fin n → Point d), Separated x →\n        (contactGraph x).Colorable (m + 1)) ∧\n    (∀ q : ℕ, IsPrimePow q →\n      ∃ x : Fin ((q ^ 3 + 1) * (q + 1)) → Point (q ^ 3 - q ^ 2 + q),\n        Separated x ∧\n          (contactGraph x).chromaticNumber = ((q ^ 3 + 1 : ℕ) : ℕ∞))",
+  "solution": {
+    "problem_id": "mo-184908",
+    "handle": "indexasuna",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227027",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T07:03:52.396765+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:42:01Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-156457",
+  "title": "Techniques for proving that a set of constraints over the integers are inconsistent",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/156457",
+  "module": "OMAStatements.S_mo_156457",
+  "file": "statements/mo-156457.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-156457.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a problem which boils down to showing that a set of constraints has no solutions. A simplified version of this constraint system would be the following system:\n\n$$\n\\left\\{\n\\begin{array}{l}\n\\sum_{i=1}^n a_i\\leq k\\\\\n0\\leq a_i,\\;\\;i=1,\\ldots,n\\\\\nf = \\sum_{i=1}^n a_ig_i\\\\\n0\\leq r_i,\\;\\; i=1,\\ldots,n\\\\\nr_i\\leq a_il_i,\\;\\;i=1,\\ldots,n\n\\end{array}\n\\right.\n$$\n\nwhere the $k,a_i,r_i,l_i$ are integer valued variables. Furthermore, $f$ is a linear expression in the variables $k,r_1,\\ldots,r_n,l_1,\\ldots,l_n$ and each $g_i$ is a linear expression in the variables $l_1,\\ldots,l_n$.\n\nThe problem is that the third equation and the last set of equations are non-linear. I'm aware that a general quadratic constraint problem allows us to encode any Diophantine problem, which is undecidable. I've been looking at the literature for any special cases that could apply here, but almost everywhere an assumption is made that the problem is already bounded and then an attempt is made to find a solution as quickly as possible. This makes as a simplifying assumption already a step we need to prove.\n\nI'm interesting in showing that emptyness of the solution set of the system is decidable. Probabilistic …",
+  "lean": "theorem main : ComputablePred Feasible",
+  "solution": {
+    "problem_id": "mo-156457",
+    "handle": "granaria",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227894",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T18:34:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:42:26Z"
+}

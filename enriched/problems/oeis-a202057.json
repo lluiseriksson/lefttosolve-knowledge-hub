@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a202057",
+  "title": "A202057: Numbers which are not perfect squares and such that all prime divisors are congruent to 1 or 2 mod 4.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A202057",
+  "module": "OMAStatements.S_oeis_a202057",
+  "file": "statements/oeis-a202057.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a202057.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This sequence follows conjecture from A201278 that Mordell's elliptic curve x^3-y^2 = d can contain points {x,y} with quadratic extension sqrt(k) over rationals if and only k belongs to this sequence.",
+  "lean": "theorem main : ∀ k : ℕ, 0 < k → (¬ ∃ t : ℕ, t ^ 2 = k) →\n    (mordellExtension k ↔ listed k)",
+  "solution": {
+    "problem_id": "oeis-a202057",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/155764",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-09T07:03:53.576695+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:41:59Z"
+}

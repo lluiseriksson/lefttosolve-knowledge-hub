@@ -1,0 +1,36 @@
+{
+  "id": "mo-355653",
+  "title": "Is a normal covering of the total space of a principal bundle also a principal bundle?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/355653",
+  "module": "OMAStatements.S_mo_355653",
+  "file": "statements/mo-355653.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355653.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G\\to E \\to B$ be a principal $G$-bundle over $B$. Take a normal covering $\\bar{E}$ of $E$. Does $\\bar{E}$ admit a principal bundle structure? Namely, $\\bar{G}\\to \\bar{E}\\to \\bar{B}$, such that $\\bar{G}$ and $\\bar{B}$ are normal coverings of $G,B$ respectively.",
+  "lean": "theorem main : ∀ (G E B E' : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    [TopologicalSpace E] [TopologicalSpace B] [TopologicalSpace E'] [MulAction G E]\n    (p : E → B) (r : E' → E), Principal (G := G) p → NormalCover r →\n    ∃ (G' B' : Type) (_ : Group G') (_ : TopologicalSpace G') (_ : IsTopologicalGroup G')\n      (_ : TopologicalSpace B') (_ : MulAction G' E')\n      (p' : E' → B') (qG : G' →* G) (qB : B' → B),\n      Principal (G := G') p' ∧ NormalCover qG ∧ NormalCover qB ∧\n      (∀ e, qB (p' e) = p (r e)) ∧ (∀ g e, r (g • e) = qG g • r e)",
+  "solution": {
+    "problem_id": "mo-355653",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233637",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T08:22:05.214789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:42:18Z"
+}
