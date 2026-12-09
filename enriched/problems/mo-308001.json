@@ -1,0 +1,36 @@
+{
+  "id": "mo-308001",
+  "title": "Symmetric tensor of Lie algebra of $su(N)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/308001",
+  "module": "OMAStatements.S_mo_308001",
+  "file": "statements/mo-308001.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-308001.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in knowing the exact form of the anti-commutation of two generators of $su(N)$ lie algebra. \n\nLet us denote $T^a$ to be the generator of $su(N)$ lie algebra in the defining representation. Since the number of generators is $n^2-1$, the index takes value in $a=1, ..., n-1$. The normalization of $T^a$ is \n$$Tr(T^aT^b)=\\frac{1}{2} \\delta^{ab}$$\nThe anti commutation of two such generators is\n$$\\{T^a, T^b\\}=T^a T^b+T^bT^a=\\frac{1}{N}\\delta^{ab}I+d^{abc}T^c$$\nwhere $d^{abc}$ is a totally symmetric tensor in all the three indices. In https://pdfs.semanticscholar.org/1101/914fc76a36d4fb0ab0022f8c4ec6295d8d1f.pdf, it was shown that \n$$d^{abc}d^{abh}=\\frac{N^2-4}{N}\\delta^{ch}$$\nwhere the repeated indices are to be summed over. In the above, we contract over two indices from each $d$-tensor. \n\nMy questions are:\n\n1) Is there a simple expression for\n$$d^{abc}d^{agh}$$\nwhere we only contract one index for each $d$-tensor? (in terms of $N$) \n\n2) Is there a simple expression for \n$d^{abc}$\nitself? (in terms of $N$)",
+  "lean": "theorem main : ∀ (N : ℕ) (T : Fin (N ^ 2 - 1) → Matrix (Fin N) (Fin N) ℂ), IsGenerators N T →\n    (∀ a b, acomm (T a) (T b) = (delta a b / N) • (1 : Matrix (Fin N) (Fin N) ℂ) +\n      ∑ c, d T a b c • T c) ∧\n    (∀ b c g h, ∑ a, d T a b c * d T a g h =\n      2 * (acomm (T b) (T c) * acomm (T g) (T h)).trace - 2 / N * delta b c * delta g h) ∧\n    (3 ≤ N → ¬ ∃ α β γ : ℂ, ∀ b c g h, ∑ a, d T a b c * d T a g h =\n      α * delta b c * delta g h + β * delta b g * delta c h + γ * delta b h * delta c g)",
+  "solution": {
+    "problem_id": "mo-308001",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233955",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T11:06:41.994727+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:44:44Z"
+}

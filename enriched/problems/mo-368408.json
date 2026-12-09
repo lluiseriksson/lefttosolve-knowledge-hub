@@ -1,0 +1,37 @@
+{
+  "id": "mo-368408",
+  "title": "Galois representation absolutely irreducible after restricting to open subgroup of finite index",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/368408",
+  "module": "OMAStatements.S_mo_368408",
+  "file": "statements/mo-368408.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368408.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ and $F$ be finite extensions of $\\mathbb{Q}_p$. Let $\\phi:\\mathrm{Gal}(\\overline{E}/E)\\to GL_n(F)$ be an absolutely irreducible continuous representation. Assume that the restriction of $\\phi$ to any open subgroup of finite index is irreducible. Is the restriction of $\\phi$ to any open subgroup of finite index absolutely irreducible?",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime]\n      (E F : Type) [Field E] [Algebra ℚ_[p] E] [Module.Finite ℚ_[p] E]\n      [Field F] [Algebra ℚ_[p] F] [Module.Finite ℚ_[p] F]\n      [TopologicalSpace F] [IsModuleTopology ℚ_[p] F]\n      (n : ℕ)\n      (φ : (AlgebraicClosure E ≃ₐ[E] AlgebraicClosure E) →*\n        Matrix.GeneralLinearGroup (Fin n) F),\n      Continuous φ →\n      IsAbsolutelyIrreducibleRep φ →\n      (∀ U : Subgroup (AlgebraicClosure E ≃ₐ[E] AlgebraicClosure E),\n        IsOpen (U : Set (AlgebraicClosure E ≃ₐ[E] AlgebraicClosure E)) →\n        U.FiniteIndex →\n        IsIrreducibleRep (φ.comp U.subtype)) →\n      ∀ U : Subgroup (AlgebraicClosure E ≃ₐ[E] AlgebraicClosure E),\n        IsOpen (U : Set (AlgebraicClosure E ≃ₐ[E] AlgebraicClosure E)) →\n        U.FiniteIndex →\n        IsAbsolutelyIrreducibleRep (φ.comp U.subtype)",
+  "solution": {
+    "problem_id": "mo-368408",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19297#proofs/mo-368408.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:18:27.774645+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:45:30Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-408164",
+  "title": "Induced representations of Lie groups in case of compact quotient",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/408164",
+  "module": "OMAStatements.S_mo_408164",
+  "file": "statements/mo-408164.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408164.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose you are given a split exact sequence of Lie groups\n$$\n1\\to N\\to G\\to K\\to 1,\n$$\nwhere $K$ is compact abelian. If $(\\sigma,V_\\sigma)$ is an irreducible unitary representation of $N$, is it true that the induced representation $Ind(\\sigma)$ is a direct sum of irreducibles, each occuring with finite multiplicity?\n\nHere the induced representation is the right-translation representation on the space of all measurable functions $f:G\\to V_\\sigma$ with $f(nx)=\\sigma(n)f(x)$ and $\\int_K ||f(k)||^2\\,dk<\\infty$ modulo nullfunctions.",
+  "lean": "theorem main :\n    ∀ (EN EG EK : Type)\n      [NormedAddCommGroup EN] [NormedSpace ℝ EN] [FiniteDimensional ℝ EN]\n      [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteDimensional ℝ EG]\n      [NormedAddCommGroup EK] [NormedSpace ℝ EK] [FiniteDimensional ℝ EK]\n      (N G K : Type)\n      [Group N] [TopologicalSpace N] [T2Space N] [SecondCountableTopology N]\n      [MeasurableSpace N] [BorelSpace N]\n      [ChartedSpace EN N] [LieGroup 𝓘(ℝ, EN) ∞ N]\n      [Group G] [TopologicalSpace G] [T2Space G] [SecondCountableTopology G]\n      [MeasurableSpace G] [BorelSpace G]\n      [ChartedSpace EG G] [LieGroup 𝓘(ℝ, EG) ∞ G]\n      [CommGroup K] [TopologicalSpace K] [IsTopologicalGroup K]\n      [T2Space K] [SecondCountableTopology K]\n      [CompactSpace K] [LocallyCompactSpace K] [MeasurableSpace K] [BorelSpace K]\n      [ChartedSpace EK K] [LieGroup 𝓘(ℝ, EK) ∞ K]\n      (ι : N →* G) (π : G →* K) (η : K →* G),\n      IsSplitExactLieSeq EN EG EK ι π η →\n      ∀ (V : Type) [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]\n        (σ : UnitaryRep N V),\n        σ.IsIrreducible →\n        ∀ (ρ : UnitaryRep G\n            (MeasureTheory.Lp V 2 (MeasureTheory.Measure.haar : MeasureTheory.Measure K))),\n          IsInducedRep ι η σ ρ →\n          ρ.IsFiniteMultiplicityDirectSumOfIrreducibles",
+  "solution": {
+    "problem_id": "mo-408164",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19302#proofs/mo-408164.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:18:35.884106+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:44:48Z"
+}

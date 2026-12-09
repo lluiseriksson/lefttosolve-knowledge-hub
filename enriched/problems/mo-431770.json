@@ -1,0 +1,36 @@
+{
+  "id": "mo-431770",
+  "title": "Each simple real Lie algebra as a representation of its maximal compact subalgebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/431770",
+  "module": "OMAStatements.S_mo_431770",
+  "file": "statements/mo-431770.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-431770.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in a detailed description of the Cartan decomposition of each type of simple, real, finite-dimensional Lie algebra. (This is essentially a question about the classification of simple, real Lie algebras.) If $L$ is simple and real, then the Cartan decomposition is direct sum decomposition $L = K + P$, where $K$ is a maximal, compact subalgebra and $P$ is its positive complement. To review a bit, this is a $\\mathbb{Z}/2$ algebra gradation of $L$, so that $[K,K], [P,P] \\subseteq K$ and $[K,P] \\subseteq P$.\n\nWhat I am interested in particular is the isomorphism type of $P$ as a linear representation of $K$ in each case, which then governs the Lie bracket $[\\cdot,\\cdot]$ as a bilinear form on $K \\times P$. I can work this out myself in many of the classical cases, except that I'd probably make a mistake eventually. I would be interested in a complete table, especially but not only in the exceptional cases. The references that I found (Helgason and Onishchik-Vinberg) only give $\\dim P$ as far as I know, and not the action of $K$ on $P$. I also found interesting notes by Borcherds that talk the matter through in some examples, but it doesn't look comprehensive.\n\nOne …",
+  "lean": "theorem main :\n    ∀ (L : Type) [LieRing L] [LieAlgebra ℝ L] [Module.Finite ℝ L] [LieAlgebra.IsSimple ℝ L]\n      (K : LieSubalgebra ℝ L) (P : LieSubmodule ℝ K L),\n      IsCartanDecomposition K P → P ≠ ⊥ → LieModule.IsIrreducible ℝ K P",
+  "solution": {
+    "problem_id": "mo-431770",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25195#proofs/mo-431770.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T10:51:38.131167+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:46:04Z"
+}

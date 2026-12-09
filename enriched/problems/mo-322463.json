@@ -1,0 +1,36 @@
+{
+  "id": "mo-322463",
+  "title": "Relation between Fourier coefficients of two (weakly holomorphic) modular forms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/322463",
+  "module": "OMAStatements.S_mo_322463",
+  "file": "statements/mo-322463.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322463.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $\\Gamma \\leq \\mathrm{SL}(2, \\mathbb{Z})$ be a certain discrete subgroup (for example, congruence subgroups) and let $\\Gamma' = \\alpha\\Gamma\\alpha^{-1}$ for some $\\alpha\\in \\mathrm{SL}(2, \\mathbb{Z})$. If $f:\\mathfrak{H}\\to \\mathbb{C}$ is a (weakly) holomorphic modular form on $\\Gamma$ of weight $k\\in \\frac{1}{2}\\mathbb{Z}$, then $g:\\mathfrak{H}\\to \\mathbb{C}$ defined as $g(\\tau) = f(\\alpha^{-1}\\tau)$ is a (weakly) holomorphic modular form on $\\Gamma'$ of the same weight. If all $\\Gamma, \\Gamma', \\alpha$ are given and the Fourier expansion of $g$ is given as $g(\\tau) = \\sum_{n\\geq -N} a_{n}q^{n}$, can we compute the Fourier expansion of $f(\\tau)$ from this? \n\nHere I give more concrete situation: let $$\\Gamma = \\Gamma_{\\theta} = \\langle \\begin{pmatrix}1&2\\\\0&1\\end{pmatrix},\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}\\rangle = \\left\\{\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\equiv \\begin{pmatrix}1&0\\\\0&1\\end{pmatrix} \\text{ or }\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}\\,(\\mathrm{mod }2)\\right\\} $$\nand $\\gamma = \\begin{pmatrix}0&1\\\\-1&-1\\end{pmatrix}$, so that \n$$\n\\gamma\\Gamma_{\\theta}\\gamma^{-1} =\\Gamma_{0}(2). \n$$\nNow the theta function $\\theta(\\tau) = \\sum_{n\\in \\mathbb{Z}}e^{\\pi i …",
+  "lean": "theorem main : ∀ τ : ℂ, 0 < τ.im →\n    HasSum (fun n : ℕ => 2 * cexp (2 * π * I * τ * (((2 * n + 1 : ℕ) : ℂ) ^ 2 / 8)))\n      (jacobiTheta (-(τ + 1) / τ) / (-I * τ) ^ (1 / 2 : ℂ))",
+  "solution": {
+    "problem_id": "mo-322463",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233702",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:32:59.537893+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:45:22Z"
+}

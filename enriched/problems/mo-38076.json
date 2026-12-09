@@ -1,0 +1,36 @@
+{
+  "id": "mo-38076",
+  "title": "Splitting of prime ideals in non-Dedekind domains?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/38076",
+  "module": "OMAStatements.S_mo_38076",
+  "file": "statements/mo-38076.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-38076.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow-up to this question. So that you don't have to flick back and forwards I'll briefly summarize:\n\nMy original question was on how to prove that a polynomial $g(x)$ obtained from $f(t,x)$ by specializing $t$ to some rational value has Galois group over $\\mathbb Q$ a subgroup of that of $f$ over $\\mathbb{Q}(t)$. Keith Conrad wrote out a nice proof using the factorization of prime ideals in extensions of Dedekind domains.\n\nI have been trying to extend this result to the multivariate case, to show that eg. given some polynomial $f(s,t,x)$ in $\\mathbb{Q}[s,t,x]$, a rational specialization of $s$ will result in a polynomial with Galois group over $\\mathbb{Q}(t)$ which is a subgroup of that of $f$ over $\\mathbb{Q}(s,t)$. \n\nUnfortunately it is not as simple as replacing $\\mathbb{Q}[t]$ with $\\mathbb{Q}[s,t]$ in Keith's proof and considering the splitting of the prime ideal $(s-s_0)$ (where $s_0$ is the rational value being substituted in for $s$). $\\mathbb{Q}[s,t]$ is not a Dedekind domain, and so the proof would fall through in various places, not least because $(s-s_0)$ is not a maximal ideal.\n\nDoes anyone know if this result still holds for Galois groups over function …",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] (f : K[X][X]) (s₀ : K),\n      let f₀ : K[X] := f.map (Polynomial.evalRingHom s₀)\n      let fK : (RatFunc K)[X] := f.map (algebraMap K[X] (RatFunc K))\n      f₀.natDegree = f.natDegree →\n      f₀.Separable →\n      ∃ φ : f₀.Gal →* fK.Gal, Function.Injective φ",
+  "solution": {
+    "problem_id": "mo-38076",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25191#proofs/mo-38076.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T10:51:34.197374+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:45:17Z"
+}

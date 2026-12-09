@@ -1,0 +1,36 @@
+{
+  "id": "mo-482721",
+  "title": "Expansion of key polynomials in terms of non-symmetric Hall-Littlewood polynomials and charge-like statistics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/482721",
+  "module": "OMAStatements.S_mo_482721",
+  "file": "statements/mo-482721.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-482721.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Edit: The problem I pose here is impossible to solve with the basis $H$, in the answer I made to this post I explain why. The only way I can think it to amend the situation would be to try with another family of \"Non symmetric Hall Littlewood polynomials\", this one doesn't generalize the theorem.\n\nOriginal post:\n\nLascoux and Schützenberger proved on 1978 that the following identity holds:\n\\begin{equation}\n\\label{Eq1}\n\\sum_{T} t^{ch(T)} HS_{weight(T)} (x;t) = s_{\\lambda} (x)\n\\end{equation}\nwhere the sum is over the tableaux $T$ of shape $\\lambda$ and dominant weight, $HS$ indicates the symmetric Hall-Littlewood Polynomials and $s_{\\lambda}(x)$ is a Schur function.\n\nI am interested in a similar relationship which involves a family of Non-symmetric Hall-Littlewood Poylnomials which are defined inductively over the length of a permutation as a member of a Coxeter Group.\n\nFrom now, I will work with $m$ variables $x_{1}, \\ldots, x_{m}$ and a parameter $t$, we can think everything as living inside the polynomial ring $R = \\mathbb{Z} [x_{1}, \\ldots , x_{m} , t]$.\n\nLet's stablish some notation:\nFor a composition $\\alpha = ( \\alpha_{1} , \\ldots , \\alpha_{m} )$ and $\\sigma \\in …",
+  "lean": "theorem main :\n    ∀ (m : ℕ) (shape : List ℕ), shape.length = m → shape.Pairwise (· ≥ ·) →\n      ∃ Γ : Equiv.Perm (Filling m shape),\n        (∀ T, semistandard (Γ T) = semistandard T) ∧\n        (∀ T, semistandard T = true → weight (Γ T) = weight T) ∧\n        ∀ (e x : List ℕ) (k : ℕ), (sortedWord e).1 = shape →\n          (∑ T ∈ selected m shape e, shiftedCoeff (weight T) x k (charge (Γ T))) =\n            (if k = 0 then keyCoeff e x else 0)",
+  "solution": {
+    "problem_id": "mo-482721",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234606",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T12:33:58.286839+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:44:32Z"
+}

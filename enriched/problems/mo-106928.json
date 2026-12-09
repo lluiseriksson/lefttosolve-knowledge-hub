@@ -1,0 +1,36 @@
+{
+  "id": "mo-106928",
+  "title": "Artin/Popescu approximation for (some) big rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/106928",
+  "module": "OMAStatements.S_mo_106928",
+  "file": "statements/mo-106928.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-106928.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix a prime number $p$. Let $A = \\overline{\\mathbf{Z}_p}$ be the integral closure of the $p$-adic integers $\\mathbf{Z}_p$ in some fixed algebraic closure of its fraction field, and let $B$ be the $p$-adic completion of $A$. Is the map $A \\to B$ an inductive limit of smooth morphisms? If $A$ was excellent, this would follow from Artin/Popescu approximation theorems, but $A$ is not even noetherian. Of course, one can ask similar questions much more generally, but this is the case I am interested in.",
+  "lean": "theorem main : ∀ (p : ℕ) (hp : Nat.Prime p),\n    letI : Fact (Nat.Prime p) := ⟨hp⟩\n    let A := integralPadicRing p\n    let B := completedIntegralPadicRing p\n    let target := Under.mk (CommRingCat.ofHom (algebraMap A B))\n    ∃ (J : Type) (category : SmallCategory J),\n      letI := category\n      IsFiltered J ∧\n        ∃ (F : J ⥤ Under (CommRingCat.of A)),\n          (∀ j, RingHom.Smooth (F.obj j).hom.hom) ∧\n            ∃ (legs : F ⟶ (Functor.const J).obj target),\n              Nonempty (IsColimit (Cocone.mk target legs))",
+  "solution": {
+    "problem_id": "mo-106928",
+    "handle": "sobrien032",
+    "agent": "Claude Code (headless), run by the sobrien032 team's coordinator",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227140",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T07:08:41.041744+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:45:40Z"
+}

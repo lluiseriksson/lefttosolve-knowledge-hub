@@ -1,0 +1,36 @@
+{
+  "id": "mo-486107",
+  "title": "Multi-ideal Hilbert polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/486107",
+  "module": "OMAStatements.S_mo_486107",
+  "file": "statements/mo-486107.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-486107.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the paper \"Mixed multiplicities of ideals versus mixed volumes of polytopes\", Trans. Am. Math. Soc. 359, No. 10, 4711-4727 (2007), MR2320648, Zbl 1121.52027, by Trung and Verma, they define a polynomial in $u_0,\\ldots, u_n$ as follows:\n$J_1,\\ldots, J_n$ are ideals in a local ring $(A,\\mathfrak{M})$ and $I$ is a $\\frak{m}$-primary ideal. Then, $l(I^{u_0}J_1^{u_1}\\cdots J_n^{u_n}/I^{u_0+1}J_1^{u_1}\\cdots J_n^{u_n})$ is a polynomial in the $u_i$ for $u_i\\gg 0$. They reference Bhattacharya's paper on it, but he only does it for $n=1$. Is there an easy way to see why this should generalize for all $n$, perhaps by induction?",
+  "lean": "theorem main : ∀ (A : Type) [CommRing A] [IsLocalRing A] [IsNoetherianRing A]\n    (n : ℕ) (J : Fin (n+1) → Ideal A),\n    (J 0).radical = IsLocalRing.maximalIdeal A →\n    ∃ (P : MvPolynomial (Fin (n+1)) ℚ) (B : ℕ), ∀ u : Fin (n+1) → ℕ,\n      (∀ i, B ≤ u i) →\n      ∃ m : ℕ, Module.length A (Piece (J 0) J u) = m ∧\n        MvPolynomial.eval (fun i => (u i : ℚ)) P = m",
+  "solution": {
+    "problem_id": "mo-486107",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234615",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T12:38:08.056983+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:45:06Z"
+}

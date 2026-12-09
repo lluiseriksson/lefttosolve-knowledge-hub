@@ -1,0 +1,36 @@
+{
+  "id": "mo-362556",
+  "title": "The number of uniformly finite subgroups of some Lie groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/362556",
+  "module": "OMAStatements.S_mo_362556",
+  "file": "statements/mo-362556.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362556.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be the group $SO(n)$, $SU(n)$ or $Sp(n)$.\n\nLet $F_m$ be the collection of finite subgroups of $G$ such that its order is bounded by $m$. Two elements in $F_m$ are identified if they are conjugate in $G$.\n\nCan we prove that $\\#F_m \\le C(n,m)$ for some finite number $C(n,m)$?",
+  "lean": "theorem main :\n    ∀ n m : ℕ,\n      Finite (Quotient (conjugateSubgroupSetoid (Matrix.specialOrthogonalGroup (Fin n) ℝ) m)) ∧\n      Finite (Quotient (conjugateSubgroupSetoid (Matrix.specialUnitaryGroup (Fin n) ℂ) m)) ∧\n      Finite (Quotient (conjugateSubgroupSetoid (compactSymplecticGroup n) m))",
+  "solution": {
+    "problem_id": "mo-362556",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19293#proofs/mo-362556.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T08:18:22.42058+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:45:33Z"
+}

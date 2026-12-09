@@ -1,0 +1,37 @@
+{
+  "id": "mo-343168",
+  "title": "Do these Zariski-dense subgroups of $\\operatorname{SO}_{6}(\\mathbb C)$ have non-empty intersection with this subset?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/343168",
+  "module": "OMAStatements.S_mo_343168",
+  "file": "statements/mo-343168.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343168.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G\\leq \\operatorname{SO}_{6}(\\mathbb Z)$ be a finite-index normal subgroup, so it's a Zariski dense subgroup of $\\operatorname{SO}_{6}(\\mathbb C)$; and let $H$ be the subset of $\\operatorname{SO}_{6}(\\mathbb C)$ given by\n$$\nH=\\left\\{e_{x,y}= \\begin{pmatrix}\n 0 & 0 & 1 & 0 & 0 & 0 \\\\\n 0 & 0 & 0 & 0 & x & 0 \\\\\n 0 & 0 & 0 & 0 & 0 & y \\\\\n \\frac{1}{y} & 0 & 0 & 0 & 0 & 0 \\\\\n 0 & \\frac{1}{x} & 0 & 0 & 0 & 0 \\\\\n 0 & 0 & 0 & 1 & 0 & 0 \\\\\n\\end{pmatrix}\n\\middle| x,y\\in\\mathbb C^* \\right\\}.\n$$\n\nLet $B=B(\\mathbb{C})$ be the Borel subgroup which consists of upper triangular matrices.\n\n Is it true that $G\\cap Be_{1,1}B$ is necessarily non-empty?\n\nAs noticed in the comments, $G\\cap H$ is empty for most congruence subgroups $G$.\n\nHere $\\operatorname{SO}_{n}(k)$ is defined as $\\{A\\in\\operatorname{GL}_{n}(k)\\mid A^TJ_nA=J_n\\}$,\nwhere $J_n$ is the identity matrix flipped 90 degrees.\n\nMy progress:\nI've been trying to study this subset of $Be_{1,1}B\\cap\\operatorname{SO}_{6}(\\mathbb Z)$:\n$$\nL=\\left\\{\\begin{pmatrix}\n b_{1} & b_{3} & 1 & a_{2} b_{3}+a_{1} b_{1} & a_{3} b_{1}-a_{2} & -a_{3} b_{3}-a_{1} \\\\\n b_{2} & 0 & 0 & a_{1} b_{2}-b_{3} & a_{3} b_{2}+1 & 0 \\\\\n 0 & -b_{2} & 0 & -a_{2} b_{2}-b_{1} & …",
+  "lean": "theorem main : ∀ G : Subgroup SO6Z, G.Normal → G.index ≠ 0 →\n    ∃ g ∈ G, ∃ b₁ b₂ : Matrix (Fin 6) (Fin 6) ℂ, IsBorel b₁ ∧ IsBorel b₂ ∧\n      ((g : Matrix.SpecialLinearGroup (Fin 6) ℤ) : Matrix (Fin 6) (Fin 6) ℤ).map\n        (Int.castRingHom ℂ) = b₁ * e11 * b₂",
+  "solution": {
+    "problem_id": "mo-343168",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234146",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T11:21:15.840846+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:45:15Z"
+}

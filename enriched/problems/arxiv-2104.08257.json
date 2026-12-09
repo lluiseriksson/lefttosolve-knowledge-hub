@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2104.08257",
+  "title": "A new matroid lift construction and an application to group-labeled graphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2104.08257",
+  "module": "OMAStatements.S_arxiv_2104_08257",
+  "file": "statements/arxiv-2104.08257.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2104.08257.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that every lift of $M$ arises via this construction.\n\nA well-known result of Brylawski constructs an elementary lift of a matroid $M$ from a linear class of circuits of $M$. We generalize this result by showing how to construct a rank-$k$ lift of $M$ from a rank-$k$ matroid on the set of circuits of $M$. We conjecture that every lift of $M$ arises via this construction. We then apply this result to group-labeled graphs, generalizing a construction of Zaslavsky. Given a graph $G$ with edges labeled by a group, Zaslavsky's lift matroid $K$ is an elementary lift of the graphic matroid $M(G)$ that respects the group-labeling; specifically, the cycles of $G$ that are circuits of $K$ coincide with the cycles that are balanced with respect to the group-labeling. For $k \\ge 2$, when does there exist a rank-$k$ lift of $M(G)$ that respects the group-labeling in this same sense? For abelian groups, we show that such a matroid exists if and only if the group is isomorphic to the additive group of a non-prime finite field.",
+  "lean": "theorem main : ∀ (E : Type) [Fintype E] [DecidableEq E] (M K : Matroid E),\n    M.E = Set.univ → IsLift K M →\n    ∃ (N : Matroid (Finset E)) (σ : E ≃ E),\n      N.E = {C : Finset E | M.IsCircuit (C : Set E)} ∧\n      (∀ F, Perfect M F → circuitsIn M (covered F) ⊆ N.closure (F : Set (Finset E))) ∧\n      ∀ X : Finset E, rank K (X.map σ.toEmbedding) = rank M X + rank N (circuitsIn M X)",
+  "solution": {
+    "problem_id": "arxiv-2104.08257",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234291",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-09T12:04:19.206+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:45:09Z"
+}

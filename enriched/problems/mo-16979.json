@@ -1,0 +1,36 @@
+{
+  "id": "mo-16979",
+  "title": "Coloring Cartesian Products with Constraints",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/16979",
+  "module": "OMAStatements.S_mo_16979",
+  "file": "statements/mo-16979.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-16979.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ and $Y$ be finite sets, and let $T_X$ (resp. $T_Y$) be a subset of the power set of $X$ (resp. of $Y$). (I think of the elements of $T_X$ as the tolerable subsets of $X$.)\n\nA strict $(T_X,T_Y)$-coloring is a pair of sets $(A,B)$ whose disjoint union is $X\\times Y$, such that\n\n• for every $x\\in X$, $\\{y:(x,y)\\in A\\}\\in T_Y$\n\n• for every $y\\in Y$, $\\{x:(x,y)\\in B\\}\\in T_X$\n\nThe definition of a lax $(T_X,T_Y)$-coloring is the same, except we don't require disjointness. All I want to know is, for a particular $T=(T_X,T_Y)$, do any $T$-colorings exist?\n\nNotice that the strict problem is a generalization of the lax one. If $T^\\star_X$ (resp. $T^\\star_Y$) is the set of all subsets of elements of $T_X$ (resp. $T_Y$), then the existence of a lax $(T_X,T_Y)$-coloring is equivalent to the existence of a strict $(T^\\star_X,T^\\star_Y)$-coloring. In all the cases I actually care about, subsets of tolerable sets are always tolerable, so the distinction disappears. I mention this because I am aware that solving the strict problem in general seems to be much more delicate than anything I need.\n\nThe way I usually visualize this is as coloring a grid with two colors, where certain …",
+  "lean": "theorem main :\n    (∃ (TX : Finset (Finset (Fin 3))) (TY : Finset (Finset (Fin 2))),\n      DownwardClosed TX ∧ DownwardClosed TY ∧\n      (HalfCoverage TX ∨ HalfCoverage TY) ∧ ¬ LaxColorable TX TY) ∧\n    (∀ (X Y : Type) [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y]\n      (TX : Finset (Finset X)) (TY : Finset (Finset Y)),\n      TwoCover TX → TwoCover TY → LaxColorable TX TY)",
+  "solution": {
+    "problem_id": "mo-16979",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "deepseek/deepseek-v4.1-flash",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235902",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T16:17:23.432143+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:44:38Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-419314",
+  "title": "Quotient Cohen-Macaulay ring and associated primes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/419314",
+  "module": "OMAStatements.S_mo_419314",
+  "file": "statements/mo-419314.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419314.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does there exist such (local) Cohen-Macaulay Noetherian ring $(R,m)$ with some $p\\in \\operatorname{Ass}R$ so that $R/p$ is not Cohen-Macaulay? (I am especially curious about the case where $R$ is a Cohen-Macaulay affine ring (i.e. $R=k[x_1,...,x_n]/I$ for some ideal $I\\in k[x_1,...,x_n]$ where $k$ is a field) if we don't assume $R$ to be local.)\nrelated post from MSE.",
+  "lean": "theorem main :\n    (∃ (R : Type) (_ : CommRing R) (p : Ideal R),\n      IsCohenMacaulayLocalRing R ∧\n      p ∈ associatedPrimes R R ∧\n      ¬ IsCohenMacaulayLocalRing (R ⧸ p)) ∧\n    (∃ (k : Type) (_ : Field k) (n : ℕ) (I : Ideal (MvPolynomial (Fin n) k))\n        (p : Ideal (MvPolynomial (Fin n) k ⧸ I)),\n      IsCohenMacaulayRing (MvPolynomial (Fin n) k ⧸ I) ∧\n      p ∈ associatedPrimes (MvPolynomial (Fin n) k ⧸ I) (MvPolynomial (Fin n) k ⧸ I) ∧\n      ¬ IsCohenMacaulayRing ((MvPolynomial (Fin n) k ⧸ I) ⧸ p))",
+  "solution": {
+    "problem_id": "mo-419314",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19303#proofs/mo-419314.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:18:37.943248+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:46:01Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-462047",
+  "title": "Commutator-realisable connected simply connected Lie groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/462047",
+  "module": "OMAStatements.S_mo_462047",
+  "file": "statements/mo-462047.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462047.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that, for a connected simply connected real Lie group G, there is a Lie group H such that\nG = H′ (the commutator subgroup of H). Can H always be chosen to be connected; that is, is there a connected Lie group K such that G = K'?\n\nSuch an H is often called an integral for G in general group theory, but that terminology is, perhaps, misleading in the case of Lie groups.\n\nMy motivation for the question is that I am trying to answer the following question that was raised in a paper: \"Is it true that a Lie algebra is integrable if and only\nif the corresponding Lie group is?\" I believe that I have a proof if the question I have asked has a positive answer.",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (G : Type) [Group G] [TopologicalSpace G] [ChartedSpace (Euclidean d) G]\n      [T2Space G] [SecondCountableTopology G]\n      [LieGroup (model d) ∞ G],\n      SimplyConnectedSpace G →\n      AdmitsIntegral (d := d) G false → AdmitsIntegral (d := d) G true",
+  "solution": {
+    "problem_id": "mo-462047",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183567#proofs/mo-462047.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T07:07:05.421054+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:45:43Z"
+}

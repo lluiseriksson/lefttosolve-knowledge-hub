@@ -1,0 +1,37 @@
+{
+  "id": "mo-135439",
+  "title": "Embedding of the product of two Grassmannians into a Grassmannian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/135439",
+  "module": "OMAStatements.S_mo_135439",
+  "file": "statements/mo-135439.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-135439.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider an embedding $$\\Phi: G_{k_1}(R^{n_1})\\times G_{k_2}(R^{n_2})\\rightarrow G_k(R^n)$$ of the product of two Grassmannians $G_{k_1}(R^{n_1})\\times G_{k_2}(R^{n_2})$ into $G_k(R^n)$, where $G_k(R^n)$ denotes the Grassmannian of k-plane in $R^n$.\n\nAssume that the dimension of the product $G_{k_1}(R^{n_1})\\times G_{k_2}(R^{n_2})$ plus $1$ is equal to the dimension of $G_k(R^n)$, namely \n$$k_1(n_1-k_1)+k_2(n_2-k_2)+1=k(n-k).$$\n\nQUESTION: Is it true that the only possibilities for the existence of such embedding are:\n\neither $\\Phi: P^1\\times P^1\\rightarrow P^3$ \n\nor $\\Phi: P^{n-1}\\rightarrow P^n$, where $P^{n-1}=G_1(R^n)=G_{n-1}(R^n)$ denote the real projective space?",
+  "lean": "theorem main :\n    ∀ k₁ n₁ k₂ n₂ k n : ℕ, k₁ ≤ n₁ → k₂ ≤ n₂ → k ≤ n →\n      k₁ * (n₁ - k₁) + k₂ * (n₂ - k₂) + 1 = k * (n - k) →\n      SmoothEmbeds k₁ n₁ k₂ n₂ k n →\n      (IsRP k₁ n₁ 1 ∧ IsRP k₂ n₂ 1 ∧ IsRP k n 3) ∨\n      ∃ m : ℕ,\n        ((IsRP k₁ n₁ 0 ∧ IsRP k₂ n₂ m) ∨ (IsRP k₁ n₁ m ∧ IsRP k₂ n₂ 0)) ∧\n        IsRP k n (m + 1)",
+  "solution": {
+    "problem_id": "mo-135439",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226081",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T13:55:25.252955+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:45:52Z"
+}

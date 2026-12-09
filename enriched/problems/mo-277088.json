@@ -1,0 +1,36 @@
+{
+  "id": "mo-277088",
+  "title": "Is the shift operator continuous on the real Hardy spaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/277088",
+  "module": "OMAStatements.S_mo_277088",
+  "file": "statements/mo-277088.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277088.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is the shift operator (or the translation operator) continuous on Hardy spaces $H^p(\\mathbb{R}^n)$ (with $0<p\\leq 1$)? i.e. given $f\\in H^p(\\mathbb{R}^n)$, is the following map\n\\begin{align}\n\\tau:&\\mathbb{R}^n\\rightarrow H^p(\\mathbb{R}^n)\\\\\nx&\\mapsto \\tau_x(f), \\quad \\text{where} \\quad (\\tau_x(f))(y):=f(y-x) \n\\end{align}\ncontinuous? \n\nFirst of all I want to answer this on $H^1$, because it is a Banach space of functions (not distributions). \n\nI guess the answer is \"Yes\".\n\nI'm trying to use the proof on $L^p(\\mathbb{R}^n)$ for $1\\leq p<\\infty$ which uses the density of $C_c\\cap L^p$ on $L^p$. I know that $C_c\\cap H^1$ is dense on $H^1$ (also $C_c^\\infty\\cap H^1$ is dense on $H^1$).\n\nRemember that $H^1$ is a subspace of $L^1$ but their norms are not equivalent ($H^1$ is not closed in $L^1$). The norm in $H^1$ is given by: \nLet $\\phi$ a Schwartz function with $\\int \\phi=1$ and, for every $f\\in H^1$, consider the maximal function $M_\\phi(f)(x):=sup_{t>0}|(f*\\phi_t)(x)|$ (where $\\phi_t(x):={t^{-n}}f(x/t)$). The norm of $f\\in H^1$ is defined to be the $L^1$-norm of $M_\\phi(f)$.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (φ : SchwartzMap (EuclideanSpace ℝ (Fin n)) ℂ),\n      (∫ x, φ x = 1) →\n      ∀ (f : EuclideanSpace ℝ (Fin n) → ℂ),\n        Integrable f →\n        hardyNorm φ f < ⊤ →\n        ∀ x₀ : EuclideanSpace ℝ (Fin n),\n          Filter.Tendsto\n            (fun x => hardyNorm φ (fun y => translate x f y - translate x₀ f y))\n            (nhds x₀) (nhds 0)",
+  "solution": {
+    "problem_id": "mo-277088",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19272#proofs/mo-277088.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:17:58.885062+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:45:38Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-401379",
+  "title": "Frobenius law in a monoidal category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/401379",
+  "module": "OMAStatements.S_mo_401379",
+  "file": "statements/mo-401379.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401379.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Frobenius law for Frobenius algebras in a monoidal category states that $$(\\mu\\otimes1)\\circ(1\\otimes\\delta)=\\delta\\circ\\mu=(1\\otimes\\mu)\\circ(\\delta\\otimes1),$$\nbut this only makes sense in a strict monoidal category; for general monoidal categories we need to include the associators as illustrated by the following diagram\n\nI'm learning about all this stuff for categorical quantum mechanics, so I'm wondering if this will be relevant or if it's safe to sweep under the rug. We have that any monoidal category is equivalent to a strict one as a special case of the coherence theorem for bicategories, so we could justify coherence-sweeping in the same way we do there, but I'm wondering if any physical intiution might be lost by making an appeal to a technical theorem like bicategorical coherence. Any assistance is appreciated.\n\nAs an aside, is the notion of a Frobenius algebra even well-defined in a lax monoidal category since we need the associator and its inverse for the Frobenius law?",
+  "lean": "theorem main :\n    (∀ C : MonoidalCat,\n      ∃ (S : StrictMonoidalCat) (E : StrongMonoidalEquiv S.toMonoidalCat C),\n        ∀ A : MonComonObj C,\n          SatisfiesFrobeniusLaw A ↔ SatisfiesStrictFrobeniusLaw (mapMonComon E.invFun A)) ∧\n    (∀ {C D : MonoidalCat} (E : StrongMonoidalEquiv C D) (A : MonComonObj C),\n      SatisfiesFrobeniusLaw A ↔ SatisfiesFrobeniusLaw (mapMonComon E.toFun A)) ∧\n    (∃ (C : MonoidalCat) (A : MonComonObj C),\n      C.tensorObj (C.tensorObj A.carrier A.carrier) A.carrier ≠\n        C.tensorObj A.carrier (C.tensorObj A.carrier A.carrier) ∧\n      (∃ f g : C.Hom A.carrier A.carrier, f ≠ g) ∧\n      SatisfiesFrobeniusLaw A) ∧\n    (∃ (L : LaxMonoidalCat) (A : LaxMonComonObj L),\n      ¬ IsIso (C := L.toSmallCat) (L.assoc A.carrier A.carrier A.carrier))",
+  "solution": {
+    "problem_id": "mo-401379",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235937",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T16:17:25.384027+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:44:51Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-288833",
+  "title": "Closed points and the absolute Galois group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/288833",
+  "module": "OMAStatements.S_mo_288833",
+  "file": "statements/mo-288833.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288833.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\chi$ is a scheme of finite type over the field $k$; define $\\overline{\\chi} := \\chi \\otimes_{\\mathrm{Spec}(k)} \\mathrm{Spec}(\\overline{k})$, with $\\overline{k}$ an algebraic closure of $k$. Then with $G$ the absolute Galois group $\\mathrm{Aut}(\\overline{k}/k)$, the closed points of $\\chi$ correspond to the $G$-orbits in the set of closed points of $\\overline{\\chi}$. \n\n• Is there a similar connection between non-closed points of $\\chi$ and $\\overline{\\chi}$ ?\n\n• Is there a similar connection between the other closed sets of $\\chi$ and $\\overline{\\chi}$ ?",
+  "lean": "theorem main : ∀ (k : Type) [Field k] (A : Type) [CommRing A] [Algebra k A],\n    (∀ p : Ideal A, p.IsPrime →\n      ∃ P : Ideal (TensorProduct k A (AlgebraicClosure k)), P.IsPrime ∧\n        P.comap (Algebra.TensorProduct.includeLeftRingHom (R := k) (A := A)\n          (B := AlgebraicClosure k)) = p) ∧\n    (∀ P Q : Ideal (TensorProduct k A (AlgebraicClosure k)), P.IsPrime → Q.IsPrime →\n      (P.comap (Algebra.TensorProduct.includeLeftRingHom (R := k) (A := A)\n          (B := AlgebraicClosure k)) =\n        Q.comap (Algebra.TensorProduct.includeLeftRingHom (R := k) (A := A)\n          (B := AlgebraicClosure k)) ↔\n      ∃ σ : AlgebraicClosure k ≃ₐ[k] AlgebraicClosure k,\n        Q = P.comap (Algebra.TensorProduct.map (AlgHom.id k A) σ.toAlgHom)))",
+  "solution": {
+    "problem_id": "mo-288833",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227408",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T13:58:30.252909+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:44:58Z"
+}

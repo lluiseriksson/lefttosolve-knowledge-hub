@@ -1,0 +1,36 @@
+{
+  "id": "mo-53067",
+  "title": "Question in complex analysis arising from large $N$ gauge theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/53067",
+  "module": "OMAStatements.S_mo_53067",
+  "file": "statements/mo-53067.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-53067.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a question in complex analysis that comes up in the treatment of large\n$N$ gauge theory with gauge group $SU(N)$ in the 't Hooft limit where $N$ is taken to infinity with $\\lambda=g^2 N$ fixed with $g$ the gauge coupling constant. In the physics literature one studies\ntwo-point correlation functions as a function of four-momentum $q$ and argues indirectly that the leading large $N$ behavior is given by a sum of poles, $\\Pi(q)= \\sum_i \\frac{r_i}{q^2-m_i^2}$. On the other hand one can compute directly at large $Q^2=-q^2$ and finds the asymptotic behavior $\\Pi(q) \\sim c \\log(Q^2)$ where $c$ is a computable constant. It is then claimed that these two results can be consistent only if the sum on $i$ is\ninfinite. My question is whether the sum can be countable as is implicitly assumed\nin the physics literature. I realize this is probably not a research level question in mathematics, but standard texts on complex analysis that I am familiar with don't discuss such issues and I'm not sure where else to look.",
+  "lean": "theorem main : ∀ c : ℝ, 0 < c → ∃ μ r : ℕ → ℝ, StrictMono μ ∧ (∀ i, 0 < μ i) ∧ (∀ i, 0 < r i) ∧\n    (∀ s : ℝ, 0 < s → Summable fun i => r i * (1 / (s + μ i) - 1 / μ i)) ∧\n    Tendsto (fun s : ℝ => (∑' i, r i * (1 / (s + μ i) - 1 / μ i)) / Real.log s) atTop\n      (𝓝 (-c))",
+  "solution": {
+    "problem_id": "mo-53067",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234191",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T11:37:22.589833+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:45:55Z"
+}

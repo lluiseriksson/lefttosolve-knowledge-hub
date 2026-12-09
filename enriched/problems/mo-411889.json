@@ -1,0 +1,37 @@
+{
+  "id": "mo-411889",
+  "title": "Hall-Littlewood polynomials of non-dominant weights",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/411889",
+  "module": "OMAStatements.S_mo_411889",
+  "file": "statements/mo-411889.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-411889.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\SL{SL}$Let $\\lambda = (\\lambda_1,\\ldots,\\lambda_n)$ be a sequence of positive integers and let\n$$\nR_\\lambda(x;t) = \\sum_{w\\in S_n} w\\cdot \\left( x_1^{\\lambda_1}\\ldots x_n^{\\lambda_n} \\prod_{i<j}\\frac{x_i - tx_j}{x_i - x_j}\\right).\n$$\nIf $\\lambda$ is dominant, i.e. $\\lambda_i\\geq \\lambda_{i+1}$, then $R_\\lambda$ is (up to a scalar in $\\mathbb{Q}(t)$) the Hall-Littlewood polynomial associated to $\\lambda$. The polynomials $R_\\lambda$, for $\\lambda$ dominant, are a basis for symmetric polynomials over $\\mathbb{Q}(t)$.\n\nNow, if $\\lambda$ is arbitrary, $R_\\lambda$ will still be a symmetric polynomial over $\\mathbb{Q}(t)$, so there should exist coefficients $A^{\\lambda}_{\\mu}(t)$ such that\n$$\nR_\\lambda = \\sum_{\\mu \\textrm{ dominant}} A^{\\lambda}_{\\mu}(t)R_{\\mu}.\n$$\n\nWhen $t=0$: the polynomial $R_\\lambda(x;0)$ is in any case an equivariant Euler characteristic of the line bundle $\\SL_n\\mathbb{C}\\times^B \\mathbb{C}_{-\\lambda}$ on the flag variety $\\SL_n\\mathbb{C}/B$, and by the Borel-Weil-Bott theorem it can be seen that\n$$\nA^{\\lambda}_{\\mu}(0) = \\begin{cases} (-1)^{l(w)} &\\mbox{if } w(\\lambda+\\rho)-\\rho = \\mu, \\\\ \n0 & \\mbox{otherwise. } \\end{cases}\n$$\n\nOtherwise, …",
+  "lean": "theorem main : ∀ {F : Type*} [Field F] (x : Fin 2 → F) (t : F), x 0 ≠ x 1 → 1 + t ≠ 0 →\n    ∀ a b : ℕ, a < b →\n      R x t ![a, b] = t * R x t ![b, a] - (1 - t ^ 2) *\n        ∑ j ∈ Finset.range ((b - a) / 2),\n          t ^ j * (if b - a = 2 * j + 2 then (1 + t)⁻¹ else 1) * R x t ![b - 1 - j, a + 1 + j]",
+  "solution": {
+    "problem_id": "mo-411889",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235040",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T14:07:40.017067+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:44:29Z"
+}

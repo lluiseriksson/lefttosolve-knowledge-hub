@@ -1,0 +1,36 @@
+{
+  "id": "mo-87541",
+  "title": "Spectral gap of tempered distributions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/87541",
+  "module": "OMAStatements.S_mo_87541",
+  "file": "statements/mo-87541.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-87541.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi,\nLet $\\Lambda\\subset\\mathbb{R}$ be an infinite discrete set of finite density (for simplicity one may take the density equals 1) and $\\delta_{\\lambda}$\nis a unit mass located at the point $\\lambda\\in\\Lambda$. Define the\ntempered distribution $\\delta_{\\Lambda}=\\underset{\\lambda\\in\\Lambda}{\\sum}\\delta_{\\lambda}$.\nIt is known that if there exists a finite set $\\Sigma$\nsuch that for every two successive elements of $\\Lambda$, $\\lambda,\\mu$\nwe have $\\lambda-\\mu\\in\\Sigma$ and $\\delta_{\\Lambda}$ has a spectral\ngap then $\\Lambda$ must be periodic, i.e. a finite union of copies\nof a translated lattice. \n\nI am trying to understand if I can drop the condition of having a\nfinite set of differences. In other words I am trying to construct\na set $\\Lambda$ so that $\\delta_{\\Lambda}$ will have a spectral\ngap but $\\Lambda$ will have an infinite set of differences. Obviously\nfor periodicity of $\\Lambda$ I cannot drop this condition altogether\nbecause $\\Lambda$ cannot be periodic if its set of differences is\ninifinite, but constructing such a distribution will show that the two conditions are separate.\nAnd in a more general tone, How can one get intuition regarding whether a tempered distribution …",
+  "lean": "theorem main :\n    ∃ Λ : Set ℝ,\n      Λ.Infinite ∧ (∀ R : ℝ, (Λ ∩ Icc (-R) R).Finite) ∧\n      (∃ d > (0 : ℝ), Tendsto (fun R : ℝ => ((Λ ∩ Icc (-R) R).ncard : ℝ) / (2 * R))\n        atTop (𝓝 d)) ∧\n      (spacings Λ).Infinite ∧\n      ∃ h : (comb Λ).HasTemperateGrowth, by\n        letI := h\n        exact Gap (comb Λ).toTemperedDistribution",
+  "solution": {
+    "problem_id": "mo-87541",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234910",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T13:15:04.34913+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:44:34Z"
+}

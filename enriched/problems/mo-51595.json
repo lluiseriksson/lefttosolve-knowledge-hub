@@ -1,0 +1,37 @@
+{
+  "id": "mo-51595",
+  "title": "Breaking frustrated loops in list coloring problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/51595",
+  "module": "OMAStatements.S_mo_51595",
+  "file": "statements/mo-51595.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-51595.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a graph with $n$ vertices and $n$ lists of colors such that no vertex coloring of the graph using colors from given lists is a proper list coloring. We can characterize the obstacle to proper list coloring in terms of frustrated cycles -- simple cycles such that every list coloring of the induced subgraph is improper.\n\nGiven graph and set of color lists I'd like to delete a small number of vertices to break a large number of frustrated cycles.\n\nIs anything known about this problem, especially from algorithmic point of view?",
+  "lean": "theorem main : ∀ (n c : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]\n    (L : Fin n → Finset (Fin c)) (v₀ : Fin n) (k : ℕ), 0 < k →\n    let C := cycles G L\n    let S := greedy C v₀ k\n    let O := optimum C k\n    O.card ≤ k ∧ (∀ T : Finset (Fin n), T.card ≤ k → (hit C T).card ≤ (hit C O).card) ∧\n    S.card ≤ k ∧ (1 - (1 - 1 / (k : ℚ)) ^ k) * (hit C O).card ≤ ((hit C S).card : ℚ)",
+  "solution": {
+    "problem_id": "mo-51595",
+    "handle": "Cameron-Lyons",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21494#proofs/mo-51595.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T08:19:09.603954+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:45:25Z"
+}

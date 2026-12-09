@@ -1,0 +1,37 @@
+{
+  "id": "mo-372096",
+  "title": "Analogue of Schur indicator for reps in p-adic fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/372096",
+  "module": "OMAStatements.S_mo_372096",
+  "file": "statements/mo-372096.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372096.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a finite group $G$, a division algebra $X$ over $\\Bbb Q_p$ with (some) maximal subfield $L$ and an irrep $V$ of $G$ over $L$ (one may assume that everything is separable to make life easier). We can compute invariants $$\\nu_s := \\frac{1}{|G|} \\sum_{g \\in G} \\chi_{V}(g^s).$$\n\nCan we tell whether $V$ is induced from some $L' \\subset L$, or admits an $X$-structure looking at those numbers?\n\nP. S. I tried to prove easy part of Frobenius-Schur theorem (i. e. that those numbers can only be roots of unity or zero) but failed to do so; it's just false for $s \\neq [L:\\Bbb Q_p]$, if my computations are correct, but I may have failed at checking irreducibility. If it holds in case they are equal, or in general, I'd be happy to know why.",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (G : Type) [Group G] [Fintype G]\n      (X : Type) [DivisionRing X] [Algebra ℚ_[p] X] [FiniteDimensional ℚ_[p] X],\n      Subalgebra.center ℚ_[p] X = ⊥ →\n      ∀ (L : Type) [Field L] [Algebra ℚ_[p] L] [FiniteDimensional ℚ_[p] L]\n        (ι : L →ₐ[ℚ_[p]] X),\n        (∀ x : X, (∀ y : L, x * ι y = ι y * x) → x ∈ Set.range ι) →\n        2 ≤ Module.finrank ℚ_[p] L →\n        ∀ (V₁ V₂ : Type) [AddCommGroup V₁] [Module L V₁] [FiniteDimensional L V₁]\n          [AddCommGroup V₂] [Module L V₂] [FiniteDimensional L V₂]\n          (ρ₁ : Representation L G V₁) (ρ₂ : Representation L G V₂),\n          ρ₁.IsIrreducible → ρ₂.IsIrreducible →\n          (∀ s : ℕ, nuInv ρ₁ s = nuInv ρ₂ s) →\n          (((∃ L' : IntermediateField ℚ_[p] L, L' ≠ ⊤ ∧ DescendsTo L'.toSubfield ρ₁) ∨\n              AdmitsXStructure ι ρ₁) ↔\n            ((∃ L' : IntermediateField ℚ_[p] L, L' ≠ ⊤ ∧ DescendsTo L'.toSubfield ρ₂) ∨\n              AdmitsXStructure ι ρ₂))",
+  "solution": {
+    "problem_id": "mo-372096",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/25185#proofs/mo-372096.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T10:51:28.399495+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:45:19Z"
+}

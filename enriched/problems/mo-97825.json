@@ -1,0 +1,36 @@
+{
+  "id": "mo-97825",
+  "title": "shortest circuit/cocircuit problem on transversal matroids or Gammoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/97825",
+  "module": "OMAStatements.S_mo_97825",
+  "file": "statements/mo-97825.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-97825.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is the shortest circuit/cocircuit problem on transversal matroids or gammoids NP-hard?\nIs there anything known about this?\nIt is known that the shortest circuit on binary matroid is NP-hard. But I can not find \nany reference on transversal matroids or gammoids.\n\nThis is a followup question of \nA minimum set hitting every base of a matroid",
+  "lean": "theorem main :\n    ∀ {Slot Item : Type*} [DecidableEq Slot] [DecidableEq Item]\n      [Fintype Slot] [Fintype Item] [Nonempty Slot]\n      (R : Slot → Finset Item), survives R ∅ →\n      (∀ S : Finset Slot, S.Nonempty →\n        ∃ D : Finset Item, D ⊆ neighbors R S ∧ D.card = deletionSize R S ∧\n          (neighbors R S \\ D).card < S.card ∧ ¬survives R D) ∧\n      (∀ D : Finset Item, ¬survives R D →\n        ∃ S : Finset Slot, S.Nonempty ∧ (neighbors R S \\ D).card < S.card ∧\n          deletionSize R S ≤ D.card) ∧\n      (∃ d : ℕ,\n        IsLeast {k : ℕ | ∃ D : Finset Item, ¬survives R D ∧ D.card = k} d ∧\n        IsLeast {k : ℕ | ∃ S : Finset Slot, S.Nonempty ∧ deletionSize R S = k} d ∧\n        IsLeast {k : ℕ | ∃ (p : Slot) (S : Finset Slot) (T : Finset Item), cutCost R p S T = k}\n          (Fintype.card Slot + d - 1))",
+  "solution": {
+    "problem_id": "mo-97825",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176160#proofs/mo-97825.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T07:52:00.556966+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:45:46Z"
+}

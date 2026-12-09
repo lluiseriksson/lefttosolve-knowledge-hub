@@ -1,0 +1,37 @@
+{
+  "id": "mo-480155",
+  "title": "Schwartz kernel of spectral projection of Laplacian and integrated density of states",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/480155",
+  "module": "OMAStatements.S_mo_480155",
+  "file": "statements/mo-480155.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480155.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm reposting here a question I asked on MSE which did not receive an answer.\n\nI am considering the Dirichlet Laplacian $\\Delta$ on some smooth domain $U$. For now assume that $U$ is bounded, and later we will change that.\n\nFor $E\\in\\mathbb R$, I can use the functional calculus (or spectral theorem) to define the operator $\\chi_{(-\\infty, E]}(\\Delta)$, which basically corresponds to projecting onto all eigenspaces up to energy $E$. This operator has an associated Schwartz kernel $S(x,y)$, i.e., an integral kernel:\n$$\\chi_{(-\\infty, E]}(\\Delta)f=\\int_{y\\in U} S(x,y)f(y)dy.$$\n\nI am interested in a relation between $S(x,y)$ and the integrated density of states of $\\Delta$. Since the spectrum of $\\Delta$ is discrete, the integrated density of states is just the normalized counting function:\n$$N(E)=\\frac{\\#\\{\\lambda\\in \\text{spec}(\\Delta):\\lambda \\leq E\\}}{|U|}.$$\n\nUsing some elementary arguments, I was able to show that\n$$S(x,y)=\\sum_{\\lambda\\leq E}g_{\\lambda}(x)\\overline{g_{\\lambda}(y)},$$\nwhere the summation is over all eigenvalues up to $E$ and $g_{\\lambda}$ is the noramlized eigenfunction associated to $\\lambda$. Using this identity, straightforward integration shows …",
+  "lean": "theorem main : ∀ (d : ℕ), 0 < d → ∀ (L : ℝ), 0 < L → ∀ x : Fin d → ℝ, (∀ i, 0 < x i ∧ x i < L) →\n    Tendsto (fun E : ℝ => specKernel d L E x x / ids d L E) atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-480155",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235889",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T16:17:22.849841+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:46:07Z"
+}

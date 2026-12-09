@@ -1,0 +1,37 @@
+{
+  "id": "mo-401587",
+  "title": "What is the relationship between barycenters in the Arens-Eells sense and barycenters in the optimal transport sense",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/401587",
+  "module": "OMAStatements.S_mo_401587",
+  "file": "statements/mo-401587.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401587.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Setup:\n\nLet $X$ be a complete pointed metric space.\n\nLet us briefly recall that the Wasserstein space $W_1(X)$ is identifiable with a subset of the Arens-Eells (or Lipschitz-Free) space $\\operatorname{AE}(X)$ (i.e.: the pre-dual of $\\operatorname{Lip}_0(X)$), (via the identification of the (dense) set of finitely-supported probability measures $\\{\\sum_{i=1}^I k_i\\delta_{x_i}\\}\\subseteq W_1(X)$ with its corresponding elements $\\{\\sum_{i=1}^I k_iE_{x_i}\\}\\subseteq W_1(X)$ in the pre-dual of $\\operatorname{Lip}_0(X)$); where $E_x:\\operatorname{Lip}_0(X):\\ni f \\mapsto f(x)\\in \\mathbb{R}$ is the point-evaluation map.\n\nI'm having trouble relating the following two, \"seemingly interchangeable\" notions.\n\n• (B1) In the theory of Lipschitz-spaces: a barycenter map is a continuous left-inverse of the map $\\delta:X\\rightarrow \\operatorname{AE}(X)$ sending $x$ to the point-evaluation map $x\\mapsto E_x\\in \\operatorname{AE}(X)$.\n\n• (B2) In Optimal Transport/Probability Theory: a barycentre map refers to a continuous left-inverse of the map $x\\mapsto \\delta_x\\in W_1(X)$.\n\nQuestion:\n\nClearly, via the isometric identification of $W_1(X)$ with a subset of $\\operatorname{AE}(X)$, if (B1) holds, then …",
+  "lean": "theorem main : ∀ (X E : Type) [MetricSpace X] [CompleteSpace X] [NormedAddCommGroup E]\n    [NormedSpace ℝ E] [CompleteSpace E] (o : X) (δ : X → E), FreeRealization o δ →\n    ∀ b : Probabilities δ → X, Continuous b → (∀ x, b (dirac δ x) = x) →\n    ∃ B : E → X, Continuous B ∧ (∀ μ : Probabilities δ, B μ = b μ) ∧\n      (∀ x, B (δ x) = x) ∧ ∀ L : ℝ≥0, LipschitzWith L b →\n        ∀ (v : E) (μ : Probabilities δ), dist (B v) (b μ) ≤ 3*L*dist v μ",
+  "solution": {
+    "problem_id": "mo-401587",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233852",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T09:12:04.113229+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T16:45:58Z"
+}
