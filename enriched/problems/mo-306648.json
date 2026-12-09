@@ -1,0 +1,37 @@
+{
+  "id": "mo-306648",
+  "title": "Is the simplicial objects functor a comonad?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/306648",
+  "module": "OMAStatements.S_mo_306648",
+  "file": "statements/mo-306648.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306648.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T$ be the functor of simplical objects $[\\Delta^{\\mathrm {op}},-]:\\mathrm{Cat} \\to \\mathrm{Cat}$. I am trying to construct counit and comultiplication maps $\\eta$ and $\\mu$ to make $(T,\\eta,\\mu)$ a comonad.\n\nFor the counit, the component at some category $c$, is $\\eta_c:[\\Delta^{\\mathrm{op}},c] \\to c$. Which I need to choose such that it is right adjoint to my comultiplcation map, with components $\\mu_c:[\\Delta^\\mathrm{op}, c] \\to [\\Delta^\\mathrm{op},[\\Delta^\\mathrm{op},c]]$. Which should be easy to specify as a diagonal map (simplicial into bisimplical). Now I need to get a right adjoint of this to get $\\eta$ however I am struggling to come up with one.\n\nMy overall goal is to write down the canonical resolution of the \"comonad\" $T$ which would give me a simplicial object in cat representing bi-, tri-, simplicial objects at each level. Which can equivalently be thought of as an internal category of $\\mathrm{sSet}$.\n\nI have tried to figure out constructing a (co)free cobar from an endofunctor but I have had no luck working that out.\n\nHow would I make this construction work?",
+  "lean": "theorem main : ¬ ∃ G : Comonad Cat.{0, 0}, G.toFunctor = T",
+  "solution": {
+    "problem_id": "mo-306648",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226896",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T13:58:28.233637+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:54:51Z"
+}

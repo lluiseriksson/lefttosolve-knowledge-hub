@@ -1,0 +1,36 @@
+{
+  "id": "mo-328482",
+  "title": "Lipschitz min implies Lipschitzian argmin?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/328482",
+  "module": "OMAStatements.S_mo_328482",
+  "file": "statements/mo-328482.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-328482.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a Hilbert space, and suppose that $f:X^2\\rightarrow \\mathbb{R}$ is a Lipschitz, supercoercive, convex function such that (for every $y \\in X$) the set\n$$\n\\operatorname*{argmin}_{x\\in X} f(x,y),\n$$\nis single-valued and the map\n$$\ny \\mapsto \\min_{x\\in X} f(x,y),\n$$\nis Lipschitz. \n\nIs the map\n$$\ny\\mapsto \\operatorname*{argmin}_{x\\in X} f(x,y)\n,\n$$\nLipschitz?\n(If not what additional requirements are needed)?",
+  "lean": "theorem main :\n    ∀ (X : Type*) [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X],\n      ∀ (f : X × X → ℝ) (g : X → X) (m : X → ℝ),\n      (∃ K : NNReal, LipschitzWith K f) →\n      (∀ C : ℝ, ∃ R : ℝ, ∀ z : X × X, R ≤ ‖z‖ → C * ‖z‖ ≤ f z) →\n      ConvexOn ℝ Set.univ f →\n      (∀ y x : X, f (g y, y) ≤ f (x, y)) →\n      (∀ y x : X, f (x, y) ≤ f (g y, y) → x = g y) →\n      (∀ y : X, m y = f (g y, y)) →\n      (∃ L : NNReal, LipschitzWith L m) →\n      Subsingleton X ∧ ∃ A : NNReal, LipschitzWith A g",
+  "solution": {
+    "problem_id": "mo-328482",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228926",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T13:58:31.414922+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:54:39Z"
+}

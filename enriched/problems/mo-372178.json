@@ -1,0 +1,36 @@
+{
+  "id": "mo-372178",
+  "title": "Alternative definition of Kolmogorov complexity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/372178",
+  "module": "OMAStatements.S_mo_372178",
+  "file": "statements/mo-372178.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372178.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Kikuchi's paper Kolmogorov complexity and the second incompleteness theorem the Kolmogorov Complexity (KC) of $x$ is defined as\n\n$$ K(x) = \\mu e (\\varphi_e(0) \\simeq x) \\, . $$\n\nThis seems to give exponentially larger outcomes then the more common (rough) definition of $K(x)$ as \"the length of the smallest computer program running on some fixed universal TM that returns $x$\". How does Kikuchi's definition match up with the usual KC definition? Is this a common alternative? Does any major result in KC change/not work under this new definition, or can we just move everything by an exponent and rely on its monotonicity?",
+  "lean": "theorem main :\n    (∀ U : Numbering, Acceptable U →\n      (∀ x, produces U x (index U x) ∧ complexity U x = bitLength (index U x)) ∧\n      Acceptable (padded U) ∧\n      (∀ x, index (padded U) x = 2^(index U x + 1) ∧\n        complexity (padded U) x = index U x + 2) ∧\n      ∀ C : ℕ, ∃ x, complexity U x + C < complexity (padded U) x) ∧\n    (∀ (U V : Numbering) (C : ℕ) (t : ℕ → ℕ),\n      Acceptable U → (∀ i, U i = V (t i)) →\n      (∀ i, bitLength (t i) ≤ bitLength i + C) →\n      ∀ x, complexity V x ≤ complexity U x + C)",
+  "solution": {
+    "problem_id": "mo-372178",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226413",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T13:58:30.172246+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:54:45Z"
+}

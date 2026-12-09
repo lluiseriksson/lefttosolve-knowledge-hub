@@ -1,0 +1,37 @@
+{
+  "id": "mo-53295",
+  "title": "How many set partitions on a big cube’s boundary arise from cubomino decompositions of the solid cube?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/53295",
+  "module": "OMAStatements.S_mo_53295",
+  "file": "statements/mo-53295.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-53295.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Introduction. This is a counting question about configurations that can appear on the outside of assembled Soma cube-like puzzles. More specifically, it’s about the ways in which the pieces of an assembled puzzle can partition the exterior of the cube.\n\nConstruction. Suppose you have at your disposal an unlimited supply of every possible cubomino shape, that is, shapes that can be made from one or more unit cubes by gluing faces to faces (glued faces must coincide). Also suppose that you have both red and blue versions of each shape. Now consider complete $s\\times s \\times s$ oriented cubic “assemblies” of such pieces, with one constraint: like-colored puzzle pieces may not occur face-to-face. (Pieces of the same color may touch at corners or edges.) An assembly need not be achievable with physical pieces. A valid assembly could contain interlocked torus-like pieces, for example.\n\nSet partitions, especially on the boundary. Ignoring color, the individual pieces of a valid assembly partition the cube's $s^3$ unit cube locations. One characteristic of a set partition arising in this way is that its partition elements are each face-connected subsets of the cube. The color rule …",
+  "lean": "theorem main : ∃ M : ℕ, ∀ s : ℕ, c s ≤ M ^ (s ^ 2)",
+  "solution": {
+    "problem_id": "mo-53295",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117931",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T20:47:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:54:04Z"
+}

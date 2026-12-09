@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 544,
-  "last_cycle_utc": "2026-12-09T20:42:24Z",
-  "last_total_solved": 53126,
+  "cycles_run": 545,
+  "last_cycle_utc": "2026-12-09T20:55:48Z",
+  "last_total_solved": 53145,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 18100,
+    "pending": 18104,
     "misstated": 1927,
     "known": 8634,
     "warmup": 82,
-    "step": 21290
+    "step": 21305
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -1314,6 +1314,14 @@
     "Erdos1.erdos_1.variants.least_N_9.R1.H1",
     "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H1",
     "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H2",
+    "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3",
+    "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H1",
+    "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H1.R1.H1",
+    "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2",
+    "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H2",
+    "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1",
+    "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2",
+    "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H2.R1.H3",
     "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H1",
     "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1",
     "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H1.R1.H1.R1.H1",
@@ -9765,6 +9773,7 @@
     "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H1.R1.H2.R1.H1.R1.H1",
     "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1",
     "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H1.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2",
+    "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H1.R1.H2.R1.H1.R1.H2.R1.H2.R2.H1",
     "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H1.R1.H2.R1.H1.R1.H2.R2.H1",
     "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H1.R1.H2.R1.H1.R1.H2.R3.H1",
     "Erdos142.erdos_142.variants.lower.R2.H1.R1.H2.R2.H1.R2.H1.R1.H2.R1.H1.R1.H2.R3.H2",
@@ -13505,6 +13514,7 @@
     "Erdos67.erdos_67.variants.complex.R1.H2.R1.H1.R1.H3",
     "Erdos67.erdos_67.variants.complex.R1.H2.R1.H1.R1.H3.R1.H1",
     "Erdos67.erdos_67.variants.complex.R1.H2.R1.H1.R1.H3.R1.H2",
+    "Erdos67.erdos_67.variants.complex.R1.H2.R1.H2",
     "Erdos67.erdos_67.variants.complex.R1.H2.R2.H2",
     "Erdos670.erdos_670",
     "Erdos670.erdos_670.R1.H1",
@@ -17318,6 +17328,7 @@
     "OeisA76495.conjecture.R2.H4.R1.H1",
     "OeisA77408.conjecture.R1.H1",
     "OeisA77408.conjecture.R2.H1",
+    "OeisA77408.conjecture.R2.H2",
     "OeisA78680.conjecture.R1.H1.R1.H1",
     "OeisA78680.conjecture.R1.H1.R2.H1",
     "OeisA78729.conjecture.R1.H1",
@@ -17639,6 +17650,8 @@
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H3.R1.H3.R1.H2",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H3.R1.H4.R1.H1",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H4",
+    "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H4.R1.H1",
+    "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H4.R1.H2",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.H1",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.H1.R1.H1",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.H1.R1.H2",
@@ -25751,6 +25764,7 @@
     "mo-25418",
     "mo-254235",
     "mo-254258",
+    "mo-254269",
     "mo-254323",
     "mo-254332",
     "mo-254370",
@@ -27274,6 +27288,7 @@
     "mo-293687",
     "mo-293692",
     "mo-293723",
+    "mo-293742",
     "mo-293816",
     "mo-293820",
     "mo-293821",
@@ -36237,6 +36252,7 @@
     "mo-53205",
     "mo-53248",
     "mo-53276",
+    "mo-53295",
     "mo-53340",
     "mo-53436",
     "mo-53456",
@@ -41861,6 +41877,7 @@
     "oeis-a167894",
     "oeis-a168019",
     "oeis-a168222",
+    "oeis-a168243",
     "oeis-a168253.R1.H1",
     "oeis-a168260",
     "oeis-a168268",
@@ -43117,7 +43134,9 @@
     "oeis-a203470",
     "oeis-a203472",
     "oeis-a203484",
+    "oeis-a203484.R1.H1",
     "oeis-a203484.R1.H2",
+    "oeis-a203484.R1.H3",
     "oeis-a203498",
     "oeis-a203509",
     "oeis-a203510",
@@ -53604,21 +53623,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 445,
-      "utc": "2026-12-07T23:10:38Z",
-      "total_solved": 49702,
-      "new_absorbed": 0,
-      "enriched_now": 15,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 16513,
-        "misstated": 1927,
-        "known": 8467,
-        "warmup": 82,
-        "step": 19620
-      }
-    },
-    {
       "cycle": 446,
       "utc": "2026-12-07T23:21:30Z",
       "total_solved": 49701,
@@ -55101,6 +55105,21 @@
         "known": 8634,
         "warmup": 82,
         "step": 21290
+      }
+    },
+    {
+      "cycle": 545,
+      "utc": "2026-12-09T20:55:48Z",
+      "total_solved": 53145,
+      "new_absorbed": 19,
+      "enriched_now": 34,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 18104,
+        "misstated": 1927,
+        "known": 8634,
+        "warmup": 82,
+        "step": 21305
       }
     }
   ]

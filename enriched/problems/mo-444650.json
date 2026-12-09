@@ -1,0 +1,36 @@
+{
+  "id": "mo-444650",
+  "title": "Quadric contain tangent variety of a curve in $\\mathbb{P}^5$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/444650",
+  "module": "OMAStatements.S_mo_444650",
+  "file": "statements/mo-444650.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444650.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Q^4 \\subset \\mathbb{P}^5$ a smooth quadric over $\\mathbb{C}$\nwhich is via Pluecker map isomorphic\nto Grassmannian of lines $\\mathbb{G}(1,\\mathbb{P}^3)$\nin $\\mathbb{P}^3$.\n\nConsider following Construction: Let $C'$ any smooth\ncurve in $\\mathbb{P}^3$ and $C \\subset \\mathbb{G}(1,\\mathbb{P}^3)$\na curve obtained as image of $C'$ under\nthe Gauss map $ \\mathcal{G}_{C'}: C' \\to \\mathbb{G}(1,\\mathbb{P}^3)$\nmaps $c \\in C'$ to the tangent space $T_c C' $. We assume that\n$ \\mathcal{G}: C' \\to C$ is an isomorphism.\n\nI would like to know how to prove pure algebraically that\n$Q^4 \\subset \\mathbb{P}^5$ (identified with\n$\\mathbb{G}(1,\\mathbb{P}^3)$ with Pluecker)\ncontains the tangent variety $TC$ of $C$. Motivation: this is claimed here and I would like to understand why this is true.\n\nHere an idea how one could argue using analytic methods:\n\nFact: a line $L \\subset \\mathbb{P}^5$ is contained in\nGrassmannian $\\mathbb{G}(1,\\mathbb{P}^3) \\subset \\mathbb{P}^5$\niff there exist a point $p \\in \\mathbb{P}^3$, and\na hyperplane $H \\subset \\mathbb{P}^3$ such that\n$L= \\{ \\mathcal{l} \\in \\mathbb{G}(1,\\mathbb{P}^3) \n\\vert p \\in \\mathcal{l} \\subset H \\} $.\n\nIf we work in analytic setting we can …",
+  "lean": "theorem main : ∀ (g : Fin 4 → ℂ[X]) (t x y : ℂ),\n    plq (fun i j => x * (pl g i j).eval t + y * (derivative (pl g i j)).eval t) = 0",
+  "solution": {
+    "problem_id": "mo-444650",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235036",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T13:58:32.53695+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:54:37Z"
+}

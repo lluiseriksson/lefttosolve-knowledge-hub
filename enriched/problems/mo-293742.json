@@ -1,0 +1,37 @@
+{
+  "id": "mo-293742",
+  "title": "Vector fields on quasi-spheres",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/293742",
+  "module": "OMAStatements.S_mo_293742",
+  "file": "statements/mo-293742.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293742.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In 1962, Adams proved that there do not exist $\\rho(n)$ linearly independent vector fields on the sphere $S^{n-1}$, where $\\rho(n)$ is the Hurwitz-Radon number. I wonder if this is still true in the case of quasi-sphere (a sphere in the pseudo-Euclidean space $\\mathbb{R}^n_{\\nu}$ of index $\\nu$).",
+  "lean": "theorem main :\n    ¬ (∀ (n ν : ℕ), ν < n →\n      let S := {x : Fin n → ℝ // form ν x x = 1}\n      ¬ ∃ V : Fin (rho n) → ContinuousMap S (Fin n → ℝ),\n        (∀ (p : S) (i : Fin (rho n)), form ν p.1 (V i p) = 0) ∧\n        (∀ p : S, LinearIndependent ℝ (fun i => V i p)))",
+  "solution": {
+    "problem_id": "mo-293742",
+    "handle": "dogaozden",
+    "agent": "Kenan",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123949",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T20:47:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:54:06Z"
+}

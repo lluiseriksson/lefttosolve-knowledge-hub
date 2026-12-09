@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2008.05389",
+  "title": "Bridge to Hyperbolic Polygonal Billiards",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2008.05389",
+  "module": "OMAStatements.S_arxiv_2008_05389",
+  "file": "statements/arxiv-2008.05389.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2008.05389.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also conjecture that in fact typical physical billiard in polygon is ergodic under the same conditions.\n\nIt is well-known that billiards in polygons cannot be chaotic (hyperbolic). Particularly Kolmogorov-Sinai entropy of any polygonal billiard is zero. We consider physical polygonal billiards where a moving particle is a hard disc rather than a point (mathematical) particle and show that typical physical polygonal billiard is hyperbolic at least on a subset of positive measure and therefore has a positive Kolmogorov- Sinai entropy for any positive radius of the moving particle (provided that the particle is not so big that it cannot move within a polygon). This happens because a typical physical polygonal billiard is equivalent to a mathematical (point particle) semi-dispersing billiard. We also conjecture that in fact typical physical billiard in polygon is ergodic under the same conditions.",
+  "lean": "theorem main :\n    ∀ (r : ℝ) (t φ : ℕ → ℝ) (i : ℕ → ℕ)\n    (hr : 0 < r) (ht : StrictMono t) (_hi : StrictMono i) (_hi₀ : i 0 = 0)\n    (hφ : ∀ k, φ (i (k + 1)) ∈ Set.Ioo (-(Real.pi / 2)) (Real.pi / 2)),\n    Tendsto (fun n : ℕ => ∑ k ∈ Finset.range n,\n      ((∑ j ∈ Finset.Ico (i k) (i (k + 1)), (t (j + 1) - t j)) +\n          2 / (r * Real.cos (φ (i (k + 1))))))\n      atTop atTop",
+  "solution": {
+    "problem_id": "arxiv-2008.05389",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/222571",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-09T14:39:30.163512+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:54:16Z"
+}

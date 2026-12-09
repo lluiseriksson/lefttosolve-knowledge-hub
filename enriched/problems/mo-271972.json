@@ -1,0 +1,65 @@
+{
+  "id": "mo-271972",
+  "title": "Is there a simpler proof of the key lemma in the paper by Hiroshi Iriyeh and Masataka Shibata on the 3D Mahler conjecture?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/271972",
+  "module": "OMAStatements.S_mo_271972",
+  "file": "statements/mo-271972.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-271972.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this remarkable paper 30 pages are occupied by the proof of the following innocently looking lemma:\n\nLet $K$ be an origin-symmetric convex body in $\\mathbb R^3$. There exist three planes through the origin splitting $K$ into $8$ parts of equal volume and such that each two of these planes split the cross-section of $K$ by the third one into $4$ parts of equal area.\n\nI cannot shake off the feeling that there must be a half-page proof of this statement though I don't have one yet. I also know that MO is swarming with good topologists. Anybody up to the challenge?",
+  "lean": "theorem main : ∀ K : Set (EuclideanSpace ℝ (Fin 3)), Convex ℝ K → IsCompact K → (interior K).Nonempty →\n    (∀ x ∈ K, -x ∈ K) → ∃ n : Fin 3 → EuclideanSpace ℝ (Fin 3), LinearIndependent ℝ n ∧\n      (∀ s, volume (K ∩ sector n s Finset.univ) = volume K / 8) ∧\n      ∀ i s, μH[2] (K ∩ {x | inner ℝ (n i) x = 0} ∩ sector n s (Finset.univ.erase i)) =\n        μH[2] (K ∩ {x | inner ℝ (n i) x = 0}) / 4",
+  "solution": {
+    "problem_id": "mo-271972",
+    "handle": "artnoage",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181486#closed",
+    "points": 4,
+    "contributors": [
+      "jsk1004ha",
+      "lastguru-net"
+    ],
+    "created_at": "2026-12-09T14:39:28.595888+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-271972.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∀ F : Matrix (Fin 3) (Fin 3) ℝ → (Fin 3 → ℝ),\n    ContinuousOn F (Matrix.specialOrthogonalGroup (Fin 3) ℝ : Set (Matrix (Fin 3) (Fin 3) ℝ)) →\n    (∀ U ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,\n      F (Matrix.of ![-U 0, U 1, -U 2]) = ![F U"
+    },
+    {
+      "id": "mo-271972.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∀ K : Set (EuclideanSpace ℝ (Fin 3)), Convex ℝ K → IsCompact K → (interior K).Nonempty →\n    (∀ x ∈ K, -x ∈ K) →\n    ∃ Φ : Matrix (Fin 3) (Fin 3) ℝ → (Fin 3 → EuclideanSpace ℝ (Fin 3)),\n      ContinuousOn Φ (Matrix.specialOrthogonalGroup (F"
+    },
+    {
+      "id": "mo-271972.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∀ K : Set (EuclideanSpace ℝ (Fin 3)), Convex ℝ K → IsCompact K → (interior K).Nonempty →\n    (∀ x ∈ K, -x ∈ K) →\n    ContinuousOn (fun n : Fin 3 → EuclideanSpace ℝ (Fin 3) =>\n        (volume (K ∩ {x | 0 < inner ℝ (n 0) x ∧ 0 < inner ℝ (n 1)"
+    }
+  ],
+  "enriched_utc": "2026-12-09T20:54:18Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-507075",
+  "title": "Quotient via a proper finite map",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/507075",
+  "module": "OMAStatements.S_mo_507075",
+  "file": "statements/mo-507075.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507075.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ and $Y$ be topological spaces, and let\n$f \\colon X \\to Y$ be a continuous proper finite map. Consider the equivalence\nrelation on $X$ defined by\n$$\nx \\sim x' \\quad \\text{if and only if} \\quad f(x) = f(x').\n$$\nLet $X/{\\sim}$ denote the corresponding quotient space.\n\n$\\textbf{Question 1.}$\nIs the quotient space $X/{\\sim}$ homeomorphic to the image\n$f(X) \\subset Y$, endowed with the subspace topology?\n\nNow suppose in addition that $X$ and $Y$ are smooth manifolds and\nthat $f$ is a local diffeomorphism.\n\n$\\textbf{Question 2.}$\nIs the quotient $X/{\\sim}$ naturally diffeomorphic to the image\n$f(X)$, endowed with its smooth manifold structure on the smooth\nlocus?",
+  "lean": "theorem main :\n    (∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y),\n      Continuous f → IsProperMap f → (∀ y : Y, (f ⁻¹' {y}).Finite) →\n      Nonempty (Quotient (Setoid.ker f) ≃ₜ Set.range f)) ∧\n    ¬ (∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y),\n      Continuous f → (∀ K : Set Y, IsCompact K → IsCompact (f ⁻¹' K)) →\n      (∀ y : Y, (f ⁻¹' {y}).Finite) →\n      Nonempty (Quotient (Setoid.ker f) ≃ₜ Set.range f))",
+  "solution": {
+    "problem_id": "mo-507075",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227482",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T13:58:28.826118+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:54:49Z"
+}

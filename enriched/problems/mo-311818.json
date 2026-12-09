@@ -1,0 +1,37 @@
+{
+  "id": "mo-311818",
+  "title": "Projecting GxG onto subspace with tied irreducible representations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/311818",
+  "module": "OMAStatements.S_mo_311818",
+  "file": "statements/mo-311818.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311818.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have a finite group $G$. With this group, I can associate an ortho-normal Hilbert space spanned by elements of the group $$\\mathcal{H} = \\{|g\\rangle: g \\in G \\}$$.\n\nI could alternatively work in the representation basis, related to the group element basis by the Fourier transform:\n$$\n|\\mu,a,b\\rangle = \\sqrt{\\frac{n_\\mu}{|G|}} \\sum_{g\\in G}\\Gamma^{ab}_\\mu(g)|g\\rangle\n$$\nwhere $\\mu$ labels irreps of the group, $n_\\mu$ is the dimension of $\\mu$, and $\\Gamma^{ab}_\\mu$ are the irrep matrices, with $a,b = 1,\\dots,n_\\mu$. \n\nMy question is the following: suppose I consider instead the group $G \\times G$ with basis $\\{|\\mu i j\\rangle|\\nu k l\\rangle\\}$. Does there exist a projection operator which projects onto the subspace where irreps are tied together i.e. take the form $\\{|\\mu i j\\rangle|\\mu k l\\rangle\\}$? \n\nIn other words, I'd like to find an operator $P$ such that \n$$\n\\begin{equation}\nP |\\mu i j\\rangle |\\nu k l\\rangle = \\delta_{\\mu,\\nu} \\sum_{a,b}\\sum_{c,d} A_{ab}^{ij}B_{cd}^{kl} |\\mu a b\\rangle|\\mu cd\\rangle\n\\end{equation}\n$$\nwhere I am allowing for the fact that there may be some mixing between states within the same irrep (if it has dimension >1).",
+  "lean": "theorem main : ∀ {G : Type} [Group G] [Fintype G] {ι : Type} [Fintype ι] {V : ι → Type}\n    [∀ i, AddCommGroup (V i)] [∀ i, Module ℂ (V i)] [∀ i, FiniteDimensional ℂ (V i)]\n    (ρ : ∀ i, Representation ℂ G (V i)) (_hirr : ∀ i, (ρ i).IsIrreducible)\n    (_hne : ∀ i j, i ≠ j → ¬ Nonempty ((ρ i).Equiv (ρ j))),\n    ∃ P : (G × G → ℂ) →ₗ[ℂ] (G × G → ℂ),\n      (∀ (F : G × G → ℂ) (p : G × G), P F p = ∑ i, ∑ x : G, ∑ y : G,\n        ((Module.finrank ℂ (V i) : ℂ) / (Fintype.card G : ℂ)) ^ 2 *\n          (ρ i).character x⁻¹ * (ρ i).character y⁻¹ * F (p.1 * x, p.2 * y)) ∧\n      (P ∘ₗ P = P) ∧\n      (∀ F, P F ∈ tied ρ) ∧\n      (∀ (i : ι) (f f' : G → ℂ), f ∈ coeff (ρ i) → f' ∈ coeff (ρ i) →\n        P (prod f f') = prod f f') ∧\n      (∀ (i j : ι), i ≠ j → ∀ (f f' : G → ℂ), f ∈ coeff (ρ i) → f' ∈ coeff (ρ j) →\n        P (prod f f') = 0)",
+  "solution": {
+    "problem_id": "mo-311818",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227494",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T13:58:30.105296+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:54:47Z"
+}

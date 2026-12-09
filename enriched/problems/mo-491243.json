@@ -1,0 +1,37 @@
+{
+  "id": "mo-491243",
+  "title": "Is it true that $ \\Delta u+(\\theta, d u)_g=f $ is the E–L equation of some functional if and only if $\\theta$ is exact?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/491243",
+  "module": "OMAStatements.S_mo_491243",
+  "file": "statements/mo-491243.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491243.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to ask about the elliptic PDE on Riemannian manifold with a gradient term $(\\theta, d u)_g$ as the E–L equation of a functional\n$$\\tag{1}\\label{491243_1}\n\\Delta u+(\\theta, d u)_g=f,\n$$\nhere $\\theta$ is a $1$-form and $(\\theta, d u)_g$ is the inner product induced by the metric $g$.\n\nI want to prove: \\eqref{491243_1} is the E–L equation of some functional if and only if $\\theta$ is exact.\n\nWhen $\\theta$ is exact, the process is natural, we could consider the functional\n$$\nE(u)=\\int_M e^{-\\varphi}\\left(\\frac{1}{2}\\|d u\\|_g^2+f u\\right) d V_g,\n$$\nwhere $d\\varphi=\\theta$. Then compute\n$$\n\\left.\\frac{d}{d \\epsilon} E(u+\\epsilon\\eta)\\right|_{\\epsilon=0} =\n\\int_M e^{-\\varphi}\\left(\\langle d u, d\\eta\\rangle_g+f \\eta\\right) d V_g ,\n$$\ndenote $\\alpha=e^{-\\varphi} d u$, then\n$$\n\\int_M\\langle\\alpha, d\\eta\\rangle_g d V_g=\\int_M \\eta \\cdot(\\delta \\alpha) d V_g.\n$$\nAnd\n$$\n\\delta \\alpha=\\delta\\left(e^{-\\varphi} d u\\right)=e^{-\\varphi} \\delta(d u)-\\langle d \\varphi, d u\\rangle_g e^{-\\varphi}=-e^{-\\varphi} \\Delta u-e^{-\\varphi}\\langle d \\varphi, d u\\rangle_g,\n$$\nso\n$$\n\\left.\\frac{d}{d \\epsilon} E(u+\\epsilon \\eta)\\right|_{\\epsilon=0}=\\int_M \\eta e^{-\\varphi} (-\\Delta u-(\\theta, d u)_g+f) …",
+  "lean": "theorem main : ∀ (n : ℕ) (θ : (Fin n → ℝ) → (Fin n → ℝ)) (f : (Fin n → ℝ) → ℝ),\n    ContDiff ℝ ∞ f →\n    ((∃ (L : (Fin n → ℝ) × ℝ × (Fin n → ℝ) → ℝ) (μ : (Fin n → ℝ) → ℝ),\n        ContDiff ℝ ∞ L ∧ ContDiff ℝ ∞ μ ∧ (∀ x, 0 < μ x) ∧\n        ∀ u : (Fin n → ℝ) → ℝ, ContDiff ℝ ∞ u → ∀ x,\n          eulerLagrange L u x = μ x * (lap u x + ∑ i, θ x i * pd i u x - f x))\n      ↔ ∃ φ : (Fin n → ℝ) → ℝ, ContDiff ℝ ∞ φ ∧ ∀ x i, pd i φ x = θ x i)",
+  "solution": {
+    "problem_id": "mo-491243",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235157",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T14:44:04.72675+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:54:13Z"
+}

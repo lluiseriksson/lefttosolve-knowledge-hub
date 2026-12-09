@@ -1,0 +1,36 @@
+{
+  "id": "mo-126994",
+  "title": "Beck-Chevalley for measures?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/126994",
+  "module": "OMAStatements.S_mo_126994",
+  "file": "statements/mo-126994.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-126994.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A measurable set is a pair $(X,\\Sigma)$ where $X$ is a set and $\\Sigma$ is a $\\sigma$-algebra on $X$. The elements $U\\in\\Sigma$ will be considered as subsets $U\\subseteq X$. A morphism of measurable sets from $(X,\\Sigma)$ to $(X',\\Sigma')$ is a function $f\\colon X\\to X'$ such that $f^{-1}(U')\\in\\Sigma$ for each $U'\\in\\Sigma'$. We can form a category $\\mathcal{M}eas$ whose objects and morphisms are as above. \n\nQuestion 1: What is a good reference for this category? In particular, I have sketched a proof that $\\mathcal{M}eas$ has all finite limits, but I'd like to cite it in a book. I'd like also to peruse such a book. \n\nFor this MO post, I have a specific question about measures on measurable sets, namely whether the Beck-Chevalley condition holds. However, I'm not even sure the necessary structures exist to ask such a question. \n\nRecall that a measure $\\mu$ on $(X,\\Sigma)$ is a function $\\mu\\colon\\Sigma\\to{\\mathbb R}_+$ having certain properties, where ${\\mathbb R}_+$ = $\\{x\\in{\\mathbb R}\\;|\\;x\\geq 0\\}\\cup\\{\\infty\\}\\ $ is the extended nonnegative real line. Given a morphism of measurable sets $f\\colon (X,\\Sigma)\\to(X',\\Sigma')$, one can push forward a measure $\\mu$ on $(X,\\Sigma)$ …",
+  "lean": "theorem main : ¬ ∀ (X Y : Type) [MeasurableSpace X] [MeasurableSpace Y]\n    (f : X → Y), Measurable f →\n    (∃ L : Measure Y → Measure X, GaloisConnection L (Measure.map f)) ∨\n    (∃ R : Measure Y → Measure X, GaloisConnection (Measure.map f) R)",
+  "solution": {
+    "problem_id": "mo-126994",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227509",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T13:58:30.55517+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:54:43Z"
+}
