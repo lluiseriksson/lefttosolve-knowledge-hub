@@ -1,0 +1,36 @@
+{
+  "id": "mo-414333",
+  "title": "The intersection of the kernels of the real valued irreducible characters of a 2-group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/414333",
+  "module": "OMAStatements.S_mo_414333",
+  "file": "statements/mo-414333.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-414333.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a $2$-group $P$ (that is, $|P|$ is a power of 2) let $K$ be the intersection of the kernels of the real-valued irreducible characters of $P.$ If the center $Z$ of $P$ is elementary abelian, then is $K$ abelian? GAP shows that it is when $|P|\\le 256,$ though I suppose that is not particularly strong evidence.\n\nTo motivate the condition on the center, note that the Frattini subgroup $\\Phi(Z)\\subseteq K$ since each real-valued $\\chi\\in\\mathrm{Irr}(G)$ lies over the identity or a sign character of $Z.$ Iterating, $E_i\\subseteq K$ where $E_0=1$ and $E_i/E_{i-1}=\\Phi(Z(P/E_{i-1}))$ for $i\\ge 1.$ $E_\\infty$ (and hence $K$) is not always abelian; my question is equivalent to asking if $K/E_\\infty$ is abelian for any 2-group $P.$\n\nAs an perhaps slightly amusing aside, independent of my question above, by the Schur indicator formula, $P$ and $P/K$ (and hence also $P/E_\\infty$) have the same numbers of involutions.",
+  "lean": "theorem main :\n    ∀ (P : Type) [Group P] [Fintype P], IsPGroup 2 P →\n      (∀ z ∈ Subgroup.center P, z ^ 2 = 1) →\n      ∀ x ∈ realKernel P, ∀ y ∈ realKernel P, x * y = y * x",
+  "solution": {
+    "problem_id": "mo-414333",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232158",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T05:21:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:28:38Z"
+}

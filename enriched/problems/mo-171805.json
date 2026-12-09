@@ -1,0 +1,36 @@
+{
+  "id": "mo-171805",
+  "title": "What is the probability that a random sequence of polynomials is regular?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/171805",
+  "module": "OMAStatements.S_mo_171805",
+  "file": "statements/mo-171805.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-171805.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a finite field or a field with a height function, such as a number field.\nConsider the ring $k[[x_1,\\dots, x_n]]$ and let $\\mathfrak{m}$ be its maximal ideal.\n\nWhat is the asymptotic probability that a random sequence $s_1,\\dots, s_n$ of polynomials in $\\mathfrak{m}$ is regular?\n\nBy asymptotic probability I mean the following.\n\nLet $N>0$. There are finitely many sequences $s_1,\\dots, s_n$ in $\\mathfrak{m}$ of length $n$, for which $s_i$ are polynomials of $\\deg\\leq N$ and for which height of every coefficient of $s_i \\leq N$. (When $k$ is finite, we don't need to worry about height.) Let $P_N$ be the proportion of regular sequences among such sequences. Then the question is: Does the limit\n$$\\lim_{N\\to\\infty} P_N$$ \nexist, and if it does, what does it equal to?\nIt seems reasonable to expect that it equals $1$.",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] [Fintype k] (n : ℕ),\n      Filter.Tendsto (fun N : ℕ => P k n N) Filter.atTop (nhds 1)",
+  "solution": {
+    "problem_id": "mo-171805",
+    "handle": "dynamicwebpaige",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231932",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-09T05:09:19.207474+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:28:27Z"
+}

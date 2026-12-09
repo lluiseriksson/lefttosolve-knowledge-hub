@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-09T05:17:54Z` (Cycle #520).
+Updated `2026-12-09T05:30:10Z` (Cycle #521).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,18 +67,18 @@ Updated `2026-12-09T05:17:54Z` (Cycle #520).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `266` steps solved in last 24h (`4292` total solved steps)
-- **`Erdos107.erdos_107`**: `133` steps solved in last 24h (`217` total solved steps)
+- **`Erdos1052.erdos_1052`**: `277` steps solved in last 24h (`4292` total solved steps)
+- **`Erdos107.erdos_107`**: `132` steps solved in last 24h (`219` total solved steps)
 - **`Green14.W_3_15`**: `46` steps solved in last 24h (`100` total solved steps)
 - **`Erdos396.erdos_396`**: `31` steps solved in last 24h (`1043` total solved steps)
 - **`mo-264127`**: `29` steps solved in last 24h (`37` total solved steps)
 - **`Erdos101.erdos_101`**: `26` steps solved in last 24h (`1373` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `24` steps solved in last 24h (`1065` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `22` steps solved in last 24h (`196` total solved steps)
+- **`mo-234062`**: `18` steps solved in last 24h (`19` total solved steps)
+- **`RamseyNumbers.ramsey_number_four_five`**: `18` steps solved in last 24h (`153` total solved steps)
 - **`Erdos19.erdos_19`**: `18` steps solved in last 24h (`56` total solved steps)
-- **`RamseyNumbers.ramsey_number_four_five`**: `17` steps solved in last 24h (`152` total solved steps)
 - **`arxiv-2608.04760`**: `15` steps solved in last 24h (`78` total solved steps)
-- **`mo-234062`**: `12` steps solved in last 24h (`13` total solved steps)
 - **`oeis-a376118`**: `11` steps solved in last 24h (`13` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `11` steps solved in last 24h (`345` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `10` steps solved in last 24h (`92` total solved steps)

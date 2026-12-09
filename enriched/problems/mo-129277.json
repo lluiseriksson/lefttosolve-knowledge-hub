@@ -1,0 +1,36 @@
+{
+  "id": "mo-129277",
+  "title": "Problems where Conjugate gradient works much better than GMRES",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/129277",
+  "module": "OMAStatements.S_mo_129277",
+  "file": "statements/mo-129277.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-129277.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in cases where Conjugate gradient works much better than GMRES method.\n\nIn general, CG is preferable choice in many cases of SPD because it requires less storage and theoretical bound on convergence rate for CG is double of that GMRES. Are there any problems where such rates are actually observed? Is there any characterization of cases where GMRES performs better or comparable to CG for same number of spmvs.\n\nSince Residual history is only available, in many cases to judge how well an algorithm has performed, would GMRES have always lower residual norm than CG in that case?",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ), A.PosDef →\n    ∀ (b x0 xs : Fin n → ℝ), A *ᵥ xs = b → ∀ k : ℕ,\n      ((cgState A b x0 k).1 - x0 ∈ krylov A (b - A *ᵥ x0) k) ∧\n      (∀ y : Fin n → ℝ, y - x0 ∈ krylov A (b - A *ᵥ x0) k →\n        (xs - (cgState A b x0 k).1) ⬝ᵥ (A *ᵥ (xs - (cgState A b x0 k).1)) ≤\n          (xs - y) ⬝ᵥ (A *ᵥ (xs - y))) ∧\n      (∃ g : Fin n → ℝ, g - x0 ∈ krylov A (b - A *ᵥ x0) k ∧\n        ∀ y : Fin n → ℝ, y - x0 ∈ krylov A (b - A *ᵥ x0) k →\n          (b - A *ᵥ g) ⬝ᵥ (b - A *ᵥ g) ≤ (b - A *ᵥ y) ⬝ᵥ (b - A *ᵥ y)) ∧\n      (∀ g : Fin n → ℝ, g - x0 ∈ krylov A (b - A *ᵥ x0) k →\n        (∀ y : Fin n → ℝ, y - x0 ∈ krylov A (b - A *ᵥ x0) k →\n          (b - A *ᵥ g) ⬝ᵥ (b - A *ᵥ g) ≤ (b - A *ᵥ y) ⬝ᵥ (b - A *ᵥ y)) →\n        ((b - A *ᵥ g) ⬝ᵥ (b - A *ᵥ g) ≤\n            (b - A *ᵥ (cgState A b x0 k).1) ⬝ᵥ (b - A *ᵥ (cgState A b x0 k).1)) ∧\n        ((xs - (cgState A b x0 k).1) ⬝ᵥ (A *ᵥ (xs - (cgState A b x0 k).1)) ≤\n            (xs - g) ⬝ᵥ (A *ᵥ (xs - g))))",
+  "solution": {
+    "problem_id": "mo-129277",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232261",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:21:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:28:53Z"
+}

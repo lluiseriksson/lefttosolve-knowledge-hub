@@ -1,0 +1,37 @@
+{
+  "id": "mo-369270",
+  "title": "Interlocking (weak) factorization systems",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/369270",
+  "module": "OMAStatements.S_mo_369270",
+  "file": "statements/mo-369270.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369270.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm interested in instances of the following data:\n\n• $C$ is a (possibly higher) category;\n\n• $(L,M)$ is a weak factorization system (wfs) on $C$;\n\n• $(M,R)$ is a unique factorization system (fs) on $C$.\n\nDefinition: I'll call such data $(L,M,R)$ interlocking factorization systems on $C$ because the right half of the wfs coincides with the left half of the fs.\n\nExamples:\n\n• On the 1-category $Set$ we have the $(Mono,Epi)$ wfs and the $(Epi,Mono)$ fs.\n\n• On the $\\infty$-category $Spaces$ we have (as discussed here) the $((n+1)\\text{-skel_r}, n\\text{-conn})$ wfs and the $(n\\text{-conn},n\\text{-trunc})$ fs [1], for any $n \\in \\mathbb Z_{\\geq -2}$.\n\n• On the 1-category $Ch_{\\geq 0}(R\\text{-Mod})$, we have the $(\\text{acyclic mono with projective cokernel}, \\text{epi})$ wfs and the $(\\text{epi}, \\text{mono})$ fs, for any ring $R$.\n\nQuestion 1: What are some other examples of the above data of \"interlocking factorization systems\"?\n\nObservations:\n\n• If $(L,M,R)$ forms interlocking factorization systems on $C$, then $(M,R)$ is a modality (i.e. a fs with basechange-stable left class). Moreover, $M$ is closed under co-transfinite-composition. In fact, we might think of $(L,M,R)$ as being …",
+  "lean": "theorem main :\n    MorphismProperty.IsWeakFactorizationSystem surjections.{u}.llp surjections.{u} ∧\n    MorphismProperty.IsWeakFactorizationSystem surjections.{u} orderEmbeddings.{u} ∧\n    ∀ {A B X Y : PartOrd.{u}} {e : A ⟶ B} {m : X ⟶ Y},\n      surjections e → orderEmbeddings m →\n      ∀ {f : A ⟶ X} {g : B ⟶ Y}, CommSq f e m g →\n        ∃! d : B ⟶ X, e ≫ d = f ∧ d ≫ m = g",
+  "solution": {
+    "problem_id": "mo-369270",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232143",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:21:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:28:46Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-425056",
+  "title": "Question on globally convergent formulas for the Riemann zeta function $\\zeta(s)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/425056",
+  "module": "OMAStatements.S_mo_425056",
+  "file": "statements/mo-425056.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-425056.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following two formulas for $\\zeta(s)$\n\n$$\\zeta(s)=\\underset{K\\to\\infty}{\\text{lim}}\\left(\\frac{1}{1-2^{1-s}}\\sum\\limits_{n=0}^K \\frac{1}{2^{n+1}}\\sum\\limits_{k=0}^n \\binom{n}{k} \\frac{(-1)^k}{(k+1)^s}\\right)\\tag{1}$$\n\n$$\\zeta(s)=\\underset{K\\to\\infty}{\\text{lim}}\\left(\\frac{1}{s-1}\\sum\\limits_{n=0}^{K+1} \\frac{1}{n+1}\\sum\\limits_{k=0}^n \\binom{n}{k} \\frac{(-1)^k}{(k+1)^{s-1}}\\right)\\tag{2}$$\n\nwhich I believe are both globally convergent (see Globally convergent series).\n\nI believe the formula\n\n$$\\zeta(s)=\\underset{K\\to\\infty}{\\text{lim}}\\left(\\frac{1}{\\left(1-2^{1-s}\\right)} \\frac{1}{2^{K+1}}\\sum\\limits_{n=0}^K \\frac{(-1)^n}{(n+1)^s} \\sum\\limits_{k=0}^{K-n} \\binom{K+1}{K-n-k}\\right)\\tag{3}$$\n\nis exactly equivalent to formula (1) above for non-negative integer values of $K$ and all $s\\in\\mathbb{C}$.\n\nNote formula (3) above is more efficient than formula (1) above as it moves the exponentiation operation from the inner sum to the outer sum.\n\nQuestion: Can the exponentiation operation in formula (2) above also be moved from the inner sum to the outer sum analogous to formula (3) above?\n\nI'll note that I derived formula (3) above independent of formula (1) above and …",
+  "lean": "theorem main : ∀ (K : ℕ) (s : ℂ), formula1 K s = formula3 K s",
+  "solution": {
+    "problem_id": "mo-425056",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232245",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T05:21:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:28:29Z"
+}

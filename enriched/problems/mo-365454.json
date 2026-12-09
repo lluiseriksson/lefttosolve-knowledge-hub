@@ -1,0 +1,36 @@
+{
+  "id": "mo-365454",
+  "title": "Is the group Hopf algebra left and right adjoint?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/365454",
+  "module": "OMAStatements.S_mo_365454",
+  "file": "statements/mo-365454.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365454.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $G$ is a group and $k$ is a field. Then it is well known that the group ring (group algebra) functor $k[\\bullet]$ is left adjoint to the group of units functor, the latter of which associates the group of units to each ring. This implies that every group morphism from $G$ into the group of units of an algebra $A$ can be uniquely extended into an algebra morphism from $k[G]$ to $A$.\n\nNow, since $k$ is a field, $k[\\bullet]$ can also be seen as the Hopf group algebra. My question is now twofold:\n\n1.) Is the Hopf algebra functor still left adjoint to something? Hence inherits similar extension properties?\n\n2.) Is the Hopf algebra functor (also) right adjoint to something?",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k], (groupHopfAlgebra k).IsRightAdjoint",
+  "solution": {
+    "problem_id": "mo-365454",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232139",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:21:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:28:49Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-326337",
+  "title": "Restricting functions to an isotropy group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/326337",
+  "module": "OMAStatements.S_mo_326337",
+  "file": "statements/mo-326337.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326337.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal G$ be a locally compact, étale groupoid and let $x$ be a point in the unit space of $\\mathcal G$. Writing $\\mathcal G(x)$ for the isotropy group at $x$, consider the map\n $$\n f∈C_c(\\mathcal G) \\mapsto f|_{\\mathcal G(x)} ∈ C_c(\\mathcal G(x)),\n $$\n obtained by restricting functions in $C_c(\\mathcal G)$ to $C_c(\\mathcal G(x))$.\n\n Question: Equipping $C_c(\\mathcal G)$ with the norm from the full groupoid C*-algebra of $\\mathcal G$, and equipping $C_c(\\mathcal G(x))$ with the norm from the full group C*-algebra of $\\mathcal G(x)$, is the above map continuous?\n\nRemark 1. I think I have a very roundabout proof of this but I feel there must be a slicker way of proving it.\n\nRemark 2. You may assume that $\\mathcal G$ is Hausdorff, but my ultimate goal is to apply this for a non-Hausdorff groupoid (possessing a locally compact Hausdorff unit space). In the non-Hausdorff case, of course $C_c(\\mathcal G)$ should be interpreted as the linear span of continuous functions compactly supported on open, Hausdorff subsets of $\\mathcal G$.\n\nRemark 3. Replacing “full” by “reduced”, the question has an easy affirmative answer, hence implying the result in case $\\mathcal G$ is amenable.",
+  "lean": "theorem main :\n    ∀ (X : Type u) [Groupoid.{v} X] [TopologicalSpace X]\n      [T2Space X] [LocallyCompactSpace X] [TopologicalSpace (Arrow X)],\n      IsEtale (X := X) → ∀ x : X,\n        (∀ f ∈ compactFunctions (Arrow X),\n          restrictToIsotropy x f ∈ finiteFunctions (Isotropy x)) ∧\n        ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧\n          ∀ f ∈ compactFunctions (Arrow X), fullGroupoidNorm f < δ →\n            fullIsotropyNorm x (restrictToIsotropy x f) < ε",
+  "solution": {
+    "problem_id": "mo-326337",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232202",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T05:18:20.398537+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:28:41Z"
+}

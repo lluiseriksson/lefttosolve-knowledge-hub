@@ -1,0 +1,36 @@
+{
+  "id": "mo-386702",
+  "title": "'The' object of composable triples in an internal category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/386702",
+  "module": "OMAStatements.S_mo_386702",
+  "file": "statements/mo-386702.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386702.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In any category $\\mathcal{C}$ with pullbacks, we can define an internal category $\\mathscr{C}$ in $\\mathcal{C}$ as an object ${\\bf Ob}_\\mathscr{C}$ of objects and an object ${\\bf Hom}_\\mathscr{C}$ of arrows, together with arrows\n$${\\sf dom},{\\sf cod}:{\\bf Hom}_\\mathscr{C}\\rightrightarrows{\\bf Ob}_\\mathscr{C},$$\n$$1^\\mathscr{C}:{\\bf Ob}_\\mathscr{C}\\to{\\bf Hom}_\\mathscr{C},$$\n$$\\circ^\\mathscr{C}:{\\bf Hom}_\\mathscr{C}\\times_{{\\bf Ob}_\\mathscr{C}}{\\bf Hom}_\\mathscr{C}\\to{\\bf Hom}_\\mathscr{C}$$\nsatisfying the expected commutative diagrams. Where I'm slightly confused is the associativity axiom, since the 'object of composable triples' can be taken as either one of the two isomorphic options below\n\nI have no problem showing that they're isomorphic and I understand that pullbacks are usually only defined up to isomorphism anyway, but when expressing the associativity axiom we technically need both to appear in the diagram:\n\nI haven't seen mention of this on the nlab page linked above, or the introductions to internal categories in Jacob's fibered category theory book, or Borceux/Janelidze's Galois theories book,\nwhich makes me wonder if this is just overly pedantic, but when I went to …",
+  "lean": "theorem main :\n    ∀ {C : Type u} [Category.{v} C] [HasPullbacks C] {O A : C}\n    (dom cod : A ⟶ O) (m : P dom cod ⟶ A)\n    (hd : m ≫ dom = pullback.fst cod dom ≫ dom)\n    (hc : m ≫ cod = pullback.snd cod dom ≫ cod),\n    let α := pullbackAssoc cod dom cod dom\n    let lm := leftComposite dom cod m hc\n    let rm := rightComposite dom cod m hd\n    (∀ (W : C) (f g h : W ⟶ A) (hfg : f ≫ cod = g ≫ dom) (hgh : g ≫ cod = h ≫ dom),\n      tripleL dom cod f g h hfg hgh ≫ α.hom = tripleR dom cod f g h hfg hgh) ∧\n    ((lm = α.hom ≫ rm) ↔ (α.inv ≫ lm = rm)) ∧\n    ((lm = α.hom ≫ rm) ↔\n      ∀ (W : C) (f g h : W ⟶ A) (hfg : f ≫ cod = g ≫ dom) (hgh : g ≫ cod = h ≫ dom),\n        tripleL dom cod f g h hfg hgh ≫ lm = tripleR dom cod f g h hfg hgh ≫ rm)",
+  "solution": {
+    "problem_id": "mo-386702",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232151",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:21:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:29:13Z"
+}

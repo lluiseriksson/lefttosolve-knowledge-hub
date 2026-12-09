@@ -1,0 +1,37 @@
+{
+  "id": "mo-512481",
+  "title": "On the intrinsic interest of Banach manifolds in relation to second countability",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/512481",
+  "module": "OMAStatements.S_mo_512481",
+  "file": "statements/mo-512481.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512481.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(E,\\Vert\\cdot\\Vert)$ be an arbitrary Banach space. For me, a Banach manifold is a topological space $(M,\\mathcal{T})$ that is locally homeomorphic to $E$ and that is a paracompact Hausdorff space.$^{1}$ Of course, the precise topological properties one adds in the definition varies considerably across the literature, much more so than in the finite-dimensional setting, and often depends on the intended applications (nonlinear functional analysis, dynamical systems, geometry, PDEs, etc.).\n\nNow, I have the following question: Quite often, it is stated that Banach (and Hilbert) manifolds are not particularly interesting from an intrinsic/geometric perspective, see e.g. this MathOverflow post. Now, one of the points that is quite often mentioned to support this claim, is that\n\n\"[...] they [Banach manifolds] turnout to be open subsets of the modeling space for many modeling spaces.\"\n\nto cite the nice book by Kriegl-Michor on infinite-dimensional manifolds in the convenient setting. To my knowledge, this refers, among others, to a quite nice paper of Henderson, which proves the following\n\n[D. W. Henderson, Bull. Amer. Math. Soc. 75 (1969), 759-762] Let $H$ be a separable …",
+  "lean": "theorem main : ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E],\n    ∃ (M : Type) (_ : TopologicalSpace M), T2Space M ∧ ParacompactSpace M ∧\n      (∀ x : M, ∃ U : Set M, IsOpen U ∧ x ∈ U ∧ Nonempty (U ≃ₜ E)) ∧\n      ¬ ∃ U : Set E, IsOpen U ∧ Nonempty (M ≃ₜ U)",
+  "solution": {
+    "problem_id": "mo-512481",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232200",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T05:18:19.357326+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:28:36Z"
+}

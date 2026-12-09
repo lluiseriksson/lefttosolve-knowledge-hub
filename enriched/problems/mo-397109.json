@@ -1,0 +1,36 @@
+{
+  "id": "mo-397109",
+  "title": "Criterion for a collection of simplexes to lie in a common apartment (in a spherical building)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/397109",
+  "module": "OMAStatements.S_mo_397109",
+  "file": "statements/mo-397109.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-397109.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Klyachko's paper \"Equivariant vector bundles on toral varieties\" I saw a statement about the Tits building of $\\operatorname{GL}(n, \\mathbb{C})$. I was wondering if this statement/property holds for more general buildings. Klyachko calls it \"an analogue of Helly's theorem\" on convex sets in Euclidean space.\n\nQuestion: Let $S$ be a finite collection of simplexes in a (spherical) building $B$ of rank $n-1$ (I only care for the case when $B$ is the Tits building of a reductive algebraic group over $\\mathbb{C}$). Suppose any $n+1$ simplexes in $S$ lie in a common apartment. Is it true that all the simplexes in $S$ lie in a common apartment?",
+  "lean": "theorem main : ∀ (K : Type) [Field K] (V : Type) [AddCommGroup V] [Module K V]\n    [FiniteDimensional K V],\n    (∀ (ι : Type) [Fintype ι] (F : ι → Finset (Submodule K V)),\n      (∀ i, IsChain (· ≤ ·) (F i : Set (Submodule K V)) ∧ ∀ X ∈ F i, X ≠ ⊥ ∧ X ≠ ⊤) →\n      (∀ J : Finset ι, J.card ≤ Module.finrank K V + 1 →\n        ∃ (κ : Type) (b : Module.Basis κ K V), ∀ i ∈ J, ∀ X ∈ F i, AdaptedTo b X) →\n      ∃ (κ : Type) (b : Module.Basis κ K V), ∀ i, ∀ X ∈ F i, AdaptedTo b X) ∧\n    (2 ≤ Module.finrank K V →\n      ∃ F : Fin (Module.finrank K V + 1) → Finset (Submodule K V),\n        (∀ i, IsChain (· ≤ ·) (F i : Set (Submodule K V)) ∧ ∀ X ∈ F i, X ≠ ⊥ ∧ X ≠ ⊤) ∧\n        (∀ J : Finset (Fin (Module.finrank K V + 1)), J.card ≤ Module.finrank K V →\n          ∃ (κ : Type) (b : Module.Basis κ K V), ∀ i ∈ J, ∀ X ∈ F i, AdaptedTo b X) ∧\n        ¬ ∃ (κ : Type) (b : Module.Basis κ K V), ∀ i, ∀ X ∈ F i, AdaptedTo b X)",
+  "solution": {
+    "problem_id": "mo-397109",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232195",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:18:24.061374+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:28:58Z"
+}

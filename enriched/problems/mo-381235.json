@@ -1,0 +1,36 @@
+{
+  "id": "mo-381235",
+  "title": "Is it possible to classify non-closed subspaces of Hilbert's space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/381235",
+  "module": "OMAStatements.S_mo_381235",
+  "file": "statements/mo-381235.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-381235.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H$ be Hilbert's space.\n\nMotivated by my previous question about wildly discontinuous linear functionals, which may be interpreted as an attempt to classify dense hyperplanes in $H$, let me now go straight to the point:\n\nQuestions.\n\n• Are there any significant differences among dense hyperplanes in $H$?\n\n• If $L$ and $M$ are two dense hyperplanes in $H$, is there a unitary operator mapping $L$ to $M$?\n\n• Assuming the answer to (2) is negative, how many orbits are there for the\nnatural action of the unitary group $\\mathscr U(H)$ on the set of dense hyperplanes?\n\nSpeaking about general (not necessarily closed or dense) subspaces of $H$, there are a few things one may say in that\nrespect.\n\nFor example, not all such spaces may be described as the range of a bounded operator and, in particular, no\ndense hyperplane qualifies. This is because, if the range of such an operator has finite co-dimension, it must be\nclosed (this follows easily from the Closed Graph Theorem).\n\nThe range of a compact operator does not contain any infinite dimensional closed subspace, so that is another property one could use\nto classify subspaces.\n\nMore Questions.\n\n• Is there a necessary and sufficient …",
+  "lean": "theorem main :\n    (∃ L M : Submodule ℂ H, IsDenseHyperplane L ∧ IsDenseHyperplane M ∧\n      ∀ U : H ≃ₗᵢ[ℂ] H, U '' (L : Set H) ≠ (M : Set H)) ∧\n    Cardinal.mk (Set.range fun L : {L : Submodule ℂ H // IsDenseHyperplane L} => orbit L.1)\n      = 2 ^ Cardinal.continuum",
+  "solution": {
+    "problem_id": "mo-381235",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232260",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:21:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:28:32Z"
+}

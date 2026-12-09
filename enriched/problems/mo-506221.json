@@ -1,0 +1,36 @@
+{
+  "id": "mo-506221",
+  "title": "An inequality for holomorphic functions defined in the unit disk",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/506221",
+  "module": "OMAStatements.S_mo_506221",
+  "file": "statements/mo-506221.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506221.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb D=\\{z\\in\\mathbb C:|z|<1\\}$ and define the normalized area integral\n$$\n\\int_{\\mathbb D} f := \\frac1\\pi\\int_{\\mathbb D} f(z)\\,dA(z).\n$$\n\nLet $\\mathcal A_0$ denote the class of holomorphic functions $h$ on $\\mathbb D$\nsatisfying $h(0)=0$ lying to the Bergman space $A^2$.\nFor $0\\ne h\\in\\mathcal A_0$, define\n$$\nR(h)\n:=\\sqrt{2}\\,\n\\frac{\\displaystyle \\int_{\\mathbb D} |h(z)\\,\\Re h(z)|}\n{\\displaystyle \\int_{\\mathbb D} |h(z)|^2}.\n$$\n\nIt can be easily prove that for all nonzero $h\\in\\mathcal A_0$,\n$$\nR(h)\\le 1.\n$$\nIs this true\n$$\n\\sup_{0\\ne h\\in\\mathcal A_0} R(h)=1?\n$$",
+  "lean": "theorem main :\n    sSup {r : ℝ | ∃ h : ℂ → ℂ, DifferentiableOn ℂ h disk ∧ h 0 = 0 ∧\n      MemLp h 2 (volume.restrict disk) ∧ (∃ z ∈ disk, h z ≠ 0) ∧ r = ratio h} = 1",
+  "solution": {
+    "problem_id": "mo-506221",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232166",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T05:21:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:29:11Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-389701",
+  "title": "Probability that a graph and its complement are connected",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/389701",
+  "module": "OMAStatements.S_mo_389701",
+  "file": "statements/mo-389701.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-389701.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It's well known that for any graph $G = (V,E)$ that if $G$ is not connected, then its compliment $\\overline{G}$ is connected. So, it's impossible to have both $G$ and $\\overline{G}$ be disconnected. However, it's entirely possible for both $G$ and $\\overline{G}$ to be connected. Is anything known about the probability that a random graph has both $G$ and $\\overline{G}$ connected? For simplicity say $G(n,1/2)$?",
+  "lean": "theorem main :\n    Filter.Tendsto\n      (fun n : ℕ =>\n        (Nat.card {G : SimpleGraph (Fin n) // G.Connected ∧ Gᶜ.Connected} : ℝ) /\n          (2 : ℝ) ^ (n.choose 2))\n      Filter.atTop (nhds 1)",
+  "solution": {
+    "problem_id": "mo-389701",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232207",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T05:18:23.947539+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:28:33Z"
+}

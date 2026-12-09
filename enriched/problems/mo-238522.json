@@ -1,0 +1,36 @@
+{
+  "id": "mo-238522",
+  "title": "Are square-integrable representations of a general locally compact group tempered",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/238522",
+  "module": "OMAStatements.S_mo_238522",
+  "file": "statements/mo-238522.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-238522.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a locally compact unimodular group with center $Z$ and let $\\omega$ be a unitary character of $Z$. To fix the discussion, an irreducible unitary representation $\\pi$ with central character $\\omega$ is \n\n• square integrable if for all $u,v\\in V_\\pi$, the matrix coefficient $g\\mapsto \\left< gu,v\\right>$ is square integrable when viewed as a function on $G/Z$, and\n\n• tempered if $\\pi$ is weakly contained in the right regular representation $\\mathrm{L}^2(G)$. That is, for any compact $C\\subseteq G$, $\\varepsilon>0$ and unit vector $v\\in V_\\pi$, there is a unit vector $\\psi\\in \\mathrm{L}^2(G)$ such that $|\\left<gv,v\\right>-\\left<g\\psi,\\psi\\right>|<\\varepsilon$ for all $g\\in C$.\n\n(There are other equivalent definitions for temperedness when $G$ is a real or $p$-adic reductive Lie group.)\n\nIt is not immediately obvious from the definitions that irreducible square-integrable representations are tempered, but it is known to be true in the following cases: \n\n• $Z=1$ (since then $\\pi$ above can be embedded in $\\mathrm{L}^2(G)$),\n\n• $G$ is a real or $p$-adic reductive Lie group. \n\n• $G=Z$, or $G$ is compact, or more generally $G$ is amenable (since any irreducible representation is …",
+  "lean": "theorem main :\n    ∀ [IsTopologicalGroup G] [T2Space G] [LocallyCompactSpace G]\n      [MeasurableSpace G] [BorelSpace G]\n      [MeasurableSpace (G ⧸ Subgroup.center G)] [BorelSpace (G ⧸ Subgroup.center G)]\n      [CompleteSpace H]\n      (μ : Measure G) [IsHaarMeasure μ] [IsMulRightInvariant μ], μ.Regular →\n      ∀ (ν : Measure (G ⧸ Subgroup.center G)) [IsHaarMeasure ν], ν.Regular →\n      ∀ (ω : Subgroup.center G →* Circle), Continuous ω →\n      ∀ (π : G →* (H ≃ₗᵢ[ℂ] H)), (∀ v : H, Continuous fun g : G => π g v) →\n      IsIrreducible π →\n      (∀ (z : Subgroup.center G) (v : H), π (z : G) v = (ω z : ℂ) • v) →\n      SquareIntegrableModCenter ν π → IsTempered μ π",
+  "solution": {
+    "problem_id": "mo-238522",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232203",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:18:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:29:06Z"
+}

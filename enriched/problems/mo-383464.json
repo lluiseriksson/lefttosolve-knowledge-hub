@@ -1,0 +1,36 @@
+{
+  "id": "mo-383464",
+  "title": "Do algebraic completion/topological completion of fields always terminate? If so, are they unique?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/383464",
+  "module": "OMAStatements.S_mo_383464",
+  "file": "statements/mo-383464.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-383464.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Take the field $\\mathbb{Q}$, If we complete it topologically with respect to the Euclidean norm, we get $\\mathbb{R}$, then if we complete it algebraically, we get $\\mathbb{C}$.\nOn the other hand, the algebraic completion of $\\mathbb{Q}$ is $\\overline{\\mathbb{Q}}$, and if we complete it with respect to the Euclidean norm now, we get $\\mathbb{C}$.\nSo it indeed terminates and in fact the result is the same field/space.\n\nNow, another example is the topological completion of $\\mathbb{Q}$ with respect to the p-adic norm, giving us $\\mathbb{Q}_p$ the p-adic numbers, then the algebraic completion $\\overline{\\mathbb{Q}_p}$, and then once more with topological completion under p-adic norm, we get $\\mathbb{C}_p$ which is the end.\n\nMaybe this question can be better phrased in terms of ascending chains/homology but if anyone has any insight, that would be great.",
+  "lean": "theorem main :\n    (∀ {K L B : Type*} [Field K] [NormedField L] [NormedField B] [CompleteSpace L]\n      [Algebra K L] [Algebra K B] [Algebra L B] [IsScalarTower K L B]\n      [IsAlgClosed K] [IsAlgClosure L B],\n      DenseRange (algebraMap K L) → Isometry (algebraMap L B) → IsAlgClosed L) ∧\n    (∀ {K L A B : Type*} [NormedField K] [NormedField L]\n    [NormedField A] [NormedField B] [CompleteSpace L]\n    [Algebra K L] [Algebra K A] [Algebra K B] [Algebra L B] [Algebra A B]\n    [IsScalarTower K L B] [IsScalarTower K A B]\n    [IsAlgClosure K A] [IsAlgClosure L B],\n    Isometry (algebraMap K L) → DenseRange (algebraMap K L) →\n    Isometry (algebraMap K A) → Isometry (algebraMap L B) →\n    Isometry (algebraMap A B) →\n    DenseRange (algebraMap A B) ∧\n      ∃ e : Completion A ≃+* Completion B, Isometry e ∧\n        ∀ a : A, e (a : Completion A) = (algebraMap A B a : Completion B))",
+  "solution": {
+    "problem_id": "mo-383464",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232147",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:21:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:28:51Z"
+}
