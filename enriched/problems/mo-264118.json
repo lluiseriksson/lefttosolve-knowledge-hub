@@ -1,0 +1,36 @@
+{
+  "id": "mo-264118",
+  "title": "A question on simplicial groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/264118",
+  "module": "OMAStatements.S_mo_264118",
+  "file": "statements/mo-264118.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264118.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does the adjunction $||:sSet\\leftrightarrow Top :Sing$ behave well with respect to simplicial and topological groups in the sense that the unit and the counit maps are maps of group objecs in both categories? (In $Top$ we use compactly generated product.)",
+  "lean": "theorem main :\n    Nonempty sSetToCGTop.Monoidal ∧\n    Nonempty cgTopToSSet.Monoidal ∧\n    ∀ [sSetToCGTop.Monoidal] [cgTopToSSet.Monoidal],\n      (∀ (G : SSet.{0}) [GrpObj G],\n        letI : GrpObj (sSetToCGTop.obj G) := Functor.grpObjObj\n        letI : GrpObj (cgTopToSSet.obj (sSetToCGTop.obj G)) := Functor.grpObjObj\n        let u : G ⟶ cgTopToSSet.obj (sSetToCGTop.obj G) := sSetCGTopAdj.unit.app G\n        IsMonHom u ∧ GrpObj.inv ≫ u = u ≫ GrpObj.inv) ∧\n      (∀ (H : CGTop) [GrpObj H],\n        letI : GrpObj (cgTopToSSet.obj H) := Functor.grpObjObj\n        letI : GrpObj (sSetToCGTop.obj (cgTopToSSet.obj H)) := Functor.grpObjObj\n        let c : sSetToCGTop.obj (cgTopToSSet.obj H) ⟶ H := sSetCGTopAdj.counit.app H\n        IsMonHom c ∧ GrpObj.inv ≫ c = c ≫ GrpObj.inv)",
+  "solution": {
+    "problem_id": "mo-264118",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19267#proofs/mo-264118.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:17:54.744595+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:08:10Z"
+}

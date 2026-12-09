@@ -1,0 +1,36 @@
+{
+  "id": "mo-338236",
+  "title": "From Firoozbakht's conjecture to set interesting conjectures for sequences or series of primes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/338236",
+  "module": "OMAStatements.S_mo_338236",
+  "file": "statements/mo-338236.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-338236.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this post we denote the $k-th$ prime number as $p_k$. I present two conjectures, the first about the asymptotic behaviour of a product and the other about an alternating series. I don't know if these are in the literature. I think that these are interesting because involve the sequence of prime numbers and were an attempt to capture some aspect of the so-called Firoozbakht's conjecture and a conjecture from section E7 of [1].\n\nThe interesting thing (and I assume that surely my creations/inventions failed in this, I believe that my sequences don't have enough precision to do it) should be try to create sequences, recurrences, products or series capturing the mathematical content of the mentioned Firoozbakht's conjecture, I say that the convergence or divergence of such objects is closely related to the veracity of Firoozbakht's conjecture.\n\nConjecture 1. One has that $$\\prod_{n=1}^N\\left(1+\\frac{p_{n+1}^n}{p_{n}^{n+1}}\\right)=O\\left(N\\log N\\right)$$\nas $N\\to \\infty$.\n\nConjecture 2. The series $$\\sum_{n=2}^\\infty(-1)^n n\\cdot \\left(p_{n-1}\\right)^{-\\frac{n}{n-1}}$$\nis a convergent series.\n\n Question. Can we refute any of previous conjectures? In other case, can be proved? In this …",
+  "lean": "theorem main :\n    (∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop,\n      (∏ j ∈ Finset.range N,\n        (1 + (primeAt (j + 2) : ℝ) ^ (j + 1) /\n          (primeAt (j + 1) : ℝ) ^ (j + 2))) ≤ C * (N : ℝ) * Real.log (N : ℝ)) ∧\n    Summable (fun j : ℕ =>\n      let n := j + 2\n      (-1 : ℝ) ^ n * (n : ℝ) *\n        ((primeAt (n - 1) : ℝ) ^ (-(n : ℝ) / ((n - 1 : ℕ) : ℝ))))",
+  "solution": {
+    "problem_id": "mo-338236",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229187",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T07:08:38.342282+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:08:20Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-334037",
+  "title": "Consistency of a tighter bound than given by Erdős–Rado in a special case",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/334037",
+  "module": "OMAStatements.S_mo_334037",
+  "file": "statements/mo-334037.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334037.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $0 < n, \\ell$ be natural numbers with $n < \\ell$. We will define a function $F_{n\\ell}(\\kappa)$ on infinite cardinals indexed by $n$ and $\\ell$.\n\nTo compute $F_{n\\ell}(\\kappa)$ let $A$ be a set of cardinality $\\kappa$. $F_{n\\ell}(\\kappa)$ will be the supremum of cardinalities of sets $B$ such that there exists a relation $R \\subseteq A\\times B^{n}$ with the property that for any ordered sequence $b_1,b_2,\\dots,b_\\ell$ of elements of $B$, if $\\overline{b}$ is 'indiscernible with respect to $R$ over $A$', then $b_i=b_j$ for some $i<j$.\n\nBy indiscernible with respect to $R$ over $A$, I mean that for any two increasing sequences $i_1<i_2 <\\dots < i_{n} \\leq \\ell$ and $j_1<j_2 <\\dots < j_{n} \\leq \\ell$, for any $a\\in A$ we have $R(a,b_{i_1},\\dots,b_{i_n})$ if and only if $R(a,b_{j_1},\\dots,b_{j_n})$.\n\nFirst an easy observation, if $\\ell_0 \\leq \\ell_1$, then $F_{n\\ell_0}(\\kappa) \\leq F_{n\\ell_1}(\\kappa)$, since any witnessing lower bound of the value of $F_{n\\ell_0}(\\kappa)$ is also a witnessing lower bound of the value of $F_{n\\ell_1}(\\kappa)$. Also if $\\kappa \\leq \\lambda$, then $F_{n\\ell}(\\kappa)\\leq F_{n\\ell}(\\lambda)$, since we can always pad $A$ out with more elements and let …",
+  "lean": "theorem main :\n    ∀ (n l : ℕ) (κ : Cardinal.{u}), 0 < n → n < l → ℵ₀ ≤ κ →\n      IsGreatest {μ | Realizes n l κ μ} (bethFrom κ n)",
+  "solution": {
+    "problem_id": "mo-334037",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233467",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T07:35:05.356775+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:08:15Z"
+}

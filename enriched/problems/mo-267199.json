@@ -1,0 +1,37 @@
+{
+  "id": "mo-267199",
+  "title": "Character table of a group determines the set of commutators of the group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/267199",
+  "module": "OMAStatements.S_mo_267199",
+  "file": "statements/mo-267199.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-267199.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We write $[x,y]$ for the commutator $x^{-1}y^{-1}xy$ of $x$ and $y$ in a group $G$.\n\n(A) Let $g \\in G$ and fix $x \\in G$. Show that $g$ is conjugate to $[x,y]$ for some $y \\in G$ iff \n\n$$\\sum_{\\chi \\in \\text{Irr}(G)} \\frac{|\\chi(x)|^{2}\\bar{\\chi(g)}}{\\chi(1)} \\neq 0.$$\n\n(B) Show that if $g=[x,y]$ for some $x,y \\in G$ iff\n\n$$\\sum_{\\chi \\in \\text{Irr}(G)} \\frac{\\chi(g)}{\\chi(1)} \\neq 0.$$\n\nI have done the first part. I think that second part is just applying the first part in a correct way but I cannot do it. This problem is important in the sense that it determines all the commutators of a group from the character table. The set of commutator generally does not form a subgroup. Any hint or solution will be appreciated. \nThanks in advance.",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Fintype G] (g : G),\n      (∀ x : G,\n        (∃ y : G, IsConj g (x⁻¹ * y⁻¹ * x * y)) ↔\n          (∑ᶠ χ : irrCharacters G, ((‖χ.1 x‖ : ℂ) ^ 2 * star (χ.1 g)) / χ.1 1) ≠ 0) ∧\n      ((∃ x y : G, g = x⁻¹ * y⁻¹ * x * y) ↔\n        (∑ᶠ χ : irrCharacters G, χ.1 g / χ.1 1) ≠ 0)",
+  "solution": {
+    "problem_id": "mo-267199",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19269#proofs/mo-267199.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T08:17:56.521833+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:08:07Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-488068",
+  "title": "Closedness of the polynomials in the space of mean periodic functions given an inductive limit topology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/488068",
+  "module": "OMAStatements.S_mo_488068",
+  "file": "statements/mo-488068.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488068.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question has been cross-posted to MSE.\n\nThis question stems from the article \"Fourier transform for mean periodic functions\" by Lázsló Székelyhidi, on which I had already made two MSE questions, but I figured this one might be more likely to be answered on this site. I hope it's both at the appropriate level for MO and not too \"wall of text\"-ish, as it's also my first question here.\n\nWe start by giving the space $\\mathcal{C} := \\mathcal{C}(\\mathbb{R}, \\mathbb{C})$ of continuous complex-valued functions its topology of uniform convergence on compact sets.\n\nIts dual can be identified to the space $\\mathcal{M}_c(\\mathbb{R})$ of compactly supported, complex Borel measures on $\\mathbb{R}$, with $\\mu \\in \\mathcal{M}_c(\\mathbb{R})$ acting on $\\mathcal{C}$ by integration against $\\mu$.\n\nTo each such measure $\\mu$ we assign the subspace $V(\\mu)$ of $\\mathcal{C}$ consisting of the continuous solutions $f$ of the equation:\n$$f \\ast \\mu := (f(x)\\mathrm{d}x) \\ast \\mu = 0$$\nwhere $\\ast$ denotes the convolution of measures, i.e. $\\nu \\ast \\mu = \\mu \\ast \\nu$ is the unique Borel measure $\\kappa$ such that, for all bounded Borel-measurable functions $h$ we have:\n$$\\int_{\\mathbb{R}} …",
+  "lean": "theorem main : @IsClosed MP limitTopology {f : MP | f.val ∈ polys}",
+  "solution": {
+    "problem_id": "mo-488068",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234627",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T12:41:20.288465+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:07:51Z"
+}

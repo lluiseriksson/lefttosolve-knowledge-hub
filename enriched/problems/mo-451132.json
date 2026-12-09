@@ -1,0 +1,37 @@
+{
+  "id": "mo-451132",
+  "title": "What is an efficient non-adaptive group testing scheme if the number of defectives, $d$, grows proportionally to the number of items, $n$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/451132",
+  "module": "OMAStatements.S_mo_451132",
+  "file": "statements/mo-451132.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-451132.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that for some $p \\in \\left(0, 1\\right)$ and some $n \\in \\mathbb{N}$, we have $n$ independent Bernoulli random variables, $X_{1}, X_{2}, \\dots, X_{n}$, each with mean $p$. We shall call $X_{1}, X_{2}, \\dots, X_{n}$ the \"items\". We define a test to be a subset of $\\left\\{1, 2, \\dots, n\\right\\}$. The result of a test, t, will be $1$ if there exists some $j \\in t$ with $X_{j} = 1$ and will otherwise be $0$. Given some $\\epsilon \\in \\left(0, 1\\right)$, the objective is to choose a set of tests, T, and a function that will take the results of those tests and output a vector $Y \\in \\left\\{0, 1\\right\\}^{n}$ such that $T$ is as small as possible while ensuring that $P\\left(Y \\neq \\left(X_{1}, X_{2}, \\dots, X_{n}\\right)\\right) \\leq \\epsilon$.\n\nOf course, we could test each item individually, i.e. let $T = \\left\\{\\left\\{1\\right\\}, \\left\\{2\\right\\}, \\dots, \\left\\{n\\right\\}\\right\\}$, and be guaranteed to find $X = \\left(X_{1}, X_{2}, \\dots, X_{n}\\right)$ with $n$ tests but my hope is that it's possible to be more efficient than that, particularly for small $p$. It was shown by Chan et al (2011) that if the number of items equal to $1$ is $d$ then you can succeed with …",
+  "lean": "theorem main : ∃ (p q ε α : ℝ) (m : ℕ → ℕ)\n    (T : ∀ n, Fin (m n) → Finset (Fin n))\n    (D : ∀ n, (Fin (m n) → Bool) → Finset (Fin n)),\n    0 < p ∧ p < 1 ∧ 0 ≤ q ∧ q < 1 ∧ 0 < ε ∧ ε < 1 ∧ 0 < α ∧ α < 1 ∧\n    (∀ n, Function.Injective (T n)) ∧\n    Tendsto (fun n : ℕ => (m n : ℝ) / n) atTop (𝓝 α) ∧\n    ∀ᶠ n in atTop, 1 - ε ≤ success p q (T n) (D n)",
+  "solution": {
+    "problem_id": "mo-451132",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234152",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T11:21:17.649161+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:07:55Z"
+}

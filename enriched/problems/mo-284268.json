@@ -1,0 +1,36 @@
+{
+  "id": "mo-284268",
+  "title": "How to solve a recursion relation on tensors including derivatives and traces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/284268",
+  "module": "OMAStatements.S_mo_284268",
+  "file": "statements/mo-284268.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-284268.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "NOTATION\n\nI'm a physicist studying higher-spin theory. In my research, we work with fully symmetric tensors using a notation which is implicit both in the dimension of space and the order of the tensor, i.e. an order-$s$ fully symmetric tensor is simply written as\n $$ \\phi_{\\mu_1 \\cdots \\mu_s} \\equiv \\phi. $$\nThe $n$-th gradient of $\\phi$ is written as $\\partial^n \\phi$, the $n$-th divergence, as $\\partial^n \\cdot \\phi$ and the $n$-th trace as $\\phi^{[n]}$. Lower traces are simply written with a prime, e.g. $\\phi''$ for the second trace.\n All indices are implicitly symmetrized, without weight factors, using the minimal number of terms.\n\n For example, if $s=2$,\n $$ \\partial^2 \\phi \\equiv \\partial_\\mu \\partial_\\nu \\phi_{\\sigma \\rho} + \\partial_\\mu \\partial_\\sigma \\phi_{\\nu \\rho} + \\partial_\\mu \\partial_\\rho \\phi_{\\sigma \\nu} + \\partial_\\nu \\partial_\\sigma \\phi_{\\mu \\rho} + \\partial_\\nu \\partial_\\rho \\phi_{\\sigma \\mu} + \\partial_\\sigma \\partial_\\rho \\phi_{\\mu \\nu} $$\n $$ \\partial (\\partial \\cdot \\phi) \\equiv \\partial_\\nu (\\partial^\\lambda \\phi_{\\mu \\lambda}) + \\partial_\\mu (\\partial^\\lambda \\phi_{\\lambda \\nu})$$\n $$ \\eta \\partial^2 \\cdot \\phi \\equiv \\eta_{\\mu\\nu} \\partial^\\rho …",
+  "lean": "theorem main :\n    ∀ {V : Type*} [AddCommGroup V] [Module ℚ V]\n      (C : HigherSpinCalculus V) (ϕ : V) (n : ℕ),\n      tensorRec C ϕ n =\n        ∑ r ∈ Finset.range (n + 1),\n          ∑ q ∈ Finset.range (n + 1 - r),\n            closedCoeff n q r •\n              boxPow C (1 - (q : ℤ) - (r : ℤ))\n                (C.grad (q + 2 * r) (C.div^[q] (C.trace^[r] ϕ)))",
+  "solution": {
+    "problem_id": "mo-284268",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25163#proofs/mo-284268.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T10:51:01.922794+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:07:59Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-314102",
+  "title": "When $\\int_M \\exp(-d_M(x,y)^2/t) dvol(y)$ becomes constant for a Riemannian manifold $M$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/314102",
+  "module": "OMAStatements.S_mo_314102",
+  "file": "statements/mo-314102.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314102.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M,g)$ be a closed and connected Riemannian manifold. $d_M$ is its geodesic metric and $dvol_M$ is its standard volume measure. For each $t>0$, define a map $f:M\\rightarrow\\mathbb{R}_{>0}$ in the following way:\n\n$$f_t(x):=\\int_M e^{-\\frac{d_M(x,y)^2}{t}} dvol_M(y).$$\n\nThen, when this $f_t$ becomes constant map? Obviously it becomes constant if $M$ is symmetric, like $S^n$. But do we have more rich characterization?\n\nThis seems a simple question, so it might be a classical one. But I'm not expert in differential geometry. Is there any related reference about this question?",
+  "lean": "theorem main : ∀ (X : Type) [MetricSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]\n    (μ : Measure X) [IsFiniteMeasure μ],\n    (∀ t : ℝ, 0 < t → ∀ x y : X,\n      ∫ z, Real.exp (-(dist x z) ^ 2 / t) ∂μ = ∫ z, Real.exp (-(dist y z) ^ 2 / t) ∂μ) ↔\n    (∀ (r : ℝ) (x y : X), μ (closedBall x r) = μ (closedBall y r))",
+  "solution": {
+    "problem_id": "mo-314102",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233395",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-09T07:35:04.207288+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:08:18Z"
+}

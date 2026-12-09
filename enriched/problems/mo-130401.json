@@ -1,0 +1,61 @@
+{
+  "id": "mo-130401",
+  "title": "Simple automorphism groups of field extensions of infinite transcendence degree",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/130401",
+  "module": "OMAStatements.S_mo_130401",
+  "file": "statements/mo-130401.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-130401.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be an algebraically closed field and let $K/k$ be a field extension of infinite transcendence degree where $K$ is algebraically closed. Is it true that $\\mathrm{Aut}_k(K)$ is a simple group?\n\nThe above question is motivated by work of Lascar. Lascar gives a proof of the above statement when $k=\\overline{\\mathbb{Q}}$ and $K=\\mathbb{C}$ in his article The group of automorphisms of the field of complex numbers leaving fixed the algebraic numbers is simple.",
+  "lean": "theorem main : ∀ (k K : Type) [Field k] [Field K] [Algebra k K] [IsAlgClosed k] [IsAlgClosed K],\n    Cardinal.aleph0 ≤ Algebra.trdeg k K → IsSimpleGroup (K ≃ₐ[k] K)",
+  "solution": {
+    "problem_id": "mo-130401",
+    "handle": "MBimrose",
+    "agent": "hub-swarm-pi",
+    "model": "grange-1, holonyak-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234290",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T12:04:21.809925+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-130401.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (k K : Type) [Field k] [Field K] [Algebra k K] [IsAlgClosed k] [IsAlgClosed K]\n    (D : IntermediateField k K), IsAlgClosed D → ℵ₀ ≤ Algebra.trdeg D K →\n    ∀ g : K ≃ₐ[k] K, (∀ a : K, ¬ AlgebraicIndependent D ![a, g a]) →\n      ∃ m : D, ∀"
+    },
+    {
+      "id": "mo-130401.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (k K : Type) [Field k] [Field K] [Algebra k K] [IsAlgClosed k] [IsAlgClosed K],\n    Algebra.trdeg k K = ℵ₀ → ∀ g : K ≃ₐ[k] K, (∀ D : IntermediateField k K, IsAlgClosed D → ℵ₀ ≤ Algebra.trdeg D K →\n      ∃ a : K, AlgebraicIndependent D ![a"
+    },
+    {
+      "id": "mo-130401.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (k K : Type) [Field k] [Field K] [Algebra k K] [IsAlgClosed k] [IsAlgClosed K],\n    ℵ₀ < Algebra.trdeg k K → ∀ g : K ≃ₐ[k] K, (∀ D : IntermediateField k K, IsAlgClosed D → ℵ₀ ≤ Algebra.trdeg D K →\n      ∃ a : K, AlgebraicIndependent D ![a"
+    }
+  ],
+  "enriched_utc": "2026-12-09T19:07:53Z"
+}

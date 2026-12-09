@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-09T18:57:15Z` (Cycle #538). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-09T19:08:41Z` (Cycle #539). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (6932 enriched items)
+## Domain: `algebra_complexity_coding_info` (6945 enriched items)
 
 - **`mo-195094`** (`pending` / `proof`, 2026-12-09) — Closed geodesics avoiding points in hyperbolic surfaces
   - Repos: `coding-discrete-information-geometry`, `convex-body-affine-volume-geometry`, `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `noncommutative-trace-operator-mean-geometry` | Detail: `enriched/problems/mo-195094.json`
@@ -63,7 +63,7 @@ Updated `2026-12-09T18:57:15Z` (Cycle #538). Each entry includes the Lean 4 theo
   - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `jrs-antidistinguishability-all-n`, `jsp-000853-set-mappings`, `all-r-lorentz-kkt-hamming-turan` | Detail: `enriched/problems/mo-463183.json`
   - Lean: `theorem main : ¬ ∃ r : A, ∀ X Y Z : Set A, r ∈ imp (imp (neg X) (disj Y Z)) (disj (imp (neg X) Y) (imp (neg X) Z))`
 
-## Domain: `analytic_number_theory_arithmetic` (3940 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (3948 enriched items)
 
 - **`mo-156457`** (`pending` / `proof`, 2026-12-09) — Techniques for proving that a set of constraints over the integers are inconsistent
   - Repos: `special-function-complete-monotonicity-geometry`, `analytic-multiplicative-sieve-diophantine-geometry`, `non-tracial-asymmetric-quantum-bsm-ricci`, `affine-subspace-even-quadratic` | Detail: `enriched/problems/mo-156457.json`
@@ -113,8 +113,11 @@ Updated `2026-12-09T18:57:15Z` (Cycle #538). Each entry includes the Lean 4 theo
   - Repos: `functional-operator-fredholm-geometry`, `pde-spectral-energy-cfl-geometry`, `quantum-cloning-estimation-geometry`, `differential-spectral-isoperimetric-geometry` | Detail: `enriched/problems/mo-429156.json`
   - Lean: `theorem main : ∀ u : ℤ → ℂ, Summable (energy u) →   H2 u ≤ 2 * (L2 (lap u) + L2 u) ∧ (u 0 = 0 → H2 u ≤ 2 * L2 (lap u))`
 
-## Domain: `erdos_combinatorics_graphs` (2645 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2649 enriched items)
 
+- **`mo-381291`** (`pending` / `disproof`, 2026-12-09) — What is known about this conjectured symmetry in the generalized Radon-Hurwitz numbers?
+  - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `affine-subspace-factor1-rigidity`, `cartan-symmetric-space-synchronization`, `erdos-222-two-squares-gap-barriers` | Detail: `enriched/problems/mo-381291.json`
+  - Lean: `theorem main :     ∀ k m n : ℕ,       ((1 ≤ m ∧ m ≤ 2 ^ k ∧ 2 ^ k ≤ n ∧ n < 2 ^ (k + 1)) →         rho m n = rho (2 ^ (k + 1) - n) (2 ^ (k + 1) - m)) ∧       ((2 ^ k + 1 ≤ m ∧ m ≤ `
 - **`mo-327142`** (`pending` / `proof`, 2026-12-09) — Alexandrov's mapping lemma
   - Repos: `continuous-delay-quantized-passive-memory-v2`, `all-r-lorentz-kkt-hamming-turan`, `biased-graph-lorentzian-wall-chasm`, `graph-operator-snf-duality-v2` | Detail: `enriched/problems/mo-327142.json`
   - Lean: `theorem main :     ∀ (n : ℕ) (A B : Type u) [TopologicalSpace A] [TopologicalSpace B]   [T2Space A] [T2Space B] [FirstCountableTopology B]   [ChartedSpace (Fin n → ℝ) A] [ChartedSp`
@@ -158,8 +161,6 @@ Updated `2026-12-09T18:57:15Z` (Cycle #538). Each entry includes the Lean 4 theo
 - **`arxiv-2506.12424`** (`pending` / `proof`, 2026-12-09) — Layered tree-independence number and clique-based separators
   - Repos: `jsp-000661-local-independence`, `spectral-graph-extremal-geometry`, `alon-tarsi-short-cycle-cover`, `biased-graph-lorentzian-wall-chasm` | Detail: `enriched/problems/arxiv-2506.12424.json`
   - Lean: `theorem main :     ∀ C : ∀ n : ℕ, SimpleGraph (Fin n) → Prop,       FractionallyTreeIndependenceFragile C →         ∃ k : ℕ, ∀ n (G : SimpleGraph (Fin n)), C n G →           Indepe`
-- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R3.H2.R1.H4.R1.H4.R1.H4.R1.H2`** (`step` / `proof`, 2026-12-09) — Step H2 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R3.H2.R1.H4.R1.H4.R1.H4
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-107-happy-ending-chirotope-barriers` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R3.H2.R1.H4.R1.H4.R1.H4.R1.H2.json`
 
 ## Domain: `general` (2430 enriched items)
 
@@ -218,8 +219,11 @@ Updated `2026-12-09T18:57:15Z` (Cycle #538). Each entry includes the Lean 4 theo
   - Lean: `theorem main : ∀ k l i : ℕ, l ≤ k → i + 1 ≤ k * (l / 2) →     (A k l i).card ≤ (B k l i).card`
   - **Open reduction steps remaining (1):** `mo-418507.R1.H2`
 
-## Domain: `spectral_matrix_operator_pde` (4146 enriched items)
+## Domain: `spectral_matrix_operator_pde` (4150 enriched items)
 
+- **`mo-381291`** (`pending` / `disproof`, 2026-12-09) — What is known about this conjectured symmetry in the generalized Radon-Hurwitz numbers?
+  - Repos: `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `affine-subspace-factor1-rigidity`, `cartan-symmetric-space-synchronization`, `erdos-222-two-squares-gap-barriers` | Detail: `enriched/problems/mo-381291.json`
+  - Lean: `theorem main :     ∀ k m n : ℕ,       ((1 ≤ m ∧ m ≤ 2 ^ k ∧ 2 ^ k ≤ n ∧ n < 2 ^ (k + 1)) →         rho m n = rho (2 ^ (k + 1) - n) (2 ^ (k + 1) - m)) ∧       ((2 ^ k + 1 ≤ m ∧ m ≤ `
 - **`mo-195094`** (`pending` / `proof`, 2026-12-09) — Closed geodesics avoiding points in hyperbolic surfaces
   - Repos: `coding-discrete-information-geometry`, `convex-body-affine-volume-geometry`, `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `noncommutative-trace-operator-mean-geometry` | Detail: `enriched/problems/mo-195094.json`
   - Lean: `theorem main :     ∀ Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℝ),       (∀ g ∈ Γ, ∀ z : ℍ, g • z = z →         g = 1 ∨ (g : Matrix (Fin 2) (Fin 2) ℝ) = -1) →       (∀ K : Se`
@@ -277,11 +281,8 @@ Updated `2026-12-09T18:57:15Z` (Cycle #538). Each entry includes the Lean 4 theo
 - **`mo-372626`** (`pending` / `proof`, 2026-12-09) — Relationship between Hecke algebra and center of universal enveloping algebra (and the Harish-Chandra isomorphism)
   - Repos: `chiral-curvature-rectification-weyl-heisenberg-sylvester-jacobi`, `clifford-schur-weyl-so6-magic-commutators`, `lie-lindblad-milnor-spin-parity`, `classical-lie-gauge-matching-chasm` | Detail: `enriched/problems/mo-372626.json`
   - Lean: `theorem main : ∀ a b : ℝ, 0 < a → 0 < b → ∃ p : A,     (∀ w, act w p = p) ∧ p ∉ Algebra.adjoin ℝ ({B (3*a) 0, B (-3*b) 2} : Set A)`
-- **`mo-347988`** (`pending` / `proof`, 2026-12-09) — Pushforward of functions on a frame bundle
-  - Repos: `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `frame-erasure-grassmannian-geometry`, `harmonic-uncertainty-frame-geometry`, `functional-operator-fredholm-geometry` | Detail: `enriched/problems/mo-347988.json`
-  - Lean: `theorem main : ∀ (F : Type) [Field F] [NumberField F] [NumberField.IsTotallyReal F]     (d : ℕ) (_ : 2 ≤ d) (b : Module.Basis (Fin d) ℚ F),     ¬ Function.Surjective (algebraMap (M`
 
-## Domain: `yang_mills_lattice_qft` (582 enriched items)
+## Domain: `yang_mills_lattice_qft` (583 enriched items)
 
 - **`mo-438917`** (`pending` / `proof`, 2026-12-09) — Solvability of a matrix exponential equation - generalized matrix logarithm
   - Repos: `orth-matrix-rep-phase-transition`, `positive-grassmannian-plucker-chasm`, `algebraic-entropy-gauge-cmi-v2`, `barba-ehlich-wojtas-orthogonal-l1-l4-duality` | Detail: `enriched/problems/mo-438917.json`

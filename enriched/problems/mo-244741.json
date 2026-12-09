@@ -1,0 +1,37 @@
+{
+  "id": "mo-244741",
+  "title": "Relation between conjugacy class, quotient isomorphism class, and signature of Fuchsian groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/244741",
+  "module": "OMAStatements.S_mo_244741",
+  "file": "statements/mo-244741.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244741.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Gamma\\le SL(2,\\mathbb{Z})$ be a finite index subgroup, not necessarily \"congruence\".\n\nLet $c_4,c_6$ be the number of conjugacy classes of elements of order 4 and 6 respectively, let $c_{-1}$ be 1 if $-I\\in\\Gamma$, and 0 otherwise. Let $d$ be its index of $\\Gamma$ inside $SL(2,\\mathbb{Z})$, let $n$ be its number of cusps, and let $w_1,\\ldots,w_n$ be the width of its cusps. By the signature of $\\Gamma$, I mean the tuple $(c_2,c_3,c_{-1},d,n,\\{w_1,\\ldots,w_n\\})$.\n\nNow suppose $\\Gamma_1,\\Gamma_2$ are two such finite index subgroups. Let $H$ be the upper half plane. I'd like to understand the relationship between the statements:\n\n(A) $\\Gamma_1$ is conjugate to $\\Gamma_2$ in $SL_2(\\mathbb{Z}$).\n\n(A') The images of $\\Gamma_1,\\Gamma_2$ in $PSL_2(\\mathbb{Z})$ are conjugate.\n\n(B) $\\Gamma_1$ and $\\Gamma_2$ have the same signature.\n\n(C) $H/\\Gamma_1$ is isomorphic to $H/\\Gamma_2$ as Riemann surfaces.\n\n(C') $H/\\Gamma_1$ is isomorphic to $H/\\Gamma_2$ as complex orbifolds.\n\n(D) $H/\\Gamma_1$ is isomorphic to $H/\\Gamma_2$ as Riemann surfaces over $H/SL(2,\\mathbb{Z})$.\n\n(D') $[H/\\Gamma_1]$ is isomorphic to $[H/\\Gamma_2]$ as complex orbifolds over the orbifold quotient …",
+  "lean": "theorem main :\n    ∃ Γ₁ Γ₂ : Subgroup SL2Z, Γ₁.FiniteIndex ∧ Γ₂.FiniteIndex ∧\n      Γ₁.map (QuotientGroup.mk' (Subgroup.center SL2Z)) =\n        Γ₂.map (QuotientGroup.mk' (Subgroup.center SL2Z)) ∧\n      (-1 : SL2Z) ∈ Γ₁ ∧ (-1 : SL2Z) ∉ Γ₂ ∧\n      ∀ g : SL2Z, Γ₁.map (MulAut.conj g).toMonoidHom ≠ Γ₂",
+  "solution": {
+    "problem_id": "mo-244741",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233704",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T08:32:59.379202+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:08:02Z"
+}

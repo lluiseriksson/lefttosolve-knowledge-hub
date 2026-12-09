@@ -1,0 +1,37 @@
+{
+  "id": "mo-184382",
+  "title": "Has uniform ellipticity implications on the spectrum?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/184382",
+  "module": "OMAStatements.S_mo_184382",
+  "file": "statements/mo-184382.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-184382.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a complete Riemann surface with a smooth metric, and $L$ a line bundle on it also equipped with a smooth metric; associated to this data there is a Laplace-Beltrami operator $D_L$ acting on sections of $L$.\n\nWe know that if $X$ is compact the operator $D_L$ has only discrete spectrum.\n\nIn the specific situation I'm considering $X$ is not compact but the metrics are such that $D_L$ is uniformly elliptic, and not just elliptic as in the general non-compact case. I would like to conclude from this that $D_L$ is discrete, viewing the uniform ellipticity as a \"replacement\" for the compactness of the surface.\n\nDoes it work? If it does not, is it possible to add some more hypothesis to deduce such a result or the facts\n\n• $D_L$ is uniformly elliptic on a complete surface\n\n• $D_L$ is discrete\n\nare completely unrelated?",
+  "lean": "theorem main : ∀ ε : ℝ, 0 < ε → ∃ f : ℕ → ℂ → ℝ,\n    (∀ n, ContDiff ℝ (⊤ : ℕ∞) (f n) ∧ HasCompactSupport (f n)) ∧\n    (∀ n, ∫ z, (f n z) ^ 2 = 1) ∧\n    (∀ n m, n ≠ m → ∫ z, f n z * f m z = 0) ∧\n    (∀ n, ∫ z, ((Δ (f n)) z) ^ 2 ≤ ε ^ 2)",
+  "solution": {
+    "problem_id": "mo-184382",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233620",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T08:22:05.5664+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:08:05Z"
+}

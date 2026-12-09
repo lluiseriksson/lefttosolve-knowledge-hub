@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a129112",
+  "title": "A129112: Decimal expansion of constant equal to concatenated semiprimes.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 24,
+  "points": 24,
+  "ref": "https://oeis.org/A129112",
+  "module": "OMAStatements.S_oeis_a129112",
+  "file": "statements/oeis-a129112.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a129112.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is this, as Copeland and Erdos (1946) showed for the Copeland-Erdos constant, a normal number in base 10? I conjecture that it is, despite the fact that the density of odd semiprimes exceeds the density of even semiprimes. What are the first few digits of the continued fraction of this constant? What are the positions of the first occurrence of n in the continued fraction? What are the incrementally largest terms and at what positions do they occur?",
+  "lean": "theorem main : ∀ (k : ℕ) (w : Fin k → Fin 10),\n    Filter.Tendsto (fun N : ℕ => (blockCount k w N : ℝ) / (N : ℝ)) Filter.atTop\n      (nhds (1 / (10 : ℝ) ^ k))",
+  "solution": {
+    "problem_id": "oeis-a129112",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234671",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-09T12:47:55.121489+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:07:49Z"
+}

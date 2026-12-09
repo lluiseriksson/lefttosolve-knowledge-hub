@@ -1,0 +1,36 @@
+{
+  "id": "mo-504287",
+  "title": "Character and exponential sums over primes under GRH",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/504287",
+  "module": "OMAStatements.S_mo_504287",
+  "file": "statements/mo-504287.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504287.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Theorem 18.13 of Montgomery and Vaughan's multiplicative number theory book says for non-principal characters (ignoring $\\log $'s) $$\\int _{-\\delta }^{\\delta }|\\psi _\\chi (\\beta )|^2d\\beta \\ll \\delta x\\hspace {15mm}\\psi _\\chi (\\beta ):=\\sum _{n<x}\\Lambda (n)\\chi (n)e(n\\beta ).$$\n\nI would like to know if this stays true if we replace the interval $(-\\delta ,\\delta )$ on the LHS with another interval $(x_0-\\delta ,x_0+\\delta )$ of the same length.\n\nIt doesn't seem to me that $\\beta \\in (-\\delta ,\\delta )$ in $\\psi _\\chi (\\beta )$ seems to have nothing particularly to do with $\\Lambda (n)\\chi (n)$, so I thought there's nothing special about this interval and it should hold with a shifted interval too. However this thinking is probably wrong because the proof doesn't seem to modify easily for a shift. But maybe I'm missing something.",
+  "lean": "theorem main :\n    ∃ C : ℝ, 0 < C ∧ ∀ (q : ℕ), 0 < q →\n      ∀ χ : DirichletCharacter ℂ q, χ ≠ 1 →\n      ∀ x : ℝ, 2 ≤ x → ∀ b δ : ℝ, 1 / x ≤ δ → δ ≤ 1 / 2 →\n        (∫ β in Set.Icc (b - δ) (b + δ), ‖twistedSum χ x β‖ ^ 2) ≤\n          C * δ * x * (Real.log (q * x)) ^ 4",
+  "solution": {
+    "problem_id": "mo-504287",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234791",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T12:50:57.121391+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:07:46Z"
+}
