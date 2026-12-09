@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #53
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #54
 
-- **Updated (UTC):** `2026-12-09T21:58:02Z`
+- **Updated (UTC):** `2026-12-09T22:38:07Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,225,936` thms / `295,624` defs / `24,594,047` edges | `2026-12-09T19:45:15.938849+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,427` results across `1,824` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,429` results across `1,824` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-09` | `PALOMAR-2026-12-09-000060` | `high` | `erdos-911-size-ramsey-barriers`, `erdos-1056-factorial-block-products`, `erdos-107-happy-ending-chirotope-barriers` | Disproof of Erdős Problem 664 (Block Design Variant) |
+| `2026-12-09` | `PALOMAR-2026-12-09-000059` | `high` | `spectral-graph-extremal-geometry`, `orth-matrix-rep-phase-transition`, `erdos-142-ap-free-behrend-barriers` | Disproof of Erdős Problem 60 (Supersaturation of 4-Cycles Above ex(n; C_4)) |
 | `2026-12-09` | `PALOMAR-2026-12-09-000058` | `high` | `erdos-911-size-ramsey-barriers`, `erdos-1033-triangle-degree-sum`, `erdos-lovasz-tihany-4-4-alpha-3-lean4` | Proof of Erdős Problem 911 (Size Ramsey Numbers at High Average Degree) |
 | `2026-12-09` | `PALOMAR-2026-12-09-000057` | `high` | `erdos-lovasz-tihany-4-4-alpha-3-lean4`, `erdos-107-happy-ending-chirotope-barriers`, `erdos-12-divisibility-barriers` | Proof of Erdős Problem 944 (Vertex-Critical Graphs Far from Edge-Criticality) |
 | `2026-12-09` | `PALOMAR-2026-12-09-000056` | `high` | `lovasz-theta-triangle-free-thresholds`, `jsp-000768-triangle-free-indep`, `affine-subspace-even-quadratic` | Hollow-Triangle-Free Circulant 3-Sorter Networks and Quadratic-Shift Byzantine Trimmi |
@@ -30,8 +32,6 @@
 | `2026-12-09` | `PALOMAR-2026-12-09-000048` | `high` | `psd-graph-positivity-clifford-chasm`, `spectral-graph-extremal-geometry`, `biased-graph-lorentzian-wall-chasm` | The Holroyd–Talbot star bound for spiders of arbitrary arm lengths |
 | `2026-12-09` | `PALOMAR-2026-12-09-000047` | `high` | `graph-slepian-area-laws`, `biased-graph-lorentzian-wall-chasm`, `graph-operator-snf-duality-v2` | The hypergraph removal lemma |
 | `2026-12-09` | `PALOMAR-2026-12-09-000046` | `high` | `alternating-product-free-kernels`, `sharp-costs-semigroups-forgotten-order-v2`, `unitary-multiplicative-finite-free-info` | A non-virtually-free group with decidable domino problem |
-| `2026-12-09` | `PALOMAR-2026-12-09-000045` | `high` | `spin-product-ising-spectral-law-frustration-collapse`, `direct-sum-spectral-fanout-memory-v2`, `strassen-spectral-profile-certificates-v2` | The stochastic corrector collapses at large copy number below the Eigen threshold qσ  |
-| `2026-12-09` | `PALOMAR-2026-12-09-000044` | `high` | `classical-lie-gauge-matching-chasm`, `all-r-lorentz-kkt-hamming-turan`, `extremal-polynomial-approximation-geometry` | Critical k = 1/2 Negative Moments, Endpoint Large Deviations, and Rational Mean Value |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 

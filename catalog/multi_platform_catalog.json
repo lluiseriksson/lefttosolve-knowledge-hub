@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-09T21:58:02Z",
-  "cycle": 53,
+  "updated_utc": "2026-12-09T22:38:07Z",
+  "cycle": 54,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,82 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2427,
+        "results": 2429,
         "projects": 1824
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000060",
+          "title": "Disproof of Erdős Problem 664 (Block Design Variant)",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "miraleung/formal-conjectures-proofs",
+          "trust": "high",
+          "published_at": "2026-12-09T22:23:47Z",
+          "abstract": "Formal Lean 4 disproof of the pairwise-balanced block-design variant of Erdős Problem 664 (`Erdos664.erdos_664.variants.block_design` in google-deepmind/formal-conjectures). Shows that the conjecture already fails at c = 1/4: for every K in N and a sufficiently large prime q, a s",
+          "theorem_names": [
+            "Erdos664.erdos_664.variants.block_design"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "design",
+            "erdos",
+            "erdős",
+            "prime"
+          ],
+          "matched_repos": [
+            "erdos-911-size-ramsey-barriers",
+            "erdos-1056-factorial-block-products",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1033-triangle-degree-sum",
+            "erdos-1053-multiperfect-smoothness-barriers"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000059",
+          "title": "Disproof of Erdős Problem 60 (Supersaturation of 4-Cycles Above ex(n; C_4))",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "miraleung/formal-conjectures-proofs",
+          "trust": "high",
+          "published_at": "2026-12-09T22:05:10Z",
+          "abstract": "Formal Lean 4 disproof of Erdős Problem 60 (`Erdos60.erdos_60` in google-deepmind/formal-conjectures). Refutes the Erdős–Simonovits conjecture that every sufficiently large n-vertex graph with more than ex(n; C_4) edges contains at least c * sqrt(n) copies of C_4 by analyzing C_4",
+          "theorem_names": [
+            "Erdos60.erdos_60"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős",
+            "extremal",
+            "graph",
+            "matrix",
+            "trace"
+          ],
+          "matched_repos": [
+            "spectral-graph-extremal-geometry",
+            "orth-matrix-rep-phase-transition",
+            "erdos-142-ap-free-behrend-barriers",
+            "extremal-spectral-graph-envelopes",
+            "biased-graph-lorentzian-wall-chasm",
+            "erdos-1033-triangle-degree-sum"
+          ],
+          "top_repo_score": 13,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-09-000058",
@@ -1439,79 +1511,6 @@
           ],
           "top_repo_score": 12,
           "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000021",
-          "title": "Proof of arXiv:2501.03234 Conjecture 4.4 (Theta Arithmetic Sum Growth)",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-09T06:45:21Z",
-          "abstract": "Formal Lean 4 proof of Conjecture 4.4 of Berndt, Bhat, Meyer, Xie, and Zaharescu (`Arxiv2501_03234.conjecture_4_4`, canonicalized namespace for `Arxiv.«2501.03234».conjecture_4_4` in google-deepmind/formal-conjectures). Proves that for every n in N, S(k) > n * k for all sufficien",
-          "theorem_names": [
-            "Arxiv2501_03234.conjecture_4_4"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "kloosterman",
-            "prime",
-            "sieve"
-          ],
-          "matched_repos": [
-            "lovasz-theta-triangle-free-thresholds",
-            "c89c-ramsey-k6-bilinear-refinement",
-            "char2-self-reciprocal-kloosterman-v2",
-            "kloosterman-wigner-negativity-magic",
-            "respaldo-riemann-prime-resolvent",
-            "affine-subspace-exact-large-q"
-          ],
-          "top_repo_score": 9,
-          "priority_score": 77
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000020",
-          "title": "Disproof of Erdős Problem 706 (Chromatic Number of Multi-Distance Plane Graphs)",
-          "arxiv_cats": [
-            "math.CO",
-            "math.DS"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-09T06:30:17Z",
-          "abstract": "Formal Lean 4 disproof of Erdős Problem 706 (`Erdos706.erdos_706` in google-deepmind/formal-conjectures). Refutes the polynomial bound L(r) ≤ r^C for finite planar distance graphs determined by r positive distances by establishing Haar rigidity for wild rotation-invariant probabi",
-          "theorem_names": [
-            "Erdos706.erdos_706"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "chromatic",
-            "coloring",
-            "erdos",
-            "erdős",
-            "polynomial",
-            "ring",
-            "spectral"
-          ],
-          "matched_repos": [
-            "erdos-723-projective-plane-kernels",
-            "erdos-132-distance-multiplicity-barriers",
-            "erdos-19-efl-linear-colorings",
-            "qudit-bohnenblust-hille-chromatic-tightness",
-            "affine-subspace-closure-rigidity",
-            "affine-subspace-factor1-rigidity"
-          ],
-          "top_repo_score": 11,
-          "priority_score": 110
         }
       ]
     },
@@ -3800,6 +3799,36 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "fff8b58037",
+          "date": "2026-12-09T14:55:58",
+          "message": "Add an integer formulation of the strong maximal-length bound (#7052)"
+        },
+        {
+          "sha": "2f91b3aec2",
+          "date": "2026-12-09T14:55:54",
+          "message": "feat(Paper/HallRatioConjecture): prove hallRatio_le_fractionalChromaticNumber (#7930)"
+        },
+        {
+          "sha": "db8e5c1c2b",
+          "date": "2026-12-09T14:55:51",
+          "message": "feat(Paper/MonochromaticQuantumGraph): prove eqSystem4_no_solution_nnreal_ge4 (#8930)"
+        },
+        {
+          "sha": "6440d56dcf",
+          "date": "2026-12-09T14:55:46",
+          "message": "feat(Wikipedia/Mersenne): prove sq_dvd_mersenne_iff_isWieferichPrime (#8251)"
+        },
+        {
+          "sha": "b4acff0c44",
+          "date": "2026-12-09T14:55:43",
+          "message": "feat(Wikipedia/MaximalPrimeGap): prove infinite_maximalPrimeGapIndex (#8250)"
+        },
+        {
+          "sha": "a995b32588",
+          "date": "2026-12-09T14:55:39",
+          "message": "feat(Wikipedia/EswarathasanLevineConjecture): prove harmonicNumDivisibleSet_two_empty (#8247)"
+        },
+        {
           "sha": "c7caec3044",
           "date": "2026-12-09T14:55:31",
           "message": "feat(OEIS/107247): prove known_prime_and_semiprimes (#7901)"
@@ -3808,36 +3837,6 @@
           "sha": "1ee6afc6e7",
           "date": "2026-12-09T14:55:27",
           "message": "feat(Wikipedia/Mahler32): prove mahler_conjecture.variants.consequence (#7900)"
-        },
-        {
-          "sha": "e4c9b25f9e",
-          "date": "2026-12-09T14:55:23",
-          "message": "fix(Books/BugeaudDistributionModuloOne): `problem_10_6_variant_1` is solved (#8255)"
-        },
-        {
-          "sha": "75c7a1bf59",
-          "date": "2026-12-09T14:55:19",
-          "message": "fix(GreensOpenProblems/35): `green_35.lower` is answered by Martin–O'Bryant (#8254)"
-        },
-        {
-          "sha": "dcd880fc70",
-          "date": "2026-12-09T14:55:14",
-          "message": "docs: add Bo Cowgill to AUTHORS (#7963)"
-        },
-        {
-          "sha": "6782bb5098",
-          "date": "2026-12-09T14:55:10",
-          "message": "Give simple spectra with a strict eigenvalue matching gap in every order at least three (#9001)"
-        },
-        {
-          "sha": "2b9f53eb34",
-          "date": "2026-12-09T14:55:05",
-          "message": "Bound the possible amplification gain for normal matrices of order four (#8999)"
-        },
-        {
-          "sha": "e5c9ba6e22",
-          "date": "2026-12-09T14:55:01",
-          "message": "Record amplification invariance for two spectra of at most three values (#8997)"
         }
       ]
     }
