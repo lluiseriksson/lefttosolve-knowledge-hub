@@ -1,0 +1,36 @@
+{
+  "id": "mo-99910",
+  "title": "algorithmic complexity of reducibility",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/99910",
+  "module": "OMAStatements.S_mo_99910",
+  "file": "statements/mo-99910.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-99910.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there an algorthm for determining if a finite dimentional complex representation of a finite group is reducible? If so are there estimates for time and space requiremnts? What about quantum algorithms.",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Fintype G] (n : ℕ)\n    (rho : G →* Matrix (Fin n) (Fin n) ℂ) (S : Set G), Subgroup.closure S = ⊤ →\n    ((0 < n ∧ ∀ W : Submodule ℂ (Fin n → ℂ), (∀ g : G, ∀ v ∈ W, Matrix.mulVec (rho g) v ∈ W) →\n        W = ⊥ ∨ W = ⊤) ↔\n      Module.finrank ℂ (commutantOf rho S) = 1)",
+  "solution": {
+    "problem_id": "mo-99910",
+    "handle": "LeGenAI",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234547",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T12:28:03.050648+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:44:11Z"
+}

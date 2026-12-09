@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-09T21:33:17Z` (Cycle #548). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-09T21:45:10Z` (Cycle #549). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (7070 enriched items)
+## Domain: `algebra_complexity_coding_info` (7080 enriched items)
 
 - **`arxiv-2011.09615`** (`pending` / `proof`, 2026-12-09) — Closed continuations of Riemann surfaces
   - Repos: `alphabeta-monadic-continuations-certificates-v2`, `quantum-entropic-metric-geometry`, `respaldo-riemann-prime-resolvent`, `downward-closed-delegation-certificates-v2` | Detail: `enriched/problems/arxiv-2011.09615.json`
@@ -60,7 +60,7 @@ Updated `2026-12-09T21:33:17Z` (Cycle #548). Each entry includes the Lean 4 theo
 - **`oeis-a203484.R1.H3`** (`step` / `proof`, 2026-12-09) — Step H3 of A203484: For n>=0, let n!^(3) = A202368(n+1) and, for 0<=m<=n, C^(3)(n,m) = n!^(3)/(m!^(3)*(n-m)!^(3)). The sequence gives triangle of numb
   - Repos: `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `extremal-polynomial-approximation-geometry`, `lovasz-theta-triangle-free-thresholds`, `quantum-k-polynomial-confinement` | Detail: `enriched/problems/oeis-a203484.R1.H3.json`
 
-## Domain: `analytic_number_theory_arithmetic` (4027 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (4034 enriched items)
 
 - **`arxiv-2011.09615`** (`pending` / `proof`, 2026-12-09) — Closed continuations of Riemann surfaces
   - Repos: `alphabeta-monadic-continuations-certificates-v2`, `quantum-entropic-metric-geometry`, `respaldo-riemann-prime-resolvent`, `downward-closed-delegation-certificates-v2` | Detail: `enriched/problems/arxiv-2011.09615.json`
@@ -109,7 +109,7 @@ Updated `2026-12-09T21:33:17Z` (Cycle #548). Each entry includes the Lean 4 theo
   - Repos: `direct-sum-spectral-fanout-memory-v2`, `iterated-sum-product-dimension-v2` | Detail: `enriched/problems/oeis-a002122.json`
   - Lean: `theorem main : a 485 < 0 ∧ ∀ n : ℕ, 485 < n → 0 ≤ a n`
 
-## Domain: `erdos_combinatorics_graphs` (2737 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2744 enriched items)
 
 - **`Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H4.R1.H1.R1.H4`** (`step` / `proof`, 2026-12-09) — Step H4 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H4.R1.H1
   - Repos: `erdos-107-happy-ending-chirotope-barriers`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H4.R1.H1.R1.H4.json`
@@ -155,7 +155,7 @@ Updated `2026-12-09T21:33:17Z` (Cycle #548). Each entry includes the Lean 4 theo
   - Repos: `hypercube-edge-khitting-q3-hierarchy`, `row-sums-method-not-theorem-v2`, `spectral-graph-extremal-geometry`, `hypercube-w4-single-edge-q5` | Detail: `enriched/problems/mo-471617.json`
   - Lean: `theorem main : ∀ (U : Type), StructureTheory U → False`
 
-## Domain: `general` (2478 enriched items)
+## Domain: `general` (2480 enriched items)
 
 - **`mo-162367`** (`pending` / `proof`, 2026-12-09) — Asymptotic comparison of $L^2$ sections versus generating sections
   - Repos: `global-ratio-monotonicity-von-mises-v2`, `convex-body-affine-volume-geometry`, `differential-spectral-isoperimetric-geometry`, `coding-theory-delsarte-ml-geometry` | Detail: `enriched/problems/mo-162367.json`
@@ -212,7 +212,7 @@ Updated `2026-12-09T21:33:17Z` (Cycle #548). Each entry includes the Lean 4 theo
   - Repos: `affine-subspace-even-quadratic`, `exact-complete-carlen-maas-depolarizing`, `jsp-000853-set-mappings`, `reflection-positivity-forgotten-order-v2` | Detail: `enriched/problems/mo-374585.json`
   - Lean: `theorem main :     (∀ {Sent : Type} (L : LogicSys Sent) (Tstar : Sent → Prop),       HBLData L Tstar → Consistent L Tstar → ¬ Complete L Tstar) ∧     (∀ {Sent : Type} (L : LogicSys`
 
-## Domain: `spectral_matrix_operator_pde` (4200 enriched items)
+## Domain: `spectral_matrix_operator_pde` (4208 enriched items)
 
 - **`arxiv-2011.09615`** (`pending` / `proof`, 2026-12-09) — Closed continuations of Riemann surfaces
   - Repos: `alphabeta-monadic-continuations-certificates-v2`, `quantum-entropic-metric-geometry`, `respaldo-riemann-prime-resolvent`, `downward-closed-delegation-certificates-v2` | Detail: `enriched/problems/arxiv-2011.09615.json`
@@ -274,7 +274,7 @@ Updated `2026-12-09T21:33:17Z` (Cycle #548). Each entry includes the Lean 4 theo
   - Repos: `curve-isoperimetric-csf-geometry`, `ising-hubbard-spectral-geometry`, `differential-spectral-isoperimetric-geometry`, `pde-spectral-energy-cfl-geometry` | Detail: `enriched/problems/arxiv-2104.05697.json`
   - Lean: `theorem main :     ∀ (R : Type) [CommRing R] (m : ℕ) (f : ℤ → R), (∀ l : ℤ, f (2 * m + 1 - l) = f l) →       ∀ t j : ℕ, j + 1 ≤ t / 2 →         ∑ v ∈ Finset.range t,             (c`
 
-## Domain: `yang_mills_lattice_qft` (592 enriched items)
+## Domain: `yang_mills_lattice_qft` (594 enriched items)
 
 - **`mo-14729`** (`pending` / `proof`, 2026-12-09) — Has the Lie group preserving a probability distribution been used in Bayesian statistics?
   - Repos: `matrix-isoperimetry-block-zeno-v2`, `classical-lie-gauge-matching-chasm`, `lie-lindblad-milnor-spin-parity`, `row-sums-method-not-theorem-v2` | Detail: `enriched/problems/mo-14729.json`

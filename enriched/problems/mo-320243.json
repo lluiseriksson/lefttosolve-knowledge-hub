@@ -1,0 +1,36 @@
+{
+  "id": "mo-320243",
+  "title": "Flat spherical orbifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/320243",
+  "module": "OMAStatements.S_mo_320243",
+  "file": "statements/mo-320243.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-320243.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is known about existence and classification of flat spherical orbifolds?.\nHere I mean orbifolds that admit a flat Riemannian metric (Euclidean orbifolds) and whose underlying topological space (their naive quotient space) is homeomorphic to an $n$-sphere.\n\nIn dimension $n = 2$ there is a classical classification (recalled e.g within table 1 of arXiv:1705.08431) listing, up to scale and isomorphism, the pillowcase orbifold and three more.\n\nIn higher dimensions it seems that potentially relevant results mostly come from branched covering theory. If we can realize the $n$-torus as a branched cover over the $n$-sphere such that the action of the group of deck transformations is smooth, then the corresponding homotopy quotient of the $n$-torus by the group of deck transformations should be a flat spherical orbifold. And for the action of the group of deck transformations to be smooth, it should be sufficient that the branching locus is smooth. I suppose.\n\nFor $n = 4$ there is a result in this direction in \n\n• Massimiliano Iori, Riccardo Piergallini, 4-manifolds as covers of the 4-sphere branched over non-singular surfaces, Geom. Topol. 6 (2002) 393-401 (arXiv:math/0203087)\n\nI keep …",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n →\n    ∃ Γ : Subgroup (EuclideanSpace ℝ (Fin n) ≃ᵢ EuclideanSpace ℝ (Fin n)),\n      (∀ K L : Set (EuclideanSpace ℝ (Fin n)), IsCompact K → IsCompact L →\n        {g : EuclideanSpace ℝ (Fin n) ≃ᵢ EuclideanSpace ℝ (Fin n) |\n          g ∈ Γ ∧ ((fun x => g x) '' K ∩ L).Nonempty}.Finite) ∧\n      Nonempty (Quot (fun x y : EuclideanSpace ℝ (Fin n) => ∃ g ∈ Γ, g x = y) ≃ₜ\n        Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)",
+  "solution": {
+    "problem_id": "mo-320243",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity3",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234604",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T12:33:58.285018+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:44:06Z"
+}

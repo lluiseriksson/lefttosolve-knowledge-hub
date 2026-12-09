@@ -1,0 +1,37 @@
+{
+  "id": "mo-103950",
+  "title": "Linear ODEs in a locally convex vector space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/103950",
+  "module": "OMAStatements.S_mo_103950",
+  "file": "statements/mo-103950.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-103950.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a complete, locally convex, Hausdorff topological vector space over $\\mathbb{C}$. Let $J \\subset \\mathbb{R}$ be an open interval. Consider the space $M = C^\\infty(J,X)$ of smooth functions from $J$ into $X$, with the usual topology of uniform convergence of functions and all their derivatives on compact subsets of $J$. In particular, $M$ is a topological module over the Fr\\'{e}chet algebra $C^\\infty(J)$ of smooth complex-valued functions on $J$, where the module action in pointwise multiplication. I prefer to think of $M$ as sections of the trivial vector bundle over $J$ with fiber $X$ at each $t \\in J$. As such, I will use the notation $M_t$ to denote this fiber, which is isomorphic to $X$.\n\nBy a connection on $M$, I mean a continuous complex linear map $\\nabla: M \\to M$ such that\n$$ \\nabla(f\\cdot m) = f'\\cdot m + f\\cdot \\nabla(m), \\qquad \\forall f\\in C^\\infty(J), m \\in M. $$ I will say the connection is integrable if for every $t \\in J$ and every $m_t \\in M_t$, there is a unique $m \\in M$ with $\\nabla m = 0$ and $m(t) = m_t$. I will say an integrable connection is topologically integrable if the association $m_t \\mapsto m$ is a continuous linear map $\\iota_t: M_t \\to …",
+  "lean": "theorem main : ∀ (X : Type*) [AddCommGroup X] [UniformSpace X] [IsUniformAddGroup X]\n    [Module ℝ X] [Module ℂ X] [IsScalarTower ℝ ℂ X]\n    [ContinuousSMul ℝ X] [ContinuousSMul ℂ X]\n    [T2Space X] [CompleteSpace X] [LocallyConvexSpace ℝ X]\n    (J : Set ℝ) (_hJ : IsOpen J) (_hinterval : Set.OrdConnected J)\n    (A : Curves J X → Curves J X) (_hA : IsConnection J A),\n    (IsIntegrable J A → IsTopologicallyIntegrable J A) ∧\n    (IsTopologicallyIntegrable J A → ∀ t ∈ J,\n      ∃ (ι : X → Curves J X) (G : Curves J X ≃ₜ Curves J X),\n        IsSolutionOperator J A t ι ∧ IsModuleIsomorphism J G ∧\n        ∀ (m : Curves J X) (s : ℝ), s ∈ J →\n          (G m).val s = (ι (m.val s)).val s)",
+  "solution": {
+    "problem_id": "mo-103950",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179715",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T12:13:31.241987+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:44:24Z"
+}

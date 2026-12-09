@@ -1,0 +1,37 @@
+{
+  "id": "mo-489833",
+  "title": "Does every compact metric space admit a finite contracting family of maps?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/489833",
+  "module": "OMAStatements.S_mo_489833",
+  "file": "statements/mo-489833.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489833.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a metric space. A collection $\\mathcal F$ of maps $X\\to X$ (not necessarily continuous) is called contracting if\n\n$$\\forall \\varepsilon>0\\ \\exists n\\in\\mathbb N\\ \\forall f_1,\\dots,f_n\\in\\mathcal F: \\operatorname{diam}(f_{1}\\circ\\dots \\circ f_{n}(X))<\\varepsilon.$$\n\nQuestion:\nDoes there exist for every compact metric space $X$ without isolated points a finite contracting family $\\mathcal F$, such that $X=\\bigcup \\{f(X): f\\in\\mathcal F\\}$?\n\nNote that e.g. if $X$ is assumed to be zero-dimensional, the answer is positive, since then $X$ is homeomorphic to the Cantor set and then $\\mathcal F$ can be just formed by two continuous maps. Similarly for $X=[0,1]^n$ the answer is positive with a suitable family of two continuous maps. However, it can be quite simply argued that for a non-locally connected continuum $X$, the collection $\\mathcal F$ can not consists of continuous maps only.\n\nSome related links can be found below.\n\nIs each Peano continuum a topological fractal?\n\nIs the simple closed curve a topological fractal with two witnessing maps?\n\nhttps://www.sciencedirect.com/science/article/pii/S0960077924014000\n\nhttps://arxiv.org/abs/2209.15394",
+  "lean": "theorem main : ∀ (X : Type) [MetricSpace X] [CompactSpace X],\n    (∀ x : X, (nhdsWithin x {x}ᶜ).NeBot) →\n    ∃ k : ℕ, ∃ f : Fin k → X → X, Contracting f ∧ (⋃ i, Set.range (f i)) = Set.univ",
+  "solution": {
+    "problem_id": "mo-489833",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234628",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T12:41:19.014875+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:44:00Z"
+}

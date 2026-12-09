@@ -1,0 +1,36 @@
+{
+  "id": "mo-377934",
+  "title": "An overcomplex of the Cartan model in equivariant cohomology?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/377934",
+  "module": "OMAStatements.S_mo_377934",
+  "file": "statements/mo-377934.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377934.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given any graded vector space $V^\\bullet$ and any degree 1 linear operator $d\\colon V^\\bullet\\to V^{\\bullet+1}$, one gets a complex $(\\ker(d^2),d)$. Moreover, if $V^\\bullet$ is a graded algebra and $d$ is a graded derivation, then $\\ker(d^2)$ is also a subalgebra, and so $(\\ker(d^2),d)$ is a dgca.\n\nIf we now consider a smooth manifold $M$ with an action of a compact connected Lie group $G$ with Lie algebra $\\mathfrak{g}$, we can then consider the graded commutative algebra\n$$\n\\Omega^\\bullet_{dR}(M)\\otimes S^\\bullet[\\mathfrak{g}^\\ast[-2]]\n$$\nand the Cartan equivariant differential\n$$\nd_G= d_{dR}\\otimes \\mathrm{id}+ i_{\\alpha}\\otimes u^\\alpha\n$$\nwhere $\\{e_\\alpha\\}$ is a linear basis of $\\mathfrak{g}$, the $u^\\alpha$ are the dual coordinates placed in degree 2, an $i_\\alpha$ is the contraction operator on $\\Omega^\\bullet_{dR}(M)$ associated with the vector field $X_\\alpha$ corresponding to the infinitesimal action of $e_\\alpha$. A simple and classical computation shows that the square of $d_G$ is the Euler vector field-type operator\n$$\n(d_G)^2= u^\\alpha e_\\alpha \n$$\nwhere the $e_\\alpha$-action on $\\Omega^\\bullet_{dR}(M)\\otimes S^\\bullet[\\mathfrak{g}^\\ast[-2]]$ is the …",
+  "lean": "theorem main : ∀ (n : ℕ) (L : Type) [LieRing L] [LieAlgebra ℝ L]\n    (b : Module.Basis (Fin n) ℝ L),\n    (∀ f : MvPolynomial (Fin n) ℝ, ∑ α, X α * coadDer b α f = 0) ∧\n    ((∀ (f : MvPolynomial (Fin n) ℝ) (α : Fin n), coadDer b α f = 0) ↔\n      ∀ x y : L, ⁅x, y⁆ = 0)",
+  "solution": {
+    "problem_id": "mo-377934",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234724",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T12:47:54.297482+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:43:56Z"
+}

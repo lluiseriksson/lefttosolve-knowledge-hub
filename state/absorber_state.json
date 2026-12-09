@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 548,
-  "last_cycle_utc": "2026-12-09T21:33:17Z",
-  "last_total_solved": 53306,
+  "cycles_run": 549,
+  "last_cycle_utc": "2026-12-09T21:45:10Z",
+  "last_total_solved": 53313,
   "last_by_outcome": {
     "open": 3093,
     "pending": 18130,
     "misstated": 1927,
     "known": 8635,
     "warmup": 82,
-    "step": 21439
+    "step": 21446
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -4438,6 +4438,7 @@
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R2.H1",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R2.H2",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R3.H1",
+    "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R3.H1.R1.H1.R1.H1",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R3.H1.R1.H2.R1.H2.R1.H1",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R3.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R3.H1.R2.H1",
@@ -17741,9 +17742,15 @@
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H1.R1.H2.R2.H3",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H1.R1.H2.R2.H4",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H1",
+    "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H1",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H2",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H3",
+    "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4",
+    "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1.H1",
+    "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1.H2",
+    "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1.H3",
+    "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.R1.H4",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H2",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H3",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H1.R1.H1.R1.H3.R1.H1",
@@ -53784,21 +53791,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 449,
-      "utc": "2026-12-08T00:02:53Z",
-      "total_solved": 49763,
-      "new_absorbed": 32,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 16529,
-        "misstated": 1927,
-        "known": 8468,
-        "warmup": 82,
-        "step": 19664
-      }
-    },
-    {
       "cycle": 450,
       "utc": "2026-12-08T00:19:57Z",
       "total_solved": 49784,
@@ -55281,6 +55273,21 @@
         "known": 8635,
         "warmup": 82,
         "step": 21439
+      }
+    },
+    {
+      "cycle": 549,
+      "utc": "2026-12-09T21:45:10Z",
+      "total_solved": 53313,
+      "new_absorbed": 7,
+      "enriched_now": 22,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 18130,
+        "misstated": 1927,
+        "known": 8635,
+        "warmup": 82,
+        "step": 21446
       }
     }
   ]

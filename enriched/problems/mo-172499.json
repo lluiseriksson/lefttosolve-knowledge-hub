@@ -1,0 +1,36 @@
+{
+  "id": "mo-172499",
+  "title": "All solutions to a set of integral equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/172499",
+  "module": "OMAStatements.S_mo_172499",
+  "file": "statements/mo-172499.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-172499.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like a better understanding of the set of pairs $(f_1,f_2)$ of functions $[0,1] \\times [0,1] \\to [0,1]$ which satisfy the following conditions:\n\n• For all $y \\in [0,1]$, $f_1(x,y) \\geq f_1(x',y) \\Leftrightarrow x>x'$. For all $x \\in [0,1]$, $f_2(x,y) \\geq f_2(x,y') \\Leftrightarrow y>y'$.\n\n• $f_1(x,y)+f_2(x,y) = 1$, for all $(x,y) \\in [0,1] \\times [0,1]$\n\n• $f_1(x,y)=f_2(y,x)$ for all $(x,y) \\in [0,1] \\times [0,1]$\n\n• Due to monotonicity (Condition 1), the functions $f_1$ and $f_2$ are integrable. Now define\n$$p_1(x,0) = xf_1(x,0) - \\int_0^x f_1(t,0) dt,$$ \n$$p_2(0,y) = yf_2(0,y) - \\int_0^y f_2(0,t) dt,$$\n$$p_1(x,y) = p_1(x,0) + xf_1(x,y) - \\int_0^x f_1(t,y) dt,$$\n$$p_2(x,y) = p_2(0,y) + yf_2(x,y) - \\int_0^y f_2(x,t) dt.$$\n\nThen for all $(x,y) \\in [0,1] \\times [0,1]$, $p_1(x,y)+p_2(x,y)=0$.\n\n Example: Let $\\alpha \\geq 0$. For $x \\geq y$, let\n $$f_1(x,y) = (1/2)+(1/2)(x^\\alpha-y^\\alpha)$$\n $$f_2(x,y) = (1/2)-(1/2)(x^\\alpha-y^\\alpha)$$\n For $x < y$, let\n $$f_1(x,y) = (1/2)-(1/2)(y^\\alpha-x^\\alpha)$$\n $$f_2(x,y) = (1/2)+(1/2)(y^\\alpha-x^\\alpha)$$\n Then $(f_1,f_2)$ satisfy the conditions.",
+  "lean": "theorem main : ∀ g : ℝ → ℝ → ℝ, Allocation g → (Balanced g ↔\n    (∀ x ∈ unitInterval, ∀ y ∈ unitInterval, y < x → g x y = g x 0 + g 1 y - g 1 0) ∧\n    (∀ x ∈ unitInterval, (∫ t in 0..x, g t 0) = ∫ t in 0..x, (g 1 0 - g 1 t)))",
+  "solution": {
+    "problem_id": "mo-172499",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142704",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T12:09:29.435636+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:44:26Z"
+}

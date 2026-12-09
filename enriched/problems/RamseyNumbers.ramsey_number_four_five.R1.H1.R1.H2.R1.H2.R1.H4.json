@@ -1,0 +1,36 @@
+{
+  "id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4",
+  "title": null,
+  "source": null,
+  "kind": "step",
+  "category": null,
+  "fields": [],
+  "tags": [],
+  "difficulty": null,
+  "fame": null,
+  "points": 1,
+  "ref": null,
+  "module": "OMAReductions.R_RamseyNumbers_ramsey_number_four_five_R1_H1_R1_H2_R1_H2_R1",
+  "file": null,
+  "line": null,
+  "proofFile": "proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4.lean",
+  "parent": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2",
+  "reduction": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1",
+  "statement": "∀ p ∈ ([(6,3136),(6,6208)] : List (ℕ × ℕ)), ∀ rows : Fin p.1 → Fin 16 → Bool,\n    ∃ (c : Bool) (s : Finset (Fin p.1)) (t : Finset (Fin 16)),\n      s.card + t.card = (if c then 4 else 5) ∧\n      (∀ i ∈ s, ∀ j ∈ s, i < j → p.2.testBit (j.val * (j.val - 1) / 2 + i.val) = c) ∧\n      (∀ i ∈ t, ∀ j ∈ t, i < j →\n        (0xcb94e332f53ae143a3b6933356490b : ℕ).testBit (j.val * (j.val - 1) / 2 + i.val) = c) ∧\n      ∀ i ∈ s, ∀ j ∈ t, rows i j = c",
+  "lean": "",
+  "solution": {
+    "problem_id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H2.R1.H4",
+    "handle": "cole-dexter",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/56828#closed",
+    "points": 1,
+    "contributors": [
+      "cole-dexter"
+    ],
+    "created_at": "2026-11-29T07:06:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:44:50Z"
+}
