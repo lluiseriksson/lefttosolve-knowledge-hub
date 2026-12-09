@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a070961",
+  "title": "A070961: a(n) = Card{ k<=n | bigomega(k) != bigomega(n) }.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 24,
+  "points": 24,
+  "ref": "https://oeis.org/A070961",
+  "module": "OMAStatements.S_oeis_a070961",
+  "file": "statements/oeis-a070961.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a070961.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: lim (+) n ->infinity a(n)/n = 1 and lim (-) n ->infinity a(n)/n = 0,7....",
+  "lean": "theorem main :\n    Filter.limsup (fun n : ℕ => (a n : ℝ) / n) Filter.atTop = 1 ∧\n      Filter.liminf (fun n : ℕ => (a n : ℝ) / n) Filter.atTop ∈ Set.Ico (7 / 10 : ℝ) (8 / 10)",
+  "solution": {
+    "problem_id": "oeis-a070961",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228893",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-09T04:10:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:20:48Z"
+}

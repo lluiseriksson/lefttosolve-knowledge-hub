@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2108.00326",
+  "title": "On the smallest area $n-1$-gon containing a convex $n$-gon",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2108.00326",
+  "module": "OMAStatements.S_arxiv_2108_00326",
+  "file": "statements/arxiv-2108.00326.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2108.00326.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that for every $n\\ge 6$, every unit area convex $n$ - gon is contained in a $(n-1)$ - gon of area no greater than $1+\\tan(2π/n)\\sec(π/n)/n$.\n\nWe prove that every unit area convex pentagon is contained in a convex quadrilateral of area no greater than $3/\\sqrt{5}$, and that every unit area convex hexagon is contained in a convex pentagon of area no greater than $7/6$. Both results are tight as the case of the regular pentagon (hexagon) shows. We conjecture that for every $n\\ge 6$, every unit area convex $n$ - gon is contained in a $(n-1)$ - gon of area no greater than $1+\\tan(2π/n)\\sec(π/n)/n$.",
+  "lean": "theorem main : ∀ n : ℕ, 6 ≤ n →\n    ∀ S : Finset (EuclideanSpace ℝ (Fin 2)), IsVertexSet n S →\n      MeasureTheory.volume (convexHull ℝ (S : Set (EuclideanSpace ℝ (Fin 2)))) = 1 →\n      ∃ T : Finset (EuclideanSpace ℝ (Fin 2)), IsVertexSet (n - 1) T ∧\n        convexHull ℝ (S : Set (EuclideanSpace ℝ (Fin 2))) ⊆\n          convexHull ℝ (T : Set (EuclideanSpace ℝ (Fin 2))) ∧\n        MeasureTheory.volume (convexHull ℝ (T : Set (EuclideanSpace ℝ (Fin 2)))) ≤\n          ENNReal.ofReal (bound n)",
+  "solution": {
+    "problem_id": "arxiv-2108.00326",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231402",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-09T04:10:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:20:24Z"
+}

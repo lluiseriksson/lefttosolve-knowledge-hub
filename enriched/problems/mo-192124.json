@@ -1,0 +1,36 @@
+{
+  "id": "mo-192124",
+  "title": "Telescoping series for $\\zeta(s)$, question about the basic ideas and a specific series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/192124",
+  "module": "OMAStatements.S_mo_192124",
+  "file": "statements/mo-192124.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-192124.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are many known telescoping series that enable analytic continuation of $\\sum _n \\frac {1}{n^{s}}$ into a variety of domains, however they seem to all be derived from two basic ideas: \n\n1) The algebraic fact that $A-B+C-D+E-\\dots=A+B+C+D+E+\\dots-2\\,(B+D+\\dots)$ giving the Dirichlet $\\eta$ series: $$\\displaystyle \\zeta(s) = \\frac{1}{1-2^{1-s}}\\sum_{n=1}^\\infty \\frac{(-1)^{n-1}}{n^s}, \\qquad \\Re(s) \\gt 0$$\n\n2) Subtracting an integral corresponding to a sum and then breaking the integral into integrals over subintervals like $\\sum _n \\frac{1}{n^{s}} - {1\\over s-1} \\;=\\; \\sum _n \\Big({1\\over n^s} - \\int_n^{n+1}{dx\\over x^s}\\Big)$ giving:\n\n$$\\displaystyle \\zeta(s) = \\frac{1}{(s-1)} \\left(1+\\sum _{n=1}^{\\infty } \\left( {\\frac {s-1-n}{n^{s}}} + \\frac{n+1}{(n+1)^s}\\right) \\right), \\qquad \\Re(s) \\gt 0$$\n\nQ1: Are there any more of these basic ideas to derive telescoping series for $\\zeta(s)$?\n\nFrom these two basic versions, many different ones can be derived (examples here, here, here and here). I experimented quite a bit with combining the different versions and searched for the one with (imo) the highest 'symmetry' in the series component. In the end I found this …",
+  "lean": "theorem main :\n    (∀ s : ℂ, -1 < s.re → s ≠ 1 →\n      Summable (fun n : ℕ => ‖symmetricTerm s n‖) ∧\n      Summable (fun n : ℕ => ‖trapezoidTerm s n‖) ∧\n      riemannZeta s =\n        (s + (s + 1) / (2 : ℂ) ^ s + ∑' n : ℕ, symmetricTerm s n) / (2 * (s - 1)) ∧\n      riemannZeta s = 1 / (s - 1) + 1 / 2 + ∑' n : ℕ, trapezoidTerm s n) ∧\n    (∀ s : ℂ, s ≠ 1 →\n      Summable (fun n : ℕ => ‖hasseTerm s n‖) ∧\n      riemannZeta s = (∑' n : ℕ, hasseTerm s n) / (s - 1))",
+  "solution": {
+    "problem_id": "mo-192124",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226013",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T04:07:47.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:20:26Z"
+}

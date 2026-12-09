@@ -1,0 +1,36 @@
+{
+  "id": "mo-317678",
+  "title": "Simple group with central extension by Prüfer group and an automorphism of infinite order",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/317678",
+  "module": "OMAStatements.S_mo_317678",
+  "file": "statements/mo-317678.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-317678.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Do you know of any perfect group $G$ such that \n\n1) $Z(G)$ is a Prüfer $p$-group for some prime $p$\n\n2) $G/Z(G)$ is infinite simple (or a direct product of infinitely many finite simple groups)\n\n3) there is an automorphism $\\alpha$ of $G$ acting on $Z(G)$ as an automorphism of infinite order.\n\nI can construct a group with the first two properties, but I cannot impose the third property.",
+  "lean": "theorem main :\n    ∃ (G : Type) (group : Group G),\n      letI := group\n      commutator G = ⊤ ∧\n        (∃ p : ℕ, p.Prime ∧ Nonempty (Subgroup.center G ≃* Multiplicative (pruefer p))) ∧\n        ((Infinite (G ⧸ Subgroup.center G) ∧ IsSimpleGroup (G ⧸ Subgroup.center G)) ∨\n          isInfiniteProductOfFiniteSimpleGroups (G ⧸ Subgroup.center G)) ∧\n        ∃ α : MulAut G, ∀ m : ℕ, 0 < m →\n          ∃ z : Subgroup.center G, (α ^ m) (z : G) ≠ (z : G)",
+  "solution": {
+    "problem_id": "mo-317678",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228908",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T04:07:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:20:05Z"
+}

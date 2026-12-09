@@ -1,0 +1,36 @@
+{
+  "id": "mo-311670",
+  "title": "Is there anything against this function j being injective?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/311670",
+  "module": "OMAStatements.S_mo_311670",
+  "file": "statements/mo-311670.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311670.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Language (first order logic with equality \"$=$\" and membership \"$\\in$\", and constant symbol \"$j$\")\n\nAxiom: ID axioms +\n\nThere exists a set $A$, such that:\n\n• Field: $\\forall x \\in j \\ \\exists a \\in A \\ \\exists b \\subseteq A (x=\\langle a,b \\rangle)$\n\n$$\\text{Define: } j(a)=b \\iff \\exists x \\in j \\ (x=\\langle a,b \\rangle)$$\n\n• Extensionality: $\\forall a,b \\in A \\ [\\forall x (x \\in j(a) \\leftrightarrow x \\in j(b)) \\rightarrow j(a)=j(b)]$\n\n• Functionality: $\\forall a \\in A \\ \\exists ! b \\ (j(a)=b)$\n\n• Functional singletons: $\\forall a \\in A \\ \\exists b \\ (b=\\{a\\} \\wedge \\exists k \\in A (j(k)=b))$\n\n• Functional complements: $\\forall a \\in A \\ \\exists a' \\ (a'=\\{x \\in A| x \\not \\in j(a)\\} \\wedge \\exists k \\in A (j(k)=a'))$\n\n• Functional binary union: $\\forall a,b \\in A \\ \\exists u \\ (u=j(a) \\cup j(b) \\wedge \\exists k \\in A (j(k) = u))$\n\n• Functional set Union: $\\forall x \\in A \\ \\exists y \\ ( y=\\{z| \\exists m \\in j(x) (z \\in j(m))\\} \\wedge \\exists k \\in A (j(k)=y) )$\n\n• Functional unordered relative products:\n$$\\forall x,y \\in A \\ \\exists z \\\\ (z=\\{m| \\exists k,l,a,b,c \\ ( k \\in j(x) \\wedge l \\in j(y) \\wedge j(k)=\\{a,c\\} \\wedge j(l)=\\{c,b\\} \\wedge j(m)=\\{a,b\\}) \\} \\wedge \\exists k \\in A …",
+  "lean": "theorem main :\n    ∃ (M : Type) (mem : M → M → Prop) (j A : M),\n      (∃ a : M, mem a A) ∧\n      FieldProp mem j A ∧\n      ExtProp mem j A ∧\n      FuncProp mem j A ∧\n      SingletonsProp mem j A ∧\n      ComplementsProp mem j A ∧\n      BinUnionProp mem j A ∧\n      SetUnionProp mem j A ∧\n      UnordRelProdProp mem j A ∧\n      InjectiveOnA mem j A",
+  "solution": {
+    "problem_id": "mo-311670",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231191",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T03:59:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:21:06Z"
+}

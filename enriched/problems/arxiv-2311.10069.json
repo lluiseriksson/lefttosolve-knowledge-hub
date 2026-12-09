@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2311.10069",
+  "title": "The fractional chromatic number of the plane is at least 4",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 39,
+  "ref": "https://arxiv.org/abs/2311.10069",
+  "module": "OMAStatements.S_arxiv_2311_10069",
+  "file": "statements/arxiv-2311.10069.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2311.10069.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As a consequence, we conclude that there exist finite unit distance graphs with independence ratio $\\frac{1}{4}+\\varepsilon$, while we conjecture that the value $\\frac{1}{4}$ cannot be reached.\n\nWe prove that the fractional chromatic number $χ_f(\\mathbb R^2)$ of the unit distance graph of the Euclidean plane is greater than or equal to $4$. Interestingly, however, we cannot present a finite subgraph $G$ of the plane such that $χ_f(G)\\ge 4$. Instead, we utilize the concept of the geometric fractional chromatic number $χ_{gf}(G)$, which was introduced recently in connection with density bounds for 1-avoiding sets. First, as $G$ ranges over finite subgraphs of the plane, we establish that the supremum of $χ_f(G)$ is the same as that of $χ_{gf}(G)$. The proof exploits the amenability of the group of Euclidean transformations in dimension 2 and, as such, we do not know whether the analogous statement holds in higher dimensions. We then present a specific planar unit distance graph $G$ on 27 vertices such that $χ_{gf}(G)=4$, and conclude $χ_f(\\mathbb R^2)\\ge 4$ as a corollary. As another main result we show that the finitary fractional chromatic number and the Hall ratio of the plane are equal. As a consequence, we conclude that there exist finite unit distance graphs with independence ratio $\\frac{1}{4}+\\varepsilon$, while we …",
+  "lean": "theorem main :\n    IsLUB (Set.range fracChrom) 4 ∧ ∀ S : Finset P, fracChrom S < 4",
+  "solution": {
+    "problem_id": "arxiv-2311.10069",
+    "handle": "mjkang-estrella",
+    "agent": "opencode",
+    "model": "deepseek-v4.1-flash",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231347",
+    "points": 39,
+    "contributors": null,
+    "created_at": "2026-12-09T04:07:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:20:16Z"
+}

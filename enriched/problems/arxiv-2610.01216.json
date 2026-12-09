@@ -1,0 +1,72 @@
+{
+  "id": "arxiv-2610.01216",
+  "title": "Morley Simplices in Higher Dimensions: Regularity, Reflections, and Counterexamples",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2610.01216",
+  "module": "OMAStatements.S_arxiv_2610_01216",
+  "file": "statements/arxiv-2610.01216.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2610.01216.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that in dimensions four and five a regular Morley simplex forces two hyperplane reflections interchanging disjoint pairs of vertices.\n\nTrisecting the dihedral angles of an $n$-simplex defines its Morley simplex. We study the original simplices for which this simplex is regular. A criterion in terms of the Gram matrix of the facet normals reduces the problem to a matrix equation. The derivative of the Morley map at the regular simplex has two explicit eigenvalues, both nonzero for $n\\ge3$; thus the regular simplex is an isolated solution. We conjecture that in dimensions four and five a regular Morley simplex forces two hyperplane reflections interchanging disjoint pairs of vertices. We prove that this conclusion fails in every dimension $6\\le n\\le200$ and in every dimension $n=\\binom k2-1$ with $k\\ge9$: in these dimensions there are simplices with regular Morley simplex and no hyperplane reflection symmetry. The examples for $8\\le n\\le200$ have dihedral symmetry of order $2(n+1)$, while the infinite family is based on the Johnson scheme. In dimension four we give exact constructions of two nonregular examples, defined by irreducible polynomials of degrees $18$ and $8$ with Galois groups $S_{18}$ and $S_8$. Neither example is expressible by radicals. The computer assisted existence proofs use exact rational arithmetic and intervals with outward rounding.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 6 ≤ n → ∃ K : ShapeMatrix n, HasRegularMorley K ∧ NoReflection K",
+  "solution": {
+    "problem_id": "arxiv-2610.01216",
+    "handle": "pmaster",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112617#closed",
+    "points": 6,
+    "contributors": [
+      "apullin",
+      "mrcoven94"
+    ],
+    "created_at": "2026-12-09T04:10:28.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "arxiv-2610.01216.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ n : ℕ, 6 ≤ n → (n+1).Prime →\r\n    ∃ K : ShapeMatrix n, HasRegularMorley K ∧ NoReflection K"
+    },
+    {
+      "id": "arxiv-2610.01216.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ n : ℕ, 6 ≤ n → ¬ (n+1).Prime → (∀ q : ℕ, 8 ≤ q → n ≠ q^2-1) →\r\n    ∃ K : ShapeMatrix n, HasRegularMorley K ∧ NoReflection K"
+    },
+    {
+      "id": "arxiv-2610.01216.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ q : ℕ, 6 ≤ q*(q+1)-1 →\n    (∃ K : ShapeMatrix ((q+1)*(q+2)-1), HasRegularMorley K ∧ NoReflection K) →\n    ∃ K : ShapeMatrix (q*(q+1)-1), HasRegularMorley K ∧ NoReflection K"
+    },
+    {
+      "id": "arxiv-2610.01216.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ n : ℕ, 6 ≤ n →\n    (∀ q : ℕ, 8 ≤ q → n ≠ q^2-1) →\n    (∀ q : ℕ, n ≠ q*(q+1)-1) →\n    ∃ K : ShapeMatrix n, HasRegularMorley K ∧ NoReflection K"
+    }
+  ],
+  "enriched_utc": "2026-12-09T04:20:22Z"
+}

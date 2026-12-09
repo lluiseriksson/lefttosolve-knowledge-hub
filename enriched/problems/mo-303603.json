@@ -1,0 +1,36 @@
+{
+  "id": "mo-303603",
+  "title": "Parametric distances on product spaces of measures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/303603",
+  "module": "OMAStatements.S_mo_303603",
+  "file": "statements/mo-303603.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303603.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Disclaimer: Please excuse my loose language. I'm neither an expert in geometry nor probability. Please ask for clarification if something appears unclear or awkward to you.\n\nLet $X$ be a topological space (you may assume $X$ is compact) and $\\mathcal C_b(X)$ be the space of bounded continuous functions on $X$. Finally, let $\\mathcal P(X)$ be the set of probability measures on $X$.\nFor a fixed subset $\\mathcal F \\subseteq \\mathcal C_b(X^2)$, define the mapping \n$ d_{\\mathcal F}: \\mathcal P(X) \\times \\mathcal P(X) \\rightarrow \\mathbb R \\cup \\{+\\infty\\}$, by\n\n$$\nd_{\\mathcal F}(\\mu,\\nu) := \\sup_{f \\in \\mathcal F}\\mathbb E_{(x,y) \\sim \\mu \\otimes \\nu}[f(x,y)].\n$$ \nI wish to find choices for $\\mathcal F \\subseteq \\mathcal C_b(X^2$) for which $d_{\\mathcal F}$ is a metric on $\\mathcal P(X)$.\n\nExample: Let $\\mathcal U = \\mathcal C_b(X) \\cap \\operatorname{Lip}_1(X)$ be the space of bounded $1$-Lipschitz continuous functions on $X$ and take $\\mathcal F_1 := \\{\\operatorname{grad}(u)| u \\in \\mathcal U\\}$, where $\\operatorname{grad}(u): X \\times X \\rightarrow \\mathbb R$ is defined by $\\operatorname{grad}(u)(x, y) := u(x) - u(y)$. Then\n$$d_{\\mathcal F_1}(\\mu,\\nu) = W_1(\\mu,\\nu) := \\sup_{u \\in …",
+  "lean": "theorem main : ∀ (X : Type) [MetricSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X],\n    IsMetricOn (dF (FTV X)) ∧ IsMetricOn (dF (FBL X)) ∧\n    (∀ (μ : ProbabilityMeasure X) (ν : ℕ → ProbabilityMeasure X),\n      Tendsto (fun n => dF (FTV X) μ (ν n)) atTop (𝓝 0) → Tendsto ν atTop (𝓝 μ)) ∧\n    (∀ (μ : ProbabilityMeasure X) (ν : ℕ → ProbabilityMeasure X),\n      Tendsto (fun n => dF (FBL X) μ (ν n)) atTop (𝓝 0) ↔ Tendsto ν atTop (𝓝 μ)) ∧\n    (∀ μ : ProbabilityMeasure X, dF (FTV X) μ μ = 0 ∧ dF (FBL X) μ μ = 0 ∧\n      ∀ ν : ProbabilityMeasure X, ν ≠ μ → 0 < dF (FTV X) μ ν ∧ 0 < dF (FBL X) μ ν)",
+  "solution": {
+    "problem_id": "mo-303603",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231323",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T04:07:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:20:35Z"
+}

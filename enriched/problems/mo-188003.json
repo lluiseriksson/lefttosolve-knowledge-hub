@@ -1,0 +1,36 @@
+{
+  "id": "mo-188003",
+  "title": "Cell(J) vs Cof(J) in $\\text{sSet}_{\\text{Quillen}}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/188003",
+  "module": "OMAStatements.S_mo_188003",
+  "file": "statements/mo-188003.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-188003.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "consider sSet equipped with its Quillen model structure $\\text{sSet}_{\\text{Quillen}}$, we know that a trivial cofibration is a retract of a transfinite composition of pushouts of horn inclusions. I wonder if we can cancel the retraction without enlarging the set of generators (i.e. the horn inclusions). In other words I suspect that any trivial cofibration is actually a transfinite composition of pushouts of horn inclusions. Can someone shed some light on this \"conjecture\" ?\n\nThanks",
+  "lean": "theorem main : ∀ (X Y : SSet.{u}) (f : X ⟶ Y),\n    (SSet.anodyneExtensions f →\n      MorphismProperty.transfiniteCompositions.{u} SSet.modelCategoryQuillen.J.pushouts f)",
+  "solution": {
+    "problem_id": "mo-188003",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227749",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T04:07:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:20:53Z"
+}

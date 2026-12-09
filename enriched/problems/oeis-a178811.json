@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a178811",
+  "title": "A178811: The smallest integer that begins the longest run of consecutive integers with the prime signature of A025487(n).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A178811",
+  "module": "OMAStatements.S_oeis_a178811",
+  "file": "statements/oeis-a178811.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a178811.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Jon E. Schoenfield, Dec 02 2023: a(16) = 3302209375 = 5^5 * 1056707. (3302209376 = 2^5 * 103194043, 3302209377 = 3^5 * 13589339.) No run of four consecutive integers of the form p^5 * q with p,q distinct primes can exist: one of the two even numbers would be 32*q and the other would be 2*p^5, and they would differ by 2, yielding either (1) 2*p^5 + 2 = 32*q -> p^5 + 1 = 16*q -> (p^4 - p^3 + p^2 - p + 1)*(p+1) = 16*q, so p+1 = 16, but then p = 15 would not be a prime, or (2) 2*p^5 - 2 = 32*q -> p^5 - 1 = 16*q -> (p^4 + p^3 + p^2 + p + 1)*(p-1) = 16*q, so p-1 = 16, so p = 17, but then the odd number between 2*p^5 and 32*q would be 2*17^5 - 1 = 2839713 = 3 * 37 * 25583 (which would not have the required prime signature). a(17) <= 921198089181020748838245 (which starts a run of seven consecutive integers of the form p^3*q*r; no run of eight or more can exist, as any set of eight consecut",
+  "lean": "theorem main :\n    ∀ m : ℕ, IsProdPrimorials m → IsPowerful m →\n      ∀ x : ℕ, 1 ≤ x → ¬ (sig x = sig m ∧ sig (x + 1) = sig m)",
+  "solution": {
+    "problem_id": "oeis-a178811",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231429",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-09T04:10:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:19:55Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-374964",
+  "title": "Singularity of reproducing kernel for elliptic operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/374964",
+  "module": "OMAStatements.S_mo_374964",
+  "file": "statements/mo-374964.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374964.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M,g)$ be a smooth compact Riemannian manifold and dimension $2$, $\\Gamma$ a smooth vector bundle over $M$, and suppose $L: W^{k,2}(\\Gamma)\\to W^{k-2,2}(\\Gamma)$ is a second order strongly elliptic operator ($k$ large) that, in coordinates, takes the form $L=\\Delta + A$, where $\\Delta$ is the vector-valued Laplacian, and $A(x,\\partial f^\\alpha/\\partial x_i)$ is some first order operator with smooth coefficients that only depends on the first derivatives of $f$. Fixing $p\\in M$ and $U\\in \\Gamma_p$, it is known that one can find a reproducing kernel for the functional on $W^{k,2}(\\Gamma)$ given by $V\\mapsto \\langle V(p), U \\rangle$, namely a section $G$ such that $$\\langle V(p), U \\rangle = \\int_M \\langle LV, G\\rangle dv_g$$ $G$ should be smooth, but is singular at the point $p$. Is there any way to find an asymptotic for $G$ at the point $p$? By analogy with the case of the Laplacian, I would expect $G$ is of the form $$G=c\\log |z| U + H(z)$$ where $c$ is a constant and $H$ is smooth. I feel there should be a standard technique for this.",
+  "lean": "theorem main :\n    (∀ (p : Plane) (b : Plane → Fin 2 → ℝ),\n      ¬∃ G : Plane → ℝ, ∀ f : Plane → ℝ, ContDiff ℝ ⊤ f →\n        (∀ i, Function.Periodic f (axis i)) →\n        (∫ x in torusSquare, driftLaplacian b f x * G x) = f p) ∧\n    isLocalKernel fundamental ∧\n    (∀ G, isLocalKernel G →\n      ∃ H : Plane → ℝ, ContDiffOn ℝ ⊤ H disk ∧\n        G =ᵐ[volume.restrict disk] (fun x => fundamental x + H x)) ∧\n    (∀ c : ℝ, ¬∃ (r : ℝ) (H : Plane → ℝ), 0 < r ∧ DifferentiableAt ℝ H 0 ∧\n      ∀ x ∈ Metric.ball (0 : Plane) r, x ≠ 0 →\n        fundamental x = c * Real.log ‖x‖ + H x)",
+  "solution": {
+    "problem_id": "mo-374964",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226892",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T04:03:03.889336+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:19:46Z"
+}

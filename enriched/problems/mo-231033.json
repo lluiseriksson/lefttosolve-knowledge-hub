@@ -1,0 +1,37 @@
+{
+  "id": "mo-231033",
+  "title": "The weak-star closure of closed left ideals corresponding to pure states",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/231033",
+  "module": "OMAStatements.S_mo_231033",
+  "file": "statements/mo-231033.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231033.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked this question at math.stackexchange and received no comment.\n\nLet $A$ be a C*-algebra and $\\phi$ be a positive linear functional on $A$. Let $\\tilde{\\phi}$ be its unique $w^*$-continuous extension on $A^{**}$. \n\nLet us put \n\n$$N_{\\phi}:=\\{a\\in A: \\phi(a^*a)=0\\}~~~,~~~N_{\\tilde{\\phi}}:=\\{x\\in A^{**}: \\phi(x^*x)=0\\}$$\n\n$N_{\\phi}$ forms a closed left ideal in $A$ and $N_{\\tilde{\\phi}}$ forms a $w^*$-closed left ideal in $A^{**}$. It is obvious that $N_{\\phi}\\subseteq{N_\\tilde{\\phi}}$. \n\nQ) Assume that $\\phi$ is a pure state. I feel strongly (but have no clear proof) that: \n$N_{\\tilde{\\phi}}=\\overline{N_{\\phi}}^{w^*}$.\n\nRemark. The previous assumption does not hold for any positive linear functional. See the following example: \n\nExample 1: Let $\\{x_n\\}$ be a dense subset in $[0,1]$ and consider $\\phi_j:C([0,1])\\to \\mathbb{C}$ given by \n$$\\phi_1(f)=\\sum \\frac{f(x_n)}{2^n}~~~,~~~\\phi_2(f)=\\int_0^{0.5} f dm $$\n\nwhere $dm$ is the Lebesgue measure. One may check that $N_{\\tilde{\\phi_j}}\\ne \\overline{N_{\\phi_j}}^{w^*}$.\n\nIt seems that in infinite dimensional commutative $C^*$-algebras the above assertion \njust holds for pure states however in non-commutative case there are (likely) …",
+  "lean": "theorem main :\n    ∀ (φ : StrongDual ℂ A), φ ∈ (stateSpace (A := A)).extremePoints ℝ →\n      {x : Bidual A | bidualMul (bidualStar x) x φ = 0} =\n        weakStarClosure\n          (NormedSpace.inclusionInDoubleDual ℂ A '' {a : A | φ (star a * a) = 0})",
+  "solution": {
+    "problem_id": "mo-231033",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231297",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T04:07:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:20:11Z"
+}

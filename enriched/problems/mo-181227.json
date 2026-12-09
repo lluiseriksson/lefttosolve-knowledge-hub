@@ -1,0 +1,36 @@
+{
+  "id": "mo-181227",
+  "title": "Finite Cohomology and free groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/181227",
+  "module": "OMAStatements.S_mo_181227",
+  "file": "statements/mo-181227.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181227.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a finitely generated nonabelian free profinite group, $p$ a prime number, $L \\lhd_o F$ with $[F : L]$ coprime to $p$, $N \\lhd_c^\\infty F$ contained in $L$ with $L/N$ pro-$p$, and $N \\leq H \\leq_c^\\infty F$. Suppose that there exists a discrete $H$-module structure on $M = (\\mathbb{Z}/p\\mathbb{Z})^m$ for some $m \\in \\mathbb{N}$ such that $H^1(H,M)$ is finite.\n\nMust $L/N$ be free pro-$p$?\n\nThe case when one can take $M = \\mathbb{Z}/p\\mathbb{Z}$ and trivial as an $H$-module (every element of $H$ acts as an identity) and $H^1(H,M) = \\{0\\}$ is already of interest. \n\nIn this special case, I want to show that $L/N$ is free pro-$p$ given that $\\text{Hom}(H,\\mathbb{Z}/p\\mathbb{Z}) = \\{0\\}$.",
+  "lean": "theorem main :\n    ∀ (F : ProfiniteGrp.{u}) (_ : IsFiniteRankFreeProfinite F)\n      (_ : ∃ x y : F, x * y ≠ y * x)\n      (p : ℕ) (_ : p.Prime) (L N H : Subgroup F) [L.Normal] [N.Normal],\n      IsOpen (L : Set F) → L.index.Coprime p →\n      IsClosed (N : Set F) → Infinite (F ⧸ N) →\n      IsClosed (H : Set F) → Infinite (F ⧸ H) →\n      N ≤ L → N ≤ H →\n      IsProP p (L ⧸ N.subgroupOf L) →\n      (∃ m : ℕ, 0 < m ∧\n        ∃ (action : H →* Multiplicative (AddAut (Fin m → ZMod p)))\n          (hAction : ∀ a, IsLocallyConstant (fun g => (action g).toAdd a)),\n          Finite (FirstCohomology action hAction)) →\n      IsFreeProP p (L ⧸ N.subgroupOf L)",
+  "solution": {
+    "problem_id": "mo-181227",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231364",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T04:07:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:19:57Z"
+}

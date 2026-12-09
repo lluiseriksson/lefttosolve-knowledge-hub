@@ -1,0 +1,36 @@
+{
+  "id": "mo-289825",
+  "title": "Lifting flat modules over ring quotients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/289825",
+  "module": "OMAStatements.S_mo_289825",
+  "file": "statements/mo-289825.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289825.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a commutative ring, $I$ its ideal, and $\\bar{R}=R/I$. For which flat $\\bar{R}$-modules $\\bar{F}$ is there a flat $R$-module $F$ such that $F \\otimes_R R/I \\simeq \\bar{F}$?\n\nBy Lazard's Theorem, each flat module is a direct limit of free modules of finite rank. If the underlying direct system is $\\omega$, we can just lift the maps of the direct system (as they are just matrices), and that does the trick. This gives an affirmative answer for all countably presented flat $\\bar{R}$-modules. \n\nFor general directed systems however, I see no reason for this to work. Am I wrong? Do you know about a counterexample, reference...? Thanks!",
+  "lean": "theorem main :\n    ∀ (R : Type u) [CommRing R] (I : Ideal R)\n      (N : Type v) [AddCommGroup N] [Module (R ⧸ I) N],\n      Module.Flat (R ⧸ I) N → HasFlatLift R I N",
+  "solution": {
+    "problem_id": "mo-289825",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231440",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T04:10:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:20:14Z"
+}

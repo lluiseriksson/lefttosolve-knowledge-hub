@@ -1,0 +1,36 @@
+{
+  "id": "mo-342319",
+  "title": "Spacetime symmetries",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/342319",
+  "module": "OMAStatements.S_mo_342319",
+  "file": "statements/mo-342319.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-342319.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We know some nice space-time have a lot of symmetries. It is said that\n\n• Minkowski spacetime has\n$$ISO(d-1,1)/SO(d-1,1),$$ \n\n• de Sitter spacetime has \n$$SO(d,1)/SO(d-1,1)$$ and\n\n• anti-de Sitter spacetime has\n$$SO(d-1,2)/SO(d-1,1).$$ \n\ne.g. see https://physics.stackexchange.com/a/75604/42982\n\nOne then is interested in unitary irreducible representations of the space-time symmetry group.\n\n Question: Is this correct that the above is the symmetry of Minkowski, de Sitter spacetime, and anti-de Sitter spacetime? It this the same as the isometry of these spacetimes? How to show this is the complete symmetry?",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (s : V n) (f : V n → V n),\n      (∀ i, s i ≠ 0) → Function.Bijective f →\n      ((∀ x y, form s (f x - f y) (f x - f y) = form s (x-y) (x-y)) ↔\n        ∃! A : V n ≃ₗ[ℝ] V n, preservesForm s A ∧ ∀ x, f x = A x + f 0)) ∧\n    (∀ (n : ℕ) (s : V n) (c : ℝ), (∀ i, s i ≠ 0) → c ≠ 0 →\n      (∀ x ∈ quadric s c, ∀ y ∈ quadric s c,\n        ∃ A : V n ≃ₗ[ℝ] V n, preservesForm s A ∧ A x = y) ∧\n      (∀ (x : V n) (_ : x ∈ quadric s c) (A B : V n ≃ₗ[ℝ] V n),\n        A x = B x ↔ B.symm (A x) = x) ∧\n      (IsConnected (quadric s c) →\n        ∀ f h : V n → V n,\n          ContDiff ℝ ⊤ f → ContDiff ℝ ⊤ h →\n          Set.MapsTo f (quadric s c) (quadric s c) →\n          Set.MapsTo h (quadric s c) (quadric s c) →\n          Set.InvOn h f (quadric s c) (quadric s c) →\n          (preservesTangentMetric s c f ↔\n            ∃! A : V n ≃ₗ[ℝ] V n, preservesForm s A ∧\n              ∀ x ∈ quadric s c, f x = A x)))",
+  "solution": {
+    "problem_id": "mo-342319",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227069",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T04:10:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:20:45Z"
+}

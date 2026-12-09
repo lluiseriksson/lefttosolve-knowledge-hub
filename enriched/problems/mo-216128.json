@@ -1,0 +1,37 @@
+{
+  "id": "mo-216128",
+  "title": "Are Sobolev trace spaces equal from both sides of the boundary?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/216128",
+  "module": "OMAStatements.S_mo_216128",
+  "file": "statements/mo-216128.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-216128.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega\\subset\\mathbb R^n$ be a bounded open set and $\\Omega'$ the complement of its closure.\nAssume $\\partial\\Omega=\\partial\\Omega'$.\nAre the quotient spaces $W^{1,p}(\\Omega)/W^{1,p}_0(\\Omega)$ and $W^{1,p}(\\Omega')/W^{1,p}_0(\\Omega')$ bi-Lipschitz equivalent?\nHow much regularity do I need to assume for $\\partial\\Omega$ if this is false for general domains?\n\nThe two spaces are essentially function spaces on $\\partial\\Omega$, so identifying them is natural.\nI have understood that both spaces coincide with the Besov space $B^{1-1/p}_{p,p}(\\partial\\Omega)$ if $\\partial\\Omega$ is Lipschitz, the quotient norm being bi-Lipschitz to the Besov norm.\nHowever, I have never seen the bi-Lipschitz part explicitly stated, just equality of the spaces.\nEquality of spaces often implicitly means comparable norms, but I want to be sure that this is actually the case if there is no citeable or doable proof without using the boundary Besov space.\n\nSomewhat related: Image of the trace operator.\n\nTo clarify, the main question is this:\nAre the quotient spaces bi-Lipschitz equivalent?\nIf necessary, you can assume that the domain is Lipschitz, but I am also interested in the more general case.\nIn the …",
+  "lean": "theorem main : ∀ (n : ℕ) (p : ℝ≥0∞) (Ω : Set (E n)),\n    0 < n → 1 ≤ p → p < ⊤ → IsOpen Ω → Bornology.IsBounded Ω →\n    frontier Ω = frontier ((closure Ω)ᶜ) →\n    ∃ (F : SobolevRep Ω p → SobolevRep ((closure Ω)ᶜ) p) (L : ℝ),\n      1 ≤ L ∧\n      (∀ u v, traceDist u v / L ≤ traceDist (F u) (F v) ∧\n        traceDist (F u) (F v) ≤ L * traceDist u v) ∧\n      (∀ w, ∃ u, traceDist (F u) w = 0)",
+  "solution": {
+    "problem_id": "mo-216128",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230413",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T03:59:44.229269+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:20:08Z"
+}

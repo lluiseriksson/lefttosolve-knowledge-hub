@@ -1,0 +1,53 @@
+{
+  "id": "arxiv-2309.16624",
+  "title": "On generalised majority edge-colourings of graphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2309.16624",
+  "module": "OMAStatements.S_arxiv_2309_16624",
+  "file": "statements/arxiv-2309.16624.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2309.16624.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that for every integer $k\\geq 2$, each graph with minimum degree $δ\\geq k^2$ is $\\frac{1}{k}$-majority $(k+1)$-edge-colourable and observe that such result would be best possible.\n\nA $\\frac{1}{k}$-majority $l$-edge-colouring of a graph $G$ is a colouring of its edges with $l$ colours such that for every colour $i$ and each vertex $v$ of $G$, at most $\\frac{1}{k}$'th of the edges incident with $v$ have colour $i$. We conjecture that for every integer $k\\geq 2$, each graph with minimum degree $δ\\geq k^2$ is $\\frac{1}{k}$-majority $(k+1)$-edge-colourable and observe that such result would be best possible. This was already known to hold for $k=2$. We support the conjecture by proving it with $2k^2$ instead of $k^2$, which confirms the right order of magnitude of the conjectured optimal lower bound for $δ$. We at the same time improve the previously known bound of order $k^3\\log k$, based on a straightforward probabilistic approach. As this technique seems not applicable towards any further improvement, we use a more direct non-random approach. We also strengthen our result, in particular substituting $2k^2$ by $(\\frac{7}{4}+o(1))k^2$. Finally, we provide the proof of the conjecture itself for $k\\leq 4$ and completely solve an analogous problem for the family of bipartite graphs.",
+  "lean": "theorem main :\n    ∀ (k n : ℕ), 2 ≤ k → ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n      (∀ v, k ^ 2 ≤ G.degree v) →\n        ∃ c : Sym2 (Fin n) → Fin (k + 1), IsMajorityEdgeColouring G k c",
+  "solution": {
+    "problem_id": "arxiv-2309.16624",
+    "handle": "7fff-zip",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163356",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-09T03:59:43.14384+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "arxiv-2309.16624.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 29,
+      "statement_preview": "∀ (k n : ℕ), 2 ≤ k → k ≤ 4 → k ^ 2 + 1 ≤ n →\n    ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n      (∀ v, k ^ 2 ≤ G.degree v) →\n        ∃ c : Sym2 (Fin n) → Fin (k + 1), IsMajorityEdgeColouring G k c"
+    },
+    {
+      "id": "arxiv-2309.16624.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 29,
+      "statement_preview": "∀ (k n : ℕ), 5 ≤ k → k ^ 2 + 1 ≤ n →\n    ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n      (∀ v, k ^ 2 ≤ G.degree v) →\n        ∃ c : Sym2 (Fin n) → Fin (k + 1), IsMajorityEdgeColouring G k c"
+    }
+  ],
+  "enriched_utc": "2026-12-09T04:19:49Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a174386",
+  "title": "A174386: Smallest possible area for a perfect isosceles right triangled square of order n; or 0 if no such square exists.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 20,
+  "points": 38,
+  "ref": "https://oeis.org/A174386",
+  "module": "OMAStatements.S_oeis_a174386",
+  "file": "statements/oeis-a174386.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a174386.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "These terms are only conjectures, but are thought highly likely to be correct for n<18. · Diagrams for the known tilings associated with the conjectured terms up to a(20) are in pdfs downloadable from Stuart Anderson's website. All squares are depicted with integer sides, but many can be scaled by the factor 1/sqrt(2).",
+  "lean": "theorem main :\n    minArea 1 = 0 ∧ minArea 2 = 0 ∧ minArea 3 = 0 ∧ minArea 4 = 0 ∧\n    minArea 5 = 0 ∧ minArea 6 = 0 ∧ minArea 7 = 49 ∧ minArea 8 = 98 ∧\n    minArea 9 = 121 ∧ minArea 10 = 196 ∧ minArea 11 = 128 ∧ minArea 12 = 196 ∧\n    minArea 13 = 289 ∧ minArea 14 = 242 ∧ minArea 15 = 441 ∧ minArea 16 = 441 ∧\n    minArea 17 = 484 ∧ minArea 18 = 722 ∧ minArea 19 = 722 ∧ minArea 20 = 1024 ∧\n    minArea 21 = 1156 ∧ minArea 22 = 1225",
+  "solution": {
+    "problem_id": "oeis-a174386",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225728",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-09T04:03:02.802315+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:20:39Z"
+}

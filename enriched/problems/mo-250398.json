@@ -1,0 +1,37 @@
+{
+  "id": "mo-250398",
+  "title": "Is the completion of an injective local homomorphism still injective",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/250398",
+  "module": "OMAStatements.S_mo_250398",
+  "file": "statements/mo-250398.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-250398.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a regular local ring (say of dimension 2) with quotient field $F$. Let $A$ be a discrete valuation ring with the same quotient field such that $R\\subset A\\subset F$, $A\\neq F$. Let $\\hat{R}$ and $\\hat{A}$ be the completions with respect to the respective maximal ideals, and suppose that the inclusion $R\\subset A$ is a local homomorphism (i.e. the maximal ideal of $A$ restricts to that of $R$). \n\nQuestion: Is the induced map $\\hat{R}\\to \\hat{A}$ necessarily injective ? (By assumption, the $\\mathfrak{m}_R$-adic topology on $R$ is finer than (the subspace topology of) the $\\mathfrak{m}_A$-adic topology. So the quotient is: are the two topologies the same ?)",
+  "lean": "theorem main :\n    ∀ (R A F : Type) [CommRing R] [IsDomain R] [IsLocalRing R] [IsNoetherianRing R]\n      [IsRegularLocalRing R] [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]\n      [Field F] [Algebra R A] [IsLocalHom (algebraMap R A)]\n      [Algebra R F] [IsFractionRing R F] [Algebra A F] [IsFractionRing A F]\n      [IsScalarTower R A F],\n      ringKrullDim R = 2 →\n      ∀ (φ : AdicCompletion (IsLocalRing.maximalIdeal R) R →+*\n          AdicCompletion (IsLocalRing.maximalIdeal A) A),\n        (∀ (n : ℕ) (x : AdicCompletion (IsLocalRing.maximalIdeal R) R) (r : R),\n          AdicCompletion.evalₐ (IsLocalRing.maximalIdeal R) n x = Ideal.Quotient.mk _ r →\n          AdicCompletion.evalₐ (IsLocalRing.maximalIdeal A) n (φ x) =\n            Ideal.Quotient.mk _ (algebraMap R A r)) →\n        Function.Injective φ",
+  "solution": {
+    "problem_id": "mo-250398",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226962",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T04:03:02.623483+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:20:42Z"
+}
