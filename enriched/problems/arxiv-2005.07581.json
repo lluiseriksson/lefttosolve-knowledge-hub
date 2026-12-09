@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2005.07581",
+  "title": "Convergence over fractals for the periodic Schrödinger equation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2005.07581",
+  "module": "OMAStatements.S_arxiv_2005_07581",
+  "file": "statements/arxiv-2005.07581.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2005.07581.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture this regularity threshold to be optimal.\n\nWe consider a fractal refinement of Carleson's problem for pointwise convergence of solutions to the periodic Schrödinger equation to their initial datum. For $α\\in (0,d]$ and \\[ s < \\frac{d}{2(d+1)} (d + 1 - α), \\] we find a function in $H^s(\\mathbb{T}^d)$ whose corresponding solution diverges in the limit $t \\to 0$ on a set with strictly positive $α$-Hausdorff measure. We conjecture this regularity threshold to be optimal. We also prove that \\[ s > \\frac{d}{2(d+2)}\\left( d+2-α\\right) \\] is sufficient for the solution corresponding to every datum in $H^s(\\mathbb T^d)$ to converge to such datum $α$-almost everywhere.",
+  "lean": "theorem main : ∀ (a : ℤ → ℝ) (b : ℤ → ℂ) (C : ℝ) (L R : ℤ),\n    (∀ k, L ≤ k → k ≤ R → 0 ≤ a k) →\n    (∀ m n, L ≤ m → m ≤ n → n ≤ R → ‖∑ k ∈ Finset.Icc m n, b k‖ ≤ C) →\n    ((∀ k, L ≤ k → k + 1 ≤ R → a (k + 1) ≤ a k) →\n      ∀ K1 K2, L ≤ K1 → K1 ≤ K2 → K2 ≤ R →\n        ‖∑ k ∈ Finset.Icc K1 K2, (a k : ℂ) * b k‖ ≤ C * a K1) ∧\n    ((∀ k, L ≤ k → k + 1 ≤ R → a k ≤ a (k + 1)) →\n      ∀ K1 K2, L ≤ K1 → K1 ≤ K2 → K2 ≤ R →\n        ‖∑ k ∈ Finset.Icc K1 K2, (a k : ℂ) * b k‖ ≤ C * a K2)",
+  "solution": {
+    "problem_id": "arxiv-2005.07581",
+    "handle": "kaceymon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204694",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-08T23:30:59.433632+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:06:50Z"
+}

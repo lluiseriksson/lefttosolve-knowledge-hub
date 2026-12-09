@@ -1,0 +1,37 @@
+{
+  "id": "mo-39638",
+  "title": "Is there a continuous-time version of  Kingman's subadditive decomposition theorem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/39638",
+  "module": "OMAStatements.S_mo_39638",
+  "file": "statements/mo-39638.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-39638.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Kingman's subadditive ergodic theorem (see this article) states that if $x_{m,n}$ is a real valued process indexed on the set of pairs of non-negative integers $m < n$ satisfying:\n\n• $x_{l,n} \\le x_{l,m} + x_{m,n}$ for all $0 \\le l < m < n$\n\n• The process is stationary in the sense that the distribution of $\\{x_{m,n}\\}$ equals that of the shifted process $\\{x_{m+1,n+1}\\}$\n\n• $\\mathbb{E}(|x_{0,1}|) <+\\infty$\n\n• The limit $\\lim_{n \\to +\\infty}\\mathbb{E}(x_{0,n}/n)$ is finite (this is called the \"time-constant\" of the process).\n\nThen the limit $\\lim_{n \\to +\\infty}x_{0,n}/n$ exists almost surely and in mean.\n\nThe original proof was based on a decomposition theorem, which states that in fact there is a stationary additive process (i.e. satisfying $y_{m,n} = y_{m,m+1}+\\cdots + y_{n-1,n}$) having the same time-constant as $\\{x_{m,n}\\}$ and such that $y_{m,n} \\le x_{m,n}$. This reduced the proof of the subadditive ergodic theorem to Birkhoff's ergodic theorem (plus a somewhat tricky usage of Fatou's lemma and the likes).\n\nThe subadditive ergodic theorem has an extension to processes indexed on pairs of non-negative real numbers (which in fact Kingman himself proved). The proof is simply …",
+  "lean": "theorem main : ∀ (Ω : Type*) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (shift : ℝ≥0 → Ω → Ω) (X : ℝ≥0 → ℝ≥0 → Ω → ℝ) (c : ℝ),\n    Measurable (fun z : ℝ≥0 × Ω ↦ shift z.1 z.2) →\n    (∀ ω, shift 0 ω = ω) →\n    (∀ r s ω, shift (r + s) ω = shift s (shift r ω)) →\n    (∀ r, MeasurePreserving (shift r) μ μ) →\n    Stationary μ shift X →\n    (∀ᵐ ω ∂μ, ∀ r s t, r < s → s < t → X r t ω ≤ X r s ω + X s t ω) →\n    (∃ h : Ω → ℝ, Integrable h μ ∧ ∀ᵐ ω ∂μ, ∀ s t, s < t → t ≤ 1 → |X s t ω| ≤ h ω) →\n    HasTimeConstant μ X c →\n    ∃ Y : ℝ≥0 → ℝ≥0 → Ω → ℝ, Stationary μ shift Y ∧ HasTimeConstant μ Y c ∧\n      (∀ r s t, r < s → s < t → ∀ᵐ ω ∂μ, Y r t ω = Y r s ω + Y s t ω) ∧\n      ∀ s t, s < t → ∀ᵐ ω ∂μ, Y s t ω ≤ X s t ω",
+  "solution": {
+    "problem_id": "mo-39638",
+    "handle": "JJYYY-JJY",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204840",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T23:33:05.078128+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:06:42Z"
+}

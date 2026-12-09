@@ -1,0 +1,61 @@
+{
+  "id": "mo-196711",
+  "title": "\"One sided\" fast times of Brownian motion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/196711",
+  "module": "OMAStatements.S_mo_196711",
+  "file": "statements/mo-196711.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-196711.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $B_t$, $t \\in [0,1]$ be a standard Brownian motion. We call a time $t$ fast up if\n$$\n\\limsup_{h \\searrow 0} \\frac{B(t+h) - B(t)}{\\sqrt{2 h \\ln(1/h)}} =1.\n$$\n(Note the absence of absolute value here.) Likewise call a time fast down if the $\\liminf$ is $-1$.\n\nQuestion: Are there times that are fast up but not fast down? (I think yes, but got stuck in the proof. Perhaps naively, I guess all fast times are either up or down.)\n\nThis is vaguely related to \nCan a Brownian motion be fast at its extrema?\n(which itself was motivated by Location of maximum of Brownian motion with rough drift. The relevance to the original question is that I suspect the set of fast down only times contains the argmax of the sum, with positive probability, so there is no density.)",
+  "lean": "theorem main :\n    ∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (B : ℝ≥0 → Ω → ℝ), IsBrownianReal B P →\n      ∀ᵐ ω ∂P, ∃ t : ℝ≥0, t ≤ 1 ∧ FastUp B ω t ∧ ¬ FastDown B ω t",
+  "solution": {
+    "problem_id": "mo-196711",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182309",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T00:32:55.763972+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-196711.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (B : ℝ≥0 → Ω → ℝ), IsBrownianReal B P →\n    ∀ᵐ ω ∂P, ∀ t : ℝ≥0, t ≤ 1 → ∀ ε : ℝ, 0 < ε →\n      ∀ᶠ h in 𝓝[>] (0 : ℝ≥0), ratio B ω t h ≤ 1 + ε"
+    },
+    {
+      "id": "mo-196711.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (B : ℝ≥0 → Ω → ℝ), IsBrownianReal B P → ∀ η : ℝ≥0, 0 < η →\n    ∃ r ∈ Ioo (0 : ℝ≥0) 1,\n      P {ω | ∃ h ∈ Ioo 0 r, ratio B ω 0 h < -(1 / 2 : ℝ)} ≤ (η : ℝ≥0∞)"
+    },
+    {
+      "id": "mo-196711.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (B : ℝ≥0 → Ω → ℝ), IsPreBrownianReal B P → ∀ η : ℝ≥0, 0 < η →\n    ∃ d : ℕ → ℝ≥0, Tendsto d atTop (𝓝[>] 0) ∧\n      ∀ (n : ℕ) (F : Finset ℝ≥0), ∃ G : Finset ℝ≥0,\n  "
+    }
+  ],
+  "enriched_utc": "2026-12-09T06:06:32Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-259375",
+  "title": "Maximize a tricky function on $SU(n)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/259375",
+  "module": "OMAStatements.S_mo_259375",
+  "file": "statements/mo-259375.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-259375.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given non-zero $\\xi \\in \\mathfrak{su}(n)$ and $G \\in SU(n)$, consider the function:\n\n$Q(U) = Tr(G^{\\dagger}U)GU^{\\dagger} - Tr(U^{\\dagger}G) UG^{\\dagger}$\n\n(which just happens to be the gradient of $|Tr(UG^{\\dagger})|^2$ right translated to the identity, and thus in $\\mathfrak{su}(n)$).\n\nWhat is $\\max_{U} Tr(\\xi^{\\dagger}Q(U))$, and if possible the $U$ achieving this.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (ξ G : Mat n) (hξ : ξᴴ = -ξ),\n      ξ.trace = 0 → ξ ≠ 0 → G ∈ Matrix.specialUnitaryGroup (Fin n) ℂ →\n      let t := (hermitian hξ).eigenvalues\n      ∃ s c : ℝ, 0 < s ∧\n        let q := fun i => s * t i + c\n        (∑ i, q i / radius (q i)) = 0 ∧\n        (∑ i, ((q i) ^ 2 - 1) / radius (q i)) = 0 ∧\n        let value := (∑ i, radius (q i)) ^ 2 / (2 * s)\n        let P : Mat n := (hermitian hξ).eigenvectorUnitary\n        let U₀ := P * Matrix.diagonal (fun i => phase (q i)) * Pᴴ * G\n        (∃ u : ℂ, ‖u‖ = 1 ∧ u • U₀ ∈ Matrix.specialUnitaryGroup (Fin n) ℂ ∧\n          objective ξ G (u • U₀) = value) ∧\n        ∀ U ∈ Matrix.specialUnitaryGroup (Fin n) ℂ, objective ξ G U ≤ value",
+  "solution": {
+    "problem_id": "mo-259375",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "gpt-6.2-sol + claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181409#proofs/mo-259375.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T00:41:29.555511+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:06:25Z"
+}

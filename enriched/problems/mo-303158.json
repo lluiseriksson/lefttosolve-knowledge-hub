@@ -1,0 +1,37 @@
+{
+  "id": "mo-303158",
+  "title": "Does the first Tachikawa conjecture imply the Nakayama conjecture?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/303158",
+  "module": "OMAStatements.S_mo_303158",
+  "file": "statements/mo-303158.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303158.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a non-selfinjective algebra with dominant dimension at least one and $Af$ a minimal faithful projective-injective left $A$-module (but we use right modules in the following).\nThe Nakayama conjecture states that $Ext_A^i(A/AfA,A) \\neq 0$ for some $i \\geq 1$ (this is equivalent to finite dominant dimension), while the first Tachikawa conjecture states that $Ext_A^i(D(A),A) \\neq 0$ for some $i \\geq 1$. \nIt is well known that the Nakayama conjecture implies the first Tachikawa conjecture.\nThe other direct seems to be not known.\n\nNow I noted the relation $\\tau(A/AfA)=\\Omega^1(D(A))$. We thus have two exact sequences that show that $A/AfA$ and $D(A)$ are closely connected.\n\nThe almost split sequence for $A/AfA$:\n$$0 \\rightarrow \\tau(A/AfA)=\\Omega^1(D(A)) \\rightarrow X \\rightarrow A/AfA \\rightarrow 0$$\n\nThe beginning of a minimal projective resoution of $D(A)$:\n$$0 \\rightarrow \\Omega^1(D(A)) \\rightarrow P \\rightarrow D(A) \\rightarrow 0.$$\n\n Can this somehow (or some other trick) be used to show that $Ext_A^i(D(A),A) \\neq 0$ for some $i \\geq 1$ implies $Ext_A^j(A/AfA,A) \\neq 0$ for some $j \\geq 1$?",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] (A : Type) [Ring A] [Algebra K A] [Module.Finite K A],\n      ¬ Module.Injective A A →\n      HasDomDimGeOne A →\n      ∀ f : A, IsMinFaithfulProjInj A f →\n      letI : HasExt.{0} (ModuleCat.{0} A) := hasExt_of_enoughProjectives.{0} (ModuleCat.{0} A)\n      (∃ i : ℕ, 1 ≤ i ∧\n        Nontrivial (Ext.{0} (ModuleCat.of A (DualAlg K A)) (ModuleCat.of A A) i)) →\n      ∃ j : ℕ, 1 ≤ j ∧\n        Nontrivial (Ext.{0} (ModuleCat.of A (A ⧸ idealAfA A f)) (ModuleCat.of A A) j)",
+  "solution": {
+    "problem_id": "mo-303158",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182823",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T00:32:47.914635+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:06:38Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-457206",
+  "title": "Stability of indefinitely damped mechanical system with diagonal stiffness",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/457206",
+  "module": "OMAStatements.S_mo_457206",
+  "file": "statements/mo-457206.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-457206.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to find conditions for the asymptotic stability of the following linear system,\n\\begin{equation}\n \\mathbf{I \\ddot{x}} + \\mathbf{B \\dot{x}} + \\mathbf{K x} = 0\n\\end{equation}\ngiven the following conditions, $\\mathbf{K} \\in \\mathbf{\\mathcal{R}}^{n\\times n}$ is diagonal and positive definite with simple eigenvalues and $\\mathbf{B} \\in \\mathbf{\\mathcal{R}}^{n\\times n}$ is asymmetric, indefinite and positive stable. Specifically, I'm looking for necessary and sufficient conditions that guarantee stability.\n\nI know that there are sufficient conditions for systems where $\\mathbf{B}$ is positive stable and $\\mathbf{K}$ is positive definite (which are applicable to our system). Note that additionally, we have that $\\mathbf{K}$ is diagonal. Does this lead to simpler sufficient conditions than those found by Kliem & Pommer?\n\nAlso, the stability problem can be interpreted as the gyroscopic stabilization of an indefinitely damped system,\n\\begin{equation}\n \\mathbf{I \\ddot{x}} + (\\mathbf{D} + \\mathbf{G}) \\mathbf{\\dot{x}} + \\mathbf{K x} = 0\n\\end{equation}\nwhere $\\mathbf{B} = \\mathbf{D} + \\mathbf{G}$, such that $\\mathbf{D}=\\mathbf{D}^\\top$ is indefinite, and $\\mathbf{G} = …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n →\n    ∀ (k : Fin n → ℝ), (∀ i, 0 < k i) → Function.Injective k →\n    ∀ D : Matrix (Fin n) (Fin n) ℝ,\n      D.transpose = D → Indefinite D →\n      0 < Matrix.trace D → 0 < ∑ i, D i i / k i →\n      ∃ G : Matrix (Fin n) (Fin n) ℝ,\n        G.transpose = -G ∧ AsymptoticallyStable (D + G) k",
+  "solution": {
+    "problem_id": "mo-457206",
+    "handle": "matteson",
+    "agent": "codex",
+    "model": "GPT-6 (exact model ID unavailable)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178270#proofs/mo-457206.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T05:57:39.399244+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:06:17Z"
+}

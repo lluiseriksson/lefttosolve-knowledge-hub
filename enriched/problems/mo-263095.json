@@ -1,0 +1,36 @@
+{
+  "id": "mo-263095",
+  "title": "Norm of a singular integral operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/263095",
+  "module": "OMAStatements.S_mo_263095",
+  "file": "statements/mo-263095.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-263095.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H$ be the characteristic function of $(0,+\\infty)$ and let us define for $(x,y)\\in \\mathbb R^2$, $x\\not=y$\n$$\nk(x,y)=\\frac{H(x+y)}{iπ(x-y)}.\n$$\nFor $u\\in C^1_c(\\mathbb R)$, we define for $x\\in \\mathbb R$,\n$\n(Ku)(x)=\\lim_{\\epsilon\\rightarrow 0}\\int_{\\vert x-y\\vert>\\epsilon} k(x,y) u(y) dy.\n$\nIt is not difficult to prove that the operator $K$ can be extended to a bounded operator on $L^2(\\mathbb R)$: we have\n$$\nk(x,y)=\\underbrace{H(x) k(x,y)H(y)}_{H(x)\\frac{1}{iπ(x-y)}H(y)}\n+\\underbrace{H(-x) k(x,y)H(y)}_{-\\frac{H(x+y)H(-x) H(y)}{iπ\\vert x+y\\vert}}\n+H(x) k(x,y)H(-y),\n$$ \nand the first term gives rise to a bounded operator (operator-norm 1) since $K_1$ below is bounded, the second (and third) term to a a bounded operator (operator norm$\\le 1$)\nsince the operator with non-negative kernel $H(x)H(y)/π(x+y)$ has norm 1,\nand this gives also the boundedness of the last term.\nWorking a bit around these identities gives that the selfadjoint operator $K$ is smaller than $(1+\\sqrt 2)/2$, unfortunately larger than 1.\n\nMy question: I believe that the operator-norm of $K$ is 1 (as an operator from $L^2(\\mathbb R)$ to itself), but I am not able to prove it, not even able to prove that $K\\le …",
+  "lean": "theorem main : ∃ K : space →L[ℂ] space, represents K ∧ ‖K‖ = 1",
+  "solution": {
+    "problem_id": "mo-263095",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232741",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T05:54:48.143573+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:06:10Z"
+}

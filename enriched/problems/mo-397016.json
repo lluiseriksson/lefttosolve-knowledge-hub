@@ -1,0 +1,36 @@
+{
+  "id": "mo-397016",
+  "title": "Standard function spaces with the approximation property",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/397016",
+  "module": "OMAStatements.S_mo_397016",
+  "file": "statements/mo-397016.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-397016.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A Banach space $\\mathcal{X}$ is said to have the approximation property (AP) if, for every compact set $K \\subset \\mathcal{X}$, there is a sequence of finite rank operators $\\{U_n : \\mathcal{X} \\to \\mathcal{X}\\}_{n=1}^\\infty$ such that\n$$\\sup_{f \\in K}\\|f - U_n f\\|_\\mathcal{X} \\to 0 \\quad \\text{as} \\quad n \\to \\infty.$$\nLet $\\Omega \\subset \\mathbb{R}^d$ be a bounded, open set. I am wondering how much is known about standard function spaces possessing AP. I am particularly interest in the Lebesgue spaces $L^p(\\Omega)$ for $1 \\leq p \\leq \\infty$, the Sobolev spaces $W^{k,p}(\\Omega)$ with $k \\in \\mathbb{N}$ and $1 \\leq p \\leq \\infty$, the uniformly continous functions $C^k(\\bar{\\Omega})$ for $k \\in \\mathbb{N}_0$, and maybe even the Besov and Holder spaces, but the previous three are the main ones. The best I could find is this which says that $W^{k,p}(\\Omega)$ with $1 < p < \\infty$ and $\\partial \\Omega$ is class $C^\\infty$ has AP. Or this which explicitly constructs a Schauder basis for $C^k ([0,1]^d)$ and $W^{k,p}([0,1]^d)$ with $k \\in \\mathbb{N}_0$ and $1 \\leq p < \\infty$. What results are known for more general domains?",
+  "lean": "theorem main : ∀ (d : ℕ) (Ω : Set (EuclideanSpace ℝ (Fin d))),\n    IsOpen Ω → Bornology.IsBounded Ω →\n    HasAP (BoundedContinuousFunction (closure Ω) ℝ) ∧\n    ∀ (p : ENNReal) [Fact (1 ≤ p)], p ≠ ⊤ →\n      HasAP (MeasureTheory.Lp ℝ p (MeasureTheory.volume.restrict Ω))",
+  "solution": {
+    "problem_id": "mo-397016",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229993",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T23:21:24.745854+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:06:56Z"
+}

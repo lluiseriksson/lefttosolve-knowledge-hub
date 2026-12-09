@@ -1,0 +1,61 @@
+{
+  "id": "mo-406469",
+  "title": "xkcd's \"Unsolved Math Problems\", straight lines in random walk patterns",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/406469",
+  "module": "OMAStatements.S_mo_406469",
+  "file": "statements/mo-406469.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-406469.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "STEM student's favourite source of amusement posted a comic titled \"Unsolved Math Problems\" one of which looks like something that could actually be tackled.\n\nIf I walk randomly on a grid, never visiting any square twice, placing a marble every N steps, on average how many marbles will be in the longest line after NK steps?\n\nOriginal comic (with ilustration of the problem)\n\nI know there are some results in form of power laws (critical exponents) like the 0.587597... constant for SARW in 3D.\n\nCan we say anything interesting about the process described in the comic?",
+  "lean": "theorem main :\n    ∀ N K : ℕ, 0 < N → 0 < K → ∀ kinetic : Bool,\n      let n := N * K\n      let W := completedWalks n\n      let a := totals N kinetic n 0 (0, 0) {(0, 0)} ∅\n      0 < a.1 ∧\n      a.1 = (∑ w ∈ W, walkWeight kinetic w) ∧\n      a.2 = ∑ w ∈ W, walkWeight kinetic w * (longestLine (marbleSet w N K) : ℚ)",
+  "solution": {
+    "problem_id": "mo-406469",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229685",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T23:31:56.808478+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-406469.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∀ N K : ℕ, 0 < N → 0 < K → ∀ kinetic : Bool,\n    let n := N * K\n    let a := totals N kinetic n 0 (0, 0) {(0, 0)} ∅\n    0 < a.1"
+    },
+    {
+      "id": "mo-406469.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∀ N K : ℕ, 0 < N → 0 < K → ∀ kinetic : Bool,\n    let n := N * K\n    let W := completedWalks n\n    let a := totals N kinetic n 0 (0, 0) {(0, 0)} ∅\n    a.1 = (∑ w ∈ W, walkWeight kinetic w)"
+    },
+    {
+      "id": "mo-406469.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∀ N K : ℕ, 0 < N → 0 < K → ∀ kinetic : Bool,\n    let n := N * K\n    let W := completedWalks n\n    let a := totals N kinetic n 0 (0, 0) {(0, 0)} ∅\n    a.2 = ∑ w ∈ W, walkWeight kinetic w * (longestLine (marbleSet w N K) : ℚ)"
+    }
+  ],
+  "enriched_utc": "2026-12-09T06:06:47Z"
+}

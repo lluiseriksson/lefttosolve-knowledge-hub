@@ -1,0 +1,72 @@
+{
+  "id": "mo-501693",
+  "title": "Maximum vs sum of squares: role of covariance",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/501693",
+  "module": "OMAStatements.S_mo_501693",
+  "file": "statements/mo-501693.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-501693.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to do inference on a random vector $X = (X_1, X_2, \\dots, X_n)$ with covariance $\\Omega$. For that purpose, I consider the maximum statistic $\\Vert X\\Vert_\\infty = \\max_{i=1}^n\\vert X_i\\vert$ and the sum of squares statistic $\\Vert X\\Vert_2^2 = \\sum_{i=1}^nX_i^2$. To make the maximum meaningful, we can assume that $\\Omega$ is a correlation matrix (i.e., it has ones on the main diagonal).\n\nSuppose we don't observe $\\Omega$ but only have an estimator $\\hat\\Omega$ for it, e.g., the sample covariance matrix. The goal is do inference on the maximum statistic and the sum of square statistic (for example, computing the probability of the event $\\{\\Vert X\\Vert_2^2>t\\}$ for some $t\\geq 0$). Since the distribution of the statistics depend on $\\Omega$, which is not observable, we have to rely on the estimator $\\hat\\Omega$ for inference. Are the following statements correct?\n\n• For valid inference on $\\Vert X\\Vert_2^2$, the difference $\\hat\\Omega-\\Omega$ has to be small in spectral norm with high probability.\n\n• For valid inference on $\\Vert X\\Vert_\\infty$, it suffices if $\\hat\\Omega - \\Omega$ is entrywise close to zero with high probability.\n\nValid inference here means the …",
+  "lean": "theorem main : SpectralCounterexample ∧ FixedDimension ∧ GrowingDimension ∧\n    WithoutGaussianAssumption",
+  "solution": {
+    "problem_id": "mo-501693",
+    "handle": "thread3d",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213270#closed",
+    "points": 4,
+    "contributors": [
+      "dogaozden",
+      "moopmopper"
+    ],
+    "created_at": "2026-12-08T23:31:59.262087+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-501693.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "SpectralCounterexample"
+    },
+    {
+      "id": "mo-501693.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "FixedDimension"
+    },
+    {
+      "id": "mo-501693.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "GrowingDimension"
+    },
+    {
+      "id": "mo-501693.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "WithoutGaussianAssumption"
+    }
+  ],
+  "enriched_utc": "2026-12-09T06:06:45Z"
+}

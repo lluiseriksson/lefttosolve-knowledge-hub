@@ -1,0 +1,36 @@
+{
+  "id": "mo-161706",
+  "title": "Eigenfunction of Schrödinger operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/161706",
+  "module": "OMAStatements.S_mo_161706",
+  "file": "statements/mo-161706.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-161706.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a Schrödinger operator $H=\\Delta+V$, with very nice potential, such as in Schwartz class, and if $0$ is an eigenvalue, furthermore, there exists a positive eigenfunction associated with 0, then my question is can we prove that actually 0 is the smallest eigenvalue and the dimension of the eigenspace $E_\\lambda$ with $\\lambda=0$ is 1?",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ (V u : Space n → ℝ),\n    Continuous V → RealMode V 0 u → (∀ x, 0 < u x) →\n    (∀ (l : ℝ) (f : Space n → ℂ), ComplexMode V l f → f ≠ 0 → 0 ≤ l) ∧\n    (∀ f : Space n → ℂ, ComplexMode V 0 f → ∃ c : ℂ, ∀ x, f x = c * (u x : ℂ))",
+  "solution": {
+    "problem_id": "mo-161706",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180861#proofs/mo-161706.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T00:40:08.019141+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:06:29Z"
+}

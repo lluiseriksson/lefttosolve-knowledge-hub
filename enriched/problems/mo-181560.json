@@ -1,0 +1,36 @@
+{
+  "id": "mo-181560",
+  "title": "$q$-Deformed Quillen–Suslin Theorem for the Quantum Vector Spaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/181560",
+  "module": "OMAStatements.S_mo_181560",
+  "file": "statements/mo-181560.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181560.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Define n-quantum vector space to be the algebra\n$$\n{\\mathbb C}_q^n := \\mathbb{C}\\left< x_i \\mid i =1, \\ldots, N\\right>/\\left<x_i x_j = q x_j x_i \\mid i<j\\right>.\n$$\nFor $q=1$, we get the usual polynomial ring in $n$-variables, and so, Serre's conjecture (Quillen–Suslin theorem) tells that every finitely generated projective module over ${\\mathbb C}_1^n$ is free. How does this work for $q \\neq 1$? Is there a $q$-deformed Quillen–Suslin theorem? The not a root of unity case is the most interesting to me.",
+  "lean": "theorem main : ∀ (n : ℕ) (q : ℂ), q ≠ 0 → q ≠ 1 →\n    ∀ (M : Type) [AddCommGroup M] [Module (QuantumSpace n q) M],\n      Module.Finite (QuantumSpace n q) M → Module.Projective (QuantumSpace n q) M →\n        Module.Free (QuantumSpace n q) M",
+  "solution": {
+    "problem_id": "mo-181560",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232720",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T05:54:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:06:23Z"
+}

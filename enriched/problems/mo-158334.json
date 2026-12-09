@@ -1,0 +1,37 @@
+{
+  "id": "mo-158334",
+  "title": "Does the concept of connective constant make sense for any tiling of the plane?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/158334",
+  "module": "OMAStatements.S_mo_158334",
+  "file": "statements/mo-158334.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-158334.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "First let me define what is the \"connective constant\" of a two dimensional lattice. \nLet $c_{n}$ denote the number of $n$ step self-avoiding walks starting from a fixed origin point in the lattice. Then the limit (which can be shown to exist) \n$$ \\mu := \\lim_{n \\rightarrow \\infty } c_{n}^{\\frac{1}{n}} $$\nis the connective constant of the lattice. \n\nMy question is the following: does this definition also make sense on any periodic \ntiling of the plane? To clarify the difference, a lattice is a discrete \nsubgroup of $\\mathbb{R}^2$. So I think a lattice does give a tiling of \nthe plane, but not the other way round. \n\n$\\textbf{Edit:}$ It seems from the comments I received that \n$\\mu$ does make sense for any \ntiling. Is there any reason why $\\mu$ has \nbeen studied only for a lattice and not for other tilings? Is there \na reason why this is a \"natural\" question for lattices \nand an \"artificial\" question for other tilings. \n\nOf course I could be wrong, i.e. this question has been studied for other \nlattices. In which case can someone point out any reference for \nthis? Presently $\\mu$ is known for the Hexagonal \nLattice (Smirnov) and conjectured for a few other lattices. I am looking \nfor …",
+  "lean": "theorem main : ∀ {V : Type*} [Infinite V] (G : SimpleGraph V) [G.LocallyFinite],\n    G.Connected →\n    (∃ representatives : Finset V, ∀ x : V, ∃ y ∈ representatives, ∃ e : G ≃g G, e y = x) →\n    ∃ μ : ℝ, ∀ x : V,\n      Tendsto (fun n : ℕ => (walkCount G x n : ℝ) ^ ((n : ℝ)⁻¹)) atTop (𝓝 μ)",
+  "solution": {
+    "problem_id": "mo-158334",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232702",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:54:42.684422+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:06:21Z"
+}

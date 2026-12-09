@@ -1,0 +1,37 @@
+{
+  "id": "mo-407923",
+  "title": "Energy increment argument",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/407923",
+  "module": "OMAStatements.S_mo_407923",
+  "file": "statements/mo-407923.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-407923.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am working on the book titled higher order Fourier analysis by Terence tao. However the book is difficult to understand and requires multiple readings and also the exercises are also not easy to work on.\n\nAt present I a working on the energy increment argument / approach in section 1.2 of the above mentioned book. I am looking for an another repository/article which explains more or has more details about the \"energy increment argument\". I tried searching online but could not find anything.\n\nEnergy increment argument:\n\"\nThe idea behind the energy increment argument is instead to decompose the original object $A$ into two pieces (and, sometimes, a small additional error term): a structured component that captures all the structured objects that have significant correlation with $A$, and a pseudorandom component which has no significant correlation with any structured object. This decomposition usually proceeds by trying to maximise the “energy” (or $L^2$ norm) of the structured component, or dually by trying to minimise the energy of the residual between the original object and the structured object.\"\n\nCan someone here please suggest some good notes/ repository to comprehend the …",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n      (A : Set E) (f : E) (ε : ℝ),\n      (∀ a ∈ A, ‖a‖ ≤ 1) → 0 < ε →\n      ∃ (S : Finset E) (g : E),\n        (↑S : Set E) ⊆ A ∧ S.card ≤ ⌈(‖f‖ / ε)^2⌉₊ ∧\n        g ∈ Submodule.span ℝ (S : Set E) ∧\n        (∀ v ∈ Submodule.span ℝ (S : Set E), inner ℝ (f - g) v = 0) ∧\n        (∀ a ∈ A, |inner ℝ (f - g) a| ≤ ε) ∧\n        ‖f‖^2 = ‖g‖^2 + ‖f - g‖^2",
+  "solution": {
+    "problem_id": "mo-407923",
+    "handle": "dynamicwebpaige",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230010",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T23:21:26.028896+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:06:55Z"
+}

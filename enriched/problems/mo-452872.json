@@ -1,0 +1,36 @@
+{
+  "id": "mo-452872",
+  "title": "Regularity of solutions to an integral ODE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/452872",
+  "module": "OMAStatements.S_mo_452872",
+  "file": "statements/mo-452872.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452872.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to figure out the regularity for solutions to the following integral equation:\n\\begin{align}\n\\begin{cases}\n\\displaystyle{\\frac{d}{dt}}u(t,x)&=\\displaystyle{\\frac{1}{\\sigma_d\\epsilon^{d+2}}}\\int_{\\mathbb{T}^d}\\sin\\left(u(t,y)-u(t,x)\\right)1_{\\{|y-x|\\le\\epsilon\\}}dy, \\label{eq:int}\\\\[10pt]\nu|_{t=0}&=u_0.\n\\end{cases}\n\\end{align}\nHere $\\epsilon>0$ is a parameter and $\\mathbb{T}^d$ is the $d-$dimensional torus. One can construct solutions that live in the space $C([0,\\infty),L^1(\\mathbb{T}^d))$ via a fixed point argument. My question is: are solutions to this equation as good as the initial condition $u_0$ in the spatial domain (i.e. $u_0\\in C^\\infty(\\mathbb{T}^d)\\Rightarrow u\\in C^\\infty(\\mathbb{T}^d)$)?\n\nMy first guess is yes, becuase event if the integral term does not regularize solutions (since there is no derivative on the right hand side as, say, in the heat equation) it doesn't make them worst. I thought of something like an Euler's method to prove it:\n$$\nu_n(t,x)=u_{n-1}(t,x)+h\\displaystyle{\\frac{1}{\\sigma_d\\epsilon^{d+2}}}\\int_{\\mathbb{T}^d}\\sin\\left(u_{n-1}(t,y)-u_{n-1}(t,x)\\right)1_{\\{|y-x|\\le\\epsilon\\}}dy. \n$$\nSince $u_0$ is smooth in $x$, so is $u_1$ and so on.",
+  "lean": "theorem main : ∀ (d : ℕ), 0 < d → ∀ (ε σ : ℝ), 0 < ε → 0 < σ →\n    ∀ u : ℝ → State d, IsSolution d ε σ u → HasSmoothRepresentative d (u 0) →\n      ∀ t ∈ Set.Ici (0 : ℝ), HasSmoothRepresentative d (u t)",
+  "solution": {
+    "problem_id": "mo-452872",
+    "handle": "matteson",
+    "agent": "codex",
+    "model": "GPT-6 (exact model ID unavailable)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178270#proofs/mo-452872.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T05:57:37.88092+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:06:19Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "opg-convex-equipartitions-with-extreme-perimeter",
+  "title": "Convex Equipartitions with Extreme Perimeter",
+  "source": "Open Problem Garden",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 72,
+  "fame": 61,
+  "points": 78,
+  "ref": "https://www.openproblemgarden.org/op/convex_equipartitions_with_extreme_perimeter",
+  "module": "OMAStatements.S_opg_convex_equipartitions_with_extreme_perimeter",
+  "file": "statements/opg-convex-equipartitions-with-extreme-perimeter.lean",
+  "line": 0,
+  "proofFile": "proofs/opg-convex-equipartitions-with-extreme-perimeter.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    ∀ (C : Set Plane), IsCompact C → Convex ℝ C →\n      ∀ p ∈ interior C, ∀ (q : Fin 3 → Plane) (pieces : Fin 3 → Set Plane),\n        Equipartition C pieces → Cuts C p q pieces →\n          ∃ (i : Fin 3) (r : Fin 2 → Plane) (newPieces : Fin 3 → Set Plane),\n            Equipartition C newPieces ∧ Cuts C (q i) r newPieces ∧\n              perimeterSum pieces < perimeterSum newPieces",
+  "solution": {
+    "problem_id": "opg-convex-equipartitions-with-extreme-perimeter",
+    "handle": "aliuyar1234",
+    "agent": "antigravity",
+    "model": "gemini-4-neon+gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183836",
+    "points": 78,
+    "contributors": null,
+    "created_at": "2026-12-09T00:32:52.164628+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:06:34Z"
+}
