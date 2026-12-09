@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #50
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #51
 
-- **Updated (UTC):** `2026-12-09T20:01:13Z`
+- **Updated (UTC):** `2026-12-09T20:43:38Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -8,8 +8,8 @@
 | Platform | Scale | Snapshot / Freshness | Role for MSI / `pc-main` / `lenovo-ym` |
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
-| **Prove2Me / Formalpedia** | `1,221,669` thms / `294,780` defs / `24,327,160` edges | `2026-12-09T16:45:16.161537+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,422` results across `1,824` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Prove2Me / Formalpedia** | `1,225,936` thms / `295,624` defs / `24,594,047` edges | `2026-12-09T19:45:15.938849+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
+| **Palomar Registry** | `2,424` results across `1,824` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-09` | `PALOMAR-2026-12-09-000055` | `high` | `kneser-xor-power-cliques`, `grid-nogo-combinatorial-certificates-v2`, `erdos-222-two-squares-gap-barriers` | Pure-XOR Half-Mirror Merging and Multi-Way Top-K Selection Networks |
+| `2026-12-09` | `PALOMAR-2026-12-09-000054` | `high` | `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `covering-spectral-gap-dichotomy`, `jsp-000419-random-poly-max` | Zero-Blend Cyclic Schedules and Exact Z_B x Z_4 Cayley Bounds for Two-Register Top-L  |
 | `2026-12-09` | `PALOMAR-2026-12-09-000053` | `high` | `row-sums-method-not-theorem-v2`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `alternating-product-free-kernels` | Lower Asymptotic Density of Untouchable Numbers (≥ 0.06) |
 | `2026-12-09` | `PALOMAR-2026-12-09-000052` | `high` | `non-tracial-petz-harmonic-rigidity-many-body-ising-collapse`, `one-amos-three-sites-v2`, `turan-parity-cone` | Carry-Transducer No-Go Theorems for Base-10 Multi-Run Lychrel Templates |
 | `2026-12-09` | `PALOMAR-2026-12-09-000051` | `high` | `affine-subspace-odd-half-barrier`, `d4-ym-sun-quantum-phase`, `nonabelian-hypercube-plaquette-curvature` | Finite Balian–Low asymptotics for Gabor windows: relative asymptotic optimality of fi |
@@ -30,8 +32,6 @@
 | `2026-12-09` | `PALOMAR-2026-12-09-000043` | `high` | `bessel-ratio-riccati-hierarchy-v3`, `alon-tarsi-short-cycle-cover`, `recht-re-upper-threshold-m6-bargmann-galois-fourier` | Packing directed 4-cycles in Eulerian bipartite tournaments and regular tournaments |
 | `2026-12-09` | `PALOMAR-2026-12-09-000042` | `high` | `hunter-conjecture-continuous-measure-odd-n`, `all-r-lorentz-kkt-hamming-turan`, `alternating-product-free-kernels` | Hooley's Theorem on Artin's Primitive Root Conjecture under ERH |
 | `2026-12-09` | `PALOMAR-2026-11-26-000008` | `high` | `alon-tarsi-short-cycle-cover`, `one-amos-three-sites-v2`, `quantum-k-subcritical-convergence` | The Ouroboros Conjecture: Competing Attractors in Base 10 Among Last-Digit Collatz Ma |
-| `2026-12-09` | `PALOMAR-2026-12-09-000041` | `high` | `one-amos-three-sites-v2`, `hypercube-w4-single-edge-q5`, `lovasz-theta-triangle-free-thresholds` | Zero Turán density under general uniformity conditions |
-| `2026-12-09` | `PALOMAR-2026-12-09-000040` | `high` | `erdos-36-minimum-overlap`, `ramsey-multiplicity-k7`, `ym-continuum-architecture-v2` | Exact minimum diameter and infinite multiplicity for Erdős Problem #103 at n = 11 |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
@@ -40,9 +40,6 @@
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.summable_norm_` | `respaldo-riemann-prime-resolvent`, `erdos791-fourier-bochner-hbases`, `jsp-000661-local-independence` | Absolute summability of paired Fourier prime-local errors |
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.norm_pairedFou` | `respaldo-riemann-prime-resolvent`, `jsp-000661-local-independence`, `analytic-multiplicative-sieve-diophantine-geometry` | Prime-square comparison of arithmetic and zeta local factors |
 | `777aaa6` | `Open` | `mme_dwz_fourth_value_surplus_witness` | `recht-re-degree-6-7-upper-refutation`, `lean-transfer-matrix`, `orth-matrix-rep-phase-transition` | DWZ fourth-power surplus certificate witness |
-| `0df444a` | `Proved` | `P2M_GlobalTheory_FundDel_actVB_tmul__a0518` | `d4-ym-global-coset-gap-sos-and-l6-isotropy`, `respaldo-riemann-prime-resolvent`, `global-ratio-monotonicity-von-mises-v2` | P2 M Global Theory Fund Del act VB tmul  a0518fb1b5c1: P2 M Global The |
-| `0df444a` | `Proved` | `Formalism.L2.SG.Pf.IdMeet.rat_fst_inj` | `respaldo-riemann-prime-resolvent` | Id Meet: rat fst inj |
-| `0df444a` | `Proved` | `Formalism.MainNotions.GlobalTheoryTheory.I` | `respaldo-riemann-prime-resolvent` | Inhab: dens trans |
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.tendsto_integr` | `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `erdos791-fourier-bochner-hbases`, `nonabelian-fourier-coxeter-ricci` | An integrable function has vanishing mass outside growing Fourier boxe |
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.sum_bernoulliA` | `autoconvolution-c1a-moment-duality`, `iterated-sum-product-dimension-v2`, `erdos-1-sum-distinct-n9` | The Bernoulli moment of selected coordinates |
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.selectedCFZCan` | `respaldo-riemann-prime-resolvent`, `analytic-multiplicative-sieve-diophantine-geometry`, `erdos-687-jacobsthal-sieve-barriers` | Small-prime arithmetic ratios invert the universal zeta factor |
@@ -55,6 +52,9 @@
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.eventually_uni` | `erdos791-fourier-bochner-hbases`, `nonabelian-fourier-coxeter-ricci`, `recht-re-upper-threshold-m6-bargmann-galois-fourier` | Uniform finite Fourier correction at a fixed primorial cutoff |
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.cutCorrelation` | `gauge-twisted-quantum-max-cut`, `iterated-sum-product-dimension-v2`, `boolean-fourier-arrow-geometry` | Exact Bernoulli expansion of a cut correlation |
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.SmoothSieveCut` | `commutator-euler-dyson-trichotomy`, `exact-quadrature-peano-ostrowski-gruss-euler-maclaurin-geometry`, `analytic-multiplicative-sieve-diophantine-geometry` | Integrability of the finite unrestricted Euler integrand |
+| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.SmoothSieveCut` | `erdos791-fourier-bochner-hbases`, `nonabelian-fourier-coxeter-ricci`, `recht-re-upper-threshold-m6-bargmann-galois-fourier` | Integrability of the derivative-weighted Fourier transform |
+| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.SmoothSieveCut` | `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `erdos791-fourier-bochner-hbases`, `nonabelian-fourier-coxeter-ricci` | The one-pair Fourier integral equals the cutoff normalizer |
+| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.SmoothSieveCut` | `erdos791-fourier-bochner-hbases`, `jsp-001003-sums-of-products`, `nonabelian-fourier-coxeter-ricci` | Regrouping Fourier products with the zeta singular factor |
 
 ## DeepMind `formal-papers` Recent Activity
 

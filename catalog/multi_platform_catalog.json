@@ -1,13 +1,13 @@
 {
-  "updated_utc": "2026-12-09T20:01:13Z",
-  "cycle": 50,
+  "updated_utc": "2026-12-09T20:43:38Z",
+  "cycle": 51,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
-      "generated_at": "2026-12-09T16:45:16.161537+00:00",
-      "total_theorems": 1221669,
-      "total_definitions": 294780,
-      "total_edges": 24327160,
+      "generated_at": "2026-12-09T19:45:15.938849+00:00",
+      "total_theorems": 1225936,
+      "total_definitions": 295624,
+      "total_edges": 24594047,
       "environments": [
         {
           "dir": "c5ea003",
@@ -20,10 +20,10 @@
         {
           "dir": "0df444a",
           "toolchain": "leanprover/lean4:v4.33.1",
-          "theorems": 1184713,
-          "definitions": 287848,
-          "solutions": 1211687,
-          "edges": 24149829
+          "theorems": 1188980,
+          "definitions": 288692,
+          "solutions": 1215389,
+          "edges": 24416716
         },
         {
           "dir": "777aaa6",
@@ -43,10 +43,90 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2422,
+        "results": 2424,
         "projects": 1824
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000055",
+          "title": "Pure-XOR Half-Mirror Merging and Multi-Way Top-K Selection Networks",
+          "arxiv_cats": [
+            "cs.DS",
+            "cs.DM"
+          ],
+          "repository": "totomanov/sortforge",
+          "trust": "high",
+          "published_at": "2026-12-09T20:27:45Z",
+          "abstract": "Pure core Lean 4 formalization (zero external dependencies, zero sorry) of pure-XOR half-mirror multi-way Top-K selection schedules on Boolean wire arrays (0-1 inputs). Establishes: (1) exact bitwise XOR pairing identities for half-mirror masks 2^s - 1 and power-of-2 masks 2^j un",
+          "theorem_names": [
+            "HalfMirrorMerge.xor_pow2_sub_one",
+            "HalfMirrorMerge.xor_pow2_lo",
+            "HalfMirrorMerge.xor_pow2_hi",
+            "HalfMirrorMerge.halfMirror_block_topK_bitonic",
+            "HalfMirrorMerge.bitonicCleanup_sorts",
+            "HalfMirrorMerge.halfMirrorUnordered_length"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "artin",
+            "boolean",
+            "np",
+            "ring"
+          ],
+          "matched_repos": [
+            "kneser-xor-power-cliques",
+            "grid-nogo-combinatorial-certificates-v2",
+            "erdos-222-two-squares-gap-barriers",
+            "lattice-gauge-block-coercivity-v2",
+            "noncommuting-block-quantum-diffusion-v2",
+            "one-amos-three-sites-v2"
+          ],
+          "top_repo_score": 9,
+          "priority_score": 92
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000054",
+          "title": "Zero-Blend Cyclic Schedules and Exact Z_B x Z_4 Cayley Bounds for Two-Register Top-L Selection",
+          "arxiv_cats": [
+            "cs.DS",
+            "cs.DM",
+            "math.CO"
+          ],
+          "repository": "totomanov/sortforge",
+          "trust": "high",
+          "published_at": "2026-12-09T20:09:21Z",
+          "abstract": "Pure core Lean 4 formalization (zero external dependencies, zero sorry) of zero-blend 2-register Boolean Top-L selection schedules, where each round permutes the second L-lane Boolean register by a bijection pi : Bij L and applies uniform lane-wise (min, max) with the first regis",
+          "theorem_names": [
+            "CayleyTopL.schedule_topL_iff_covering",
+            "CayleyTopL.zero_blend_rounds_lower_bound",
+            "CayleyTopL.cyclic_schedule_topL_sound",
+            "CayleyTopL.cross_block_lower_bound",
+            "CayleyTopL.cayley_ZBxZ4_topL_sound",
+            "CayleyTopL.cayley_ZBxZ4_exact_optimal"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "boolean",
+            "ring"
+          ],
+          "matched_repos": [
+            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+            "covering-spectral-gap-dichotomy",
+            "jsp-000419-random-poly-max",
+            "monotone-splitting-cayley-geometry",
+            "projective-cayley-bacharach-ricci",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 80
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-09-000053",
@@ -1431,89 +1511,6 @@
           ],
           "top_repo_score": 12,
           "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000016",
-          "title": "The Thermodynamic Cost of Heredity",
-          "arxiv_cats": [
-            "q-bio.PE",
-            "cond-mat.stat-mech",
-            "physics.bio-ph",
-            "q-bio.MN"
-          ],
-          "repository": "lixiviant-ai/palomar-the-thermodynamic-cost-of-heredity",
-          "trust": "high",
-          "published_at": "2026-12-09T05:21:10Z",
-          "abstract": "Building on the compositional genomes proposed by Segré, Ben-Eli and Lancet (2000), we ask when copying a sequence costs less free energy than passing the same information through molecular composition over successive divisions. This Lean package proves 101 results that bound the",
-          "theorem_names": [
-            "HeredityCost.birth_balance",
-            "HeredityCost.pairIn_balance",
-            "HeredityCost.mirror_balance",
-            "HeredityCost.incorporation_balance",
-            "HeredityCost.hydrolysis_balance",
-            "HeredityCost.cycle_ratio_product"
-          ],
-          "domains": [
-            "yang_mills_lattice_qft",
-            "analytic_number_theory_arithmetic",
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "artin",
-            "catalytic",
-            "entropy",
-            "information",
-            "np",
-            "polymer",
-            "rack",
-            "trace"
-          ],
-          "matched_repos": [
-            "alternating-product-free-kernels",
-            "chromatic-ceilings-detailed-balance-chiral-rectification",
-            "d4-ym-reflection-positivity-static-quark-potential-and-mass-gap",
-            "direct-sum-spectral-fanout-memory-v2",
-            "four-level-inverse-commutator-cost-v2",
-            "iterated-sum-product-dimension-v2"
-          ],
-          "top_repo_score": 14,
-          "priority_score": 125
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000015",
-          "title": "Definability of the Turing jump",
-          "arxiv_cats": [
-            "math.LO"
-          ],
-          "repository": "deancureton/TuringJump",
-          "trust": "high",
-          "published_at": "2026-12-09T04:58:54Z",
-          "abstract": "A Lean 4 formalization of Shore and Slaman's theorem that the Turing jump is definable without parameters in the partial order of classical set Turing degrees. The development constructs a fixed binary first-order formula in the language of order and proves that it defines the gr",
-          "theorem_names": [
-            "TuringJump.ClassicalDegree.shore_slaman_jump_definable",
-            "TuringJump.SetReducible.jump"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "graph",
-            "ring"
-          ],
-          "matched_repos": [
-            "jsp-000853-set-mappings",
-            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
-            "all-r-lorentz-kkt-hamming-turan",
-            "biased-graph-lorentzian-wall-chasm",
-            "classical-lie-gauge-matching-chasm",
-            "graph-operator-snf-duality-v2"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 89
         }
       ]
     },
@@ -3802,6 +3799,16 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "a9dbf580db",
+          "date": "2026-12-09T14:54:52",
+          "message": "feat(ErdosProblems/569): prove erdos_569 (c_k = 2k + 1) (#8870)"
+        },
+        {
+          "sha": "3db6a9d56c",
+          "date": "2026-12-09T14:54:48",
+          "message": "feat(Wikipedia/Hadamard): link order-668 proof via Palomar (#4900)"
+        },
+        {
           "sha": "39ed548739",
           "date": "2026-12-09T14:54:44",
           "message": "feat(ErdosProblems/655): mark the general-position variant as solved with a formal proof (#9647)"
@@ -3830,16 +3837,6 @@
           "sha": "139ee28edf",
           "date": "2026-12-09T14:54:27",
           "message": "Add Seymour's second neighbourhood conjecture (#5188)"
-        },
-        {
-          "sha": "d74ca8b46d",
-          "date": "2026-12-09T14:54:25",
-          "message": "Formalize the Dittert conjecture (#4618)"
-        },
-        {
-          "sha": "1315eea11f",
-          "date": "2026-12-09T14:54:22",
-          "message": "feat(Wikipedia): add Integer Factorization, Discrete Log, and Square-root Sum conjectures (#4416)"
         }
       ]
     }
