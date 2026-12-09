@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #43
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #44
 
-- **Updated (UTC):** `2026-12-09T06:08:17Z`
+- **Updated (UTC):** `2026-12-09T06:50:51Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,214,635` thms / `293,998` defs / `24,312,213` edges | `2026-12-09T04:45:52.378876+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,387` results across `1,800` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,389` results across `1,800` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-09` | `PALOMAR-2026-12-09-000020` | `high` | `erdos-723-projective-plane-kernels`, `erdos-132-distance-multiplicity-barriers`, `erdos-19-efl-linear-colorings` | Disproof of Erdős Problem 706 (Chromatic Number of Multi-Distance Plane Graphs) |
+| `2026-12-09` | `PALOMAR-2026-12-09-000019` | `high` | `erdos-911-size-ramsey-barriers`, `erdos-1033-triangle-degree-sum`, `erdos-107-happy-ending-chirotope-barriers` | Proof of Erdős Problem 156 (Maximal Sidon Sets of Size O(N^{1/3})) |
 | `2026-12-09` | `PALOMAR-2026-12-09-000018` | `high` | `heat-kernel-induced-gravity-v2`, `gaussian-elliptic-wick-spectral-turan`, `erdos-222-two-squares-gap-barriers` | Dirichlet heat kernel estimates for parabolic nonlocal equations |
 | `2026-12-09` | `PALOMAR-2026-12-09-000017` | `high` | `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `erdos-222-two-squares-gap-barriers`, `erdos-1-sum-distinct-n9` | Erdős Problem 782, parts (i) and (ii) (negative answers), from a uniform bound for po |
 | `2026-12-09` | `PALOMAR-2026-12-09-000016` | `high` | `alternating-product-free-kernels`, `chromatic-ceilings-detailed-balance-chiral-rectification`, `d4-ym-reflection-positivity-static-quark-potential-and-mass-gap` | The Thermodynamic Cost of Heredity |
@@ -30,8 +32,6 @@
 | `2026-12-09` | `PALOMAR-2026-12-09-000008` | `high` | `erdos-128-sparse-halves`, `erdos-170-sparse-rulers`, `erdos-1033-triangle-degree-sum` | Erdős Problem 996 (Disproof) |
 | `2026-12-09` | `PALOMAR-2026-12-09-000007` | `high` | `erdos-128-one-fortieth`, `erdos-101-four-collinear-barriers`, `gauge-twisted-quantum-max-cut` | Erdős Problem 995: Disproof of the o(N√(log log N)) lacunary dilation bound and sharp |
 | `2026-12-09` | `PALOMAR-2026-12-09-000006` | `high` | `all-r-lorentz-kkt-hamming-turan`, `boolean-fourier-arrow-geometry`, `clifford-odd-spectral-localiser` | Fuglede's conjecture in the cyclic group of order P²Q²R |
-| `2026-12-09` | `PALOMAR-2026-12-09-000005` | `high` | `birkhoff-permanental-star-barriers`, `erdos86-c4-full-q4`, `hypercube-edge-c6-q4` | The Holroyd–Talbot bound for depth-four uniform spiders |
-| `2026-12-09` | `PALOMAR-2026-12-09-000004` | `high` | `erdos-1056-factorial-block-products`, `quantum-k-polynomial-confinement`, `erdos-1033-triangle-degree-sum` | Erdős Problem 367: exponents for products of r-full parts |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
