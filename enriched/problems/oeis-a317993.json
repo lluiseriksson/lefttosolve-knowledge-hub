@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a317993",
+  "title": "A317993: Number of k such that (Z/kZ)* is isomorphic to (Z/nZ)*, where (Z/nZ)* is the multiplicative group of integers modulo n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A317993",
+  "module": "OMAStatements.S_oeis_a317993",
+  "file": "statements/oeis-a317993.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a317993.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: Every number occurs in this sequence.",
+  "lean": "theorem main : ∀ c : ℕ, 1 ≤ c → ∃ n : ℕ, 1 ≤ n ∧ a n = c",
+  "solution": {
+    "problem_id": "oeis-a317993",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233965",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-09T10:48:32.604995+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:05:24Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-279686",
+  "title": "Self-adjointness on Banach spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/279686",
+  "module": "OMAStatements.S_mo_279686",
+  "file": "statements/mo-279686.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-279686.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A \\in L(X,Y)$ be a bounded operator between Banach spaces. Then its dual operator $A' \\in L(Y',X')$ has the same spectrum as $A$ by the closed range theorem.\n\nNow, if we have an unbounded operator $A: D(A) \\subset X \\rightarrow X$, are there sufficient conditions that $A$ and $A': D(A') \\subset X' \\rightarrow X'$ have the same spectrum? \n\nThus, I am looking for something like \"self-adjointness on Banach spaces for example\". Although it is weaker, since I am not interested in real spectra in general.\n\nExample:\nThink for example about the Laplacian $\\Delta: W^{2,1} \\subset L^1 \\rightarrow L^1.$\n\nIts dual operator would then be an operator on $L^{\\infty}.$ Can we claim that the spectra of $\\Delta$ on $L^1$ and $L^{\\infty}$ agree? These are the applications I have in mind.",
+  "lean": "theorem main :\n    ∀ (X : Type*) [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]\n      (A : ClosedDenseOp X),\n      opSpectrum A.dom A.toFun = opSpectrum (dualDom A) (dualFun A)",
+  "solution": {
+    "problem_id": "mo-279686",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25161#proofs/mo-279686.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T10:50:59.629371+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:05:19Z"
+}

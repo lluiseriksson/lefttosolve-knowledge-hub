@@ -1,0 +1,37 @@
+{
+  "id": "mo-401380",
+  "title": "Random graph - probability threshold for any linear size set to contain a fixed clique",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/401380",
+  "module": "OMAStatements.S_mo_401380",
+  "file": "statements/mo-401380.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401380.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $t\\geq 3$ and $0<\\varepsilon<1$ be fixed. Denote by $K_t$ the clique on $t$ vertices, and by $G_{n,p}$ the binomial random graph.\n\nQuestion:\n\nIs the threshold for the probability that \"every subset of vertices of size $\\varepsilon n$ contains a $K_t$\" known ?\n\nI expect it is. The required property is a logic second-order statement, but it is monotone, therefore the (sharp) threshold exists - I think this would follow from Bollobás and Thomason.\n\nContext:\nIt is know that $p_{\\subseteq}(n,t)= n^{-2/(t-1)}$ is the threshold for $G_{n,p}$ to contains $K_t$ as a subgraph.\n\nBecause the $2$-density of $K_t$ is $\\frac{t+1}{2}$, is also follow from Rödl and Ruciński (Threshold Functions for Ramsey Properties) that $p_{\\to}(n,t)= n^{-2/(t+1)}$ is the threshold for $G_{n,p}$ to be Ramsey for $K_t$.\n\nSo the threshold for $G_{n,p}$ to be Ramsey for $K_t$, is the threshold for $G_{n,p}$ to contains $K_{t+2}$, which is not too surprising.\n$$ p_{\\to}(n,t) = p_{\\subseteq}(n,t+2)$$\n\nIf we know consider the threshold $p_\\varepsilon(n,t)$ for the property \"every subset of vertices of size $\\varepsilon n$ contains a $K_t$\", a very quick analysis show that's we need $p_\\varepsilon(n,t) $ to be at …",
+  "lean": "theorem main : ∀ (t : ℕ), 3 ≤ t → ∀ ε : ℝ, 0 < ε → ε < 1 →\n    ∀ p : ℕ → ℝ, (∀ n, p n ∈ Set.Icc 0 1) →\n    (Tendsto (fun n : ℕ => p n * (n : ℝ)^(2/(t : ℝ))) atTop (𝓝 0) →\n      Tendsto (fun n => probability n t ε (p n)) atTop (𝓝 0)) ∧\n    (Tendsto (fun n : ℕ => p n * (n : ℝ)^(2/(t : ℝ))) atTop atTop →\n      Tendsto (fun n => probability n t ε (p n)) atTop (𝓝 1))",
+  "solution": {
+    "problem_id": "mo-401380",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233888",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T09:20:37.746172+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:05:39Z"
+}

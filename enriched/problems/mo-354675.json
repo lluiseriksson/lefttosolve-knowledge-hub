@@ -1,0 +1,37 @@
+{
+  "id": "mo-354675",
+  "title": "Certain Fourier transforms involving Whittaker function and Bessel functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/354675",
+  "module": "OMAStatements.S_mo_354675",
+  "file": "statements/mo-354675.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354675.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I recently meet the following two weird \"Fourier transform\" questions.\n\n(I), Suppose that $F$ is a $p$-adic field (the same question can be asked over any local field, including $\\mathbb{R}$ and $\\mathbb{C}$) and $\\psi$ be a fixed nontrivial additive character of $F$. Let $W$ be a function on $GL_2(F)$ which satisfies the following 2 conditions:\n\n(1), $W\\left(\\begin{pmatrix} 1& x \\\\ &1 \\end{pmatrix}\n g\\right)=\\psi(x)W(g)$, for all $x\\in F, g\\in GL_2(F)$, and\n\n(2), there exists an open subgroup $K$ of $GL_2(F)$ such that\n$W(gk)=W(g)$ for all $g\\in GL_2(F), k\\in K$.\n\nOne can think $W$ as a Whittaker function of a smooth representation of $GL_2(F)$. One extend the definition of $W$ to all $2\\times 2$ matrices by zero extension, i.e., if $g\\in \\mathrm{Mat}_{2\\times 2}(F)$ and $\\det(g)=0$, then define $W(g)=0$.\n\nLet $\\mathcal{S}(F^2)$ be the space of Bruhat-Schwartz functions on $F^2$. Fix a nonzero Whittaker function $W$ as above. For $\\phi\\in \\mathcal{S}(F^2)$, define\n$$\\widehat{\\phi}(x_1,x_2)=\\int_{F^2}W\\left( I_2+\\begin{pmatrix} x_1\\\\ x_2 \\end{pmatrix}\\begin{pmatrix} y_1 & y_2\\end{pmatrix}\\right)\\phi(y_1,y_2)dy_1 dy_2.$$\nHere $I_2$ is the $2\\times 2$ identity matrix and $W$ is …",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] [Fintype k] (ψ : AddChar k ℂ),\n      (∃ t : k, ψ t ≠ 1) →\n      (∀ B, IsBessel k ψ B → IsBessel k ψ (fourierBessel k ψ B)) ∧\n      (∀ B₁ B₂, IsBessel k ψ B₁ → IsBessel k ψ B₂ →\n        fourierBessel k ψ B₁ = fourierBessel k ψ B₂ → B₁ = B₂) ∧\n      (∀ C, IsBessel k ψ C → ∃ B, IsBessel k ψ B ∧ fourierBessel k ψ B = C)",
+  "solution": {
+    "problem_id": "mo-354675",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/25179#proofs/mo-354675.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T10:51:19.163494+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:05:13Z"
+}

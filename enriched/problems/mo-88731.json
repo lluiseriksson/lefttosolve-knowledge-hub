@@ -1,0 +1,36 @@
+{
+  "id": "mo-88731",
+  "title": "Conjugation of faces in root systems / of parabolic subgroups having same Levi in split reductive groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/88731",
+  "module": "OMAStatements.S_mo_88731",
+  "file": "statements/mo-88731.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-88731.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $(V,\\Phi)$ is a root system of rank $n$, one knows that its Weyl group $W$ acts simply and transitively on Weyl chambers. But in general, if $d\\lt n$, the action of $W$ on faces of dimension $d$ is no more transitive.\n\nIn a root system of type A, for any face $F$, one still has i $\\Rightarrow$ ii, with :\n\ni. $0$ is the only vector of $V_F$ invariant under $W_F$, where $V_F$ is the subspace spanned by $F$ and $W_F$ is the stabilizer of $F$ in $W$.\n\nii. Any face $F'$ which spans the same subspace as $F$ is in the $W$-orbite of $F$.\n\nI wonder if i $\\Rightarrow$ ii is valid for any root system.\n\nFrom split reductive groups point of view, that is equivalent to iii $\\Rightarrow$ iv, where $M$ is a Levi subgroup of a parabolic subgroup of a split reductive group $G$ (I will abusively say $M$ is a Levi subgroup of $G$) :\n\niii. $G$ has no proper Levi subgroup that contains the normalizer $N_G(M)$.\n\niv. Two parabolic subgroups having same Levi $M$ are conjugate under $G$.\n\nThe implication is true for $GL_n$. Is it also true for any split reductive group ?",
+  "lean": "theorem main :\n    ∀ {ι M N : Type} [Fintype ι] [AddCommGroup M] [Module ℝ M] [AddCommGroup N] [Module ℝ N]\n      (P : RootPairing ι ℝ M N) [P.IsRootSystem] [P.IsCrystallographic] [P.IsReduced]\n      [P.IsIrreducible] (F : Set M),\n      IsFace P F →\n      (∀ v ∈ Submodule.span ℝ F,\n        (∀ w : P.weylGroup,\n          (∀ u : M, w • u ∈ Submodule.span ℝ F ↔ u ∈ Submodule.span ℝ F) → w • v = v) →\n        v = 0) →\n      ∀ F' : Set M, IsFace P F' → Submodule.span ℝ F' = Submodule.span ℝ F →\n        ∃ w : P.weylGroup, (fun x ↦ w • x) '' F = F'",
+  "solution": {
+    "problem_id": "mo-88731",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19321#proofs/mo-88731.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:18:54.98793+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:05:47Z"
+}

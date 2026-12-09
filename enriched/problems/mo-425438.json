@@ -1,0 +1,37 @@
+{
+  "id": "mo-425438",
+  "title": "From holes in the image of peculiar functions to new perspective on the Riemann Hypothesis",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/425438",
+  "module": "OMAStatements.S_mo_425438",
+  "file": "statements/mo-425438.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-425438.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am working with the Dirichlet eta function $\\eta(z)$, with $z=\\sigma+it$, $\\sigma > \\frac{1}{2}$, and $t>0$. Let us define\n$$\\eta_n(z,\\gamma)= \\sum_{k=1}^n (-1)^{k+1}\\lambda_k^{-\\sigma} e^{-it\\log k},$$\nwith $\\lambda_2=\\gamma>0$, and $\\lambda_k=k$ if $k\\neq 2$. Clearly, this is the Dirichlet eta function if $n=\\infty$ and $\\gamma=2$. For convenience and compatibility with my research, I use the notation $\\beta=1/\\gamma$. I plotted a few orbits, corresponding to various values of $n,\\sigma, \\beta$. These are standard scatterplots representing the function in the complex plane, as a function of $t$.\n\nClearly, in the pictured examples, there is a \"hole\", and its center is on the X-axis (real axis). If you plot the infinite orbit for all $t>0$ (not just $0<t<20000$) the hole may get reduced to a single point (its center) or nothing (an empty set), or may have a radius $\\rho>0$. Note that in general, there is no hole at all; examples with a hole are uncommon. The size of the hole, and its center, depends on $\\sigma$ and $\\beta$. The higher $\\sigma$ or $\\beta$, the easier. Also if you increase $n$ or reduce $\\sigma$ from $1.5$ to (say) $0.65$, the hole moves to the left on the X-axis, …",
+  "lean": "theorem main :\n    ∀ b ∈ ({3 / 5, 4 / 5} : Set ℝ), HasHole (lateOrbit (99 / 100) b)",
+  "solution": {
+    "problem_id": "mo-425438",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233849",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T09:12:03.264045+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:05:44Z"
+}

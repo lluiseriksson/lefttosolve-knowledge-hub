@@ -1,0 +1,36 @@
+{
+  "id": "mo-459942",
+  "title": "On the decay of a supersolution of a Sturm Liouville eigenvalue problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/459942",
+  "module": "OMAStatements.S_mo_459942",
+  "file": "statements/mo-459942.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459942.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am not really familiar with Sturm-Liouville theory, so possibly the answer to my question is rather trivial. Consider the SL problem\n\\begin{equation*} \nL \\varphi (x) : = \\frac{d}{dx}\\Big[ (x^2+1)^\\frac 32 \\frac{d\\varphi}{dx} \\Big] + \\sqrt{1+x^2} \\varphi(x) = 0.\n\\end{equation*}\nIn other words consider the second order linear differential equation\n\\begin{equation} \\tag{Eq 1}\\label{Eq 1}\n(1+x^2) \\varphi''(x) + 3x \\varphi'(x)+\\varphi(x) =0, x \\in \\mathbb{R}.\n\\end{equation}\nOne can write down the space of solutions of this equation which is the span of the functions $(1+x^2)^{-\\frac 12}, (1+x^2)^{-\\frac 12}\\sinh^{-1}(x)$. My question is the following; does there exist a supersolution $u\\in C^2(\\mathbb{R})$ of \\eqref{Eq 1} such that there exists $C>0$ satisfying\n$$ \\frac 1C u(x) \\leq \\frac{1}{x^2+1} \\leq C u(x), \\forall x \\in \\mathbb{R}. $$\nIn fact, even a weaker than $C^2(\\mathbb{R})$ would be enough as long as it is a supersolution in the distributional sense. I feel like the answer should be negative but I don't have a method to prove it.\n\nEven a reference to some related results would be interesting.",
+  "lean": "theorem main : ¬ ∃ u : ℝ → ℝ, ContDiff ℝ 2 u ∧\n    (∀ x : ℝ, (1 + x ^ 2) * deriv (deriv u) x + 3 * x * deriv u x + u x ≤ 0) ∧\n    ∃ C : ℝ, 0 < C ∧ ∀ x : ℝ, u x / C ≤ 1 / (x ^ 2 + 1) ∧ 1 / (x ^ 2 + 1) ≤ C * u x",
+  "solution": {
+    "problem_id": "mo-459942",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234006",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T10:48:32.467766+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:05:27Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-250164",
+  "title": "Hadwiger's conjecture in the language of graph homomorphisms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/250164",
+  "module": "OMAStatements.S_mo_250164",
+  "file": "statements/mo-250164.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-250164.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following statement:\n\n(S): If $G$ is not a complete graph, then there is a minor $M$ of $G$ such that \n\n• $M \\not \\cong G$, and \n\n• there is a graph homomorphism $f:G\\to M$. \n\nHadwiger's conjecture states that for every finite simple undirected graph $G$, the complete graph $K_{\\chi(G)}$ is a minor of $G$. Since colorings $G$ are homorphisms from $G$ to some complete graphs, it is not hard to see that in the finite case, Hadwiger's conjecture is equivalent to (S). Now, the statement of Hadwiger's conjecture is false for graphs with infinite chromatic number (see for example the disjoint union of all $K_n, n\\in\\mathbb{N}$).\n\nQuestion. Does statement (S) hold for graphs with infinite chromatic number?\n\n(This is a follow-up to this question.)",
+  "lean": "theorem main : ∀ (V : Type) (G : SimpleGraph V), (∀ n : ℕ, ¬ G.Colorable n) →\n    (∃ u v : V, u ≠ v ∧ ¬ G.Adj u v) →\n    ∃ (W : Type) (M : SimpleGraph W) (B : W → Set V),\n      (∀ w, (B w).Nonempty) ∧ Pairwise (fun w w' => Disjoint (B w) (B w')) ∧\n      (∀ w, (G.induce (B w)).Connected) ∧\n      (∀ w w', M.Adj w w' → ∃ x ∈ B w, ∃ y ∈ B w', G.Adj x y) ∧\n      IsEmpty (G ≃g M) ∧ Nonempty (G →g M)",
+  "solution": {
+    "problem_id": "mo-250164",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233874",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T09:20:35.645623+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:05:42Z"
+}

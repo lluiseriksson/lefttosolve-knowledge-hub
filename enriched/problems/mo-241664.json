@@ -1,0 +1,37 @@
+{
+  "id": "mo-241664",
+  "title": "Relationship between the Itō formula for a Q-Wiener process and the Itō formula for a cylindrical Wiener process. A question on the trace term",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/241664",
+  "module": "OMAStatements.S_mo_241664",
+  "file": "statements/mo-241664.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-241664.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Remark: Even when this question is about stochastic PDEs, it can be answered by someone who has no knowledge about probability theory or PDEs.\n\nI'm reading Stochastic Differential Equations in Infinite Dimensions and try to understand the relationship between the Itō formula for a Q-Wiener process and the Itō formula for a cylindrical Wiener process.\n\nLet me introduce the necessary objects and please stay with me even when it's a bit lengthy:\n\n Let\n\n • $U$ be a real separable Hilbert space\n\n • $Q\\in\\mathfrak L(U)$ be nonnegative and symmetric\n\n • $U_0:=Q^{1/2}U$ be equipped with $$\\langle u,v\\rangle_{U_0}:=\\langle Q^{-1/2}u,Q^{-1/2}v\\rangle_U\\;\\;\\;\\text{for }u,v\\in U_0$$\n\n • $V$ be a real separable Hilbert space and $\\iota\\in\\operatorname{HS}(U_0,V)$ be an embedding\n\n • $C:=\\iota\\iota^\\ast$\n\nIt's easy to show that $C$ is a symmetric and nonnegative element of $\\mathfrak L(V)$ with finite trace.\n\n Let\n\n • $(\\Omega,\\mathcal A,\\operatorname P)$ be a probability space\n\n • $\\left\\{B^{(n)}:n\\in\\mathbb N\\right\\}$ be a family of independent real Brownian motions on $(\\Omega,\\mathcal A,\\operatorname P)$\n\n • $(e_n)_{n\\in\\mathbb N}$ be an orthonormal basis of $U_0$\n\nThen, …",
+  "lean": "theorem main :\n    ∀ {V V₀ H ι κ μ : Type}\n      [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]\n      [NormedAddCommGroup V₀] [InnerProductSpace ℝ V₀] [CompleteSpace V₀]\n      [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n      (S : V →L[ℝ] V), IsSelfAdjoint S → (∀ v, 0 ≤ inner ℝ (S v) v) →\n      ∀ (J : V →L[ℝ] V₀) (incl : V₀ →L[ℝ] V), IsCameronMartinSpace S J incl →\n      ∀ (Φ : V₀ →L[ℝ] H), IsHilbertSchmidt Φ →\n      ∀ (B : H →L[ℝ] H →L[ℝ] H)\n        (v : HilbertBasis ι ℝ V) (w : HilbertBasis κ ℝ V₀)\n        (h : HilbertBasis μ ℝ H),\n        Summable (fun k => B (Φ (J (v k))) (Φ (J (v k)))) ∧\n        Summable (fun k => B (Φ (w k)) (Φ (w k))) ∧\n        (∑' k, B (Φ (J (v k))) (Φ (J (v k)))) = (∑' k, B (Φ (w k)) (Φ (w k))) ∧\n        ∀ (x : H) (Tx : H →L[ℝ] H),\n          (∀ a b, inner ℝ (Tx a) b = inner ℝ (B a b) x) →\n          (∑' j, inner ℝ (Tx ((Φ.comp J) ((Φ.comp J).adjoint (h j)))) (h j)) =\n            inner ℝ (∑' k, B (Φ (w k)) (Φ (w k))) x",
+  "solution": {
+    "problem_id": "mo-241664",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25154#proofs/mo-241664.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T10:50:50.591026+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:05:22Z"
+}

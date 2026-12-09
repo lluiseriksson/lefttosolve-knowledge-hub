@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-09T17:54:33Z` (Cycle #534).
+Updated `2026-12-09T18:06:22Z` (Cycle #535).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -30,8 +30,6 @@ Updated `2026-12-09T17:54:33Z` (Cycle #534).
   - Open step: `oeis-a113917.R1.H2`
 - **`mse-1855226`** (1 open steps remaining; repos: all-r-lorentz-kkt-hamming-turan, jrs-antidistinguishability-all-n, lattice-gauge-block-coercivity-v2, ym-d4-all-lengths-zero-straddling-osrp, jsp-000656-list-chromatic-random, jsp-000853-set-mappings)
   - Open step: `mse-1855226.R1.H2`
-- **`oeis-a381616`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4)
-  - Open step: `oeis-a381616.R1.H2`
 - **`oeis-a399659`** (1 open steps remaining; repos: exact-eigenvalue-localization-spread-polynomial-root-geometry, extremal-polynomial-approximation-geometry, quantum-k-polynomial-confinement, ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4, complex-polynomial-szego-mahler-geometry, erdos-222-two-squares-gap-barriers)
   - Open step: `oeis-a399659.R1.H1`
 - **`oeis-a202274`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, affine-subspace-exact-q8, affine-subspace-odd-half-barrier, clifford-odd-spectral-localiser, hunter-conjecture-continuous-measure-odd-n)
@@ -40,6 +38,8 @@ Updated `2026-12-09T17:54:33Z` (Cycle #534).
   - Open step: `oeis-a232463.R1.H2`
 - **`oeis-a375215`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, affine-subspace-exact-q8, erdos-222-two-squares-gap-barriers, x0-11-eichler-shimura-barriers, affine-subspace-exact-q7, all-r-lorentz-kkt-hamming-turan)
   - Open step: `oeis-a375215.R1.H2`
+- **`oeis-a381616`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4)
+  - Open step: `oeis-a381616.R1.H2`
 - **`erdos-222`** (1 open steps remaining; repos: erdos-222-two-squares-gap-barriers, erdos-107-happy-ending-chirotope-barriers, covering-spectral-gap-dichotomy, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-1053-multiperfect-smoothness-barriers)
   - Open step: `erdos-222.R1.H1`
 - **`Erdos12.erdos_12.parts.iii`** (1 open steps remaining; repos: erdos-1-sum-distinct-n9, erdos-107-happy-ending-chirotope-barriers, erdos-12-divisibility-barriers, jsp-000853-set-mappings, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum)
@@ -68,7 +68,7 @@ Updated `2026-12-09T17:54:33Z` (Cycle #534).
 ## Top Active Reduction Trees (Last 24h Surge)
 
 - **`Erdos107.erdos_107`**: `219` steps solved in last 24h (`332` total solved steps)
-- **`Erdos1052.erdos_1052`**: `167` steps solved in last 24h (`4331` total solved steps)
+- **`Erdos1052.erdos_1052`**: `166` steps solved in last 24h (`4323` total solved steps)
 - **`mo-234062`**: `47` steps solved in last 24h (`48` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `40` steps solved in last 24h (`175` total solved steps)
 - **`Green14.W_3_15`**: `39` steps solved in last 24h (`117` total solved steps)
@@ -84,8 +84,8 @@ Updated `2026-12-09T17:54:33Z` (Cycle #534).
 - **`oeis-a376118`**: `11` steps solved in last 24h (`13` total solved steps)
 - **`oeis-a381616`**: `11` steps solved in last 24h (`15` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `11` steps solved in last 24h (`1026` total solved steps)
-- **`Erdos1.erdos_1.variants.least_N_9`**: `10` steps solved in last 24h (`348` total solved steps)
 - **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `10` steps solved in last 24h (`94` total solved steps)
+- **`Erdos1.erdos_1.variants.least_N_9`**: `9` steps solved in last 24h (`348` total solved steps)
 - **`erdos-132`**: `8` steps solved in last 24h (`23` total solved steps)
 - **`arxiv-2402.01471`**: `8` steps solved in last 24h (`73` total solved steps)
 - **`Erdos64.erdos_64`**: `7` steps solved in last 24h (`24` total solved steps)

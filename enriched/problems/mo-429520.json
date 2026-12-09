@@ -1,0 +1,37 @@
+{
+  "id": "mo-429520",
+  "title": "Generalizations of global Euler characteristic formula",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/429520",
+  "module": "OMAStatements.S_mo_429520",
+  "file": "statements/mo-429520.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429520.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $ K $ be a number field, $ S $ a finite set of primes of $K $ including the archimedean primes and $ G_{K,S} $ be the Galois group of the maximal extension of $K$ unramified outside $ S $. Assume that $ M $ is a finite $ G_{K,S} $-module such that\n\n• $ S $ contains all the primes that divide the order of $ M $.\n\nThen the global Euler characteristic formula says that\n$$ \\chi(G_{K,S},M):=\\dfrac{|H^{0}(G_{K,S},M)|\\cdot |H^{2}(G_{K,S},M)|}{|H^{1}(G_{K,S},M)|}=\\dfrac{1}{|M|^{d}}\\prod_{v\\in S_{\\infty}}|H^{0}(G_{v},M)| $$\nwhere the product is over all the archimedean primes, |-| denotes cardinality, $ d:=[K:\\mathbb{Q}] $ and $ G_{v}:=\\text{Gal}(\\overline{K}_{v}/K_{v}) $ is the absolute Galois group of the completion $ K_{v} $ of $ K $ at $ v $.\n\nMy question is the following:\n\nIf we drop conditions 1 (i.e. $S$ does not contain all the primes that divide the order of $ M $) and assume that $\nH^{i}(G_{K,S},M) $ is finite for $ i=0,1,2 $, then how to calculate\n$\\chi(G_{K,S},M)$?\n\nFor example, we may ask:\n\n• does the formula still hold?\n\n• If not, is it always true that\n$$ \\dfrac{|H^{0}(G_{K,S},M)|\\cdot |H^{2}(G_{K,S},M)|}{|H^{1}(G_{K,S},M)|}\\leq \\dfrac{1}{|M|^{d}}\\prod_{v\\in …",
+  "lean": "theorem main : ∀ (K O : Type) [Field K] [NumberField K] [Algebra K ℂ]\n    [CommRing O] [IsDomain O] [Algebra O K] [IsFractionRing O K] [IsIntegralClosure O ℤ K]\n    (S : Finset (Ideal O)), (∀ p ∈ S, p ≠ ⊥ ∧ p.IsPrime) →\n    ∀ (M : Type) [AddCommGroup M] [Finite M] [TopologicalSpace M] [DiscreteTopology M]\n    (ρ : GroupS O K S →* Module.End ℤ M), (∀ m, Continuous (fun g => ρ g m)) →\n    ∀ e : InfinitePlace K → (fieldS O K S →+* ℂ),\n    (∀ v, InfinitePlace.mk ((e v).comp (algebraMap K (fieldS O K S))) = v) →\n    Finite (Inv ρ) → Finite (HOne ρ) → Finite (HTwo ρ) →\n    Nat.card (Inv ρ) * Nat.card (HTwo ρ) * Nat.card M ^ Module.finrank ℚ K ≤\n      Nat.card (HOne ρ) * ∏ v : InfinitePlace K, Nat.card (LocalInv ρ (e v))",
+  "solution": {
+    "problem_id": "mo-429520",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233958",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T10:03:59.172357+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:05:36Z"
+}
