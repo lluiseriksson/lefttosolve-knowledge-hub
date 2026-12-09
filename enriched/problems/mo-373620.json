@@ -1,0 +1,36 @@
+{
+  "id": "mo-373620",
+  "title": "smoothness in Zariski's main theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/373620",
+  "module": "OMAStatements.S_mo_373620",
+  "file": "statements/mo-373620.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373620.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $K$ is a field, $V$ and $W$ are $K$-varieties, and $f : V \\to W$ is a quasi-finite morphism. One form of Zariski's main theorem is that $f$ factors as $V \\to V' \\to W$ where $V'$ is a $K$-variety, $V \\to V'$ is an open immersion, and $V' \\to W$ is finite.\n\nSuppose further that $V$ is smooth. Can we take $V'$ to also be smooth? In my naive opinion this seems unlikely, but I would like to know for sure.\n\nIf this was true then I think I can produce an open immersion $V \\to V'$ where $V'$ is a smooth proper $K$-variety, so we run into issues with resolution of singularities. So I am willing to restrict to characteristic zero.\n\nI would also be interested in a weaker statement. For example, could there be an open subvariety $V_0$ of $V$ such that the restriction of $f$ to $V_0$ factors as $V_0 \\to V'_0 \\to W$ where $V'_0$ is smooth, $V_0 \\to V'_0$ is an open immersion, and $V'_0 \\to W$ finite? Or could we at least take $V'$ to not be too \"badly singular\" in some sense?",
+  "lean": "theorem main :\n    (∀ (K : Type) [Field K] [CharZero K] (V W : Scheme.{0})\n        (hV : IsVariety K V) (hW : IsVariety K W)\n        [Smooth hV.toSpec] (f : V ⟶ W) [LocallyQuasiFinite f] [QuasiCompact f]\n        (_ : f ≫ hW.toSpec = hV.toSpec),\n        ∃ (X' : Scheme.{0}) (hX' : IsVariety K X') (i : V ⟶ X') (g : X' ⟶ W),\n          Smooth hX'.toSpec ∧ IsOpenImmersion i ∧ IsFinite g ∧\n            i ≫ g = f ∧ g ≫ hW.toSpec = hX'.toSpec ∧ i ≫ hX'.toSpec = hV.toSpec) ∨\n    (∀ (K : Type) [Field K] [CharZero K] (V W : Scheme.{0})\n        (hV : IsVariety K V) (hW : IsVariety K W)\n        [Smooth hV.toSpec] (f : V ⟶ W) [LocallyQuasiFinite f] [QuasiCompact f]\n        (_ : f ≫ hW.toSpec = hV.toSpec),\n        ∃ (V₀ : V.Opens) (_ : Nonempty V₀) (X' : Scheme.{0}) (hX' : IsVariety K X')\n          (i : V₀.toScheme ⟶ X') (g : X' ⟶ W),\n          Smooth hX'.toSpec ∧ IsOpenImmersion i ∧ IsFinite g ∧\n            i ≫ g = V₀.ι ≫ f ∧ g ≫ hW.toSpec = hX'.toSpec ∧\n            i ≫ hX'.toSpec = V₀.ι ≫ hV.toSpec)",
+  "solution": {
+    "problem_id": "mo-373620",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/25187#proofs/mo-373620.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T10:51:30.084015+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:08:39Z"
+}

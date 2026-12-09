@@ -1,0 +1,36 @@
+{
+  "id": "mo-259996",
+  "title": "Characterization of torsors which are locally trivial in terms of descent",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/259996",
+  "module": "OMAStatements.S_mo_259996",
+  "file": "statements/mo-259996.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-259996.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathsf C$ be a category and $G$ an internal group. Suppose $\\mathsf C$ is finitely complete, so that $\\pi_2:G\\times B\\to B$ is an internal group in $\\mathsf C_{/B}$ for every $B$. A $G$-bundle over $B$ is a $\\pi_2$-action in $\\mathsf C_{/B}$.\n\nSay a $G$-bundle is a trivial $G$-torsor over $B$ if it's isomorphic to the multiplicative action of $\\pi_2$ on itself. A $G$-bundle $\\alpha:A\\to B$ over $B$ is a trivial $G$-torsor over $B$ iff it has a global section and the canonical map $G\\times A\\to A\\times _B A$ is an isomorphism of the bundles $\\pi_2:G\\times A\\to A$ and $\\alpha^\\ast\\alpha$.\n\nProposition 4.43 of Vistoli's notes on descent gives an analogous characterization for locally triviail $G$-torsors where \"locally\" is expressed in terms of a subcanonical site structure on the underlying category, using lemma 4.44.\n\nI want to define \"locally\" in terms of descent: say a $G$-bundle $\\alpha:A\\to B$ is a $G$-torsor if it admits an effective descent morphism $p$ pulling it back to a trivial $G$-torsor. I then expect the following conditions to be equivalent for a $G$-bundle to be a $G$-torsor.\n\nThere's an effective descent morphism $p$ such that:\n\n• $p^\\ast \\alpha $ admits a …",
+  "lean": "theorem main : ∀ {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] [HasPullbacks C]\n    (G : C) [GrpObj G] {B : C} (E : GBundle G B),\n    (∃ (U : C) (p : U ⟶ B), Nonempty (MonadicRightAdjoint (Over.pullback p)) ∧\n      (E.pullback p).IsTrivial) ↔\n    (∃ (U : C) (p : U ⟶ B), Nonempty (MonadicRightAdjoint (Over.pullback p)) ∧\n      (∃ s : U ⟶ (E.pullback p).obj.left, s ≫ (E.pullback p).obj.hom = 𝟙 U) ∧\n      IsIso E.canonicalMap)",
+  "solution": {
+    "problem_id": "mo-259996",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25158#proofs/mo-259996.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T10:50:56.272841+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:08:55Z"
+}

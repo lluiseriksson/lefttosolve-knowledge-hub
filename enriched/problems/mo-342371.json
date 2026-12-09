@@ -1,0 +1,36 @@
+{
+  "id": "mo-342371",
+  "title": "The $L_\\infty$ norm of the derivative of the $L_2$ spline projector",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/342371",
+  "module": "OMAStatements.S_mo_342371",
+  "file": "statements/mo-342371.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-342371.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A. Shadrin (Acta Mathematica, 2001) shows that the $L_\\infty$ norm of the $L_2$ projector $P_\\Delta$ onto the spline space $S_k(\\Delta$) is bounded independently of the knot-sequence. I.e. for a constant $C_k$ that only depends on the order of the spline space (not $\\Delta$)\n\n$$ \\| P_{\\Delta}(f )\\|_\\infty \\leq C_k \\| f\\|_\\infty.$$\n\nHall & Meyer (J. Approx. Theory, 1976) show for $f \\in C^4[a,b]$ and a mesh $a = x_1, \\ldots x_n = b$ with $h = \\max x_{j+1} - x_j$ then for $\\pi f$ a cubic spline interporlant over the mesh then for some constants $C_k$\n\n$$ \\| (f - \\pi f)^{(r)} \\|_\\infty \\leq C_r \\|f^{(4)}\\|_{\\infty}h^{4-r} \\quad 0 \\leq r \\leq 3$$\n\nI would like to know if it is possible to obtain rates when $h \\to 0$ for\n$$\\| (f - P(f))^{(r)} \\|_\\infty$$\n\nThis could be easily obtained if a result such as the first one holds for higher derivatives i.e $$\\|P(f)^{(r)}\\|_\\infty \\leq C_{k,r}\\|f^{(r)}\\|.$$\n\nPartial results are also useful. Could be for quadratic or cubic splines and for first or second derivative.",
+  "lean": "theorem main :\n    ∃ k r : ℕ, 2 ≤ k ∧ 1 ≤ r ∧ r ≤ k - 1 ∧\n      (HasUniformDerivBound k r ∨ HasMeshDerivRate k r)",
+  "solution": {
+    "problem_id": "mo-342371",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/25175#proofs/mo-342371.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T10:51:15.533913+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:08:45Z"
+}

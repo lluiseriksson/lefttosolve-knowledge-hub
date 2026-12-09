@@ -1,0 +1,36 @@
+{
+  "id": "mo-430377",
+  "title": "Vanishing of higher limits",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/430377",
+  "module": "OMAStatements.S_mo_430377",
+  "file": "statements/mo-430377.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-430377.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $I$ be a directed set and let $X_I$ be a corresponding inverse system of, say, (complex) vector spaces or abelian groups (in my case in general not finite-dimensional, resp. not finitely generated).\n\nIf (the cofinality of) $I$ is the natural numbers $\\mathbb{N}$, then the Mittag-Leffler condition ensures the vanishing of the $\\lim^1$-term and also of all higher lim-terms. In general, only the sufficiently high lim-terms $\\lim^n X_I$ vanish (how high depends on the cofinality of $I$).\n\nNow in my case, I have the directed set $\\mathbb{N}^J$ for an infinite set $J$, where the order is defined as $f \\le g$ if and only if $f(j) \\le g(j)$ for all $j \\in J$. The cofinality of this is larger than $\\mathbb{N}$ but do we maybe still have that the Mittag-Leffler condition implies vanishing of all higher lim-terms (including the $\\lim^1$)? In my case, the connecting maps of the inverse system are even split surjective (which is a stronger condition than what Mittag-Leffler needs).",
+  "lean": "theorem main : ∀ (J : Type) [Infinite J] (X : InverseSystem (J → ℕ)),\n    SplitSurjective X → Lim1Vanishes X",
+  "solution": {
+    "problem_id": "mo-430377",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/25194#proofs/mo-430377.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T10:51:36.614483+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:08:35Z"
+}

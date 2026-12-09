@@ -1,0 +1,37 @@
+{
+  "id": "mo-340105",
+  "title": "Fontaine - Wintenberger field of norms and imperfect case",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/340105",
+  "module": "OMAStatements.S_mo_340105",
+  "file": "statements/mo-340105.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-340105.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a complete discrete valued field whose residue field $k_K$ has characteristic $p$ and has the property that $[k_K:k_K^p]=p^d$ for some $d$. Let $t_{\\alpha}, 1 \\leq \\alpha \\leq d$ be a set of units in $\\mathcal{O}_K^{\\times} $ whose reduction modulo $\\{\\overline{t_{\\alpha}}\\} \\in k_K$ form a $p$-basis of $k_K$. \nGeneralizing Fontaine-Wintenberger for perfect field case, Scholl in this paper \nin section 2.3, showed the existence of a field of norm for a Kummer extension $K_\\infty$ over $K$. The field of norm is given by $E_K\\cong k_K((X))$, (here $X = \\bar{\\pi}$ in the notation of Scholl)\n\nI am interested in knowing what are the finite separable extensions of this field of norm $E_K$. Is there any closed form for writing the finite separable extensions of $E_K$?\n\nI know that in the perfect case, the field of norm is $F_p((X))$ where $X$ is a uniformizer and finite separable extensions of $F_p((X))$ are of form $F_q((X^{\\prime}))$ where $X^{\\prime}$ is some other uniformizer and $q$ is a power of $p$.\n\nIs there such a thing in the imperfect case?\n\n(As $k_K$ is imperfect, I know that by primitive element theorem, finite separable extensions of $E_K$ are of form …",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (d : ℕ), 0 < d →\n      ∀ (k : Type) [Field k] [CharP k p],\n        Module.finrank (frobenius k p).fieldRange k = p ^ d →\n        ∀ (L : Type) [Field L] [Algebra (LaurentSeries k) L] [Algebra k L]\n          [IsScalarTower k (LaurentSeries k) L]\n          [FiniteDimensional (LaurentSeries k) L] [Algebra.IsSeparable (LaurentSeries k) L],\n          ∃ (kL : Type) (_ : Field kL) (_ : Algebra k kL)\n            (_ : FiniteDimensional k kL) (_ : Algebra.IsSeparable k kL),\n            Nonempty (L ≃ₐ[k] LaurentSeries kL)",
+  "solution": {
+    "problem_id": "mo-340105",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/25174#proofs/mo-340105.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T10:51:13.033553+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:08:47Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-474925",
+  "title": "Kostka-Jack numbers with the zero Jack parameter",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/474925",
+  "module": "OMAStatements.S_mo_474925",
+  "file": "statements/mo-474925.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474925.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Define the Kostka-Jack number $K_{\\lambda,\\mu}(\\alpha)$ as the coefficient of the monomial symmetric polynomial $m_\\mu$ in the expression of the Jack $P$-polynomial $P_\\lambda(\\alpha)$ as a linear combination of monomial symmetric polynomials. So this is an ordinary Kostka number when the Jack parameter $\\alpha$ is $1$.\n\nLet's denote by $\\kappa'$ the conjugate partition of an integer partition $\\kappa$. Then I observed the following equality:\n$$\n\\sum_\\kappa K_{\\kappa,\\lambda}(\\alpha) K_{\\kappa',\\mu}(\\alpha^{-1}) = K_{\\lambda',\\mu}(0).\n$$\nFor $\\alpha=1$, this equality can be derived from some results given in Macdonald's book. So I just conjecture it for $\\alpha \\neq 1$.\n\n• How to prove this conjecture, if it is true? (I'm ok for a reference)\n\n• Is there a nice interpretation of this equality?",
+  "lean": "theorem main : ∀ (n m : ℕ) (lam : n.Partition) (μ : m.Partition) (α : ℂ),\n    α ≠ 0 → α ≠ 1 →\n    (∀ κ : n.Partition, Regular (diagram κ) (diagram lam) α ∧\n      Regular (diagram κ).transpose (diagram μ) α⁻¹) →\n    (∑ κ : n.Partition, K (diagram κ) (diagram lam) α *\n      K (diagram κ).transpose (diagram μ) α⁻¹) = K (diagram lam).transpose (diagram μ) 0",
+  "solution": {
+    "problem_id": "mo-474925",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/201582",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:53:22.852043+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:08:30Z"
+}

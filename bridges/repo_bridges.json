@@ -1,8 +1,222 @@
 {
-  "updated_utc": "2026-12-09T21:57:01Z",
-  "cycle": 550,
-  "count": 14250,
+  "updated_utc": "2026-12-09T22:09:29Z",
+  "cycle": 551,
+  "count": 14272,
   "items": [
+    {
+      "problem_id": "Erdos101.erdos_101.R2.H1.R1.H1.R3.H2.R1.H2.R3.H2.R1.H1",
+      "title": "Step H1 of Erdos101.erdos_101.R2.H1.R1.H1.R3.H2.R1.H2.R3.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-09T22:00:46.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104685",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1_H1_R3_H2_R1_H2_R3_H2_R1",
+      "proofFile": "proofs/Erdos101.erdos_101.R2.H1.R1.H1.R3.H2.R1.H2.R3.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-101-four-collinear-barriers",
+        "erdos-1053-multiperfect-smoothness-barriers",
+        "erdos-1056-factorial-congruences",
+        "erdos-107-happy-ending-chirotope-barriers",
+        "erdos-1159-projective-blocking-caps",
+        "erdos-12-divisibility-barriers"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "AlspachConjecture.alspach_conjecture.variants.long_cycles.R1.H2",
+      "title": "Step H2 of Alspach's conjecture on cycle decompositions of complete graphs (1981; proved 2014) — long cycles",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-09T22:00:43.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/16276",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_AlspachConjecture_alspach_conjecture_variants_long_cycles_R1",
+      "proofFile": "proofs/AlspachConjecture.alspach_conjecture.variants.long_cycles.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "alspach-circulant-cycle-kernels",
+        "gowers-long-certified-v2",
+        "alon-tarsi-short-cycle-cover",
+        "erdos-1-sum-distinct-n9",
+        "erdos-1033-triangle-degree-sum",
+        "affine-subspace-odd-half-barrier"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 49
+    },
+    {
+      "problem_id": "AlspachConjecture.alspach_conjecture.variants.long_cycles.R1.H2.R1.H1",
+      "title": "Step H1 of AlspachConjecture.alspach_conjecture.variants.long_cycles.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-09T22:00:43.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/107490",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_AlspachConjecture_alspach_conjecture_variants_long_cycles_R1_H2_R1",
+      "proofFile": "proofs/AlspachConjecture.alspach_conjecture.variants.long_cycles.R1.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "alspach-circulant-cycle-kernels",
+        "alon-tarsi-short-cycle-cover",
+        "gowers-long-certified-v2",
+        "erdos-1-sum-distinct-n9",
+        "erdos-1033-triangle-degree-sum",
+        "affine-subspace-odd-half-barrier"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 49
+    },
+    {
+      "problem_id": "Erdos364.erdos_364.variants.strong.R1.H3.R1.H1.R1.H3.R1.H1.R1.H1",
+      "title": "Step H1 of Erdos364.erdos_364.variants.strong.R1.H3.R1.H1.R1.H3.R1.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-09T21:57:22.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111234",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos364_erdos_364_variants_strong_R1_H3_R1_H1_R1_H3_R1_H1_R1",
+      "proofFile": "proofs/Erdos364.erdos_364.variants.strong.R1.H3.R1.H1.R1.H3.R1.H1.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "erdos",
+        "prime"
+      ],
+      "matched_repos": [
+        "erdos-101-four-collinear-barriers",
+        "erdos-1053-multiperfect-smoothness-barriers",
+        "erdos-1056-factorial-congruences",
+        "erdos-107-happy-ending-chirotope-barriers",
+        "erdos-1159-projective-blocking-caps",
+        "erdos-12-divisibility-barriers"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "Erdos364.erdos_364.variants.strong.R1.H3.R1.H1.R1.H3.R1.H1",
+      "title": "Step H1 of Erdos364.erdos_364.variants.strong.R1.H3.R1.H1.R1.H3",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-09T21:57:22.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/49401",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos364_erdos_364_variants_strong_R1_H3_R1_H1_R1_H3_R1",
+      "proofFile": "proofs/Erdos364.erdos_364.variants.strong.R1.H3.R1.H1.R1.H3.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-101-four-collinear-barriers",
+        "erdos-1053-multiperfect-smoothness-barriers",
+        "erdos-1056-factorial-congruences",
+        "erdos-107-happy-ending-chirotope-barriers",
+        "erdos-1159-projective-blocking-caps",
+        "erdos-12-divisibility-barriers"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
+    {
+      "problem_id": "oeis-a290615",
+      "title": "A290615: Number of maximal independent vertex sets (and minimal vertex covers) in the n-triangular honeycomb bishop graph.",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-09T21:57:21.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110144",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 45,
+      "module": "OMAStatements.S_oeis_a290615",
+      "proofFile": "proofs/oeis-a290615.lean",
+      "lean_preview": "theorem main : ∀ b : ℕ → ℕ, b 0 = 1 → b 1 = 1 →\n    (∀ n : ℕ, 0 < n → b (2 * n + 1) = b (n - 2 ^ padicValNat 2 n)) →\n    (∀ n : ℕ, 0 < n → b (2 * n) = b n + b (2 * n - 2 ^ padicValNat 2 n)) →\n    (∀ n : ℕ, 0 < n → a n = ∑ k ∈ Finset.range (2 ^ (n - 1)), b k) ∧\n      (∀ n : ℕ, b ((4 ^ n - 1) / 3) = (",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "graph"
+      ],
+      "matched_repos": [
+        "spectral-graph-extremal-geometry",
+        "biased-graph-lorentzian-wall-chasm",
+        "erdos-1056-factorial-congruences",
+        "graph-operator-snf-duality-v2",
+        "graph-slepian-area-laws",
+        "hypercube-vertex-q3"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 100
+    },
+    {
+      "problem_id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.H3",
+      "title": "Step H3 of RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-09T21:57:21.000Z",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/109760",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_RamseyNumbers_ramsey_number_four_five_R1_H1_R1_H2_R1_H3_R1_H2_R1_H1_R1",
+      "proofFile": "proofs/RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.H3.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "ramsey"
+      ],
+      "matched_repos": [
+        "c89c-ramsey-k6-bilinear-refinement",
+        "erdos-911-size-ramsey-barriers",
+        "jsp-000455-induced-ramsey",
+        "offdiag-ramsey-multiplicity-k4-k5",
+        "ramsey-multiplicity-k4-k5",
+        "ramsey-multiplicity-k6"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 46
+    },
     {
       "problem_id": "mo-495492",
       "title": "Eigenvalue decomposition of empirical covariance matrix when $n<d$",
@@ -19462,6 +19676,74 @@
       "priority_score": 102
     },
     {
+      "problem_id": "mo-467200",
+      "title": "Multiplicative structure on Čech–Alexander complexes",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-09T10:51:46.794896+00:00",
+      "pr_url": "https://lefttosolve.com/r/25203#proofs/mo-467200.lean",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_467200",
+      "proofFile": "proofs/mo-467200.lean",
+      "lean_preview": "theorem main : ∀ (R : Type*) (A : Type*) [CommRing R] [Ring A] [Algebra R A],\n    ∃ (d : TotalComplex R A →ₗ[R] TotalComplex R A)\n      (mul : TotalComplex R A →ₗ[R] TotalComplex R A →ₗ[R] TotalComplex R A),\n      let ι := DirectSum.lof R ℕ (CechAlexander R A)\n      let unit : TotalComplex R A := ι ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring",
+        "tensor"
+      ],
+      "matched_repos": [
+        "erdos-1033-triangle-degree-sum",
+        "iterated-sum-product-dimension-v2",
+        "unitary-multiplicative-finite-free-info",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "direct-sum-spectral-fanout-memory-v2",
+        "nonlinear-choi-degree-d-staircases"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-435691",
+      "title": "Quantum version of Kostant's basis of ℤ-form of U()",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-09T10:51:39.60187+00:00",
+      "pr_url": "https://lefttosolve.com/r/25196#proofs/mo-435691.lean",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_435691",
+      "proofFile": "proofs/mo-435691.lean",
+      "lean_preview": "theorem main :\n    LinearIndependent ZLaurent basisElem ∧\n    (∀ f, f ∈ Submodule.span ZLaurent (Set.range basisElem) ↔ f ∈ algA₀) ∧\n    (∀ f, f ∈ algA₀ ↔ f ∈ algA) ∧\n    (∀ f, f ∈ algA ↔ f ∈ intValued)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "polynomial",
+        "rack",
+        "ring"
+      ],
+      "matched_repos": [
+        "srg-quantum-ricci-master-equation",
+        "gowers-u3-uniformity-quantum-stabilizer-magic",
+        "pauli-weyl-quantum-ricci-curvature",
+        "quantum-bohr-radius-purity-duality",
+        "quantum-cloning-estimation-geometry",
+        "quantum-coherence-resource-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
       "problem_id": "mo-431770",
       "title": "Each simple real Lie algebra as a representation of its maximal compact subalgebra",
       "outcome": "pending",
@@ -19495,6 +19777,38 @@
       ],
       "top_repo_score": 14,
       "priority_score": 123
+    },
+    {
+      "problem_id": "mo-430377",
+      "title": "Vanishing of higher limits",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-09T10:51:36.614483+00:00",
+      "pr_url": "https://lefttosolve.com/r/25194#proofs/mo-430377.lean",
+      "fields": [
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_430377",
+      "proofFile": "proofs/mo-430377.lean",
+      "lean_preview": "theorem main : ∀ (J : Type) [Infinite J] (X : InverseSystem (J → ℕ)),\n    SplitSurjective X → Lim1Vanishes X",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "higher-dim-sparse-rulers",
+        "affine-subspace-even-quadratic",
+        "jrs-antidistinguishability-all-n",
+        "sharp-costs-semigroups-forgotten-order-v2",
+        "all-r-lorentz-kkt-hamming-turan",
+        "extremal-polynomial-approximation-geometry"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
     },
     {
       "problem_id": "mo-394715",
@@ -19570,6 +19884,66 @@
       "priority_score": 114
     },
     {
+      "problem_id": "mo-375804",
+      "title": "Looking for a proof of a geometric regularity criteria: generalization of the exterior cone condition / Zaremba's criterion",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-09T10:51:31.600283+00:00",
+      "pr_url": "https://lefttosolve.com/r/25188#proofs/mo-375804.lean",
+      "fields": [
+        "Real Functions"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_375804",
+      "proofFile": "proofs/mo-375804.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ) (hn : 3 ≤ n) (Ω : Set (EuclideanSpace ℝ (Fin n))),\n      IsOpen Ω → Bornology.IsBounded Ω → (0 : EuclideanSpace ℝ (Fin n)) ∈ frontier Ω →\n      (∃ a m r : ℝ, 0 < a ∧ 0 < m ∧ 0 < r ∧\n        ∀ x ∈ Ω ∩ ball 0 r,\n          x ⟨n - 1, Nat.sub_lt (by omega) one_pos⟩ <\n        ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "dirichlet"
+      ],
+      "matched_repos": [
+        "row-sums-method-not-theorem-v2",
+        "affine-subspace-coprime-barrier",
+        "harmonic-uncertainty-frame-geometry",
+        "affine-subspace-odd-half-barrier",
+        "jsp-000853-set-mappings",
+        "matrix-logdet-means-resolvent-perron"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-373620",
+      "title": "smoothness in Zariski's main theorem",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-09T10:51:30.084015+00:00",
+      "pr_url": "https://lefttosolve.com/r/25187#proofs/mo-373620.lean",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_373620",
+      "proofFile": "proofs/mo-373620.lean",
+      "lean_preview": "theorem main :\n    (∀ (K : Type) [Field K] [CharZero K] (V W : Scheme.{0})\n        (hV : IsVariety K V) (hW : IsVariety K W)\n        [Smooth hV.toSpec] (f : V ⟶ W) [LocallyQuasiFinite f] [QuasiCompact f]\n        (_ : f ≫ hW.toSpec = hV.toSpec),\n        ∃ (X' : Scheme.{0}) (hX' : IsVariety K X') (i :",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "coding-theory-delsarte-ml-geometry",
+        "algebraic-entropy-gauge-cmi-v2",
+        "association-scheme-inducibility-lean4",
+        "coding-discrete-information-geometry",
+        "convex-body-affine-volume-geometry",
+        "convex-variational-ball-geometry"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
       "problem_id": "mo-372096",
       "title": "Analogue of Schur indicator for reps in p-adic fields",
       "outcome": "pending",
@@ -19608,6 +19982,39 @@
       ],
       "top_repo_score": 7,
       "priority_score": 129
+    },
+    {
+      "problem_id": "mo-371184",
+      "title": "Zariski closure and complex curve selection",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-09T10:51:26.067909+00:00",
+      "pr_url": "https://lefttosolve.com/r/25184#proofs/mo-371184.lean",
+      "fields": [
+        "Algebraic Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_371184",
+      "proofFile": "proofs/mo-371184.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (X : Set (Fin n → ℂ))\n    (_hX : ∃ I J : Ideal (MvPolynomial (Fin n) ℂ),\n      X = MvPolynomial.zeroLocus ℂ I \\ MvPolynomial.zeroLocus ℂ J)\n    (x : Fin n → ℂ)\n    (_hx_cl : x ∈ MvPolynomial.zeroLocus ℂ (MvPolynomial.vanishingIdeal ℂ X))\n    (_hx_not : x ∉ X),\n    ∃ f : Fin ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "curve-isoperimetric-csf-geometry",
+        "affine-subspace-closure-rigidity",
+        "convex-body-affine-volume-geometry",
+        "analytic-multiplicative-sieve-diophantine-geometry",
+        "quantum-cloning-estimation-geometry",
+        "affine-subspace-even-quadratic"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
     },
     {
       "problem_id": "mo-369698",
@@ -19709,6 +20116,176 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "mo-345193",
+      "title": "Struggling with a proof in the preprint 'Hermitian geometry on resolvent set'",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-09T10:51:17.42552+00:00",
+      "pr_url": "https://lefttosolve.com/r/25178#proofs/mo-345193.lean",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_345193",
+      "proofFile": "proofs/mo-345193.lean",
+      "lean_preview": "theorem main :\n    ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n      (V : H →L[ℂ] H),\n      0 ∈ spectrum ℂ V →\n      (∃ r : ℝ, 0 < r ∧ ∀ z : ℂ, 0 < ‖z‖ → ‖z‖ < r → z ∉ spectrum ℂ V) →\n      ∀ τ : ℝ, 0 < τ → τ < 1 → IsClosed (MSubspace V τ)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix",
+        "operator"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "functional-operator-fredholm-geometry",
+        "matrix-logdet-means-resolvent-perron",
+        "noncommutative-trace-operator-mean-geometry",
+        "affine-subspace-odd-half-barrier",
+        "differential-spectral-isoperimetric-geometry"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-342371",
+      "title": "The $L_\\infty$ norm of the derivative of the $L_2$ spline projector",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-09T10:51:15.533913+00:00",
+      "pr_url": "https://lefttosolve.com/r/25175#proofs/mo-342371.lean",
+      "fields": [
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_342371",
+      "proofFile": "proofs/mo-342371.lean",
+      "lean_preview": "theorem main :\n    ∃ k r : ℕ, 2 ≤ k ∧ 1 ≤ r ∧ r ≤ k - 1 ∧\n      (HasUniformDerivBound k r ∨ HasMeshDerivRate k r)",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs"
+      ],
+      "matched_keywords": [
+        "hall"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "gauge-twisted-quantum-max-cut",
+        "jsp-000419-random-poly-max",
+        "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse",
+        "s2-harmonic-gfcn",
+        "affine-subspace-even-quadratic"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-340105",
+      "title": "Fontaine - Wintenberger field of norms and imperfect case",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-09T10:51:13.033553+00:00",
+      "pr_url": "https://lefttosolve.com/r/25174#proofs/mo-340105.lean",
+      "fields": [
+        "Number Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_340105",
+      "proofFile": "proofs/mo-340105.lean",
+      "lean_preview": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (d : ℕ), 0 < d →\n      ∀ (k : Type) [Field k] [CharP k p],\n        Module.finrank (frobenius k p).fieldRange k = p ^ d →\n        ∀ (L : Type) [Field L] [Algebra (LaurentSeries k) L] [Algebra k L]\n          [IsScalarTower k (LaurentSeries k) L]\n          [F",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "frobenius",
+        "prime"
+      ],
+      "matched_repos": [
+        "cartier-laurent-residue-certificates-v2",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "nonabelian-frobenius-seidel-equiangular-lines",
+        "respaldo-riemann-prime-resolvent",
+        "special-function-complete-monotonicity-geometry",
+        "tensor-perron-frobenius-scaling"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-319443",
+      "title": "Green's function of time-dependent Stokes equation",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-09T10:51:09.059319+00:00",
+      "pr_url": "https://lefttosolve.com/r/25171#proofs/mo-319443.lean",
+      "fields": [
+        "Real Functions",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_319443",
+      "proofFile": "proofs/mo-319443.lean",
+      "lean_preview": "theorem main : ∀ (d : ℕ) (Ω : Set (EuclideanSpace ℝ (Fin d))),\n    2 ≤ d → IsSmoothBoundedDomain Ω →\n    ∃ (G : Fin d → Fin d → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ → ℝ)\n      (P : Fin d → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ → ℝ),\n      IsStokesGreenTensor Ω G ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "matrix",
+        "tensor"
+      ],
+      "matched_repos": [
+        "harmonic-uncertainty-frame-geometry",
+        "beyond-gaussian-clustering-recovery-v2",
+        "direct-sum-spectral-fanout-memory-v2",
+        "gaussian-elliptic-wick-spectral-turan",
+        "higher-dim-sparse-rulers",
+        "iterated-sum-product-dimension-v2"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-309311",
+      "title": "Consistency of Nontrivial Elementary Embedding from $\\omega_1$ to itself?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-09T10:51:07.213971+00:00",
+      "pr_url": "https://lefttosolve.com/r/25169#proofs/mo-309311.lean",
+      "fields": [
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_309311",
+      "proofFile": "proofs/mo-309311.lean",
+      "lean_preview": "theorem main :\n    ∃ j : Omega1 → Omega1,\n      (∃ α : Omega1, j α ≠ α) ∧\n      ∀ (n : ℕ) (φ : memLang.Formula (Fin n)) (v : Fin n → Omega1),\n        φ.Realize v → φ.Realize (j ∘ v)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring"
+      ],
+      "matched_repos": [
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "heisenberg-large-davenport",
+        "jrs-antidistinguishability-all-n",
+        "matrix-logdet-means-resolvent-perron",
+        "quantum-k-sudakov-fernique-exact-constant",
+        "sharp-costs-semigroups-forgotten-order-v2"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
     },
     {
       "problem_id": "mo-301197",
@@ -19821,6 +20398,96 @@
       ],
       "top_repo_score": 7,
       "priority_score": 114
+    },
+    {
+      "problem_id": "mo-265666",
+      "title": "Mixed model structure on TOP",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-09T10:50:56.791596+00:00",
+      "pr_url": "https://lefttosolve.com/r/25159#proofs/mo-265666.lean",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_265666",
+      "proofFile": "proofs/mo-265666.lean",
+      "lean_preview": "theorem main :\n    ∃ M : ModelCategory TopCat.{0},\n      M.categoryWithWeakEquivalences.weakEquivalences = WeakHomotopyEquiv ∧\n      M.categoryWithFibrations.fibrations = HurewiczFibration ∧\n      IsCofibrantlyGenerated M",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "quantum-mixed-state-grassmannian-antidistinguishability",
+        "jsp-000710-weak-sunflower",
+        "tuza-general-mad-249-35"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-259996",
+      "title": "Characterization of torsors which are locally trivial in terms of descent",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-09T10:50:56.272841+00:00",
+      "pr_url": "https://lefttosolve.com/r/25158#proofs/mo-259996.lean",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_259996",
+      "proofFile": "proofs/mo-259996.lean",
+      "lean_preview": "theorem main : ∀ {C : Type u} [Category.{v} C] [CartesianMonoidalCategory C] [HasPullbacks C]\n    (G : C) [GrpObj G] {B : C} (E : GBundle G B),\n    (∃ (U : C) (p : U ⟶ B), Nonempty (MonadicRightAdjoint (Over.pullback p)) ∧\n      (E.pullback p).IsTrivial) ↔\n    (∃ (U : C) (p : U ⟶ B), Nonempty (Monad",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "monoid"
+      ],
+      "matched_repos": [
+        "exact-complete-carlen-maas-depolarizing",
+        "unitary-multiplicative-finite-free-info",
+        "canonical-stiefel-lie-synchronization-dichotomy",
+        "global-ratio-monotonicity-von-mises-v2",
+        "special-function-complete-monotonicity-geometry",
+        "action-memory-diamond-passive-networks-v2"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-247297",
+      "title": "Continuity of solution map to Stratonovich Integral",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-09T10:50:54.576371+00:00",
+      "pr_url": "https://lefttosolve.com/r/25157#proofs/mo-247297.lean",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_247297",
+      "proofFile": "proofs/mo-247297.lean",
+      "lean_preview": "theorem main :\n    ∀ (n : ℕ), 2 ≤ n →\n    ∀ (T : ℝ), 0 < T →\n    ∀ (ω : (Fin n → ℝ) → (Fin n → ℝ)), ContDiff ℝ ⊤ ω →\n      ∃ (W' : Set C(Set.Icc (0 : ℝ) T, Fin n → ℝ))\n        (_ : TopologicalSpace W')\n        (S : W' → ℝ),\n        (∀ x : C(Set.Icc (0 : ℝ) T, Fin n → ℝ),\n          (∀ α : ℝ, 0 < α → ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [
+        "hunter-conjecture-continuous-measure-odd-n",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "respaldo-riemann-prime-resolvent",
+        "affine-subspace-even-quadratic",
+        "continuous-delay-quantized-passive-memory-v2",
+        "d4-ym-topological-admissibility"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
     },
     {
       "problem_id": "mo-241664",
@@ -170627,6 +171294,38 @@
       ],
       "top_repo_score": 11,
       "priority_score": 112
+    },
+    {
+      "problem_id": "mo-474925",
+      "title": "Kostka-Jack numbers with the zero Jack parameter",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-06T16:53:22.852043+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/201582",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_474925",
+      "proofFile": "proofs/mo-474925.lean",
+      "lean_preview": "theorem main : ∀ (n m : ℕ) (lam : n.Partition) (μ : m.Partition) (α : ℂ),\n    α ≠ 0 → α ≠ 1 →\n    (∀ κ : n.Partition, Regular (diagram κ) (diagram lam) α ∧\n      Regular (diagram κ).transpose (diagram μ) α⁻¹) →\n    (∑ κ : n.Partition, K (diagram κ) (diagram lam) α *\n      K (diagram κ).transpose (di",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial"
+      ],
+      "matched_repos": [
+        "quantum-k-polynomial-confinement",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "extremal-polynomial-approximation-geometry",
+        "iterated-sum-product-dimension-v2",
+        "polynomial-decomposition-reconfig-certificates-v2",
+        "clausen-kaneko-jack-dyson-commutators"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
     },
     {
       "problem_id": "arxiv-1904.01188",

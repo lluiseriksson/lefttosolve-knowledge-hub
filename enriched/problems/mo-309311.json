@@ -1,0 +1,36 @@
+{
+  "id": "mo-309311",
+  "title": "Consistency of Nontrivial Elementary Embedding from $\\omega_1$ to itself?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/309311",
+  "module": "OMAStatements.S_mo_309311",
+  "file": "statements/mo-309311.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309311.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was wondering about a way to make really large countable ordinals. It turns out that in certain models of ZFC (for example pointwise definable ones) every ordinal is definable with no parameters, which means you can't expect your ordinal to exist in every model of ZFC without having some FOST (language of first-order set theory) equivalent characterization.\n\nOf course, one can simply make an axiom (a scheme with constant a symbol) to create such an ordinal which is not definable within ZFC (unless something with $\\omega$-consistency, I don’t know what really). One can then make a scheme with more constant symbols that are all ordinals which cannot be defined from previous ordinals.\n\nA sort of \"limit\" of this is making an axiom stating the existence of an elementary embedding from $\\omega_1$ to itself with a critical point. I believe this could quite easily be proven inconsistent, but I'm not sure how to start.\n\nI call this \"The Axiom of Countable Ineffability\" or $\\text{CI}$ for short. Here's the formal definition of $\\text{CI}(Q)$ for a set of formulae $Q$:\n\n• There is some ordinal $\\alpha\\in\\omega_1$ such that $j(\\alpha)\\neq\\alpha$\n\n• For every $\\alpha\\in\\omega_1$, …",
+  "lean": "theorem main :\n    ∃ j : Omega1 → Omega1,\n      (∃ α : Omega1, j α ≠ α) ∧\n      ∀ (n : ℕ) (φ : memLang.Formula (Fin n)) (v : Fin n → Omega1),\n        φ.Realize v → φ.Realize (j ∘ v)",
+  "solution": {
+    "problem_id": "mo-309311",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25169#proofs/mo-309311.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T10:51:07.213971+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:08:51Z"
+}

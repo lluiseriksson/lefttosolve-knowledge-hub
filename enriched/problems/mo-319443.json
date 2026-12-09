@@ -1,0 +1,37 @@
+{
+  "id": "mo-319443",
+  "title": "Green's function of time-dependent Stokes equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/319443",
+  "module": "OMAStatements.S_mo_319443",
+  "file": "statements/mo-319443.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-319443.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that the Green's function of a standard parabolic equation in a bounded domain, say \n\\begin{align}\n\\partial_tG(x,y,t)-\\Delta_x G(x,y,t)&=0 \n&&\\mbox{for}\\,\\,\\,(x,t)\\in \\Omega\\times{\\mathbb R}_+ , \\\\\nG(x,y,t)&=0 &&\\mbox{for}\\,\\,\\,(x,t)\\in\\partial\\Omega\\times{\\mathbb R}_+ ,\\\\\nG(x,y,0)&=\\delta(x-y)\n&&\\mbox{for}\\,\\,\\,x\\in \\Omega ,\n\\end{align}\nwith $y\\in\\Omega$, satisfies the following pointwise Gaussian estimate:\n$$\n|G(x,y,t)|\\le Ct^{-\\frac{d}{2}}e^{-\\frac{|x-y|^2}{t}} .\n$$\nHigher-order partial derivatives of Green's function satisfy \n$$\n|\\partial_t^m\\partial_x^kG(x,y,t)|\\le C_{m,k}t^{-\\frac{d}{2}-m-\\frac{k}{2}}e^{-\\frac{|x-y|^2}{t}} .\n$$\n\nIs there a similar Gaussian estimate for Green's function of the time-dependent Stokes equation ? The Green function of the time-dependent Stokes equation is a matrix $G_{ij}(x,y,t)$, satisfying the following equation: \n\\begin{align}\n\\partial_t G_{ij}(x,y,t)-\\Delta_x G_{ij}(x,y,t) + \\partial_j P_{i}(x,y,t) &=0 \n&&\\mbox{for}\\,\\,\\,(x,t)\\in \\Omega\\times{\\mathbb R}_+ ,\\\\\n\\sum_{j=1}^d\\partial_j G_{ij}(x,y,t)&=0 \n&&\\mbox{for}\\,\\,\\,(x,t)\\in \\Omega\\times{\\mathbb R}_+ ,\\\\\nG_{ij}(x,y,t)&=0 &&\\mbox{for}\\,\\,\\,(x,t)\\in\\partial\\Omega\\times{\\mathbb …",
+  "lean": "theorem main : ∀ (d : ℕ) (Ω : Set (EuclideanSpace ℝ (Fin d))),\n    2 ≤ d → IsSmoothBoundedDomain Ω →\n    ∃ (G : Fin d → Fin d → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ → ℝ)\n      (P : Fin d → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d) → ℝ → ℝ),\n      IsStokesGreenTensor Ω G P ∧\n      ∃ C > 0, ∀ (i j : Fin d) (x y : EuclideanSpace ℝ (Fin d)) (t : ℝ),\n        x ∈ Ω → y ∈ Ω → 0 < t →\n        |G i j x y t| ≤ C * t ^ (-(d : ℝ) / 2) * Real.exp (-dist x y ^ 2 / t)",
+  "solution": {
+    "problem_id": "mo-319443",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/25171#proofs/mo-319443.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T10:51:09.059319+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:08:49Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-467200",
+  "title": "Multiplicative structure on Čech–Alexander complexes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/467200",
+  "module": "OMAStatements.S_mo_467200",
+  "file": "statements/mo-467200.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467200.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the following basic question on Čech–Alexander complexes.\n\nLet $R$ be a ring and $A$ be an $R$-algebra. To this datum one can attach a cosimplicial ring which assigns to an object $[n]=\\{0,1,\\dotsc,n\\}$ of the category of totally ordered finite sets $\\Delta$ the ring $A^{\\otimes [n]}=A\\otimes_R \\cdots \\otimes_R A$ (the Čech nerve of $R\\to A$). To this cosimplicial ring, we can consider its Moore Complex, also called in this situation the Čech–Alexander complex:\n$$(\\mathrm{CA})\\quad 0\\to A\\xrightarrow{\\partial^1} A\\otimes_R A \\xrightarrow{\\partial^2}A\\otimes_R A\\otimes_R A\\xrightarrow{\\partial^3} \\cdots$$\nwith $A^{\\otimes [n]}$ in degree $n$ and\n$$ \\partial^n(a_1\\otimes\\dotsb \\otimes a_n)=\\sum_{i=0}^n{(-1)^i(a_1\\otimes \\dotsb \\otimes a_i\\otimes 1 \\otimes a_{i+1}\\otimes \\dotsb \\otimes a_n)}$$\n\nMy Question: Is there a canonical multiplicative structure on $(\\mathrm{CA})$? If yes, what is the formula? Is this obtained by the maps $A^{\\otimes [i]}\\otimes A^{\\otimes [j]}\\to A^{\\otimes [i+j]}$, $(a_0\\otimes \\cdots \\otimes a_i)\\otimes (b_0\\otimes \\cdots \\otimes b_j)\\mapsto a_0\\otimes \\cdots \\otimes (a_i b_0)\\otimes \\cdots \\otimes b_j$?\n\nFor instance, I do not see how one can …",
+  "lean": "theorem main : ∀ (R : Type*) (A : Type*) [CommRing R] [Ring A] [Algebra R A],\n    ∃ (d : TotalComplex R A →ₗ[R] TotalComplex R A)\n      (mul : TotalComplex R A →ₗ[R] TotalComplex R A →ₗ[R] TotalComplex R A),\n      let ι := DirectSum.lof R ℕ (CechAlexander R A)\n      let unit : TotalComplex R A := ι 0 (PiTensorProduct.tprod R (fun _ : Fin 1 => (1 : A)))\n      (∀ (n : ℕ) (f : Fin (n + 1) → A),\n        d (ι n (PiTensorProduct.tprod R f)) =\n          ι (n + 1) (∑ k : Fin (n + 2),\n            ((-1 : ℤ) ^ (k : ℕ) : R) • PiTensorProduct.tprod R (k.insertNth (1 : A) f))) ∧\n      (∀ x : TotalComplex R A, d (d x) = 0) ∧\n      (∀ (p q : ℕ) (f : Fin (p + 1) → A) (g : Fin (q + 1) → A),\n        mul (ι p (PiTensorProduct.tprod R f)) (ι q (PiTensorProduct.tprod R g)) =\n          ι (p + q) (PiTensorProduct.tprod R (splice f g))) ∧\n      (∀ x y z : TotalComplex R A, mul (mul x y) z = mul x (mul y z)) ∧\n      (∀ x : TotalComplex R A, mul unit x = x) ∧\n      (∀ x : TotalComplex R A, mul x unit = x) ∧\n      (∀ (p q : ℕ) (x : CechAlexander R A p) (y : CechAlexander R A q),\n        d (mul (ι p x) (ι q y)) =\n          mul (d (ι p x)) (ι q y) + ((-1 : ℤ) ^ p : R) • mul (ι p x) (d (ι q y))) ∧\n      (∀ (d' : TotalComplex R A →ₗ[R] TotalComplex R A)\n         (mul' : TotalComplex R A →ₗ[R] TotalComplex R A →ₗ[R] TotalComplex R A),\n        (∀ (n : ℕ) (f : Fin (n + 1) → A),\n          d' (ι n (PiTensorProduct.tprod R f)) =\n            ι (n + 1) (∑ k : Fin (n + 2),\n              ((-1 : ℤ) ^ (k : ℕ) : R) • PiTensorProduct.tprod R (k.insertNth (1 : A) f))) →\n        (∀ (p q : ℕ) (f : Fin (p + 1) → A) (g : Fin (q + 1) → A),\n          mul' (ι p (PiTensorProduct.tprod R f)) (ι q (PiTensorProduct.tprod R g)) =\n            ι (p + q) (PiTensorProduct.tprod R (splice f g))) →\n        d' = d ∧ mul' = mul)",
+  "solution": {
+    "problem_id": "mo-467200",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25203#proofs/mo-467200.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T10:51:46.794896+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:08:32Z"
+}

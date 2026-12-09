@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 550,
-  "last_cycle_utc": "2026-12-09T21:57:01Z",
-  "last_total_solved": 53316,
+  "cycles_run": 551,
+  "last_cycle_utc": "2026-12-09T22:09:30Z",
+  "last_total_solved": 53323,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 18132,
+    "pending": 18133,
     "misstated": 1927,
     "known": 8635,
     "warmup": 82,
-    "step": 21447
+    "step": 21453
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -235,6 +235,8 @@
     "AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H4.R1.H2",
     "AlspachConjecture.alspach_conjecture.variants.long_cycles",
     "AlspachConjecture.alspach_conjecture.variants.long_cycles.R1.H1",
+    "AlspachConjecture.alspach_conjecture.variants.long_cycles.R1.H2",
+    "AlspachConjecture.alspach_conjecture.variants.long_cycles.R1.H2.R1.H1",
     "AlspachConjecture.alspach_conjecture.variants.long_cycles.R1.H2.R1.H2",
     "AlspachConjecture.alspach_conjecture.variants.long_cycles.R2.H1",
     "AlspachConjecture.alspach_conjecture.variants.long_cycles.R2.H2",
@@ -2634,6 +2636,7 @@
     "Erdos101.erdos_101.R2.H1.R1.H1.R3.H2.R1.H2.R2.H1",
     "Erdos101.erdos_101.R2.H1.R1.H1.R3.H2.R1.H2.R2.H2.R1.H1",
     "Erdos101.erdos_101.R2.H1.R1.H1.R3.H2.R1.H2.R3.H1",
+    "Erdos101.erdos_101.R2.H1.R1.H1.R3.H2.R1.H2.R3.H2.R1.H1",
     "Erdos101.erdos_101.R2.H1.R1.H1.R3.H2.R2.H1",
     "Erdos101.erdos_101.R2.H1.R1.H1.R3.H2.R2.H2.R1.H1",
     "Erdos101.erdos_101.R2.H1.R1.H1.R3.H2.R2.H2.R2.H1",
@@ -11259,6 +11262,8 @@
     "Erdos360.erdos_360.variants.vu",
     "Erdos364.erdos_364.R1.H1",
     "Erdos364.erdos_364.R1.H2",
+    "Erdos364.erdos_364.variants.strong.R1.H3.R1.H1.R1.H3.R1.H1",
+    "Erdos364.erdos_364.variants.strong.R1.H3.R1.H1.R1.H3.R1.H1.R1.H1",
     "Erdos364.erdos_364.variants.strong.R1.H3.R1.H1.R1.H3.R1.H1.R1.H2",
     "Erdos365.erdos_365.parts.ii.R1.H1",
     "Erdos365.erdos_365.parts.ii.R2.H1",
@@ -17772,6 +17777,7 @@
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.H1",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.H1.R1.H1",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.H1.R1.H2",
+    "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.H3",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.H4.R1.H1",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2",
     "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1",
@@ -48325,6 +48331,7 @@
     "oeis-a290527",
     "oeis-a290528",
     "oeis-a290575",
+    "oeis-a290615",
     "oeis-a290633",
     "oeis-a290642",
     "oeis-a290642.R1.H1",
@@ -53794,21 +53801,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 451,
-      "utc": "2026-12-08T00:34:26Z",
-      "total_solved": 49796,
-      "new_absorbed": 14,
-      "enriched_now": 29,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 16544,
-        "misstated": 1927,
-        "known": 8469,
-        "warmup": 82,
-        "step": 19681
-      }
-    },
-    {
       "cycle": 452,
       "utc": "2026-12-08T00:53:04Z",
       "total_solved": 49804,
@@ -55291,6 +55283,21 @@
         "known": 8635,
         "warmup": 82,
         "step": 21447
+      }
+    },
+    {
+      "cycle": 551,
+      "utc": "2026-12-09T22:09:30Z",
+      "total_solved": 53323,
+      "new_absorbed": 7,
+      "enriched_now": 22,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 18133,
+        "misstated": 1927,
+        "known": 8635,
+        "warmup": 82,
+        "step": 21453
       }
     }
   ]

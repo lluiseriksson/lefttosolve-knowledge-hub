@@ -1,0 +1,37 @@
+{
+  "id": "mo-345193",
+  "title": "Struggling with a proof in the preprint 'Hermitian geometry on resolvent set'",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/345193",
+  "module": "OMAStatements.S_mo_345193",
+  "file": "statements/mo-345193.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345193.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been struggling for awhile with a particular argument in the paper below. I posted the question first on MathSE, but I got no answers. I understand however that MO might be an overreach for this type of questions, so please close it if this is indeed the case. \n\nHere is the preprint, by Douglas and Yang: \n\n Ronald G. Douglas, Rongwei Yang, Hermitian geometry on resolvent set, (2016), arXiv:1608.05990.\n\nApparently only the first half of the preprint was published in\n\n Douglas R.G., Yang R, Hermitian Geometry on Resolvent Set (2018). In: André C., Bastos M., Karlovich A., Silbermann B., Zaballa I. (eds) Operator Theory, Operator Algebras, and Matrix Theory. Operator Theory: Advances and Applications, vol 267. Birkhäuser, Cham. doi:10.1007/978-3-319-72449-2_8\n\nHowever, the theorem whose proof I do not entirely understand is quoted (the arXiv reference) in a subsequent paper by Liang and Yang. \n\nI am having troubles with Theorem 7.1 in the arXiv version, more precisely the part where the authors show that (vector subspace) $M_{\\tau}$ is closed. To briefly explain, if $V\\in\\mathcal{B}(H)$ is an operator for which $0$ is an isolated value of the spectrum, the authors define for …",
+  "lean": "theorem main :\n    ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n      (V : H →L[ℂ] H),\n      0 ∈ spectrum ℂ V →\n      (∃ r : ℝ, 0 < r ∧ ∀ z : ℂ, 0 < ‖z‖ → ‖z‖ < r → z ∉ spectrum ℂ V) →\n      ∀ τ : ℝ, 0 < τ → τ < 1 → IsClosed (MSubspace V τ)",
+  "solution": {
+    "problem_id": "mo-345193",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/25178#proofs/mo-345193.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T10:51:17.42552+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:08:43Z"
+}

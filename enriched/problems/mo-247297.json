@@ -1,0 +1,36 @@
+{
+  "id": "mo-247297",
+  "title": "Continuity of solution map to Stratonovich Integral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/247297",
+  "module": "OMAStatements.S_mo_247297",
+  "file": "statements/mo-247297.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247297.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For paths $x:[0, T] \\rightarrow \\mathbb{R}^n$, the Stratonovich integral along a one form $\\omega$ on $\\mathbb{R}^n$ can be defined by\n$$ S_\\omega(x) := \\int_0^T \\omega(x(t)) \\mathrm{d}x(t) := \\lim_{|\\tau|\\rightarrow 0} \\int_0^T \\omega(x^\\tau(t)) \\mathrm{d}x^\\tau(t),$$\nwhere the limit is taken over any sequence of partitions $\\tau = \\{0 = \\tau_0 < \\tau_1 <\\dots < \\tau_N = T\\}$ of the interval $[0, T]$ the mesh of which tends to zero and\n$$x^\\tau(\\tau_{j-1} + t) := x(\\tau_{j-1}) + \\frac{t}{\\tau_j-\\tau_{j-1}} (x(\\tau_j)-x(\\tau_{j-1}))$$\nis the corresponding polygon-approximation of the path $x$.\n\nClearly, the right hand sides of the above definition are continuous (even smooth) functions on the space $W:=C([0, T], \\mathbb{R}^n)$ of continuous paths, but it is well known that limit only exists in probability with respect to the Wiener measure on $W$, and the Stratonovich integral $S_\\omega$ ends up being only a function in $L^1(W)$ instead of in $C(W)$. \n\nNow the question is if this can be fixed somehow: Is there a topological space $W^\\prime$ of continuous paths with \n$$\\bigcap_{\\alpha < 1/2} C^\\alpha([0, T], \\mathbb{R}^n) \\subseteq W^\\prime \\subseteq W$$\nsuch that the Wiener …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 2 ≤ n →\n    ∀ (T : ℝ), 0 < T →\n    ∀ (ω : (Fin n → ℝ) → (Fin n → ℝ)), ContDiff ℝ ⊤ ω →\n      ∃ (W' : Set C(Set.Icc (0 : ℝ) T, Fin n → ℝ))\n        (_ : TopologicalSpace W')\n        (S : W' → ℝ),\n        (∀ x : C(Set.Icc (0 : ℝ) T, Fin n → ℝ),\n          (∀ α : ℝ, 0 < α → α < 1 / 2 →\n            ∃ C : ℝ, ∀ s t : Set.Icc (0 : ℝ) T,\n              ‖x t - x s‖ ≤ C * |(t : ℝ) - (s : ℝ)| ^ α) →\n          x ∈ W') ∧\n        Continuous S ∧\n        ∀ (x : W') (τ : ℕ → Partition T),\n          Filter.Tendsto (fun m => (τ m).mesh) Filter.atTop (nhds 0) →\n          Filter.Tendsto (fun m => polygonalIntegral ω (τ m) x.1) Filter.atTop (nhds (S x))",
+  "solution": {
+    "problem_id": "mo-247297",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/25157#proofs/mo-247297.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T10:50:54.576371+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:08:57Z"
+}
