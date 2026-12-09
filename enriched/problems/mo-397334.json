@@ -1,0 +1,37 @@
+{
+  "id": "mo-397334",
+  "title": "Elliptic operators with with same index but non homotopic symbols",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/397334",
+  "module": "OMAStatements.S_mo_397334",
+  "file": "statements/mo-397334.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-397334.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{D}:\\Gamma(E)\\to \\Gamma(F)$ be an elliptic operator of order $k$.\nWhere $E,F$ are $\\mathbb{C}$-vector bundles over $X$, a compact smooth manifold.\n\nIn Atiyah-Singer \"the index of elliptic operators I\" pg 518, it is stated that:\n\nthe index of $\\mathcal D$ as a Fredholm operator, depends just on the homotopy class of the symbol of $\\mathcal D$, $\\sigma(\\mathcal D):SX\\to Iso(E,F)$ in the space of continuous invertible symbols of order $k$.\n\nI have no problem in showing that if two operators have homotopic symbols then\nthey are also homotopic as Fredholm operators and therefore they have the same index.\nThe converse seems to be harder to prove and I'm starting to suspect that it is false.\n\nQ. Suppose that two elliptic operators $\\mathcal{D_1},\\mathcal {D_2}:\\Gamma(E)\\to \\Gamma(F)$ of the same order have the same index. Are $\\sigma(\\mathcal{D_1}) $ and $\\sigma(\\mathcal{D_1})$ homotopic?\n\nFor example, if I am not wrong, when $\\dim X$ is odd, then all elliptic operators have index zero. However if we consider $E=F$ to be a trivial bundle, then homotopy classes of symbols should correspond to homotopy classes of maps $[SX, GL(\\mathbb{C},r)]$ and this set is not a singleton in …",
+  "lean": "theorem main : Function.Bijective (op 1) ∧ Function.Bijective (op coord) ∧ idx 1 = idx coord ∧\n  ¬ ∃ H : C(unitInterval × (Circle × Bool), ℂ),\n    (∀ p, H p ≠ 0) ∧ (∀ p, H (0,p) = 1) ∧ (∀ p, H (1,p) = (p.1 : ℂ))",
+  "solution": {
+    "problem_id": "mo-397334",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-397334.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:28:13.996851+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:39:56Z"
+}

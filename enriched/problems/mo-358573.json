@@ -1,0 +1,37 @@
+{
+  "id": "mo-358573",
+  "title": "cohomology classes of complex submanifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/358573",
+  "module": "OMAStatements.S_mo_358573",
+  "file": "statements/mo-358573.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-358573.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was wondering if there were restrictions in what the cohomology classes corresponding to complex submanifolds of a complex manifold could be.\n\nFor example, say $T^4$ is regarded as a complex manifold as $\\mathbb{C}^2/\\mathbb{Z}[i] \\times \\mathbb{Z}[i]$, we have $H^2(T^4) = \\Lambda^2(\\mathbb{Z}^4) =\\mathbb{Z}^6$. If $C$ is a ($1$ complex dimensional) complex submanifold, and we let $[C] \\in H^2(T^4)$ be the corresponding cohomology class, could $[C]$ be any cohomology class in $H^2(T^4)$, or are there some restrictions we could impose just by knowing that it is a complex submanifold?",
+  "lean": "theorem main : ∀ a : Fin 4 × Fin 4 → ℤ, CurvePeriods a",
+  "solution": {
+    "problem_id": "mo-358573",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-358573.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:27:14.683124+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:41:27Z"
+}

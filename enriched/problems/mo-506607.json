@@ -1,0 +1,36 @@
+{
+  "id": "mo-506607",
+  "title": "Defining the cotangent complex via equivalence classes of derived étale curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/506607",
+  "module": "OMAStatements.S_mo_506607",
+  "file": "statements/mo-506607.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506607.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the classical setting, the tangent space $T_p X$ at a point $p$ of a smooth scheme $X$ can be defined using equivalence classes of morphisms from the affine line $\\mathbb{A}^1$. To avoid the issue where $X$ admits few global maps (e.g., if $X$ is a projective curve of genus $g \\geq 1$), we consider étale neighborhoods $(T, 0)$ of the origin in $\\mathbb{A}^1$. A tangent vector is an equivalence class of morphisms $f: (T, 0) \\to (X, p)$, where $f \\sim g$ if their differentials $df$ and $dg$ coincide at the base point.\n\nI want to understand how this construction generalizes to derived algebraic geometry to recover the cotangent complex $\\mathbb{L}_{X/k}$, especially for non-smooth derived affine schemes $X = \\mathbf{Spec}(A)$.\n\n• Derived étale neighborhoods: In the derived setting, we replace $(T, 0)$ with a derived étale neighborhood of the origin in $\\mathbb{A}^1$. How does the space of derived morphisms from these pointed neighborhoods into $X$ represent the tangent complex $\\mathbb{T}_{X,p}$?\n\n• Equivalence without smoothness: In the classical case, we use the coincidence of order of contacts or of differentials $df = dg$ to define equivalence. For a non-smooth derived scheme, …",
+  "lean": "theorem main : ∀ (k : Type) [Field k],\n  (∀ (R : Type) [CommRing R] [Algebra k R] [IsReduced R],\n    ∀ f : D k →ₐ[k] R, f = (Algebra.ofId k R).comp (TrivSqZeroExt.fstHom k k k)) ∧\n  ∃ f g : D k →ₐ[k] D k, f ≠ g ∧\n    (TrivSqZeroExt.fstHom k k k).comp f = (TrivSqZeroExt.fstHom k k k).comp g",
+  "solution": {
+    "problem_id": "mo-506607",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-506607.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:29:03.592491+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:40:59Z"
+}

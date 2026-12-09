@@ -1,0 +1,36 @@
+{
+  "id": "mo-463183",
+  "title": "What is known about propositional realizability for the second Kleene algebra and related PCAs?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/463183",
+  "module": "OMAStatements.S_mo_463183",
+  "file": "statements/mo-463183.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463183.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Short version: Various things are known about realizability of propositional formulas for Kleene's “first algebra” (i.e., $\\mathbb{N}$), like examples of realizable but unprovable formulas, and some that aren't realizable. Is anything similar known for Kleene's “second algebra” (i.e., $\\mathbb{N}^{\\mathbb{N}}$), perhaps looking for a computable realizer?\n\n(Long version, with all appropriate definitions and examples, follows.)\n\nSetup: Let $\\mathcal{A}$ be a(n untyped!) partial combinatory algebra (PCA) whose (partial) operation will be denoted ‘$\\bullet$’: the case where $\\mathcal{A}$ is Kleene's second algebra $\\mathcal{K} _ 2$ (defined here) interests me most for this question; the case of Kleene's first algebra $\\mathcal{K} _ 1$ (namely $\\mathbb{N}$ with the $e\\bullet n$ being as the value of the $e$-th general recursive function at $n$, if it is defined) will be important for comparison. More generally, rather than a single PCA, one might consider the “relative” case described by a pair $(\\mathcal{A},\\mathcal{A} _\\#)$ where $\\mathcal{A} _\\#$ is a sub-PCA of $\\mathcal{A}$, the important case here being that of $(\\mathcal{K} _ 2, \\mathcal{K} _ 2^{\\mathrm{eff}})$ where …",
+  "lean": "theorem main : ¬ ∃ r : A, ∀ X Y Z : Set A, r ∈ imp (imp (neg X) (disj Y Z)) (disj (imp (neg X) Y) (imp (neg X) Z))",
+  "solution": {
+    "problem_id": "mo-463183",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-463183.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:28:57.562711+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:41:05Z"
+}

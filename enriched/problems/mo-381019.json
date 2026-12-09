@@ -1,0 +1,37 @@
+{
+  "id": "mo-381019",
+  "title": "Harmonic analysis on reductive groups over $\\mathbb{R}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/381019",
+  "module": "OMAStatements.S_mo_381019",
+  "file": "statements/mo-381019.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-381019.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A common way of doing harmonic analysis on (the $\\mathbb{R}$-points of) reductive groups over $\\mathbb{R}$ seems to be to use results from semisimple groups and \"see what happens on the center\". Since I want to work in the most general setting of possibly non-split reductive algebraic groups $G$ over $\\mathbb{R}$, I would be grateful for some clarifications on what precisely might happen.\n\nThere seem to be two candidates for the semisimple group involved. Let $\\overline{G}$ be the adjoint group of $G$ (the quotient $G/Z_G$ as algebraic groups, where $Z_G$ is the center of $G$) and then look at the $\\mathbb{R}$-points, hence look at the semisimple reductive Lie group $\\overline{G}(\\mathbb{R})$. On the other hand, one could also look at $G(\\mathbb{R}) / Z_G(\\mathbb{R})$. If $G$ splits over $\\mathbb{R}$, both groups should be isomorphic but in general, the latter should only be a finite index subgroup of $\\overline{G}(\\mathbb{R})$ (but still their connected components of 1 should be isomorphic).\n\n• If I want to work with algebraic groups, $\\overline{G}(\\mathbb{R})$ seems to be the more natural choice but in order to use results from real reductive Lie groups, maybe just taking the …",
+  "lean": "theorem main : ¬ (∀ g : Mat, g.det ≠ 0 → ∃ s : Mat, s.det = 1 ∧\n    ∃ c : ℝ, c ≠ 0 ∧ g = c • s)",
+  "solution": {
+    "problem_id": "mo-381019",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-381019.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:28:06.678004+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:40:02Z"
+}

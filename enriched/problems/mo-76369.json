@@ -1,0 +1,37 @@
+{
+  "id": "mo-76369",
+  "title": "How to decide if two surfaces occurring in Springer theory are isomorphic?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/76369",
+  "module": "OMAStatements.S_mo_76369",
+  "file": "statements/mo-76369.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-76369.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the study of a simple algebraic group (say over $\\mathbb{C}$) and related geometry of its flag variety associated with the Springer correspondence, one encounters pairs of surfaces which have some crucial data in common. It would be interesting to know that they are actually isomorphic, but the data typically come indirectly from a study of the algebraic group structure along with the behavior of Weyl group representations in Springer's theory. This looks much the same over any algebraically closed field of good characteristic $p \\geq 0$. The surfaces themselves are Springer fibers attached to nilpotent elements (or orbits) in the Lie algebra and live in the cotangent bundle of the flag variety $\\mathcal{B}$ (realized as $G/B$ when a Borel subgroup $B$ is fixed). \n\nSo far the geometric structure of Springer fibers is poorly understood in most cases, but the general theory reveals their dimensions (inversely proportional to dimensions of nilpotent orbits) as well as the equidimensionality of their irreducible components. In the first nontrivial case, the fiber has dimension 1 (a\nDynkin curve) corresponding to the subregular nilpotent orbit and has components determined by the …",
+  "lean": "theorem main : ∀ {C D A B A' B' X Y : Scheme} (i : C ⟶ A) (j : C ⟶ B)\n    (k : D ⟶ A') (l : D ⟶ B') [IsClosedImmersion i] [IsClosedImmersion j]\n    [IsClosedImmersion k] [IsClosedImmersion l] (a : A ⟶ X) (b : B ⟶ X)\n    (a' : A' ⟶ Y) (b' : B' ⟶ Y), IsPushout i j a b → IsPushout k l a' b' →\n    ∀ (u : C ≅ D) (v : C ≅ D) (s : A ≅ A') (t : B ≅ B'),\n    i ≫ s.hom = u.hom ≫ k → j ≫ t.hom = v.hom ≫ l →\n    (∀ e : D ≅ D, ∃ f : B' ≅ B', l ≫ f.hom = e.hom ≫ l) → Nonempty (X ≅ Y)",
+  "solution": {
+    "problem_id": "mo-76369",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-76369.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:29:14.791738+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:40:37Z"
+}

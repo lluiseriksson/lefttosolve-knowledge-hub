@@ -1,0 +1,36 @@
+{
+  "id": "mo-449678",
+  "title": "Is there a simple explicit expression of the Pontryagin square in terms of the cup product on a spin 4-manifold?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/449678",
+  "module": "OMAStatements.S_mo_449678",
+  "file": "statements/mo-449678.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449678.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$A$ a finite abelian group, and denote $\\Gamma(A)$ its universal quadratic group. The Pontryagin square $\\mathfrak{P}\\in H^4(B^2A,\\Gamma(A))\\cong \\text{Hom}(\\Gamma(A),\\Gamma(A))$ is the element corresponding to the identity, and for a 4-manifold $X$ one gets a functorial operation $H^2(X,A)\\rightarrow H^4(X,\\Gamma(A))$ sending $B\\in H^2(X,A)$ into\n$$\n\\mathfrak{P}(B)=B^* \\mathfrak{P}\\in H^4(X,\\Gamma(A)) \\ .\n$$\nIn some sense this is a quadratic refinement of the pairing given by the cup product. In some special cases however the two things coincide: for instance if $A=\\mathbb{Z}_n$ with $n$ odd, then $\\Gamma(A)=A$ and $\\mathfrak{P}(B)=B\\cup B$.\n\nIf we now keep $A$ generic, is there a similar simplification by assuming $X$ to be a spin manifold? There reason why I believe there should be some simplification is that on a spin manifold the pairing of $H^2$ given by the cup product is even, hence it makes sense to divide $B\\cup B$ by $2$, and this seems to me to provide a quadratic refinement and thus I suspect this could be equal to $\\mathfrak{P}(B)$ on spin manifolds. Is this true?",
+  "lean": "theorem main : ∀ k : ℕ, 0 < k → ¬ ∃ f : ZMod (2*k) → ZMod (4*k),\n    ∀ x y : ℤ, f ((2*x*y : ℤ) : ZMod (2*k)) = ((2*x*y : ℤ) : ZMod (4*k))",
+  "solution": {
+    "problem_id": "mo-449678",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-449678.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T17:28:55.970028+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:40:41Z"
+}

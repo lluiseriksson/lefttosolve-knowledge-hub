@@ -1,0 +1,36 @@
+{
+  "id": "mo-69426",
+  "title": "Integrating over the real points of an algebraic variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/69426",
+  "module": "OMAStatements.S_mo_69426",
+  "file": "statements/mo-69426.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-69426.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is motivated by my earlier question.\n\nSuppose I have some algebraic variety $X/\\mathbb R$ of dimension $n$, and suppose that $X(\\mathbb R)$ is compact. Now for any element of $H^0(X,\\Omega_X^n)$ (i.e. a holomorphic $n$-form, or an $(n,0)$-form), there is the integration map:\n\n$$\\alpha\\mapsto\\int_{X(\\mathbb R)}\\alpha$$\n\nQuestion: Can this map be defined algebraically? (or, stated more colloquially, what is this map?) Note that there are some difficulties of definition of the map in the first place, e.g. if $X(\\mathbb R)$ fails to be compact. Perhaps this means the answer to this question isn't all that nice.\n\nA few thoughts:\n\n1) For example, suppose $A$ is an $\\mathbb R$-algebra, and $X=\\operatorname{Spec}A$. Then $\\Omega_X$ is described concretely as the dual of the module of derivations of $A$ over $\\mathbb R$. We have above a concrete map from $\\wedge^n\\Omega_X$ to $\\mathbb R$, though I don't see any obvious way to define it in the algebraic category.\n\n2) On the other hand, if $X$ is projective, then the dual of $H^0(X,\\Omega_X^n)$ is $H^n(X,\\mathcal O_X)$ (by Serre duality, perhaps assuming some smoothness). This suggests that the real points of $X$ induce a …",
+  "lean": "theorem main : ∃ (I : Poly → Poly → ℝ) (s : ℝ), (s = 1 ∨ s = -1) ∧\n    (∀ p q, I p q = s * period p q) ∧ (∀ p q, I (pull p) (-pull q) = I p q)",
+  "solution": {
+    "problem_id": "mo-69426",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-69426.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:29:10.220669+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:40:56Z"
+}

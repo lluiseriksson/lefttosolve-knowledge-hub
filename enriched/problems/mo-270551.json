@@ -1,0 +1,36 @@
+{
+  "id": "mo-270551",
+  "title": "$q$-characters of quantum affine algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/270551",
+  "module": "OMAStatements.S_mo_270551",
+  "file": "statements/mo-270551.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-270551.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The theory of $q$-characters for quantum affine algebras are studied in The q-characters of representations of quantum affine algebras and deformations of W-algebras, Combinatorics of q-characters of finite-dimensional representations of quantum affine algebras, and Spectra of Tensor Products of Finite Dimensional Representations of Yangians. \n\nI think that the following results are true. But I didn't find their proofs in the above references. Do the results follow from the general theory of $q$-characters? Thank you very much.\n\nLet $m_1, \\ldots, m_k$ be dominant monomials in $\\chi_q(M_1) \\chi_q(M_2)$, where $M_1, M_2$ are two simple $U_q(\\hat{g})$-modules and $\\chi_q(M)$ is the $q$-character of $M$. Then we have the following two results.\n\nSuppose that $m_i$ is not contained in any $\\chi_q(L(m_j))$, $j \\neq i$. Then $L(m_i)$ is an irreducible subfactor of $M_1 \\otimes M_2$. Here $L(m_i)$ is the simple $U_q(\\hat{g})$-module with highest $l$-weight $m_i$.\n\nSuppose that $L(m_i)$ is a subfactor of $M_1 \\otimes M_2$. Suppose that $m_j$ appears in $\\chi_q(M_1) \\chi_q(M_2)$ with multiplicity $p$ and $m_j$ appears in $\\chi_q(L(m_i))$ with multiplicity $p$. Then $m_j$ is not a subfactor …",
+  "lean": "theorem main : ∀ {V : Type*} (x y : Mon V) (c : Mon V → AddMonoidAlgebra ℕ (Mon V))\n    (factors : List (Mon V)), Dominant x → Dominant y →\n    (∀ a, Dominant a → (c a).coeff a = 1) →\n    (∀ a ∈ factors, Dominant a) →\n    (∀ b, (c x * c y).coeff b = (factors.map (fun a => (c a).coeff b)).sum) →\n    ∀ i, Dominant i → 0 < (c x * c y).coeff i →\n    ((∀ j, Dominant j → 0 < (c x * c y).coeff j → j ≠ i → (c j).coeff i = 0) → i ∈ factors) ∧\n    (∀ j, Dominant j → j ≠ i → i ∈ factors → 0 < (c x * c y).coeff j →\n      (c x * c y).coeff j = (c i).coeff j → j ∉ factors)",
+  "solution": {
+    "problem_id": "mo-270551",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-270551.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:25:20.495711+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:40:49Z"
+}

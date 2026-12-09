@@ -1,0 +1,36 @@
+{
+  "id": "mo-512531",
+  "title": "Properties of the numerical semigroup of very ample multiples of an ample divisor?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/512531",
+  "module": "OMAStatements.S_mo_512531",
+  "file": "statements/mo-512531.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512531.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L$ be an ample divisor. Let $S$ denotes the set of positive integers $n$ such that $L^{\\otimes n}$ is very ample. From properties of ample and very ample divisor, we have that $a, b\\in S\\implies a+b\\in S$, and that $S$ contains all but finitely many positive integers. This says that $S\\cup \\{0\\}$ is a numerical semigroup.\n\nQuestion: Which numerical semigroups arise this way? For example, are there any other \"obvious\" constraints that a numerical semigroup coming from the above procedure must satisfy, which are not true for a general numerical semigroup? Given the numerical semigroup, how much information can you deduce about the divisor and the scheme it lives on ?\n\nIt would also be interesting to know the answer for some specific class of schemes, like projective toric varieties, or projective varieties over a fixed field $k$. It is not even clear to me if the answer should depend on $k$.",
+  "lean": "theorem main : ∀ (d : ℕ) (_ : 0 < d) (V : Finset (Lat d)), V.Nonempty →\n    (∀ v ∈ V, realPt v ∈ (poly V).extremePoints ℝ) →\n    ∀ n m : ℕ, 0 < n → n ≤ m → veryAmple V n → veryAmple V m",
+  "solution": {
+    "problem_id": "mo-512531",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-512531.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:29:04.910768+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:40:08Z"
+}

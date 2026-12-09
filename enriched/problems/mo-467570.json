@@ -1,0 +1,36 @@
+{
+  "id": "mo-467570",
+  "title": "Galois action on étale path torsors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/467570",
+  "module": "OMAStatements.S_mo_467570",
+  "file": "statements/mo-467570.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467570.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "TLDR: How is the Galois action on étale path torsors defined?\n\nLet $X$ be a smooth proper scheme, over a field $k$, and let $x,y\\in X(k)$ be a pair of points. Let $\\pi_1^{\\text{ét}}(\\overline{X},\\overline{x})$ denote the étale fundamental group of $\\overline{X} := X\\otimes\\overline{k}$ based at the geometric point associated to $x$. Similarly we may consider $\\pi_1^{\\text{ét}}(\\overline{X},\\overline{y})$, and $\\pi_1^{\\text{ét}}(\\overline{X},\\overline{x},\\overline{y})$, which denotes the set of étale paths from $\\overline{x}$ to $\\overline{y}$.\n\nThe Grothendieck $\\pi_1$-exact sequence shows that there is a natural $G_k$ (absolute Galois) action on $\\pi_1^{\\text{ét}}(\\overline{X},\\overline{x})$, and $\\pi_1^{\\text{ét}}(\\overline{X},\\overline{y})$. I read in several places that there is a natural Galois action on $\\pi_1^{\\text{ét}}(\\overline{X},\\overline{x},\\overline{y})$, does anybody know how it is defined?\n\nMy attempt: the way the Galois group acts on $\\pi_1^{\\text{ét}}(X,\\overline{x})$, for example, is via conjugation by a loop in $\\pi_1^{\\text{ét}}(X,\\overline{x})$, i.e. $g\\in G_k, \\gamma_x\\in \\pi_1^{\\text{ét}}(X,\\overline{x})$, then $g(\\gamma_x) = …",
+  "lean": "theorem main : ∀ {A B : Type u} [Groupoid A] [Groupoid B] (i : A ⥤ B)\n    {G : Type u} [Group G] (q : ∀ {a b : B}, (a ⟶ b) → G)\n    (_hq : ∀ {a b c : B} (p : a ⟶ b) (r : b ⟶ c), q (p ≫ r) = q r * q p)\n    (x y : A) (p₀ : x ⟶ y) (_hgeom : ∀ {a b : A} (p : a ⟶ b), q (i.map p) = 1)\n    (_hex : ∀ t : i.obj x ⟶ i.obj x, q t = 1 → ∃ s : x ⟶ x, i.map s = t)\n    [i.Faithful] (sx : G → (i.obj x ⟶ i.obj x)) (sy : G → (i.obj y ⟶ i.obj y))\n    (_hx : ∀ g, q (sx g) = g) (_hy : ∀ g, q (sy g) = g)\n    (_mx : ∀ g h, sx (g*h) = sx h ≫ sx g) (_my : ∀ g h, sy (g*h) = sy h ≫ sy g),\n    (∀ t : i.obj x ⟶ i.obj y, (∃ p : x ⟶ y, i.map p = t) ↔ q t = 1) ∧\n    ∃ act : G → (x ⟶ y) → (x ⟶ y), (∀ p, act 1 p = p) ∧\n      (∀ g h p, act (g*h) p = act g (act h p)) ∧\n      ∀ g p, i.map (act g p) = inv (sx g) ≫ i.map p ≫ sy g",
+  "solution": {
+    "problem_id": "mo-467570",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-467570.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:29:00.532114+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:40:11Z"
+}

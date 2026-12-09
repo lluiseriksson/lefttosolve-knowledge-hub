@@ -1,0 +1,36 @@
+{
+  "id": "mo-436842",
+  "title": "Recursive axiomatizability over non-recursive base theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/436842",
+  "module": "OMAStatements.S_mo_436842",
+  "file": "statements/mo-436842.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436842.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a somewhat open-ended question — I’m curious whether there are any known results which are able to prove that one theory is not recursively axiomatizable over another, despite both having the same Turing degree. In particular the situation I’m curious about is the following:\n\nWe have two first-order theories $A, B$ over a common language, and we want to show that for any recursively-enumerable subtheory $T \\subseteq B$, $A + T \\not\\vdash B$.\n\nOf course there is a straightforward reason this could be true, namely that $A$ is R.E. while $B$ is not, or more generally that $B$ has a sufficiently higher Turing degree than $A$. In such cases we can invoke the first-order completeness theorem to argue that if $B$ were recursively axiomatizable over $A$, then $B$ would in fact be recursively enumerable with oracle access to an enumeration of $A$, which would contradict the fact that $B$ is “harder to enumerate” then $A$.\n\nWhat I’m curious about is if their are known methods for proving such results in the case where $A$ and $B$ have the same degree of undecidability, so that we would not obtain a contradiction from that existence of an enumeration of $B$ with an oracle for $A$, …",
+  "lean": "theorem main : ∃ A B : Set Sentence, A ⊆ B ∧ (∀ x, entails A x ↔ x ∈ A) ∧ (∀ x, entails B x ↔ x ∈ B) ∧ (∃ f : Sentence → Sentence, Computable f ∧ ∀ x, x ∈ A ↔ f x ∈ B) ∧ (∃ f : Sentence → Sentence, Computable f ∧ ∀ x, x ∈ B ↔ f x ∈ A) ∧ ∀ T : Set Sentence, enumerable T → T ⊆ B → ¬ ∀ x ∈ B, entails (A ∪ T) x",
+  "solution": {
+    "problem_id": "mo-436842",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-436842.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:28:53.022996+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:41:12Z"
+}

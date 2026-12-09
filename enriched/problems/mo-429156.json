@@ -1,0 +1,37 @@
+{
+  "id": "mo-429156",
+  "title": "Explicit constants for elliptic a priori estimates",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/429156",
+  "module": "OMAStatements.S_mo_429156",
+  "file": "statements/mo-429156.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429156.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$, $W$ be vector bundles over a compact Riemannian manifold $M$ and let $F$ be a smooth elliptic operator of order $k$ from $V$ to $W$.\n\"Standard elliptic theory\" then gives us the following two estimates:\n\n• For any $l \\geq 0$ and $\\alpha \\in (0,1)$ there exists a constant $C>0$ such that\n$$\\|v\\|_{C^{k+l,\\alpha}} \\leq C \\left( \\|F(v)\\|_{C^{l,\\alpha}}+\\|v\\|_{C^0} \\right)$$\nfor all $v \\in C^{k+l,\\alpha}(V)$.\n\n• For any $l \\geq 0$ and $\\alpha \\in (0,1)$ there exists a constant $D>0$ such that\n$$\\|v\\|_{C^{k+l,\\alpha}} \\leq D \\|F(v)\\|_{C^{l,\\alpha}}$$\nfor all $v \\in C^{k+l,\\alpha}(V)$ and $v \\perp \\text{Ker}F$.\n\nSimilar estimates exist for the $L^p$-theory, i.e. take the $L^p_{k}$-norm instead of the $C^{k,\\alpha}$-norm for $p \\in (1,\\infty)$. I am interested in both estimates.\n\nQuestion:\nAre there situations in which $C$ or $D$ has been computed explicitly?\n\nI have a personal interest in the Laplace operator acting on $1$-forms.\n\nI know there is some work for operators acting on functions on domains in $\\mathbb{R}^n$, namely the references listed in the introduction of Kouta Sekine, Kazuaki Tanaka, Shin'ichi Oishi: Inverse norm estimation of perturbed Laplace operators and …",
+  "lean": "theorem main : ∀ u : ℤ → ℂ, Summable (energy u) →\n  H2 u ≤ 2 * (L2 (lap u) + L2 u) ∧ (u 0 = 0 → H2 u ≤ 2 * L2 (lap u))",
+  "solution": {
+    "problem_id": "mo-429156",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-429156.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T17:28:50.053997+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:40:14Z"
+}

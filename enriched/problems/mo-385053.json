@@ -1,0 +1,36 @@
+{
+  "id": "mo-385053",
+  "title": "Problem with affine root subgroups of $SU_3$ ramified, residue characteristic $p=2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/385053",
+  "module": "OMAStatements.S_mo_385053",
+  "file": "statements/mo-385053.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385053.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L/K$ be ramified quadratic extension of local fields, and let characteristic of the residue field of $K$ be $2$. Let $\\mathbb{G}=SU_3$, $G=\\mathbb{G}(K)$. Let $\\text{val}$ be a valuation on $K$ so that $\\text{val}(K^\\times) = \\mathbb{Z}$ (and $\\text{val}(L^\\times) = \\frac{1}{2}\\mathbb{Z}$).\n\nFollowing 1.15 and 3.11 in\n\n• J. Tits, Reductive groups over local fields, In: Automorphic forms, representations and $L$-functions (Proc. Sympos. Pure Math., Oregon State Univ., Corvallis, Ore., 1977), Proc. Sympos. Pure Math. 33 Part 1, (1979) pp. 29–69, doi:10.1090/pspum/033.1,\n\nI have been trying to work out the parahoric subgroups of $G$ attached to the special vertices $\\nu_0$ and $\\nu_1$ in the building of $G$.\n\nFirstly, I'll start with a description of the root subgroups of $G$. I'm using a slightly different notation from Tits'. Let $$u_+(c,d) = \\begin{pmatrix} 1 & -\\bar{c} & d \\\\ 0 & 1 & c \\\\ 0 & 0 & 1 \\end{pmatrix},$$\nwith $\\bar{c}c+d+\\bar{d}=0$.\nSimilarly, $$u_-(c,d) = \\begin{pmatrix} 1 & 0 & 0 \\\\ c & 1 & 0 \\\\ d & -\\bar{c} & 1 \\end{pmatrix},$$\nwith $\\bar{c}c+d+\\bar{d}=0$.\n\nWe have the root subgroups $U_{\\pm a}(K) = \\{ u_\\pm(c,d) \\text{ : } c,d \\in L \\}$ and $U_{\\pm 2a} = \\{ …",
+  "lean": "theorem main : ∀ {L : Type*} [Field L] (s : L ≃+* L) (v : L → ℝ),\n    (∀ x, s (s x) = x) → (∀ x, v (s x) = v x) →\n    (∀ x y, x ≠ 0 → y ≠ 0 → v (x * y) = v x + v y) →\n    ∀ δ : ℝ, IsLUB {r : ℝ | ∃ z : L, z + s z + 1 = 0 ∧ r = v z} δ →\n    ∀ c d : L, s c * c + d + s d = 0 →\n    (AtLeast v d (-δ) → AtLeast v c (-δ)) ∧\n    (AtLeast v d δ → AtLeast v c 0)",
+  "solution": {
+    "problem_id": "mo-385053",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-385053.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:28:12.565729+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:40:17Z"
+}

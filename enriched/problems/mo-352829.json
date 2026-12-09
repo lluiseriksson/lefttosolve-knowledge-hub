@@ -1,0 +1,36 @@
+{
+  "id": "mo-352829",
+  "title": "A fiber bundle of the Euclidean space over an orbifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/352829",
+  "module": "OMAStatements.S_mo_352829",
+  "file": "statements/mo-352829.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352829.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a fiber bundle $p: F\\hookrightarrow\n E \\to B$, where $E$ and $F$ are smooth manifolds and $B$ is a smooth orbifold. More precisely, each point $b \\in B$ has an orbifold chart $U=\\tilde U/\\Gamma$ and a finite group $\\Lambda$ acting freely on $\\tilde U \\times F$ such that $p^{-1}(U)=(\\tilde U \\times F)/\\Lambda$ and the projection map $\\pi_1:\\tilde U \\times F \\to \\tilde U$ is $(\\Lambda, \\Gamma)$-equivariant. Hence the following diagram is commutative:\n$\n\\newcommand{\\ra}[1]{\\kern-1.5ex\\xrightarrow{\\ \\ #1\\ \\ }\\phantom{}\\kern-1.5ex}\n\\newcommand{\\ras}[1]{\\kern-1.5ex\\xrightarrow{\\ \\ \\smash{#1}\\ \\ }\\phantom{}\\kern-1.5ex}\n\\newcommand{\\da}[1]{\\bigg\\downarrow\\raise.5ex\\rlap{\\scriptstyle#1}}$\n\n$$\n\\begin{array}{c}\n & \\tilde U \\times F & \\ra{} & p^{-1}(U) & \\\\\n & \\da{\\pi_1} & & \\da{p} & \\\\\n& \\tilde U & \\ra{} & U & \n\\end{array}\n$$\n\nIf $E$ is diffeomorphic to $\\mathbb R^n$ and $F$ is compact, can we prove that the fiber bundle must be trivial? That is, $F$ is a single point.",
+  "lean": "theorem main :\n    (∀ g h x, act (xor g h) x = act g (act h x)) ∧\n    (∀ g z, diag g z = z → g = false) ∧\n    Topology.IsQuotientMap q ∧ Topology.IsQuotientMap b ∧\n    (∀ z w, q z = q w ↔ ∃ g, diag g z = w) ∧\n    (∀ x y, b x = b y ↔ ∃ g, act g x = y) ∧\n    (∀ z, b (q z) = b z.1) ∧\n    (∀ i : G, ContDiff ℝ ⊤ (fun x : ℝ => q (x,i))) ∧\n    CompactSpace G ∧ Nontrivial G",
+  "solution": {
+    "problem_id": "mo-352829",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-352829.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:27:12.169893+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:41:31Z"
+}

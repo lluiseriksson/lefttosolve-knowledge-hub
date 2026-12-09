@@ -1,0 +1,36 @@
+{
+  "id": "mo-291550",
+  "title": "Language representation problem regarding non-commutative, non-associative algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/291550",
+  "module": "OMAStatements.S_mo_291550",
+  "file": "statements/mo-291550.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291550.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a sentence as a series of words with an associated set of labels that tell one how information is passed through the sentence - examples include combinatory categorical grammars or Lambek grammars alongside a host of other such structures.\n\nNow consider that each word is given an associated vector - this is supposed to represent the 'meaning of the word' in and of itself - the manner in which it is formed is not relevant. The labeling can be considered a description of how these vectors relate to form sentence meaning.\n\nThe problem is how to use the given information to give a sentence meaning which lives in the same space as the word meanings? \n\nAn example is given in this paper (https://arxiv.org/pdf/1003.4394.pdf) the issue here is that by turning words with more complex labeling (or typings in the paper) into tensors one can indeed achieve what is being discussed but for real world sentences it is perfectly common to have typings of 5 or 6 dimensions, which result in tensor calculations that are simply too laborious to be practical.\n\nWhat would be useful would be if one could relate these vectors to elements of a non-commutative non-associative algebra on which one …",
+  "lean": "theorem main : ∀ n : ℕ, ∃ m : V n → V n → V n,\n    (∀ x y z, m (x+y) z = m x z + m y z) ∧\n    (∀ (a : ℝ) x y, m (a • x) y = a • m x y) ∧\n    (∀ x y z, m x (y+z) = m x y + m x z) ∧\n    (∀ (a : ℝ) x y, m x (a • y) = a • m x y) ∧\n    (∃ x y, 0 < dist (m x y) (m y x)) ∧\n    (∃ x y z, 0 < dist (m (m x y) z) (m x (m y z))) ∧\n    ∀ (W : Type) (lex : W → V n), ∃! f : Parse W → V n,\n      (∀ w, f (.word w) = lex w) ∧ (∀ l r, f (.join l r) = m (f l) (f r))",
+  "solution": {
+    "problem_id": "mo-291550",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-291550.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:25:25.787298+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:41:41Z"
+}

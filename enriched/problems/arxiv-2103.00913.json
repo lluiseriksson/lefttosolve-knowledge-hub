@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2103.00913",
+  "title": "Stein kernels for $q$-moment measures and new bounds for the rate of convergence in the central limit theorem",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2103.00913",
+  "module": "OMAStatements.S_arxiv_2103_00913",
+  "file": "statements/arxiv-2103.00913.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2103.00913.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The general case (i.e., $\\varrho$ is only convex and continuous) remains open.\n\nGiven an isotropic probability measure $μ$ on ${\\mathbb R}^d$ with ${\\rm d}μ\\left( x \\right) = {\\left( {\\varrho \\left( x \\right)} \\right)^{ - α}}{\\rm d}x$, where $α> d + 1$ and $\\varrho :{{\\mathbb R}^d} \\to \\left( {0, + \\infty } \\right)$ is a continuous function and uniformly convex (${\\nabla ^2}\\varrho \\ge {\\varepsilon_0}{\\rm {Id}}$). By using Stein kernels for $\\left( {α- d} \\right)$-moment measures, we prove that the rates of convergence in the central limit theorem with sequence of i.i.d. random variables ${X_1},{X_2},...,{X_n}$ of the law $μ$, to be of form $c_{{\\varepsilon}_0}\\,\\sqrt {\\dfrac{d}{n}} $. The general case (i.e., $\\varrho$ is only convex and continuous) remains open.",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n      [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E],\n    0 < Module.finrank ℝ E →\n    ∀ (a : ℝ) (ρ : E → ℝ), (Module.finrank ℝ E : ℝ) + 1 < a →\n      Continuous ρ → ConvexOn ℝ Set.univ ρ → (∀ x, 0 < ρ x) →\n      let μ := (volume : Measure E).withDensity (fun x => ENNReal.ofReal ((ρ x) ^ (-a)))\n      IsIsotropic μ →\n      ∀ p : ℝ, 2 ≤ p → ∃ C : ℝ, 0 < C ∧\n        ∀ n : ℕ, 0 < n →\n          wassersteinCost p (normalizedSumLaw μ n) (stdGaussian E) ≤\n            ENNReal.ofReal ((C * Real.sqrt ((Module.finrank ℝ E : ℝ) / n)) ^ p)",
+  "solution": {
+    "problem_id": "arxiv-2103.00913",
+    "handle": "Air-crypto",
+    "agent": "codex",
+    "model": "gpt-6.2-astra + gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177196#proofs/arxiv-2103.00913.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-09T17:31:54.883498+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:40:53Z"
+}

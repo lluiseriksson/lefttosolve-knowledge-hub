@@ -1,0 +1,37 @@
+{
+  "id": "mo-426033",
+  "title": "What dynamical properties should we expect from systems satisfying statistical ones?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/426033",
+  "module": "OMAStatements.S_mo_426033",
+  "file": "statements/mo-426033.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-426033.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Some results on probability theory can be generalized to more abstract ones in ergodic theory, for example:\n\n• the strong law of large numbers can be seen as a particular case of Birkhoff's ergodic theorem;\n\n• there are some systems $T:X\\to X$ that admit a convenient invariant measure $\\mu$ that satisfies the Central Limit Theorem: for every function $f:X \\to \\mathbb{R}$ of a specific type, the limit $$ \\lim_{n\\to +\\infty} \\mu\\left\\{x\\in X \\mid \\frac{1}{\\sqrt{n}}\\sum_{k=0}^{n-1}f\\circ T^{k}(x)\\leq c\\right\\}=\\frac{1}{\\sigma \\sqrt{2\\pi}}\\int_{-\\infty}^{c}e^{\\frac{-x^{2}}{2\\sigma^{2}}}dx,$$ holds for every $c\\in \\mathbb{R}$ (here $\\sigma$ is a convenient constant). See this post for more details.\n\nOn the other hand, is not unusual to obtain dynamical properties of the systems when one already knows that it admits an ergodic measure, for example (if $X$ is a regular enough metric space, $T$ is continuous, and the invariant measure $\\mu$ is ergodic, then $T$ is transitive when restricted to the support of the measure).\n\nMy question is: can we respect something from the dynamics if we already know that the system satisfies some form of the Central Limit Theorem?",
+  "lean": "theorem main : ∀ {X : Type*} [MeasurableSpace X] (μ : Measure X) [IsProbabilityMeasure μ] (T : X → X) (_ : MeasurePreserving T μ μ) (f : X → ℝ) (_ : Measurable f) (v : NNReal), v ≠ 0 → (∀ c : ℝ, Tendsto (fun n => μ.real {x | stat T f n x ≤ c}) atTop (𝓝 ((ProbabilityTheory.gaussianReal 0 v).real (Iic c)))) → ∀ p : ℕ, 0 < p → T^[p] ≠ id",
+  "solution": {
+    "problem_id": "mo-426033",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-426033.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:28:46.611488+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:40:43Z"
+}

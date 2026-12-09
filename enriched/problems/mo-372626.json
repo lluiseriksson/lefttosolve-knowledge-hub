@@ -1,0 +1,36 @@
+{
+  "id": "mo-372626",
+  "title": "Relationship between Hecke algebra and center of universal enveloping algebra (and the Harish-Chandra isomorphism)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/372626",
+  "module": "OMAStatements.S_mo_372626",
+  "file": "statements/mo-372626.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372626.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a semisimple Lie group of noncompact type and let $K$ be a maximal compact subgroup. Let $\\mathfrak{g} = \\mathfrak{p} \\oplus \\mathfrak{k}$ be the Cartan decomposition coming from some Cartan involution, and let $\\mathfrak{a}$ be a maximal abelian subalgera of $\\mathfrak{p}$. Let $A$ be the subgroup of $G$ corresponding to $\\mathfrak{a}$. It is known that $G$ can be decomposed into double cosets of $K$ indexed by elements in some choice of Weyl chamber associated to $\\mathfrak{a}$. Here's a geometric way to think about this statement: $G$ acts on pairs of points of $G/K$, i.e. acts on $G/K \\times G/K$. Orbits under this action correspond to double cosets of $G$ under $K$ which in turn correspond to relative positions of points. Suppose I fix two points, say $1 K$ and $g K$. Consider the element $X$ in the tangent space at $1 K$ (which I can identify with $\\mathfrak{p}$) such that $\\exp{(X)} \\ K = g K$ (i.e. what direction $g K$ is in relative to $1 K$). Then there is precisely one vector in our chosen Weyl chamber in the orbit of $X$ under $K$.\n\nI can use the $(K, K)$ double cosets to give me averaging operators on, say, $C^\\infty(G/K)$ which can be described …",
+  "lean": "theorem main : ∀ a b : ℝ, 0 < a → 0 < b → ∃ p : A,\n    (∀ w, act w p = p) ∧ p ∉ Algebra.adjoin ℝ ({B (3*a) 0, B (-3*b) 2} : Set A)",
+  "solution": {
+    "problem_id": "mo-372626",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-372626.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:27:40.078486+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:41:22Z"
+}

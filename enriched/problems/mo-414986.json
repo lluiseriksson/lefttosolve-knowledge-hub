@@ -1,0 +1,36 @@
+{
+  "id": "mo-414986",
+  "title": "Fundamental vector field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/414986",
+  "module": "OMAStatements.S_mo_414986",
+  "file": "statements/mo-414986.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-414986.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definition: Let $M$ be a smooth manifold on which acts a Lie group $G$. Let $X$ be an element in the Lie algebra $\\mathfrak{g}$ of $G$, we associate to it the vector field $X_M$ called the fundamental vector field defined by $$X_M(m)= \\frac{d}{dt}\\biggr\\vert_{t=0} e^{-tX}.m.$$\n\nLet $G$ be a Lie group and let $H$ be a Lie subgroup of $H$. Let $M$ be a smooth manifold on which $H$ acts on the left.\n\nLet's consider the action of $H$ on $G \\times M$ : $$h((g,m)):= (gh,h^{-1}m), \\quad h \\in H , g \\in G , m \\in M, $$ and define the manifold $Z$ to be the quotient $G \\times_H M .$\n\nThe group $G$ acts on $Z:= G \\times _H M$ by $g'.[g,m]:= [g'g,m].$\n\nLet $X \\in \\mathfrak{g}$, What is $X_Z$ ? i.e if $[g,m] \\in G \\times_H M$, then how can we continue this calculation:\n\n$$X_Z([g,m])= \\frac{d}{dt}\\biggr\\vert_{t=0} e^{-tX}.[g,m]= \\frac{d}{dt}\\biggr\\vert_{t=0} [e^{-tX}g,m] ?$$\n\nAny help would be very appreciated.",
+  "lean": "theorem main : ∀ (H : Subgroup G) [MulAction H M] (q : G × M → Z),\n    Function.Surjective q → (∀ g g' : G, ∀ m m' : M, q (g,m) = q (g',m') ↔ ∃ h : H, g' = g * h ∧ m' = h⁻¹ • m) →\n    (∀ a g : G, ∀ m : M, a • q (g,m) = q (a*g,m)) → ContMDiff (I.prod J) K ∞ q →\n    ∀ (X : TangentSpace I (1:G)) (c : ℝ → G), c 0 = 1 → (∀ s t, c (s+t) = c s * c t) → ContMDiff 𝓘(ℝ,ℝ) I ∞ c →\n    mfderiv 𝓘(ℝ,ℝ) I c 0 1 = -X → ∀ (g : G) (m : M),\n    mfderiv 𝓘(ℝ,ℝ) K (fun t => c t • q (g,m)) 0 1 =\n    mfderiv (I.prod J) K q (g,m) (mfderiv I (I.prod J) (fun a : G => (a*g,m)) 1 (-X))",
+  "solution": {
+    "problem_id": "mo-414986",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-414986.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:28:38.606413+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:41:19Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-347988",
+  "title": "Pushforward of functions on a frame bundle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/347988",
+  "module": "OMAStatements.S_mo_347988",
+  "file": "statements/mo-347988.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347988.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Apologies in advance for the long setup and question.\n\nLet $L \\to X$ be a line bundle. We may take its frame bundle $p \\colon Fr(L) \\to X$, a $\\mathbb{G}_m$-torsor. We have\n\n$$ p_*\\mathcal{O}_{Fr(L)} = \\bigoplus_{k \\in \\mathbb{Z}} {L}^{\\otimes (-k)}. $$\n\nTo see this, we may take a trivializing neighborhood $U$ for $L$, and note that the fiber $L|_U$ looks like $U \\times K$, where $K$ is a 1-dimensional vector space. So the functions $\\mathcal{O}_{U \\times K} \\cong \\mathcal{O}_U[x]$, where $x \\in K^\\vee$ is a nonzero functional. Choosing these $x$'s in families amounts to choosing a section of $L^\\vee =: L^{\\otimes(-1)}$. Requiring that the frames be nowhere vanishing sections of $L$ is like inverting $x$, since we don't care if they're defined where $x=0$; in families it's like adjoining $(L^\\vee)^\\vee = L$. So we get the above.\n\nThis $p_*\\mathcal{O}_{Fr(L)}$ is graded by the characters of $\\mathbb{G}_m$, with the $L^{\\otimes(-k)}$ piece corresponding to the character $\\lambda \\mapsto \\lambda^{-k}$ (or maybe its inverse).\n\nNow let $F$ be a degree $d$ (totally real) number field, and $L_F \\to X$ be a rank $d$ vector bundle with real multiplication by $\\mathcal{O}_F$; the fibers …",
+  "lean": "theorem main : ∀ (F : Type) [Field F] [NumberField F] [NumberField.IsTotallyReal F]\n    (d : ℕ) (_ : 2 ≤ d) (b : Module.Basis (Fin d) ℚ F),\n    ¬ Function.Surjective (algebraMap (MvPolynomial (Fin d) ℚ)\n      (Localization.Away (normForm F b)))",
+  "solution": {
+    "problem_id": "mo-347988",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-347988.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T17:27:08.575012+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:40:19Z"
+}

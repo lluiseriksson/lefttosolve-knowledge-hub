@@ -1,0 +1,36 @@
+{
+  "id": "mo-202003",
+  "title": "\"frequency\" of fields for which the p-adic regulator vanishes (mod p)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/202003",
+  "module": "OMAStatements.S_mo_202003",
+  "file": "statements/mo-202003.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-202003.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There is a very nice question which arises in the study of the\nDiscrete Logarithm Problem which I wish to present here.\nThe question, in a general setting, is to specify an empirical\nexpression for the \"frequency\" of fields for which the $p$-adic regulator\nvanishes $(\\bmod p)$.\nMore specifically: If $k$ is a number field and $p$ an odd prime, we let\n\n$$R_{p}(k) \\in \\operatorname{Rems} :=\\{0, 1, ..., p-1\\}$$\n\nbe the remainder of the p-adic regulator modulo $p$.\n\nOne would expect that the values of $R_{p}(k)$ are uniformly distributed\nwithin $\\operatorname{Rems}$.\n\nI would not expect the proof of such a statement to be within reach with\npresently known techniques. However, there are some questions concerning\nthe way to even state the uniform distribution.\n\nI think of two possible variants for this:\n\n• Arrange the number fields according to some \"measure\" that may\ndepend on the degree and the discriminant, or only one of these parameters.\n\nTherefore $\\|k\\| = \\operatorname{disc}(k)$ and one takes averages either over\nall fields or over all fields of fixed degree. Let then\n\n$$N_B = \\{ \\text{number fields}\\ k : \\| k \\| < B\\ \\text{and}\\ R_{p}(k) = 0 \\},$$\n\nwhile\n\n$$F_B = \\{ \\text{number …",
+  "lean": "theorem main : ∀ R : (p : ℕ) → ZMod p,\n    ¬ Tendsto (fun B : ℕ => total R B / ((B : ℝ) / Real.log B)) atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-202003",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-202003.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:24:03.011508+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:40:34Z"
+}

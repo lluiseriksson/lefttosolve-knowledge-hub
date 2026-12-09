@@ -1,0 +1,37 @@
+{
+  "id": "mo-65611",
+  "title": "Reformulation of amenability and growth rate of a group in terms of general metric spaces.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/65611",
+  "module": "OMAStatements.S_mo_65611",
+  "file": "statements/mo-65611.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-65611.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Updates: Changed a bit the definition to include infinite dimensional Banach spaces; Included questions 0 and subquestion. Improved (I hope) the presentation.\n\nThe growth rate of a group, being a metric property, should have some reformulation just in terms of metric spaces. Also the amenability, thinking of Folner's characterization (which basically means that we can find arbitrarily big set with very small boundary), should have some reformulation in terms of metric space (there are indeed some). Now, before proving that convex-like structures in the sense of Nate Brown are embeddable into Banach spaces and solving (even too easily) all my problems, I have spent some time playing with some strange metric spaces, catching a general property that seems to do some job. \n\nLet $(X,d)$ be a metric space. If $x\\in X$ and $R>0$, I denote with $B(x,R)$ the open ball and with $S(x,R)$ the sphere around $x$ with radius $R$.\n\n Definition: Let $p_R(x)$ be the number (possibly infinite) of open, continuous and injective maps $f:B(x,R)\\rightarrow X$ such that \n\n • $f(B(x,R))\\subseteq S(x,R)$\n\n • the images $f(B(x,R))$ are mutually disjoint\n\n I say that $(X,d)$ has the property SB (Small …",
+  "lean": "theorem main : ∀ r : ℕ, 0 < r → ∀ k : ℕ, packs r k → packs (r+1) k",
+  "solution": {
+    "problem_id": "mo-65611",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-65611.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T17:29:07.66662+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:40:05Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-416791",
+  "title": "Conditions for long exact sequence for line bundles on curve to degenerate?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/416791",
+  "module": "OMAStatements.S_mo_416791",
+  "file": "statements/mo-416791.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-416791.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\varphi:X\\to Y$ be a morphism of schemes of relative dimension 1, and $\\mathcal{L}' \\xrightarrow{g} \\mathcal{L}$ an injection of line bundles on $X$.\n\nThe sequence\n$$0\\to \\mathcal{L}' \\xrightarrow{g} \\mathcal{L} \\to \\overline{\\mathcal{L}} \\to 0$$\ninduces a long exact sequence\n$$0 \\longrightarrow R^0\\varphi_*\\mathcal{L}' \\longrightarrow R^0\\varphi_*\\mathcal{L} \\longrightarrow R^0\\varphi_*\\overline{\\mathcal{L}}$$\n$$\\longrightarrow R^1\\varphi_*\\mathcal{L}' \\longrightarrow R^1\\varphi_*\\mathcal{L} \\longrightarrow 0$$\n\nwhich can be spliced into two short exact sequences of $\\mathcal{O}_Y$-modules\n$$S_0:\\; 0 \\to R^0\\varphi_*\\mathcal{L}' \\longrightarrow R^0\\varphi_*\\mathcal{L} \\to \\mathcal{F} \\to 0$$\n$$S_1:\\; 0 \\to \\mathcal{G} \\to R^1\\varphi_*\\mathcal{L}' \\longrightarrow R^1\\varphi_*\\mathcal{L} \\to 0$$\n\nThe term $R^0\\varphi_*\\overline{\\mathcal{L}}$ straddles the sequences $S_0, S_1$, via its submodule $\\mathcal{F}$ appearing in $S_0$ or its quotient $\\mathcal{G}$ in $S_1$, and if it \"falls on one side\" then the other side will be an isomorphism.\n\nIn other words, $R^0\\varphi\\overline{\\mathcal{L}}$ may be nonzero in the long exact sequence, but either the map entering it or leaving it …",
+  "lean": "theorem main : ∀ {R A B Q C D : Type*} [CommRing R] [IsDomain R]\n    [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]\n    [AddCommGroup Q] [Module R Q] [AddCommGroup C] [Module R C]\n    [AddCommGroup D] [Module R D] [Module.IsTorsionFree R C]\n    (i : A →ₗ[R] B) (p : B →ₗ[R] Q) (δ : Q →ₗ[R] C) (j : C →ₗ[R] D),\n    Function.Injective i → Function.Exact i p → Function.Exact p δ →\n    Function.Exact δ j → Function.Surjective j →\n    (∃ e : Q →ₗ[R] R, Function.Injective e) →\n    Function.Bijective i ∨ Function.Bijective j",
+  "solution": {
+    "problem_id": "mo-416791",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-416791.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:28:40.336906+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:41:16Z"
+}

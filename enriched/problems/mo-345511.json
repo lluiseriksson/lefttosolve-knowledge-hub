@@ -1,0 +1,36 @@
+{
+  "id": "mo-345511",
+  "title": "Is there a reasonable notion of universal cover for schemes over arbitrary fields?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/345511",
+  "module": "OMAStatements.S_mo_345511",
+  "file": "statements/mo-345511.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345511.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be smooth projective variety, such as an elliptic curve. We know that $X$ does not have a universal cover in the category of schemes.\n\nHowever, if $k = \\mathbf{C}$, then $\\tilde{X}$ exists as a complex manifold. For example, $\\tilde{X} \\cong \\mathbf{C} \\longrightarrow X \\cong \\mathbf{C}/\\Lambda$ for an elliptic curve.\n\nWhat about $k = \\mathbf{F}_q$ or $k = \\mathbf{Q}_p$? Does a universal cover for $X$ exist in some appropriate$^\\ast$ category?\n\n($\\ast$) One which interacts with the algebraic geometry of $X$ in a meaningful way.",
+  "lean": "theorem main : ∀ (G X : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    [Finite X] [MulAction G X] [TopologicalSpace X] [DiscreteTopology X]\n    [ContinuousSMul G X] [MulAction.IsPretransitive G X] (x : X),\n    (∃ S : Stage G, Nonempty (StageMap S x)) ∧\n    ∀ (S T : Stage G) (f : StageMap S x) (h : StageMap T x),\n      ∃ R : Stage G, R.N ≤ S.N ∧ R.N ≤ T.N ∧ ∀ a : G,\n        f.val (QuotientGroup.mk a) = h.val (QuotientGroup.mk a)",
+  "solution": {
+    "problem_id": "mo-345511",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-345511.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:27:06.720497+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:41:34Z"
+}

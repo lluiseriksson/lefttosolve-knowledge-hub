@@ -1,0 +1,37 @@
+{
+  "id": "mo-218740",
+  "title": "Connections to physics, geometry, geometric probability theory of Euler's beta integral (function)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/218740",
+  "module": "OMAStatements.S_mo_218740",
+  "file": "statements/mo-218740.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218740.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Euler\"s integral for the beta function $B(s,\\alpha) = $ (with $x = 1$)\n\n$$ \\frac{(s-1)!(\\alpha-1)!}{(s+\\alpha-1)!} x^{s+\\alpha-1} = \\int_0^\\infty t^{s-1}\\; H(x-t) \\; (x-t)^{\\alpha-1} dt = \\int_0^x t^{s-1} \\; (x-t)^{\\alpha-1} \\; dt $$\n\nis one of those iconic equations at the intersection of several domains of physics and mathematical analysis that serve as leaping boards to far-reaching generalizations (see, e.g., Beta integrals by Warnaar and The importance of the Selberg integral by Forrester and Warnaar).\n\nWhat salient connections to physics, geometry, and geometric probability theory does the Euler beta integral have?\n\nSome associations:\n\nI) Fractional / operational calculus: It can be viewed as a Mellin transform or a Laplace transform convolution integral, or morph into the core Riemann-Liouville fractional integroderivative of fractional calculus analytically continued (e.g., by the Hadamard finite part regularization, cf. \"Fractional calculus and interpolation of generalized binomial coefficients\")\n\n$$ D_x^{-s} x^{\\alpha}= \\int_0^\\infty \\frac{t^{s-1}}{(s-1)!} \\; H(x-t) \\; (x-t)^\\alpha dt = \\int_0^x \\frac{t^{s-1}}{(s-1)!} \\; (x-t)^\\alpha \\; dt = \\frac{\\alpha!}{(\\alpha+s)!} …",
+  "lean": "theorem main : ∀ p q : ℝ, 0 < p → 0 < q →\n (volume {z : ℝ × ℝ | 0 < z.1 ∧ 0 < z.2 ∧ z.1 ^ p + z.2 ^ q < 1}).toReal =\n (∫ t in (0:ℝ)..1, t ^ (p⁻¹ - 1) * (1-t) ^ q⁻¹) / p",
+  "solution": {
+    "problem_id": "mo-218740",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-218740.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T17:24:17.973978+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:39:59Z"
+}

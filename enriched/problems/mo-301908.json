@@ -1,0 +1,37 @@
+{
+  "id": "mo-301908",
+  "title": "Tangent space and gradient on subspace of Wasserstein space given by finitely supported measures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/301908",
+  "module": "OMAStatements.S_mo_301908",
+  "file": "statements/mo-301908.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-301908.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{P}_2(M)$ be the 2-Wasserstein space over some Riemannian manifold $(M,g)$ (connected, complete, and without boundary). Let $\\mathcal{FP}_2(M,n)$ be the subspace of probability measures supported on $n$ points.\n\nIf $\\mathcal{P}_2(M)$ can be viewed as some kind of infinite-dimensional Riemannian manifold, I'm picturing $\\mathcal{FP}_2(M,n)$ as an $n\\times m+(n-1)$-dimensional submanifold. For $n=1$, $\\mathcal{FP}_2(M,1)$ is a smooth embedding of $M$ in $\\mathcal{P}_2(M)$.\n\nI'm interested in a characterization of the tangent spaces $T_{\\mu}\\mathcal{P}_2(M)$ and $T_{\\mu}\\mathcal{FP}_2(M)$ at $\\mu\\in\\mathcal{FP}_2(M)$. Intuitively, there should be linear homo- and isomorphisms into the fibers of $T\\Gamma^{(n)}(M)$ times $\\Delta_{n-1}$, where $\\Gamma^{(n)}(M)$ is the $n$-point configuration space of $M$ and $\\Delta_{n-1}$ is the $(n-1)$-dimensional unit simplex. I'd like to see this directly from the characterization\n\n$T_{\\mu}(\\mathcal{P}_2(M))=\\overline{\\{\\nabla\\varphi:\\varphi\\in C_c^{\\infty}(M)\\}}^{L_{\\mu}^2}, \\quad \\mu\\in\\mathcal{P}_2(M)$,\n\nwhere $L_{\\mu}^2$ is the space of vector fields $v$ on $M$ such that $\\int_M g(v,v) d\\mu<\\infty.$ The latter description in terms …",
+  "lean": "theorem main : ∀ x : Law, ¬ ∃ c : ℝ → Law, c 0 = x ∧\n    ContinuousAt (fun t => (c t).a) 0 ∧ ContinuousAt (fun t => (c t).b) 0 ∧\n    HasDerivAt (fun t => (c t).p) 1 0 ∧\n    ∃ K : ℝ, ∀ᶠ t in 𝓝 (0 : ℝ), CostLE x (c t) (K*t^2)",
+  "solution": {
+    "problem_id": "mo-301908",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-301908.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:26:31.207909+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:40:22Z"
+}
