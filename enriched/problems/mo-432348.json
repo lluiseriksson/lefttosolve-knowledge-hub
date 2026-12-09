@@ -1,0 +1,36 @@
+{
+  "id": "mo-432348",
+  "title": "Epidemic modelling: expectation of time of infection given the distribution of transmission and recovery",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/432348",
+  "module": "OMAStatements.S_mo_432348",
+  "file": "statements/mo-432348.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432348.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Can I express the expected value of\n\\begin{equation}\n\\langle \\tau\\rangle_\\text{total}=\\int_0^\\infty \\tau \\psi_\\text{inf}(\\tau)\\Psi_\\text{rec}(\\tau)\\mathrm{d}\\tau\n\\end{equation}\nin terms of the moment(s) of the two other distributions $\\psi_\\text{inf},\\psi_\\text{rec}$ where $\\Psi_\\text{rec}(\\tau)$ is the survival function of the recover distribution.\nIf not, is it at least possible to express:\n\\begin{equation}\nI=\\int_0^\\infty \\psi_\\text{inf}(\\tau)\\Psi_\\text{rec}(\\tau)\\mathrm{d}\\tau\n\\end{equation}\nin terms of the moments of $ \\psi_\\text{rec}$ and $\\psi_\\text{inf}$?\n\nConsider the following model: An infected individual will attempt to transmit the disease to a healthy neighbour at a random time whose distribution is $\\psi_\\text{inf}(\\tau)$ such that $\\langle \\tau\\rangle_\\text{inf}$ is the expected time of transmission after initially contracting the disease. The probability that an individual stays infected for a duration $\\tau$ without recovering and transmits the disease to the healthy neighbour in the next infinitesimal time interval $\\mathrm{d}\\tau$ is given by:\n\\begin{equation}\n\\psi_\\text{total}(\\tau)\\mathrm{d}\\tau= …",
+  "lean": "theorem main : ∃ f g : ℝ → ℝ, density f ∧ density g ∧\n    (∀ k, mom f k = mom g k) ∧ (∀ k, event f k < event g k)",
+  "solution": {
+    "problem_id": "mo-432348",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity3",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230834",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T03:04:03.343764+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:02:13Z"
+}

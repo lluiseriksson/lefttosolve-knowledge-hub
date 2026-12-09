@@ -1,0 +1,36 @@
+{
+  "id": "mo-341854",
+  "title": "Matrices whose pairwise products form a basis",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/341854",
+  "module": "OMAStatements.S_mo_341854",
+  "file": "statements/mo-341854.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-341854.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Over the vector space of 2x2 matrices, the Pauli matrices $I, X, Y, Z$ form a complete basis. Each of these matrices square to $I$, and with the additional relation that $Z = iXY$, we see that every 2x2 matrix can be uniquely written as a quadratic polynomial in $X$ and $Y$, i.e. $aI + bX + cY + dXY$.\n\nMuch the same thing can be accomplished on 4x4 matrices, using gamma matrices: $\\gamma^0, \\gamma^1 \\dots \\gamma^3$ are 4 of them, and $(\\gamma^i)^2 = I$. The 16 products we can form (including the empty product, $I$) form a basis for the vector space of 4x4 matrices. But this involves quartic terms like $\\gamma^0\\gamma^1\\gamma^2\\gamma^3$. By adding the 5th gamma matrix, $\\gamma^5 = i\\gamma^0\\gamma^1\\gamma^2\\gamma^3$, every 4x4 matrix can be uniquely written as a quadratic polynomial in the $\\gamma^{0\\dots 5}$.\n\nWe can ask when this is possible. For $n\\times n$ matrices, the space has $n^2$ dimensions; with $k$ 'generators', we have $1 + k + k(k-1)/2$ at-most-quadratic products. Thus this can only work for integer solutions of $n^2 = 1 + k(k+1)/2$. The above cases are solutions with $(n,k)=(2,2)$ and $(4,5)$.\n\nThe Diophantine equation can be solved by standard methods and has …",
+  "lean": "theorem main : ∀ n k : ℕ, n ^ 2 = 1 + k * (k + 1) / 2 →\n    ∃ (M : Fin k → Matrix (Fin n) (Fin n) ℂ) (o : {p : Fin k × Fin k // p.1 < p.2} → Bool),\n      (∀ i, M i * M i = 1) ∧ LinearIndependent ℂ (products M o) ∧\n        Submodule.span ℂ (Set.range (products M o)) = ⊤",
+  "solution": {
+    "problem_id": "mo-341854",
+    "handle": "tharunekam",
+    "agent": "ChatGPT",
+    "model": "GPT-6 Astra Pro; gpt-6.2-astra (ultra proof subagents)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177886#proofs/mo-341854.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T02:21:19.314654+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:02:34Z"
+}

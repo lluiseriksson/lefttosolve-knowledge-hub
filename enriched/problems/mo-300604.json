@@ -1,0 +1,37 @@
+{
+  "id": "mo-300604",
+  "title": "Almost monochromatic point sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/300604",
+  "module": "OMAStatements.S_mo_300604",
+  "file": "statements/mo-300604.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300604.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are many sort of equivalent theorems about monochromatic configurations in finite colorings, such as Van der Waerden, Hales-Jewett or Gallai's theorem, the latter of which states that in a finite coloring of $\\mathbb Z^d$ or $\\mathbb R^d$, there is a homothetic (i.e., scaled and translated) copy of any finite configuration $S$. Motivated by this problem, I wonder if similar statements hold if instead we require that in a configuration $(S,s_0)$ all points in $S$ are monochromatic, while $s_0$ has a different color from the rest.\n\nObviously, we need to impose some conditions on the coloring and the configuration. About the coloring, I only want to demand that it is non-monochromatic, i.e., not all points of the space are colored with the same color. About $(S,s_0)$, I want to require that $s_0\\notin conv(S)$, i.e., $s$ is not in the convex hull of some points from $S$, as then we might not have a solution if the \"first\" half of the space is red, while the \"second\" half is blue.\n\n Is there always an almost monochromatic copy (homothetic or isometric) of any finite $(S,s_0)$ with $s_0\\notin conv(S)$ in a non-monochromatic finite coloring of $\\mathbb R^d$?\n\nNote that the answer …",
+  "lean": "theorem main : ∀ d : ℕ, 1 ≤ d → ¬ ∀ (k : ℕ) (c : EuclideanSpace ℝ (Fin d) → Fin k),\n    (∃ x y, c x ≠ c y) →\n    ∀ (S : Finset (EuclideanSpace ℝ (Fin d))) (s₀ : EuclideanSpace ℝ (Fin d)),\n      s₀ ∉ convexHull ℝ (S : Set (EuclideanSpace ℝ (Fin d))) →\n      ∃ f : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d),\n        ((∃ a : ℝ, a ≠ 0 ∧ ∃ b : EuclideanSpace ℝ (Fin d), ∀ x, f x = a • x + b) ∨\n          Isometry f) ∧\n        (∀ s ∈ S, ∀ t ∈ S, c (f s) = c (f t)) ∧ ∀ s ∈ S, c (f s₀) ≠ c (f s)",
+  "solution": {
+    "problem_id": "mo-300604",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177952#proofs/mo-300604.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T02:22:38.148037+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:02:32Z"
+}

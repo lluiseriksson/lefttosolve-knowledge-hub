@@ -1,0 +1,36 @@
+{
+  "id": "mo-293429",
+  "title": "Normalisation in fractional integration and Brownian motion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/293429",
+  "module": "OMAStatements.S_mo_293429",
+  "file": "statements/mo-293429.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293429.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fractional Brownian motion comes in two forms (following Marinucci and Robinson 1998) for fraction $\\alpha$ and Brownian motion $W_s$:\n\nType II (Levy, Volterra, Riemann)\n$$ \\tilde W^\\alpha_t = \\int_0^t (t-s)^\\alpha \\; dW_s $$\nType I (Mandelbrot-Van Ness, Liouville)\n$$ W^\\alpha_t = \\int_{-\\infty}^t (t-s)^\\alpha + (-s)^\\alpha_+ \\; dW_s $$\n\nI would like to understand the \"normalisation term\" $\\int_{-\\infty}^0 (-s)^\\alpha \\; dW_s $, without which (and changing the lower bound $0\\to-\\infty$) the two definitions would coincide. \n\nCan fractional calculus be used to make the difference clearer? Recall that fractional integration (with basepoint $a\\in\\mathbb{R}$ and fraction $\\alpha$) is usually defined as the Riemann-Liouville operator \n$$ \\tilde I^\\alpha_a[f](t) = \\int_a^t f(s)(t-s)^{\\alpha-1} \\; ds. $$\n\nAllowing for the replacement of normal integration ($ds$) by stochastic integration ($dW_s$), we see $\\tilde W^\\alpha_t = \\tilde I_0^{\\alpha+1}[1] = \\tilde I_0^\\alpha[W_t]$, i.e. the fractional integral of normal Brownian motion. (We choose $a=0$ by convention, but the result is the same for all $a\\in\\mathbb{R}$ up to change of variable.)\n\nFollowing arXiv:0912.3168, Section 2.2.2, one …",
+  "lean": "theorem main : ∀ α t : ℝ, -(1 / 2 : ℝ) < α → 0 < t →\n    ¬ MeasureTheory.IntegrableOn\n      (fun s : ℝ => ((t - s) ^ α + (max (-s) 0) ^ α) ^ (2 : ℕ))\n      (Set.Iio t)",
+  "solution": {
+    "problem_id": "mo-293429",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "Goedel-Prover-V3",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231964",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T04:43:12.083327+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:02:48Z"
+}

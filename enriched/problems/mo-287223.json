@@ -1,0 +1,36 @@
+{
+  "id": "mo-287223",
+  "title": "Simulating Fisher Equation (FKPP)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/287223",
+  "module": "OMAStatements.S_mo_287223",
+  "file": "statements/mo-287223.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287223.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm researching about microbial growth (on 2D). I think that a microbial population can be modeled by the Fisher equation (any other suggestion is welcomed). My doubt is about how can I solve numerically the equation, any idea?\nThe equation is:\n$$u_{t}-Du_{xx}=ru(1-u).$$\nThis is on 2D, $x=(x_{1},x_{2})$.",
+  "lean": "theorem main : ∀ (R h dt D r B M : ℝ) (data : ℕ → Site → ℝ) (u : ℝ → ℝ × ℝ → ℝ),\n    0 < h → 0 < dt → 0 ≤ D → 0 ≤ r → 0 ≤ B → 0 ≤ M →\n    admissible R h dt D r → classicalSolution R h dt D r B M u →\n    (∀ n p, 0 ≤ sample R h dt u n p ∧ sample R h dt u n p ≤ 1) →\n    data 0 = sample R h dt u 0 →\n    (∀ n p, ¬active R h p → data n p = sample R h dt u n p) →\n    ∀ n p, (0 ≤ simulate R h dt D r data n p ∧ simulate R h dt D r data n p ≤ 1) ∧\n      |simulate R h dt D r data n p-sample R h dt u n p| ≤\n      n*dt*(1+dt*r)^n*(B*dt/2 + 2*D*M*h/3)",
+  "solution": {
+    "problem_id": "mo-287223",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity3",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230700",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T02:33:44.625267+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:02:25Z"
+}

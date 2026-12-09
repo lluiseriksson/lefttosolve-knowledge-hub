@@ -1,0 +1,37 @@
+{
+  "id": "mo-298941",
+  "title": "Proof of Chow's theorem in special case",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/298941",
+  "module": "OMAStatements.S_mo_298941",
+  "file": "statements/mo-298941.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-298941.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to prove Chow's theorem (closed analytic subvarieties of projective space are algebraic) in a special case by the following differential geometric method (imitating the argument for the Kodaira embedding theorem in Griffiths-Harris).\n\nI want to show the following: let $X$ be a compact complex manifold, $L$ a positive line bundle on it, $V\\subset X$ a compact complex submanifold and let $x\\in X$ be a point not in $V$. Then for $n\\gg0$, there exists a section $\\sigma\\in H^0(X,L^{\\otimes n})$ such that $\\sigma|_V\\equiv 0$ and $\\sigma(x)\\ne 0$.\n\nThe strategy I have in mind is as follows. If $V$ is of codimension $1$, then the ideal sheaf of $V$ defines a line bundle $\\mathcal O_X(-V)$, and thus, $L^{\\otimes n}\\otimes\\mathcal O_{X}(-V)$ is positive for $n\\gg 0$ (and thus, is globally generated for $n\\gg 0$), which proves the result. If $V$ is of codimension $\\ge 2$, then let $\\pi:Y\\to X$ be the blow-up of $X$ along $V$, and let $E$ be the exceptional divisor. We know that $E \\cong \\mathbb P(N_{X}V)$, and that $\\mathcal O_Y(E)|_E = N_{E}Y$ is the relative $\\mathcal O(-1)$ bundle on $E\\to V$. Now, $\\mathcal O_Y(-E)$ is positive on each fibre of $E\\to V$ (and these are the …",
+  "lean": "theorem main :\n    ∀ {d r : ℕ} (_ : 2 ≤ r)\n      (X Y : Type*) [TopologicalSpace X] [T2Space X] [SecondCountableTopology X]\n      [CompactSpace X] [ChartedSpace (Coordinates d) X] [IsManifold (complexModel d) ω X]\n      [TopologicalSpace Y] [T2Space Y] [SecondCountableTopology Y]\n      [ChartedSpace (Coordinates d) Y] [IsManifold (complexModel d) ω Y]\n      (V : Set X) (_ : IsCompact V) (x : X) (_ : x ∉ V)\n      (π : Y → X) (_ : IsBlowUp (d := d) V r π)\n      {ι κ : Type*} (L : HolomorphicLineBundle d X ι) (A : HolomorphicLineBundle d Y κ)\n      (_ : IsPositive (d := d) L.U L.g) (_ : IsDivisorIdeal A (π ⁻¹' V)),\n    ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n      IsPositive (d := d) (fun i : ι × κ => π ⁻¹' L.U i.1 ∩ A.U i.2)\n        (fun i j y => L.g i.1 j.1 (π y) ^ n * A.g i.2 j.2 y)",
+  "solution": {
+    "problem_id": "mo-298941",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230759",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T02:59:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:02:20Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-478835",
+  "title": "A Zariski's Main Theorem for affine morphisms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/478835",
+  "module": "OMAStatements.S_mo_478835",
+  "file": "statements/mo-478835.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478835.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f: X\\to Y$ be a birational affine surjective morphism with geometrically connected fibers between smooth $\\mathbf{C}$-varieties.\n\nQuestion: Is $f$ an isomorphism?\n\nIf $f$ is proper, then $f$ is finite and the result follows from Zariski's Main Theorem. Is this still true without the properness assumption?",
+  "lean": "theorem main :\n    ∀ (X Y : Scheme.{u}) [IsIntegral X] [IsIntegral Y]\n      (sX : X ⟶ Spec (CommRingCat.of (ULift.{u} ℂ)))\n      (sY : Y ⟶ Spec (CommRingCat.of (ULift.{u} ℂ)))\n      [Smooth sX] [Smooth sY] [IsSeparated sX] [IsSeparated sY]\n      [QuasiCompact sX] [QuasiCompact sY]\n      (f : X ⟶ Y), f ≫ sY = sX → IsBirationalMorphism f →\n      IsAffineHom f → Surjective f → GeometricallyConnected f → IsIso f",
+  "solution": {
+    "problem_id": "mo-478835",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/14971#proofs/mo-478835.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T02:10:12.8803+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:02:43Z"
+}

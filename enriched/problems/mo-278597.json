@@ -1,0 +1,37 @@
+{
+  "id": "mo-278597",
+  "title": "A generalization of Siegel property",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/278597",
+  "module": "OMAStatements.S_mo_278597",
+  "file": "statements/mo-278597.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-278597.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In reduction theory of arithmetic groups, one has the following finiteness property.\n\n Proposition 1 (Siegel property). Let $G$ be a reductive group over $\\mathbb{Q}$ and let $\\Gamma\\subset G(\\mathbb{Q})$ be an arithmetic subgroup. Let $\\mathfrak{S}\\subset G(\\mathbb{R})$ be a Siegel set. Then the set \n $$\\{\\gamma\\in \\Gamma; \\mathfrak{S}\\cap \\gamma. \\mathfrak{S}\\ne \\emptyset\\}$$ is finite. \n\nNow I am consider a generalization of the above finiteness property as following.\n\n Question 2 Let $G$ be a reductive group over $\\mathbb{Q}$ and let $\\Gamma\\subset G(\\mathbb{Q})$ be an arithmetic subgroup. We fix $\\mathfrak{S}\\subset G(\\mathbb{R})$ be a Siegel set. Take $H\\subset G$ be a reductive subgroup over $\\mathbb{Q}$. Then is there a Siegel set $\\mathfrak{S}_H\\subset H(\\mathbb{R})$ such that the set \n $$\\{\\gamma\\in \\Gamma; \\mathfrak{S}\\cap \\gamma. \\mathfrak{S}_H\\ne \\emptyset\\}$$ is finite?\n\nSo is this generalization still true? Could you please provide a proof or a counter example? Thanks very much!",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (G : Subgroup (LinGroup n ℂ)), IsReductive G →\n      ∀ (Γ : Subgroup (LinGroup n ℚ)), IsArithmetic G Γ →\n        ∀ (sG : Set (LinGroup n ℝ)), IsSiegelSet G sG →\n          ∀ (H : Subgroup (LinGroup n ℂ)), H ≤ G → IsReductive H →\n            ∃ sH : Set (LinGroup n ℝ), IsSiegelSet H sH ∧\n              {γ : Γ | ∃ h ∈ sH,\n                Matrix.GeneralLinearGroup.map (algebraMap ℚ ℝ) γ.val * h ∈ sG}.Finite",
+  "solution": {
+    "problem_id": "mo-278597",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230769",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T02:59:17.236046+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:02:18Z"
+}

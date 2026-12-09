@@ -1,0 +1,37 @@
+{
+  "id": "mo-100152",
+  "title": "Generating stationary, ergodic random fields on a homogeneous space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/100152",
+  "module": "OMAStatements.S_mo_100152",
+  "file": "statements/mo-100152.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-100152.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a homogeneous space $M$, which for the sake of concreteness, let's take to be $M = \\mathbb R^d$. Fix some space $A$, and consider the space of functions $X = C(M,A)$, along with its Borel $\\sigma$-algebra $\\mathcal B(X)$ and an appropriate $\\sigma$-ideal of null sets $\\mathcal N(X)$. A measure on $(X,\\mathcal B, \\mathcal N)$ is called a random field on $M$ (this is also called a stochastic process, but I prefer to reserve that language for one-dimensional parameter spaces).\n\nSince $M$ is homogeneous, there are natural actions arising from its symmetry group $G$. In our case $M = \\mathbb R^d$, this means rotations and translations. Measures push-forward under actions, and we call a measure stationary (and isotropic) when it is invariant under these symmetries. A measure is ergodic if there is only one invariant set (up to null sets).\n\nLet $\\mathcal P^G$ denote the space of stationary, ergodic measures on $(X,\\mathcal B, \\mathcal N)$.\n\nSide Question: Is there a nice characterization of this space $\\mathcal P^G$?\n\nMore pertinently, I would like a numerical method to rapidly generate a stationary, ergodic random field. If the space $M$ were discrete, one plausible mechanism …",
+  "lean": "theorem main :\n    (∀ d : ℕ, MeasurePreserving (wrap (d:=d)) (cubeLaw d) (phaseLaw d) ∧\n      ∃ μ : Measure (Rot d), IsProbabilityMeasure μ ∧ μ.IsMulLeftInvariant ∧ Recipe d μ) ∧\n    (∀ (d : ℕ) (A : Type) [TopologicalSpace A] [MeasurableSpace A] [BorelSpace A]\n      (f : C(Tor d,A)) (k : Rot d) (x : Point d),\n      (fixedLaw f k).map (fun y : C(Point d,A) => y x)=(phaseLaw d).map f) ∧\n    ∀ (X J : Type) [MeasurableSpace X] (T : J → X → X) (μ : Measure X),\n      μ ∈ extremePoints ℝ≥0∞ (stationary T) ↔ μ ∈ stationary T ∧ zeroOne T μ",
+  "solution": {
+    "problem_id": "mo-100152",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/26674#proofs/mo-100152.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T02:10:43.200234+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:02:39Z"
+}

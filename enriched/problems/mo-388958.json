@@ -1,0 +1,36 @@
+{
+  "id": "mo-388958",
+  "title": "Canonical parabolics vs Levi subgroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/388958",
+  "module": "OMAStatements.S_mo_388958",
+  "file": "statements/mo-388958.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-388958.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a reductive group over a field $k$ of characteristic zero. The Jacobson-Morozov theorem gives a method of embedding any unipotent element into an $\\mathfrak{sl}_2$ triple, which in turn induces a parabolic subgroup of $G$ given by of $\\mathfrak p=\\oplus_{n\\ge0}\\mathfrak g_n$, called the canonical parabolic.\n\nIt is known, e.g. from the discussion here, that not all parabolic subgroups of $G$ arise as canonical parabolics as we range over unipotent elements of $G$. But I am wondering if all Levi subgroups of $G$ do arise from the Jacobson-Morozov triples, namely from the collection of all such $\\mathfrak g_0$?",
+  "lean": "theorem main : ∀ (e f h P Q : Matrix (Fin 3) (Fin 3) ℂ),\n    h = e * f - f * e → h * e - e * h = (2 : ℂ) • e → h * f - f * h = (-2 : ℂ) • f →\n    P * Q = 1 → Q * P = 1 →\n    ¬ (∀ x : Matrix (Fin 3) (Fin 3) ℂ,\n        x * h = h * x ↔\n          x * (P * Matrix.diagonal ![(1 : ℂ), 1, 0] * Q) = (P * Matrix.diagonal ![(1 : ℂ), 1, 0] * Q) * x)",
+  "solution": {
+    "problem_id": "mo-388958",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230583",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T02:14:09.65006+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:02:36Z"
+}

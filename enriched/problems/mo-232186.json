@@ -1,0 +1,36 @@
+{
+  "id": "mo-232186",
+  "title": "Contour integral $\\int_{\\gamma}e^{-t\\mu}(-\\mu)^{-m}\\log\\sqrt{-\\mu}d\\mu$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/232186",
+  "module": "OMAStatements.S_mo_232186",
+  "file": "statements/mo-232186.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-232186.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivation: In my research I try to find the asymptotics of the heat trace $\\text{tr}e^{-t\\Delta}$ as $t\\to0$, where $\\Delta$ is Laplace operator on a manifold with singularities. First I find the asymptitics of the trace of the resolvent for some $n\\in\\mathbb{N}$,i.e. $\\text{tr}(\\Delta-\\mu)^{-n}$ and then using Cauchy formula $\\text{tr}e^{-t\\Delta}=\\frac{(n-1)!}{2\\pi i}\\int_{\\Gamma}e^{-t\\mu}\\text{tr}(\\Delta-\\mu)^{-n}d\\mu$ find the desired asymptotics. On a compact Riemannian manifold asymptotics of the trace of the resolvent is given by power series so the contour integral is easy to calculate, but on manifold with singularities some logarithmic terms might occur and I do not know how to deal with the corresponding integrals. The exact statement of the problem is the following. \n\nLet $m\\in\\mathbb{N},t>0$ how to compute the integral $\\int_{\\gamma}e^{-t\\mu}(-\\mu)^{-m}\\log\\sqrt{-\\mu}d\\mu$,\nwhere $\\gamma$ is contour $\\{|\\arg(\\mu+1)|=\\pi/4\\}$ transversed upward?\n\nHere are my thoughts:\n\nIf I try to use the Residue theorem I need a closed contour. Assume 0 is in the contour then we have troubles with $\\log$ because the singularity at 0 is not a pole! And if 0 is not in the contour the …",
+  "lean": "theorem main : ∀ (m : ℕ), 1 ≤ m → ∀ (t : ℝ), 0 < t →\n    (∫ s in Set.Ioi (0 : ℝ), integrand t m (-1 + (s : ℂ) * dirUp) * dirUp)\n      - (∫ s in Set.Ioi (0 : ℝ), integrand t m (-1 + (s : ℂ) * dirDown) * dirDown)\n    = ↑Real.pi * Complex.I * (t : ℂ) ^ (m - 1)\n        * (-(Real.eulerMascheroniConstant : ℂ) + ((harmonic (m - 1) : ℚ) : ℂ) - (Real.log t : ℂ))\n        / ((m - 1).factorial : ℂ)",
+  "solution": {
+    "problem_id": "mo-232186",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity3",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230831",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T03:04:03.381336+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:02:11Z"
+}

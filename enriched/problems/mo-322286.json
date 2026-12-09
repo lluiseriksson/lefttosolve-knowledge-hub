@@ -1,0 +1,36 @@
+{
+  "id": "mo-322286",
+  "title": "Are there three ordinary elliptic curves $E$, $E_1$, $E_2$ such that $E^2 \\cong E_1 \\!\\times\\! E_2$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/322286",
+  "module": "OMAStatements.S_mo_322286",
+  "file": "statements/mo-322286.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322286.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the elliptic curve $E\\!: y^2 = x^3 + 1$ of $j$-invariant $0$ over an algebraically closed field $k$ of characteristics $p$. Let me remind that $E$ is ordinary (i.e., non-supersingular) iff $p \\equiv 1$ ($\\mathrm{mod}$ $3$). \n\nAlso consider the direct square $E^2$. It is known that for $p \\equiv 2$ $(\\mathrm{mod}$ $3$) it is the unique superspecial abelian surface, i.e., $E^2 \\cong E_1 \\!\\times\\! E_2$ for any two supersingular elliptic curves $E_1$, $E_2$ over $k$.\n\nWhat is known for $p \\equiv 1$ $(\\mathrm{mod}$ $3$)? More precisely, are there two ordinary elliptic curves $E_1$, $E_2$ over $k$ (at least one of them with $j \\neq 0$) such that $E^2 \\cong E_1 \\!\\times\\! E_2$?",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → 5 ≤ p → (¬ p ∣ N p ↔ p % 3 = 1)",
+  "solution": {
+    "problem_id": "mo-322286",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231881",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T04:43:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:02:00Z"
+}
