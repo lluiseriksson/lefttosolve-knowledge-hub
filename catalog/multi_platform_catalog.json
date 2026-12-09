@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-09T05:31:03Z",
-  "cycle": 42,
+  "updated_utc": "2026-12-09T06:08:17Z",
+  "cycle": 43,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,83 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2385,
-        "projects": 1798
+        "results": 2387,
+        "projects": 1800
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000018",
+          "title": "Dirichlet heat kernel estimates for parabolic nonlocal equations",
+          "arxiv_cats": [
+            "math.AP"
+          ],
+          "repository": "philipp-svinger/Math_Lean_Palomar_Dirichlet-Heat-Kernel-Bounds",
+          "trust": "high",
+          "published_at": "2026-12-09T05:56:45Z",
+          "abstract": "This Lean 4 formalization proves the main results of the paper 'Dirichlet heat kernel estimates for parabolic nonlocal equations' by Philipp Svinger and Marvin Weidner (DOI 10.1016/j.matpur.2026.104024). The equations have order 2s on C^{1,alpha} domains. Their symmetric, uniform",
+          "theorem_names": [
+            "MathLeanDirichletHeatKernelBounds.theorem_1_1_i",
+            "MathLeanDirichletHeatKernelBounds.theorem_1_1_ii",
+            "MathLeanDirichletHeatKernelBounds.theorem_1_2",
+            "MathLeanDirichletHeatKernelBounds.theorem_1_3"
+          ],
+          "domains": [
+            "yang_mills_lattice_qft",
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "dirichlet",
+            "elliptic",
+            "heat kernel"
+          ],
+          "matched_repos": [
+            "heat-kernel-induced-gravity-v2",
+            "gaussian-elliptic-wick-spectral-turan",
+            "erdos-222-two-squares-gap-barriers",
+            "erdos-723-projective-plane-kernels",
+            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
+            "recurrence-amos-fh-2d-lgt-v2"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000017",
+          "title": "Erdős Problem 782, parts (i) and (ii) (negative answers), from a uniform bound for points on curves of genus 5",
+          "arxiv_cats": [
+            "math.NT",
+            "math.CO"
+          ],
+          "repository": "max-otc/crx-erdos-782",
+          "trust": "high",
+          "published_at": "2026-12-09T05:41:02Z",
+          "abstract": "A Lean 4 proof that a uniform bound for the integral points of the genus-5 curves y_j² = x + s_j (j = 1, …, 4, for distinct integers s_j) implies negative answers to both parts of Erdős Problem 782 in their formal-conjectures form: (i) for no C > 0 do the squares contain quasi-pr",
+          "theorem_names": [
+            "Erdos782.not_erdos_782.parts.i_of_uniformShiftedSquares4",
+            "Erdos782.not_erdos_782.parts.ii_of_uniformShiftedSquares4"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős",
+            "hilbert"
+          ],
+          "matched_repos": [
+            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+            "erdos-222-two-squares-gap-barriers",
+            "erdos-1-sum-distinct-n9",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-09-000016",
@@ -1426,79 +1499,6 @@
           ],
           "top_repo_score": 12,
           "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000059",
-          "title": "simple stochastic games in P",
-          "arxiv_cats": [
-            "cs.CC",
-            "cs.GT"
-          ],
-          "repository": "IsaacRudich/SimpleStochasticGamesInP",
-          "trust": "high",
-          "published_at": "2026-12-08T16:40:01Z",
-          "abstract": "A Lean 4 proof that simple stochastic games, restricted to stopping games, are solved in polynomial time by a Turing machine. The polynomial-time solvability of simple stochastic games is already stated in OpenAI's preprint \"Strongly polynomial linear programming\" (24 November 20",
-          "theorem_names": [
-            "SSG.ssg_in_P",
-            "SSG.ssgStrict_in_P",
-            "SSG.encode_length",
-            "SSG.encode_injective",
-            "SSG.ssg_values_in_P",
-            "SSG.encodeSolution_length"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "coding",
-            "extremal",
-            "np",
-            "operator",
-            "polynomial",
-            "ring"
-          ],
-          "matched_repos": [
-            "extremal-polynomial-approximation-geometry",
-            "noncommutative-trace-operator-mean-geometry",
-            "linear-arboricity-forest-barriers",
-            "all-r-lorentz-kkt-hamming-turan",
-            "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
-            "exact-eigenvalue-localization-spread-polynomial-root-geometry"
-          ],
-          "top_repo_score": 13,
-          "priority_score": 110
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000058",
-          "title": "A spaceship of speed c/5 in the Life-like rule B37/S2378",
-          "arxiv_cats": [
-            "nlin.CG",
-            "math.CO"
-          ],
-          "repository": "joelcanary/b37s2378-c5-spaceship-lean",
-          "trust": "high",
-          "published_at": "2026-12-08T16:15:53Z",
-          "abstract": "In a Life-like cellular automaton B/R on the square lattice, a live cell survives when its number of live neighbours (among eight) is in R and a dead cell is born when it is in B; Conway's Game of Life is B3/S23. A spaceship is a finite configuration that returns to itself, moved",
-          "theorem_names": [
-            "C5Spaceship.c5_spaceship",
-            "C5Spaceship.b37s2378_c5_spaceship"
-          ],
-          "domains": [],
-          "matched_keywords": [],
-          "matched_repos": [
-            "one-amos-three-sites-v2",
-            "orthogonal-povm-born-rigidity-v2",
-            "erdos-101-four-collinear-barriers",
-            "lattice-gauge-gibbs-thermolimit-v2",
-            "orthogonal-spectral-fanout-memory-v2",
-            "spatial-z2-gibbs-transfer-bridge-v2"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 65
         }
       ]
     },
@@ -3787,6 +3787,16 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "201c9bd9bc",
+          "date": "2026-12-09T05:31:35",
+          "message": "test(ErdosProblems/1052): prove isUnitaryPerfect_87360 inline (#9640)"
+        },
+        {
+          "sha": "fe12b36389",
+          "date": "2026-12-09T05:27:50",
+          "message": "feat(Wikipedia/MinimalPrime): prove minimal_primes_finite_in_every_base (#9701)"
+        },
+        {
           "sha": "229a18e3ce",
           "date": "2026-12-09T04:06:44",
           "message": "chore(Wikipedia/MeanValueProblem, ErdosProblems/757): drop unused binders (#9468)"
@@ -3815,16 +3825,6 @@
           "sha": "06ce635ae7",
           "date": "2026-12-09T01:03:01",
           "message": "feat(ErdosProblems/1118): add Erdős Problem 1118 (#7686)"
-        },
-        {
-          "sha": "3a5e53a0b7",
-          "date": "2026-12-09T01:02:58",
-          "message": "feat(Paper/PartitionParity): link a formal proof of Kolberg's theorem (#7987)"
-        },
-        {
-          "sha": "c60be6555a",
-          "date": "2026-12-09T01:02:56",
-          "message": "feat(OEIS): formalize Bala's periodicity theorem for A000262 and A082579 (#7994)"
         }
       ]
     }
