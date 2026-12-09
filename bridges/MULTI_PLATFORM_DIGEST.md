@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #35
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #36
 
-- **Updated (UTC):** `2026-12-09T01:31:26Z`
+- **Updated (UTC):** `2026-12-09T02:01:52Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
