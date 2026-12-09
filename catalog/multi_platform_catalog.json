@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-09T20:43:38Z",
-  "cycle": 51,
+  "updated_utc": "2026-12-09T21:21:00Z",
+  "cycle": 52,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,48 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2424,
+        "results": 2425,
         "projects": 1824
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000056",
+          "title": "Hollow-Triangle-Free Circulant 3-Sorter Networks and Quadratic-Shift Byzantine Trimming",
+          "arxiv_cats": [
+            "cs.DS",
+            "math.CO",
+            "cs.DC"
+          ],
+          "repository": "totomanov/sortforge",
+          "trust": "high",
+          "published_at": "2026-12-09T20:52:04Z",
+          "abstract": "Pure core Lean 4 formalization (zero external dependencies, zero sorry) of 3-partite circulant 3-sorter Byzantine trimming networks (ByzTrim3) over Boolean wire states State3 m (3m wires partitioned into v0, v1, v2). Establishes: (1) the general Hollow-Triangle-Free ByzTrim3 soun",
+          "theorem_names": [
+            "DpxOptimality.byzTrim3_no_top_f_leak",
+            "DpxOptimality.byzTrim3_no_bottom_f_leak",
+            "DpxOptimality.byzTrim3_correct",
+            "DpxOptimality.quadShifts_hollowTriangleFree",
+            "DpxOptimality.quadByzTrim3_correct",
+            "DpxOptimality.byzTrim3_N96_F6_D6_sound"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "boolean"
+          ],
+          "matched_repos": [
+            "lovasz-theta-triangle-free-thresholds",
+            "jsp-000768-triangle-free-indep",
+            "affine-subspace-even-quadratic",
+            "all-r-lorentz-kkt-hamming-turan",
+            "alternating-product-free-kernels",
+            "erdos-1033-triangle-degree-sum"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 80
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-09-000055",
@@ -1472,42 +1510,6 @@
             "erdos-222-two-squares-gap-barriers",
             "erdos-723-projective-plane-kernels",
             "erdos-lovasz-tihany-4-4-alpha-3-lean4"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000017",
-          "title": "Erdős Problem 782, parts (i) and (ii) (negative answers), from a uniform bound for points on curves of genus 5",
-          "arxiv_cats": [
-            "math.NT",
-            "math.CO"
-          ],
-          "repository": "max-otc/crx-erdos-782",
-          "trust": "high",
-          "published_at": "2026-12-09T05:41:02Z",
-          "abstract": "A Lean 4 proof that a uniform bound for the integral points of the genus-5 curves y_j² = x + s_j (j = 1, …, 4, for distinct integers s_j) implies negative answers to both parts of Erdős Problem 782 in their formal-conjectures form: (i) for no C > 0 do the squares contain quasi-pr",
-          "theorem_names": [
-            "Erdos782.not_erdos_782.parts.i_of_uniformShiftedSquares4",
-            "Erdos782.not_erdos_782.parts.ii_of_uniformShiftedSquares4"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "hilbert"
-          ],
-          "matched_repos": [
-            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
-            "erdos-222-two-squares-gap-barriers",
-            "erdos-1-sum-distinct-n9",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-one-fortieth"
           ],
           "top_repo_score": 12,
           "priority_score": 95
@@ -3757,6 +3759,11 @@
       "formal_papers_has_yaml": true,
       "formal_papers_commits": [
         {
+          "sha": "4573418837",
+          "date": "2026-12-09T21:04:58",
+          "message": "ci(pages): drop invalid deploy-pages timeout above 600s cap"
+        },
+        {
           "sha": "b7acf701b4",
           "date": "2026-12-09T19:22:33",
           "message": "docs: add Citing section to README.md and CITATION.cff"
@@ -3790,14 +3797,39 @@
           "sha": "b8c84b7a94",
           "date": "2026-12-09T13:11:35",
           "message": "fix(ci): ratchet bisect_collisions in pre_commit.py instead of silently hiding new collisions"
-        },
-        {
-          "sha": "5db6070952",
-          "date": "2026-12-09T08:41:49",
-          "message": "fix(annotations): strip legacy non-HTTP(S) object URIs across PaperLib"
         }
       ],
       "formal_conjectures_commits": [
+        {
+          "sha": "75c7a1bf59",
+          "date": "2026-12-09T14:55:19",
+          "message": "fix(GreensOpenProblems/35): `green_35.lower` is answered by Martin–O'Bryant (#8254)"
+        },
+        {
+          "sha": "dcd880fc70",
+          "date": "2026-12-09T14:55:14",
+          "message": "docs: add Bo Cowgill to AUTHORS (#7963)"
+        },
+        {
+          "sha": "6782bb5098",
+          "date": "2026-12-09T14:55:10",
+          "message": "Give simple spectra with a strict eigenvalue matching gap in every order at least three (#9001)"
+        },
+        {
+          "sha": "2b9f53eb34",
+          "date": "2026-12-09T14:55:05",
+          "message": "Bound the possible amplification gain for normal matrices of order four (#8999)"
+        },
+        {
+          "sha": "e5c9ba6e22",
+          "date": "2026-12-09T14:55:01",
+          "message": "Record amplification invariance for two spectra of at most three values (#8997)"
+        },
+        {
+          "sha": "bea43cf2d8",
+          "date": "2026-12-09T14:54:56",
+          "message": "feat(ErdosProblems/881): add solved variants for k = 2 (#7858)"
+        },
         {
           "sha": "a9dbf580db",
           "date": "2026-12-09T14:54:52",
@@ -3807,36 +3839,6 @@
           "sha": "3db6a9d56c",
           "date": "2026-12-09T14:54:48",
           "message": "feat(Wikipedia/Hadamard): link order-668 proof via Palomar (#4900)"
-        },
-        {
-          "sha": "39ed548739",
-          "date": "2026-12-09T14:54:44",
-          "message": "feat(ErdosProblems/655): mark the general-position variant as solved with a formal proof (#9647)"
-        },
-        {
-          "sha": "846d79fbeb",
-          "date": "2026-12-09T14:54:40",
-          "message": "feat(Paper): record the Lennon–Pittel proof (#8935)"
-        },
-        {
-          "sha": "d165ac8806",
-          "date": "2026-12-09T14:54:36",
-          "message": "fix(ErdosProblems/700): record the affirmative answer to part (b) (#8253)"
-        },
-        {
-          "sha": "dc33c55e9f",
-          "date": "2026-12-09T14:54:32",
-          "message": "feat(Arxiv): A Costas array of order 32 (#8144)"
-        },
-        {
-          "sha": "efa264cbdc",
-          "date": "2026-12-09T14:54:30",
-          "message": "feat(Paper): formalize Knuth's extremal stable-marriage conjectures (#7840)"
-        },
-        {
-          "sha": "139ee28edf",
-          "date": "2026-12-09T14:54:27",
-          "message": "Add Seymour's second neighbourhood conjecture (#5188)"
         }
       ]
     }

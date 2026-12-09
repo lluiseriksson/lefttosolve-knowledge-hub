@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #51
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #52
 
-- **Updated (UTC):** `2026-12-09T20:43:38Z`
+- **Updated (UTC):** `2026-12-09T21:21:00Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,225,936` thms / `295,624` defs / `24,594,047` edges | `2026-12-09T19:45:15.938849+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,424` results across `1,824` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,425` results across `1,824` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,7 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-09` | `PALOMAR-2026-12-09-000056` | `high` | `lovasz-theta-triangle-free-thresholds`, `jsp-000768-triangle-free-indep`, `affine-subspace-even-quadratic` | Hollow-Triangle-Free Circulant 3-Sorter Networks and Quadratic-Shift Byzantine Trimmi |
 | `2026-12-09` | `PALOMAR-2026-12-09-000055` | `high` | `kneser-xor-power-cliques`, `grid-nogo-combinatorial-certificates-v2`, `erdos-222-two-squares-gap-barriers` | Pure-XOR Half-Mirror Merging and Multi-Way Top-K Selection Networks |
 | `2026-12-09` | `PALOMAR-2026-12-09-000054` | `high` | `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `covering-spectral-gap-dichotomy`, `jsp-000419-random-poly-max` | Zero-Blend Cyclic Schedules and Exact Z_B x Z_4 Cayley Bounds for Two-Register Top-L  |
 | `2026-12-09` | `PALOMAR-2026-12-09-000053` | `high` | `row-sums-method-not-theorem-v2`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `alternating-product-free-kernels` | Lower Asymptotic Density of Untouchable Numbers (≥ 0.06) |
@@ -31,7 +32,6 @@
 | `2026-12-09` | `PALOMAR-2026-12-09-000044` | `high` | `classical-lie-gauge-matching-chasm`, `all-r-lorentz-kkt-hamming-turan`, `extremal-polynomial-approximation-geometry` | Critical k = 1/2 Negative Moments, Endpoint Large Deviations, and Rational Mean Value |
 | `2026-12-09` | `PALOMAR-2026-12-09-000043` | `high` | `bessel-ratio-riccati-hierarchy-v3`, `alon-tarsi-short-cycle-cover`, `recht-re-upper-threshold-m6-bargmann-galois-fourier` | Packing directed 4-cycles in Eulerian bipartite tournaments and regular tournaments |
 | `2026-12-09` | `PALOMAR-2026-12-09-000042` | `high` | `hunter-conjecture-continuous-measure-odd-n`, `all-r-lorentz-kkt-hamming-turan`, `alternating-product-free-kernels` | Hooley's Theorem on Artin's Primitive Root Conjecture under ERH |
-| `2026-12-09` | `PALOMAR-2026-11-26-000008` | `high` | `alon-tarsi-short-cycle-cover`, `one-amos-three-sites-v2`, `quantum-k-subcritical-convergence` | The Ouroboros Conjecture: Competing Attractors in Base 10 Among Last-Digit Collatz Ma |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
@@ -58,8 +58,8 @@
 
 ## DeepMind `formal-papers` Recent Activity
 
+- `2026-12-09T21:04:58` (`4573418837`): ci(pages): drop invalid deploy-pages timeout above 600s cap
 - `2026-12-09T19:22:33` (`b7acf701b4`): docs: add Citing section to README.md and CITATION.cff
 - `2026-12-09T17:29:22` (`367d5ee435`): website: link period repos to main & bump pages timeout
 - `2026-12-09T15:37:06` (`bf097988e0`): scripts: add period_ci.py helper and unit tests for period repository CI
 - `2026-12-09T14:43:22` (`2f7ec71040`): Fix verified citations in active PaperLib JSONL
-- `2026-12-09T14:55:22` (`49b5d41e2a`): PaperLib: prove the Murphy-Petridis-Pham-Rudnev-Stevens arbitrary-field 7/3 isosceles bound and discharge murp
