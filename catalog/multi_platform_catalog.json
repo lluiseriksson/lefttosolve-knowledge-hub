@@ -1,13 +1,13 @@
 {
-  "updated_utc": "2026-12-09T16:50:23Z",
-  "cycle": 45,
+  "updated_utc": "2026-12-09T17:29:22Z",
+  "cycle": 46,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
-      "generated_at": "2026-12-09T13:45:15.758250+00:00",
-      "total_theorems": 1220230,
-      "total_definitions": 294586,
-      "total_edges": 24323992,
+      "generated_at": "2026-12-09T16:45:16.161537+00:00",
+      "total_theorems": 1221669,
+      "total_definitions": 294780,
+      "total_edges": 24327160,
       "environments": [
         {
           "dir": "c5ea003",
@@ -20,10 +20,10 @@
         {
           "dir": "0df444a",
           "toolchain": "leanprover/lean4:v4.33.1",
-          "theorems": 1183274,
-          "definitions": 287654,
-          "solutions": 1210128,
-          "edges": 24146661
+          "theorems": 1184713,
+          "definitions": 287848,
+          "solutions": 1211687,
+          "edges": 24149829
         },
         {
           "dir": "777aaa6",
@@ -43,10 +43,42 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2414,
-        "projects": 1817
+        "results": 2415,
+        "projects": 1818
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000046",
+          "title": "A non-virtually-free group with decidable domino problem",
+          "arxiv_cats": [
+            "math.GR",
+            "math.DS"
+          ],
+          "repository": "VictorLiwentao/ballier-stein-domino",
+          "trust": "high",
+          "published_at": "2026-12-09T17:03:02Z",
+          "abstract": "A two-generator group admits a uniform decision algorithm for the domino problem and contains finite subgroups of unbounded order. Every nonempty subshift of finite type on this group has a point lifted from a finite quotient.",
+          "theorem_names": [
+            "BallierStein.counterexample"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "group"
+          ],
+          "matched_repos": [
+            "alternating-product-free-kernels",
+            "sharp-costs-semigroups-forgotten-order-v2",
+            "unitary-multiplicative-finite-free-info",
+            "lovasz-theta-triangle-free-thresholds",
+            "plucker-grassmannian-exterior-square-two-qubit-magic",
+            "affine-subspace-quotient-l1-proj-jbs-c56"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 71
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-09-000045",
@@ -1485,45 +1517,6 @@
             "erdos-128-one-fortieth"
           ],
           "top_repo_score": 12,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000007",
-          "title": "Erdős Problem 995: Disproof of the o(N√(log log N)) lacunary dilation bound and sharp o(N√(log N)) threshold",
-          "arxiv_cats": [
-            "math.NT",
-            "math.CA",
-            "math.DS"
-          ],
-          "repository": "saasom/Erdos995",
-          "trust": "high",
-          "published_at": "2026-12-09T02:35:33Z",
-          "abstract": "Self-contained Lean 4 + Mathlib formalization resolving the modern formulation of Erdős Problem #995 in the negative and establishing the sharp almost-everywhere growth threshold o(N √(log N)) for fractional-part dilation sums ∑_{k < N} f({α n_k}) with f ∈ L²([0, 1]). The four ve",
-          "theorem_names": [
-            "Erdos995.erdos995_disproof",
-            "Erdos995.erdos995_sharp_upper",
-            "Erdos995.erdos995_general_lower",
-            "Erdos995.erdos995_erdos_lower_bound"
-          ],
-          "domains": [
-            "yang_mills_lattice_qft",
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "gauge"
-          ],
-          "matched_repos": [
-            "erdos-128-one-fortieth",
-            "erdos-101-four-collinear-barriers",
-            "gauge-twisted-quantum-max-cut",
-            "erdos-1033-triangle-degree-sum",
-            "recht-re-upper-threshold-m6-bargmann-galois-fourier",
-            "erdos-107-happy-ending-chirotope-barriers"
-          ],
-          "top_repo_score": 14,
           "priority_score": 95
         }
       ]
@@ -3813,6 +3806,36 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "0b09c7d85f",
+          "date": "2026-12-09T14:10:03",
+          "message": "feat(ErdosProblems/785): link Palomar-verified Lean proofs of `danzer` and `chen_fang_sharp` (#9674)"
+        },
+        {
+          "sha": "8585171f16",
+          "date": "2026-12-09T14:09:58",
+          "message": "feat(ErdosProblems/1000): link Palomar-verified Lean proofs of 3 variants (#9673)"
+        },
+        {
+          "sha": "b3a98a902f",
+          "date": "2026-12-09T14:09:53",
+          "message": "feat(ErdosProblems/1057): link Palomar-verified Lean proof of `upper_bound` (#9672)"
+        },
+        {
+          "sha": "45c6bfd914",
+          "date": "2026-12-09T14:09:49",
+          "message": "feat(ErdosProblems/399): link Palomar-verified Lean proofs of `sum_two_squares` and `pollack_shapiro` (#9671)"
+        },
+        {
+          "sha": "3c524252bc",
+          "date": "2026-12-09T14:09:44",
+          "message": "feat(ErdosProblems/5): link Palomar-verified Lean proof of `westzynthius` (#9670)"
+        },
+        {
+          "sha": "d526c7f787",
+          "date": "2026-12-09T14:09:40",
+          "message": "feat(ErdosProblems/4): link Palomar-verified Lean proof of `rankin` (#9669)"
+        },
+        {
           "sha": "9ca513b1ae",
           "date": "2026-12-09T14:09:35",
           "message": "feat(ErdosProblems/1213): link Palomar-verified Lean proof of `hegyvari` (#9668)"
@@ -3821,36 +3844,6 @@
           "sha": "9c853a1435",
           "date": "2026-12-09T14:09:30",
           "message": "feat(ErdosProblems/1051): link Palomar-verified Lean proof of `rapid_growth` (#9667)"
-        },
-        {
-          "sha": "cf172be084",
-          "date": "2026-12-09T14:09:26",
-          "message": "feat(ErdosProblems/1023): link Palomar-verified Lean proofs of `erdos_kleitman` and `hunter` (#9666)"
-        },
-        {
-          "sha": "1ecca4446d",
-          "date": "2026-12-09T14:09:21",
-          "message": "feat(ErdosProblems/1026): link Palomar-verified Lean proofs of `erdos_1026` and 3 variants (#9665)"
-        },
-        {
-          "sha": "88a83fc129",
-          "date": "2026-12-09T14:09:16",
-          "message": "feat(ErdosProblems/667): link Palomar-verified Lean proof of `ramsey_bounds` (#9664)"
-        },
-        {
-          "sha": "74f2908f13",
-          "date": "2026-12-09T14:09:11",
-          "message": "feat(ErdosProblems/1037): link Palomar-verified Lean proof of `cambie_chan_hunter` (#9663)"
-        },
-        {
-          "sha": "c465280d8a",
-          "date": "2026-12-09T14:09:06",
-          "message": "feat(ErdosProblems/191): link Palomar-verified Lean proof of `three_colours` (#9662)"
-        },
-        {
-          "sha": "2c5520135e",
-          "date": "2026-12-09T14:09:02",
-          "message": "feat(ErdosProblems/1008): link Palomar-verified Lean proofs of `three_quarters` and `lower_bound` (#9661)"
         }
       ]
     }

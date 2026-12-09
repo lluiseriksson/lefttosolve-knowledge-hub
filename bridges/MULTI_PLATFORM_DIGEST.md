@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #45
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #46
 
-- **Updated (UTC):** `2026-12-09T16:50:23Z`
+- **Updated (UTC):** `2026-12-09T17:29:22Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -8,8 +8,8 @@
 | Platform | Scale | Snapshot / Freshness | Role for MSI / `pc-main` / `lenovo-ym` |
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
-| **Prove2Me / Formalpedia** | `1,220,230` thms / `294,586` defs / `24,323,992` edges | `2026-12-09T13:45:15.758250+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,414` results across `1,817` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Prove2Me / Formalpedia** | `1,221,669` thms / `294,780` defs / `24,327,160` edges | `2026-12-09T16:45:16.161537+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
+| **Palomar Registry** | `2,415` results across `1,818` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,7 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-09` | `PALOMAR-2026-12-09-000046` | `high` | `alternating-product-free-kernels`, `sharp-costs-semigroups-forgotten-order-v2`, `unitary-multiplicative-finite-free-info` | A non-virtually-free group with decidable domino problem |
 | `2026-12-09` | `PALOMAR-2026-12-09-000045` | `high` | `spin-product-ising-spectral-law-frustration-collapse`, `direct-sum-spectral-fanout-memory-v2`, `strassen-spectral-profile-certificates-v2` | The stochastic corrector collapses at large copy number below the Eigen threshold qσ  |
 | `2026-12-09` | `PALOMAR-2026-12-09-000044` | `high` | `classical-lie-gauge-matching-chasm`, `all-r-lorentz-kkt-hamming-turan`, `extremal-polynomial-approximation-geometry` | Critical k = 1/2 Negative Moments, Endpoint Large Deviations, and Rational Mean Value |
 | `2026-12-09` | `PALOMAR-2026-12-09-000043` | `high` | `bessel-ratio-riccati-hierarchy-v3`, `alon-tarsi-short-cycle-cover`, `recht-re-upper-threshold-m6-bargmann-galois-fourier` | Packing directed 4-cycles in Eulerian bipartite tournaments and regular tournaments |
@@ -31,7 +32,6 @@
 | `2026-12-09` | `PALOMAR-2026-12-09-000035` | `high` | `plucker-grassmannian-exterior-square-two-qubit-magic`, `lean-gaussian-field`, `quantum-divergence-synchronization-dichotomy` | SignCollapse: the sign collapse and the Liouville twist for quartic Gauss sums |
 | `2026-12-09` | `PALOMAR-2026-12-09-000034` | `high` | `erdos86-c4-full-q4`, `hypercube-edge-c6-q4`, `hypercube-edge-punctured-q3` | The Holroyd–Talbot bound for spiders with three- and four-edge arms |
 | `2026-12-09` | `PALOMAR-2026-12-09-000033` | `high` | `erdos-1056-factorial-congruences`, `erdos-1056-factorial-block-products`, `erdos-107-happy-ending-chirotope-barriers` | Erdős Problem 977, factorial variant, from the abc conjecture |
-| `2026-12-09` | `PALOMAR-2026-12-09-000032` | `high` | `spin-product-ising-spectral-law-frustration-collapse`, `all-r-lorentz-kkt-hamming-turan`, `erdos-lovasz-tihany-4-5-alpha-3-lean4` | Dimension-uniform same-set counting for the Gaussian law of BKLM Conjecture 6.1 |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
