@@ -1,0 +1,37 @@
+{
+  "id": "mo-112017",
+  "title": "Generalization of traces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/112017",
+  "module": "OMAStatements.S_mo_112017",
+  "file": "statements/mo-112017.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-112017.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello all,\n\nI already asked this question here, I hope it is ok to repeat it.\n\nA trace can be defined for endomorphisms of dualizable objects in a closed symmetric monoidal category. More concretely, in the category of $R$-modules for any associative ring $R$, a trace is defined for endomorphisms of finitely generated projective $R$-modules.\n\nThe question can be stated in the more general setting from the beginning, but for simplicity: Is there a useful notion of a trace for (all!) endomorphisms of a more general class of modules than f.g.p. modules?\n\nI was thinking about something like: If $M$ is an $R$-module and \n$0\\to P_n\\to\\dots\\to P_1\\to M\\to0$ is a projective resolution of $M$ where every $P_k$ is not only projective but finitely generated, then $tr(f)$ can be defined by the formula\n$\\sum(-1)^ktr(f_k)=0$, where the $f_k$ are an extension of $f$ and $f_0=f$.\nIf I am not mistaken, this definition is independent of the resolution.\n\nAre there references for such a trace, or are their reasons that this does not make real sense? In particular at the moment I am unable to show/disprove that this trace is additive on short exact sequences, which certainly it should be.\n\nThanks, D.",
+  "lean": "theorem main :\n    ∀ {R : Type u} [Ring R],\n      (∀ {M : Type u} [AddCommGroup M] [Module R M] (f : M →ₗ[R] M)\n          (P : FinFGPRes R M), Nonempty (ResLift P f)) ∧\n      (∀ {M : Type u} [AddCommGroup M] [Module R M] (f : M →ₗ[R] M)\n          (P Q : FinFGPRes R M) (LP : ResLift P f) (LQ : ResLift Q f),\n          altTrace P LP = altTrace Q LQ) ∧\n      (∀ {M' M M'' : Type u} [AddCommGroup M'] [Module R M']\n          [AddCommGroup M] [Module R M] [AddCommGroup M''] [Module R M'']\n          (ι : M' →ₗ[R] M) (π : M →ₗ[R] M'')\n          (_hι : Function.Injective ι) (_hπ : Function.Surjective π)\n          (_hex : LinearMap.range ι = LinearMap.ker π)\n          (f' : M' →ₗ[R] M') (f : M →ₗ[R] M) (f'' : M'' →ₗ[R] M'')\n          (_hcomm₁ : f ∘ₗ ι = ι ∘ₗ f') (_hcomm₂ : π ∘ₗ f = f'' ∘ₗ π)\n          (P' : FinFGPRes R M') (P'' : FinFGPRes R M''),\n          ∃ P : FinFGPRes R M, ∀ (LP' : ResLift P' f') (LP : ResLift P f) (LP'' : ResLift P'' f''),\n            altTrace P LP = altTrace P' LP' + altTrace P'' LP'')",
+  "solution": {
+    "problem_id": "mo-112017",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25137#proofs/mo-112017.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T10:50:33.910494+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:20:16Z"
+}

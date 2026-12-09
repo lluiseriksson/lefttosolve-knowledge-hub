@@ -1,0 +1,36 @@
+{
+  "id": "mo-359553",
+  "title": "Extrinsic horizontal path lifting",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/359553",
+  "module": "OMAStatements.S_mo_359553",
+  "file": "statements/mo-359553.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-359553.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As a follow up question to my previous question about the orthonormal frame bundle, I would like to understand a simple example explicitly. \n\nLet $\\mathbb{S}^2$ be written extrinsically as $$\\mathbb{S}^2 = \\{x\\in\\mathbb{R}^3|\\|x\\|=1\\}$$ and let an arbitrary smooth path $w:[0,1]\\to\\mathbb{R}^2$ be given. \n\nThe ultimate goal is to lift $w$ to a path $\\gamma:[0,1]\\to\\mathbb{S}^2$ which has the same \"energy\", i.e. $$ \\langle\\dot{w},\\dot{w}\\rangle_{\\mathbb{R}^2} \\stackrel{!}{=} g_\\gamma(\\dot{\\gamma},\\dot{\\gamma}) $$ on $[0,1]$, where $g$ is the Riemannian metric on $\\mathbb{S}^2$ (which, as written here, is induced by the Euclidean metric on $\\mathbb{R}^3$. \n\nI presume eventually there would be some choice of (arbitrary) initial conditions and a (1st oder?) ODE to solve in order to obtain a path $\\gamma:[0,1]\\to\\mathbb{S}^2\\subseteq\\mathbb{R}^3$. \n\nI tried to follow this in a systematic way according to the prescription of: 1) building an orthonormal frame bundle $O\\mathbb{S}^2$ on top of $\\mathbb{S}^2$, 2) lifting $w$ to a horizontal path $\\tilde{\\gamma}:[0,1]\\to O\\mathbb{S}^2$, and 3) projecting down from $O\\mathbb{S}^2$ to $\\mathbb{S}^2$. I tried to do all of this extrinsically …",
+  "lean": "theorem main : ∀ (w : ℝ → EuclideanSpace ℝ (Fin 2)), ContDiffOn ℝ 1 w (Set.Icc 0 1) →\n    ∀ (p a₁ a₂ : EuclideanSpace ℝ (Fin 3)), ‖p‖ = 1 → ‖a₁‖ = 1 → ‖a₂‖ = 1 →\n      inner ℝ p a₁ = 0 → inner ℝ p a₂ = 0 → inner ℝ a₁ a₂ = 0 →\n    ∃ γ e₁ e₂ : ℝ → EuclideanSpace ℝ (Fin 3),\n      (γ 0 = p ∧ e₁ 0 = a₁ ∧ e₂ 0 = a₂) ∧ IsHorizontalLift w γ e₁ e₂ ∧\n      (∀ t ∈ Set.Icc (0 : ℝ) 1,\n        ‖derivWithin γ (Set.Icc 0 1) t‖ = ‖derivWithin w (Set.Icc 0 1) t‖) ∧\n      ∀ γ' e₁' e₂' : ℝ → EuclideanSpace ℝ (Fin 3),\n        γ' 0 = p → e₁' 0 = a₁ → e₂' 0 = a₂ → IsHorizontalLift w γ' e₁' e₂' →\n        ∀ t ∈ Set.Icc (0 : ℝ) 1, γ' t = γ t ∧ e₁' t = e₁ t ∧ e₂' t = e₂ t",
+  "solution": {
+    "problem_id": "mo-359553",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233953",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T10:48:32.81007+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:20:18Z"
+}

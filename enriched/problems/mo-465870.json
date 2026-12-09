@@ -1,0 +1,36 @@
+{
+  "id": "mo-465870",
+  "title": "Taylor coefficients of the integral of the ordered exponential",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/465870",
+  "module": "OMAStatements.S_mo_465870",
+  "file": "statements/mo-465870.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-465870.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a continuous $2\\times 2$ matrix-valued function on $[0,1]$. Define $X_A$ as the solution of\n$$\nX_A'(t) = A(t) X_A(t), \\qquad X(0) = I.\n$$\nIn other words $X_A$ is the ordered exponential of $A$. Assume that $A$ is symmetric with zero trace: $A = \\left(\\begin{smallmatrix}a & b \\\\ b & -a\\end{smallmatrix}\\right)$, where $a$ and $b$ are two continuous functions on $[0,1]$. Define the function $F$ and its Taylor coefficients $\\{a_n\\}$ by\n$$\nF(s) = \\det\\left(\\int_0^1X_{sA}(t)X_{sA}^{T}(t)\\,dt\\right) = \\sum_{n\\ge 0} a_ns^n.\n$$\nOne can see that $a_{n}= 0$ when $n$ id odd.\n\nConjecture. For every $n\\ge 0$ the inequality $a_n\\ge 0$ holds. {Conjecture failed, coefficients starting from $a_8$ can attain negative values for piecewise constants functions $A(t)$.}\n\nDiagonal case. When $A = \\left(\\begin{smallmatrix}a & 0 \\\\ 0 & -a\\end{smallmatrix}\\right)$, we have\n$$\nX_{sA}(t) = \\exp\\left(s\\int_0^t A(x)dx\\right) = \n\\begin{pmatrix}\ne^{s\\int_0^t a(x)dx} & 0\n\\\\\n0 & e^{-s\\int_0^t a(x)dx}\n\\end{pmatrix},\n\\\\\nF(s) = \\int_0^1 e^{2s\\int_0^t a(x)dx}\\,dt\\cdot \\int_0^1 e^{-2s\\int_0^t a(x)dx}\\,dt.\n$$\nIf we define $g(t) = 2\\int_0^t a(x)dx$ then\n$$\nF(s) = \\sum_{k = 0}^{\\infty}\\sum_{m = …",
+  "lean": "theorem main :\n    ∀ a b : ℝ → ℝ,\n      ContinuousOn a (Set.Icc 0 1) → ContinuousOn b (Set.Icc 0 1) →\n      ∀ X : ℝ → Mat, IsOrderedExponential a b X →\n        1 + secondCoefficient a b ≤ determinantIntegral X",
+  "solution": {
+    "problem_id": "mo-465870",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233947",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T09:53:50.949042+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:20:27Z"
+}

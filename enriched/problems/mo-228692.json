@@ -1,0 +1,37 @@
+{
+  "id": "mo-228692",
+  "title": "Must normalizing field outer automorphisms \"divide\" the dimension?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/228692",
+  "module": "OMAStatements.S_mo_228692",
+  "file": "statements/mo-228692.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-228692.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Imprecise question: To get a normalizing field outer automorphism of\norder $r$, must we multiply the dimension by $r$?\n\nPrecise hypothesis: Let $p\\geqslant 5$ be a prime, let $q$ be a power of $p$ and let $H$ be an absolutely irreducible quasisimple subgroup of $G:=\\textrm{GL}(n,q)$. Let $T:=H/\\textrm{Z}(H)$ and suppose that $T$ is a simple group of Lie type defined over a field of characteristic $p$. Let $N$ be the normalizer of $H$ in $G$, and let $Z$ be the centre of $G$. By Schur's lemma, $\\textrm{Z}(H)=Z\\cap H$ has order dividing $q-1$.\n\nPrecise question: Does the $p$-part of $|N/H Z|$ divide the $p$-part of $n$?\n\nRemark: There is a homomorphism $\\phi\\colon N\\to\\textrm{Out}(T)$ since $$N\\to\\textrm{Aut}(H)\\to\\textrm{Aut}(H/\\textrm{Z}(H))=\\textrm{Aut}(T)\\to\\textrm{Out}(T).$$ Furthermore $H$ and $Z$ (and hence $HZ$) are contained in the kernel of $\\phi$. The induced homomorphism $N/HZ\\to\\textrm{Out}(T)$, when restricted to a Sylow $p$-subgroup of $N/HZ$, is injective because an automorphism of $H$ that acts trivially on $H/\\textrm{Z}(H)$ has order dividing $|\\textrm{Z}(H)|$ and hence is coprime to $p$. Thus $|N/HZ|_p$ divides $|\\textrm{Out}(T)|_p$. Here the $p$-part of a …",
+  "lean": "theorem main :\n    ∀ (p f n : ℕ) [Fact (Nat.Prime p)], 5 ≤ p → 0 < f → 0 < n →\n      ∀ (F : Type) [Field F] [Fintype F], Fintype.card F = p ^ f →\n      ∀ (H : Subgroup (Matrix.GeneralLinearGroup (Fin n) F)),\n        IsAbsolutelyIrreducible H →\n        Nonempty (H ≃* Matrix.SpecialLinearGroup (Fin 2) F) →\n        p ^ (((H ⊔ Subgroup.center (Matrix.GeneralLinearGroup (Fin n) F)).subgroupOf\n          (Subgroup.normalizer (H : Set (Matrix.GeneralLinearGroup (Fin n) F)))).index.factorization p) ∣\n          p ^ (n.factorization p)",
+  "solution": {
+    "problem_id": "mo-228692",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/25151#proofs/mo-228692.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T10:50:48.804398+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:20:09Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-293899",
+  "title": "Bilinear form representation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/293899",
+  "module": "OMAStatements.S_mo_293899",
+  "file": "statements/mo-293899.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293899.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known, that the following result holds: let $X,Y$ be compact sets in $\\mathbb{R}^N$ and $\\mathbb{R}^M$ respectively and let $B:C(X)\\times C(Y)\\to\\mathbb{R}$ be a continuous bilinear form ($C(X)$ is the space of continuous functions on $X$), such that \n$$B(u,v)\\geq 0 \\quad \\text{if} \\quad u,v\\geq 0.$$ \nThen, there exists a finite positive Radon measure $m\\in M^+(X\\times Y)$ such that\n$$B(u,v)=\\langle m, u\\otimes v\\rangle=\\int_{X\\times Y}u(x)v(y)d m(x,y).$$\n\nThe proof of this result, based on the theory of Hilbert-Schmidt operators, can be found in Tartar L. $H$-measures, a new approach for studying homogenisation, oscillations and concentration effects in partial differential equations.\n\nNaturally, one may expect that dropping positivity assumption on $B$ would result in a signed measure $m$ instead of a positive one, however this is not the case - the positivity is essential (at least in that proof), to obtain $m$.\n\nThat said, I'm curious if there is a similar result, where positivity of $B$ is not assumed, but still yields a Radon measure representation.\n\nThank you.",
+  "lean": "theorem main : ∀ (N M : ℕ), 1 ≤ N → 1 ≤ M →\n    ∃ (X : Set (EuclideanSpace ℝ (Fin N))) (Y : Set (EuclideanSpace ℝ (Fin M))),\n      IsCompact X ∧ IsCompact Y ∧\n      ∃ B : C(X, ℝ) →ₗ[ℝ] C(Y, ℝ) →ₗ[ℝ] ℝ,\n        (∃ C : ℝ, ∀ (u : C(X, ℝ)) (v : C(Y, ℝ)) (a b : ℝ),\n          (∀ x, |u x| ≤ a) → (∀ y, |v y| ≤ b) → |B u v| ≤ C * a * b) ∧\n        ¬ ∃ μ ν : Measure (X × Y), IsFiniteMeasure μ ∧ IsFiniteMeasure ν ∧\n          ∀ (u : C(X, ℝ)) (v : C(Y, ℝ)),\n            B u v = ∫ p, u p.1 * v p.2 ∂μ - ∫ p, u p.1 * v p.2 ∂ν",
+  "solution": {
+    "problem_id": "mo-293899",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234005",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T10:48:31.140346+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:20:23Z"
+}

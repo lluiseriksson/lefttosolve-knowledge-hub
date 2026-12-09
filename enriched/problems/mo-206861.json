@@ -1,0 +1,36 @@
+{
+  "id": "mo-206861",
+  "title": "independent symmetric 3-valued random variables in Lp",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/206861",
+  "module": "OMAStatements.S_mo_206861",
+  "file": "statements/mo-206861.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-206861.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following excerpt from this paper:\n\n Given $1<p<2$, $0<w\\leq 1$ and $n\\in\\mathbb{N}$, we fix once and for all a sequence $f_j^{(n)}=f_{p,w,j}^{(n)}$, $1\\leq j\\leq n$, of independent, symmetric, 3-valued random variables with $\\|f_j^{(n)}\\|_{L_p}=1$ and $\\|f_j^{(n)}\\|_{L_2}=\\frac{1}{w}$ for $1\\leq j\\leq n$. We then define $F_{p,w}^{(n)}$ to be the subspace $\\text{span}\\{f_j^{(n)}:1\\leq j\\leq n\\}$ of $L_p$. ... Since the $f_j^{(n)}$ are 3-valued, $F_{p,w}^{(n)}$ is a subspace of the span of indicator functions of $3^n$ pairwise disjoint sets. Thus, we can and will think of $F_{p,w}^{(n)}$ as a subspace of $\\ell_p^{k_n}$, where $k_n=3^n$.\n\nQuestion 1. Is there a reference to show that such $f_j^{(n)}$ exist? I guess we could use something like the Rademacher functions, except 3-valued. Given any $w\\in(0,1]$ and any partition $[0,1]=A\\cup B\\cup C$ with Lebesgue measures $\\lambda(A)=\\lambda(C)=\\frac{1}{2}w^{2p/(2-p)}$, we can always construct a symmetric 3-valued random variable $r\\in L_p$ by letting\n\\begin{equation*}r(t)=\\left\\{\\begin{array}{ll}-w^{-2/(2-p)}&\\text{ if }t\\in A\\\\0&\\text{ if }t\\in B\\\\w^{-2/(2-p)}&\\text{ if }t\\in C,\\end{array}\\right.\\end{equation*}\nand this …",
+  "lean": "theorem main : ∀ (p w : ℝ), 1 < p → p < 2 → 0 < w → w ≤ 1 → ∀ n : ℕ,\n    ∀ a : ℝ, a = w ^ (-2 / (2 - p)) →\n    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (μ : Measure Ω) (_ : IsProbabilityMeasure μ)\n      (f : Fin n → Ω → ℝ),\n      iIndepFun f μ ∧ (∀ j, Measurable (f j)) ∧\n      (∀ j ω, f j ω ∈ ({-a, 0, a} : Set ℝ)) ∧\n      (∀ j, μ.map (f j) = μ.map (fun ω => - f j ω)) ∧\n      (∀ j, eLpNorm (f j) (ENNReal.ofReal p) μ = 1) ∧\n      (∀ j, eLpNorm (f j) 2 μ = ENNReal.ofReal (1 / w)) ∧\n      (w < 1 → ∀ j, ∀ v ∈ ({-a, 0, a} : Set ℝ), 0 < μ (f j ⁻¹' {v}))",
+  "solution": {
+    "problem_id": "mo-206861",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233853",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T09:12:08.183967+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:20:32Z"
+}

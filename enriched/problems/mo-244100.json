@@ -1,0 +1,36 @@
+{
+  "id": "mo-244100",
+  "title": "Antipode action on quantum minors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/244100",
+  "module": "OMAStatements.S_mo_244100",
+  "file": "statements/mo-244100.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244100.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let ${\\cal O}(SU_q(n))$ be the standard $q$-deformed coordinate algebra of $SU(n)$, with the canonical generators $x_{i,j}$. For $I = \\{i_1,\\ldots, i_r\\}, J=\\{j_1,\\ldots,j_r\\}\\subseteq \\{1, \\ldots,n\\}$, we define the quantum minor associated to $I,J$ to be the element\n$$\n[I;J] = \\sum_{\\pi \\in S_r} (-q)^{\\ell(\\pi)}x_{j_{\\pi(1)},i_1} x_{j_{\\pi(2)},i_2} \\cdots x_{j_{\\pi(r)},i_r}\n$$\nwith summation taken over permutation in $r$ elements.\n\nIs there a formula for how the antipode $S$ of ${\\cal O}(SU_q(n))$ acts on $[I]$? My guess would be that \n$$\nS([I;J] = [J^c:I^c],\n$$\nwhere superscript $c$ means complement in the set $\\{1,\\ldots, n\\}$.",
+  "lean": "theorem main : ∀ (n : ℕ) (_hn : 2 ≤ n) (q : ℝ) (_hq : 0 < q)\n    (S : Oq n q →ₗ[ℂ] Oq n q)\n    (_hS_one : S 1 = 1)\n    (_hS_mul : ∀ a b, S (a * b) = S b * S a)\n    (_hS_left : ∀ i j, ∑ k : Fin n, S (gen n q i k) * gen n q k j = if i = j then 1 else 0)\n    (_hS_right : ∀ i j, ∑ k : Fin n, gen n q i k * S (gen n q k j) = if i = j then 1 else 0)\n    (I J : Finset (Fin n)) (hcard : I.card = J.card),\n    S (quantumMinor n q I J hcard) =\n      quantumMinor n q Jᶜ Iᶜ (by simp only [Finset.card_compl, hcard])",
+  "solution": {
+    "problem_id": "mo-244100",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/25156#proofs/mo-244100.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T10:50:52.330483+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:20:06Z"
+}

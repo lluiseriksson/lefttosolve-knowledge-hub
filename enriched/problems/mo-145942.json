@@ -1,0 +1,36 @@
+{
+  "id": "mo-145942",
+  "title": "Valuations given by flags on a variety and valuations of maximal rational rank",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/145942",
+  "module": "OMAStatements.S_mo_145942",
+  "file": "statements/mo-145942.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-145942.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in valuations on a function field $K=k(X)$ of some say smooth, projective $k$-variety $X$ of dimension $n$, where $k$ is some (algebraically closed) field (that implies trdeg$(K/k) = n$). These valuations shall also be trivial on $k$. In particular valuations that come from a flag \n$$\nX_{\\bullet}=\\{\\{p\\} = X_0 \\subset X_1 \\subset \\dots \\subset X_n = X\\}\n$$\nof closed subvarieties with codim$(X_i) = i$, such that $X_{i+1}$ is a Cartier divisor of $X_i$ in a neighborhood of $p$. \nThe construction can be found for example in http://www.math.jussieu.fr/~boucksom/publis/Okounkov_Bourbaki.pdf Exemple 2.17.\nEvery such valuation has value group $\\mathbb{Z}^n$ and is of maximal rational rank (i. e. of rational rank = $n$). I am wondering if any valuation on $K$ of maximal rational rank can be realized as a flag valuation on some (or any say smooth projective) $k$-variety with function field $K$. What do you think?",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] [IsAlgClosed k] (n : ℕ), 0 < n →\n      ∀ (Γ₀ : Type) [LinearOrderedCommGroupWithZero Γ₀]\n        (v : Valuation (FractionRing (MvPolynomial (Fin n) k)) Γ₀),\n        v.IsTrivialOn k →\n        Module.rank ℤ (Additive (MonoidWithZeroHom.valueGroup v.toMonoidWithZeroHom)) = n →\n        ∃ w : Valuation (FractionRing (MvPolynomial (Fin n) k))\n          (WithZero (Multiplicative (Lex (Fin n → ℤ)))),\n          v.IsEquiv w",
+  "solution": {
+    "problem_id": "mo-145942",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/25140#proofs/mo-145942.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T10:50:38.242498+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:20:14Z"
+}

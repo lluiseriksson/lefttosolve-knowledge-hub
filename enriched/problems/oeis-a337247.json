@@ -1,0 +1,55 @@
+{
+  "id": "oeis-a337247",
+  "title": "A337247: a(n) = (Sum{k=0..n-1} (-1)^k * (4k+1) * 160^(n-1-k) * C(2k,k) * Sum{j=0..k} C(k,j) * C(k+2j,2j) * C(2j,j) * (-20)^(k-j)) / (n * C(",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A337247",
+  "module": "OMAStatements.S_oeis_a337247",
+  "file": "statements/oeis-a337247.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a337247.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture 1: a(n) is a positive integer for each n > 1. Moreover, a(n) is odd if and only if n = 2^k + 1 for some nonnegative integer k. · Conjecture 2: The infinite series Sum{k>=0} (4*k+1)/(-160)^k * C(2k,k) * Sum{j=0..k} C(k,j) * C(k+2j,2j) * C(2j,j) * (-20)^(k-j) has the value sqrt(30)/(5*Pi)*(5+c^(1/3))/c^(1/6), where c = 145 + 30*sqrt(6). · Conjecture 3. Let p be an odd prime different from 5, and let S(p) denote the sum Sum{k=0..p-1} C(2k,k)/(-160)^k * Sum{j=0..k} C(k,j) * C(k+2j,2j) * C(2j,j) * (-20)^(k-j).",
+  "lean": "theorem main :\n    ∀ n : ℕ, 1 < n → ∃ m : ℕ, 0 < m ∧ a n = m ∧ (Odd m ↔ ∃ k : ℕ, n = 2 ^ k + 1)",
+  "solution": {
+    "problem_id": "oeis-a337247",
+    "handle": "diptobiswas",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/133116#closed",
+    "points": 2,
+    "contributors": [
+      "MK-Henry"
+    ],
+    "created_at": "2026-12-09T10:08:00.513648+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a337247.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 1<n → ∀ z : ℤ, OMA.S_oeis_a337247.a n=z →\n  ∀ p : ℕ, p.Prime → p ∣ 2*n+1 →\n    (p:ℤ) ∣ 80*(n:ℤ)*z+(-1:ℤ)^n*(4*n+1)*(OMA.S_oeis_a337247.inner n/2)"
+    },
+    {
+      "id": "oeis-a337247.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 1<n → ∀ z : ℤ, OMA.S_oeis_a337247.a n=z →\n  ∀ p k : ℕ, p.Prime → 0<k → p^(k+1) ∣ 2*n+1 →\n    (p:ℤ)^k ∣ 80*(n:ℤ)*z+(-1:ℤ)^n*(4*n+1)*(OMA.S_oeis_a337247.inner n/2) →\n    (p:ℤ)^(k+1) ∣ 80*(n:ℤ)*z+(-1:ℤ)^n*(4*n+1)*(OMA.S_oeis_a337247.i"
+    }
+  ],
+  "enriched_utc": "2026-12-09T22:20:26Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-492041",
+  "title": "Unit ball and Markov operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/492041",
+  "module": "OMAStatements.S_mo_492041",
+  "file": "statements/mo-492041.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492041.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\nu$ and $\\mu$ be two probability measures on measurable spaces $(X, \\mathcal{A})$ and $(Y, \\mathcal{B})$, respectively.\n\nA linear operator\n$$\nT : L^1(X, \\nu) \\to L^1(Y, \\mu)\n$$\nis called a Markov operator if it satisfies the following properties:\n\n• $T$ is positive: $f \\ge 0 \\implies Tf \\ge 0$,\n\n• $T\\mathbf{1}_X = \\mathbf{1}_Y$,\n\n• $T$ preserves integrals: for all $f \\in L^1(X, \\nu)$,\n$$\n\\int_Y Tf \\, d\\mu = \\int_X f \\, d\\nu.\n$$\n\nAssume that\n$$\nT(U) = V,\n$$\nwhere $U$ and $V$ denote the open unit balls in $L^1(\\nu)$ and $L^1(\\mu)$, respectively.\n\nDo we necessarily have\n$$\nT(\\overline{U}) = \\overline{V} \\, ?\n$$\n\nIf not, can one construct a counterexample?",
+  "lean": "theorem main :\n    ∀ (X Y : Type) [MeasurableSpace X] [MeasurableSpace Y]\n      (ν : Measure X) (μ : Measure Y) [IsProbabilityMeasure ν] [IsProbabilityMeasure μ]\n      (T : Lp ℝ 1 ν →L[ℝ] Lp ℝ 1 μ),\n      IsMarkovOperator T →\n      T '' Metric.ball (0 : Lp ℝ 1 ν) 1 = Metric.ball (0 : Lp ℝ 1 μ) 1 →\n      T '' closure (Metric.ball (0 : Lp ℝ 1 ν) 1) = closure (Metric.ball (0 : Lp ℝ 1 μ) 1)",
+  "solution": {
+    "problem_id": "mo-492041",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19244#proofs/mo-492041.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T22:01:32.867167+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:20:02Z"
+}

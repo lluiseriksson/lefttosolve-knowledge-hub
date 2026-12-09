@@ -1,0 +1,37 @@
+{
+  "id": "mo-401621",
+  "title": "UMD constant of finite dimensional spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/401621",
+  "module": "OMAStatements.S_mo_401621",
+  "file": "statements/mo-401621.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401621.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a Banach space $B$, its one-sided Unconditional Martingale Difference (UMD) constant $C^-_p$ (for $p \\in (1,\\infty)$) is the smallest value such that for all $B$-valued martingale difference sequences $(d_n)_{n=1}^N$ we have $$\\bigg(\\textbf{E} \\Big\\|\\sum_n d_n\\Big\\|^p\\bigg)^{1/p} \\le ~C^-_p \\bigg(\\textbf{E} \\Big\\|\\sum_n \\varepsilon_n d_n\\Big\\|^p\\bigg)^{1/p},$$ where the $\\varepsilon_n$'s are independent Rademacher RVs (uniform in $\\{-1,1\\}$). This was introduced by Garling and has connections with stochastic integration, see Veraar's paper. If the reverse inequality is also required then $C^-_p$ is just (equivalent to) the standard UMD constant.\n\nQuestion: Is it true that for all $d$-dim spaces the one-sided constant depends only polylogarithmically on $d$?\n\nOne can get dependence $\\sqrt{d}$ by comparing with the Euclidean space and using the (two-sided) UMD constant of the latter, but I wonder if one can do better.\n\nThis would be interesting even restricting to Paley-Walsh martingales and when $B$ is a Banach lattice.",
+  "lean": "theorem main :\n    ∀ p : ℝ, 1 < p → ∃ A : ℝ, 0 < A ∧ ∃ k : ℕ,\n      ∀ (B : Type) [NormedAddCommGroup B] [NormedSpace ℝ B]\n        [CompleteSpace B] [FiniteDimensional ℝ B],\n        BoundsOneSidedUMD B p (A * (1 + Real.log (1 + Module.finrank ℝ B)) ^ k)",
+  "solution": {
+    "problem_id": "mo-401621",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233903",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T09:31:45.772294+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:20:31Z"
+}

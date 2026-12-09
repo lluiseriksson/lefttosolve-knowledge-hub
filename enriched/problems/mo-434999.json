@@ -1,0 +1,37 @@
+{
+  "id": "mo-434999",
+  "title": "Comparison of solutions of Hamilton–Jacobi equations with different initial conditions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/434999",
+  "module": "OMAStatements.S_mo_434999",
+  "file": "statements/mo-434999.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-434999.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a Hamilton–Jacobi equation:\n$$u_{t} + f(u_{x}) = 0 \\quad (x,t) \\in \\mathbb{R}\\times [0,+\\infty)$$\nwith two possible initial conditions $u(x,0) = g_{i}(x)$ for $x \\in \\mathbb{R}$ and $i=1,2$. The question is pretty much straightforward: if $g_{1} \\le g_{2}$, do we have $u_{1} \\le u_{2}$?\n\nWhen $f$ is convex, I know the answer is yes and the proof is an easy consequence of the Hopf–Lax formula. However, I would like to know conditions for this to hold when $f$ is not convex. I am particularly interested in the case $f(x) = -\\frac{1}{2}x^{2}$.\n\nI did a little research before coming here, but all references I know give special attention to Hamilton–Jacobi equations in which $f$ is convex and satisfy $\\lim_{p\\to\\infty}f(p)/p \\to +\\infty$. The only source I found which differs from this setting is Imbert - Convex Analysis techniques for Hopf-Lax formulae in Hamilton-Jacobi equations, which states that the Hopf–Lax formula holds when either $f$ or the initial condition is convex, a claim I found nowhere else. In this case, if both $g_{1}$ and $g_{2}$ are convex and satisfy $g_{1} \\le g_{2}$, it seems that the previous argument using the Hopf–Lax formula applies here and one …",
+  "lean": "theorem main : ∀ (H : ℝ → ℝ), Continuous H → ∀ u v : Point → ℝ,\n    regular u → regular v → subsolution H u → supersolution H v →\n    (∀ x : ℝ, u (0,x) ≤ v (0,x)) → ∀ t : ℝ, 0 ≤ t → ∀ x : ℝ, u (t,x) ≤ v (t,x)",
+  "solution": {
+    "problem_id": "mo-434999",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234008",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T10:48:31.177298+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:20:21Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-204078",
+  "title": "random odes adapted solution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/204078",
+  "module": "OMAStatements.S_mo_204078",
+  "file": "statements/mo-204078.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-204078.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\{\\omega_t\\}$ be a Levy process (like Brownian Motion, stable process). Consider the following random ode \n$$x_t=x_0+\\int_0^tb(x_s+\\omega_s)ds$$\nWhere $b$ is a bounded continuous function (not Lipchitz). For fixed $\\omega_{\\cdot}$, the collection of solutions to above equation donated by $X(\\omega)$. My question is: can we pick up a adapted solution $x_{\\cdot}(\\omega)\\in X(\\omega)$ (w.r.t the filtration $F_t=\\sigma\\{\\omega_s;s\\leq t\\}$) using measurable selection theorem or something like that.",
+  "lean": "theorem main : ∀\n    (Ω : Type*) [m : MeasurableSpace Ω]\n    (ω_proc : ℝ≥0 → Ω → ℝ)\n    (hω_meas : ∀ t : ℝ≥0, StronglyMeasurable[m] (ω_proc t))\n    (hω_rc : ∀ ω (t : ℝ≥0), ContinuousWithinAt (fun s => ω_proc s ω) (Set.Ici t) t)\n    (_hω_ll : ∀ ω (t : ℝ≥0), 0 < t → ∃ l : ℝ,\n      Tendsto (fun s => ω_proc s ω) (𝓝[<] t) (𝓝 l))\n    (x₀ : ℝ)\n    (b : ℝ → ℝ)\n    (hb_cont : Continuous b)\n    (hb_bdd : ∃ M : ℝ, ∀ y : ℝ, |b y| ≤ M),\n    ∃ x : ℝ≥0 → Ω → ℝ,\n      Adapted (Filtration.natural ω_proc hω_meas) x ∧\n      (∀ ω, Continuous (fun t => x t ω)) ∧\n      (∀ ω (t : ℝ≥0),\n        x t ω = x₀ + ∫ s in (0 : ℝ)..(t : ℝ), b (x s.toNNReal ω + ω_proc s.toNNReal ω))",
+  "solution": {
+    "problem_id": "mo-204078",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25146#proofs/mo-204078.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T10:50:45.016862+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:20:12Z"
+}

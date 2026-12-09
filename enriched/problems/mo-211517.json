@@ -1,0 +1,37 @@
+{
+  "id": "mo-211517",
+  "title": "Ring epimorphisms, and epimorphism in the category of small preadditive cats",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/211517",
+  "module": "OMAStatements.S_mo_211517",
+  "file": "statements/mo-211517.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-211517.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is related to this other question I have asked some time ago. Let $R$ and $S$ be two rings and let $\\phi:R\\to S$ be a ring homomorphism.\n\nIt is well-known that $\\phi$ is an epimorphism in the category of rings if and only if the counit of the adjunction $(-\\otimes_R{}_RS_S,-\\otimes_S{}_SS_R)$ (where the structures of left or right $R$-module on $S$ are induced using $\\phi$), is a natural isomorphism. I usually denote the adjunction described above by $(\\phi_!,\\phi^*)$, here $\\phi^*:Mod(S)\\to Mod(R)$ is a restriction of scalars, while $\\phi_!:Mod(R)\\to Mod(S)$ is extension of scalars. \n\nNow, since $\\phi_!$ is left adjoint, we can consider its restriction to the respective categories of finitely presented modules, obtaining a new functor $\\Phi:=(\\phi_!)_{mod(R)}:mod(R)\\to mod(S)$, between the two preadditive categories $mod (R) $ and $mod (S)$. Of course, this new functor induces extension and restriction of scalars:\n$$\\Phi_!:((mod (R))^{op},Ab)\\rightleftarrows ((mod (S))^{op},Ab):\\Phi^*$$\nand we can ask under which conditions the counit $\\Phi_!\\Phi^*\\to id$ is an isomorphism. This is probably the same as saying that $\\Phi$ is an epimorphism in the category of …",
+  "lean": "theorem main :\n    ∀ {R S : Type u} [Ring R] [Ring S] (φ : R →+* S)\n      (φ_! : ModuleCat.{u} R ⥤ ModuleCat.{u} S)\n      (adj : φ_! ⊣ ModuleCat.restrictScalars.{u} φ),\n      ∃ (hFP : ∀ M : ModuleCat.{u} R,\n          Module.FinitePresentation R M → Module.FinitePresentation S (φ_!.obj M))\n        (_ : φ_!.Additive),\n        ((restrictPresheaf φ_! hFP).Full ∧\n          (restrictPresheaf φ_! hFP).Faithful ↔ IsIso adj.counit) ∧\n        (∀ (Φ_! : ((ModFP R)ᵒᵖ ⥤+ AddCommGrpCat.{u}) ⥤ ((ModFP S)ᵒᵖ ⥤+ AddCommGrpCat.{u}))\n          (adjΦ : Φ_! ⊣ restrictPresheaf φ_! hFP),\n          IsIso adjΦ.counit ↔ IsIso adj.counit)",
+  "solution": {
+    "problem_id": "mo-211517",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25148#proofs/mo-211517.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T10:50:46.794752+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:20:10Z"
+}
