@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-09T04:09:12Z",
-  "cycle": 40,
+  "updated_utc": "2026-12-09T04:51:38Z",
+  "cycle": 41,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,117 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2380,
-        "projects": 1793
+        "results": 2383,
+        "projects": 1796
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000014",
+          "title": "Erdős Problem 885 (negative answer) from a uniform bound for points on curves of genus 5",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "max-otc/crx-erdos-885",
+          "trust": "high",
+          "published_at": "2026-12-09T04:40:06Z",
+          "abstract": "A Lean 4 proof that a uniform bound for the rational points of the genus-5 curves y_j² = d_j² + 4x (j = 1, …, 4, for distinct natural numbers d_j) implies a negative answer to Erdős Problem 885 in its formal-conjectures form: with D(N) = {|a - b| : N = ab}, it is not true that fo",
+          "theorem_names": [
+            "Erdos885.not_erdos_885_of_uniformSquares4"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1-sum-distinct-n9",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "alon-tarsi-short-cycle-cover",
+            "erdos-1033-triangle-degree-sum",
+            "erdos-1053-multiperfect-smoothness-barriers"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000013",
+          "title": "Erdős Problem 324 from the four-term n-conjecture",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "max-otc/crx-erdos-324",
+          "trust": "high",
+          "published_at": "2026-12-09T04:21:02Z",
+          "abstract": "A Lean 4 proof that the n-conjecture of Browkin and Brzeziński for four terms, in a weak form with some exponent κ, implies Erdős Problem 324 in its formal-conjectures form: there is a polynomial f ∈ ℤ[x] such that the sums f(a) + f(b) with a < b nonnegative integers are pairwise",
+          "theorem_names": [
+            "Erdos324.erdos_324_of_nConjecture4"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős",
+            "fermat",
+            "polynomial",
+            "prime"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-1-sum-distinct-n9",
+            "erdos-1033-triangle-degree-sum",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-222-two-squares-gap-barriers",
+            "jsp-000710-weak-sunflower"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 110
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000012",
+          "title": "Erdős Problem 372: infinitely many n with P(n) > P(n+1) > P(n+2), an elementary proof in Lean 4",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "tristan-mrtn/erdos-372-palomar",
+          "trust": "high",
+          "published_at": "2026-12-09T04:02:36Z",
+          "abstract": "Let P(n) denote the largest prime factor of n. This project proves in Lean 4 with Mathlib that P(n) > P(n+1) > P(n+2) for infinitely many integers n, a question of Erdős and Pomerance (1978, Erdős problem #372) answered by Balog (2001). The formal statement is the one of the Form",
+          "theorem_names": [
+            "Erdos372.erdos_372"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős",
+            "l-function",
+            "np",
+            "prime",
+            "sieve"
+          ],
+          "matched_repos": [
+            "erdos-687-jacobsthal-sieve-barriers",
+            "analytic-multiplicative-sieve-diophantine-geometry",
+            "erdos-128-one-fortieth",
+            "number-theory-explicit-envelopes",
+            "erdos-lovasz-tihany-4-5-alpha-3-lean4",
+            "jsp-001003-sums-of-products"
+          ],
+          "top_repo_score": 13,
+          "priority_score": 110
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-09-000011",
@@ -1382,117 +1489,6 @@
             "respaldo-riemann-prime-resolvent"
           ],
           "top_repo_score": 10,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000055",
-          "title": "OEIS A091468: Stephan's formula for unlabeled alternating octopuses",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "liuhua3251/oeis-a091468-alternating-octopi",
-          "trust": "high",
-          "published_at": "2026-12-08T15:22:01Z",
-          "abstract": "A complete Lean 4 / Mathlib proof of Conjecture 86 of Ralf Stephan's \"Prove or disprove. 100 conjectures from the OEIS\" (2004): for n ≥ 1 the number a(n) of unlabeled alternating octopuses with n black and n white nodes (OEIS A091468) is 3 b(n) − 2, where b(n) is the number of ne",
-          "theorem_names": [
-            "OeisA91468.a_initial_values",
-            "OeisA91468.b_initial_values",
-            "OeisA91468.octopuses_initial_values",
-            "OeisA91468.octopuses_eq_card_quot",
-            "OeisA91468.octopuses_formula",
-            "OeisA91468.octopuses_eq_zero"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "coloring",
-            "graph",
-            "ring"
-          ],
-          "matched_repos": [
-            "one-amos-three-sites-v2",
-            "hypercube-two-parity-conjecture",
-            "jsp-000912-divisor-ratio-sum",
-            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
-            "alon-tarsi-short-cycle-cover",
-            "alternating-product-free-kernels"
-          ],
-          "top_repo_score": 11,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000054",
-          "title": "The gap-vertex number of generalized Petersen graphs",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "troytsv/project-lemma",
-          "trust": "high",
-          "published_at": "2026-12-08T15:01:50Z",
-          "abstract": "For every pair of positive integers k and n with 2k < n, this formalization determines the least palette size q permitting labels from 1 through q on the generalized Petersen graph P(n,k) so that the differences between the largest and smallest neighbor labels properly color its ",
-          "theorem_names": [
-            "Petersen016.gap_number"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "graph"
-          ],
-          "matched_repos": [
-            "erdos-222-two-squares-gap-barriers",
-            "three-gap-renyi-spectrum-v2",
-            "covering-spectral-gap-dichotomy",
-            "erdos-36-minimum-overlap",
-            "hypercube-generalized-turan-q4",
-            "hypercube-vertex-turan-q5"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000053",
-          "title": "Universal Lower Bound for Tolerant Tverberg Numbers",
-          "arxiv_cats": [
-            "math.CO",
-            "math.MG",
-            "cs.CG"
-          ],
-          "repository": "truth-mines/tolerant-tverberg-lower-bound",
-          "trust": "high",
-          "published_at": "2026-12-08T14:06:51Z",
-          "abstract": "Standalone Lean 4.35.0 formalization establishing the universal explicit lower bound N(d, k, t) >= k(t + d + 1) - (d - 2) for tolerant Tverberg numbers across all dimensions d >= 2, part counts k >= 3, and tolerances t >= 1, built from the planar base N(2, k, t) >= k(t + 3) and i",
-          "theorem_names": [
-            "TolerantTverberg.exists_no_planar_tolerant_tverberg_partition",
-            "TolerantTverberg.exists_no_tolerant_tverberg_partition",
-            "TolerantTverberg.tolerant_tverberg_threshold_lower_bound",
-            "TolerantTverberg.tolerantTverbergThreshold_ge",
-            "TolerantTverberg.planar_tolerantTverbergThreshold_ge",
-            "TolerantTverberg.planar_triple_unit_tolerance_lower_bound"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "coloring",
-            "hall",
-            "ring"
-          ],
-          "matched_repos": [
-            "hypercube-affine-statistics-infimum",
-            "hypercube-w4-single-edge-q5",
-            "affine-subspace-even-quadratic",
-            "classical-lie-gauge-matching-chasm",
-            "one-amos-three-sites-v2",
-            "affine-subspace-odd-half-barrier"
-          ],
-          "top_repo_score": 14,
           "priority_score": 95
         }
       ]
@@ -3782,6 +3778,11 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "229a18e3ce",
+          "date": "2026-12-09T04:06:44",
+          "message": "chore(Wikipedia/MeanValueProblem, ErdosProblems/757): drop unused binders (#9468)"
+        },
+        {
           "sha": "bac2f2e748",
           "date": "2026-12-09T02:46:39",
           "message": "feat(OpenQuantumProblems/36): composition of decoherence functionals (#9206)"
@@ -3815,11 +3816,6 @@
           "sha": "c60be6555a",
           "date": "2026-12-09T01:02:56",
           "message": "feat(OEIS): formalize Bala's periodicity theorem for A000262 and A082579 (#7994)"
-        },
-        {
-          "sha": "048ac46767",
-          "date": "2026-12-09T01:02:54",
-          "message": "feat(ErdosProblems/213): link the Palomar entry for the Kreisel–Kurz heptagon (KK08) (#8177)"
         }
       ]
     }

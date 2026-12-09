@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #40
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #41
 
-- **Updated (UTC):** `2026-12-09T04:09:12Z`
+- **Updated (UTC):** `2026-12-09T04:51:38Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,213,796` thms / `293,947` defs / `24,308,478` edges | `2026-12-09T01:45:20.207470+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,380` results across `1,793` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,383` results across `1,796` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,9 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-09` | `PALOMAR-2026-12-09-000014` | `high` | `erdos-101-four-collinear-barriers`, `erdos-1-sum-distinct-n9`, `erdos-107-happy-ending-chirotope-barriers` | Erdős Problem 885 (negative answer) from a uniform bound for points on curves of genu |
+| `2026-12-09` | `PALOMAR-2026-12-09-000013` | `high` | `erdos-101-four-collinear-barriers`, `erdos-1-sum-distinct-n9`, `erdos-1033-triangle-degree-sum` | Erdős Problem 324 from the four-term n-conjecture |
+| `2026-12-09` | `PALOMAR-2026-12-09-000012` | `high` | `erdos-687-jacobsthal-sieve-barriers`, `analytic-multiplicative-sieve-diophantine-geometry`, `erdos-128-one-fortieth` | Erdős Problem 372: infinitely many n with P(n) > P(n+1) > P(n+2), an elementary proof |
 | `2026-12-09` | `PALOMAR-2026-12-09-000011` | `high` | `erdos-lovasz-tihany-4-5-alpha-3-lean4`, `strassen-spectral-profile-certificates-v2`, `tensor-perron-frobenius-scaling` | The Boyle-Handelman (1991) Spectral Conjecture Is True, and Its Trace Scaling Exponen |
 | `2026-12-09` | `PALOMAR-2026-12-09-000010` | `high` | `monotone-splitting-cayley-geometry`, `projective-cayley-bacharach-ricci`, `biased-graph-lorentzian-wall-chasm` | Frucht's cubic realization theorem |
 | `2026-12-09` | `PALOMAR-2026-12-09-000009` | `high` | `lovasz-theta-triangle-free-thresholds`, `erdos-1033-triangle-degree-sum`, `jsp-000768-triangle-free-indep` | Reed's Conjecture for Δ = 6 and ω = 2 |
@@ -29,9 +32,6 @@
 | `2026-12-09` | `PALOMAR-2026-12-09-000002` | `high` | `permanent-determinant-tensor-rank-chasm`, `c89c-ramsey-k6-bilinear-refinement`, `discrete-integral-hardy-carleman-hilbert-opial-geometry` | Two-Term vs. Three-Term Balanced-Trace Separation in a Valid Linearly Independent <3, |
 | `2026-12-09` | `PALOMAR-2026-11-23-000023` | `high` | `erdos-687-jacobsthal-sieve-barriers`, `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth` | Carmichael's Totient Conjecture: Kernel-Verified 10^10,119 Lower Bound, 10^-5,059 Den |
 | `2026-12-09` | `PALOMAR-2026-12-09-000001` | `high` | `erdos-36-minimum-overlap`, `erdos-396-kummer-carry-divisibility`, `erdos-170-autocorrelation` | A Certified Upper Bound of 0.380855628332898537 for Erdős's Minimum Overlap Problem ( |
-| `2026-12-08` | `PALOMAR-2026-12-08-000079` | `high` | `non-tracial-kms-ancilla-collapse-ricci`, `non-tracial-petz-harmonic-rigidity-many-body-ising-collapse`, `jrs-antidistinguishability-all-n` | Antipodal Mod-k 2-Way Merging: Spread-1 Collapse, Recursive Correctness, and Depth Re |
-| `2026-12-08` | `PALOMAR-2026-12-08-000078` | `high` | `erdos-107-happy-ending-chirotope-barriers`, `erdos-12-divisibility-barriers`, `erdos86-c4-full-q4` | Erdős Problem 367, part (i), from the abc conjecture |
-| `2026-12-08` | `PALOMAR-2026-12-08-000077` | `high` | `convex-body-affine-volume-geometry`, `affine-subspace-even-quadratic`, `discrete-integral-hardy-carleman-hilbert-opial-geometry` | Exact Asymptotic Spherical Soft-Packing Energy in the Orthoplex-Bound Range |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
