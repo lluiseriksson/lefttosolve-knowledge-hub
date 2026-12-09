@@ -1,0 +1,37 @@
+{
+  "id": "mo-181736",
+  "title": "A generalization of real characters on a group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/181736",
+  "module": "OMAStatements.S_mo_181736",
+  "file": "statements/mo-181736.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181736.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Yesterday I understood that I can't live without this construction:\n\n Let $G$ be a group, $A$ an associative algebra over $\\mathbb R$ and $n\\in{\\mathbb N}$. We consider a sequence of maps $\\varphi_k:G\\to A$, $k=0,...,n$, satisfying the following three identities:\n $$\n\\varphi_k(1_G)=\\begin{cases}1_A,& k=0\\\\ 0,& k\\ne 0\\end{cases}\n$$\n $$\n\\varphi_k(a\\cdot b)=\\sum_{0\\le l\\le k}\\begin{pmatrix}k \\\\ l\\end{pmatrix}\\cdot \\varphi_l(a)\\cdot \\varphi_{k-l}(b),\\qquad a,b\\in G,\n$$\n $$\n\\forall k\\ge 1\\qquad \\varphi_0(a)\\cdot\\varphi_k(b)=\\varphi_k(b)\\cdot\\varphi_0(a),\\qquad a,b\\in G,\n$$\n\nIn particular, this means that $\\varphi_0:G\\to A$ is a homomorphism (of $G$ into the group of invertible elements in $A$): \n$$\n\\varphi_0(1_G)=1_A,\\qquad \\varphi_0(a\\cdot b)=\\varphi_0(a)\\cdot\\varphi_0(b),\\qquad a,b\\in G.\n$$\nAnd in the case of $\\varphi_0(a)=1$ ($a\\in G$), the map $\\varphi_1:G\\to A$ becomes a generalization of what is called real character on $G$:\n$$\n\\varphi_1(1_G)=0,\\qquad \\varphi_1(a\\cdot b)=\\varphi_1(a)+\\varphi_1(b),\\qquad a,b\\in G.\n$$\n\nIn what I consider $G$ is a locally compact group, $A$ is a $C^*$-algebra, and the maps $\\varphi_k:G\\to A$ are continuous and satisfy the following supplementary …",
+  "lean": "theorem main : ∀ (G A : Type) [Group G] [Ring A] [Algebra ℝ A] (n : ℕ) (φ : ℕ → G → A),\n    ((∀ k ≤ n, φ k 1 = if k = 0 then 1 else 0) ∧\n      (∀ k ≤ n, ∀ a b : G, φ k (a * b) =\n        ∑ l ∈ Finset.range (k + 1), ((k.choose l : ℕ) : ℝ) • (φ l a * φ (k - l) b))) ↔\n    ((∀ k ≤ n, (psi n φ 1).coeff k = (1 : A[X]).coeff k) ∧\n      (∀ k ≤ n, ∀ a b : G, (psi n φ (a * b)).coeff k = (psi n φ a * psi n φ b).coeff k))",
+  "solution": {
+    "problem_id": "mo-181736",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/37706#proofs/mo-181736.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T19:44:31.726076+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:59:47Z"
+}

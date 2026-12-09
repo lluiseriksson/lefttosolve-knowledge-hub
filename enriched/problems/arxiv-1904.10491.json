@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1904.10491",
+  "title": "Quantum geometry of moduli spaces of local systems and representation theory",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1904.10491",
+  "module": "OMAStatements.S_arxiv_1904_10491",
+  "file": "statements/arxiv-1904.10491.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1904.10491.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that there is a nondegenerate pairing between the local system of coinvariants of oscillatory representations of the W-algebra and the one provided by the projective representation of the mapping class group of S.\n\nLet G be a split semi-simple adjoint group, and S a colored decorated surface, given by an oriented surface with punctures, special boundary points, and a specified collection of boundary intervals. We introduce a moduli space P(G,S) parametrizing G-local system on S with some boundary data, and prove that it carries a cluster Poisson structure, equivariant under the action of the cluster modular group M(G,S), containing the mapping class group of S, the group of outer automorphisms of G, and the product of Weyl / braid groups over punctures / boundary components. We prove that the dual moduli space A(G,S) carries a M(G,S)-equivariant cluster structure, and the pair (A(G,S), P(G,S)) is a cluster ensemble. These results generalize the works of V. Fock & the first author, and of I. Le. We quantize cluster Poisson varieties X for any Planck constant h s.t. h>0 or |h|=1. First, we define a *-algebra structure on the Langlands modular double A(h; X) of the algebra of functions on X. We construct a principal series of representations of the *-algebra A(h; X), equivariant under a unitary projective …",
+  "lean": "theorem main : ∀ m : ℕ, 2 ≤ m →\n    (∑ t, Lambda1 m t = 0 ∧\n      ∀ j ∈ Finset.Icc 1 (m - 1), Lambda1 m ⬝ᵥ alpha j = if j = 1 then 1 else 0) ∧\n    (m : ℚ) • Lambda1 m = ∑ k ∈ Finset.Icc 1 (m - 1), (k : ℚ) • alpha (m := m) (m - k)",
+  "solution": {
+    "problem_id": "arxiv-1904.10491",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/37703#proofs/arxiv-1904.10491.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-09T19:44:27.471503+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:59:08Z"
+}

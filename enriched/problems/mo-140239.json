@@ -1,0 +1,36 @@
+{
+  "id": "mo-140239",
+  "title": "Is the Mumford-Tate group determined by its $\\mathbb{Q}$-points?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/140239",
+  "module": "OMAStatements.S_mo_140239",
+  "file": "statements/mo-140239.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-140239.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a $\\mathbb{Q}$-Hodge structure and $MT \\subset GL_V$ its Mumford-Tate group. Let $I \\subset \\mathcal{O}_{GL_V}$ be the ideal of functions vanishing on $MT(\\mathbb{Q})$.\n\n Is $\\mathcal{O}_{GL_V}/I$ equal to the Hopf algebra of $MT$ ?",
+  "lean": "theorem main : ∀ (n : ℕ) (V : RationalHodgeStructure n),\n    vanishingIdeal (mumfordTateQPoints V : Set (GLn n ℚ)) =\n      vanishingIdeal (mumfordTate V : Set (GLn n ℂ))",
+  "solution": {
+    "problem_id": "mo-140239",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/33446#proofs/mo-140239.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T19:43:05.261496+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:59:10Z"
+}

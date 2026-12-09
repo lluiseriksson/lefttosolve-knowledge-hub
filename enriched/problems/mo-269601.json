@@ -1,0 +1,37 @@
+{
+  "id": "mo-269601",
+  "title": "Noetherian property in the small fppf site of an algebraic stack",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/269601",
+  "module": "OMAStatements.S_mo_269601",
+  "file": "statements/mo-269601.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269601.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X \\longrightarrow Y$ be a flat and finitely presented morphism where $X$ is a scheme and $Y$ is a Noetherian (or locally Noetherian) algebraic stack, then will this imply $X$ is also Noetherian (or locally Noetherian)? I am using here the definition of a Noetherian stack as in Stacks Project which states that $Y$ is a Noetherian algebraic stack if for any affine scheme $U$ and any smooth morphism $U \\xrightarrow{smooth} Y$, $U$ is Noetherian.\n\nIf not, can someone give me an explicit example?\n\nP.S: I have posted this in Math Stack Exchange but didn't get a reply and so I have reposted it here.\n\nThanks in advance!",
+  "lean": "theorem main : ∀ (Y : StackFunctor.{u,w}) (X : Scheme.{u}) (f : StackPoint Y X),\n    IsAlgebraicStack Y → IsLocallyNoetherianStack Y →\n      IsFlatAndFinitelyPresented f → IsLocallyNoetherian X",
+  "solution": {
+    "problem_id": "mo-269601",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/33625#proofs/mo-269601.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T19:44:59.664586+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:59:39Z"
+}

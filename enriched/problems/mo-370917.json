@@ -1,0 +1,37 @@
+{
+  "id": "mo-370917",
+  "title": "In char zero $ \\operatorname{Cox}(\\operatorname{Bl}_{[1:1:1]}(\\mathbb{P}(a:b:c))) $ is finitely generated, but not in char p. How?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/370917",
+  "module": "OMAStatements.S_mo_370917",
+  "file": "statements/mo-370917.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-370917.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $ X(a_{1}:a_{2}:a_{3}) $ be the blow-up of $ \\mathbb{P}(a_{1}:a_{2}:a_{3}) $ at $ [1:1:1] $, the identity of the torus. In Steven Dale Cutkosky's paper Symbolic Algebras of Monomial Primes Cutkosky gives an example of what appears to be weights $ a_{i}, i \\in \\{1,2,3\\} $ such that $ \\operatorname{Cox}(X(a_{1}:a_{2}:a_{3})) $ is not finitely generated in characteristic zero, but is in positive characteristic. This does not make sense to me for the following reason.\n\nLet $ R $ be a ring of mixed characteristic, and let us denote the affine coordinate ring of $ \\mathbb{G}_{m}(R) $ by $ R[t]_{t} $. If $ \\mathbb{A}^{3}_{R} $ has affine coordinate ring $ R[x_{1},x_{2},x_{3}] $, then the ring homomorphism $ \\beta^{\\sharp}: R[x_{1},x_{2},x_{3}] \\to R[x_{1},x_{2},x_{3}][t] $ which sends $ x_{i} $ to $ x_{i} t^{a_{i}} $ is the co-action for an action $ \\beta $ of $ \\mathbb{G}_{m}(R) $ on $ \\mathbb{A}^{3}_{R} $. The quotient $ (\\mathbb{A}^{3}_{R} \\setminus (0,0,0))//\\mathbb{G}_{m}(R) $ is a scheme $ \\mathbb{P}(a_{1}:a_{2}:a_{3})_{R} $ whose fibres are all isomorphic to $ \\mathbb{P}(a_{1}:a_{2}:a_{3}) $ over the respective fields. The Cox ring of $ \\mathbb{P}(a_{1}:a_{2}:a_{3})_{R} $ is $ …",
+  "lean": "theorem main : ∀ p : ℚ[X], p ∈ R ↔ ∀ n : ℕ, ∃ c : ℤ, (n.factorial : ℚ) * p.coeff n = c",
+  "solution": {
+    "problem_id": "mo-370917",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/37866#proofs/mo-370917.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T19:45:12.617746+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:59:30Z"
+}

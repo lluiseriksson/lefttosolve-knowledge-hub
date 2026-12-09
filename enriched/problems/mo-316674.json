@@ -1,0 +1,36 @@
+{
+  "id": "mo-316674",
+  "title": "Uniserial modules for group algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/316674",
+  "module": "OMAStatements.S_mo_316674",
+  "file": "statements/mo-316674.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-316674.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a module is uniserial in case it has a unique composition series.\n\nLet $G$ be a finite group and $kG$ its group algebra, that we assume is not semi-simple.\n\nQuestions:\nCan uniserial modules be classified over group algebras?\n\nIs it known when there are only finitely many uniserial modules? (probably this rarely happens).\n\nIn case the group admits a cyclic $p$-Sylow subgroup (p the characteristic of the field), the group algebra is representation finite and there are only finitely many uniserial modules.\nIn case the group admits a cyclic normal $p$-Sylow subgroup then any indecomposable module is uniserial (im not sure about the converse of this but it should be false or else it would answer an open question).",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharP k p],\n      (∀ (l : k) (g h : ZMod p × ZMod p), rho p k l (g + h) = rho p k l g * rho p k l h) ∧\n      (∀ l : k, rho p k l 0 = 1) ∧\n      (∀ (l : k) (w : Fin 2 → k), w ≠ 0 →\n        (∀ g, ∃ c : k, (rho p k l g).mulVec w = c • w) → w 1 = 0) ∧\n      (∀ (l m : k) (P : Matrix (Fin 2) (Fin 2) k), IsUnit P.det →\n        (∀ g, P * rho p k l g = rho p k m g * P) → l = m)",
+  "solution": {
+    "problem_id": "mo-316674",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/37900#proofs/mo-316674.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T19:45:37.51117+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:59:22Z"
+}

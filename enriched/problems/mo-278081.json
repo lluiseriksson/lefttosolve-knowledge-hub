@@ -1,0 +1,36 @@
+{
+  "id": "mo-278081",
+  "title": "A version of co-Hopf property for groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/278081",
+  "module": "OMAStatements.S_mo_278081",
+  "file": "statements/mo-278081.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-278081.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to know if there is a reasonably common name for the following variation of being co-Hopfian for groups:\n\nA group G is called ? if G is not isomorphic to a subgroup of infinite index in G.\n\nFor example, finitely generated nilpotent groups and virtually polycyclic groups have this property. But does this property have a name?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (H : AddSubgroup (Fin n → ℤ)), Nonempty (H ≃+ (Fin n → ℤ)) → H.index ≠ 0",
+  "solution": {
+    "problem_id": "mo-278081",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/37899#proofs/mo-278081.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T19:45:36.142958+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:59:24Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-510495",
+  "title": "Is Diffie-Hellman in $\\mathsf{NP}\\cap\\mathsf{coNP}$ without discrete log witness?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/510495",
+  "module": "OMAStatements.S_mo_510495",
+  "file": "statements/mo-510495.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-510495.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "https://cstheory.stackexchange.com/questions/48258/is-there-a-linear-time-algorithm-for-integer-multiplication-verification provides a trick to 'verify given three integers n,a,b\nif $n=ab$ holds?' in randomized $O(\\log n)$ time without computing $n=ab$.\n\nGiven five integers $g,p,h_1,h_2,h_3$ is there a way to verify $g^{ab}\\equiv h_3\\bmod p$ given the promise $g^a\\equiv h_1\\bmod p$ and $g^b\\equiv h_2\\bmod p$ holds without computing the discrete logarithms of $h_1$ and $h_2$?\n\nThat is given prime $p$, generator $g$ of $\\mathbb Z_p^*$ and $h_1,h_2,h_3\\in\\mathbb Z_p^*$ is $$\\log_ph_3=(\\log_ph_1)(\\log_ph_2)$$ where at every $i\\in\\{1,2,3\\}\\mbox{ }g^{\\log_ph_i}\\equiv h_i\\bmod p$ holds?\n\nIn other words is the above problem in $\\mathsf{NP}\\cap\\mathsf{coNP}$ where the witness does not reveal information about discrete log of $h_1$ and $h_2$?\n\nUpdate If you have bilinear pairing in the group we can verify this. A bilinear map is a function $e: G_1 \\times G_2 \\to G_T$ (where $G_1, G_2$ are groups of prime order $q$) that satisfies the following property for all $u \\in G_1, v \\in G_2$ and $a, b \\in \\mathbb{Z}_q$:$$e(u^a, v^b) = e(u, v)^{ab}$$Given the triple $(g, g^a, g^b, h_3)$ in a …",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] (q : ℕ), q.Prime → Nat.card G = q →\n      ∃ e : G → G → G, (∀ (u v : G) (a b : ℤ), e (u ^ a) (v ^ b) = e u v ^ (a * b)) ∧\n        ∀ g h : G, e g h = 1 → g = 1 ∨ h = 1",
+  "solution": {
+    "problem_id": "mo-510495",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/37902#proofs/mo-510495.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T19:45:45.997987+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:58:49Z"
+}

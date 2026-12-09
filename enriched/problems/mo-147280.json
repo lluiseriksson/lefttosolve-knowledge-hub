@@ -1,0 +1,36 @@
+{
+  "id": "mo-147280",
+  "title": "Packing symmetric matrices in spectral norm, and defining measures on symmetric matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/147280",
+  "module": "OMAStatements.S_mo_147280",
+  "file": "statements/mo-147280.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-147280.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to upper bound the $\\epsilon$-packing number of $\\Theta=\\{A\\in\\mathbb{S}^{d}:\\; a\\preceq A \\preceq b\\}$ (where $\\mathbb{S}$ are symmetric $d\\times d$ matrices) for some $a\\leq b$ with respect to the spectral (operator) norm (actually I also have $a>0$, but I don't think that affects the answer).\n\nOne approach is with a volume argument, which goes something like this. Given any optimal $\\epsilon$-packing $A_1,...,A_P$, defining $$S_i=\\{A_i+B:\\; B\\in\\mathbb{S}^d,\\;\\|B\\|_2\\leq\\epsilon/2\\}$$ and $$\\Theta'=\\{A+B:\\;A\\in\\Theta,\\;B\\in\\mathbb{S}^d,\\;\\|B\\|_2\\leq\\epsilon/2\\},$$\nwe have that $S_i \\cap S_j=\\emptyset$ for all $i\\neq j$ and $\\bigcup_i S_i \\subseteq \\Theta'$.\nSo, given any measure $\\mu$ on $\\mathbb{S}^d$ (or even just on $\\Theta'$),\n$$\n\\sum_{i=1}^P \\mu(S_i)\\leq \\mu(\\Theta')\n$$\nwhich can be used to upper bound $P$, especially if $\\mu(S_i)=\\mu(S_j)$ in which case $P\\leq \\mu(\\Theta')/\\mu(S_1)$. Now the question is how to define and compute such a \"uniform\" measure.\n\nAfter some google and mathoverflow searches, I learned a little bit about Haar measures, Weyl integration formulas, and other such wonderful things, but every answer I found seemed to be not directly …",
+  "lean": "theorem main : ∀ (d : ℕ) (a b : ℝ), a ≤ b → ∀ (ε : ℝ≥0), 0 < ε →\n    letI : MeasurableSpace (SymmetricMatrices d) := borel _\n    let Θ := matrixInterval d a b\n    let m := (d + 1).choose 2\n    let R := (b - a) / 2\n    (∃ μ : Measure (SymmetricMatrices d), μ.IsAddHaarMeasure ∧\n      μ {A : SymmetricMatrices d | ∀ i j, A.val i j ∈ Set.Icc (0 : ℝ) 1} = 1 ∧\n      (∀ (A : SymmetricMatrices d) (r : ℝ), 0 ≤ r →\n        μ (closedBall A r) = ENNReal.ofReal (r ^ m) * μ (closedBall 0 1)) ∧\n      μ Θ = ENNReal.ofReal (R ^ m) * μ (closedBall 0 1)) ∧\n    (⌈(R / (ε : ℝ)) ^ m⌉₊ : ℕ∞) ≤ externalCoveringNumber ε Θ ∧\n    externalCoveringNumber ε Θ ≤ coveringNumber ε Θ ∧\n    coveringNumber ε Θ ≤ packingNumber ε Θ ∧\n    packingNumber ε Θ ≤ (⌊(1 + (b - a) / (ε : ℝ)) ^ m⌋₊ : ℕ∞) ∧\n    ∀ S : Finset (SymmetricMatrices d), (S : Set _) ⊆ Θ →\n      (∀ A ∈ S, ∀ B ∈ S, A ≠ B → (ε : ℝ) ≤ dist A B) →\n      S.card ≤ ⌊(1 + (b - a) / (ε : ℝ)) ^ m⌋₊",
+  "solution": {
+    "problem_id": "mo-147280",
+    "handle": "i-qedaudit",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/32795#proofs/mo-147280.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T19:43:11.938425+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:58:57Z"
+}

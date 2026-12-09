@@ -1,0 +1,36 @@
+{
+  "id": "mo-357974",
+  "title": "Criteria for a map of rings to induce an equivalence on K-theory?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/357974",
+  "module": "OMAStatements.S_mo_357974",
+  "file": "statements/mo-357974.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-357974.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Algebraic $K$-theory is Morita invariant, but surely it does not detect Morita equivalence. What are some examples of rings (or ring spectra) $R$ and $S$ that are not Morita equivalent, but nevertheless have equivalent $K$-theory spectra?\n\nMore generally, what are some conditions (necessary and/or sufficient) for an exact functor $F: \\mathcal{C} \\to \\mathcal{D}$ between stable $\\infty$-categories to induce an equivalence $K(\\mathcal{C}) \\to K(\\mathcal{D})$ on $K$-theory spectra?",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R], Nonempty (R ≃ₗ[R] R × R) → Subsingleton R",
+  "solution": {
+    "problem_id": "mo-357974",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/37307#proofs/mo-357974.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T19:43:20.2765+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:59:51Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-131880",
+  "title": "Quotient of 3-sphere by binary octahedral group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/131880",
+  "module": "OMAStatements.S_mo_131880",
+  "file": "statements/mo-131880.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-131880.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the Lie group $Spin(3)$, which can be thought of geometrically as the 3-sphere (e.g., it can be represented by the collection of unit quaternions). The quotient $Spin(3)/\\pm I$ yields the group $SO(3)$ of rotations of $\\mathbb{R}^3$. The octahedral group $Oct$ is the symmetry group of the (regular) octahedron, i.e., it is the maximal subgroup of $SO(3)$ that maps the octahedron to itself. The binary octahedral group $2Oct$ is simply the double cover of the octahedral group in the spin group.\n\nQuestion: what is the quotient $Spin(3)/2Oct$ as a topological space?\n\nEquivalently, what is the topology of $SO(3)/Oct$? (And is there a natural geometry associated with this space?) Note that $Oct$ is not a normal subgroup of $SO(3)$, hence the quotient does not exist in the sense of groups---only in the sense of topological manifolds.\n\nA closely related example is the quotient of $Spin(3)$ by the icosahedral group, i.e., the symmetries of the icosahedron in $\\mathbb{R}^3$. In that case, the quotient is the Poincaré sphere. I am basically looking for the analogous object in the octahedral case.\n\nThanks!",
+  "lean": "theorem main : Nat.card (Abelianization BinOct) = 8",
+  "solution": {
+    "problem_id": "mo-131880",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/37704#proofs/mo-131880.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T19:44:28.559934+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:59:06Z"
+}

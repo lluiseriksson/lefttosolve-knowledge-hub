@@ -1,0 +1,36 @@
+{
+  "id": "mo-485632",
+  "title": "About the ramification of field extension to obtain semi-stable elliptic curve",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/485632",
+  "module": "OMAStatements.S_mo_485632",
+  "file": "statements/mo-485632.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-485632.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be a prime number, $E$ be an elliptic curve defined over $\\mathbb{Q}$. Assume that $E$ is not semi-stable at $v_p$. Then I am wondering can we always find a finite field extension $F$ of $\\mathbb{Q}$ with discriminant $D_F$, such that $E_F$ has semi-stable reduction at valuations of $F$ lying over $v_p$, and $|D_F| \\le M$ for some constant $M=M_p$ only depending on $p$?\n\nConsider the following example when $p=3$. Let $a,b,c$ be non-zero coprime integers such that $a+b=c^3$ and define $E:Y^2+3cXY+aY=X^3$. By using Tate's algorithm, we have $$\\Delta(E)=27 a^3 b, \\quad c_4(E)=9c(a+9b), \\quad j(E)=\\frac{27c^3(a+9b)^3}{a^3 b}.$$\nHence we can see that $E$ is semi-stable at $v_p$ for $p\\neq 3$.\n\nTo let $E$ semi-stable at $3$, we can put $F=\\mathbb{Q}(E[l])$, i.e. by adding in $\\mathbb{Q}$ the $l$-torsion points of $E$ for $l=4$ or prime number $l\\ge 5$.\nBut then $F$ would have ramification index $> 1$ at $p\\neq 3$ for $p\\mid ab$ and $l\\nmid v_p(a^3b).$ I don't want $F$ have ramification index $> 1$ at so many $p$ (uncertain number of $p$). So I hope there are some explicit field extension $F$ (e.g. only based on $a,b,c$ mod $3$), such that $E_F$ is semi-stable at $3$.\n\nThanks for …",
+  "lean": "theorem main :\n    ∀ a b c : ℤ, a + b = c ^ 3 → IsCoprime a b →\n      (E a c).Δ = 27 * a ^ 3 * b ∧ (E a c).c₄ = 9 * c * (a + 9 * b) ∧\n      (a ≠ 0 → b ≠ 0 → ((E a c).c₄ : ℚ) ^ 3 / ((E a c).Δ : ℚ) =\n        27 * (c : ℚ) ^ 3 * (a + 9 * b) ^ 3 / ((a : ℚ) ^ 3 * b)) ∧\n      ∀ p : ℕ, p.Prime → p ≠ 3 → ¬ ((p : ℤ) ∣ (E a c).Δ ∧ (p : ℤ) ∣ (E a c).c₄)",
+  "solution": {
+    "problem_id": "mo-485632",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/37901#proofs/mo-485632.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T19:45:39.129498+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:58:52Z"
+}

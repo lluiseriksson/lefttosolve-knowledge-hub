@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2602.00984",
+  "title": "The geometry of Nekrasov's gauge origami theory",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2602.00984",
+  "module": "OMAStatements.S_arxiv_2602_00984",
+  "file": "statements/arxiv-2602.00984.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2602.00984.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we conjecture a description of the origami moduli space in terms of certain 2-dimensional framed sheaves on $\\mathbb{P}^1 \\times \\mathbb{P}^1 \\times \\mathbb{P}^1 \\times \\mathbb{P}^1$, which we verify at the level of torus fixed points.\n\nNekrasov's gauge origami theory provides a (complex) 4-dimensional generalization of the ADHM quiver and its moduli spaces of representations. We describe the origami moduli space as the zero locus of an isotropic section of a quadratic vector bundle on a smooth space. This allows us to give an algebro-geometric definition of the origami partition function in terms of Oh--Thomas virtual cycles. The key input is the computation of a sign associated to each torus fixed point of the moduli space. Furthermore, we establish an integrality result and dimensional reduction formulae, and discuss an application to non-perturbative Dyson--Schwinger equations following Nekrasov's work. Finally, we conjecture a description of the origami moduli space in terms of certain 2-dimensional framed sheaves on $\\mathbb{P}^1 \\times \\mathbb{P}^1 \\times \\mathbb{P}^1 \\times \\mathbb{P}^1$, which we verify at the level of torus fixed points.",
+  "lean": "theorem main :\n    ∀ μ : YoungDiagram,\n      dimT (mono ![0, 1, 0, 0] * Z μ * Zdual μ) = (μ.cells.card : ℤ) - μ.colLen 0 ∧\n      dimT (mono ![0, 0, 1, 0] * Z μ * Zdual μ) = 0 ∧\n      ((0, 0) ∈ μ → dimT (mono ![1, 1, 0, 0] * Z μ * Zdual μ) =\n        (μ.cells.card : ℤ) - (μ.rowLen 0 + μ.colLen 0 - 1 : ℕ)) ∧\n      dimT (mono ![1, 0, 1, 0] * Z μ * Zdual μ) = 0",
+  "solution": {
+    "problem_id": "arxiv-2602.00984",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/37305#proofs/arxiv-2602.00984.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-09T19:43:16.382247+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:58:45Z"
+}

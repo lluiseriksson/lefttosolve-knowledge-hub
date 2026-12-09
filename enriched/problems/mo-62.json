@@ -1,0 +1,36 @@
+{
+  "id": "mo-62",
+  "title": "Points of a weakly locally separated algebraic space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/62",
+  "module": "OMAStatements.S_mo_62",
+  "file": "statements/mo-62.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-62.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If X is a quasi-separated algebraic space and Spec k -> X is an etale presentation, then X is isomorphic to Spec k' for a field k'. (This is also true if X is Zariski locally quasi-separated.) The examples of algebraic spaces I know where this fails have diagonals that are not immersions.\n\nIs this also true for weakly locally separated algebraic spaces?\n\nAn algebraic space is locally weakly separated if the diagonal is an immersion (not necessarily quasi-compact). In the literature, the term locally separated seems to have been reserved for quasi-compact immersions.\n\n(This question is asked by Johan in the stacks project (currently Remark 32.4.8))",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (H : Subgroup G),\n      IsLocallyClosed (H : Set G) → IsClosed (H : Set G)",
+  "solution": {
+    "problem_id": "mo-62",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/37903#proofs/mo-62.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T19:45:46.903112+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:59:20Z"
+}

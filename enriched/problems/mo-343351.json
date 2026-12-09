@@ -1,0 +1,36 @@
+{
+  "id": "mo-343351",
+  "title": "Finite groups of cyclicality index $3$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/343351",
+  "module": "OMAStatements.S_mo_343351",
+  "file": "statements/mo-343351.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343351.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $G$ is a group. Let’s define the cyclicality index of $G$ using the following recurrent relation:\n\n$$CI(G) = \\begin{cases} 1 & \\quad G \\text{ is cyclic} \\\\ \\max_{H < G} CI(H) + 1 & \\quad G \\text{ is non-cyclic} \\end{cases}$$\n\nThe finite groups $G$, such that $CI(G) = 1$ are exactly the cyclic groups.\n\nThe finite groups $G$, such that $Cl(G) = 2$ are of the following three classes:\n\n1) $C_p × C_p$, where $p$ is a prime\n\n2) $Q_8$\n\n3) $\\langle a,b \\mid a^p = b^{q^m} = 1, b^{−1}ab = a^{r}\\rangle$, where $p$ and $q$ are distinct primes and $r ≡ 1 \\pmod p$, $r^q ≡1 \\pmod p$.\n\nBut what can be told about finite groups $G$, such that $CI(G) = 3$?\n\nBy the classification of finite abelian groups, one can see, that if $G$ is abelian, it should be either $C_p \\times C_p \\times C_p$ or $C_p \\times C_{pq}$ or $C_p \\times C_{p^2}$, where $p$ and $q$ are distinct primes.\n\nNon-abelian case remains obscure to me, however I know the examples of such groups: $D_{pq}$ and $D_{p^2}$, where $p$ and $q$ are distinct primes. However, they are definitely not alone...\n\nSo, my question is:\nIs there a way to fully classify all finite groups $G$, such that $CI(G) = 3$? (In a way similar to the …",
+  "lean": "theorem main : ∀ p q m r : ℕ, p.Prime → q.Prime → p ≠ q → 1 ≤ m → r % p = 1 →\n    r ^ q % p = 1 → ¬ IsCyclic (PresentedGroup (rels p q m r))",
+  "solution": {
+    "problem_id": "mo-343351",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/37930#proofs/mo-343351.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T19:46:35.560913+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:59:01Z"
+}

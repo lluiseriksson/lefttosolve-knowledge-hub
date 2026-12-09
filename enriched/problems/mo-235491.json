@@ -1,0 +1,36 @@
+{
+  "id": "mo-235491",
+  "title": "The Galois side of the Norm map",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/235491",
+  "module": "OMAStatements.S_mo_235491",
+  "file": "statements/mo-235491.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-235491.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be an abelian extension of $\\mathbb{Q}$. We know that $[x, K]|_{\\mathrm{Gal}{\\mathbb{Q}^{ab}}}=[\\mathrm{N}^{K}_{\\mathbb{Q}} x, \\mathbb{Q}]$ where $[x, F]$ is the Artin reciprocity map. Given a modulus $\\mathfrak{m}$ of $K$, we get a modulus $\\mathrm{N}^{K}_{\\mathbb{Q}} \\mathfrak{m}$. While I can write down abstractly how the Galois groups of the corresponding ray class fields are related, I don't know how the fields are related: will they embed in an easily understood manner?",
+  "lean": "theorem main :\n    Function.Surjective\n      (Units.map (Ideal.Quotient.mk (Ideal.span {(⟨1, 2⟩ : GaussianInt)}) : GaussianInt →*\n        GaussianInt ⧸ Ideal.span {(⟨1, 2⟩ : GaussianInt)}))",
+  "solution": {
+    "problem_id": "mo-235491",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/37897#proofs/mo-235491.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T19:45:34.01319+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:58:54Z"
+}

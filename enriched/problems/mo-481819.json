@@ -1,0 +1,36 @@
+{
+  "id": "mo-481819",
+  "title": "Modularity from cubic reciprocity: does it generalize?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/481819",
+  "module": "OMAStatements.S_mo_481819",
+  "file": "statements/mo-481819.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481819.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background. Let $a$ be a cubefree integer, $N=3\\prod_{p\\mid a}p$ and\n$$\na_p=\\#\\{\\text{solutions to}\\,\\, x^3\\equiv a\\,\\,(\\text{mod}\\,\\, p)\\}-1.\n$$ Let $\\zeta$ be a primitive cube root of unity and $A=\\mathbb Z[\\zeta]$. From cubic reciprocity we obtain a character $\\chi : (A/NA)^\\times\\to \\mathbb C^\\times$ such that the multiplicative extension of $\\chi$ to all of $A$ is trivial on $A^\\times$ and on primes $p\\nmid N$, while on elements $\\pi$ of $A$ such that $\\pi\\overline\\pi$ is a prime $p\\nmid N$ it is trivial if and only if $d$ is a cube modulo $p$.\n\nDefine the following functions:\n\\begin{align*}\ne(z)&=e^{2\\pi i z},\\\\\n\\theta^u(\\tau, N)&=\\sum_{n\\in A} e(N|u/N+n|^2\\tau)\\quad\\text{for}\\,\\,\\tau\\in\\mathbb H, u\\in A/NA,\\\\\n\\theta_\\chi(\\tau)&=\\frac 16\\sum_{u\\in A/NA}\\chi(u)\\theta^u(N\\tau, N).\n\\end{align*}\nThen $\\theta_\\chi\\in \\mathcal M_1(3N^2, \\psi)$ where $\\psi(d)=\\chi(d)(d/3)$. That is, $\\theta_\\chi$ satisfies the usual holomorphicity conditions and for every $\\gamma=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\in \\Gamma_0(3N^2)$ the functional equation\n$$\n\\theta_\\chi(\\gamma\\tau)=\\chi(d)(d/3)(c\\tau+d)\\theta_\\chi(\\tau)\n$$\nholds for all $\\tau\\in\\mathbb H$. Furthermore,\n$$\n …",
+  "lean": "theorem main : ∀ a : ℤ,\n    Nonempty ((Polynomial.X ^ 4 - Polynomial.C (a : ℚ)).Gal ≃* DihedralGroup 4)",
+  "solution": {
+    "problem_id": "mo-481819",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/37710#proofs/mo-481819.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T19:44:42.956337+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:59:41Z"
+}

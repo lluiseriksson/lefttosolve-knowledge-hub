@@ -1,0 +1,36 @@
+{
+  "id": "mo-363909",
+  "title": "On a possible attempt to prove the invariant subspace problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/363909",
+  "module": "OMAStatements.S_mo_363909",
+  "file": "statements/mo-363909.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363909.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question involves a possible method to prove the invariant subspace problem for (separable) infinite dimensional Hilbert spaces. The idea comes from various results on this topic; more precisely, first let me recall one version of Lomonosov Theorem:\n\nLet $T \\in B(H)$ be a nonscalar bounded linear operator which commutes with some nonzero compact $K$. Then, $T$ has a nontrivial hyperinvariant (and thus also invariant) subspace.\n\nIt is well know that there exist operators for which there is no nonzero compact operator commuting with them (see, for instance, D. W. Hadwin, E. A. Nordgren, H. Radjavi, and P. Rosenthal, An operator not\nsatisfying Lomonosov's hypothesis, J. Funct. Anal. 38 (1980), no. 3, 410-415). The next step is then to consider operators for which there exists at least one nonzero compact $K$ such that\n$$ \\operatorname{rank} (TK-KT) = 1 $$\n(the case with rank $0$ has been established with Lomonosov result). This result has actually been shown, as for Lomonosov Theorem, in the general setting of Banach spaces. Some references for this are the following ones:\n\nDaughtry, J. An invariant subspace theorem. Proc. Amer. Math. Soc. 49 (1975), 267–268\n\nKim, H. W.; Pearcy, …",
+  "lean": "theorem main : ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (T : H →L[ℂ] H) (v : H), ‖v‖ = 1 →\n    (ℂ ∙ v).starProjection ≠ 0 ∧ IsCompactOperator (ℂ ∙ v).starProjection ∧\n      FiniteDimensional ℂ (LinearMap.range\n        ((T * (ℂ ∙ v).starProjection - (ℂ ∙ v).starProjection * T : H →L[ℂ] H) : H →ₗ[ℂ] H)) ∧\n      Module.finrank ℂ (LinearMap.range\n        ((T * (ℂ ∙ v).starProjection - (ℂ ∙ v).starProjection * T : H →L[ℂ] H) : H →ₗ[ℂ] H))\n        ≤ 2",
+  "solution": {
+    "problem_id": "mo-363909",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/37931#proofs/mo-363909.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T19:46:38.778374+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:59:17Z"
+}

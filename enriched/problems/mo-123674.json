@@ -1,0 +1,36 @@
+{
+  "id": "mo-123674",
+  "title": "High browed proof that a topos is sheaves over itself via the adjoint functor theorem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/123674",
+  "module": "OMAStatements.S_mo_123674",
+  "file": "statements/mo-123674.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-123674.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $\\mathcal{E}$ is a (Grothendieck) topos. It carries a (large) Grothendieck topology (in fact the canonical topology), a basis of which is determined by declaring a collection of morphisms $\\left(f_\\alpha:E_\\alpha \\to E\\right)$ to be a covering family if the induced map $\\coprod E_\\alpha \\to E$ is an epimorphism. On one hand, it is well known result (and I know some \"by hand\" proofs) that a functor $$F:\\mathcal{E}^{op} \\to Set$$ is a sheaf for this topology if and only if $F$ is representable. (I.e. $\\mathcal{E}$ is sheaves over itself.) On the other hand, a functor $$F:\\mathcal{E}^{op} \\to Set$$ is representable if and only if $$F^{op}:\\mathcal{E} \\to Set^{op}$$ has a right adjoint, and since $\\mathcal{E}$ is locally presentable, by the adjoint functor theorem this is if and only if $$F:\\mathcal{E}^{op} \\to Set$$ preserves limits. It is easy to show that every representable is a sheaf for this topology (since every epi is an effective epi), hence any limit preserving functor $$F:\\mathcal{E}^{op} \\to Set$$ is a sheaf. Is there a slick way of seeing the converse?",
+  "lean": "theorem main : ∀ (E : Type v) [Category.{u} E], IsGrothendieckTopos E →\n    ∀ (F : Eᵒᵖ ⥤ Type u), Presieve.IsSheaf (Sheaf.canonicalTopology E) F →\n    PreservesLimitsOfSize.{u, u} F",
+  "solution": {
+    "problem_id": "mo-123674",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/33624#proofs/mo-123674.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T19:44:56.574802+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:59:14Z"
+}

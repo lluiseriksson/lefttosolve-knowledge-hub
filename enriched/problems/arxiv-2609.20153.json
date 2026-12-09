@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.20153",
+  "title": "On the Mext groups of sVec_R and sVec_H",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.20153",
+  "module": "OMAStatements.S_arxiv_2609_20153",
+  "file": "statements/arxiv-2609.20153.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.20153.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We end the paper by discussing a homotopy-theoretic conjecture that organizes all these structures.\n\nWe compute the groups of minimal nondegenerate extensions of the real symmetric fusion categories $\\mathrm{sVec}_{\\mathbb R}$ and $\\mathrm{sVec}_{\\mathbb H}$. We find that they are both isomorphic to the Klein-four group $(\\mathbb{Z}/2\\mathbb{Z})^2$. Along the way, we classify all nondegenerately braided fusion categories over $\\mathbb R$ that have Frobenius-Perron dimension 4, and we determine exactly which of these categories is a Drinfeld center. We end the paper by discussing a homotopy-theoretic conjecture that organizes all these structures.",
+  "lean": "theorem main :\n    (IsNondegQuadratic qTC ∧ ∑ x, qTC x = 2 ∧ counts qTC = (3, 1, 0)) ∧\n    (IsNondegQuadratic qDS ∧ ∑ x, qDS x = 2 ∧ counts qDS = (2, 0, 2)) ∧\n    (IsNondegQuadratic qTF ∧ ∑ x, qTF x = -2 ∧ counts qTF = (1, 3, 0))",
+  "solution": {
+    "problem_id": "arxiv-2609.20153",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/37896#proofs/arxiv-2609.20153.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-09T19:45:32.849489+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:59:28Z"
+}
