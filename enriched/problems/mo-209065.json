@@ -1,0 +1,36 @@
+{
+  "id": "mo-209065",
+  "title": "Infinitesimal variation of spectrum of Schrödinger operator with changing domain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/209065",
+  "module": "OMAStatements.S_mo_209065",
+  "file": "statements/mo-209065.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-209065.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a Schrödinger operator\n\n$$-\\frac{d^2}{dx^2}+V(x)$$\n\ndefined on $[a,b]$ with Dirichlet boundary conditions. I am interested in whether there are any results for the variation of the spectrum $\\{\\lambda_i\\}$ with changing $a$ and $b$, i.e. the quantities\n\n$$\\frac{\\partial \\lambda_i}{\\partial a}, \\frac{\\partial \\lambda_i}{\\partial b}$$\n\nI assume that $V(x)$ is defined on $\\mathbb{R}$, so that changing the endpoints will also lead to the inclusion of new parts of the potential.",
+  "lean": "theorem main : ∀ (V : ℝ → ℝ), Continuous V →\n    -- variation with the right endpoint `b`\n    (∀ (a : ℝ) (lam : ℝ → ℝ),\n      (∀ b, a < b → ∃ u u' : ℝ → ℝ, IsDirEig V a b (lam b) u u') →\n      ContinuousOn lam (Set.Ioi a) →\n      ∀ b, a < b → ∀ u u' : ℝ → ℝ, IsDirEig V a b (lam b) u u' →\n        HasDerivAt lam (-(u' b) ^ 2 / ∫ x in a..b, (u x) ^ 2) b) ∧\n    -- variation with the left endpoint `a`\n    (∀ (b : ℝ) (lam : ℝ → ℝ),\n      (∀ a, a < b → ∃ u u' : ℝ → ℝ, IsDirEig V a b (lam a) u u') →\n      ContinuousOn lam (Set.Iio b) →\n      ∀ a, a < b → ∀ u u' : ℝ → ℝ, IsDirEig V a b (lam a) u u' →\n        HasDerivAt lam ((u' a) ^ 2 / ∫ x in a..b, (u x) ^ 2) a)",
+  "solution": {
+    "problem_id": "mo-209065",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233548",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T07:43:49.531638+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:28:32Z"
+}

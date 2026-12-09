@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a301757",
+  "title": "A301757: Positive determinant values assumed by performing all permutations of entries in the 3 X 3 matrix of A301372.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A301757",
+  "module": "OMAStatements.S_oeis_a301757",
+  "file": "statements/oeis-a301757.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a301757.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A 3 X 3 matrix with given 9 matrix entries can produce A088021(3)=10080 distinct determinants if all positional permutations are performed. The current sequence provides the 5040 positive determinants of a conjectured optimal matrix minimizing its greatest matrix entry.",
+  "lean": "theorem main :\n    ∀ a : Fin 9 → ℕ, (detSet a).card = 10080 → (posDetSet a).card = 5040 →\n      Finset.univ.sup a301372 ≤ Finset.univ.sup a",
+  "solution": {
+    "problem_id": "oeis-a301757",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233304",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-09T07:24:21.256048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:28:46Z"
+}

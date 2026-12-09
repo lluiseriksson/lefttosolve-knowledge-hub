@@ -1,0 +1,37 @@
+{
+  "id": "mo-371768",
+  "title": "Boundedness of Riesz potential on Hardy space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/371768",
+  "module": "OMAStatements.S_mo_371768",
+  "file": "statements/mo-371768.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-371768.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I encounter the following claim in one paper:\n\nIf $(-\\Delta)^{\\frac14}u\\in L^{2,\\infty}(\\mathbb{R})$, then $u\\in BMO(\\mathbb{R})$. Equivalently in its dual version, if $u\\in \\mathcal{H}^1(\\mathbb{R})$, then $(-\\Delta)^{-\\frac14}u=I_{1/2}u\\in L^{2,1}(\\mathbb{R})$. Here $L^{2,\\infty}$ and $L^{2,1}$ are Lorentz space and $\\mathcal{H}$ is the Hardy space.\n\nI do not know how to show this fact. My knowledge of Riesz potential tells me if $u\\in \\mathcal{H}^1(\\mathbb{R})$, then $(-\\Delta)^{-\\frac14}u=I_{1/2}u\\in L^2(\\mathbb{R})$, but why does it lie in the smaller space $L^{2,1}$? On the other hand, if $(-\\Delta)^{\\frac14}u\\in L^2(\\mathbb{R})$, then $u\\in BMO$. However, this claim says we actually just need $(-\\Delta)^{\\frac14} u\\in L^{2,\\infty}$.\n\nThe paper says the first half of the claim is contained in the paper: Adams, D. R. (1975). A note on Riesz potentials. Duke Mathematical Journal. I read Adams' paper and could not figure out why.",
+  "lean": "theorem main :\n    ∀ u : ℝ → ℝ, HardyOne u →\n      (∀ᵐ x ∂volume, Integrable (fun y => kernel (x - y) * u y)) ∧ LorentzTwoOne (riesz u)",
+  "solution": {
+    "problem_id": "mo-371768",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233366",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T07:28:12.147495+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:28:41Z"
+}

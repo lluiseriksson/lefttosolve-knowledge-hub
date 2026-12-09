@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2311.09685",
+  "title": "Chromatic functions, interval orders and increasing forests",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2311.09685",
+  "module": "OMAStatements.S_arxiv_2311_09685",
+  "file": "statements/arxiv-2311.09685.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2311.09685.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally we conjecture a formula giving their expansion in the type 1 power sum quasisymmetric functions which should extend a theorem of Athanasiadis.\n\nThe chromatic quasisymmetric functions (csf) of Shareshian and Wachs associated to unit interval orders have attracted a lot of interest since their introduction in 2016, both in combinatorics and geometry, because of their relation to the famous Stanley-Stembridge conjecture (1993) and to the topology of Hessenberg varieties, respectively. In the present work we study the csf associated to the larger class of interval orders with no restriction on the length of the intervals. Inspired by an article of Abreu and Nigro, we show that these csf are weighted sums of certain quasisymmetric functions associated to the increasing spanning forests of the associated incomparability graphs. Furthermore, we define quasisymmetric functions that include the unicellular LLT symmetric functions and generalize an identity due to Carlsson and Mellit. Finally we conjecture a formula giving their expansion in the type 1 power sum quasisymmetric functions which should extend a theorem of Athanasiadis.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)), IsInterval G →\n    ∀ (k : ℕ) (β : Fin k → ℕ), IsComposition (n := n) β →\n      (∀ D, IsOrientation G D → LeftCoeff G D β = RightCoeff G D β) ∧\n      ∀ e : ℕ,\n        (∑ D ∈ (Orientations G).filter (fun D => Inversions D = e), LeftCoeff G D β) =\n        ∑ D ∈ (Orientations G).filter (fun D => Inversions D = e), RightCoeff G D β",
+  "solution": {
+    "problem_id": "arxiv-2311.09685",
+    "handle": "marcusbuffett",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113396",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-09T18:22:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:28:09Z"
+}

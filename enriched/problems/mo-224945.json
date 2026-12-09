@@ -1,0 +1,37 @@
+{
+  "id": "mo-224945",
+  "title": "Positivity of semiclassical pseudodifferential operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/224945",
+  "module": "OMAStatements.S_mo_224945",
+  "file": "statements/mo-224945.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-224945.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let me first give some background. (My reference is Martinez's book An introduction to semiclassical and microlocal analysis)\n\nLet $m\\in\\mathbb{R}$, and $p(x,\\xi):\\mathbb{R}^n_x\\times\\mathbb{R}^n_\\xi\\to\\mathbb{C}$ be a symbol in $S_{2n}(\\langle\\xi\\rangle^{m})$. That is, regarded as a function on $\\mathbb{R}^{2n}$, $p$ is smooth, and for every multiindex $\\alpha=(\\alpha_1,\\ldots,\\alpha_{2n})$, there is a constant $C_\\alpha$ such that $|\\partial^\\alpha p|\\le C_\\alpha\\langle\\xi\\rangle^m$. Here $\\langle\\xi\\rangle:=(1+|\\xi|^2)^{1/2}$. Associate to such $p$ and small parameters $h>0$ we define the (Weyl) semiclassical pseudodifferential operator ($h$-PDO) $$\\mathrm{Op}_h^W(p)u\\,(x)=\\frac{1}{(2\\pi h)^n}\\int e^{i(x-y)\\cdot\\xi/h}p(\\frac{x+y}{2},\\xi)u(y)\\,dy\\,d\\xi\\quad(u\\in C^\\infty_c(\\mathbb{R}^n)).$$ I'm concerned with the validity of $\\mathrm{Op}_h^W(p)\\ge 0$, that is $\\langle\\mathrm{Op}_h^W(p) u,u\\rangle_{L^2}\\ge 0$ for all $u\\in C^\\infty_c(\\mathbb{R}^n)$. The following result is well-known.\n\n Sharp Gårding inequality If $p\\ge 0$, then there exists a constant $C>0$ such that $$\\langle\\mathrm{Op}_h^W(p)u,u\\rangle_{L^2}\\ge -Ch\\|u\\|_{H^{m/2}}^2\\tag{1}$$ for all small enough $h>0$ (i.e. for …",
+  "lean": "theorem main :\n    ∃ a : ℝ → ℝ, ContDiff ℝ ((⊤ : ENat) : WithTop ENat) a ∧ HasCompactSupport (fun x => a x - 1) ∧\n      (∀ k : ℕ, BddAbove (range fun x => |iteratedDeriv k a x|)) ∧\n      (∀ x ξ, 0 ≤ symbol a x ξ ∧ (symbol a x ξ = 0 ↔ ξ = 0)) ∧\n      (∀ x ξ, 1 ≤ |ξ| → (1 + ξ ^ 2) / 2 ≤ symbol a x ξ) ∧\n      ∀ h : ℝ, 0 < h → ∃ u : ℝ → ℝ, ContDiff ℝ ((⊤ : ENat) : WithTop ENat) u ∧ HasCompactSupport u ∧\n        (∫ x, u x * weylQuadratic h a u x) < 0",
+  "solution": {
+    "problem_id": "mo-224945",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233308",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T07:24:22.692168+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:28:44Z"
+}

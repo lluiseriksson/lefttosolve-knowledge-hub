@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2307.03570",
+  "title": "Absorbing games with irrational values",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 39,
+  "ref": "https://arxiv.org/abs/2307.03570",
+  "module": "OMAStatements.S_arxiv_2307_03570",
+  "file": "statements/arxiv-2307.03570.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2307.03570.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we conjecture that any algebraic number can be represented as the limit value of an absorbing game.\n\nCan an absorbing game with rational data have an irrational limit value? Yes: In this note we provide the simplest examples where this phenomenon arises. That is, the following $3\\times 3$ absorbing game \\[ A = \\begin{bmatrix} 1^* & 1^* & 2^* \\\\ 1^* & 2^* & 0\\phantom{^*} \\\\ 2^* & 0\\phantom{^*} & 1^* \\end{bmatrix}, \\] and a sequence of $2\\times 2$ absorbing games whose limit values are $\\sqrt{k}$, for all integer $k$. Finally, we conjecture that any algebraic number can be represented as the limit value of an absorbing game.",
+  "lean": "theorem main :\n    ∀ v : ℝ, IsAlgebraic ℚ v →\n      ∃ (m n : ℕ) (_ : 0 < m) (_ : 0 < n) (G : Game (Fin m) (Fin n)), LimitValue G v",
+  "solution": {
+    "problem_id": "arxiv-2307.03570",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/102502",
+    "points": 39,
+    "contributors": null,
+    "created_at": "2026-12-09T18:01:40.519863+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:28:52Z"
+}

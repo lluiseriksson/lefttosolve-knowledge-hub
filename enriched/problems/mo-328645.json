@@ -1,0 +1,37 @@
+{
+  "id": "mo-328645",
+  "title": "Closable operators on Hilbert modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/328645",
+  "module": "OMAStatements.S_mo_328645",
+  "file": "statements/mo-328645.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-328645.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $T:{\\frak{Dom}}(T) \\to H$ a densely defined operator, with $H$ a (separable) Hilbert space, we know that $T$ is closable if its adjoint $T^*$ has dense domain in $H$.\n\nDoes this extend to the (left) Hilbert module over a (unital separable) $C^*$-algebra $A$? In more details, for $T$ an densely defined operator on a Hilbert module, will it necessarily be closable if the domain of its adjoint is dense.",
+  "lean": "theorem main :\n    ∀ (A E : Type) [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]\n      [NormedAddCommGroup E] [NormedSpace ℂ E] [Module A E] [CStarModule A E]\n      [CompleteSpace E] (dom : Submodule A E) (T : dom →ₗ[A] E),\n      Dense (dom : Set E) → Dense (adjointDomain T) → IsClosable T",
+  "solution": {
+    "problem_id": "mo-328645",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19284#proofs/mo-328645.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:18:08.385489+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:28:17Z"
+}

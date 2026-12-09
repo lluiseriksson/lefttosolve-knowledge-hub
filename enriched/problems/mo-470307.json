@@ -1,0 +1,37 @@
+{
+  "id": "mo-470307",
+  "title": "Is the probability distribution of a graphon given as a graph limit computable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/470307",
+  "module": "OMAStatements.S_mo_470307",
+  "file": "statements/mo-470307.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470307.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G_i$ be a sequence of finite graphs that is Cauchy in the space of graphons. That is, for every $\\epsilon \\in \\mathbb Q_+$ there is a $N \\in \\mathbb N$ such that $$\\forall n, m > N. \\delta_\\square(G_n, G_m) < \\epsilon$$\n\nMoreover assume that $G_i$ is computable as a function of $i$ and $N$ is computable as a function of $\\epsilon$.\n\nIs there a computable function that, given a finite graph $H$, outputs a computable real number $p$ that is the probability of sampling $H$ from $\\mathbb G(|H|, W)$ (where $W$ is the limit of $G$)? We are considering exact graph equality, not equality upto graph isomorphism.",
+  "lean": "theorem main :\n    ∀ (G : ℕ → FinGraph) (N : ℚ → ℕ) (W : ℝ → ℝ → ℝ),\n      (∀ i : ℕ, 0 < (G i).1) →\n      Computable G →\n      Computable N →\n      (∀ ε : ℚ, 0 < ε → ∀ n m : ℕ, N ε < n → N ε < m →\n        cutDist (stepGraphon (G n)) (stepGraphon (G m)) < (ε : ℝ)) →\n      IsGraphon W →\n      Filter.Tendsto (fun n => cutDist (stepGraphon (G n)) W) Filter.atTop (nhds 0) →\n      ∃ approx : FinGraph → ℕ → ℚ,\n        Computable₂ approx ∧\n        ∀ (H : FinGraph) (r : ℕ),\n          |((approx H r : ℚ) : ℝ) - sampleProb H W| < (1 / 2 : ℝ) ^ r",
+  "solution": {
+    "problem_id": "mo-470307",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19308#proofs/mo-470307.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T08:18:44.971641+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:28:13Z"
+}

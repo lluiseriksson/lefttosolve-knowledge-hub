@@ -1,0 +1,36 @@
+{
+  "id": "mo-43050",
+  "title": "Spectrum of an operator arising in a dynamical problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/43050",
+  "module": "OMAStatements.S_mo_43050",
+  "file": "statements/mo-43050.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-43050.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(Question edited according to Denis Serre comment).\n\nWhile studying the action of dilating map of the circle on probability measures, I ran across the following operator:\n$$\\mathcal{K}^* : L^2_0(\\mu)\\to L^2_0(\\mu)\\quad u\\mapsto \\varphi' u\\circ \\varphi $$\nwhere $\\varphi$ is a $C^2$ dilating map of $S^1$, of degree $d$ say, $\\mu$ is the unique absolutely continuous measure fixed by $\\varphi$ (it has $C^1$ density) and $L^2_0$ means the subset of $L^2$ of functions having zero mean with respect to Lebesgue measure. \n\nIn the model case $\\varphi(x)=dx \\mod 1$, Fourier analysis shows easily that the spectrum is the closed disc of radius $d$. In fact every $\\lambda$ such that $|\\lambda| < d$ is an eigenvalue of the adjoint operator $\\mathcal{K}$. In the general case it seems easier to work with $\\mathcal{K}^*$ since the expression of $\\mathcal{K}$ involves $\\mu$.\n\nMy question is the following: what can be said in general on the spectrum of $\\mathcal{K}^*$? references are welcome if they exist (note that this question led me far away from my usual domain of mathematics, so that this might be a dumb or very easy question -- or might be tough).",
+  "lean": "theorem main : ∀ (μ : Measure Circle) [IsProbabilityMeasure μ] (d : ℕ) (_ : 2 ≤ d)\n    (D : Covering μ d) (mean : SquareSpace μ →L[ℂ] ℂ)\n    (_ : ∀ f : SquareSpace μ, Integrable f (volume : Measure Circle) ∧ mean f = ∫ x, f x)\n    (_ : Nontrivial (MeanZero mean))\n    (T : MeanZero mean →L[ℂ] MeanZero mean)\n    (_ : ∀ u : MeanZero mean, ∀ᵐ x ∂μ,\n      ((T u : MeanZero mean) : SquareSpace μ) x =\n        (D.derivative x : ℂ) * (u : SquareSpace μ) (D.circleMap x)),\n    ∃ R : ℝ, 0 < R ∧ spectrum ℂ T = Metric.closedBall 0 R ∧\n      ∀ y : Circle, Filter.Tendsto\n        (fun n : ℕ => (derivativeSum D n y) ^ (1 / (2 * (n : ℝ)))) Filter.atTop (𝓝 R)",
+  "solution": {
+    "problem_id": "mo-43050",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233370",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T07:28:19.174078+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:28:38Z"
+}

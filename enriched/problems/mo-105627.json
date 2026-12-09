@@ -1,0 +1,36 @@
+{
+  "id": "mo-105627",
+  "title": "Banach Algebras and the peripheral spectrum",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/105627",
+  "module": "OMAStatements.S_mo_105627",
+  "file": "statements/mo-105627.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-105627.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here is a little theorem that I'm trying to prove. I haven't seen it in literature before, but I think the applications will be quite useful, particularly in the context of Banach algebras.\n\nDenote by psp($a$) the peripheral spectrum of $a\\in A$. \n\n$\\underline{\\textrm{Theorem}}$\n\nLet $A$ be a Banach algebra with $a\\in A$, $r(A)>0$ and psp($a$)={$\\lambda_1,\\lambda_2,...,\\lambda_k$}.\n\nThen $a=a_0+∑_1^k λ_i p_i $\n\nwhere $a_0=a(1-p)$ and $p$ is the spectral projection relative to $a$ and {$λ_1,λ_2,⋯,λ_k$}.\n\nThe following is as far as I got, and any suggestions would be much appreciated.\n\n$\\underline{\\textrm{Proof}}$:\n\nIt is clear that $a=a(1-p)+ap=a_0+ap$. \n\nBy Cauchy's Theorem for Multiply Connected Domains, we have that $p=p(λ_1,a)+p(λ_2,a)+...+p(λ_k,a)=p_1+p_2+...+p_k$\n\n(if we denote $p(λ_i,a)$ by $p_i$).\n\nThus, $a=a_0+\\sum_1^k ap_i$.\n\nWhat's left to prove is that $ap_i=aλ_i$ for $i=1,...,k$.\n\nI have thought about using the notion of simple poles, which works very nicely if we consider $a$ to be quasi inessential (analogous to quasi compact). But we don't have this in our case.",
+  "lean": "theorem main : ∃ (a p : Matrix (Fin 2) (Fin 2) ℂ) (l : ℂ),\n    0 < spectralRadius ℂ a ∧ psp a = {l} ∧ IsRiesz a p {l} ∧\n      a ≠ a * (1 - p) + l • p",
+  "solution": {
+    "problem_id": "mo-105627",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233607",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T07:54:16.566466+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:28:30Z"
+}

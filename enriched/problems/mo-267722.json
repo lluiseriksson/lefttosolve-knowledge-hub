@@ -1,0 +1,36 @@
+{
+  "id": "mo-267722",
+  "title": "Different definitions of fractional sobolev spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/267722",
+  "module": "OMAStatements.S_mo_267722",
+  "file": "statements/mo-267722.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-267722.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega$ be a bounded and smooth domain in $\\mathbb R^d$. For any $s\\in (0,1)$ we can define $H_s(\\Omega)$ to be the space of functions $u\\in L^2(\\Omega)$ such that $$(x,y)\\mapsto \\frac{|u(x)-u(y)|}{|x-y|^{\\frac{d}{2}+s}}\\in L^2(\\Omega\\times \\Omega)\\, .$$\nWe can also define the space $\\tilde H_s(\\Omega)$ to be the set of functions $u\\in L^2(\\Omega)$ such that $u=\\sum_{k\\geq 1}u_k \\Phi_k$, and $\\sum_{k\\geq 1}\\lambda_k^s u_k^2 <+\\infty$, where $\\lambda_k$ and $\\Phi_k$ are the eigenvalues and eigenfunctions of the Laplacian on $\\Omega$ with Dirichlet boundary conditions. \n\nMy question is the following: do we have $\\tilde H_s(\\Omega)\\subset H_s(\\Omega)$, where the inclusion is continuous?",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (_ : 0 < d)\n      (Ω : Set (EuclideanSpace ℝ (Fin d)))\n      (_ : IsOpen Ω) (_ : Bornology.IsBounded Ω) (_ : IsConnected Ω)\n      (s : ℝ) (_ : 0 < s) (_ : s < 1)\n      (Φ : HilbertBasis ℕ ℝ (MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict Ω)))\n      (lam : ℕ → ℝ)\n      (_ : ∀ k, 0 < lam k)\n      (_ : ∀ k, IsDirichletEigenfunction Ω (Φ k) (lam k)),\n      ∃ C : ℝ, 0 < C ∧\n        ∀ u : MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict Ω),\n          Summable (fun k => (lam k) ^ s * (Φ.repr u k) ^ 2) →\n            MeasureTheory.MemLp\n              (fun p : EuclideanSpace ℝ (Fin d) × EuclideanSpace ℝ (Fin d) =>\n                |u p.1 - u p.2| / ‖p.1 - p.2‖ ^ ((d : ℝ) / 2 + s))\n              2 ((MeasureTheory.volume.restrict Ω).prod (MeasureTheory.volume.restrict Ω)) ∧\n            ‖u‖ ^ 2 +\n              ∫ p, (|u p.1 - u p.2| / ‖p.1 - p.2‖ ^ ((d : ℝ) / 2 + s)) ^ 2\n                ∂((MeasureTheory.volume.restrict Ω).prod (MeasureTheory.volume.restrict Ω)) ≤\n              C * ∑' k, (lam k) ^ s * (Φ.repr u k) ^ 2",
+  "solution": {
+    "problem_id": "mo-267722",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19270#proofs/mo-267722.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T08:17:57.832393+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:28:27Z"
+}

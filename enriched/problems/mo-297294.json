@@ -1,0 +1,37 @@
+{
+  "id": "mo-297294",
+  "title": "Does Novikov condition imply BMO martingale?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/297294",
+  "module": "OMAStatements.S_mo_297294",
+  "file": "statements/mo-297294.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-297294.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\Omega,\\mathbb{F},P)$ be a complete probability space, equipped with a filtration $\\mathcal{F}_t, 0 \\le t < \\infty$. Consider a continuous local martingale $(X_t, \\mathcal{F}_t)$ such that $X_0 =0$. The stochastic exponential of $X$ is $\\mathcal{E}(X) := \\exp(X-\\frac{1}{2}\\langle X \\rangle)$. There are several conditions to guarantee that $\\mathcal{E}(X)$ is a true martingale.\n\n• Novikov proved $\\mathbb{E}[\\exp(\\frac{1}{2}\\langle X \\rangle_t)]<\\infty, t \\geq 0$ is sufficient.\n\n• Kazamaki and Sekiguchi proved, $\\sup_\\tau \\mathbb{E}[|X_\\infty-X\\tau||\\mathcal{F}_\\tau]<\\infty$, where the $\\sup$ operates on all stopping times $\\tau \\geq 0$, is also sufficient. It's also called the BMO condition.\n\nI want to know the comparability between them. I find that 2 does not imply 1, from the Example 4 in the paper, on the transformation of some classes of\nmartingales by a change of law, N. Kazamaki and T.Sekiguchi, 1979.\n\nNow, does 1 imply 2? Any proofs or counter-examples? Many thanks in advance!",
+  "lean": "theorem main :\n    ∀ (Ω : Type) (m : MeasurableSpace Ω) (P : Measure Ω)\n      [IsProbabilityMeasure P] [P.IsComplete]\n      (F : Filtration ℝ≥0 m)\n      (X Q : ℝ≥0 → Ω → ℝ) (X_inf Q_inf : Ω → ℝ),\n      ContinuousQuadVarMartingale P F X Q X_inf Q_inf →\n      SatisfiesNovikov P Q_inf →\n      IsBMOMartingale P F X X_inf",
+  "solution": {
+    "problem_id": "mo-297294",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19276#proofs/mo-297294.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T08:18:00.90624+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:28:24Z"
+}

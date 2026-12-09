@@ -1,0 +1,36 @@
+{
+  "id": "mo-337132",
+  "title": "Example shows that entropy is not upper semi continuous",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/337132",
+  "module": "OMAStatements.S_mo_337132",
+  "file": "statements/mo-337132.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337132.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X, \\beta, \\mu)$ be probabilty space of compact space $X$. Let $T:X \\rightarrow X$ be continuous function, and expansive. It is well known that entropy $\\mu \\mapsto h_{\\mu}$ is upper semi continuous.\n\n$$Question$$\n\n Can one gives an example that entropy is not upper semi continuous under above condition such that $X$ is not compact?",
+  "lean": "theorem main :\n    ∃ (X : Type) (_ : MetricSpace X) (_ : CompleteSpace X) (_ : TopologicalSpace.SeparableSpace X)\n      (_ : MeasurableSpace X) (_ : BorelSpace X) (T : X ≃ₜ X),\n      ¬ CompactSpace X ∧\n      IsExpansive T ∧\n      ¬ UpperSemicontinuousOn\n        (fun μ : MeasureTheory.ProbabilityMeasure X => ksEntropy T (μ : MeasureTheory.Measure X))\n        {μ : MeasureTheory.ProbabilityMeasure X |\n          MeasureTheory.MeasurePreserving T (μ : MeasureTheory.Measure X)\n            (μ : MeasureTheory.Measure X)}",
+  "solution": {
+    "problem_id": "mo-337132",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19288#proofs/mo-337132.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:18:12.872627+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:28:15Z"
+}
