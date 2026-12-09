@@ -1,6 +1,6 @@
 # Multi-Platform Open Targets & Sketches Queue
 
-Updated `2026-12-09T06:50:51Z` (Cycle #44). Prioritized open theorems, accepted sketch DAG leaves, and high-prize Erdős targets.
+Updated `2026-12-09T16:50:23Z` (Cycle #45). Prioritized open theorems, accepted sketch DAG leaves, and high-prize Erdős targets.
 
 ## 1. Prove2Me / Formalpedia `Open` & `SKETCH_ACCEPTED` Targets
 

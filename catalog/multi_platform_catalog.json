@@ -1,13 +1,13 @@
 {
-  "updated_utc": "2026-12-09T06:50:51Z",
-  "cycle": 44,
+  "updated_utc": "2026-12-09T16:50:23Z",
+  "cycle": 45,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
-      "generated_at": "2026-12-09T04:45:52.378876+00:00",
-      "total_theorems": 1214635,
-      "total_definitions": 293998,
-      "total_edges": 24312213,
+      "generated_at": "2026-12-09T13:45:15.758250+00:00",
+      "total_theorems": 1220230,
+      "total_definitions": 294586,
+      "total_edges": 24323992,
       "environments": [
         {
           "dir": "c5ea003",
@@ -20,10 +20,10 @@
         {
           "dir": "0df444a",
           "toolchain": "leanprover/lean4:v4.33.1",
-          "theorems": 1177679,
-          "definitions": 287066,
-          "solutions": 1204229,
-          "edges": 24134882
+          "theorems": 1183274,
+          "definitions": 287654,
+          "solutions": 1210128,
+          "edges": 24146661
         },
         {
           "dir": "777aaa6",
@@ -43,10 +43,969 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2389,
-        "projects": 1800
+        "results": 2414,
+        "projects": 1817
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000045",
+          "title": "The stochastic corrector collapses at large copy number below the Eigen threshold qσ = 1",
+          "arxiv_cats": [
+            "q-bio.PE",
+            "math.PR",
+            "math.DS"
+          ],
+          "repository": "lixiviant-ai/palomar-stochastic-corrector-collapse",
+          "trust": "high",
+          "published_at": "2026-12-09T16:25:51Z",
+          "abstract": "In Szathmáry and Demeter’s stochastic corrector, compared with compartmentalized hypercycles by Zintzaras, Santos and Szathmáry (2002), how does the number of copies per gene limit growth at a given copying fidelity and parasite speed? We model g ≥ 1 separate genes in a pure-birt",
+          "theorem_names": [
+            "OriginOfLife.StochasticCorrector.viable_prob_le",
+            "OriginOfLife.StochasticCorrector.renewal_rowsum_le",
+            "OriginOfLife.StochasticCorrector.floor_specRad_lt_one",
+            "OriginOfLife.StochasticCorrector.specRad_le_of_test",
+            "OriginOfLife.StochasticCorrector.sum_geneWeight_le",
+            "OriginOfLife.StochasticCorrector.geometricCoop_admissible"
+          ],
+          "domains": [
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "matrix",
+            "spectral"
+          ],
+          "matched_repos": [
+            "spin-product-ising-spectral-law-frustration-collapse",
+            "direct-sum-spectral-fanout-memory-v2",
+            "strassen-spectral-profile-certificates-v2",
+            "all-r-lorentz-kkt-hamming-turan",
+            "iterated-sum-product-dimension-v2",
+            "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse"
+          ],
+          "top_repo_score": 18,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000044",
+          "title": "Critical k = 1/2 Negative Moments, Endpoint Large Deviations, and Rational Mean Value Theorems for ζ(s) Under RH",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "syz51/rh-critical-khalf-micro-window-mvt-palomar",
+          "trust": "high",
+          "published_at": "2026-12-09T16:02:24Z",
+          "abstract": "End-to-end Lean 4 / Mathlib formalization of three flagship analytic number theory theorems on rational Dirichlet polynomials and the Riemann zeta-function ζ(s) under the Riemann Hypothesis (RH), stated directly in canonical Mathlib primitives with zero custom definitions in Chal",
+          "theorem_names": [
+            "MicroWindow.Headline.thm_rational_mv_and_lg_mvt",
+            "MicroWindow.Headline.thm_rh_critical_khalf_micro_window",
+            "MicroWindow.Headline.thm_endpoint_kappa_half_large_deviations"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "dirichlet",
+            "hall",
+            "polynomial",
+            "riemann",
+            "zeta"
+          ],
+          "matched_repos": [
+            "classical-lie-gauge-matching-chasm",
+            "all-r-lorentz-kkt-hamming-turan",
+            "extremal-polynomial-approximation-geometry",
+            "immanant-matching-staircase-chasm",
+            "offdiag-ramsey-multiplicity-k4-k5",
+            "quantum-k-sudakov-fernique-exact-constant"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 110
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000043",
+          "title": "Packing directed 4-cycles in Eulerian bipartite tournaments and regular tournaments",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "wispiANt/lean-proofs",
+          "trust": "high",
+          "published_at": "2026-12-09T15:41:20Z",
+          "abstract": "Every Eulerian orientation of K_{r,c} has fractional directed-4-cycle packing number exactly rc/4 (an upper bound for every orientation, Eulerian or not), and, for r <= c, at least (rc/4)(1 - sqrt(2r/c)) arc-disjoint directed 4-cycles. Every regular tournament on n vertices has a",
+          "theorem_names": [
+            "FracC4.Bipartite.fractional_c4_eulerian",
+            "FracC4.Bipartite.fractional_c4_eulerian_le",
+            "FracC4.Bipartite.c4_packing_eulerian",
+            "FracC4.Tournament.fractional_c4_regular_tournament"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "bipartite",
+            "euler",
+            "ring"
+          ],
+          "matched_repos": [
+            "bessel-ratio-riccati-hierarchy-v3",
+            "alon-tarsi-short-cycle-cover",
+            "recht-re-upper-threshold-m6-bargmann-galois-fourier",
+            "erdos-101-four-collinear-barriers",
+            "jsp-000471-bipartite-subgraphs",
+            "recht-re-degree-6-7-upper-refutation"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 104
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000042",
+          "title": "Hooley's Theorem on Artin's Primitive Root Conjecture under ERH",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "ChironTheCentaur/formal-conjectures-proofs",
+          "trust": "high",
+          "published_at": "2026-12-09T15:20:39Z",
+          "abstract": "Complete, sorry-free Lean 4.35.0 / Mathlib formalization of all four ERH-conditional density theorems for Artin's conjecture on primitive roots from `google-deepmind/formal-conjectures` (`FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean` @ `18f6ef9d92b92f79bfa97afdd",
+          "theorem_names": [
+            "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.parts.i",
+            "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.parts.ii",
+            "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one",
+            "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "artin",
+            "np",
+            "prime",
+            "riemann",
+            "ring",
+            "zeta"
+          ],
+          "matched_repos": [
+            "hunter-conjecture-continuous-measure-odd-n",
+            "all-r-lorentz-kkt-hamming-turan",
+            "alternating-product-free-kernels",
+            "higher-dim-sparse-rulers",
+            "jrs-antidistinguishability-all-n",
+            "affine-subspace-even-quadratic"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-11-26-000008",
+          "title": "The Ouroboros Conjecture: Competing Attractors in Base 10 Among Last-Digit Collatz Maps",
+          "arxiv_cats": [
+            "math.NT",
+            "math.DS"
+          ],
+          "repository": "mathdiscoveries/the-ouroboros-conjecture",
+          "trust": "high",
+          "published_at": "2026-12-09T14:41:28Z",
+          "abstract": "Lean 4 (v4.35.0) + Mathlib formalization of the base-b last-digit Collatz family f_b(n) = n/2 (even n), (n mod b)*n + 1 (odd n), centered on the base-10 Ouroboros map f_10 and the open OuroborosConjecture. Its 38 compared theorems (proved in the solution library with zero sorry, ",
+          "theorem_names": [
+            "OuroborosChallenge.prop_base4_reaches_three_iff",
+            "OuroborosChallenge.prop_base4_iff_collatz",
+            "OuroborosChallenge.prop_base2_reaches_one",
+            "OuroborosChallenge.prop_base5_reaches_one",
+            "OuroborosChallenge.thm_terras_bound",
+            "OuroborosChallenge.thm_terras_density_one"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "collatz",
+            "hall"
+          ],
+          "matched_repos": [
+            "alon-tarsi-short-cycle-cover",
+            "one-amos-three-sites-v2",
+            "quantum-k-subcritical-convergence",
+            "all-r-lorentz-kkt-hamming-turan",
+            "cartier-laurent-residue-certificates-v2",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 14,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000041",
+          "title": "Zero Turán density under general uniformity conditions",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "xliu2022/zero-s-uniform-density-lean",
+          "trust": "high",
+          "published_at": "2026-12-09T14:20:22Z",
+          "abstract": "For each r ≥ 2 and every family S of proper coordinate tests, a finite r-uniform hypergraph with at least one edge has zero S-uniform Turán density exactly when its actual proper faces admit a layering. The density is the supremum over arbitrarily large forbidden-free hosts. A la",
+          "theorem_names": [
+            "ZeroSUniformDensity.characterization"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "graph",
+            "hypergraph",
+            "ring",
+            "turán"
+          ],
+          "matched_repos": [
+            "one-amos-three-sites-v2",
+            "hypercube-w4-single-edge-q5",
+            "lovasz-theta-triangle-free-thresholds",
+            "hypercube-vertex-q3",
+            "alternating-product-free-kernels",
+            "gowers-u3-uniformity-quantum-stabilizer-magic"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000040",
+          "title": "Exact minimum diameter and infinite multiplicity for Erdős Problem #103 at n = 11",
+          "arxiv_cats": [
+            "math.MG",
+            "math.CO"
+          ],
+          "repository": "rathmango/erdos-103",
+          "trust": "high",
+          "published_at": "2026-12-09T14:01:30Z",
+          "abstract": "This Lean 4 formalization establishes two unconditional results at n = 11 for Erdős Problem #103 (whether the number h(n) of pairwise noncongruent unit-separated n-point planar diameter minimizers, modulo planar isometries including reflections, satisfies h(n) -> infinity): the e",
+          "theorem_names": [
+            "N11Gate2.erdos103_minDiam_11",
+            "N11Gate2.erdos103_h_11"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős",
+            "extremal",
+            "frame",
+            "hall",
+            "monotone",
+            "ring"
+          ],
+          "matched_repos": [
+            "erdos-36-minimum-overlap",
+            "ramsey-multiplicity-k7",
+            "ym-continuum-architecture-v2",
+            "erdos-132-distance-multiplicity-barriers",
+            "grid-nogo-combinatorial-certificates-v2",
+            "all-r-lorentz-kkt-hamming-turan"
+          ],
+          "top_repo_score": 13,
+          "priority_score": 110
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000039",
+          "title": "The lower bound r(4,t) = Ω(t³/log⁴ t) of Mattheus and Verstraëte",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "jtraverso/mattheus-verstraete-r4t",
+          "trust": "high",
+          "published_at": "2026-12-09T13:41:46Z",
+          "abstract": "A Lean 4 / Mathlib proof of the lower bound in Mattheus–Verstraëte, The asymptotics of r(4,t) (Ann. of Math. 2024): for every t ≥ 2^64 and every n ≤ t³/(2^50 log⁴ t) there is a graph on n vertices with no K₄ and no independent set of size t (r4t_explicit, and the Ω-form r4t_lower",
+          "theorem_names": [
+            "MattheusVerstraete.r4t_lower_bound",
+            "MattheusVerstraete.r4t_explicit",
+            "MattheusVerstraete.theorem3",
+            "MattheusVerstraete.hermitian_no_onan"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "bernoulli",
+            "bipartite",
+            "clique",
+            "colouring",
+            "graph",
+            "prime",
+            "ring",
+            "trace"
+          ],
+          "matched_repos": [
+            "affine-subspace-exact-large-q",
+            "affine-subspace-exact-q8",
+            "affine-subspace-exact-q7",
+            "affine-subspace-factor1-rigidity",
+            "alternating-product-free-kernels",
+            "affine-subspace-conic-nonsquare"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 125
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000038",
+          "title": "Complete Finite-Rack Dichotomy and Negative Resolution of Andruskiewitsch's (2023) Trivial-Cocycle Nichols Algebra Problem",
+          "arxiv_cats": [
+            "math.QA",
+            "math.RA",
+            "math.GR"
+          ],
+          "repository": "david44hello/paper_andruskiewitsch-2023-trivial-cocycle-nichols-algebra",
+          "trust": "high",
+          "published_at": "2026-12-09T13:19:23Z",
+          "abstract": "A complete, 100% unconditional Lean 4.35.0 formalization of \"Andruskiewitsch's (2023) trivial-cocycle Nichols algebra problem has a negative answer\" (Dave Goel, v1.12, 18 pp.), with zero custom Lean axioms, zero external literature hypotheses, zero structural envelopes, zero nati",
+          "theorem_names": [
+            "Nichols072Registry.thm_1_1_dichotomy",
+            "Nichols072Registry.cor_1_2_question_25",
+            "Nichols072Registry.thm_4_2_quandle_recursion"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "hall",
+            "rack"
+          ],
+          "matched_repos": [
+            "erdos-1033-triangle-degree-sum",
+            "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
+            "number-theory-explicit-envelopes",
+            "linear-arboricity-forest-barriers",
+            "recht-re-degree-4-5-resolution",
+            "hadamard-kronecker-rayleigh-equiangular-lines"
+          ],
+          "top_repo_score": 15,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000037",
+          "title": "Lossless Search Reductions, Layered Standardization, and Double-Deletion Monotonicity for Median Selection Networks",
+          "arxiv_cats": [
+            "cs.LO",
+            "math.CO",
+            "cs.DM"
+          ],
+          "repository": "totomanov/sortforge",
+          "trust": "high",
+          "published_at": "2026-12-09T13:07:16Z",
+          "abstract": "Pure core Lean 4 formalization (zero external dependencies, zero sorry) of complete search-space reduction and structural monotonicity theorems for Boolean odd- and even-median selection networks under both parallel depth and comparator-count cost measures. Formalizes exact Boole",
+          "theorem_names": [
+            "MedianOptimality.stdTail_length",
+            "MedianOptimality.stdTail_isStandard",
+            "MedianOptimality.stdTail_perm_bijective",
+            "MedianOptimality.stdTail_equiv",
+            "MedianOptimality.stdLayered_sound",
+            "MedianOptimality.odd_median_canonical_reduction"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "boolean"
+          ],
+          "matched_repos": [
+            "special-function-complete-monotonicity-geometry",
+            "turan-parity-cone",
+            "affine-subspace-even-quadratic",
+            "exact-complete-carlen-maas-depolarizing",
+            "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse",
+            "boolean-fourier-arrow-geometry"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000036",
+          "title": "Conditional two-sided ZF independence of the exact 171-state machine",
+          "arxiv_cats": [
+            "math.LO",
+            "cs.LO"
+          ],
+          "repository": "jamesyc/BusyBeaver",
+          "trust": "high",
+          "published_at": "2026-12-09T12:54:00Z",
+          "abstract": "The literal blank-tape machine never halts. For one closed membership sentence representing its internal run, consistency of ordinary ZF precludes a ZF proof of nonhalting. Arithmetic Sigma-1 soundness precludes proofs of either polarity. The source development contains the proof",
+          "theorem_names": [
+            "ZF171.halts_iff_refutation",
+            "ZF171.nonhalting",
+            "ZF171.unprovable_halting_sentence",
+            "ZF171.two_sided_independence"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "np"
+          ],
+          "matched_repos": [
+            "mimo-fir-channel-mixing-calibration-v2",
+            "quantum-calibration-activation-v2",
+            "conditional-maintenance-work-v2",
+            "dobrushin-ising-quasilocal-state-v2",
+            "downward-closed-delegation-certificates-v2",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 71
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000035",
+          "title": "SignCollapse: the sign collapse and the Liouville twist for quartic Gauss sums",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "jkfarland-bot/SignCollapse",
+          "trust": "high",
+          "published_at": "2026-12-09T12:27:38Z",
+          "abstract": "David, Dunn, Hamieh and Lin (arXiv:2306.11875) give the residue at s = 5/4 of the series of quartic Gauss sums g_4(nu, c) over primary c = 0 mod alpha in a class beta mod 4 as a sum over the divisors of alpha, each summand carrying four signs and, on one branch, a change of class",
+          "theorem_names": [
+            "SignCollapse.primary_iff",
+            "SignCollapse.norm_mod_four",
+            "SignCollapse.norm_mod_eight",
+            "SignCollapse.quarter_eq_e",
+            "SignCollapse.e_eq_im",
+            "SignCollapse.primary_mul"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic",
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "frobenius",
+            "sieve"
+          ],
+          "matched_repos": [
+            "plucker-grassmannian-exterior-square-two-qubit-magic",
+            "lean-gaussian-field",
+            "quantum-divergence-synchronization-dichotomy",
+            "all-r-lorentz-kkt-hamming-turan",
+            "cartier-laurent-residue-certificates-v2",
+            "complex-seidel-congruence-classes"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000034",
+          "title": "The Holroyd–Talbot bound for spiders with three- and four-edge arms",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "thriller1982/holroyd-talbot-mixed-3-4",
+          "trust": "high",
+          "published_at": "2026-12-09T12:06:07Z",
+          "abstract": "Non-strict Holroyd–Talbot for spiders with positive numbers p and q of three-edge and four-edge arms, throughout 1 ≤ r ≤ floor((p+q+1)/2). A full star centred at any fixed three-edge-arm leaf attains the largest size.",
+          "theorem_names": [
+            "Mixed.full_leaf_star_bound"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "erdos86-c4-full-q4",
+            "hypercube-edge-c6-q4",
+            "hypercube-edge-punctured-q3",
+            "birkhoff-permanental-star-barriers",
+            "edge-reconstruction-certificates-v2",
+            "erdos-911-size-ramsey-barriers"
+          ],
+          "top_repo_score": 6,
+          "priority_score": 53
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000033",
+          "title": "Erdős Problem 977, factorial variant, from the abc conjecture",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "markprizmic1-source/erdos977-abc-lean",
+          "trust": "high",
+          "published_at": "2026-12-09T11:43:56Z",
+          "abstract": "A Lean 4 proof that the abc conjecture, in the form stated in the formal-conjectures repository (ABC.abc), implies that the largest prime factor of n! + 1 divided by n tends to infinity, which is formal-conjectures' Erdos977.erdos_977.variants.factorial. The proof applies the abc",
+          "theorem_names": [
+            "Erdos977.maxPrimeFac_eq_formalConjectures",
+            "Erdos977.erdos_977.variants.factorial_of_abc"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "abc",
+            "erdos",
+            "erdős",
+            "prime"
+          ],
+          "matched_repos": [
+            "erdos-1056-factorial-congruences",
+            "erdos-1056-factorial-block-products",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1033-triangle-degree-sum",
+            "erdos-1053-multiperfect-smoothness-barriers"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000032",
+          "title": "Dimension-uniform same-set counting for the Gaussian law of BKLM Conjecture 6.1",
+          "arxiv_cats": [
+            "math.CO",
+            "math.PR"
+          ],
+          "repository": "0x-Apollyon/bklm-conjecture-6-1",
+          "trust": "high",
+          "published_at": "2026-12-09T11:11:12Z",
+          "abstract": "Bhangale, Khot, Liu and Minzer (arXiv:2608.17365, Section 6, Conjecture 6.1) ask for a dimension-uniform counting bound for a singular complex Gaussian law arising from restricted 3-term arithmetic progressions in F_3^n: for every alpha > 0 there should be beta > 0 such that, in ",
+          "theorem_names": [
+            "BKLM61.conjecture61"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "arithmetic progression",
+            "hilbert",
+            "matrix"
+          ],
+          "matched_repos": [
+            "spin-product-ising-spectral-law-frustration-collapse",
+            "all-r-lorentz-kkt-hamming-turan",
+            "erdos-lovasz-tihany-4-5-alpha-3-lean4",
+            "iterated-sum-product-dimension-v2",
+            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
+            "orth-matrix-rep-phase-transition"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000031",
+          "title": "Graph minor decomposition in almost-linear time",
+          "arxiv_cats": [
+            "cs.DS",
+            "math.CO"
+          ],
+          "repository": "mahdi-jfri/GraphMinorDecompAlmostLinear",
+          "trust": "high",
+          "published_at": "2026-12-09T10:40:10Z",
+          "abstract": "A Lean 4 formalization of Theorems 2.1 and 2.2 of M. Hajiaghayi and M. JafariRaviz, Graph Minor Decomposition in Almost-Linear Time (version of November 27, 2026). Theorem 2.1 gives one deterministic word-RAM program without recursion that, given a finite simple graph H and a fin",
+          "theorem_names": [
+            "MinorDecomp.theorem_2_1",
+            "MinorDecomp.theorem_2_2"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "graph"
+          ],
+          "matched_repos": [
+            "linear-arboricity-forest-barriers",
+            "biased-graph-lorentzian-wall-chasm",
+            "erdos-128-one-fortieth",
+            "erdos-911-size-ramsey-barriers",
+            "extremal-spectral-graph-envelopes",
+            "gauge-baryonic-graph-chasm"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 74
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000030",
+          "title": "Hamilton decompositions of regular graphs close to two cliques (Csaba–Kühn–Lo–Osthus–Treglown, Theorem 1.3.3)",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "jtraverso/cklot-two-cliques-hamilton-decompositions",
+          "trust": "high",
+          "published_at": "2026-12-09T10:09:18Z",
+          "abstract": "A Lean 4 / Mathlib proof of Theorem 1.3.3 of Csaba–Kühn–Lo–Osthus–Treglown, Proof of the 1-factorization and Hamilton decomposition conjectures (Memoirs AMS 244, 2016; arXiv:1401.4159), the two-cliques case of their proof (CKLOT.theorem133 : CKLOT.Theorem133). The statement says ",
+          "theorem_names": [
+            "CKLOT.theorem133"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "clique",
+            "graph",
+            "monotone"
+          ],
+          "matched_repos": [
+            "hypercube-edge-khitting-q3-hierarchy",
+            "kneser-xor-power-cliques",
+            "lovasz-theta-triangle-free-thresholds",
+            "biased-graph-lorentzian-wall-chasm",
+            "d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc",
+            "erdos-36-minimum-overlap"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000029",
+          "title": "Erdős Problem 886: Erdős–Rosenfeld Divisor Concentration Variants",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "shaivsaga/erdos-886-rosenfeld-lean",
+          "trust": "high",
+          "published_at": "2026-12-09T09:34:40Z",
+          "abstract": "Standalone Lean 4 / Mathlib formalization of the two solved Erdős–Rosenfeld (1997) variants of Erdős Problem 886, matching `google-deepmind/formal-conjectures` verbatim: (1) `Erdos886.erdos_886.variants.rosenfeld_infinite`, showing that infinitely many positive integers `n` posse",
+          "theorem_names": [
+            "Erdos886.erdos_886.variants.rosenfeld_infinite",
+            "Erdos886.erdos_886.variants.rosenfeld_bound"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős"
+          ],
+          "matched_repos": [
+            "erdos-101-four-collinear-barriers",
+            "erdos-222-two-squares-gap-barriers",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-128-one-fortieth",
+            "erdos-170-autocorrelation",
+            "erdos-170-sparse-rulers"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000028",
+          "title": "Infinite families of odd-order groups with isomorphic integral group rings",
+          "arxiv_cats": [
+            "math.GR",
+            "math.RA"
+          ],
+          "repository": "diegog-l/oddiso",
+          "trust": "high",
+          "published_at": "2026-12-09T09:06:02Z",
+          "abstract": "A Lean 4 + Mathlib formalization of Theorem A of odd_iso_family.tex, for all pairs of distinct odd primes p, q: with e = 2 if p = 3 and e = 1 if p ≥ 5, γ = e + 1 + val_p(q - 1) and f the multiplicative order of q modulo p^γ, there are p pairwise non-isomorphic, directly indecompo",
+          "theorem_names": [
+            "OddIso.theorem_A",
+            "OddIso.odd_order_counterexample",
+            "OddIso.example_3_53",
+            "OddIso.example_3_53_minimal"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "group",
+            "prime",
+            "ring"
+          ],
+          "matched_repos": [
+            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+            "analytic-multiplicative-sieve-diophantine-geometry",
+            "jrs-antidistinguishability-all-n",
+            "sharp-costs-semigroups-forgotten-order-v2",
+            "unitary-multiplicative-finite-free-info",
+            "all-r-lorentz-kkt-hamming-turan"
+          ],
+          "top_repo_score": 9,
+          "priority_score": 92
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000027",
+          "title": "Erdős Problem 524: Sharp upper envelope and exact deterministic constant lower envelope for random Littlewood polynomials on [-1, 1]",
+          "arxiv_cats": [
+            "math.PR",
+            "math.CA",
+            "math.NT"
+          ],
+          "repository": "saasom/Erdos524",
+          "trust": "high",
+          "published_at": "2026-12-09T08:39:58Z",
+          "abstract": "Unconditional Lean 4 + Mathlib formalization of the almost-everywhere upper and lower envelopes of M_n(t) = sup_{x ∈ [-1, 1]} |∑_{k=1}^n ε_k(t) x^k| for the Rademacher signs ε_k(t) = (-1)^{b_k(t)} from the binary expansion of t ∈ (0, 1) (Erdős Problem #524; starting the polynomia",
+          "theorem_names": [
+            "Erdos.Problem524.erdos524_upperEnvelope",
+            "Erdos.Problem524.erdos524_theta1_bounds",
+            "Erdos.Problem524.erdos524_theta1_liminf",
+            "Erdos.Problem524.erdos524_theta1",
+            "Erdos.Problem524.erdos524_theta1_exact_liminf",
+            "Erdos.Problem524.erdos524_exactConstant"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "artin",
+            "erdos",
+            "erdős",
+            "hall",
+            "littlewood",
+            "polynomial"
+          ],
+          "matched_repos": [
+            "erdos-1033-triangle-degree-sum",
+            "beyond-gaussian-clustering-recovery-v2",
+            "erdos-687-jacobsthal-sieve-barriers",
+            "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
+            "jsp-000419-random-poly-max",
+            "erdos-101-four-collinear-barriers"
+          ],
+          "top_repo_score": 15,
+          "priority_score": 110
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000026",
+          "title": "The three-cube problem",
+          "arxiv_cats": [
+            "math.MG",
+            "math.CO"
+          ],
+          "repository": "vltanh/lean4-cube-regions",
+          "trust": "high",
+          "published_at": "2026-12-09T08:19:34Z",
+          "abstract": "The surfaces of three Euclidean cubes enclose at most 67 bounded complementary regions. Their centers, orientations and positive side lengths vary independently. The Escher compound attains the bound. The proof counts components using the cube edges and classifies the regions of ",
+          "theorem_names": [
+            "CubeRegions.Palomar.escher_region_count",
+            "CubeRegions.Palomar.three_cube_maximum"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "exact-projective-incidence-triangle-centers-conic-geometry",
+            "one-amos-three-sites-v2",
+            "positive-grassmannian-plucker-chasm",
+            "three-gap-renyi-spectrum-v2",
+            "ym-d4-all-lengths-zero-straddling-osrp"
+          ],
+          "top_repo_score": 5,
+          "priority_score": 50
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000025",
+          "title": "Chebyshev's Bias Modulo 4: Littlewood's Sign Changes and Kaczorowski's Refutation of Knapowski–Turán",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "ChironTheCentaur/rh-lab-littlewood-mod4",
+          "trust": "high",
+          "published_at": "2026-12-09T07:58:34Z",
+          "abstract": "Complete Lean 4 / Mathlib formalization of both solved theorems in google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/ChebyshevBias.lean, commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53): (1) Littlewood's (1914) unconditional theorem that π(n; 4, 3) - π(n; 4, 1) chan",
+          "theorem_names": [
+            "ChebyshevBias.littlewood_mod_four_sign_changes",
+            "ChebyshevBias.knapowski_turan_natural_density_false"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "dirichlet",
+            "littlewood",
+            "prime",
+            "turan",
+            "turán",
+            "zeta"
+          ],
+          "matched_repos": [
+            "row-sums-method-not-theorem-v2",
+            "all-r-lorentz-kkt-hamming-turan",
+            "bessel-turan-wronskian-v3",
+            "gaussian-elliptic-wick-spectral-turan",
+            "hypercube-generalized-turan-q4",
+            "jsp-000853-set-mappings"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000024",
+          "title": "Periodic Merge Cleanup Networks, Row-Stride Composition, and Diagonal-Clamp Young4 Bounds",
+          "arxiv_cats": [
+            "cs.DS",
+            "math.CO"
+          ],
+          "repository": "totomanov/sortforge",
+          "trust": "high",
+          "published_at": "2026-12-09T07:35:36Z",
+          "abstract": "Pure core Lean 4 formalization (zero external dependencies, zero sorry) of periodic merge cleanup networks for comparator-based multiway merging. Establishes: (1) the exact finite comparator count formula |I(g, R, P)| + sigma_g(P) = |P| * R for g > 0 and R >= max delta; (2) doubl",
+          "theorem_names": [
+            "PeriodicMerge.instantiate_length",
+            "PeriodicMerge.doubleSidedPad_sorts",
+            "PeriodicMerge.validPeriodic_of_bounded",
+            "PeriodicMerge.rowStrideCompose_valid",
+            "PeriodicMerge.rowStrideCompose_sigma",
+            "PeriodicMerge.colDoubleLift_sigma"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "artin",
+            "monotone",
+            "ring"
+          ],
+          "matched_repos": [
+            "erdos36-minimum-overlap-038052",
+            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+            "covering-spectral-gap-dichotomy",
+            "erdos-36-minimum-overlap",
+            "jsp-000419-random-poly-max",
+            "monotone-splitting-cayley-geometry"
+          ],
+          "top_repo_score": 9,
+          "priority_score": 92
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000023",
+          "title": "Wire-Conservation Laws, Joint Overlapping Median Impossibility, and Exact Read-Once Merge-Median Bounds",
+          "arxiv_cats": [
+            "cs.DS",
+            "cs.CC",
+            "math.CO"
+          ],
+          "repository": "totomanov/sortforge",
+          "trust": "high",
+          "published_at": "2026-12-09T07:12:06Z",
+          "abstract": "Pure core Lean 4 formalization (zero external dependencies, zero sorry) of three structural theorems for sliding-window median networks and binary Boolean DAGs. Establishes: (1) the Wire-Conservation Law of Half-CEs showing that for any non-degenerate comparator network (c.lo != ",
+          "theorem_names": [
+            "WindowOptimality.wire_conservation_law",
+            "WindowOptimality.pruned_eval_eq_full_eval",
+            "WindowOptimality.ops_2D_3x3_of_L_ge_10",
+            "WindowOptimality.joint_overlapping_median_impossible",
+            "WindowOptimality.joint2_3x3_impossible",
+            "WindowOptimality.readOnceMed_correct"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "boolean",
+            "np"
+          ],
+          "matched_repos": [
+            "affine-subspace-odd-half-barrier",
+            "all-r-lorentz-kkt-hamming-turan",
+            "immanant-matching-staircase-chasm",
+            "antidistinguishability-asymptotic-law",
+            "classical-lie-gauge-matching-chasm",
+            "jrs-antidistinguishability-all-n"
+          ],
+          "top_repo_score": 9,
+          "priority_score": 77
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000022",
+          "title": "Perfect powers with small exponents from products of terms in progression",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "kylevpratt/perfect-powers-with-small-exponents-from-products-of-terms-in-progression",
+          "trust": "high",
+          "published_at": "2026-12-09T07:00:33Z",
+          "abstract": "Lean 4 formalization of Theorems 1.2, 1.4, and 1.5 of Kyle Pratt's paper, conditional on four explicit hypotheses: affine Faltings, a superelliptic genus lower bound, Remond's rational-point bound, and a uniform estimate for primes in arithmetic progressions. The results classify",
+          "theorem_names": [
+            "PerfectPowersChallenge.main_results",
+            "PerfectPowersChallenge.lemma_3_6",
+            "PerfectPowersChallenge.consecutive_product_nonsquare"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "arithmetic progression",
+            "elliptic",
+            "hall",
+            "prime"
+          ],
+          "matched_repos": [
+            "affine-subspace-conic-nonsquare",
+            "affine-subspace-exact-large-q",
+            "affine-subspace-odd-half-barrier",
+            "affine-subspace-exact-q8",
+            "jsp-001003-sums-of-products",
+            "affine-subspace-coprime-barrier"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000021",
+          "title": "Proof of arXiv:2501.03234 Conjecture 4.4 (Theta Arithmetic Sum Growth)",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "miraleung/formal-conjectures-proofs",
+          "trust": "high",
+          "published_at": "2026-12-09T06:45:21Z",
+          "abstract": "Formal Lean 4 proof of Conjecture 4.4 of Berndt, Bhat, Meyer, Xie, and Zaharescu (`Arxiv2501_03234.conjecture_4_4`, canonicalized namespace for `Arxiv.«2501.03234».conjecture_4_4` in google-deepmind/formal-conjectures). Proves that for every n in N, S(k) > n * k for all sufficien",
+          "theorem_names": [
+            "Arxiv2501_03234.conjecture_4_4"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "kloosterman",
+            "prime",
+            "sieve"
+          ],
+          "matched_repos": [
+            "lovasz-theta-triangle-free-thresholds",
+            "c89c-ramsey-k6-bilinear-refinement",
+            "char2-self-reciprocal-kloosterman-v2",
+            "kloosterman-wigner-negativity-magic",
+            "respaldo-riemann-prime-resolvent",
+            "affine-subspace-exact-large-q"
+          ],
+          "top_repo_score": 9,
+          "priority_score": 77
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-09-000020",
@@ -148,12 +1107,12 @@
             "heat kernel"
           ],
           "matched_repos": [
+            "heat-kernel-fermions-induced-gravity-v2",
             "heat-kernel-induced-gravity-v2",
             "gaussian-elliptic-wick-spectral-turan",
             "erdos-222-two-squares-gap-barriers",
             "erdos-723-projective-plane-kernels",
-            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
-            "recurrence-amos-fh-2d-lgt-v2"
+            "erdos-lovasz-tihany-4-4-alpha-3-lean4"
           ],
           "top_repo_score": 12,
           "priority_score": 95
@@ -418,14 +1377,14 @@
             "trace"
           ],
           "matched_repos": [
+            "boyle-handelman-niep-spectral-barriers",
             "erdos-lovasz-tihany-4-5-alpha-3-lean4",
             "strassen-spectral-profile-certificates-v2",
             "tensor-perron-frobenius-scaling",
             "all-r-lorentz-kkt-hamming-turan",
-            "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse",
-            "nonabelian-frobenius-seidel-equiangular-lines"
+            "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse"
           ],
-          "top_repo_score": 13,
+          "top_repo_score": 20,
           "priority_score": 110
         },
         {
@@ -520,10 +1479,10 @@
           "matched_repos": [
             "erdos-128-sparse-halves",
             "erdos-170-sparse-rulers",
+            "erdos791-fourier-bochner-hbases",
             "erdos-1033-triangle-degree-sum",
             "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-128-one-fortieth",
-            "jsp-000661-local-independence"
+            "erdos-128-one-fortieth"
           ],
           "top_repo_score": 12,
           "priority_score": 95
@@ -561,952 +1520,11 @@
             "erdos-101-four-collinear-barriers",
             "gauge-twisted-quantum-max-cut",
             "erdos-1033-triangle-degree-sum",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-128-sparse-halves"
+            "recht-re-upper-threshold-m6-bargmann-galois-fourier",
+            "erdos-107-happy-ending-chirotope-barriers"
           ],
           "top_repo_score": 14,
           "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000006",
-          "title": "Fuglede's conjecture in the cyclic group of order P²Q²R",
-          "arxiv_cats": [
-            "math.CA",
-            "math.CO"
-          ],
-          "repository": "kbtit25/fuglede-zp2q2r-lean",
-          "trust": "high",
-          "published_at": "2026-12-09T02:17:50Z",
-          "abstract": "We prove Fuglede’s conjecture for the cyclic group of order P²Q²R, where P, Q and R are pairwise distinct primes. Every nonempty subset is spectral for the finite Fourier characters if and only if it tiles the group by translations with unique representations. The theorem covers ",
-          "theorem_names": [
-            "FugledeP2Q2R.fuglede_p2q2r"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic",
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "fourier",
-            "group",
-            "prime",
-            "ring",
-            "spectral"
-          ],
-          "matched_repos": [
-            "all-r-lorentz-kkt-hamming-turan",
-            "boolean-fourier-arrow-geometry",
-            "clifford-odd-spectral-localiser",
-            "covering-spectral-gap-dichotomy",
-            "differential-spectral-isoperimetric-geometry",
-            "direct-sum-spectral-fanout-memory-v2"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 104
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000005",
-          "title": "The Holroyd–Talbot bound for depth-four uniform spiders",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "thriller1982/holroyd-talbot-depth4",
-          "trust": "high",
-          "published_at": "2026-12-09T02:04:39Z",
-          "abstract": "A Lean proof that, in a tree of m uniform four-edge arms meeting at a common centre, the independent r-sets containing any fixed leaf form a largest intersecting family for 1 ≤ r ≤ floor((m+1)/2). The bound is non-strict and includes both endpoints of the rank interval.",
-          "theorem_names": [
-            "Spider.full_leaf_star_bound"
-          ],
-          "domains": [],
-          "matched_keywords": [],
-          "matched_repos": [
-            "birkhoff-permanental-star-barriers",
-            "erdos86-c4-full-q4",
-            "hypercube-edge-c6-q4",
-            "hypercube-edge-punctured-q3",
-            "edge-reconstruction-certificates-v2",
-            "hypercube-edge-khitting-q3-hierarchy"
-          ],
-          "top_repo_score": 6,
-          "priority_score": 53
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000004",
-          "title": "Erdős Problem 367: exponents for products of r-full parts",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "mnn31/erdos-367-palomar",
-          "trust": "high",
-          "published_at": "2026-12-09T01:44:01Z",
-          "abstract": "Erdős Problem 367 concerns the r-full part B_r(m) of an integer m (the product of the prime powers p^a exactly dividing m with a at least r) and asks how large the product of B_r(m) over k consecutive integers m can be. This formalization proves that for every k at least 2 there ",
-          "theorem_names": [
-            "Erdos367.erdos_367.variants.higher_full_parts_even",
-            "Erdos367.erdos_367.variants.five_full_lower",
-            "Erdos367.erdos_367.variants.three_full_lower",
-            "Erdos367.erdos_367.variants.odd_full_lower"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "abc",
-            "erdos",
-            "erdős",
-            "hensel",
-            "polynomial",
-            "prime"
-          ],
-          "matched_repos": [
-            "erdos-1056-factorial-block-products",
-            "quantum-k-polynomial-confinement",
-            "erdos-1033-triangle-degree-sum",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-36-minimum-overlap",
-            "jsp-001003-sums-of-products"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 110
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000003",
-          "title": "erdos264-lean4-proof",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "acikgozibrahim032-hub/erdos264-lean4-proof",
-          "trust": "high",
-          "published_at": "2026-12-09T01:17:18Z",
-          "abstract": "A machine-checked Lean 4 formalization of Erdős's (1975) theorem for Erdős Problem #264 (erdos_264.variants.example): the sequence a_n = 2^(2^n) is an irrationality sequence, meaning that for every bounded sequence of nonzero integers b_n with 2^(2^n) + b_n ≠ 0, the series ∑ 1 / ",
-          "theorem_names": [
-            "Erdos264.erdos_264.variants.example"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős"
-          ],
-          "matched_repos": [
-            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
-            "erdos-lovasz-tihany-4-5-alpha-3-lean4",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-1033-triangle-degree-sum",
-            "erdos-1056-factorial-congruences",
-            "erdos-128-one-fortieth"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000002",
-          "title": "Two-Term vs. Three-Term Balanced-Trace Separation in a Valid Linearly Independent <3,3,3> Matrix Multiplication Scheme",
-          "arxiv_cats": [
-            "cs.SC",
-            "cs.CC",
-            "math.AC"
-          ],
-          "repository": "axiom-archivist/msy-integrality-lean4",
-          "trust": "high",
-          "published_at": "2026-12-09T00:57:53Z",
-          "abstract": "Zero-Mathlib, module-system Lean 4.35.0 formalization of a single existential theorem (MSYIntegrality.irredundant_333_two_vs_three_term_separation) resolving whether 1-term Moran-Schwartz-Yuan (ISSAC 2026) matrix invariants and 2-term Pullagurla (November 2026) crossed and discon",
-          "theorem_names": [
-            "MSYIntegrality.irredundant_333_two_vs_three_term_separation"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "hall",
-            "matrix",
-            "tensor",
-            "trace"
-          ],
-          "matched_repos": [
-            "permanent-determinant-tensor-rank-chasm",
-            "c89c-ramsey-k6-bilinear-refinement",
-            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
-            "alternating-product-free-kernels",
-            "erdos-222-two-squares-gap-barriers",
-            "gowers-long-certified-v2"
-          ],
-          "top_repo_score": 11,
-          "priority_score": 110
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-11-23-000023",
-          "title": "Carmichael's Totient Conjecture: Kernel-Verified 10^10,119 Lower Bound, 10^-5,059 Density Bound, 10^60 k = 10 Descent, and Structural Theory",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "mathdiscoveries/carmichael-totient",
-          "trust": "high",
-          "published_at": "2026-12-09T00:39:34Z",
-          "abstract": "Proves unconditionally in Lean 4.35 + Mathlib that every counterexample x to Carmichael's totient conjecture satisfies x > 10^10,119 (above Masai-Valette's 10^10,000, below Ford's 1998 bound 10^(10^10); x, phi(x) > 10^10,240 when 27 does not divide x, and phi(x) > 10^10,118 uncon",
-          "theorem_names": [
-            "CarmichaelChallenge.totient_even_of_ge_three",
-            "CarmichaelChallenge.totient_two_mul_odd",
-            "CarmichaelChallenge.four_dvd_counterexample",
-            "CarmichaelChallenge.rad_pos",
-            "CarmichaelChallenge.dvd_rad_of_mem_primeFactors",
-            "CarmichaelChallenge.rad_dvd_self"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "fermat",
-            "hall",
-            "prime",
-            "sieve"
-          ],
-          "matched_repos": [
-            "erdos-687-jacobsthal-sieve-barriers",
-            "erdos-101-four-collinear-barriers",
-            "erdos-128-one-fortieth",
-            "erdos-222-two-squares-gap-barriers",
-            "erdos-1033-triangle-degree-sum",
-            "erdos-36-minimum-overlap"
-          ],
-          "top_repo_score": 17,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000001",
-          "title": "A Certified Upper Bound of 0.380855628332898537 for Erdős's Minimum Overlap Problem (Erdős Problem #36)",
-          "arxiv_cats": [
-            "math.NT",
-            "math.CO"
-          ],
-          "repository": "jsamar/erdos36-upper-bound-lean4",
-          "trust": "high",
-          "published_at": "2026-12-09T00:18:35Z",
-          "abstract": "A complete, self-contained proof and Lean 4.36.0 / Mathlib formalization establishing the continuous upper bound C_{1b} <= 332222601068100449392864179047485921 / 872305872233851041593123383308976128 < 0.380855628332898537 for Erdős's Minimum Overlap Problem (Erdős Problem #36 / C",
-          "theorem_names": [
-            "Erdos36UB.erdos_36_upper_exact",
-            "Erdos36UB.erdos_36_upper_decimal"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "kronecker",
-            "np"
-          ],
-          "matched_repos": [
-            "erdos-36-minimum-overlap",
-            "erdos-396-kummer-carry-divisibility",
-            "erdos-170-autocorrelation",
-            "erdos-lovasz-tihany-4-5-alpha-3-lean4",
-            "green-problem-22-certified-ramsey-v2",
-            "erdos-101-four-collinear-barriers"
-          ],
-          "top_repo_score": 23,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000079",
-          "title": "Antipodal Mod-k 2-Way Merging: Spread-1 Collapse, Recursive Correctness, and Depth Recurrences",
-          "arxiv_cats": [
-            "cs.DS",
-            "math.CO"
-          ],
-          "repository": "totomanov/sortforge",
-          "trust": "high",
-          "published_at": "2026-12-08T23:55:39Z",
-          "abstract": "Pure core Lean 4 formalization (zero external dependencies, zero sorry) of antipodal mod-k 2-way merging on Boolean arrays for every k >= 2. Establishes: (1) exact quotient enclosure (z1 + z2) / k <= antipodalColZeros k z1 z2 r <= (z1 + z2) / k + 1 and spread-1 collapse across al",
-          "theorem_names": [
-            "AntipodalModK.antipodal_col_zeros_bounds",
-            "AntipodalModK.antipodal_spread_le_one",
-            "AntipodalModK.normal_decimation_spread_two",
-            "AntipodalModK.antipodal_row_eq_div",
-            "AntipodalModK.countZeros_postRecursionVec",
-            "AntipodalModK.antipodal_step_sorts"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "boolean",
-            "circuit",
-            "galois"
-          ],
-          "matched_repos": [
-            "non-tracial-kms-ancilla-collapse-ricci",
-            "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse",
-            "jrs-antidistinguishability-all-n",
-            "boolean-fourier-arrow-geometry",
-            "cyclotomic-galois-equiangular-lines",
-            "exact-eigenvalue-localization-spread-polynomial-root-geometry"
-          ],
-          "top_repo_score": 11,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000078",
-          "title": "Erdős Problem 367, part (i), from the abc conjecture",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "max-otc/crx-erdos-367",
-          "trust": "high",
-          "published_at": "2026-12-08T23:43:03Z",
-          "abstract": "A Lean 4 proof that the abc conjecture, in the form ABC.abc of formal-conjectures, implies part (i) of Erdős Problem 367 in its formal-conjectures form: for every fixed k ≥ 1, the product of the 2-full parts B₂(m) over n ≤ m < n+k is at most n^(2+o(1)). The proof bounds the produ",
-          "theorem_names": [
-            "Erdos367.erdos_367.parts.i_of_abc"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "abc",
-            "erdos",
-            "erdős"
-          ],
-          "matched_repos": [
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-12-divisibility-barriers",
-            "erdos86-c4-full-q4",
-            "erdos-101-four-collinear-barriers",
-            "erdos-1033-triangle-degree-sum",
-            "erdos-1053-multiperfect-smoothness-barriers"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 89
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000077",
-          "title": "Exact Asymptotic Spherical Soft-Packing Energy in the Orthoplex-Bound Range",
-          "arxiv_cats": [
-            "math.MG",
-            "math.OC",
-            "math.CO",
-            "cs.IT"
-          ],
-          "repository": "truth-mines/spherical-soft-packing",
-          "trust": "high",
-          "published_at": "2026-12-08T23:23:20Z",
-          "abstract": "Standalone Lean 4.35.0 formalization establishing the exact asymptotic minimum Gaussian soft-packing energy of M = n + k unit vectors in R^n throughout the orthoplex-bound range 2 <= k <= n, together with two standalone lower-bound theorems in discrete geometry and linear algebra",
-          "theorem_names": [
-            "SphericalSoftPacking.tendsto_minSoftPackingEnergy_orthoplex",
-            "SphericalSoftPacking.convex_kernel_gram_energy_lower_bound",
-            "SphericalSoftPacking.subspace_crosscut_log_energy_lower_bound"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic",
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "artin",
-            "hall",
-            "matrix",
-            "monotone"
-          ],
-          "matched_repos": [
-            "convex-body-affine-volume-geometry",
-            "affine-subspace-even-quadratic",
-            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
-            "affine-subspace-coprime-barrier",
-            "affine-subspace-exact-q7",
-            "affine-subspace-f4-spectral-c54"
-          ],
-          "top_repo_score": 17,
-          "priority_score": 125
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000076",
-          "title": "The dominating number and universal growth comparisons for entire functions",
-          "arxiv_cats": [
-            "math.CV",
-            "math.LO"
-          ],
-          "repository": "Svyable/erdos-514-palomar",
-          "trust": "high",
-          "published_at": "2026-12-08T23:05:44Z",
-          "abstract": "A proposed original cardinal-characteristic classification extending Erdős Problem 514(iii). The minimum cardinality of a fixed family of divergent comparisons, with a member and an escaping path selectable after the transcendental entire function is given, equals the dominating ",
-          "theorem_names": [
-            "Erdos514.CardinalPublication.exact_cardinal_threshold",
-            "Erdos514.CardinalPublication.small_menu_exact_liminf",
-            "Erdos514.CardinalPublication.small_menu_and_all_powers"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős"
-          ],
-          "matched_repos": [
-            "hypercube-w4-single-edge-q5",
-            "all-r-lorentz-kkt-hamming-turan",
-            "erdos-36-minimum-overlap",
-            "kneser-xor-power-cliques",
-            "paper134-walled-brauer-classification-npt-bound-entanglement",
-            "hypercube-single-vertex-conj95-disproof"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 74
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000075",
-          "title": "Nested Triple-Kraft Potential, Closure Soundness, and 3-Value Pruning for Comparator Networks",
-          "arxiv_cats": [
-            "math.CO",
-            "cs.CC",
-            "cs.DS"
-          ],
-          "repository": "totomanov/sortforge",
-          "trust": "high",
-          "published_at": "2026-12-08T22:44:25Z",
-          "abstract": "Pure core Lean 4 formalization (zero external dependencies, zero sorry) of the nested binary-rounded Triple-Kraft potential Phi3 and wire-permuting probe pruning for comparator networks. Establishes: (1) unconditional monotonicity of Phi3 under every non-degenerate comparator ste",
-          "theorem_names": [
-            "TripleKraft.phi3_fstep3_mono",
-            "TripleKraft.phi3_runF3_mono",
-            "TripleKraft.runF3_realizable",
-            "TripleKraft.phi3_goal_le",
-            "TripleKraft.closure3_sound",
-            "TripleKraft.phi3_p3_bound"
-          ],
-          "domains": [
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "np"
-          ],
-          "matched_repos": [
-            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
-            "ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4",
-            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
-            "jrs-antidistinguishability-all-n",
-            "ym-d4-zero-margin-osrp-m34-8p8x-direct-1p22e5-su17dk-bbg0605-L10-mc",
-            "classical-lie-gauge-matching-chasm"
-          ],
-          "top_repo_score": 9,
-          "priority_score": 77
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000048",
-          "title": "Fractional illumination and the optimal exponential rate in Hadwiger's covering conjecture",
-          "arxiv_cats": [
-            "math.MG",
-            "math.CO"
-          ],
-          "repository": "egor1729/hadwiger-lean",
-          "trust": "high",
-          "published_at": "2026-12-08T22:30:11Z",
-          "abstract": "Every convex body with nonempty interior in d-dimensional Euclidean space, d ≥ 1, has fractional illumination number at most 2^d, with equality exactly for parallelotopes. This proves Naszódi's 2009 conjecture together with its equality case. For all sufficiently large d, every s",
-          "theorem_names": [
-            "HadwigerChallenge.fractionalIlluminationNumber_le_and_eq_iff",
-            "HadwigerChallenge.eventually_worstCaseCoveringNumber_le",
-            "HadwigerChallenge.eventually_worstCaseCoveringNumber_rate"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "hall",
-            "ring"
-          ],
-          "matched_repos": [
-            "convex-body-affine-volume-geometry",
-            "paper133-hadwiger-4d-polytopes-and-shadow-peeling",
-            "jsp-000935-euclidean-partition",
-            "all-r-lorentz-kkt-hamming-turan",
-            "deterministic-dlp-optimal-collision-potentials-and-newton-filtering",
-            "heisenberg-large-davenport"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000074",
-          "title": "OEIS A229232 Conjectures 4 and 5 (Primitive Circular Permutations of Finite Fields)",
-          "arxiv_cats": [
-            "math.NT",
-            "math.CO"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-08T22:17:20Z",
-          "abstract": "Formal Lean 4 proof of Zhi-Wei Sun's finite-field circular permutation conjectures (`OeisA229232.conjecture_4` and `OeisA229232.conjecture_5` in google-deepmind/formal-conjectures), formalizing Sai Smaran S B's proof (`hexagon:2611.01223v1`). Proves that for every finite field F ",
-          "theorem_names": [
-            "OeisA229232.conjecture_4",
-            "OeisA229232.conjecture_5"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic",
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "erdős",
-            "expander",
-            "prime",
-            "sieve"
-          ],
-          "matched_repos": [
-            "analytic-multiplicative-sieve-diophantine-geometry",
-            "chiral-curvature-rectification-weyl-heisenberg-sylvester-jacobi",
-            "jsp-001003-sums-of-products",
-            "all-r-lorentz-kkt-hamming-turan",
-            "alon-tarsi-short-cycle-cover",
-            "direct-sum-spectral-fanout-memory-v2"
-          ],
-          "top_repo_score": 11,
-          "priority_score": 110
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000073",
-          "title": "Proof of Chen's Conjecture on Additive Complements (Erdős Problem 785)",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-08T21:54:33Z",
-          "abstract": "Unconditional Lean 4 proof of Erdos785.erdos_785.variants.chen_conjecture from google-deepmind/formal-conjectures, establishing that for infinite sets of positive integers A and B forming an additive complement with limsup A(x)B(x)/x < 3/2, the excess A(x)B(x) - x diverges to inf",
-          "theorem_names": [
-            "Erdos785.erdos_785.variants.chen_conjecture"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős"
-          ],
-          "matched_repos": [
-            "erdos-791-additive-2-bases",
-            "erdos-222-two-squares-gap-barriers",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-128-one-fortieth",
-            "erdos-128-sparse-halves",
-            "erdos-lovasz-tihany-4-4-alpha-3-lean4"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000072",
-          "title": "Erdős Problem 820 (Power-of-Two Upper Bound Variant)",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-08T21:34:41Z",
-          "abstract": "Formal Lean 4 proof of the power-of-two upper bound variant of Erdős Problem 820 (`Erdos820.erdos_820.variants.two_pow_upper` in google-deepmind/formal-conjectures). The compared Challenge theorem proves that there exists an unspecified positive constant c > 0 such that for every",
-          "theorem_names": [
-            "Erdos820.erdos_820.variants.two_pow_upper"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "hall",
-            "sieve"
-          ],
-          "matched_repos": [
-            "erdos-222-two-squares-gap-barriers",
-            "erdos-687-jacobsthal-sieve-barriers",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-128-one-fortieth",
-            "erdos-36-minimum-overlap",
-            "erdos-791-additive-2-bases"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000071",
-          "title": "Disproof of Fuglede's Conjecture in Dimension Two",
-          "arxiv_cats": [
-            "math.CA",
-            "math.CO",
-            "math.FA"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-08T21:14:43Z",
-          "abstract": "Formal Lean 4 disproof of 2-dimensional Fuglede's conjecture (`Fuglede.FugledeConjecture.variants.dim_2`, establishing `¬ FugledeConjectureFor 2` in google-deepmind/formal-conjectures). The compared Challenge theorem proves `¬ FugledeConjectureFor 2`, refuting the equivalence bet",
-          "theorem_names": [
-            "Fuglede.FugledeConjecture.variants.dim_2"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "hall",
-            "ring",
-            "spectral"
-          ],
-          "matched_repos": [
-            "erdos-222-two-squares-gap-barriers",
-            "iterated-sum-product-dimension-v2",
-            "lattice-gauge-block-coercivity-v2",
-            "barba-ehlich-wojtas-orthogonal-l1-l4-duality",
-            "higher-dim-sparse-rulers",
-            "hypercube-two-parity-conjecture"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 110
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000070",
-          "title": "Green's Open Problem 15 (3-AP-Free Lipschitz Integer Graph)",
-          "arxiv_cats": [
-            "math.CO",
-            "math.NT"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-08T20:54:11Z",
-          "abstract": "Formal Lean 4 proof of Ben Green's Open Problem 15 (`Green15.green_15` in google-deepmind/formal-conjectures). The compared Challenge.lean theorem establishes the existential `∃ K : ℝ≥0, ∃ f : ℕ → ℤ, LipschitzWith K f ∧ ...` whose graph {(n, f(n))} in ℤ^2 contains no non-trivial ",
-          "theorem_names": [
-            "Green15.green_15"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "3-ap",
-            "arithmetic progression",
-            "graph",
-            "hall",
-            "lipschitz"
-          ],
-          "matched_repos": [
-            "spectral-graph-extremal-geometry",
-            "alternating-product-free-kernels",
-            "biased-graph-lorentzian-wall-chasm",
-            "finite-free-otto-villani",
-            "gauge-baryonic-graph-chasm",
-            "graph-operator-snf-duality-v2"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 89
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000069",
-          "title": "Period lambda(k) modulo k for integer sequences with e.g.f. G(exp(x) - 1): conjectures of P. Bala in OEIS A004123 and A301921",
-          "arxiv_cats": [
-            "math.NT",
-            "math.CO"
-          ],
-          "repository": "QuantQJ/palomar-oeis-a004123-a301921",
-          "trust": "high",
-          "published_at": "2026-12-08T20:31:12Z",
-          "abstract": "Let G be a power series with integer coefficients and a(n) = n! [x^n] G(exp(x) - 1). The formalization proves that for every integer k >= 1, a(n + lambda(k)) == a(n) (mod k) for all n >= e(k), where lambda(k) is the exponent of the group of units of Z/kZ (the Carmichael function,",
-          "theorem_names": [
-            "OeisA004123A301921.general",
-            "OeisA004123A301921.a004123_exists",
-            "OeisA004123A301921.a004123_periodic",
-            "OeisA004123A301921.a301921_exists",
-            "OeisA004123A301921.a301921_periodic"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "artin",
-            "continued fraction",
-            "group",
-            "prime"
-          ],
-          "matched_repos": [
-            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
-            "affine-subspace-exact-q8",
-            "jrs-antidistinguishability-all-n",
-            "respaldo-riemann-prime-resolvent",
-            "d4-ym-magic-isotropic-lambda",
-            "erdos-222-two-squares-gap-barriers"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 89
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000068",
-          "title": "OEIS A394429: the map x -> A257850(x) + A257297(x) has infinitely many cycles of each exact length 7 to 12",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "QuantQJ/palomar-oeis-a394429",
-          "trust": "high",
-          "published_at": "2026-12-08T20:07:48Z",
-          "abstract": "Let F(x) = A257850(x) + A257297(x) = floor(x/10) * (x mod 10) + (initial digit of x) * (x with its initial digit removed), in base 10; OEIS A394429 lists the minima of the cycles of F. The entry records infinitely many m-cycles for m < 7 and asks \"Are there any longer cycles?\". T",
-          "theorem_names": [
-            "OeisA394429.lengths7To12"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "artin"
-          ],
-          "matched_repos": [
-            "number-theory-explicit-envelopes",
-            "erdos-36-minimum-overlap",
-            "heat-kernel-induced-gravity-v2",
-            "many-body-filling-soft-spectral-leakage-v2",
-            "submodular-base-polytope-geometry"
-          ],
-          "top_repo_score": 6,
-          "priority_score": 68
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000067",
-          "title": "Green's Open Problem 25 (Upper Bound)",
-          "arxiv_cats": [
-            "math.CO",
-            "math.NT"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-08T19:40:31Z",
-          "abstract": "Formal Lean 4 proof of the upper bound part of Ben Green's Open Problem 25 (`Green25.green_25.upper` in google-deepmind/formal-conjectures) with the explicit witness k(N) = ceil(N^(23/40)) = o(N / log N). The compared theorem establishes `¬ ∀ᶠ N, Property25 (k N) N` — i.e., that ",
-          "theorem_names": [
-            "Green25.green_25.upper"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "coloring",
-            "erdős",
-            "ring"
-          ],
-          "matched_repos": [
-            "erdos-19-efl-linear-colorings",
-            "freiman-lev-restricted-sumsets",
-            "green-problem-22-certified-ramsey-v2",
-            "deterministic-linear-mst-geometric-certificates-and-fredman-sharp-bounds",
-            "erdos-911-size-ramsey-barriers",
-            "jsp-000935-euclidean-partition"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000066",
-          "title": "Erdős Problem 21: exact value f(3) = 6",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "Inaccessible-Aleph/erdos-21-proofs",
-          "trust": "high",
-          "published_at": "2026-12-08T18:58:48Z",
-          "abstract": "Proves f(3) = 6 (Tripathi, 2014), where for n ≥ 1, f(n) is the minimum cardinality of an n-uniform intersecting family F of finite sets of natural numbers with covering (transversal) number n (every finite set S with |S| ≤ n - 1 is disjoint from some member of F). For n = 3, the ",
-          "theorem_names": [
-            "Erdos21.erdos_21.variants.f_three"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "ring"
-          ],
-          "matched_repos": [
-            "erdos-36-minimum-overlap",
-            "erdos-128-one-fortieth",
-            "erdos-723-projective-plane-kernels",
-            "one-amos-three-sites-v2",
-            "erdos-1033-triangle-degree-sum",
-            "erdos-107-happy-ending-chirotope-barriers"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000065",
-          "title": "An upper bound of exp(O(n²/log n)) on the number of Hadamard matrices",
-          "arxiv_cats": [
-            "math.CO",
-            "math.MG"
-          ],
-          "repository": "benblackthorn/formalizations",
-          "trust": "high",
-          "published_at": "2026-12-08T18:52:29Z",
-          "abstract": "The number of labelled Hadamard matrices of order n is at most exp(O(n²/log n)). The same rate bounds the number of t × n integer matrices, t ≤ n, with a prescribed Gram matrix and with each row of squared norm at most K²n, for fixed K ≥ 1. Single-scale bounds on the logarithmic ",
-          "theorem_names": [
-            "HadamardCount.Counting.single_scale_bound",
-            "HadamardCount.Counting.multiscale_bound",
-            "HadamardCount.Counting.butson_cyclotomic_bound",
-            "HadamardCount.Sharpness.singular_gram_lower_bound",
-            "HadamardCount.Sharpness.trace_cap_lower_bound",
-            "HadamardCount.PartialHadamard.partial_hadamard_count"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic",
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "cyclotomic",
-            "hadamard",
-            "matrix",
-            "trace"
-          ],
-          "matched_repos": [
-            "noncommutative-trace-operator-mean-geometry",
-            "ym-multiscale-rg-gap",
-            "all-r-lorentz-kkt-hamming-turan",
-            "cyclotomic-galois-equiangular-lines",
-            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
-            "matrix-logdet-means-resolvent-perron"
-          ],
-          "top_repo_score": 9,
-          "priority_score": 92
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000064",
-          "title": "OEIS A091984: under the Riemann hypothesis, the one-step gap between the li and pi orbits fails at n = 88",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "Dominik-O22/oeis-a091984",
-          "trust": "high",
-          "published_at": "2026-12-08T18:32:45Z",
-          "abstract": "Start at 10^n and iterate x -> pi(x), the prime-counting function, until the orbit reaches 0. Separately iterate x -> floor(li x), with 1 -> 0, until it reaches 0. A comment on OEIS A091984 (the number of steps of the li recurrence) asks whether the li orbit always takes exactly ",
-          "theorem_names": [
-            "A091984.not_main_of_schoenfeldPsi",
-            "A091984.not_main_of_riemannHypothesis",
-            "A091984.liStep_iterate_54_ne_zero",
-            "A091984.primeCounting_iterate_53_of_riemannHypothesis",
-            "A091984.not_gap_88_of_riemannHypothesis"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "prime",
-            "riemann"
-          ],
-          "matched_repos": [
-            "respaldo-riemann-prime-resolvent",
-            "row-sums-method-not-theorem-v2",
-            "one-amos-three-sites-v2",
-            "dobrushin-ising-quasilocal-state-v2",
-            "erdos-222-two-squares-gap-barriers",
-            "recurrence-amos-fh-2d-lgt-v2"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000063",
-          "title": "Bruck loops with abelian inner mapping groups: a short proof",
-          "arxiv_cats": [
-            "math.GR"
-          ],
-          "repository": "nasqret/bruck-palomar",
-          "trust": "high",
-          "published_at": "2026-12-08T18:12:51Z",
-          "abstract": "A Lean formalization of the Phillips--Stanovsky theorem that an arbitrary left Bruck loop with abelian full inner mapping group has an abelian group quotient by its full center, hence central nilpotency class at most two. The development follows a short displacement proof and als",
-          "theorem_names": [
-            "Bruck.Loop.bruck_aim_class_at_most_two",
-            "Bruck.Loop.bruck_central_left_inner_class_at_most_two",
-            "Bruck.Loop.project_eq_one_iff",
-            "Bruck.Loop.project_surjective",
-            "Bruck.Loop.lip",
-            "Bruck.Loop.lip'"
-          ],
-          "domains": [
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "group"
-          ],
-          "matched_repos": [
-            "affine-subspace-quotient-l1-proj-jbs-c56",
-            "erdos-128-one-fortieth",
-            "one-amos-three-sites-v2",
-            "alon-tarsi-short-cycle-cover",
-            "erdos-396-kummer-carry-divisibility",
-            "erdos86-c4-full-q4"
-          ],
-          "top_repo_score": 6,
-          "priority_score": 68
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000062",
-          "title": "Kourovka problem 20.52, a partial result: |G| - k(G) = 16 * 2^(3^r - 1) for groups of odd order",
-          "arxiv_cats": [
-            "math.GR"
-          ],
-          "repository": "arielbenavi/kourovka-20-52",
-          "trust": "high",
-          "published_at": "2026-12-08T17:40:53Z",
-          "abstract": "A partial result on problem 20.52 of the Kourovka Notebook (D. MacHale). For a finite group G of odd order, |G| - k(G) is a multiple of 16, where k(G) is the number of conjugacy classes (Burnside). The problem asks whether every multiple 16m, m > 0, is attained by a non-abelian g",
-          "theorem_names": [
-            "Kourovka2052.kourovka_20_52_family"
-          ],
-          "domains": [
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "group"
-          ],
-          "matched_repos": [
-            "complex-seidel-congruence-classes",
-            "sharp-costs-semigroups-forgotten-order-v2",
-            "affine-subspace-odd-half-barrier",
-            "affine-subspace-quotient-l1-proj-jbs-c56",
-            "clifford-odd-spectral-localiser",
-            "gns-reflection-quotient-v2"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 71
         }
       ]
     },
@@ -3753,86 +3771,86 @@
       "formal_papers_has_yaml": true,
       "formal_papers_commits": [
         {
-          "sha": "b2c4f738f3",
-          "date": "2026-12-09T02:29:27",
-          "message": "docs(PaperLib): fix dangling declaration names in module docstrings (#47)"
+          "sha": "bf097988e0",
+          "date": "2026-12-09T15:37:06",
+          "message": "scripts: add period_ci.py helper and unit tests for period repository CI"
         },
         {
-          "sha": "f087e7af03",
-          "date": "2026-12-09T00:58:36",
-          "message": "Add PDF locations for 37 PaperLib items (#46)"
+          "sha": "2f7ec71040",
+          "date": "2026-12-09T14:43:22",
+          "message": "Fix verified citations in active PaperLib JSONL"
         },
         {
-          "sha": "1109232f84",
-          "date": "2026-12-09T00:56:53",
-          "message": "Discharge/nikoghosyan cycle domination (#38)"
+          "sha": "49b5d41e2a",
+          "date": "2026-12-09T14:55:22",
+          "message": "PaperLib: prove the Murphy-Petridis-Pham-Rudnev-Stevens arbitrary-field 7/3 isosceles bound and discharge murp"
         },
         {
-          "sha": "c563da3cfb",
-          "date": "2026-12-09T00:47:53",
-          "message": "feat(PaperLib): prove Pisot Substitution Conjecture and discharge Barge-Diamond"
+          "sha": "874c70ba2d",
+          "date": "2026-12-09T09:11:42",
+          "message": "feat(github): add formalization request template"
         },
         {
-          "sha": "1f9698d635",
-          "date": "2026-12-09T00:46:01",
-          "message": "PaperLib: Laver's theorem (σ-scattered linear orders are bqo) and Fraïssé's conjecture (#7)"
+          "sha": "b8c84b7a94",
+          "date": "2026-12-09T13:11:35",
+          "message": "fix(ci): ratchet bisect_collisions in pre_commit.py instead of silently hiding new collisions"
         },
         {
-          "sha": "a93522182f",
-          "date": "2026-12-09T00:37:43",
-          "message": "PaperLib: prove Blass–Hirst–Simpson (ω+1)-jump upper bound and discharge blassHirstSimpson_omegaPlusOne_upperB"
+          "sha": "5db6070952",
+          "date": "2026-12-09T08:41:49",
+          "message": "fix(annotations): strip legacy non-HTTP(S) object URIs across PaperLib"
         },
         {
-          "sha": "f8520f55e2",
-          "date": "2026-12-09T00:29:40",
-          "message": "PaperLib: prove Haviv–Regev L2 universal discretization and discharge haviv_regev_orthonormal_l2_discretizatio"
+          "sha": "64ec3d3ea2",
+          "date": "2026-12-09T08:44:09",
+          "message": "PaperLib/SetTheory/Pcf: discharge shelah_cof_countableSubsetPoset_le_succ_of_ssh under SSH (stacked on #44) (#"
         },
         {
-          "sha": "fa30c2d3c0",
-          "date": "2026-12-09T00:21:28",
-          "message": "PaperLib: prove Thomassen's modulo-2k factor theorem and discharge exists_subgraph_degree_modEq_of_isEdgeConne"
+          "sha": "7715d50851",
+          "date": "2026-12-09T08:29:41",
+          "message": "scripts: add open_claims.py and `search_paper_lib.py --claims` (#48)"
         }
       ],
       "formal_conjectures_commits": [
         {
-          "sha": "201c9bd9bc",
-          "date": "2026-12-09T05:31:35",
-          "message": "test(ErdosProblems/1052): prove isUnitaryPerfect_87360 inline (#9640)"
+          "sha": "9ca513b1ae",
+          "date": "2026-12-09T14:09:35",
+          "message": "feat(ErdosProblems/1213): link Palomar-verified Lean proof of `hegyvari` (#9668)"
         },
         {
-          "sha": "fe12b36389",
-          "date": "2026-12-09T05:27:50",
-          "message": "feat(Wikipedia/MinimalPrime): prove minimal_primes_finite_in_every_base (#9701)"
+          "sha": "9c853a1435",
+          "date": "2026-12-09T14:09:30",
+          "message": "feat(ErdosProblems/1051): link Palomar-verified Lean proof of `rapid_growth` (#9667)"
         },
         {
-          "sha": "229a18e3ce",
-          "date": "2026-12-09T04:06:44",
-          "message": "chore(Wikipedia/MeanValueProblem, ErdosProblems/757): drop unused binders (#9468)"
+          "sha": "cf172be084",
+          "date": "2026-12-09T14:09:26",
+          "message": "feat(ErdosProblems/1023): link Palomar-verified Lean proofs of `erdos_kleitman` and `hunter` (#9666)"
         },
         {
-          "sha": "bac2f2e748",
-          "date": "2026-12-09T02:46:39",
-          "message": "feat(OpenQuantumProblems/36): composition of decoherence functionals (#9206)"
+          "sha": "1ecca4446d",
+          "date": "2026-12-09T14:09:21",
+          "message": "feat(ErdosProblems/1026): link Palomar-verified Lean proofs of `erdos_1026` and 3 variants (#9665)"
         },
         {
-          "sha": "03f17456cc",
-          "date": "2026-12-09T01:03:11",
-          "message": "feat(ErdosProblems/919): add Erdős Problem 919 (#7250)"
+          "sha": "88a83fc129",
+          "date": "2026-12-09T14:09:16",
+          "message": "feat(ErdosProblems/667): link Palomar-verified Lean proof of `ramsey_bounds` (#9664)"
         },
         {
-          "sha": "c093f8ee63",
-          "date": "2026-12-09T01:03:08",
-          "message": "feat(Arxiv/2507.17780): link Lean certificate for TxGraffiti Conjecture 2 (#7252)"
+          "sha": "74f2908f13",
+          "date": "2026-12-09T14:09:11",
+          "message": "feat(ErdosProblems/1037): link Palomar-verified Lean proof of `cambie_chan_hunter` (#9663)"
         },
         {
-          "sha": "dd153c11a9",
-          "date": "2026-12-09T01:03:05",
-          "message": "feat(OEIS): link Lean proof for A002454 (#7672)"
+          "sha": "c465280d8a",
+          "date": "2026-12-09T14:09:06",
+          "message": "feat(ErdosProblems/191): link Palomar-verified Lean proof of `three_colours` (#9662)"
         },
         {
-          "sha": "06ce635ae7",
-          "date": "2026-12-09T01:03:01",
-          "message": "feat(ErdosProblems/1118): add Erdős Problem 1118 (#7686)"
+          "sha": "2c5520135e",
+          "date": "2026-12-09T14:09:02",
+          "message": "feat(ErdosProblems/1008): link Palomar-verified Lean proofs of `three_quarters` and `lower_bound` (#9661)"
         }
       ]
     }
@@ -3861,9 +3879,9 @@
         "recht-re-degree-6-7-upper-refutation",
         "lean-transfer-matrix",
         "orth-matrix-rep-phase-transition",
+        "recht-re-upper-threshold-m6-bargmann-galois-fourier",
         "matrix-isoperimetry-block-zeno-v2",
-        "matrix-logdet-means-resolvent-perron",
-        "kneser-xor-power-cliques"
+        "matrix-logdet-means-resolvent-perron"
       ],
       "top_repo_score": 8,
       "priority_score": 104
