@@ -1,29 +1,29 @@
 {
-  "updated_utc": "2026-12-09T04:51:38Z",
-  "cycle": 41,
+  "updated_utc": "2026-12-09T05:31:03Z",
+  "cycle": 42,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
-      "generated_at": "2026-12-09T01:45:20.207470+00:00",
-      "total_theorems": 1213796,
-      "total_definitions": 293947,
-      "total_edges": 24308478,
+      "generated_at": "2026-12-09T04:45:52.378876+00:00",
+      "total_theorems": 1214635,
+      "total_definitions": 293998,
+      "total_edges": 24312213,
       "environments": [
-        {
-          "dir": "0df444a",
-          "toolchain": "leanprover/lean4:v4.33.1",
-          "theorems": 1176840,
-          "definitions": 287015,
-          "solutions": 1202536,
-          "edges": 24131154
-        },
         {
           "dir": "c5ea003",
           "toolchain": "leanprover/lean4:v4.30.0",
           "theorems": 17273,
           "definitions": 6070,
-          "solutions": 17780,
-          "edges": 123356
+          "solutions": 17786,
+          "edges": 123363
+        },
+        {
+          "dir": "0df444a",
+          "toolchain": "leanprover/lean4:v4.33.1",
+          "theorems": 1177679,
+          "definitions": 287066,
+          "solutions": 1204229,
+          "edges": 24134882
         },
         {
           "dir": "777aaa6",
@@ -43,10 +43,93 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2383,
-        "projects": 1796
+        "results": 2385,
+        "projects": 1798
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000016",
+          "title": "The Thermodynamic Cost of Heredity",
+          "arxiv_cats": [
+            "q-bio.PE",
+            "cond-mat.stat-mech",
+            "physics.bio-ph",
+            "q-bio.MN"
+          ],
+          "repository": "lixiviant-ai/palomar-the-thermodynamic-cost-of-heredity",
+          "trust": "high",
+          "published_at": "2026-12-09T05:21:10Z",
+          "abstract": "Building on the compositional genomes proposed by Segré, Ben-Eli and Lancet (2000), we ask when copying a sequence costs less free energy than passing the same information through molecular composition over successive divisions. This Lean package proves 101 results that bound the",
+          "theorem_names": [
+            "HeredityCost.birth_balance",
+            "HeredityCost.pairIn_balance",
+            "HeredityCost.mirror_balance",
+            "HeredityCost.incorporation_balance",
+            "HeredityCost.hydrolysis_balance",
+            "HeredityCost.cycle_ratio_product"
+          ],
+          "domains": [
+            "yang_mills_lattice_qft",
+            "analytic_number_theory_arithmetic",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "artin",
+            "catalytic",
+            "entropy",
+            "information",
+            "np",
+            "polymer",
+            "rack",
+            "trace"
+          ],
+          "matched_repos": [
+            "alternating-product-free-kernels",
+            "chromatic-ceilings-detailed-balance-chiral-rectification",
+            "d4-ym-reflection-positivity-static-quark-potential-and-mass-gap",
+            "direct-sum-spectral-fanout-memory-v2",
+            "four-level-inverse-commutator-cost-v2",
+            "iterated-sum-product-dimension-v2"
+          ],
+          "top_repo_score": 14,
+          "priority_score": 125
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000015",
+          "title": "Definability of the Turing jump",
+          "arxiv_cats": [
+            "math.LO"
+          ],
+          "repository": "deancureton/TuringJump",
+          "trust": "high",
+          "published_at": "2026-12-09T04:58:54Z",
+          "abstract": "A Lean 4 formalization of Shore and Slaman's theorem that the Turing jump is definable without parameters in the partial order of classical set Turing degrees. The development constructs a fixed binary first-order formula in the language of order and proves that it defines the gr",
+          "theorem_names": [
+            "TuringJump.ClassicalDegree.shore_slaman_jump_definable",
+            "TuringJump.SetReducible.jump"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "graph",
+            "ring"
+          ],
+          "matched_repos": [
+            "jsp-000853-set-mappings",
+            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+            "all-r-lorentz-kkt-hamming-turan",
+            "biased-graph-lorentzian-wall-chasm",
+            "classical-lie-gauge-matching-chasm",
+            "graph-operator-snf-duality-v2"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 89
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-09-000014",
@@ -1416,80 +1499,6 @@
           ],
           "top_repo_score": 10,
           "priority_score": 65
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000057",
-          "title": "Erdős Problem 935, parts (i) and (iii), from the abc conjecture",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "max-otc/crx-erdos-935",
-          "trust": "high",
-          "published_at": "2026-12-08T16:09:22Z",
-          "abstract": "A Lean 4 proof that the abc conjecture, in the form ABC.abc of formal-conjectures, implies parts (i) and (iii) of Erdős Problem 935 in their formal-conjectures form. With Q₂ the powerful part of an integer: for every ε > 0 and ℓ ≥ 1, Q₂(n(n+1)⋯(n+ℓ)) < n^(2+ε) for all large n; an",
-          "theorem_names": [
-            "Erdos935.erdos_935.parts.i_of_abc",
-            "Erdos935.erdos_935.parts.iii_of_abc"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "abc",
-            "erdos",
-            "erdős"
-          ],
-          "matched_repos": [
-            "erdos-128-one-fortieth",
-            "erdos-12-divisibility-barriers",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-36-minimum-overlap",
-            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
-            "erdos-lovasz-tihany-4-5-alpha-3-lean4"
-          ],
-          "top_repo_score": 11,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-08-000056",
-          "title": "OEIS A000224: solved cases of Ordowski's conjecture on the number of squares mod n",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "liuhua3251/oeis-a000224-ordowski",
-          "trust": "high",
-          "published_at": "2026-12-08T15:52:22Z",
-          "abstract": "A complete Lean 4 / Mathlib proof of seven statements about a(n), the number of squares modulo n (OEIS A000224): the counting definition a(n) and the general conjecture come from google-deepmind/formal-conjectures, and the seven compared theorem statements are recorded in liuhua3",
-          "theorem_names": [
-            "OeisA224.a_prime",
-            "OeisA224.a_prime_pow",
-            "OeisA224.a_two_pow",
-            "OeisA224.conjecture.variants.odd_prime",
-            "OeisA224.conjecture.variants.even",
-            "OeisA224.conjecture.variants.prime_pow"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "group",
-            "prime",
-            "ring"
-          ],
-          "matched_repos": [
-            "erdos-222-two-squares-gap-barriers",
-            "affine-subspace-even-quadratic",
-            "complex-seidel-congruence-classes",
-            "exact-complete-carlen-maas-depolarizing",
-            "jsp-001003-sums-of-products",
-            "respaldo-riemann-prime-resolvent"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 95
         }
       ]
     },

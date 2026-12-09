@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #41
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #42
 
-- **Updated (UTC):** `2026-12-09T04:51:38Z`
+- **Updated (UTC):** `2026-12-09T05:31:03Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -8,8 +8,8 @@
 | Platform | Scale | Snapshot / Freshness | Role for MSI / `pc-main` / `lenovo-ym` |
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
-| **Prove2Me / Formalpedia** | `1,213,796` thms / `293,947` defs / `24,308,478` edges | `2026-12-09T01:45:20.207470+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,383` results across `1,796` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Prove2Me / Formalpedia** | `1,214,635` thms / `293,998` defs / `24,312,213` edges | `2026-12-09T04:45:52.378876+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
+| **Palomar Registry** | `2,385` results across `1,798` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-09` | `PALOMAR-2026-12-09-000016` | `high` | `alternating-product-free-kernels`, `chromatic-ceilings-detailed-balance-chiral-rectification`, `d4-ym-reflection-positivity-static-quark-potential-and-mass-gap` | The Thermodynamic Cost of Heredity |
+| `2026-12-09` | `PALOMAR-2026-12-09-000015` | `high` | `jsp-000853-set-mappings`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `all-r-lorentz-kkt-hamming-turan` | Definability of the Turing jump |
 | `2026-12-09` | `PALOMAR-2026-12-09-000014` | `high` | `erdos-101-four-collinear-barriers`, `erdos-1-sum-distinct-n9`, `erdos-107-happy-ending-chirotope-barriers` | Erdős Problem 885 (negative answer) from a uniform bound for points on curves of genu |
 | `2026-12-09` | `PALOMAR-2026-12-09-000013` | `high` | `erdos-101-four-collinear-barriers`, `erdos-1-sum-distinct-n9`, `erdos-1033-triangle-degree-sum` | Erdős Problem 324 from the four-term n-conjecture |
 | `2026-12-09` | `PALOMAR-2026-12-09-000012` | `high` | `erdos-687-jacobsthal-sieve-barriers`, `analytic-multiplicative-sieve-diophantine-geometry`, `erdos-128-one-fortieth` | Erdős Problem 372: infinitely many n with P(n) > P(n+1) > P(n+2), an elementary proof |
@@ -30,8 +32,6 @@
 | `2026-12-09` | `PALOMAR-2026-12-09-000004` | `high` | `erdos-1056-factorial-block-products`, `quantum-k-polynomial-confinement`, `erdos-1033-triangle-degree-sum` | Erdős Problem 367: exponents for products of r-full parts |
 | `2026-12-09` | `PALOMAR-2026-12-09-000003` | `high` | `erdos-lovasz-tihany-4-4-alpha-3-lean4`, `erdos-lovasz-tihany-4-5-alpha-3-lean4`, `erdos-107-happy-ending-chirotope-barriers` | erdos264-lean4-proof |
 | `2026-12-09` | `PALOMAR-2026-12-09-000002` | `high` | `permanent-determinant-tensor-rank-chasm`, `c89c-ramsey-k6-bilinear-refinement`, `discrete-integral-hardy-carleman-hilbert-opial-geometry` | Two-Term vs. Three-Term Balanced-Trace Separation in a Valid Linearly Independent <3, |
-| `2026-12-09` | `PALOMAR-2026-11-23-000023` | `high` | `erdos-687-jacobsthal-sieve-barriers`, `erdos-101-four-collinear-barriers`, `erdos-128-one-fortieth` | Carmichael's Totient Conjecture: Kernel-Verified 10^10,119 Lower Bound, 10^-5,059 Den |
-| `2026-12-09` | `PALOMAR-2026-12-09-000001` | `high` | `erdos-36-minimum-overlap`, `erdos-396-kummer-carry-divisibility`, `erdos-170-autocorrelation` | A Certified Upper Bound of 0.380855628332898537 for Erdős's Minimum Overlap Problem ( |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
