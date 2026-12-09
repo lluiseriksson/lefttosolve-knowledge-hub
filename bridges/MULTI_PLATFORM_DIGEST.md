@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #46
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #47
 
-- **Updated (UTC):** `2026-12-09T17:29:22Z`
+- **Updated (UTC):** `2026-12-09T18:07:16Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,221,669` thms / `294,780` defs / `24,327,160` edges | `2026-12-09T16:45:16.161537+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,415` results across `1,818` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,417` results across `1,820` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-09` | `PALOMAR-2026-12-09-000048` | `high` | `psd-graph-positivity-clifford-chasm`, `spectral-graph-extremal-geometry`, `biased-graph-lorentzian-wall-chasm` | The Holroyd–Talbot star bound for spiders of arbitrary arm lengths |
+| `2026-12-09` | `PALOMAR-2026-12-09-000047` | `high` | `graph-slepian-area-laws`, `biased-graph-lorentzian-wall-chasm`, `graph-operator-snf-duality-v2` | The hypergraph removal lemma |
 | `2026-12-09` | `PALOMAR-2026-12-09-000046` | `high` | `alternating-product-free-kernels`, `sharp-costs-semigroups-forgotten-order-v2`, `unitary-multiplicative-finite-free-info` | A non-virtually-free group with decidable domino problem |
 | `2026-12-09` | `PALOMAR-2026-12-09-000045` | `high` | `spin-product-ising-spectral-law-frustration-collapse`, `direct-sum-spectral-fanout-memory-v2`, `strassen-spectral-profile-certificates-v2` | The stochastic corrector collapses at large copy number below the Eigen threshold qσ  |
 | `2026-12-09` | `PALOMAR-2026-12-09-000044` | `high` | `classical-lie-gauge-matching-chasm`, `all-r-lorentz-kkt-hamming-turan`, `extremal-polynomial-approximation-geometry` | Critical k = 1/2 Negative Moments, Endpoint Large Deviations, and Rational Mean Value |
@@ -30,8 +32,6 @@
 | `2026-12-09` | `PALOMAR-2026-12-09-000037` | `high` | `special-function-complete-monotonicity-geometry`, `turan-parity-cone`, `affine-subspace-even-quadratic` | Lossless Search Reductions, Layered Standardization, and Double-Deletion Monotonicity |
 | `2026-12-09` | `PALOMAR-2026-12-09-000036` | `high` | `mimo-fir-channel-mixing-calibration-v2`, `quantum-calibration-activation-v2`, `conditional-maintenance-work-v2` | Conditional two-sided ZF independence of the exact 171-state machine |
 | `2026-12-09` | `PALOMAR-2026-12-09-000035` | `high` | `plucker-grassmannian-exterior-square-two-qubit-magic`, `lean-gaussian-field`, `quantum-divergence-synchronization-dichotomy` | SignCollapse: the sign collapse and the Liouville twist for quartic Gauss sums |
-| `2026-12-09` | `PALOMAR-2026-12-09-000034` | `high` | `erdos86-c4-full-q4`, `hypercube-edge-c6-q4`, `hypercube-edge-punctured-q3` | The Holroyd–Talbot bound for spiders with three- and four-edge arms |
-| `2026-12-09` | `PALOMAR-2026-12-09-000033` | `high` | `erdos-1056-factorial-congruences`, `erdos-1056-factorial-block-products`, `erdos-107-happy-ending-chirotope-barriers` | Erdős Problem 977, factorial variant, from the abc conjecture |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 

@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-09T17:29:22Z",
-  "cycle": 46,
+  "updated_utc": "2026-12-09T18:07:16Z",
+  "cycle": 47,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,79 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2415,
-        "projects": 1818
+        "results": 2417,
+        "projects": 1820
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000048",
+          "title": "The Holroyd–Talbot star bound for spiders of arbitrary arm lengths",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "thriller1982/holroyd-talbot-general-spiders",
+          "trust": "high",
+          "published_at": "2026-12-09T17:55:14Z",
+          "abstract": "For every finite spider with arbitrary positive integral arm lengths, a preferred leaf star is maximum among intersecting families of independent sets at every non-strict Holroyd–Talbot rank.",
+          "theorem_names": [
+            "General.Palomar.graph_holroydTalbot"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "graph"
+          ],
+          "matched_repos": [
+            "psd-graph-positivity-clifford-chasm",
+            "spectral-graph-extremal-geometry",
+            "biased-graph-lorentzian-wall-chasm",
+            "gauge-baryonic-graph-chasm",
+            "graph-operator-snf-duality-v2",
+            "graph-slepian-area-laws"
+          ],
+          "top_repo_score": 9,
+          "priority_score": 77
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000047",
+          "title": "The hypergraph removal lemma",
+          "arxiv_cats": [
+            "math.CO",
+            "math.NT"
+          ],
+          "repository": "gdahia/HypergraphRemovalLemma",
+          "trust": "high",
+          "published_at": "2026-12-09T17:32:24Z",
+          "abstract": "Lean 4 formalization of the hypergraph removal lemma, following Tao's proof by a regularity lemma and a counting lemma for families of sets of maps J → V. The partite form is proved for an arbitrary family of subsets of J, with a density bound given by the Ackermann function. The",
+          "theorem_names": [
+            "HypergraphRemovalLemma.partite_hypergraph_removal'",
+            "Hypergraph.hypergraph_removal'",
+            "SimpleGraph.graph_removal'",
+            "HypergraphRemovalLemma.exists_ne_zero_injective_forall_add_nsmul_mem_of_ack_le_card'",
+            "HypergraphRemovalLemma.exists_ne_zero_forall_add_mul_mem_of_ack_le'",
+            "HypergraphRemovalLemma.exists_ne_zero_injOn_forall_add_smul_mem_of_ack_le_card'"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "graph",
+            "hypergraph"
+          ],
+          "matched_repos": [
+            "graph-slepian-area-laws",
+            "biased-graph-lorentzian-wall-chasm",
+            "graph-operator-snf-duality-v2",
+            "grid-nogo-combinatorial-certificates-v2",
+            "psd-graph-positivity-clifford-chasm",
+            "spectral-graph-extremal-geometry"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 74
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-09-000046",
@@ -1452,72 +1521,6 @@
           ],
           "top_repo_score": 8,
           "priority_score": 89
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000009",
-          "title": "Reed's Conjecture for Δ = 6 and ω = 2",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-09T03:05:42Z",
-          "abstract": "Formal Lean 4 proof of the Δ = 6, ω = 2 case of Reed's omega, delta, and chi conjecture (`ReedOmegaDeltaChi.reed_conjecture_Δ_6_ω_2` in google-deepmind/formal-conjectures). Shows every triangle-free graph of maximum degree 6 is 5-colorable, formalizing Gaël Meloux's elementary od",
-          "theorem_names": [
-            "ReedOmegaDeltaChi.reed_conjecture_Δ_6_ω_2"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "graph"
-          ],
-          "matched_repos": [
-            "lovasz-theta-triangle-free-thresholds",
-            "erdos-1033-triangle-degree-sum",
-            "jsp-000768-triangle-free-indep",
-            "biased-graph-lorentzian-wall-chasm",
-            "gauge-baryonic-graph-chasm",
-            "psd-graph-positivity-clifford-chasm"
-          ],
-          "top_repo_score": 13,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000008",
-          "title": "Erdős Problem 996 (Disproof)",
-          "arxiv_cats": [
-            "math.CA",
-            "math.PR"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-09T02:54:12Z",
-          "abstract": "Formal Lean 4 disproof of Erdős Problem 996 (`Erdos996.erdos_996` in google-deepmind/formal-conjectures). Constructs an explicit L² function on AddCircle 1 as a super-exponentially sparse series of dyadic spike blocks and an explicit lacunary sequence `lacSeq` whose Fourier appro",
-          "theorem_names": [
-            "Erdos996.erdos_996"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "fourier"
-          ],
-          "matched_repos": [
-            "erdos-128-sparse-halves",
-            "erdos-170-sparse-rulers",
-            "erdos791-fourier-bochner-hbases",
-            "erdos-1033-triangle-degree-sum",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-128-one-fortieth"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
         }
       ]
     },
@@ -3806,44 +3809,44 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "1390de3fce",
+          "date": "2026-12-09T14:10:39",
+          "message": "feat(ErdosProblems/372): link Palomar formal proof of erdos_372 (#9910)"
+        },
+        {
+          "sha": "204c935356",
+          "date": "2026-12-09T14:10:32",
+          "message": "feat(ErdosProblems/1218): link Palomar proof for same_first_target variant (#9792)"
+        },
+        {
+          "sha": "91968d4080",
+          "date": "2026-12-09T14:10:28",
+          "message": "feat(ErdosProblems/21): link Palomar proof for `erdos_21.variants.lower` (#9695)"
+        },
+        {
+          "sha": "543357b78a",
+          "date": "2026-12-09T14:10:23",
+          "message": "feat(GreensOpenProblems/14): link Lean proof of W_3_9 : W 3 9 = 77 (#9694)"
+        },
+        {
+          "sha": "8fe2e69a34",
+          "date": "2026-12-09T14:10:17",
+          "message": "feat(Wikipedia/KeithNumber): link Palomar-verified Lean proof of `klazar_luca_keith_counting_bound` (#9677)"
+        },
+        {
+          "sha": "90806e783e",
+          "date": "2026-12-09T14:10:13",
+          "message": "feat(GreensOpenProblems/43): link Palomar-verified Lean proof of `general_exponent_lt_half` (#9676)"
+        },
+        {
+          "sha": "e8f4245023",
+          "date": "2026-12-09T14:10:07",
+          "message": "feat(ErdosProblems/1109): link Palomar-verified Lean proofs of `erdos_sarkozy_lower` and `erdos_sarkozy_upper`"
+        },
+        {
           "sha": "0b09c7d85f",
           "date": "2026-12-09T14:10:03",
           "message": "feat(ErdosProblems/785): link Palomar-verified Lean proofs of `danzer` and `chen_fang_sharp` (#9674)"
-        },
-        {
-          "sha": "8585171f16",
-          "date": "2026-12-09T14:09:58",
-          "message": "feat(ErdosProblems/1000): link Palomar-verified Lean proofs of 3 variants (#9673)"
-        },
-        {
-          "sha": "b3a98a902f",
-          "date": "2026-12-09T14:09:53",
-          "message": "feat(ErdosProblems/1057): link Palomar-verified Lean proof of `upper_bound` (#9672)"
-        },
-        {
-          "sha": "45c6bfd914",
-          "date": "2026-12-09T14:09:49",
-          "message": "feat(ErdosProblems/399): link Palomar-verified Lean proofs of `sum_two_squares` and `pollack_shapiro` (#9671)"
-        },
-        {
-          "sha": "3c524252bc",
-          "date": "2026-12-09T14:09:44",
-          "message": "feat(ErdosProblems/5): link Palomar-verified Lean proof of `westzynthius` (#9670)"
-        },
-        {
-          "sha": "d526c7f787",
-          "date": "2026-12-09T14:09:40",
-          "message": "feat(ErdosProblems/4): link Palomar-verified Lean proof of `rankin` (#9669)"
-        },
-        {
-          "sha": "9ca513b1ae",
-          "date": "2026-12-09T14:09:35",
-          "message": "feat(ErdosProblems/1213): link Palomar-verified Lean proof of `hegyvari` (#9668)"
-        },
-        {
-          "sha": "9c853a1435",
-          "date": "2026-12-09T14:09:30",
-          "message": "feat(ErdosProblems/1051): link Palomar-verified Lean proof of `rapid_growth` (#9667)"
         }
       ]
     }
