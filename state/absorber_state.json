@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 517,
-  "last_cycle_utc": "2026-12-09T04:36:55Z",
-  "last_total_solved": 51643,
+  "cycles_run": 518,
+  "last_cycle_utc": "2026-12-09T04:50:51Z",
+  "last_total_solved": 51657,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 17280,
+    "pending": 17287,
     "misstated": 1927,
     "known": 8582,
     "warmup": 82,
-    "step": 20679
+    "step": 20686
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -12711,6 +12711,7 @@
     "Erdos579.erdos_579.R2.H1",
     "Erdos579.erdos_579.variants.ehss_large_delta",
     "Erdos583.erdos_583.R1.H1",
+    "Erdos583.erdos_583.R3.H2.R1.H2",
     "Erdos587.erdos_587.variants.nguyen_vu.R1.H2",
     "Erdos588.erdos_588.R1.H1.R1.H1",
     "Erdos588.erdos_588.R1.H1.R2.H1",
@@ -19918,6 +19919,7 @@
     "arxiv-2509.25105",
     "arxiv-2509.25782",
     "arxiv-2509.25938",
+    "arxiv-2510.00756",
     "arxiv-2510.00823",
     "arxiv-2510.01110",
     "arxiv-2510.01509",
@@ -21591,6 +21593,7 @@
     "mo-136817",
     "mo-136886",
     "mo-136929",
+    "mo-137002",
     "mo-13701",
     "mo-137141",
     "mo-137237",
@@ -22347,6 +22350,7 @@
     "mo-169196",
     "mo-169226",
     "mo-169237",
+    "mo-169315",
     "mo-16978",
     "mo-170341",
     "mo-17058.R1.H1",
@@ -22742,6 +22746,7 @@
     "mo-187032",
     "mo-187041",
     "mo-187065",
+    "mo-187151",
     "mo-187168",
     "mo-187176",
     "mo-18722",
@@ -24464,6 +24469,7 @@
     "mo-242558",
     "mo-242590",
     "mo-242605",
+    "mo-242729",
     "mo-242734",
     "mo-242752",
     "mo-242765",
@@ -28234,6 +28240,7 @@
     "mo-344459",
     "mo-344474",
     "mo-344563",
+    "mo-344571",
     "mo-344573",
     "mo-344592",
     "mo-344619",
@@ -29443,6 +29450,7 @@
     "mo-373971",
     "mo-373983",
     "mo-374013",
+    "mo-374016.R1.H2",
     "mo-374097",
     "mo-374137",
     "mo-374153",
@@ -29533,6 +29541,7 @@
     "mo-376217",
     "mo-376238",
     "mo-376262",
+    "mo-376264",
     "mo-376267",
     "mo-376294",
     "mo-376318",
@@ -30977,6 +30986,7 @@
     "mo-415945",
     "mo-415947",
     "mo-415983",
+    "mo-415994.R1.H1",
     "mo-416015",
     "mo-416024",
     "mo-416063",
@@ -44725,6 +44735,7 @@
     "oeis-a267812",
     "oeis-a267815",
     "oeis-a267816",
+    "oeis-a267824.R1.H1",
     "oeis-a267826.R1.H1",
     "oeis-a267840",
     "oeis-a267846",
@@ -50064,11 +50075,13 @@
     "oeis-a373611.R1.H1",
     "oeis-a373611.R1.H2",
     "oeis-a373611.R2.H1",
+    "oeis-a373611.R2.H2",
     "oeis-a373613.R1.H1",
     "oeis-a373613.R2.H1",
     "oeis-a373615.R1.H1",
     "oeis-a373615.R1.H3",
     "oeis-a373617.R1.H1",
+    "oeis-a373617.R1.H2.R1.H1",
     "oeis-a373623.R2.H1",
     "oeis-a373633.R1.H1",
     "oeis-a373633.R1.H2",
@@ -50800,6 +50813,7 @@
     "oeis-a392665",
     "oeis-a392666",
     "oeis-a392667.R1.H1",
+    "oeis-a392684.R1.H1",
     "oeis-a392688",
     "oeis-a392694",
     "oeis-a392698",
@@ -51906,21 +51920,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R2.H3"
   ],
   "cycle_history": [
-    {
-      "cycle": 418,
-      "utc": "2026-12-07T17:16:32Z",
-      "total_solved": 49342,
-      "new_absorbed": 0,
-      "enriched_now": 15,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 16431,
-        "misstated": 1927,
-        "known": 8414,
-        "warmup": 82,
-        "step": 19395
-      }
-    },
     {
       "cycle": 419,
       "utc": "2026-12-07T17:27:36Z",
@@ -53404,6 +53403,21 @@
         "known": 8582,
         "warmup": 82,
         "step": 20679
+      }
+    },
+    {
+      "cycle": 518,
+      "utc": "2026-12-09T04:50:51Z",
+      "total_solved": 51657,
+      "new_absorbed": 14,
+      "enriched_now": 29,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 17287,
+        "misstated": 1927,
+        "known": 8582,
+        "warmup": 82,
+        "step": 20686
       }
     }
   ]

@@ -1,0 +1,36 @@
+{
+  "id": "mo-383659",
+  "title": "circular disk in a convex domain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/383659",
+  "module": "OMAStatements.S_mo_383659",
+  "file": "statements/mo-383659.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-383659.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question was asked on https://math.stackexchange.com/questions/4014421/circular-disk-in-a-convex-domain1 but got no reply\n\nLet $\\partial \\mathcal D$ be the smooth boundary of a convex domain $\\mathcal D$ in the plane and let $\\kappa (P)$ denote the curvature of the osculating circle at point $P \\in \\partial \\mathcal D$. Denote the point of maximum curvature by $P^*$ so that $\\underset{P}{\\text{max}} \\{\\kappa (P)\\} = \\kappa (P^*)$ and consider a circular disk $\\mathcal C$ whose radius is $r^*=\\frac{1}{\\kappa (P^*)}$.\n\n Is it true that if this circular disk $\\mathcal C(r^*)$ is placed (from inside) tangential to $any$ boundary point then it is completely inside the convex domain $\\mathcal D$ and for a similar question with dimension higher than 2?",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 2 ≤ d → ∀ (D : Set (Space d)), IsOpen D → Convex ℝ D →\n      (∀ x ∈ frontier D, ∃ f, DefinesAt D x f) →\n      ∀ κ : ℝ, 0 < κ → IsGreatest (NormalCurvatures D) κ →\n        ∀ x ∈ frontier D, ∃ c : Space d, dist x c = 1 / κ ∧ Metric.ball c (1 / κ) ⊆ D",
+  "solution": {
+    "problem_id": "mo-383659",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230959",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T03:31:53.998345+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:48:06Z"
+}

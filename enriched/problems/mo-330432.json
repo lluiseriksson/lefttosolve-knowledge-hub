@@ -1,0 +1,37 @@
+{
+  "id": "mo-330432",
+  "title": "conditions for asymptotic comparison to hold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/330432",
+  "module": "OMAStatements.S_mo_330432",
+  "file": "statements/mo-330432.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330432.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the following simple dynamical system:\n\\begin{align}\nx_1' &= a - f(x_2)x_1\\\\\nx_2' &= bx_1 - cx_2,\n\\end{align}\nwhere all parameters and initial conditions are positive. $f(x_2)$ is a positive and increasing function with respect to $x_2$. Suppose I want to study the asymptotic behavior of this system and decide to do the following.\n\nFirst, I note that the more $x_1$ I have, the higher the production rate for $x_2$ will be. Secondly, I note that the larger $x_2$, the higher $f(x_2)$ would be. Thus I choose to replace $f(x_2)$ by a function $g(x_1)$ such that:\n\n• $g(x_1) > 0$ and $\\frac{dg}{x_1} > 0$. \n\n• $g(x_1)$ gives the same fixed points for $x_1$ (perhaps through something like a quasi-steady-state-approximation for $x_2$).\n\nTogether, I obtain:\n\\begin{equation}\nx_1' = a - g(x_1)x_1.\n\\end{equation}\n\nDue to the construction, the asymptotic behavior of $x_1$ in this equation should be the same as that of $x_1$ in the original equation. I tried this out with $f$ and $g$ being simple hill equation and it works. \n\nThis is just a toy example. My question is: for higher dimension and more complicated functional responses, if I only care about asymptotic behavior, when can …",
+  "lean": "theorem main :\n    (∀ (a b c : ℝ) (f : ℝ → ℝ) (x1s x2s : ℝ),\n      0 < a → 0 < b → 0 < c → 0 < x1s → 0 < x2s →\n      ContinuousOn f (Set.Ioi 0) → StrictMonoOn f (Set.Ioi 0) → (∀ r > 0, 0 < f r) →\n      a - f x2s * x1s = 0 → b * x1s - c * x2s = 0 →\n      (∀ y1 y2 : ℝ, 0 < y1 → 0 < y2 → a - f y2 * y1 = 0 → b * y1 - c * y2 = 0 →\n        y1 = x1s ∧ y2 = x2s) ∧\n      (∀ x1 x2 : ℝ → ℝ,\n        (∀ t ≥ 0, 0 < x1 t ∧ 0 < x2 t ∧\n          HasDerivAt x1 (a - f (x2 t) * x1 t) t ∧\n          HasDerivAt x2 (b * x1 t - c * x2 t) t) →\n        Tendsto x1 atTop (𝓝 x1s) ∧ Tendsto x2 atTop (𝓝 x2s)) ∧\n      (∀ u : ℝ → ℝ,\n        (∀ t ≥ 0, 0 < u t ∧ HasDerivAt u (a - f (b / c * u t) * u t) t) →\n        Tendsto u atTop (𝓝 x1s))) ∧\n    (∃ (a : ℝ) (f g : ℝ → ℝ) (P Q : ℝ → ℝ → ℝ → ℝ) (x y z u : ℝ → ℝ) (L : ℝ),\n      0 < a ∧\n      ContinuousOn f (Set.Ioi 0) ∧ StrictMonoOn f (Set.Ioi 0) ∧\n      (∀ r > 0, 0 < f r ∧ 0 < g r ∧ 0 < deriv g r) ∧\n      ContinuousOn (fun p : ℝ × ℝ × ℝ => P p.1 p.2.1 p.2.2)\n        {p | 0 < p.1 ∧ 0 < p.2.1 ∧ 0 < p.2.2} ∧\n      ContinuousOn (fun p : ℝ × ℝ × ℝ => Q p.1 p.2.1 p.2.2)\n        {p | 0 < p.1 ∧ 0 < p.2.1 ∧ 0 < p.2.2} ∧\n      (∀ r > 0, (a - g r * r = 0 ↔\n        ∃ y0 > 0, ∃ z0 > 0, a - f y0 * r = 0 ∧ P r y0 z0 = 0 ∧ Q r y0 z0 = 0)) ∧\n      x 0 = u 0 ∧\n      (∀ t ≥ 0, 0 < x t ∧ 0 < y t ∧ 0 < z t ∧ 0 < u t ∧\n        HasDerivAt x (a - f (y t) * x t) t ∧\n        HasDerivAt y (P (x t) (y t) (z t)) t ∧\n        HasDerivAt z (Q (x t) (y t) (z t)) t ∧\n        HasDerivAt u (a - g (u t) * u t) t) ∧\n      Tendsto u atTop (𝓝 L) ∧ ¬ Tendsto x atTop (𝓝 L))",
+  "solution": {
+    "problem_id": "mo-330432",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity3",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230832",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T03:04:03.567891+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:48:29Z"
+}

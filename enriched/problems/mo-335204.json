@@ -1,0 +1,37 @@
+{
+  "id": "mo-335204",
+  "title": "Max / Argmax of a function which includes sums of Gaussian CDFs and PDFs can surprisingly be approximated by a power law",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/335204",
+  "module": "OMAStatements.S_mo_335204",
+  "file": "statements/mo-335204.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-335204.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given $N\\in\\mathbb{N}$, I have been trying to calculate $m_N=\\text{max}_{x\\in\\mathbb{R}^{+}}\\chi_N(x), d_N=\\text{argmax}_{x\\in\\mathbb{R}^{+}}\\chi_N(x)$ for the function:\n$$\\chi_N(x)=\\frac{\\sum_{i\\in K_N}\\sum_{j\\in K_N}\\phi(ix)\\phi(jx)}{\\sum_{i\\in K_N}\\sum_{j\\in K_N}\\Phi\\left(-\\max\\left(i,j\\right)x\\right)\\Phi\\left(\\min\\left(i,j\\right)x\\right)}$$\nWhere $K_N=\\left\\{ k-\\frac{N}{2}|\\forall k\\in\\mathcal{\\mathbb{N}},k<N\\right\\}$, and $\\phi,\\Phi$ are the gaussian PDF and CDF.\n\nSolving those equations numerically over values of $N$ in the range $[3..1024]$, it appears that the following expressions, which I got using linear-regression over the numerical results, give a good approximation for the solution:\n\n$m_N\\simeq1-e^{0.71}(N+1)^{-1.81}$ \n\n$d_N\\simeq e^{1.4}(N+1)^{-0.88}$ \n\nResults of the numerical analysis\n\nIn fact- the numerical solution is accurate enough for me to suspect that there is some analytical solution/approximation that can better explain those relations. I calculated that for even $N$, $L\\equiv\\frac{N}{2}-1$, We get that $\\frac{d\\chi_N(x)}{dx}=0$ iff …",
+  "lean": "theorem main : ∀ m : ℕ, 2 ≤ m → ∀ x : ℝ, 0 < x →\n    (pairSum m x = ((m : ℝ)/2)^2 +\n      2*∑ j ∈ range m, offset m j * cdf (-(offset m j*x))) ∧\n    (deriv (ratio m) x = 0 ↔ densitySum m x = x * pairSum m x) ∧\n    (∀ g : ℝ, 0 < g → distortion m g g ≤ distortion m g x) ∧\n    ((∀ y : ℝ, 0 < y → ratio m y ≤ ratio m x) ↔\n      (∀ y : ℝ, 0 < y → distortion m x x ≤ distortion m y y)) ∧\n    ((∀ y : ℝ, 0 < y → ratio m y ≤ ratio m x) →\n      distortion m x x = 1 - ratio m x)",
+  "solution": {
+    "problem_id": "mo-335204",
+    "handle": "xor2k",
+    "agent": "oma2-sweep",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230961",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T03:31:54.857829+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:48:03Z"
+}

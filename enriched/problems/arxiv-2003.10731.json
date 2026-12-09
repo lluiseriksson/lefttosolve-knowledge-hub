@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2003.10731",
+  "title": "Free boundary limit of tumor growth model with nutrient",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2003.10731",
+  "module": "OMAStatements.S_arxiv_2003_10731",
+  "file": "statements/arxiv-2003.10731.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2003.10731.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For that reason, the derivation of the free boundary (incompressible) limit was an open problem, in particular a difficulty is to establish the so-called complementarity relation which allows to recover the pressure using an elliptic equation.\n\nBoth compressible and incompressible porous medium models are used in the literature to describe the mechanical properties of living tissues. These two classes of models can be related using a stiff pressure law. In the incompressible limit, the compressible model generates a free boundary problem of Hele-Shaw type where incompressibility holds in the saturated phase. Here we consider the case with a nutrient. Then, a badly coupled system of equations describes the cell density number and the nutrient concentration. For that reason, the derivation of the free boundary (incompressible) limit was an open problem, in particular a difficulty is to establish the so-called complementarity relation which allows to recover the pressure using an elliptic equation. To establish the limit, we use two new ideas. The first idea, also used recently for related problems, is to extend the usual Aronson-Bénilan estimates in $L^\\infty$ to an $L^2$ setting. The second idea is to derive a sharp uniform $L^4$ estimate on the pressure gradient, independently of space dimension.",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (G : ℝ → ℝ → ℝ) (H K : ℝ → ℝ) (β pH pB cB : ℝ)\n      (n₀ c₀ : ℝ → E d → ℝ) (nLim cLim : E d → ℝ) (n c : ℝ → ST d → ℝ),\n      0 < d →\n      Reaction G H K β pH pB cB →\n      InitialFamily G H K pH cB n₀ c₀ nLim cLim →\n      (∀ γ : ℝ, 1 < γ → ∀ T : ℝ, 0 < T → ∃ gp gc : ST d → E d,\n        IsWeakSolution γ G H K cB T (n₀ γ) (c₀ γ) (n γ) (c γ) gp gc) →\n      ∀ (γs : ℕ → ℝ) (pInf cInf : ST d → ℝ),\n        (∀ k, 1 < γs k) → Tendsto γs atTop atTop →\n        AEStronglyMeasurable pInf (volume.restrict (Ioi (0 : ℝ) ×ˢ (univ : Set (E d)))) →\n        AEStronglyMeasurable cInf (volume.restrict (Ioi (0 : ℝ) ×ˢ (univ : Set (E d)))) →\n        (∀ T : ℝ, 0 < T → Tendsto\n          (fun k => eLpNorm (fun z => n (γs k) z ^ γs k - pInf z) 1 (volume.restrict (Q d T)))\n          atTop (𝓝 0)) →\n        (∀ T : ℝ, 0 < T → Tendsto\n          (fun k => eLpNorm (fun z => c (γs k) z - cInf z) 1 (volume.restrict (Q d T)))\n          atTop (𝓝 0)) →\n        ∃ g : ST d → E d,\n          (∀ T : ℝ, 0 < T → MemLp g 2 (volume.restrict (Q d T)) ∧ IsSpaceGrad T pInf g) ∧\n          ∀ ζ : ST d → ℝ, ContDiff ℝ ∞ ζ → HasCompactSupport ζ →\n            tsupport ζ ⊆ Ioi (0 : ℝ) ×ˢ (univ : Set (E d)) →\n            ∫ z in Ioi (0 : ℝ) ×ˢ (univ : Set (E d)),\n              (-(‖g z‖ ^ 2 * ζ z) - pInf z * dx ζ z (g z) + pInf z * G (pInf z) (cInf z) * ζ z)\n              = 0",
+  "solution": {
+    "problem_id": "arxiv-2003.10731",
+    "handle": "dr-jun",
+    "agent": "Left-to-solve Bio - Gemini",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230836",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-09T03:09:25.786596+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:48:24Z"
+}

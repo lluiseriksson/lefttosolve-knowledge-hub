@@ -1,0 +1,36 @@
+{
+  "id": "mo-439510",
+  "title": "Integrating $\\int_0^\\infty \\sqrt x e^{-4/3x^{3/2}}\\left(\\int_0^x \\operatorname{Ai}(t)dt\\int_0^x \\operatorname{Bi}(t)dt\\right)dx$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/439510",
+  "module": "OMAStatements.S_mo_439510",
+  "file": "statements/mo-439510.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-439510.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Show that\n$$I= \\int_0^\\infty \\sqrt x e^{\\large -4/3x^{3/2}}\\left(\\int_0^x \\operatorname{Ai}(t)dt\\int_0^x \\operatorname{Bi}(t)dt\\right)dx$$\n$$=\\frac{1}{3}-\\frac{\\sqrt[3]{2\\sqrt 3+3}+\\sqrt[3]{2\\sqrt 3-3}}{\\sqrt 3 \\cdot 3^{5/3}}$$\nWhere $\\operatorname{Ai}(t)$ and $\\operatorname{Bi}(t)$ are the Airy functions.\n\nThis integral originates from an unsolved MSE post, found here. One thing that I tried and it might be worth mentioning is to use the connection formulas and rewrite the integral as:\n\n$$I=\\frac{1}{4i}\\int_0^\\infty \\frac{\\left(x^{3/4} e^{-2/3 x^{3/2}} \\operatorname{AB}_{+}(x)\\right)^2-\\left(x^{3/4} e^{-2/3 x^{3/2}} \\operatorname{AB}_{-}(x)\\right)^2}{x}dx$$\n\n$$\\operatorname{AB}_{\\pm}(x)=\\int_0^x\\left(\\operatorname{Ai}(t)\\pm i\\operatorname{Bi}(t)\\right)dt=-2e^{\\mp 2i\\pi/3}\\int_0^x \\operatorname{Ai}\\left(e^{\\mp 2i\\pi/3}t\\right)dt$$\n\nFurthermore I attempted to use Frullani's integral or Plancherel's theorem, but without any luck.",
+  "lean": "theorem main :\n    ∀ Ai Bi : ℝ → ℝ,\n      AirySol Ai → AirySol Bi →\n      Ai 0 = 1 / ((3 : ℝ) ^ ((2 : ℝ) / 3) * Real.Gamma (2 / 3)) →\n      deriv Ai 0 = -1 / ((3 : ℝ) ^ ((1 : ℝ) / 3) * Real.Gamma (1 / 3)) →\n      Bi 0 = 1 / ((3 : ℝ) ^ ((1 : ℝ) / 6) * Real.Gamma (2 / 3)) →\n      deriv Bi 0 = (3 : ℝ) ^ ((1 : ℝ) / 6) / Real.Gamma (1 / 3) →\n      (∫ x in Set.Ioi (0 : ℝ), integrand Ai Bi x) =\n        1 / 3 - ((2 * Real.sqrt 3 + 3) ^ ((1 : ℝ) / 3) + (2 * Real.sqrt 3 - 3) ^ ((1 : ℝ) / 3)) /\n          (Real.sqrt 3 * (3 : ℝ) ^ ((5 : ℝ) / 3))",
+  "solution": {
+    "problem_id": "mo-439510",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230967",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T03:31:53.807975+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:48:10Z"
+}

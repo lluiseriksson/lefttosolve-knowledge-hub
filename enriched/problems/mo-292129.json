@@ -1,0 +1,36 @@
+{
+  "id": "mo-292129",
+  "title": "Two questions about subsequential spaces with countable $k$-network",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/292129",
+  "module": "OMAStatements.S_mo_292129",
+  "file": "statements/mo-292129.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292129.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question was motivated by my answer to this MO question, which asked about the characterization of spaces that belong to the smallest class of topological spaces that is closed under taking subspaces, quotient spaces and contains all Euclidean spaces $\\mathbb R^n$. It turns out that this class coincides with the class of subspaces of sequential spaces of cardinality $\\le\\mathfrak c$ possessing a countable $k$-network.\n\nSo, the original problem has reduced to the problem of recognizing subspaces of sequential spaces with countable $k$-network.\n\nLet us recall that a topological space is called subsequential if it is homeomorphic to a subspace of a sequential topological space. \n\nA family $\\mathcal N$ of subsets of a topological space $X$ is called a $k$-network if for each open set $U\\subset X$ and compact subset $K\\subset U$ there exists a finite subfamily $\\mathcal F\\subset\\mathcal N$ such that $K\\subset\\cup\\mathcal F\\subset U$.\n\nIn the theory of generalized metric spaces, regular spaces with countable $k$-network are called $\\aleph_0$-spaces.\n\n Question 1. Let $X$ be a subsequential space with a countable $k$-network. Is $X$ a subspace of a sequential space with a countable …",
+  "lean": "theorem main : ∀ (X : Type) [TopologicalSpace X], IsSubsequential X → HasCountableKNetwork X →\n    ∃ (Z : Type) (_ : TopologicalSpace Z), SequentialSpace Z ∧ HasCountableKNetwork Z ∧\n      ∃ f : X → Z, Topology.IsEmbedding f",
+  "solution": {
+    "problem_id": "mo-292129",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225465",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T03:14:33.256252+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:48:13Z"
+}

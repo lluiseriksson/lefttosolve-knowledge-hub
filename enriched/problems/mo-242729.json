@@ -1,0 +1,37 @@
+{
+  "id": "mo-242729",
+  "title": "Counting limit cycles via curvature in Riemannian geometry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/242729",
+  "module": "OMAStatements.S_mo_242729",
+  "file": "statements/mo-242729.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-242729.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this post we would like to give a possible new approach to the second part of the Hilbert 16th problem\n\nFirst we give a short introduction:\n\nA quadratic system is a polynomial vector field on the plane in the form $$(X_{\\alpha})\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\begin{cases}\\dot x=P_{\\alpha}(x,y)\\\\ \\dot y=Q_{\\alpha}(x,y) \\end{cases}$$\n\nwhere $P_{\\alpha},Q_{\\alpha}$ are polynomials of degree $2$ which are parametrized by a $10$ tuple parameter $\\alpha$ of coefficients. \n\nA center is a singularity of this vector field which is surrounded by a band of closed orbits.\n\nAll quadratic vector fields with center are classified as follows: \n\nThey correspond to a finite number of algebraic conditions in $\\alpha$,\nsee \"Integrability of plane quadratic vector fields\" Expos. Math(1990)3-25..\n\nWe denote these algebraic conditions by $Cent(\\alpha)=0$\n\nQuestion:\n\n Are there a family of (polynomial) Riemannian metrics $g_{\\alpha}$ on the punctured plane(after removing singularities) with Gaussian curvature $\\kappa_{\\alpha}$ with the following properties:\n\n The solutions of $X_{\\alpha}$, after a possible reparametrization, are geodesics of $g_{\\alpha}$.Moreover $\\kappa_{\\alpha}$, is not zero except at a finite …",
+  "lean": "theorem main :\n    ∃ g : (Fin 10 → ℝ) → (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ,\n      ∀ α : Fin 10 → ℝ,\n        IsQuadraticSystem α →\n        IsSmoothRiemannianMetricOn (regularSet α) (g α) ∧\n        AreSolutionsUnparametrizedGeodesics α (g α) ∧\n        (HasCenter α → ∀ p ∈ regularSet α, gaussianCurvature (g α) p = 0) ∧\n        (¬ HasCenter α →\n          ∃ curves : Finset (MvPolynomial (Fin 2) ℝ),\n            (∀ R ∈ curves, IsTransverseAlgebraicCurve α R) ∧\n            ∀ p ∈ regularSet α, gaussianCurvature (g α) p = 0 →\n              ∃ R ∈ curves, MvPolynomial.eval p R = 0)",
+  "solution": {
+    "problem_id": "mo-242729",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/18335#proofs/mo-242729.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T04:32:43.38254+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:47:39Z"
+}

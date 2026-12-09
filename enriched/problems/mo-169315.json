@@ -1,0 +1,37 @@
+{
+  "id": "mo-169315",
+  "title": "The Moyal action of a planar vector field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/169315",
+  "module": "OMAStatements.S_mo_169315",
+  "file": "statements/mo-169315.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-169315.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X=P\\frac{\\partial}{\\partial x}+Q\\frac{\\partial}{\\partial y}$ be a polynomial vector field on $\\mathbb{R}^{2}$. Consider the following (Moyal) operator on $\\mathbb{C}[x,y]$:\n\n$\\tilde{D}_{X}(f)=f_{x}*P+f_{y}*Q$ or $\\tilde{D}_{X}(f)=P*f_{x}+Q*f_{y}$ where $*$ is the Moyal product. The later has the potential of being an elliptic operator since it is of even order.\n\nThis is a noncommutative version of the standard derivation $D_{X}(f)=f_{x}P+f_{y}Q$:\n\nI have two questions:\n\n1) Motivated by the Leibniz formula for $D_{X}$, I ask that: what is a natural formula for $\\tilde{D}_{X}(f*g)=?$ \n\n 2)Can the number of limit cycles of $X$ be bounded by the codimension of the range of $\\tilde{D}_{X}$? \n\nIn particular is the following statement, true?\n\n • For a limit cycle $\\gamma$ of a vector field $X$ on the plane and for an smooth function $f$ on $\\mathbb{R}^{2}$, there is a point $p$ on $\\gamma$ such that $\\tilde{D}_{X}(f)(p)=0$.\n\nA (commutative) motivation for the second question is the question in the following post\n\nNote The * statement is a Moyal version of a key lemma to prove the commutative version of the second question. By commutative version I mean we replace the Moyal product …",
+  "lean": "theorem main :\n    (∀ (P Q : MvPolynomial (Fin 2) ℝ) (γ : Set (ℝ × ℝ)) (f : ℝ × ℝ → ℝ),\n      IsLimitCycle P Q γ →\n      ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f →\n      ∃ p ∈ γ, moyalActionRight P Q f p = 0) ∨\n    (∀ (P Q : MvPolynomial (Fin 2) ℝ) (γ : Set (ℝ × ℝ)) (f : ℝ × ℝ → ℝ),\n      IsLimitCycle P Q γ →\n      ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f →\n      ∃ p ∈ γ, moyalActionLeft P Q f p = 0)",
+  "solution": {
+    "problem_id": "mo-169315",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/18332#proofs/mo-169315.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T04:32:40.29192+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:47:48Z"
+}

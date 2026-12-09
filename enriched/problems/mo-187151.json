@@ -1,0 +1,36 @@
+{
+  "id": "mo-187151",
+  "title": "Topological pressure for subshifts on a countable alphabet",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/187151",
+  "module": "OMAStatements.S_mo_187151",
+  "file": "statements/mo-187151.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-187151.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Apologies for asking two similar questions within a week of each other, I had hoped that asking a finite alphabet version of this question would lead to enlightenment but unfortunately it didn't. \n\nSuppose that I have a closed shift invariant set $X\\subset \\mathcal A^{\\mathbb Z}$ where $\\mathcal A$ is a countable alphabet. The shift spaces I'm interested in have three properties.\n\n1) There is a countable list $\\mathcal F$ of forbidden words such that a sequence $x\\in\\mathcal A^{\\mathbb Z}$ is in $X$ if and only if it contains no forbidden words. (This is true because $X$ is closed).\n\n2) There is a countable list $\\mathcal T$ of allowed transitions of the form $a_{-n}\\cdots a_0\\to a_1$, such that $\\underline x\\in X$ if and only if for each $j\\in\\mathbb Z$ there exists $k\\in\\mathbb N$ such that\n$$ x_{j-k}\\cdots x_{j-1}\\to x_j$$ is an allowed transition. (This is special to our situation and doesn't follow from $X$ being a subshift)\n\nHere $n$ is not uniform, but given any choice of $a_1$ there is a natural number $N(a_1)$ such that any allowed transition to $a_1$ is of the form $a_{-n}\\cdots a_0\\to a_1$ where $n\\leq N(a_1)$.\n\n3) For each pair of words $a_1\\cdots a_n$, $b_1\\cdots b_m$ …",
+  "lean": "theorem main :\n    ∀ (A : Type) [Countable A] [Infinite A] [TopologicalSpace A] [DiscreteTopology A]\n      (X : Set (ℤ → A)) (F : ℕ → List A) (T : ℕ → List A × A) (φ : (ℤ → A) → ℝ),\n      IsLocallyMarkovSubshift X F T →\n      IsLocallyHolder φ →\n      ∃ L : EReal,\n        Filter.Tendsto (fun n : ℕ => topPressure φ (lowerShift T (n + 1)))\n          Filter.atTop (nhds L) ∧\n        Filter.Tendsto (fun n : ℕ => gurevichPressure φ (upperShift F (n + 1)))\n          Filter.atTop (nhds L)",
+  "solution": {
+    "problem_id": "mo-187151",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/18333#proofs/mo-187151.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T04:32:41.2988+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:47:45Z"
+}

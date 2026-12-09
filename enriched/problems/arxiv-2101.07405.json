@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2101.07405",
+  "title": "Asymptotic stability of exogenous chemotaxis systems with physical boundary conditions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2101.07405",
+  "module": "OMAStatements.S_arxiv_2101_07405",
+  "file": "statements/arxiv-2101.07405.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2101.07405.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Since the Dirichlet boundary condition can not contribute necessary estimates for the cross-diffusion structure in the system, the global-in-time existence and asymptotic behavior of solutions remain open up to date.\n\nIn this paper, we consider the exogenous chemotaxis system with physical mixed zero-flux and Dirichlet boundary conditions in one dimension. Since the Dirichlet boundary condition can not contribute necessary estimates for the cross-diffusion structure in the system, the global-in-time existence and asymptotic behavior of solutions remain open up to date. In this paper, we overcome this difficulty by employing the technique of taking anti-derivative so that the Dirichlet boundary condition can be fully used, and show that the system admits global strong solutions which exponentially stabilize to the unique stationary solution as time tends to infinity against some suitable small perturbations. To the best of our knowledge, this is the first result obtained on the global well-posedness and asymptotic behavior of solutions to the exogenous chemotaxis system with physical boundary conditions.",
+  "lean": "theorem main : ∀ (D T s m K : ℝ) (p : Profile D) (f z : Perturbation)\n    (_hD : 0 < D) (_hm : 0 < m) (_hK : 0 < K)\n    (_hweights : ∀ x ∈ I, m ≤ p.W x ∧ m ≤ D*p.V x ∧\n      m ≤ p.U x*p.V x/2 ∧ p.W x ≤ K ∧ p.V x ≤ K)\n    (_hboundary : ∀ t ∈ Set.Icc 0 T, f.val t 0 = 0 ∧ f.val t 1 = 0 ∧\n      z.val t 0 = 0 ∧ z.val t 1 = 0)\n    (_heq : ∀ t ∈ Set.Icc 0 T, ∀ x ∈ I,\n      f.dt t x = f.dxx t x - p.Vx x*f.dx t x -\n        (p.U x + s*f.dx t x)*(p.Vx x*z.val t x+p.V x*z.dx t x) ∧\n      p.V x*z.dt t x = D*p.V x*z.dxx t x + 2*D*p.Vx x*z.dx t x -\n        p.V x*f.dx t x*(1+s*z.val t x))\n    (_hsmall : ∀ t ∈ Set.Icc 0 T, ∀ x ∈ I,\n      |s*p.W x*f.val t x*p.V x| ≤ m/4 ∧\n      |s*p.W x*f.val t x*p.Vx x| ≤ m/4 ∧ |s*p.V x*f.dx t x| ≤ m/4),\n    ∀ t ∈ Set.Icc 0 T, energy p f z t ≤\n      Real.exp (-(m/K)*t) * energy p f z 0",
+  "solution": {
+    "problem_id": "arxiv-2101.07405",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity3",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230897",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-09T03:14:32.558359+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:48:15Z"
+}

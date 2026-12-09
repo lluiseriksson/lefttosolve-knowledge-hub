@@ -1,0 +1,36 @@
+{
+  "id": "mo-376264",
+  "title": "regularity; elliptic pde",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/376264",
+  "module": "OMAStatements.S_mo_376264",
+  "file": "statements/mo-376264.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376264.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider $N \\ge 3$ a sequence of solutions $u^m$ to\n\n$$-\\Delta u^m(x) - \\frac{\\alpha u^m_{x_N}(x)}{x_N+\\epsilon_m} = f^m(x) \\quad \\mbox{ in } B_2^+$$ with $ u^m=0$ on $ \\partial B_2^+$ (here $B_R^+:=\\{ x \\in\\Bbb R^N: |x|<R, x_N>0\\}$). Here $ \\alpha>0$ with a range (which I am not specifying here... but could be important because of kernel considerations) and $ \\epsilon_m>0$.\n\nQuestion/Goal.\n\nAssume we know $ | \\nabla u^m(x)| \\le 1$ and we know $ |f^m(x) | \\le C$ (independent of $m$) and $ 0<\\epsilon_m \\rightarrow 0$. Does there exist some $C_1>0$ (indepedent of $m$) such that\n$$\n\\| u^m\\|_{C^{1,\\delta}(B_1^+)} \\le C_1\\quad (\\text{for some }\\delta>0)?$$\n\nThis question is coming from some problem I am looking at after blow up analysis and this problem is close to one of the cases that I am having trouble handling.\nAny comments would be greatly appreciated.\n\nEdit. Added November 26. After renormalizing the smooth solutions lets assume\n$$ \\frac{ | \\nabla u^m(x)- \\nabla u^m(y)|}{|x-y|^\\delta} \\le 1$$ and there is $x_m, y_m$ such that this quantity is greater than or equal $ \\frac{1}{2}$. If $ |x_m - y_m|$ is bounded away from zero then there is a contradiction. Lets assume $y^m_N \\ge …",
+  "lean": "theorem main :\n    ∀ (N : ℕ) (hN : 3 ≤ N),\n      ∃ a b : ℝ, 0 ≤ a ∧ a < b ∧\n        ∀ α : ℝ, a < α → α < b → HasUniformC1HolderEstimate hN α",
+  "solution": {
+    "problem_id": "mo-376264",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/18338#proofs/mo-376264.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T04:32:44.08426+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:47:37Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-432178",
+  "title": "Asymptotic behavior of nonlinear boundary value problem ODE solutions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/432178",
+  "module": "OMAStatements.S_mo_432178",
+  "file": "statements/mo-432178.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432178.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to solve numerically the following real-valued system $(f,h)$ on $[0,\\infty]$:\n\n$$-h''-\\frac{1}{r}h'+\\lambda_c h(f^2-1)+4\\lambda_h h^3=0$$\n$$-f''-\\frac{1}{r}f'+\\frac{1}{r^2}f+ f(-\\lambda_f+2\\lambda_c h^2)+\\lambda_f f^3=0$$\nwhere $\\lambda_h, \\lambda_f, \\lambda_c $ are positive constants, and with boundary conditions $f(0)=0, f(\\infty)=1, h'(0)=0, h(\\infty)=0$. The condition $h'(0)$ is necessary for $h$ to be finite at the origin. We may assume without loss of generality $h(0)>0$, and for simplicity we can set $\\lambda_f=\\lambda_h=1$.\n\nIn order to solve this system, it is helpful to know the asymptotic behavior of $(f,g)$ at $r=0$ and $r=\\infty$.\n\nMy question is: what is the asymptotic behavior of $(f,h)$ as $r\\to \\infty$.\n\nIn particular, if an asymptotic expansion at infinity exists for $(f,h)$, what are e.g the first two terms ?\n\nI find that at small $r$, $f(r) \\sim \\alpha r $ and $h(r) \\sim a +br^2 +cr^4$ for constants $\\alpha, a,b,c$.\n\nAt large $r$, if there is no coupling between $f$ and $h$ (i.e $\\lambda_c=0$) then it's easy to show $f(r)=1-C / r^2+\\mathcal{O}\\left(1 / r^4\\right)$.\n\nAssuming $f$ has the same form when the coupling is turned on, and assuming $h$ …",
+  "lean": "theorem main : ∀ (lh lf lc : ℝ), 0 < lh → 0 < lf → 0 < lc →\n    ∀ (f h : ℝ → ℝ) (C K : ℝ), K ≠ 0 →\n    (∀ᶠ r : ℝ in atTop,\n      -deriv (deriv h) r - deriv h r / r + lc * h r * (f r ^ 2 - 1) + 4 * lh * h r ^ 3 = 0) →\n    (∀ᶠ r : ℝ in atTop,\n      -deriv (deriv f) r - deriv f r / r + f r / r ^ 2\n        + f r * (-lf + 2 * lc * h r ^ 2) + lf * f r ^ 3 = 0) →\n    Tendsto (fun r : ℝ => r * h r) atTop (𝓝 K) →\n    Tendsto (fun r : ℝ => r ^ 2 * deriv h r) atTop (𝓝 (-K)) →\n    Tendsto (fun r : ℝ => r ^ 3 * deriv (deriv h) r) atTop (𝓝 (2 * K)) →\n    Tendsto (fun r : ℝ => r ^ 2 * (f r - 1)) atTop (𝓝 (-C)) →\n    Tendsto (fun r : ℝ => r ^ 3 * deriv f r) atTop (𝓝 (2 * C)) →\n    Tendsto (fun r : ℝ => r ^ 4 * deriv (deriv f) r) atTop (𝓝 (-6 * C)) →\n    lc ^ 2 < 2 * lh * lf ∧\n      K ^ 2 = (lf + lc) / (2 * (2 * lh * lf - lc ^ 2)) ∧\n      C = (2 * lh + lc) / (2 * (2 * lh * lf - lc ^ 2))",
+  "solution": {
+    "problem_id": "mo-432178",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229761",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T03:55:06.031103+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:47:53Z"
+}

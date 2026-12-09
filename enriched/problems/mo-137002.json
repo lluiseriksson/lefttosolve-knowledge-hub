@@ -1,0 +1,36 @@
+{
+  "id": "mo-137002",
+  "title": "Asymptotic higher order derivative estimates for solutions of semi-linear parabolic PDEs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/137002",
+  "module": "OMAStatements.S_mo_137002",
+  "file": "statements/mo-137002.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-137002.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question:\n\nConsider a semi-linear parabolic equation on a bounded domain $\\Omega \\subset \\mathbb{R}^m$:\n$$\n\\frac{\\partial f_t}{\\partial t} = -\\Delta f_t + Q(f_t, df_t),\n$$\nwith smooth initial data $f_0 \\colon \\Omega \\to \\mathbb{R}^n$. Suppose we know that there exists a smooth solution $f_t$ for all times $t \\in [0, \\infty)$. Can one find a time $t_0 > 0$ such that the $W^{2,2}$-norm of $f_{t_0}$ (on some smaller domain) is bounded by an expression depending only on $\\|f_0\\|_{W^{1,2}}$ and on the coefficients of $Q$? Here $t_0$ may depend freely on $f_0$, however.\n\n Motivation:\n\nDue to my complete lack of knowledge on the field of PDE, the question is probably very ill-posed, so here's a bit of background. Consider the Eells-Sampson heat flow equation, which in local coordinates reads:\n\\begin{equation}\\tag{1}\n\\frac{\\partial f_t^{\\alpha}}{\\partial{t}} = - \\Delta f_t^\\alpha + {}^N\\Gamma_{\\beta\\gamma}^\\alpha \\frac{\\partial f^\\beta}{\\partial x^i}\\frac{\\partial f^\\gamma}{\\partial x^j}g^{ij} -{}^M\\Gamma_{ij}^k \\frac{\\partial f^\\alpha}{\\partial x^k}g^{ij}\n\\end{equation}\n(here, from the global point of view, we are in Corlette's setting, that is, we are given a representation $\\rho \\colon …",
+  "lean": "theorem main :\n    ∀ (m n : ℕ), 1 ≤ m → 1 ≤ n →\n    ∀ (Ω : Set (Fin m → ℝ)),\n      IsOpen Ω → IsConnected Ω → Bornology.IsBounded Ω →\n    ∀ (Q : Fin n → MvPolynomial (Fin n ⊕ (Fin n × Fin m)) ℝ),\n      ∃ (Ω' : Set (Fin m → ℝ)),\n        IsOpen Ω' ∧ IsConnected Ω' ∧ closure Ω' ⊆ Ω ∧\n        ∃ (B : ℝ → ℝ),\n          ∀ (f : ℝ → (Fin m → ℝ) → (Fin n → ℝ)),\n            IsGlobalSmoothSolution Ω Q f →\n            MeasureTheory.IntegrableOn (w12Density (f 0)) Ω MeasureTheory.volume →\n            ∃ t₀ : ℝ, 0 < t₀ ∧\n              sobolevW22Norm Ω' (f t₀) ≤ B (sobolevW12Norm Ω (f 0))",
+  "solution": {
+    "problem_id": "mo-137002",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/18331#proofs/mo-137002.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T04:32:38.753378+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:47:42Z"
+}
