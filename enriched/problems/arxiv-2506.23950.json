@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2506.23950",
+  "title": "Bourbaki modules and the module of Jacobian derivations of projective hypersurfaces",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2506.23950",
+  "module": "OMAStatements.S_arxiv_2506_23950",
+  "file": "statements/arxiv-2506.23950.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2506.23950.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Plus-one generated hypersurfaces are the non free hypersurfaces which are closest to the free ones, and it is an open question whether all of them are tame.\n\nTwo properties of projective hypersurfaces related to the module of Jacobian derivations, namely being tame and being plus-one generated, are discussed in this paper. Tame hypersurfaces are related to Bourbaki ideals, and free hypersurfaces are the simplest examples of tame hypersurfaces. Plus-one generated hypersurfaces are the non free hypersurfaces which are closest to the free ones, and it is an open question whether all of them are tame.",
+  "lean": "theorem main : ∀ {k : ℕ} (hk : 2 ≤ k) (f : R k)\n    (_hfhom : ∃ degree : ℕ, 0 < degree ∧ f.IsHomogeneous degree)\n    (_hred : Squarefree f)\n    (g : Fin k → Fin k → R k) (d : Fin k → ℕ)\n    (r : Fin k → R k) (e : ℕ)\n    (hg : homogeneous g d) (_hpos : ∀ i, 0 < d i) (hm : minimal g) (hf : presents f g)\n    (hr : r ≠ 0) (hrel : oneRelation g r)\n    (_hd : ∀ i, r i ≠ 0 → d i ≤ e ∧ (r i).IsHomogeneous (e - d i))\n    (_linear : ∃ i, (r i).IsHomogeneous 1),\n    ∃ g' : Fin k → Fin k → R k, homogeneous g' d ∧ minimal g' ∧\n      presents f g' ∧ ∃ i j, i ≠ j ∧ tame g' i j",
+  "solution": {
+    "problem_id": "arxiv-2506.23950",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232835",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-09T06:09:58.055672+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:19:19Z"
+}

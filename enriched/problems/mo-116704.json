@@ -1,0 +1,36 @@
+{
+  "id": "mo-116704",
+  "title": "algebra of endomorphisms over the diagonal invariants",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/116704",
+  "module": "OMAStatements.S_mo_116704",
+  "file": "statements/mo-116704.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-116704.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field of characteristic 0 (say $\\mathbb{C}$).\n\nConsider the ring of polynomials $R = k[X_1,...,X_n]$ and its subring of invariant polynomials $S = R^{S_n}$.\nIt is known that the endomorphism algebra $End_{S}(R)$ is the nil affine Hecke ring (we can give a nice presentation of this ring in terms of Demazure operators).\nThis presentation is as follows:\ngenerators:\n\na) $X_1,...,X_n$ (which act on polynomials by multiplication by the corresponding variable)\n\nb) $T_1,...,T_{n-1}$ which act on polynomials by Demazure operators, i.e.:\n\n$T_i(P) = \\frac{P-s_i(P)}{X_{i+1}-X_i}$, where $s_i$ is the usual simple reflection.\n\nThe relations are:\n\na) The $X_i$'s commute\n\nb) $T_i^2=0$ and the $T$'s satisfy the braid relations plus they commute if $|i-j|>1$\n\nc) $[T_i,X_j] = 0$ if $j\\neq i,i+1$\n\nd) $T_iX_i-X_{i+1}T_i = -1$ and $T_iX_{i+1}-X_iT_i = 1$.\n\nI would like to know if there is a similar result for the diagonal invariants. Namely: let $A = k[X_1,...,X_n,Y_1,...,Y_n]$ and let $B = A^{S_n}$ where the symmetric group acts by the diagonal embedding $S_n\\hookrightarrow S_n\\times S_n$.\nIs there a (nice) presentation of the algebra $End_B(A)$? (does it have a name?)\nIf I understand …",
+  "lean": "theorem main : ∀ (k : Type*) [Field k] [CharZero k] (n : ℕ),\n    ∃ e : SkewMonoidAlgebra (Polys k n) (Equiv.Perm (Fin n)) ≃+*\n      Module.End (Invariants k n) (Polys k n),\n      ∀ (g : Equiv.Perm (Fin n)) (p q : Polys k n),\n        e (SkewMonoidAlgebra.single g p) q = p * (g • q)",
+  "solution": {
+    "problem_id": "mo-116704",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232685",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T06:09:58.366244+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:19:16Z"
+}

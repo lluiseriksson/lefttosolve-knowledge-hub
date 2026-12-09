@@ -1,0 +1,36 @@
+{
+  "id": "mo-298750",
+  "title": "Closed set containing infinite arithmetic progressions of ANY gap",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/298750",
+  "module": "OMAStatements.S_mo_298750",
+  "file": "statements/mo-298750.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-298750.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A\\subseteq [0,\\infty)$ be a set containing infinite arithmetic progressions of ANY gap, that is, for any $d>0$, there is $t>0$ such that $t+kd\\in A$ for all $k\\in \\mathbb N$.\n\nMolter and Yavicoli (2016) showed that there exists such set $A$ which is $F_\\sigma$ and has zero Hausdorff dimension. Their set, however, is dense in some $[M,\\infty)$ (in particular, it cannot be closed). \n\nMy question is: does there exist a CLOSED set of zero Hausdorff dimension with the above property?\n\nI attempted to show that if $A$ contains infinite arithmetic progressions of any gap, then $A$ must be dense somewhere, so a closed $A$ contains an interval. However, I was wrong, as the following post gives me a counterexample:\n\nhttps://math.stackexchange.com/questions/2702705/a-nowhere-dense-set-containing-arbitrarily-close-arithmetic-progressions\n\nNevertheless, I can show that if $A\\subseteq [0,\\infty)$ contains a translated copy of any sequence $\\alpha_i$ increasing to infinity, then $A$ must be dense in some $[M,\\infty)$.",
+  "lean": "theorem main : ∃ A : Set ℝ, IsClosed A ∧ A ⊆ Set.Ici 0 ∧ dimH A = 0 ∧\n    ∀ d : ℝ, 0 < d → ∃ t : ℝ, 0 < t ∧ ∀ k : ℕ, t + k * d ∈ A",
+  "solution": {
+    "problem_id": "mo-298750",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232893",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T06:14:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:18:51Z"
+}

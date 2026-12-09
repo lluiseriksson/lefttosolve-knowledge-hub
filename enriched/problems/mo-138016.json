@@ -1,0 +1,36 @@
+{
+  "id": "mo-138016",
+  "title": "Failure of Fredholm property of elliptic PDE systems",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/138016",
+  "module": "OMAStatements.S_mo_138016",
+  "file": "statements/mo-138016.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-138016.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Roughly speaking, a PDE operator satisfies the Fredholm property if its principal symbol is elliptic and the information provided on the boundary satisfies the Shapiro-Lopatinskii condition.\n\nWhat can happen when one of these conditions is not met, but the other holds:\n\n• In case of failure of the Shapiro-Lopatinskii boundary condition (while having ellipticity). Does one automatically have an infinite dimensional kernel?\n\n• What happens when the operator is elliptic everywhere but at some point, while the Lopatinskii condition is still satisfied? Can the PDE problem still be well-posed?\n\nIs there a clear picture of what happens in these situations, or are there counterexamples of different type, depending on regularity of coefficients and boundary?\n\nThank you for any information.",
+  "lean": "theorem main : ∀ (n q h m : ℕ) (ρ : Space n → ℝ) (A : Fin q → Row n q)\n    (B : Fin h → Row n q) (b : Fin h → ℕ), 0 < n → 0 < q → 0 < m → 2*h = m*q →\n    ContDiff ℝ ∞ ρ → IsCompact {x | 0 ≤ ρ x} → (∃ x, 0 < ρ x) →\n    (∀ x, ρ x = 0 → ∃ ν, inward ρ x ν) →\n    (∀ i, regularRow (A i) m) → (∀ i, regularRow (B i) (b i)) →\n    (∀ x, 0 ≤ ρ x → ∀ ξ : Space n, ξ ≠ 0 → ∀ c : Fin q → ℂ,\n      (∀ i, symbol (A i) m x ξ c = 0) → c = 0) →\n    badBoundary ρ A m B b →\n    ∀ k, ∃ u : Fin k → Fin q → Space n → ℝ, (∀ j, solves ρ A B (u j)) ∧\n      LinearIndependent ℝ (fun j (x : {x : Space n // 0 ≤ ρ x}) (i : Fin q) => u j i x.val)",
+  "solution": {
+    "problem_id": "mo-138016",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232692",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T06:09:58.9206+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:18:55Z"
+}

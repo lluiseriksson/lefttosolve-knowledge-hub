@@ -1,0 +1,37 @@
+{
+  "id": "mo-425639",
+  "title": "Surprisingly only real points on intersection of certains quadrics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/425639",
+  "module": "OMAStatements.S_mo_425639",
+  "file": "statements/mo-425639.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-425639.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group and let $X_g$ be variables indexed by $G$. Consider the complex algebraic set defined by\n\\begin{align}\nX_e &= 0\\\\\nX_g &= X_{g^{-1}}\\;\\;\\text{ for all }g\\in G,\\\\\nX_g &= X_{g'}\\;\\;\\text{ whenever $g$ and $g'$ are conjugate in $G$},\\tag{1}\\\\\n\\sum_{h\\in G}X_hX_{h^{-1}g} &= X_g-X_g^2\\;\\;\\text{ for all }g\\in G\\setminus\\{e\\}\\tag{2}.\n\\end{align}\nNote that condition (1) is vacuous if $G$ is abelian.\nIt seems to be that every complex solution of this system is actually real. I have verified this for all groups of order $\\le15$, all non-abelian groups of order $\\le23$, and the non-solvable groups $\\text{Alt}_5$ and $\\text{Sym}_5$. So I expect that this holds in general and that there should be a simple reason which I fail to see. (Something like the slick argument that eigenvalues of real symmetric matrices are real.)\n\nQuestion: Does anyone know this or some related result, or can tell a simple reason for that?\n\nRemark 1: This empirical observation came up when playing with Conjecture 6.1 in this preprint by Deninger, Grundhöfer and Kramer.\n\nRemark 2: Summing the equations (2) for $g\\in G\\setminus\\{e\\}$ shows that each complex solution $x_g$ satisfies $\\sum_{g\\in …",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Fintype G] (X : G → ℂ), IsSolution X → ∀ g, (X g).im = 0",
+  "solution": {
+    "problem_id": "mo-425639",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232876",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T06:14:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:19:14Z"
+}

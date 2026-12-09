@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a238736",
+  "title": "A238736: Balancing Wieferich primes: primes p that divide their Pell quotients, where the Pell quotient of p is A000129(p - (2/p))/p and (2",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 22,
+  "points": 39,
+  "ref": "https://oeis.org/A238736",
+  "module": "OMAStatements.S_oeis_a238736",
+  "file": "statements/oeis-a238736.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a238736.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Felix Fröhlich, May 18 2019: The term \"balancing Wieferich prime\" comes from Rout, 2016. Primes p that satisfy the congruence B{p-(8/p)} == 0 (mod p^2), where Bi denotes the i-th balancing number A001109(i) and (a/b) denotes the Jacobi symbol (cf. Rout, 2016, (1.6)). Primes p such that the period of the balancing sequence (A001109) modulo p is equal to the period of the balancing sequence modulo p^2 (cf. Panda, Rout, 2014, p. 275). Under the abc conjecture for the number field Q(sqrt(2)) there exist at least (log(x)/log(log(x)))*(log(log(log(x))))^m balancing non-Wieferich primes <= x such that p == 1 (mod k) for any integers k > 2, m > 0 (cf. Dutta, Patel, Ray, 2019). This is an improvement of an earlier result stating there are at least log(x)/log(log(x)) balancing non-Wieferich primes p == 1 (mod k) less than x (cf. Theorem 3.2 in Rout 2016).",
+  "lean": "theorem main :\n    (∀ p : ℕ, Nat.Prime p →\n      (p : ℤ) ∣ pell ((p : ℤ) - jacobiSym 2 p).toNat ∧\n      (IsBalancingWieferichPrime p ↔\n        (p : ℤ) ^ 2 ∣ balancing ((p : ℤ) - jacobiSym 8 p).toNat)) ∧\n    (∀ p : ℕ, p ≤ 31 → (IsBalancingWieferichPrime p ↔ p = 13 ∨ p = 31))",
+  "solution": {
+    "problem_id": "oeis-a238736",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232804",
+    "points": 39,
+    "contributors": null,
+    "created_at": "2026-12-09T06:05:33.245365+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:19:03Z"
+}

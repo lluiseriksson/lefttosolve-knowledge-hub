@@ -1,0 +1,37 @@
+{
+  "id": "mo-220619",
+  "title": "A tangential fixed point property for manifolds embedded in Euclidean spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/220619",
+  "module": "OMAStatements.S_mo_220619",
+  "file": "statements/mo-220619.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-220619.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $M$ is a compact orientable manifold which is embedded in some Euclidean space $\\mathbb{R}^{N}$ \nWe say that $M\\subset \\mathbb{R}^{N}$ has the tangential fixed point property if for every continuous $f:M\\to M$ there is a point $a\\in M$ such that $T_{a}M \\parallel T_{f(a)} M$? (the later parallelism is well defined since we live in $\\mathbb{R}^{N}$)\n\nExample: For $N=2k+1$ put $M=S^{2k}$. the reason is that for every continuous map on even sphere, there is a point $a$ with either $f(a)=a$ or $f(a)=-a$.\n\nCompact surfaces with genus different from $1$. as submanifolds of $\\mathbb{R}^{3}$, are other examples since their tangent bundle do not admit a subline bundle.\n\n What are some other examples in higher dimensions? For what type of compact manifolds there is an embedding in some $\\mathbb{R}^{N}$ with the above tangential fixed point property?\n Is there an embedding of $S^{2n+1}$ in some $\\mathbb{R}^{N}$ with the above tangential fixed p[oint property?\n\nNote: We can generalize the idea of \"tangential fixed point property\" by replacing $\\mathbb{R}^{N}$ with a parallelizable or flat Riemannian manifold.",
+  "lean": "theorem main :\n    ∀ n : ℕ, ∃ N : ℕ, ∃ e : Sphere (2 * n + 1) → EuclideanSpace ℝ (Fin N),\n      SmoothEmbedding e ∧ TangentialFixedPointProperty e",
+  "solution": {
+    "problem_id": "mo-220619",
+    "handle": "EHRobinson",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232837",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T06:09:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:19:06Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-293277",
+  "title": "What kind of module is this?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/293277",
+  "module": "OMAStatements.S_mo_293277",
+  "file": "statements/mo-293277.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293277.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that, if $R$ is a commutative ring, then a suitably finite $R$-module $M$ is projective if and only if the localization $M_\\mathfrak{m}$ is a direct sum of finitely many copies of $R_\\mathfrak{m}$ for every maximal ideal $\\mathfrak{m}\\subseteq R$.\n\nConsider the following alternate condition for an $R$-module $M$: each $M_\\mathfrak{m}$ is a direct sum of finitely many copies of $R_\\mathfrak{m}$ and finitely many copies of $\\mathfrak{m}$.\n\nDoes this type of module have a global characterization or a name?",
+  "lean": "theorem main :\n    ∀ (R : Type u) [CommRing R] [IsNoetherianRing R]\n      (M : Type u) [AddCommGroup M] [Module R M] [Module.Finite R M],\n      IsLocallyFreePlusMaximal R M ↔ EmbedsInProjectiveWithSemisimpleCokernel R M",
+  "solution": {
+    "problem_id": "mo-293277",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232771",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T06:14:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:19:29Z"
+}

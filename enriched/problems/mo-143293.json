@@ -1,0 +1,36 @@
+{
+  "id": "mo-143293",
+  "title": "Is Nijenhuis–Richardson bracket a BV bracket?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/143293",
+  "module": "OMAStatements.S_mo_143293",
+  "file": "statements/mo-143293.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-143293.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $g$ be a finite dimensional Lie algebra, and let me denote $A=(\\bigwedge g^* \\otimes g, d)$ the Chevalley-Eilenberg complex that calculates cohomology of the Lie algebra with coefficients in the adjoint representation. On the complex $A$ there is Nijenhuis–Richardson bracket and the resulting DGLA could be used to describe deformations of the given algebra. \n\nSuppose that $g$ is unimodular i.e. determinant of the adjoint representation is trivial representation. In such situation there are isomorphisms\n$$\n\\bigwedge^i g^* \\otimes g \\cong \\bigwedge^{n-i} g \\otimes g,\n$$\nthus differential in the complex for homology of the lie algebra induces one more map on the complex (this map goes in the opposite direction on $A$). I want to mimic Ginzburg's construction of the Batalin-Vilkovisky algebra structure on the Hochshild cohomology complex of a CY algebra and such induced map should play a role of BV differential, and unimodularity condition plays role of the CY condition. But one important ingredient is missing in this situation, namely there is no associative algebra structure on $A$.\n\nI wounder is it possible to introduce some multiplication on $A$ such that Nijenhuis–Richardson …",
+  "lean": "theorem main : ∀ (k g : Type) [Field k] [CharZero k] [LieRing g] [LieAlgebra k g]\n    [FiniteDimensional k g],\n    (∀ x : g, LinearMap.trace k g (LieAlgebra.ad k g x) = 0) → HasBV k g",
+  "solution": {
+    "problem_id": "mo-143293",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232697",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T06:10:01.566737+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:18:59Z"
+}

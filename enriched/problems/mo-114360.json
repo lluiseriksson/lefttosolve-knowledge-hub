@@ -1,0 +1,36 @@
+{
+  "id": "mo-114360",
+  "title": "Decay rate of the singular values of functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/114360",
+  "module": "OMAStatements.S_mo_114360",
+  "file": "statements/mo-114360.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-114360.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose a function $f:[-1,1]^2\\rightarrow \\mathbb{C}$ has a singular value decomposition:\n\n$$ f(x,y) = \\sum_{k=1}^\\infty \\sigma_k u_k(y) v_k(x), \\qquad \\sum_{k=1}^\\infty \\sigma_k^2 <\\infty, $$\n\nwhere $\\sigma_1,\\sigma_2,\\ldots,$ is a nonincreasing sequence of real numbers, and $\\{u_1(y),u_2(y),\\ldots,\\}$ and $\\{v_1(x),v_2(x),\\ldots,\\}$ are two sets of orthonormal functions.\n\nI would like to understand how the smoothness of $f(x,y)$ effects the decay of the singular values $\\sigma_1,\\sigma_2,\\ldots,$ and, in particular, find proofs of statements similar to the following:\n\n• If $f(x,y)$ is an analytic function such that for every $a\\in[-1,1]$ the univariate functions $f(a,y)$ and $f(x,a)$ are analytically continuable to bounded functions on a neighbourhood containing $[-1,1]$ then the singular values decay, at least, exponentially. \n\n• If $f$ is $k$ times continuously differentiable, $f\\in\\mathcal{C}^k$, then the singular values decay, at least, algebraically with order $k$. \n\n• If $f$ is $k-1$ times continuous differentiable and $f^{(k)}$ is Lipschitz smooth then the singular values decay, at least, algebraically with order $k+1$. \n\nThanks in advance.",
+  "lean": "theorem main : ∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (F : ℝ → H),\n    (AnalyticOnNhd ℝ F dom → ∃ d : ℕ, 0<d ∧ ∃ C q : ℝ, 0<C ∧ 0<q ∧ q<1 ∧\n      ∀ k m : ℕ, d*k≤ m → singular F m ≤ C*q^k) ∧\n    (∀ k : ℕ, ContDiffOn ℝ k F dom → ∃ C : ℝ, 0≤C ∧ ∀ J m : ℕ, 0<J → J*k≤ m →\n      singular F m ≤ C*(2/(J:ℝ))^k) ∧\n    (∀ k : ℕ, ContDiffOn ℝ k F dom → ∀ L : NNReal,\n      LipschitzOnWith L (iteratedDerivWithin k F dom) dom → ∀ J m : ℕ, 0<J → J*(k+1)≤ m →\n      singular F m ≤ 2*(L:ℝ)*(2/(J:ℝ))^(k+1)) ∧\n    (∀ (U : ℕ → H) (σ : ℕ → ℝ), ContinuousOn F dom → Orthonormal ℂ U →\n      Antitone σ → (∀ j, 0 ≤ σ j) →\n      (∀ (d : ℕ) (c : Fin d → ℂ),\n        (∫ x in dom, ‖inner ℂ (∑ i, c i • U i.val) (F x)‖^2) =\n          ∑ i, (σ i.val)^2 * ‖c i‖^2) → ∀ m, σ m ≤ singular F m)",
+  "solution": {
+    "problem_id": "mo-114360",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232662",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T06:05:33.811684+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:19:21Z"
+}

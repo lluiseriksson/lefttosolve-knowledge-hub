@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a023199",
+  "title": "A023199: a(n) is the least k with sigma(k) >= n*k.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 28,
+  "points": 22,
+  "ref": "https://oeis.org/A023199",
+  "module": "OMAStatements.S_oeis_a023199",
+  "file": "statements/oeis-a023199.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a023199.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The conjecture a(n)|a(n+1) holds out to n=10. - Devin Kilminster (devin(AT)maths.uwa.edu.au), Mar 10 2003 · The conjecture a(n)|a(n+1) fails for n=15.",
+  "lean": "theorem main : ¬ (a 15 ∣ a 16)",
+  "solution": {
+    "problem_id": "oeis-a023199",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232820",
+    "points": 22,
+    "contributors": null,
+    "created_at": "2026-12-09T06:05:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:19:54Z"
+}

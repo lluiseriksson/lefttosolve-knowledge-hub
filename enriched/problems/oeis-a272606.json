@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a272606",
+  "title": "A272606: Numbers k such that there is no prime p and index j < k such that A002182(k) = p * A002182(j).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 19,
+  "ref": "https://oeis.org/A272606",
+  "module": "OMAStatements.S_oeis_a272606",
+  "file": "statements/oeis-a272606.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a272606.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a sequence of counterexamples to the second conjecture by Alaoglu & Erdős that such highly composite numbers do not exist (they did not consider 1 to be highly composite number). Robin found the first 3 counterexamples: A002182(815) = 3.622... * 10^65, A002182(4372) = 6.043... * 10^220, and A002182(4996) = 1.115 * 10^244.",
+  "lean": "theorem main :\n    ∃ H : ℕ, 1 < H ∧ IsHighlyComposite H ∧\n      ∀ p : ℕ, p.Prime → p ∣ H → ¬ IsHighlyComposite (H / p)",
+  "solution": {
+    "problem_id": "oeis-a272606",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232846",
+    "points": 19,
+    "contributors": null,
+    "created_at": "2026-12-09T06:09:58.509382+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:19:09Z"
+}
