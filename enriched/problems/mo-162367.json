@@ -1,0 +1,37 @@
+{
+  "id": "mo-162367",
+  "title": "Asymptotic comparison of $L^2$ sections versus generating sections",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/162367",
+  "module": "OMAStatements.S_mo_162367",
+  "file": "statements/mo-162367.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-162367.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $s_1,\\ldots, s_k$ be linearly independent global holomorphic sections of a holomorphic line bundle $E$ over a compact algebraic manifold $X$, with volume form $\\Omega$.\n\nFor $m$ large, let $\\{e_1,\\ldots, e_p\\}$ be a basis of $H^0(X,L^m)$, where $L$ is ample. Write $\\|e\\|^2 := |e_1|^2 + \\cdots + |e_p|^2$ and $\\|s\\|^2 := |s_1|^2 + \\cdots + |s_k|^2$. If $t$ is a complex linear combination $\\sum_{i,j} \\lambda_{ij} e_is_j$, then $\\int_X \\frac{|t|^2}{\\|e\\|^2 \\|s\\|^2} \\Omega$ is finite, being bounded above by $\\sum_{i,j} |\\lambda_{ij}|^2 vol_\\Omega X$, up to some constant.\n\nConversely, for a global holomorphic section $t$ of $L^mE$ over $X$, does the finiteness of\n\n$$\\int_X \\frac{|t|^2}{\\|e\\|^2 \\|s\\|^2} \\Omega$$\nimply that $t$ is a complex linear combination $\\sum_{1\\le i\\le p,1\\le j\\le k} \\lambda_{ij} e_is_j$?",
+  "lean": "theorem main : ∀ (μ : Measure Chart) [IsFiniteMeasure μ], ∀ m : ℕ, ∃ c : ℕ × ℕ → ℂ,\n  Integrable (ratio m c) μ ∧ ¬ ∃ a b : ℕ × ℕ → ℂ, ∀ ij ∈ inds (m+2), c ij =\n    ∑ uv ∈ inds m, ((if ij = (uv.1+2,uv.2) then a uv else 0) + (if ij = (uv.1,uv.2+2) then b uv else 0))",
+  "solution": {
+    "problem_id": "mo-162367",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-162367.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-09T21:21:19.733522+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:31:33Z"
+}

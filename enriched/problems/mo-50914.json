@@ -1,0 +1,36 @@
+{
+  "id": "mo-50914",
+  "title": "Dimension of pluripolar sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/50914",
+  "module": "OMAStatements.S_mo_50914",
+  "file": "statements/mo-50914.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-50914.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega$ be an open set in $\\mathbb C^n$, and let $A$ be a closed pluripolar set in $\\Omega$. Is there a notion of dimension of $A$ such that the following theorem is true?\n\nTheorem. \n\nLet $\\phi$ be a plurisubharmonic function on $\\Omega \\setminus A$ (not necessarly assumed to be locally bounded above near $A$), and assume that the (real) codimension of $A$ is at least $3$. Then the function $\\phi$ extends to a plurisubharmonic function on $\\Omega$. \n\nI think I can prove the theorem in case $A$ is complex analytic.",
+  "lean": "theorem main : ∀ (n : ℕ) (U A : Set (Fin n → ℂ)) (f : (Fin n → ℂ) → EReal),\n    IsOpen U → A ⊆ U → IsOpen (U \\ A) → PluripolarIn A U →\n    (A = ∅ ∨ 2 ≤ n ∧ dimH A ≤ ((2 * n - 3 : ℕ) : ℝ≥0∞)) →\n    PlurisubharmonicOn f (U \\ A) →\n    ∃ g : (Fin n → ℂ) → EReal, PlurisubharmonicOn g U ∧ EqOn g f (U \\ A)",
+  "solution": {
+    "problem_id": "mo-50914",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234809",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T12:54:54.597367+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:31:54Z"
+}

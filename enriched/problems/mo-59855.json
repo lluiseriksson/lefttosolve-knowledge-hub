@@ -1,0 +1,37 @@
+{
+  "id": "mo-59855",
+  "title": "Castelnuovo-Mumford Regularity of Ideals of Maximal Minors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/59855",
+  "module": "OMAStatements.S_mo_59855",
+  "file": "statements/mo-59855.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-59855.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have an $m \\times 2m$ matrix of linear forms over $\\mathbb{C}[x,y,z,w]$. It is of the form $$M = ( x I - A z -B w \\mid y I - C z - D w).$$ Here $A,B,C$ and $D$ are $m \\times m$ scalar matrices. Let $I$ be the ideal of maximal minors of $M$. I believe that the CM-regularity of this ideal is $m$. However I have no idea how to show it.\n\nThis is not a generic determinantal ideal, so many results for them do not apply in this case. However maybe there is a way to specialize and still keep the CM-regularity.\n\nIn general I want to show that for matrices of different size the closed subschemes of $\\mathbb{P}^3$ defined by the ideals are non-isomorphic. Under certain assumptions the subscheme will be one dimensional.\n\nI'm not very familiar with results about the CM-regularity (outside Eisenbud's \"Commutative Algebra\"), so a reference of something will be appreciated as well.\n\nThanks.",
+  "lean": "theorem main :\n    ∀ (m : ℕ), 0 < m → ∀ A B C D : Matrix (Fin m) (Fin m) ℂ,\n      RegularityIs (MinorIdeal A B C D) m",
+  "solution": {
+    "problem_id": "mo-59855",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234846",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T12:58:09.441712+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:31:44Z"
+}

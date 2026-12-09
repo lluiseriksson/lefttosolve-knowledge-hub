@@ -1,0 +1,36 @@
+{
+  "id": "mo-13198",
+  "title": "Does the canonical basis of a tensor product of quantum group representations span the isotypic components of tilting modules?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/13198",
+  "module": "OMAStatements.S_mo_13198",
+  "file": "statements/mo-13198.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-13198.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It's a theorem of Lusztig that if one takes two (or more) representations of a quantum group at a non-root-of-unity choice of $q$, and look at the canonical basis of their tensor product, then each isotypic component is spanned by a subset of the canonical basis (i.e. each basis vector lies in an isotypic component) [EDIT: I mean the canonical basis of the tensor product in the sense of Lusztig's paper \"Canonical bases on tensor products\" not the tensor product of the canonical bases]. \n\nWhen one reduces this tensor product at a root of unity instead it's no longer necessarily semi-simple. But if we assume that each of the tensor factors does remain simple, it will be a tilting module, and have a canonical direct sum decomposition in \"isotypic\" components corresponding to tilting modules. These are quite different from the isotypic components at a generic value of $q$. Are these still spanned by canonical basis vectors?\n\nEDIT: I would be basically equally happy if there were a split (but not canonically) filtration whose individual spaces were spanned by canonical basis vectors such that the successive quotients where tilting modules.",
+  "lean": "theorem main : ∀ q : ℂ, IsPrimitiveRoot q 3 →\n    (∃ f : V →ₗ[ℂ] ℂ, (∀ x, f (E q x) = 0 ∧ f (F q x) = 0 ∧ f (K q x) = f x) ∧\n      ∃ x ∈ invs q, f x ≠ 0) →\n    ∃ s : Set (Fin 4), invs q = (Submodule.span ℂ (diamond q '' s) : Set V)",
+  "solution": {
+    "problem_id": "mo-13198",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-13198.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T21:21:09.835499+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:31:29Z"
+}

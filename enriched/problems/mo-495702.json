@@ -1,0 +1,36 @@
+{
+  "id": "mo-495702",
+  "title": "When is module category determined by its subcategory of finitely generated modules?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/495702",
+  "module": "OMAStatements.S_mo_495702",
+  "file": "statements/mo-495702.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495702.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I came across an exercise in Anderson, Fuller [Exercise 22.4] that claims\n\nFor two rings $R$ and $S$, their categories of (all) left modules are equivalent if and only if their left categories of finitely generated left modules are equivalent\n\nIs this true? It seems like one of those deep philosophical results I would expect to be more widespread, but I don't recall seeing it anywhere else.\n\nAlso, as far as the exercise itself is concerned, its hint is as follows\n\nLet $F\\colon R\\text-mod \\to S\\text-mod$ be an equivalence of categories of f.g. modules and $G$ its inverse. Then $R^{(n)}\\to G(S)$ is split epi iff $F(R)^{(n)}\\to FG(S)\\cong S$ is split epi\n\nTo my understanding, this gives us that $F(R)$ and $G(S)$ are generators in $S\\text-Mod$ and $R\\text-Mod$ respectively, and they are finitely generated from the definition of $F, G$.\n\nBut I don't see why they would be projective and balanced. They are projective objects in their respective categories, but why would they be projective modules?\n\nDo you know if the proposition is true? Is it true at least for perfect rings (where all projective modules are direct sums of f.g. proj. modules)?\n\nEDIT: Also, a related question: can the …",
+  "lean": "theorem main : ∀ (R S : Type) [Ring R] [Ring S],\n    Nonempty (ModuleCat.{0} R ≌ ModuleCat.{0} S) ↔ Nonempty (FGMod R ≌ FGMod S)",
+  "solution": {
+    "problem_id": "mo-495702",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234730",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T12:51:01.658062+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:32:11Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-428113",
+  "title": "Lattices and stable homotopy groups of spheres",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/428113",
+  "module": "OMAStatements.S_mo_428113",
+  "file": "statements/mo-428113.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-428113.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The number $65520$ arises in two very different scenarios:\n\n• It occurs in the formula for the theta series of the Leech lattice:\n\n$$ \\Theta_{\\Lambda_{24}}(q) = 1 + \\sum\\limits_{m=1}^{\\infty} \\dfrac{65520}{691}\\left(\\sigma_{11}(m) - \\tau(m) \\right) q^m $$\n\n• The order of the image of the J-homomorphism in the stable homotopy group $\\pi_{23}^S$ is also $65520$.\n\nA more concrete version of the first scenario is to note that $65520$ is exactly the greatest common divisor of the coefficients of the non-constant terms in the theta series:\n\n$$ \\gcd(196560,16773120,398034000,4629381120, 34417656000, \\dots) = 65520 $$\n\nEquivalently, it's the greatest common divisor, over all origin-centred spherical shells in the Leech lattice, of the number of lattice vectors in that shell. For brevity, we'll write this as $\\gcd(\\Lambda_{24}) = 65520$.\n\nWe can try this with various other lattices to see whether they match the order of the image of the J-homomorphism in the stable homotopy group $\\pi_{n-1}^S$, and in many cases they do:\n\n• $\\gcd(D_4) = 24 = |J(\\pi_3)|$\n\n• $\\gcd(E_8) = 240 = |J(\\pi_7)|$\n\n• $\\gcd(K_{12}) = 252$ but $|J(\\pi_{11})| = 504$ (mismatch!)\n\n• $\\gcd(BW_{16}) = 480 = …",
+  "lean": "theorem main : ∃ N : ℕ → ℤ,\n    (∀ m : ℕ, 1 ≤ m → (N m : ℂ) = 65520 / 691 * ((ArithmeticFunction.sigma 11 m : ℂ) - tau m)) ∧\n    ∀ d : ℤ, (∀ m : ℕ, 1 ≤ m → d ∣ N m) ↔ d ∣ 65520",
+  "solution": {
+    "problem_id": "mo-428113",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234790",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T12:51:00.566285+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:32:16Z"
+}

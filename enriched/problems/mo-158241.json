@@ -1,0 +1,37 @@
+{
+  "id": "mo-158241",
+  "title": "Homotopy limits of weak diagrams",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/158241",
+  "module": "OMAStatements.S_mo_158241",
+  "file": "statements/mo-158241.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-158241.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is somehow related to my question at https://math.stackexchange.com/questions/683915/derived-pseudo-functor\nand to the question here: A homotopy commutative diagram that cannot be strictified .\n\nConsider a model category $M$. Let us assume that, for all small category $S$,\nwe can endow the category $Fun (S, M) $ with the injective model structure.\n\nSo, considering a given small category $S$, we got the notion of a homotopy limit $ Ho(Fun (S, M))\\to Ho(M) $. \n\nMy first question is: which would be the correct notion of homotopy limit $ Fun (S, Ho(M))\\to Ho(M) $? The second question is: how can I study the existence of such a homotopy limit? \n\nI know that if the diagonal functor $ \\Delta : Ho (M)\\to Fun (S, Ho(M)) $ has a right adjoint, then the answer is clear. But, also, I do know that this situation is rare for model categories $ M $ (considering $S$ being not discrete).\nHowever, in the general situation, I guess that the correct notion of a such homotopy limit is the following:\n\nConsider the projections $\\lambda : M\\to Ho(M) $ and $ \\alpha : Fun(S, M)\\to Ho (Fun (S, M)) $. The functor $ Fun ( S, \\lambda ) $ has a total derived functor\n$ i: Ho ( Fun (S, M) ) \\to Fun …",
+  "lean": "theorem main : ∀ (S : Type u) [SmallCategory S] (M : Type v) [Category M] [ModelCategory M] [HasLimitsOfShape S M] (H D : Type*) [Category H] [Category D] (L : M ⥤ H) [L.IsLocalization (weakEquivalences M)] (A : (S ⥤ M) ⥤ D) [A.IsLocalization ((weakEquivalences M).functorCategory S)] (i : D ⥤ (S ⥤ H)) (_ : A ⋙ i ≅ (Functor.whiskeringRight S M H).obj L) (R : D ⥤ H) (η : (lim : (S ⥤ M) ⥤ M) ⋙ L ⟶ A ⋙ R) [R.IsRightDerivedFunctor η ((weakEquivalences M).functorCategory S)], (∀ X : S ⥤ H, HasLimit (StructuredArrow.proj X i ⋙ R)) → i.HasRightKanExtension R",
+  "solution": {
+    "problem_id": "mo-158241",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-158241.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T21:21:15.309528+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:31:35Z"
+}

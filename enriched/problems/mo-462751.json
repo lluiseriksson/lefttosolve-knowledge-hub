@@ -1,0 +1,36 @@
+{
+  "id": "mo-462751",
+  "title": "\"Neighborhood-Bounded\" regular graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/462751",
+  "module": "OMAStatements.S_mo_462751",
+  "file": "statements/mo-462751.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462751.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Lately I have been interested in questions surrounding strongly regular graphs, and came across this question that I have been struggling to make progress on. (For the sake of being explicit, a graph $G$ is said to be strongly regular, defined by four parameters $(n,k,\\lambda, \\mu)$, if $G$ is a $k$-regular graph of order $n$ such that any two adjacent vertices share $\\lambda$ common neighbors and any two non-adjacent vertices share $\\mu$ common neighbors.)\n\nGiven parameters $(n,k,\\lambda, \\mu)$, determining the existence (or non-existence) of strongly regular graphs (SRGs) with these parameters is generally a difficult problem. So I am seeking to propose a relaxation of strongly regular graphs called \"neighborhood-bounded regular graphs,\" (NBRGs) wherein instead of requiring that any two adjacent vertices share precisely $\\lambda$ common neighbors, we instead simply require that they share at least $\\lambda$ common neighbors (i.e., any two adjacent vertices share $\\geq \\lambda$ common neighbors). Clearly any $\\text{SRG}(n,k,\\lambda,\\mu)$ is an instance of a $\\text{NBRG}(n,k,\\lambda)$, but the converse needn't be so. It seems plausible to me that the relaxation of …",
+  "lean": "theorem main :\n    ∀ (G : SimpleGraph (Fin 24)) [DecidableRel G.Adj],\n      G.IsRegularOfDegree 12 →\n      (∀ v w, G.Adj v w → 7 ≤ (G.neighborFinset v ∩ G.neighborFinset w).card) →\n      False",
+  "solution": {
+    "problem_id": "mo-462751",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234876",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T12:58:10.753935+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:31:40Z"
+}

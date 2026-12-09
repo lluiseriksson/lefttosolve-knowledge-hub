@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a321309",
+  "title": "A321309: Coefficients of the power series expansion at p=1 of the growth rate C(p) of the length of the longest increasing path in an Erdös",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A321309",
+  "module": "OMAStatements.S_oeis_a321309",
+  "file": "statements/oeis-a321309.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a321309.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The entries are known to be integers, they were conjectured to be nonnegative and increasing starting from index 2. The radius of convergence of the generating function is at least (sqrt(2)-1)/2 and at most 1.",
+  "lean": "theorem main :\n    ∃ a : ℕ → ℝ,\n      (∃ r : ℝ, 0 < r ∧ r ≤ 1 ∧ ∀ q ∈ Set.Ico (0 : ℝ) r,\n        HasSum (fun n : ℕ => a n * (-q) ^ n) (growthRate (1 - q))) ∧\n      (∀ n : ℕ, 0 ≤ a n) ∧\n      (∀ n : ℕ, 2 ≤ n → a n ≤ a (n + 1))",
+  "solution": {
+    "problem_id": "oeis-a321309",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234756",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-09T12:50:58.182996+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:32:18Z"
+}

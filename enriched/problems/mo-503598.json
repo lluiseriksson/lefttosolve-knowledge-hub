@@ -1,0 +1,37 @@
+{
+  "id": "mo-503598",
+  "title": "Consistency of a measure witnessing a strengthening of Freiling’s axiom of symmetry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/503598",
+  "module": "OMAStatements.S_mo_503598",
+  "file": "statements/mo-503598.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503598.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm interested in Freiling's axiom of symmetry and I specifically wonder if it may be proven from more basic axioms about measures on $\\mathbb R^n$, in the sense that there is a sequence of measures $\\mu_n$ on $\\mathbb R^n$ that say, intuitively, for each subset of $[0, 1)^n$ for which the question makes sense, what is the chance that a random point in $[0, 1)^n$ falls inside this set.\n\nThis was partly answered by this answer, which says that if there exists a total extension $m$ of the Lebesgue measure (which is true if real-valued measurable cardinals exist) then $m\\otimes m$ satisfies what I call the Null-Cavalieri principle w.r.t. the Lebesgue measure on $\\mathbb R$ on both axes, which states that for each set $X\\subset\\mathbb R^2$, if for all $x\\in\\mathbb R$, $\\{y\\in\\mathbb R|(x, y)\\in X\\}$ is a null set, then $(m\\otimes m)(X)=0$, and the same is true if $\\{x\\in\\mathbb R|(x, y)\\in X\\}$ is a null set for each $y$. If we accept the existence of such a measure as an axiom, Freiling's axiom follows, and similarly does the stronger claim that $\\text{non}(\\mathcal N)<\\frak c$, i.e. there is a non-Lebesgue-measurable set of cardinality less than the continuum, which also contradicts …",
+  "lean": "theorem main : ∃ (m : MeasurableSpace ℝ) (n : MeasurableSpace (ℝ × ℝ))\n    (μ : @Measure ℝ m) (ν : @Measure (ℝ × ℝ) n),\n    lineExtension m μ ∧ planeExtension n ν ∧\n    (∀ (r : ℝ) (e : Set (ℝ × ℝ)), @MeasurableSet _ n e →\n      @MeasurableSet _ n (translate r e) ∧ ν (translate r e) = ν e) ∧\n    (∀ e f : Set (ℝ × ℝ), e ⊆ interval ×ˢ interval → f ⊆ interval ×ˢ interval →\n      @MeasurableSet _ n e →\n      (∀ x, @MeasurableSet _ m (sectionAt e x) ∧ @MeasurableSet _ m (sectionAt f x) ∧\n        μ (sectionAt e x) = μ (sectionAt f x)) →\n      @MeasurableSet _ n f ∧ ν e = ν f)",
+  "solution": {
+    "problem_id": "mo-503598",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234732",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T12:50:57.82774+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:32:20Z"
+}

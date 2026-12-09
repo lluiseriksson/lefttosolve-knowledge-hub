@@ -1,0 +1,36 @@
+{
+  "id": "mo-180636",
+  "title": "The action of Steenrod squares on the indeterminate in Bullett-Macdonald identities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/180636",
+  "module": "OMAStatements.S_mo_180636",
+  "file": "statements/mo-180636.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180636.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Bullet-Macdonald identity (c.f. On the Adem relations)is the following:\n$$P(s^2+st)P(t^2)=P(t^2+st)P(s^2).$$\nwhere we have $P(s)=\\Sigma _s s^iSq^i$. This is known to be equivalent to the\nAdem relations.\n\nNow, this equality was proved with trivial action of Steenrod squares on the formal indeterminates in the paper (see also Larry Smith, An algebraic introduction to the Steenrod algebra, arXiv:0903.4997).\n\nHowever, in the section 4 of the same paper, there is an alternative proof, where\na different action was used in the course of the proof, but the conclusion is still about with the trivial action. There we have $Sq^1(t)=t^2$.\n\nAnother generating series identity equivalent to the Adem relations is the\nBisson-Joyal identity, that is, we have\n$$Q(s)Q(t)=Q(t)Q(s)$$ with $Q(s)=\\Sigma _s s^iSq_i$ where $Sq _i(x)=Sq^{n-i}(x)$ for $x\\in H^n(X)$, and this time the Steenrod square acts non-trivially on the indeterminates by\n$$Q(s)(t)=t(s+t).$$\n\nSince both Bullett-Macdonald and Bisson-Joyal identities are equivalent to Adem relations, they are equivalent to each other.\n\nMy questions are \n\n• Is there a direct proof of the equivalence between the two identities?\n\n• If there is any such …",
+  "lean": "theorem main : ∀ (n k : ℕ) (c : ℕ → ℕ → ZMod 2),\n let s : R := MvPolynomial.X 0\n let t : R := MvPolynomial.X 1\n (bm n k c s t = bm n k c t s) ↔ (bj n k c s t = bj n k c t s)",
+  "solution": {
+    "problem_id": "mo-180636",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-180636.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T21:21:22.731196+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:31:31Z"
+}

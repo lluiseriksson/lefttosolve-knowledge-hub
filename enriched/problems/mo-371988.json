@@ -1,0 +1,36 @@
+{
+  "id": "mo-371988",
+  "title": "Hessian generating functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/371988",
+  "module": "OMAStatements.S_mo_371988",
+  "file": "statements/mo-371988.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-371988.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for a characterization of functions $\\Phi: \\mathbb{R}^n \\to \\mathbb{R}^{n \\times n}$ such that $\\Phi(\\mathbf{x}) = \\nabla^2 f(\\mathbf{x})$ for a function $f$ which is twice continuously differentiable. Is there any composition rules for $\\Phi$?\n\nFor example, $\\Phi(\\mathbf{x}) = \\mathbf{A}$, where $\\mathbf{A}$ is any constant symmetric matrix, is a trivial example for $\\Phi$. However, I look for non-trivial examples which depend on $\\mathbf{x}$. In other words, I want to find rules for $\\Phi$ which can generate valid Hessian matrices.\n\nIs this even possible? Can someone provide my correct references and pointers?",
+  "lean": "theorem main : ∀ (n : ℕ) (Φ : (Fin n → ℝ) → (Fin n → ℝ) →L[ℝ] (Fin n → ℝ) →L[ℝ] ℝ),\n    ContDiff ℝ 1 Φ →\n    ((∃ f : (Fin n → ℝ) → ℝ, ContDiff ℝ 2 f ∧ ∀ x, fderiv ℝ (fderiv ℝ f) x = Φ x) ↔\n      ((∀ x u v, Φ x u v = Φ x v u) ∧\n        ∀ x u v w, fderiv ℝ Φ x u v w = fderiv ℝ Φ x v u w))",
+  "solution": {
+    "problem_id": "mo-371988",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234799",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T12:54:54.580896+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:31:59Z"
+}
