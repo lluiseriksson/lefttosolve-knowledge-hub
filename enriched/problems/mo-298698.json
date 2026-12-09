@@ -1,0 +1,36 @@
+{
+  "id": "mo-298698",
+  "title": "How good are these probabilistic algorithms for the NP-hard problem gcd of sparse polynomials?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/298698",
+  "module": "OMAStatements.S_mo_298698",
+  "file": "statements/mo-298698.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-298698.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The paper NEW NP-HARD AND NP-COMPLETE POLYNOMIAL AND INTEGER DIVISIBILITY PROBLEMS David A. PLAISTED”\n\ndefines sparse polynomial as set $\\{(a_i,i)\\}$ and $f=\\sum a_i x^i$.\n\nOn p.5:\n\nTheorem 3.3. The followiug problem is NP-hard: Given a set $\\{ p_1(x), p_2(x) \\ldots , p_k(x)))\\}$ of\nsparse polynomials with integer coefficients, to determine if they have a nontrivial greatest common divisor (the gcd has degree greater than zero).\n\nAt integers the gcd of two coprime polynomials $p_1,p_2$ is bounded\nby their resultant $res(p_1,p_2)$. For $k$ coprime polynomials $p_i$\nthe gcd at integers is bounded by the \"total resultant\"\n$res(res(res(p_1,p_2),p_3 \\ldots p_k$). This means that if $p_i$ are coprime\n(not necessarily pairwise coprime) the $p_i$ vanish simultaneously modulo finitely\nmany integers $q_i$. If $gcd(p_i)=g$ with $g$ non-constant, then for\na root $r$ of $g$ modulo $n$ all $p_i(r)$ vanish modulo $n$.\n\nThis gives probabilistic algorithm: choose small prime power $p^k$, \nfor $a \\in \\mathbb{Z}/p^k \\mathbb{Z}$\ncheck if $p_i(a)$ vanish simultaneously. If this happens, it\nincreases the probability of non-constant gcd.\nRepeat with another prime power $p^k$.\n\nAnother possibility is to …",
+  "lean": "theorem main :\n    (∀ s : SparsePoly, toPoly (derivSparse s) = (toPoly s).derivative) ∧\n    (∀ (ps : List (Polynomial Int)) (R : Nat), HasResultantBound ps R →\n      (∀ (n a : Int), IsSimultaneousRootMod ps n a → n ∣ (R : Int)) ∧\n      (R = 1 → ∀ (n : Nat), 1 < n → ∀ a : Int, ¬ IsSimultaneousRootMod ps (n : Int) a)) ∧\n    (∀ (ps : List (Polynomial Int)), HasNonConstCommonDivisor ps →\n      ∀ N : Nat, ∃ q : Nat, Nat.Prime q ∧ N < q ∧ ∃ a : Int, IsSimultaneousRootMod ps (q : Int) a) ∧\n    (∀ (ps : List (Polynomial Int)) (R : Nat), HasResultantBound ps R →\n      ∀ p : Nat, 1 < p → ∃ E : Nat, ∀ e : Nat, E ≤ e → ∀ a : Int, ¬ IsSimultaneousRootMod ps ((p : Int) ^ e) a) ∧\n    (∀ (ps : List (Polynomial Int)) (g : Polynomial Int), (∀ f ∈ ps, g ∣ f) →\n      ∀ (p : Nat), 0 < p → ∀ a₀ : Int, (p : Int) ∣ g.eval a₀ → IsCoprime (g.derivative.eval a₀) (p : Int) →\n        ∀ e : Nat, 1 ≤ e → ∃ a : Int, IsSimultaneousRootMod ps ((p : Int) ^ e) a) ∧\n    (HasNonConstCommonDivisor falseNegPolys ∧\n      (∀ a : Int, ¬ IsSimultaneousRootMod falseNegPolys 3 a) ∧\n      (∀ a : Int, ¬ IsSimultaneousRootMod falseNegPolys 4 a)) ∧\n    (HasResultantBound falsePosPolys 2 ∧\n      IsSimultaneousRootMod falsePosPolys 2 1 ∧\n      ∀ a : Int, ¬ IsSimultaneousRootMod falsePosPolys 4 a)",
+  "solution": {
+    "problem_id": "mo-298698",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236539",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T19:14:34.70175+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:32:05Z"
+}

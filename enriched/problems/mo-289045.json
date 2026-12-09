@@ -1,0 +1,36 @@
+{
+  "id": "mo-289045",
+  "title": "Ring theoretic characterisation of symmetric algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/289045",
+  "module": "OMAStatements.S_mo_289045",
+  "file": "statements/mo-289045.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289045.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In https://arxiv.org/pdf/1402.4559.pdf theorem 7 states that a finite dimensional algebra $A$ over an infinite field $k$ is symmetric iff $top(A)=soc(A)$ as bimodules and $[A,A]$ contains no right ideal.\nIt is left open whether this holds for finite fields. Only the direction:\n\"$top(A)=soc(A)$ as bimodules and $[A,A]$ contains no right ideal implies symmetric\" is open.\n\n Question: Is this solved now?\n\nHow about this approach: Let $k$ be a finite field.\nAssume $top(A)=soc(A)$ as bimodules and $[A,A]$ contains no non-zero right ideal.\nLet $K$ be the algebraic closure of $k$ and $B=K \\otimes_k A$. $top(A)=soc(A)$ implies that $A$ is selfinjective and thus also $B$ is selfinjective.\n$A$ is symmetric iff $B$ is symmetric as a $K$-algebra. Using the theorem 7 for infinite fields, this should be equivalent to $[B,B]=K \\otimes_k [A,A]$ not containing any minimal right ideal (that is a simple module) $S$.\nNow does $S \\subset K \\otimes_k [A,A]$ and \"restricting\" to $k$ give that $L \\subset [A,A]$ for some simple $A$-module $L$? I always work with quiver algebras and can not really imagine what is going on there.",
+  "lean": "theorem main :\n    ∀ {k K : Type} (Fk : FieldLike k) (FK : FieldLike K)\n      (E : FieldExt Fk FK) {n : Nat} (A : FinDimAlg Fk n),\n      (∀ x : Fin n → K,\n        InExtCommSubspace E A x ↔ InTensorSubspace E (InCommSubspace A) x) ∧\n      (∀ S : (Fin n → K) → Prop,\n        IsNonzeroExtRightIdeal E A S →\n        (∀ x, S x → InTensorSubspace E (InCommSubspace A) x) →\n        ∃ L : (Fin n → k) → Prop,\n          IsMinimalRightIdeal A L ∧ (∀ u, L u → InCommSubspace A u)) ∧\n      ((∀ I : (Fin n → k) → Prop,\n          IsNonzeroRightIdeal A I → ¬ (∀ u, I u → InCommSubspace A u)) →\n       ∀ S : (Fin n → K) → Prop,\n         IsNonzeroExtRightIdeal E A S → ¬ (∀ x, S x → InExtCommSubspace E A x))",
+  "solution": {
+    "problem_id": "mo-289045",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236540",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T19:14:35.161916+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:33:47Z"
+}

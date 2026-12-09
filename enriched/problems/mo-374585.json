@@ -1,0 +1,36 @@
+{
+  "id": "mo-374585",
+  "title": "Set theories that are complete modulo finite-order arithmetic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/374585",
+  "module": "OMAStatements.S_mo_374585",
+  "file": "statements/mo-374585.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374585.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a previous question, I asked whether there can be effectively axiomatizable set theories (at least as strong as, say, ZF) that are complete modulo first-order arithmetic, to which the answer is no; there will be sentences of second-order arithmetic that can't be proved even using the omega-rule. I'm now curious whether there can be set theories that are complete modulo finite-order arithmetic (in the comments of my last question, someone claimed the answer was no without proof, but he has since deleted his comment). That is, for any effectively axiomatizable set theory at least as strong as ZF, will there be a sentence independent of it with no arithmetic consequences?",
+  "lean": "theorem main :\n    (∀ {Sent : Type} (L : LogicSys Sent) (Tstar : Sent → Prop),\n      HBLData L Tstar → Consistent L Tstar → ¬ Complete L Tstar) ∧\n    (∀ {Sent : Type} (L : LogicSys Sent) (T Arith : Sent → Prop) (M₁ M₂ : Sent → Bool) (φ : Sent),\n      IsModel L T M₁ → IsModel L T M₂ →\n      (∀ α, Arith α → M₁ α = M₂ α) →\n      M₁ φ = true → M₂ φ = false →\n      ¬ L.Prv T φ ∧ ¬ L.Prv T (L.neg φ) ∧\n      (∀ α, Arith α → L.Prv (fun x => T x ∨ (Arith x ∧ M₁ x = true) ∨ x = φ) α →\n        L.Prv (fun x => T x ∨ (Arith x ∧ M₁ x = true)) α) ∧\n      ¬ CompleteMod L T Arith) ∧\n    (Consistent toySys toyT ∧\n      ¬ toySys.Prv toyT ToySent.s0 ∧\n      ¬ toySys.Prv toyT (ToySent.neg ToySent.s0) ∧\n      (∀ α, toyArith α →\n        toySys.Prv (fun x => toyT x ∨ x = ToySent.s0) α → toySys.Prv toyT α) ∧\n      ¬ CompleteMod toySys toyT toyArith)",
+  "solution": {
+    "problem_id": "mo-374585",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236591",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T19:18:31.300944+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:33:36Z"
+}

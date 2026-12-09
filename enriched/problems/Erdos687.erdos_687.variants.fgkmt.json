@@ -1,0 +1,39 @@
+{
+  "id": "Erdos687.erdos_687.variants.fgkmt",
+  "title": "Erdős Problem 687 — fgkmt",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 49,
+  "fame": 66,
+  "points": 42,
+  "ref": "https://www.erdosproblems.com/687",
+  "module": "FormalConjectures.ErdosProblems.«687»",
+  "file": "FormalConjectures/ErdosProblems/687.lean",
+  "line": 207,
+  "proofFile": "proofs/Erdos687.erdos_687.variants.fgkmt.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Ford, Green, Konyagin, Maynard and Tao [FGKMT18] proved\n$$Y(x) \\gg \\frac{x \\log x \\log\\log\\log x}{\\log\\log x}.$$",
+  "lean": "theorem erdos_687.variants.fgkmt :\n    (fun x : ℕ ↦ (x : ℝ) * Real.log x * Real.log (Real.log (Real.log x)) /\n      Real.log (Real.log x)) =O[atTop] (fun x : ℕ ↦ (Y x : ℝ))",
+  "solution": {
+    "problem_id": "Erdos687.erdos_687.variants.fgkmt",
+    "handle": "JamesSlash",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/7387#closed",
+    "points": 3,
+    "contributors": [
+      "carterleffen",
+      "ivillar"
+    ],
+    "created_at": "2026-12-09T12:23:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:32:14Z"
+}

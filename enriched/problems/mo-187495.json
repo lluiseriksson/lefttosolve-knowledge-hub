@@ -1,0 +1,37 @@
+{
+  "id": "mo-187495",
+  "title": "Whitehead's second Lemma and invariants of exterior square",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/187495",
+  "module": "OMAStatements.S_mo_187495",
+  "file": "statements/mo-187495.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-187495.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be an algebraically closed field of characteristic $0$ and let $\\mathfrak{g}$ be a finite dimensional semisimple $k$-Lie algebra. By Whitehead's second Lemma, we know that $H^{2}(\\mathfrak{g}, M)=0$ for any finite dimensional $\\mathfrak{g}$-module $M$. Taking $k$ to be the trivial module, we have in particular that $H^{2}(\\mathfrak{g},k):=H^{2}(\\mathfrak{g})=0$. \n\nIt is also known (proved in, I think, Weibel's ``Introduction to Homological Algebra\") that, for any finite dimensional $k$-Lie algebra $\\mathfrak{h}$, $(\\wedge^{2}\\mathfrak{h})^{\\mathfrak{h}}\\cong H^{2}(\\mathfrak{h})$, where $(\\wedge^{2}\\mathfrak{h})^{\\mathfrak{h}}:=\\{f\\in \\wedge^{2}\\mathfrak{h}: h\\cdot f=0 \\forall h\\in \\mathfrak{h}\\}$ (the invariants under the canonical action of $\\mathfrak{h}$ on $\\wedge^{2}\\mathfrak{h}$).\n\nEDIT: by $(V\\wedge \\mathfrak{g} +\\mathfrak{g}\\wedge V)$ I mean the subspace of skew symmetric elements of $V\\otimes \\mathfrak{g}+\\mathfrak{g}\\otimes V$. \n\nCombining the above, we find that for our finite dimensional semisimple Lie algebra $\\mathfrak{g}$, $(\\wedge^{2}\\mathfrak{g})^{\\mathfrak{g}}=0$. In particular, $(\\wedge^{2}\\mathfrak{g})$ can contain no 1-dimensional …",
+  "lean": "theorem main :\n    ∃ (k : Type) (_ : Field k) (_ : CharZero k) (_ : IsAlgClosed k)\n      (g : Type) (_ : LieRing g) (_ : LieAlgebra k g)\n      (_ : Module.Finite k g) (_ : LieAlgebra.IsSimple k g)\n      (V : Type) (_ : AddCommGroup V) (_ : Module k V)\n      (_ : LieRingModule g V) (_ : LieModule k g V)\n      (_ : Module.Finite k V) (_ : LieModule.IsIrreducible k g V),\n      ∃ M : LieSubmodule k g (skewSubmodule k g V), Module.finrank k M = 1",
+  "solution": {
+    "problem_id": "mo-187495",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25143#proofs/mo-187495.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T10:50:43.222151+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:32:23Z"
+}

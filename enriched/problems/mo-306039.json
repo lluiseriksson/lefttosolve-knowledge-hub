@@ -1,0 +1,36 @@
+{
+  "id": "mo-306039",
+  "title": "Is this partition problem strongly NP-complete?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/306039",
+  "module": "OMAStatements.S_mo_306039",
+  "file": "statements/mo-306039.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306039.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Some computational problems have variants that appear to be harder. For instance, Graph Automorphism (GA) problem has quasi-polynomial time algorithm ( by Babai's Graph Isomorphism result) while the fixed-point free GA problem is NP-complete. \n\nPartition problem is weakly NP-complete problem since it has pseudo-polynomial time algorithm. I am interested in variants that are strongly NP-complete.\n\nHere is a variant of partition problem:\n\nRestricted partition problem\n\nInput: Set $S$ of $2N$ integers, and a collection of pairs $P$ from $S$ \n\nQuery: Is there a partition of $S$ into two equal cardinality parts $A$ and $S-A$ such that both parts have the same sum and no pair in $P$ has both elements in one side of the partition?\n\n Is this variant of partition problem NP-complete in the strong sense?",
+  "lean": "theorem main :\n    (∀ (N : Nat) (w : Fin (2 * N) → Int) (P : List (Fin (2 * N) × Fin (2 * N))),\n      ¬ IsBipartite P → ¬ ∃ A, ValidPartition w P A) ∧\n    (∀ (N : Nat) (w : Fin (2 * N) → Int) (P : List (Fin (2 * N) × Fin (2 * N)))\n      (D : CompDecomp P) (ref : Fin (2 * N) → Bool),\n      ProperColoring P ref →\n      (dpReach (compSummaries w ref D.comps) N 0 = true ↔ ∃ A, ValidPartition w P A) ∧\n      (∀ (i : Nat) (k : Nat) (s : Int),\n        dpReach (compSummaries w ref (D.comps.drop i)) k s = true →\n        k ≤ 2 * N ∧ -(totalAbsWeight w : Int) ≤ s ∧ s ≤ (totalAbsWeight w : Int)) ∧\n      (2 * N + 1) * (2 * totalAbsWeight w + 1) ≤ (2 * N + 1) * (4 * N * maxAbsWeight w + 1))",
+  "solution": {
+    "problem_id": "mo-306039",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236536",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T19:18:31.274324+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:31:18Z"
+}

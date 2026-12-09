@@ -1,0 +1,36 @@
+{
+  "id": "mo-413145",
+  "title": "Concentration of very dependent Markov chains",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/413145",
+  "module": "OMAStatements.S_mo_413145",
+  "file": "statements/mo-413145.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-413145.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following simple Markov chain $ X_1\\to X_2\\to\\cdots\\to X_n $ where each $X_i$ is $\\{-1,1\\}$-valued and $X_1\\sim\\mathrm{Unif}(\\{-1,1\\})$ (such that the chain is stationary).\nThe flip probability is $\\delta$, i.e., $\\Pr[X_{i+1} = -x\\,|\\,X_i = x] = \\delta$ for $x\\in\\{-1,1\\}$.\nI'm interested in exponentially tight bounds on the tail of $ |\\frac{1}{n}\\sum_{i=1}^nX_i| $.\n\nIf $ \\delta $ is very close to $1/2$, then $X_i$'s are weakly dependent and we would expect that $|\\frac{1}{n}\\sum_{i=1}^nX_i|$ is very close to $0$.\nTherefore, the rare event is $|\\frac{1}{n}\\sum_{i=1}^nX_i|\\ge\\epsilon$.\nThere are many bounds in the literature on the tail $\\Pr[|\\frac{1}{n}\\sum_{i=1}^nX_i|\\ge\\epsilon]$.\n\nIf $\\delta$ is very close to $0$, then $X_i$'s are strongly dependent and we would expect that $|\\frac{1}{n}\\sum_{i=1}^nX_i|$ is very close to $1$.\nTherefore, the rare event is $|\\frac{1}{n}\\sum_{i=1}^nX_i|\\le1-\\epsilon$.\nI'm interested in obtaining exponentially tight upper bounds on the tail $\\Pr[|\\frac{1}{n}\\sum_{i=1}^nX_i|\\le1-\\epsilon]$.\n(Note that this looks like anti-concentration on the face of it, but I'm not sure if it's appropriate to call it so, since we're not lower bounding …",
+  "lean": "theorem main : ∀ (δ ε : ℝ) (m : ℕ), 0 < δ → δ < 1 → 0 < ε → ε < 1 → 1 ≤ m →\n    tailProb δ ε m ≤ (m : ℝ) * δ ∧\n    ((1 - ε) * ((m : ℝ) + 1) - 1) * δ * (1 - δ) ^ (m - 1) ≤ tailProb δ ε m",
+  "solution": {
+    "problem_id": "mo-413145",
+    "handle": "LeGenAI",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234546",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T12:28:01.106195+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:33:21Z"
+}

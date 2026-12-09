@@ -1,0 +1,36 @@
+{
+  "id": "mo-133832",
+  "title": "Intermediate $\\mathsf{NP}$-complete problems?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/133832",
+  "module": "OMAStatements.S_mo_133832",
+  "file": "statements/mo-133832.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-133832.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Partition problem is weakly NP-complete since it has polynomial (pseudo-polynomial) time algorithm if input integers are bounded by some polynomial. However, 3-Partition problem is strongly NP-complete problem (even if input integers are bounded by a polynomial).\n\n Assuming, $\\mathsf{P \\ne NP}$, Can we prove that intermediate NP-complete problems must exist? If the answer is yes, Is there such \"natural\" candidate problem?\n\nHere, Intermediate NP-complete problem is an NP-complete problem that neither has a pseudo-polynomial time algorithm nor NP-complete in the strong sense. \n\nI guess that there is an infinite hierarchy of intermediate NP-complete problems between weak NP-completeness and strong NP-completeness.\n\nAn alternative way to pose the question is:\n\n Assuming, $\\mathsf{P \\ne NP}$, Can we prove the existence of NP-complete problems that neither have polynomial time algorithm nor NP-complete when the numerical\n inputs are presented in unary? If the answer is yes, Is there such \"natural\" candidate problem?\n\nThe reverse direction of the implication is true. The existence of such \"intermediate\" $NP$-complete problems implies $\\mathsf{P \\ne NP}$ because if $\\mathsf{ P=NP}$ then …",
+  "lean": "theorem main : ∀ (M : ComplexityModel),\n    (¬ M.InP M.SAT) →\n    M.InNP (ladnerLang M) →\n    (M.InNP (ladnerLang M) ∧ ¬ M.InP (ladnerLang M) ∧ ¬ NPComplete M (ladnerLang M)) ∧\n    (∀ (W : Nat → Prop) (numW : Nat → Nat),\n      NPComplete M W → M.InP (unaryOf M W numW) →\n      let L := disjointUnion W (ladnerLang M)\n      let numL := disjointNum numW\n      NPComplete M L ∧ ¬ M.InP (unaryOf M L numL) ∧ ¬ NPComplete M (unaryOf M L numL))",
+  "solution": {
+    "problem_id": "mo-133832",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236456",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T19:08:55.396413+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:32:10Z"
+}

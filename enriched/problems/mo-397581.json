@@ -1,0 +1,37 @@
+{
+  "id": "mo-397581",
+  "title": "Can this graph theory serve as a foundational theory of mathematics?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/397581",
+  "module": "OMAStatements.S_mo_397581",
+  "file": "statements/mo-397581.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-397581.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Working in mono-sorted first order logic, add primitives of equality and its axioms, set membership $\\in$, a partial ternary relation $\\to$ denoting is the direction from to, and at last a total unary function $\\cal S$ dentoing the \"structure\" of.\n\nAxioms for sets:\n\nExtensionality: $\\forall x \\forall y \\ (\\forall z (z \\in x \\iff z \\in y) \\implies x=y)$\n\nMembership: $x \\in y \\implies \\forall z \\in x (z =x)$\n\nAtomicity: $\\forall x \\exists y: y \\in x$\n\nComprehension: $[\\exists y (y=\\{y\\} \\land \\phi)] \\implies \\exists x \\forall y \\ (y \\in x \\iff y=\\{y\\} \\land \\phi)$; for every formula $\\phi$ in which $x$ is not free.\n\nAxioms about direction:\n\nNaturality: $\\to(x,a,b) \\implies x,a,b \\text{ are singletons }$\n\nUniqueness: $\\to (x,a,b) \\ \\land \\to(y,c,d) \\implies [x=y \\iff (a=c \\land b=d)]$\n\nIncompatibility axioms:\n\nDefine:\n$node(a) \\iff \\exists x \\exists b :\\, \\to (x,a,b) \\ \\lor \\to (x,b,a)$\n\nDefine: $arrow(x) \\iff \\exists a \\exists b :\\, \\to(x,a,b)$\n\nDichotomy: $node(a) \\implies \\neg arrow(a)$\n\nDuality: $ a=\\{a\\} \\implies node(a) \\lor arrow(a)$\n\nAxioms about size:\n\nDefinitions:\n\nA graph is a set closed under node-hood. That is, all nodes connected by arrow elements of it are elements of …",
+  "lean": "theorem main : ∀ (U : Type), StructureTheory U → False",
+  "solution": {
+    "problem_id": "mo-397581",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236585",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T19:18:31.089032+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:31:25Z"
+}

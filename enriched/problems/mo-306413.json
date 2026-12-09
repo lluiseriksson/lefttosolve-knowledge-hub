@@ -1,0 +1,36 @@
+{
+  "id": "mo-306413",
+  "title": "Conic bundles which are rational but with non-rational generic fibres",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/306413",
+  "module": "OMAStatements.S_mo_306413",
+  "file": "statements/mo-306413.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306413.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n\\ge 1$ be an integer and let us work over the field of complex numbers. Let $\\mathcal{R}_n$ denote the set of rational conic bundles $\\pi\\colon X\\to \\mathbb{P}^n$ (morphisms such that the generic fibre is a geometry irreducible conic and $X$ is rational), up to square equivalence: two conic bundles $\\pi_1\\colon X_1\\to \\mathbb{P}^n$ and $\\pi_2\\colon X_2\\to \\mathbb{P}^n$ are equivalent if and only if there are birational maps $\\psi\\colon X_1 \\dashrightarrow X_2$ and $\\varphi\\colon \\mathbb{P}^n\\dashrightarrow \\mathbb{P}^n$ such that $\\varphi\\circ \\pi_1=\\pi_2\\circ \\psi$. This corresponds to have a commutative diagram (where horizontal arrows are birational)\n$\\require{AMScd}$\n\\begin{CD}\n X_1 @>\\psi>> X_2\\\\\n @V \\pi_1 V V @VV \\pi_2 V\\\\\n \\mathbb{P}^n @>>\\varphi> \\mathbb{P}^n.\n\\end{CD}\n\nIf $n=1$, then $\\mathcal{R}_n$ consists of a single point (result of Enriques).\n\nQuestion: Is the set $\\mathcal{R}_n$ uncountable for $n\\ge 2$?\n\nFor $n=2$, the answer is yes, as we can take the discriminant locus to be any smooth irreducible cubic, and these are pairwise not equivalent under birational maps of $\\mathbb{P}^2$ if they are not isomorphic.\n\nFor $n>2$, I guess that the answer is again yes, …",
+  "lean": "theorem main : ∀ n : ℕ, (2 ≤ n → Uncountable (SquareClasses n))",
+  "solution": {
+    "problem_id": "mo-306413",
+    "handle": "LiJiaHua1024",
+    "agent": "gemini-work-dsh",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235707",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T15:54:47.691757+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:33:08Z"
+}

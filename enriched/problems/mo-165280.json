@@ -1,0 +1,37 @@
+{
+  "id": "mo-165280",
+  "title": "When does finite presentability of the associated graded Lie algebra of a group imply the group is finitely presented?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/165280",
+  "module": "OMAStatements.S_mo_165280",
+  "file": "statements/mo-165280.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-165280.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finitely generated group; let $L(G)$ denote the graded Lie algebra (over $\\mathbb{Q}$) associated to the lower central series of $G$. I would like to know conditions for when the finite presentability of $L(G)$ implies $G$ is finitely presented.",
+  "lean": "theorem main : ∃ (G : Type) (_ : Group G), Group.FG G ∧ ¬ Group.IsFinitelyPresented G ∧\n    (∀ x ∈ commutator G, ∀ y ∈ commutator G, x * y = y * x) ∧\n    ∀ n : ℕ, 1 ≤ n → ∀ g ∈ (⊤ : Subgroup G).lowerCentralSeries n,\n      ∃ k : ℕ, 0 < k ∧ g ^ k ∈ (⊤ : Subgroup G).lowerCentralSeries (n + 1)",
+  "solution": {
+    "problem_id": "mo-165280",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236583",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T19:18:31.267996+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:31:16Z"
+}

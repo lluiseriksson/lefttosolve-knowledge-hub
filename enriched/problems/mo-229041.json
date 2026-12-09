@@ -1,0 +1,36 @@
+{
+  "id": "mo-229041",
+  "title": "Equivalence of local and global geodesics in projective spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/229041",
+  "module": "OMAStatements.S_mo_229041",
+  "file": "statements/mo-229041.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-229041.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $d:\\mathbb R^n\\times \\mathbb R^n\\to\\mathbb R^n$ be a distance which induces the Euclidean topology and with which $\\mathbb R^n$ is a length space.\nA continuous curve $\\gamma:[a,b]\\to\\mathbb R^n$ is called a geodesic if it locally minimizes the length.\nFurthermore, we say that $(\\mathbb R^n,d)$ is a projective space if straight lines are geodesics.\n\nI'm wondering if, in a projective space $(\\mathbb R^n,d)$, straight lines also globally minimize length, i.e. for every points $x,y\\in\\mathbb R^n$ we have that $d(x,y) = l(\\overline{xy})$, where $l(\\overline{xy})$ is the length of the line segment $\\overline{xy}$ which connects $x$ and $y$.\n\nI know that in general it is false that local geodesics are also global ones without the hypothesis of projective space, but I can't find a counterexample in this particular case.\n\nMy question originates studying a simple version of Hilbert's fourth problem and in particular reading the article Hilbert's fourth problem in two dimension. It seems to me that for the variational approach it is assumed the local definition of the geodesics, whereas for the geometric point of view (see for example Busemann, Alexander and Ambartzumian) segments are …",
+  "lean": "theorem main : ∀ (n : ℕ) (d : MetricSpace (EuclideanSpace ℝ (Fin n)))\n    (hTopology : d.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace =\n      inferInstanceAs (TopologicalSpace (EuclideanSpace ℝ (Fin n))))\n    (hLength : @IsLengthSpace (EuclideanSpace ℝ (Fin n)) d)\n    (hLines : ∀ x y : EuclideanSpace ℝ (Fin n), x ≠ y →\n      @LocallyMinimizing _ d (AffineMap.lineMap x y)),\n    ∀ x y : EuclideanSpace ℝ (Fin n),\n      ENNReal.ofReal (d.toDist.dist x y) =\n        @eVariationOn ℝ _ _ (@PseudoMetricSpace.toPseudoEMetricSpace _ d.toPseudoMetricSpace)\n          (AffineMap.lineMap x y) (Set.Icc 0 1)",
+  "solution": {
+    "problem_id": "mo-229041",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/32027#proofs/mo-229041.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T13:41:25.649632+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:33:11Z"
+}

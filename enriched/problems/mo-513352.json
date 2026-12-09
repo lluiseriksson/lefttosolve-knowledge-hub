@@ -1,0 +1,36 @@
+{
+  "id": "mo-513352",
+  "title": "Ascending HNN extensions of finite rank free groups and maximal subgroup of infinite index",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/513352",
+  "module": "OMAStatements.S_mo_513352",
+  "file": "statements/mo-513352.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-513352.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does every ascending HNN extension of a finite rank non-abelian free groups have a maximal subgroup of infinite index?\n\nThere are some results in the literature that support this. For instance, J. P. Mutanguha has shown that an ascending HNN extension is word-hyperbolic if and only if the ascending HNN extension does not contain Baumslag-Solitar group. Since $F_2 \\leq G$, the group $G$ is non-elementary hyperbolic, and hence acylindrically hyperbolic which possesses maximal subgroup of infinite index.\n\nOn the other hand, J.O. Button has shown that if the extension contains Baumslag-Solitar group, then it must be either large, $G \\cong BS(1,n)$, or $\\beta_1(H) = 1$ for all finite-index subgroups $H \\leq G$, where $\\beta_1$ is the first Betti number. Using largeness, we can construct a maximal subgroup of infinite index and $BS(1,n)$ are ascending HNN extensions of abelian free group. However, I do not see a way of obtaining a maximal subgroup of infinite index from $\\beta_1(H) = 1$.\n\nAlthough, I am trying to see it in generality, the question arose from trying to show that the following specific ascending HNN extension has a maximal subgroup of infinite index.\n\nI would even be glad …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 2 ≤ n →\n      ∀ (φ : FreeGroup (Fin n) →* FreeGroup (Fin n)) (hφ : Function.Injective φ),\n        ∃ M : Subgroup (AscHNN φ hφ), IsCoatom M ∧ M.index = 0",
+  "solution": {
+    "problem_id": "mo-513352",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236433",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T19:14:36.186006+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:31:55Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-136813",
+  "title": "Is there Ultracoproduct-like construction for topological spaces in general?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/136813",
+  "module": "OMAStatements.S_mo_136813",
+  "file": "statements/mo-136813.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-136813.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In \n\nhttp://arxiv.org/pdf/math/9704205.pdf\n\nthey define the ultracoproduct of a sequence of compact Hausdorff spaces, $\\sum_\\mathcal{U}X_i$ along an ultrafilter $\\mathcal{U}$ as the Wallman-Frink compactification of the ultraproduct \n\n$\\prod_\\mathcal{U}A_i$ \n\nwhere each $A_i$ is the normal lattice base of the closed sets of $X_i$. More generally, I it appears that you can do this for more general topological spaces (at least Tychonoff?): \n\nhttp://www.susanjkleinart.com/compactification/Wsp3.pdf .\n\nI'm wondering: is it possible to drop (or at least some how relax) the condition that the base is separating (condition 4, Definition P3.1) and have some sort of ultracoproduct construction?\n\nIf we consider compact Hausdorff spaces again, then for a sequence $(X_i)$ of spaces, I believe it is also true that \n\n$C(\\sum_{\\mathcal{U}}X_i)\\cong\\prod_{\\mathcal{U}}C(X_i)$\n\nwhere $C(X)$ is the Banach space of continuous, real-valued functions on $X$ and $\\prod_{\\mathcal{U}}C(X_i)$ is the Banach ultraproduct. Would it make sense (for more general topological spaces $X_i$) to just define the ultracoproduct as \n\n$C_b(\\sum_{\\mathcal{U}}X_i)\\cong\\prod_{\\mathcal{U}}C_b(X_i)$\n\nwhere $C_b(X_i)$ is the …",
+  "lean": "theorem main :\n    (∀ {I : Type} (X : I → TopSpace) (U : Ultrafilter I),\n      ∃ (W : TopSpace) (e : W.X ≃ MaxFilter X U), IsT1 W ∧\n        (∀ F : ClosedFam X, W.IsClosed (fun p => (e p).mem F))) ∧\n    ((∀ Y : TopSpace, IsT1 Y → Nonempty (ContMap indiscreteBool Y ≃ ContMap unitSpace Y)) ∧\n      (¬ ∃ (f : ContMap indiscreteBool unitSpace) (g : ContMap unitSpace indiscreteBool),\n        ∀ b, g.toFun (f.toFun b) = b) ∧\n      (∀ {I : Type} (U : Ultrafilter I) (p q : MaxFilter (fun _ : I => indiscreteBool) U), p = q)) ∧\n    (∀ {I : Type} (X : I → TopSpace) (U : Ultrafilter I), (∀ i, IsT1 (X i)) →\n      ∃ (P W : TopSpace) (_ : P.X ≃ Quot (@prodEq I X U)) (_ : W.X ≃ MaxFilter X U) (Φ : ContMap P W),\n        IsT1 P ∧ Nonempty (KolmQuot P ≃ P.X) ∧\n        (∀ a b, Φ.toFun a = Φ.toFun b → a = b) ∧\n        (∀ (f : ContMap P W), ∃ h : KolmQuot P → W.X, ∀ x, h (Quot.mk _ x) = f.toFun x)) ∧\n    (∀ (q : Ultrafilter Nat), (∀ n, ¬ q.sets (fun k => k = n)) →\n      ∃ p : MaxFilter (fun _ : Nat => discreteNat) (principalUF 0),\n        (∀ n, p.mem (cofiniteFam n)) ∧\n        (∀ x : Nat → Nat, ∃ F, p.mem F ∧ ¬ (F 0).1 (x 0)))",
+  "solution": {
+    "problem_id": "mo-136813",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236541",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T19:14:35.548401+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:33:44Z"
+}

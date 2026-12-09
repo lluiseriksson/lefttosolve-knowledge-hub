@@ -1,0 +1,36 @@
+{
+  "id": "mo-460146",
+  "title": "Universal property of Isbell duality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/460146",
+  "module": "OMAStatements.S_mo_460146",
+  "file": "statements/mo-460146.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-460146.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's take $\\mathrm{C}$ be a category, let's have an adjunction $(\\mathcal{O} \\dashv \\operatorname{Spec}) : \\mathrm{CoPresheaves(C)} \\leftrightarrows \\mathrm{Presheaves(C)}$. One such adjunction is the Isbell duality adjunction. Is there a good description for a 2-categorical universal property of Isbell duality among all the possible adjunctions between presheaves and co-presheaves on $\\mathrm{C}$?",
+  "lean": "theorem main :\n    (∀ (C : SmallCat) (A : PShCoPShAdj C) (θ : YonedaComp A),\n      ∃! φ : AdjHom (isbellAdj C) A,\n        ∀ c : C.Obj, pshComp ((isbellUnit C).app c) (φ.beta (coyoneda C c)) = θ.app c) ∧\n    (∀ (C : SmallCat) (A : PShCoPShAdj C) (p : ProfHom (homProf C) (adjProf A)),\n      ∃! φ : AdjHom (isbellAdj C) A, adjHomToProfHom φ = p) ∧\n    (∀ (C : SmallCat) (A : PShCoPShAdj C) (θ : YonedaIso A),\n      ∃! ψ : AdjIso (isbellAdj C) A,\n        ∀ c : C.Obj, pshComp ((isbellUnit C).app c) (ψ.to.beta (coyoneda C c)) = θ.to.app c) ∧\n    (¬ Nonempty (AdjIso (isbellAdj walkingArrow) (terminalAdj walkingArrow)) ∧\n      ∃! _φ : AdjHom (isbellAdj walkingArrow) (terminalAdj walkingArrow), True)",
+  "solution": {
+    "problem_id": "mo-460146",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235882",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T16:08:38.751788+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:32:57Z"
+}

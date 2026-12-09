@@ -1,0 +1,37 @@
+{
+  "id": "mo-300592",
+  "title": "(First) Bianchi Identities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/300592",
+  "module": "OMAStatements.S_mo_300592",
+  "file": "statements/mo-300592.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300592.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm looking at a paper of J. A. Thorpe (\"Some Remarks on the Gauss-Bonnet Integral\"). In the paper he defines \"higher-order\" notions of curvature. One thinks of the usual curvature tensor as $R\\in \\Lambda^2T^*M\\otimes\\Lambda^2T^*M$ and then we take simultaneous wedge products of $R$ with itself $k$ times in each of these tensor component to get $R^k\\in\\Lambda^{2k}T^*M\\otimes\\Lambda^{2k}T^*M$. Thorpe calls this (up to a positive multiple which won't concern us) $R_p$, where $p=2k$. It has the additional property of being symmetric in the transpose of the $2k$-forms over the tensor product, which just follows from the analogous symmetry of the ordinary Riemann curvature.\n\nThorpe then proves a lemma about this $R_p$ which he calls the (first) Bianchi identity for $R_p$:\n\nFor $p=2$ i.e. when we're just dealing with the ordinary curvature tensor this is just the familiar first Bianchi identity (by applying the typical curvature symmetries), and by looking carefully at the definition this general one just follows from this special case. All fine and good so far.\n\nBut then Thorpe says the following:\n\nThis has been seriously bothering me over the past 24 hours; I'm a slow thinker when it …",
+  "lean": "theorem main : ∀ (M : Type) [AddCommGroup M] [Module ℝ M] [FiniteDimensional ℝ M]\n    (R : ExteriorAlgebra ℝ M ⊗[ℝ] ExteriorAlgebra ℝ M),\n    R ∈ Submodule.span ℝ {t | ∃ a b c d : M,\n      t = (ExteriorAlgebra.ι ℝ a * ExteriorAlgebra.ι ℝ b) ⊗ₜ[ℝ]\n          (ExteriorAlgebra.ι ℝ c * ExteriorAlgebra.ι ℝ d)} →\n    bianchiOp M R = 0 → ∀ k : ℕ, bianchiOp M (R ^ k) = 0",
+  "solution": {
+    "problem_id": "mo-300592",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234880",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T12:58:09.271656+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:33:16Z"
+}

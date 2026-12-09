@@ -1,0 +1,36 @@
+{
+  "id": "mo-488782",
+  "title": "Making multiplication closure work on surreal numbers as sign sequences",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/488782",
+  "module": "OMAStatements.S_mo_488782",
+  "file": "statements/mo-488782.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488782.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've been trying to understand the form of induction used to prove multiplication closure on surreal numbers and I'm a bit stumped.\n\nIn Gonshor's Introduction to the theory of surreal numbers he proves multiplication closure by inducting on the sum of $b(x)+b(y)+b(z)+b(w)$, where $b$ is the birthday of the surreal number and $+$ is the natural ordinal sum. He goes through and proves $xy \\in \\mathrm{No} \\wedge (x<y\\wedge z<w)\\rightarrow(yz - xz) < (yw - xw)$. The problem is that he seems to substitute $x$ and $y$ in for $z$ and $w$ when proving the first half of the induction. Specifically, he seems to use $b(x_L)+b(y)+b(x)+b(y_L) < b(x)+b(y)+b(z)+b(w)$, which only works if $x=z$ and $y=w$. Is this a flaw in his proof, and if so does anyone know how to correct it?",
+  "lean": "theorem main :\n    (∃ (x y z w xL yL : SignSeq),\n        IsLeftOpt xL x ∧ IsLeftOpt yL y ∧\n        xL.length < x.length ∧ yL.length < y.length ∧\n        ¬ (xL.length + y.length + x.length + yL.length <\n            x.length + y.length + z.length + w.length)) ∧\n    (∀ (M : BirthdayMonoid) (α : Type) (b : α → M.O)\n        (A : α → α → Prop) (B : α → α → α → α → Prop),\n        (∀ x y,\n          (∀ u v, M.lt (pairMeasure M b u v) (pairMeasure M b x y) → A u v) →\n          (∀ u v s t, M.lt (quadMax M b u v s t) (pairMeasure M b x y) → B u v s t) →\n          A x y) →\n        (∀ x y z w,\n          (∀ u v, bmLe M (pairMeasure M b u v) (quadMax M b x y z w) → A u v) →\n          (∀ u v s t, quadLt M b u v s t x y z w → B u v s t) →\n          B x y z w) →\n        (∀ x y, A x y) ∧ (∀ x y z w, B x y z w)) ∧\n    (∀ (M : BirthdayMonoid) (α : Type) (b : α → M.O)\n        (x y xL xR yL yR : α),\n        M.lt (b xL) (b x) → M.lt (b xR) (b x) →\n        M.lt (b yL) (b y) → M.lt (b yR) (b y) →\n        M.lt (quadMax M b xL x yL yR) (pairMeasure M b x y) ∧\n        M.lt (quadMax M b xL xR yL y) (pairMeasure M b x y) ∧\n        M.lt (quadMax M b xL xR y yR) (pairMeasure M b x y) ∧\n        M.lt (quadMax M b x xR yL yR) (pairMeasure M b x y)) ∧\n    ((∀ s t : SignSeq, signLt s t ↔ dyadicLt (evalSignSeq s) (evalSignSeq t)) ∧\n     (∀ p s : SignSeq, (IsLeftOpt p s ∨ IsRightOpt p s) → p.length < s.length) ∧\n     (∀ x y xL xR yL yR : SignSeq,\n        IsLeftOpt xL x → IsRightOpt xR x → IsLeftOpt yL y → IsRightOpt yR y →\n        dyadicLt (multOpt xL y x yL) (multOpt xL y x yR) ∧\n        dyadicLt (multOpt xL y x yL) (multOpt xR y x yL) ∧\n        dyadicLt (multOpt xR y x yR) (multOpt xL y x yR) ∧\n        dyadicLt (multOpt xR y x yR) (multOpt xR y x yL)) ∧\n     (∀ x y z w : SignSeq, signLt x y → signLt z w →\n        dyadicLt\n          (dyadicSub (dyadicMul (evalSignSeq y) (evalSignSeq z))\n            (dyadicMul (evalSignSeq x) (evalSignSeq z)))\n          (dyadicSub (dyadicMul (evalSignSeq y) (evalSignSeq w))\n            (dyadicMul (evalSignSeq x) (evalSignSeq w)))))",
+  "solution": {
+    "problem_id": "mo-488782",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235887",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T16:08:40.191908+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:32:55Z"
+}
