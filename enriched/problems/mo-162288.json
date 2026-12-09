@@ -1,0 +1,36 @@
+{
+  "id": "mo-162288",
+  "title": "Decomposing a cone based on decompositions of its facets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/162288",
+  "module": "OMAStatements.S_mo_162288",
+  "file": "statements/mo-162288.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-162288.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a cone in $\\mathbb{R}^d$, and let $x_1, \\dots, x_k$ be its extreme rays. Suppose that the $x_i$ satisfy:\n\n• For all $i, j$, $\\langle x_i, x_j \\rangle \\ge 0$,\n\n• There is a partition $A \\cup B = \\{x_1, \\dots, x_k\\}$ such that for every facet $F$ of $C$ and for every $x \\in A \\cap F, y \\in B \\cap F$ we have $\\langle x,y\\rangle = 0$.\n\nDoes it follow that every $x \\in A$ is orthogonal to every $y \\in B$?\n\nI don't have any particularly strong reason to believe that this is true in general, but:\n\n• it's true in $\\mathbb{R}^3$\n\n• it's true in $\\mathbb{R}^d$ if the cone is full-dimensional and has at most $d+2$ extreme rays",
+  "lean": "theorem main :\n    ∀ (d k : ℕ) (x : Fin k → EuclideanSpace ℝ (Fin d))\n      (A B : Set (Fin k)),\n      3 ≤ Module.finrank ℝ (Submodule.span ℝ (ConeGen x)) →\n      AreExtremeRays x →\n      (∀ i j : Fin k, 0 ≤ @inner ℝ _ _ (x i) (x j)) →\n      A ∪ B = Set.univ →\n      Disjoint A B →\n      (∀ F : Set (EuclideanSpace ℝ (Fin d)), IsFacet x F →\n        ∀ i ∈ A, ∀ j ∈ B, x i ∈ F → x j ∈ F → @inner ℝ _ _ (x i) (x j) = 0) →\n      ∀ i ∈ A, ∀ j ∈ B, @inner ℝ _ _ (x i) (x j) = 0",
+  "solution": {
+    "problem_id": "mo-162288",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19253#proofs/mo-162288.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T06:32:21.986273+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:46:49Z"
+}

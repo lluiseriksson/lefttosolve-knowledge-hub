@@ -1,0 +1,36 @@
+{
+  "id": "mo-243039",
+  "title": "When is a functorial coverage a sheaf, and what universal property does it have?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/243039",
+  "module": "OMAStatements.S_mo_243039",
+  "file": "statements/mo-243039.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-243039.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In The Elephant (A.2.1.9), Johnstone defines the notion of a coverage on a category $\\mathcal{C}$. Quoting verbatim, a coverage on $\\mathcal{C}$ is \n\n a function assigning to each object $A$ of $\\mathcal{C}$ a collection\n $T(A)$ of families $\\{f_i\\colon A_i\\to A\\mid i\\in I\\}$ of morphisms\n with common codomain $A$ (called $T$-covering families) such that:\n If $\\{f_i\\colon A_i\\to A\\mid i\\in I\\}$ is a $T$-covering family and\n $g\\colon B\\to A$ is any morphism with codomain $A$, there exists a\n $T$-covering family $\\{h_j\\colon B_i\\to B\\mid j\\in J\\}$ such that each\n $gh_j$ factors through some $f_i$.\n\nA category $\\mathcal{C}$ equipped with a coverage $T$ defines a site, and in turn a topos $\\mathbf{Shv}(\\mathcal{C})$ of sheaves. \n\nLet's say that $T$ is a functorial coverage if, to each covering family $\\{f_i\\}$ of $A$ and morphism $g\\colon B\\to A$ as above, we assign a $T$-covering $\\{h_j\\}$ of $B$, in a way that respects identities and composition in $\\mathcal{C}$. Suppose further that all the \"collections\" $T(A)$ are sets. Then we have defined a presheaf $T\\colon\\mathcal{C}^{op}\\to\\mathbf{Set}$. \n\nQuestion: Under what conditions is $T$ a sheaf, and what universal property does it …",
+  "lean": "theorem main :\n    (∀ (C : SmallCat) (J : GrothendieckTopology C),\n      IsSheaf J.toCoverage J.toCoverage.psh ↔ IsTrivialTopology J) ∧\n    (∀ (C : SmallCat) (J : GrothendieckTopology C),\n      IsSheaf J.toCoverage J.toCoverage.psh →\n        IsTerminalInSheaves J.toCoverage J.toCoverage.psh) ∧\n    (∃ (C : SmallCat) (T₁ T₂ : FunctorialCoverage C),\n      IsSheaf T₁ T₁.psh ∧\n      IsSheaf T₂ T₂.psh ∧\n      (∀ F : Presheaf C, IsSheaf T₁ F ↔ IsSheaf T₂ F) ∧\n      IsTerminalInSheaves T₁ T₁.psh ∧\n      ¬ IsTerminalInSheaves T₂ T₂.psh ∧\n      ¬ Nonempty (PShIso T₁.psh T₂.psh))",
+  "solution": {
+    "problem_id": "mo-243039",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233152",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T06:40:39.642783+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:46:30Z"
+}

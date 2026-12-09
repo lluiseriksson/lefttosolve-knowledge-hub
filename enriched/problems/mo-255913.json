@@ -1,0 +1,36 @@
+{
+  "id": "mo-255913",
+  "title": "On representing a continuous time Markov chain by a stochastic integral of a Poisson random measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/255913",
+  "module": "OMAStatements.S_mo_255913",
+  "file": "statements/mo-255913.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-255913.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Q=(q_{ij})$ be the transition rate matrix of a continuous time Markov chain $\\{ X_t \\}$ with countable state space $M$. Let $q_i = -q_{ii}=\\sum_{j \\neq i}q_{ij}$, and let $\\Gamma_{ij}$ be defined as:\n\\begin{align*}\n\\Gamma_{12} &= [\\vphantom{\\sum_{i=1}^{n-1}} 0,q_{12}), ~\\Gamma_{13} = [q_{12},q_{12}+q_{13}), \\cdots\\\\\n\\Gamma_{21} &= [\\vphantom{\\sum_{i=1}^{n-1}} q_1, q_1+q_{21}), ~\\Gamma_{23} = [q_1+q_{21}, q_1+q_{21}+q_{23}),\\cdots \\\\\n&~\\vdots \\vphantom{\\sum_{i=1}^{n-1}} \\\\\n\\Gamma_{n1} &= \\left[\\sum_{i=1}^{n-1}q_i, \\sum_{i=1}^{n-1} q_i+q_{n1} \\right), \\cdots \\\\\n&~\\vdots \\vphantom{\\sum_{i=1}^{n-1}}\n\\end{align*}\nNote that these intervals are disjoint and their union gives $\\mathbb{R}$, i.e.,\n$$\n\\Gamma_{ij} \\cap \\Gamma_{k \\ell} = \\emptyset \\quad \\text{if $(i,j) \\ne (k,\\ell)$} \\quad \\text{and} \\quad \\bigcup_{\\substack{i,j \\in M \\\\ i \\ne j}} \\Gamma_{ij} = \\mathbb{R}\n$$\n\nAlso, define a function $h: M \\times \\mathbb{R} \\to \\mathbb{R}$ as $h(i,y)= \\sum_{j \\in M} (j-i)1_{\\Gamma_{ij}}(y) $.\n\nThen the continuous time Markov chain $X_t$ satisfies the SDE:\n$$ \ndX_t = \\int_{\\mathbb{R}}h(X_{t-},y) \\nu(dt,dy) \\tag{1}\n$$ where $\\nu$ is a Poisson random measure with intensity measure $dt\\times …",
+  "lean": "theorem main : ∀ {Ω : Type u} {M : Type v} [MeasurableSpace Ω] [MeasurableSpace M]\n    [DiscreteMeasurableSpace M] [Countable M]\n    (P : Measure Ω) [IsProbabilityMeasure P] (X : Ω → Time → M)\n    (label : M ↪ ℕ) (Q : M → M → ℝ)\n    (_ : ∀ i, 0 < label i)\n    (_ : ∀ i n, 0 < n → n < label i → n ∈ range label),\n    IsRateMatrix Q → IsCTMC P X Q →\n    ∃ (Ω' : Type (max u v)) (m' : MeasurableSpace Ω') (P' : @Measure Ω' m')\n      (Y : Ω' → Time → M) (ν : Ω' → Measure TimeMark) (F : Filtration Time m'),\n      IsProbabilityMeasure P' ∧ Measurable Y ∧ P'.map Y = P.map X ∧\n        IsPoissonRandomMeasure P' ν ∧ Adapted F (fun t ω ↦ Y ω t) ∧\n        IsPoissonDriver P' ν F ∧ SatisfiesEquation P' label Q Y ν",
+  "solution": {
+    "problem_id": "mo-255913",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185359#proofs/mo-255913.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T06:23:48.283674+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:46:20Z"
+}

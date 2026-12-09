@@ -1,0 +1,36 @@
+{
+  "id": "mo-90934",
+  "title": "Difference between lambda-calculus with well-formed formulas vs properly-formed formulas",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/90934",
+  "module": "OMAStatements.S_mo_90934",
+  "file": "statements/mo-90934.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-90934.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In S.C. Kleene's 1935 paper \"$\\lambda$-definability and recursiveness,\" he proves that all $\\lambda$-definable functions are general recursive in the Herbrand-Godel sense and vice-versa. However, the exact choice of definition for $\\lambda$-definable is a bit confusing for me. He differentiates between well-formed formulas (wff) and properly formed formulas (pff). Wffs are pffs where in each properly formed part $\\lambda x[M]$, $x$ must appear as a free symbol in $M$. For example, $\\lambda x \\cdot x$ is both a wff and a pff, but $\\lambda x \\cdot y$ is only a pff. He then goes on to define $\\lambda$-definable functions using a Church encoding.\n\nAll modern sources that I've found on the $\\lambda$-calculus are only concerned with properly formed formulas. Kleene himself notes in a footnote that by only considering pffs, \n\n ...simplifications are afforded in the\n proofs of many theorems, but\n unfortunately difficulties are\n introduced in the formal logics in\n which this theory is used. Rosser has\n shown that the formal definition ($\\lambda$-K-definition) under this program is equivalent to $\\lambda$-definition, when the range of the independent variable is the set of natural numbers, …",
+  "lean": "theorem main :\n    (IsLambdaI I_term ∧ ¬ IsLambdaI K_term ∧ ¬ IsLambdaI churchZero ∧\n      ∀ n, IsLambdaI (posChurch n)) ∧\n    (∀ t u, IsLambdaI t → BetaStar t u → IsLambdaI u) ∧\n    ((∀ t s, IsLambdaI (.lam t) → ¬ SN s → ¬ SN (subst 0 s t)) ∧\n      (WN erasingTerm ∧ ¬ SN erasingTerm)) ∧\n    ((∀ c, IsLambdaI (constI c)) ∧\n      (∀ c n, BetaStar (.app (constI c) (posChurch n)) (posChurch c)) ∧\n      IsLambdaI succI ∧\n      (∀ n, BetaStar (.app succI (posChurch n)) (posChurch (n + 1))) ∧\n      IsLambdaI addI ∧\n      (∀ m n, BetaStar (.app (.app addI (posChurch m)) (posChurch n)) (posChurch (m + n + 1))))",
+  "solution": {
+    "problem_id": "mo-90934",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233172",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T06:40:39.269266+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:46:36Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-172977",
+  "title": "Vanishing of Andre-Quillen homology and injective dimension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/172977",
+  "module": "OMAStatements.S_mo_172977",
+  "file": "statements/mo-172977.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-172977.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(A,m,k)$ be a commutative local ring.\n\nAssume that for all $n\\ge 3$, the Andre-Quillen homology modules $H_n(A,k,k)$ vanish.\n\nDoes this imply that $A$ has finite injective dimension over itself?\n\nIf I knew that $A$ is noetherian then the answer would obviously be yes, because such a vanishing result implies that $A$ is a complete intersection ring, and hence, Gorenstein.\n\nWhat about the general case?",
+  "lean": "theorem main :\n    ∀ (A : Type) [CommRing A] [IsLocalRing A],\n      (∀ n : ℕ, 3 ≤ n → Subsingleton (AndreQuillenHomology A (IsLocalRing.ResidueField A) n)) →\n      ∃ d : ℕ, CategoryTheory.HasInjectiveDimensionLE (ModuleCat.of A A) d",
+  "solution": {
+    "problem_id": "mo-172977",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19255#proofs/mo-172977.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T06:32:23.723068+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:46:46Z"
+}

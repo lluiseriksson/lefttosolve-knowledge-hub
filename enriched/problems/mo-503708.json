@@ -1,0 +1,37 @@
+{
+  "id": "mo-503708",
+  "title": "Strong conservativity and extra structure in free objects",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/503708",
+  "module": "OMAStatements.S_mo_503708",
+  "file": "statements/mo-503708.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503708.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The background for my question is somewhat related to this; there a very interesting paper is provided, but the setting and examples are somewhat different. I can add any necessary background or unexplained notions, and hope that this question is appropriate.\n\nI find the issue of additional structure on universal objects quite fascinating, but ultimately a bit difficult to nail down. Concretely, my question is mostly connected to universal algebra and some related logical questions. I will formulate the issue first, then some concrete examples and cases.\n\nGeneral Questions:\n\nSay that we have varieties $\\mathbf{K}$ in a language $\\mathcal{L}$, and a variety $\\mathbf{S}$ in a language $\\mathcal{L}'$ where $\\mathcal{L}\\subseteq\\mathcal{L}'$; let $\\mathsf{Red}_{\\mathcal{L}}(\\mathbf{S})$ be the $\\mathcal{L}$-reducts. Assume that $\\mathsf{Red}_{\\mathcal{L}}(\\mathbf{S})\\subseteq \\mathbf{K}$.\n\nLet us say that $\\mathbf{S}$ is conservative over $\\mathbf{K}$ if $\\mathbb{HSP}_{\\mathcal{L}}(\\mathsf{Red}_{\\mathcal{L}}(\\mathbf{S})))=\\mathbf{K}$. Given pairs $(\\mathcal{L},\\mathcal{L}')$ and $(\\mathbf{K},\\mathbf{S})$ there are many ways in which we can have conservativity: for example if …",
+  "lean": "theorem main :\n    (∀ (S K : AlgCat) (U : ReductFunctor S K),\n      (∀ (X : Type), ∃ (F : K.Obj) (η : X → K.Carrier F), IsFreeIn K X F η ∧ ∃ s : S.Obj, U.obj s = F) →\n      ∀ A : K.Obj, ∃ (s : S.Obj) (h : K.Hom (U.obj s) A), Function.Surjective (K.toFun h)) ∧\n    (∀ (S K : AlgCat) (U : ReductFunctor S K) (X : Type) (s : S.Obj) (η : X → S.Carrier s),\n      IsFreeIn K X (U.obj s) (fun x => (U.carrierEq s).symm ▸ η x) →\n      (IsFreeIn S X s η ↔\n        ∀ (t : S.Obj) (h : K.Hom (U.obj s) (U.obj t)), ∃ h' : S.Hom s t, U.map h' = h)) ∧\n    (∃ (H1 H5 : BiHeyting) (_ : H1.Carrier = D1Elem) (_ : H5.Carrier = L5Elem)\n      (g : H1.Carrier) (a5 : H5.Carrier),\n      (∀ (L : BDL) (x : L.Carrier), ∃! h : BDLHom H1.toBDL L, h.toFun g = x) ∧\n      (∀ z : H1.Carrier, H1.sup (H1.neg z) (H1.neg (H1.neg z)) = H1.top) ∧\n      (H5.sup (H5.neg a5) (H5.neg (H5.neg a5)) ≠ H5.top) ∧\n      (¬ ∃ h : BiHeytingHom H1 H5, h.toFun g = a5)) ∧\n    (∀ P : CompleteSupPoset,\n      ∃ (sInf : (P.Carrier → Prop) → P.Carrier),\n        (∀ S x, S x → P.le (sInf S) x) ∧\n        (∀ S z, (∀ x, S x → P.le z x) → P.le z (sInf S)))",
+  "solution": {
+    "problem_id": "mo-503708",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233170",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T06:40:38.646797+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:46:22Z"
+}

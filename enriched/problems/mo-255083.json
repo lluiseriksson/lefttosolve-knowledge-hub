@@ -1,0 +1,37 @@
+{
+  "id": "mo-255083",
+  "title": "Isomorphisms between minimal $A_\\infty$-algebras having identical $k$-truncations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/255083",
+  "module": "OMAStatements.S_mo_255083",
+  "file": "statements/mo-255083.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-255083.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A_m =(A,0,m_2,m_3,\\dots)$ and $A_n=(A,0,n_2,n_3,\\dots)$ be two $A_\\infty$-structures on a vector space $A$. Assume that \n\ni) $A_m$ and $A_n$ are isomorphic, and\n\nii) $A_m$ and $A_n$ have the same $k$-truncation, say $m_2 = n_2,\\dots,m_k =n_k$.\n\nCan one show that there exists an $A_\\infty$-isomorphism between $A_m$ and $A_n$ which is of the form $(id,0,\\dots,0,f_k,f_{k+1},\\dots)$?\n\nAn equivalent form: is $(m_{k+1}-n_{k+1})$ a boundary in the Hochschild cochain complex of the associative algebra $(A,m_2)$?",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K]\n      (A : ℤ → Type) [∀ d, AddCommGroup (A d)] [∀ d, Module K (A d)]\n      (Am An : AInfinityAlgebra K A) (k : ℕ),\n      2 ≤ k →\n      Am.IsMinimal →\n      An.IsMinimal →\n      (∃ f : AInfinityMorphism Am An, f.IsIso) →\n      (∀ r : ℕ, 2 ≤ r → r ≤ k → Am.m r = An.m r) →\n      ∃ g : AInfinityMorphism Am An,\n        g.IsIso ∧\n        (∀ x : DirectSum ℤ A, g.f 1 (fun _ => x) = x) ∧\n        (∀ r : ℕ, 2 ≤ r → r < k → g.f r = 0)",
+  "solution": {
+    "problem_id": "mo-255083",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19265#proofs/mo-255083.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T06:32:31.17316+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:46:38Z"
+}

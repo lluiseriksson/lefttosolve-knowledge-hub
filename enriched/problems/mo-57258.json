@@ -1,0 +1,36 @@
+{
+  "id": "mo-57258",
+  "title": "Vanishing solution of the Poisson equation at infinity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/57258",
+  "module": "OMAStatements.S_mo_57258",
+  "file": "statements/mo-57258.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-57258.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi, I am interested in finding some vanish bahavior at infinity of the solutions of this kind of equations:\n\n$-\\Delta\\phi+a(x)\\phi=b(x)$\n\nwhere $a(x), b(x)\\in L^{p}$ with $1\\leq p\\leq 3$. Besides $\\phi\\in\\mathcal{D}^{1,2}(\\mathbb{R}^3)$ which is the completion of $C_0^{\\infty}(\\mathbb{R}^3)$ with respect to the norm $\\|\\phi\\|_{\\mathcal{D^{1,2}}}^2=\\int|\\nabla u|^2$.\n\nWell, I think that using Potential Theory I can get this kind of property for the Poisson equation, and then mabye the same is true for my problem. \n\nAny ideas are welcame.",
+  "lean": "theorem main :\n    (∀ u : E → ℝ, EnergyClass u →\n      Tendsto (fun N : ℕ => ∫ x in {x : E | (N:ℝ) ≤ ‖x‖}, |u x|^6) atTop (𝓝 0) ∧\n      (UniformContinuous u → ∀ ε : ℝ, 0<ε → ∃ R : ℝ, ∀ x, R ≤ ‖x‖ → |u x| < ε)) ∧\n    ∃ (u A : E → ℝ), ContDiff ℝ ∞ u ∧ EnergyClass u ∧\n      (∀ R : ℝ, ∃ x : E, R ≤ ‖x‖ ∧ u x=1) ∧\n      (∀ R : ℝ, 0 < volume {x : E | R < ‖x‖ ∧ 1/2 < u x}) ∧\n      (∀ x, 0<A x) ∧ (∀ p : ℝ, 1≤p → MemLp A (ENNReal.ofReal p) volume) ∧\n      ∀ p : ℝ, 1≤p → p<3/2 → ∀ a : E → ℝ, MemLp a (ENNReal.ofReal p) volume →\n        ∃ b : E → ℝ, MemLp b (ENNReal.ofReal p) volume ∧ ∀ x, -Δ u x+a x*u x=b x",
+  "solution": {
+    "problem_id": "mo-57258",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/28447#proofs/mo-57258.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T06:31:48.136395+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:46:54Z"
+}

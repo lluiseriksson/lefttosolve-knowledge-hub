@@ -1,0 +1,36 @@
+{
+  "id": "mo-140892",
+  "title": "The norm of a polynomial f in a skew polynomial ring must be in the center",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/140892",
+  "module": "OMAStatements.S_mo_140892",
+  "file": "statements/mo-140892.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-140892.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is proved in Prop 1.7.1 in Jacobson's book ``Finite dimensional division algebras over fields\". But I am not clear why the norm n(f), defined as the norm of the matrix representation of f by right multiplication on the K[$x^m$] left module K[x,$\\sigma$], must be in $F(x^m)$, with F=invariant subfield of $\\sigma$ in $K$ and $m$=order of $\\sigma$. Can anyone give some hint? Thanks!",
+  "lean": "theorem main :\n    ∀ (K : Type*) [Field K] (σ : K ≃+* K) (m : ℕ) (hm : 0 < m) (hord : orderOf σ = m),\n      letI := actionOfAut σ\n      ∀ (f : SkewPolynomial K),\n        (∀ k : ℕ, σ ((norm σ m hm hord f).coeff k) = (norm σ m hm hord f).coeff k) ∧\n        embedPow σ m hord (norm σ m hm hord f) ∈ Subring.center (SkewPolynomial K)",
+  "solution": {
+    "problem_id": "mo-140892",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19251#proofs/mo-140892.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T06:32:16.336055+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:46:01Z"
+}

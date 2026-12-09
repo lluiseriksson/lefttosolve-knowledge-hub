@@ -1,0 +1,36 @@
+{
+  "id": "mo-236094",
+  "title": "Quantifier elimination of pp-subgroups of modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/236094",
+  "module": "OMAStatements.S_mo_236094",
+  "file": "statements/mo-236094.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236094.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a model-theoretic questions. Let $M$ be a $R$-module. Our language will be the standard language of modules, i.e. the language of abelian groups together with an unary function symbol for every $r\\in R$. We also may require that $M$ has quantifier elimination.\n\nIs every $pp$-definable subgroup of $M^n$ which is definable by a quantifier-free formula already definable by a conjunction of equations?\n\nA motivation for this question is that then quantifier elimination already implies weak elimination of imaginaries: By stability it is enough to show that every global type has a canonical base. Note that every global $n$-types is a generic type of coset of a type-pp-definable subgroups of $M^n$.\nThen if our question is true, then each pp-definable subgroup will be \ndefinable by a conjunction of equations. \nHence there exits some $R$-matrix $A$ such that this pp-subgroup will be\n the kernel of $A$. We have that $Ax$ is the canonical parameter of the coset $x+\\ker A$. \nAnd therefore we have found a canonical base. \n\nIf $M$ is an abelian group (or more general $R$ a principal ideal domain)\n then this questions boils down to the following: \n\nDoes quantifier elimination imply that …",
+  "lean": "theorem main :\n    ∀ (R : Type) [Ring R] (M : Type) [AddCommGroup M] [Module R M],\n      HasQuantifierElimination R M →\n      ∀ (n : ℕ) (H : AddSubgroup (Fin n → M)),\n        IsPPDefinable R M n H →\n        IsQFDefinable R M n H →\n        IsConjunctionOfEquations R M n H",
+  "solution": {
+    "problem_id": "mo-236094",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19261#proofs/mo-236094.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T06:32:27.56956+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:46:44Z"
+}

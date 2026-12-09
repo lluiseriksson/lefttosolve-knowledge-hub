@@ -1,0 +1,36 @@
+{
+  "id": "mo-211694",
+  "title": "Realization of braiding on infinite dimensional vector space via Yetter-Drinfeld structure over Hopf algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/211694",
+  "module": "OMAStatements.S_mo_211694",
+  "file": "statements/mo-211694.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-211694.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In one article I found the following statement \n\n Let $V$ be finite dimensional vector space. A braiding $\\Psi$ on $V$ can be realized via Yetter-Drinfeld structure over a Hopf algebra with invertible antipode iff $\\Psi$ is biinvertible.\n\nIs it true in general, i.e. if $V$ is infinite dimensional vector space ?",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] (V : Type) [AddCommGroup V] [Module k V]\n      (Ψ : Braiding k V),\n      IsRealizableViaYD k V Ψ ↔ IsBiinvertible k V Ψ",
+  "solution": {
+    "problem_id": "mo-211694",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19257#proofs/mo-211694.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T06:32:25.685048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:47:25Z"
+}

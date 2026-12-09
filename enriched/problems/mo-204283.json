@@ -1,0 +1,36 @@
+{
+  "id": "mo-204283",
+  "title": "On isolated points of the approximate point spectrum of a bounded operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/204283",
+  "module": "OMAStatements.S_mo_204283",
+  "file": "statements/mo-204283.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-204283.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a complex Banach space and $T$ be a bounded operator acting on $X$.\nLet $\\sigma(T)$ and $\\sigma_{ap}(T)$ denote the spectrum and approximate point spectrum of $T$, respectively.\n\nLet $\\lambda \\in \\sigma(T)$. It is classical that, with the aid of the spectral projection, $\\lambda$ is isolated in $\\sigma(T)$ if and only if $T - \\lambda$ can be decomposed as a direct sum of a quasinilpotent operator and an invertible one.\n\nNow my natural question is as follows:\n\nLet $\\lambda \\in \\sigma_{ap}(T)$. Is it true that $\\lambda$ is isolated in $\\sigma_{ap}(T)$ if and only if $T - \\lambda$ can be decomposed as a direct sum of a quasinilpotent operator and a bounded belowness one?\n\nHere we say that an operator is bounded below if it is injective and its range is closed.\n\nIt is also nature to find the answer for other spectra (eg. left spectrum, surjective spectrum, right spectrum, essential spectrum,...).\n\nThank you!",
+  "lean": "theorem main :\n    ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]\n      (T : X →L[ℂ] X) (lam : ℂ),\n      lam ∈ approxPointSpectrum T →\n        (IsIsolatedIn lam (approxPointSpectrum T) ↔\n          HasDecomp (T - lam • ContinuousLinearMap.id ℂ X))",
+  "solution": {
+    "problem_id": "mo-204283",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19256#proofs/mo-204283.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T06:32:24.700393+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:45:57Z"
+}

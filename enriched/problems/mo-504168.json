@@ -1,0 +1,36 @@
+{
+  "id": "mo-504168",
+  "title": "Eilenberg Watts calculus for monads",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/504168",
+  "module": "OMAStatements.S_mo_504168",
+  "file": "statements/mo-504168.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504168.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Eilenberg Watts theorem tells us that every $k$-linear right-exact cocontinuous functor $F:\\text{Rep}(A)\\to \\text{Rep}(B)$ comes from tensoring with a bimodule. In particular if $F$ commutes with the forgetful functor to Vect, then the functor is a pullback with respect to $f:B\\to A$.\n\nSomething similar can be proven for a functor functor $F:\\mathcal{C}^A\\to \\mathcal{C}^B$ where $A,B$ are monads in $\\mathcal{C}$. I now wonder if there is also a construction of extension of scalars? Also, I wonder if in the presence of duality there are concrete expressions for coinduction.\n\nI have found giga general versions of Eilenberg Watts, for example In what generality does Eilenberg-Watts hold?, but I am not literate enough to relate this to my question.\n\nNote also this is related (somewhat conversely) to the question (When) does a morphism of monad induce adjoint functors between categories of algebras?",
+  "lean": "theorem main :\n    (∀ {C : SmallCat} (A B : MonadOn C),\n      Nonempty (MonadHom B A ≃ ForgetfulCommutingFunctor A B)) ∧\n    (∀ {C : SmallCat} {B A : MonadOn C} (φ : MonadHom B A) (Y : EMAlg B)\n      (Q : C.Obj) (q : C.Hom (A.obj Y.carrier) Q),\n      let f := A.map Y.act\n      let g := C.comp (A.mu Y.carrier) (A.map (φ.app Y.carrier))\n      IsCoequalizer f g q →\n      IsCoequalizer (A.map f) (A.map g) (A.map q) →\n      IsCoequalizer (A.map (A.map f)) (A.map (A.map g)) (A.map (A.map q)) →\n      ∃ QA : EMAlg A, QA.carrier = Q ∧\n        ∀ X : EMAlg A, Nonempty (AlgHom QA X ≃ AlgHom Y (restrictAlg φ X))) ∧\n    (∀ {C : SmallCat} {D E : MonadOn C.op} (ψ : MonadHom E D) (Y : EMAlg E)\n      (K : C.Obj) (e : C.Hom K (D.obj Y.carrier)),\n      let f : C.Hom (D.obj Y.carrier) (D.obj (E.obj Y.carrier)) := D.map Y.act\n      let g : C.Hom (D.obj Y.carrier) (D.obj (E.obj Y.carrier)) :=\n        C.op.comp (D.mu Y.carrier) (D.map (ψ.app Y.carrier))\n      IsEqualizer C f g e →\n      IsEqualizer C (D.map f) (D.map g) (D.map e) →\n      IsEqualizer C (D.map (D.map f)) (D.map (D.map g)) (D.map (D.map e)) →\n      ∃ KD : EMAlg D, KD.carrier = K ∧\n        ∀ X : EMAlg D, Nonempty (AlgHom KD X ≃ AlgHom Y (restrictAlg ψ X)))",
+  "solution": {
+    "problem_id": "mo-504168",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233171",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T06:40:39.274419+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:46:33Z"
+}

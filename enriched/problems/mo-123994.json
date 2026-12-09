@@ -1,0 +1,36 @@
+{
+  "id": "mo-123994",
+  "title": "Tannaka Duality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/123994",
+  "module": "OMAStatements.S_mo_123994",
+  "file": "statements/mo-123994.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-123994.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I only know two theorems for neutral Tannaka categories. \n\n(1) One states that the set of $k$-group scheme homomorphisms $m:G_1\\to G_2$ is in one to one correspondence with the set of $k$-linear \ntensor functors $m^*:{\\rm Rep}_k(G_2)\\to {\\rm Rep}_k(G_1)$ which commute with the forgetful fiber functors. \n\n(2) The other states that for any neutral Tannaka category $(C,\\omega)$ there is a canonical $k$-linear tensor equivalence $\\alpha_C:C\\to {\\rm Rep}_k(G_C)$ for some affine group scheme $G_C$, and the equivalence commutes with the fiber functors.\n\nQuestion: Is it true that if I have a $k$-linear tensor functor $b:C\\to C'$\n which commutes with the fiber functors, then there is a unique $k$-group scheme homomorphism $m_b:G_{C'}\\to G_C$ which satisfies $\\alpha_{C'}b=m_b^*\\alpha_C$. Here \"=\" means strictly equal not an isomorphism of functors.\n\nMy problem is that (1) is a correspondence between group homomorphism and \"strict\"functors. There are different morphisms $m_1,m_2$ which induce two isomorphic functors i.e. $m_1^*\\cong m_2^*$. For example, if $G$ is an affine $k$-group scheme which admits a non-trivial $k$-rational point $g\\in G(k)$. Let $m_1: G\\to G$ be the identity and $m_2: …",
+  "lean": "theorem main :\n    ∀ {C : Type v} {D : Type v'} [Category.{w} C] [Category.{w'} D]\n      [Abelian C] [Abelian D] [Linear k C] [Linear k D]\n      [MonoidalCategory C] [MonoidalCategory D] [SymmetricCategory C] [SymmetricCategory D]\n      [RigidCategory C] [RigidCategory D]\n      (ω : C ⥤ FGModuleCat.{u} k) (ω' : D ⥤ FGModuleCat.{u} k)\n      [ω.Faithful] [ω'.Faithful] [ω.Linear k] [ω'.Linear k]\n      [PreservesFiniteLimits ω] [PreservesFiniteLimits ω']\n      [PreservesFiniteColimits ω] [PreservesFiniteColimits ω']\n      [ω.Braided] [ω'.Braided]\n      (A B : CommHopfAlgCat.{u} k)\n      (α : FiberLift A ω) (α' : FiberLift B ω')\n      [α.functor.IsEquivalence] [α'.functor.IsEquivalence],\n      α.IsTensor → α'.IsTensor →\n      RestrictionCorrespondence A B →\n      ∀ (b : C ⥤ D) [b.Linear k] [b.Braided]\n        (h : b ⋙ ω' = ω),\n        NatTrans.IsMonoidal (eqToHom h) →\n        ∃! m : A ⟶ B, b ⋙ α'.functor = α.functor ⋙ restrict m",
+  "solution": {
+    "problem_id": "mo-123994",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185359#proofs/mo-123994.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T06:23:44.175026+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:47:14Z"
+}

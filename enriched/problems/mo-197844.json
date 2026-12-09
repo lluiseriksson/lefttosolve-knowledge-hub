@@ -1,0 +1,37 @@
+{
+  "id": "mo-197844",
+  "title": "Extension of Sobolev Functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/197844",
+  "module": "OMAStatements.S_mo_197844",
+  "file": "statements/mo-197844.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-197844.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\,D\\subseteq\\mathbb{R}^{n-1}$ be a convex bounded domain. Let$A:D\\to(0,\\infty)$\nbe a Lipschitz continuous function. Let $\\,\\Omega\\,$ be bounded domain in $\\,\\mathbb{R}^{n}\\,$\nof the form\n\\begin{equation}\n\\Omega:=\\left\\{(x',x_{n})\\in\\mathbb{R}^{n}|\\,x'\\in D,\\,0\\leqslant x_{n}<A(x')\\right\\}.\n\\end{equation}\n\nLet $u\\in C^{1}(\\overline{\\Omega})$ be such that\n\\begin{equation}\nu=0\\quad\\mbox{on}\\quad \\overline{\\Omega}\n\\cap\\{x_{n}=0\\}.\n\\end{equation}\nQUESTION: Let $p>1$ and let $\\,\\mathbb{R}_{+}^{n}=\\{x\\in\\mathbb{R}^{n}|\\,x_{n}>0\\}.\\,$\nGiven $\\,\\epsilon>0,\\,$ does there exist a function $\\,\\tilde{u}\\in W_{0}^{1,p}(\\mathbb{R}_{+}^{n})\\,$such that \n\\begin{equation}\n\\tilde{u}|_{\\Omega}=u,\n\\mbox{and}\\quad \\int_{\\mathbb{R}_{+}^{n}\\setminus\\Omega}|\\nabla\\tilde{u}|^{p}\\,dx<\\epsilon.\n\\end{equation}",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (D : Set (Euclidean d)) (A : D → ℝ),\n    D.Nonempty → IsOpen D → Convex ℝ D → Bornology.IsBounded D →\n    (∀ x, 0 < A x) → (∃ K : NNReal, LipschitzWith K A) →\n    Bornology.IsBounded (graphRegion D A) →\n    ∀ (u : Euclidean (d + 1) → ℝ),\n    ContDiffOn ℝ 1 u (closure (graphRegion D A)) →\n    (∀ x ∈ closure (graphRegion D A), height x = 0 → u x = 0) →\n    ∀ (p : ℝ), 1 < p → ∀ (ε : ℝ), 0 < ε →\n    ∃ (v : Euclidean (d + 1) → ℝ) (g : Euclidean (d + 1) → Euclidean (d + 1)),\n      IsZeroTraceSobolev p v g ∧\n        (∀ x ∈ graphRegion D A, v x = u x) ∧\n        (∫⁻ x in halfSpace d \\ graphRegion D A, ENNReal.ofReal (‖g x‖ ^ p)) <\n          ENNReal.ofReal ε",
+  "solution": {
+    "problem_id": "mo-197844",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185359#proofs/mo-197844.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T06:23:45.538514+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:47:12Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-161452",
+  "title": "Automorphism group of compact abelian group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/161452",
+  "module": "OMAStatements.S_mo_161452",
+  "file": "statements/mo-161452.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-161452.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for references on the automorphism group $\\mathrm{Aut}(X)$ of a compact abelian group $X$. By automorphisms I mean topological group automorphisms. Some particular questions are as follows. How can $\\mathrm{Aut}(X)$ be given topological structure? With this structure, can one approximate an automorphism by periodic automorphisms? When is a conjugacy class dense in $\\mathrm{Aut}(X)$? Noting that automorphisms of $X$ preserve Haar measure, what ergodic-theoretic properties are generic in $\\mathrm{Aut}(X)$?\n\nI am most concerned with the case of a general abstract compact abelian group $X$, but I would also be very interested in references for specific $X$, even the circle.",
+  "lean": "theorem main :\n    (∀ (A : Type) [TopologicalSpace A] [AddCommGroup A] [IsTopologicalAddGroup A] [CompactSpace A] [T2Space A],\n      T2Space (Aut A) ∧ IsTopologicalGroup (Aut A) ∧\n        ∀ [MeasurableSpace A] [BorelSpace A] (μ : Measure A) [IsProbabilityMeasure μ]\n          [Measure.IsAddHaarMeasure μ] (f : Aut A), MeasurePreserving f μ μ ∧\n            ∀ S : Set (Aut A), f ∈ closure S ↔ ∀ U : Set A, IsOpen U → 0 ∈ U →\n              ∃ g ∈ S, 1/2 < μ.real {x | g x-f x ∈ U}) ∧\n    (∀ (A : Type) [MetricSpace A] [AddCommGroup A] [IsTopologicalAddGroup A] [CompactSpace A]\n      [MeasurableSpace A] [BorelSpace A] (μ : Measure A) [IsProbabilityMeasure μ]\n      [Measure.IsAddHaarMeasure μ],\n      (∀ f : Aut A, Ergodic f μ ↔ transitive f) ∧ IsGδ {f : Aut A | Ergodic f μ} ∧\n      (Dense {f : Aut A | Ergodic f μ} ↔ ∀ U V : Set A, IsOpen U → U.Nonempty → IsOpen V →\n        V.Nonempty → Dense {f : Aut A | ∃ n : ℕ, ∃ x ∈ U, (f : A → A)^[n] x ∈ V})) ∧\n    DiscreteTopology (Aut UnitAddCircle) ∧ Nat.card (Aut UnitAddCircle)=2 ∧\n    (∀ f : Aut UnitAddCircle, (f=1 ∨ f=reflected) ∧ f^2=1 ∧ conjugates f={f} ∧\n      ¬ Dense (conjugates f) ∧ ¬ Ergodic f (volume : Measure UnitAddCircle)) ∧\n    ¬ Dense (periodic (A:=UnitAddCircle × UnitAddCircle))",
+  "solution": {
+    "problem_id": "mo-161452",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/27154#proofs/mo-161452.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T06:31:26.956883+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:47:02Z"
+}

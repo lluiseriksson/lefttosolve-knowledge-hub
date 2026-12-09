@@ -1,0 +1,37 @@
+{
+  "id": "mo-427615",
+  "title": "What is the Freudenthal compactification of a wildly punctured n-sphere?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/427615",
+  "module": "OMAStatements.S_mo_427615",
+  "file": "statements/mo-427615.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427615.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a compact and totally-disconnected subspace of the $n$-sphere $\\mathbb{S}^n$, where $n\\geq 2$.\n\nQuestion: Must the Freudenthal compactification of $\\mathbb{S}^n \\setminus C$ be homeomorphic to $\\mathbb{S}^n$?\n\nThe case where $C$ is homeomorphic to the Cantor set is interesting.\n\nFor $n=2$ the answer is yes, see e.g. Corollary 1.5. in Georgakopoulos - On planar Cayley graphs and Kleinian groups.\nFor $n=3$ I suspect it is still easy using a triangulation of $\\mathbb{S}^n \\setminus C$.",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 2 ≤ n → ∀ (C : Set (Sphere n)),\n      IsCompact C → IsTotallyDisconnected C →\n        Nonempty (FreudenthalCompactification (Cᶜ : Set (Sphere n)) ≃ₜ Sphere n)",
+  "solution": {
+    "problem_id": "mo-427615",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185359#proofs/mo-427615.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T06:23:49.655403+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:47:09Z"
+}

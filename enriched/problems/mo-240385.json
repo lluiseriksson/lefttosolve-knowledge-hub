@@ -1,0 +1,37 @@
+{
+  "id": "mo-240385",
+  "title": "Is the bar resolution of complexes dg-functorial?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/240385",
+  "module": "OMAStatements.S_mo_240385",
+  "file": "statements/mo-240385.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-240385.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a commutative ring, and let $V$ be a complex of $k$-modules (more in general, we can take an $\\mathcal A$-dg-module, where $\\mathcal A$ is a dg-category. We can construct the bar resolution $B(V)$ of $V$, which comes with a quasi-isomorphism $B(V) \\to V$ (here is a related post). My question is the following:\n\n Does $B(-)$ define a dg-functor from the dg-category of complexes to itself? Do the maps $B(V) \\to V$ define a natural transformation of dg-functors?\n\nI think that $B$ should at least be a (ordinary) functor from the (model) category of complexes to itself. It would be very nice if it were actually dg-functorial. Or, perhaps, is it $A_\\infty$-functorial?",
+  "lean": "theorem main :\n    ∀ (k : Type) [CommRing k] (A : DgCat k),\n      -- (1) For every right A-dg-module M, B(M) is a right A-dg-module\n      (∀ (M : RightDgMod k A),\n        (∀ X, DirectSum.IsInternal (barGrade k A M X)) ∧\n        (∀ X n x, x ∈ barGrade k A M X n → barD k A M X x ∈ barGrade k A M X (n + 1)) ∧\n        (∀ X x, barD k A M X (barD k A M X x) = 0) ∧\n        (∀ {X Y p q} {x a},\n          x ∈ barGrade k A M Y p → a ∈ (A.Hom X Y).grade q →\n          barAct k A M x a ∈ barGrade k A M X (p + q)) ∧\n        (∀ {X} x, barAct k A M x (A.id X) = x) ∧\n        (∀ {X Y Z} (x : BarResCarrier k A M Z) (b : (A.Hom Y Z).carrier) (a : (A.Hom X Y).carrier),\n          barAct k A M (barAct k A M x b) a = barAct k A M x (A.comp b a)) ∧\n        (∀ {X Y p} {x a},\n          x ∈ barGrade k A M Y p →\n          barD k A M X (barAct k A M x a) =\n            barAct k A M (barD k A M Y x) a +\n              (Int.negOnePow p : ℤ) • barAct k A M x ((A.Hom X Y).d a))) ∧\n      -- (2) For every M, barAug M : B(M) → M is a right A-linear quasi-isomorphism\n      (∀ (M : RightDgMod k A),\n        (∀ {X Y} x a, barAug k A M X (barAct k A M x a) = M.act (barAug k A M Y x) a) ∧\n        (∀ X, IsQuasiIso (barGrade k A M X) (barD k A M X)\n          (M.obj X).grade (M.obj X).d (barAug k A M X))) ∧\n      -- (3) B(-) is a strict dg-functor on the dg-category of right A-dg-modules\n      ((∀ (M N : RightDgMod k A)\n          (f g : ∀ X, (M.obj X).carrier →ₗ[k] (N.obj X).carrier) X,\n          barMap k A (M := M) (N := N) (fun Y => f Y + g Y) X =\n            barMap k A f X + barMap k A g X) ∧\n        (∀ (M N : RightDgMod k A) (c : k)\n          (f : ∀ X, (M.obj X).carrier →ₗ[k] (N.obj X).carrier) X,\n          barMap k A (M := M) (N := N) (fun Y => c • f Y) X =\n            c • barMap k A f X) ∧\n        (∀ (M : RightDgMod k A) X,\n          barMap k A (M := M) (N := M) (fun Y => LinearMap.id) X = LinearMap.id) ∧\n        (∀ (M N P : RightDgMod k A)\n          (g : ∀ X, (N.obj X).carrier →ₗ[k] (P.obj X).carrier)\n          (f : ∀ X, (M.obj X).carrier →ₗ[k] (N.obj X).carrier) X,\n          barMap k A (M := M) (N := P) (fun Y => (g Y).comp (f Y)) X =\n            (barMap k A g X).comp (barMap k A f X)) ∧\n        (∀ (M N : RightDgMod k A) n\n          (f : ∀ X, (M.obj X).carrier →ₗ[k] (N.obj X).carrier),\n          IsDgModHomDeg k A M N n f →\n          (∀ X p x, x ∈ barGrade k A M X p → barMap k A f X x ∈ barGrade k A N X (n + p)) ∧\n          (∀ {X Y} x a,\n            barMap k A f X (barAct k A M x a) = barAct k A N (barMap k A f Y x) a) ∧\n          (∀ X,\n            (barD k A N X).comp (barMap k A f X) -\n              (Int.negOnePow n : ℤ) • (barMap k A f X).comp (barD k A M X) =\n            barMap k A (dgHomD k A M N n f) X))) ∧\n      -- (4) barAug : B ⇒ Id is a natural transformation of dg-functors\n      (∀ (M N : RightDgMod k A) n\n        (f : ∀ X, (M.obj X).carrier →ₗ[k] (N.obj X).carrier),\n        IsDgModHomDeg k A M N n f →\n        ∀ X, (f X).comp (barAug k A M X) = (barAug k A N X).comp (barMap k A",
+  "solution": {
+    "problem_id": "mo-240385",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19263#proofs/mo-240385.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T06:32:28.432583+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:46:42Z"
+}

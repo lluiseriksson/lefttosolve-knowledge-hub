@@ -1,0 +1,37 @@
+{
+  "id": "mo-180696",
+  "title": "Operator theory of initial-value ODE problems",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/180696",
+  "module": "OMAStatements.S_mo_180696",
+  "file": "statements/mo-180696.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180696.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The theory of elliptic boundary value problems is usually treated from the perspective of functional analysis, and the theory of operators between Hilbert spaces.\n\nIn contrast to that, the theory of ordinary differential equations subject to initial values is usually treated with tools from elementary analysis. But I would like to learn how to treat ODEs with initial values from the point of view of unbounded operators between Hilbert spaces.\n\nAs a motivation, consider the differential operator\n $\\partial^2 : H^2([0,1]) \\subset L^2([0,1]) \\rightarrow L^2([0,1])$ \n\nA boundary value problem\n\nSuppose we restrict the domain to $H^2$-functions satisfying homogeneous boundary conditions. Then we obtain an elliptic differential operator:\n\n$\\partial^2 : H_0^2([0,1]) \\subset L^2([0,1]) \\rightarrow L^2([0,1])$\n\nSo we can state the Poisson problem with Dirichlet boundary conditions:\n\nGiven $f \\in L^2([0,1])$, find $u \\in H^2([0,1])$ such that $\\partial^2 u = f$, and $u(0) = u(1) = 0$ holds.\n\nAn initial value problem\n\nSuppose we restrict the domain to $H^2$-functions satisfying whose zeroth and first derivative at $0$ vanish:\n\n$\\partial^2 : \\{ u \\in H_0^2([0,1]) : u(0) = u'(0) = 0 \\} \\subset …",
+  "lean": "theorem main :\n    (∃ B : H →L[ℝ] H, IsCompactOperator B ∧ ‖B‖≤1 ∧ Function.Injective B ∧\n      (∀ f : H, ⇑(B f) =ᵐ[μ] fun x => ∫ t in 0..x, (x-t)*f t) ∧\n      (∀ u f : H, graph u f ↔ u=B f)) ∧\n    (∀ f : H, ∃! u : H, graph u f) ∧\n    (∀ u f g : H, graph u f → graph u g → f=g) ∧\n    IsClosed {z : H×H | graph z.1 z.2} ∧\n    Dense {u : H | ∃ f : H, graph u f} ∧\n    (∀ C : ℝ, ∃ u f : H, graph u f ∧ C*‖u‖<‖f‖) ∧\n    (∃ u v f g : H, graph u f ∧ graph v g ∧ inner ℝ f v ≠ inner ℝ u g) ∧\n    (∃ u f : H, graph u f ∧ (f =ᵐ[μ] fun _ => (2:ℝ)) ∧\n      ∀ U : ℝ → ℝ, AC U → U =ᵐ[μ] u → U 1=1)",
+  "solution": {
+    "problem_id": "mo-180696",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/28644#proofs/mo-180696.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T06:32:10.368717+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:46:05Z"
+}

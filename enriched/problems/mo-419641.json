@@ -1,0 +1,36 @@
+{
+  "id": "mo-419641",
+  "title": "Chow's theorem for time one flows",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/419641",
+  "module": "OMAStatements.S_mo_419641",
+  "file": "statements/mo-419641.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419641.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Chow's theorem gives a criterion for the reachable set of the points of a manifold $M$ to be full. Specifically, if we have a distribution $D$ whose iterated commutators span the tangent bundle then any point $p$ can be reached by any point $q$ by some composition of the flows of the vectors fields from $D$.\n\nIf we fix the time that each flow can be followed, is there an analogous criterion? For example, if we restrict the time we can follow each flow to time $1$. If we can't reach each point, are we able to reach each open set $U$?\n\nThere is obviously no direct analog since following time $1$ maps of the vectors fields $[1/5, 0]$, and $[0, 1/5]$ on $\\mathbb{T}^2$ give a finite collection of points when you start at $(0, 0)$.\n\nMy intuition says to look at ergodicity for density of trajectories, but this has not given any results.\n\nDoes anyone have any references or known theorems I should look at?",
+  "lean": "theorem main :\n    (∀ {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]\n      (I : ModelWithCorners ℝ E H) [TopologicalSpace M] [ChartedSpace H M]\n      (D : Set ((x : M) → TangentSpace I x)), (∀ a : ℝ, ∀ v∈D, a • v∈D) → ∀ x y,\n      Relation.ReflTransGen (fun u v => ∃ a : ℝ, segment I D a u v) x y ↔\n      Relation.ReflTransGen (segment I D 1) x y) ∧\n    (∀ {I X : Type} [Countable I] (F : I → ℝ → X → X) (x : X),\n      (reach (fixed F) x).Countable) ∧\n    (∀ {I X : Type} [TopologicalSpace X] (F : I → ℝ → X → X),\n      (∀ i, Continuous (F i 1)) → (∀ x, reach (free F) x=univ) →\n      ((∀ x, Dense (reach (fixed F) x)) ↔ ∀ i t x, F i t x∈closure (reach (fixed F) x))) ∧\n    (∀ {I X : Type} [TopologicalSpace X] (F : I → ℝ → X → X), FlowFamily F →\n      (∀ i, Continuous (F i 1)) → (∀ i x, Continuous (fun t => F i t x)) →\n      (∀ i, ∃ p : ℝ, 0<p ∧ Irrational (1/p) ∧ ∀ x, Periodic (fun t => F i t x) p) →\n      (∀ x, reach (free F) x=univ) → ∀ x, Dense (reach (fixed F) x)) ∧\n    (∀ a b : ℝ, ∀ x : Torus,\n      (a≠0 → b≠0 → reach (free (axis a b)) x=univ) ∧\n      reach (fixed (axis a b)) x=range (fun k : ℕ×ℕ => (x.1+k.1 • (a:C),x.2+k.2 • (b:C))) ∧\n      (Dense (reach (fixed (axis a b)) x) ↔ Irrational a ∧ Irrational b)) ∧\n    (∀ q : ℕ, 0<q → ∀ x : Torus,\n      reach (fixed (axis (1/q) (1/q))) x=range (grid (q:=q) x) ∧\n      (reach (fixed (axis (1/q) (1/q))) x).ncard=q^2) ∧\n    (reach (fixed (axis (1/5) (1/5))) (0:Torus)).ncard=25",
+  "solution": {
+    "problem_id": "mo-419641",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/28516#proofs/mo-419641.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T06:32:05.09875+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:46:52Z"
+}

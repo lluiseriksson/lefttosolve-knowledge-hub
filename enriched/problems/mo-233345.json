@@ -1,0 +1,36 @@
+{
+  "id": "mo-233345",
+  "title": "Irreducible representations in BGG category $\\mathcal{O}$ over (finitely) direct sum of general linear Lie superalgebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/233345",
+  "module": "OMAStatements.S_mo_233345",
+  "file": "statements/mo-233345.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-233345.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{g} = \\oplus_i^k\\mathfrak{gl}(m_i|n_i)$ be a direct sum of general linear Lie superalgebras $\\mathfrak{gl}(m_i|n_i)$'s with the Cartan subalgebra $\\mathfrak{h} = \\oplus_i^k \\mathfrak{h}_i$, where $\\mathfrak{h}_i \\subset \\mathfrak{gl}(m_i|n_i)$, for each $1\\leq i \\leq k$.\n\nWith the assumption $n_1 = n_2 =\\cdots n_k =0$, it is well-known that all irreducible representations in BGG category $\\mathcal{O}$ for $\\mathfrak{g}$ is of the the form $L(\\lambda_1) \\otimes L(\\lambda_2) \\cdots \\otimes L(\\lambda_k)$, where $L(\\lambda_i)$ are irreducible $\\mathfrak{gl}(m_i|n_i)\\cong \\mathfrak{gl}(m_i)$ with highest wight $\\lambda_i$, for each $1\\leq i\\leq k$.\n\nWe now assume the general case, that is, $n_i$'s are not necessarily zeros.\n\nMy questions \n\n• For given $\\lambda_i \\in \\mathfrak{h}_i$, where $1\\leq i\\leq k$. Is every $L(\\lambda_1) \\otimes L(\\lambda_2) \\cdots \\otimes L(\\lambda_k)$ a irreducible?\n\n• Are every irreducible obejct in the category $\\mathcal{O}$ is of the above form?\n\nThanks in advance!",
+  "lean": "theorem main :\n    ∀ {k : ℕ}, 0 < k → ∀ (m n : Fin k → ℕ),\n      (∀ (lam : ∀ i : Fin k, glCartan (m i) (n i) →ₗ[ℂ] ℂ)\n         (L : ∀ i : Fin k, GLSuperMod (m i) (n i)),\n         (∀ i, IsIrreducible (L i) ∧\n               IsHighestWeight (glCartan (m i) (n i)) (glUpper (m i) (n i)) (L i) (lam i)) →\n         IsIrreducible (outerTensor L) ∧\n         InCategoryO (dsCartan m n) (dsUpper m n) (outerTensor L) ∧\n         IsHighestWeight (dsCartan m n) (dsUpper m n) (outerTensor L) (dsWeight lam)) ∧\n      (∀ (M : DirectSumSuperMod m n),\n         InCategoryO (dsCartan m n) (dsUpper m n) M →\n         IsIrreducible M →\n         ∃ (lam : ∀ i : Fin k, glCartan (m i) (n i) →ₗ[ℂ] ℂ)\n           (L : ∀ i : Fin k, GLSuperMod (m i) (n i)),\n           (∀ i, IsIrreducible (L i) ∧\n                 InCategoryO (glCartan (m i) (n i)) (glUpper (m i) (n i)) (L i) ∧\n                 IsHighestWeight (glCartan (m i) (n i)) (glUpper (m i) (n i)) (L i) (lam i)) ∧\n           Nonempty (SuperModIso M (outerTensor L)))",
+  "solution": {
+    "problem_id": "mo-233345",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19260#proofs/mo-233345.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T06:32:26.792699+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:46:15Z"
+}

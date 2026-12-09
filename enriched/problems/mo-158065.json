@@ -1,0 +1,36 @@
+{
+  "id": "mo-158065",
+  "title": "quantifier rank and number of variables as complexity measures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/158065",
+  "module": "OMAStatements.S_mo_158065",
+  "file": "statements/mo-158065.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-158065.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a property of finite structures expressible with a sentence using only 2 variables and quantifier rank n but not expressible by any sentence with more variables and quantifier rank less than n ?",
+  "lean": "theorem main :\n    ∀ n : ℕ, 1 ≤ n →\n      ∃ φ : digraphLanguage.Sentence,\n        quantifierRank φ = n ∧\n        usesAtMostVars 2 φ ∧\n        ∀ ψ : digraphLanguage.Sentence,\n          quantifierRank ψ < n →\n          ∃ (M : Type) (_ : Fintype M) (_ : Nonempty M) (_ : digraphLanguage.Structure M),\n            ¬ (M ⊨ φ ↔ M ⊨ ψ)",
+  "solution": {
+    "problem_id": "mo-158065",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19252#proofs/mo-158065.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T06:32:18.440619+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:45:59Z"
+}

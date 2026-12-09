@@ -1,0 +1,37 @@
+{
+  "id": "mo-298505",
+  "title": "Ergodicity in Césaro mean : deterministic and stochastic cases",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/298505",
+  "module": "OMAStatements.S_mo_298505",
+  "file": "statements/mo-298505.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-298505.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\{ X_t, t \\geq 0 \\}$ be a $\\mathbb{R}^d$-valued stochastic process on a probability space $(\\Omega, \\mathcal{F}, \\mathbb{P})$. \n\nAssumption\n\n• $X_t$ is a regenerative process in the sense of https://en.wikipedia.org/wiki/Regenerative_process\n\n• for all functions $f$ continuous and bounded on $\\mathbb{R}^d$ \n$$\n\\lim_{t \\to\\infty} \\frac{1}{t} \\int_0^t \\mathbb{E} f(X_s) \\mbox{d} s = \\nu(f)\n$$\nwith $s \\to \\mathbb{E}(f(X_s))$ is measurable and where $\\nu$ is a probability measure on $\\mathbb{R}^d$.\n\nQuestion\n\nHow to get rid of the expectation? In the sense,\n$$\n\\lim_{t \\to\\infty} \\frac{1}{t} \\int_0^t f(X_s) \\mbox{d} s = \\nu(f), \\: \\mbox{a.s.}\n$$\nI would like to avoid the renewal reward theorem.",
+  "lean": "theorem main : ∃ L : ℕ → ℕ, StrictMono L ∧ (∀ n, 0<L n) ∧\n    (∀ f : ℝ →ᵇ ℝ,\n      (∀ t : ℝ, (∫ ω, f (path L ω t) ∂samples) = (f 0+f 1)/2) ∧\n      Tendsto (avg (fun s => ∫ ω, f (path L ω s) ∂samples)) atTop (𝓝 ((f 0+f 1)/2))) ∧\n    ∃ f : ℝ →ᵇ ℝ, f 0=0 ∧ f 1=1 ∧ ∀ᵐ ω ∂samples,\n      ¬ Tendsto (avg (fun t => f (path L ω t))) atTop (𝓝 ((f 0+f 1)/2))",
+  "solution": {
+    "problem_id": "mo-298505",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/27281#proofs/mo-298505.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T06:31:30.162614+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:46:25Z"
+}

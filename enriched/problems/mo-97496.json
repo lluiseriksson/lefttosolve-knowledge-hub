@@ -1,0 +1,36 @@
+{
+  "id": "mo-97496",
+  "title": "Monads and Comonads that interact",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/97496",
+  "module": "OMAStatements.S_mo_97496",
+  "file": "statements/mo-97496.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-97496.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading Awodey's text \"Category Theory\". In section 10.4 he talks about comonads and monads that occur together and interact and he says that \"possibility\" and \"necessity\" in propositional modal logic is an example. \n\n Can anyone give a few more interesting examples of interacting monads and comonads?\n\nIn particular, I am interested to know if interacting (co)monads form a Frobenius algebra. Can we define a Frobenius algebra with a suitable monad comonad pair? \n\nAlso, if anyone has seen a $C^*$-algebra presented as a monad comonad pair, please let me know.",
+  "lean": "theorem main :\n    (∀ (C D : SmallCat.{0}) (L : CatFunctor C D) (R : CatFunctor D C),\n      Adjunction L R → Adjunction R L →\n      ∃ M : FrobeniusMonad C, M.F = L.comp R) ∧\n    (∃ M : FrobeniusMonad relCat, ∃ x y : M.F.obj Unit, x ≠ y) ∧\n    (∀ (C : SmallCat.{0}), Nonempty (FrobeniusMonad C ≃ EndFrobeniusAlg C)) ∧\n    (∀ (W : Type) (R : W → W → Prop),\n      (∀ w, R w w) → (∀ w v, R w v → R v w) → (∀ u v w, R u v → R v w → R u w) →\n      (∀ P w, P w → modalDiamond R P w) ∧\n      (∀ P w, modalDiamond R (modalDiamond R P) w → modalDiamond R P w) ∧\n      (∀ P w, modalBox R P w → P w) ∧\n      (∀ P w, modalBox R P w → modalBox R (modalBox R P) w) ∧\n      (∀ P Q, (∀ w, modalDiamond R P w → Q w) ↔ (∀ w, P w → modalBox R Q w)) ∧\n      (∀ P Q w, modalDiamond R (fun v => P v ∧ modalBox R Q v) w ↔\n        modalDiamond R P w ∧ modalBox R Q w))",
+  "solution": {
+    "problem_id": "mo-97496",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233155",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T06:40:39.778086+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:47:17Z"
+}
