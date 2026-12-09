@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #47
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #48
 
-- **Updated (UTC):** `2026-12-09T18:07:16Z`
+- **Updated (UTC):** `2026-12-09T18:44:04Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,221,669` thms / `294,780` defs / `24,327,160` edges | `2026-12-09T16:45:16.161537+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,417` results across `1,820` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,418` results across `1,821` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,7 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-09` | `PALOMAR-2026-12-09-000049` | `high` | `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `one-amos-three-sites-v2`, `complex-polynomial-szego-mahler-geometry` | Polynomial-time recognition of isohedral polycubes |
 | `2026-12-09` | `PALOMAR-2026-12-09-000048` | `high` | `psd-graph-positivity-clifford-chasm`, `spectral-graph-extremal-geometry`, `biased-graph-lorentzian-wall-chasm` | The Holroyd–Talbot star bound for spiders of arbitrary arm lengths |
 | `2026-12-09` | `PALOMAR-2026-12-09-000047` | `high` | `graph-slepian-area-laws`, `biased-graph-lorentzian-wall-chasm`, `graph-operator-snf-duality-v2` | The hypergraph removal lemma |
 | `2026-12-09` | `PALOMAR-2026-12-09-000046` | `high` | `alternating-product-free-kernels`, `sharp-costs-semigroups-forgotten-order-v2`, `unitary-multiplicative-finite-free-info` | A non-virtually-free group with decidable domino problem |
@@ -31,7 +32,6 @@
 | `2026-12-09` | `PALOMAR-2026-12-09-000038` | `high` | `erdos-1033-triangle-degree-sum`, `exact-classical-algebraic-curves-evolutes-pedals-envelopes`, `number-theory-explicit-envelopes` | Complete Finite-Rack Dichotomy and Negative Resolution of Andruskiewitsch's (2023) Tr |
 | `2026-12-09` | `PALOMAR-2026-12-09-000037` | `high` | `special-function-complete-monotonicity-geometry`, `turan-parity-cone`, `affine-subspace-even-quadratic` | Lossless Search Reductions, Layered Standardization, and Double-Deletion Monotonicity |
 | `2026-12-09` | `PALOMAR-2026-12-09-000036` | `high` | `mimo-fir-channel-mixing-calibration-v2`, `quantum-calibration-activation-v2`, `conditional-maintenance-work-v2` | Conditional two-sided ZF independence of the exact 171-state machine |
-| `2026-12-09` | `PALOMAR-2026-12-09-000035` | `high` | `plucker-grassmannian-exterior-square-two-qubit-magic`, `lean-gaussian-field`, `quantum-divergence-synchronization-dichotomy` | SignCollapse: the sign collapse and the Liouville twist for quartic Gauss sums |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
@@ -58,8 +58,8 @@
 
 ## DeepMind `formal-papers` Recent Activity
 
+- `2026-12-09T17:29:22` (`367d5ee435`): website: link period repos to main & bump pages timeout
 - `2026-12-09T15:37:06` (`bf097988e0`): scripts: add period_ci.py helper and unit tests for period repository CI
 - `2026-12-09T14:43:22` (`2f7ec71040`): Fix verified citations in active PaperLib JSONL
 - `2026-12-09T14:55:22` (`49b5d41e2a`): PaperLib: prove the Murphy-Petridis-Pham-Rudnev-Stevens arbitrary-field 7/3 isosceles bound and discharge murp
 - `2026-12-09T09:11:42` (`874c70ba2d`): feat(github): add formalization request template
-- `2026-12-09T13:11:35` (`b8c84b7a94`): fix(ci): ratchet bisect_collisions in pre_commit.py instead of silently hiding new collisions

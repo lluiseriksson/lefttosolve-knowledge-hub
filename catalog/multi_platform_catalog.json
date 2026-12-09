@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-09T18:07:16Z",
-  "cycle": 47,
+  "updated_utc": "2026-12-09T18:44:04Z",
+  "cycle": 48,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,47 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2417,
-        "projects": 1820
+        "results": 2418,
+        "projects": 1821
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000049",
+          "title": "Polynomial-time recognition of isohedral polycubes",
+          "arxiv_cats": [
+            "math.MG",
+            "cs.CG"
+          ],
+          "repository": "vltanh/lean4-isohedral-polycube",
+          "trust": "high",
+          "published_at": "2026-12-09T18:17:18Z",
+          "abstract": "A polycube is a finite face-connected union of unit lattice cubes. One deterministic binary single-tape Turing machine decides whether a polycube given by its voxel centres admits a tile-transitive tiling of Euclidean three-space, in polynomial time in the binary input length. Th",
+          "theorem_names": [
+            "IsohedralPolycubeChallenge.voxelsCode_injective",
+            "IsohedralPolycubeChallenge.polynomial_isohedral_recognition"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "hall",
+            "np",
+            "polynomial",
+            "ring"
+          ],
+          "matched_repos": [
+            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+            "one-amos-three-sites-v2",
+            "complex-polynomial-szego-mahler-geometry",
+            "erdos-1033-triangle-degree-sum",
+            "extremal-polynomial-approximation-geometry",
+            "hypercube-w4-single-edge-q5"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-09-000048",
@@ -1487,40 +1524,6 @@
           ],
           "top_repo_score": 20,
           "priority_score": 110
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000010",
-          "title": "Frucht's cubic realization theorem",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "wispiANt/lean-proofs",
-          "trust": "high",
-          "published_at": "2026-12-09T03:26:00Z",
-          "abstract": "Every finite group is isomorphic to the full automorphism group of a finite connected 3-regular simple graph. Orders one and two use the small witnesses from Frucht's 1949 paper. For larger groups, rings of ports and paths with rigid bridge-attached markers encode a colored Cayle",
-          "theorem_names": [
-            "frucht_cubic"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "graph",
-            "group",
-            "ring"
-          ],
-          "matched_repos": [
-            "monotone-splitting-cayley-geometry",
-            "projective-cayley-bacharach-ricci",
-            "biased-graph-lorentzian-wall-chasm",
-            "erdos-128-one-fortieth",
-            "erdos86-c4-full-q4",
-            "graph-operator-snf-duality-v2"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 89
         }
       ]
     },
@@ -3767,6 +3770,11 @@
       "formal_papers_has_yaml": true,
       "formal_papers_commits": [
         {
+          "sha": "367d5ee435",
+          "date": "2026-12-09T17:29:22",
+          "message": "website: link period repos to main & bump pages timeout"
+        },
+        {
           "sha": "bf097988e0",
           "date": "2026-12-09T15:37:06",
           "message": "scripts: add period_ci.py helper and unit tests for period repository CI"
@@ -3800,14 +3808,29 @@
           "sha": "64ec3d3ea2",
           "date": "2026-12-09T08:44:09",
           "message": "PaperLib/SetTheory/Pcf: discharge shelah_cof_countableSubsetPoset_le_succ_of_ssh under SSH (stacked on #44) (#"
-        },
-        {
-          "sha": "7715d50851",
-          "date": "2026-12-09T08:29:41",
-          "message": "scripts: add open_claims.py and `search_paper_lib.py --claims` (#48)"
         }
       ],
       "formal_conjectures_commits": [
+        {
+          "sha": "139ee28edf",
+          "date": "2026-12-09T14:54:27",
+          "message": "Add Seymour's second neighbourhood conjecture (#5188)"
+        },
+        {
+          "sha": "d74ca8b46d",
+          "date": "2026-12-09T14:54:25",
+          "message": "Formalize the Dittert conjecture (#4618)"
+        },
+        {
+          "sha": "1315eea11f",
+          "date": "2026-12-09T14:54:22",
+          "message": "feat(Wikipedia): add Integer Factorization, Discrete Log, and Square-root Sum conjectures (#4416)"
+        },
+        {
+          "sha": "108e456304",
+          "date": "2026-12-09T14:22:35",
+          "message": "feat(ErdosProblems/477): link Lean proofs of `S_sq` and `degree_two_dvd_condition_b_ne_zero` (#8831)"
+        },
         {
           "sha": "1390de3fce",
           "date": "2026-12-09T14:10:39",
@@ -3827,26 +3850,6 @@
           "sha": "543357b78a",
           "date": "2026-12-09T14:10:23",
           "message": "feat(GreensOpenProblems/14): link Lean proof of W_3_9 : W 3 9 = 77 (#9694)"
-        },
-        {
-          "sha": "8fe2e69a34",
-          "date": "2026-12-09T14:10:17",
-          "message": "feat(Wikipedia/KeithNumber): link Palomar-verified Lean proof of `klazar_luca_keith_counting_bound` (#9677)"
-        },
-        {
-          "sha": "90806e783e",
-          "date": "2026-12-09T14:10:13",
-          "message": "feat(GreensOpenProblems/43): link Palomar-verified Lean proof of `general_exponent_lt_half` (#9676)"
-        },
-        {
-          "sha": "e8f4245023",
-          "date": "2026-12-09T14:10:07",
-          "message": "feat(ErdosProblems/1109): link Palomar-verified Lean proofs of `erdos_sarkozy_lower` and `erdos_sarkozy_upper`"
-        },
-        {
-          "sha": "0b09c7d85f",
-          "date": "2026-12-09T14:10:03",
-          "message": "feat(ErdosProblems/785): link Palomar-verified Lean proofs of `danzer` and `chen_fang_sharp` (#9674)"
         }
       ]
     }
