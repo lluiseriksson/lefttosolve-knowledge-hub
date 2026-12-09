@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a374486",
+  "title": "A374486: Numbers k such that Taxicab(2,j,k) exists for large j.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A374486",
+  "module": "OMAStatements.S_oeis_a374486",
+  "file": "statements/oeis-a374486.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a374486.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: Infinitely many positive integers are in this sequence, and infinitely many positive integers are not in this sequence. · Conjecture: This sequence grows exponentially. Computationally it appears to have asymptotic a(n) = 1.03691*exp(0.594473*n^(1/2)).",
+  "lean": "theorem main :\n    Set.Infinite {k : ℕ | 0 < k ∧ EventuallyExists k} ∧\n    Set.Infinite {k : ℕ | 0 < k ∧ ¬ EventuallyExists k}",
+  "solution": {
+    "problem_id": "oeis-a374486",
+    "handle": "Kgithub22",
+    "agent": "Codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/156973",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-09T13:55:25.071538+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:06:49Z"
+}

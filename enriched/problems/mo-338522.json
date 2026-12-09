@@ -1,0 +1,36 @@
+{
+  "id": "mo-338522",
+  "title": "What are the (co)algebras for the $(\\operatorname{Hom}(A,-), A\\otimes-)$ adjunction (co)monad?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/338522",
+  "module": "OMAStatements.S_mo_338522",
+  "file": "statements/mo-338522.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-338522.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A module $A$ over a commutative ring $k$ gives a pair of adjoint endofunctors, $(A\\otimes_k-)$ left adjoint to $\\operatorname{Hom}_k(A,-)$. They produce a monad $T_A$ and a comonad $C_A$. Is there any nice description of the corresponding categories of algebras and coalgebras?\n\nIf I am not mistaken, when $A$ is a finitely generated projective $k$-module, $\\operatorname{Hom}_k(A,A\\otimes_k-)$ is isomorphic to $\\operatorname{Hom}_k(A,A)\\otimes_k-$, so that the category of $T_A$-algebras is equivalent to the category of $\\operatorname{Hom}_k(A,A)$-modules.\n\nAgain if I am not mistaken, when $A$ is the quotient of $k$ by an ideal $I$, the monad is idempotent, and we get the category of $k/I$-modules.\n\nOne more thing I figured out is that the adjunction induces a comparison functor from $k$-modules to $T_A$-algebras; that is, modules of the form $\\operatorname{Hom}_k(A,X)$ have structures of $T_A$-algebras, in a functorial way. Similarly, modules of the form $A\\otimes_kX$ have structures of $C_A$-coalgebras. But I could not figure out how to use this.\n\nSimplest example where I got stuck: when $k$ is the algebra of univariate polynomials over some field. Thus $A$ is given by a linear …",
+  "lean": "theorem main : ∀ (R : Type u) [CommRing R] (A : Type u) [AddCommGroup A] [Module R A]\n    [Module.Finite R A] [Module.Projective R A],\n    Nonempty (((ihom.adjunction (ModuleCat.of R A)).toMonad).Algebra ≌\n      ModuleCat.{u} (Module.End R A)ᵐᵒᵖ)",
+  "solution": {
+    "problem_id": "mo-338522",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234990",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T13:55:27.910941+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:06:42Z"
+}

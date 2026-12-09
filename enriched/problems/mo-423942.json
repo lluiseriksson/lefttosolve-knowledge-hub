@@ -1,0 +1,36 @@
+{
+  "id": "mo-423942",
+  "title": "Tiling with triangles of same circumradius and inradius",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/423942",
+  "module": "OMAStatements.S_mo_423942",
+  "file": "statements/mo-423942.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423942.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a pair of positive real numbers $r$ and $R$ with $r<R/2$. Then we can form infinitely many triangles all with circumradius $R$ and inradius $r$.\n\nFor any such pair, the resulting triangles all have different areas and perimeters. (As we go over triangles in each set, the areas and perimeters increase and decrease together; however, the diameter is maximized by a triangle which does not maximize area or perimeter.)\n\nQuestion: For a specified inradius-circumradius pair, can we choose from among the resulting triangles a pair-wise non-congruent set that can tile the plane?\n\nNote 1: If an infinite set of triangles all have equal area and perimeter, we cannot choose a mutually non-congruent set from among them that can tile the plane: https://arxiv.org/abs/1711.04504\n\nNote 2: Is it possible to tile the plane with pair-wise non-congruent triangles all of the same inradius? Or for all triangles of the same circumradius?. I guess yes to both because both are very loosely constrained problems. I also don't know of properties that are invariant across all triangles with both radii equal.",
+  "lean": "theorem main :\n    ∀ r R : ℝ, 0 < r → 0 < R → r < R / 2 →\n      ∃ tiles : Set (Affine.Triangle ℝ Plane),\n        (∀ t ∈ tiles, t.inradius = r ∧ t.circumradius = R) ∧\n        (∀ x : Plane, ∃ t ∈ tiles, x ∈ t.closedInterior) ∧\n        tiles.Pairwise (fun t u => Disjoint t.interior u.interior) ∧\n        tiles.Pairwise (fun t u =>\n          ∀ e : Plane ≃ᵢ Plane, e '' t.closedInterior ≠ u.closedInterior)",
+  "solution": {
+    "problem_id": "mo-423942",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236667",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T20:57:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:07:10Z"
+}

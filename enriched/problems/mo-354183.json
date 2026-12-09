@@ -1,0 +1,36 @@
+{
+  "id": "mo-354183",
+  "title": "Cohomology with group ring coefficients and compact support",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/354183",
+  "module": "OMAStatements.S_mo_354183",
+  "file": "statements/mo-354183.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354183.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a contractible space and let $G$ be a group acting freely, properly discontinuously, and cocompactly on $X$. We get an induced action on the singular chain complex $C_{\\bullet}(X)$.\n\nDefine $D^{\\bullet}$ to be the subcomplex of the singular cochain complex $C^{\\bullet}(X) = \\text{Hom}(C_{\\bullet}(X),\\mathbb{Z})$ whose $n$th term consists of all $f\\colon C_n(X) \\rightarrow \\mathbb{Z}$ such that for all $\\sigma \\in C_n(X)$, the set\n$$\\{\\text{$g \\in G$ $|$ $f(g \\cdot \\sigma) \\neq 0$}\\} \\subset G$$\nis finite.\n\nQuestion: Is $D^{\\bullet}$ the same as the singular cochain complex with compact support? Or at least is the cohomology of $D^{\\bullet}$ the same as the cohomology of $X$ with compact support?\n\nIt is clear that every singular cochain with compact support lies in $D^{\\bullet}$ (this just uses the fact that $G$ acts properly discontinuously).\n\nHere's the reason I am interested in this question. We can identify $D^{\\bullet}$ with the complex $\\text{Hom}_G(C_{\\bullet}(X),\\mathbb{Z}[G])$, namely $f \\in D^{n}$ is identified with the $G$-invariant map from $C_n(X)$ to $\\mathbb{Z}[G]$ taking $\\sigma \\in C_n(X)$ to $\\sum_{g \\in G} f(g^{-1} \\sigma) g$. The condition in the math …",
+  "lean": "theorem main : ∀ (X : Type) [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]\n    [SigmaCompactSpace X] [ContractibleSpace X] (G : Type) [Group G] [MulAction G X]\n    [ContinuousConstSMul G X],\n    (∀ (g : G) (x : X), g • x = x → g = 1) →\n    (∀ K : Set X, IsCompact K → {g : G | ((fun x => g • x) '' K ∩ K).Nonempty}.Finite) →\n    (∃ K : Set X, IsCompact K ∧ ∀ x : X, ∃ g : G, g • x ∈ K) →\n    ∀ n : ℕ,\n      ((∀ f : C(stdSimplex ℝ (Fin (n + 1)), X) → ℤ,\n        (∀ σ : C(stdSimplex ℝ (Fin (n + 1)), X),\n          {g : G | f (ContinuousMap.comp ⟨fun x => g • x, continuous_const_smul g⟩ σ) ≠ 0}.Finite) →\n        ∃ K : Set X, IsCompact K ∧ ∀ σ : C(stdSimplex ℝ (Fin (n + 1)), X),\n          Disjoint (Set.range σ) K → f σ = 0) ↔ CompactSpace X)",
+  "solution": {
+    "problem_id": "mo-354183",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234989",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T13:55:26.934508+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:06:47Z"
+}

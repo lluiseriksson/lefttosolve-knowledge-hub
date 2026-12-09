@@ -1,0 +1,36 @@
+{
+  "id": "mo-333132",
+  "title": "Is there a flat proper morphism that is not finitely presented?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/333132",
+  "module": "OMAStatements.S_mo_333132",
+  "file": "statements/mo-333132.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-333132.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there an example of a flat proper morphism of schemes $X\\rightarrow S$ whose fibers are geometrically connected, reduced and have dimension 1, but which is not itself finitely presented? What happens if we additionally require that the base scheme $S$ is connected and the fibers are stable curves of a constant (arithmetic) genus?",
+  "lean": "theorem main :\n    ∃ (X S : Scheme.{u}) (f : X ⟶ S),\n      Flat f ∧ IsProper f ∧ GeometricallyConnected f ∧\n        (∀ s : S, IsReduced (f.fiber s) ∧ topologicalKrullDim (f.fiber s) = 1) ∧\n        ¬ (LocallyOfFinitePresentation f ∧ QuasiCompact f ∧ QuasiSeparated f)",
+  "solution": {
+    "problem_id": "mo-333132",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/32434#proofs/mo-333132.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T13:42:53.876138+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:07:06Z"
+}

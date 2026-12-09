@@ -1,0 +1,37 @@
+{
+  "id": "mo-459505",
+  "title": "Is this set, defined in terms of an irreducible representation, closed under inverses?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/459505",
+  "module": "OMAStatements.S_mo_459505",
+  "file": "statements/mo-459505.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459505.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\GL{GL}$Let $ H $ be an irreducible finite subgroup of $ \\GL(n,\\mathbb{C}) $. Define $ N^r(H) $ inductively by\n$$\nN^{r+1}(H)=\\{ g \\in \\GL(n,\\mathbb{C}): g H g^{-1} \\subset N^r(H) \\} \n$$\nstarting from $ N^1(H):= H $.\n\nNote that, since $ H $ is finite, the \"semi-normalizer\" $ N^2(H) $ is just the normalizer of $ H $ (see comment from LSpice). And thus is closed under inverses. But for $ r \\geq 3 $ the set $ N^r(H) $ is generally not a group.\n\nMy question: Is $ N^r(H) $ closed under inverses?\n\nThe answer appears to be yes for $ n=2 $ (and is yes trivially for $ n=1 $ since then $ N^r(H)=\\GL(1,\\mathbb{C}) $ for all $ r \\geq 2 $).\n\nContext:\n\nThis construction is used for a naturally occurring object called the Clifford hierarchy which appears in quantum computing. For example, the (single qubit) Clifford hierarchy is the case where $ n=2 $ and $ H= \\left\\langle \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}, \\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix} \\right\\rangle $ is the single qubit Pauli group.\n\nFor $ H $ infinite there are many counterexamples. There is a counterexample with reducible $ H $ due to Arturo Magidin in this MathSE question with $ H = …",
+  "lean": "theorem main :\n    ∃ H : Subgroup GL8, Finite H ∧\n      (∀ M : Submodule ℂ Space,\n        (∀ g ∈ H, ∀ v ∈ M, g v ∈ M) → M = ⊥ ∨ M = ⊤) ∧\n      ∃ g : GL8, g ∈ level H 2 ∧ g⁻¹ ∉ level H 2",
+  "solution": {
+    "problem_id": "mo-459505",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234985",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T13:55:28.15183+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:06:40Z"
+}

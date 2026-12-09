@@ -1,0 +1,37 @@
+{
+  "id": "mo-515241",
+  "title": "Can arbitrarily large Latin squares have bounded rank?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/515241",
+  "module": "OMAStatements.S_mo_515241",
+  "file": "statements/mo-515241.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-515241.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently I was playing around with Latin squares of small rank, and I started to wonder how low I could push.\n\nFor each $n$, let $r(n)$ be the minimum rank of an $n\\times n$ Latin square with entries $1,\\ldots,n$.\n\nAre there arbitrarily large $n$ for which $r(n)$ is bounded by a constant?\n\nI wasn’t able to find a constant-rank construction, but I did find an interesting logarithmic one (using GPT-6). For $n=2^k$, index the rows and columns by $0,\\ldots,n-1$, and let\n\n$$\nL_{ij}=1+\\operatorname{XOR}(i,j),\n$$\n\nwhere $\\operatorname{XOR}$ denotes bitwise XOR. One can verify that this is a Latin square.\n\nIf $b_r(i)$ denotes the $r$-th bit of $i$, then the $r$-th bit of $\\operatorname{XOR}(i,j)$ is\n\n$$\nb_r(i)+b_r(j)-2b_r(i)b_r(j).\n$$\n\nThus every column of $L$ lies in the span of the all-ones vector and the $k$ bit-vectors, giving\n\n$$\nr(2^k)\\leq k+1=1+\\log_2 n.\n$$\n\nCan the logarithmic bound be improved?",
+  "lean": "theorem main : ∃ C : ℕ, ∀ N : ℕ, ∃ n : ℕ, N < n ∧ ∃ L : Fin n → Fin n → ℕ, IsLatin L ∧\n    (Matrix.of fun i j => (L i j : ℚ)).rank ≤ C",
+  "solution": {
+    "problem_id": "mo-515241",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236706",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T20:59:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:06:29Z"
+}

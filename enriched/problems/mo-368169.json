@@ -1,0 +1,36 @@
+{
+  "id": "mo-368169",
+  "title": "Does the Plücker embedding topology agree with the quotient topology?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/368169",
+  "module": "OMAStatements.S_mo_368169",
+  "file": "statements/mo-368169.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368169.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{F}$ be an algebraically closed field of characteristic zero, let $k\\leq n$ be positive integers, and let $V=\\mathbb{F}^n$. One can view the Grassmannian $G(k,V)$ of $k$-planes in $V$ as an algebraic variety via the Plücker embedding, which sends a $k$-dimensional subspace $W \\in G(k,V)$ to $[w_1 \\wedge w_2 \\wedge \\dots \\wedge w_k] \\subseteq \\mathbb{P}(\\bigwedge ^k (V))$, where $w_1,\\dots, w_k \\in V$ are any vectors such that $W=\\text{span}\\{w_1,\\dots, w_k\\}$. Indeed, it is easily seen that this map is injective, and its image is the set of decomposable elements of $\\mathbb{P}(\\bigwedge ^k (V))$, which forms a projective variety. In particular, this gives a Zariski topology on $G(k,V)$.\n\nAnother natural way put a topology on $G(k,V)$ is via a quotient topology. Note that $G(k,V)$ is naturally bijective as a set with $S/\\equiv$, where $S \\subseteq \\mathbb{F}^{n k}$ is the set of full-rank $n \\times k$ matrices, and $\\equiv$ is the equivalence relation on $S$ given by: $A \\equiv B$ if and only if there exists $X \\in GL_k(\\mathbb{F})$ such that $A=BX$. The bijection is given by $W \\mapsto (w_1,\\dots, w_k)$. The set $S$ forms an algebraic variety, and hence carries a …",
+  "lean": "theorem main : ∀ (F : Type*) [Field F] [IsAlgClosed F] [CharZero F] (n k : ℕ),\n    0 < k → k ≤ n →\n    TopologicalSpace.coinduced columnSpace (framesZariski F n k) =\n      TopologicalSpace.induced plucker (projectiveZariski F n k)",
+  "solution": {
+    "problem_id": "mo-368169",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236751",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T20:59:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:06:31Z"
+}

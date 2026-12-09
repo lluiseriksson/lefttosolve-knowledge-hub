@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a181123",
+  "title": "A181123: Numbers that are the differences of two positive cubes.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A181123",
+  "module": "OMAStatements.S_oeis_a181123",
+  "file": "statements/oeis-a181123.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a181123.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The difference can be a square (see A038597), but Fermat's Last Theorem prevents the difference from ever being a cube. Beal's Conjecture implies that there are no higher odd powers in this sequence.",
+  "lean": "theorem main :\n    (∃ s : ℕ, 0 < s ∧ contains (s ^ 2)) ∧\n    (∀ z : ℕ, 0 < z → ¬ contains (z ^ 3))",
+  "solution": {
+    "problem_id": "oeis-a181123",
+    "handle": "marcusbuffett",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159901",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-09T13:46:44.894907+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:06:50Z"
+}

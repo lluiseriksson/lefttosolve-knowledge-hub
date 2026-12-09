@@ -1,0 +1,36 @@
+{
+  "id": "mo-100554",
+  "title": "Possible structures for minimal tiling sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/100554",
+  "module": "OMAStatements.S_mo_100554",
+  "file": "statements/mo-100554.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-100554.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Inspired by Col. Sicherman's results here, my speculations have so far outrun my expertise that I thought I might pass my question along to others who might find it equally intriguing, but perhaps somewhat less intimidating. Though I first approached it as a question regarding polyforms, it may be easier to attack in the more general case.\n\nConsider the infinite (hyper)graph G, whose vertices correspond to distinct polygonal tiles. A (hyper)edge links each minimal set of polygons which tile the plane. Thus, every polygon which tiles the plane on its own is an isolated vertex with a loop, leaving the remainder of the graph simple.\n\nWhat finite (hyper)graphs exist as induced subgraphs of G?\n\nEquivalently, for which finite (hyper)graphs can a set of tiles be constructed such that minimal tiling sets correspond exactly to the edges of the (hyper)graph?\n\nHypergraphs consisting of a single maximal hyperedge (hyperclique?) are easily obtained: take a square, say, and slice it into n radial pieces, then give each adjacent pair a unique nick/bump combination. Complete bipartite graphs can be made by increasingly long unit-width rectangles, with one color class bumped on the unit side, and …",
+  "lean": "theorem main : ∀ (n : ℕ) (edges : Finset (Finset (Fin n))),\n    IsRealizable edges ↔ PassesFinitePatchCriterion edges",
+  "solution": {
+    "problem_id": "mo-100554",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187111#proofs/mo-100554.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T13:56:57.071878+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:06:39Z"
+}

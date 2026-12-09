@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2404.06315",
+  "title": "Towards the wall-crossing of locally $\\mathbb{Q}_p$-analytic representations of $\\mathrm{GL}_n(K)$ for a $p$-adic field $K$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2404.06315",
+  "module": "OMAStatements.S_arxiv_2404_06315",
+  "file": "statements/arxiv-2404.06315.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2404.06315.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the translation of $π$ to the singular block has an internal structure which is compatible with certain algebraic representations of $\\mathrm{GL}_n$, analogously to the mod $p$ local-global compatibility conjecture of Breuil-Herzig-Hu-Morra-Schraen.\n\nLet $K$ be a finite extension of $\\mathbb{Q}_p$. We study the locally $\\mathbb{Q}_p$-analytic representations $π$ of $\\mathrm{GL}_n(K)$ of integral weights that appear in spaces of $p$-adic automorphic representations. We conjecture that the translation of $π$ to the singular block has an internal structure which is compatible with certain algebraic representations of $\\mathrm{GL}_n$, analogously to the mod $p$ local-global compatibility conjecture of Breuil-Herzig-Hu-Morra-Schraen. We next make some conjectures and speculations on the wall-crossings of $π$. In particular, when $π$ is associated to a two dimensional de Rham Galois representation, we make conjectures and speculations on the relation between the Hodge filtrations of $ρ$ and the wall-crossings of $π$, which have a flavour of the Breuil-Strauch conjecture. We collect some results towards the conjectures and speculations.",
+  "lean": "theorem main : ∀ d : ℕ,\n    (∑ i ∈ Finset.range (d + 1), (d + 1 - i) * d.choose i) = 2 ^ d + d * 2 ^ (d - 1) ∧\n    (∑ i ∈ Finset.range (d + 1), (d + 1 - i) * 2 ^ i * d.choose i) = 3 ^ d + d * 3 ^ (d - 1)",
+  "solution": {
+    "problem_id": "arxiv-2404.06315",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/37283#proofs/arxiv-2404.06315.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-09T13:43:24.79286+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:07:02Z"
+}
