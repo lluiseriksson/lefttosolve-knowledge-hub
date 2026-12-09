@@ -1,0 +1,37 @@
+{
+  "id": "mo-300479",
+  "title": "A point concerning Fremlin's example on Borel sets in non-separable Banach spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/300479",
+  "module": "OMAStatements.S_mo_300479",
+  "file": "statements/mo-300479.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300479.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be a Banach space. Let us consider the following three sigma algebras on $E$.\n\n$~~~~\\mathcal{B}$= The $\\sigma$-algebra coming from the norm topology.\n\n$~~\\mathcal{M}$= The sigma algebra coming from the weak topology $\\sigma(E,E^*)$.\n\n$\\mathcal{M}_0$= The sigma algebra coming from the weakly basic nbhds. \n\nIt is easy to see that $\\mathcal{B}=\\mathcal{M}$ provided that $E$ is separable. By an extraordinary example, Fremlin proved the converse \nis no longer valid in general. What about the following implications?! \n\n1- $E$ is separable if and only if $\\mathcal{B}=\\mathcal{M}_0$.\n\nEven by a weaker one: \n\n2- $E$ is separable if and only if $\\mathcal{M}=\\mathcal{M}_0$.",
+  "lean": "theorem main :\n    ∀ (𝕜 E : Type*) [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]\n      [CompleteSpace E],\n      TopologicalSpace.SeparableSpace E ↔ borel E = weakBasicSigma 𝕜 E",
+  "solution": {
+    "problem_id": "mo-300479",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234600",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T12:30:48.819833+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:53:20Z"
+}

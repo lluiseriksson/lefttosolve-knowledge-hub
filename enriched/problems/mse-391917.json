@@ -1,0 +1,37 @@
+{
+  "id": "mse-391917",
+  "title": "Is there a general algorithm to find a primitive element of a given finite extension (with a finite number of intermediate fields)?)",
+  "source": "Mathematics Stack Exchange (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Commutative Algebra"
+  ],
+  "tags": [],
+  "difficulty": 50,
+  "fame": 22,
+  "points": 35,
+  "ref": "https://math.stackexchange.com/questions/391917/is-there-a-general-algorithm-to-find-a-primitive-element-of-a-given-finite-exten",
+  "module": "OMAStatements.S_mse_391917",
+  "file": "statements/mse-391917.lean",
+  "line": 0,
+  "proofFile": "proofs/mse-391917.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I just want to know if there is an algorithm to find the primitive element of a given finite extension $F/k$ if the intermediate fields are given. I know how to approach it in particular examples picking linear combinations (the case $\\mathbb{Q}(\\sqrt{2}, \\sqrt{3})/\\mathbb{Q}$ for instance). If it does not exists, is there, then, an algorithm for the finite separable extension case or for extensions of $\\mathbb{Q}$?\n\nThanks in advance.",
+  "lean": "theorem main :\n    ∀ (k F : Type*) [Field k] [Field F] [Algebra k F]\n      (S : Finset (IntermediateField k F)),\n      (∀ M : IntermediateField k F, M ∈ S ↔ M ≠ ⊤) →\n      (∀ (C : Finset k), S.card < C.card →\n        ∀ (r : ℕ) (g : Fin (r + 1) → F),\n          IntermediateField.adjoin k (Set.range g) = ⊤ →\n          ∃ c : Fin (r + 1) → k,\n            c 0 = 1 ∧ (∀ i : Fin (r + 1), i ≠ 0 → c i ∈ C) ∧\n            IntermediateField.adjoin k\n              {∑ i : Fin (r + 1), algebraMap k F (c i) * g i} = ⊤) ∧\n      (Finite k → Module.Finite k F →\n        Finite F ∧\n        ∃ α : F, (∀ M ∈ S, α ∉ M) ∧ IntermediateField.adjoin k {α} = ⊤)",
+  "solution": {
+    "problem_id": "mse-391917",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131411",
+    "points": 35,
+    "contributors": null,
+    "created_at": "2026-12-09T17:46:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:53:50Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-439770",
+  "title": "Derivation of an integral containing the complete elliptic integral of the first kind",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/439770",
+  "module": "OMAStatements.S_mo_439770",
+  "file": "statements/mo-439770.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-439770.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I found the following formula in \"INTEGRALS AND SERIES, vol.3\" by Prudnikov, Brychkov and Marichev (page 188, eq.5).\n\n$$\\int_0^{\\infty} \\frac{x^{\\alpha-1}}{\\sqrt{(a+x)^2+z^2}}K(\\frac{2\\sqrt{ax}}{\\sqrt{(a+x)^2+z^2}})dx = \\frac{\\sqrt{\\pi}}{4}\\Gamma(\\frac{\\alpha}{2})\\Gamma(\\frac{1-\\alpha}{2})(a^2+z^2)^{(\\alpha-1)/2}P_{-\\alpha}(\\frac{z}{\\sqrt{a^2+z^2}})$$\n\n$K$: complete elliptic integral of the first kind.\n\n$\\Gamma$: Gamma function\n\n$P$: Legendre function of the first kind.\n\n$\\alpha$: complex value\n\nThe book says this is valid for $a>0, Re\\{z\\}>0, 0 < Re\\{\\alpha\\}<1$. Could anybody tell me how this can be derived ?\n\nI think this formula would be useful for evaluating Mellin transform of a function that contains the complete elliptic integrals.\n\nThank you in advance.\n\nhttps://www.researchgate.net/publication/268650078_Integrals_and_Series_Volume_3_More_Special_Functions",
+  "lean": "theorem main : ∀ (a : ℝ) (z α : ℂ), 0 < a → 0 < z.re → 0 < α.re → α.re < 1 →\n    let R := Complex.sqrt ((a:ℂ)^2+z^2)\n    let F := fun x : ℝ =>\n      let D := Complex.sqrt (((a:ℂ)+x)^2+z^2)\n      (x:ℂ)^(α-1)/D * ellipticK (2*(Real.sqrt (a*x):ℂ)/D)\n    IntegrableOn F (Ioi 0) ∧\n      ∫ x in Ioi 0, F x =\n        (Real.sqrt Real.pi:ℂ)/4 * Gamma (α/2) * Gamma ((1-α)/2) *\n        R^(α-1) * legendreP (-α) (z/R) (I*a/R)",
+  "solution": {
+    "problem_id": "mo-439770",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234023",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T11:15:28.462768+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:53:38Z"
+}

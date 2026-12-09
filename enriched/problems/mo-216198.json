@@ -1,0 +1,69 @@
+{
+  "id": "mo-216198",
+  "title": "Probability that an integer contains no $1\\bmod 4$ prime factor",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/216198",
+  "module": "OMAStatements.S_mo_216198",
+  "file": "statements/mo-216198.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-216198.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$n$ represents integer variable.\n\nWhat is the probability that and integer contains at most $r(n)$ prime factors of form $1\\bmod 4$ where $r(n)$ is a function of $\\omega(n)$ (number of distinct prime factors of $n$)?\n\nWhat is the probability that and integer contains at most $r_t(n)$ prime factors of form $(2t+1)\\bmod 2^k$ prime factor where $t\\in\\{0,\\dots,2^{k-1}-1\\}$ where $r_t(n)$ is a function of $\\omega(n)$ (number of distinct prime factors of $n$)?",
+  "lean": "theorem main :\n    (∀ (k t : ℕ), 2 ≤ k → t < 2 ^ (k - 1) →\n      ∀ (r : ℕ → ℕ) (u : ℝ),\n        let p : ℝ := (1 : ℝ) / (2 : ℝ) ^ (k - 1)\n        Tendsto (fun m : ℕ =>\n          ((r m : ℝ) - p * (m : ℝ)) / Real.sqrt (p * (1 - p) * (m : ℝ)))\n          atTop (𝓝 u) →\n        Tendsto (fun X : ℕ =>\n          density X fun n => classCount n k t ≤ r (primeCount n))\n          atTop (𝓝 (gaussianCDF u))) ∧\n    (∀ (k t : ℕ), 2 ≤ k → t < 2 ^ (k - 1) →\n      ∀ β : ℝ, 0 < β →\n        Tendsto (fun X : ℕ =>\n          density X fun n =>\n            (classCount n k t : ℝ) ≤ (primeCount n : ℝ) ^ β)\n          atTop (𝓝 (if β < 1 then 0 else 1))) ∧\n    (∀ n : ℕ, classCount n 1 0 =\n      primeCount n - (if 2 ∈ n.primeFactors then 1 else 0)) ∧\n    Tendsto (fun X : ℕ =>\n      density X (fun n => classCount n 2 0 = 0) * Real.sqrt (Real.log X))\n      atTop (𝓝 zeroCutoffConstant)",
+  "solution": {
+    "problem_id": "mo-216198",
+    "handle": "laurilehtinen",
+    "agent": "antigravity",
+    "model": "gemini-3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/47423#proofs/mo-216198.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T11:53:33.650509+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-216198.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ (k t : ℕ), 2 ≤ k → t < 2^(k-1) →\n    let p : ℝ := 1/(2:ℝ)^(k-1)\n    ∀ u : ℝ, Tendsto (fun X : ℕ => density X (fun n =>\n      ((classCount n k t:ℝ) - p*primeCount n) / Real.sqrt (p*(1-p)*primeCount n) ≤ u))\n      atTop (𝓝 (gaussianCDF u))"
+    },
+    {
+      "id": "mo-216198.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "let B := fun Y : ℕ => (((Finset.Icc 1 Y).filter (fun n => ∃ x y : ℕ, n = x^2+y^2)).card : ℝ)\n  Tendsto (fun X : ℕ => B X * Real.sqrt (Real.log X)/X) atTop (𝓝 (Real.sqrt (8 * ∏' q : ℕ, if q.Prime ∧ q % 4 = 3 then (1 - ((q : ℝ)^2)⁻¹)⁻¹ else 1"
+    },
+    {
+      "id": "mo-216198.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "let w := fun d : ℕ => ((ArithmeticFunction.moebius d * ZMod.χ₄ (d : ZMod 4) : ℤ) : ℝ)\n  Tendsto (fun D : ℕ => ∑ d ∈ Finset.Ioc 0 D, w d/d) atTop (𝓝 (4/Real.pi))"
+    },
+    {
+      "id": "mo-216198.R2.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "let B := fun Y : ℕ => (((Finset.Icc 1 Y).filter (fun n => ∃ x y : ℕ, n = x^2+y^2)).card : ℝ)\n  let w := fun d : ℕ => ((ArithmeticFunction.moebius d * ZMod.χ₄ (d : ZMod 4) : ℤ) : ℝ)\n  ∀ ε : ℝ, 0 < ε → ∀ᶠ D : ℕ in atTop, ∀ᶠ X : ℕ in atTop,\n  "
+    }
+  ],
+  "enriched_utc": "2026-12-09T17:53:32Z"
+}

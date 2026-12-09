@@ -1,0 +1,36 @@
+{
+  "id": "mo-401350",
+  "title": "The weight of a weighted filtration is given (for large $m$) by a polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/401350",
+  "module": "OMAStatements.S_mo_401350",
+  "file": "statements/mo-401350.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401350.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $I$ be an homogeneous ideal of $k[x_0, \\dots, x_n]$. Suppose to give integral weights $\\lambda_0, \\dots, \\lambda_n$ to $x_0, \\dots, x_n$. We assign a weight to every homogeneous polynomial of degree $m$:\n$$W\\left(\\sum_{|J|=m} c_J x^J \\right) := \\max_{c_J \\neq 0}\\left(\\sum_{i=0}^n J_i \\cdot \\lambda_i\\right)$$\nLet's define $G_w = \\operatorname{span}\\left\\lbrace P\\text{ | }W(P) \\leq w\\right\\rbrace$. We have that $G_{w'} \\subset G_w$ if $w' \\geq w$. In this way we have a finite number of indices such that there is a \"jump\" in dimension. We have just constructed a filtration:\n$$K[x_0, \\dots, x_n]^m = G_{w_0} \\supsetneq G_{w_1} \\supsetneq \\dots \\supsetneq G_{w_r} \\supsetneq 0.$$\nConsider now the graduate projection (between components of degree $m$) $\\pi_m : k[x_0, \\dots, x_n]^m \\rightarrow (\\frac{k[x_0, \\dots, x_n]}{I})^m$. The images of the filtation $\\pi(G_{w})$ give us a filtration on the codomain. We call it $F(m)_{w}$ (specifying the degree).\nTo state the proposition we need a definition:\n\nDefinition (Weight of a filtration):\nLet $ G_{w_0} \\supsetneq G_{w_1} \\supsetneq \\dots \\supsetneq G_{w_r} \\supsetneq 0$ be a weighted filtration on a vector space $V$, we define:\n$$W_G = …",
+  "lean": "theorem main : ∀ (k : Type) [Field k] (n : ℕ) (lam : Fin (n + 1) → ℤ)\n    (I : Ideal (MvPolynomial (Fin (n + 1)) k)),\n    (∀ P ∈ I, ∀ d : ℕ, homogeneousComponent d P ∈ I) →\n    ∃ (p : Polynomial ℚ) (M : ℕ), ∀ m : ℕ, M ≤ m →\n      ((weightOf lam I m : ℤ) : ℚ) = p.eval (m : ℚ)",
+  "solution": {
+    "problem_id": "mo-401350",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234120",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T11:18:09.145283+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:53:35Z"
+}

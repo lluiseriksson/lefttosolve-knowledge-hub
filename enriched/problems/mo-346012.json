@@ -1,0 +1,36 @@
+{
+  "id": "mo-346012",
+  "title": "Grothendieck construction over a monoidal base",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/346012",
+  "module": "OMAStatements.S_mo_346012",
+  "file": "statements/mo-346012.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346012.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Lately I got interested in this kind of variation/specialization of the Grothendieck construction. Whatever piece of literature that might be relevant is welcome!\n\nLet $C$ be a category and $[C,C]$ its endofunctor category (solve possible size issues the way you prefer).\n\n• Discrete fibrations over $[C,C]$ correspond to presheaves on $[C,C]$ using the usual construction of elements/fibers of a fibration. What if, now, a discrete fibration $p : E \\to [C,C]$ is also a monoidal functor, i.e. what if $E$ is monoidal and \"acts on $C$\"? What special property/ies inherits the associated presheaf?\n\n• On the same assumption on $p$, what does the associated presheaf $\\sigma_p : [C,C]\\to Set$ do to monads on $C$?\n\nSame question, but now $p$ is not a discrete fibration anymore; instead, it is a generic monoidal functor $E \\to [C,C]$ witnessing an action of $E$ on $C$. Then, $p$ still corresponds to some map out of $[C,C]$, and precisely to a normal lax functor\n$$\n\\sigma_p : [C,C] \\to Prof\n$$ to the bicategory of profunctors. What special property of $\\sigma_p$ is induced by the fact that $p$ is strong monoidal?",
+  "lean": "theorem main :\n    (∀ (M : StrictMonCat) (F : Presheaf M),\n      Nonempty (StrictMonoidalFibLift M F ≃ LaxMonoidalPresheaf M F)) ∧\n    (∀ (M : StrictMonCat) (F : CoPresheaf M),\n      Nonempty (StrictMonoidalOpFibLift M F ≃ LaxMonoidalCoPresheaf M F)) ∧\n    (∀ (C : SmallCat) (F : CoPresheaf (EndMonCat C)),\n      StrictMonoidalOpFibLift (EndMonCat C) F →\n      ∀ (T : MonadOn C), Nonempty (MonoidData (F.obj T.T))) ∧\n    (∀ (C : SmallCat) (F : Presheaf (EndMonCat C)),\n      StrictMonoidalFibLift (EndMonCat C) F →\n      ∀ (W : ComonadOn C), Nonempty (MonoidData (F.obj W.W))) ∧\n    ((constTrueMonad.T.obj false ≠ false ∧\n      constFalseComonad.W.obj true ≠ true ∧\n      ∃ (_ : StrictMonoidalOpFibLift (EndMonCat arrowCat) natCoPresheaf)\n        (M : MonoidData (natCoPresheaf.obj constTrueMonad.T)),\n        M.one ≠ (1 : Nat) ∧ M.mul (1 : Nat) (1 : Nat) ≠ (1 : Nat)) ∧\n     (Nonempty (brokenPresheaf.obj (endoId boolCat)) ∧\n      (StrictMonoidalFibLift (EndMonCat boolCat) brokenPresheaf → False) ∧\n      (LaxMonoidalPresheaf (EndMonCat boolCat) brokenPresheaf → False)))",
+  "solution": {
+    "problem_id": "mo-346012",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236119",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:46:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:53:44Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-244692",
+  "title": "Automorphisms of an infinite graph built from a finite motif",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/244692",
+  "module": "OMAStatements.S_mo_244692",
+  "file": "statements/mo-244692.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244692.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a lattice $L$ in $\\mathbb{R}^n$ for which we choose some fundamental domain $D\\subset \\mathbb{R}^n$ homeomorphic to a closed ball. Translates of $D$ by distinct elements of $L$ intersect at most on their boundaries.\n\nSuppose we have a finite graph $G_0$ embedded in $D$ with some vertices, but no edges, lying on the boundary. We construct an infinite graph $G$ as a union of all the translates of $G_0$ by elements of $L$, identifying vertices that belong to different translates when their positions in the embedding coincide. We assume that $G$ is connected.\n\nIf we write $E(G_0)$ and $E(G)$ for the set of edges of these graphs, there is an obvious map $c:E(G)\\to E(G_0)$ which amounts to a colouring of the edges of $G$ with $|E(G_0)|$ colours, inherited from the translates of $G_0$.\n\nMy question is, can $G$ have an automorphism $\\phi: E(G)\\to E(G)$ that does not simply permute the edge colouring? Or must there always be a permutation $\\rho_{\\phi}: E(G_0) \\to E(G_0)$ such that $c(\\phi(e))=\\rho_{\\phi}(c(e))$ for every $e \\in E(G)$?\n\nObviously $G$ will always have an infinite subgroup of automorphisms arising from $L$ for which $\\rho_{\\phi}$ is the identity. And it's easy …",
+  "lean": "theorem main :\n    Nonempty (square 0 ≃ₜ Metric.closedBall (0 : ℂ) 1) ∧\n    (∀ c : Cell, square c = (fun p => center c + p) '' square 0) ∧\n    (∀ p : ℝ × ℝ, ∃ c : Cell, p ∈ square c) ∧\n    (∀ c d : Cell, c ≠ d → square c ∩ square d ⊆ frontier (square c) ∩ frontier (square d)) ∧\n    (∃ k : Fin 6, ray 0 k 1 ∈ frontier (square 0)) ∧\n    (∀ c k, Continuous (ray c k) ∧ Function.Injective (ray c k) ∧\n      ray c k 0 = position (root c) ∧ ray c k 1 = position (tip c k) ∧\n      (∀ t ∈ Icc (0 : ℝ) 1, ray c k t ∈ square c) ∧\n      (∀ t ∈ Ico (0 : ℝ) 1, ray c k t ∈ interior (square c))) ∧\n    (∀ c (k l : Fin 6), k ≠ l → ∀ t ∈ Icc (0 : ℝ) 1, ∀ u ∈ Icc (0 : ℝ) 1,\n      ray c k t = ray c l u → t = 0 ∧ u = 0) ∧\n    Function.Injective position ∧ Infinite Vertex ∧ graph.Connected ∧ graph.edgeSet = range edge ∧\n    Function.Injective edge ∧\n    ∃ φ : graph ≃g graph, ¬ ∃ ρ : Equiv.Perm (Fin 6),\n      ∀ c d : Cell, ∀ k l : Fin 6,\n        s(φ (root c), φ (tip c k)) = edge (d,l) → ρ k = l",
+  "solution": {
+    "problem_id": "mo-244692",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234875",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T12:58:11.013268+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:52:58Z"
+}

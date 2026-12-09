@@ -1,0 +1,37 @@
+{
+  "id": "mo-353877",
+  "title": "Stacky proof of no elliptic curves over Z",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/353877",
+  "module": "OMAStatements.S_mo_353877",
+  "file": "statements/mo-353877.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353877.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is a well known result that there are no Elliptic curves over the integers with every where good reduction. In fact this is even true for abelian varieties (and hence higher genus curves) but let me restrict my question to elliptic curves.\n\nIn terms of the moduli stack $M_{1,1} \n$ of elliptic curves over the integers, this says that the stack has no integral sections. \n\nSince $M_{1,1}$ is relatively uncomplicated as a stack (it is essentially the affine line with a few stacky points) , perhaps it is possible to find a direct proof of this result? Is such a proof known? \n\nI expect the ramification arguments in the standard proof should correspond to some non trivial obstructions at the stacky points.",
+  "lean": "theorem main : ∀ W : WeierstrassCurve ℤ, ¬ IsUnit W.Δ",
+  "solution": {
+    "problem_id": "mo-353877",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234874",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T12:58:10.786808+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:53:01Z"
+}

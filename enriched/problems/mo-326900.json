@@ -1,0 +1,36 @@
+{
+  "id": "mo-326900",
+  "title": "When do Kan extensions preserve colimits?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/326900",
+  "module": "OMAStatements.S_mo_326900",
+  "file": "statements/mo-326900.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326900.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that we have a pair of functors $Y:A \\to B$ and $F:A \\to C$ where $A$ is an essentially small category, $B,C$ are cocomplete categories and $Y,F$ preserve colimits. Assume also that for some reasons we know that both the left and the right Kan extensions of $F$ along $Y$ exist.\n\n Question: When are they cocontinuous?\n\nI know that if $Y$ is the Yoneda embedding, then the left Kan extension is cocontinuous, but this is not a case I am interested in, since the Yoneda embedding is not cocontinuous in general.\n\nI also know from this question that $Lan_Y(F)$ preserves any colimit preserved by each representable functor $B(Yx,−): B \\to \\mathsf{Set}$ for $x \\in A$, but it seems to me that in the context I am interested in, this is not the case.\n\nI am not familiar with these constructions, can anyone give me some hints, please?\n\n In the particular situation I am interested in $Y:A\\to \\left(\\mathsf{Set}^A\\right)^{op}$ is the \"covariant Yoneda embedding\".",
+  "lean": "theorem main :\n    (∀ (J : Cat.{0, 0}) (B : Cat.{1, 0}) (C : Cat.{1, 0}) (L : CatFunctor B C),\n      Nonempty (IsLeftAdjoint L) → PreservesColimitsOfShape J L) ∧\n    (∀ (J : Cat.{0, 0}) (A : Cat.{0, 0}),\n      PreservesColimitsOfShape J (covYoneda A)) ∧\n    (∀ (F : CatFunctor unitCat TypeCat),\n      (∃ (L : CatFunctor (CoPShOpCat unitCat) TypeCat)\n         (η : NatTrans F (functorComp (covYoneda unitCat) L)),\n        IsLeftKanExtension (covYoneda unitCat) F L η) ∧\n      (∀ (L : CatFunctor (CoPShOpCat unitCat) TypeCat)\n         (η : NatTrans F (functorComp (covYoneda unitCat) L)),\n        IsLeftKanExtension (covYoneda unitCat) F L η →\n        (PreservesColimitsOfShape pairCat L ↔ (F.obj PUnit.unit → False)) ∧\n        ((F.obj PUnit.unit → False) →\n          ∀ J : Cat.{0, 0}, PreservesColimitsOfShape J L)) ∧\n      (∃ (R : CatFunctor (CoPShOpCat unitCat) TypeCat)\n         (ε : NatTrans (functorComp (covYoneda unitCat) R) F),\n        IsRightKanExtension (covYoneda unitCat) F R ε) ∧\n      (∀ (R : CatFunctor (CoPShOpCat unitCat) TypeCat)\n         (ε : NatTrans (functorComp (covYoneda unitCat) R) F),\n        IsRightKanExtension (covYoneda unitCat) F R ε →\n        ¬ PreservesColimitsOfShape pairCat R)) ∧\n    ((∃ (L : CatFunctor (CoPShOpCat unitCat) TypeCat)\n        (η : NatTrans emptyUnitCatFunctor (functorComp (covYoneda unitCat) L)),\n        IsLeftKanExtension (covYoneda unitCat) emptyUnitCatFunctor L η ∧\n        Nonempty (IsLeftAdjoint L) ∧\n        ∀ J : Cat.{0, 0}, PreservesColimitsOfShape J L) ∧\n     (∃ (L : CatFunctor (CoPShOpCat unitCat) TypeCat)\n        (η : NatTrans punitUnitCatFunctor (functorComp (covYoneda unitCat) L))\n        (R : CatFunctor (CoPShOpCat unitCat) TypeCat)\n        (ε : NatTrans (functorComp (covYoneda unitCat) R) punitUnitCatFunctor),\n        IsLeftKanExtension (covYoneda unitCat) punitUnitCatFunctor L η ∧\n        IsRightKanExtension (covYoneda unitCat) punitUnitCatFunctor R ε ∧\n        ¬ PreservesColimitsOfShape pairCat L ∧\n        ¬ PreservesColimitsOfShape pairCat R))",
+  "solution": {
+    "problem_id": "mo-326900",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236117",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:46:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:53:58Z"
+}

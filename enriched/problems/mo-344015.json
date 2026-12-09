@@ -1,0 +1,37 @@
+{
+  "id": "mo-344015",
+  "title": "Is there any geometric interpretation for the trace of Fisher information matrix?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/344015",
+  "module": "OMAStatements.S_mo_344015",
+  "file": "statements/mo-344015.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-344015.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a parametric family $p_\\theta(x)$ of distributions, with parameter $\\theta \\in \\Theta \\subseteq \\mathbb R^p$.\n\nIf the mapping $\\theta \\mapsto p_\\theta(x)$ is continuously differentiable at $\\theta_0 \\in \\Theta$ for $p_{\\theta_0}$-almost all $x$, then the Fisher information at $\\theta_0$ is the $p$-by-$p$ psd matrix given by $F(\\theta_0) = \\mathbb E_{x \\sim p_{\\theta_0}}[s_{\\theta_0}(x)s_{\\theta_0}(x)^T]$, where $x \\mapsto s_{\\theta_0}(x) := \\partial_\\theta \\log(p_\\theta(x))|_{\\theta=\\theta_0} \\in \\mathbb R^p$ is the score function at $\\theta_0$.\n\nQuestion\n\nWhat is the geometric interpretation of the trace of $F(\\theta_0)$ ?\n\nObservation\n\nIf is well-known that $KL(p_{\\theta_0 + \\Delta \\theta}\\|p_{\\theta_0}) = \\frac{1}{2}\\Delta \\theta^T F(\\theta_0)\\Delta \\theta + o(\\|\\Delta\\theta\\|^2)$.",
+  "lean": "theorem main :\n    (∀ (d : ℕ) (A : Matrix (Fin d) (Fin d) ℝ), 0 < d →\n      (∫ u, quadratic A u ∂(sphereLaw d)) = A.trace / (d : ℝ)) ∧\n    (∀ (d m : ℕ) (p : Point d → Fin m → ℝ) (θ₀ : Point d),\n      0 < d → (∀ θ x, 0 < p θ x) → (∀ θ, ∑ x, p θ x = 1) →\n      (∀ x, ContDiff ℝ 2 (fun θ => p θ x)) →\n      (fisher p θ₀).trace = ∑ x, p θ₀ x * ∑ i, (logScore p θ₀ x i) ^ 2 ∧\n      Tendsto (fun r : ℝ =>\n        (∫ u, divergence p (θ₀ + r • u) θ₀ ∂(sphereLaw d)) / r ^ 2)\n        (nhdsWithin (0 : ℝ) ({0}ᶜ)) (𝓝 ((fisher p θ₀).trace / (2 * (d : ℝ)))))",
+  "solution": {
+    "problem_id": "mo-344015",
+    "handle": "longvvy",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236316",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:46:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:52:46Z"
+}

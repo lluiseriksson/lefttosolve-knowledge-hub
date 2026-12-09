@@ -1,0 +1,37 @@
+{
+  "id": "mo-388956",
+  "title": "Bernoulli & Betti numbers (of manifolds) and the prime 34511",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 38,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/388956",
+  "module": "OMAStatements.S_mo_388956",
+  "file": "statements/mo-388956.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-388956.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The purpose of this question is to resolve a mystery surrounding the prime 34511 that has got me bogged down for a while now. If you only care about the number theory and not the motivation coming from topology, skip to the very last paragraph.\n\nM. Kreck and D. Zagier have a project addressing the question which sequences of numbers arise as rational Betti numbers of manifolds. Here is a talk by Zagier on this project that you can watch online. I attended another talk by Kreck on the same project. As far as I am aware, no preprint has appeared yet, unfortunately.\n\nLet me summarize some of their results that I find most interesting: consider (closed, connected, smooth, oriented) manifolds $M$ of dimension $4m$ whose (rational) Betti numbers $b_i$ all vanish except $b_0 = b_{4m} = 1$ and $b_{2m}$ which is required to be odd. If such a manifold exists, let $\\tilde{b}_{2m}$ denote the smallest possible value of $b_{2m}$; if none exist, set $\\tilde{b}_{2m} = \\infty$. Then Kreck and Zagier prove:\n\n• $\\tilde{b}_{2m} < \\infty$ iff $m = 1$ or $m$ is even and a sum of at most two powers of $2$.\n\n• Even when $\\tilde{b}_{2m} < \\infty$, it is rarely $1$. The question when exactly it is $1$ has …",
+  "lean": "theorem main :\n    Nat.Prime 34511 ∧\n    (34511 : ℤ) ∣ (bernoulli 2678).num ∧\n    (34511 : ℤ) ∣ 2 ^ 5355 - 1 ∧\n    ∀ k : ℕ, (k = 2678 ∨ k = 5356) →\n      (34511 : ℤ) ∣ (2 ^ (k - 1) - 1) * (|bernoulli k| / (2 * (k : ℚ))).num",
+  "solution": {
+    "problem_id": "mo-388956",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234603",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-09T12:33:58.137935+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:53:18Z"
+}

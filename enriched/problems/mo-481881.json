@@ -1,0 +1,37 @@
+{
+  "id": "mo-481881",
+  "title": "Asymptotic spectrum of a complex Sturm-Liouville differential operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/481881",
+  "module": "OMAStatements.S_mo_481881",
+  "file": "statements/mo-481881.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481881.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\varepsilon > 0$ and consider the (complex) Sturm–Liouville differential operator on $[0,1]$ given by\n$$\n\\mathcal{L}_\\varepsilon f(x) = \\varepsilon^2 f''(x) + i V(x) f(x),\n$$\nwith Neumann boundary conditions $f'(0) = f'(1) = 0$; where,\n$$\nV(x) = \\begin{cases}\n1, & \\text{if } 0\\leq x <1/2, \\\\\n-1, & \\text{if } 1/2\\leq x \\leq 1,\n\\end{cases}\n$$\nand $i = \\sqrt{-1}$.\n\nClassical Sturm–Liouville/PDE's theory ensures that $\\mathcal{L}_\\varepsilon$ has a compact resolvent, implying that $\\mathcal L_\\varepsilon$ has countable spectrum $\\sigma(\\mathcal{L}_\\varepsilon) = \\{\\lambda_i(\\varepsilon)\\}_{i \\in \\mathbb{N}}$. Furthermore, it is straightforward to verify that\n$$\n\\lambda_j(\\varepsilon) \\in \\{a + ib \\mid a < 0 \\text{ and } b \\in [-1,1]\\} \\quad \\text{for all } j \\in \\mathbb{N}.\n$$\n\nMy question: Define $$ L(\\varepsilon) := \\sup\\{\\mathrm{Re}(\\lambda_i(\\varepsilon)) \\mid i \\in \\mathbb{N}\\} \\leq 0. $$ Is it possible to show that $L(\\varepsilon) \\to 0$ as $\\varepsilon \\to 0$ ?\n\nI have performed some numerical simulations, which suggest that the above statement is true. However, I have not been able to prove it.\n\nBy direct computation, we can analytically solve the eigenvalue …",
+  "lean": "theorem main : ∀ δ : ℝ, 0 < δ → ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε : ℝ, 0 < ε → ε < ε₀ →\n    ∃ (lam : ℂ) (f g : ℝ → ℂ), -δ < lam.re ∧ (∃ x ∈ Icc (0:ℝ) 1, f x ≠ 0) ∧\n      (∀ x ∈ Icc (0:ℝ) 1, HasDerivWithinAt f (g x) (Icc (0:ℝ) 1) x) ∧\n      ContinuousOn f (Icc (0:ℝ) 1) ∧ ContinuousOn g (Icc (0:ℝ) 1) ∧ g 0 = 0 ∧ g 1 = 0 ∧\n      (∀ x ∈ Ioo (0:ℝ) 1, x ≠ 1 / 2 →\n        HasDerivAt g ((lam - Complex.I * (V x : ℂ)) / (ε : ℂ) ^ 2 * f x) x)",
+  "solution": {
+    "problem_id": "mo-481881",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234556",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T12:28:01.686562+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:53:23Z"
+}

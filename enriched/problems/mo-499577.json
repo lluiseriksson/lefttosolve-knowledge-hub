@@ -1,0 +1,36 @@
+{
+  "id": "mo-499577",
+  "title": "Kolmogorov $\\varepsilon$-entropy of an ellipsoid",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/499577",
+  "module": "OMAStatements.S_mo_499577",
+  "file": "statements/mo-499577.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499577.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand Kolmogorov (metric) entropy in a concrete geometric setting.\n\nLet $(X,d)$ be a metric space and $K \\subset X$ a compact set. For $\\varepsilon > 0$, define the Kolmogorov $\\varepsilon$-entropy of $K$ as\n\n$$\nH_\\varepsilon(K) := \\log N_\\varepsilon(K),\n$$\n\nwhere $N_\\varepsilon(K)$ is the minimal number of closed balls of radius $\\varepsilon$ needed to cover $K$.\n\nAs a concrete example, consider the ellipsoid in $l^2$:\n\n$$\nE = \\left\\{ x \\in l^2 : \\sum_{i=1}^{+\\infty} x_i^2 \\cdot a_i^2 \\le 1 \\right\\}, \\quad a_i>0.\n$$\n\nIn my case, $a_i$ grow polynomially-like in $i$.\n\nQuestion: Are there standard asymptotic formulas for $H_\\varepsilon(E)$ as $\\varepsilon \\to 0$ in terms of the asymptotics of the product $\\prod_{i = 1}^{n} a_i$ or related quantities?\n\nI assume this is well-known to experts, but as I am new to this area, I would greatly appreciate references to the literature where such computations have been carried out explicitly.",
+  "lean": "theorem main : ∀ (a : ℕ → ℝ), (∀ i, 0 < a i) → Monotone a →\n    Filter.Tendsto a Filter.atTop Filter.atTop → ∀ ε : ℝ, 0 < ε →\n    (∀ n : ℕ, ∑ i ∈ Finset.range n, Real.log (1 / (a i * ε)) ≤\n        kolmogorovEntropy (ellipsoid a) ε) ∧\n    (∀ n : ℕ, 2 ≤ a n * ε →\n        kolmogorovEntropy (ellipsoid a) ε ≤\n          ∑ i ∈ Finset.range n, Real.log (Real.sqrt 2 * (1 + 5 / (2 * (a i * ε)))))",
+  "solution": {
+    "problem_id": "mo-499577",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234740",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T12:50:57.59857+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:53:09Z"
+}

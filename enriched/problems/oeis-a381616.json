@@ -1,0 +1,155 @@
+{
+  "id": "oeis-a381616",
+  "title": "A381616: a(n) is the smallest prime that starts the first occurrence of exactly n consecutive primes in A381019.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A381616",
+  "module": "OMAStatements.S_oeis_a381616",
+  "file": "statements/oeis-a381616.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a381616.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) always exists.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → ∃ j : ℕ, 1 ≤ j ∧ IsRunStart n j",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a381616.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let pairs : List (ℕ × ℕ) :=\n    let data : ℕ := 0x2296d3ef0b0c6955532219f100c0353eb4330d490ce2a1112d691780c86d1173a319220c4bc10b090be682e1343dd230ca440ff3e1ff490c279385011050d559222ff0618b140bcbd0ba371f10929f7b0b4b50b81230b210f90c16d7a0b657"
+    },
+    {
+      "id": "oeis-a381616.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let pairs : List (ℕ × ℕ) :=\n    let data : ℕ := 0x2296d3ef0b0c6955532219f100c0353eb4330d490ce2a1112d691780c86d1173a319220c4bc10b090be682e1343dd230ca440ff3e1ff490c279385011050d559222ff0618b140bcbd0ba371f10929f7b0b4b50b81230b210f90c16d7a0b657"
+    },
+    {
+      "id": "oeis-a381616.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let pairs : List (ℕ × ℕ) :=\n    let data : ℕ := 0xf764f80ca93543fe4911ff914c30a40a3858e444163905598e0cbfe36118b8d6c2f23470ba8a287c625329f89282d21cf0b88468c2e1080f9839c5b60db0b68184c7e00a0f37fb42c1faa1637db4755efd0ae7be4ac5ed20ac79290c5e290e"
+    },
+    {
+      "id": "oeis-a381616.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let pairs : List (ℕ × ℕ) :=\n    let data : ℕ := 0xf764f80ca93543fe4911ff914c30a40a3858e444163905598e0cbfe36118b8d6c2f23470ba8a287c625329f89282d21cf0b88468c2e1080f9839c5b60db0b68184c7e00a0f37fb42c1faa1637db4755efd0ae7be4ac5ed20ac79290c5e290e"
+    },
+    {
+      "id": "oeis-a381616.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let pairs : List (ℕ × ℕ) :=\n    let data : ℕ := 0xeafbf42bbdf2563ed20acf25218f8a4387c1275fdfc0b2ece998f4a439fa4e155cea3c1e5105470fc91f84028bbfe0a2dcb0d5ec7029b5e6187ab80a4d2615fe7dc3b73e840b9d82dbce0850669c6772e01399062c9c7004b61a426afa41b7"
+    },
+    {
+      "id": "oeis-a381616.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let pairs : List (ℕ × ℕ) :=\n    let data : ℕ := 0xeafbf42bbdf2563ed20acf25218f8a4387c1275fdfc0b2ece998f4a439fa4e155cea3c1e5105470fc91f84028bbfe0a2dcb0d5ec7029b5e6187ab80a4d2615fe7dc3b73e840b9d82dbce0850669c6772e01399062c9c7004b61a426afa41b7"
+    },
+    {
+      "id": "oeis-a381616.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let pairs : List (ℕ × ℕ) :=\n    let data : ℕ := 0x1399062c9c7004b61a426afa41b77b114fbb284c5cdcae6dca1ab6d5289b5a84f5a78786cf22e7657383b0b098d854df6c1e1215ff08aab7046538c33e99c45f497094a2b07ad0d070e8561933fe0929e09a9cef449e67c17b334088997047"
+    },
+    {
+      "id": "oeis-a381616.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let pairs : List (ℕ × ℕ) :=\n    let data : ℕ := 0x1399062c9c7004b61a426afa41b77b114fbb284c5cdcae6dca1ab6d5289b5a84f5a78786cf22e7657383b0b098d854df6c1e1215ff08aab7046538c33e99c45f497094a2b07ad0d070e8561933fe0929e09a9cef449e67c17b334088997047"
+    },
+    {
+      "id": "oeis-a381616.R1.H1.R1.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let pairs : List (ℕ × ℕ) :=\n    let data : ℕ := 0x49e67c17b3340889970474a9489e52216f2761d99338abc99083e4a61052160b18df043464c3ae2560fd10c2158678424234a6e0d24eb04310981f8a4c06c1f2010156fe107a7c5852bcd4201e2025aed119375cf44ba801e1d1e0e4e16113"
+    },
+    {
+      "id": "oeis-a381616.R1.H1.R1.H2.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let pairs : List (ℕ × ℕ) :=\n    let data : ℕ := 0x49e67c17b3340889970474a9489e52216f2761d99338abc99083e4a61052160b18df043464c3ae2560fd10c2158678424234a6e0d24eb04310981f8a4c06c1f2010156fe107a7c5852bcd4201e2025aed119375cf44ba801e1d1e0e4e16113"
+    },
+    {
+      "id": "oeis-a381616.R1.H1.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "let pairs : List (ℕ × ℕ) :=\n    let data : ℕ := 0x1c368c9fd806d75f076d3298f49493ce01bb2ec6cc4c2bf08066bdf65ef224dbc61d2de0d7b70266d6d1fb321aac0c8dac14aea8c64a981828cd3fa3040e8485a9d250e5e06897721e5586290e5563c0818ce17a2accd89e5e61905484c5a6"
+    },
+    {
+      "id": "oeis-a381616.R1.H1.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "let pairs : List (ℕ × ℕ) :=\n    let data : ℕ := 0x1c368c9fd806d75f076d3298f49493ce01bb2ec6cc4c2bf08066bdf65ef224dbc61d2de0d7b70266d6d1fb321aac0c8dac14aea8c64a981828cd3fa3040e8485a9d250e5e06897721e5586290e5563c0818ce17a2accd89e5e61905484c5a6"
+    },
+    {
+      "id": "oeis-a381616.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "let data : ℕ := 0x69fa02c79a1efb3173d5456e82c3f363678d89dba8d1d922869b1d7480a5928cbc8237e1a26f008997dd21b5c245aa286ba92359442ac27bd3412a8f0c7424469a62eca5112461fb1883c88e6ec3c0ea05097020857aa203cf15dde0fae703e71c22b642edaf692d583869e39b1e0d"
+    },
+    {
+      "id": "oeis-a381616.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "let data : ℕ := 0x69fa02c79a1efb3173d5456e82c3f363678d89dba8d1d922869b1d7480a5928cbc8237e1a26f008997dd21b5c245aa286ba92359442ac27bd3412a8f0c7424469a62eca5112461fb1883c88e6ec3c0ea05097020857aa203cf15dde0fae703e71c22b642edaf692d583869e39b1e0d"
+    },
+    {
+      "id": "oeis-a381616.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 1 ≤ n → n ≤ 43 → ∃ j : ℕ, 1 ≤ j ∧ IsRunStart n j"
+    },
+    {
+      "id": "oeis-a381616.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 43 < n →\n    ∃ t m : ℕ, 1 ≤ t ∧ ¬ (A t).Prime ∧ 1 < m ∧ ¬ m.Prime ∧ m ∉ build t ∧\n      (∀ p ≤ m, p.Prime → p ∈ build t) ∧\n      (∀ r < n, ∀ d ≤ t + r, 1 < d → ¬ d.Prime → d ∉ build t →\n        ∃ i < min (d - r) t, ¬ Nat.Coprime d "
+    }
+  ],
+  "enriched_utc": "2026-12-09T17:54:32Z"
+}

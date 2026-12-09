@@ -1,0 +1,36 @@
+{
+  "id": "mo-343349",
+  "title": "Do gradings of representation categories come from centers of the algebra?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/343349",
+  "module": "OMAStatements.S_mo_343349",
+  "file": "statements/mo-343349.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343349.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm interested in (semi-simple) representation categories of groups and Hopf algebras. These categories are monoidal and sometimes even graded-monoidal.\n\nThe way I know how to get graded-monoidal categories of representations is by having some center, since then we may grade the simple representations by the representation they carry of the center.\n\nAre all graded representation categories formed this way? That is, can I infer something about the center if I know about gradings on the representation category?",
+  "lean": "theorem main :\n    (∀ (K : FieldData) (d : Nat) (H : SplitSemisimpleHopf K d) (A : FinGroup),\n      ∃ e : RepGrading H A ≃ CentralHopfHom H A,\n        (∀ g : RepGrading H A, g.IsFaithful ↔ (e g).IsInjective) ∧\n        (∀ g : RepGrading H A, g.IsFaithful → A.size ≤ H.rank)) ∧\n    (∃ H : SplitSemisimpleHopf F5Field S3Group.size,\n      IsFunHopf F5Field S3Group H ∧\n      ∃ g : RepGrading H S3Group, g.IsFaithful) ∧\n    (∃ H : SplitSemisimpleHopf F5Field S3Group.size,\n      IsGroupHopf F5Field S3Group H ∧\n      (∀ (A : FinGroup) (g : RepGrading H A) (i : Fin H.rank), g.deg i = A.one) ∧\n      ¬ ∃ g : RepGrading H Z2Group, g.IsFaithful)",
+  "solution": {
+    "problem_id": "mo-343349",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236137",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:46:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:53:56Z"
+}

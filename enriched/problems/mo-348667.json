@@ -1,0 +1,37 @@
+{
+  "id": "mo-348667",
+  "title": "Representation R where the center of Spin group acts trivially on R",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/348667",
+  "module": "OMAStatements.S_mo_348667",
+  "file": "statements/mo-348667.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-348667.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the following groups, I would like to know the given this group G and its representation R such that the center of G acts trivially (i.e. acts nothing) on R.\n\nLet us denote $\\operatorname{Spin}(n,\\mathbf{R}))$ as Spin($n$), given the G below:\n\n• Spin(3) = Sp(1) = SU(2)\n\n• Spin(4) = SU(2) × SU(2)\n\n• Spin(5) = Sp(2)\n\n• Spin(6) = SU(4)\n\n• Spin(7)\n\n• Spin(8)\n\n• Spin (9)\n\n• Spin(10)\n\nHere are the information of the centers:\n\n$$\n\\operatorname{Z}(\\operatorname{Spin}(n,\\mathbf{R})) =\\operatorname{Z}(\\operatorname{Spin}(n))=\n\\begin{cases}\n\\mathrm{Z}_2, n = 2k+1\\\\\n\\mathrm{Z}_4, n = 4k+2\\\\\n\\mathrm{Z}_2 \\oplus \\mathrm{Z}_2, n = 4k\n\\end{cases}\n$$\n\n What are examples of such R? Such representation R where the center of above G acts trivially on R?\n\nThis question is surely basic, but I would like to know a systematic answer and a full answer -- i.e. finding at least some minimal representations.\n\ne.g. For Spin(3), we see that the center acts on \n\n• the 2-dimensional spinor representation nontrivially as the minus sign of identity.\n\n• the 3-dimensional vector representation (SO(3)) trivially as the identity.\n\nWhat about the other Spin($n$) cases?",
+  "lean": "theorem main :\n    (∀ (F : BaseField) (n : Nat), 3 ≤ n →\n      -- (1a) Center for odd n is {1, -1} (order 2, Z_2)\n      (n % 2 = 1 →\n        (∀ z, InCenter n F z ↔ z = clOne n F ∨ z = clNeg n F (clOne n F)) ∧\n        clOne n F ≠ clNeg n F (clOne n F)) ∧\n      -- (1b) Center for even n is {1, -1, omega_n, -omega_n} (order 4: Z_4 or Z_2 x Z_2)\n      (n % 2 = 0 →\n        (∀ z, InCenter n F z ↔\n          z = clOne n F ∨ z = clNeg n F (clOne n F) ∨\n          z = clVol n F ∨ z = clNeg n F (clVol n F)) ∧\n        clOne n F ≠ clNeg n F (clOne n F) ∧\n        clOne n F ≠ clVol n F ∧\n        clOne n F ≠ clNeg n F (clVol n F) ∧\n        clNeg n F (clOne n F) ≠ clVol n F ∧\n        clNeg n F (clOne n F) ≠ clNeg n F (clVol n F) ∧\n        clVol n F ≠ clNeg n F (clVol n F) ∧\n        (n % 4 = 2 → clMul n F (clVol n F) (clVol n F) = clNeg n F (clOne n F)) ∧\n        (n % 4 = 0 → clMul n F (clVol n F) (clVol n F) = clOne n F)) ∧\n      -- (2) Spinor action has non-trivial center action for all n >= 3\n      (∃ z, InCenter n F z ∧ ∃ x, spinorAct n F z x ≠ x) ∧\n      -- (3) Vector representation has trivial center action iff n is odd, and is non-trivial\n      ((∀ z, InCenter n F z → ∀ v, conjAct n F z (clVec n F v) = clVec n F v) ↔ n % 2 = 1) ∧\n      (∃ g, IsSpin n F g ∧ ∃ v, conjAct n F g (clVec n F v) ≠ clVec n F v) ∧\n      -- (4) Even-grade and adjoint (bivector) representations are Spin-invariant,\n      --     always have trivial center action, and the adjoint rep is non-trivial\n      (∀ z, InCenter n F z → ∀ x, IsEven n F x → conjAct n F z x = x) ∧\n      (∀ g, IsSpin n F g → ∀ x, IsEven n F x → IsEven n F (conjAct n F g x)) ∧\n      (∀ g, IsSpin n F g → ∀ x, IsBivec n F x → IsBivec n F (conjAct n F g x)) ∧\n      (∃ g, IsSpin n F g ∧ ∃ x, IsBivec n F x ∧ conjAct n F g x ≠ x)) ∧\n    -- (5) Spin(4) self-dual adjoint subrepresentation (3-dimensional irreducible factor)\n    (∀ (F : BaseField),\n      (∀ g, IsSpin 4 F g → ∀ x, IsBivec 4 F x → clMul 4 F (clVol 4 F) x = x →\n        IsBivec 4 F (conjAct 4 F g x) ∧ clMul 4 F (clVol 4 F) (conjAct 4 F g x) = conjAct 4 F g x) ∧\n      (∀ z, InCenter 4 F z → ∀ x, IsBivec 4 F x → clMul 4 F (clVol 4 F) x = x →\n        conjAct 4 F z x = x) ∧\n      (∃ g, IsSpin 4 F g ∧ ∃ x, IsBivec 4 F x ∧ clMul 4 F (clVol 4 F) x = x ∧\n        conjAct 4 F g x ≠ x)) ∧\n    -- (6) Non-vacuousness: Rat is a BaseField\n    (∃ F : BaseField, F.carrier = Rat)",
+  "solution": {
+    "problem_id": "mo-348667",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236141",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:46:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:53:47Z"
+}
