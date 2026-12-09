@@ -1,0 +1,36 @@
+{
+  "id": "mo-513038",
+  "title": "Approximating special functions by asymptotic normalization and anchor constraints",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/513038",
+  "module": "OMAStatements.S_mo_513038",
+  "file": "statements/mo-513038.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-513038.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have noticed a recurring approximation strategy that has worked well for several special functions. The basic idea is:\n\nNormalize the function to remove dominant asymptotic behaviour (for example, logarithmic singularities).\nChoose a simple ansatz (often a power law). The ansatz parameters are determined from analytically derived anchor conditions, including endpoint values and slopes, rather than obtained from numerical fitting. The resulting expressions preserve both limiting behaviour and local geometry while providing explicit forms suitable for further analytic manipulation. This leaves only the functional form of the ansatz as a modelling choice.\n\nFor example, for the arithmetic-geometric mean I define\n\n$$\nc(x)=2\\ln(4/x)\\operatorname{AGM}(1,x)\n$$\n\nand approximate\n\n$$\nc(x)\\approx \\pi-(\\pi-4\\ln2)x^\\alpha\n$$\n\nwhere\n\n$$\n\\alpha=\\frac{2-2\\ln2}{\\pi-4\\ln2}\\approx1.6631.\n$$\n\nThis gives a maximum relative error of about 0.16%.\n\nI have found similar constructions for complete elliptic integrals and several nonlinear oscillator period functions.\n\nMy question is: is there an established approximation methodology that formalizes this approach? In particular, is there literature on …",
+  "lean": "theorem main :\n    (∀ (a b : ℝ), a ≠ b → ∀ (m n : ℕ) (P Q : ℝ[X]),\n      ∃! H : ℝ[X], H.degree < ↑(m+n) ∧\n        (X-C a)^m ∣ H-P ∧ (X-C b)^n ∣ H-Q) ∧\n    (∀ (L V D A e : ℝ), L ≠ V →\n      (powerModel L A e 1 = V ∧ HasDerivAt (powerModel L A e) D 1 ↔\n       A = L-V ∧ e = -D/(L-V))) ∧\n    normalized 1 = 4*log 2 ∧ HasDerivAt normalized (2*log 2-2) 1 ∧\n    (let f := powerModel π (π-4*log 2) exponent\n     f 0 = normalized 0 ∧ f 1 = normalized 1 ∧ HasDerivAt f (2*log 2-2) 1)",
+  "solution": {
+    "problem_id": "mo-513038",
+    "handle": "Cameron-Lyons",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21493#proofs/mo-513038.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T08:19:08.994404+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:35:35Z"
+}

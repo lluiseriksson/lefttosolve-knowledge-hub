@@ -1,0 +1,36 @@
+{
+  "id": "mo-397653",
+  "title": "Does the map $\\theta[1/p]: A_{\\mathrm{inf}} \\otimes \\mathbb Q_p \\to \\mathbb C_p$ split?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/397653",
+  "module": "OMAStatements.S_mo_397653",
+  "file": "statements/mo-397653.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-397653.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question might be very elementary to someone who knows p-adic hodge theory/perfectoid stuff etc.\n\nRecall that $\\mathbb C_p = \\hat{\\overline{\\mathbb Q_p}}$ and $\\mathbb C_p^\\flat$ is it's tilt. We define $A_{\\mathrm{inf}} = W(\\mathcal O_{\\mathbb C_p^\\flat})$ and there is a natural map:\n$$\\theta: A_{\\mathrm{inf}} \\to \\mathcal O_{\\mathbb C_p}.$$\nDoes this map have a section (perhaps after localizing at $p$)? Similarly, one defines $B_{\\mathrm{dR}}$, a complete, discretely valued ring with residue field $\\mathbb C_p$ using $A_{\\mathrm{inf}}$. Does the residue map $B_{\\mathrm{dR}} \\to \\mathbb C_p$ split?\n\nI suspect that the answer to both question is no but I am not sure how to see that.",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime],\n    (¬ Nonempty (𝓞_ℂ_[p] →+* WittVector p (PreTilt 𝓞_ℂ_[p] p))) ∧\n    (¬ Nonempty (ℂ_[p] →+* Localization.Away (p : WittVector p (PreTilt 𝓞_ℂ_[p] p))))",
+  "solution": {
+    "problem_id": "mo-397653",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233848",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T09:12:02.49693+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:35:14Z"
+}

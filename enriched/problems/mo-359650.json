@@ -1,0 +1,37 @@
+{
+  "id": "mo-359650",
+  "title": "Sets of finite perimeter: intersection with an half space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/359650",
+  "module": "OMAStatements.S_mo_359650",
+  "file": "statements/mo-359650.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-359650.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question regarding sets of finite perimeter. In particular I'm interested to find \n$$\\mu_{E \\cap H_t}, \\label{1}\\tag{1}$$\nwhere $E$ is a set of finite perimeter in a generic open set $\\Omega \\subset \\mathbb{R}^n$ and $H_t$ is a half-space, i.e., $H_t =\\left\\{ x \\in \\mathbb{R}^n:x\\cdot e<t \\right\\}$ for some $e \\in S^{n-1}\\mathrel{:=}\\left\\{ x \\in \\mathbb{R}^n:\\lvert x\\rvert=1 \\right\\}$ and $t \\in \\mathbb{R}$.\nThe notation $\\mu_E$ means $\\mu_E=\\nu_E \\mathcal{H}^{n-1} \\mathop\\lfloor \\partial^* E$, where \"$\\lfloor$\" denotes the restriction.\n\nIn the book Sets of finite perimeter and Geometric Variational problems by F. Maggi (MSN), I found a partial answer to my question:\n\n Exercise 15.3 (Intersection with half spaces). If $E$ is a set\n of finite perimeter in $\\mathbb{R}^n$, then $E \\cap H_t$ is a set of\n finite perimeter in $\\mathbb{R}^n$, and, for a.e. $t \\in \\mathbb{R}$,\n $$ \\mu_{E \\cap H_t}=\\mu_E \\mathop\\lfloor H_t +e \\mathcal{H}^{n-1} \\mathop\\lfloor\n \\left( E \\cap \\partial H_t\\right), \\label{2}\\tag{2}\n$$\n where \"$\\lfloor$\" denotes the\n restriction and $\\mu_E=\\nu_E \\mathcal{H}^{n-1} \\mathop\\lfloor \\partial^* E$.\n\nQuestion I: does \\eqref{2} hold true even if $E$ is a set …",
+  "lean": "theorem main : ∀ (n : ℕ) (U E : Set (Space n)), IsOpen U → NullMeasurableSet E volume →\n    ∀ (P : Measure (Space n)) [IsFiniteMeasure P] (normal : Option (Fin n) → Space n → ℝ),\n    (∀ i, AEStronglyMeasurable (normal i) P ∧ ∀ᵐ x ∂P, |normal i x| ≤ 1) →\n    (∀ i f, Test U f → (∫ x in E, fderiv ℝ f x (direction i)) = ∫ x, f x * normal i x ∂P) →\n    ∀ᵐ t : ℝ, P {x | x.1=t} = 0 ∧\n      sectionAt E t =ᵐ[volume] sectionAt (densityOne E) t ∧\n      ∀ i f, Test U f →\n        (∫ x in E ∩ half t, fderiv ℝ f x (direction i)) =\n        (∫ x in half t, f x * normal i x ∂P) +\n        (direction i).1 * ∫ w in sectionAt E t, f (t,w)",
+  "solution": {
+    "problem_id": "mo-359650",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233639",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:22:04.711006+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:35:24Z"
+}

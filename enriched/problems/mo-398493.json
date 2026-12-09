@@ -1,0 +1,36 @@
+{
+  "id": "mo-398493",
+  "title": "Can Heyting arithmetic be axiomatized by strong induction together with some disjunction-free formulas?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/398493",
+  "module": "OMAStatements.S_mo_398493",
+  "file": "statements/mo-398493.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-398493.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the usual first-order language $ \\mathcal L = \\{ 0 , S , + , \\cdot \\} $ of arithmetic, and let $ y < x $ be an abbreviation for $ \\exists z \\ y + S z = x $. An almost negatively axiomatized arithmetical theory (ANAAT for short) $ T $ is a theory in the language $ \\mathcal L $ axiomatized over first-order intuitionistic logic with equality by the axiom-schema of strong induction\n$$ \\forall x \\Big( \\forall y \\big( y < x \\rightarrow A ( y ) \\big) \\rightarrow A ( x ) \\Big) \\rightarrow \\forall x \\ A ( x ) $$\nand a collection of disjunction-free sentences, containing the following axioms of Robinson arithmetic\n$$ \\forall x \\forall y ( S x = S y \\rightarrow x= y ) \\text ; $$\n$$ \\forall x \\ S x \\ne 0 \\text ; $$\n$$ \\forall x ( x \\ne 0 \\rightarrow \\exists y \\ x = S y ) \\text ; $$\n$$ \\forall x \\ x + 0 = x \\text ; $$\n$$ \\forall x \\forall y \\ x + S y = S ( x + y ) \\text ; $$\n$$ \\forall x \\ x \\cdot 0 = 0 \\text ; $$\n$$ \\forall x \\forall y \\ x \\cdot S y = x \\cdot y + x \\text . $$\n\nQuestion: Is there an ANAAT equivalent to Heyting arithmetic?\n\nAn important point is the choice of strong induction over the usual mathematical induction axiom-schema\n$$ A ( 0 ) \\land \\forall x \\big( A ( x ) …",
+  "lean": "theorem main : ∃ Γ : Set Formula, (∀ p ∈ Γ, NoOr p) ∧ ∀ K : Model,\n    (Robinson K ∧ StrongInduction K ∧ Models K Γ) ↔ (Robinson K ∧ Induction K)",
+  "solution": {
+    "problem_id": "mo-398493",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233653",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T08:22:04.515443+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:35:28Z"
+}

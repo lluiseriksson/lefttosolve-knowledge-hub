@@ -1,0 +1,36 @@
+{
+  "id": "mo-123473",
+  "title": "Eigenvalues of directed Laplacian matrix $L$ and $DL$, where $D$ is a diagonal matrix with positive entries",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/123473",
+  "module": "OMAStatements.S_mo_123473",
+  "file": "statements/mo-123473.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-123473.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a weighted Laplacian matrix $L$ of a strongly connected directed graph and a diagonal matrix $D$ with positive entries. Since the graph is directed, $L$ is non-symmetric real. Further, since the graph is strongly connected, $L$ has a simple zero eigenvalue and all its nonzero eigenvalues have positive real part. Is it possible to establish a relation e.g., a bound, between the eigenvalues of $L$ and those of the product $DL$?\n\nThanks a lot!",
+  "lean": "theorem main : ∀ {ι : Type*} [Fintype ι] [DecidableEq ι] [Nonempty ι]\n    (L : Matrix ι ι ℝ) (d : ι → ℝ) (l u : ℝ)\n    (hoff : ∀ i j, i ≠ j → L i j ≤ 0)\n    (hrow : ∀ i, ∑ j, L i j = 0)\n    (hconn : ∀ i j, Relation.ReflTransGen (fun a b => a ≠ b ∧ L a b < 0) i j)\n    (hl : 0 < l) (hd : ∀ i, l ≤ d i ∧ d i ≤ u)\n    (k : ℕ) (hk : k ≤ Fintype.card ι),\n    l ^ k * spectralSum L k ≤ spectralSum (Matrix.diagonal d * L) k ∧\n      spectralSum (Matrix.diagonal d * L) k ≤ u ^ k * spectralSum L k",
+  "solution": {
+    "problem_id": "mo-123473",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/121182",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T22:26:29.867732+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:35:10Z"
+}

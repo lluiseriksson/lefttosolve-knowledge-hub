@@ -1,0 +1,36 @@
+{
+  "id": "mo-220463",
+  "title": "Power-spectrum of quasi-periodic functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/220463",
+  "module": "OMAStatements.S_mo_220463",
+  "file": "statements/mo-220463.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-220463.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Scholarpedia:\n\n Quasiperiodic oscillation is an oscillation that can be described by a quasiperiodic function, i.e., a function $F$ of real variable $t$ such that $$F(t)=f(\\omega_{1}t,\\dots,\\omega_{m}t)$$\n for some continuous function $f(\\phi_1,\\dots,\\phi_m)$ of $m$ variables ($m\\geq2$), periodic on $\\phi_1,\\dots,\\phi_m$ with the period $2\\pi$, and some set of positive frequencies $\\omega_{1},\\dots,\\omega_{m}$, rationally linearly independent, which is equivalent to the condition \n $$(k,\\omega)=k_1\\omega_1+\\dots+k_m \\omega_m\\neq0$$\n for any non-zero integer-valued vector $k=(k_1,\\dots,k_m)$.\n\nMy first question is: how one define the power-spectrum of $F$? I think that power-spectrum of $F$ should be defined as:\n$$S(\\omega)=\\lim_{T\\rightarrow\\infty} \\frac{1}{T}\\left|\\int_0^T F(t) e^{-i\\omega t}dt\\right|^2$$\nHowever, the real question is the following. I expect that $S(\\omega)$ is formed of discrete peaks corresponding to the basic frequencies $\\omega_1,\\omega_2,\\dots,\\omega_m$ but I would understand if $S(\\omega)$ is in turn a quasi-periodic function. Are there any study on power spectrum, $S(\\omega)$, of quasi-periodic functions?\n\nBibliography references and answers are …",
+  "lean": "theorem main :\n    ∃ (ω₁ ω₂ : ℝ) (f : ℝ → ℝ → ℝ),\n      0 < ω₁ ∧ 0 < ω₂ ∧\n      (∀ k₁ k₂ : ℤ, (k₁ : ℝ) * ω₁ + (k₂ : ℝ) * ω₂ = 0 → k₁ = 0 ∧ k₂ = 0) ∧\n      Continuous (Function.uncurry f) ∧\n      (∀ a b : ℝ, f (a + 2 * π) b = f a b ∧ f a (b + 2 * π) = f a b) ∧\n      Tendsto (fun T : ℝ => (1 / T) * ∫ t in (0:ℝ)..T, f (ω₁ * t) (ω₂ * t)) atTop (𝓝 0) ∧\n      ∀ M : ℝ, ∃ T : ℝ, 0 < T ∧\n        M < periodogram (fun t => ((f (ω₁ * t) (ω₂ * t) : ℝ) : ℂ)) 0 T",
+  "solution": {
+    "problem_id": "mo-220463",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233707",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:32:59.888883+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:35:19Z"
+}

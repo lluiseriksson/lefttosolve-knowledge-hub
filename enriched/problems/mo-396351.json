@@ -1,0 +1,36 @@
+{
+  "id": "mo-396351",
+  "title": "A finitely based consequence relation on 3-valued logic whose algebraic counterpart is not finitely based, and vice versa",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/396351",
+  "module": "OMAStatements.S_mo_396351",
+  "file": "statements/mo-396351.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396351.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow-up to my MathOverflow question: Is the consequence relation of a finite set of boolean connectives finitely generated?. Suppose we are working in a logical system of three values $\\{0,1,2\\}$. Let us denote that set by $3$. Let us also consider a countably infinite set of propositional variables $PROP$. We can define, for any subset $S$ of all finitary operations on $3$, a consequence relation based on that set $S$ and $PROP$, using $1$ as the designated value. However, we can also consider adjoining that set $S$ to $3$, forming an algebraic structure $(3;S)$. Is it the case that whenever the algebraic structure has a finite basis of identities, then the associated consequence relation is also finitely based, and vice versa? Or, are there cases where the consequence relation is finitely based, but the algebraic structure is not? Also, are there cases where the algebraic structure is finitely based, but the consequence relation is not? I asked this on math stack exchange, but it didn't receive an answer or even a comment.",
+  "lean": "theorem main :\n    (∃ sig : Signature, FiniteRuleBasis sig ∧ ¬ FiniteIdentityBasis sig) ∧\n    (∃ sig : Signature, FiniteIdentityBasis sig ∧ ¬ FiniteRuleBasis sig)",
+  "solution": {
+    "problem_id": "mo-396351",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233649",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:22:05.231376+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:35:21Z"
+}

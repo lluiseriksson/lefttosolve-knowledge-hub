@@ -1,0 +1,36 @@
+{
+  "id": "mo-264146",
+  "title": "Classification of points in a topological space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/264146",
+  "module": "OMAStatements.S_mo_264146",
+  "file": "statements/mo-264146.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264146.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a topological space, which can be assumed locally compact, second countable or Hausdorff, if necessary. For a pair of points $x,y\\in X$ we write $x\\sim y$ if they are related by a local homeomorphism, i.e., if there exist open neighbourhoods $U\\ni x$ and $V\\ni y$, and a (local) homeomorphism $\\phi:U\\to V$ such that $\\phi(x)=y$. This is an equivalence relation, and I am interested in the quotient set $X/[\\sim]$, i.e., the classification of all points of $X$ into equivalence classes.\n\nQuestions:\n\n• Are there good invariants to parameterize $X/[\\sim]$? Maybe some topological dimensions, or something else?\n\n• Are equivalence classes $[x]$ open, closed or somehow nice?\n\n• Let $\\operatorname{Hom}(X)$ be the group of global homeomorphisms of $X$. When is the action of $\\operatorname{Hom}(X)$ in each(some) equivalence class(es) $[x]$ transitive? In other words, are there good criteria for local homeomorphisms to extend to global ones?\n\nI am interested in minimal assumptions on $X$ that make the answer to each question affirmative, rather than counterexamples if they fail in this generality. Instructive examples are also welcome, though.\n\nPlease, note that I am no expert in …",
+  "lean": "theorem main :\n    ((¬ IsOpen {z : ℕ∞ | LocEq (⊤ : ℕ∞) z} ∧ IsClosed {z : ℕ∞ | LocEq (⊤ : ℕ∞) z}) ∧\n      (IsOpen {z : ℕ∞ | LocEq (0 : ℕ∞) z} ∧ ¬ IsClosed {z : ℕ∞ | LocEq (0 : ℕ∞) z})) ∧\n    (LocEq (Sum.inl (0 : ℝ) : ℝ ⊕ Circle) (Sum.inr 1) ∧\n      ¬ ∃ h : (ℝ ⊕ Circle) ≃ₜ (ℝ ⊕ Circle), h (Sum.inl 0) = Sum.inr 1)",
+  "solution": {
+    "problem_id": "mo-264146",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233616",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T08:22:05.038659+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:35:22Z"
+}

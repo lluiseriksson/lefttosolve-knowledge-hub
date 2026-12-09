@@ -1,0 +1,37 @@
+{
+  "id": "mo-462586",
+  "title": "Sufficient condition for a probability distribution on $\\mathbb Z_p$ to admit a square-root w.r.t convolution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/462586",
+  "module": "OMAStatements.S_mo_462586",
+  "file": "statements/mo-462586.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462586.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p \\ge 2$ be a positive integer, and let $Q \\in \\mathcal P(\\mathbb Z_p)$ be a probability distribution on $\\mathbb Z_p$.\n\nQuestion. What are necessary and sufficient conditions on $Q$ to ensure that the later admits a square-root w.r.t convolution, i.e such that there exists $D \\in \\mathcal P(\\mathbb Z_p)$ verifying $D \\star D = Q$ ?\n\nI'm particularly, interested in the case where $Q$ is Zipf, i.e $Q(k) \\propto (k+1)^{-\\beta}$ for some $\\beta \\gt 1$.\n\nAn illustrative example\n\nConsider the case where $p = 2$. Let $a := Q(0)$, $b:=Q(1)$, $x:=D(0)$, and $y := D(1)$. We are interested in the feasibility of the following system.\n\\begin{align}\na &= x^2 + y^2,\\\\\nb &= xy + yx = 2xy,\\\\\n1 &= x + y,\\\\\nx &\\ge 0,\\\\\ny &\\ge 0.\n\\end{align}\nSubstituting $y = x - 1$ gives $2x(1-x) = b$, i.e $2x^2 - 2x + b = 0$, which evaluates to\n\\begin{eqnarray}\nx_\\pm = \\frac{2 \\pm \\sqrt{4 - 8b}}{4} = \\frac{1 \\pm \\sqrt{1 - 2b}}{2}.\n\\end{eqnarray}\nFor this to be real, we require\n$$\nb \\le 1/2.\n$$\nWith this condition, note that $x_+ + x_- = 1$ and $x_+, x_- \\ge 0$. Take $x=x_+$ and $y=x_-$. Now, the first equation (the circle) reduces to the requirement\n\n$$\na = x_+^2 + x_-^2 = 2\\left(\\frac{1}{4} + …",
+  "lean": "theorem main : ∀ (p : ℕ) [NeZero p], 2 ≤ p → ∀ β : ℝ, 1 < β →\n    ∃ D : ZMod p → ℝ, (∀ k, 0 ≤ D k) ∧ ∑ k, D k = 1 ∧\n      ∀ k, ∑ j, D j * D (k - j) = zipf p β k",
+  "solution": {
+    "problem_id": "mo-462586",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233857",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T09:12:04.227529+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:35:12Z"
+}

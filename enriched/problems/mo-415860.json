@@ -1,0 +1,36 @@
+{
+  "id": "mo-415860",
+  "title": "What is the universal property of algebras for the codensity monad?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/415860",
+  "module": "OMAStatements.S_mo_415860",
+  "file": "statements/mo-415860.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415860.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F : A \\to B$ be a functor, and suppose that the right Kan extension $T = Ran_F F : B \\to B$ exists. Then $T$ is a monad, the codensity monad of $F$. Moreover, unless I'm mistaken there is a canonical factorization of $F$ through the category of algebras of $T$: $A \\xrightarrow{\\tilde F} Alg(T) \\xrightarrow{U^T} B$ (at least up to some canonical 2-cell?).\n\nI want to think of $\\tilde F : B \\to Alg(T)$ as a \"jazzed-up\" version of $F$, which remembers everything that $F$ remembers in a \"maximally structured\" way. I'd like to express this as some kind of universal property of $\\tilde F$.\n\nQuestion 1: Is the factorization $F = U^T \\circ \\tilde F$ part of some kind of factorization system whose right half is the monadic functors? If so, what is the left half (i.e. what are the characteristic properties of the functor $\\tilde F$)?\n\nQuestion 2: If we don't have a factorization system, then is there still something to be said about the passage $F \\mapsto \\tilde F$? Is it at least left adjoint to something (as a functor from $Cat_{A/}$ to some subcategory of $Cat_{A/}$, perhaps)?\n\nIf it helps to assume that $A,B,F$ have nice properties, that's fine by me. I'm also interested to …",
+  "lean": "theorem main :\n    (¬ ∃ L : MorphismProperty Cat.{0, 1}, L.rlp = MonadicClass) ∧\n    (∀ (A : Type u') (B : Type u) [Category.{v'} A] [Category.{v} B]\n      (F : A ⥤ B) (T : CategoryTheory.Monad B) (a : Action T F),\n      T.toFunctor.IsRightKanExtension a.α →\n        ∀ S : CategoryTheory.Monad B, Function.Bijective (restrictAction (S := S) a)) ∧\n    (∀ (A : Type u') (B : Type u) [Category.{v'} A] [Category.{v} B]\n      (F : A ⥤ B) (T : Comonad B) (a : Coaction T F),\n      T.toFunctor.IsLeftKanExtension a.α →\n        ∀ S : Comonad B, Function.Bijective (restrictCoaction (S := S) a))",
+  "solution": {
+    "problem_id": "mo-415860",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233850",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T09:12:06.482192+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:35:11Z"
+}

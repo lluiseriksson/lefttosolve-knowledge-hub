@@ -1,0 +1,37 @@
+{
+  "id": "mse-4185558",
+  "title": "Is there any \"nice\" representation for algebraic numbers of degree 3 (or higher)?",
+  "source": "Mathematics Stack Exchange (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Sequences & Series"
+  ],
+  "tags": [],
+  "difficulty": 51,
+  "fame": 24,
+  "points": 36,
+  "ref": "https://math.stackexchange.com/questions/4185558/is-there-any-nice-representation-for-algebraic-numbers-of-degree-3-or-higher",
+  "module": "OMAStatements.S_mse_4185558",
+  "file": "statements/mse-4185558.lean",
+  "line": 0,
+  "proofFile": "proofs/mse-4185558.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Every decimal number have a finite decimal expansion !\n\nEvery rational number has its decimal expansion becomes periodic after some digits.\n\nEvery rational number has a finite continued fraction representation.\n\nNow every algebraic number of degree 2 has a periodic continued fraction representation\nafter some digits.\n\nIs there another representation of numbers such that an algebraic number of degree 3\nor more is periodic after some digits?",
+  "lean": "theorem main :\n    (∀ (b : Box) (w : ℕ → Digit), ∃! x : ℝ, Represents b w x) ∧\n    (∀ x : ℝ, ∃ b w, Represents b w x) ∧\n    (∀ x : ℝ, (IsAlgebraic ℚ x ↔ ∃ b d, Represents b (fun _ => d) x) ∧\n      (IsAlgebraic ℚ x ↔ ∃ b w, EventuallyPeriodic w ∧ Represents b w x))",
+  "solution": {
+    "problem_id": "mse-4185558",
+    "handle": "Cameron-Lyons",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21499#proofs/mse-4185558.lean",
+    "points": 36,
+    "contributors": null,
+    "created_at": "2026-12-09T08:19:11.947419+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:35:29Z"
+}

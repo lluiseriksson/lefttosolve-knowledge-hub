@@ -1,0 +1,36 @@
+{
+  "id": "mo-60901",
+  "title": "Projecting the unit cube onto subspaces of dimension at least $2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/60901",
+  "module": "OMAStatements.S_mo_60901",
+  "file": "statements/mo-60901.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-60901.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is an updated revision of a recent question where I asked:\n\nGiven a set $S$ of non-zero vectors in $\\mathbb{R}^n,$ and a subspace $L,$ consider $f(S,L)=\\max_{s \\in S}\\frac{\\|Ps\\|_2}{\\|s\\|_2}$ where $Ps$ is the orthogonal projection of $s$ onto $L.$\n\nSpecifically, consider the set $X$ consisting of the $2^n-1$ (nonzero) vectors with all coordinates $0$ or $1$. \n\n For each $n$ and $d<n$, what is the minimum over all $d$-dimensional subspaces of $f(X,L)?$ \n\nCall this minimum $m_{n,d}.$ I amend the question to ask specifically about $d>1$ as the answers given for the previous question all concerned the case $d=1.$ Together they pretty well completed that case. The gist for $d=1$ (see that question for details) is that for $n=5$ it is optimal to take the span of the vector $v_5=(1,\\sqrt(2)-1,\\sqrt{3}-\\sqrt{2}; 1-\\sqrt{2},-1)$ and that the vectors where the maximum ratio is obtained are $(1,0,0,0,0), (1,1,0,0,0), (1,1,1,0,0), (0,0,0,0,1)$ and $(0,0,0,0,1).$ (A basis of $\\mathbb{R}^5.$) For other values of $n$ a similar construction is used, breaking in the exact middle for even $n$. This gives the exact value of $m_{n,1}.$ It is not an attractive expression but …",
+  "lean": "theorem main : ∀ n d : ℕ, 1 < d → d < n →\n    (∀ k : ℕ, grid n d k - ((n-d:ℕ):ℝ) * (n+1) / (k+1) ≤ width n d ∧\n      width n d ≤ grid n d k) ∧\n    Filter.Tendsto (grid n d) Filter.atTop (nhds (width n d)) ∧\n    (∃ L : Submodule ℝ (E n), finrank ℝ L = d ∧\n      maximum (fun v : Vertex n => ‖L.starProjection (unitVertex v)‖) = width n d) ∧\n    Real.sqrt ((d:ℝ)/n) ≤ width n d ∧\n    (width n d = Real.sqrt ((d:ℝ)/n) ↔ n-d ∣ n)",
+  "solution": {
+    "problem_id": "mo-60901",
+    "handle": "Cameron-Lyons",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21495#proofs/mo-60901.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:19:10.188617+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:35:33Z"
+}
