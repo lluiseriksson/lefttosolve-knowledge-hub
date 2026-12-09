@@ -1,0 +1,37 @@
+{
+  "id": "mo-368113",
+  "title": "The coarse moduli space of a weighted projective line",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/368113",
+  "module": "OMAStatements.S_mo_368113",
+  "file": "statements/mo-368113.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368113.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix two positive integers $a$ and $b$. Consider a weighted projective line $\\mathbb{P}(a,b)$ as a quotient stack\n$$[(\\mathbb{C}^2-\\{0\\})/\\mathbb{C}^*]$$\nwhere $\\mathbb{C}^*$ acts on $\\mathbb{C}^2-\\{0\\}$ by $$\\lambda \\cdot (x,y) = (\\lambda^a x,\\lambda^b y).$$\nThen $\\mathbb{P}(a,b)$ has its underlying quotient space $|\\mathbb{P}(a,b)| = (\\mathbb{C}^2-\\{0\\})/\\mathbb{C}^*$ as a coarse moduli space. It's known that $\\mathbb{P}(a,b)$ also has the usual projective line $\\mathbb{P}^1$ as its coarse moduli space (which I believe is not true in higher dimensions).\n\nWhat's the morphism $\\mathbb{P}(a,b) \\to \\mathbb{P}^1$ corresponding to the coarse moduli space $\\mathbb{P}^1$? In other words, how to show that $|\\mathbb{P}(a,b)|$ is homeomorphic to $\\mathbb{P}^1$?",
+  "lean": "theorem main :\n    ∀ a b : ℕ, 0 < a → 0 < b → Nonempty (WeightedProj a b ≃ₜ WeightedProj 1 1)",
+  "solution": {
+    "problem_id": "mo-368113",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25181#proofs/mo-368113.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T10:51:21.189221+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:46:55Z"
+}

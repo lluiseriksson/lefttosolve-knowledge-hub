@@ -1,0 +1,37 @@
+{
+  "id": "mo-386981",
+  "title": "Birkhoff's HSP theorem in categories other than $\\mathbf{Set}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/386981",
+  "module": "OMAStatements.S_mo_386981",
+  "file": "statements/mo-386981.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386981.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix a category $C$ with finite products and a set $L$ of function symbols (each equipped with an arity in $\\mathbb N$).\n\nAn $L$-algebra in $C$, $\\mathbf A=(A,(f^\\mathbf{A})_{f\\in L})$, is given by some object $A\\in C$ and, for each $n$-ary function symbol $f\\in L$, a morphism $f^\\mathbf{A}\\colon A^n \\to A$ in $C$. Using categorical semantics, there is a canonical notion of when an $L$-algebra $\\mathbf A$ in $C$ satisfies an $L$-identity $s\\approx t$ (given by two $L$-terms $s$ and $t$).\n\nQuestion: Can one describe the classes of $L$-algebras in $C$ that arise as the class of models of some set of $L$-identities?\n\nNote that Birkhoff's HSP theorem gives an answer to this question in the special case $C=\\mathbf{Set}$. If the question is too hard to answer in general, then I would be interested in the case $C=\\mathbf{Top}$.\n\nAs a bonus question (motivated by the desire to describe the fixed points of the closure operators induced by the Galois connection induced by the satisfaction relation described above): Can one describe the sets of $L$-identities that arise as the set of $L$-identities shared by all $L$-algebras in $C$ in $K$, for some class $K$ of $L$-algebras in $C$? It is a …",
+  "lean": "theorem main :\n    (∀ (C : FinProdCat.{u}) (L : Signature) (K : Alg C L → Prop) (E : Identity L → Prop),\n      ((∀ A, K A → Mod C L E A) ↔ (∀ e, E e → Th C L K e)) ∧\n      IsHSPClosed C L (Mod C L E)) ∧\n    ((∀ (X Y : TopSpace) (f : ContMap X Y), (∀ y, ∃ x, f.toFun x = y) → IsIndiscrete X → IsIndiscrete Y) ∧\n     (∀ (X : TopSpace) (P : X.Carrier → Prop), IsIndiscrete X → IsIndiscrete (topSubspace X P)) ∧\n     (∀ (I : Type 0) (F : I → TopSpace), (∀ i, IsIndiscrete (F i)) → IsIndiscrete (topPi I F)) ∧\n     ¬ ∃ E : Identity emptySig → Prop, ∀ A, indiscreteAlgs A ↔ Mod topCat emptySig E A) ∧\n    (∀ (C : FinProdCat.{u}) (L : Signature) (K : Alg C L → Prop), EqClosed (Th C L K)) ∧\n    (∀ (L : Signature) (E : Identity L → Prop),\n      (∃ K : Alg topCat L → Prop, ∀ e, E e ↔ Th topCat L K e) ↔\n      (∃ K' : Alg setCat L → Prop, ∀ e, E e ↔ Th setCat L K' e)) ∧\n    (EqClosed (reflIdentities emptySig) ∧\n     ¬ ∃ K : Alg unitFinProdCat emptySig → Prop,\n        ∀ e, reflIdentities emptySig e ↔ Th unitFinProdCat emptySig K e)",
+  "solution": {
+    "problem_id": "mo-386981",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236592",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T19:18:30.907944+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:46:43Z"
+}

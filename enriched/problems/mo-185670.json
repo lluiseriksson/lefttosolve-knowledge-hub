@@ -1,0 +1,36 @@
+{
+  "id": "mo-185670",
+  "title": "Affine space structure on the space of Hermitian connections",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/185670",
+  "module": "OMAStatements.S_mo_185670",
+  "file": "statements/mo-185670.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-185670.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm reading Gauduchon's paper Hermitian connections and Dirac operators.\n\nFor a fixed almost-Hermitian manifold $(M, g, J)$ let $\\mathcal A(g, J)$ be the space of connections $\\nabla$ s.t. $\\nabla g = \\nabla J=0$.\n\nThe torsion $T$ of $\\nabla$ is seen in the space $\\Omega^2(T M)$ of vector-valued 2-forms which in turn is seen as a space of trilinear forms that are skew wrt the last two arguments by the identification $T(X,Y,Z) = g(X, T(Y, Z))$.\n\nAt the beginning of section 2 the paper says $A(g, J)$ is an affine space modeled on the space $\\Omega^{1,1}(T M) = \\{ B \\in \\Omega^2(T M): B(JX, JY) = B(X,Y) \\}$.\n\nFor a fixed $\\nabla \\in \\mathcal A(g, J)$ define its potential wrt the Levi Civita as $\\nabla_X Y - D_X Y =: A^\\nabla(X,Y)$.\n\nIs it that obvious that, given $\\nabla_1, \\nabla_2 \\in \\mathcal A(g, J)$ then the difference satisfies\n$$\nA^{\\nabla_1}(JX, JY) - A^{\\nabla_2}(JX, JY) = A^{\\nabla_1}(X,Y) - A^{\\nabla_2}(X,Y) ??\n$$\n\nThanks\n\nDavid",
+  "lean": "theorem main : ∃ C₁ C₂ : (ℂ → ℂ) → (ℂ → ℂ) → ℂ → ℂ, IsHermConn C₁ ∧ IsHermConn C₂ ∧\n    ∃ X Y : ℂ → ℂ, ContDiff ℝ (⊤ : ℕ∞) X ∧ ContDiff ℝ (⊤ : ℕ∞) Y ∧ ∃ x : ℂ,\n      potential C₁ (fun w => Complex.I * X w) (fun w => Complex.I * Y w) x\n          - potential C₂ (fun w => Complex.I * X w) (fun w => Complex.I * Y w) x ≠\n        potential C₁ X Y x - potential C₂ X Y x",
+  "solution": {
+    "problem_id": "mo-185670",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233610",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T07:54:15.605022+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:47:06Z"
+}

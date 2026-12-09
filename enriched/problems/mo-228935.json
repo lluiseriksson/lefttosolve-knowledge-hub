@@ -1,0 +1,37 @@
+{
+  "id": "mo-228935",
+  "title": "Regularity of the distance from the boundary in singular riemannian manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/228935",
+  "module": "OMAStatements.S_mo_228935",
+  "file": "statements/mo-228935.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-228935.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for references related with the regularity of the distance from the boundary in singular Riemannian manifolds.\n\nI assume the following setting. $(M,g)$ is a Riemannian manifold, with smooth boundary $\\partial M$. The metric $g$ is smooth in the interior of $M$, but is singular on $\\partial M$ (in a sense that will be clear soon).\n\nWe assume that we still have a \"normal vector field to the boundary\", that is vector field $N_q \\in T_q M$ for $q \\in \\partial M$ such that the metric $g(N,N) =1$ is well defined (i.e. $g$ remains a well defined metric on a subspace $\\Delta_q$, at any point $q \\in \\partial M$, and $\\Delta_q \\subset T_qM$ is transversal to the tangent space to the boundary $T_q \\partial M$).\n\nThis covers many different type of degeneracy. To give examples, let $M = \\{(x,y) \\in \\mathbb{R} \\times \\mathbb{S}^1 \\}$, $\\partial M = \\{x = 0\\}$.\n\n• conic manifolds: the metric is of the form $g=dx^2+ x^2 dy^2$ \n\n• Grushin structures: the metric is of the form $g=dx^2 + \\tfrac{1}{x^2} dy^2$\n\n• $\\sqrt{\\text{Grushin}}$ structures: the metric is of the form $g= dx^2 + \\tfrac{1}{x} dy^2$\n\nNotice that (2) is a particular case of \"almost Riemannian structure\", where the …",
+  "lean": "theorem main : (∀ a b, 0 ≤ a → D a b = a + (2/3:ℝ) * a ^ (3/2:ℝ)) ∧\n  ∀ r : ℝ, 0 < r → ¬ ContDiffOn ℝ 2 (fun a => D a 0) (Icc 0 r)",
+  "solution": {
+    "problem_id": "mo-228935",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-228935.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:24:21.194957+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:47:24Z"
+}

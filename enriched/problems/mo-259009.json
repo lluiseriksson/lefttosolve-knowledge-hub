@@ -1,0 +1,36 @@
+{
+  "id": "mo-259009",
+  "title": "Existence of any strong form of Folner condition for elementary amenable groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/259009",
+  "module": "OMAStatements.S_mo_259009",
+  "file": "statements/mo-259009.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-259009.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a discrete group $G$ is amenable if and only if it has Folner condition, i.e., for every positive number $\\epsilon$ and every finite set $A$ of $G$ there exists a finite non-empty subset $F$ (Folner set) such that $|gF \\Delta F|\\leq \\epsilon |F|$ for all $g\\in A$, where $\\Delta$ is the symmetric difference.\n\nRecall that the class of elementary amenable groups is the smallest class\nof groups containing all abelian and finite groups and closed under taking subgroups, quotients, extensions and directed unions.\n\nIt is known that every elementary amenable group is amenable but the converse is false.\n\nIs there an \"strong form\" of Folner condition which is equivalent to being elementary amenable for a given group? What about solvable groups?\n\nBy an \"strong form\" of Folner condition I am wishing some further conditions on the Folner set $F$ in the above, for example.\n\nAnother way, if we assume that the size of the Folner set (which is depending to $A$ and $\\epsilon$) is bounded above by a function $f:\\mathbb{R}^+\\rightarrow \\mathbb{R}^+$ of $\\epsilon$ only. Under what conditions on $f$ one can conclude that the group is virtually solvable.",
+  "lean": "theorem main : ∀ (G : Type*) [Group G] [DecidableEq G] (f : ℝ → ℝ),\n    (∀ ε > 0, 0 < f ε) → UniformBound G f → Finite G ∧ ∃ H : Subgroup G, H.FiniteIndex ∧ IsSolvable H",
+  "solution": {
+    "problem_id": "mo-259009",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-259009.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:24:55.214189+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:47:21Z"
+}

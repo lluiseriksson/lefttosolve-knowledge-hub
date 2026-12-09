@@ -1,0 +1,36 @@
+{
+  "id": "mo-324675",
+  "title": "How to calculate the positions of the vertices of a deformed cube with different local and global symmetry?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/324675",
+  "module": "OMAStatements.S_mo_324675",
+  "file": "statements/mo-324675.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-324675.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Going over degrees of freedom, it appears that the following construction works, but I have no idea how to calculate exact positions of the vertices, or even a practical approach to approximating them well.\n\nThere's a deformed cube, meaning the vertices are all moved around a bit but the four vertices of each face are still planar, and it has the property that the length of UFL (up front left) to UBL (up back left) equals UFL to DFL equals DFL to DFR. Also UFR to UBR equals UBR to DBR equals DBR to DBL. Also the other six edges are all the same length. But not all edges are the same length. I believe there's continuum of these defined by a single parameter which can be, for example, the ratio in length between two of the edges.\n\nAny idea how to calculate exact vertex positions, or at least dimensions of the faces? This is meant to be a 'find the symmetry' puzzle, where each face misleadingly hints at a possible symmetry of the puzzle as a whole but the actual one is something different, and it can be made either as a solid block or a fold-out on paper.",
+  "lean": "theorem main : ∃ h p q : ℝ, 0 < h ∧ ∃ W V R S : Pt,\n    let A : Pt := (-h,p,q)\n    let B : Pt := (h,p,-q)\n    let D := turn A\n    let E := turn B\n    CubeFaces A W B R D V E S ∧\n    ((V = turn W ∧ S = turn R) ∨ (S = turn W ∧ R = turn V)) ∧\n    ∃ a b c : ℝ, ¬ (a = b ∧ c = b) ∧\n      sqDist W A = a ∧ sqDist W V = a ∧ sqDist V E = a ∧\n      sqDist R B = c ∧ sqDist R S = c ∧ sqDist S D = c ∧\n      sqDist A D = b ∧ sqDist B E = b ∧ sqDist A R = b ∧\n      sqDist W B = b ∧ sqDist D V = b ∧ sqDist E S = b",
+  "solution": {
+    "problem_id": "mo-324675",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233463",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T07:35:04.168707+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:47:08Z"
+}

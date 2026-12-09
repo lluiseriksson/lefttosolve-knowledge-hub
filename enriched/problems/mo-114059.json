@@ -1,0 +1,36 @@
+{
+  "id": "mo-114059",
+  "title": "Absolutely Continuous Invariant Measures for Piecewise Convex Maps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/114059",
+  "module": "OMAStatements.S_mo_114059",
+  "file": "statements/mo-114059.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-114059.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi all,\n\nI'm interested in a class of 'generalised tent maps' $f:[0,1]\\to[0,1]$ for which\n\n1) $f$ is strictly increasing on $[0, \\frac{1}{2}]$, $f(0)=0$ and $f(\\frac{1}{2})=1$\n\n2) $f$ is symmetric about $\\frac{1}{2}$, i.e. $f(x)=f(1-x)$.\n\n3) $f$ is differentiable at 0 with $f'(0)>1$\n\n4) $f$ is piecewise convex, but not strictly convex, on pieces $[0,1/2]$ and $[\\frac{1}{2},1]$\n\n5) $f$ is continuous.\n\nIs it known that such functions f preserve absolutely continuous invariant probability measures? \n\nI've seen a few papers proving the existence of acips for certain classes of piecewise convex functions, such as Lasota and Yorke (Trans AMS, 1982) and Bose et al (Studia Math 2003), but they always require that the function f is increasing on each of the pieces, which doesn't hold for the tent like constructions I'm interested in.\n\nThanks,\n\nTom",
+  "lean": "theorem main :\n    ∀ (f : ℝ → ℝ) (hf : MapsTo f unitInterval unitInterval),\n      ((StrictMonoOn f (Icc 0 (1 / 2)) ∧ f 0 = 0 ∧ f (1 / 2) = 1) →\n        (∀ x ∈ unitInterval, f x = f (1 - x)) →\n        (∃ d : ℝ, HasDerivWithinAt f d unitInterval 0 ∧ 1 < d) →\n        (ConvexOn ℝ (Icc 0 (1 / 2)) f ∧ (¬ StrictConvexOn ℝ (Icc 0 (1 / 2)) f) ∧\n          ConvexOn ℝ (Icc (1 / 2) 1) f ∧ (¬ StrictConvexOn ℝ (Icc (1 / 2) 1) f)) →\n        ContinuousOn f unitInterval →\n        (∃ μ : Measure unitInterval, IsProbabilityMeasure μ ∧\n          (μ ≪ Measure.comap ((↑) : unitInterval → ℝ) volume) ∧\n          MeasurePreserving (fun x : unitInterval => ⟨f x, hf x.property⟩) μ μ))",
+  "solution": {
+    "problem_id": "mo-114059",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233487",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T07:35:03.303975+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:47:10Z"
+}

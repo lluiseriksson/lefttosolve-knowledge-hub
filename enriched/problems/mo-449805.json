@@ -1,0 +1,36 @@
+{
+  "id": "mo-449805",
+  "title": "Exponential sum of $k$-fold divisor function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/449805",
+  "module": "OMAStatements.S_mo_449805",
+  "file": "statements/mo-449805.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449805.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Can anyone point me to a reference for the main term when approximating the exponential sum of the 3-fold divisor function? Specifically I want the main term in $$\\sum _{n\\leq x}d_3(n)e\\left (an/q\\right )\\approx \\frac {xf_x(q)}{q}$$ where $f_x(q)$ is a 2nd degree polynomial in $\\log x$ with coefficients bounded by $q^\\epsilon $. In https://arxiv.org/pdf/1908.04286.pdf (Prop. 3.1) I can find that such a polynomial exists, but I want the explicit coefficients for the $\\log x$ powers.\n\nThe main term is of course given by a residue, specifically I think by (where $d=(q,r)$) $$\\sum _{r=1}^qe\\left (\\frac {ar}{q}\\right )\\frac {1}{\\phi (q/d)}Res_{s=1}\\Bigg \\{ \\frac {x^s}{s}\\sum _{n=1\\atop {(n,q)=d}}^\\infty \\frac {d_3(n)}{n^s}\\Bigg \\} $$ so basically what I'm looking for is an explicit calculation of this residue (without having to doubt my full-of-mistakes-calculations).",
+  "lean": "theorem main : ∀ (q : ℕ) [NeZero q] (a : ℕ) (t : ℝ),\n    ∃ H : ℂ → ℂ, AnalyticAt ℂ H 1 ∧\n      (∀ s : ℂ, 1 < s.re → H s = (s-1)^3 * Complex.exp ((s-1)*(t : ℂ)) / s * series (q := q) a s) ∧\n      deriv (deriv H) 1 / 2 = answer q a t",
+  "solution": {
+    "problem_id": "mo-449805",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233409",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T07:35:04.642242+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:46:47Z"
+}

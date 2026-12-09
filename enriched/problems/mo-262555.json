@@ -1,0 +1,37 @@
+{
+  "id": "mo-262555",
+  "title": "Euclidean realizations of a configuration of $27$ points and $45$ lines",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/262555",
+  "module": "OMAStatements.S_mo_262555",
+  "file": "statements/mo-262555.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-262555.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $GQ(2,4)$ denote the abstract configuration (=incidence structure) consisting of $27$ points and $45$ lines, with $3$ points on leach line and $5$ lines through each point, which can be described in any one of the following ways:\n\n• it is the classical generalized quadrangle with parameters $(2,4)$, i.e., it consists of the points and lines lying on a smooth quadric $Q \\subseteq \\mathbb{P}^5(\\mathbb{F}_2)$ defined by a quadratic form of \"minus type\" (=Witt index $2$; or for definiteness, $x_0^2 + x_0 x_1 + x_1^2 + x_2 x_3 + x_4 x_5 = 0$),\n\n• it is the incidence structure obtained by considering the $27$ lines lying on a smooth cubic surface in $\\mathbb{P}^3$ (over an algebraically closed field) and intersecting with a plane in general position (the $45$ lines come from intersecting the tritangent planes of the surface).\n\n[See also this related question (note 1) for a combinatorial description of the same incidence structure.]\n\nBy an \"(extended) Euclidean realization\" of $GQ(2,4)$ I mean a set of $27$ points and $45$ lines in the Euclidean plane (resp. the projective completion of it) such that the incidences are precisely those prescribed by $GQ(2,4)$.\n\nDescription nº2 above …",
+  "lean": "theorem main :\n    ∀ (p : Pt → Fin 3 → ℝ) (l : Ln → Fin 3 → ℝ), IsRealization p l →\n      ∃ f : MvPolynomial (Fin 3) ℝ, f ≠ 0 ∧ f.IsHomogeneous 3 ∧\n        ∀ x : Pt, MvPolynomial.eval (p x) f = 0",
+  "solution": {
+    "problem_id": "mo-262555",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234589",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T12:28:00.941966+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:46:49Z"
+}

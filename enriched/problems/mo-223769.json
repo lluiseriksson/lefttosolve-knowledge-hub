@@ -1,0 +1,36 @@
+{
+  "id": "mo-223769",
+  "title": "Extend a vector bundle on a flat family",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/223769",
+  "module": "OMAStatements.S_mo_223769",
+  "file": "statements/mo-223769.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-223769.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f: X\\to T$ be a flat family, and $\\mathcal{F}_t$ is a vector bundle on $X_t$ for some $t\\in T$. Can this $\\mathcal{F}_t$ be extended to a vector bundle $\\mathcal{F}$ on $f^{-1}(U)$ for some open neighborhood of $t$?\n\nIf moreover $\\mathcal{E}$ is a vector bundle on $X$, and $\\mathcal{F}_t$ is a subbundle of $\\mathcal{E}_t$ on $X_t$, then can this $\\mathcal{F}_t$ be extended to a subbundle $\\mathcal{F}$ of $\\mathcal{E}$ on $f^{-1}(U)$ for some open neighborhood of $t$?",
+  "lean": "theorem main : ∃ M : Pic Fib, ∀ g : Polynomial ℚ, g.eval 0 ≠ 0 →\n    ∀ (Bg : Type) [CommRing Bg] [Algebra B Bg] [IsLocalization.Away (aeval tt g) Bg]\n      (φ : Bg →+* Fib), φ.comp (algebraMap B Bg) = Ideal.Quotient.mk (Ideal.span {tt}) →\n      ∀ N : Pic Bg, Pic.mapRingHom φ N ≠ M",
+  "solution": {
+    "problem_id": "mo-223769",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236542",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T19:31:56.342497+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:47:33Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-135544",
+  "title": "Discrete valuations for which Abhyankar inequality is strict",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/135544",
+  "module": "OMAStatements.S_mo_135544",
+  "file": "statements/mo-135544.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-135544.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The background to my question, in a nutshell, is: If $k$ is a field and $X$ a $k$-variety, i.e. an integral, separated, finite type $k$-scheme, which discrete rank $1$ valuations on $k(X)$ come from codimension $1$ points on some model of $k(X)$?\n\nLet $A$ be a noetherian local domain with residue field $k_A$, field of fractions $K$ and $v$ a discrete rank $1$ valuation on $K$ dominating $A$, with residue field $k(v)$. The Abhyankar Inequality then reads\n$$1+trdeg_{k_A} k(v)\\leq \\dim A,$$\nIf this inequality is an equality, then the extension $k(v)/k_A$ is finitely generated. There are of course examples where this inequality is a strict inequality, e.g. Example 9 in [1] (which is originally due to Zariski). In this example, $\\dim A = 3$, the transcendence degree of $k(v)/k_A$ is $1$, but this extension is not finitely generated.\n\nMy question is: Does finite generation of the residue extension imply that Abhyankar's inequality is an equality, in \"geometric situations\"?\n\nTo be precise: Let $k$ be a field, $X$ an integral, separated, finite type $k$-scheme and $K=k(X)$ its function field. Let $v$ be a discrete valuation on $K$ and assume that it has a center $x$ on $X$. Then the above …",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] (X : Scheme.{0}) [IsIntegral X] [X.IsSeparated]\n      (f : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType f] [QuasiCompact f]\n      (x : X) (v : Valuation X.functionField (WithZero (Multiplicative ℤ))),\n      IsDiscreteValuationRing v.valuationSubring →\n      ∀ (i : X.presheaf.stalk x →+* v.valuationSubring) [IsLocalHom i],\n      (∀ a, (i a : X.functionField) = algebraMap (X.presheaf.stalk x) X.functionField a) →\n      letI := (IsLocalRing.ResidueField.map i).toAlgebra\n      (∃ s : Finset (IsLocalRing.ResidueField v.valuationSubring),\n        IntermediateField.adjoin (IsLocalRing.ResidueField (X.presheaf.stalk x))\n          (s : Set (IsLocalRing.ResidueField v.valuationSubring)) = ⊤) →\n      ∃ n : ℕ,\n        (n : Cardinal) = 1 + Algebra.trdeg (IsLocalRing.ResidueField (X.presheaf.stalk x))\n          (IsLocalRing.ResidueField v.valuationSubring) ∧\n        (n : WithBot ℕ∞) = ringKrullDim (X.presheaf.stalk x)",
+  "solution": {
+    "problem_id": "mo-135544",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/25139#proofs/mo-135544.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T10:50:34.807297+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:46:57Z"
+}

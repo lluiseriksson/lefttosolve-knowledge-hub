@@ -1,0 +1,36 @@
+{
+  "id": "mo-255109",
+  "title": "Top self-intersection of the canonical divisor of a terminalization",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/255109",
+  "module": "OMAStatements.S_mo_255109",
+  "file": "statements/mo-255109.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-255109.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,\\Delta)$ be a $n$-dimensional log canonica model,\nand let $Y\\rightarrow (X,\\Delta)$ be a log terminalization \n(meaning that $Y$ is the model obtained when we take a log resolution $\\pi \\colon Y_0 \\rightarrow (X,\\Delta)$ and then\nwe run a MMP with respect to $\\pi$). \n\nIs it true that $K_Y^n \\geq 0$? \nOr more general, which positivity conditions of $K_Y$ would we expect from the terminalization that other resolutions don't have?",
+  "lean": "theorem main : ∀ D : Divisor, (∀ p, 0 ≤ D p ∧ D p < 1) →\n    0 < degree (canonical + D) → 0 ≤ degree canonical",
+  "solution": {
+    "problem_id": "mo-255109",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-255109.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:24:53.860504+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:47:22Z"
+}

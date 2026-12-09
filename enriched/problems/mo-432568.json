@@ -1,0 +1,36 @@
+{
+  "id": "mo-432568",
+  "title": "An alternative definition of computable ordinals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/432568",
+  "module": "OMAStatements.S_mo_432568",
+  "file": "statements/mo-432568.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432568.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An ordinal $\\alpha$ is said to be computable if there is a computable relation on a subset of integers that is well-ordered and its order type equals $\\alpha$.\n\nBut let's consider well-founded trees on $\\Bbb N$. Such a tree $T$ is a set of finite sequences $(x_1,\\dots,x_n)$ of $\\Bbb N$ closed under taking initial segments and such that there is no infinite sequence $(x_i)_{i<\\omega}$ for which $(x_1,\\dots,x_n) \\in T$ for any $n$.\n\nThere is a natural way to assign an ordinal rank for nodes in such trees (rank of a node is 1 plus the supremum of ranks of its children). For any countable ordinal $\\alpha$ we can construct a tree with the root having ordinal rank $\\alpha$.\n\nSure, we can view a tree as a relation on the set of its nodes. And say that a tree is computable if the corresponding relation is computable.\n\nBut there is another way to define computable well-founded trees — recursively. We can say that\n\n• the trivial tree with the single root node is computable\n\n• a tree is computable if all subtrees of its root node are computable and there is a computable enumeration of them\n\nIt's not hard to come up with a concrete notation for such computable trees.\n\nSince trees have ordinal …",
+  "lean": "theorem main :\n    ((∀ t, RankLe t t) ∧\n     (∀ t₁ t₂ t₃, RankLe t₁ t₂ → RankLe t₂ t₃ → RankLe t₁ t₃) ∧\n     (∀ t, ¬ RankLt t t) ∧\n     (∀ t₁ t₂, RankLt t₁ t₂ → RankLe t₁ t₂)) ∧\n    (∀ (M : CompModel),\n      (∀ e (he : IndTreeCode M.eval e),\n        ∃ (hacc : Acc (IndChild M.eval) e) (T : CompWFTree M),\n          RankEq (indToWF M.eval e hacc) T.toWF) ∧\n      (∀ (T : CompWFTree M),\n        (∃ (e : Nat) (he : IndTreeCode M.eval e) (hacc : Acc (IndChild M.eval) e),\n          RankLe T.toWF (indToWF M.eval e hacc)) ∧\n        (∃ (e' : Nat) (he' : IndTreeCode M.eval e') (hacc' : Acc (IndChild M.eval) e'),\n          RankLt T.toWF (indToWF M.eval e' hacc'))) ∧\n      (∀ (W : WFTree),\n        ((∃ (e : Nat) (_ : IndTreeCode M.eval e) (hacc : Acc (IndChild M.eval) e),\n            RankLe W (indToWF M.eval e hacc)) ↔\n         (∃ T : CompWFTree M, RankLe W T.toWF)) ∧\n        ((∃ (e : Nat) (_ : IndTreeCode M.eval e) (hacc : Acc (IndChild M.eval) e),\n            RankLt W (indToWF M.eval e hacc)) ↔\n         (∃ T : CompWFTree M, RankLt W T.toWF))) ∧\n      (∀ k : Nat, ∃ (e : Nat) (_ : IndTreeCode M.eval e) (hacc : Acc (IndChild M.eval) e),\n        RankEq (WFTree.finOrd k) (indToWF M.eval e hacc)))",
+  "solution": {
+    "problem_id": "mo-432568",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236560",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T19:31:59.515963+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T19:47:30Z"
+}
