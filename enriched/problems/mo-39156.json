@@ -1,0 +1,37 @@
+{
+  "id": "mo-39156",
+  "title": "Asymptotics of packing",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/39156",
+  "module": "OMAStatements.S_mo_39156",
+  "file": "statements/mo-39156.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-39156.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Define $m(n,k,l)$ as the maximal size of a family $k$-element subsets of $[n]$ having the property that the intersection of every two sets is less than $l$.\n\nAs stated on wikipedia, in 1985 Rödl proved Erdős’s conjecture that for fixed $k$ and $l$\n$$ \\lim_{n \\to \\infty} m(n,k,l) = \\binom{n}{l}/\\binom{k}{l}.$$\n\n(The book \"the probabilistic method\" contains a proof of this fact.)\n\nDoes anybody know what happens when $k = k(n), l = l(n)$? I am especially interested in the case when $l = O(\\log n)$ and $k = n^{\\epsilon}$ (which is one of the settings that has applications in theoretical computer science for Nisan-Wigderson pseudorandom generators).",
+  "lean": "theorem main : ∀ (F : Type) [Field F] [Fintype F] [DecidableEq F] (l : ℕ), 1 ≤ l →\n    l ≤ Fintype.card F →\n    (∃ 𝓕 : Finset (Finset (F × F)), 𝓕.card = (Fintype.card F) ^ l ∧\n        (∀ A ∈ 𝓕, A.card = Fintype.card F) ∧\n        ∀ A ∈ 𝓕, ∀ B ∈ 𝓕, A ≠ B → (A ∩ B).card < l) ∧\n    (∀ 𝓕 : Finset (Finset (F × F)), (∀ A ∈ 𝓕, A.card = Fintype.card F) →\n        (∀ A ∈ 𝓕, ∀ B ∈ 𝓕, A ≠ B → (A ∩ B).card < l) →\n        𝓕.card * (Fintype.card F).choose l ≤ ((Fintype.card F) ^ 2).choose l)",
+  "solution": {
+    "problem_id": "mo-39156",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226901",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T13:58:28.418087+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:48:56Z"
+}

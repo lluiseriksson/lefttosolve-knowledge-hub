@@ -1,0 +1,36 @@
+{
+  "id": "mo-403170",
+  "title": "Can every true type be reached from the unit type in small steps?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/403170",
+  "module": "OMAStatements.S_mo_403170",
+  "file": "statements/mo-403170.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403170.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We are playing a game where you start at the unit type and the goal is to reach a given true type.\n\nYou can go from your current location to another by writing down a (non-dependent) function of length at most 1000 (the lambda type annotation is not counted in the length).\n\nCan you reach any true type in a finite number of steps?\n\n1000 is pretty arbitrary; it would be interesting to see an analysis for any limit. The type system is Martin-Löf or HoTT.\n\nI expect it to be impossible. There are probably \"prime terms\" (like there are prime numbers) that cannot be decomposed into smaller pieces.",
+  "lean": "theorem main :\n    (∀ A : Ty, Nonempty (Term [] A) → Reachable 18 .unit A) ∧\n    (∀ A : Ty, Nonempty (Term [] A) → Reachable 1000 .unit A) ∧\n    (¬ Reachable 2 .unit (.arr (.atom 0) (.atom 0))) ∧\n    Nonempty (Term [] SCombTy) ∧\n    (¬ Nonempty (Term [] (.atom 0)))",
+  "solution": {
+    "problem_id": "mo-403170",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235940",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T16:17:24.848607+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:48:53Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2301.01117",
+  "title": "Construction of free curves by adding lines to a given curve",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2301.01117",
+  "module": "OMAStatements.S_arxiv_2301_01117",
+  "file": "statements/arxiv-2301.01117.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2301.01117.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We introduce the notion of a supersolvable plane curve and conjecture that such curves are always free, as in the known case of line arrangements.\n\nIn the present note we construct new families of free plane curves starting from a curve $C$ and adding high order inflectional tangent lines of $C$, lines joining the singularities of the curve $C$, or lines in the tangent cone of some singularities of $C$. These lines $L$ have in common that the intersection $C \\cap L$ consists of a small number of points. We introduce the notion of a supersolvable plane curve and conjecture that such curves are always free, as in the known case of line arrangements. Some evidence for this conjecture is given as well, both in terms of a general result in the case of quasi homogeneous singularities and in terms of specific examples. We construct a new example of maximizing curve in degree 8 and the first and unique known example of maximizing curve in degree 9. In the final section, we use a stronger version of a result due to Schenck, Terao and Yoshinaga to construct families of free conic-line arrangements by adding lines to the conic-line arrangements of maximal Tjurina number recently classified by V. Beorchia and R. M. Miró-Roig in arXiv:2303.04665.",
+  "lean": "theorem main : ∀ d : ℕ, 0 < d → ∀ f : Form, (∀ t ∈ f, t.i + t.j ≤ d) →\n    reduced d f → supersolvable d f → freeCurve d f",
+  "solution": {
+    "problem_id": "arxiv-2301.01117",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112904",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-09T22:31:25.552222+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:48:46Z"
+}

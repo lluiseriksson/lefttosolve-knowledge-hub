@@ -1,0 +1,36 @@
+{
+  "id": "mo-496372",
+  "title": "Proof that the Vietoris locale VX is compact if the locale X is compact",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/496372",
+  "module": "OMAStatements.S_mo_496372",
+  "file": "statements/mo-496372.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496372.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a locale[+]. Then there is the Vietoris locale construction, $V$, introduced by Johnstone (it's in his Stone Spaces, but see also the 1985 paper, 'Vietoris Locales and Localic Semilattices'). The functor $V:\\mathbf{Loc} \\rightarrow \\mathbf{Loc}$ is 'like' taking the locale of all finite sublocales. (Instructive exercise: prove that if $A$ is discrete, then the points of $V(A)$ are indeed the finite subsets of $A$ - good example of making a simple thing complicated.)\n\nIn his 1985 paper Johnstone alludes to the fact that if $X$ is compact then so is $V(X)$. But the proof, which is not explicit in the paper, uses a transfinite induction. I believe there is a much simpler proof, but have not found any references to this in the literature. Does anyone know about this specific result being published in the last 25 years?\n\nThank you,\n\n[+] i.e. an object of the category $\\mathbf{Loc}$ which has as objects complete lattices such that finite meets distribute over arbitrary joins; morphisms are maps that preserve finite meets and arbitrary joins.",
+  "lean": "theorem main :\n    (∀ L : Frame, Nonempty (VietorisFrame L)) ∧\n    (∀ (L : Frame) (V : VietorisFrame L),\n      IsCompact L ↔ IsCompact V.frame) ∧\n    IsCompact PropFrame ∧\n    ¬ IsCompact NatDownFrame",
+  "solution": {
+    "problem_id": "mo-496372",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235978",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:11:41.329823+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:48:51Z"
+}

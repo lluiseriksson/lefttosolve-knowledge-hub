@@ -1,0 +1,36 @@
+{
+  "id": "mo-461982",
+  "title": "Small parameter expansion of an integral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/461982",
+  "module": "OMAStatements.S_mo_461982",
+  "file": "statements/mo-461982.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-461982.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying analyze an integral of the form\n\n$$I(\\varepsilon)=\\int_0^\\infty f(t,\\varepsilon) \\,dt$$\n\nwhere $\\varepsilon$ is a small real parameter. The function $f(t,\\varepsilon)$ is very complicated, so the integral cannot be evaluated analytically, but it is enough for me to understand its behavior around $\\varepsilon=0$. The function $f(t,\\varepsilon)$ has a Taylor expansion\n$f(t,\\varepsilon) =\\sum_{n=0}^\\infty f_n(t) \\varepsilon^n$,\nso the naive answer would be $I(\\varepsilon)=\\sum_{n=0}^\\infty \\varepsilon^n\\int_0^\\infty f_n(t) \\, dt$.\n\nHowever, some of the integrals $\\int_0^\\infty f_n(t) \\, dt$ in the series diverge (to be more specific, the integrands behave as $e^{-t}t^{-m}$, so the integrals diverge around 0). Is there any way to compute the expansion in such case? I have tried various substitutions, division of the integral into several parts, etc., but I always get some kind of divergent or ambiguous result.\n\nAs a simple example, consider the integral\n\n$$I(\\varepsilon)=\\int_0^\\infty \\frac{\\varepsilon\\, e^{-t}}{t^2+\\varepsilon^2} \\, dt$$\n\nThis integral can be evaluated explicitly using special functions and its expansion is\n\n$$I(\\varepsilon)=\\frac{\\pi }{2}+\\varepsilon …",
+  "lean": "theorem main :\n    (∀ e ∈ Ioc (0:ℝ) 1, IntegrableOn (remainder e) (Ioi 0) ∧\n      value e = π/2 + e*log e + e*(∫ t in Ioi (0:ℝ), remainder e t)) ∧\n    Tendsto (fun e => (value e-π/2-e*log e)/e) (𝓝[>] 0)\n      (𝓝 (eulerMascheroniConstant-1))",
+  "solution": {
+    "problem_id": "mo-461982",
+    "handle": "Cameron-Lyons",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21490#proofs/mo-461982.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T08:19:07.378444+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:49:01Z"
+}

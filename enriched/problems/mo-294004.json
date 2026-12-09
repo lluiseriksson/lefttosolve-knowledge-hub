@@ -1,0 +1,37 @@
+{
+  "id": "mo-294004",
+  "title": "evolution of Grassmannians along geodesic line",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/294004",
+  "module": "OMAStatements.S_mo_294004",
+  "file": "statements/mo-294004.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-294004.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p_0$, $p_1$ be two $n \\times 2$ orthonormal matrices that represent two points on the real $Gr_{2,n}$, i.e. two 2-d subspaces in $\\mathbb{R}^n$. Let $p(t): [0,1] \\rightarrow Gr_{2,n}$ be a geodesic line from $p_0$ to $p_1$. With any point $p$ on $Gr_{2,n}$ we associate the $n \\times n$ skew-symmetric matrix $\\Delta(p)$ of its Grassmannians (the $2 \\times 2$ minors of $p$). Let $\\Delta(t) = \\Delta(p(t))$ be the \"evolution\" curve of the Grassmannians from $\\Delta_0 = \\Delta(p_0)$ to $\\Delta_1 = \\Delta(p_1)$. It's well-known that $\\Delta(p)$ uniquely identifies $p$ and therefore the curve $\\Delta(t)$ is determined by $\\Delta_0$, $\\Delta_1$ and the geodesic requirement. \n\n Is there any formula that relates $\\left. \\frac{d \\Delta(t)}{dt} \\right|_{t=0}$ to $\\Delta_0$ and $\\Delta_1$ ?\n\nTo avoid technical complications we can assume that $p_0$ and $p_1$ are close enough so that the geodesics is unique.\n\nWhat branch of Math is likely to study this type of questions? Is it Grassmann Algebra, Geometric Algebra, etc? Note that I'm not asking about the geodesics per se, this is well-studied, rather about evolution of the Grassmannians.",
+  "lean": "theorem main : ∀ (n : ℕ) (F : PrincipalFrames n) (i j : Fin n),\n    HasDerivAt (fun t : ℝ => minors (column F.α t F.x F.u)\n      (column F.β t F.y F.v) i j)\n      (endpointVelocity (minors F.x F.y) (minors F.u F.v) i j) 0",
+  "solution": {
+    "problem_id": "mo-294004",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233310",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T07:28:16.594717+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:48:43Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-368964",
+  "title": "Semisimple subgroup of Euclidean group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/368964",
+  "module": "OMAStatements.S_mo_368964",
+  "file": "statements/mo-368964.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368964.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a closed and connected semisimple subgroup of the Euclidean group $E(n)$ (the group of isometries of $\\mathbb R^n$).\n\nCan we prove that $G$ is conjugate to a subgroup of $O(n)$?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (G : Subgroup (Matrix.GeneralLinearGroup (Fin n ⊕ Unit) ℝ)),\n      G ≤ euclideanGroup n →\n      IsClosed (G : Set (Matrix.GeneralLinearGroup (Fin n ⊕ Unit) ℝ)) →\n      IsConnected (G : Set (Matrix.GeneralLinearGroup (Fin n ⊕ Unit) ℝ)) →\n      HasSemisimpleLieAlgebra n G →\n      ∃ g ∈ euclideanGroup n, ∀ x ∈ G, g * x * g⁻¹ ∈ orthogonalSubgroup n",
+  "solution": {
+    "problem_id": "mo-368964",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19298#proofs/mo-368964.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:18:30.44896+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:49:15Z"
+}

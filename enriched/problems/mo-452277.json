@@ -1,0 +1,36 @@
+{
+  "id": "mo-452277",
+  "title": "Complex beta function $\\int_{\\mathbb{R}^2} (x^2+y^2)^{\\alpha-1}((1-x)^2+y^2)^{\\beta-1} \\,dx\\,dy$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/452277",
+  "module": "OMAStatements.S_mo_452277",
+  "file": "statements/mo-452277.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452277.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in showing that the integral\n\\begin{align}\n& \\int_{\\mathbb{C}} |z|^{2\\alpha-2}|1-z|^{2\\beta - 2} \\,dA(z) \\\\[8pt]\n= {} & \\int_{\\mathbb{R}^2} (x^2+y^2)^{\\alpha-1}((1-x)^2+y^2)^{\\beta-1} \\,dx\\,dy \\\\[8pt] = {} & \\frac{\\sin(\\pi \\alpha)\\sin(\\pi \\beta)}{\\sin(\\pi(\\alpha+\\beta))}B(\\alpha,\\beta)^2\n\\end{align}\nfor $\\Re{(\\alpha)}, \\Re{(\\beta)} >0, \\Re(\\alpha+\\beta)<1$, where $B$ is the usual beta function.\n\nIt is a special case of the complex Selberg integral calculated by K. Aomoto. In his paper, he makes use of homology theory but states that this special case was calculated by R. S. Strichartz using a strictly analytical argument. The reference for this was a preprint 'Complex hypergeometric integrals' 1985 which I am unable to find. I am looking for either a proof using minimal homology theory or a reference.",
+  "lean": "theorem main :\n    ∀ (α β : ℂ), 0 < α.re → 0 < β.re → (α + β).re < 1 →\n      (∫ p : ℝ × ℝ,\n          ((p.1 ^ 2 + p.2 ^ 2 : ℝ) : ℂ) ^ (α - 1) *\n            (((1 - p.1) ^ 2 + p.2 ^ 2 : ℝ) : ℂ) ^ (β - 1)) =\n        (Complex.sin ((Real.pi : ℂ) * α) * Complex.sin ((Real.pi : ℂ) * β) /\n            Complex.sin ((Real.pi : ℂ) * (α + β))) *\n          (Complex.betaIntegral α β) ^ 2",
+  "solution": {
+    "problem_id": "mo-452277",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19306#proofs/mo-452277.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T08:18:41.148694+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:49:11Z"
+}

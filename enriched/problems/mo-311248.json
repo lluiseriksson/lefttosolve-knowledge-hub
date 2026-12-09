@@ -1,0 +1,36 @@
+{
+  "id": "mo-311248",
+  "title": "Characterization of KL divergence for continuous variables?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/311248",
+  "module": "OMAStatements.S_mo_311248",
+  "file": "statements/mo-311248.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311248.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is an analog of an older question:\n\nWhat characterizations of relative information are known?\n\nWith the modification that I’m interested in the case when the distribution is over something that’s not a finite set. For example, for compactly supported distributions over an interval equipped with some measure. The definition of the KL divergence in this case is found as the third equation in the defintions section in the relevant wikipedia entry.\n\nI would like to know whether there’s an axiomatic characterization of this, generalizing the characterizations in the discrete case.\n\nMy limited intuition (as a non-information-theorist) is that this could be tricky, for I’m reminded that there’s a nice characterization of ordinary entropy of discrete distributions due to Fadeev, which lacks an obvious generalization to the differential/continuous entropy. There’s a relevant discussion of this issue in another older post.",
+  "lean": "theorem main : ∀ s : ℝ → ℝ → ℝ,\n    (Axioms s ↔ ∀ a b : ℝ, 0 < a → 0 < b → s a b = log a - log b) ∧\n    (Axioms s → ∀ {Ω : Type*} [MeasurableSpace Ω] (μ ν : Measure Ω)\n      [IsProbabilityMeasure μ] [IsProbabilityMeasure ν],\n      divergence s μ ν = InformationTheory.klDiv μ ν)",
+  "solution": {
+    "problem_id": "mo-311248",
+    "handle": "Cameron-Lyons",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21481#proofs/mo-311248.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T08:19:03.721429+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:49:04Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-313265",
+  "title": "Convexity on large scales",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/313265",
+  "module": "OMAStatements.S_mo_313265",
+  "file": "statements/mo-313265.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-313265.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Has the following concept ever been studied/have a standard name?\n\nLet $f:\\mathbb{R}\\to \\mathbb{R}$ be continuous. We say $f$ is (mid-point) convex on large scales provided \n$$f\\left( \\frac{x+y}{2}\\right) \\leq \\frac{f(x)+f(y)}{2}$$ \nfor all $|x-y|\\geq 1$.",
+  "lean": "theorem main :\n    (∀ (f : ℝ → ℝ) (r : ℝ), 0 < r → Continuous f →\n      (largeScale f r ↔ 0 ≤ modulus f r) ∧\n      (largeScale f r ↔\n        ∃ g : ℕ → ℝ → ℝ, (∀ n, Continuous (g n) ∧ uniformAtScale (g n) r) ∧\n          ∀ x, Tendsto (fun n => g n x) atTop (𝓝 (f x))) ∧\n      (largeScale f r → ∀ a : ℝ, 0 < a → ∀ x y, r ≤ |x-y| →\n        a*r^2/4 ≤ gap (fun t => f t + a*t^2) x y)) ∧\n    (largeScale (fun _ => 0) 1 ∧ ¬ uniformAtScale (fun _ => 0) 1) ∧\n    (∃ f : ℝ → ℝ, ContDiff ℝ ⊤ f ∧ uniformAtScale f 1 ∧\n      ¬ ConvexOn ℝ Set.univ f)",
+  "solution": {
+    "problem_id": "mo-313265",
+    "handle": "Cameron-Lyons",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21482#proofs/mo-313265.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:19:05.309828+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:49:02Z"
+}

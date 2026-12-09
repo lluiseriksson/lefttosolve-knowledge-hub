@@ -1,0 +1,36 @@
+{
+  "id": "mo-483468",
+  "title": "Asymptotics of number of running maxima of iid random variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/483468",
+  "module": "OMAStatements.S_mo_483468",
+  "file": "statements/mo-483468.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483468.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\{X_i\\}_{i \\geq 1}$ be a sequence of iid non atomic random variables, that is, their CDF has no jump discontinuities.\n\nGiven a realisation $\\omega$ of the random variables, we say that $X_i (\\omega)$ is a running maximum if $X_i (\\omega) \\geq X_j(\\omega)$ for all $j < i$.\n\nQuestion: Let $M_n$ denote the number of running maximums up to time $n$. Is it true that\n\n$$M_n \\asymp\\log n$$\n\nalmost surely as $n \\to \\infty$?\n\nThat is, do there exist deterministic constants $c, C > 0$ such that for almost every $\\omega$ and for all large enough $N$, possibly depending on $\\omega$, we have\n\n$$c \\log n \\leq M_n (\\omega) \\leq C \\log n$$\n\nfor all $n \\geq N(\\omega)$?",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (X : ℕ → Ω → ℝ),\n      (∀ i, Measurable (X i)) →\n      iIndepFun X μ →\n      (∀ i, IdentDistrib (X i) (X 0) μ μ) →\n      (∀ x : ℝ, μ {ω | X 0 ω = x} = 0) →\n      ∃ c C : ℝ, 0 < c ∧ 0 < C ∧\n        ∀ᵐ ω ∂μ, ∃ N : ℕ, ∀ n ≥ N,\n          c * Real.log (n : ℝ) ≤ (runningMaxCount (fun i => X i ω) n : ℝ) ∧\n          (runningMaxCount (fun i => X i ω) n : ℝ) ≤ C * Real.log (n : ℝ)",
+  "solution": {
+    "problem_id": "mo-483468",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19312#proofs/mo-483468.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:18:47.2679+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:49:07Z"
+}

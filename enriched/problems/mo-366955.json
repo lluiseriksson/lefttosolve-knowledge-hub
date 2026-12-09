@@ -1,0 +1,37 @@
+{
+  "id": "mo-366955",
+  "title": "Algebras with a simple preserving duality and finite global dimension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/366955",
+  "module": "OMAStatements.S_mo_366955",
+  "file": "statements/mo-366955.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-366955.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Algebras with a simple preserving duality (an anti-automorphism preserving pointwise a primitive full set of ortohogonal idempotents) and finite global dimension include important classes of algebras such as Schur algebras and blocks of category $\\mathcal{O}$, which are also quasi-hereditary.\n\nQuestion: Is there a (natural) example of an algebra with a simple preserving duality and finite global dimension that is not quasi-hereditary?",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k],\n      ∃ (A : Type) (_ : Ring A) (_ : Algebra k A),\n        Module.Finite k A ∧\n        HasSimplePreservingDuality k A ∧\n        HasFiniteGlobalDimension A ∧\n        ¬ IsQuasiHereditary A",
+  "solution": {
+    "problem_id": "mo-366955",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19296#proofs/mo-366955.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T08:18:26.249612+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:49:17Z"
+}

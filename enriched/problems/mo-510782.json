@@ -1,0 +1,37 @@
+{
+  "id": "mo-510782",
+  "title": "High school identities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/510782",
+  "module": "OMAStatements.S_mo_510782",
+  "file": "statements/mo-510782.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-510782.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Macintyre and Gurevic give algorithms for deciding the validity of universally quantified equations in the language N(1,+,*,^). Wilkie, Gurevich, Burris and others give identities that can't be derived from the standard eleven. There's quite a literature about the models where Wilkie's identity fails. But I don't see much about the landscape of true identities (like Wilkie's) aside from an infinite set of Wilkie-type identities that Gurevich shows don't follow from any finite set of such axioms.\n\nWhat is the state of the art? For example, what are the largest known sets of true identities that are provably mutually independent? Are all independent (of the basic eleven) identities of Wilkie-type in some sense?",
+  "lean": "theorem main : ∀ x y z : ℕ,\n    ((1 + x) ^ y + (1 + x + x ^ 2) ^ y) ^ z * ((1 + x ^ 3) ^ z + (1 + x ^ 2 + x ^ 4) ^ z) ^ y =\n      ((1 + x) ^ z + (1 + x + x ^ 2) ^ z) ^ y * ((1 + x ^ 3) ^ y + (1 + x ^ 2 + x ^ 4) ^ y) ^ z",
+  "solution": {
+    "problem_id": "mo-510782",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/37711#proofs/mo-510782.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T19:44:46.280358+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:48:49Z"
+}

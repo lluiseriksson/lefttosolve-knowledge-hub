@@ -1,0 +1,36 @@
+{
+  "id": "mo-513769",
+  "title": "Berger's wreath construction as adjoint to taking cocategories?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/513769",
+  "module": "OMAStatements.S_mo_513769",
+  "file": "statements/mo-513769.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-513769.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is the following an adjuntion?\n$$\\Delta \\wr (-) : Cat^{po} \\rightleftarrows Cat_\\ast^{po} : coCat_*(-)$$\n\nwhere\n\n• $Cat^{po}$ is the category of realized pushout sketches (i.e. an object is a pair $(\\mathcal C, J)$ where $\\mathcal C$ is a small category and $J$ is a set of pushout squares in $C$, a morphism is a functor preserving sending designated pushout squares to designated pushout squares. I think we should also require that any commutative square of identity morphisms is \"designated\".)\n\n• $Cat^{po}_\\ast$ is the category of pointed objects in $Cat^{po}$ (equivalently, it's the coslice category $Cat^{po}_{\\ast / }$ where $\\ast = (\\{pt\\}, \\{const_{pt}\\})$ is the terminal category with the unique pushout square is \"designated\")\n\n• $\\Delta \\wr (-)$ is Clemens Berger's wreath construction, where we take $[0]$ as our pointing.\n\n• $coCat_\\ast(-)$ takes cocategory objects (where a cocategory object is taken to be a cosimplicial objects satisfying coSegal conditions (saying that certain squares are pushouts -- which we require to be among the \"designated\" pushouts)) where the co-object part is constant at the object distinguished by the pointing.\n\nI believe the answer is yes (or …",
+  "lean": "theorem main : Nonempty (deltaWreath ⊣ coCatStar)",
+  "solution": {
+    "problem_id": "mo-513769",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19319#proofs/mo-513769.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:18:53.155919+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:49:05Z"
+}

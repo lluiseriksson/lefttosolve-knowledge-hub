@@ -1,0 +1,37 @@
+{
+  "id": "mo-474186",
+  "title": "Semisimplicity of induced representation of a irreducible representation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/474186",
+  "module": "OMAStatements.S_mo_474186",
+  "file": "statements/mo-474186.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474186.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question occurs when I read this one.\n\nSuppose $k$ is a field of char $0$ (not necessarily complex numbers, in my case it's $\\mathbb Q_p$), and $G$ is a profinite group (in my case, $\\operatorname{Gal}(\\bar{\\mathbb Q}/\\mathbb Q)$), and $H$ is an open subgroup, not necessarily normal. Suppose $V$ is a finite dimensional irreducible $k$-representation of $H$, then I want to ask whether $\\operatorname{Ind}_H^G(V)$ is semisimple?\n\nIn the link above, it's true when $H$ is normal , but I want to remove this condition in char $0$ case, and without normalness, $\\operatorname{Ind}_H^G(V)$ as a $H$-representation will no longer be a direct sum of copies of $V$, which is why the argument there fails.\n\nAny help would be fine.",
+  "lean": "theorem main :\n    ∀ (k : Type u) (G : Type v) (V : Type w)\n      [Field k] [CharZero k]\n      [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n      [CompactSpace G] [TotallyDisconnectedSpace G]\n      [AddCommGroup V] [Module k V] [FiniteDimensional k V]\n      (H : OpenSubgroup G) (ρ : Representation k H V)\n      [ρ.IsIrreducible],\n      (ρ.ind H.toSubgroup.subtype).IsSemisimpleRepresentation",
+  "solution": {
+    "problem_id": "mo-474186",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19309#proofs/mo-474186.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:18:45.890822+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T22:49:09Z"
+}
