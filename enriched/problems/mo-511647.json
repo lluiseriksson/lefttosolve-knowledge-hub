@@ -1,0 +1,37 @@
+{
+  "id": "mo-511647",
+  "title": "Show matrix with a typical form has all eigenvalues being 1's unith root",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/511647",
+  "module": "OMAStatements.S_mo_511647",
+  "file": "statements/mo-511647.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511647.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n$ be an odd positive integer and put\n\n$$\nN=\\binom{n+1}{2}.\n$$\n\nI want to describe a family of integer matrices\n\n$$\nA_n\\in M_N(\\mathbb Z).\n$$\n\nThe rows of $A_n$ are divided into two parts:\n\n$$\nA_n=\n\\begin{pmatrix}\nU_n\\\\\nL_n\n\\end{pmatrix},\n$$\n\nwhere\n\n$$\nU_n\\in M_{\\binom n2\\times N}(\\mathbb Z),\n\\qquad\nL_n\\in M_{n\\times N}(\\mathbb Z).\n$$\n\nThe columns are divided into $n-1$ consecutive blocks of lengths\n\n$$\n\\ell_1=3,\n\\qquad\n\\ell_j=j+1\\quad (2\\leq j\\leq n-1).\n$$\n\nThus\n\n$$\n\\ell_1+\\ell_2+\\cdots+\\ell_{n-1}\n=\n3+3+4+\\cdots+n\n=\n\\binom{n+1}{2}\n=\nN.\n$$\n\nWith respect to this column decomposition, the upper block is\n\n$$\nU_n=\\operatorname{diag}(C_1,C_2,\\ldots,C_{n-1}),\n$$\n\nwhere\n\n$$\nC_1=\n\\begin{pmatrix}\n1&1&1\n\\end{pmatrix},\n$$\n\nand for $2 \\leq j \\leq n-1$,\n\n$$\nC_j=\n\\begin{pmatrix}\n1&1&0&0&\\cdots&0\\\\\n0&0&1&0&\\cdots&0\\\\\n0&0&0&1&\\cdots&0\\\\\n\\vdots&\\vdots&\\vdots&\\vdots&\\ddots&\\vdots\\\\\n0&0&0&0&\\cdots&1\n\\end{pmatrix}\n\\in M_{j\\times (j+1)}(\\mathbb Z).\n$$\n\nEquivalently,\n\n$$\n(C_j)_{ab}\n=\n\\begin{cases}\n1, & a=1,\\ b=1,2,\\\\\n1, & 2\\leq a\\leq j,\\ b=a+1,\\\\\n0, & \\text{otherwise}.\n\\end{cases}\n$$\n\nNow write the lower block as\n\n$$\nL_n=\n\\left[\nL_n^{(1)}\\mid L_n^{(2)}\\mid\\cdots\\mid …",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n → matrix n ^ n = 1",
+  "solution": {
+    "problem_id": "mo-511647",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234984",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T13:55:27.039482+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:01:28Z"
+}

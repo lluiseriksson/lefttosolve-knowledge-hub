@@ -1,0 +1,37 @@
+{
+  "id": "mo-237917",
+  "title": "Banach-Mazur distance from finite-dimensional subspaces of $\\ell_p$ to the Hilbert space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/237917",
+  "module": "OMAStatements.S_mo_237917",
+  "file": "statements/mo-237917.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-237917.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading a paper http://www.math.tamu.edu/~johnson/TF3.4.pdf by Bill Johnson and Andrzej Szankowski and having trouble grasping why \n$d_n(Z_m) \\leq d_n(\\ell_{p_{m+1}} ) = n^{|p_{m+1}-2|}$ in the end of page 13 holds.\n\nHere $d_n(X) = \\sup d(E, \\ell_2^n)$, where $d$ is the Banach-Mazur distance and $\\sup$ is taken over all $n$-dimensional subspaces $E$ of $X$. So, in fact, there are two questions:\n\n1) Why $d_n(\\ell_p) = n^{|p-2|}$?\n\n2) Why $d_n(Z_m) \\leq d_n(\\ell_{p_{m+1}})$? Here $Z_m = \\sum_{i > m} \\oplus_2 \\ell_{p_i}^{k_i}$ with $|p_i - 2| \\leq |p_{m+1} - 2|$ and $k_i \\in \\mathbb N$.\n\nLet me note that it is relatively easy to see that $d_n(\\ell_p^m) = n^{|1/p - 1/2|}$. See, e.g., [Handbook of Banach space geometry, p. 43] for $d(\\ell_p^n, \\ell_2^n) = n^{|1/p - 1/2|}$. (Also Banach-Mazur distance estimate finite-dimensional $\\ell_p$ spaces or Banach-Mazur distance between $\\ell^p$-norms .)",
+  "lean": "theorem main :\n    ∀ (p : ℝ≥0∞) [Fact (1 ≤ p)], p ≠ ∞ → ∀ n : ℕ, 1 ≤ n →\n      dn (lp (fun _ : ℕ => ℝ) p) n = (n : ℝ) ^ |p.toReal - 2|",
+  "solution": {
+    "problem_id": "mo-237917",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/25153#proofs/mo-237917.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T10:50:49.881942+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:01:40Z"
+}

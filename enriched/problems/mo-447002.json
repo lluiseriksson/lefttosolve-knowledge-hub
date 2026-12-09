@@ -1,0 +1,37 @@
+{
+  "id": "mo-447002",
+  "title": "Is there any good methods for writing down basis for laws of groups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/447002",
+  "module": "OMAStatements.S_mo_447002",
+  "file": "statements/mo-447002.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447002.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am wondering if there is a good method to write down a finite equational basis for a finite group.\nEspecially I am wondering if there is a good method in following situations:\n\n• We can write a group as a direct or semidirect product of two groups which finite basis we already know how to write, is there any relationship between the identities of the factors and the big group?\n\n• Can we do it if we have a given finite presentation (generators and relations)\n\n• Group is small, in this case I am wondering if something like gap, magma or sage has a good way of dealing with this problem? I tried looking it up but I didn't find anything and I am not really good at these languages.",
+  "lean": "theorem main :\n    -- 1(a): Exact direct product law characterization\n    (∀ (G H : Grp) (w : Word), HoldsIn (prodGrp G H) w ↔ HoldsIn G w ∧ HoldsIn H w) ∧\n    -- 1(b): Commutator of factor laws holds in direct product\n    (∀ (G H : Grp) (u v : Word), HoldsIn G u → HoldsIn H v →\n      HoldsIn (prodGrp G H) (commWord u v)) ∧\n    -- 1(c): Complete finite equational basis {[x,y]=1, x^(lcm m n)=1} for ℤ/mℤ × ℤ/nℤ\n    (∀ (m n : Nat) (hm : 0 < m) (hn : 0 < n),\n      (∀ w : Word,\n        HoldsIn (prodGrp (zmodGrp m hm) (zmodGrp n hn)) w ↔\n          ∀ i : Nat, (m : Int) ∣ expSum i w ∧ (n : Int) ∣ expSum i w) ∧\n      (∀ K : Grp,\n        HoldsIn K (commWord (.var 0) (.var 1)) →\n        HoldsIn K (powWord (.var 0) (Nat.lcm m n)) →\n        ∀ w : Word, HoldsIn (prodGrp (zmodGrp m hm) (zmodGrp n hn)) w → HoldsIn K w)) ∧\n    -- 1(d): Negative witness — factor laws need not hold in direct product\n    (HoldsIn (zmodGrp 2 (by decide)) (powWord (.var 0) 2) ∧\n     HoldsIn (zmodGrp 3 (by decide)) (powWord (.var 0) 3) ∧\n     ¬ HoldsIn (prodGrp (zmodGrp 2 (by decide)) (zmodGrp 3 (by decide))) (powWord (.var 0) 2) ∧\n     ¬ HoldsIn (prodGrp (zmodGrp 2 (by decide)) (zmodGrp 3 (by decide))) (powWord (.var 0) 3)) ∧\n    -- 2(a): Semidirect product substitution law (Neumann variety product)\n    (∀ (N H : Grp) (φ : GrpAction H N) (u : Word) (σ : Nat → Word),\n      HoldsIn N u → (∀ i : Nat, HoldsIn H (σ i)) →\n      HoldsIn (semidirectGrp N H φ) (substWord u σ)) ∧\n    -- 2(b): Concrete laws of S_3 = ℤ/3ℤ ⋊_inv ℤ/2ℤ\n    (HoldsIn s3Grp (commWord (commWord (.var 0) (.var 1)) (commWord (.var 2) (.var 3))) ∧\n     HoldsIn s3Grp (powWord (.var 0) 6) ∧\n     HoldsIn s3Grp (commWord (powWord (.var 0) 2) (powWord (.var 1) 2))) ∧\n    -- 2(c): Negative witness — semidirect product laws depend on the action\n    (HoldsIn (semidirectGrp (zmodGrp 3 (by decide)) (zmodGrp 2 (by decide))\n        (trivAction (zmodGrp 2 (by decide)) (zmodGrp 3 (by decide))))\n        (commWord (.var 0) (.var 1)) ∧\n     ¬ HoldsIn s3Grp (commWord (.var 0) (.var 1))) ∧\n    -- 3(a): Birkhoff H (quotients) and S (subgroups) preservation\n    ((∀ (G H : Grp) (f : GrpHom G H),\n        (∀ y : H.Carrier, ∃ x : G.Carrier, f.toFun x = y) →\n        ∀ w : Word, HoldsIn G w → HoldsIn H w) ∧\n     (∀ (G H : Grp) (f : GrpHom G H),\n        (∀ x₁ x₂ : G.Carrier, f.toFun x₁ = f.toFun x₂ → x₁ = x₂) →\n        ∀ w : Word, HoldsIn H w → HoldsIn G w)) ∧\n    -- 3(b): Negative witness — defining relation of a generator is not a law\n    (s3Grp.mul (⟨0, by decide⟩, ⟨1, by decide⟩) (⟨0, by decide⟩, ⟨1, by decide⟩) = s3Grp.one ∧\n     ¬ HoldsIn s3Grp (powWord (.var 0) 2))",
+  "solution": {
+    "problem_id": "mo-447002",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235891",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T16:43:23.712851+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:01:49Z"
+}

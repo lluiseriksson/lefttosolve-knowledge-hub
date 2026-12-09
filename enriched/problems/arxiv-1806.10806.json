@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1806.10806",
+  "title": "Alzer Inequality for Hilbert Spaces Operators",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Functional Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1806.10806",
+  "module": "OMAStatements.S_arxiv_1806_10806",
+  "file": "statements/arxiv-1806.10806.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1806.10806.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Also, we state an open problem for an extension of Alzer inequality.\n\nIn this paper, we give the Alzer inequality for Hilbert space operators as follows: Let $A, B$ be two selfadjoint operators on a Hilbert space $\\mathcal H$ such that $0 < A, B \\le \\frac{1}{2}I$, where $I$ is identity operator on $\\mathcal H$. Also, assume that $A \\nabla_λB:=(1-λ)A+λB$ and $A \\sharp_λB:=A^{\\frac{1}{2}}\\left(A^{-\\frac{1}{2}}BA^{-\\frac{1}{2}}\\right)^λA^{\\frac{1}{2}}$ are arithmetic and geometric means of $A, B$, respectively, where $0 < λ< 1$. We show that if $A$ and $B$ are commuting, then $$ B'~\\nabla_λ~A' - B'~\\sharp_λ~A' \\le A~\\nabla_λ~B - A~\\sharp_λ~B\\,, $$ where $A':=I-A$, $B':=I-B$ and $0 < λ\\le \\frac{1}{2}$. Also, we state an open problem for an extension of Alzer inequality.",
+  "lean": "theorem main :\n    ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H],\n      ∀ (a b : H →L[ℂ] H) (as : List (H →L[ℂ] H)),\n        (∀ c ∈ a :: b :: as, positiveForm c ∧ c ≤ (1 / 2 : ℝ) • (1 : H →L[ℂ] H)) →\n        ∀ x : H,\n          form (arithmetic (1 - a) ((b :: as).map fun c => 1 - c)) x -\n              geometricForm (1 - a) ((b :: as).map fun c => 1 - c) x ≤\n            form (arithmetic a (b :: as)) x - geometricForm a (b :: as) x",
+  "solution": {
+    "problem_id": "arxiv-1806.10806",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234287",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-09T12:04:21.771847+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:01:34Z"
+}

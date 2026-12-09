@@ -1,0 +1,36 @@
+{
+  "id": "mo-383246",
+  "title": "What is Ryu-Takayanagi Entanglement Entropy?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/383246",
+  "module": "OMAStatements.S_mo_383246",
+  "file": "statements/mo-383246.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-383246.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question about how to think about the Ryu-Takayanagi entanglement entropy mathematically.\n\nFor simplicity, let's work in the simplified setting of a time-symmetric slice of $AdS_4$ space -- i.e., hyperbolic three space $\\mathbb{H}^3$.\n\nIn this case, if I am understanding things correctly, given a region $A$ in the ideal boundary $\\partial \\mathbb{H}^3$ with boundary $\\gamma=\\partial A$, Ryu-Takayanagi define their entanglement entropy to be the \"area\" of an area minimizing surface, $\\Sigma$, in $\\mathbb{H}^3$ that has asymptotic boundary $\\gamma$.\n\nOf course, this area is infinite so what one looks at is some sort of asymptotic expansion. My understanding of this (based off of papers of Alexakis and Mazzeo) is that this is done via some choice of boundary defining function $b$. Following work of Graham and Witten , this yields an asymptotic expansion for the area\n\n$$\nArea(\\Sigma\\cap \\{ b>\\epsilon\\})=Length(\\gamma)\\epsilon^{-1}+\\mathcal{A}(\\Sigma)+O(\\epsilon)\n$$\nwhere here $\\mathcal{A}(\\Sigma)$ is the renormalized area of $\\Sigma$.\n\nOf course the leading order term depends, in on the choice of boundary defining function (which I believe allows one to fix a metric on the …",
+  "lean": "theorem main : ∀ R ε : ℝ, 0 < R → 0 < ε → ε < R →\n    ∫ p in {p : ℝ × ℝ | p.1 ^ 2 + p.2 ^ 2 < R ^ 2 - ε ^ 2}, areaDensity R p.1 p.2\n      = 2 * Real.pi * R / ε + (-(2 * Real.pi))",
+  "solution": {
+    "problem_id": "mo-383246",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235151",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T14:07:44.057903+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:01:22Z"
+}

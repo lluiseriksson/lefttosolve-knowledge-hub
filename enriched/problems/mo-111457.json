@@ -1,0 +1,37 @@
+{
+  "id": "mo-111457",
+  "title": "Kernel of an \\'etale isogeny of prime degree $\\ell$ between elliptic curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/111457",
+  "module": "OMAStatements.S_mo_111457",
+  "file": "statements/mo-111457.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-111457.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I recently try to read Vatsal's paper ``Multiplicative subgroups of $J_0(N)$ and applications to elliptic curves.'' He seemed to use the following fact freely:\n\n Let $E$ be a semistable elliptic curve defined over $\\mathbb{Q}$, and suppose that $E$ admits a cyclic $\\ell$-isogeny $\\phi : E \\to E'$. Then $\\phi$ is étale if and only if the kernel of $\\phi$ is isomorphic to $\\mathbb{Z}/\\ell\\mathbb{Z}$ as an $\\mathrm{Gal}(\\overline{\\mathbb{Q}}/\\mathbb{Q})$-module.\n\nBecause of the lack of my knowledge about étale isogenies, I cannot figure out the proof of the above fact. In fact, I'm not sure that the statement is even true. If anyone let me know the proof of the above statement, it's very helpful for me to understand Vatsal's paper.\n\nMoreover, I failed to find reasonable references about étale isogenies. Any suggestions about good references will be appreciated.",
+  "lean": "theorem main :\n    ∀ (W W' : WeierstrassCurve ℤ) (ℓ : ℕ),\n      (W.baseChange ℚ).IsElliptic → (W'.baseChange ℚ).IsElliptic →\n      GlobalMinimal W → GlobalMinimal W' → Semistable W → ℓ.Prime →\n      ∀ φ : CyclicIsogeny W W' ℓ,\n        (φ.multiplier = 1 ∨ φ.multiplier = -1) ↔ RationalKernel φ",
+  "solution": {
+    "problem_id": "mo-111457",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/225476",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T13:58:26.58236+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:01:25Z"
+}

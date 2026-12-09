@@ -1,0 +1,37 @@
+{
+  "id": "mo-488761",
+  "title": "Right-bracketed elements of the free Lie algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/488761",
+  "module": "OMAStatements.S_mo_488761",
+  "file": "statements/mo-488761.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488761.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I encountered a problem expanding an element in the free Lie algebra over its Lyndon basis.\nThe element I am considering is naturally expressed as a sum of words on the generators, in which one of them may have multiple occurences. To be more precise, say $\\{x_1,\\ldots,x_m\\}$ is a set of generators\n\n$$\nX = \\sum_{\\ell_1,\\ldots,\\ell_m\\sim \\lambda} C(\\ell_1,\\ldots,\\ell_n)\\,\\,\\,x_{\\ell_1} \\cdots x_{\\ell_m}\n$$\n\nwhere $\\lambda$ is a certain partition : $\\lambda= 1^{k_1}\\cdots n^{k_n}$ and $\\ell_1,\\ldots \\ell_m \\sim \\lambda$ means that there is $k_j$ occurences of $j$ in the sequence $\\ell_1,\\ldots,\\ell_m$.\n\nI already know from Friedrich's criterion that $X$ is a sum of commutators (because the coefficients $C's$ are rather explicit).\n\nSo, what I did was to apply the Dynkin idempotent on $X$ to obtain an expression involving nested right commutators:\n\n$$\nX = \\frac{1}{m}\\sum_{\\ell_1,\\ldots,\\ell_m\\sim \\lambda} C(\\ell_1,\\ldots,\\ell_n)\\,\\,\\,[x_{\\ell_1} \\cdots [x_{\\ell_{m-1}},x_{\\ell_m}]\\cdots]\n$$\n\nI want to eliminate cancellations and expand $X$ further over a Lyndon basis. I have already done some cases but how would I do that in general?",
+  "lean": "theorem main :\n    (∀ (w : Word) (P : Poly), IsLyndonBracket w P →\n      coeff P w = 1 ∧ ∀ u : Word, coeff P u ≠ 0 → u = w ∨ lexLt w u) ∧\n    (∀ (input : List (Word × Int)),\n      (∃ terms : List (Word × Int), IsLyndonExpansion (rightBracketCombo input) terms) ∧\n      (∀ terms₁ terms₂ : List (Word × Int),\n        IsLyndonExpansion (rightBracketCombo input) terms₁ →\n        IsLyndonExpansion (rightBracketCombo input) terms₂ →\n        ∀ w : Word, coeff terms₁ w = coeff terms₂ w)) ∧\n    (∀ (input : List (Word × Int)) (mult : Nat → Nat),\n      (∀ t ∈ input, ∀ a : Nat, t.1.count a = mult a) →\n      ∀ terms : List (Word × Int),\n        IsLyndonExpansion (rightBracketCombo input) terms →\n        ∀ t ∈ terms, ∀ a : Nat, t.1.count a = mult a) ∧\n    (IsLyndonExpansion (rightBracket [0, 0]) [] ∧\n      IsLyndonExpansion (rightBracket [2, 0, 1]) [([0, 1, 2], -1), ([0, 2, 1], -1)])",
+  "solution": {
+    "problem_id": "mo-488761",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235961",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T16:43:29.462695+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:00:55Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "Erdos1157.erdos_1157",
+  "title": "Erdős Problem 1157",
+  "source": "Erdős Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 59,
+  "fame": 62,
+  "points": 57,
+  "ref": "https://www.erdosproblems.com/1157",
+  "module": "FormalConjectures.ErdosProblems.«1157»",
+  "file": "FormalConjectures/ErdosProblems/1157.lean",
+  "line": 43,
+  "proofFile": "proofs/Erdos1157.erdos_1157.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $s,k,r\\geq 2$. Let $\\mathcal{F}$ be the family of all $r$-uniform hypergraphs with $k$ vertices\nand $s$ edges. Determine\n$$\\mathrm{ex}_r(n,\\mathcal{F}).$$",
+  "lean": "theorem erdos_1157 :\n    ∀ r k s : ℕ, 2 ≤ r → 2 ≤ k → 2 ≤ s → ∀ n : ℕ,\n      Hypergraph.configurationExtremalNumber n r k s = erdos_1157.answer n r k s",
+  "solution": {
+    "problem_id": "Erdos1157.erdos_1157",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185601#proofs/Erdos1157.erdos_1157.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-09T15:55:45.283496+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:01:16Z"
+}

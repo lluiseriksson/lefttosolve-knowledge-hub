@@ -1,0 +1,38 @@
+{
+  "id": "Erdos982.erdos_982.R1.H2.R1.H1",
+  "title": null,
+  "source": null,
+  "kind": "step",
+  "category": null,
+  "fields": [],
+  "tags": [],
+  "difficulty": null,
+  "fame": null,
+  "points": 12,
+  "ref": null,
+  "module": "OMAReductions.R_Erdos982_erdos_982_R1_H2_R1",
+  "file": null,
+  "line": null,
+  "proofFile": "proofs/Erdos982.erdos_982.R1.H2.R1.H1.lean",
+  "parent": "Erdos982.erdos_982.R1.H2",
+  "reduction": "Erdos982.erdos_982.R1.H2.R1",
+  "statement": "∀ p : Fin 12 → ℝ², Function.Injective p → IsCcwConvexPolygon p →\n  ∃ v : Fin 12, 6 ≤ {d : ℝ | ∃ j : Fin 12, j ≠ v ∧ d = dist (p v) (p j)}.ncard",
+  "lean": "",
+  "solution": {
+    "problem_id": "Erdos982.erdos_982.R1.H2.R1.H1",
+    "handle": "sprajs",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/96615#closed",
+    "points": 0,
+    "contributors": [
+      "AaronChapman",
+      "jacqueserasmus",
+      "sprajs"
+    ],
+    "created_at": "2026-12-09T16:47:31.800857+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:02:09Z"
+}

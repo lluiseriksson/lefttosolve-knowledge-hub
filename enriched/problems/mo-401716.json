@@ -1,0 +1,36 @@
+{
+  "id": "mo-401716",
+  "title": "On weak Hahn-Banach smoothness",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/401716",
+  "module": "OMAStatements.S_mo_401716",
+  "file": "statements/mo-401716.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401716.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us recall Phelp's property-$U$: A subspace $Y\\subset X$ is said to have property-$U$ if every $y^*\\in Y^*$ has unique norm preserving extension over $X$. $Y$ is\nweak Hahn-Banach smooth if $y^*$ has unique norm preserving extension if it is norm attaining on $S_Y$.\n\nLet $K(\\ell_1), B(\\ell_1)$ represent the spaces of compact and bounded linear operators on $\\ell_1$ respectively. It is known that $K(\\ell_1)$ does not have property-$U$ in $B(\\ell_1)$. One way to see this is $K(\\ell_1)$ has $1\\frac{1}{2}$-ball property but not 2-ball property (see MR0557239 (80m:46019)). A subspace has 2-ball property if and only if it has $1\\frac{1}{2}$-ball property and property-$U$. My question is the following.\n\nIs $K(\\ell_1)$ in $B(\\ell_1)$ a weak Hahn-Banach smooth subspace?",
+  "lean": "theorem main : IsWeakHahnBanachSmooth compactOpsEll1",
+  "solution": {
+    "problem_id": "mo-401716",
+    "handle": "ultrongr",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187793",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T13:55:26.951884+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:01:31Z"
+}

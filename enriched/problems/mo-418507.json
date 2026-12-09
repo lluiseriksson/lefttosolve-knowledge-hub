@@ -1,0 +1,53 @@
+{
+  "id": "mo-418507",
+  "title": "Number of {0,1}-matrices with an even number of 1’s in each row vs in each column",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/418507",
+  "module": "OMAStatements.S_mo_418507",
+  "file": "statements/mo-418507.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418507.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am working on an equation that would be solved if I show the following.\n\nLet $k \\geq l$, and consider the set of $\\{0,1\\}$-matrices of size $k \\times l$ with exactly $i$ 1’s. Consider the subset $\\mathcal{A}_i$ of such matrices with an even number of 1’s in each row, and consider the subset $\\mathcal{B}_i$ of such matrices with an even number of 1’s in each column. If $i \\leq k \\lfloor \\frac{l}{2} \\rfloor - 1$, then $|\\mathcal{A}_i| \\leq |\\mathcal{B}_i|$.\n\nIs it an already known result? If yes, I have not found it in the litterature. If not, I’ll try to work on a proof!\n\nEDIT The strategy written in the comment is great. I can come up with a solution using these generating functions. This gives a numerical solution. Is there exists a proof using an injection from $\\mathcal{A}_i$ to $\\mathcal{B}_i$?",
+  "lean": "theorem main : ∀ k l i : ℕ, l ≤ k → i + 1 ≤ k * (l / 2) →\n    (A k l i).card ≤ (B k l i).card",
+  "solution": {
+    "problem_id": "mo-418507",
+    "handle": "rodolfoquint",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110781",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T16:53:18.763608+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-418507.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ k i : ℕ, 2 ≤ k → Even i → i + 1 ≤ k → (A k 2 i).card ≤ (B k 2 i).card"
+    },
+    {
+      "id": "mo-418507.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ k l i : ℕ, 3 ≤ l → l ≤ k → Even i → i + 1 ≤ k * (l / 2) →\n  (A k l i).card ≤ (B k l i).card"
+    }
+  ],
+  "enriched_utc": "2026-12-09T17:01:51Z"
+}

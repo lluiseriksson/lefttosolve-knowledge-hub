@@ -1,0 +1,36 @@
+{
+  "id": "mo-369698",
+  "title": "Quotient of a Lie algebra by a subalgebra - what is it?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/369698",
+  "module": "OMAStatements.S_mo_369698",
+  "file": "statements/mo-369698.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369698.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Cross-posting from math.SE (asked there 20 days ago).\n\nThe quotient $G/H$ of a group $G$ by its subgroup $H$ has a $G$-action - every transitive $G$-set is of this form.\n\nHowever, the quotient space $\\mathfrak g/\\mathfrak h$ of a Lie algebra $\\mathfrak g$ by its subalgebra $\\mathfrak h$ is just a vector space. By analogy with the group case, I am trying to figure out whether it is still \"special\" in some way.\n\nIf $\\mathfrak g$ is the Lie algebra of a Lie group or an algebraic group $G$ with some representation $V$, and $\\mathfrak h$ is the Lie algebra of the stabilizer $H=G^v$ of some vector $v\\in V$, then there is a way to identify the tangent space of the orbit $Gv$ at $v$ with the space $\\mathfrak gv=\\{gv\\mid g\\in\\mathfrak g\\}$, so that the surjective map $\\mathfrak g\\twoheadrightarrow\\mathfrak gv$ sending $g$ to $gv$ has kernel $\\mathfrak h$. Note that although $\\mathfrak g$ acts on $V$, the subspace $\\mathfrak gv$ is not in general closed under the $\\mathfrak g$-action (and does not in general contain $v$).\n\nSo one possibility to relate spaces $\\mathfrak g/\\mathfrak h$ to quotients like $G/H$ would be to ask whether there exists a $\\mathfrak g$-representation $V$ and a vector …",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] (g : Type v) [LieRing g] [LieAlgebra k g]\n      (h : LieSubalgebra k g),\n      ∃ (V : Type (max u v)) (_ : AddCommGroup V) (_ : Module k V)\n        (_ : LieRingModule g V) (_ : LieModule k g V) (v : V),\n        (∀ x : g, x ∈ h ↔ ⁅x, v⁆ = 0) ∧\n        ∃ e : (g ⧸ h.toSubmodule) ≃ₗ[k]\n            LinearMap.range\n              ({ toFun := fun x : g => ⁅x, v⁆\n                 map_add' := fun x y => add_lie x y v\n                 map_smul' := fun r x => smul_lie r x v } : g →ₗ[k] V),\n          ∀ x : g, (e (Submodule.Quotient.mk x) : V) = ⁅x, v⁆",
+  "solution": {
+    "problem_id": "mo-369698",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25182#proofs/mo-369698.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T10:51:23.270258+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:01:37Z"
+}

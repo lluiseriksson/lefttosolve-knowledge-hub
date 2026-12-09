@@ -1,0 +1,36 @@
+{
+  "id": "Erdos319.erdos_319",
+  "title": "Erdős Problem 319",
+  "source": "Erdős Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 59,
+  "fame": 62,
+  "points": 59,
+  "ref": "https://www.erdosproblems.com/319",
+  "module": "FormalConjectures.ErdosProblems.«319»",
+  "file": "FormalConjectures/ErdosProblems/319.lean",
+  "line": 47,
+  "proofFile": "proofs/Erdos319.erdos_319.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is the size of the largest $A\\subseteq\\{1, \\dots, N\\}$ such that there is a function\n$\\delta : A \\to \\{-1, 1\\}$ such that\n$$\n  \\sum_{n\\in A} \\frac{\\delta n}{n} = 0\n$$\nand\n$$\n  \\sum_{n\\in A'}\\frac{\\delta n}{n} \\neq 0\n$$\nfor all non-empty $A'\\subsetneq A$.",
+  "lean": "theorem erdos_319 (N : ℕ) : IsGreatest\n    { #A | (A) (_ : A ⊆ Finset.Icc 1 N)\n      (_ : ∃ δ : ℕ → ℤˣ, ∑ n ∈ A, (δ n : ℚ) / n = 0 ∧\n        ∀ A' ⊂ A, A'.Nonempty → ∑ n ∈ A', (δ n : ℚ) / n ≠ 0) }\n    (erdos_319.answer N)",
+  "solution": {
+    "problem_id": "Erdos319.erdos_319",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185601#proofs/Erdos319.erdos_319.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-09T15:55:52.184894+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T17:01:10Z"
+}
