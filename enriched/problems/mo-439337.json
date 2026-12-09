@@ -1,0 +1,36 @@
+{
+  "id": "mo-439337",
+  "title": "Cubic lattice representation of a solid torus knot using the surface as a boundary",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/439337",
+  "module": "OMAStatements.S_mo_439337",
+  "file": "statements/mo-439337.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-439337.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For physics simulation reasons, I would like to respresent a solid torus knot as a collection of integer points sat on a cubic lattice.\n\nIf I were to do this using a sphere, I would do this by saying any point in the sphere must satisfy\n\n$\\sqrt{(x-x_c)^2 + (y-y_c)^2 + (z-z_c)^2} \\leq r$\n\nHowever, I now need to do this for a trefoil (and ideally any torus knot).\n\nTo generate the surface of a solid trefoil, I emulated the technique used in this question.\n\nBriefly, I find the normal and binormal of the torus knot, then construct the equation\n\n$r(\\theta,\\alpha) = \\gamma(\\theta) + c \\sin(\\alpha)\\hat{\\textbf{n}}(\\theta) + c \\cos(\\alpha)\\hat{\\textbf{b}}_n(\\theta)$\n\nwhere $\\gamma(\\theta)$ is the path of the torus knot using the linked parameterisation, and c is the radius of the \"rope\". If I understand this correctly, this gives me the surface of a solid torus.\n\nHowever, I now need to determine if a given coordinate on my cubic lattice exists inside the knot, so I can construct the solid volume. At this point I reach the limits of my mathematical knowledge.\n\nIn this question it is suggested this can be achieved by the Stokes-Carten theorem. However, after having sat down and looked at how …",
+  "lean": "theorem main : ∀ (γ γ' : ℝ → E) (c : ℝ), 0 < c → Function.Periodic γ 1 → (∀ t : ℝ, HasDerivAt γ (γ' t) t) → solidTube γ γ' c = distanceTube γ c",
+  "solution": {
+    "problem_id": "mo-439337",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "deepseek-v4.1-flash",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18452#proofs/mo-439337.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T00:56:04.814376+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:54:41Z"
+}

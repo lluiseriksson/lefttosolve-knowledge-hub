@@ -1,0 +1,36 @@
+{
+  "id": "mo-482264",
+  "title": "Cone avoidance and $\\Pi^0_1$-classes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/482264",
+  "module": "OMAStatements.S_mo_482264",
+  "file": "statements/mo-482264.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-482264.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $X \\subseteq 2^{\\omega}$ is nonempty and $\\Pi^0_1$ relative to $a$. Assume $c_0 \\nleq_T b_0 \\oplus a$ and $c_1 \\nleq_T b_1 \\oplus a$. Must there exist some $y \\in X$ such that $c_i \\nleq_T b_i \\oplus y$ for $i = 0, 1$? All I know is that this is true if $b_0 = b_1$.",
+  "lean": "theorem main :\n    ∀ (X : Set (ℕ → Bool)) (a c₀ b₀ c₁ b₁ : ℕ → Bool),\n    (X.Nonempty →\n      (Pi01Relative a X →\n        (¬ TuringReducible c₀ (oracleJoin b₀ a) →\n          (¬ TuringReducible c₁ (oracleJoin b₁ a) →\n            ∃ y ∈ X,\n              (¬ TuringReducible c₀ (oracleJoin b₀ y)) ∧\n              (¬ TuringReducible c₁ (oracleJoin b₁ y))))))",
+  "solution": {
+    "problem_id": "mo-482264",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high); gpt-6.2-sol (medium)",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19802#proofs/mo-482264.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T00:56:42.550384+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:54:22Z"
+}

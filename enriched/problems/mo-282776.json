@@ -1,0 +1,36 @@
+{
+  "id": "mo-282776",
+  "title": "Generalized rational form",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/282776",
+  "module": "OMAStatements.S_mo_282776",
+  "file": "statements/mo-282776.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282776.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix a field $k$. It is well known that any square matrix is similar to a block-diagonal matrix such that every block is of the following form: $1$ in the subdiagonal, a bunch of numbers in the last column of the block and $0$ everywhere else.\n\nI am curious about the following: what if instead of allowing conjugation by arbitrary matrices, we allow only conjugation by those of the form\n\n\\begin{pmatrix} P & Q \\\\ 0 & R \\end{pmatrix}\n\nwhere $P$ and $R$ are invertible square matrices, and $P$ is $r\\times r$, for some fixed $r\\leq n$? What are the normal forms in this case? What \"dimension\" does the space of normal forms have? (e.g., for the rational form, we need $n$ parameters to describe all normal forms)",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k],\n      (∀ r s : ℕ, 1 ≤ r → 1 ≤ s →\n        Module.finrank k (LinearMap.ker (adParabolic k r s (subdiagJordan k (r + s)))) = 1 ∧\n        Module.finrank k (LinearMap.range (adParabolic k r s (subdiagJordan k (r + s)))) +\n          (r * s + 1) = (r + s) * (r + s)) ∧\n      (∀ (r : ℕ) (A B C D : Matrix (Fin r) (Fin r) k), IsUnit C →\n        ∃ B' D' : Matrix (Fin r) (Fin r) k,\n          IsParabolicConj (Matrix.fromBlocks A B C D) (Matrix.fromBlocks 0 B' 1 D')) ∧\n      (∀ (r : ℕ) (B₁ D₁ B₂ D₂ : Matrix (Fin r) (Fin r) k),\n        IsParabolicConj (Matrix.fromBlocks 0 B₁ 1 D₁) (Matrix.fromBlocks 0 B₂ 1 D₂) ↔\n          ∃ P : (Matrix (Fin r) (Fin r) k)ˣ,\n            (P : Matrix (Fin r) (Fin r) k) * B₁ = B₂ * (P : Matrix (Fin r) (Fin r) k) ∧\n            (P : Matrix (Fin r) (Fin r) k) * D₁ = D₂ * (P : Matrix (Fin r) (Fin r) k)) ∧\n      (∀ M : Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) k,\n        ∃! nf : ParabolicNormalForm2 k, IsParabolicConj M nf.toMatrix)",
+  "solution": {
+    "problem_id": "mo-282776",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232574",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:41:26.424534+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:54:12Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-236353",
+  "title": "Compressing a hypersurface on the sphere",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/236353",
+  "module": "OMAStatements.S_mo_236353",
+  "file": "statements/mo-236353.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236353.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M^n$ be a compact, connected, orientable hypersurface of the unit sphere $S^{n+1} \\subset \\mathbb{R}^{n+2}$. Suppose $M$ is contained in the northern hemisphere $S_+^{n+1}$ and has nonzero principal curvatures everywhere, i.e., has nonzero gaussian curvature everywhere. It seems to me that if we compress $M$ somehow in the direction of the north pole, its principal curvatures will, in absolute value, get arbitrarily large. \n\nIs it true? If so, is there a way to show it without explicitly exhibiting a map $S_+^{n+1} \\to S_+^{n+1}$ that does the job? Instead of compressing $M$ towards the north pole, let us think more generally; is it true that there exists a diffeomorphic copy of $M$ in $S_+^{n+1}$ having prinicipal curvatures say, in absolute value bigger than 1?\n\nThanks for your help and thoughts!",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (M : Type u) [TopologicalSpace M] [ChartedSpace (Euc n) M]\n    [IsManifold 𝓘(ℝ, Euc n) ∞ M] [CompactSpace M] [ConnectedSpace M]\n    (f : NorthernHypersurface n M),\n    (∀ x k, IsPrincipalCurvature f x k → k ≠ 0) →\n    ∃ g : NorthernHypersurface n M, ∀ x k, IsPrincipalCurvature g x k → 1 < |k|",
+  "solution": {
+    "problem_id": "mo-236353",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230221",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T00:46:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:54:56Z"
+}

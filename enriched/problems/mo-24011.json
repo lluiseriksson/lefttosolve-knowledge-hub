@@ -1,0 +1,36 @@
+{
+  "id": "mo-24011",
+  "title": "Obstruction against the existence of a splitting in a fibered category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/24011",
+  "module": "OMAStatements.S_mo_24011",
+  "file": "statements/mo-24011.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-24011.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a bit imprecise, but reading about fibered categories and the existence of splittings, the following question came into my mind: \n\nIs there a way to define, for a given fibered category ${\\mathcal F}\\to{\\mathcal C}$, an \"obstruction\" against the existence of a splitting, i.e. a cleavage compatible with identities and compositions?\n\nEven in the case of a fibered category associated to a surjective group homomorphism $G\\to Q$ this is not clear to me; here, the question amounts to asking if there is some group cohomological obstruction against the existence of a splitting $Q\\to G$.",
+  "lean": "theorem main :\n    (∀ (F C : SmallCat) (p : CatFunctor F C) (K : ClovenFibration F C p)\n      {W X Y : C.Obj} (z : F.Obj)\n      (h : C.Hom Y (p.obj z)) (g : C.Hom X Y) (f : C.Hom W X),\n      let z1 := K.pull z h\n      let h1 : C.Hom X (p.obj z1) := (K.pull_proj z h).symm ▸ g\n      let z2 := K.pull z1 h1\n      let f2 : C.Hom W (p.obj z2) := (K.pull_proj z1 h1).symm ▸ f\n      let z3 := K.pull z2 f2\n      let gh : C.Hom X (p.obj z) := C.comp h g\n      let zgh := K.pull z gh\n      let fgh : C.Hom W (p.obj zgh) := (K.pull_proj z gh).symm ▸ f\n      let z3' := K.pull zgh fgh\n      let gf : C.Hom W Y := C.comp g f\n      let gf1 : C.Hom W (p.obj z1) := (K.pull_proj z h).symm ▸ gf\n      let z3'' := K.pull z1 gf1\n      let hgf : C.Hom W (p.obj z) := C.comp h gf\n      let ztot := K.pull z hgf\n      ∃ (α_hg : F.Hom z2 zgh) (α_hg_f : F.Hom z3' ztot)\n        (α_gf : F.Hom z3 z3'') (α_h_gf : F.Hom z3'' ztot)\n        (pull_f_αhg : F.Hom z3 z3'),\n        HEq (p.map α_hg) (C.id X) ∧\n        HEq (p.map α_hg_f) (C.id W) ∧\n        HEq (p.map α_gf) (C.id W) ∧\n        HEq (p.map α_h_gf) (C.id W) ∧\n        HEq (p.map pull_f_αhg) (C.id W) ∧\n        F.comp (K.lift z gh) α_hg = F.comp (K.lift z h) (K.lift z1 h1) ∧\n        F.comp (K.lift z hgf) α_hg_f = F.comp (K.lift z gh) (K.lift zgh fgh) ∧\n        F.comp (K.lift z1 gf1) α_gf = F.comp (K.lift z1 h1) (K.lift z2 f2) ∧\n        F.comp (K.lift z hgf) α_h_gf = F.comp (K.lift z h) (K.lift z1 gf1) ∧\n        F.comp (K.lift zgh fgh) pull_f_αhg = F.comp α_hg (K.lift z2 f2) ∧\n        F.comp α_hg_f pull_f_αhg = F.comp α_h_gf α_gf) ∧\n    (∀ (A : AbGrp) (G Q : Grp) (E : AbelianGrpExt A G Q),\n      ∃ c : Q.Carrier → Q.Carrier → A.Carrier,\n        (∀ q₁ q₂, G.mul (E.sec q₁) (E.sec q₂) = G.mul (E.incl (c q₁ q₂)) (E.sec (Q.mul q₁ q₂))) ∧\n        IsTwoCocycle E c ∧\n        (HasSplitting E ↔ IsTwoCoboundary E c)) ∧\n    (∃ E : AbelianGrpExt z2Ab z4Grp z2Grp, ¬ HasSplitting E)",
+  "solution": {
+    "problem_id": "mo-24011",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232510",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T05:41:25.013376+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:54:17Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-140363",
+  "title": "Push-out and non-reduced schemes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/140363",
+  "module": "OMAStatements.S_mo_140363",
+  "file": "statements/mo-140363.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-140363.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a non-reduced scheme. Denote by $X_\\mathrm{red}$ the reduced scheme associated to $X$. Assume further that $X_\\mathrm{red}$ is smooth. Let $Z$ be a reduced scheme and $f:X_\\mathrm{red} \\to Z$ be a proper morphism. Does there exist a push-out of $X$ and $Z$ along $X_\\mathrm{red}$? In other words does there exist a scheme $W$ along with morphisms from $X, Z$ to $W$ such that $$\\begin{array}{lcr} X_\\mathrm{red}&\\to&X\\\\ \\downarrow & \\square &\\downarrow\\\\ Z &\\to &W\\end{array}$$is a Cartesian diagram and $W$ satisfies the universal property of push-out?",
+  "lean": "theorem main :\n    ∀ (X : Scheme.{u}) (x : X ⟶ complexBase) (_ : ¬ IsReduced X),\n      let Xred := X.nilradical.subscheme\n      let i : Xred ⟶ X := X.nilradical.subschemeι\n      ∀ (_ : Smooth (i ≫ x)) (Z : Scheme.{u}) (z : Z ⟶ complexBase)\n        (_ : IsReduced Z) (f : Xred ⟶ Z) (_ : f ≫ z = i ≫ x) (_ : IsProper f),\n        ∃ (W : Scheme.{u}) (j : X ⟶ W) (g : Z ⟶ W),\n          IsPullback i f j g ∧ IsPushout i f j g",
+  "solution": {
+    "problem_id": "mo-140363",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high); gpt-6.2-sol (medium)",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19737#proofs/mo-140363.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T00:56:16.546244+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:54:36Z"
+}

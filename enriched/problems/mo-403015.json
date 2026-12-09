@@ -1,0 +1,36 @@
+{
+  "id": "mo-403015",
+  "title": "What is the initial semiring category with a (commutative) semiring?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/403015",
+  "module": "OMAStatements.S_mo_403015",
+  "file": "statements/mo-403015.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403015.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that\n\n• The biinitial monoidal category with a monoid is given by the augmented simplex category together with the monoid $([0],\\sigma^{0}_{0},\\delta^{0}_{0})$ there.\n\n• The biinitial symmetric monoidal category with a commutative monoid is given by the pair $(\\mathsf{FinSets},*)$ consisting of the category of finite sets and morphisms between them equipped with the coproduct as the monoidal structure, and the triple\n$(*,*\\coprod*\\to*,\\emptyset\\to*)$ with $*$ the punctual set as the\ncommutative monoid.\n\nThere's a natural notion of a semiring object in a semiring category. Do we know what, if it exists, is the biinitial semiring category with a (commutative) semiring object?",
+  "lean": "theorem main :\n    (∀ (C : CocartesianCat) (X : C.Obj), Nonempty (FinSetFunctor C X)) ∧\n    (∀ (m : Nat) (S : CommSemiringData), Nonempty (FreeCSHom m S ≃ (Fin m → S.carrier))) ∧\n    (∀ (S : CommSemiringData), ∃! _ : LawvereCSModel S, True)",
+  "solution": {
+    "problem_id": "mo-403015",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232520",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T05:41:25.018511+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:54:14Z"
+}

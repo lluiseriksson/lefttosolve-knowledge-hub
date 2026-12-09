@@ -1,0 +1,36 @@
+{
+  "id": "mo-449685",
+  "title": "Excess function and mean curvature",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/449685",
+  "module": "OMAStatements.S_mo_449685",
+  "file": "statements/mo-449685.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449685.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm reading Savin's lecture notes on nonlocal minimal surfaces (available here) and he defines what he calls the excess function of a smooth set $E$ with $0\\in\\partial E$ by$$e(r)=\\frac{\\int_{\\partial B_r}\\chi_{E^c}-\\chi_{E}\\:d\\sigma}{r^{n-1}}.$$\n(I'm saying what he calls because there is a different notion of excess used in Geometric Measure Theory and I'm not suer whether they coincide or not.)\n\nThen he claims that $$e(r)=c_nHr+o(r^2),\\quad\\text{as }r\\rightarrow0$$ where $H$ is the mean curvature of $E$ at $0$ with respect to the inner normal and I can't figure out why this formula is true, rigorously or heurisitaclly.\n\nI tried doing a Taylor expnasion of $e$ around 0 which gives $$e(r)=re'(0)+O(r^2),\\quad\\text{as }r\\rightarrow0.$$\n\nNow, there may be a typo in the notes so that the little $o$ is actually a big $O$, I don't know but if we believe that's the case we wind up with having to prove something like $$e'(0)=c_nH.$$ If we change variables we have that $$e'(0)=\\frac{d}{dr}\\left.\\left(\\int_{\\partial B_1}\\chi_{E^c}(r\\sigma)-\\chi_{E}(r\\sigma)\\:d\\sigma\\right)\\right|_{r=0}$$ and, formally using the Divergence Theorem we have $$\\frac{d}{dr}\\left(\\int_{\\partial …",
+  "lean": "theorem main :\n    ∀ d : ℕ, 1 ≤ d →\n      ∃ c : ℝ, 0 < c ∧\n        ∀ (E : Set (Space (d + 1))), IsSmoothSet E → (0 : Space (d + 1)) ∈ frontier E →\n          ∀ chart : InnerGraph E 0,\n            (fun r : ℝ => excess E r - c * meanCurvature chart * r)\n              =o[𝓝[Set.Ioi 0] (0 : ℝ)] (fun r : ℝ => r ^ 2)",
+  "solution": {
+    "problem_id": "mo-449685",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232499",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T05:46:16.484321+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:54:07Z"
+}

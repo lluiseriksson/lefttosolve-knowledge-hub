@@ -1,0 +1,37 @@
+{
+  "id": "mo-468114",
+  "title": "What is this quotient of the free product?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/468114",
+  "module": "OMAStatements.S_mo_468114",
+  "file": "statements/mo-468114.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-468114.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Previously asked at MSE. The construction here can generalize to arbitrary algebras (in the sense of universal algebra) in the same signature with the only needed tweak being the replacement of \"word\" with \"term\" appropriately; I've phrased this question for groups since I think it's most likely to be known in this setting, but I'm really interested in the universal algebraic version.\n\nI've started thinking about a particular \"equation-preserving\" quotient of the free product of groups (or more generally, coproduct of appropriate algebraic structures). Let $\\mathcal{G},\\mathcal{H}$ be groups with disjoint underlying sets $G,H$ respectively. Say that a pair of $G\\sqcup H$-words $w(g_1,...,g_m,h_1,...,h_n)$ and $v(g_1,...,g_m,h_1,...,h_n)$ are linked iff we have both $$\\mathcal{G}\\models \\forall x_1,...,x_n[w(g_1,...,g_m, x_1,...,x_n)=v(g_1,...,g_m, x_1,...,x_n)]$$ and $$\\mathcal{H}\\models\\forall x_1,...,x_m[w(x_1,...,x_m, h_1,...,h_n)=v(x_1,...,x_m,h_1,...,h_n).$$\n\nFor example, if $g\\in Z(\\mathcal{G})$ and $h\\in Z(\\mathcal{H})$ then $gh$ and $hg$ are linked. Linkage gives rise to a congruence $\\sim$ on the free product $\\mathcal{G}*\\mathcal{H}$, namely the transitive closure of the …",
+  "lean": "theorem main :\n    ∀ (G H : SmallGroup),\n      ∃ (S : SmallGroup) (hS : S.Carrier = StarCarrier G H),\n        ∃ (ι₁ : GroupHom G S) (ι₂ : GroupHom H S) (Φ : GroupHom S (prodGroup G H)),\n          (∀ g, hS ▸ ι₁.toFun g = starMk (.inl g)) ∧\n          (∀ h, hS ▸ ι₂.toFun h = starMk (.inr h)) ∧\n          (∀ σ : GroupHom H G, ∃ e : GroupHom S G,\n            (∀ g, e.toFun (ι₁.toFun g) = g) ∧ (∀ h, e.toFun (ι₂.toFun h) = σ.toFun h)) ∧\n          (∀ τ : GroupHom G H, ∃ e : GroupHom S H,\n            (∀ g, e.toFun (ι₁.toFun g) = τ.toFun g) ∧ (∀ h, e.toFun (ι₂.toFun h) = h)) ∧\n          Function.Injective ι₁.toFun ∧\n          Function.Injective ι₂.toFun ∧\n          Function.Surjective Φ.toFun ∧\n          (∀ g, Φ.toFun (ι₁.toFun g) = (g, H.one)) ∧\n          (∀ h, Φ.toFun (ι₂.toFun h) = (G.one, h)) ∧\n          (∀ g h, IsCentral G g → IsCentral H h →\n            S.mul (ι₁.toFun g) (ι₂.toFun h) = S.mul (ι₂.toFun h) (ι₁.toFun g)) ∧\n          (∀ g₁ g₂ h₁ h₂, IsCentral G g₁ → IsCentral G g₂ → IsCentral H h₁ → IsCentral H h₂ →\n            S.mul (S.mul (ι₁.toFun g₁) (ι₂.toFun h₁)) (S.mul (ι₁.toFun g₂) (ι₂.toFun h₂)) =\n              S.mul (ι₁.toFun (G.mul g₁ g₂)) (ι₂.toFun (H.mul h₁ h₂))) ∧\n          (∀ g₁ g₂ h₁ h₂,\n            S.mul (ι₁.toFun g₁) (ι₂.toFun h₁) = S.mul (ι₁.toFun g₂) (ι₂.toFun h₂) →\n              g₁ = g₂ ∧ h₁ = h₂) ∧\n          ((∀ a b, G.mul a b = G.mul b a) → (∀ a b, H.mul a b = H.mul b a) →\n            Function.Bijective Φ.toFun)",
+  "solution": {
+    "problem_id": "mo-468114",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232522",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:41:24.880498+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:53:59Z"
+}

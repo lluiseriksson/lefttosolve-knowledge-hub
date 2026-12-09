@@ -1,0 +1,36 @@
+{
+  "id": "mo-469031",
+  "title": "Isbell duality for monoids and groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/469031",
+  "module": "OMAStatements.S_mo_469031",
+  "file": "statements/mo-469031.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-469031.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Isbell Duality\n\n$\\newcommand{\\IsbellSpec}{\\mathsf{Spec}}\\newcommand{\\IsbellO}{\\mathsf{O}}\\newcommand{\\Sets}{\\mathsf{Sets}}\\newcommand{\\rmL}{\\mathrm{L}}\\newcommand{\\rmR}{\\mathrm{R}}\\newcommand{\\B}{\\mathrm{B}}\\newcommand{\\Nat}{\\mathrm{Nat}}$The Yoneda lemma states that, given a presheaf $\\mathcal{F}$ on a category $\\mathcal{C}$ and a copresheaf $F$ on $\\mathcal{C}$, we have\n\\begin{align*}\n\\mathcal{F}(A) &\\cong \\Nat(h_{A},\\mathcal{F}),\\\\\nF(A) &\\cong \\Nat(h^{A},F),\n\\end{align*}\nnaturally in $A\\in\\mathrm{Obj}(\\mathcal{C})$.\n\nIsbell duality then arises by considering instead the assignments $A\\mapsto\\Nat(\\mathcal{F},h_{A})$ and $A\\mapsto\\Nat(F,h^{A})$, which define functors\n\nleading to the Isbell conjugacy adjunction\n\n$$(\\IsbellO\\dashv\\IsbellSpec)\\colon\\mkern9mu\\mathsf{PSh}(\\mathcal{C})\\rightleftarrows\\mathsf{CoPSh}(\\mathcal{C})^\\mathsf{op}.$$\n\nThis adjunction comes with a unit and counit having components of the form\n\\begin{align*}\n\\eta_{\\mathcal{F}}&\\colon\\mathcal{F}\\to[\\IsbellSpec\\circ\\IsbellO](\\mathcal{F}),\\\\\n\\epsilon_{F}&\\colon[\\IsbellO\\circ\\IsbellSpec](F)\\to F,\n\\end{align*}\nand a presheaf $\\mathcal{F}$ is called Isbell self-dual if $\\eta_\\mathcal{F}$ is an isomorphism, with a …",
+  "lean": "theorem main :\n    (∀ (M : Mon) (X : LeftAct M) (Y : RightAct M),\n      Nonempty (RightHom Y (isbellO M X) ≃ LeftHom X (isbellSpec M Y))) ∧\n    (∀ (M : Mon) (e : M.Carrier), M.mul e e = e →\n      IsIsbellSelfDual M (idemLeftAct M e)) ∧\n    (∀ (G : Grp) (X : LeftAct G.toMon),\n      (∃ (x : X.Carrier) (g : G.Carrier), g ≠ G.one ∧ X.act g x = x) →\n      (isbellO G.toMon X).Carrier → False) ∧\n    (IsIsbellSelfDual z2Grp.toMon (trivLeftAct z2Grp.toMon Unit) ∧\n      ¬ IsIsbellSelfDual z2Grp.toMon (trivLeftAct z2Grp.toMon Bool))",
+  "solution": {
+    "problem_id": "mo-469031",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232525",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:41:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:53:54Z"
+}

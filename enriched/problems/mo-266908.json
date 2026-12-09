@@ -1,0 +1,36 @@
+{
+  "id": "mo-266908",
+  "title": "Every category is a localization of a concrete one?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/266908",
+  "module": "OMAStatements.S_mo_266908",
+  "file": "statements/mo-266908.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266908.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\require{AMScd}$Kučera, JPAA 1971 shows the remarkable result that every category is a quotient of a concrete one:\n\n Given a category $\\cal K$ there is a category $\\check{\\mathcal{K}}$ which is concrete and endowed with a (super-highly non unique) congruence $\\sim$ such that the category having the same objects of $\\check{\\mathcal{K}}$ and $\\hom_{\\check{\\mathcal{K}}}(K_1, K_2)/\\!\\!\\sim$ as sets of morphisms is equivalent (in fact isomorphic) to $\\cal K$.\n\nGiven that a particular example of a congruence is the homotopy relation on the cofibrant-fibrant objects of a model category, it seems natural to wonder if there is a finer result that classifies which categories are localization of concrete ones.\n\nIf I'm not wrong it is fairly easy to show that the class $\\mathcal{W}_\\sim$ of arrows in $\\check{\\mathcal{K}}$ defined by\n$$\n\\Big\\{\nf\\mid \\exists g,g' : (fg\\sim 1) \\land (g'f\\sim 1)\n\\Big\\}\n$$\nis a 2-out-of-6 class. Then it seems natural to consider the localization $\\check{\\mathcal{K}}[\\mathcal{W}_\\sim^{-1}]$ and to consider the span\n$$\n\\begin{CD}\n\\check{\\mathcal{K}} @>>> \\check{\\mathcal{K}}[\\mathcal{W}_\\sim^{-1}] \\\\\n@VVV \\\\\n\\mathcal K\n\\end{CD}\n$$\nwhich seems to be canonically[1] …",
+  "lean": "theorem main :\n    ∀ (K : SmallHomCat),\n      ∃ (D : SmallHomCat) (W : ∀ X Y : D.Obj, D.Hom X Y → Prop) (Q : Functor D K),\n        IsConcrete D ∧ IsLocalization W Q",
+  "solution": {
+    "problem_id": "mo-266908",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232513",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:46:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:54:04Z"
+}

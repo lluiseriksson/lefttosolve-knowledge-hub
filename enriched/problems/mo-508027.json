@@ -1,0 +1,36 @@
+{
+  "id": "mo-508027",
+  "title": "Iglesias-Zemmour's definition of dimension of a diffeological space \"incorrect\"?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/508027",
+  "module": "OMAStatements.S_mo_508027",
+  "file": "statements/mo-508027.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-508027.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator{\\D}{\\mathcal{D}}\\DeclareMathOperator{\\F}{\\mathcal{F}}\\DeclareMathOperator{\\Gen}{Gen}\\DeclareMathOperator{\\Param}{Param}$\nIn Iglesias-Zemmour's book \"Diffeology\" in 1.78 the dimension of a diffeological space $(X,\\D)$ is defined as\n$$\\dim(X,\\D) = \\inf_{\\F \\in \\Gen(\\D)} \\dim(\\F)$$\nwhere $\\Gen(\\D) = \\{\\F \\in \\Param(X) \\ | \\ \\langle \\F\\rangle = \\D\\}$ and where\n$$\\dim (\\F) = \\sup_{F \\in \\F} \\dim(F).$$\nIf $F = \\emptyset$ it is $\\dim(F) := -1$ and if $\\F = \\emptyset$ it is $\\dim(\\F) := -1$ in 1.77 of the book.\nBut this is a problem:\n\nThis means $\\dim(X,\\D_\\circ(X)) = -1$ for the discrete diffeology $\\D_\\circ(X)$ because $\\D_\\circ(X) = \\langle \\emptyset \\rangle = \\langle \\{\\emptyset\\}\\rangle$ and hence $\\dim(X,\\D_\\circ(X)) \\leq \\dim(\\emptyset) = \\dim(\\{\\emptyset\\}) = -1$. But one clearly wants $\\dim(X,\\D_\\circ(X)) = 0$ (1.81 in the book) and also $\\dim(\\mathbb{R}^0) = 0$ which would otherwise be $-1$ by the above. Also the proofs of 1.81 (dimension zero spaces are the discrete ones) and in the case $n= 0$ of 1.80 fail (1.80: dimension of real domains).\n\nSo, is this definition above \"incorrect\"? Should one exclude the case $\\F \\subseteq \\{\\emptyset\\}$ above to …",
+  "lean": "theorem main : ∀ (X : Type*) [Nonempty X],\n    IsDiffeology (discreteDiffeology X) ∧\n    literalDim (discreteDiffeology X) = ((-1 : ℤ) : WithTop ℤ) ∧\n    correctedDim (discreteDiffeology X) = ((0 : ℤ) : WithTop ℤ) ∧\n    (∀ (D : Set (Plot X)), IsDiffeology D →\n      (correctedDim D = ((0 : ℤ) : WithTop ℤ) ↔ D = discreteDiffeology X))",
+  "solution": {
+    "problem_id": "mo-508027",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "deepseek-v4.1-flash",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18455#proofs/mo-508027.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T00:56:07.913368+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:54:38Z"
+}

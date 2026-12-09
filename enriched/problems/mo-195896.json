@@ -1,0 +1,37 @@
+{
+  "id": "mo-195896",
+  "title": "On the decay of correlations of an ergodic sequence over the set $X_{0}=0$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/195896",
+  "module": "OMAStatements.S_mo_195896",
+  "file": "statements/mo-195896.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-195896.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following question arose while I was trying to explore possible further extensions of a CLT by Liverani which I mentioned here already (see this link, I can tell you more details upon request). It seems to be of a very technical nature but an answer is important to connect Liverani's (extended) theorem with very recent results on limit theorems.\n\nSo, let $T:\\Omega\\to \\Omega$ be an ergodic, invertible transformation on a probability space $(\\Omega,\\mathcal{F},P)$ and let $\\mathcal{F}_{0}\\subset \\mathcal{F}$ be a sigma field satisfying $\\mathcal{F}_{0}\\subset T^{-1}\\mathcal{F_{0}}:=\\{T^{-1}A:A\\in\\mathcal{F}_{0}\\}$, so that $(\\mathcal{F}_{n})_{n\\in\\mathbb{Z}}$ given by $\\mathcal{F}_{n}:=T^{-n}\\mathcal{F}_{0}$ defines an increasing filtration of sigma fields contained in $\\mathcal{F}$.\n\nDenote by $E_{0}:L^{2}_{P}\\to L^{2}_{P}$ the conditional expectation with respect to $\\mathcal{F}_{0}$ and (also by) $T:L^{2}_{P}\\to L^{2}_{P}$ the Koopman operator $TX:=X\\circ T$. By $E_{0}T^{k}$ we denote the composition of the operators $E_{0}$ and $T^{k}$ (where, of course, $T^{k}$ is $T$ composed with itself $k$ times). The question is the following: do you know an example of a …",
+  "lean": "theorem main :\n    ∀ (Ω : Type*) (G m : MeasurableSpace Ω) (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (T : Ω ≃ᵐ Ω) (f : Ω → ℝ),\n      G ≤ m → Measurable[G,G] T.symm → Ergodic T μ → Measurable[G] f → Integrable f μ →\n      let V := forecast μ G T f\n      ((∃ B : Set Ω, MeasurableSet[G] B ∧ 0 < μ B ∧\n          ∀ x ∈ B, converges (fun n => V n x)) →\n        ∀ᵐ x ∂μ, converges (fun n => V n x)) ∧\n      ((∀ᵐ x ∂μ, converges (fun n => f x * V n x)) →\n        ∀ᵐ x ∂μ, converges (fun n => V n x))",
+  "solution": {
+    "problem_id": "mo-195896",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230216",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T00:46:37.224505+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:54:49Z"
+}

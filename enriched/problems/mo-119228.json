@@ -1,0 +1,37 @@
+{
+  "id": "mo-119228",
+  "title": "The normalizer a maximal compact subgroup of a semi-simple Lie group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/119228",
+  "module": "OMAStatements.S_mo_119228",
+  "file": "statements/mo-119228.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-119228.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a semi-simple real Lie group such that $|\\pi_0(G)|<\\infty$ and let $K$ be a maximal compact subgroup of $G$. \n\nQ1: How does one prove that $N_G(K)=K$?\n\nSo I know a nice (and low-tech) proof of this result in the special case where $G=SL_n(\\mathbf{R})$. Let\n$K=SO_n(\\mathbf{R})$ (a maximal compact). Then the associated symmetric space of $G$, namely, $D=G/K$ can be thought of as the set of positive definite symmetric matrices of determinant $1$ (which is the same thing as the set of positive definite quadratic forms of determinant $1$). Now let\n$Q_K(x)\\in D$ be the standard quadratic form with isotropy group equal to $O_n(\\mathbf{R})$ (inside the full group $GL_n(\\mathbf{R})$). Then if $g\\in N_G(K)$, we see directly that the isotropy group of $Q_K(g^{-1}x)$ has to contain $SO_n(\\mathbf{R})$ and therefore has to be equal to $O_n(\\mathbf{R})$. However, if two non degenerate quadratic forms in characteristic zero have the same isotropy group then they they differ by a non-zero scalar (see this link for a proof). Since the determinant of $g$ is equal to $1$ then the scalar has to be $1$. Thus $Q_K(x)=Q_K(g^{-1}x)$ and therefore\n$g\\in K$.\n\nQ2: Is it possible to generalize the …",
+  "lean": "theorem main :\n    ∀ {n : ℕ} {G : Type*} [Group G] [TopologicalSpace G]\n      [T2Space G] [SecondCountableTopology G]\n      [ChartedSpace (EuclideanSpace ℝ (Fin n)) G]\n      [LieGroup 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ G],\n      HasSemisimpleLieAlgebra n G → Finite (ConnectedComponents G) →\n      ∀ K : Subgroup G, IsCompact (K : Set G) →\n        (∀ L : Subgroup G, IsCompact (L : Set G) → K ≤ L → L = K) →\n        Subgroup.normalizer (K : Set G) = K",
+  "solution": {
+    "problem_id": "mo-119228",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232587",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:41:24.988834+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:53:52Z"
+}

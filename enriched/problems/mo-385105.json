@@ -1,0 +1,36 @@
+{
+  "id": "mo-385105",
+  "title": "Transversal intersection with linear subspaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/385105",
+  "module": "OMAStatements.S_mo_385105",
+  "file": "statements/mo-385105.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385105.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us work over an algebraically closed field $K$. If $X\\subset \\mathbb{P}^n$ is a closed subset of dimension $r$, then there should exist a linear subspace $L\\subset \\mathbb{P}^n$ of dimension $n-r$ such that $X\\cap L=\\{x_1,\\ldots,x_k\\}$ is finite, and such that for each $i\\in \\{1,\\ldots,k\\}$ the tangent spaces of $X$ and $L$ at $x_i$ intersect only at $0$ (or at $x_i$ if you look at the projective tangent spaces, embedded in $\\mathbb{P}^n$).\n\nIs there an easy proof of this existence?\n\nOver $K=\\mathbb{C}$, in Mumford, Algebraic Geometry, Complex Algebraic Geometry, Theorem 5.1, not only the existence is claimed, but also the fact that the number $k$ is constant (equal to the degree of $X$, either as a definition, or as a theorem, depending on how you define the degree). The fact that $k$ is constant is explained in a long proof, and the existence is proven by taking a linear subspace $L'\\subset \\mathbb{P}^n$ of dimension $n-r-1$, projecting from $L'$ and taking a point of $\\mathbb{P}^r$ over which the projection is smooth. However, the fact that the projection $X\\dashrightarrow \\mathbb{P}^r$ is smooth on a general point of $\\mathbb{P}^r$ is claimed without any argument. Why is …",
+  "lean": "theorem main :\n    ∀ (K : Type*) [Field K] [IsAlgClosed K] (n : ℕ),\n      letI := projectiveZariskiTopology K n\n      ∀ (X : Set (Projectivization K (Fin (n + 1) → K))) (r : ℕ),\n        ((IsClosed X ∧ topologicalKrullDim ↥X = ((r : ℕ∞) : WithBot ℕ∞)) →\n          ∃ L : Projectivization.Subspace K (Fin (n + 1) → K),\n            (∃ d : ℕ, r + d = n ∧ Module.finrank K ↥(L.submodule) = d + 1) ∧\n            (X ∩ (L : Set _)).Finite ∧\n            ∀ p, (p ∈ X ∩ (L : Set _) →\n              projectiveTangentSpace X p ∩ (L : Set _) = {p}))",
+  "solution": {
+    "problem_id": "mo-385105",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high); gpt-6.2-sol (medium)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19774#proofs/mo-385105.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T00:56:27.438659+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:54:30Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2212.03571",
+  "title": "Minimum algebraic connectivity and maximum diameter: Aldous--Fill and Guiduli--Mohar conjectures",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2212.03571",
+  "module": "OMAStatements.S_arxiv_2212_03571",
+  "file": "statements/arxiv-2212.03571.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2212.03571.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that $d$-regular graphs (or graphs with $δ=d$) that have asymptotically smallest $μ$, should have asymptotically maximum diameter.\n\nAldous and Fill (2002) conjectured that the maximum relaxation time for the random walk on a connected regular graph with $n$ vertices is $(1+o(1)) \\frac{3n^{2}}{2π^{2}}$. A conjecture by Guiduli and Mohar (1996) predicts the structure of graphs whose algebraic connectivity $μ$ is the smallest among all connected graphs whose minimum degree $δ$ is a given $d$. We prove that this conjecture implies the Aldous--Fill conjecture for odd $d$. We pose another conjecture on the structure of $d$-regular graphs with minimum $μ$, and show that this also implies the Aldous--Fill conjecture for even $d$. In the literature, it has been noted empirically that graphs with small $μ$ tend to have a large diameter. In this regard, Guiduli (1996) asked if the cubic graphs with maximum diameter have algebraic connectivity smaller than all others. Motivated by these, we investigate the interplay between the graphs with maximum diameter and those with minimum algebraic connectivity. We show that the answer to Guiduli problem in its general form, that is for $d$-regular graphs for every $d\\ge 3$ is negative. We aim to develop an asymptotic formulation of the problem. It is proven that $d$-regular graphs for …",
+  "lean": "theorem main :\n    Filter.Tendsto (fun n : ℕ => sSup (relaxTimes n) / (3 * (n : ℝ) ^ 2 / (2 * Real.pi ^ 2)))\n      Filter.atTop (nhds 1)",
+  "solution": {
+    "problem_id": "arxiv-2212.03571",
+    "handle": "dynamicwebpaige",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230085",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-09T00:46:33.229348+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:54:51Z"
+}

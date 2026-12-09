@@ -1,0 +1,36 @@
+{
+  "id": "mo-430454",
+  "title": "Cartier divisor that is not a difference of two effective Cartier divisors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/430454",
+  "module": "OMAStatements.S_mo_430454",
+  "file": "statements/mo-430454.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-430454.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Note: There are already several related questions, without any definite answer.\n\nI want to find an example of a Noetherian integral scheme $X$ which contains a Cartier divisor that is not linearly equivalent to a difference of two effective Cartier divisors. It will be great if $X$ is a variety.\n\nThis stack project exercise suggests a proper variety that is not projective. However, I cannot prove why this is a counterexample. It is not hard to show that $X$ does not have any nontrivial effective Cartier divisor. Hence it is enough to find an example of a nontrivial Cartier divisor, or a nontrivial line bundle, on $X$, but it is hard to construct such an example.",
+  "lean": "theorem main :\n    ∃ X : Scheme.{u}, AlgebraicGeometry.IsNoetherian X ∧\n      ∃ _ : IsIntegral X, ∃ D : CartierDivisor X,\n        ¬ (∃ E F : CartierDivisor X,\n          IsEffective X E ∧ IsEffective X F ∧ IsLinearlyEquivalentToDifference X D E F)",
+  "solution": {
+    "problem_id": "mo-430454",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high); gpt-6.2-sol (medium)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19790#proofs/mo-430454.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T00:56:35.016221+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:54:27Z"
+}

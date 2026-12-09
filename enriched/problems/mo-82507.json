@@ -1,0 +1,37 @@
+{
+  "id": "mo-82507",
+  "title": "Local cartesian closedness in the category of compactly generated spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/82507",
+  "module": "OMAStatements.S_mo_82507",
+  "file": "statements/mo-82507.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-82507.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "According the the nLab, the category of compactly generated (CG) spaces is not locally cartesian closed.\nSo if $A$ is a CG space and $C$ a CG space above $A$, $C$ may not be exponentiable.\n\nWhat if we require that $C$ is fibrant over $A$?\n\nIf $C\\to A$ is a (Serre) fibration, is $C$ exponentiable in the category of CG spaces above $A$?",
+  "lean": "theorem main : ∀ (A C : CompactlyGenerated.{u, u}) (f : C ⟶ A),\n    (IsSerreFibration f → IsExponentiableInSlice (Over.mk f))",
+  "solution": {
+    "problem_id": "mo-82507",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high); gpt-6.2-sol (medium)",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19813#proofs/mo-82507.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T00:56:46.569366+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:54:19Z"
+}

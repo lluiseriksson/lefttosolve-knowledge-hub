@@ -1,0 +1,37 @@
+{
+  "id": "mo-377149",
+  "title": "etale locally infinitesimal lifting property",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/377149",
+  "module": "OMAStatements.S_mo_377149",
+  "file": "statements/mo-377149.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377149.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a morphism $X\\rightarrow Y$ of qcqs schemes, one has the usual notion of formal smoothness which says that for a pair $(R,I)$ with $I^2=0$, if there is a point $y\\in Y(R)$ such that $y_{\\vert R/I}$ lifts to a point $x\\in X(R/I)$, then one has a lift in $X(R)$.\n\nOne can ask for a weaker property where we say that the lift exists only after an étale cover $Spec(R')\\rightarrow Spec(R)$.\nDo we get an equivalent notion? In the stacks project, Tag. 049R suggests that the answer is yes (and even for fppf topology) but there are no proof.",
+  "lean": "theorem main : ∀ (X Y : Scheme.{u}) [CompactSpace X] [QuasiSeparatedSpace X]\n    [CompactSpace Y] [QuasiSeparatedSpace Y] (f : X ⟶ Y),\n    (GlobalSquareZeroLifting f ↔ EtaleLocalSquareZeroLifting f)",
+  "solution": {
+    "problem_id": "mo-377149",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high); gpt-6.2-sol (medium)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19770#proofs/mo-377149.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T00:56:24.45705+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:54:32Z"
+}

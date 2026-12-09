@@ -1,0 +1,36 @@
+{
+  "id": "mo-187683",
+  "title": "Limits in Span(Vec)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/187683",
+  "module": "OMAStatements.S_mo_187683",
+  "file": "statements/mo-187683.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-187683.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let Vec be the category of real vector spaces and linear maps. Let Span(Vec) be the bicategory of correspondences between real vector spaces. I am trying to understand lax limits in Span(Vec). What kind of diagrams in Span(Vec) have lax limits?\n\nA related question is asked below, but I am hoping this case has a clear answer.\n\nLimits in span categories",
+  "lean": "theorem main :\n    (∀ (K : FieldData) (T : Vec K), IsEmpty (CatEquiv (spanHomCat (zeroVec K) T) unitCat)) ∧\n    (∀ (K : FieldData) (V₁ V₂ P : Vec K),\n      IsEmpty (CatEquiv (spanHomCat (zeroVec K) P)\n        (prodCat (spanHomCat (zeroVec K) V₁) (spanHomCat (zeroVec K) V₂)))) ∧\n    (∀ (K : FieldData) (W V : Vec K),\n      (∃ T : VecSpan W V, ∀ S : VecSpan W V, ∃ f : VecSpanHom S T, ∀ g, g = f) ∧\n      (∀ S₁ S₂ : VecSpan W V, ∃ (P : VecSpan W V) (π₁ : VecSpanHom P S₁) (π₂ : VecSpanHom P S₂),\n        ∀ (X : VecSpan W V) (f₁ : VecSpanHom X S₁) (f₂ : VecSpanHom X S₂),\n          ∃ u : VecSpanHom X P,\n            VecSpanHom.comp π₁ u = f₁ ∧ VecSpanHom.comp π₂ u = f₂ ∧\n            ∀ u', VecSpanHom.comp π₁ u' = f₁ → VecSpanHom.comp π₂ u' = f₂ → u' = u) ∧\n      (∀ (S₁ S₂ : VecSpan W V) (f g : VecSpanHom S₁ S₂),\n        ∃ (E : VecSpan W V) (e : VecSpanHom E S₁),\n          VecSpanHom.comp f e = VecSpanHom.comp g e ∧\n          ∀ (X : VecSpan W V) (h : VecSpanHom X S₁),\n            VecSpanHom.comp f h = VecSpanHom.comp g h →\n            ∃ u : VecSpanHom X E, VecSpanHom.comp e u = h ∧\n              ∀ u', VecSpanHom.comp e u' = h → u' = u))",
+  "solution": {
+    "problem_id": "mo-187683",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232575",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:41:25.809654+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:55:04Z"
+}

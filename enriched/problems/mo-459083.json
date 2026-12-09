@@ -1,0 +1,37 @@
+{
+  "id": "mo-459083",
+  "title": "Regular solids and $\\mathbb{Z}_5$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/459083",
+  "module": "OMAStatements.S_mo_459083",
+  "file": "statements/mo-459083.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459083.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The mapping from the regular solids to $\\mathbb{Z}_5$ given by the number of faces in the solid mod 5, interestingly, is a bijection. Any geometers or algebraists know if there is a significant reason for this? I mean, the fact that it is a possibility (i.e. that there are exactly 5 regular solids) is a well known proof, but why is this particular mapping bijective? Just seems too much of a coincidence.\n\nIts been 40 years since I understood the proof in grad school, and it's long since gone from my memory - perhaps this fact is even buried in the proof? Any grad students fresh off understanding the proof?\n\nFollowing on comments below, more generally in $\\mathbb{R}^n$, if there are $k$ regular polytopes, and we look at the mapping from these regular polytopes to $\\mathbb{Z}_k$ given by $f|k$ ($f$ modulo $k$) where $f$ is the number of faces in the polytope, then (if comments below are correct), the mapping is a bijection iff $n=3|6$ or $n=5|6$. And so the question is, is there a deep reason for this?",
+  "lean": "theorem main : ∀ n : ℕ, 3 ≤ n →\n    (Function.Bijective (fun i : Fin (numPolytopes n) => ((facets n i : ℕ) : ZMod (numPolytopes n)))\n      ↔ (n % 6 = 3 ∨ n % 6 = 5))",
+  "solution": {
+    "problem_id": "mo-459083",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232622",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:46:20.81979+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:55:01Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-351992",
+  "title": "Monoidal structure in which oplax monoidal functors correspond to monoid objects",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/351992",
+  "module": "OMAStatements.S_mo_351992",
+  "file": "statements/mo-351992.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-351992.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$$\n\\def\\cat#1{{\\mathbf{#1}}}\n\\def\\opcat#1{{\\mathbf{#1}^{\\mathrm{op}}}}\n$$\nA symmetric lax monoidal functor $F : \\cat{C} \\rightarrow \\cat{D}$ between monoidal categories $(\\cat{C}, \\otimes, I)$, $(\\cat{D}, \\oplus, J)$ is a functor equipped with coherence maps:\n\n$$\n\\phi_{A,B} : F A \\oplus F B \\rightarrow_{\\cat{D}} F (A \\otimes B)\n$$\n\nand\n\n$$\n\\phi : J \\rightarrow_{\\cat{D}} F I\n$$\n\nsuch that an associativity diagram, two unit diagrams, and a symmetry diagram involving the natural isomorphisms of the monoidal structures commute.\n\nIt turns out these four diagrams correspond precisely to the diagrams of a commutative monoid object in a particular symmetric monoidal category. More precisely, given a self-enriched monoidal category $(\\cat{D}, \\oplus, J)$, and a $\\cat{D}$-enriched monoidal category $(\\cat{C}, \\otimes, I)$, the functor category $[\\cat{C}, \\cat{D}]$ inherits a symmetric monoidal structure known as Day convolution.\n\nThe tensor $\\oplus_{\\mathrm{Day}} : [\\cat{C}, \\cat{D}] \\times [\\cat{C}, \\cat{D}] \\rightarrow [\\cat{C}, \\cat{D}]$ is given by:\n\n$$\nF \\oplus_{\\mathrm{Day}} G = c \\mapsto \\int\\limits^{a, b \\in \\cat{C}} (a \\otimes b \\rightarrow_{\\cat{C}} c) \\oplus F a \\oplus G …",
+  "lean": "theorem main :\n    (∀ (C : MonoidalCat) (H F G : SetFunctor C.toSmallCat),\n      Nonempty (SetNatTrans H (coDay F G) ≃ OplaxBimap H F G)) ∧\n    (∀ (C : MonoidalCat) (F : SetFunctor C.toSmallCat),\n      Nonempty (CoDayComonoid F ≃ SetOplaxMonoidal F)) ∧\n    (∀ (C D : MonoidalCat) (F : CatFunctor C.toSmallCat D.toSmallCat),\n      Nonempty (OplaxMonoidal F ≃ LaxMonoidal (C := C.op) (D := D.op) F.op))",
+  "solution": {
+    "problem_id": "mo-351992",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232517",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T05:46:16.048012+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:54:09Z"
+}

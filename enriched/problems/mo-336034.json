@@ -1,0 +1,36 @@
+{
+  "id": "mo-336034",
+  "title": "Variously pointed closed sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/336034",
+  "module": "OMAStatements.S_mo_336034",
+  "file": "statements/mo-336034.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-336034.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A tree $A\\subseteq \\omega^{<\\omega}$ - possibly with dead ends - is pointed iff every path $p\\in[A]$ has $p\\ge_TA$. This lifts to two distinct notions of pointedness for closed sets in Baire space: \n\n• A closed $S\\subseteq \\omega^\\omega$ is pointable if there is some pointed $A$ with $S=[A]$.\n\n• A closed $S\\subseteq \\omega^\\omega$ is pre-pointable if for each $p\\in S$ there is some tree $A_p\\subseteq\\omega^{<\\omega}$ with $p\\ge_TA_p$ and $[A_p]=S$.\n\nThese definitions also make sense for closed sets in Cantor space.\n\nNow it's not hard to whip up a closed set in Baire space which is pre-pointable but not pointable ; however, the only argument I have at the moment breaks down for Cantor space. (Specifically, the set in Baire space we get has two elements, but in Cantor space compactness implies that pointed = pre-pointed for finite sets.) So my question is:\n\n Is there a closed set in Cantor space which is pre-pointable but not pointable?",
+  "lean": "theorem main : ∃ S : Set (ℕ → Bool), IsClosed S ∧ PrePointable S ∧ ¬ Pointable S",
+  "solution": {
+    "problem_id": "mo-336034",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "gemini-3-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/53163#proofs/mo-336034.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T00:50:08.822219+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:54:43Z"
+}

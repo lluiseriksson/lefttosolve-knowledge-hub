@@ -1,0 +1,36 @@
+{
+  "id": "mo-447342",
+  "title": "Maximum principle for poly-harmonic equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/447342",
+  "module": "OMAStatements.S_mo_447342",
+  "file": "statements/mo-447342.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447342.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $u_1\\geq 0$ and $u_1\\neq 0$, and satisfies\n$$-\\Delta u_1=|u_1|^{\\frac{4}{n-2}} u_1\\quad \\text { on }\\, \\mathbb{R}^n,\\quad n\\geq 3,$$\nit follows from maximum principle that $u_1>0$. My question is: if $u_1\\geq 0$ and $u_1\\neq 0$, and satisfies poly-harmonic equations$$(-\\Delta)^m u_1=|u_1|^{\\frac{4m}{n-2m}} u_1\\quad \\text { on }\\, \\mathbb{R}^n,\\quad n>2m, \\quad m \\geq 1, \\mathbb{N}_+,$$\ncan we obtain $u_1>0$ like the case $m=1$？",
+  "lean": "theorem main :\n    ∀ (n m : ℕ),\n      ((2 * m < n ∧ 1 ≤ m) →\n        ∀ u : EuclideanSpace ℝ (Fin n) → ℝ,\n          (((∀ x, 0 ≤ u x) ∧\n            u ≠ 0 ∧\n            ContDiff ℝ (2 * m : ℕ) u ∧\n            (∀ x,\n              ((fun v : EuclideanSpace ℝ (Fin n) → ℝ => -(Δ v))^[m]) u x =\n                Real.rpow |u x| (4 * (m : ℝ) / ((n : ℝ) - 2 * (m : ℝ))) * u x)) →\n            (∀ x, 0 < u x)))",
+  "solution": {
+    "problem_id": "mo-447342",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high); gpt-6.2-sol (medium)",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19792#proofs/mo-447342.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T00:56:38.101521+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:54:25Z"
+}
