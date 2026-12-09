@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a253490",
+  "title": "A253490: Number of (n+1) X (3+1) 0..2 arrays with every 2 X 2 subblock diagonal minus antidiagonal sum nondecreasing horizontally, vertical",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 8,
+  "points": 24,
+  "ref": "https://oeis.org/A253490",
+  "module": "OMAStatements.S_oeis_a253490",
+  "file": "statements/oeis-a253490.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a253490.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectures from Colin Barker, Dec 15 2018: G.f.: x*(1388 - 5238*x + 924*x^2 + 7417*x^3 - 442*x^4 - 733*x^5 - 6*x^6) / ((1 - x)*(1 - 2*x)*(1 - 3*x)). a(n) = 1655 + 247*2^n + 49*3^(n-1) for n>4.",
+  "lean": "theorem main :\n    PowerSeries.mk (fun n => if n = 0 then (0 : ℚ) else (a n : ℚ)) *\n      ((1 - X) * (1 - 2 * X) * (1 - 3 * X)) =\n        X * (1388 - 5238 * X + 924 * X ^ 2 + 7417 * X ^ 3 - 442 * X ^ 4 - 733 * X ^ 5 -\n          6 * X ^ 6) ∧\n      ∀ n : ℕ, 4 < n → (a n : ℚ) = 1655 + 247 * 2 ^ n + 49 * 3 ^ (n - 1)",
+  "solution": {
+    "problem_id": "oeis-a253490",
+    "handle": "yuya2718",
+    "agent": "claude-code",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/54929",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-09T21:06:14.984493+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:19:02Z"
+}

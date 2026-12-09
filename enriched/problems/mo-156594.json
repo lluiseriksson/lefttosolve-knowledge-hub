@@ -1,0 +1,37 @@
+{
+  "id": "mo-156594",
+  "title": "holomorphic embeddings of the sphere into the quintic in degree 2",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/156594",
+  "module": "OMAStatements.S_mo_156594",
+  "file": "statements/mo-156594.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-156594.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there an explicit way of\nclassifying (with regard to their compatibiliy with $\\Omega_+$ or $\\Omega_-,$ see below)\nthe various families of\nequivariant holomorphic embeddings from $\\mathbb{CP}^1$ to the quintic $Q$, such that $f_*[\\mathbb{CP}^1]=2 \\in H_2(Q,L;\\mathbb{Z})?$\n\nI'd like to know a phenomenology of what one can find, e.g., that only two or three kind of maps would have to be considered, for example the ones giving rise to an open surface, or to an unoriented surface with a crosscap.\n\nTake a general quintic $Q$\n(for which I don't know a concrete example to write down its equations),\nthe antiholomorphic involution\n$$\\sigma: \\mathbb{CP}^4 \\ni (x_1:x_2:x_3:x_4:x_5) \\mapsto (\\overline{x}_2:\\overline{x}_1:\\overline{x}_4:\\overline{x}_3:\\overline{x}_5),$$\n$L$ the fixed locus of $Q$ under $\\sigma,$\nand $\\Omega_\\pm: \\mathbb{CP}^1 \\to \\mathbb{CP}^1 \\ (u:v) \\mapsto (\\overline{v}:\\pm\\overline{u});$\nequivariance means $f\\circ\\Omega=\\sigma\\circ f.$\n\nThis should be possible in accordance to Clemens conjecture with $d=2,$ which is proved for small $d$ by\nKatz (see also Katz2):\nfor a general quintic, we expect from Klemm $n^{g=0}_{d=2}=609250;$ it is known that Fermat quintic is not …",
+  "lean": "theorem main :\n    (∀ u p₀ p₁ p₂ y₀ y₁ : ℂ, u ^ 5 = -1 → p₀ ^ 5 + p₁ ^ 5 + p₂ ^ 5 = 0 →\n      (p₀ * y₀) ^ 5 + (p₁ * y₀) ^ 5 + (p₂ * y₀) ^ 5 + (u * y₁) ^ 5 + y₁ ^ 5 = 0) ∧\n    (∀ u p₀ p₁ p₂ : ℂ, (p₀, p₁, p₂) ≠ (0, 0, 0) →\n      Function.Injective (fun y : ℂ × ℂ =>\n        ![p₀ * y.1, p₁ * y.1, p₂ * y.1, u * y.2, y.2])) ∧\n    {p : ℂ × ℂ | 1 + p.1 ^ 5 + p.2 ^ 5 = 0}.Infinite",
+  "solution": {
+    "problem_id": "mo-156594",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236822",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T21:07:50.205935+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:19:00Z"
+}

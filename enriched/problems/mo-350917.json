@@ -1,0 +1,36 @@
+{
+  "id": "mo-350917",
+  "title": "Non-algebraic representations of $\\text{SL}_n(\\mathbb{R})$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/350917",
+  "module": "OMAStatements.S_mo_350917",
+  "file": "statements/mo-350917.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350917.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is easily stated: are all continuous finite-dimensional real representations of $\\text{SL}_n(\\mathbb{R})$ algebraic representations?\n\nThis is false if you drop the word \"continuous\" (e.g. using noncontinuous field automorphisms of $\\mathbb{R}$).\n\nIt is also false if you work with $\\text{GL}_n(\\mathbb{R})$ instead of $\\text{SL}_n(\\mathbb{R})$. For instance, there are many examples in the answers to this question. However, all of the continuous examples there use the determinant in some way, so they don't give examples of non-algebraic representations of $\\text{SL}_n(\\mathbb{R})$.",
+  "lean": "theorem main : ∀ (n m : ℕ) (ρ : SpecialLinearGroup (Fin n) ℝ →* GL (Fin m) ℝ),\n    Continuous (fun g : SpecialLinearGroup (Fin n) ℝ => ((ρ g : GL (Fin m) ℝ) : Matrix (Fin m) (Fin m) ℝ)) →\n    ∀ i j : Fin m, ∃ P : MvPolynomial (Fin n × Fin n) ℝ,\n      ∀ g : SpecialLinearGroup (Fin n) ℝ,\n        ((ρ g : GL (Fin m) ℝ) : Matrix (Fin m) (Fin m) ℝ) i j =\n          MvPolynomial.eval (fun p : Fin n × Fin n => (g : Matrix (Fin n) (Fin n) ℝ) p.1 p.2) P",
+  "solution": {
+    "problem_id": "mo-350917",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187088#proofs/mo-350917.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T13:28:09.226555+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:19:18Z"
+}

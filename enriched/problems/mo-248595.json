@@ -1,0 +1,37 @@
+{
+  "id": "mo-248595",
+  "title": "Are Kähler differentials the same as one-forms for compact manifolds?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/248595",
+  "module": "OMAStatements.S_mo_248595",
+  "file": "statements/mo-248595.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-248595.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a manifold and let $A = \\mathcal{C}^\\infty(M)$ be the ring of smooth real-valued functions.\n\nAn old posting asks about the relationship of Kähler differentials and ordinary differential forms. While it's clear from the universal properties that there is a surjective $A$-module homomorphism map $\\Omega^1_{A/\\mathbb{R}} \\to T^*(M)$, it is not necessarily an isomorphism. A counterexample for $M = \\mathbb{R}$ is given as $\\mathrm{d}e^x \\neq e^x \\mathrm{d}x$ in $\\Omega^1_{A /\\mathbb{R}}$.\n\nHowever, it's equally clear, e.g. by this argument, that they they have the same evaluations; if $P$ is a point and we consider the homomorphism $A \\to \\mathbb{R} : f \\mapsto f(P)$, then\n$$ \\mathbb{R} \\otimes_A \\Omega^1_{A / \\mathbb{R}} \\cong T_P^*M $$\nas vector spaces.\n\nI interpret David Speyer's proof of the above counterexample as considering the evaluations at one of the hyperreal-valued \"points at infinity\", which has many nonstandard scalars, and for these, $\\mathrm{d}r$ is not forced to be zero, so you can make weird things happen\n\nIf $M$ is a compact manifold, however, then there are no points at infinity; all of the points are real-valued points. In this case, do we have an …",
+  "lean": "theorem main : ∃ (f F G : A) (g : ℝ → ℝ), ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) g ∧\n    (∀ t, (F : ℝ → ℝ) t = g ((f : ℝ → ℝ) t)) ∧ (∀ t, (G : ℝ → ℝ) t = deriv g ((f : ℝ → ℝ) t)) ∧\n    KaehlerDifferential.D ℝ A F ≠ G • KaehlerDifferential.D ℝ A f",
+  "solution": {
+    "problem_id": "mo-248595",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234892",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T13:02:28.383016+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:19:26Z"
+}

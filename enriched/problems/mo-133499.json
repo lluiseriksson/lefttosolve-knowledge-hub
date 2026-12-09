@@ -1,0 +1,36 @@
+{
+  "id": "mo-133499",
+  "title": "Completion versus henselization.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/133499",
+  "module": "OMAStatements.S_mo_133499",
+  "file": "statements/mo-133499.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-133499.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a normal local ring $(R,m)$ over complex number field C, consider the henselization $R^h$ \nand the completion $\\widehat{R}$.\n\nQuestion: Is $R^h$ algebraically closed in $\\widehat{R}$? \n\nI think this is true generally for normal local ring over Dedekind domain or generally \nexcellent ring $S$ of dimension 1. Please teach me. \n\nPierre MATSUMI",
+  "lean": "theorem main :\n    ∀ (R : Type u) [CommRing R] [IsLocalRing R] [IsDomain R]\n      [IsIntegrallyClosed R] [Algebra ℂ R]\n      (H : Type u) [CommRing H] [HenselianLocalRing H] (i : R →+* H),\n    IsHenselization i →\n    ∃ j : H →+* Completion R,\n      IsLocalHom j ∧ j.comp i = algebraMap R (Completion R) ∧\n      Function.Injective j ∧\n      (letI : Algebra H (Completion R) := j.toAlgebra\n       ∀ x : Completion R, IsAlgebraic H x → x ∈ Set.range j)",
+  "solution": {
+    "problem_id": "mo-133499",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/32300#proofs/mo-133499.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T13:41:51.07596+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:19:12Z"
+}

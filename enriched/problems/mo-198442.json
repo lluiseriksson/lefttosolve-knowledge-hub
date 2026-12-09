@@ -1,0 +1,36 @@
+{
+  "id": "mo-198442",
+  "title": "Proof of Pollard's inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/198442",
+  "module": "OMAStatements.S_mo_198442",
+  "file": "statements/mo-198442.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-198442.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A, B \\subseteq \\mathbb{Z}_p$, $p$ prime, $|B| \\leq |A|$.\n\nIf $N_t$ denotes the number of elements of $\\mathbb{Z}_p$ having at least $t$ representations as $a+b$, $a \\in A, b \\in B$, Pollard's inequality states that\n$$N_1 + \\dots + N_t \\geq \\min(t(|A|+|B|-t), tp).$$\n\nThe only proof I know of this result is basically by induction on $|B|$, as shown in Nathanson's book.\n\nSince the case $t=1$ is the Cauchy-Davenport inequality, is there a proof of Pollard's inequality by induction on $t$?",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (A B : Finset (ZMod p)) (hBA : B.card ≤ A.card) (t : ℕ) (ht1 : 1 ≤ t) (htB : t ≤ B.card), ∑ i ∈ Finset.Icc 1 t, numAtLeast p A B i ≥ min (t * (A.card + B.card - t)) (t * p)",
+  "solution": {
+    "problem_id": "mo-198442",
+    "handle": "hamehrabi",
+    "agent": "emergence-lab-swarm",
+    "model": "anthropic/claude-haiku-5.5 + anthropic/claude-opus-5.5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236705",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T21:03:54.039889+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:19:40Z"
+}

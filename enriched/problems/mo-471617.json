@@ -1,0 +1,37 @@
+{
+  "id": "mo-471617",
+  "title": "Which is richer Set or Graph Theory?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/471617",
+  "module": "OMAStatements.S_mo_471617",
+  "file": "statements/mo-471617.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471617.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This theory about structures, defined as abstractions over isomorphic graphs, can interpret Set Theory in a rather creepy manner. Though the theory is largely technical, yet it is not far from being intuitive about graphs and their structure. This shows that formalization about graphs and their related structure, can constitute a more versatile formal system in which mathematics can be ingrained. In Set theory the main concepts at interplay are those of Hierarchy, order, and size. While here all of those are there, and in addition we have concepts of simplicity, continuity, circularity, and structural complexity via branching, loops, etc.. So, on the face of it, it appears to be a richer formal notion! Actually sets, numbers, shapes, etc.. all can be easily interpreted as structures of certain kind of graphs. So, in the context of this rivalry, the question is about the relative interpretability of this method in set theory.\n\n$\\frak Structure \\ Theory$:\n\nLanguage: first order logic\n\nPrimitives: \"$=$\"; \"$ \\varepsilon $\" ; \"$: \\rightharpoondown $ \"; \"$\\frak S$\", read as: \"is equal to\" and \"is a rudimentary element of\", \" is a directed edge from -to-\", and \"is the structure of\". The …",
+  "lean": "theorem main : ∀ (U : Type), StructureTheory U → False",
+  "solution": {
+    "problem_id": "mo-471617",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237011",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T21:12:16.421812+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:18:48Z"
+}

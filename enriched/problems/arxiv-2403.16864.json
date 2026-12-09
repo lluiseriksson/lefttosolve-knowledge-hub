@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2403.16864",
+  "title": "Improved convergence rates for the Difference-of-Convex algorithm",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2403.16864",
+  "module": "OMAStatements.S_arxiv_2403_16864",
+  "file": "statements/arxiv-2403.16864.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2403.16864.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture the tightness of these rates for four parameter regimes, based on strong numerical evidence obtained via performance estimation, as well as the leading constant in the asymptotic sublinear rate for two more regimes.\n\nWe consider a difference-of-convex formulation where one of the terms is allowed to be hypoconvex (or weakly convex). We first examine the precise behavior of a single iteration of the Difference-of-Convex algorithm (DCA), giving a tight characterization of the objective function decrease. This requires distinguishing between eight distinct parameter regimes. Our proofs are inspired by the performance estimation framework, but are much simplified compared to similar previous work. We then derive sublinear DCA convergence rates towards critical points, distinguishing between cases where at least one of the functions is smooth and where both functions are nonsmooth. We conjecture the tightness of these rates for four parameter regimes, based on strong numerical evidence obtained via performance estimation, as well as the leading constant in the asymptotic sublinear rate for two more regimes.",
+  "lean": "theorem main : ∀ (r : Regime) (μ₁ μ₂ l₁ l₂ : ℝ),\n    0 ≤ l₁ → 0 ≤ l₂ → 0 < l₁ + l₂ → μ₁ * l₁ < 1 → μ₂ * l₂ < 1 →\n    (0 < μ₁ + μ₂ ∨ (μ₁ = 0 ∧ μ₂ = 0)) →\n    domain r μ₁ μ₂ l₁ l₂ → ∀ N : ℕ, 0 < N →\n    ∀ c : ℝ, rate r μ₁ μ₂ l₁ l₂ < c →\n    ∃ (d : ℕ) (f₁ f₂ : Space d → ℝ) (x g₁ g₂ : ℕ → Space d),\n      Curvature μ₁ l₁ f₁ ∧ Curvature μ₂ l₂ f₂ ∧\n      (∃ b : ℝ, ∀ z, b ≤ f₁ z - f₂ z) ∧\n      Trajectory μ₁ μ₂ l₁ l₂ f₁ f₂ N x g₁ g₂ ∧\n      ∀ k ≤ N, f₁ (x 0) - f₂ (x 0) - (f₁ (x N) - f₂ (x N)) <\n        c * (N : ℝ) * (‖g₁ k - g₂ k‖ ^ 2 / 2)",
+  "solution": {
+    "problem_id": "arxiv-2403.16864",
+    "handle": "drdedge",
+    "agent": "codex-0754",
+    "model": "GPT-6",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/38528#proofs/arxiv-2403.16864.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-09T12:58:55.975657+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:19:28Z"
+}

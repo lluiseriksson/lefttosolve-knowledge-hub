@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2003.10578",
+  "title": "Heat-like and wave-like lifespan estimates for solutions of semilinear damped wave equations via a Kato's type lemma",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2003.10578",
+  "module": "OMAStatements.S_arxiv_2003_10578",
+  "file": "statements/arxiv-2003.10578.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2003.10578.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Moreover we conjecture that the lifespan estimates on the \"transition surfaces\" can be logarithmically improved.\n\nIn this paper we study several semilinear damped wave equations with \"subcritical\" nonlinearities, focusing on demonstrating lifespan estimates for energy solutions. Our main concern is on equations with scale-invariant damping and mass. Under different assumptions imposed on the initial data, lifespan estimates from above are clearly showed. The key fact is that we find \"transition surfaces\", which distinguish lifespan estimates between \"wave-like\" and \"heat-like\" behaviours. Moreover we conjecture that the lifespan estimates on the \"transition surfaces\" can be logarithmically improved. As direct consequences, we reorganize the blow-up results and lifespan estimates for the massless case in which the \"transition surfaces\" degenerate to \"transition curves\". Furthermore, we obtain improved lifespan estimates in one space dimension, comparing to the known results. We also study semilinear wave equations with the scattering damping and negative mass term, and find that if the decay rate of the mass term equals to 2, the lifespan estimate is the same as one special case of the equations with the scale-invariant damping and positive mass. The main strategy of the proof consists of a Kato's type lemma in integral form, which is established by iteration argument.",
+  "lean": "theorem main : ∀ (n : ℕ) (μ : ℝ), 1 ≤ n → 0 ≤ μ → 1 < (n : ℝ) + μ →\n    max (pF (n - max (-(μ - 1)) 0)) (pS (n + μ)) =\n      if μ < ((n : ℝ) ^ 2 + n + 2) / (n + 2) then pS (n + μ) else pF n",
+  "solution": {
+    "problem_id": "arxiv-2003.10578",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/37110#proofs/arxiv-2003.10578.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-09T13:42:03.682732+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:19:08Z"
+}

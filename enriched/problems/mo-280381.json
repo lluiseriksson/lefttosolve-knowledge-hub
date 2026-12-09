@@ -1,0 +1,36 @@
+{
+  "id": "mo-280381",
+  "title": "A question about the dimension of a relatively ample divisor",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/280381",
+  "module": "OMAStatements.S_mo_280381",
+  "file": "statements/mo-280381.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-280381.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $f: Y \\to Z$ is a projective morphism of smooth varieties with connected fibers. If an effective divisor $H$ on $Y$ is relatively ample over $Z$, and $\\dim Y >\\dim Z$, is $h^0(Y, mH)>1$ for some $m\\in \\mathbb N$?\n\nI'm interested in the following special case:\n\nSuppose $g: X \\to Z$ is a projective morphism, and $D$ is an effective divisor on $X$ such that $h^0(X, mD)=1$ for any $m\\in \\mathbb N$. Suppose we can run a $D$-MMP over $Z$ and get $X' \\to Z$ such that the push-forward of $D$, $D'$, is semi-ample for $X' \\to Z$. Then $D'$ defines a fibration $h: X' \\to Y$ over $Z$. Let $H$ on $Y$ such that $h^*H=D'$, then $H$ is relatively ample over $Z$. The question is equivalent to ask can $\\dim Y > \\dim Z$?",
+  "lean": "theorem main : ∀ n a b : ℕ, Nonempty (Mon n a b) → 0 < b → ∃ m : ℕ, 1 < Module.finrank ℂ (Sections n (m*a) (m*b))",
+  "solution": {
+    "problem_id": "mo-280381",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237018",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T21:15:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:18:55Z"
+}

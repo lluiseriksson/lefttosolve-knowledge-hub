@@ -1,0 +1,36 @@
+{
+  "id": "mo-508770",
+  "title": "Classification of symmetric bilinear forms over Laurent polynomial ring under congruence and Schur complement",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/508770",
+  "module": "OMAStatements.S_mo_508770",
+  "file": "statements/mo-508770.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-508770.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the ring $R$ of Laurent polynomials in $n$ variables over the finite field of two elements, $R= \\mathbb F_2[x_0,x_0^{-1},x_1,x_1^{-1},\\ldots]$, with the standard involution by inverting monomials. Concretely, I'm interested in a small number of variables, like $n\\in\\{1,2,3,4\\}$. Consider \"hermitian\" $R$-valued matrices $M$, i.e., $M=M^\\dagger$ where $\\dagger$ denotes both transposition and ring involution. I'm interested in the equivalence classes of such matrices under both of the following two equivalences:\n\n(1) Congruence, that is, $M\\sim A^\\dagger MA$ for some invertible $R$-valued matrix $A$.\n\n(2) Schur complement, that is, if $M$ has block form,\n$$M=\\begin{pmatrix}X&Y\\\\Y^\\dagger&Z\\end{pmatrix}\\;,$$\nand $Z$ has an inverse $Z^{-1}$, then $M\\sim X-YZ^{-1}Y^\\dagger$.\nI believe it may be sufficient to consider this equivalence for $Y=1$ and $Y=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$.\n\nQuestion: Do you believe that there could be a reasonable classification of hermitian matrices under the equivalence relations above? Do you know of similar classification problems (such as for other rings $R$) where classification is known to be feasible or unfeasible? Is the Schur …",
+  "lean": "theorem main :\n    (∀ (R : InvRing) (M N : HermMat R), CongSchurEquiv R M N ↔ CongStabEquiv R M N) ∧\n    (∀ (R : InvRing) (n : Nat) (Z : Mat R n n) (hZ : IsHermitian R Z),\n      IsInv R Z → CongSchurEquiv R ⟨n, ⟨Z, hZ⟩⟩ (zeroHerm R 0)) ∧\n    (∀ (R : InvRing) (ε : InvRingHom R f2Ring) (M N : HermMat R),\n      CongSchurEquiv R M N →\n      Nonempty (Equiv { v : Fin M.1 → Bool // inKerF2 (mapMat ε M.2.1) v }\n                      { w : Fin N.1 → Bool // inKerF2 (mapMat ε N.2.1) w })) ∧\n    (∀ (R : InvRing) (_ : InvRingHom R f2Ring) (p q : Nat),\n      CongSchurEquiv R (zeroHerm R p) (zeroHerm R q) → p = q) ∧\n    (∀ p q : Nat, CongSchurEquiv f2Ring (zeroHerm f2Ring p) (zeroHerm f2Ring q) → p = q)",
+  "solution": {
+    "problem_id": "mo-508770",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237015",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T21:15:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:18:44Z"
+}

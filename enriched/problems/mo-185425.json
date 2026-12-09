@@ -1,0 +1,37 @@
+{
+  "id": "mo-185425",
+  "title": "Navigation in a graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/185425",
+  "module": "OMAStatements.S_mo_185425",
+  "file": "statements/mo-185425.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-185425.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The problem\n\nLet $G=(V,E)$ be a graph. $k = O\\left(\\log(|V|)\\right)$ distinct vertices are picked randomly from $V$. We call the set of chosen $k$ vertices $T$.\n\nAssumptions about the graph: You may assume that $G$ is a random graph of the type $G(n,p)$. The truth is that I work with some kind of small-world graph, however I don't know how to model its characteristics with respect to this question. Sorry :(\n\nWe define the graph metric $d$ for every two vertices $x,y$ to be $d(x,y)$: The length of shortest path between $x$ and $y$.\n\nFor every $a,b \\in T$, $d(a,b)$ is known. This is called the \"global knowledge\". Also for every $x \\in V, a \\in T$, the distance $d(x,a)$ is known. $A(x)$ is also known from $x$. This is called the \"local knowledge\" for the vertex $x$.\n\nFor a vertex $x \\in V$, The address of $x$, $A(x)$, is a set of shortest paths from $x$ to all the vertices in $T$.\n\nA person should travel from $x$ to $y$. This is done by hopping from one vertex to one of its neighbours.\n\nInformation given:\n\n• $A(y)$\n\n• The global knowledge\n\n• While staying at the vertex $z$, the local knowledge with respect to $z$ is known.\n\nFind an algorithm to travel from $x$ to $y$. (It might be a …",
+  "lean": "theorem main : ∀ {V : Type} [Fintype V] (G : SimpleGraph V)\n    (T : Finset V), T.Nonempty →\n    ∃ route : (x y : V) → ((a : T) → G.Walk x a.val) →\n      ((a : T) → G.Walk y a.val) → G.Walk x y,\n    ∀ (x y : V) (X : (a : T) → G.Walk x a.val) (Y : (a : T) → G.Walk y a.val),\n      (∀ a, (X a).length = G.dist x a.val) →\n      (∀ a, (Y a).length = G.dist y a.val) →\n      ∀ a : T, (route x y X Y).length ≤ G.dist x a.val + G.dist y a.val",
+  "solution": {
+    "problem_id": "mo-185425",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237016",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T21:15:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:18:46Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-309159",
+  "title": "Evaluating a HUGE determinant",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/309159",
+  "module": "OMAStatements.S_mo_309159",
+  "file": "statements/mo-309159.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309159.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix a $k\\times k$ positive definite symmetric real matrix $Y=(Y_{pq})$. Denote by $I_p$ the $p\\times p$ identity matrix, $0_{p\\times q}$ the $p\\times q$ zero matrix, and $\\delta_{pq}$ the Kronecker delta. Now let $i,j=1,...,k-1$. Define $B_{ij}$ to be the $(k-i)\\times (k-j)$ (block) matrix\n\n$$\n\\begin{pmatrix} 0_{(k-i)\\times(i-j-1)} & -(Y_{pj})_{p=i+1,...,k-1} & Y_{ij}I_{k-i}\n\\end{pmatrix} \n$$\nif $i>j$, and\n$$\nY_{ij}I_{k-i}\n+(Y_{pq})_{p,q=i+1,...,k}$$\nif $i=j$, \nand define $B_{ij}:=B_{ji}^T$ if $i<j$. Note that $Y_{pq}$ are real numbers while $B_{ij}$ are matrices. \n\n The problem is to find the determinant of the $k(k-1)/2\\times k(k-1)/2$ (block) matrix\n $$(B_{ij})_{i,j=1,...,k-1}.$$\n\nFor example when $k=4$, $M_4$ is the $(3+2+1)\\times (3+2+1)$ matrix\n$$\\begin{pmatrix}\nY_{11}+Y_{22} & Y_{23} & Y_{24}&-Y_{31}&-Y_{41}&0\\\\\nY_{32}&Y_{11}+Y_{33}&Y_{34}&Y_{12}&0&-Y_{14}\\\\\nY_{42}&Y_{43}&Y_{11}+Y_{44}&0&Y_{12}&Y_{13}\\\\\n-Y_{31}&Y_{21}&0&Y_{22}+Y_{33}&Y_{34}&-Y_{24}\\\\\n-Y_{41}&0&Y_{21}&Y_{43}&Y_{22}+Y_{44}&-Y_{23}\\\\\n0&-Y_{41}&Y_{31}&-Y_{42}&Y_{32}&Y_{33}+Y_{44}\\\\\n\\end{pmatrix}.$$\n\nMotivation. This monster determinant arises from finding the $mk-k(k+1)/2$ dimensional volume of the manifold …",
+  "lean": "theorem main : ∀ (k : ℕ) (Y : Matrix (Fin k) (Fin k) ℝ) (hY : Y.IsHermitian),\n    (M k Y).det = ∏ x : Pairs k, (hY.eigenvalues x.1.1 + hY.eigenvalues x.1.2)",
+  "solution": {
+    "problem_id": "mo-309159",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237017",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T21:15:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:19:33Z"
+}

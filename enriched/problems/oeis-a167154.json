@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a167154",
+  "title": "A167154: Numbers where terms in A167153 change parity: a(n)+1 is in A167153, but a(n)-1 is not.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A167154",
+  "module": "OMAStatements.S_oeis_a167154",
+  "file": "statements/oeis-a167154.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a167154.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Sequence A167153 consists of runs of numbers of the same parity. It is conjectured that each time the parity changes, there is a gap of 3 numbers, and the sequence goes on with the successor a(n)+1 (of opposite parity) of the first \"missing\" term a(n) in the run of terms of given parity (a(n-1)+1, a(n-1)+3, ..., a(n)-2).",
+  "lean": "theorem main : ∃ a : ℕ → ℕ, IsLexEarliest a ∧\n    ∀ x y : ℕ, x < y → Omitted a x → Omitted a y →\n      (∀ z : ℕ, x < z → z < y → ¬ Omitted a z) → x % 2 ≠ y % 2 → y = x + 3",
+  "solution": {
+    "problem_id": "oeis-a167154",
+    "handle": "retiredrats",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/32328#proofs/oeis-a167154.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-09T13:41:27.113857+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:19:13Z"
+}

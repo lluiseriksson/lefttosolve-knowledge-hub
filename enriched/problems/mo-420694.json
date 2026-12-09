@@ -1,0 +1,37 @@
+{
+  "id": "mo-420694",
+  "title": "Distribution of $\\frac{(\\sin(n))^2}{2^n}$ in dyadic intervals?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/420694",
+  "module": "OMAStatements.S_mo_420694",
+  "file": "statements/mo-420694.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420694.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Good morning all,\n\nI was wondering what kind of methods could help in order to tackle the following problem :\n\n• Define the set $A = \\left\\{ \\frac{(\\sin(n))^2}{2^n}\\right\\}$ for $n$ integer. So A is a discrete set who has 0 as a point of accumulation.\n\n• For $k$ integer, define also the dyadic interval $I_k = \\left[\\frac{1}{2^{k+1}} , \\frac{1}{2^{k}}\\right]$.\n\nQuestion : For any $k$ integer, do we have $$X_k := \\#(A \\cap I_k) < 5?$$\n\nNumerically I have checked this for large $k$...\n\nIf I may comment ; the problem here is that we do not have control on the $\\sin(n)^2$ which may sometime be very small and then send some element of the sequence into a large $I_k$ (and not $I_n$ or $I_{n+1}$ or $I_{n+3}$).\n\nI have put $5$ here because this is a constant that I have checked with computer but anything which is independent of $k$ is fine.\n\nWe have trivial bound like $X_k < k$ but this is not enough..\n\nDo you know what kind of math could do here ? I don't think that diophantine approximation could work here personally (or things like that).\n\nThanks :)",
+  "lean": "theorem main :\n    ¬ ∀ k : ℤ,\n      (Set.range (fun n : ℤ => Real.sin (n : ℝ) ^ 2 / (2 : ℝ) ^ n) ∩\n        Set.Icc (1 / (2 : ℝ) ^ (k + 1)) (1 / (2 : ℝ) ^ k)).encard < 5",
+  "solution": {
+    "problem_id": "mo-420694",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/236770",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T21:03:55.481607+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:19:38Z"
+}
