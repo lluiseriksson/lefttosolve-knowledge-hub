@@ -1,0 +1,37 @@
+{
+  "id": "mo-456984",
+  "title": "$\\mathbb{Q}$-forms of $\\operatorname{SL}_4(\\mathbb{R})$ inside $\\operatorname{SL}_8(\\mathbb{R})$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/456984",
+  "module": "OMAStatements.S_mo_456984",
+  "file": "statements/mo-456984.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-456984.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbf{G}$ be the image of the natural embedding of $\\operatorname{SL}_4(\\mathbb{R})$ inside $\\operatorname{SL}_4(\\mathbb{C})\\subset \\operatorname{SL}_8(\\mathbb{R})$. Then $\\mathbf{G}$ is an algebraic group defined over $\\mathbb{Q}$ with $\\mathbf{G}(\\mathbb{Q})$ being $\\mathbb{Q}$-isotropic.\n\nMy question: is it possible to find $g\\in \\operatorname{SL}_8(\\mathbb{R})$ such that $g\\mathbf{G}g^{-1}$ is $\\mathbb{Q}$-algebraic and $\\mathbb{Q}$-anisotropic?",
+  "lean": "theorem main : ∃ g : (BigMatrix ℝ)ˣ,\n    g.val.det = 1 ∧ DefinedOverQ (conjugatePoints g) ∧\n      ¬ HasSplitCocharacter (conjugatePoints g)",
+  "solution": {
+    "problem_id": "mo-456984",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234234",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T11:55:29.097104+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:56:08Z"
+}

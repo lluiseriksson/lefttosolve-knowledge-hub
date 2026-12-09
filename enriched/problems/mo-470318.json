@@ -1,0 +1,36 @@
+{
+  "id": "mo-470318",
+  "title": "Brownian bridge as a limit of SDEs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/470318",
+  "module": "OMAStatements.S_mo_470318",
+  "file": "statements/mo-470318.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470318.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $B$ be a Brownian motion and with respect to some probability measure $\\mathbf{P}$ and filtration $(\\mathcal{F})_{t \\geq 0}$ and let $S_\\epsilon = \\{B_1 \\in (-\\epsilon,\\epsilon)\\}$.\nFor every $t \\in[0,1]$ introduce the probability measure $\\mathbf{Q}_t^\\epsilon$ on $\\mathcal{F}_t$ as $\\mathbf{Q}_t^\\epsilon(\\cdot) = \\mathbf{P}(\\cdot \\mid S_\\epsilon)$.\nIt is not hard to see that\n$$\n\\frac{d\\mathbf{Q}_t^\\epsilon}{d\\mathbf{P}} = \\frac{\\mathbf{P}(S_\\epsilon \\mid \\mathcal{F}_t)}{\\mathbf{P}(S_\\epsilon)} = F_\\epsilon(B_t,t)\n$$\nfor\n$$\nF_\\epsilon(x,t) = \\frac{\\int_{S_\\epsilon} \\frac1{\\sqrt{1-t}} \\exp(-(y-x)^2/2(1-t)) \\,dy}{\\int_{S_\\epsilon} \\exp(-y^2/2) \\,dy}.\n$$\nOne can now tilt the thing by the martingale $F_\\epsilon(B_t,t)$ and use Girsanov theorem to conclude that $B$ satisfies an SDE\n$$\ndB_t = dW_t^\\epsilon + G_\\epsilon(B_t,t)\\,dt \\qquad (*)\n$$\nfor some $W^\\epsilon$ a Brownian motion on $[0,1]$ with respect to $\\mathbf{Q}_1^\\epsilon$.\n\nOn the other hand, there is a well-known SDE for the Brownian bridge:\n$$\ndB_t = dW_t - \\frac{B_t}{1-t}\\,dt\n$$\nIs it possible to obtain this SDE by taking $\\epsilon \\to 0$ in (*)? What are the relevant results showing that taking such a limit is indeed …",
+  "lean": "theorem main : ∀ T : ℝ, T < 1 →\n    (∀ ε : ℝ, 0 < ε → ∀ x t : ℝ, 0 ≤ t → t ≤ T → |G ε x t + x / (1 - t)| ≤ ε / (1 - t)) ∧\n    TendstoUniformlyOn (fun ε (p : ℝ × ℝ) => G ε p.1 p.2) (fun p : ℝ × ℝ => -p.1 / (1 - p.2))\n      (nhdsWithin 0 (Set.Ioi 0)) {p : ℝ × ℝ | 0 ≤ p.2 ∧ p.2 ≤ T}",
+  "solution": {
+    "problem_id": "mo-470318",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234197",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T11:55:29.369709+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:56:03Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-495492",
+  "title": "Eigenvalue decomposition of empirical covariance matrix when $n<d$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/495492",
+  "module": "OMAStatements.S_mo_495492",
+  "file": "statements/mo-495492.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495492.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C \\in \\mathbb{R}^{d \\times d}$ be a positive definite covariance matrix, and let $X_1, \\ldots, X_n \\sim N(0, C)$ be i.i.d. samples with $n < d$. Define the empirical covariance matrix:\n$$\\hat{C} = \\frac{1}{n} \\sum_{i=1}^n X_i X_i^T$$\n\nLet $\\hat{C} = UVU^T$ be its eigenvalue decomposition, where:\n\n• $U \\in \\mathbb{R}^{d \\times n}$ has orthonormal columns (top $n$ eigenvectors)\n\n• $V \\in \\mathbb{R}^{n \\times n}$ is diagonal with positive eigenvalues\n\nDefine the matrix:\n$$M = U^T C^{1/2} U \\cdot V^{-1} \\cdot U^T C^{1/2} U \\in \\mathbb{R}^{n \\times n}$$\n\nMy question: What bounds can be established for $\\mathbb{E}[\\|M\\|_{\\text{op}}]$ when $n < d$ that holds for every $C$?\n\nIntutively, $M$ measures how well the empirical covariance matrix captures the eigenvalues of $C$ in the subspace spanned by the samples (where in $n<d$ case it is a subspace of $\\mathbb{R}^d$).",
+  "lean": "theorem main : ∀ n d : ℕ, 0 < n → n < d → ∀ B : ℝ≥0,\n    ∃ S : Matrix (Fin d) (Fin d) ℝ, S.PosDef ∧\n      (B : ℝ≥0∞) < ∫⁻ z, statistic S z ∂standardEntries d n",
+  "solution": {
+    "problem_id": "mo-495492",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/141607",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T21:47:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:55:56Z"
+}

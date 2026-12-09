@@ -1,0 +1,37 @@
+{
+  "id": "mo-415161",
+  "title": "The density of the image of a unitary irrep (a generalization of Burnside's theorem)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/415161",
+  "module": "OMAStatements.S_mo_415161",
+  "file": "statements/mo-415161.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415161.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked the following question on MSE and never got an answer.\n\nI am curious if there are any generalizations of Burnside's theorem (If $(\\pi,V)$ is irreducible, then $\\pi(G)$ spans $\\operatorname{End}(V)$) from finite dim irreps to infinite dim irreps.\n\nMy question is in general but to make things more concrete we can consider an example. Let $\\pi: \\operatorname{SE}_3 \\to \\mathcal{U}(V)$ be a unitary irrep of the special Euclidean group $\\operatorname{SE}_3 = \\mathbb{R}^3 \\rtimes \\operatorname{SO}(3)$. To get a non-trivial irrep we know $V$ must be infinite dimensional. Does the image $\\pi(\\operatorname{SE}_3)$ span a dense subspace of the set of all unitary operators $\\mathcal{U}(V)$?\n\nIt's possible that this is still too general; in that case suppose $V$ is the Hilbert space $L^2(S^2)$, the square integrable functions on the sphere. Does the image span a dense subspace now?\n\nA related question is given here: Is this a basis for the bounded operators on $ L^2(\\mathbb{R}) $?",
+  "lean": "theorem main : ∀ (G : Type) [Group G] (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H]\n    [CompleteSpace H] [Nontrivial H]\n    (ρ : G →* unitary (H →L[ℂ] H)),\n    (∀ K : Submodule ℂ H, IsClosed (K : Set H) →\n      (∀ g : G, ∀ v ∈ K, ((ρ g : unitary (H →L[ℂ] H)) : H →L[ℂ] H) v ∈ K) → K = ⊥ ∨ K = ⊤) →\n    ∀ (T : H →L[ℂ] H) (n : ℕ) (ξ : Fin n → H) (ε : ℝ), 0 < ε →\n      ∃ a ∈ Submodule.span ℂ (Set.range fun g : G => ((ρ g : unitary (H →L[ℂ] H)) : H →L[ℂ] H)),\n        ∀ i, ‖a (ξ i) - T (ξ i)‖ < ε",
+  "solution": {
+    "problem_id": "mo-415161",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234186",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T11:45:44.095497+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:56:23Z"
+}

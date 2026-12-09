@@ -1,0 +1,37 @@
+{
+  "id": "mo-507826",
+  "title": "Toeplitz arrays and unique ergodicitiy",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/507826",
+  "module": "OMAStatements.S_mo_507826",
+  "file": "statements/mo-507826.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507826.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am a bit confused with the literature. Let $G$ be a countable abelian group, let $A$ be a finite alphabet and let $s:G\\curvearrowright A^G$ denote the shift action, $s_g(x)(h)=x(h+g)$ for all $h,g\\in G$.\n\nIn this reference, Cortez and Petite characterize almost one-to-one extensions of $G$-odometers as the regularly recurrent subshifts: a point $x\\in A^G$ is called regularly recurrent if for any neighborhood $x\\in U\\subset A^G$ there is a finite index subgroup $H\\le G$ such that $s_h(x)\\in U$ for all $h\\in H$. A subshift is called regularly recurrent if it is the orbit closure of a regularly recurrent point -- see page 8, theorem 2. Moreover, in section 6, they give a definition of a $G$-Toeplitz array, and they show that Toeplitz arrays coincide with regularly recurrent points.\n\nNow, $G$-odometers are uniquely ergodic (see e.g. page 5, right above proposition 3 in the previous reference), and almost one-to-one extensions preserve unique ergodicity, and so regularly recurrent systems are uniquely ergodic.\n\nHowever, Williams has shown here that there exist Toeplitz subshifts $X\\subset\\{0,1\\}^\\mathbb{Z}$ that are not uniquely ergodic, and, as far as I understand, a Toeplitz …",
+  "lean": "theorem main :\n    ∀ x : ℤ → Bool, IsRegularlyRecurrent x →\n      ∃! μ : Measure (ℤ → Bool), IsProbabilityMeasure μ ∧\n        μ (closure (Set.range fun g : ℤ => shift g x))ᶜ = 0 ∧\n        ∀ g : ℤ, MeasurePreserving (shift g) μ μ",
+  "solution": {
+    "problem_id": "mo-507826",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/25204#proofs/mo-507826.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T10:51:47.712464+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:56:37Z"
+}

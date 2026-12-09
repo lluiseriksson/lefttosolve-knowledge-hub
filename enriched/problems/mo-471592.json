@@ -1,0 +1,36 @@
+{
+  "id": "mo-471592",
+  "title": "Continuity of the set of critical points of a Morse function when the function varies",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/471592",
+  "module": "OMAStatements.S_mo_471592",
+  "file": "statements/mo-471592.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471592.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let me first give the result I am looking for, then what I found up to now and some related questions.\n\nDefinition/Notation.\nDenote $Y_k(f)$ the set of critical values $x$ of $f$ such that the index of $\\operatorname{Hess}_x(f)$ is equal to $k$. Denote $W^{k,2}$ the Sobolev space with $L^2$ derivatives up to order $k$.\n\nObjective.\nLet $f\\in C^2([0,1]^d)$ be a Morse function and $(f_n)_n$ be a sequence of functions in $C^2([0,1]^d)$ such that $f_n \\to f$ with respect to the $W^{2,2}$-topology. Do we have $Y_k(f_n) \\to Y_k(f)$ ?\n\nRelated literature.\nOn page 5 of this reference, there is this paragraph:\n\nNotice that it follows that the number of critical points is a locally constant function. Also, as we vary $f$ in a small neighborhood the critical points vary continuously and Hessians at the critical point also vary continuously. Since the index is a discrete invariant of the Hessian, it is a locally constant function on the set of non-degenerate quadratic forms. Thus, for all Morse functions sufficiently close to $f$ we have a one-to-one correspondence of critical points preserving the indices.\n\nConsidering the context of this quote, I think that the last sentence means: the …",
+  "lean": "theorem main : ∀ d : ℕ, 1 ≤ d → ∃ (f : (Fin d → ℝ) → ℝ) (g : ℕ → (Fin d → ℝ) → ℝ),\n    ContDiff ℝ 2 f ∧ (∀ n, ContDiff ℝ 2 (g n)) ∧\n    (∀ x ∈ cube d, (∀ i, pd f i x = 0) → (hess f x).det ≠ 0 ∧ ∀ i, 0 < x i ∧ x i < 1) ∧\n    Tendsto (fun n => sobSq (fun x => g n x - f x)) atTop (nhds 0) ∧\n    Y f 1 = ∅ ∧ ∀ n, (Y (g n) 1).Nonempty",
+  "solution": {
+    "problem_id": "mo-471592",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234190",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T11:45:46.374979+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:56:14Z"
+}

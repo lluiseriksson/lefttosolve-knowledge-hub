@@ -1,0 +1,36 @@
+{
+  "id": "mo-426953",
+  "title": "Interpreting mincost flow dual variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/426953",
+  "module": "OMAStatements.S_mo_426953",
+  "file": "statements/mo-426953.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-426953.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the task of finding flow of size $b$ with minimum possible cost.\n\nIt may be formulated as linear programming in a following way:\n\n$$\\boxed{\\begin{gather}\n\\min\\limits_{f_{ij} \\in \\mathbb R} & \\sum\\limits_{i,j} f_{ij} c_{ij}, \\\\\ns.t. & 0 \\leq f_{ij} \\leq q_{ij}, \\\\\n& \\sum\\limits_{j=1}^n f_{kj} - \\sum\\limits_{i=1}^n f_{ik} = b_k, &(\\forall k) \\\\\n& b_s = b, b_t = -b, \\\\\n& b_k = 0. & (\\forall k \\not \\in \\{s, t\\})\n\\end{gather}}$$\n\nHere $f_{ij}$ is the flow on the edge from $i$ to $j$, $c_{ij}$ is the cost of the edge, $q_{ij}$ is its capacity.\n\nIts dual can be written (hopefully I'm not mistaken) roughly as\n\n$$\\boxed{\\begin{gather}\n\\max\\limits_{\\lambda_{ij}, \\pi_k \\in \\mathbb R} & \\sum\\limits_{i,j} \\lambda_{ij} q_{ij} + b(\\pi_s - \\pi_t), \\\\\ns.t. & \\lambda_{ij} + \\pi_i - \\pi_j \\leq c_{ij}, \\\\\n& \\lambda_{ij} \\leq 0.\n\\end{gather}}$$\n\nIs there some meaningful interpretation to the dual variables or the dual problem itself? For maximum flow, the dual reduces to minimum cut, and anything similar here? I often saw that mincost duals are called potentials, I assume they're somewhat related to Johnson potentials, but in which way exactly?\n\nI also know that the dual can be further …",
+  "lean": "theorem main : ∀ (V : Type) [Fintype V] [DecidableEq V] (s t : V), s ≠ t → ∀ (b : ℝ)\n    (c q : V → V → ℝ),\n    (∀ (f : V → V → ℝ) (π : V → ℝ), Feasible s t b q f → dualObj s t b c q π ≤ cost c f) ∧\n    (∀ f : V → V → ℝ, Feasible s t b q f →\n      ((∀ g, Feasible s t b q g → cost c f ≤ cost c g) ↔\n        ∃ π : V → ℝ, (∀ i j, 0 < c i j - π i + π j → f i j = 0) ∧\n          (∀ i j, c i j - π i + π j < 0 → f i j = q i j))) ∧\n    (∀ f : V → V → ℝ, Feasible s t b q f →\n      ((∀ g, Feasible s t b q g → cost c f ≤ cost c g) ↔\n        ∃ π : V → ℝ, dualObj s t b c q π = cost c f))",
+  "solution": {
+    "problem_id": "mo-426953",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234147",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T11:21:17.614493+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:56:34Z"
+}

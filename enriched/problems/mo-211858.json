@@ -1,0 +1,36 @@
+{
+  "id": "mo-211858",
+  "title": "Image of an $F$-acyclic resolution homotopic to a projective resolution?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/211858",
+  "module": "OMAStatements.S_mo_211858",
+  "file": "statements/mo-211858.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-211858.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a crosspost of this MSE question according to the recommendation in the comments. I know this question is elementary, but I'm hoping the author of these notes could provide a more detailed explanation.\n\nHere is an excerpt from some notes I stumbled upon online:\n\nFrom what I understand, the \"elementary proof\" is just the fundamental lemma of homological algebra which says the homotopy type of chain maps out of projective resolutions is determined by maps between the objects being resolved.\n\nIt seems that the author says that the image of every $F$-acyclic resolution is homotopic to some injective/projective resolution, but I don't think this follows from the fundamental lemma.\n\n Why is this true?\n How does it prove one may compute derived functors using $F$-acyclics?\n Does this approach circumvent dimension shifting?",
+  "lean": "theorem main :\n    ∀ (C D : Type 1) [Category.{0} C] [Category.{0} D] [Abelian C] [Abelian D]\n      [HasInjectiveResolutions C] (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F]\n      (X : C) (R : AcyclicResolution F X), ∃ I : InjectiveResolution X,\n        Nonempty (HomotopyEquiv\n          ((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj (Augmented R.ι))\n          ((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj (Augmented I.ι)))",
+  "solution": {
+    "problem_id": "mo-211858",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234181",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T11:45:44.144758+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:56:16Z"
+}

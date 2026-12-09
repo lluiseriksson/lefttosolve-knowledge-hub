@@ -1,0 +1,36 @@
+{
+  "id": "mo-511513",
+  "title": "Ratio limit Theorem for a centered random walk on $\\mathbb{Z}$ under time shifts",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/511513",
+  "module": "OMAStatements.S_mo_511513",
+  "file": "statements/mo-511513.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511513.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X_i)_{i\\geq 1}$ be i.i.d. random variables on $\\mathbb{Z}$ with $\\mathbb{E}[X_1] = 0$ and define $W_n = \\sum_{i=1}^n X_i$. Assume the markov chain is aperiodic. (The markov chain $(W_n:n\\geq 0)$ is aperiodic if the support of $X_1$ is not contained in $b+a\\mathbb{Z}$ for any $a>1$, $a,b\\in \\mathbb{Z}$.)\n\nIs it possible to show the following:\n\nIf $s_n = O(\\log(n))$ and $z_n = O(1)$, the ratio converges:\n$$\\frac{\\mathbb{P}(W_{n-s_n}=-z_n)}{\\mathbb{P}(W_{n}=0)}\\to 1,$$\nas $n\\to \\infty$?\n\nRemark:\nI guess, my question is at least partially answered in Corollary 1 in the paper \"Ratio Limit Theorems for Random Walks on Groups\" by Charles Stone. However, I am not familiar with the notation there and I think it treats only the case, where $s_n$ is fixed.",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P],\n      ∀ X : ℕ → Ω → ℤ,\n        (∀ i, Measurable (X i)) →\n        iIndepFun X P →\n        (∀ i, Measure.map (X i) P = Measure.map (X 0) P) →\n        Integrable (fun ω => (X 0 ω : ℝ)) P →\n        (∫ ω, (X 0 ω : ℝ) ∂P) = 0 →\n        HasSpanOne {z | 0 < P {ω | X 0 ω = z}} →\n        ∀ (s : ℕ → ℕ) (z : ℕ → ℤ),\n          (∃ C : ℝ, ∀ᶠ n : ℕ in atTop, (s n : ℝ) ≤ C * Real.log (n : ℝ)) →\n          (∃ B : ℤ, ∀ᶠ n : ℕ in atTop, |z n| ≤ B) →\n          Tendsto (fun n =>\n            (P {ω | walk X (n - s n) ω = -z n}).toReal /\n              (P {ω | walk X n ω = 0}).toReal) atTop (nhds 1)",
+  "solution": {
+    "problem_id": "mo-511513",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234225",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T11:45:43.975797+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:56:28Z"
+}

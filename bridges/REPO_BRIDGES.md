@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-09T21:45:10Z` (Cycle #549). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-09T21:57:01Z` (Cycle #550). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (7080 enriched items)
+## Domain: `algebra_complexity_coding_info` (7089 enriched items)
 
+- **`mo-330359`** (`pending` / `proof`, 2026-12-09) — What properties characterize the function $L(x) = x+\exp(x) \log(x)$?
+  - Repos: `respaldo-riemann-prime-resolvent`, `erdos-222-two-squares-gap-barriers`, `plucker-grassmannian-exterior-square-two-qubit-magic` | Detail: `enriched/problems/mo-330359.json`
+  - Lean: `theorem main :     ∀ f f' f'' : ℝ → ℝ, (∀ x, 0 < x → HasDerivAt f (f' x) x ∧ HasDerivAt f' (f'' x) x) →       (((∀ x, 0 < x → x * f'' x - (2 * x - 1) * f' x + (x - 1) * f x = x ^ 2`
 - **`arxiv-2011.09615`** (`pending` / `proof`, 2026-12-09) — Closed continuations of Riemann surfaces
   - Repos: `alphabeta-monadic-continuations-certificates-v2`, `quantum-entropic-metric-geometry`, `respaldo-riemann-prime-resolvent`, `downward-closed-delegation-certificates-v2` | Detail: `enriched/problems/arxiv-2011.09615.json`
   - Lean: `theorem main :     ∀ {X : Type*} [MetricSpace X],     (∀ a b u v : X, 0 < dist a b →       dist u a = dist a b → dist u b = 2 * dist a b →       dist v a = dist a b → dist v b = 2 `
@@ -57,11 +60,12 @@ Updated `2026-12-09T21:45:10Z` (Cycle #549). Each entry includes the Lean 4 theo
   - Lean: `theorem main :     ∀ {ι M N : Type*} [Finite ι] [AddCommGroup M] [Module ℝ M] [AddCommGroup N] [Module ℝ N]       (P : RootPairing ι ℝ M N) [P.IsRootSystem] [P.IsCrystallographic] `
 - **`oeis-a203484.R1.H1`** (`step` / `proof`, 2026-12-09) — Step H1 of A203484: For n>=0, let n!^(3) = A202368(n+1) and, for 0<=m<=n, C^(3)(n,m) = n!^(3)/(m!^(3)*(n-m)!^(3)). The sequence gives triangle of numb
   - Repos: `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `extremal-polynomial-approximation-geometry`, `quantum-k-polynomial-confinement`, `complex-polynomial-szego-mahler-geometry` | Detail: `enriched/problems/oeis-a203484.R1.H1.json`
-- **`oeis-a203484.R1.H3`** (`step` / `proof`, 2026-12-09) — Step H3 of A203484: For n>=0, let n!^(3) = A202368(n+1) and, for 0<=m<=n, C^(3)(n,m) = n!^(3)/(m!^(3)*(n-m)!^(3)). The sequence gives triangle of numb
-  - Repos: `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `extremal-polynomial-approximation-geometry`, `lovasz-theta-triangle-free-thresholds`, `quantum-k-polynomial-confinement` | Detail: `enriched/problems/oeis-a203484.R1.H3.json`
 
-## Domain: `analytic_number_theory_arithmetic` (4034 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (4038 enriched items)
 
+- **`mo-330359`** (`pending` / `proof`, 2026-12-09) — What properties characterize the function $L(x) = x+\exp(x) \log(x)$?
+  - Repos: `respaldo-riemann-prime-resolvent`, `erdos-222-two-squares-gap-barriers`, `plucker-grassmannian-exterior-square-two-qubit-magic` | Detail: `enriched/problems/mo-330359.json`
+  - Lean: `theorem main :     ∀ f f' f'' : ℝ → ℝ, (∀ x, 0 < x → HasDerivAt f (f' x) x ∧ HasDerivAt f' (f'' x) x) →       (((∀ x, 0 < x → x * f'' x - (2 * x - 1) * f' x + (x - 1) * f x = x ^ 2`
 - **`arxiv-2011.09615`** (`pending` / `proof`, 2026-12-09) — Closed continuations of Riemann surfaces
   - Repos: `alphabeta-monadic-continuations-certificates-v2`, `quantum-entropic-metric-geometry`, `respaldo-riemann-prime-resolvent`, `downward-closed-delegation-certificates-v2` | Detail: `enriched/problems/arxiv-2011.09615.json`
   - Lean: `theorem main :     ∀ {X : Type*} [MetricSpace X],     (∀ a b u v : X, 0 < dist a b →       dist u a = dist a b → dist u b = 2 * dist a b →       dist v a = dist a b → dist v b = 2 `
@@ -105,11 +109,8 @@ Updated `2026-12-09T21:45:10Z` (Cycle #549). Each entry includes the Lean 4 theo
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-107-happy-ending-chirotope-barriers` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H2.R3.H1.R1.H1.R1.H1.json`
 - **`Erdos396.erdos_396.R2.H2.R3.H2.R4.H2.R41.H3.R4.H2`** (`step` / `proof`, 2026-12-09) — Step H2 of Erdos396.erdos_396.R2.H2.R3.H2.R4.H2.R41.H3
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-107-happy-ending-chirotope-barriers` | Detail: `enriched/problems/Erdos396.erdos_396.R2.H2.R3.H2.R4.H2.R41.H3.R4.H2.json`
-- **`oeis-a002122`** (`pending` / `proof`, 2026-12-09) — A002122: a(n) = Sum_{t=0..n} g(t)*g(n-t) where g(t) = A002121(t).
-  - Repos: `direct-sum-spectral-fanout-memory-v2`, `iterated-sum-product-dimension-v2` | Detail: `enriched/problems/oeis-a002122.json`
-  - Lean: `theorem main : a 485 < 0 ∧ ∀ n : ℕ, 485 < n → 0 ≤ a n`
 
-## Domain: `erdos_combinatorics_graphs` (2744 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2745 enriched items)
 
 - **`Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H4.R1.H1.R1.H4`** (`step` / `proof`, 2026-12-09) — Step H4 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H4.R1.H1
   - Repos: `erdos-107-happy-ending-chirotope-barriers`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H4.R1.H1.R1.H4.json`
@@ -155,7 +156,7 @@ Updated `2026-12-09T21:45:10Z` (Cycle #549). Each entry includes the Lean 4 theo
   - Repos: `hypercube-edge-khitting-q3-hierarchy`, `row-sums-method-not-theorem-v2`, `spectral-graph-extremal-geometry`, `hypercube-w4-single-edge-q5` | Detail: `enriched/problems/mo-471617.json`
   - Lean: `theorem main : ∀ (U : Type), StructureTheory U → False`
 
-## Domain: `general` (2480 enriched items)
+## Domain: `general` (2485 enriched items)
 
 - **`mo-162367`** (`pending` / `proof`, 2026-12-09) — Asymptotic comparison of $L^2$ sections versus generating sections
   - Repos: `global-ratio-monotonicity-von-mises-v2`, `convex-body-affine-volume-geometry`, `differential-spectral-isoperimetric-geometry`, `coding-theory-delsarte-ml-geometry` | Detail: `enriched/problems/mo-162367.json`
@@ -212,8 +213,11 @@ Updated `2026-12-09T21:45:10Z` (Cycle #549). Each entry includes the Lean 4 theo
   - Repos: `affine-subspace-even-quadratic`, `exact-complete-carlen-maas-depolarizing`, `jsp-000853-set-mappings`, `reflection-positivity-forgotten-order-v2` | Detail: `enriched/problems/mo-374585.json`
   - Lean: `theorem main :     (∀ {Sent : Type} (L : LogicSys Sent) (Tstar : Sent → Prop),       HBLData L Tstar → Consistent L Tstar → ¬ Complete L Tstar) ∧     (∀ {Sent : Type} (L : LogicSys`
 
-## Domain: `spectral_matrix_operator_pde` (4208 enriched items)
+## Domain: `spectral_matrix_operator_pde` (4214 enriched items)
 
+- **`mo-495492`** (`pending` / `proof`, 2026-12-09) — Eigenvalue decomposition of empirical covariance matrix when $n<d$
+  - Repos: `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `direct-sum-spectral-fanout-memory-v2`, `lean-transfer-matrix`, `orth-matrix-rep-phase-transition` | Detail: `enriched/problems/mo-495492.json`
+  - Lean: `theorem main : ∀ n d : ℕ, 0 < n → n < d → ∀ B : ℝ≥0,     ∃ S : Matrix (Fin d) (Fin d) ℝ, S.PosDef ∧       (B : ℝ≥0∞) < ∫⁻ z, statistic S z ∂standardEntries d n`
 - **`arxiv-2011.09615`** (`pending` / `proof`, 2026-12-09) — Closed continuations of Riemann surfaces
   - Repos: `alphabeta-monadic-continuations-certificates-v2`, `quantum-entropic-metric-geometry`, `respaldo-riemann-prime-resolvent`, `downward-closed-delegation-certificates-v2` | Detail: `enriched/problems/arxiv-2011.09615.json`
   - Lean: `theorem main :     ∀ {X : Type*} [MetricSpace X],     (∀ a b u v : X, 0 < dist a b →       dist u a = dist a b → dist u b = 2 * dist a b →       dist v a = dist a b → dist v b = 2 `
@@ -270,9 +274,6 @@ Updated `2026-12-09T21:45:10Z` (Cycle #549). Each entry includes the Lean 4 theo
 - **`arxiv-2602.00984`** (`pending` / `proof`, 2026-12-09) — The geometry of Nekrasov's gauge origami theory
   - Repos: `algebraic-entropy-gauge-cmi-v2`, `d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc`, `lattice-gauge-orbit-ricci-lsi-v2`, `recoverability-geometry-markov-v2` | Detail: `enriched/problems/arxiv-2602.00984.json`
   - Lean: `theorem main :     ∀ μ : YoungDiagram,       dimT (mono ![0, 1, 0, 0] * Z μ * Zdual μ) = (μ.cells.card : ℤ) - μ.colLen 0 ∧       dimT (mono ![0, 0, 1, 0] * Z μ * Zdual μ) = 0 ∧    `
-- **`arxiv-2104.05697`** (`pending` / `proof`, 2026-12-09) — A new spin on Hurwitz theory and ELSV via theta characteristics
-  - Repos: `curve-isoperimetric-csf-geometry`, `ising-hubbard-spectral-geometry`, `differential-spectral-isoperimetric-geometry`, `pde-spectral-energy-cfl-geometry` | Detail: `enriched/problems/arxiv-2104.05697.json`
-  - Lean: `theorem main :     ∀ (R : Type) [CommRing R] (m : ℕ) (f : ℤ → R), (∀ l : ℤ, f (2 * m + 1 - l) = f l) →       ∀ t j : ℕ, j + 1 ≤ t / 2 →         ∑ v ∈ Finset.range t,             (c`
 
 ## Domain: `yang_mills_lattice_qft` (594 enriched items)
 

@@ -1,0 +1,36 @@
+{
+  "id": "mo-299503",
+  "title": "Normal completely positive idempotents with range a factor",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/299503",
+  "module": "OMAStatements.S_mo_299503",
+  "file": "statements/mo-299503.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-299503.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $L$ is a completely positive contraction of $B(H)$ into itself which is idempotent (i.e. $L^2 = L$) and suppose the range of $L$ is a von Neumann factor $M$.\nSuppose further that $L$ is normal, so\n$$\n L(A) = \\sum_{i=1}^\\infty S_i A S_i^* \n$$\nfor $A\\in B(H)$. Then $M$ is a type I factor. Has anyone seen a proof of this? I believe, if the range of $L$ is a von Neumann algebra $R$, then $R$ is atomic. The key is $L$ is normal.",
+  "lean": "theorem main : ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    [Nontrivial H] (M : VonNeumannAlgebra H) (L : Op H →CP Op H),\n    (∀ a, ‖L a‖ ≤ ‖a‖) → (∀ a, L (L a) = L a) → Set.range L = (M : Set (Op H)) →\n    (∃ (ι : Type u) (K : ι → Op H), ∀ (a : Op H) (x y : H),\n      HasSum (fun i => inner ℂ (K i x) (a (K i y))) (inner ℂ x (L a y))) →\n    (Factor M → ∃ q, Minimal M q) ∧\n    ∀ p ∈ M, IsStarProjection p → p ≠ 0 → ∃ q, Minimal M q ∧ p * q = q",
+  "solution": {
+    "problem_id": "mo-299503",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234227",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T11:45:42.036486+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:56:30Z"
+}

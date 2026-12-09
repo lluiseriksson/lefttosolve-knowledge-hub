@@ -1,0 +1,37 @@
+{
+  "id": "mo-89072",
+  "title": "flat maps of monoids which are not localizations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/89072",
+  "module": "OMAStatements.S_mo_89072",
+  "file": "statements/mo-89072.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-89072.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that a localization $S^{-1}R$ of a commutative ring $R$ is flat as a $R$-module.\n\nRather, I am looking for extensions of rings which share certain properties of localizations, like flatness, while inverting nothing.\n\nMore precisely, I would like to find classes of examples, if such exist, of maps of monoids $f:M\\to N$ verifying\n\n• $N^{\\times} = \\{1\\}$,\n\n• $f$ is injective, but not surjective,\n\n• \"$M$ is cofinal in $N$\" in the sense that the augmentation induces an isomorphism $\\Bbb{Z}[N]\\otimes_{\\Bbb{Z}[M]}\\Bbb{Z}[1]\\cong\\Bbb{Z}[1]$ of abelian groups (note that $\\Bbb{Z}[1]\\cong\\Bbb{Z}$ as abelian groups),\n\nfor which $\\Bbb{Z}[N]$ is flat as either a left or right $\\Bbb{Z}[M]$-module.\n\nThe first two conditions listed above are simply to guarantee that $f$ does not invert any elements whatsoever, while not being an isomorphism.\n\nFor completeness, and in case it is easier, I am actually looking for examples of maps $f:M\\to N$ for which $\\text{Tor}^{\\Bbb{Z}[M]}_\\ast(\\Bbb{Z}[N],\\Bbb{Z}[N])$ is $\\Bbb{Z}[N]$ concentrated in degree zero.\n\nRemark: this condition is related to the forgetful functor from the positive derived category of $\\Bbb{Z}[N]$-modules to the derived …",
+  "lean": "theorem main :\n    ∃ (M N : Type) (mM : CommMonoid M) (mN : Monoid N),\n      letI : CommMonoid M := mM\n      letI : Monoid N := mN\n      ∃ f : M →* N,\n        (∀ u : Nˣ, u = 1) ∧\n        Function.Injective f ∧\n        ¬ Function.Surjective f ∧\n        (letI : Module (MonoidAlgebra ℤ M) (MonoidAlgebra ℤ N) :=\n          Module.compHom (MonoidAlgebra ℤ N) (MonoidAlgebra.mapDomainRingHom ℤ f)\n         letI : Module (MonoidAlgebra ℤ M) ℤ :=\n          Module.compHom ℤ (augHom M)\n         Function.Bijective (augTensorMap f) ∧\n         Module.Flat (MonoidAlgebra ℤ M) (MonoidAlgebra ℤ N))",
+  "solution": {
+    "problem_id": "mo-89072",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25208#proofs/mo-89072.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T10:51:52.120107+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T21:56:35Z"
+}
