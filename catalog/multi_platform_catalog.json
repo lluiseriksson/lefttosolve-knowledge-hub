@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-09T21:21:00Z",
-  "cycle": 52,
+  "updated_utc": "2026-12-09T21:58:02Z",
+  "cycle": 53,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,80 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2425,
+        "results": 2427,
         "projects": 1824
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000058",
+          "title": "Proof of Erdős Problem 911 (Size Ramsey Numbers at High Average Degree)",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "miraleung/formal-conjectures-proofs",
+          "trust": "high",
+          "published_at": "2026-12-09T21:42:27Z",
+          "abstract": "Formal Lean 4 proof of Erdős Problem 911 (`Erdos911.erdos_911` in google-deepmind/formal-conjectures). Proves there exists f(x) with f(x)/x -> infinity and C_0 such that every finite graph G on n > 0 vertices with e(G) >= C*n (C >= C_0) satisfies r_hat(G) > f(C) * e(G), via polyn",
+          "theorem_names": [
+            "Erdos911.erdos_911"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős",
+            "graph",
+            "polynomial",
+            "ramsey"
+          ],
+          "matched_repos": [
+            "erdos-911-size-ramsey-barriers",
+            "erdos-1033-triangle-degree-sum",
+            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
+            "erdos-lovasz-tihany-4-5-alpha-3-lean4",
+            "erdos-101-four-collinear-barriers",
+            "erdos-1056-factorial-block-products"
+          ],
+          "top_repo_score": 19,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-09-000057",
+          "title": "Proof of Erdős Problem 944 (Vertex-Critical Graphs Far from Edge-Criticality)",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "miraleung/formal-conjectures-proofs",
+          "trust": "high",
+          "published_at": "2026-12-09T21:17:20Z",
+          "abstract": "Formal Lean 4 proof of Erdős Problem 944 (`Erdos944.erdos_944` in google-deepmind/formal-conjectures). Constructs, for every k ≥ 4 and r ≥ 1, a k-vertex-critical graph in which every critical set of edges has cardinality strictly greater than r, combining the ZMod n Cayley-plus-c",
+          "theorem_names": [
+            "Erdos944.erdos_944"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős",
+            "graph",
+            "steiner"
+          ],
+          "matched_repos": [
+            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-12-divisibility-barriers",
+            "erdos-128-sparse-halves",
+            "erdos-222-two-squares-gap-barriers",
+            "erdos-lovasz-tihany-4-5-alpha-3-lean4"
+          ],
+          "top_repo_score": 9,
+          "priority_score": 77
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-09-000056",
@@ -1442,77 +1512,6 @@
           ],
           "top_repo_score": 11,
           "priority_score": 110
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000019",
-          "title": "Proof of Erdős Problem 156 (Maximal Sidon Sets of Size O(N^{1/3}))",
-          "arxiv_cats": [
-            "math.NT",
-            "math.CO"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-09T06:13:55Z",
-          "abstract": "Formal Lean 4 proof of Erdős Problem 156 (`Erdos156.erdos_156` in google-deepmind/formal-conjectures). Constructs, for all sufficiently large N, an inclusion-maximal Sidon subset of {1, ..., N} of cardinality O(N^{1/3}) via a quadratic Sidon seed, periodically tagged anchors, and",
-          "theorem_names": [
-            "Erdos156.erdos_156"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "sidon"
-          ],
-          "matched_repos": [
-            "erdos-911-size-ramsey-barriers",
-            "erdos-1033-triangle-degree-sum",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-128-one-fortieth",
-            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
-            "erdos-lovasz-tihany-4-5-alpha-3-lean4"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000018",
-          "title": "Dirichlet heat kernel estimates for parabolic nonlocal equations",
-          "arxiv_cats": [
-            "math.AP"
-          ],
-          "repository": "philipp-svinger/Math_Lean_Palomar_Dirichlet-Heat-Kernel-Bounds",
-          "trust": "high",
-          "published_at": "2026-12-09T05:56:45Z",
-          "abstract": "This Lean 4 formalization proves the main results of the paper 'Dirichlet heat kernel estimates for parabolic nonlocal equations' by Philipp Svinger and Marvin Weidner (DOI 10.1016/j.matpur.2026.104024). The equations have order 2s on C^{1,alpha} domains. Their symmetric, uniform",
-          "theorem_names": [
-            "MathLeanDirichletHeatKernelBounds.theorem_1_1_i",
-            "MathLeanDirichletHeatKernelBounds.theorem_1_1_ii",
-            "MathLeanDirichletHeatKernelBounds.theorem_1_2",
-            "MathLeanDirichletHeatKernelBounds.theorem_1_3"
-          ],
-          "domains": [
-            "yang_mills_lattice_qft",
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "dirichlet",
-            "elliptic",
-            "heat kernel"
-          ],
-          "matched_repos": [
-            "heat-kernel-fermions-induced-gravity-v2",
-            "heat-kernel-induced-gravity-v2",
-            "gaussian-elliptic-wick-spectral-turan",
-            "erdos-222-two-squares-gap-barriers",
-            "erdos-723-projective-plane-kernels",
-            "erdos-lovasz-tihany-4-4-alpha-3-lean4"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
         }
       ]
     },
@@ -3801,6 +3800,21 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "c7caec3044",
+          "date": "2026-12-09T14:55:31",
+          "message": "feat(OEIS/107247): prove known_prime_and_semiprimes (#7901)"
+        },
+        {
+          "sha": "1ee6afc6e7",
+          "date": "2026-12-09T14:55:27",
+          "message": "feat(Wikipedia/Mahler32): prove mahler_conjecture.variants.consequence (#7900)"
+        },
+        {
+          "sha": "e4c9b25f9e",
+          "date": "2026-12-09T14:55:23",
+          "message": "fix(Books/BugeaudDistributionModuloOne): `problem_10_6_variant_1` is solved (#8255)"
+        },
+        {
           "sha": "75c7a1bf59",
           "date": "2026-12-09T14:55:19",
           "message": "fix(GreensOpenProblems/35): `green_35.lower` is answered by Martin–O'Bryant (#8254)"
@@ -3824,21 +3838,6 @@
           "sha": "e5c9ba6e22",
           "date": "2026-12-09T14:55:01",
           "message": "Record amplification invariance for two spectra of at most three values (#8997)"
-        },
-        {
-          "sha": "bea43cf2d8",
-          "date": "2026-12-09T14:54:56",
-          "message": "feat(ErdosProblems/881): add solved variants for k = 2 (#7858)"
-        },
-        {
-          "sha": "a9dbf580db",
-          "date": "2026-12-09T14:54:52",
-          "message": "feat(ErdosProblems/569): prove erdos_569 (c_k = 2k + 1) (#8870)"
-        },
-        {
-          "sha": "3db6a9d56c",
-          "date": "2026-12-09T14:54:48",
-          "message": "feat(Wikipedia/Hadamard): link order-668 proof via Palomar (#4900)"
         }
       ]
     }

@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #52
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #53
 
-- **Updated (UTC):** `2026-12-09T21:21:00Z`
+- **Updated (UTC):** `2026-12-09T21:58:02Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,225,936` thms / `295,624` defs / `24,594,047` edges | `2026-12-09T19:45:15.938849+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,425` results across `1,824` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,427` results across `1,824` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-09` | `PALOMAR-2026-12-09-000058` | `high` | `erdos-911-size-ramsey-barriers`, `erdos-1033-triangle-degree-sum`, `erdos-lovasz-tihany-4-4-alpha-3-lean4` | Proof of Erdős Problem 911 (Size Ramsey Numbers at High Average Degree) |
+| `2026-12-09` | `PALOMAR-2026-12-09-000057` | `high` | `erdos-lovasz-tihany-4-4-alpha-3-lean4`, `erdos-107-happy-ending-chirotope-barriers`, `erdos-12-divisibility-barriers` | Proof of Erdős Problem 944 (Vertex-Critical Graphs Far from Edge-Criticality) |
 | `2026-12-09` | `PALOMAR-2026-12-09-000056` | `high` | `lovasz-theta-triangle-free-thresholds`, `jsp-000768-triangle-free-indep`, `affine-subspace-even-quadratic` | Hollow-Triangle-Free Circulant 3-Sorter Networks and Quadratic-Shift Byzantine Trimmi |
 | `2026-12-09` | `PALOMAR-2026-12-09-000055` | `high` | `kneser-xor-power-cliques`, `grid-nogo-combinatorial-certificates-v2`, `erdos-222-two-squares-gap-barriers` | Pure-XOR Half-Mirror Merging and Multi-Way Top-K Selection Networks |
 | `2026-12-09` | `PALOMAR-2026-12-09-000054` | `high` | `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `covering-spectral-gap-dichotomy`, `jsp-000419-random-poly-max` | Zero-Blend Cyclic Schedules and Exact Z_B x Z_4 Cayley Bounds for Two-Register Top-L  |
@@ -30,8 +32,6 @@
 | `2026-12-09` | `PALOMAR-2026-12-09-000046` | `high` | `alternating-product-free-kernels`, `sharp-costs-semigroups-forgotten-order-v2`, `unitary-multiplicative-finite-free-info` | A non-virtually-free group with decidable domino problem |
 | `2026-12-09` | `PALOMAR-2026-12-09-000045` | `high` | `spin-product-ising-spectral-law-frustration-collapse`, `direct-sum-spectral-fanout-memory-v2`, `strassen-spectral-profile-certificates-v2` | The stochastic corrector collapses at large copy number below the Eigen threshold qσ  |
 | `2026-12-09` | `PALOMAR-2026-12-09-000044` | `high` | `classical-lie-gauge-matching-chasm`, `all-r-lorentz-kkt-hamming-turan`, `extremal-polynomial-approximation-geometry` | Critical k = 1/2 Negative Moments, Endpoint Large Deviations, and Rational Mean Value |
-| `2026-12-09` | `PALOMAR-2026-12-09-000043` | `high` | `bessel-ratio-riccati-hierarchy-v3`, `alon-tarsi-short-cycle-cover`, `recht-re-upper-threshold-m6-bargmann-galois-fourier` | Packing directed 4-cycles in Eulerian bipartite tournaments and regular tournaments |
-| `2026-12-09` | `PALOMAR-2026-12-09-000042` | `high` | `hunter-conjecture-continuous-measure-odd-n`, `all-r-lorentz-kkt-hamming-turan`, `alternating-product-free-kernels` | Hooley's Theorem on Artin's Primitive Root Conjecture under ERH |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
