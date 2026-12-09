@@ -1,6 +1,6 @@
 # MSI Gmail Account Rotation & Continuity Handoff
 
-**Updated (UTC):** `2026-12-07T21:45Z`  
+**Updated (UTC):** `2026-12-09T16:07Z`  
 **Host Node:** `MSI` (`192.168.8.116`)  
 **Knowledge Hub Repo:** `C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub` (`lluiseriksson/lefttosolve-knowledge-hub`)
 
@@ -190,6 +190,10 @@ All five monographs are **100% pushed cleanly (`## main...origin/main`)** to Git
     - Sovereign AIRR v1 (`202668be`, timestamp `7a8a33a1`): Round-2 isolated `ARR-ASSESS-2.0` (`Google/carbon` **7.65/10 [8*] Accept** + `Google/hydrogen` **6.40/10 [6*] Minor Revision**, mean **7.025/10**, `0` UMOs).
     - Lean 4.36.0 on OVH Limburgo (`-DwarningAsError=true`): constructive `Init`-only modules (`BirkhoffStarBarriers.lean` **22** + `BirkhoffStarCerts.lean` **16** = **38 theorems**, `0 sorry`, `0 Classical.choice`, `0 Mathlib`: uniform $(n-1)\times(n-1)$ minors of $I_n+P_n$ proving $J_n\notin\starSet(n)$ for all $n\ge 3$, exact $\Omega_3$ cubic barycentric equivalence + cycle-edge barrier $\per(B)\ge 1/4+\max\dots$, all-$n\ge 4$ Bethe local gap & boundary slope flip $F_n'(0^+)>0$, strict-slack KKT criticality of $C_2^{(n)}$ & all-$n\ge 3$ 1D support-edge positivity incl. $n=4,5$ SOS quartics).
     - Exact-$\mathbb{Q}$ (`verify_birkhoff_stars.py` on OVH): **16/16** JSON certs (`C01–C16`, `ast_clean=True`), **57/57** `pytest` checks, **3** 300-DPI inspected figures, **6-page** `pdflatex` PDF (`LOG_HITS=0`).
+42. **`https://github.com/lluiseriksson/boyle-handelman-niep-spectral-barriers`** (`PALOMAR-2026-12-09-000011` `conj:gap` $\times$ `arXiv:2612.06145` $\times$ `ARR-2026-6W4ME41CFS8EKTA8` · LIVE at `https://airr.science/papers/ARR-2026-12YWQGRDNN8WEVSV/`)
+    - GitHub pushed (`v1.0.1`, commit `28cfb60`, MIT). Sovereign AIRR v1 (`397c9006`, live `916aaf15`): Calibrated isolated `ARR-ASSESS-2.0` (`Google/carbon` **8.40/10 [8*] Accept** + `Google/hydrogen` **8.40/10 [8*] Accept**, mean **8.40/10**, `0` UMOs).
+    - Lean 4.36.0 on OVH Limburgo (`-DwarningAsError=true`, `Init`-only, **26 audited declarations**, `0 sorry`, `0 Classical.choice`, `0 Mathlib`): unconditional disproof of Goel's Conjecture `conj:gap` (`D(\Lambda_{m,b}) = \Omega(k^2/M_+)`), $M_+\ge 1$ dual spectral-gap phase transition ($k=3$ vs $k=5$), explicit $58\times 58$ primitive rational matrix $A_{58}$ (>12 orders below $10^{13}$ bound), and exact $\mathcal{B}_3$ SOS defect separating $D=3$ from $D_{\mathrm{DS}}\ge 4$ with explicit $49\times 49$ DS lifting $Q_{49}$.
+    - Exact-$\mathbb{Q}$ (`verify_niep_barriers.py` on OVH): **16/16** JSON certs (`C01–C16`, `ast_clean=True`), **67/67** `pytest` checks, **3** 300-DPI inspected figures, **5-page** `pdflatex` PDF (`LOG_CLEAN_ZERO_HITS`).
 
 ---
 
