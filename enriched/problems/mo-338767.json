@@ -1,0 +1,36 @@
+{
+  "id": "mo-338767",
+  "title": "Decomposing Schur functor applied to a tensor product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/338767",
+  "module": "OMAStatements.S_mo_338767",
+  "file": "statements/mo-338767.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-338767.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to compute\n$$\nS^{2,2,\\dots,2,1}(\\mathbb C^{2m-1} \\otimes W)^{SL(2m-1)}\n$$\nHere $m$ numbers should appear in the superscipt of the Schur functor, and the last superscript means to take $SL(2m-1)$ invariants (of the action on $\\mathbb C^{2m-1}$).\n\nTo take the invariants, one could decompose the Schur functor as a sum over terms like $S^\\mu(\\mathbb C^{2m-1}) \\otimes S^\\nu(W)$, and then just keep the terms with $\\mu = (1,1,1, \\dots, 1)$. \n\nFor a fixed $m$, I can compute this decomposition with a computer, and so I can guess the answer. It should be $S^{m,m-1}(W)$.\n\nHow can I prove this? The Cauchy identities would do the job if the Schur functor were instead $S^{2m-1}$ or $\\bigwedge^{2m-1}$, but I need something more general.",
+  "lean": "theorem main : ∀ (m : ℕ), 0 < m →\n    ∀ (W : Type*) [AddCommGroup W] [Module ℂ W],\n      ∃ e : horizontal m W ≃ₗ[ℂ] invariantSchur m W,\n        ∀ (g : W ≃ₗ[ℂ] W) (x : horizontal m W), ∃ y : horizontal m W,\n          (y : Power (Fin (2 * m - 1)) W) = actW g.toLinearMap x ∧\n          (e y : Power (Fin (2 * m - 1)) (WithStandard (Fin (2 * m - 1)) W)) =\n            actRight g.toLinearMap (e x)",
+  "solution": {
+    "problem_id": "mo-338767",
+    "handle": "sobrien032",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/20213#proofs/mo-338767.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T04:22:54.103118+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:34:48Z"
+}

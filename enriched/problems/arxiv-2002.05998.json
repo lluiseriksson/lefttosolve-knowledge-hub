@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2002.05998",
+  "title": "On $k$-Bend and Monotonic $\\ell$-Bend Edge Intersection Graphs of Paths on a Grid",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2002.05998",
+  "module": "OMAStatements.S_arxiv_2002_05998",
+  "file": "statements/arxiv-2002.05998.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2002.05998.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that $B_{k}^{m} \\subsetneqq B_{k}$ holds also for $k\\in \\{4,6\\}$.\n\nIf a graph $G$ can be represented by means of paths on a grid, such that each vertex of $G$ corresponds to one path on the grid and two vertices of $G$ are adjacent if and only if the corresponding paths share a grid edge, then this graph is called EPG and the representation is called EPG representation. A $k$-bend EPG representation is an EPG representation in which each path has at most $k$ bends. The class of all graphs that have a $k$-bend EPG representation is denoted by $B_k$. $B_\\ell^m$ is the class of all graphs that have a monotonic $\\ell$-bend EPG representation, i.e. an $\\ell$-bend EPG representation, where each path is ascending in both columns and rows. It is trivial that $B^m_k\\subseteq B_k$ for all $k$. Moreover, it is known that $B^m_k\\subsetneqq B_k$, for $k=1$. By investigating the $B_k$-membership and the $B^m_k$-membership of complete bipartite graphs we prove that the inclusion is also proper for $k\\in \\{2,3,5\\}$ and for $k\\geqslant 7$. In particular, we derive necessary conditions for this membership that have to be fulfilled by $m$, $n$ and $k$, where $m$ and $n$ are the number of vertices on the two partition classes of the bipartite graph. We conjecture that $B_{k}^{m} \\subsetneqq B_{k}$ holds also for $k\\in \\{4,6\\}$. …",
+  "lean": "theorem main :\n    ∀ k ∈ ({4, 6} : Finset ℕ), ∃ (n : ℕ) (G : SimpleGraph (Fin n)), InB k G ∧ ¬ InBm k G",
+  "solution": {
+    "problem_id": "arxiv-2002.05998",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231777",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-09T04:26:20.843379+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:35:02Z"
+}

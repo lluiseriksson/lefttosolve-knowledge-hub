@@ -1,0 +1,36 @@
+{
+  "id": "mo-511021",
+  "title": "A limiting problem for constants arising from an iterated harmonic sequence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/511021",
+  "module": "OMAStatements.S_mo_511021",
+  "file": "statements/mo-511021.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511021.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Using the notation of the iterated sequence from this MathOverflow question, I first considered the following constant.\n\nLet $H_n=\\sum_{k=1}^n 1/k$. Define\n\n$$\nC_H\n=\n\\lim_{N\\to\\infty}\n\\left(\n\\sum_{k=1}^{N}\\frac1{kH_k}\n-\n\\ln\\ln N\n\\right).\n$$\n\nNumerically,\n\n$$\nC_H\\approx 0.8871185749\\ldots\n$$\n\nThis constant seems to be a natural analogue of Euler's constant at the next logarithmic level: Euler's constant is the constant term in\n\n$$\nH_N=\\ln N+\\gamma+o(1),\n$$\n\nwhereas $C_H$ is the constant term in\n\n$$\n\\sum_{k=1}^{N}\\frac1{kH_k}\n=\n\\ln\\ln N+C_H+o(1).\n$$\n\nI tried to find a closed form for $C_H$ in terms of classical constants or functions, such as Euler's constant, the Gamma or digamma function, zeta-values, logarithms, and so on, but I was unable to find one. Any information about such a closed form, or evidence that no simple closed form is known, would also be welcome.\n\nThen I noticed that the same construction can be iterated. In the notation of the linked question, where\n\n$$\nM_{0,n}=n+1\n$$\n\nand\n\n$$\nM_{r+1,n}\n=\nM_{r,n}\\sum_{p=0}^n \\frac1{M_{r,p}},\n$$\n\none has\n\n$$\nM_{1,n}=(n+1)H_{n+1}.\n$$\n\nThus the constant $C_H$ can equivalently be written …",
+  "lean": "theorem main : ∃ C : ℕ → ℝ,\n    (∀ r : ℕ, 0 < r → Tendsto (fun N : ℕ => partialSum r N - iterLog (r+1) N)\n      atTop (𝓝 (C r))) ∧ Tendsto C atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-511021",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231767",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T04:26:21.669633+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:35:37Z"
+}

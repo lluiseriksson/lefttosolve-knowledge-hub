@@ -1,0 +1,36 @@
+{
+  "id": "mo-432134",
+  "title": "Equidistribution of lattice points on quadratic forms without certain values",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/432134",
+  "module": "OMAStatements.S_mo_432134",
+  "file": "statements/mo-432134.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432134.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have recently been studying some results about equidistribution of lattice points on positive definite quadratic forms $Q$ with $3$ or more variables. Concretely the article Duke and Schulze-Pillot, Representation of integers by positive ternary quadratic forms and equidistribution of lattice points on ellipsoids (Inventiones, 1990) and the chapter 11 of Iwaniec Topic in classical automorphic forms.\n\nThese texts shows that by choosing appropriately the \"radius\" $\\sqrt{n}$, we can ensure that the integer points of $n=Q(k_1,k_2,\\ldots,k_d)$ are asymptotically equidistributed. What is more, we have infinitely many suchs $n$. My question is the following:\n\nIf I additionally impose the conditions that some of the variables $k_1,\\ldots,k_d$ cannot be multiples of a finite set of primes, say $p_1,\\ldots,p_r$; may I still find infinite $n$ with asymptotically equidistribution?\n\nFor example, in the easiest case. Is there a sequence $n_i$ tending to infinity such that we have asymptotically equidistribution of integer points as $n_i=Q(k_1,\\ldots,k_d)$ with all the $k_1$ satisfying $p_1\\nmid k_1$,$\\ldots$,$p_r\\nmid k_1$? What if we impose the same condition for $k_2$? And for …",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 3 ≤ d → ∀ (Q : Form d) (C : Fin d → Finset ℕ),\n      PositiveDefinite Q → (∀ i : Fin d, ∀ p ∈ C i, p.Prime) →\n      ∃ n : ℕ → ℕ, StrictMono n ∧\n        (∀ k : ℕ, 0 < n k ∧ Finite (Shell Q C (n k)) ∧ Nonempty (Shell Q C (n k))) ∧\n        ∀ f : Space d → ℝ, Continuous f →\n          Tendsto (fun k => shellMean Q C (n k) f) atTop (nhds (angularMean Q f))",
+  "solution": {
+    "problem_id": "mo-432134",
+    "handle": "lastguru-net",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231106",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T03:41:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:35:49Z"
+}

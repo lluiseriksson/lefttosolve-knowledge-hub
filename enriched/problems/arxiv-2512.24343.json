@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2512.24343",
+  "title": "Charge functions for all dimensional partitions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2512.24343",
+  "module": "OMAStatements.S_arxiv_2512_24343",
+  "file": "statements/arxiv-2512.24343.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2512.24343.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a recent work, we gave the expression for arbitrary odd dimension; here we further conjecture a formula for all even-dimensional cases.\n\nThe charge functions for n-dimensional partitions are known for n=2,3,4 in the literature. In a recent work, we gave the expression for arbitrary odd dimension; here we further conjecture a formula for all even-dimensional cases. This conjecture is proved rigorously for 6D, and numerically verified for 8D.",
+  "lean": "theorem main :\n    ∀ (n : ℕ), Even n → 4 ≤ n →\n      ∀ (D : Finset (Box n)), IsPartition D →\n        ∀ (a : Box n), (∃ i, a i = 0) →\n          poleOrder D a ≤ 1 ∧\n            (poleOrder D a = 1 ↔\n              ∃ t : ℕ, Addable D (diagonalShift a t) ∨ Removable D (diagonalShift a t))",
+  "solution": {
+    "problem_id": "arxiv-2512.24343",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231145",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-09T03:55:04.514611+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:35:46Z"
+}

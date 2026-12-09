@@ -1,0 +1,53 @@
+{
+  "id": "arxiv-2010.10326",
+  "title": "Bounds on metric dimensions of graphs with edge disjoint cycles",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2010.10326",
+  "module": "OMAStatements.S_arxiv_2010_10326",
+  "file": "statements/arxiv-2010.10326.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2010.10326.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conclude the paper with a conjecture that generalizes the previously mentioned consequences to graphs with prescribed cyclomatic number c by claiming that the difference of the invariant is still bounded by c.\n\nIn a graph G, cardinality of the smallest ordered set of vertices that distinguishes every element of V (G) is the (vertex) metric dimension of G. Similarly, the cardinality of such a set is the edge metric dimension of G, if it distinguishes E(G). In this paper these invariants are considered first for unicyclic graphs, and it is shown that the vertex and edge metric dimensions obtain values from two particular consecutive integers, which can be determined from the structure of the graph. In particular, as a consequence, we obtain that these two invariants can differ for at most one for a same unicyclic graph. Next we extend the results to graphs with edge disjoint cycles showing that the two invariants can differ at most by c, where c is the number of cycles in such a graph. We conclude the paper with a conjecture that generalizes the previously mentioned consequences to graphs with prescribed cyclomatic number c by claiming that the difference of the invariant is still bounded by c.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj], G.Connected → n ≠ 2 →\n      |(metricDim G : ℤ) - (edgeMetricDim G : ℤ)| ≤ (G.edgeFinset.card : ℤ) - n + 1",
+  "solution": {
+    "problem_id": "arxiv-2010.10326",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231772",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-09T04:26:21.802644+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "arxiv-2010.10326.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 28,
+      "statement_preview": "∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    G.Connected → G.edgeFinset.card = n →\n      |(metricDim G : ℤ) - (edgeMetricDim G : ℤ)| ≤ 1"
+    },
+    {
+      "id": "arxiv-2010.10326.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 28,
+      "statement_preview": "∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    G.Connected → n + 1 ≤ G.edgeFinset.card →\n      |(metricDim G : ℤ) - (edgeMetricDim G : ℤ)| ≤ (G.edgeFinset.card : ℤ) - n + 1"
+    }
+  ],
+  "enriched_utc": "2026-12-09T04:35:00Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-351359",
+  "title": "Nash equilibria for \"presidential election\" game",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/351359",
+  "module": "OMAStatements.S_mo_351359",
+  "file": "statements/mo-351359.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-351359.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose, in a country there are $m$ different social issues, positions on which are being indexed with numbers $[-1; 1]$, with radicals on the opposing ends and moderates in the center. In this country there are also $n$ candidates running for president. Before they run, they have to choose their position on all those social issues by placing themselves into some point of this $[-1;1]^m$ «political compass». Suppose they have chosen their positions $a_1, … , a_m$ (as vectors in $\\mathbb{R}^n$). Then define $Pref(x)$ as the set of the preferable candidates for voters with position $x$ (the candidates, the Euclidean distance from whose position to $x$ is minimal). Suppose, the voter positions are uniformly distributed on $[-1;1]^m$ and that each voter in the position $x$ chooses one of the candidates from $Pref(x)$ with equal probability. (So the total percentage of votes received by $k$-th candidate is $\\int_{[-1;1]^m} \\frac{I_{Pref(x)}(k)}{2^m|Pref(x)|}dx$). After the votes are counted, the president is chosen at random with equal probability from those candidates, that received the maximal numbest of votes. The candidates do not have their own opinion on those $m$ issues and only …",
+  "lean": "theorem main :\n    (∀ (m : ℕ) (a : Fin 1 → Fin m → ℝ), IsNash a ↔ ∀ k, a k ∈ compass m) ∧\n    (∀ (m : ℕ) (a : Fin 2 → Fin m → ℝ), IsNash a ↔ a 0 = 0 ∧ a 1 = 0)",
+  "solution": {
+    "problem_id": "mo-351359",
+    "handle": "Alegonca",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181673#proofs/mo-351359.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T04:17:10.539044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:36:21Z"
+}

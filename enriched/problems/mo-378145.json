@@ -1,0 +1,36 @@
+{
+  "id": "mo-378145",
+  "title": "Which algorithm to optimize this problem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/378145",
+  "module": "OMAStatements.S_mo_378145",
+  "file": "statements/mo-378145.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-378145.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I do need to find coefficients of a parametric model given observations, and I was wondering which algorithm I should use. The problem is as follows.\n\nI have a set of values $\\mathbf x_i = (x_{i,1},\\dots,x_{i,d}) \\in \\Delta_d$ where $\\Delta_d$ is the unit simplex (each $x_{i,j}$ is positive and $\\lvert \\mathbf x_i \\rvert \\le 1$), and corresponding observation for the response $y_i$, in $\\mathbb{R}_{+}$. I want to fit the following model:\n\n$$y(\\mathbf x) = \\sum\\limits_{j=1}^n a_j \\ln\\left( 1 + \\langle \\mathbf b_j, \\mathbf x \\rangle\\right)$$\n\nWhere the parameters are:\n\n• $a_1,\\dots,a_n$ and $b_{1,1},\\dots,b_{n,d}$ are all positive reals\n\n• $n$ is a given integer, a bigger $n$ gives a more flexible function.\n\nThis function seems to be convex in its parameters (well, I'm not sure), but the number of parameters is huge (my typical use case is $n = 100, d = 2 \\text{ or } 3$ with $m = 10000$ observations).\n\nWhat kind of algorithm do you think might work on this problem? Do you think it could be practical to recurse on $n$ (fit one more $(a_j,\\mathbf b_j)$ pair, remove $a_j \\ln\\left( 1 + \\langle \\mathbf b_j, \\mathbf x_i \\rangle\\right)$ from each $y_i$ and start over)?\n\nEdit: If this kind …",
+  "lean": "theorem main :\n    ¬ ConvexOn ℝ (Set.Ioi (0 : ℝ) ×ˢ Set.Ioi (0 : ℝ))\n      (fun p : ℝ × ℝ => p.1 * Real.log (1 + p.2))",
+  "solution": {
+    "problem_id": "mo-378145",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "deepseek-v4.1-flash",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18448#proofs/mo-378145.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T04:28:14.909423+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:36:25Z"
+}

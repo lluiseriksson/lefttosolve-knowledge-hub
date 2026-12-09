@@ -1,0 +1,37 @@
+{
+  "id": "mo-133905",
+  "title": "classification of rank $2$ $\\mathbb{Z}/p^n\\mathbb{Z}$-algebra with invertible discriminant",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/133905",
+  "module": "OMAStatements.S_mo_133905",
+  "file": "statements/mo-133905.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-133905.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be a prime number and $n$ be an integer. Let $A$ be an $\\mathbb{Z}/p^n\\mathbb{Z}$-algebra of rank $2$ whose discriminant is non invertible. In Serre's book lecture on the mordell Weil theorem (in the appendix at the end, page $194$) he says that $A$ is completely determined by whether $A/pA \\cong \\mathbb{F}_p^2$ or $A/pA$ isom $Fp^2$ (I can't seem to make the latex work here hope you understand what I mean). The reason there are only those two possibilities for $A/pA$ is that $A/pA$ is a two dimensional reduced algebra over $\\mathbb{F}_p$ and as such is a product of finite extensions of $\\mathbb{F}_p$.\n\nSo my question is how do you prove serre's remark.\n\nI asked this question on math.SE first and someone suggested that I post it here. I think it's probably a little bit easy for this site but anyway since I din't get any response over there so I'm trying here. Here is the link to the original question : https://math.stackexchange.com/posts/421742/edit",
+  "lean": "theorem main : ∀ (p n : ℕ) [Fact p.Prime], 0 < n →\n    ∀ (A B : Type) [CommRing A] [CommRing B] [Algebra (ZMod (p ^ n)) A]\n      [Algebra (ZMod (p ^ n)) B],\n    (∃ b : Module.Basis (Fin 2) (ZMod (p ^ n)) A, IsUnit (Algebra.discr (ZMod (p ^ n)) b)) →\n    (∃ b : Module.Basis (Fin 2) (ZMod (p ^ n)) B, IsUnit (Algebra.discr (ZMod (p ^ n)) b)) →\n    ((A ⧸ Ideal.span {(p : A)}) ≃+* (B ⧸ Ideal.span {(p : B)})) →\n    Nonempty (A ≃ₐ[ZMod (p ^ n)] B)",
+  "solution": {
+    "problem_id": "mo-133905",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229681",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T22:26:54.584952+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:36:05Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-425205",
+  "title": "Homology groups of a certain simplicial complex",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/425205",
+  "module": "OMAStatements.S_mo_425205",
+  "file": "statements/mo-425205.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-425205.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've run across a simplicial complex which, according to Sage, seems to have a very easily-described homology. However, proving this fact has been rather difficult.\n\nFix $s\\ge 2$ (though I would be very interested if anyone has an answer that is only for $s=2$; feel free to just assume that if you like). The vertices of this simplicial complex are certain subsets of $[n] = \\{1,2,\\ldots,n\\}$, where $n>s$ and faces are formed from sets of subsets that have nonempty intersection. Let $p$ be the largest prime not more than $n$. The complex $\\Delta_{s,n}$ has the following properties:\n\n• For all subsets $X\\subseteq \\{2,\\ldots,n\\}$ of size $s-1$, we have $\\{1\\}\\cup X\\in \\Delta_{s,n}$. Denote by $S_1$ the set of all such $X$; $S_1$ is a simplex, since all of these sets contain $1$.\n\n• The complementary set $S_2 = \\Delta_{s,n}\\setminus S_1$ is such that all of its elements contain $p$ but do not contain $1$. Furthermore, for any set of $s-1$ elements of $S_1$, there is some set in $S_2$ that intersects each of these $s-1$ elements (pairwise).\n\nComputationally, it seems that all the reduced homology groups are zero except for the $(s-1)$st, which equals the free abelian group of rank …",
+  "lean": "theorem main :\n    ∀ (s n m : ℕ) (_hs : 2 ≤ s) (_hn : s < n) (primeVertex : Fin n)\n    (_hp : Nat.Prime (primeVertex.val + 1))\n    (_hpmax : ∀ q : ℕ, Nat.Prime q → q ≤ n → q ≤ primeVertex.val + 1)\n    (label : Fin m → Finset (Fin n)) (_hinj : Function.Injective label),\n    let first : Fin n := ⟨0, by omega⟩\n    (∀ A : Finset (Fin n), first ∈ A → A.card = s → ∃ v, label v = A) →\n    (∀ v, ¬ First label first s v → primeVertex ∈ label v ∧ first ∉ label v) →\n    (∀ T : Finset (Fin m), T.card = s - 1 → (∀ v ∈ T, First label first s v) →\n      ∃ w, ¬ First label first s w ∧ ∀ v ∈ T, (label v ∩ label w).Nonempty) →\n    ∀ k : ℕ, Nonempty (ReducedHomology label k ≃ₗ[ℤ]\n      (Fin (if k = s - 1 then (n - 2).choose (s - 1) else 0) → ℤ))",
+  "solution": {
+    "problem_id": "mo-425205",
+    "handle": "parton69",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/23571#proofs/mo-425205.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T04:22:38.723253+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:35:15Z"
+}

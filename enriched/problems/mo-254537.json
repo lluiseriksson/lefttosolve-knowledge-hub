@@ -1,0 +1,37 @@
+{
+  "id": "mo-254537",
+  "title": "Possible dimensions for triples of unitary irreducible representations whose tensor product contains the identity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/254537",
+  "module": "OMAStatements.S_mo_254537",
+  "file": "statements/mo-254537.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-254537.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For which triples $\\{A,B,C\\}$ of positive integers does there exist a (finite or compact) group $G$ with unitary irreducible representations of dimensions $A$,$B$, and $ C$ whose tensor product contains the trivial representation?\n\nIs this known in general? If not, what useful necessary and/or sufficient conditions are known?\n\nFor example, it is necessary that $A \\le BC$ , $B \\le AC$, and $C \\le AB$. This is clear, since the tensor product of any two of the representations must contain the dual of the third (whose dimension therefore can't be larger than the product of dimensions of the other two). \n\nGiven allowed triples $(A_1,B_1,C_1)$ and $(A_2,B_2,C_2)$ corresponding to groups $G_1$ and $G_2$ and representations $(R_1,R_2,R_3)$ and $(R'_1,R'_2,R'_3)$, we have that $(A_1 A_2, B_1 B_2, C_1 C_2)$ is also allowed, since we can take the product group and the combined representations $((R_1,R'_1),(R_2,R'_2),(R_3,R'_3))$. So we could equivalently try to characterize the `elementary' triples that cannot be obtained via this product construction.\n\nUpdate: It is possible to prove that a necessary condition is that\n\n$ABC - A^2 - B^2 - C^2 + gcd(A,B) + gcd(A,C) + gcd(B,C) - gcd(A,B,C) \\ge …",
+  "lean": "theorem main :\n    ∀ a b c : ℕ, 0 < a → 0 < b → 0 < c →\n      dimensionCriterion a b c →\n      ∃ H : Subgroup (Unitary a × Unitary b × Unitary c),\n        IsClosed (H : Set (Unitary a × Unitary b × Unitary c)) ∧\n        let left : H →* Unitary a := (MonoidHom.fst _ _).comp H.subtype\n        let right : H →* (Unitary b × Unitary c) := (MonoidHom.snd _ _).comp H.subtype\n        let ρa := (standardRepresentation a).comp left\n        let ρb := (standardRepresentation b).comp ((MonoidHom.fst _ _).comp right)\n        let ρc := (standardRepresentation c).comp ((MonoidHom.snd _ _).comp right)\n        Representation.IsIrreducible ρa ∧ Representation.IsIrreducible ρb ∧\n          Representation.IsIrreducible ρc ∧\n          ∃ v, v ≠ 0 ∧ ∀ h : H,\n            Representation.tprod (Representation.tprod ρa ρb) ρc h v = v",
+  "solution": {
+    "problem_id": "mo-254537",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231755",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T04:26:22.779259+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:34:57Z"
+}

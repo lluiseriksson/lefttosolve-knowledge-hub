@@ -1,0 +1,36 @@
+{
+  "id": "mo-424669",
+  "title": "measure corresponding to certain orthogonal polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/424669",
+  "module": "OMAStatements.S_mo_424669",
+  "file": "statements/mo-424669.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424669.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a scalar $\\lambda\\in (0,1)$, consider a sequence of monic polynomials $\\{p_n(x)\\}_{n\\geq 0}$ over real variables satisfying the following recurrence relations:\n\n$xp_n(x)=p_{n+1}(x)+\\lambda p_{n}(x)+p_{n-1}(x)\\;\\;$ with\n\n$p_0(x)\\equiv1$ and $p_1(x)\\equiv x$.\n\nWe know that by Favard's theorem (https://en.wikipedia.org/wiki/Favard%27s_theorem), there exists a probability measure $\\mu$ on $\\mathbb{R}$ such that $\\int_\\mathbb{R}p_n(x)p_m(x)d\\mu(x)=0$ for all $n\\neq m$ i.e. $\\{p_n\\}_{n\\geq0}$ is an orthogonal sequence in $L^2(\\mathbb{R},\\mu)$.\n\nMy question is: can we explicitly say what this measure $\\mu$ is? I am more interested in knowing whether the measure is non-atomic. If not, can we locate its atoms?\n\nThis measure could be well-known but I could not find it in any book (e.g. https://books.google.co.in/books/about/An_Introduction_to_Orthogonal_Polynomial.html?id=71CVAwAAQBAJ&redir_esc=y).",
+  "lean": "theorem main : ∀ (lam : ℝ), 0 < lam → lam < 1 → ∀ (p : ℕ → ℝ → ℝ),\n    (∀ x, p 0 x = 1) → (∀ x, p 1 x = x) →\n    (∀ n x, x * p (n + 1) x = p (n + 2) x + lam * p (n + 1) x + p n x) →\n    ∃ μ : Measure ℝ, IsProbabilityMeasure μ ∧\n      μ = volume.withDensity\n        (fun x => ENNReal.ofReal (Real.sqrt (4 - (x - lam) ^ 2) / (2 * Real.pi * (1 + lam * x)))) ∧\n      (∀ x, μ {x} = 0) ∧\n      (∀ n m, Integrable (fun x => p n x * p m x) μ) ∧\n      (∀ n m, ∫ x, p n x * p m x ∂μ = if n = m then 1 else 0)",
+  "solution": {
+    "problem_id": "mo-424669",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227628",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T00:59:40.331358+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:35:26Z"
+}

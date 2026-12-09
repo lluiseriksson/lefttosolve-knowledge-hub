@@ -1,0 +1,260 @@
+{
+  "id": "Erdos114.erdos_114",
+  "title": "Erdős Problem 114",
+  "source": "Erdős Problems",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Complex Analysis",
+    "Measure & Integration"
+  ],
+  "tags": [],
+  "difficulty": 65,
+  "fame": 73,
+  "points": 80,
+  "ref": "https://www.erdosproblems.com/114",
+  "module": "FormalConjectures.ErdosProblems.«114»",
+  "file": "FormalConjectures/ErdosProblems/114.lean",
+  "line": 53,
+  "proofFile": "proofs/Erdos114.erdos_114.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $p(z) \\in \\mathbb{C}[z]$ is a monic polynomial of degree $n$, is the length of the curve\n$\\{z \\in \\mathbb{C} : \\lvert p(z)\\rvert = 1\\}$ maximised when $p(z) = z^n - 1$?\n\nWe require $n \\geq 1$. For $n = 0$ the only monic polynomial is $1$, whose level set is all of\n$\\mathbb{C}$, while $z^0 - 1 = 0$ has an empty level set.",
+  "lean": "theorem erdos_114 :\n    ∀ n : ℕ, 1 ≤ n → ∀ p : ℂ[X], p.Monic → p.natDegree = n →\n      lemniscateLength p ≤ lemniscateLength (X ^ n - 1)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H1.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ n : ℕ, 28 ≤ n → ∀ q : ℂ[X], q.Monic → q.natDegree = n →\n    (∀ x : ℂ, q.derivative.IsRoot x → ‖q.eval x‖ = 1) →\n    (∃ x y : ℂ, q.derivative.IsRoot x ∧ q.derivative.IsRoot y ∧ q.eval x ≠ q.eval y) →\n    Erdos114.lemniscateLength (X ^ n - "
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H1.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ n : ℕ, 28 ≤ n →\n    (∀ F : ℂ[X], F.Monic → F.natDegree = n → F.coeff (n - 1) = 0 →\n      (∃ x y : ℂ, F.derivative.IsRoot x ∧ F.derivative.IsRoot y ∧ ‖F.eval x - F.eval y‖ = 2) →\n      (∀ x y : ℂ, F.derivative.IsRoot x → F.derivative.IsRoo"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H1.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ n : ℕ, 28 ≤ n →\n    (∀ F : ℂ[X], F.Monic → F.natDegree = n → F.coeff (n - 1) = 0 →\n      (∃ x y : ℂ, F.derivative.IsRoot x ∧ F.derivative.IsRoot y ∧ ‖F.eval x - F.eval y‖ = 2) →\n      (∀ x y : ℂ, F.derivative.IsRoot x → F.derivative.IsRoo"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H3.R1.H1.R1.H2.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n k : ℕ, 1 ≤ k → k + 2 ≤ n →\n    ∀ G : ℂ[X], G.Monic → G.natDegree = n → G.coeff (n - 1) = 0 →\n      ∀ ξ : Fin (n - k) → ℂ,\n        (List.ofFn ξ : Multiset ℂ) =\n          (C (n.descFactorial k : ℂ)⁻¹ * (Polynomial.derivative^[k] G)).roots"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H3.R1.H1.R1.H2.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n k : ℕ, 1 ≤ k → k + 2 ≤ n →\n    ∀ G : ℂ[X], G.Monic → G.natDegree = n → G.coeff (n - 1) = 0 →\n      ∀ ξ : Fin (n - k) → ℂ,\n        (List.ofFn ξ : Multiset ℂ) =\n          (C (n.descFactorial k : ℂ)⁻¹ * (Polynomial.derivative^[k] G)).roots"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H3.R1.H1.R1.H2.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n k : ℕ, 1 ≤ k → k + 2 ≤ n →\n    ∀ G : ℂ[X], G.Monic → G.natDegree = n → G.coeff (n - 1) = 0 →\n      ∀ ξ : Fin (n - k) → ℂ,\n        (List.ofFn ξ : Multiset ℂ) =\n          (C (n.descFactorial k : ℂ)⁻¹ * (Polynomial.derivative^[k] G)).roots"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H3.R1.H1.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 1 ≤ n → ∀ G : ℂ[X], G.Monic → G.natDegree = n →\n    (∫⁻ θ in Set.Ioo (0 : ℝ) π, ∫⁻ h : ℝ, ENNReal.ofReal ((n : ℝ) -\n        (({x : ℝ | (G.eval (Complex.exp ((θ : ℂ) * Complex.I) *\n          ((x : ℂ) + (h : ℂ) * Complex.I))).im = 0}"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n k : ℕ, k ≤ n → ∀ G : ℂ[X], ∀ θ h : ℝ,\n    ((n - k : ℕ) : ℝ) -\n        (({x : ℝ | (Complex.exp ((k : ℂ) * (θ : ℂ) * Complex.I) *\n          (C (n.descFactorial k : ℂ)⁻¹ * (Polynomial.derivative^[k] G)).eval\n            (Complex.exp ((θ : "
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H3.R1.H1.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n k : ℕ, 28 ≤ n → n ≤ 255 → 7 ≤ k → k + 21 ≤ n →\n    ∀ G : ℂ[X], G.Monic → G.natDegree = n → G.coeff (n - 1) = 0 →\n      ∀ ξ : Fin (n - k) → ℂ,\n        (List.ofFn ξ : Multiset ℂ) =\n          (C (n.descFactorial k : ℂ)⁻¹ * (Polynomial.deri"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ n : ℕ, 6 ≤ n →\n    ∀ p : ℂ[X], p.Monic → p.natDegree = n → p.coeff (n - 1) = 0 →\n      (∀ x : ℂ, p.derivative.IsRoot x → ‖p.eval x‖ = 1) →\n      ∀ τ : ℝ, 0 < τ → τ ≤ (1 / 1000 : ℝ) →\n        (∃ x y : ℂ, p.derivative.IsRoot x ∧ p.derivativ"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ n : ℕ, 3 ≤ n →\n    ∀ μ : ℝ, 0 < μ →\n      (∀ F : ℂ[X], F.Monic → F.natDegree = n → F.coeff (n - 1) = 0 →\n        (∃ x y : ℂ, F.derivative.IsRoot x ∧ F.derivative.IsRoot y ∧ ‖F.eval x - F.eval y‖ = 2) →\n        (∀ x y : ℂ, F.derivative.IsR"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ n : ℕ, 2 ≤ n →\n    ENNReal.ofReal (2 * Real.pi - 2 * Real.pi * Real.Gamma (-(n : ℝ)⁻¹) /\n        (Real.Gamma ((1 - (n : ℝ)⁻¹) / 2)) ^ 2) ≤\n      Erdos114.lemniscateLength (X ^ n - 1) + ENNReal.ofReal (2 * Real.pi - 8 * Real.log 2)"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H3.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n k : ℕ, 28 ≤ n → n ≤ 255 → 7 ≤ k → k + 21 ≤ n →\n    ∀ G : ℂ[X], G.Monic → G.natDegree = n → G.coeff (n - 1) = 0 →\n      ∃ ξ : Fin (n - k) → ℂ,\n        (List.ofFn ξ : Multiset ℂ) =\n          (C (n.descFactorial k : ℂ)⁻¹ * (Polynomial.deri"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H3.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n k : ℕ, 28 ≤ n → n ≤ 255 → 7 ≤ k → k + 21 ≤ n →\n    ∀ G : ℂ[X], G.Monic → G.natDegree = n → G.coeff (n - 1) = 0 →\n      (1 / 2 : ℝ) * ∫ θ in Set.Ioo (0 : ℝ) π, ∫ h : ℝ, ((n : ℝ) -\n        (({x : ℝ | (G.eval (Complex.exp ((θ : ℂ) * Comple"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H3.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 5 ≤ m → ∀ ξ : Fin m → ℂ, ∑ i, ξ i = 0 →\n    (∀ i, ENNReal.ofReal (913 / 500 * ‖ξ i‖) ≤\n        ENNReal.ofReal (1 / π) *\n          ∫⁻ z : ℂ, ENNReal.ofReal ((∑ j, ‖(z - ξ j)⁻¹‖) - ‖∑ j, (z - ξ j)⁻¹‖)) ∧\n    ∀ A : ℝ, 0 < A →\n      EN"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ n k : ℕ, 28 ≤ n → n ≤ 255 → 7 ≤ k → k + 21 ≤ n →\n    ∀ G : ℂ[X], G.Monic → G.natDegree = n → G.coeff (n - 1) = 0 →\n      (1 / 2 : ℝ) * ∫ θ in Set.Ioo (0 : ℝ) π, ∫ h : ℝ, ((n : ℝ) -\n        (({x : ℝ | (G.eval (Complex.exp ((θ : ℂ) * Comple"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ n k : ℕ, 28 ≤ n → n ≤ 255 → 7 ≤ k → k + 21 ≤ n →\n    ∀ G : ℂ[X], G.Monic → G.natDegree = n → G.coeff (n - 1) = 0 →\n      (1 / 2 : ℝ) * ∫ θ in Set.Ioo (0 : ℝ) π, ∫ h : ℝ, ((n : ℝ) -\n        (({x : ℝ | (G.eval (Complex.exp ((θ : ℂ) * Comple"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H3.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ n k : ℕ, 28 ≤ n → n ≤ 255 → 7 ≤ k → k + 21 ≤ n →\n    ∀ G : ℂ[X], G.Monic → G.natDegree = n → G.coeff (n - 1) = 0 →\n      ∀ ξ : Fin (n - k) → ℂ,\n        (List.ofFn ξ : Multiset ℂ) =\n          (C (n.descFactorial k : ℂ)⁻¹ * (Polynomial.deri"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H3.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ n : ℕ, 28 ≤ n → n ≤ 255 →\n  ∃ (k : ℕ) (r s H γ a A S D uB B V₀ Z : ℝ) (g : ℕ → ℝ),\n  let m : ℝ := ((n - k : ℕ) : ℝ); let w := S / m; let q := w / r\n  let x := H / s; let p₂ := A ^ 2 + (S - A) * D; let u := r + H\n  7 ≤ k ∧ k + 21 ≤ n ∧ 0 <"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ n k : ℕ, 256 ≤ n → 2 ≤ k → k + 2 ≤ n → 4 * n ≤ k ^ 2 →\n    ∀ G : ℂ[X], G.Monic → G.natDegree = n → G.coeff (n - 1) = 0 →\n      (1 / 2 : ℝ) * ∫ θ in Set.Ioo (0 : ℝ) Real.pi, ∫ h : ℝ, ((n : ℝ) -\n        (({x : ℝ | (G.eval (Complex.exp ((θ :"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ m : ℕ, 3 ≤ m → ∀ ξ : Fin m → ℂ, (∑ j : Fin m, ξ j) = 0 →\n    ((ENNReal.ofReal Real.pi)⁻¹ * ∫⁻ z : ℂ, ENNReal.ofReal\n      ((∑ j : Fin m, ‖1 / (z - ξ j)‖) - ‖∑ j : Fin m, (1 / (z - ξ j))‖)) < ⊤ →\n    (∀ i j : Fin m,\n      (2 * (((m : ℝ) - "
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ n k : ℕ, 256 ≤ n → 2 ≤ k → 256 * k ≤ 33 * n →\n    ∀ G : ℂ[X], G.Monic → G.natDegree = n → G.coeff (n - 1) = 0 →\n      ∀ ξ : Fin (n - k) → ℂ,\n        (List.ofFn ξ : Multiset ℂ) =\n          (C (n.descFactorial k : ℂ)⁻¹ * Polynomial.derivati"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H2.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ n k : ℕ, 256 ≤ n → 2 ≤ k → 256 * k ≤ 33 * n →\n    ∀ G : ℂ[X], G.Monic → G.natDegree = n → G.coeff (n - 1) = 0 →\n      (1 / 2 : ℝ) * ∫ θ in Set.Ioo (0 : ℝ) Real.pi, ∫ h : ℝ, ((n : ℝ) -\n        (({x : ℝ | (G.eval (Complex.exp ((θ : ℂ) * Com"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ n : ℕ, 28 ≤ n →\n    (∀ F : ℂ[X], F.Monic → F.natDegree = n → F.coeff (n - 1) = 0 →\n      (∃ x y : ℂ, F.derivative.IsRoot x ∧ F.derivative.IsRoot y ∧ ‖F.eval x - F.eval y‖ = 2) →\n      (∀ x y : ℂ, F.derivative.IsRoot x → F.derivative.IsRoo"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ n : ℕ, 256 ≤ n →\n    ∀ F : ℂ[X], F.Monic → F.natDegree = n → F.coeff (n - 1) = 0 →\n      (∃ x y : ℂ, F.derivative.IsRoot x ∧ F.derivative.IsRoot y ∧ ‖F.eval x - F.eval y‖ = 2) →\n      (∀ x y : ℂ, F.derivative.IsRoot x → F.derivative.IsRoo"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ n : ℕ, 28 ≤ n → n ≤ 255 →\n    ∀ F : ℂ[X], F.Monic → F.natDegree = n → F.coeff (n - 1) = 0 →\n      (∃ x y : ℂ, F.derivative.IsRoot x ∧ F.derivative.IsRoot y ∧ ‖F.eval x - F.eval y‖ = 2) →\n      (∀ x y : ℂ, F.derivative.IsRoot x → F.derivat"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ n : ℕ, 3 ≤ n → n ≤ 27 →\n    ∀ q : ℂ[X], q.Monic → q.natDegree = n →\n      (∀ x : ℂ, q.derivative.IsRoot x → ‖q.eval x‖ = 1) →\n      (∃ x y : ℂ, q.derivative.IsRoot x ∧ q.derivative.IsRoot y ∧ q.eval x ≠ q.eval y) →\n      Erdos114.lemnisca"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 39,
+      "statement_preview": "∀ n : ℕ, 0 < n → ∀ p : ℂ[X], p.Monic → p.natDegree = n →\n    ∃ q : ℂ[X], q.Monic ∧ q.natDegree = n ∧\n      Erdos114.lemniscateLength p ≤ Erdos114.lemniscateLength q ∧\n      ∀ x : ℂ, q.derivative.IsRoot x → ‖q.eval x‖ = 1\n\n/-- The model boun"
+    },
+    {
+      "id": "Erdos114.erdos_114.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 39,
+      "statement_preview": "∀ n : ℕ, 0 < n → ∀ q : ℂ[X], q.Monic → q.natDegree = n →\n    (∀ x : ℂ, q.derivative.IsRoot x → ‖q.eval x‖ = 1) →\n    (∃ x y : ℂ, q.derivative.IsRoot x ∧ q.derivative.IsRoot y ∧ q.eval x ≠ q.eval y) →\n    Erdos114.lemniscateLength q ≤ Erdos1"
+    }
+  ],
+  "enriched_utc": "2026-12-09T04:36:55Z"
+}

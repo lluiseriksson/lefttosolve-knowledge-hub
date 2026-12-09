@@ -1,0 +1,36 @@
+{
+  "id": "mo-302016",
+  "title": "Isometric immersions of $S^2$ to $S^4$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/302016",
+  "module": "OMAStatements.S_mo_302016",
+  "file": "statements/mo-302016.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302016.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are non-standard isometric immersions of the sphere $S^2(r)$ of radius $0<r<4$ into the unit sphere $S^4$. Such immersion have been constructed in [1]. As shown in [1], these immersions are actually isometric embeddings when $0<r<1.6$. In particular we have a non-standard isometric embedding of the unit sphere $S^2$ into $S^4$.\n\n Is there an isometric immersion of the unit sphere $S^2$ into $S^4$\n which is not an embedding (has self-intersections)?\n\n[1] D. Ferus, U. Pinkall, Constant curvature 2-spheres in the 4-sphere. Math. Z. 200 (1989), 265-271.\n\nEDIT: The Veronese embedding mentioned by j.c. in his comment is described here.\n\nEDIT2: The examples show that there are isometric immersions of $S^2(r)$ into the unit sphere $S^4$ that have self-intersections for $r<1$ and for some $r>1$. The original question about the case $r=1$ is still not answered.",
+  "lean": "theorem main :\n    ∃ r : ℝ, 1 < r ∧\n      ∃ f : UnitSphere 2 → UnitSphere 4,\n        IsC2IsometricImmersion r f ∧ ∃ p q, p ≠ q ∧ f p = f q",
+  "solution": {
+    "problem_id": "mo-302016",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231586",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T04:17:38.441923+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:36:27Z"
+}

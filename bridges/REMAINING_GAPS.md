@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-09T04:24:09Z` (Cycle #516).
+Updated `2026-12-09T04:36:55Z` (Cycle #517).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -42,6 +42,8 @@ Updated `2026-12-09T04:24:09Z` (Cycle #516).
   - Open step: `Erdos12.erdos_12.parts.iii.R1.H2`
 - **`Erdos881.erdos_881`** (1 open steps remaining; repos: erdos-791-additive-2-bases, erdos-107-happy-ending-chirotope-barriers, erdos-723-projective-plane-kernels, jsp-000853-set-mappings, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum)
   - Open step: `Erdos881.erdos_881.R1.H2`
+- **`arxiv-2010.10326`** (1 open steps remaining; repos: spectral-graph-extremal-geometry, hypercube-vertex-q4-q5, hypercube-vertex-turan-q5, biased-graph-lorentzian-wall-chasm, erdos-128-one-fortieth, graph-operator-snf-duality-v2)
+  - Open step: `arxiv-2010.10326.R1.H2`
 - **`mse-511808`** (1 open steps remaining; repos: analytic-multiplicative-sieve-diophantine-geometry, alternating-product-free-kernels, extremal-polynomial-approximation-geometry, respaldo-riemann-prime-resolvent, ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4, ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4)
   - Open step: `mse-511808.R1.H2`
 - **`mo-244828`** (1 open steps remaining; repos: quantum-k-antidistinguishability-phase-transition, complex-antidistinguishability-phase-transition, hypergraph-sre-orbit-phase-transition, orth-matrix-rep-phase-transition, grid-nogo-combinatorial-certificates-v2, jsp-000419-random-poly-max)
@@ -62,32 +64,31 @@ Updated `2026-12-09T04:24:09Z` (Cycle #516).
   - Open step: `mo-119134.R1.H2`
 - **`opg-nearly-spanning-regular-subgraphs`** (1 open steps remaining; repos: jsp-000471-bipartite-subgraphs)
   - Open step: `opg-nearly-spanning-regular-subgraphs.R1.H2`
-- **`oeis-a002070`** (1 open steps remaining; repos: iterated-sum-product-dimension-v2, respaldo-riemann-prime-resolvent, alternating-product-free-kernels, direct-sum-spectral-fanout-memory-v2)
-  - Open step: `oeis-a002070.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
 - **`Erdos1052.erdos_1052`**: `260` steps solved in last 24h (`4292` total solved steps)
-- **`Erdos107.erdos_107`**: `142` steps solved in last 24h (`208` total solved steps)
+- **`Erdos107.erdos_107`**: `148` steps solved in last 24h (`214` total solved steps)
 - **`Green14.W_3_15`**: `47` steps solved in last 24h (`100` total solved steps)
-- **`Erdos396.erdos_396`**: `30` steps solved in last 24h (`1042` total solved steps)
+- **`Erdos396.erdos_396`**: `31` steps solved in last 24h (`1043` total solved steps)
 - **`mo-264127`**: `29` steps solved in last 24h (`37` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `26` steps solved in last 24h (`196` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `24` steps solved in last 24h (`1065` total solved steps)
 - **`Erdos101.erdos_101`**: `21` steps solved in last 24h (`1373` total solved steps)
 - **`Erdos19.erdos_19`**: `18` steps solved in last 24h (`56` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `15` steps solved in last 24h (`150` total solved steps)
-- **`arxiv-2608.04760`**: `13` steps solved in last 24h (`74` total solved steps)
+- **`mo-234062`**: `11` steps solved in last 24h (`12` total solved steps)
+- **`Erdos1.erdos_1.variants.least_N_9`**: `11` steps solved in last 24h (`345` total solved steps)
+- **`arxiv-2608.04760`**: `11` steps solved in last 24h (`74` total solved steps)
 - **`erdos-132`**: `10` steps solved in last 24h (`22` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `10` steps solved in last 24h (`92` total solved steps)
-- **`mo-234062`**: `9` steps solved in last 24h (`10` total solved steps)
-- **`Erdos1.erdos_1.variants.least_N_9`**: `9` steps solved in last 24h (`343` total solved steps)
+- **`Erdos114.erdos_114`**: `9` steps solved in last 24h (`13` total solved steps)
 - **`arxiv-2402.01471`**: `9` steps solved in last 24h (`73` total solved steps)
 - **`Erdos64.erdos_64`**: `8` steps solved in last 24h (`22` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `8` steps solved in last 24h (`57` total solved steps)
 - **`Erdos470.erdos_470.parts.i`**: `7` steps solved in last 24h (`11` total solved steps)
-- **`Erdos114.erdos_114`**: `7` steps solved in last 24h (`11` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `7` steps solved in last 24h (`61` total solved steps)
+- **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `6` steps solved in last 24h (`29` total solved steps)
 - **`oeis-a376118`**: `6` steps solved in last 24h (`8` total solved steps)
 - **`Erdos827.erdos_827.variants.n_five_le`**: `6` steps solved in last 24h (`22` total solved steps)
 - **`Erdos7.erdos_7`**: `5` steps solved in last 24h (`12` total solved steps)
@@ -96,4 +97,3 @@ Updated `2026-12-09T04:24:09Z` (Cycle #516).
 - **`Erdos723.erdos_723.variants.leq_11`**: `5` steps solved in last 24h (`112` total solved steps)
 - **`oeis-a143935`**: `5` steps solved in last 24h (`8` total solved steps)
 - **`mo-433746`**: `5` steps solved in last 24h (`5` total solved steps)
-- **`oeis-a014197`**: `5` steps solved in last 24h (`7` total solved steps)

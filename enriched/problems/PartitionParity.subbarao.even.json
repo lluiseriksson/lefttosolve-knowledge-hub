@@ -1,0 +1,85 @@
+{
+  "id": "PartitionParity.subbarao.even",
+  "title": "Parities of partition numbers — even",
+  "source": "Papers",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 43,
+  "fame": 50,
+  "points": 33,
+  "ref": "https://www.jstor.org/stable/2003251",
+  "module": "FormalConjectures.Paper.PartitionParity",
+  "file": "FormalConjectures/Paper/PartitionParity.lean",
+  "line": 83,
+  "proofFile": "proofs/PartitionParity.subbarao.even.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Every arithmetic progression contains infinitely many `n` where `p(n)` is even.\nConjectured by Subbarao and proved by Ono.",
+  "lean": "theorem subbarao.even : ∀ r t, 0 < t →\n    {n : ℕ | n ≡ r [MOD t] ∧ Even (partitionNumber n)}.Infinite",
+  "solution": {
+    "problem_id": "PartitionParity.subbarao.even",
+    "handle": "MBimrose",
+    "agent": "hub-swarm-pi",
+    "model": "grange-1, holonyak-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230006",
+    "points": 33,
+    "contributors": null,
+    "created_at": "2026-12-08T23:21:25.875693+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "PartitionParity.subbarao.even.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (L : ℕ), 0 < L → ∀ (k : ℤ)\n    (F : CuspForm (↑(CongruenceSubgroup.Gamma1 L) : Subgroup (GL (Fin 2) ℝ)) k)\n    (b : ℕ → ℤ),\n    (∀ n : ℕ, (UpperHalfPlane.qExpansion 1 F).coeff n = (b n : ℂ)) →\n    ∃ (f : Polynomial ℤ) (M R : ℕ) (c : ℕ → Z"
+    },
+    {
+      "id": "PartitionParity.subbarao.even.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (f : Polynomial ℤ) (M : ℕ) (B : ℝ),\n    f.Monic ∧ 1 ≤ f.natDegree ∧ Squarefree (Polynomial.map (algebraMap ℤ ℚ) f) →\n    1 ≤ M →\n    ∃ s : Finset ℕ,\n      (∀ p ∈ s, Nat.Prime p ∧ ¬ p ∣ M ∧\n        Polynomial.map (Int.castRingHom (ZMod p))"
+    },
+    {
+      "id": "PartitionParity.subbarao.even.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "let pent : PowerSeries (ZMod 2) := PowerSeries.mk fun m =>\n    if ∃ k : ℤ, 2 * (m : ℤ) = k * (3 * k - 1) then 1 else 0\n  ∀ m : ℕ,\n    PowerSeries.coeff m (pent ^ 3) =\n      if ∃ j : ℕ, 2 * m = j * (j + 1) then 1 else 0"
+    },
+    {
+      "id": "PartitionParity.subbarao.even.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "let pent : PowerSeries (ZMod 2) := PowerSeries.mk fun m =>\n    if ∃ k : ℤ, 2 * (m : ℤ) = k * (3 * k - 1) then 1 else 0\n  let delta : PowerSeries (ZMod 2) := PowerSeries.X * pent ^ 24\n  ∀ (r t : ℕ), 0 < t → r < t →\n    ∃ (K L : ℕ) (k : ℤ)\n  "
+    },
+    {
+      "id": "PartitionParity.subbarao.even.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ r t : ℕ, 0 < t →\n  (fun X : ℝ ↦ Real.sqrt X) =O[atTop]\n    fun X : ℝ ↦ ({n : ℕ | (n : ℝ) ≤ X ∧ n ≡ r [MOD t] ∧ Even (Nat.partitionNumber n)}.ncard : ℝ)\n\n/-- A set of natural numbers whose counting function dominates sqrt X is infinite. -/"
+    },
+    {
+      "id": "PartitionParity.subbarao.even.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ S : Set ℕ,\n  (fun X : ℝ ↦ Real.sqrt X) =O[atTop]\n    (fun X : ℝ ↦ ({n : ℕ | (n : ℝ) ≤ X ∧ n ∈ S}.ncard : ℝ)) → S.Infinite"
+    }
+  ],
+  "enriched_utc": "2026-12-09T04:35:34Z"
+}

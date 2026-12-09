@@ -1,0 +1,36 @@
+{
+  "id": "mo-390312",
+  "title": "Rings with terminating division chains of a given length",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/390312",
+  "module": "OMAStatements.S_mo_390312",
+  "file": "statements/mo-390312.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-390312.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be an integral domain. Given $a,b\\in R$, then a division chain for $(a,b)$ is a sequence where we take $r_{-1}=a$, $r_0=b$, and for each $n>0$ we take $r_n=r_{n-1}s_n+r_{n-2}$ for some $s_n\\in R$. We say that the division chain terminates if $r_n=0$, and it terminates at length $n$ when $r_i\\neq 0$ for $i<n$.\n\nThese concepts, of course, have a lot to do with Euclidean domains, etc...\n\nI ran across the following very interesting fact, proved by Cooke and Weinberger in 1975. Let $K$ be a number field, and let $R=\\mathscr{O}_{K,S}$, the ring of $S$-integers, where $S$ contains all the infinite places of $K$. Assume (some appropriate version of) GRH. If the unit group of $R$ is infinite, and $aR+bR=R$, then there is a terminating division chain for the pair $(a,b)$ of length $5$. Under some additional restrictions, like $S$ has a non-infinite place, or $K$ has a real embedding, the number $5$ can be lowered to $4$ or $3$. Moreover, they give examples showing that these numbers are best possible in some cases.\n\nI'm interested if the following appears anywhere in the literature: For each $n>5$, there exists an integral domain $R$ such that for any $a,b\\in R$ with $aR+bR=R$, …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 5 < n →\n      ∃ (R : Type) (_ : CommRing R) (_ : IsDomain R),\n        (∀ a b : R, IsCoprime a b → ∃ m ≤ n, TermBy a b m) ∧\n        (∃ a b : R, IsCoprime a b ∧ ∀ m < n, ¬ TermBy a b m)",
+  "solution": {
+    "problem_id": "mo-390312",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231748",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T04:26:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:36:08Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-154486",
+  "title": "uniquely ergodic hyperbolic invariant set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/154486",
+  "module": "OMAStatements.S_mo_154486",
+  "file": "statements/mo-154486.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-154486.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question is to classify uniformly hyperbolic invariant sets supporting uniquely ergodic invariant measure. The only examples that I expect are: fixed points, periodic orbits and Cantori(Denjoy minimal set). \n\nIf there is no other possibilities, then what can we say about the Cantori? The structure of the Cantori may reflect the hyperbolicity. \n\nConsider geodesic laminations on surfaces of genus greater than 1 with negative curvature. The classification holds. Moreover, for the Cantori case, if we intersect the lamination using a line segment transversally, then list the resulting short intervals in a decreasing order, then lengths of these intervals decay exponentially. So the question is: do these results hold in higher dimensional cases?\n\nAny comments and references are welcome.",
+  "lean": "theorem main : uniformSplitting ∧\n    (∀ x : Plane, F (wrap x)=wrap (A x) ∧ G (wrap x)=wrap (B x)) ∧\n    Function.LeftInverse G F ∧ Function.RightInverse G F ∧\n    ∃ (o : ℤ → Tor) (K : Set Tor),\n      Function.Injective o ∧ (∀ n, o n ≠ 0 ∧ F (o n)=o (n+1)) ∧\n      Tendsto (fun n : ℕ => o n) atTop (𝓝 0) ∧ Tendsto (fun n : ℕ => o (-(n:ℤ))) atTop (𝓝 0) ∧\n      K=insert 0 (range o) ∧ IsCompact K ∧ K.Countable ∧ K.Infinite ∧ F '' K=K ∧\n      {μ : Measure Tor | supportedInvariant K μ} = {Measure.dirac 0}",
+  "solution": {
+    "problem_id": "mo-154486",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/26850#proofs/mo-154486.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T04:22:46.603952+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:36:11Z"
+}

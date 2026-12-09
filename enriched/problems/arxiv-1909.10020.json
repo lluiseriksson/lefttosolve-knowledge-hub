@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1909.10020",
+  "title": "Critical counterexamples for linear wave equations with time-dependent propagation speed",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1909.10020",
+  "module": "OMAStatements.S_arxiv_1909_10020",
+  "file": "statements/arxiv-1909.10020.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1909.10020.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this paper we examine some critical cases that were left open by the previous literature, and we show that they fall into the pathological regime.\n\nWe investigate an abstract wave equation with a time-dependent propagation speed, and we consider both the non-dissipative case, and the case with a strong damping that depends on a power of the elastic operator. Previous results show that, depending on the values of the parameters and on the time regularity of the propagation speed, this equation exhibits either well-posedness in Sobolev spaces, or well-posedness in Gevrey spaces, or ill-posedness with severe derivative loss. In this paper we examine some critical cases that were left open by the previous literature, and we show that they fall into the pathological regime. The construction of the counterexamples requires a redesign from scratch of the basic ingredients, and a suitable application of Baire category theorem in place of the usual iteration scheme.",
+  "lean": "theorem main :\n    ∀ (freq : ℕ → ℝ), Monotone freq → (∀ i, 0 ≤ freq i) → Tendsto freq atTop atTop →\n      ∀ lower upper α H δ σ radius : ℝ,\n        0 < lower → lower < upper → 0 < α → α < 1 → 0 < H →\n        0 ≤ δ → 0 ≤ σ → 2 * σ < 1 - α → 0 < radius →\n        let cutoff := 32 * Real.rpow upper ((1 + α) / 2) / H * radius\n        ∃ O : ℕ → Set (Speed lower upper α H),\n          (∀ i, IsOpen (O i) ∧ Dense (O i)) ∧\n          (⋂ i, O i) ⊆ {c | HasCriticalLoss freq c.val δ σ α radius cutoff}",
+  "solution": {
+    "problem_id": "arxiv-1909.10020",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231166",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-09T03:55:05.849171+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:35:43Z"
+}

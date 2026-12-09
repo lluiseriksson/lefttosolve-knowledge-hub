@@ -1,0 +1,36 @@
+{
+  "id": "mo-288037",
+  "title": "For skew product maps, does ergodicity of the two-point motion imply weak mixing?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/288037",
+  "module": "OMAStatements.S_mo_288037",
+  "file": "statements/mo-288037.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288037.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega$ be a Polish space equipped with a Borel probability measure $\\mathbb{P}$, and let $\\theta \\colon \\Omega \\to \\Omega$ be a measurably invertible map that is mixing with respect to $\\mathbb{P}$. Let $X$ be a Polish space. Let $\\varphi \\colon \\Omega \\times X \\to X$ be a measurable map, define $\\Theta \\colon \\Omega \\times X \\to \\Omega \\times X$ by\n$$ \\Theta(\\omega,x) \\ = \\ (\\theta\\omega,\\varphi(\\omega,x)), $$\nand define $\\Theta_2 \\colon \\Omega \\times X^2 \\to \\Omega \\times X^2$ by\n$$ \\Theta_2(\\omega,x,y) \\ = \\ (\\theta\\omega,\\varphi(\\omega,x),\\varphi(\\omega,y)). $$\nLet $\\mu$ be a $\\Theta$-invariant probability measure that can be written as\n$$ \\mu(A) \\ = \\ \\int_\\Omega \\mu_\\omega(A_\\omega) \\, \\mathbb{P}(d\\omega) \\hspace{5mm} \\forall \\, A \\in \\mathcal{B}(\\Omega \\times X) $$\n[where $A_\\omega$ is the $\\omega$-section of $A$], and define the probability measure $\\mu_2$ on $\\Omega \\times X^2$ by\n$$ \\mu_2(A) \\ = \\ \\int_\\Omega \\mu_\\omega \\!\\otimes\\! \\mu_\\omega(A_\\omega) \\, \\mathbb{P}(d\\omega) \\hspace{5mm} \\forall \\, A \\in \\mathcal{B}(\\Omega \\times X^2).$$\n(Note that since $\\theta$ is measurably invertible, $\\mu_2$ is invariant under $\\Theta_2$; this is because invariance of measures …",
+  "lean": "theorem main :\n    ∀ {Ω X : Type*}\n      [TopologicalSpace Ω] [PolishSpace Ω] [MeasurableSpace Ω] [BorelSpace Ω]\n      [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]\n      (P : Measure Ω) [IsProbabilityMeasure P] (θ : Ω ≃ᵐ Ω) (φ : Ω × X → X)\n      (μ : Measure (Ω × X)) [IsProbabilityMeasure μ] (κ : Kernel Ω X) [IsMarkovKernel κ],\n        StronglyMixing (θ : Ω → Ω) P →\n        Measurable φ →\n        MeasurePreserving (skewProduct θ φ) μ μ →\n        μ = P.compProd κ →\n        Ergodic (twoPointMotion θ φ) (P.compProd (κ.prod κ)) →\n        Ergodic (Prod.map (skewProduct θ φ) (skewProduct θ φ)) (μ.prod μ)",
+  "solution": {
+    "problem_id": "mo-288037",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231643",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T04:17:38.727794+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:36:18Z"
+}

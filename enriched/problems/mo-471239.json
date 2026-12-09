@@ -1,0 +1,36 @@
+{
+  "id": "mo-471239",
+  "title": "Compute the Euler class of tautological $C$-bundle over $CP^1$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/471239",
+  "module": "OMAStatements.S_mo_471239",
+  "file": "statements/mo-471239.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471239.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\SO{SO}$This might be an old question. But since I have not found an explicit answer to this question, I put the question here.\n\nThe background is that we need to use a similar technique when we construct the Euler class for $S^1$-bundle. It is written in Bott, Tu, Differential Forms in Algebraic Topology, page 73.\n\nTo construct the $S^1$-bundle, we use the transition function $g_{\\alpha\\beta}: U_{\\alpha} \\cap U_{\\beta} \\rightarrow \\SO(2)$. By identifying $\\SO(2)$ with the unit circle in the complex plane via $e^{i\\theta}$, we consider the change of angle when we change the chart as $\\theta_{\\alpha} - \\theta_{\\beta} = \\pi^*(1/i)\\log(g_{\\alpha\\beta})$. So the Euler class $e(E) = -(1/2{\\pi}i)\\sum_{\\gamma} d(\\rho_{\\gamma}d{\\log}(g_{\\gamma s}))$ with $\\rho_{\\gamma}$ the partition of unity.\n\nFor the tautological $C$-bundle over $CP^1$, what is the explicit differential form of its Euler class? Is there any reliable result and detailed computing process that we can check?",
+  "lean": "theorem main :\n    (∀ x y : ℝ,\n      -(curl (fun a b => -b / (1 + a^2 + b^2))\n             (fun a b => a / (1 + a^2 + b^2)) x y) / (2 * Real.pi) =\n        -1 / (Real.pi * (1 + x^2 + y^2)^2)) ∧\n    (∀ x y : ℝ, 0 < x^2 + y^2 →\n      -1 / (Real.pi * (1 + (x / (x^2 + y^2))^2 + (-y / (x^2 + y^2))^2)^2) *\n          (1 / (x^2 + y^2)^2) =\n        -1 / (Real.pi * (1 + x^2 + y^2)^2))",
+  "solution": {
+    "problem_id": "mo-471239",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203870",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T22:43:27.506895+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:35:08Z"
+}

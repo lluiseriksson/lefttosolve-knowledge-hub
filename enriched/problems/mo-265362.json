@@ -1,0 +1,37 @@
+{
+  "id": "mo-265362",
+  "title": "How can I can derive an explicit bound for the solution of the poisson's PDE?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/265362",
+  "module": "OMAStatements.S_mo_265362",
+  "file": "statements/mo-265362.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265362.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "i need some help on this question\n\nLet $\\Omega$ be an open subset of $\\mathbb{R}^{2}$ (say a square) with \n$\\partial{\\Omega} =\\Gamma_{1} \\cup \\Gamma_{2} \\cup\\Gamma_{3} \\cup\\Gamma_{4}$. A structure ocupying this surface is subject to :\n\n1) A weight force F, i am given the explicit expression at each point of $\\Omega$ .\n\n2) Pressure force on $\\Gamma_{1}$, i am given the explicit epression of it.\n\nWe have the following problem :\n\n$$-\\Delta u = F \\quad\\text{a.e in}\\quad\\Omega$$\n\n$$\\nabla{u}\\cdot{\\overrightarrow{n}_{1}} = P \\quad\\text{on}\\quad \\Gamma_{1}$$ \n$$\\nabla{u}\\cdot{\\overrightarrow{n}_{2,3}}= 0\\quad\\text{on}\\quad\\Gamma_{2}\\cup\\Gamma_{3}$$\n\n$$ u = 0 \\quad\\text{on}\\quad \\Gamma_{4}$$. \n\nThe weak form of this problem is \nFind $u\\in{V}$ such that, $\\forall{\\phi\\in{V}}$ we have :\n\n$$\\int_{\\Omega}{\\nabla{u}\\cdot\\nabla{\\phi}}\\cdot{dx} = \\int_{\\Omega}{F\\phi\\cdot{dx}}+\\int_{\\Gamma_{1}}{P\\phi\\cdot{d\\sigma}}$$\n\nWhere $V$ is an appropriate Set .\n\nMy question is :\n\nHow can i derive a bound for the quantity $\\vert{\\nabla{u(x)}}\\vert_{2}$ at a.e point of $\\Omega$ . Note that when using a truncating test function near a point far from the boundary, we loss the contribution of the force P .",
+  "lean": "theorem main : ∀ (F : Plane → ℝ) (P : ℝ → ℝ) (G : Field), weak F P G →\n    (∀ h, BddAbove (range (score F P h)) ∧ response F P h = inner ℝ h G) ∧\n    (optimum F P 0 = ‖G‖^2 ∧ ∀ q h, |response F P h - inner ℝ h (grad q)| ≤\n      ‖h‖ * Real.sqrt (optimum F P 0 - score F P 0 q)) ∧\n    (load F P (Finsupp.single (0,0) 1) =\n      (∫ z in square, F z * z.2) + ∫ y in Icc (0:ℝ) 1, P y * y) ∧\n    (∃ e : ℕ → Poly, Function.Surjective e ∧ ∀ h,\n      Tendsto (best (fun i => score F P h (e i))) atTop (𝓝 (optimum F P h))) ∧\n    (∀ z n, dataAverage F P z n = ⨍ y in box z n, G y) ∧\n    (∀ᵐ z ∂(volume : Measure Plane),\n      Tendsto (dataAverage F P z) atTop (𝓝 (G z)) ∧\n      (∀ m, BddAbove (range fun n : ℕ => ‖dataAverage F P z (m+n)‖) ∧\n        ‖G z‖ ≤ bound F P z m) ∧\n      Antitone (bound F P z) ∧ Tendsto (bound F P z) atTop (𝓝 ‖G z‖))",
+  "solution": {
+    "problem_id": "mo-265362",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/23637#proofs/mo-265362.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T04:22:41.012352+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:36:15Z"
+}
