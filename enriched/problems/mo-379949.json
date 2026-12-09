@@ -1,0 +1,36 @@
+{
+  "id": "mo-379949",
+  "title": "Complexity of pseudoinverse of a low-rank matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/379949",
+  "module": "OMAStatements.S_mo_379949",
+  "file": "statements/mo-379949.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379949.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a large matrix $\\mathbf{A}\\in \\mathbb{C}^{m\\times n}$ with very low rank $r$, I find that the general complexity of finding its pseudoinverse is $\\mathcal{O}(\\max(m,n)^3)$, this is too high. Is there any method to reduce the complexity?",
+  "lean": "theorem main : ∀ {m n r : Type*} [Fintype m] [Fintype n] [Fintype r]\n    [DecidableEq m] [DecidableEq n] [DecidableEq r]\n    (B : Matrix m r ℂ) (C : Matrix r n ℂ),\n    IsUnit (Matrix.det (Matrix.conjTranspose B * B)) →\n    IsUnit (Matrix.det (C * Matrix.conjTranspose C)) →\n    IsMoorePenrose (B * C)\n      (Matrix.conjTranspose C * (C * Matrix.conjTranspose C)⁻¹ *\n        (Matrix.conjTranspose B * B)⁻¹ * Matrix.conjTranspose B)",
+  "solution": {
+    "problem_id": "mo-379949",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "deepseek-v4.1-flash",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/18449#proofs/mo-379949.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T00:56:03.029174+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:03:28Z"
+}

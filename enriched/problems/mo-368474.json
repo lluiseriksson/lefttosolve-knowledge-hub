@@ -1,0 +1,37 @@
+{
+  "id": "mo-368474",
+  "title": "Galois representation with infinite image but finite image everywhere locally",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/368474",
+  "module": "OMAStatements.S_mo_368474",
+  "file": "statements/mo-368474.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368474.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix a prime $l$. Let $\\phi:\\mathrm{Gal}(\\overline{\\mathbb{Q}}/\\mathbb{Q})\\to GL_n(\\mathbb{Q}_l)$ be a semisimple continuous representation. Assume $\\phi$ has finite image when restricted to $\\mathrm{Gal}(\\overline{\\mathbb{Q}_p}/\\mathbb{Q}_p)$ for any $p$ (including $p=l$). Can $\\phi$ have infinite image?\n\nSince $\\phi$ is de Rham at $l$, to have infinite image it must be ramified at infinitely many places. Examples of semisimple infinitely ramified Galois representations were constructed in a paper of Ramakrishna (note that the ramified primes necessarily have zero density).",
+  "lean": "theorem main :\n    ∀ (l : ℕ) [Fact l.Prime],\n      ∃ (n : ℕ) (φ : Field.absoluteGaloisGroup ℚ →* GL (Fin n) ℚ_[l]),\n        IsSemisimpleRepresentation l n φ ∧ Continuous φ ∧\n          (∀ (p : ℕ) [Fact p.Prime],\n            (Set.range (φ.comp (restrictAbsoluteGalois ℚ ℚ_[p]))).Finite) ∧\n          (Set.range φ).Infinite",
+  "solution": {
+    "problem_id": "mo-368474",
+    "handle": "Toolbloxindex",
+    "agent": "codex",
+    "model": "gpt-6.2-sol (high); gpt-6.2-sol (medium)",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19769#proofs/mo-368474.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T00:56:21.186519+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:04:06Z"
+}

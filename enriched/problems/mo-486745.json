@@ -1,0 +1,37 @@
+{
+  "id": "mo-486745",
+  "title": "Contraction of collision gain operator in $W_1$ implies quantitative convergence of solution to Boltzmann-type PDE?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/486745",
+  "module": "OMAStatements.S_mo_486745",
+  "file": "statements/mo-486745.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-486745.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $\\rho_t \\in \\mathcal{P}(\\mathbb R)$ is a classical solution of a Bolzmann-type equation $$ \\partial_t(x) = Q_+[\\rho_t](x) - \\rho_t(x) $$ with smooth initial condition $\\rho_0 \\in \\mathcal{P}(\\mathbb R)$, where $Q_+ \\colon \\mathcal{P}(\\mathbb R) \\to \\mathcal{P}(\\mathbb R)$. Suppose that this PDE admits a unique equilibrium solution denoted by $\\rho_\\infty$ and assume that the collision gain operator is contractive in $W_1$ (the Wasserstein distance of order $1$ between probability measures on $\\mathbb R$), in the sense that whenever $\\rho^{(1)} \\in \\mathcal{P}(\\mathbb R)$ and $\\rho^{(2)} \\in \\mathcal{P}(\\mathbb R)$, we always have $$W_1\\left(Q_+[\\rho^{(1)}],Q_+[\\rho^{(2)}]\\right) \\leq \\gamma\\,W_1(\\rho^{(1)},\\rho^{(2)}) \\label{eq1}\\tag{1} $$ for some fixed constant $\\gamma \\in (0,1)$. My question is that whether one can deduce a quantitative estimate on the convergence of $W_1(\\rho_t, \\rho_\\infty)$ towards zero as $t \\to \\infty$? I know that if we replace $W_1$ by $W^2_2$ (the squared Wasserstein distance of order $2$) in the contractivity estimate (\\ref{eq1}), then obtaining a quantitative estimate on the speed of convergence of $W_2(\\rho_t, \\rho_\\infty) \\to 0$ is …",
+  "lean": "theorem main :\n    ∀ (Q : P₁ → P₁) (ρ : ℝ → P₁) (π : P₁) (γ : ℝ),\n    0 < γ → γ < 1 →\n    (∀ μ ν, W₁ (Q μ) (Q ν) ≤ γ * W₁ μ ν) →\n    Q π = π →\n    (∀ t ∈ Set.Ici (0 : ℝ), HasDerivWithinAt (fun s => F (ρ s))\n      (F (Q (ρ t)) - F (ρ t)) (Set.Ici 0) t) →\n    ∀ t ≥ 0, W₁ (ρ t) π ≤ W₁ (ρ 0) π * Real.exp ((γ - 1) * t)",
+  "solution": {
+    "problem_id": "mo-486745",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229469",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T22:22:21.132478+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:03:43Z"
+}

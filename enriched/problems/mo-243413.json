@@ -1,0 +1,36 @@
+{
+  "id": "mo-243413",
+  "title": "A universal operator between separable Banach spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/243413",
+  "module": "OMAStatements.S_mo_243413",
+  "file": "statements/mo-243413.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-243413.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Banach space $C[0,1]$ is universal for all separable Banach spaces in the sense that for a separable Banach space $X$ there is an isometric isomorphism from $X$ into $C[0,1]$. My question is whether there is a universal operator in the following sense: \n\nDo there exist separable spaces $X$ and $Y$ and a bounded linear operator $U:X \\to Y$ so that if $A:E\\to F$ ($E,F$ are separable Banach spaces) then $A=BUC$ where $C:E\\to X$ and $B:Y\\to F$. My guess is that the answer is no. \n\nThe reason I think the answer is no is that Johnson and Szankowski proved two results that somewhat contradict the affirmative: (1) There is no separable Banach space that is complementably universal for all separable Banach spaces (Studia 1976). (2) There is no separable Banach space that every compact operator factors through (JFA 2009). \n\nIf the answer is no to the first question then I'm interested in the same question for compact $A$.",
+  "lean": "theorem main :\n    ∃ (X Y : Type)\n      (instNX : NormedAddCommGroup X) (instSX : NormedSpace ℝ X)\n      (instCX : CompleteSpace X) (instSepX : TopologicalSpace.SeparableSpace X)\n      (instNY : NormedAddCommGroup Y) (instSY : NormedSpace ℝ Y)\n      (instCY : CompleteSpace Y) (instSepY : TopologicalSpace.SeparableSpace Y),\n      letI := instNX; letI := instSX; letI := instCX; letI := instSepX\n      letI := instNY; letI := instSY; letI := instCY; letI := instSepY\n      ∃ U : X →L[ℝ] Y,\n        ∀ (E F : Type)\n          [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n          [TopologicalSpace.SeparableSpace E]\n          [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]\n          [TopologicalSpace.SeparableSpace F]\n          (A : E →L[ℝ] F),\n          ∃ (C : E →L[ℝ] X) (B : Y →L[ℝ] F), A = B.comp (U.comp C)",
+  "solution": {
+    "problem_id": "mo-243413",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230788",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T02:59:17.426762+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:03:51Z"
+}

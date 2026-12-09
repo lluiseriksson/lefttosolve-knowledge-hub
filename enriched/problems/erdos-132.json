@@ -1,0 +1,347 @@
+{
+  "id": "erdos-132",
+  "title": "Erdős Problem 132",
+  "source": "Erdős Problems (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 72,
+  "fame": 67,
+  "points": 83,
+  "ref": "https://www.erdosproblems.com/132",
+  "module": "OMAStatements.S_erdos_132",
+  "file": "statements/erdos-132.lean",
+  "line": 0,
+  "proofFile": "proofs/erdos-132.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    (∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card → 2 ≤ (rareDistances A).card) ∧\n    Tendsto (fun n : ℕ => (minRareCount n : ℝ)) atTop atTop",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "erdos-132.R3.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ M : ℕ, ∃ C : ℕ, 0 < C ∧ ∀ᶠ n : ℕ in atTop,\n    ∀ (A : Finset (EuclideanSpace ℝ (Fin 2))) (D r : ℝ),\n    A.card = n → (∃ a ∈ A, ∃ b ∈ A, dist a b = D) →\n    (∀ p ∈ A, ∀ q ∈ A, dist p q ≤ D) →\n    D/2 < r → A.card < pairMultiplicity A r → ("
+    },
+    {
+      "id": "erdos-132.R3.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ M L : ℕ, ∀ᶠ n : ℕ in atTop, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)),\n    A.card = n → (rareDistances A).card < M →\n    ∃ E ⊆ A, L * E.card ≤ n ∧\n      ∀ z : EuclideanSpace ℝ (Fin 2), ∀ d : ℝ,\n        ((A \\ E).filter (fun y => dist z y = d"
+    },
+    {
+      "id": "erdos-132.R3.H2.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∃ B : ℕ, ∀ᶠ n : ℕ in atTop, ∀ P : Finset (EuclideanSpace ℝ (Fin 2)),\n    P.card ≤ n → (P.offDiag.image (fun p => dist p.1 p.2)).card ≤ n →\n    (∀ x ∈ P, x ∉ convexHull ℝ (↑(P.erase x) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    (∀ x ∈ P, ∀ d :"
+    },
+    {
+      "id": "erdos-132.R1.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (A B : Finset (EuclideanSpace ℝ (Fin 2)))\n    (C : Finset (Finset (EuclideanSpace ℝ (Fin 2)))),\n    B ⊆ A → C.Nonempty → B ⊆ C.biUnion id →\n    (∀ l ∈ C, Collinear ℝ (l : Set (EuclideanSpace ℝ (Fin 2)))) →\n    ∀ L ≤ (A.offDiag.image (fun "
+    },
+    {
+      "id": "erdos-132.R1.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ k : ℕ, ∃ N : ℕ, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)), N ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card+2 ≤ A.card/2+k →\n    (∀ (B : Finset (EuclideanSpace ℝ (Fin 2)))\n      (C : Finset (Finset (EuclideanSpace ℝ (Fin 2)))"
+    },
+    {
+      "id": "erdos-132.R3.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "∀ (A : Finset (EuclideanSpace ℝ (Fin 2))) (D r : ℝ), 5 ≤ A.card →\n  (∃ a ∈ A, ∃ b ∈ A, dist a b = D) → (∀ p ∈ A, ∀ q ∈ A, dist p q ≤ D) →\n  D/2 < r → A.card < pairMultiplicity A r → 2 ≤ (rareDistances A).card"
+    },
+    {
+      "id": "erdos-132.R3.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "∀ M : ℕ, ∀ᶠ n : ℕ in atTop, ∀ (A : Finset (EuclideanSpace ℝ (Fin 2))) (D r : ℝ),\n  A.card = n → (∃ a ∈ A, ∃ b ∈ A, dist a b = D) →\n  (∀ p ∈ A, ∀ q ∈ A, dist p q ≤ D) →\n  D/2 < r → A.card < pairMultiplicity A r → M ≤ (rareDistances A).card"
+    },
+    {
+      "id": "erdos-132.R3.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "∀ M : ℕ, ∀ᶠ n : ℕ in atTop, ∀ (A : Finset (EuclideanSpace ℝ (Fin 2))) (a b : (EuclideanSpace ℝ (Fin 2))) (D : ℝ)\n  (T : Finset ℝ), A.card = n → a ∈ A → b ∈ A → dist a b = D →\n  (∀ p ∈ A, ∀ q ∈ A, dist p q ≤ D) →\n  (∃ p ∈ A, ∃ q ∈ A, D/2 < d"
+    },
+    {
+      "id": "erdos-132.R3.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 41,
+      "statement_preview": "((∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card → 2 ≤ (OMA.S_erdos_132.rareDistances A).card) ∧\n    ∀ M : ℕ, ∀ᶠ n : ℕ in Filter.atTop, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)),\n      A.card = n → M ≤ (OMA.S_erdos_132.rareDistances A).c"
+    },
+    {
+      "id": "erdos-132.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 41,
+      "statement_preview": "(∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card → 2 ≤ (OMA.S_erdos_132.rareDistances A).card) ∧\n    ∀ M : ℕ, ∀ᶠ n : ℕ in Filter.atTop, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)),\n      A.card = n → M ≤ (OMA.S_erdos_132.rareDistances A).ca"
+    },
+    {
+      "id": "erdos-132.R1.H2.R1.H2.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ k : ℕ, ∃ N : ℕ, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)), N ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card+2 ≤ A.card/2+k →\n    (∀ (o u v : EuclideanSpace ℝ (Fin 2)), LinearIndependent ℝ ![u,v] → 0 ≤ ⟪u,v⟫_ℝ →\n      ∀ x y : "
+    },
+    {
+      "id": "erdos-132.R1.H2.R1.H2.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ k : ℕ, ∃ N : ℕ, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)), N ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card+2 ≤ A.card/2+k →\n    (∀ (o u v : EuclideanSpace ℝ (Fin 2)), LinearIndependent ℝ ![u,v] → 0 ≤ ⟪u,v⟫_ℝ →\n      ∀ x y : "
+    },
+    {
+      "id": "erdos-132.R2.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ (A : Finset (EuclideanSpace ℝ (Fin 2))) (d : ℝ) (u v : EuclideanSpace ℝ (Fin 2)),\n  u ∈ A → v ∈ A → u ≠ v → dist u v ≠ d → 0 < d →\n  d ∉ ((A \\ {u,v}).offDiag.image (fun p => dist p.1 p.2)) → pairMultiplicity A d ≤ A.card"
+    },
+    {
+      "id": "erdos-132.R2.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ (A : Finset (EuclideanSpace ℝ (Fin 2))), 5 ≤ A.card → ((A.offDiag.image (fun p => dist p.1 p.2))).card ≤ A.card / 2 →\n    2 * A.card < 3 * (A \\ (fun S : Finset (EuclideanSpace ℝ (Fin 2)) =>\n      S.filter (fun x => x ∈ convexHull ℝ ((S.er"
+    },
+    {
+      "id": "erdos-132.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ k : ℕ, 2 ≤ k → ∀ A : Finset (EuclideanSpace ℝ (Fin 2)),\n    (A.offDiag.image (fun p => dist p.1 p.2)).card + 2 ≤ A.card / 2 + k →\n    A.card < (4 * k - 3) * (A \\ (fun S : Finset (EuclideanSpace ℝ (Fin 2)) =>\n      S.filter (fun x => x ∈ c"
+    },
+    {
+      "id": "erdos-132.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ k : ℕ, 2 ≤ k → ∀ A : Finset (EuclideanSpace ℝ (Fin 2)),\n    2 * k ^ 2 + 2 ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card + 2 ≤ A.card / 2 + k →\n    k ≤ (A.offDiag.image (fun p => dist p.1 p.2)).card"
+    },
+    {
+      "id": "erdos-132.R2.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (S : Finset (EuclideanSpace ℝ (Fin 2))) (d : ℝ), 0 < d →\n    ((S.offDiag.image (fun p => dist p.1 p.2)).filter (fun r => d < r)).card ≤ 1 →\n    2 * pairMultiplicity S d ≤ 3 * S.card"
+    },
+    {
+      "id": "erdos-132.R2.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card ≤ A.card / 2 →\n    2 * A.card < 3 * (A \\ (fun S : Finset (EuclideanSpace ℝ (Fin 2)) =>\n      S.filter (fun x => x ∈ convexHull ℝ ((S.er"
+    },
+    {
+      "id": "erdos-132.R1.H1.R1.H3.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ C : Finset (EuclideanSpace ℝ (Fin 2)),\n    (∀ c ∈ C, c ∉ convexHull ℝ (↑(C.erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    Odd C.card → 9 ≤ C.card →\n    (C.offDiag.image (fun p => dist p.1 p.2)).card ≤ C.card / 2 →\n    ¬ (∃ (f : Euclide"
+    },
+    {
+      "id": "erdos-132.R1.H1.R1.H3.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ C : Finset (EuclideanSpace ℝ (Fin 2)),\n    (∀ c ∈ C, c ∉ convexHull ℝ (↑(C.erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    Even C.card → 8 ≤ C.card →\n    (C.offDiag.image (fun p => dist p.1 p.2)).card = C.card / 2 →\n    ∀ x ∉ C, (∀ c ∈ "
+    },
+    {
+      "id": "erdos-132.R1.H1.R1.H3.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ C : Finset (EuclideanSpace ℝ (Fin 2)),\n    (∀ c ∈ C, c ∉ convexHull ℝ (↑(C.erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    Even C.card → 8 ≤ C.card →\n    (C.offDiag.image (fun p => dist p.1 p.2)).card = C.card / 2 →\n    ∀ x ∉ C, (∀ c ∈ "
+    },
+    {
+      "id": "erdos-132.R1.H1.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ C : Finset (EuclideanSpace ℝ (Fin 2)),\n    (∀ c ∈ C, c ∉ convexHull ℝ (↑(C.erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    Odd C.card → 9 ≤ C.card →\n    (C.offDiag.image (fun p => dist p.1 p.2)).card ≤ C.card / 2 →\n    ∀ x ∉ C, 2 ≤ (C.f"
+    },
+    {
+      "id": "erdos-132.R1.H1.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ C : Finset (EuclideanSpace ℝ (Fin 2)),\n    (∀ c ∈ C, c ∉ convexHull ℝ (↑(C.erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    Even C.card → 8 ≤ C.card →\n    (C.offDiag.image (fun p => dist p.1 p.2)).card = C.card / 2 →\n    ∀ x ∉ C, (∀ c ∈ "
+    },
+    {
+      "id": "erdos-132.R1.H2.R1.H2.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ (A : Finset (EuclideanSpace ℝ (Fin 2))) (o : EuclideanSpace ℝ (Fin 2)) (r : ℝ),\n    (∀ x ∈ A, x = o ∨ dist x o = r) → ∀ k : ℕ,\n    2*k+3 ≤ A.card → k ≤ (rareDistances A).card"
+    },
+    {
+      "id": "erdos-132.R1.H2.R1.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ k : ℕ, ∃ N : ℕ, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)), N ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card+2 ≤ A.card/2+k →\n    (∀ (o u v : EuclideanSpace ℝ (Fin 2)), LinearIndependent ℝ ![u,v] → 0 ≤ ⟪u,v⟫_ℝ →\n      ∀ x y : "
+    },
+    {
+      "id": "erdos-132.R1.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ (A : Finset (EuclideanSpace ℝ (Fin 2))) (G L k : ℕ), 2 ≤ A.card →\n    (∀ p ∈ A, ∀ d : ℝ, (A.filter (fun q => dist p q = d)).card ≤ G) →\n    (∀ d : ℝ, ((A.offDiag.filter (fun p => dist p.1 p.2 = d)).image\n      (fun p => p.1 - p.2)).card ≤"
+    },
+    {
+      "id": "erdos-132.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ k : ℕ, ∃ N : ℕ, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)), N ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card + 2 ≤ A.card/2+k →\n    (∀ (o u v : EuclideanSpace ℝ (Fin 2)), LinearIndependent ℝ ![u,v] → 0 ≤ ⟪u,v⟫_ℝ →\n      ∀ x y "
+    },
+    {
+      "id": "erdos-132.R1.H1.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "(∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card ≤ 2 →\n    A.card = 5 ∧ (rareDistances A).card = 2) ∧\n  (∀ A : Finset (EuclideanSpace ℝ (Fin 2)), A.card = 6 → 2 ≤ (rareDistances A).ca"
+    },
+    {
+      "id": "erdos-132.R1.H1.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (A : Finset (EuclideanSpace ℝ (Fin 2))) (C : Finset (Finset (EuclideanSpace ℝ (Fin 2)))), C.Nonempty →\n    A ⊆ C.biUnion id → (∀ L ∈ C, Collinear ℝ (L : Set (EuclideanSpace ℝ (Fin 2)))) →\n    4*C.card^2 ≤ A.card → 2 ≤ (rareDistances A).ca"
+    },
+    {
+      "id": "erdos-132.R1.H1.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 7 ≤ A.card →\n    3 ≤ (A.offDiag.image (fun p => dist p.1 p.2)).card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card ≤ A.card / 2 →\n    (∀ C : Finset (Finset (EuclideanSpace ℝ (Fin 2))), C.Nonemp"
+    },
+    {
+      "id": "erdos-132.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 46,
+      "statement_preview": "∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card ≤ A.card / 2 →\n    A.card < 5 * (A \\ (fun S : Finset (EuclideanSpace ℝ (Fin 2)) =>\n      S.filter (fun x => x ∈ convexHull ℝ ((S.erase "
+    },
+    {
+      "id": "erdos-132.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 46,
+      "statement_preview": "∀ k : ℕ, 2 ≤ k → ∃ N : ℕ, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)), N ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card + 2 ≤ A.card / 2 + k →\n    A.card < (4 * k - 3) * (A \\ (fun S : Finset (EuclideanSpace ℝ (Fin 2)) =>\n      S."
+    },
+    {
+      "id": "erdos-132.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ C : Finset (EuclideanSpace ℝ (Fin 2)),\n    (∀ c ∈ C, c ∉ convexHull ℝ (↑(C.erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    C.card / 2 ≤ (C.offDiag.image (fun p => dist p.1 p.2)).card"
+    },
+    {
+      "id": "erdos-132.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ A : Finset (EuclideanSpace ℝ (Fin 2)), ∀ d ∈ A.offDiag.image (fun p => dist p.1 p.2),\n    (∀ e ∈ A.offDiag.image (fun p => dist p.1 p.2), e ≤ d) →\n    pairMultiplicity A d ≤ A.card"
+    },
+    {
+      "id": "erdos-132.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "(∀ C : Finset (EuclideanSpace ℝ (Fin 2)),\n    (∀ c ∈ C, c ∉ convexHull ℝ (↑(C.erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    Odd C.card → 9 ≤ C.card →\n    (C.offDiag.image (fun p => dist p.1 p.2)).card ≤ C.card / 2 →\n    ∀ x ∉ C, 2 ≤ (C."
+    },
+    {
+      "id": "erdos-132.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card ≤ A.card / 2 →\n    (A.card ≤ 8 ∨ ∀ q ∈ A, ∃ c ∈ A.erase q,\n      c ∈ convexHull ℝ (↑((A.erase q).erase c) : Set (EuclideanSpace ℝ (Fin "
+    },
+    {
+      "id": "erdos-132.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (o u v : EuclideanSpace ℝ (Fin 2)), LinearIndependent ℝ ![u,v] → 0 ≤ ⟪u,v⟫_ℝ →\n    ∀ x y : ℕ → ℝ, StrictMono x → StrictMono y → ∀ r s k : ℕ,\n    128*k^3 ≤ (r+1)*(s+1) →\n    k ≤ (rareDistances (((range (r+1)) ×ˢ (range (s+1))).image\n      "
+    },
+    {
+      "id": "erdos-132.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ k : ℕ, ∃ N : ℕ, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)), N ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card + 2 ≤ A.card/2+k →\n    (∀ (o u v : EuclideanSpace ℝ (Fin 2)), LinearIndependent ℝ ![u,v] → 0 ≤ ⟪u,v⟫_ℝ →\n      ∀ x y "
+    },
+    {
+      "id": "erdos-132.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 46,
+      "statement_preview": "∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card ≤ A.card / 2 →\n    2 ≤ (rareDistances A).card\n\n-- For each desired lower bound, only a bounded excess over half the number\n-- of points"
+    },
+    {
+      "id": "erdos-132.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 46,
+      "statement_preview": "∀ k : ℕ, ∃ N : ℕ, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)), N ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card + 2 ≤ A.card / 2 + k →\n    k ≤ (rareDistances A).card"
+    }
+  ],
+  "enriched_utc": "2026-12-09T04:08:12Z"
+}

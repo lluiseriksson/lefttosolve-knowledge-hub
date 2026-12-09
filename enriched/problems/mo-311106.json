@@ -1,0 +1,37 @@
+{
+  "id": "mo-311106",
+  "title": "Spectral gap for the Brownian motion with drift on a compact manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/311106",
+  "module": "OMAStatements.S_mo_311106",
+  "file": "statements/mo-311106.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311106.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a compact Riemannian manifold without boundary, $X$ a smooth vector field on $M$. Consider the Brownian motion $t\\mapsto B_t$ on $M$ with drift $X$, so that its generator is $L=\\Delta +X$. The associated semigroup $(P_t)_{t\\geq 0}$ is defined by\n$$ P_tf:x\\mapsto \\mathbb E_x[f(B_t)] $$\non $\\mathcal C = \\mathcal C(M,\\mathbb R)$, and its dual operator $P^*_t$, defined on $\\mathcal C^*$, acts on measures as $ (P^*_t\\mu)(f) = \\mu(P_tf) $.\n\nRestrict this operator to the space $ \\mathcal C^*_0 $ of forms $ \\phi\\in\\mathcal C^* $ such that $\\phi(1) = 0$.\n\n Is it true that\n $$ \\|P^*_T\\|_{\\mathcal C^*_0\\to\\mathcal C^*_0}<1 $$\n holds for some $T>0$ large enough?\n\nIf not, is there anything to say, e.g. in a decreasing order of hopes:\n\n• Does $ \\|P_T\\|_{L^2\\to L^2}<1 $ holds, where $ L^2 $ is considered with respect to the Riemannian volume?\n\n• Does the generator $ L $, restricted to the space $L^2_0$ of zero mean square integrable functions, enjoy some spectral gap? Something along the lines of $ \\mathrm{Re}\\ \\mathrm{Sp}(-L)>0 $?\n\n• Is the spectrum of $ L $ discrete?\n\nBecause $X$ is $\\Delta$-compact, the essential spectrum of $-L$, in the '$\\lambda I + L$ is Fredholm' sense, is …",
+  "lean": "theorem main :\n    ∀ [T2Space M] [SecondCountableTopology M] [CompactSpace M]\n      [IsManifold 𝓘(ℝ, Model n) ∞ M] [MeasurableSpace M] [BorelSpace M]\n      (g : Metric n M) (μ : Measure M) [IsFiniteMeasure μ]\n      (X : ContMDiffSection 𝓘(ℝ, Model n) (Model n) ∞\n        (fun x : M ↦ TangentSpace 𝓘(ℝ, Model n) x)),\n      IsRiemannianVolume g μ →\n      ∀ K : Set ℂ, IsCompact K → (K ∩ driftedLaplacianSpectrum g μ X).Finite",
+  "solution": {
+    "problem_id": "mo-311106",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230077",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T00:59:40.304036+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:03:16Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-409173",
+  "title": "(1+)-complemented, (1+)-isomorphic copies of $L_{1}$ in dual Banach spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/409173",
+  "module": "OMAStatements.S_mo_409173",
+  "file": "statements/mo-409173.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409173.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am thinking about the following question:\n\nQuestion. Suppose that $X$ is a Banach space such that for every $\\epsilon>0$, the dual $X^{*}$ contains a subspace $(1+\\epsilon)$-isomorphic to $L_{1}[0,1]$ which is $(1+\\epsilon)$-complemented in $X^{*}$. Must $X^{*}$ contain a subspace which is isometric to $L_{1}[0,1]$ and $1$-complemented in $X^{*}$ ?\n\nI think that this question is probably false, but I do not know any counterexample. I have proved that a Banach space $X$ contains almost isometric copies of $\\big(\\sum\\limits_{n}l^{n}_{\\infty}\\big)_{l_{1}}$ (that is, for every $\\epsilon>0$, $X$ contains a subspace $(1+\\epsilon)$-isomorphic to $\\big(\\sum\\limits_{n}l^{n}_{\\infty}\\big)_{l_{1}}$) if and only if, for every $\\epsilon>0$, $X^{*}$ contains a subspace $(1+\\epsilon)$-isomorphic to $L_{1}[0,1]$ which is $(1+\\epsilon)$-complemented in $X^{*}$. I do not know whether my result is useful to answer the question.\n\nThank you !",
+  "lean": "theorem main :\n    ∃ (X : Type) (_ : NormedAddCommGroup X) (_ : NormedSpace ℝ X) (_ : CompleteSpace X),\n      (∀ ε : ℝ, 0 < ε → AlmostComplCopy (X →L[ℝ] ℝ) ε) ∧\n        ¬ IsomComplCopy (X →L[ℝ] ℝ)",
+  "solution": {
+    "problem_id": "mo-409173",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230256",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T01:22:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:04:02Z"
+}

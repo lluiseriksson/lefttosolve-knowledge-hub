@@ -1,0 +1,36 @@
+{
+  "id": "mo-306782",
+  "title": "Compactness of operators of Markov processes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/306782",
+  "module": "OMAStatements.S_mo_306782",
+  "file": "statements/mo-306782.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306782.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question about operators of Markov processes.\n\nLet $(E,\\mu)$ be a locally compact separable metric measure space. Let $X=(X_t,P_x)$ be a $\\mu$-symmetric Markov process on $E$. For any bounded $f:E \\to \\mathbb{R}$, we define $p_tf(x)$ by\n\\begin{equation*}\np_{t}f(x)=E_{x}[f(X_t)],\\, x \\in E,\\ t>0.\n\\end{equation*}\nBy the Markov property of $X$, $p_t$ is extended linear operators on $L^{p}(E,\\mu)$ for any $1\\le p \\le \\infty$. The extensions are also denoted by $p_t$. It is known that $\\{p_t\\}_{t>0}$ is a strongly continuous contraction semigroup on $L^{p}(E,\\mu)$ for any $1\\le p<\\infty$. If $p=\\infty$, in general, $\\{p_t\\}$ does not have strong continuity: $\\lim_{t \\to 0}\\|p_tf-f\\|_{L^{p}(E,\\mu)}=0$. Even if $p=\\infty$, $\\{p_t\\}_{t>0}$ is contractive: $\\|p_tf\\|_{L^{p}(E,\\mu)} \\le \\|f\\|_{L^{p}(E,\\mu)}$ for any $f \\in L^{p}(E,\\mu)$ and $t>0$. \n\nFor $p \\in [1,\\infty]$ and $f \\in L^{p}(E,\\mu)$, we can define \n\\begin{equation*}\nR_{\\alpha}f=\\int_{0}^{\\infty}\\exp(-\\alpha t)p_tf\\,dt,\\, \\alpha>0.\n\\end{equation*}\n\nIt is known that each $R_{\\alpha}$ is a compact operator on $L^{2}(E,\\mu)$ if and only if each $p_t$ is a compact operator.\n\nQuestion\n\nThe following assertions are true?\n\n• …",
+  "lean": "theorem main : ∀ t : AddCircle (2 * π), ¬ IsCompactOperator (shift t)",
+  "solution": {
+    "problem_id": "mo-306782",
+    "handle": "xor2k",
+    "agent": "oma2-sweep",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230921",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T03:16:56.279863+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:04:26Z"
+}

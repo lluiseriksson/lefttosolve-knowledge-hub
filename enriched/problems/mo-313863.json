@@ -1,0 +1,36 @@
+{
+  "id": "mo-313863",
+  "title": "Percolation-type question involving phase transition for graded acyclic directed graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/313863",
+  "module": "OMAStatements.S_mo_313863",
+  "file": "statements/mo-313863.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-313863.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be an acyclic directed graph with $MN$ vertices arranged into $M$ generations of $N$ vertices each. We stipulate that edges may only go from generation $j$ to generation $j+1$, so there are $(M−1)N^2$ permissible edges. Each permissible edge is chosen independently with probability $p$, and the resulting subset of permissible edges is used to construct $G$.\n\nThe quantity of interest is the probability $P(p)$ that a randomly-chosen vertex $x$ in the first generation of $G$ is connected by a directed path to a random-chosen vertex $y$ in the $M$th generation of $G$. As $N$ becomes large for fixed $M$, one expects a phase transition in $P$ from near $0$ to near $1$ as $p$ crosses some threshold $p_0$.\n\nQuestion: What is this threshold $p_0$ in terms of $M$ and $N$?\n\nFor example, when $M=3$ (first interesting case), it seems that the threshold is $p_0=N^{-\\frac{1}{2}}$, and I would guess that $p_0=N^{-\\frac{M−2}{M−1}}$ in general.\n\nIs this correct, and how does one prove it? Or where can I find this problem analyzed? I have found many somewhat-relevant sources on percolation, but they mostly involve lattices or Erdös-Rényi graphs.",
+  "lean": "theorem main :\n    (∀ (n N : ℕ) (p : ℝ), 1 ≤ n → 0 ≤ p → p ≤ 1 → ∀ x y : Fin N,\n      connProb n N p x y ≤ (p / p0 n N) ^ n) ∧\n    (∀ n : ℕ, 2 ≤ n → ∀ ε : ℝ, 0 < ε → ∃ K : ℝ, ∀ (N : ℕ) (p : ℝ), p ≤ 1 →\n      K * p0 n N ≤ p → ∀ x y : Fin N, 1 - ε ≤ connProb n N p x y)",
+  "solution": {
+    "problem_id": "mo-313863",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity3",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229680",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T22:22:19.173396+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:03:36Z"
+}

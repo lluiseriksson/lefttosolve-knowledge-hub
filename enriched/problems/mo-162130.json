@@ -1,0 +1,37 @@
+{
+  "id": "mo-162130",
+  "title": "Is there such a matrix in $SO(n)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/162130",
+  "module": "OMAStatements.S_mo_162130",
+  "file": "statements/mo-162130.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-162130.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given two $n$ dimensional positive definite matrices $A', B'$, is there a matrix $O \\in SO(n)$ such that $A=O A', B=O B'$ and\n$$\n\\frac{A_{ij}}{\\sqrt{A_{ii}A_{jj}}} = \\frac{B_{ij}}{\\sqrt{B_{ii}B_{jj}}}, i,j \\in \\{1,2,\\ldots,n\\}.~~~~~~~~ (1)\n$$\n\nThe above algebra question is from an geometry question: Given two affine coordinate system $\\{a'_1, a'_2, \\ldots, a'_n\\}$ and $\\{b'_1, b'_2, \\ldots, b'_n\\}$ in $n$ dimensional space, is there a matrix $O \\in SO(n)$ such that $a_i = \\sum_j O_{ij} a'_j$ and $b_i = \\sum_j O_{ij} b'_j$ and the angle between each pair $a_i, a_j$ and $b_i, b_j$ is same.\n\n Remark 1: The answer is yes for $n=2$. Intermediate value theorem can do this work. That is, choose $O=(\\cos(x),\\sin(x);-\\sin(x),\\cos(x))$ and define \n \\begin{equation}\nf(x) = angle(a_1 \\rightarrow a_2) - angle(b_1 \\rightarrow b_2), \n\\end{equation}\n then $f(0) = -f(\\pi/2)$. Thus there must be a point $c \\in (0, \\pi/2)$ such that $f(c) = 0$, that is $angle(a_1 \\rightarrow a_2) = angle(b_1 \\rightarrow b_2)$. But this method may be hardly to solve the general $n$ dimensional case.\n\n Remark 2: There are $n(n-1)/2$ independent parameters in $O$ and the number of constraints in the equation $(1)$ is …",
+  "lean": "theorem main : ∀ (n : ℕ) (a' b' : Fin n → EuclideanSpace ℝ (Fin n)),\n    LinearIndependent ℝ a' → LinearIndependent ℝ b' →\n    ∃ O ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ, ∀ i j : Fin n,\n      angle (∑ k, O i k • a' k) (∑ k, O j k • a' k) =\n        angle (∑ k, O i k • b' k) (∑ k, O j k • b' k)",
+  "solution": {
+    "problem_id": "mo-162130",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229286",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T23:31:59.013269+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:04:10Z"
+}

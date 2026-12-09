@@ -1,0 +1,36 @@
+{
+  "id": "mo-377333",
+  "title": "Exponential sums over rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/377333",
+  "module": "OMAStatements.S_mo_377333",
+  "file": "statements/mo-377333.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377333.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to evaluate an exponential sum of the form:\n\\begin{equation}\n\\sum_{c\\in Z_q}\\chi(f(c))\n\\end{equation}\nFor polynomial $f(x)=a_2x^2+a_1x+a_0$ (with $a_2\\ne 0$).\n\nIf $q$ is prime, then this is known (appears as theorem 5.33 in Finite Fields by Rudolf Lidl and Niederreiter).\n\nMy question is how to evaluate this sum for non-prime $q$? (In particular for $q=p^n$ for some prime $p$ and $n\\in \\mathbb{N}$).\n\nAlso, in general I couldn't find any literature that deals with exponential sums over rings (rather than fields), so a reference for that would also be useful.\n\nThanks!",
+  "lean": "theorem main : ∀ (p n : ℕ) (a2 a1 a0 h : ℤ), p.Prime → p ≠ 2 → ¬ ((p : ℤ) ∣ a2) → 1 ≤ n →\n    ((p : ℤ) ^ n ∣ a1 - 2 * a2 * h) →\n    (∑ c ∈ Finset.range (p ^ n), e (p ^ n) (a2 * c ^ 2 + a1 * c + a0)) =\n      if Even n then\n        (p : ℂ) ^ (n / 2) * e (p ^ n) (a0 - a2 * h ^ 2)\n      else\n        (p : ℂ) ^ (n / 2) * e (p ^ n) (a0 - a2 * h ^ 2) *\n          ∑ c ∈ Finset.range p, e p (a2 * c ^ 2)",
+  "solution": {
+    "problem_id": "mo-377333",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227622",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T00:46:36.957688+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:04:07Z"
+}

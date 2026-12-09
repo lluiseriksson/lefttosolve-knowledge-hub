@@ -1,0 +1,347 @@
+{
+  "id": "mo-234062",
+  "title": "system of complex equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/234062",
+  "module": "OMAStatements.S_mo_234062",
+  "file": "statements/mo-234062.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-234062.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am working on a system of complex equations The question is the following:\n\nLet $a_1,a_2,\\ldots,a_N\\in \\mathbb{C}$ such that \n$$\\sum_{j=1}^N \\sum_{q=0}^{N-1-k} {N-1 \\choose q} {N-1 \\choose k+q} |a_j|^{2N-2k-2q-2} a_j^{k}=0,$$\nfor all $k=1,2,\\ldots,N-1.$\nProve that $$e_1(a_1,a_2,\\ldots,a_N)=e_2(a_1,a_2,\\ldots,a_N)=\\ldots=e_{N-1}(a_1,a_2,\\ldots,a_N)=0,$$\nwhere $e_k$ is an elementary symmetric polynomial of degree $k.$\n\nI do not have much knowledge on Newton's identities. Could somebody help me prove it or give me some helpful references to read? I will be very appreciated. Thank you so much.\n\nSuracha.",
+  "lean": "theorem main : ∀ N : ℕ, ∀ a : Fin N → ℂ,\n    (∀ k : ℕ, 1 ≤ k → k < N → moment a (fun j => (Complex.normSq (a j) : ℂ)) k = 0) →\n    ∀ k : ℕ, 1 ≤ k → k < N → elementary a k = 0",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "mo-234062.R2.H3.R1.H2.R1.H3.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 31 / 50 ≤ a → a ≤ 3989 / 6000 →\n    let g : ℝ → ℝ := fun t =>\n      (Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a ^ 2 + t ^ 2)))\n    ∀ z : ℝ, 0 < z → z ≤ g 0 → ∀ ξ : ℝ, 157 /"
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H2.R1.H3.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 3989 / 6000 ≤ a → a ≤ 2129 / 3000 →\n    let g : ℝ → ℝ := fun t =>\n      (Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a ^ 2 + t ^ 2)))\n    ∀ z : ℝ, 0 < z → z ≤ g 0 → ∀ ξ : ℝ, 1"
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 0 < a → a ≤ 1 / 10 → 208 ≤ 2025 * a ^ 4 * (m : ℝ) ^ 3 →\n    let g : ℝ → ℝ := fun t =>\n      (Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a ^ 2 + t ^ 2)))\n    ∀ z : ℝ, 0 < z → "
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 1 / 10 ≤ a → a ≤ 1 / 4 → 208 ≤ 2025 * a ^ 4 * (m : ℝ) ^ 3 →\n    let g : ℝ → ℝ := fun t =>\n      (Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a ^ 2 + t ^ 2)))\n    ∀ z : ℝ, 0 < "
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H2.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 1 / 4 ≤ a → a ≤ 7 / 20 → 208 ≤ 2025 * a ^ 4 * (m : ℝ) ^ 3 →\n    let g : ℝ → ℝ := fun t =>\n      (Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a ^ 2 + t ^ 2)))\n    ∀ z : ℝ, 0 < "
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H2.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 7 / 20 ≤ a → a ≤ 49 / 100 → 208 ≤ 2025 * a ^ 4 * (m : ℝ) ^ 3 →\n    let g : ℝ → ℝ := fun t =>\n      (Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a ^ 2 + t ^ 2)))\n    ∀ z : ℝ, 0"
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H4.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 65 ≤ m → m ≤ 76 →\n    ∀ a b : ℝ, 0 ≤ a → a < b → b - a < 2 * Real.log 3 →\n    (2 / 3 : ℝ) * ((13 / 25 : ℝ) * (m : ℝ)) ^ (1 / 4 : ℝ) ≤ (m : ℝ) / Real.sinh (b / 2) →\n    let A : ℝ → ℝ := fun u => 1 / Real.sinh (u / 2)\n    let R : ℕ →"
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H4.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 77 ≤ m → m ≤ 120 →\n    ∀ a b : ℝ, 0 ≤ a → a < b → b - a < 2 * Real.log 3 →\n    (2 / 3 : ℝ) * ((13 / 25 : ℝ) * (m : ℝ)) ^ (1 / 4 : ℝ) ≤ (m : ℝ) / Real.sinh (b / 2) →\n    let A : ℝ → ℝ := fun u => 1 / Real.sinh (u / 2)\n    let R : ℕ "
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H4.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 121 ≤ m → m ≤ 290 →\n    ∀ a b : ℝ, 0 ≤ a → a < b → b - a < 2 * Real.log 3 →\n    (2 / 3 : ℝ) * ((13 / 25 : ℝ) * (m : ℝ)) ^ (1 / 4 : ℝ) ≤ (m : ℝ) / Real.sinh (b / 2) →\n    let A : ℝ → ℝ := fun u => 1 / Real.sinh (u / 2)\n    let R : ℕ"
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H4.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 291 ≤ m → m ≤ 1202 →\n    ∀ a b : ℝ, 0 ≤ a → a < b → b - a < 2 * Real.log 3 →\n    (2 / 3 : ℝ) * ((13 / 25 : ℝ) * (m : ℝ)) ^ (1 / 4 : ℝ) ≤ (m : ℝ) / Real.sinh (b / 2) →\n    let A : ℝ → ℝ := fun u => 1 / Real.sinh (u / 2)\n    let R : "
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H4.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 1203 ≤ m → m ≤ 4936 →\n    ∀ a b : ℝ, 0 ≤ a → a < b → b - a < 2 * Real.log 3 →\n    (2 / 3 : ℝ) * ((13 / 25 : ℝ) * (m : ℝ)) ^ (1 / 4 : ℝ) ≤ (m : ℝ) / Real.sinh (b / 2) →\n    let A : ℝ → ℝ := fun u => 1 / Real.sinh (u / 2)\n    let R :"
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H4.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 4937 ≤ m → m ≤ 13247 →\n    ∀ a b : ℝ, 0 ≤ a → a < b → b - a < 2 * Real.log 3 →\n    (2 / 3 : ℝ) * ((13 / 25 : ℝ) * (m : ℝ)) ^ (1 / 4 : ℝ) ≤ (m : ℝ) / Real.sinh (b / 2) →\n    let A : ℝ → ℝ := fun u => 1 / Real.sinh (u / 2)\n    let R "
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H4.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 13248 ≤ m → m ≤ 26353 →\n    ∀ a b : ℝ, 0 ≤ a → a < b → b - a < 2 * Real.log 3 →\n    (2 / 3 : ℝ) * ((13 / 25 : ℝ) * (m : ℝ)) ^ (1 / 4 : ℝ) ≤ (m : ℝ) / Real.sinh (b / 2) →\n    let A : ℝ → ℝ := fun u => 1 / Real.sinh (u / 2)\n    let R"
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H4.R1.H3.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 26354 ≤ m → m ≤ 30000 →\n    ∀ a b : ℝ, 0 ≤ a → a < b → b - a < 2 * Real.log 3 →\n    (2 / 3 : ℝ) * ((13 / 25 : ℝ) * (m : ℝ)) ^ (1 / 4 : ℝ) ≤ (m : ℝ) / Real.sinh (b / 2) →\n    let A : ℝ → ℝ := fun u => 1 / Real.sinh (u / 2)\n    let R"
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H1.R1.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 3829 / 2048 ≤ a → a ≤ 1557 / 512 → ∀ ξ : ℝ, 157 / 50 ≤ ξ →\n    0 ≤ ∫ t in (0 : ℝ)..1, (1 - (m : ℝ) / ((m : ℝ) + 1) * t) *\n      ((Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a"
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H1.R1.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 1557 / 512 ≤ a → a ≤ 2363 / 512 → ∀ ξ : ℝ, 157 / 50 ≤ ξ →\n    0 ≤ ∫ t in (0 : ℝ)..1, (1 - (m : ℝ) / ((m : ℝ) + 1) * t) *\n      ((Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a "
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H1.R1.H4.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 2363 / 512 ≤ a → a ≤ 36253 / 4096 → ∀ ξ : ℝ, 157 / 50 ≤ ξ →\n    0 ≤ ∫ t in (0 : ℝ)..1, (1 - (m : ℝ) / ((m : ℝ) + 1) * t) *\n      ((Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * ("
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H1.R1.H4.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 0 < a → ∀ ξ : ℝ, (36253 / 4096 ≤ a ∧ 157 / 50 ≤ ξ) ∨ (0 ≤ ξ ∧ ξ ≤ 157 / 50) →\n    0 ≤ ∫ t in (0 : ℝ)..1, (1 - (m : ℝ) / ((m : ℝ) + 1) * t) *\n      ((Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 "
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H4.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → m ≤ 41 →\n    ∀ a b : ℝ, 0 ≤ a → a < b → b - a < 2 * Real.log 3 →\n    (2 / 3 : ℝ) * ((13 / 25 : ℝ) * (m : ℝ)) ^ (1 / 4 : ℝ) ≤ (m : ℝ) / Real.sinh (b / 2) →\n    let A : ℝ → ℝ := fun u => 1 / Real.sinh (u / 2)\n    let R : ℕ →"
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H4.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 42 ≤ m → m ≤ 53 →\n    ∀ a b : ℝ, 0 ≤ a → a < b → b - a < 2 * Real.log 3 →\n    (2 / 3 : ℝ) * ((13 / 25 : ℝ) * (m : ℝ)) ^ (1 / 4 : ℝ) ≤ (m : ℝ) / Real.sinh (b / 2) →\n    let A : ℝ → ℝ := fun u => 1 / Real.sinh (u / 2)\n    let R : ℕ →"
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H4.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 54 ≤ m → m ≤ 64 →\n    ∀ a b : ℝ, 0 ≤ a → a < b → b - a < 2 * Real.log 3 →\n    (2 / 3 : ℝ) * ((13 / 25 : ℝ) * (m : ℝ)) ^ (1 / 4 : ℝ) ≤ (m : ℝ) / Real.sinh (b / 2) →\n    let A : ℝ → ℝ := fun u => 1 / Real.sinh (u / 2)\n    let R : ℕ →"
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H2.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 31 / 50 ≤ a → a ≤ 2129 / 3000 →\n    let g : ℝ → ℝ := fun t =>\n      (Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a ^ 2 + t ^ 2)))\n    ∀ z : ℝ, 0 < z → z ≤ g 0 → ∀ ξ : ℝ, 157 /"
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H2.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 2129 / 3000 ≤ a → a ≤ 1199 / 1500 →\n    let g : ℝ → ℝ := fun t =>\n      (Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a ^ 2 + t ^ 2)))\n    ∀ z : ℝ, 0 < z → z ≤ g 0 → ∀ ξ : ℝ, 1"
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H2.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 1199 / 1500 ≤ a → a ≤ 889 / 1000 →\n    let g : ℝ → ℝ := fun t =>\n      (Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a ^ 2 + t ^ 2)))\n    ∀ z : ℝ, 0 < z → z ≤ g 0 → ∀ ξ : ℝ, 15"
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 49 / 100 ≤ a → a ≤ 111 / 200 →\n    let g : ℝ → ℝ := fun t =>\n      (Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a ^ 2 + t ^ 2)))\n    ∀ z : ℝ, 0 < z → z ≤ g 0 → ∀ ξ : ℝ, 157 / "
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H2.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 111 / 200 ≤ a → a ≤ 31 / 50 →\n    let g : ℝ → ℝ := fun t =>\n      (Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a ^ 2 + t ^ 2)))\n    ∀ z : ℝ, 0 < z → z ≤ g 0 → ∀ ξ : ℝ, 157 / 5"
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H1.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 163 / 512 ≤ a → a ≤ 1001 / 2048 → ∀ ξ : ℝ, 157 / 50 ≤ ξ →\n    0 ≤ ∫ t in (0 : ℝ)..1, (1 - (m : ℝ) / ((m : ℝ) + 1) * t) *\n      ((Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a "
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H1.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 1001 / 2048 ≤ a → a ≤ 2897 / 4096 → ∀ ξ : ℝ, 157 / 50 ≤ ξ →\n    0 ≤ ∫ t in (0 : ℝ)..1, (1 - (m : ℝ) / ((m : ℝ) + 1) * t) *\n      ((Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * ("
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H1.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 2897 / 4096 ≤ a → a ≤ 4709 / 4096 → ∀ ξ : ℝ, 157 / 50 ≤ ξ →\n    0 ≤ ∫ t in (0 : ℝ)..1, (1 - (m : ℝ) / ((m : ℝ) + 1) * t) *\n      ((Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * ("
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H1.R1.H3.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 4709 / 4096 ≤ a → a ≤ 3829 / 2048 → ∀ ξ : ℝ, 157 / 50 ≤ ξ →\n    0 ≤ ∫ t in (0 : ℝ)..1, (1 - (m : ℝ) / ((m : ℝ) + 1) * t) *\n      ((Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * ("
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H1.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 1 / 5 ≤ a → a ≤ 851 / 4096 → ∀ ξ : ℝ, 157 / 50 ≤ ξ →\n    0 ≤ ∫ t in (0 : ℝ)..1, (1 - (m : ℝ) / ((m : ℝ) + 1) * t) *\n      ((Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a ^ 2 +"
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H1.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 851 / 4096 ≤ a → a ≤ 115 / 512 → ∀ ξ : ℝ, 157 / 50 ≤ ξ →\n    0 ≤ ∫ t in (0 : ℝ)..1, (1 - (m : ℝ) / ((m : ℝ) + 1) * t) *\n      ((Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a ^"
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H1.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 115 / 512 ≤ a → a ≤ 1033 / 4096 → ∀ ξ : ℝ, 157 / 50 ≤ ξ →\n    0 ≤ ∫ t in (0 : ℝ)..1, (1 - (m : ℝ) / ((m : ℝ) + 1) * t) *\n      ((Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a "
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H1.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 1033 / 4096 ≤ a → a ≤ 163 / 512 → ∀ ξ : ℝ, 157 / 50 ≤ ξ →\n    0 ≤ ∫ t in (0 : ℝ)..1, (1 - (m : ℝ) / ((m : ℝ) + 1) * t) *\n      ((Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a "
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 0 < a → a ≤ 49 / 100 → 208 ≤ 2025 * a ^ 4 * (m : ℝ) ^ 3 →\n    let g : ℝ → ℝ := fun t =>\n      (Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a ^ 2 + t ^ 2)))\n    ∀ z : ℝ, 0 < z "
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 49 / 100 ≤ a → a ≤ 31 / 50 →\n    let g : ℝ → ℝ := fun t =>\n      (Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a ^ 2 + t ^ 2)))\n    ∀ z : ℝ, 0 < z → z ≤ g 0 → ∀ ξ : ℝ, 157 / 50"
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 31 / 50 ≤ a → a ≤ 889 / 1000 →\n    let g : ℝ → ℝ := fun t =>\n      (Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a ^ 2 + t ^ 2)))\n    ∀ z : ℝ, 0 < z → z ≤ g 0 → ∀ ξ : ℝ, 157 / "
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → ∀ a : ℝ, 889 / 1000 ≤ a →\n    let g : ℝ → ℝ := fun t =>\n      (Real.sqrt (1 + a ^ 2) - Real.sqrt (a ^ 2 + t ^ 2)) * (1 + a ^ 2 / (2 * (m : ℝ) * (a ^ 2 + t ^ 2)))\n    ∀ z : ℝ, 0 < z → z ≤ g 0 → ∀ ξ : ℝ, 157 / 50 ≤ ξ →\n     "
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 30 ≤ m → m ≤ 64 →\n    ∀ a b : ℝ, 0 ≤ a → a < b → b - a < 2 * Real.log 3 →\n    (2 / 3 : ℝ) * ((13 / 25 : ℝ) * (m : ℝ)) ^ (1 / 4 : ℝ) ≤ (m : ℝ) / Real.sinh (b / 2) →\n    let A : ℝ → ℝ := fun u => 1 / Real.sinh (u / 2)\n    let R : ℕ →"
+    },
+    {
+      "id": "mo-234062.R2.H3.R1.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ m : ℕ, 65 ≤ m → m ≤ 1202 →\n    ∀ a b : ℝ, 0 ≤ a → a < b → b - a < 2 * Real.log 3 →\n    (2 / 3 : ℝ) * ((13 / 25 : ℝ) * (m : ℝ)) ^ (1 / 4 : ℝ) ≤ (m : ℝ) / Real.sinh (b / 2) →\n    let A : ℝ → ℝ := fun u => 1 / Real.sinh (u / 2)\n    let R : ℕ"
+    }
+  ],
+  "enriched_utc": "2026-12-09T04:08:14Z"
+}

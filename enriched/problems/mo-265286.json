@@ -1,0 +1,36 @@
+{
+  "id": "mo-265286",
+  "title": "Polynomial equations in many variables have solutions (Lang 1952 paper)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/265286",
+  "module": "OMAStatements.S_mo_265286",
+  "file": "statements/mo-265286.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265286.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand the proof of the following result: \n\n Suppose $F$ is a function field in $k$ variables over an algebraically closed field. Let $f_1,...,f_r \\in F[x_1,...,x_n]$ be polynomials without constant term of degrees $d_1,...,d_r$, respectively. Assume that $n>d_1^k+...+d_r^k$. Then $f_1,...,f_r$ have a non-trivial common zero. \n If $F$ is instead a function field in $k$ variables over a finite field, then these polynomials have a non-trivial common zero provided that $n>d_1^{k+1}+...+d_r^{k+1}$.\n\nThis is the Corollary on page 378 from the paper of Lang 1952. The claim of the author is that this is a corollary of the Theorem 6 (that appears on the same page). However, to me, all that Theorem 6 seems to say is that $F$ is a $C_k$ field (for a definition see the same paper page 374) and I do not see this to be enough to obtain our conclusion. Theorem 4 of this paper (page 376) does show this statement but only when $f_i$ are homogeneous of degree $d_i$. \n\nFor the second part the author claims that this a corollary of the same theorem and of the following statement by Chevalley:\n\n Let $\\mathbb F$ be a finite field. Let $f_1,...,f_r \\in \\mathbb F[x_1,...,x_n]$ be …",
+  "lean": "theorem main :\n    ∀ (K : Type u) (F : Type v) [Field K] [IsAlgClosed K]\n    [Field F] [Algebra K F] [Algebra.EssFiniteType K F]\n    (k n r : ℕ) (htrdeg : Algebra.trdeg K F = (k : Cardinal))\n    (f : Fin r → MvPolynomial (Fin n) F) (d : Fin r → ℕ)\n    (hnonzero : ∀ i, f i ≠ 0)\n    (hdegree : ∀ i, (f i).totalDegree = d i)\n    (hconstant : ∀ i, MvPolynomial.constantCoeff (f i) = 0)\n    (hbound : (∑ i, d i ^ k) < n),\n    ∃ x : Fin n → F, x ≠ 0 ∧ ∀ i, MvPolynomial.eval x (f i) = 0",
+  "solution": {
+    "problem_id": "mo-265286",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity3",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230056",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T23:23:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:04:14Z"
+}

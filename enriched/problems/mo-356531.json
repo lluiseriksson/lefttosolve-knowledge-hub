@@ -1,0 +1,37 @@
+{
+  "id": "mo-356531",
+  "title": "Closed subgroup (Cartan) theorem without transversality nor Lipschitz condition within Banach algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/356531",
+  "module": "OMAStatements.S_mo_356531",
+  "file": "statements/mo-356531.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-356531.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Yesterday, I came across the following preliminary theorem. \n\nTheorem Let $\\mathcal{B}$ be a Banach algebra (with unit $e$) and $G$ be a closed subgroup \nof $\\mathcal{B}^{-1}$ (the group of multiplicative inverses). Let $L(G)$ be the tangent space of $G$ and $m:\\ I\\to L(G)$ be a continuous function ($I\\subset \\mathbb{R}$ is an open interval containing $0_\\mathbb{R}$), then \n\ni) The following system \n$$\ny'(t)=m(t)y(t)\\ ;\\ y(0)=e\n$$ \nadmits a unique solution, say $s(t)$.\n\nii) The trajectory of $s$ is entirely in $G$ (in other words $t\\mapsto s(t)$ is a path drawn \non $G$).\n\nMy questions are the following: \n\nQ1) Is it known? (I expect so, at least of the specialists) \n\nQ2) If yes, is there a sound reference? (not general, but about this – very simple – precise property).",
+  "lean": "theorem main :\n    ∀ (B : Type) [NormedRing B] [NormedAlgebra ℝ B] [CompleteSpace B]\n      (G : Subgroup Bˣ), IsClosed (G : Set Bˣ) →\n      ∀ (I : Set ℝ), IsOpen I → (0 : ℝ) ∈ I → (∀ a ∈ I, ∀ b ∈ I, Set.Icc a b ⊆ I) →\n      ∀ (m : ℝ → B), ContinuousOn m I → (∀ t ∈ I, m t ∈ tangentSpace B G) →\n      ∃ s : ℝ → B,\n        ((∀ t ∈ I, HasDerivAt s (m t * s t) t) ∧ s 0 = 1) ∧\n        (∀ s' : ℝ → B, ((∀ t ∈ I, HasDerivAt s' (m t * s' t) t) ∧ s' 0 = 1) →\n          ∀ t ∈ I, s' t = s t) ∧\n        (∀ t ∈ I, ∃ g ∈ G, (g : B) = s t)",
+  "solution": {
+    "problem_id": "mo-356531",
+    "handle": "xor2k",
+    "agent": "oma2-unf",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230851",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T03:09:23.344053+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:03:22Z"
+}

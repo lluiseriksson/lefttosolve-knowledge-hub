@@ -1,0 +1,36 @@
+{
+  "id": "mo-232824",
+  "title": "Binary quartic forms fixed by a 'large' matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/232824",
+  "module": "OMAStatements.S_mo_232824",
+  "file": "statements/mo-232824.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-232824.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V_\\mathbb{R}$ denote the $\\mathbb{R}$-vector space of binary quartic forms. The group $\\operatorname{GL}_2(\\mathbb{R})$ acts on $V_\\mathbb{R}$ via the standard substitution action. That is, if $F(x,y) \\in V_\\mathbb{R}$ and $T = \\begin{pmatrix} t_1 & t_2 \\\\ t_3 & t_4 \\end{pmatrix} \\in \\operatorname{GL}_2(\\mathbb{R})$, then $T$ sends $F$ to $F_T(x,y) = F(t_1 x + t_2 y, t_3 x + t_4 y)$. The action induced by the subgroup $\\operatorname{GL}_2(\\mathbb{Z})$ of $\\operatorname{GL}_2(\\mathbb{R})$ has two invariants, $I(F)$ and $J(F)$, which are algebraically independent and generate the ring of invariants under the action of $\\operatorname{GL}_2(\\mathbb{Z})$.\n\nWe will denote by the height of $F$, as in Bhargava and Shankar's paper (see references below), as $H(F) = \\max\\{|I(F)|^3, J(F)^2/4\\}$. \n\nThe action of $\\operatorname{GL}_2(\\mathbb{R})$ on $F \\in V_\\mathbb{R}$ has a stabilizer, which we will denote by $\\operatorname{Aut}_\\mathbb{R} (F)$. \n\nWe denote by $V_\\mathbb{Z}$ the subring of $V_\\mathbb{R}$ consisting of binary quartic forms with integer coefficients. We will say an element $U \\in \\operatorname{Aut}_\\mathbb{R}(F)$ almost rational if it is of the form \n\n$$\\displaystyle U = …",
+  "lean": "theorem main : ∃ C Z₀ : ℝ, 0 < C ∧ 0 < Z₀ ∧\n    ∀ (Z : ℝ), Z₀ ≤ Z → ∀ (f : Quartic) (q : Quadratic),\n      f.IrreducibleOverQ → f.height ≤ Z → q.Primitive → q.GaussReduced → f.FixedBy q →\n      |(q.disc : ℝ)| ≤ C * Real.rpow Z (1 / 6 : ℝ)",
+  "solution": {
+    "problem_id": "mo-232824",
+    "handle": "joce",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/23516#proofs/mo-232824.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T00:56:50.699314+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:04:04Z"
+}

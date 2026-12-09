@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2401.08271",
+  "title": "Exhaustive generation of edge-girth-regular graphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2401.08271",
+  "module": "OMAStatements.S_arxiv_2401_08271",
+  "file": "statements/arxiv-2401.08271.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2401.08271.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Based on our computations, we conjecture that $n(3,7,6)=n(3,8,10)=n(3,8,12)=n(3,8,14)=\\infty.$\n\nEdge-girth-regular graphs (abbreviated as $egr$ graphs) are a class of highly regular graphs. More specifically, for integers $v$, $k$, $g$ and $λ$ an $egr(v,k,g,λ)$ graph is a $k$-regular graph with girth $g$ on $v$ vertices such that every edge is contained in exactly $λ$ cycles of length $g$. The central problem in this paper is determining $n(k,g,λ)$, which is defined as the smallest integer $v$ such that an $egr(v,k,g,λ)$ graph exists (or $\\infty$ if no such graph exists) as well as determining the corresponding extremal graphs. We propose a linear time algorithm for computing how often an edge is contained in a cycle of length $g$, given a graph with girth $g$. We use this as one of the building blocks to propose another algorithm that can exhaustively generate all $egr(v,k,g,λ)$ graphs for fixed parameters $v, k, g$ and $λ$. We implement this algorithm and use it in a large-scale computation to obtain several new extremal graphs and improvements for lower and upper bounds from the literature for $n(k,g,λ)$. Among others, we show that $n(3,6,2)=24, n(3,8,8)=40, n(3,9,6)=60, n(3,9,8)=60, n(4,5,1)=30, n(4,6,9)=35, n(6,5,20)=42$ and we disprove a conjecture made by Araujo-Pardo and Leemans [Discrete Math. 345(10):112991 (2022)] …",
+  "lean": "theorem main : ∀ g l : ℕ, (g, l) ∈ ({(7, 6), (8, 10), (8, 12), (8, 14)} : Finset (ℕ × ℕ)) →\n    ∀ (v : ℕ) (G : SimpleGraph (Fin v)) [DecidableRel G.Adj], ¬ IsEgr G 3 g l",
+  "solution": {
+    "problem_id": "arxiv-2401.08271",
+    "handle": "mattk7",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/146815",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-09T02:32:45.610338+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:03:56Z"
+}

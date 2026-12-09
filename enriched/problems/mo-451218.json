@@ -1,0 +1,36 @@
+{
+  "id": "mo-451218",
+  "title": "Properties of smooth vectors for Banach representations of Lie groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/451218",
+  "module": "OMAStatements.S_mo_451218",
+  "file": "statements/mo-451218.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-451218.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I think the following should be known. However, I was not able to find an answer.\n\nSuppose $ V $ is an infinite dimensional Banach space representation of a Lie group $ G $. In case the answer depends on the Lie group, I am particularly interested in the case $ G = \\mathrm{GL} ( 2, \\mathbb{R} ) $. We write $ V^\\infty $ for the dense $ G $-invariant subspace of smooth vectors equipped with its natural Frechet space structure. I wonder about the following three questions:\n\n• Is it true that $ V $ is irreducible if and only if $ V^\\infty $ is irreducible? It is easy to see that if $ V $ is reducible, then so is $ V^\\infty $: For this suppose that $ M \\subseteq V $ is a non-trivial closed subrep, then $ M^\\infty = M \\cap V^\\infty $ is a non-trivial closed subrep of $ V^\\infty $. However, the converse direction is not clear to me: If $ M^\\infty \\subseteq V^\\infty $ is a non-trivial closed subrep, the natural candidate for a subrep of $ V $ would be the closure $ M = \\mathrm{cl}_V ( M^\\infty ) $. However, I don't see why $ M \\neq V $ as the topology on $ V $ is coarser than the topology on $ V^\\infty $.\n\n• Is it true that $$ \\left( V / W \\right)^\\infty \\cong V^\\infty / W^\\infty $$ for …",
+  "lean": "theorem main :\n    ∀ [FiniteDimensional ℝ E] [T2Space G]\n      [LieGroup 𝓘(ℝ, E) ∞ G] [CompleteSpace V],\n      ¬ FiniteDimensional 𝕜 V →\n      ∀ ρ : G →* V →L[𝕜] V, Continuous (fun p : G × V => ρ p.1 p.2) →\n        (irreducibleOn ρ ⊤ inferInstance ↔\n          irreducibleOn ρ (smoothVectors (E := E) ρ) (smoothTopology (E := E) ρ))",
+  "solution": {
+    "problem_id": "mo-451218",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230588",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T02:18:20.773468+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:03:14Z"
+}

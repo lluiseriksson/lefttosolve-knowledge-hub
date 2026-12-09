@@ -1,0 +1,348 @@
+{
+  "id": "mo-264127",
+  "title": "Among regular graphs, do cliques have the highest infection rate?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/264127",
+  "module": "OMAStatements.S_mo_264127",
+  "file": "statements/mo-264127.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264127.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a graph $G$ with a particular node $i$ labeled as “infected”. Other nodes start uninfected, and will become infected over time according to the following process: To each edge of the graph, we associate a Poisson process with rate $\\lambda$ over the positive real numbers. Processes for different edges are independent. If the process associated with edge (j,k) has an occurrence at time $t \\in [0,\\infty)$ and exactly one of the nodes $j$ or $k$ is already infected at time $t$, then the other node becomes infected thereafter; otherwise both nodes remain labeled as they were before. \n\nNow let $p^G_{ij}(t)$ be the probability that a node $j$ in graph $G$ is labeled as infected by time $t$ (given that $i$ was the original infected node). Our conjecture is the following:\n\nConjecture: Let $G$ be any regular graph of degree $d$ and let $H$ be the complete graph with $d+1$ nodes. Then $p^G_{ij}(t) \\leq p^H_{12}(t)$ for all nodes $j$ that are neighbors to $i$ in graph $G$.\n\nIn words: Among regular graphs of degree $d$, the complete graph is the one that gives the highest infection rates to immediate neighbors of an infected node.",
+  "lean": "theorem main : ∀ (V : Type) (G : SimpleGraph V) [G.LocallyFinite] (d : ℕ),\n    G.IsRegularOfDegree d → ∀ (S : Finset V) (i j : S), G.Adj i.val j.val →\n    (∀ v, G.Adj i.val v → v∈S) → ∀ t : ℝ, 0≤t → comparison G S i j t",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H3.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H3.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H3.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H3.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H3.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H3.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H3.R1.H1.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H2.R1.H4.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H2.R1.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H2.R1.H4.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H3.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H3.R1.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H3.R1.H3.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H2.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H2.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H3.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n r1+e ≤ (d - 1)*(d - m) →\n let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑(d - 2)*↑"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m + 3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n  r1 + e ≤ (d - 1) * (d - m) →\n  let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑("
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m + 3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n  r1 + e ≤ (d - 1) * (d - m) →\n  let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑("
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m + 3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n  r1 + e ≤ (d - 1) * (d - m) →\n  let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑("
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m + 3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n  r1 + e ≤ (d - 1) * (d - m) →\n  let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑("
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m + 3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n  r1 + e ≤ (d - 1) * (d - m) →\n  let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n  if a1 ≤ d - k then min (a0 : ℝ) ae else\n  let ys := ((a1 : ℝ) - ↑(d - k)) / (↑("
+    },
+    {
+      "id": "mo-264127.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (i j : V) (d : ℕ), G.Adj i j → G.degree i = d → (∀ v, G.degree v ≤ d) →\n    (¬∃ C : Finset V, C.card = d ∧ i ∈ C ∧ ∀ x ∈ C, ∀ y ∈ C, x ≠ y → G.Adj x y) →\n"
+    },
+    {
+      "id": "mo-264127.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (i j : V) (d : ℕ), G.Adj i j → G.degree i = d → (∀ v, G.degree v ≤ d) →\n    (¬∃ C : Finset V, C.card = d ∧ i ∈ C ∧ ∀ x ∈ C, ∀ y ∈ C, x ≠ y → G.Adj x y) →\n"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "by\n  classical\n  exact ∀ d m r s e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d-m < r → 1 ≤ s → 1 ≤ e → r+e ≤ (d-1)*(d-m) →\n    let b := d-m\n    let H := fun (k i j l : ℕ) =>\n      let v := ((i:ℝ)-(d-k:ℕ))/((d-2:ℕ)*(d-k:ℕ))\n      let A := 5*j/(5+v)\n   "
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "by\n  classical\n  exact ∀ d m r s e : ℕ, 8 ≤ d → 1 ≤ m → m+3 ≤ d → d-m < r → 1 ≤ s → 1 ≤ e → r+e ≤ (d-1)*(d-m) →\n    let b := d-m\n    let H := fun (k i j l : ℕ) =>\n      let v := ((i:ℝ)-(d-k:ℕ))/((d-2:ℕ)*(d-k:ℕ))\n      let A := 5*j/(5+v)\n   "
+    },
+    {
+      "id": "mo-264127.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (V : Type) [Fintype V] (R T : V → V → Prop) (q : V → V),\n    (∀ a b, R a b → q a ≠ q b → T (q a) (q b)) →\n    (∀ a b a' b', R a b → R a' b' → q a ≠ q b →\n      q a = q a' → q b = q b' → a = a' ∧ b = b') →\n    ∀ (x y : V) (t : ℝ), 0 ≤ t →\n"
+    },
+    {
+      "id": "mo-264127.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (V : Type) (G : SimpleGraph V) [G.LocallyFinite] (d : ℕ),\n    G.IsRegularOfDegree d → ∀ (S : Finset V) (i j : S), G.Adj i.val j.val →\n    (∀ v, G.Adj i.val v → v ∈ S) →\n    (¬ ∃ C : Finset V, C.card = d ∧ i.val ∈ C ∧\n      ∀ a ∈ C, ∀ b ∈ "
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ (d m r1 r0 e : ℕ), 8 ≤ d → 1 ≤ m → m + 3 ≤ d → r1 ≤ d - m → 1 ≤ r0 → 1 ≤ e →\n    r1 + e ≤ (d - 1) * (d - m) → m + 2 * (d - m) - 2 < 3 * r1 + min r0 e →\n    let b : ℝ := ↑(d - m)\n    let b1 : ℝ := ↑(d - m - 1)\n    let b2 : ℝ := ↑(d - m - 2"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ (d m r1 r0 e k : ℕ), 8 ≤ d → 1 ≤ m → m + 3 ≤ d → r1 ≤ d - m → 1 ≤ r0 → 1 ≤ e →\n    r1 + e ≤ (d - 1) * (d - m) → m + 2 * (d - m) - 2 < 3 * r1 + min r0 e →\n    m ≤ k → k ≤ d - 3 →\n    let b : ℝ := ↑(d - m)\n    let b1 : ℝ := ↑(d - m - 1)\n   "
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m + 3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n  r1 + e ≤ (d - 1) * (d - m) →\n  let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n    if a1 ≤ d - k then min (a0 : ℝ) ae else\n      let ys := ((a1 : ℝ) - ↑(d - k))"
+    },
+    {
+      "id": "mo-264127.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ d m r1 r0 e : ℕ, 8 ≤ d → 1 ≤ m → m + 3 ≤ d → d - m < r1 → 1 ≤ r0 → 1 ≤ e →\n  r1 + e ≤ (d - 1) * (d - m) →\n  let srH : ℕ → ℕ → ℕ → ℕ → ℝ := fun k a1 a0 ae =>\n    if a1 ≤ d - k then min (a0 : ℝ) ae else\n      let ys := ((a1 : ℝ) - ↑(d - k))"
+    },
+    {
+      "id": "mo-264127.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (d : ℕ), d = 6 ∨ d = 7 →\n  ∀ (f Ψ : ℕ → ℝ → ℝ) (U : ℕ → ℕ → ℝ → ℝ),\n    (∀ m, f m 0 = 1) →\n    (∀ t, HasDerivAt (f d) (-(d : ℝ) * f d t) t) →\n    (∀ m < d, ∀ t, HasDerivAt (f m) (-(m : ℝ) * f m t + (m * (d - m) : ℝ) * (f (m + 1) t - f m t"
+    }
+  ],
+  "enriched_utc": "2026-12-09T04:08:09Z"
+}

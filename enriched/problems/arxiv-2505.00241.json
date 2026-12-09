@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2505.00241",
+  "title": "Enumeration Algorithm for Genus-4 Superspecial Hyperelliptic Curves with Automorphism Group $Q_8$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2505.00241",
+  "module": "OMAStatements.S_arxiv_2505_00241",
+  "file": "statements/arxiv-2505.00241.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2505.00241.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Interestingly, the experimental results lead us to the conjecture that there exist exactly $[p/48]$ isomorphism classes of such curves if $p \\equiv 1,7 \\pmod{8}$, whereas such curves exist if $p \\equiv 3,5 \\pmod{8}$\n\nIn this paper, we propose an algorithm to enumerate genus-4 superspecial hyperelliptic curves whose automorphism groups isomorphic to the quaternion group. By implementing this algorithm with Magma, we successfully obtain the number of isomorphism classes of such curves in every characteristic $7 \\leq p < 10000$. Interestingly, the experimental results lead us to the conjecture that there exist exactly $[p/48]$ isomorphism classes of such curves if $p \\equiv 1,7 \\pmod{8}$, whereas such curves exist if $p \\equiv 3,5 \\pmod{8}$",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime], 7 ≤ p →\n      ∀ a : AlgebraicClosure (ZMod p), a ^ 2 ≠ 4 →\n        HasZeroCartierManin p a → a ^ (p ^ 2) = a",
+  "solution": {
+    "problem_id": "arxiv-2505.00241",
+    "handle": "aliuyar1234",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184015",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-09T00:35:18.586972+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:03:34Z"
+}

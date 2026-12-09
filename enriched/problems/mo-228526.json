@@ -1,0 +1,36 @@
+{
+  "id": "mo-228526",
+  "title": "Is central extension of a group equivalent to a bundle with gauge field?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/228526",
+  "module": "OMAStatements.S_mo_228526",
+  "file": "statements/mo-228526.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-228526.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\tilde G$ be a central extension of a group $G$ by $U(1)$. \n\nOne common elegant definition is that there should be a short exact sequence of groups: $0 \\to U(1) \\to \\tilde G \\to G \\to 0$\n\nHowever, it turns out that one can always find a function $\\theta: G\\times G \\to [0,2\\pi)$ such that we can identify $\\boxed{\\tilde G = G \\times U(1)}$ with the group structure $\\boxed{(g,e^{i\\alpha}) * (h,e^{i\\beta}) = (gh,e^{i(\\theta(g,h)+\\alpha+\\beta)})} $.\n\nThis choice of $\\theta$ is not unique: under the re-identification of $G \\to G: (g,e^{i\\alpha}) \\to (g,e^{i(\\rho(g)+\\alpha)})$, we get $\\boxed{\\theta(g,h) \\to \\theta(g,h)+\\rho(g)+\\rho(h)-\\rho(gh)}$. I will refer to this as a 'gauge transformation' of $\\theta$. The information in $\\theta$ independent of such choices (i.e. 'gauge invariant') is what is of interest (which is what group cohomology/Schur multiplier encodes).\n\nNow suppose we have a 'loop' in $G$. By this I mean successive applications of group elements such that in the end we are back where we started. The simplest example is a 'loop' associated to two commuting elements: $ghg^{-1}h^{-1} = 1$. Here is why I call it a loop:\n\nNow define the 'integral' of $\\theta$ around this …",
+  "lean": "theorem main : ∀ {G E : Type} [Group G] [Group E] (π : E →* G) (_hπ : Function.Surjective π)\n    (ι : Circle →* E) (_hι : Function.Injective ι) (_hker : ∀ e, π e = 1 ↔ e ∈ Set.range ι)\n    (_hcent : ∀ z e, ι z * e = e * ι z)\n    (s : G → E) (_hs : ∀ g, π (s g) = g) (θ : G → G → Circle)\n    (hθ : ∀ g h, s g * s h = ι (θ g h) * s (g * h)),\n    (∀ l : List G, l.prod = 1 → (l.map s).prod = ι (loopInt θ 1 l)) ∧\n    (∀ g h : G, g * h = h * g →\n      s g * s h * (s g)⁻¹ * (s h)⁻¹ = ι (θ g h * (θ h g)⁻¹)) ∧\n    (∀ ρ : G → Circle,\n      (∀ g h, (ι (ρ g) * s g) * (ι (ρ h) * s h) =\n        ι (gauge θ ρ g h) * (ι (ρ (g * h)) * s (g * h))) ∧\n      ∀ l : List G, l.prod = 1 →\n        loopInt (gauge θ ρ) 1 l = loopInt θ 1 l * (l.map ρ).prod) ∧\n    (∀ g h : G, g * h = h * g → ∃ ρ : G → Circle,\n      loopInt (gauge θ ρ) 1 [g, h, g⁻¹, h⁻¹] ≠ loopInt θ 1 [g, h, g⁻¹, h⁻¹])",
+  "solution": {
+    "problem_id": "mo-228526",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229843",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T23:09:34.143142+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:03:30Z"
+}

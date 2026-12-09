@@ -1,0 +1,36 @@
+{
+  "id": "mo-503292",
+  "title": "Alexander polynomial of a twisted Whitehead double",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/503292",
+  "module": "OMAStatements.S_mo_503292",
+  "file": "statements/mo-503292.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503292.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am learning about the behaviour of Alexander polynomial. I recently learned that in the case of untwisted Whitehead double, the Alexander polynomial equals 1.\n\nI wonder if there is a general formula of the Alexander polynomial of a twisted Whitehead double?\n\nMy impression is that the formula should be in the form of a product, which as one of the components includes the Alexander polynomial of the used pattern.\n\nThank you in advance for your help.",
+  "lean": "theorem main :\n    ∀ n : ℤ, (V n - (X : ℤ[X]) • (V n).transpose).det = -C n * X ^ 2 + C (2 * n + 1) * X - C n",
+  "solution": {
+    "problem_id": "mo-503292",
+    "handle": "lennyRug",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230814",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T03:04:03.45179+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:03:41Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-408381",
+  "title": "Local decomposition of semisimple Lie groups at the identity into the product of centralizer, unstable and stable horospherical subgroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/408381",
+  "module": "OMAStatements.S_mo_408381",
+  "file": "statements/mo-408381.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408381.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "First let us look at an example. Let $G=\\text{SL}(d,\\mathbb R)$ and $A$ be its subgroup consisting of diagonal matrices with positive entries.\n\nLet $a\\in A$ be an element. We define the stable horospherical subgroup of G corresponding\nto $a$ to be $$U^−(a) = \\{g \\in G : a^{-n} g a^{n} \\to e, \\text{ as}~n\\to -\\infty \\},$$\n\nand we define the unstable horospherical subgroup of G corresponding\nto $a$ to be $$U^+(a) = \\{g \\in G : a^{-n} g a^{n} \\to e, \\text{ as}~n\\to +\\infty \\}.$$\n\nThere is a classical result saying that there is a local diffeomorphism at the identity element from $G$ to the product $Z(a)U^+(a)U^-(a)$, where $Z(a)$ consists of elements that commute with $a$. This decomposition can be shown through the computation of derivative of the product map at the identity as well as adding the dimensions and then use the inverse function theorem.(Please let me know if the above statements are correct.)\n\nMy question is, does this result generalize naturally to any semisimple Lie group $G$ and $a$ in some subgroup $A$ of $G$ (say maximal torus)? What would be the precise statement of this theorem and how to give/where to find its proof? Because of its dynamical nature, I can't find …",
+  "lean": "theorem main :\n    (∀ (ι : Type*) [Fintype ι] [DecidableEq ι] (d : ι → ℝ), (∀ i, 0 < d i) →\n      ∀ a : SL ι, a.1 = diagonal d → MatrixConclusion d a) ∧\n    (∀ (ι K : Type*) [Fintype ι] [Group K] [TopologicalSpace K] [IsTopologicalGroup K]\n      (c : Coordinates ι K) (a : K) (r : ι → ℝ), (∀ i, 0 < r i) →\n      scales a c r → SplitConclusion c a r) ∧\n    (∃ R : Circle →* G, Function.Injective R ∧ Continuous (fun q => (R q).1) ∧\n      rotation ∈ R.range ∧ (∀ H : Subgroup G, R.range ≤ H →\n        (∀ x ∈ H, ∀ y ∈ H, Commute x y) → H = R.range) ∧ ¬productNear rotation)",
+  "solution": {
+    "problem_id": "mo-408381",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/28120#proofs/mo-408381.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T02:03:57.224916+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:03:25Z"
+}

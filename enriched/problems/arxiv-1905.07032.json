@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1905.07032",
+  "title": "Fourier frames for surface-carried measures",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1905.07032",
+  "module": "OMAStatements.S_arxiv_1905_07032",
+  "file": "statements/arxiv-1905.07032.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1905.07032.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "More precisely, given a compact manifold $M$ without a boundary and $D \\subset M$, we ask whether $L^2(D)$ possesses an orthogonal basis of eigenfunctions.\n\nIn this paper we show that the surface measure on the boundary of a convex body of everywhere positive Gaussian curvature does not admit a Fourier frame. This answers a question proposed by Lev and provides the first example of a uniformly distributed measure supported on a set of Lebesgue measure zero that does not admit a Fourier frame. In contrast, we show that the surface measure on the boundary of a polytope always admits a Fourier frame. We also explore orthogonal bases and frames adopted to sets under consideration. More precisely, given a compact manifold $M$ without a boundary and $D \\subset M$, we ask whether $L^2(D)$ possesses an orthogonal basis of eigenfunctions. The non-abelian nature of this problem, in general, puts it outside the realm of the previously explored questions about the existence of bases of characters for subsets of locally compact abelian groups.",
+  "lean": "theorem main : ∃ t : ℝ, 0 < t ∧ t < Real.pi ∧ ¬ HasRestrictedEigenbasis t",
+  "solution": {
+    "problem_id": "arxiv-1905.07032",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229723",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-09T00:59:40.033048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:03:26Z"
+}

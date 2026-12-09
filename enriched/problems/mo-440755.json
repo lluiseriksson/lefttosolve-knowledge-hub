@@ -1,0 +1,36 @@
+{
+  "id": "mo-440755",
+  "title": "The second coefficient of the Conway polynomial from Knot Floer homology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/440755",
+  "module": "OMAStatements.S_mo_440755",
+  "file": "statements/mo-440755.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-440755.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\nabla_K(z)$ be the Conway polynomial and $\\Delta_K(t)$ be the Alexander polynomial normalized by $\\Delta_K(t)=\\Delta_K(t^{-1})$ and $\\Delta_K(1)=1$,\nThese invariants are equivalent and they are related by $\\Delta_K(t)=\\nabla_K(t^{1/2}-t^{-1/2})$.\n\nLet $a_2(K)$ be the coefficient of $z^{2}$ of the Conway polynomial $\\nabla_K(z)$ which is known as the simplest finite type invariant of degree two. Since the knot Floer homology is a categorification of the Alexander polynomial and $a_2(K)=\\frac{1}{2}\\Delta''_K(1)$, one can read $a_2(K)$ from the knot Floer chain complex.\n\nQuestion:\nIs there a good formula of $a_2(K)$ in terms of the knot Floer theory?\n\nWhy I expect there is a good formula:\n\n• $a_2(K)$ is a fundamental knot invariant having many applications.\nHere is a simple example where the knot Floer homology gives a non-trivial information. If $K$ is an L-space knot, then its Alexander polynomial\n$\\Delta_K(t)$ is of the form\n$\\Delta_K(t)=(-1)^{k} + \\sum_{j=1}^{k}(-1)^{k-j}(t^{n_j}+ t^{-n_j})$\nfor some $0<n_1<n_2 < \\cdots < n_k=g(K)$.\nBy a direct computation, this implies that\n$a_2(K) > 0$, so an L-space knot has positive $a_2(K)$. Thus it seems that the knot floer homology …",
+  "lean": "theorem main : ∀ (r : (ℤ × ℤ) →₀ ℕ) (Δ : ℝ → ℝ) (a₂ : ℤ),\n    (∀ t ≠ 0, Δ t = ∑ p ∈ r.support, ((-1 : ℝ) ^ p.1 * r p) * t ^ p.2) →\n    2 * (a₂ : ℝ) = deriv (deriv Δ) 1 →\n    2 * (a₂ : ℝ) = ∑ p ∈ r.support, ((-1 : ℝ) ^ p.1 * r p) * p.2 * ((p.2 : ℝ) - 1)",
+  "solution": {
+    "problem_id": "mo-440755",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230000",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T23:21:27.579478+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:04:17Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-278166",
+  "title": "Extension of a vector field to an orthonormal frame for a flat metric",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/278166",
+  "module": "OMAStatements.S_mo_278166",
+  "file": "statements/mo-278166.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-278166.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $U$ is an open set in the plane and $X$ is a non vanishing vector field on $U$.\nIs there a non vanishing vector field $Y$ on $U$ such that the pair $\\{X,Y \\}$ plays the role of an orthonormal frame for a flat Riemannian metric on $U$?",
+  "lean": "theorem main :\n    ∀ U : Set Plane, (IsOpen U →\n      ∀ X : Plane → Plane, ((ContDiffOn ℝ ∞ X U ∧ (∀ p ∈ U, X p ≠ 0)) →\n        ∃ Y : Plane → Plane, ContDiffOn ℝ ∞ Y U ∧ (∀ p ∈ U, Y p ≠ 0) ∧\n          ∃ g : MetricField, IsRiemannianMetricOn U g ∧ IsFlatOn U g ∧\n            ∀ p ∈ U, g p (X p) (X p) = 1 ∧ g p (Y p) (Y p) = 1 ∧\n              g p (X p) (Y p) = 0))",
+  "solution": {
+    "problem_id": "mo-278166",
+    "handle": "dynamicwebpaige",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231157",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-09T03:55:05.997743+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:03:45Z"
+}

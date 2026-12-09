@@ -1,0 +1,36 @@
+{
+  "id": "mo-130914",
+  "title": "Is there an analogue of spin/oscillator representation for the general linear Lie algebra?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/130914",
+  "module": "OMAStatements.S_mo_130914",
+  "file": "statements/mo-130914.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-130914.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(Work over complex numbers)\n\nLet $V$ be an orthogonal space. Let $Pin(V)$ be the double cover of the orthogonal group $O(V)$. Then $Pin(V)$ has a basic spin representation which we can think of as the exterior algebra on a maximal isotropic subspace $V'$ in $V$.\n\nAnalogously, let $W$ be a symplectic vector space. Let $sp(W)$ be the symplectic Lie algebra. Then this has a basic \"oscillator\" representation which we can think of as the symmetric algebra on a maximal isotropic subspace $W'$ in $W$. \n\nBoth constructions are completely analogous and proceed by embedding the Pin group in a Clifford algebra for $V$ in the first case and by embedding $sp(W)$ in the Weyl algebra for $W$ in the second case. These algebras are fundamental objects associated to an orthogonal/symplectic form.\n\nMy question is if there is an analogue of the above picture for the general linear group? \n\nA possibly related point: over the real numbers, the symplectic group has a nontrivial double cover, the metaplectic group, and the oscillator representation can be integrated to this group. Again over the real numbers, the general linear group $GL(n, {\\bf R})$ has a nontrivial double cover $\\widetilde{GL(n, {\\bf …",
+  "lean": "theorem main : ∀ n : ℕ, ∃ ρ : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] CliffordAlgebra (splitForm n),\n    (∀ A B : Matrix (Fin n) (Fin n) ℂ,\n      ρ (A * B - B * A) = ρ A * ρ B - ρ B * ρ A) ∧\n    (∀ (A : Matrix (Fin n) (Fin n) ℂ) (v f : Fin n → ℂ),\n      ρ A * CliffordAlgebra.ι (splitForm n) (v, f) - CliffordAlgebra.ι (splitForm n) (v, f) * ρ A\n        = CliffordAlgebra.ι (splitForm n) (A.mulVec v, -(A.transpose.mulVec f)))",
+  "solution": {
+    "problem_id": "mo-130914",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230582",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-09T02:14:14.443799+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T04:03:32Z"
+}
