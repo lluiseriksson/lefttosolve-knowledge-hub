@@ -1,0 +1,36 @@
+{
+  "id": "mo-283336",
+  "title": "Sequence of proper retracting homomorphisms between finitely presented groups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/283336",
+  "module": "OMAStatements.S_mo_283336",
+  "file": "statements/mo-283336.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-283336.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a group. Recall that a group $H$ is called a retract of $G$ if there exist homomorphisms $g:G\\longrightarrow{H}$ and $f:H\\longrightarrow G$ so that $g\\circ f=id_H$. The homomorphism $g$ is called a retraction. \n\nMy question is that:\n\nIs there an infinite sequence $\\{ H_i \\}_{i\\in \\mathbb{N}}$ of groups so that the following conditions hold? \n\n1- $H_1$ is a finitely presented group. \n\n2- $H_{i+1}$ is proper retract of $H_i$ with the retraction $g_{i}:H_i \\longrightarrow H_{i+1}$, for all $i\\geq 1$ (equivalently, $H_i$ admits a semidirect product decomposition $L_i\\ltimes N_i$ with $N_i\\neq 1$ and $L_i\\simeq H_{i+1}$); \n\nThanks in advance.",
+  "lean": "theorem main : ∃ (H : ℕ → Type) (_ : ∀ i, Group (H i)), Group.IsFinitelyPresented (H 0) ∧\n    ∀ i, ∃ (g : H i →* H (i + 1)) (f : H (i + 1) →* H i),\n      g.comp f = MonoidHom.id (H (i + 1)) ∧ ¬ Function.Injective g",
+  "solution": {
+    "problem_id": "mo-283336",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235154",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T14:07:42.162132+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:54:47Z"
+}

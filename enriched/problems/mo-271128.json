@@ -1,0 +1,37 @@
+{
+  "id": "mo-271128",
+  "title": "Is each completely minimal topological group minimal?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/271128",
+  "module": "OMAStatements.S_mo_271128",
+  "file": "statements/mo-271128.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-271128.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A topological group $G$ is called \n\n$\\bullet$ minimal if it admits no strictly weaker Hausdorff group topology;\n\n$\\bullet$ completely minimal if it is Raikov-complete in each weaker Hausdorff group topology.\n\nIt is easy to see that each Raikov-complete minimal topological group is completely minimal and each completely minimal topological group is Raikov-complete. \n\nProblem. Is each completely minimal topological group minimal? Equivalently, is an topological group completely minimal if and only if it is minimal and Raikov-complete?\n\nRemark. The answer to this problem is affirmative for $\\omega$-narrow topological groups of countable pseudocharacter and also for Abelian topological groups.",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] (t : GroupTopology G),\n      @T2Space G t.toTopologicalSpace → IsCompletelyMinimal t → IsMinimal t",
+  "solution": {
+    "problem_id": "mo-271128",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235165",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T14:07:39.961508+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:54:49Z"
+}

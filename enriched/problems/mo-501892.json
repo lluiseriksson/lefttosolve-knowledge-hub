@@ -1,0 +1,36 @@
+{
+  "id": "mo-501892",
+  "title": "Presentation of the mixed braid group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/501892",
+  "module": "OMAStatements.S_mo_501892",
+  "file": "statements/mo-501892.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-501892.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question concerns the mixed braid groups $B_{n,P}$. Suppose $P$ is a partition of $\\{1, \\ldots, n\\}$. Consider the subgroup $S_{n,P}$ of the symmetric group $S_n$ consisting of the permutations which preserve the parts of $P$. There is an epimorphism $\\phi: B_n \\to S_n$ from the braid group on $n$ strands $B_n$ to the symmetric group $S_n$. The mixed Braid group for the partition $P$ is defined as\n$$B_{n,P} = \\phi^{-1} S_{n,P}.$$\nThat is $B_{n,P}$ consists of those braids which preserve the parts of $P$ as a permutation of the endpoints.\n\nA presentation of $B_{n,P}$ is given in S. Manfredini \"Some subgroups of Artin's braid group\" (available here). The presentation is given in Theorem 4 where the generators are taken to be\n$$\\sigma_i, \\quad 1\\leq i < n, \\ i \\neq h_j, \\qquad A_{h_j, h_k+1}, \\quad 1 \\leq j < k < m.$$\n\nI suspect that there is a typo here and we should have\n$$\\sigma_i, \\quad 1\\leq i < n, \\ i \\neq h_j, \\qquad A_{h_j, h_k+1}, \\quad 1 \\leq j \\leq k < m.$$\nThat is we have to allow the elements $A_{h_j, h_j +1}$ to be in the generating set. Otherwise this presentation does not work for the case when $P$ has 2 parts.\n\nCan someone please shed some light on this?",
+  "lean": "theorem main :\n    (∀ n, ∃ p : Braid n →* Equiv.Perm (Fin n), (∀ i j, p (band i j) = Equiv.swap i j) ∧\n      ∀ c : Fin n → ℕ, Monotone c → ∀ b : Braid n,\n        (∀ i, c (p b i) = c i) ↔ b ∈ Subgroup.closure (generators c)) ∧\n    (∀ n (c : Fin n → ℕ), Monotone c → ∀ a b : Fin n, c a < c b →\n      band a b ^ 2 ∉ Subgroup.closure (omitPair c a b))",
+  "solution": {
+    "problem_id": "mo-501892",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234747",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T12:51:01.801716+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:55:01Z"
+}

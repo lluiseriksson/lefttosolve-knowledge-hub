@@ -1,0 +1,36 @@
+{
+  "id": "mo-470016",
+  "title": "Wick ordering, probability vs physics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/470016",
+  "module": "OMAStatements.S_mo_470016",
+  "file": "statements/mo-470016.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470016.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a collection of creation $a^\\dagger$and annihilation operators $a$. In physics one defines Wick ordering (also known as normal ordering) as a prescription to place all creation operators before annihilation operators and this is commonly denoted by a set of dots $::$. For example,\n$$:a^\\dagger a a a^\\dagger a: = a^\\dagger a^\\dagger a a a.$$\nThe motivation for this is to have finite vacuum expectation values for quantum fields that are built out of creation and annihilation operators.\n\nIn rigorous approaches to quantum field theory (such as the books Quantum Physics: A Functional Integral Point of View by Glimm & Jaffe or The $P(\\Phi)_2$ Euclidean (Quantum) Field Theory by Barry Simon) they also use an operation known as Wick ordering (or Wick powers/products), which I believe originates from probability theory.\n\nI have seen various definitions for what the rigorous/probabilistic version of Wick ordering is. On Wikipedia and in Simon's book it is defined recursively as follows: suppose $X_1 \\ldots X_n$ are random variables with finite moments. Then the Wick product $:X_1 \\ldots X_n$: is defined so that\n\n• The empty Wick product is 1, i.e. $:~: = 1$\n\n• …",
+  "lean": "theorem main : ∀ P : ℕ → ℝ[X], P 0 = 1 →\n    (∀ n : ℕ, Polynomial.derivative (P (n + 1)) = ((n : ℝ) + 1) • P n) →\n    (∀ n : ℕ, 1 ≤ n → ∫ x, (P n).eval x ∂(gaussianReal 0 1) = 0) →\n    ∀ n : ℕ, (∑ k ∈ Finset.range (n + 1), (n.choose k) • (cre ^ k * ann ^ (n - k)) : Module.End ℝ ℝ[X]) =\n      LinearMap.mulLeft ℝ (P n)",
+  "solution": {
+    "problem_id": "mo-470016",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235884",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T16:08:42.606681+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:54:37Z"
+}

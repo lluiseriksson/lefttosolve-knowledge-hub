@@ -1,0 +1,36 @@
+{
+  "id": "mo-316468",
+  "title": "Direct limit of strict henselizations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/316468",
+  "module": "OMAStatements.S_mo_316468",
+  "file": "statements/mo-316468.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-316468.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume we have a map $A \\rightarrow A'$ of strictly henselian local rings, such that the induced map between spectra $S'\\rightarrow S$ is essentially smooth. Is is true that $S'$ is a direct limit of strict henselizations at geometric points on the closed fiber of an affine scheme smooth over $S$?",
+  "lean": "theorem main :\n    ∀ (A B : Type u) [CommRing A] [CommRing B]\n      [HenselianLocalRing A] [HenselianLocalRing B]\n      [IsSepClosed (ResidueField A)] [IsSepClosed (ResidueField B)]\n      [Algebra A B] [IsLocalHom (algebraMap A B)], EssentiallySmooth A B →\n        ∃ (C : Type u) (_ : CommRing C) (_ : Algebra A C), Algebra.Smooth A C ∧\n          ∃ (I : Type u) (_ : Preorder I) (_ : IsDirectedOrder I) (_ : Nonempty I)\n            (H : I → Type u) (_ : ∀ i, CommRing (H i)) (_ : ∀ i, Algebra A (H i))\n            (f : ∀ i j, i ≤ j → H i →ₐ[A] H j)\n            (_ : DirectedSystem H (fun i j hij => f i j hij)),\n            (∀ i, IsClosedFiberStrictHenselization A C (H i)) ∧\n              Nonempty (DirectLimit H f ≃ₐ[A] B)",
+  "solution": {
+    "problem_id": "mo-316468",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/32231#proofs/mo-316468.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T13:40:49.816251+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:54:59Z"
+}

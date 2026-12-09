@@ -1,0 +1,36 @@
+{
+  "id": "mo-424797",
+  "title": "Ideals, subalgebras, subgroups as error-correcting codes?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/424797",
+  "module": "OMAStatements.S_mo_424797",
+  "file": "statements/mo-424797.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424797.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Context: roughly speaking the construction of a error correcting code is a problem to choose some subset in a metric space, such that the points of the subset pairwise as far-distant as possible. Because \"transmission via noisy channel\" is just some random perturbation of a point, and \"optimal decoding\" is just taking the nearest point from the initial subset. Shannon taught us (in particular) that just random choice of points as a such subset is basically the best what one can achieve. However the problem we cannot decode efficiently such a random encoder, so it is not practical.\n\nPractically used codes are \"linear\" - that means we just take a vectors space (typically isomorphic to $F_2^{N}$ (for 0,1 codes)) and the \"subset\" is LINEAR subspace.\nWhat is more interesting that the codes which were the most practical for the long time in the past - convolutional codes have very simple idea - consider as an ambient vector space several copies of polynomial ring $R = F[x] \\oplus ... \\oplus F[x]$ and take as \"encoder\" a map from $F[x] \\to R: p(x) \\mapsto (g_1 p, g_2 p, ... , g_n p) $, i.e. just multiply input polynomial $p(x)$ by a sequence of fixed polynomials $(g_1(x), g_2(x), ... …",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Finite G] (H : Subgroup G),\n    (∃ e : (G ⧸ H → ZMod 2) ≃ groupCode H,\n      (∀ a g, ((e a : groupCode H) : BinaryAlgebra G).coeff g = a (g : G ⧸ H)) ∧\n      (∀ a, hammingWeight (e a : BinaryAlgebra G) =\n        Nat.card H * Nat.card {q : G ⧸ H // a q ≠ 0})) ∧\n    Nat.card (groupCode H) = 2 ^ H.index ∧\n    (∀ w ∈ groupCode H, w ≠ 0 → Nat.card H ≤ hammingWeight w) ∧\n    (∃ w ∈ groupCode H, w ≠ 0 ∧ hammingWeight w = Nat.card H) ∧\n    ((groupCode H).IsTwoSided ↔ H.Normal)",
+  "solution": {
+    "problem_id": "mo-424797",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176160#proofs/mo-424797.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T07:51:55.659549+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:54:33Z"
+}

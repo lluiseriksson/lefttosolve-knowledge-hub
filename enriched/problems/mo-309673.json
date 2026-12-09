@@ -1,0 +1,36 @@
+{
+  "id": "mo-309673",
+  "title": "Inclusion of local rings in integral, separated schemes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/309673",
+  "module": "OMAStatements.S_mo_309673",
+  "file": "statements/mo-309673.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309673.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was going through Exercise III.6.8 of Hartshorne, and it boiled down to showing the following:\n\nLet $X$ be an Noetherian, integral, separated, locally factorial scheme, and let $x,y\\in X$ be two points. If $y \\notin \\overline{\\{x\\}}$, then $\\mathcal{O}_y \\nsubseteq \\mathcal{O}_x$.\n\n(In Hartshorne, it seemed that he is claiming that it's sufficient to show it for closed points $y$, but I don't get this too.)\n\nHow do you prove this?\n\nEdit : I wrote a wrong argument here, and erased it.",
+  "lean": "theorem main : ∀ (X : Scheme.{0}) [IsIntegral X] [X.IsSeparated] [IsNoetherian X],\n    (∀ x : X, UniqueFactorizationMonoid (X.presheaf.stalk x)) →\n    ∀ x y : X, y ∉ closure ({x} : Set X) →\n      ¬ (RingHom.range (algebraMap (X.presheaf.stalk y) X.functionField) ≤\n        RingHom.range (algebraMap (X.presheaf.stalk x) X.functionField))",
+  "solution": {
+    "problem_id": "mo-309673",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235888",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T16:08:40.007902+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:54:39Z"
+}

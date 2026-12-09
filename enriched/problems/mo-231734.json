@@ -1,0 +1,36 @@
+{
+  "id": "mo-231734",
+  "title": "the braid groups on the sphere",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/231734",
+  "module": "OMAStatements.S_mo_231734",
+  "file": "statements/mo-231734.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231734.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The braid group $B_n(S^2)$ on the sphere possesses a finite element of order which generates a cyclic group $M$ in $B_n(S^2)$. My question is this:\nWhat is the index of $H$ in $B_n (S^2)$?\nSame question for the braid group on the projective plane.",
+  "lean": "theorem main : Nat.card B3S2 = 12 ∧ Nonempty (B3S2 ≃* QuaternionGroup 3)",
+  "solution": {
+    "problem_id": "mo-231734",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/37116#proofs/mo-231734.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T13:42:16.82471+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:54:56Z"
+}

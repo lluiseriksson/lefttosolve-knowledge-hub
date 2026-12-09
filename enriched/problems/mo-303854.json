@@ -1,0 +1,37 @@
+{
+  "id": "mo-303854",
+  "title": "Comparing two simplicial resolution in a model category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/303854",
+  "module": "OMAStatements.S_mo_303854",
+  "file": "statements/mo-303854.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303854.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that is a nice model category $\\mathbf{M}$ (cofibrantly generated,...). \nSuppose we have a two diagrams \n$$F,G: \\Delta^{op}\\rightarrow \\mathbf{M} $$ \nand a natural transformation $\\nu: F\\rightarrow G $ such that for any natural number $n$, $\\nu_{n}: F(n)\\rightarrow G(n) $ is a trivial cofibration. Is the induced map \n\n$colim_{\\Delta^{op}} F\\rightarrow colim_{\\Delta^{op}} G$ is a weak equivalence ?",
+  "lean": "theorem main : ∀ (M : Type 1) [Category.{0} M] [ModelCategory M]\n    (F G : SimplicialObject M) (ν : F ⟶ G),\n    (∀ n : SimplexCategoryᵒᵖ, Cofibration (ν.app n) ∧ WeakEquivalence (ν.app n)) →\n    ∀ (cF : Cocone F) (cG : Cocone G) (hF : IsColimit cF) (_ : IsColimit cG),\n      WeakEquivalence (hF.desc (Cocone.mk cG.pt (ν ≫ cG.ι)))",
+  "solution": {
+    "problem_id": "mo-303854",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130814",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T15:21:28.303298+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T18:54:41Z"
+}
