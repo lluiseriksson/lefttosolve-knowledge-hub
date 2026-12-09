@@ -1,0 +1,37 @@
+{
+  "id": "mo-409862",
+  "title": "The localization of the span category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/409862",
+  "module": "OMAStatements.S_mo_409862",
+  "file": "statements/mo-409862.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409862.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose one has a model category $C$ with its class of weak equivalences $W$. It is possible to form a separate homotopical category $(C_{\\operatorname{span}},W_{\\operatorname{span}})$ which has objects given by the objects of $C$ and morphisms from $x$ to $z$ given by spans $x \\overset{\\simeq} \\twoheadleftarrow y \\twoheadrightarrow z$ where the first arrow is an acyclic fibration and the second arrow is a fibration. The class of weak equivalences $W_{\\operatorname{span}}$ is given by the spans consisting of two acyclic fibrations. The composition of two spans is defined by pullback.\n\nIn case it is not obvious, the purpose of the fibration requirement is to ensure that the composite of two such spans is still a span with the backwards arrow an equivalence.\nIt is well known that we may take a Hammock localization of a relative category in order to obtain a simplicially enriched category. The process involves considering commutative diagrams of zig-zags. Is it the case that the Hammock localization of $(C,W)$ is equivalent to the Hammock localization of $(C_{\\operatorname{span}},W_{\\operatorname{span}})$?",
+  "lean": "theorem main :\n    ∀ (C : Type) [SmallCategory C] [ModelCategory C],\n      Nonempty ((weakEquivalences C).Localization ≌ (spanWeakEquivalences C).Localization)",
+  "solution": {
+    "problem_id": "mo-409862",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232369",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T05:28:15.637593+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:42:01Z"
+}

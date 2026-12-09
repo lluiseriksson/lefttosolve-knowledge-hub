@@ -1,0 +1,37 @@
+{
+  "id": "mo-373354",
+  "title": "How does a map from permutahedra to associahedra factor through multiplihedra?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/373354",
+  "module": "OMAStatements.S_mo_373354",
+  "file": "statements/mo-373354.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373354.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P_i$ denote permutahedra, $K_i$ associahedra and $J_i$ multiplihedra. In their famous paper on operadic diagonals, Saneblidze and Umble use a projection $p_i: P_i \\to K_{i+1}$ which factors as $P_i \\to J_i \\to K_{i+1}$. The projection is as follows: we index faces of $P_i$ with leveled planar binary trees with $i+1$ leaves, and we index faces of $K_{i+1}$ with planar binary trees with $i+1$ leaves; so $p_i$ is by disregarding levels.\n\nHowever, one labelling of $J_i$'s faces that I know is by appropriately painted planar binary trees with $i$ leaves, not $i+1$ (as in Forcey https://arxiv.org/abs/0706.3226). So I am having a problem understanding the factorization above. How does one see painted trees with $i$ leaves as equivalence classes of leveled trees with $i+1$ leaves?\n\n(In case $i=3$, $P_3$ and $J_3$ are both hexagons, so the equivalence classes are just with one element - there should be a bijection, but which bijection?)",
+  "lean": "theorem main :\n    ∃ (θ : ∀ n : Nat, 1 ≤ n → PermVertex n → MultVertex n)\n      (ψ : ∀ n : Nat, 1 ≤ n → MultVertex n → AssocVertex n),\n      (∀ (n : Nat) (hn : 1 ≤ n) (t : PermVertex n),\n        (ψ n hn (θ n hn t)).1 = t.1.forget) ∧\n      (∀ (n : Nat) (hn : 1 ≤ n), Function.Surjective (θ n hn)) ∧\n      (∀ (n : Nat) (hn : 1 ≤ n), Function.Surjective (ψ n hn)) ∧\n      Function.Bijective (θ 3 (by decide)) ∧\n      ¬ Function.Injective (ψ 3 (by decide)) ∧\n      ¬ Function.Injective (θ 4 (by decide))",
+  "solution": {
+    "problem_id": "mo-373354",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232330",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:25:02.023772+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:42:32Z"
+}

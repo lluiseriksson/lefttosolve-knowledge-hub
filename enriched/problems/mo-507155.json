@@ -1,0 +1,36 @@
+{
+  "id": "mo-507155",
+  "title": "Does Hasse-Arf theorem help for infinite abelian extension of local field?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/507155",
+  "module": "OMAStatements.S_mo_507155",
+  "file": "statements/mo-507155.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507155.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a local field and let\n$$K \\subset L_1 \\subset L_2 \\subset \\cdots$$\nbe a tower of finite abelian extensions and $L_{\\infty}=\\bigcup_nL_n$. Then $L_{\\infty}/K$ is also abelian.\n\nLet $G=\\operatorname{Gal}(L_{\\infty}/K)$. Then for $u \\geq -1$, $$G^{u}=\\varprojlim_n \\operatorname{Gal}(L_n/K)^u,$$\nwhere $u$ is the upper jump. Is this valid?\n\nAll we know that for a finite abelian extension of local field, the upper jumps are integers.\n\nWhen can we conclude the same for $L_{\\infty}/K$?",
+  "lean": "theorem main :\n    ∀ (K : Type u) [Field K] [ValuativeRel K] [TopologicalSpace K]\n      [IsNonarchimedeanLocalField K] (L : Type v) [Field L] [Algebra K L]\n      (F : ℕ → IntermediateField K L) [∀ n, FiniteDimensional K (F n)]\n      [∀ n, IsAbelianGalois K (F n)],\n      Monotone F → (∀ x : L, ∃ n, x ∈ F n) → ¬ FiniteDimensional K L →\n      FiniteHasseArf.{u, v} K →\n      ∀ u : ℝ, -1 ≤ u → IsUpperJump (towerUpperGroup F) u → ∃ k : ℤ, u = (k : ℝ)",
+  "solution": {
+    "problem_id": "mo-507155",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232451",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T05:33:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:41:43Z"
+}

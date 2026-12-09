@@ -1,0 +1,37 @@
+{
+  "id": "mo-234065",
+  "title": "Are there familiar expressions for (finite) joins of finite groups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/234065",
+  "module": "OMAStatements.S_mo_234065",
+  "file": "statements/mo-234065.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-234065.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Milnor construction of the classifying space of a topological group $G$ is given in terms of infinite joins of $G$. Schwarz then proved that the $k+1$ iterated self join of a group $G$ classifies $G$-principal bundles having (reduced) sectional category at most $k$.\n\nMy question is if there are familiar expressions for the topological spaces arising from such finite joins of topological groups (I am particularly interested in the case of discrete groups, see below).\n\nFor instance, (finite dimensional) spheres with antipodal action are the (finite) joins of $Z/2$ (thought of as a discrete group). Likewise, odd dimensional spheres with complex scalar multiplication are the (finite) joins of the unitary complex numbers. And the case of finite cyclic groups works similarly. (After the comment by Omar, I noted that the last assertion was too loose. Omar clarified the situation and essentially answered the original question.)\n\nI would be particularly interested if anyone can point at a \"familiar\" topological description of the finite joins of $(Z/2)^s$ (also thought of as a discrete group), the elementary abelian 2-group of rank $s$.",
+  "lean": "theorem main :\n    (∀ (X : Type) [Fintype X] [DecidableEq X] (k : ℕ) (c : JoinChain X k),\n      joinBoundary (joinBoundary c) = 0) ∧\n    (∀ (X : Type) [Fintype X] [DecidableEq X] [Nonempty X] (k j : ℕ),\n      j ≤ k → ∀ c : JoinChain X k, IsHomog j c → joinBoundary c = 0 →\n      ∃ w : JoinChain X k, IsHomog (j + 1) w ∧ joinBoundary w = c) ∧\n    (∀ (X : Type) [Fintype X] [DecidableEq X] (x₀ : X) (k : ℕ),\n      Nonempty (AddIso ((Fin (k + 1) → { x : X // x ≠ x₀ }) → ℤ) (TopCycles X k))) ∧\n    ((∀ s k : ℕ,\n      Fintype.card (Fin (k + 1) → { x : Fin s → ZMod 2 // x ≠ 0 }) = (2 ^ s - 1) ^ (k + 1)) ∧\n     Fintype.card (Fin 2 → { x : ZMod 3 // x ≠ 0 }) = 4)",
+  "solution": {
+    "problem_id": "mo-234065",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232357",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T05:28:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:42:03Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-454117",
+  "title": "Description of the canonical equivalence between Adelman's free abelian category and Freyd's free abelian category on an additive category?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/454117",
+  "module": "OMAStatements.S_mo_454117",
+  "file": "statements/mo-454117.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-454117.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal A$ be an additive category. Then there is a free abelian category $F(\\mathcal A)$ on $\\mathcal A$. I'm aware of two constructions in the literature, and I'd like to relate them.\n\nThe second construction is Adelman's. This describes $F(\\mathcal A)$ as $\\mathcal A^{[2]} / \\sim$. So the objects are pairs $A \\to B \\to C$ of composable morphsims in $\\mathcal A$, morphisms $(\\alpha, \\beta, \\gamma) : (A \\xrightarrow f B \\xrightarrow g C) \\to (A' \\xrightarrow{f'} B' \\xrightarrow{g'} C')$ are represented by triples of maps forming two commutative squares, and the relevant congruence is obtained when we mod out by morphisms of the form $(\\delta f, f'\\delta, \\gamma)$ and morphisms of the form $(\\alpha, \\epsilon g, g' \\epsilon)$ for $\\delta : B \\to A'$, $\\epsilon : C \\to B'$.\n\nThe first construction is Freyd's. This says that\n\n$$F(\\mathcal A) = Fun^\\oplus_\\omega(Fun^\\oplus_\\omega(\\mathcal A, Ab),Ab).$$\n\nHere $Fun^\\oplus_\\omega(\\mathcal B, \\mathcal C)$ is the category of finitely-presentable additive functors $\\mathcal B \\to \\mathcal C$. Without too much fuss, one works out that $Fun^\\oplus_\\omega(\\mathcal B, Ab) = (\\mathcal B^{op})^{[1]} / \\sim$, where the relevant congruence …",
+  "lean": "theorem main :\n    (∀ A : AdditiveCat,\n      ∃ e : CatEquiv (adelmanCat A) (freydCat A).toCat,\n        Nonempty (NatIso (funComp e.toFun (adelmanEmbed A)) (freydEmbed A))) ∧\n    (∃ A : AdditiveCat, ∃ X : A.toCat.Obj, A.toCat.id X ≠ A.zero X X)",
+  "solution": {
+    "problem_id": "mo-454117",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232383",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:28:21.573427+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:41:50Z"
+}

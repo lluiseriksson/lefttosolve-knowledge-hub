@@ -1,0 +1,36 @@
+{
+  "id": "mo-207226",
+  "title": "Primitive elements in a free group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/207226",
+  "module": "OMAStatements.S_mo_207226",
+  "file": "statements/mo-207226.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207226.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a free group of rank $\\aleph_0$ and let $H$ be a subgroup for which there exists some $a \\in F$ such that $\\langle H \\cup \\{a\\} \\rangle = F$. Must there be some free basis $B$ for $F$ and a subset $B_0 \\subseteq B$ for which $\\langle H \\cup B_0 \\rangle = F$ and $|B_0|$ is bounded by some absolute finite constant $K$?\n\nCan we take $K = 1$?",
+  "lean": "theorem main :\n    ∃ K : ℕ, ∀ H : Subgroup (FreeGroup ℕ),\n      (∃ a : FreeGroup ℕ, Subgroup.closure ((H : Set (FreeGroup ℕ)) ∪ {a}) = ⊤) →\n        ∃ (B : FreeGroupBasis ℕ (FreeGroup ℕ)) (B₀ : Finset ℕ),\n          B₀.card ≤ K ∧ Subgroup.closure ((H : Set (FreeGroup ℕ)) ∪ B '' (B₀ : Set ℕ)) = ⊤",
+  "solution": {
+    "problem_id": "mo-207226",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232285",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:24:59.507097+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:41:34Z"
+}

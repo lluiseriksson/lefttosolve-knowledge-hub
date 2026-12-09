@@ -1,0 +1,53 @@
+{
+  "id": "arxiv-2402.02199",
+  "title": "Neighborly boxes and bipartite coverings; constructions and conjectures",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2402.02199",
+  "module": "OMAStatements.S_arxiv_2402_02199",
+  "file": "statements/arxiv-2402.02199.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2402.02199.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Moreover, we conjecture that our construction is optimal and gives an explicit formula for $n(2,d)$.\n\nTwo axis-aligned boxes in $\\mathbb{R}^d$ are \\emph{$k$-neighborly} if their intersection has dimension at least $d-k$ and at most $d-1$. The maximum number of pairwise $k$-neighborly boxes in $\\mathbb{R}^d$ is denoted by $n(k,d)$. It is known that $n(k,d)=Θ(d^k)$, for fixed $1\\leqslant k\\leqslant d$, but exact formulas are known only in three cases: $k=1$, $k=d-1$, and $k=d$. In particular, the formula $n(1,d)=d+1$ is equivalent to the famous theorem of Graham and Pollak on bipartite partitions of cliques. In this paper we are dealing with the case $k=2$. We give a new construction of $k$-neighborly \\emph{codes} giving better lower bounds on $n(2,d)$. The construction is recursive in nature and uses a kind of ``algebra'' on \\emph{lists} of ternary strings, which encode neighborly boxes in a familiar way. Moreover, we conjecture that our construction is optimal and gives an explicit formula for $n(2,d)$. This supposition is supported by some numerical experiments and some partial results on related open problems which are recalled.",
+  "lean": "theorem main :\n    ∀ d : ℕ, 2 ≤ d → IsGreatest (codeSizes d) (proposedMaximum d)",
+  "solution": {
+    "problem_id": "arxiv-2402.02199",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232303",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-09T05:25:02.058434+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "arxiv-2402.02199.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 29,
+      "statement_preview": "∀ d : ℕ, 2 ≤ d → proposedMaximum d ∈ codeSizes d"
+    },
+    {
+      "id": "arxiv-2402.02199.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 29,
+      "statement_preview": "∀ d : ℕ, 2 ≤ d → ∀ S : Finset (Word (d+1)),\r\n    (∀ u ∈ S, ∀ v ∈ S, u ≠ v → 1 ≤ distance u v ∧ distance u v ≤ 2) →\r\n    S.card = proposedMaximum (d+1) + 1 →\r\n    (∀ (i : Fin (d+1)) (b : Bool),\r\n      proposedMaximum (d+1) < (S.filter (fun u"
+    }
+  ],
+  "enriched_utc": "2026-12-09T05:41:29Z"
+}

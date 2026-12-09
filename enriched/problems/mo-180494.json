@@ -1,0 +1,37 @@
+{
+  "id": "mo-180494",
+  "title": "Categories of spans from categories of fibrant objects",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/180494",
+  "module": "OMAStatements.S_mo_180494",
+  "file": "statements/mo-180494.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180494.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathscr{C}$ be a category of fibrant objects. For objects $X$, $Y$ of $\\mathscr{C}$ we consider the category $\\underline{\\text{Hom}}(X,Y)$ of spans $X\\leftarrow X'\\rightarrow Y$, where $X'\\to X$ is a trivial fibration. We can consider the full subcategory $\\underline{\\text{Hom}}'(X,Y)$, consisting of spans where the morphism $X'\\to Y$ is a fibration. \n\nI seem to have convinced myself, that $\\underline{\\text{Hom}}'(X,Y)\\to\\underline{\\text{Hom}}(X,Y)$ induces a homotopy equivalence on geometric realizations. \nIn particular, I can restrict to the subcategories $\\underline{\\text{Hom}}'(X,Y)$ to get the correct simplicial localization of $\\mathscr{C}$. \n\nMaybe someone knows that this is impossible? (The proof would go via constructing functorial fibrant resolutions for morphisms with target $Y$ using a fixed path object for $Y$.)",
+  "lean": "theorem main :\n    (∀ (C : CFO) (X Y : C.cat.Obj),\n      Nonempty (IsSimpHomotopyEquiv (nerveMap (spanIncl C X Y)))) ∧\n    (∃ (C : CFO) (X Y : C.cat.Obj),\n      Nonempty (SpanCat' C X Y).Obj ∧\n      ∃ s : (SpanCat C X Y).Obj, ¬ C.isFib s.right)",
+  "solution": {
+    "problem_id": "mo-180494",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232352",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:28:19.181299+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:42:25Z"
+}

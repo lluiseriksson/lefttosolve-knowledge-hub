@@ -1,0 +1,36 @@
+{
+  "id": "mo-491705",
+  "title": "Factorizer of a natural transformation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/491705",
+  "module": "OMAStatements.S_mo_491705",
+  "file": "statements/mo-491705.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491705.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\varphi\\colon F\\Rightarrow G\\colon C\\to D$ be a natural transformation of functors. I am interested in the category\n\n$$ \\operatorname{Fact}(\\varphi) := \\{(c\\in C, d\\in D, Fc \\xrightarrow f d \\xrightarrow g Gc) \\mid gf=\\varphi_c\\} $$\n\nHas this been studied before?\n\nMore generally, I have a poset $P$ and a (2-)functor $P\\times B\\Delta^1 \\to \\mathrm{Cat}$, giving a natural transformation\n$$\\varphi_{pq}\\colon F_{pq}\\Rightarrow G_{pq}\\colon C_p \\to C_q$$\nfor all $p\\le q$. I want to study the category whose objects are\n$$\\{(c_p \\in C_p, F_{pq}(c_p) \\xrightarrow{f_{pq}} c_q \\xrightarrow{g_{pq}} G_{pq}(c_p)) \\mid g_{pq} f_{pq} = \\varphi_{pq}\\}$$\n\nI can express this as some great big weighted limit, or by playing with twisted arrow categories, but I was hoping there was some \"cleaner\" formulation in terms of other well-known operations.\n\n(Remark: I only care about 1-categories here. However, for ∞-categorical versions of this, $G$ is only a left-lax functor: there is a natural transformation $G(hk) \\Rightarrow G(h)G(k)$ which is generally not an equivalence.)\n\nEdit: Let me clarify what I mean by \"cleaner\". Suppose that $F$ is constant at the initial object. In this case, the data …",
+  "lean": "theorem main :\n    (∀ {C : Type u} [Category.{v} C] {D : Type u} [Category.{v} D]\n        {F G : C ⥤ D} (φ : F ⟶ G),\n        Nonempty (Fact φ ≌ CommaPullback φ) ∧\n        Nonempty (Fact φ ≌ ArrowPullback φ)) ∧\n    (∀ {C : Type u} [Category.{v} C] {D : Type u} [Category.{v} D]\n        {E : Type u} [Category.{v} E]\n        {F G : C ⥤ D} (φ : F ⟶ G),\n        Nonempty ((E ⥤ Fact φ) ≃ BiLaxCone E φ)) ∧\n    (∃ (C : Type) (_ : Category.{0} C) (D : Type) (_ : Category.{0} D)\n        (F G : C ⥤ D) (φ : F ⟶ G),\n        ¬ Nonempty (Fact φ ≌ BareCommaFiberProd F G)) ∧\n    (∀ {C : Type u} [Category.{v} C] {D : Type u} [Category.{v} D]\n        {F G : C ⥤ D} (φ : F ⟶ G),\n        ((∀ c : C, IsInitialObj (F.obj c)) → Nonempty (Fact φ ≌ Comma (𝟭 D) G)) ∧\n        ((∀ c : C, IsTerminalObj (G.obj c)) → Nonempty (Fact φ ≌ Comma F (𝟭 D)))) ∧\n    (∀ {P : Type u} [PartialOrder P] (S : PosetNatSystem.{u, u, v} P),\n        Nonempty (PosetBiLaxLim S ≌ PosetCommaPullback S) ∧\n        ((∀ {p q : P} (h : p < q) (c : S.C p), IsInitialObj ((S.F h).obj c)) →\n          Nonempty (PosetBiLaxLim S ≌ PosetRightLaxLim S)) ∧\n        ((∀ {p q : P} (h : p < q) (c : S.C p), IsTerminalObj ((S.G h).obj c)) →\n          Nonempty (PosetBiLaxLim S ≌ PosetLeftLaxLim S))) ∧\n    (∀ {C D : Type u} [Category.{v} C] [Category.{v} D]\n        {F G : C ⥤ D} (φ : F ⟶ G),\n        Nonempty (PosetBiLaxLim (twoPosetSystem φ) ≌ Fact φ))",
+  "solution": {
+    "problem_id": "mo-491705",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232354",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T05:28:21.487358+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:42:16Z"
+}

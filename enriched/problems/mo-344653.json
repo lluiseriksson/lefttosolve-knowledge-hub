@@ -1,0 +1,37 @@
+{
+  "id": "mo-344653",
+  "title": "Source on smooth equivalence relations under continuous reducibility?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/344653",
+  "module": "OMAStatements.S_mo_344653",
+  "file": "statements/mo-344653.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-344653.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question was asked and bountied at MSE, but received no answer.\n\nIn the context of Borel reducibility, smooth equivalence relations (see the introduction of this paper) are rather boring since everything boils down to the number of classes. However, the situation seems more interesting when we restrict attention to continuous reducibility. I'd like to know more about the structure of smooth equivalence relations with respect to continuous reducibility; what is a good source on this topic? (I'm happy to restrict to equivalence relations on Baire space if that would help, but in general I'm interested in arbitrary Polish spaces.)",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (W : NNReal → Ω → ℝ), IsBrownian P W →\n      ∀ᵐ p ∂(P.prod P),\n        ¬ ∃ f : NNReal → NNReal, Continuous f ∧\n          ∀ t s : NNReal, (W t p.1 = W s p.1 ↔ W (f t) p.2 = W (f s) p.2)",
+  "solution": {
+    "problem_id": "mo-344653",
+    "handle": "dynamicwebpaige",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232450",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-09T05:33:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:41:41Z"
+}

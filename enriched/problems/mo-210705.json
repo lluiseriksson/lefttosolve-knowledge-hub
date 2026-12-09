@@ -1,0 +1,37 @@
+{
+  "id": "mo-210705",
+  "title": "TTF triples are recollements",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/210705",
+  "module": "OMAStatements.S_mo_210705",
+  "file": "statements/mo-210705.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-210705.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The notion of recollement \n$$\n\\mathcal{A}' \n \\stackrel{\\overset{i^*}{\\longleftarrow}}{\\stackrel{\\overset{i_*}{\\longrightarrow}}{\\underset{i^!}{\\longleftarrow}}}\n \\mathcal{A}\\stackrel{\\overset{j_!}{\\longleftarrow}}{\\stackrel{\\overset{j^*}{\\longrightarrow}}{\\underset{j_*}{\\longleftarrow}}}\\mathcal{A}''\n$$\nintroduced in Beilinson-Bernstein-Deligne \"Faisceaux Pervers\" is well known to admit an equivalent reformulation in terms of the so-called \"TTF triples\" (see for example Remark 2.14 here, and pag. 66-67 here), i.e. with triples of subcategories of $\\cal A$, $(\\mathcal X, \\cal Y, Z)$ such that both $(\\cal X, Y)$ and $(\\cal Y, Z)$ are torsion theories (=t-structures) on $\\cal A$.\n\n Is there a \"reliable\" and \"elementary\" source where this correspondence is shown to be the object-part of an equivalence of categories between a (suitable) category $\\mathbf{TTF}_{\\cal A}$ of TTF-triples on a fixed $\\cal A$ and a (suitable) category $\\mathbf{Recol}_{\\cal A}$ of recollements having $\\cal A$ as central object?",
+  "lean": "theorem main :\n    (∀ A : PointedCat,\n      ∃ E : CatEquiv (RecolCat A) (TTFCat A),\n        ∀ R : Recollement A,\n          (E.toFun.obj R).X = essIm R.jL ∧\n          (E.toFun.obj R).Y = essIm R.iM ∧\n          (E.toFun.obj R).Z = essIm R.jR) ∧\n    (∃ (A : PointedCat) (T₁ T₂ : TTFTriple A),\n      (∃ x : A.toCat.Obj, T₁.Y x ∧ ¬ T₂.Y x) ∧\n      (∃ x : A.toCat.Obj, T₂.Y x ∧ ¬ T₁.Y x) ∧\n      (∃ x : A.toCat.Obj, T₁.X x ∧ ¬ IsZeroObj A x) ∧\n      (∃ x : A.toCat.Obj, T₁.Y x ∧ ¬ IsZeroObj A x) ∧\n      (∃ x : A.toCat.Obj, T₁.Z x ∧ ¬ IsZeroObj A x))",
+  "solution": {
+    "problem_id": "mo-210705",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232356",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T05:28:21.386624+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:42:19Z"
+}

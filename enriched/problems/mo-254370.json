@@ -1,0 +1,36 @@
+{
+  "id": "mo-254370",
+  "title": "Pullback along a Lax Functor",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/254370",
+  "module": "OMAStatements.S_mo_254370",
+  "file": "statements/mo-254370.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-254370.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a 2-category of bicategories, lax functors and transformations (I'm actually using double categories but the result should be the same).\n\nGiven a cospan $\\mathbb{C} \\to \\mathbb{E} \\leftarrow \\mathbb{D}$, we can try to construct a 2-pullback, but the most obvious construction doesn't work.\nSpecifically if we try to make arrows in the pullback consist of arrows in $\\mathbb{C},\\mathbb{D}$ and an equivalence between them in $\\mathbb{E}$, we won't be able to compose them because we need the lax composition cells to be invertible.\n\nYou can easily construct a comma object from the cospan if the source is oplax and the target is lax, and using the same construction you can make a 2-pullback if both are pseudofunctors.\n\nThis is explained with some nice diagrams in this paper: https://arxiv.org/abs/1605.08100\n\nHowever, this just shows that the most obvious construction doesn't work, is there a concrete counterexample that shows there is no 2-pullback of some cospan of 2-categories where one side is lax? Even better if the other arrow is pseudo.",
+  "lean": "theorem main :\n    (∃ (C D E : Strict2Cat) (F : LaxFunctor C E) (G : LaxFunctor D E),\n      ¬ IsPseudoFunctor F ∧ IsPseudoFunctor G ∧\n      (∀ cone : BipullbackCone F G, ¬ IsBipullback cone) ∧\n      (∀ cone : StrictPullbackCone F G, ¬ IsStrictPullback cone)) ∧\n    (∀ (C D E : Strict2Cat) (F : Strict2Functor C E) (G : Strict2Functor D E),\n      ∃ cone : BipullbackCone F.toLax G.toLax, IsBipullback cone)",
+  "solution": {
+    "problem_id": "mo-254370",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232359",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T05:28:19.943124+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:42:21Z"
+}

@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-09T05:30:10Z` (Cycle #521).
+Updated `2026-12-09T05:43:18Z` (Cycle #522).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -20,6 +20,8 @@ Updated `2026-12-09T05:30:10Z` (Cycle #521).
   - Open step: `Erdos1053.erdos_1053.R1.H2`
 - **`mo-294407`** (1 open steps remaining; repos: coding-discrete-information-geometry, convex-body-affine-volume-geometry, affine-subspace-conic-nonsquare, affine-subspace-exact-q8, affine-subspace-factor1-rigidity, affine-subspace-exact-q7)
   - Open step: `mo-294407.R1.H2`
+- **`arxiv-2402.02199`** (1 open steps remaining; repos: erdos128-matching-intersection, kneser-xor-power-cliques, deterministic-dlp-optimal-collision-potentials-and-newton-filtering, iterated-sum-product-dimension-v2, erdos-222-two-squares-gap-barriers, hypercube-two-parity-conjecture)
+  - Open step: `arxiv-2402.02199.R1.H2`
 - **`Homogeneous.monolithicSpace_exists_nhds_generated_countable`** (1 open steps remaining; repos: ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4, d4-ym-topological-admissibility)
   - Open step: `Homogeneous.monolithicSpace_exists_nhds_generated_countable.R1.H2`
 - **`wpc-illumination-conjecture`** (1 open steps remaining; repos: convex-body-affine-volume-geometry, coding-discrete-information-geometry, convex-variational-ball-geometry, discrete-integral-hardy-carleman-hilbert-opial-geometry, curve-isoperimetric-csf-geometry, paper133-hadwiger-4d-polytopes-and-shadow-peeling)
@@ -62,32 +64,30 @@ Updated `2026-12-09T05:30:10Z` (Cycle #521).
   - Open step: `Green4.large_green_4.R2.H2`
 - **`mo-119134`** (1 open steps remaining; repos: affine-subspace-even-quadratic, grid-nogo-combinatorial-certificates-v2, iterated-sum-product-dimension-v2, jsp-000912-divisor-ratio-sum, paper153-sample-abundance-sharp-thresholds, sharp-costs-semigroups-forgotten-order-v2)
   - Open step: `mo-119134.R1.H2`
-- **`opg-nearly-spanning-regular-subgraphs`** (1 open steps remaining; repos: jsp-000471-bipartite-subgraphs)
-  - Open step: `opg-nearly-spanning-regular-subgraphs.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `277` steps solved in last 24h (`4292` total solved steps)
-- **`Erdos107.erdos_107`**: `132` steps solved in last 24h (`219` total solved steps)
-- **`Green14.W_3_15`**: `46` steps solved in last 24h (`100` total solved steps)
+- **`Erdos1052.erdos_1052`**: `278` steps solved in last 24h (`4293` total solved steps)
+- **`Erdos107.erdos_107`**: `137` steps solved in last 24h (`227` total solved steps)
+- **`Green14.W_3_15`**: `47` steps solved in last 24h (`101` total solved steps)
 - **`Erdos396.erdos_396`**: `31` steps solved in last 24h (`1043` total solved steps)
 - **`mo-264127`**: `29` steps solved in last 24h (`37` total solved steps)
 - **`Erdos101.erdos_101`**: `26` steps solved in last 24h (`1373` total solved steps)
+- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `25` steps solved in last 24h (`196` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `24` steps solved in last 24h (`1065` total solved steps)
-- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `22` steps solved in last 24h (`196` total solved steps)
-- **`mo-234062`**: `18` steps solved in last 24h (`19` total solved steps)
-- **`RamseyNumbers.ramsey_number_four_five`**: `18` steps solved in last 24h (`153` total solved steps)
+- **`RamseyNumbers.ramsey_number_four_five`**: `20` steps solved in last 24h (`155` total solved steps)
+- **`mo-234062`**: `20` steps solved in last 24h (`21` total solved steps)
 - **`Erdos19.erdos_19`**: `18` steps solved in last 24h (`56` total solved steps)
 - **`arxiv-2608.04760`**: `15` steps solved in last 24h (`78` total solved steps)
 - **`oeis-a376118`**: `11` steps solved in last 24h (`13` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `11` steps solved in last 24h (`345` total solved steps)
+- **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `10` steps solved in last 24h (`59` total solved steps)
 - **`AlspachConjecture.alspach_conjecture`**: `10` steps solved in last 24h (`92` total solved steps)
+- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `9` steps solved in last 24h (`62` total solved steps)
 - **`erdos-132`**: `9` steps solved in last 24h (`22` total solved steps)
 - **`Erdos114.erdos_114`**: `9` steps solved in last 24h (`13` total solved steps)
 - **`arxiv-2402.01471`**: `9` steps solved in last 24h (`73` total solved steps)
-- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `8` steps solved in last 24h (`62` total solved steps)
 - **`Erdos64.erdos_64`**: `8` steps solved in last 24h (`22` total solved steps)
-- **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `8` steps solved in last 24h (`57` total solved steps)
 - **`Erdos470.erdos_470.parts.i`**: `7` steps solved in last 24h (`11` total solved steps)
 - **`Erdos1135.erdos_1135`**: `6` steps solved in last 24h (`41` total solved steps)
 - **`HardyLittlewood.first_hardy_littlewood_conjecture`**: `6` steps solved in last 24h (`29` total solved steps)

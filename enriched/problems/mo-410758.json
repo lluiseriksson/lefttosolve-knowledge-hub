@@ -1,0 +1,37 @@
+{
+  "id": "mo-410758",
+  "title": "On the not so clear relationship between torsion theories and localization for a newcomer",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/410758",
+  "module": "OMAStatements.S_mo_410758",
+  "file": "statements/mo-410758.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-410758.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given an hereditary torsion theory $(\\mathcal{T}, \\mathcal{F})$ on an abelian category $\\mathcal{A}$, how we can relate this to a localization (i.e Ore localization). This is mentioned with not so much detail or with a lot of encyclopedic references (hard to follow), in a lot of books and papers concerning torsion theory. Still dont see how given an hereditary torsion theory $(\\mathcal{T}, \\mathcal{F})$ we can produce a subclass of morphism $W \\subset \\mathcal{A}$ such that there is a pair $(T, C_{W})$ where $T:C \\to C_{W}$ is a universal functor and $C_{W}$ is at least an additive category. And where $T(w)$ is and isomorphism in $C_{W}$ for each morphism $w \\in W$. Also, viceversa, given a localization like mentioned before...How we can produce a torsion theory?\n\nAlso when $T$ is a triangulated torsion and $(\\mathcal{T}, \\mathcal{F})$ is an hereditary torsion in a triangulated category how can we produce a localization of $T$ over subclass of morphisms $W \\subset Mor(T)$ like the one mentioned before and $T_{W}$ preserves the triangulated structure of $T$. The same doubt for the converse process.",
+  "lean": "theorem main :\n    (∀ (A : AbelianCat) (TT : HereditaryTorsionTheory A),\n      SerreSubcategory A TT.T ∧\n      TwoSidedOreClass A.toAddCat (TorsionIsoClass A TT.T) ∧\n      Nonempty (UniversalAdditiveLocalization A (TorsionIsoClass A TT.T) TT.T)) ∧\n    (∀ (A B : AbelianCat) (L : ExactLocalizationAdjunction A B),\n      let TQ : A.Obj → Prop := fun X => IsZeroObj B.toAddCat (L.Q.obj X)\n      let FQ : A.Obj → Prop := fun Y => ∀ {X : A.Obj}, TQ X → ∀ f : A.Hom X Y, f = A.zero X Y\n      (∃ TT : HereditaryTorsionTheory A, TT.T = TQ ∧ TT.F = FQ) ∧\n      (∀ {X Y : A.Obj} (f : A.Hom X Y),\n        IsIso B.toAddCat (L.Q.map f) ↔ TorsionIsoClass A TQ f)) ∧\n    (∃ (AbCat : AbelianCat) (eObj : AbCat.Obj ≃ AbGrp)\n       (eHom : ∀ X Y : AbCat.Obj, AbCat.Hom X Y ≃ AbHom (eObj X) (eObj Y)),\n      (∀ X, (eHom X X (AbCat.id X)).toFun = id) ∧\n      (∀ {X Y Z} (g : AbCat.Hom Y Z) (f : AbCat.Hom X Y) (a : (eObj X).carrier),\n        (eHom X Z (AbCat.comp g f)).toFun a =\n        (eHom Y Z g).toFun ((eHom X Y f).toFun a)) ∧\n      (∃ (B : AbelianCat) (L : ExactLocalizationAdjunction AbCat B),\n        ∀ X : AbCat.Obj, IsZeroObj B.toAddCat (L.Q.obj X) ↔ IsTorsionAb (eObj X)) ∧\n      (∃ TT : HereditaryTorsionTheory AbCat,\n        (∀ X, TT.T X ↔ IsTorsionAb (eObj X)) ∧\n        (∀ X, TT.F X ↔ IsTorsionFreeAb (eObj X))) ∧\n      IsTorsionAb Z2Grp ∧ ¬ IsZeroObj AbCat.toAddCat (eObj.symm Z2Grp) ∧\n      IsTorsionFreeAb ZGrp ∧ ¬ IsTorsionAb ZGrp ∧\n      let m2 : AbCat.Hom (eObj.symm ZGrp) (eObj.symm ZGrp) :=\n        (eHom (eObj.symm ZGrp) (eObj.symm ZGrp)).symm\n          (by simpa [Equiv.apply_symm_apply] using mulTwoZ)\n      TorsionIsoClass AbCat (fun X => IsTorsionAb (eObj X)) m2 ∧\n      ¬ IsIso AbCat.toAddCat m2)",
+  "solution": {
+    "problem_id": "mo-410758",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232382",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T05:28:24.953953+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:41:45Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-423784",
+  "title": "Is every first-countable symmetrizable space perfect?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/423784",
+  "module": "OMAStatements.S_mo_423784",
+  "file": "statements/mo-423784.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423784.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us recall that a symmetric on a set $X$ is any function $d:X\\times X\\to[0,\\infty)$ such that\nfor every $x,y\\in X$ the following two conditions are satisfied:\n\n• $d(x,y)=0$ if and only if $x=y$;\n\n• $d(x,y)=d(y,x)$.\n\nA topological space $X$ is called symmetrizable if there exists a symmetric $d$ on $X$ such that a subset $U\\subseteq X$ is open if and only if for every $x\\in X$ there exists $\\varepsilon>0$ such that $B_d(x,y)\\subseteq U$, where $B_d(x,\\varepsilon)=\\{y\\in X:d(x,y)<\\varepsilon\\}$.\n\nIf a symmetric $d$ on $X$ generates a first-countable Hausdorff topology, then for every $x\\in X$ and $\\varepsilon>0$ the ball $B_d(x;\\varepsilon)$ contains $x$ in its interior $B_d(x;\\varepsilon)^\\circ$. This fact implies that every closed set $F\\subseteq X$ is a $G_\\delta$-set in $X$ as $F=\\bigcap_{n\\in\\mathbb N}\\bigcup_{x\\in F}B_d(x;\\tfrac1n)^\\circ$.\nThis was a simple proof of the following known\n\nFact. Every symmetrizable first-countable Hausdorff space is perfect.\n\nSymmetrizable spaces are $T_1$ but not necessarily Hausdorff. Countable symmetrizable spaces are perfect (being $T_1$-space). So, we naturally arrive to the following problems.\n\nProblem 1. Is every first-countable …",
+  "lean": "theorem main :\n    (∀ (X : Type) (t : TopologicalSpace X),\n      @FirstCountableTopology X t → @Symmetrizable X t → @Perfect X t) ∧\n      ∀ (X : Type) (t : TopologicalSpace X),\n        @SecondCountableTopology X t → @Symmetrizable X t → @Perfect X t",
+  "solution": {
+    "problem_id": "mo-423784",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232346",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T05:28:19.61841+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:41:58Z"
+}

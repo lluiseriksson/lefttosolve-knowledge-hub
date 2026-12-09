@@ -1,0 +1,36 @@
+{
+  "id": "mo-332709",
+  "title": "Weak amenability hereditary properties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/332709",
+  "module": "OMAStatements.S_mo_332709",
+  "file": "statements/mo-332709.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332709.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{A}$ be a commutative weakly amenable Banach algebra and $\\mathcal{B}$ be a Banach algebra, let $\\theta:\\mathcal{A} \\to \\mathcal{B}$ be a continuous homomorphism with dense range; then it is known that $\\mathcal{B}$ is weakly amenable (and commutative).\n\nNow my question\n\n Let $\\mathcal{A}$ be a weakly amenable Banach algebra and $\\mathcal{B}$ be a Banach algebra, let $\\theta:\\mathcal{A} \\to \\mathcal{B}$ be a continuous homomorphism with the dense range. Is $\\mathcal{B}$ a weakly amenable Banach algebra?\n\nI am grateful for any help.",
+  "lean": "theorem main :\n    ∀ (A B : Type)\n      [NormedRing A] [CompleteSpace A] [NormedAlgebra ℂ A]\n      [NormedRing B] [CompleteSpace B] [NormedAlgebra ℂ B]\n      (θ : A →ₐ[ℂ] B),\n      Continuous θ →\n      DenseRange θ →\n      IsWeaklyAmenable A →\n      IsWeaklyAmenable B",
+  "solution": {
+    "problem_id": "mo-332709",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232363",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T05:28:21.483412+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T05:41:52Z"
+}
