@@ -1,0 +1,37 @@
+{
+  "id": "mo-182139",
+  "title": "Lifting a quadratic system to a non-vanishing vector field on $S^{3}$ or $T^{1} S^{2}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/182139",
+  "module": "OMAStatements.S_mo_182139",
+  "file": "statements/mo-182139.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-182139.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P:S^{3}\\to S^{2}$ be the Hopf fibration. For a vector field $X$ on $S^{2}$ there is a non-vanishing vector field $\\tilde{X}$ on $S^{3}$ such that $DP(\\tilde{X})=X$. It is constructed in two steps:\n\n1) (I thank D. Panazzolo for this first step) We choose a 2-dimensional subbundle $E$ of $TS^{3}$ which is transverse to one-dimensional $\\ker DP$. Then $DP:E_{x}\\to T_{P(x)}S^{2} $ is a linear isomorphism. Then $DP^{-1}(X)$ is a tangent vector field on $S^{3}$ which vanishes on $P^{-1}(\\text{singularities of X})$\n\n2) We choose a non-vanishing vector field $Z$ on $S^{3}$ tangent to the Hopf fibration. Then $\\tilde{X}=DP^{-1}(X)+Z$ is the desired vector field. In fact $\\tilde{X}$ gives us a one-dimensional foliation of $S^{3}$ whose leaves are mapped by $P$ to the solutions of $X$ on $S^{2}$.\n\n[Edit: I just realize that a combination of\nthe above 2 steps is mentioned in Ghys' 1994 Bourbaki seminar, see the first paragraph of page 285. \n\nOn the other hand, we know that the singularities are the main obstructions in the study of limit cycles. (For instance, see the \"Non-accumulation theorem\" by Ilyashenko or the subject of \"finite cyclicity of polycycles\" by Roussarie, Dumortier, …",
+  "lean": "theorem main : ∀ X : V → V, ContDiff ℝ ∞ X → (∀ p, sphere p → dotProduct p (X p) = 0) →\n  ∃ Y : V × V → V × V, ContDiff ℝ ∞ Y ∧ ∀ p u, frame p u →\n    (Y (p,u)).1 = X p ∧ Y (p,u) ≠ 0 ∧ dotProduct p (Y (p,u)).1 = 0 ∧\n    dotProduct u (Y (p,u)).2 = 0 ∧ dotProduct (Y (p,u)).1 u + dotProduct p (Y (p,u)).2 = 0",
+  "solution": {
+    "problem_id": "mo-182139",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-182139.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:23:10.91789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:22:32Z"
+}

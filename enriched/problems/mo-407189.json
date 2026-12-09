@@ -1,0 +1,36 @@
+{
+  "id": "mo-407189",
+  "title": "Are Poisson integrals uniquely determined by their radial limits?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/407189",
+  "module": "OMAStatements.S_mo_407189",
+  "file": "statements/mo-407189.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-407189.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mu$ be a complex Borel measure on the unit circle, and suppose its Poisson integral $u$ satisfies $\\lim_{r\\to 1-}u(re^{i\\theta})=0$ for every $\\theta$. Does it follow that $\\mu=0$?\n\nThis is of course true if $\\mu\\geq 0$, but the usual proof has no obvious extension to signed measures. On the other hand, there are nonzero harmonic functions in the unit disc whose radial limits are $0$, but I don't know of one that is a Poisson integral.",
+  "lean": "theorem main :\n    ∀ μ : ComplexMeasure Circle,\n      (∀ p : Circle, Tendsto (fun r : ℝ => poisson μ r p) (𝓝[<] 1) (𝓝 0)) → μ = 0",
+  "solution": {
+    "problem_id": "mo-407189",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235927",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T16:17:23.405226+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:22:36Z"
+}

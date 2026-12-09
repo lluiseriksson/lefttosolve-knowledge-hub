@@ -1,0 +1,37 @@
+{
+  "id": "mo-196032",
+  "title": "Infinitesimal Generator of Billiard Flow",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/196032",
+  "module": "OMAStatements.S_mo_196032",
+  "file": "statements/mo-196032.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-196032.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Billiard flow $S_t$ on a Riemannian manifold with boundary (with corners) is the group of operators defined on continuous functions on the Co-sphere bundle as follows: To determine $S_t u(\\xi)$, evaluate $u$ at the endpoint of the \"reflected geodesic\" with starting vector $\\xi^\\sharp$ at time $t$, i.e. follow the geodesic until you reach time $t$ or until you hit the boundary; if you hit a boundary, reflect and continue.\n\nThe question is: What is the infinitesimal generator of this operator semigroup? It is pretty clear that should be the usual vector field generating the geodesic flow, but how can we characterize the domain?\n\nThis should be somewhat well-known...",
+  "lean": "theorem main : ∃ S : Phase → Phase, FollowsBilliard S ∧ ∀ u : C(Phase, ℝ), Continuous (fun z => u (S z))",
+  "solution": {
+    "problem_id": "mo-196032",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-196032.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:23:57.51588+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:22:22Z"
+}

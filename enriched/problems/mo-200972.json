@@ -1,0 +1,37 @@
+{
+  "id": "mo-200972",
+  "title": "Finitely generated projective modules over the algebra of sections of the Clifford bundle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/200972",
+  "module": "OMAStatements.S_mo_200972",
+  "file": "statements/mo-200972.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-200972.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a (pseudo-)Riemannian manifold $(M,g)$ and the corresponding Clifford bundle $Cl_g(T^*M)$. Let $R$ be the algebra of sections of $CL_g(T^*M)$, with point-wise multiplication. What are the simple finitely generated projective modules over $R$ (I realized that simple modules may not have a nice interpretation in terms of bundles)? If $S$ is such a module, is it projective as a module over $C^\\infty(M)\\subset R$? And if so, what is the structure of the vector bundle on $M$ that $S$ corresponds to (Serre-Swan)?\n\nI believe its pretty straight forward that given a spin structure on $(M,g)$ (that is, a $\\mathrm{Spin}_g$-principal bundle on $M$), an associated bundle of an irreducible spinor representation of the $\\mathrm{Spin}_g$ group defines precisely a finitely generated projective $R$-module. But what about the case when $(M,g)$ has no spin structures?",
+  "lean": "theorem main : ∀ (X A R : Type) [TopologicalSpace X] [CommRing A] [Algebra ℝ A]\n    [Ring R] [Algebra A R] (F : X → Type) [∀ x, Ring (F x)] [∀ x, Algebra ℝ (F x)]\n    (B : Sections X A R F) (S : Type) [AddCommGroup S] [Module R S] [Module A S] [IsScalarTower A R S]\n    [IsSimpleModule R S],\n    (Module.Finite R S ∧ Module.Projective R S ↔\n      ∃ x : X, IsOpen ({x} : Set X) ∧ ∀ r : R, B.ev x r = 0 → ∀ s : S, r • s = 0) ∧\n    (Module.Projective R S → Module.Projective A S)",
+  "solution": {
+    "problem_id": "mo-200972",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-200972.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:24:00.310749+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:22:20Z"
+}

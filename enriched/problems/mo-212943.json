@@ -1,0 +1,37 @@
+{
+  "id": "mo-212943",
+  "title": "Can the compactification of a (co)tangent bundle equipped with Saski metric be viewed as a \"Wick rotation\"?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/212943",
+  "module": "OMAStatements.S_mo_212943",
+  "file": "statements/mo-212943.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-212943.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We can equip the (co)tangent bundle of a Riemannian manifold (B,g) with a Saski metric $\\hat{g}$ (see, for example, \"On the geometry of tangent bundles\" by Gudmunssun & Kappos) that looks like\n\\begin{equation*}\n\\hat{g} = \\pi^*g\\oplus g_V\n\\end{equation*}\nwhere $\\pi: T^{(*)}B \\to B$ is the projection and $g_V$ is the metric on the vertical directions of the fibration. In certain cases (i.e. when $B$ is affine), we can compactify by taking the quotient of $T^{(*)}B$ by a (dual) lattice $\\Gamma^{(*)}$ to obtain the non-singular torus fibrations $T^{(*)}B/\\Gamma^{(*)} \\to B$. \n\nIn physics, there is a (I don't know how well-defined) notion of \"time-compactification\" by passing from a Riemannian manifold $(M,\\hat{g}_+)$ to a pseudo-Riemannian manifold $(M,\\hat{g}_-)$ via a \"Wick rotation\" (https://en.wikipedia.org/wiki/Wick_rotation). In flat coordinates, if\n\\begin{equation*}\n\\hat{g}_+ = \\sum_i dx_i^2 + \\sum_j dy_j^2 \\ ,\n\\end{equation*}\nthen a Wick rotation is equivalent to the procedure of substituting $y_j \\to \\sqrt{-1} y_j$ since\n\\begin{equation*}\n\\hat{g}_- = \\sum_i dx_i^2 - \\sum_j dy_j^2 \\ .\n\\end{equation*} \n\nI would like to know whether this can be related to the procedure of taking …",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n → Equivalence (rel n) ∧ (∀ p q, Quot.mk (rel n) p = Quot.mk (rel n) q ↔ rel n p q) ∧ (∀ u v : V n, (∑ i, ((u i : ℂ)^2 + (Complex.I * (v i : ℂ))^2)) = ∑ i, ((u i : ℂ)^2 - (v i : ℂ)^2)) ∧ ¬ ∃ f : Quot (rel n) → (Fin n → ℂ) × (Fin n → ℂ), ∀ p, f (Quot.mk (rel n) p) = wick n p",
+  "solution": {
+    "problem_id": "mo-212943",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-212943.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:24:13.150881+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:22:13Z"
+}

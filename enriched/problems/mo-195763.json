@@ -1,0 +1,36 @@
+{
+  "id": "mo-195763",
+  "title": "Neveu-Schwarz and Ramond sector in the free fermion CFT",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/195763",
+  "module": "OMAStatements.S_mo_195763",
+  "file": "statements/mo-195763.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-195763.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is about the Neveu-Schwarz and the Ramond sector in the free fermion CFT.\nThe setup is as follows.\n\nWe consider two dimensional Minkowski space with a point removed $M = \\mathbb{R}^{1, 1}-\\{0\\}$.\nWe have $Spin(1, 1) = GL(1, \\mathbb{R})\\rightarrow SO(1, 1) = GL(1, \\mathbb{R})_e$ and the pseudo-Riemannian manifold $M$ admits two\nspin structures $F_i\\rightarrow SO(M)$ ($i\\in \\{0, 1\\}$) which are the trivial and the Moebius bundle over $M$ respectively.\n\nThe even part of the Clifford algebra $Cl_{1, 1}$ is isomorphic to the diagonal matrices in $M_2(\\mathbb{R})$ and we denote by $V = \\mathbb{R}^2$ the tautological representation.\nA Majorana spinor $\\Psi$ is then a section of $S_i = F_i\\times_{Spin(1, 1)} V\\rightarrow M$. The two cases $i = 0, 1$ are usually referred to as Neveu-Schwarz and Ramond boundary conditions respectively.\n\nWriting $\\Psi = (\\psi_1, \\psi_2)$, the action for the free fermion reads\n$$\n\\int dx^0dx^1 \\psi_1(\\partial_0-\\partial_1)\\psi_1 + \\psi_2(\\partial_0+\\partial_1)\\psi_2.\n$$\n\nIn order to define a CFT, one performs a Wick rotation (cf. Blumenhagen Plauschinn 2.9.2) $x_1\\mapsto ix_1$ which has the effect $\\partial_1\\mapsto -i\\partial_1$ and thus the Wick …",
+  "lean": "theorem main : (∃ g : ℂ → ℂ, Gauge g ∧ ∃ e : Sections 1 ≃ Sections (-1), ∀ f z, (e f).val z = g z * f.val z) ∧ ¬ ∃ g : ℂ → ℂ, Gauge g ∧ ∀ z, deriv g z = 0",
+  "solution": {
+    "problem_id": "mo-195763",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-195763.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T17:23:54.0908+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:22:31Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-374118",
+  "title": "Interpretability of primitive recursive functions in Peano Arithmetic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/374118",
+  "module": "OMAStatements.S_mo_374118",
+  "file": "statements/mo-374118.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374118.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a set of defining equations for primitive recursive functions successively built up from $s, +, \\cdot$.\n\nIs PA + $R$ interpretable in PA? (Interpretability understood in the sense of Tarski, Mostowski and Robinson.)\nWe know of course that all recursive functions are representable in PA, but I fail to see that this fact entails interpretability.\n\nFor instance, let $R$ consist only of the two equations that define exponentiation:\n\\begin{array}{l}\n x^0 = 1 \\\\\nx^{s(y)} = x^y\\cdot x\n\\end{array}\n\nSuppose we have a possible definition D of exponentiation in PA:\n\\begin{equation} \\forall xyz\\big(x^y=z \\leftrightarrow \\mathit{Exp}(x,y,z)\\big)\\end{equation}\n\nThe formula\n\\begin{equation}\n\\tag{F}\nx^{s(y)} = x^y\\cdot x\n\\end{equation} is a theorem of PA + $R$. Hence, if PA + $R$ is indeed interpretable in PA, formula (F) is also a theorem of PA + D. I have difficulty seeing how the usual way of coding exponentiation in PA can deliver this.",
+  "lean": "theorem main :\n    -- 1: Gödel's β-function finite sequence coding & one-step extension\n    ((∀ l : List Nat, ∃ c d : Nat, ∀ (i : Nat) (hi : i < l.length), godelBeta c d i = l[i]) ∧\n     (∀ c d n v : Nat, ∃ c' d' : Nat,\n        (∀ i : Nat, i ≤ n → godelBeta c' d' i = godelBeta c d i) ∧\n        godelBeta c' d' (n + 1) = v)) ∧\n    -- 2: Exponentiation via β-coding satisfies functionality, base, Formula (F), and equals `x ^ y`\n    ((∀ x y : Nat, (∃ z : Nat, ExpRel x y z) ∧\n        (∀ z₁ z₂ : Nat, ExpRel x y z₁ → ExpRel x y z₂ → z₁ = z₂)) ∧\n     (∀ x z : Nat, ExpRel x 0 z ↔ z = 1) ∧\n     (∀ x y z w : Nat, ExpRel x y z → (ExpRel x (y + 1) w ↔ w = z * x)) ∧\n     (∀ x y z : Nat, ExpRel x y z ↔ z = x ^ y)) ∧\n    -- 3: General primitive recursion coding & syntactic TMR interpretation of PA + exp in PA\n    ((∀ (g : Nat → Nat) (h : Nat → Nat → Nat → Nat) (x y : Nat),\n        (∃ z : Nat, PrimRecRel g h x y z) ∧\n        (∀ z₁ z₂ : Nat, PrimRecRel g h x y z₁ → PrimRecRel g h x y z₂ → z₁ = z₂)) ∧\n     (∀ (g : Nat → Nat) (h : Nat → Nat → Nat → Nat) (x z : Nat),\n        PrimRecRel g h x 0 z ↔ z = g x) ∧\n     (∀ (g : Nat → Nat) (h : Nat → Nat → Nat → Nat) (x y w : Nat),\n        PrimRecRel g h x (y + 1) w ↔ ∃ z : Nat, PrimRecRel g h x y z ∧ w = h x y z) ∧\n     (∃ tr : ExtFormula → BaseFormula,\n        (∀ (ρ : Nat → Nat) (φ : ExtFormula),\n          evalExtFormula ρ φ ↔ evalBaseFormula ρ (tr φ)) ∧\n        (∀ ρ : Nat → Nat, evalBaseFormula ρ (tr expBaseAxiom)) ∧\n        (∀ ρ : Nat → Nat, evalBaseFormula ρ (tr expStepAxiom)))) ∧\n    -- 4: Non-degenerate negative witnesses\n    ((∀ x y z : Nat, y ≤ 1 → (BadExpRel x y z ↔ z = x ^ y)) ∧\n     (¬ ∃ w : Nat, BadExpRel 2 2 w) ∧\n     (∀ x : Nat, NonFuncRel x 0 1) ∧\n     (∃ z₁ z₂ : Nat, NonFuncRel 0 0 z₁ ∧ NonFuncRel 0 0 z₂ ∧ z₁ ≠ z₂))",
+  "solution": {
+    "problem_id": "mo-374118",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235885",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T16:08:40.181467+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:22:44Z"
+}

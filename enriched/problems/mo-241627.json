@@ -1,0 +1,36 @@
+{
+  "id": "mo-241627",
+  "title": "Boundary behavior of harmonic function on the square",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/241627",
+  "module": "OMAStatements.S_mo_241627",
+  "file": "statements/mo-241627.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-241627.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a constant $C$ such that if $u:[0,1]^2\\to \\mathbb{R}$ is harmonic with $u\\in L^\\infty(\\partial [0,1]^2)$ (if you prefer you can also assume $\\|u\\|_\\infty = 1$ on the boundary and $u$ smooth on the part of the boundary where $y>0$) one has:\n\n$$\n\\left|\n\\int_0^{1/2}u(t,0)dt-\\int_{1/2}^1u(t,0)dt\n\\right| \\le C\\int_{[0,1]^4}|u(x_1,y_1)-u(x_2,y_2)|\\,dx_1dx_2dy_1dy_2?\n$$\nAs a statistician,\nI look at the left-hand side as a Haar-wavelet coefficient and at the right hand side as an $l^1$-measure of the variance of the distribution $u$.\n\nI have looked at some PDE books and notes but nothing similar popped out. For harmonic functions on $[0,1]$ this works (you want to bound $|u(0)-u(1)|$ from above) just because $u$ is linear.",
+  "lean": "theorem main : ∀ C : ℝ, ∃ u : ℂ → ℝ,\n    InnerProductSpace.HarmonicOnNhd u Set.univ ∧\n    (∀ p ∈ unitSquare, |u (planePoint p)| ≤ 1) ∧\n    u 0 = 1 ∧\n    C * squareDifference u < |bottomDifference u|",
+  "solution": {
+    "problem_id": "mo-241627",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235918",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T16:17:23.232839+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:22:38Z"
+}

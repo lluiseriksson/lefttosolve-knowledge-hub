@@ -1,0 +1,36 @@
+{
+  "id": "mo-444108",
+  "title": "Convolution algebra of a simplicial set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/444108",
+  "module": "OMAStatements.S_mo_444108",
+  "file": "statements/mo-444108.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444108.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a simplicial set $X^\\bullet$ with face maps $d_i$ (assume the set is finite in each degree so there are no measure issues). Then given two functions $f,g:X^1\\to \\mathbb{C}$ one can form their \"convolution\" by doing a push-pull:\n\n$\\displaystyle (f\\star g)(x)=d_{1*}\\big((d_0^*f)(d_2^*g)\\big)(x)=\\sum_{\\Delta} f(a)g(b),$\n\nwhere the sum is over all $\\Delta$ such that $d_0=a, d_1=x, d_2=b.$ If we consider the basis of functions given by $\\delta_a(x)=1$ if $x=a$ and equals $0$ otherwise, we have that\n$\\displaystyle (\\delta_a\\star\\delta_b)(x)=w(x),$ where $w(x)$ is the number of ways of \"composing\" $a$ and $b$ to give $x.$\n\nThis isn't necessarily an algebra because this product might not be associative, however using $\\star$ we can associate to each $f$ the linear map $g\\mapsto f\\star g$ and therefore we get a natural subalgebra of the endomorphisms of a finite dimensional vector space. If $X^{\\bullet}$ is a groupoid then this gives the groupoid convolution algebra.\n\nHas this been studied in the general case? I haven't been able to find anything written about it (though I have found it implicitly used in at least one paper).",
+  "lean": "theorem main :\n    (∀ (X : Simp2) (f1 f2 g1 g2 : Fin X.n1 → Int) (c : Int),\n      conv X (fnAdd f1 f2) g1 = fnAdd (conv X f1 g1) (conv X f2 g1) ∧\n      conv X f1 (fnAdd g1 g2) = fnAdd (conv X f1 g1) (conv X f1 g2) ∧\n      conv X (fnSmul c f1) g1 = fnSmul c (conv X f1 g1) ∧\n      conv X f1 (fnSmul c g1) = fnSmul c (conv X f1 g1) ∧\n      ∀ a b x : Fin X.n1, conv X (delta a) (delta b) x = mult X a b x) ∧\n    (∀ (X : Simp2),\n      (∀ f g h : Fin X.n1 → Int, conv X (conv X f g) h = conv X f (conv X g h)) ↔\n      IsTwoSegalCount X) ∧\n    (∀ (X : Simp2),\n      (∀ f g : Fin X.n1 → Int, leftMul X (conv X f g) = fun h => leftMul X f (leftMul X g h)) ↔\n      (∀ f g h : Fin X.n1 → Int, conv X (conv X f g) h = conv X f (conv X g h))) ∧\n    (∀ (M : FinMonoid),\n      (∀ f g h : Fin (nerveSimp2 M).n1 → Int,\n        conv (nerveSimp2 M) (conv (nerveSimp2 M) f g) h =\n        conv (nerveSimp2 M) f (conv (nerveSimp2 M) g h)) ∧\n      (∀ f : Fin (nerveSimp2 M).n1 → Int,\n        conv (nerveSimp2 M) (delta M.e) f = f ∧\n        conv (nerveSimp2 M) f (delta M.e) = f)) ∧\n    ((conv (nerveSimp2 z2Monoid) (delta ⟨1, by decide⟩) (delta ⟨1, by decide⟩) ⟨0, by decide⟩ = 1 ∧\n      conv (nerveSimp2 z2Monoid) (delta ⟨1, by decide⟩) (delta ⟨1, by decide⟩) ⟨1, by decide⟩ = 0) ∧\n     (¬ (∀ f g h : Fin nonAssocSimp2.n1 → Int,\n          conv nonAssocSimp2 (conv nonAssocSimp2 f g) h =\n          conv nonAssocSimp2 f (conv nonAssocSimp2 g h)) ∧\n      ¬ (∀ f g : Fin nonAssocSimp2.n1 → Int,\n          leftMul nonAssocSimp2 (conv nonAssocSimp2 f g) =\n          fun h => leftMul nonAssocSimp2 f (leftMul nonAssocSimp2 g h))))",
+  "solution": {
+    "problem_id": "mo-444108",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235890",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T16:08:40.178767+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:22:46Z"
+}

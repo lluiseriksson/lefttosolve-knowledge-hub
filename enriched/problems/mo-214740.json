@@ -1,0 +1,37 @@
+{
+  "id": "mo-214740",
+  "title": "A questions related to the Markus conjecture for special affine manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/214740",
+  "module": "OMAStatements.S_mo_214740",
+  "file": "statements/mo-214740.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-214740.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An affine manifold $M$ is called special if there is a parallel volume form $\\omega$ on $M$, \nand a nowhere vanishing vector field $\\mathcal{V}.$\n\nHere we need to point out that any affine manifold of dimension 2 will admit a nowhere vanishing vector field $\\mathcal{V}.$ For the other dimensions the existence of a nowhere vanishing vector field is still open.\n\nThroughout this section, $M$ is an affine manifold, $\\nabla$ is the flat, torsionless connection in $ TM,$ $\\omega$ is the parallel volume form , and $\\mathcal{V}$ is the nowhere vanishing vector field on $M.$ \n Let $M$ be a special affine manifoldfold and $p \\in M.$ A positive definite bilinear form $h$ on $T_pM$ is said to be compatible with the special affine structure , if and only if, its volume form at $p$ is equal to $\\omega(p)$ and $h(\\mathcal{V},\\mathcal{V})=1.$ The collection of all compatible billinear forms at $p$ will be denoted by $\\mathcal{R}_p.$\n\nThe following lemma states that any affine manifold is locally riemannian\n\nLemma: Let $M$ be affine with affine connection $\\nabla.$ Let $h$ be a positive billinear form on $T_pM,$ for $p \\in M.$ Let $U$ be an affine coordinate neighborhood of $p.$ Then there exist a …",
+  "lean": "theorem main : ∀ (n : ℕ) (hn : 2 ≤ n) (U : Set (E n)), IsOpen U → IsConnected U → 0 ∈ U → ∃ r : ℝ, 0 < r ∧ ∀ A : Matrix (Fin n) (Fin n) ℝ, A.det = 1 → sq A (Pi.single ⟨0, by omega⟩ 1) = 1 → ∀ v : E n, sq A v < r^2 → ∀ t ∈ Set.Icc (0 : ℝ) 1, t • v ∈ U",
+  "solution": {
+    "problem_id": "mo-214740",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-214740.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:24:14.711029+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T20:22:08Z"
+}
