@@ -1,0 +1,36 @@
+{
+  "id": "mo-128796",
+  "title": "Infinitely many planets on a line, with Newtonian gravity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 38,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/128796",
+  "module": "OMAStatements.S_mo_128796",
+  "file": "statements/mo-128796.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-128796.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(I previously asked essentially this on physics.stackexchange, but was actually\n\nhoping for answers with something closer to a proof than what I got there.)\n\nSuppose we have a unit mass planet at each integer point in 1-d space. $\\:$ As described in that answer, the sum of the forces acting on any particular planet is absolutely convergent. $\\;\\;$ Suppose we move planet_0\n\nto point $\\epsilon$, where $\\: 0< \\epsilon< \\frac12 \\:$. $\\;\\;$ For similar reasons, those sums will still be absolutely convergent.\n\nNow we let Newtonian gravity apply. $\\:$ What will happen?\n\nIf it's unclear what an answer might look like, you could consider the following more specific questions:\n\nWill there be a positive amount of time before any collisions occur?\n\n(As opposed to, for example, a collision at time $\\frac1n$ for each positive integer $n$.)\n\n\"Obviously\" (at least, I hope I'm right), planet_0 will collide with planet_1. $\\:$ Will that be the first collision?\n\nplanet_0 will start out moving right, and all of the other planets will start out moving to the left.\n\nWill there be a positive amount of time before any of them turn around?\n\nHow long will it be before there are any collisions? $\\:\\:$ …",
+  "lean": "theorem main :\n    ∀ (ε : ℝ), 0 < ε → ε < 1 / 2 →\n      ∀ (x v : ℝ → ℤ → ℝ), IsTrajectory x v → initCond ε x v →\n        ∃ T : ℝ,\n          0 < T ∧\n            x T 0 = x T 1 ∧\n            T = sInf {t : ℝ | 0 ≤ t ∧ x t 0 = x t 1} ∧\n            (∀ t : ℝ, 0 ≤ t → t < T → ¬ collisionAt x t)",
+  "solution": {
+    "problem_id": "mo-128796",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232938",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-09T06:24:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:31:03Z"
+}

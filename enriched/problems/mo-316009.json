@@ -1,0 +1,36 @@
+{
+  "id": "mo-316009",
+  "title": "A generalized Furstenberg's $\\times p,\\times q$-conjecture",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/316009",
+  "module": "OMAStatements.S_mo_316009",
+  "file": "statements/mo-316009.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-316009.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p,q$ be two positive integers such that $\\frac{\\log p}{\\log q}\\notin\\mathbb{Q}$. Furstenberg's $\\times p,\\times q$ conjecture says that the only ergodic nonatomic $\\times p,\\times q$-invariant Borel probability on the unit circle $\\mathbb{T}$ is the Lebesgue measure. \n\nJust from my personal point of view, the reason that Furstenberg gives his conjecture is the following:\n\nTheorem [Furstenberg, 1967]\n\nA closed $\\times p,\\times q$-invariant subset of $\\mathbb{T}$ is either finite or $\\mathbb{T}$.\n\nMotivated by Furstenberg's conjecture, one may wonder the following:\n\nSuppose that a discrete amenable group $\\Gamma$ acts on a compact metrizable space $X$ with infinitely many points by homeomorphisms. For every $x\\in X$, the orbit $\\{\\gamma\\cdot x\\}_{\\gamma\\in\\Gamma}$ is either finite or dense in $X$.\n\nQuestion: Is there any dynamical system satisfying the above property and having at least two ergodic non-atomic invariant measures?",
+  "lean": "theorem main : ∃ (G X : Type) (_ : AddGroup G) (_ : TopologicalSpace X)\n    (_ : T2Space X) (_ : CompactSpace X) (_ : MetrizableSpace X)\n    (_ : Infinite X) (_ : AddAction G X) (_ : ContinuousConstVAdd G X)\n    (_ : MeasurableSpace X) (_ : BorelSpace X),\n    Amenable G ∧ (∀ x : X, (range fun g : G => g +ᵥ x).Finite ∨ Dense (range fun g : G => g +ᵥ x)) ∧\n    ∃ P Q : ProbabilityMeasure X, P ≠ Q ∧\n      NullSingletonClass (P : Measure X) ∧ NullSingletonClass (Q : Measure X) ∧\n      ErgodicVAdd G X (P : Measure X) ∧ ErgodicVAdd G X (Q : Measure X)",
+  "solution": {
+    "problem_id": "mo-316009",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232950",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T06:23:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:31:08Z"
+}

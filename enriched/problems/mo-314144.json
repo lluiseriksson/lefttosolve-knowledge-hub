@@ -1,0 +1,36 @@
+{
+  "id": "mo-314144",
+  "title": "Closed form for an integral involving the Riemann zeta function at the critical line",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/314144",
+  "module": "OMAStatements.S_mo_314144",
+  "file": "statements/mo-314144.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314144.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "After seeing this question $L_2$ bounds for $\\zeta(1/2 + it)$ and a related integral i became curious if/how the approach in the answer by reuns can be applied to evaluate \n\n$$I_{a,b}=\\int_{-\\infty}^{\\infty} \\frac{\\zeta(1/2 + it)}{(t-a)^2 + b^2} \\mathrm{d}t$$\n\nwhere $\\zeta$ denotes the Riemann zeta function, $a$ and $b$ are constants. ?\n\nFor learning's sake, any other method for performing this integeral would be most welcome.",
+  "lean": "theorem main : ∀ (a b : ℝ), b ≠ 0 →\n    (∫ t : ℝ, riemannZeta (1 / 2 + (t : ℂ) * Complex.I) /\n      (↑((t - a) ^ 2 + b ^ 2) : ℂ)) =\n    (↑(Real.pi / |b|) : ℂ) *\n      (riemannZeta₀ (1 / 2 + ((|b| : ℝ) : ℂ) + (a : ℂ) * Complex.I) -\n        (1 / 2 + ((|b| : ℝ) : ℂ) - (a : ℂ) * Complex.I)⁻¹)",
+  "solution": {
+    "problem_id": "mo-314144",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232944",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T06:24:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:30:52Z"
+}

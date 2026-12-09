@@ -1,0 +1,36 @@
+{
+  "id": "mo-448377",
+  "title": "Detecting topology change of tubular neighbourhoods via smoothness of volume function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/448377",
+  "module": "OMAStatements.S_mo_448377",
+  "file": "statements/mo-448377.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-448377.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be an embedded closed manifold in $\\mathbb R^n$, define $M_r=\\{x\\in\\mathbb R^n:d(x,M)<r\\}$.\n\nDefine $r\\in\\mathcal S_M$ iff $M_r\\subset M_{r+\\epsilon}$ is not a homotopy equivalence for all sufficiently small $\\epsilon$, i.e. for all $\\delta>0$, there exists a $\\delta>\\epsilon>0$ such that $M_r\\subset M_{r+\\epsilon}$ is not a homotopy equivalence.\n\nDefine $V(r)=\\text{Vol}(M_r)$. Note that whenever $M_r$ is a manifold, $V(r)$ is smooth (in fact a polynomial in $(r,r+\\epsilon)$ due to Weyl's tube formula.\n\nDetecting smoothness via the volume function\n\nConjecture 1: $V$ is not smooth at $r$ for any $r\\in\\mathcal S_M$.\n\nThe intuition behind this is that $r\\in\\mathcal S_M$ iff $M_{r+\\epsilon}$ 'fills in holes' or 'creates new holes'. For instance, when $M=S^{n-1}$, the volume function isn't smooth at $1$. Similarly when new holes are created, the rate of growth of the volume function suddenly changes.\n\nWe know that $\\mathcal S_M\\leq\\text{diam}(M)$, and if $M$ is smooth, $\\mathcal S_M$ is bounded from below due to the tubular neighbourhood theorem.\n\nA friend of mine has also found the following counterexample for the converse statement, i.e. the volume can fail to be smooth even …",
+  "lean": "theorem main : ∀ M : Set (EuclideanSpace ℝ (Fin 2)),\n    M = {!₂[(-1 : ℝ), 0], !₂[(1 : ℝ), 0], !₂[(0 : ℝ), 1 / 2]} →\n    (¬ ContDiffAt ℝ ((⊤ : ℕ∞) : WithTop ℕ∞)\n        (fun r : ℝ => (MeasureTheory.volume (tube M r)).toReal) (5 / 4)) ∧\n    ∃ δ : ℝ, 0 < δ ∧ ∀ ε : ℝ, 0 < ε → ε < δ →\n      ∃ e : ContinuousMap.HomotopyEquiv (tube M (5 / 4)) (tube M (5 / 4 + ε)),\n        ∀ x : tube M (5 / 4), ((e x : tube M (5 / 4 + ε)) : EuclideanSpace ℝ (Fin 2)) = x",
+  "solution": {
+    "problem_id": "mo-448377",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229948",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T23:17:15.474046+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:31:19Z"
+}

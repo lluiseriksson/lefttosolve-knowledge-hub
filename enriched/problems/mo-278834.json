@@ -1,0 +1,36 @@
+{
+  "id": "mo-278834",
+  "title": "Embeddings of Sobolev-Lorentz space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/278834",
+  "module": "OMAStatements.S_mo_278834",
+  "file": "statements/mo-278834.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-278834.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The classical Sobolev embedding theorem asserts that, under suitable conditions on the exponents $s,p$ and $n$, the Sobolev space $W^{s,p}(\\mathbb{R}^n)$ embeds into an Holder space $C^{r,\\alpha}(\\mathbb{R}^n)$. Suppose now to work with the more general Sobolev-Lorentz space \n$$W^{s,(p,q)}(\\mathbb{R}^n):=\\{f\\in L^{p,q}(\\mathbb{R}^n)\\,s.t.\\nabla^sf\\in L^{p,q}(\\mathbb{R}^n)\\}$$\nI wonder if is it possible to have (when $q<p$) some local logarithmic refinement of the Holder estimate, namely\n$$f\\in W^{s,(p,q)}(\\mathbb{R}^n)\\Rightarrow \\big(D^{\\mu}f(x)-D^{\\mu}f(y)\\big)\\frac{\\ln^{\\beta}{|x-y|}}{|x-y|^{\\alpha}}\\lesssim 1$$\nfor every multi-index $|\\mu|=r$, for $|x-y|\\leq C<1$ and for some positive parameter $\\beta$.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (_ : 0 < n) (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n      [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure]\n      (b : OrthonormalBasis (Fin n) ℝ E) (s r : ℕ) (p q α : ℝ),\n      1 ≤ q → q < p → 0 < α → α < 1 → α = (s : ℝ) - (n : ℝ) / p - (r : ℝ) →\n      ∃ β : ℝ, 0 < β ∧ ∀ u : List (Fin n) → E → ℝ,\n        SobolevLorentz μ b s p q u → ∀ l : List (Fin n), l.length = r →\n          ∃ v : E → ℝ, v =ᵐ[μ] u l ∧ LogHolder α β v",
+  "solution": {
+    "problem_id": "mo-278834",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232922",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T06:23:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:30:54Z"
+}

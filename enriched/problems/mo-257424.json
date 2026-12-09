@@ -1,0 +1,36 @@
+{
+  "id": "mo-257424",
+  "title": "Long exact sequence of free modules and rank inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/257424",
+  "module": "OMAStatements.S_mo_257424",
+  "file": "statements/mo-257424.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-257424.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a long exact sequence of free (left) modules $M_i$ of finite rank $k_i$ over possibly non-commutative ring $R$:\n\n$\\dots \\to M_{i-1}\\to M_i \\to M_{i+1}\\to \\dots$ \n\nWhat is the condition on $R$ which allows to deduce that $k_i\\leq k_{i-1}+k_{i+1}$? \n\nThe mentioned property certainly holds if one assumes that $R$ admits a representation into $M_m(F)$ for some $m\\in \\mathbb N$, where $F$ is a field. I also think that the same will hold if $R$ is a semisimple algebra. I am looking for some other classes of rings which satisfy this property. I was thinking about represenations in von Neuman algebras and to make use of von Neuman rank, but I am not sure about that. Any help will be highly appreciated",
+  "lean": "theorem main :\n    ∀ (R : Type*) [Ring R] [Nontrivial R] [IsArtinianRing R] (a b c : ℕ)\n      (f : (Fin a → R) →ₗ[R] (Fin b → R)) (g : (Fin b → R) →ₗ[R] (Fin c → R)),\n      Function.Exact f g → b ≤ a + c",
+  "solution": {
+    "problem_id": "mo-257424",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204411",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T23:11:45.350926+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:31:40Z"
+}

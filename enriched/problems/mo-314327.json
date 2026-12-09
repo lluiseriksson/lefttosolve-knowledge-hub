@@ -1,0 +1,36 @@
+{
+  "id": "mo-314327",
+  "title": "Macdonald's \"Symmetric Functions and Hall Polynomials\" Section 1.5 Example 9",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/314327",
+  "module": "OMAStatements.S_mo_314327",
+  "file": "statements/mo-314327.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314327.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to follow Example 9 in Section 1.5 of the 2nd edition of Macdonald's book \"Symmetric Functions and Hall Polynomials\". I have trouble with understanding some points.\n\nBefore stating my question, I will first explain the example briefly. If $R$ is a root system, then the Weyl denominator formula for $R$ is\n$$\\sum_{w\\in W}\\varepsilon(w)e^{w\\rho}=\\prod_{\\alpha\\in R^{+}}(e^{\\alpha/2}-e^{-\\alpha/2}),$$\nwhere $W$ is the Weyl group of $R$, $R^{+}$ is the set of positive roots (relative to some base), $\\rho$ is the half-sum of the positive roots and $\\varepsilon(w)$ is the sign of $w\\in W$. The goal of the example is to express the products\n$$\\prod_{i<j} (1-x_{i}x_{j}),\\quad\\prod_{i}(1-x_{i})\\prod_{i<j}(1-x_{i}x_{j}),\\quad\\prod_{i}(1-x_{i}^{2})\\prod_{i<j}(1-x_{i}x_{j})$$\nas linear combinations of Schur functions using the Weyl denominator formula for root systems of types $D_{n}, B_{n}, C_{n}$, respectively. More …",
+  "lean": "theorem main : ∀ (m : ℕ) (R : Type) [CommRing R] (x : Fin (m+1) → R),\n    ((∏ i, ∏ j ∈ Ioi i, (1-x i*x j)) * (vandermonde x).det =\n      ∑ s ∈ (univ.erase (Fin.last m)).powerset, (-1:R)^(halfSize s) *\n        (Matrix.of (fun i j => x i ^ increasing s j)).det) ∧\n    ∀ s ∈ (univ.erase (Fin.last m)).powerset, ∀ d : ℕ,\n      (m+1+d ∈ Set.range (increasing s) ↔ ∃ j ∈ s, m-j.val = d+1) ∧\n      ((d ≤ m ∧ m-d ∉ Set.range (increasing s)) ↔ ∃ j ∈ s, m-j.val = d)",
+  "solution": {
+    "problem_id": "mo-314327",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232947",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T06:24:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:30:57Z"
+}

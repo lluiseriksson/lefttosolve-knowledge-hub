@@ -1,0 +1,36 @@
+{
+  "id": "mo-370883",
+  "title": "Generic linear subspaces of symmetric matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/370883",
+  "module": "OMAStatements.S_mo_370883",
+  "file": "statements/mo-370883.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-370883.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{S}_{n}(\\mathbb{R})$ be the real vector space of symmetric $n\\times n$ traceless matrices with real entries and let $L\\subset \\mathcal{S}_{n}(\\mathbb{R})$ be a linear subspace. Noticing that every matrix $A\\in L$ is diagonalizable,\nsuppose that for all non-zero $A\\in L,$ the matrix $A$ has distinct eigenvalues.\n\nQuestion: What is the optimal upper bound on the dimension of the real vector space $L?$\n\nThere is an obvious upper bound which follows from the following observation (I'll omit the numbers to be brief). Let $\\Delta\\subset \\mathcal{S}_{n}(\\mathbb{R})$ denote the $(n-1)$-dimensional linear subspace of diagonal matrices.\nThen, we must have that $L\\cap \\Delta$ has dimension at most one. Moreover, there is nothing special about $\\Delta,$ given any $g\\in SO(n),$ it also needs to be true that $L\\cap (g\\cdot \\Delta\\cdot g^{-1})$ has dimension at most one. This latter condition leads to an equivalent reformulation of the question.\n\nQuestion: Suppose for every $g\\in SO(n),$ the intersection $L\\cap (g\\cdot \\Delta\\cdot g^{-1})$ has dimension at most one. What is the optimal upper bound on the dimension of $L?$\n\nFor Lie-theoretic minded people, there is an obvious …",
+  "lean": "theorem main :\n    ∃ L : Submodule ℝ (Matrix (Fin 3) (Fin 3) ℝ), Module.finrank ℝ L = 2 ∧\n      (∀ A ∈ L, A.IsSymm ∧ A.trace = 0) ∧\n      ∀ A ∈ L, A ≠ 0 → ∃ l₁ l₂ l₃ : ℝ, l₁ < l₂ ∧ l₂ < l₃ ∧\n        A.charpoly = (X - C l₁) * (X - C l₂) * (X - C l₃)",
+  "solution": {
+    "problem_id": "mo-370883",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204380",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T23:11:32.017054+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:31:43Z"
+}

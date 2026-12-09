@@ -1,0 +1,37 @@
+{
+  "id": "mo-489520",
+  "title": "Linear stability analysis of invariant distribution in a random dynamical system?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/489520",
+  "module": "OMAStatements.S_mo_489520",
+  "file": "statements/mo-489520.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489520.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following discrete random dynamical system:\n$$\nX_{n+1} = F_\\theta(X_n),\n$$\nwhere at each step the index $\\theta \\in \\{1,2\\}$ is chosen randomly and independently, and $X_n \\in \\mathbb{C}$. Consequently, the sequence $\\{X_n\\}$ is a sequence of complex random variables.\n\nAssume that regardless of the initial condition $X_0$, the sequence converges in distribution to a unique invariant measure. That is, if we denote $ \\lim_{n\\to\\infty} X_n =: X_\\infty,$\nthen $F_\\theta(X_\\infty)$ has the same distribution as $X_\\infty$.\n\nMy main concern is that I have maps $F_\\theta$ that are nonlinear in $X$, and I would like to study the linear stability properties of this system. Since the system converges towards a unique invariant distribution regardless of the initial condition, I expect the system to be linearly stable (?). However, because the system is random, I must deal with an invariant distribution rather than a fixed point so it is unclear to me how to define an appropriate \"linearization point.\" In the classic setting, I would just linearize the system around the fixed point and study the eigenvalues, which does not seem the correct approach here.\n\nMy apologies for the …",
+  "lean": "theorem main : (∀ (F : Bool → ℂ → ℂ) (s : ℕ → Bool) (z : ℂ) (d : ℕ → ℂ), (∀ k, HasDerivAt (F (s k)) (d k) (orbit F s z k)) → ∀ n, HasDerivAt (fun w => orbit F s w n) (∏ k ∈ Finset.range n, d k) z) ∧ (∃ (F : Bool → ℂ → ℂ) (a : Bool → ℂ), F true ≠ F false ∧ (∀ i, Measurable (F i) ∧ F i 0 = 0 ∧ HasDerivAt (F i) (a i) 0 ∧ ‖a i‖ = 2) ∧ ∀ z s, ∃ N, ∀ n ≥ N, orbit F s z n = 0)",
+  "solution": {
+    "problem_id": "mo-489520",
+    "handle": "dynamicwebpaige",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229953",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T23:17:15.987393+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:31:16Z"
+}

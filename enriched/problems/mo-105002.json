@@ -1,0 +1,37 @@
+{
+  "id": "mo-105002",
+  "title": "Nullstellensatz for quaternionic plane curves?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/105002",
+  "module": "OMAStatements.S_mo_105002",
+  "file": "statements/mo-105002.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-105002.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By a quaternionic plane curve I mean the zero locus of a noncommutative polynomial in two variables, $x$ and $y$ say, over ${\\Bbb H}$, Hamilton's quaternions. It is evidently well-known that, after identifying ${\\Bbb H}$ with ${\\Bbb R^4}$, one can capture with a single quaternionic polynomial any locus that occurs as the set of solutions of four real polynomials. (One needs a trick: if $Q=a+bi+cj+dk$, $(-Q+iQi+jQj+kQk)/2=a$; and similarly for $b$,$c$ and $d$). \n\nIs there a criterion in terms of ${\\Bbb H}<x,y>$ for two polynomials to cut out the same zero locus? Of course in principle one could unwind everything and then appeal to some appropriate realnullstellensatz, but I'm interested in a solution that is idiomatically quaternionic.\n\nAnd a softer question. Capturing a real 4-fold in ${\\Bbb R}^4$ as a specific quaternionic plane curve singles out a way to produce the 4-fold as the intersection of 4-hypersurfaces. That imposes a great deal of extra structure on the 4-fold. Indeed presumably too much, seeing as certain natural quaternionic manipulations (multiplication by non-zero constants on either side) change the intersecting polynomials but not the locus. What is the right …",
+  "lean": "theorem main : ∀ (k : Type) [Field k] [IsAlgClosed k] (n : ℕ) (I : Ideal (MvPolynomial (Fin n) k)),\n    MvPolynomial.vanishingIdeal k (MvPolynomial.zeroLocus k I) = I.radical",
+  "solution": {
+    "problem_id": "mo-105002",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204507",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-08T23:21:03.564921+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:31:11Z"
+}

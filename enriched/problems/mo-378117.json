@@ -1,0 +1,36 @@
+{
+  "id": "mo-378117",
+  "title": "What is the significance of a Lagrangian Submanifold and what are the implications of the symplectic form being zero?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/378117",
+  "module": "OMAStatements.S_mo_378117",
+  "file": "statements/mo-378117.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-378117.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'd like to understand better the relevance of Lagrangian submanifolds in Hamiltonian Mechanics. A Lagrangian Manifold is defined as a submanifold of a symplectic manifold upon which the restriction of a symplectic form $\\omega$ is vanishing. I'd like to understand what this property means and how the flow of a Lagrangian submanifold differs from that of an arbitrary submanifold.\n\nTo summarise:\n\n• What does the condition of vanishing symplectic for imply on a Lagrangian Manifold?\n\n• What make Lagrangian submanifold different to other submanifolds in the context of Hamiltonian Mechanics?\n\nThank you in advance for your help.",
+  "lean": "theorem main :\n    ∀ {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]\n      (ω : LinearMap.BilinForm ℝ V),\n      (∀ x, ω x x = 0) → ω.Nondegenerate →\n      ∀ (n : ℕ), Module.finrank ℝ V = 2 * n → ∀ (L : Submodule ℝ V),\n      (ω.orthogonal L = L ↔\n        (∀ x ∈ L, ∀ y ∈ L, ω x y = 0) ∧ Module.finrank ℝ L = n) ∧\n      (∀ (dH : V →ₗ[ℝ] ℝ) (X : V), (∀ v, ω X v = dH v) →\n        (X ∈ L ↔ ∀ v ∈ ω.orthogonal L, dH v = 0) ∧\n        (ω.orthogonal L = L → (X ∈ L ↔ ∀ v ∈ L, dH v = 0))) ∧\n      (∀ e : V ≃ₗ[ℝ] V, (∀ x y, ω (e x) (e y) = ω x y) →\n        ω.orthogonal (L.map e.toLinearMap) = (ω.orthogonal L).map e.toLinearMap)",
+  "solution": {
+    "problem_id": "mo-378117",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229459",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T23:13:46.382369+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:31:24Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-269865",
+  "title": "Unitary representations of finite dimensional Lie groups on infinite-dimensional Hilbert spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/269865",
+  "module": "OMAStatements.S_mo_269865",
+  "file": "statements/mo-269865.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269865.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in the proofs of continuity of some standard unitary representations appearing in Physics. Additionally, I am interested in the integration of finite-dimensional Lie algebras of skew-symmetric operators on $L^2(\\mathbb{R})$. I know the theoretical results on the topic proved by Nelson, Simons and others. I think that I already know some standard works/references on the topic:\n\nUnbounded Self-adjoint operators on Hilbert Space, K. Schmudgen\n\nOn the Integrability of Representations of Finite Dimensional Real Lie Algebras, J. Simon\n\nMethods of modern mathematical physicsIV, Reed and Simon,\n\nSELF-ADJOINT ALGEBRAS OF UNBOUNDED OPERATORS, R.T. Power\n\nSpectral theory of families of self-adjoint operators, Y.S. Samoilenko\n\nAlthough I know several criteria for integration of finite-dimensional Lie algebras of skew-symmetric operators, I am rather concerned with its practical applications. As far as I could check, it is frequently not trivial to prove it.\n\nFor instance, I look for a proof of whether the Lie algebra of skew-symmetric operators <$ip^2$, $ix^2$, $i(px+xp)$> on $L^2(\\mathbb{R})$ induces a unitary Lie group representation of SL(2,R) on $L^2(\\mathbb{R})$.\n\nI …",
+  "lean": "theorem main : ∃ ρ : G →* (H →L[ℂ] H),\n    (∀ g v, ‖ρ g v‖ = ‖v‖) ∧ (∀ v, Continuous (fun g => ρ g v)) ∧\n    ∀ P : Polynomial ℂ, ∃ v : H, (↑v : ℝ → ℂ) =ᵐ[volume] wave P ∧\n    ∀ a b c : ℝ, ∃ w : H, (↑w : ℝ → ℂ) =ᵐ[volume] generator a b c (wave P) ∧\n    ∀ γ : ℝ → G, γ 0 = 1 →\n      (∀ i j : Fin 2, HasDerivAt (fun t => (γ t).val i j) (!![a,b;c,-a] i j) 0) →\n      HasDerivAt (fun t => ρ (γ t) v) w 0",
+  "solution": {
+    "problem_id": "mo-269865",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232918",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T06:20:16.423422+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:30:48Z"
+}

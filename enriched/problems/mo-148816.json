@@ -1,0 +1,37 @@
+{
+  "id": "mo-148816",
+  "title": "Best convergence rate for convolutions on $\\mathbb{Z}_p$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/148816",
+  "module": "OMAStatements.S_mo_148816",
+  "file": "statements/mo-148816.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-148816.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose, that we have sequence of i.i.d variables $X_1,\\ldots,X_n$ taking values in $\\mathbb{Z}_p$ such that $d_{TV}(X_1,U) < \\delta$.\nHow fast, in terms of $\\delta$ and $n$ does the sum $X_1+\\ldots+X_n$ tend towards to the uniform distribution?\n\nI am interested in the best possible estimates, depending only on $\\delta$ and $n$.",
+  "lean": "theorem main :\n    (∀ (p : ℕ) [NeZero p] (μ : ZMod p → ℝ), (∀ x, 0 ≤ μ x) → ∑ x, μ x = 1 → ∀ n, 1 ≤ n →\n      tv (lawSum μ n) (unif p) ≤ (2 * tv μ (unif p)) ^ n / 2) ∧\n    (∀ δ : ℝ, 0 ≤ δ → δ ≤ 1 / 2 → ∃ μ : ZMod 2 → ℝ, (∀ x, 0 ≤ μ x) ∧ ∑ x, μ x = 1 ∧\n      tv μ (unif 2) = δ ∧ ∀ n, tv (lawSum μ n) (unif 2) = (2 * δ) ^ n / 2)",
+  "solution": {
+    "problem_id": "mo-148816",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204367",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T23:11:21.556149+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:31:49Z"
+}

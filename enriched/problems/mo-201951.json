@@ -1,0 +1,37 @@
+{
+  "id": "mo-201951",
+  "title": "Find a line such that sum of perpendicular distances of points to the line is minimized",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/201951",
+  "module": "OMAStatements.S_mo_201951",
+  "file": "statements/mo-201951.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-201951.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a set of points (column vectors) $S = \\{p_1, p_2, \\cdots, p_n\\} \\subset \\Re^d$, let $A \\in \\Re^{n \\times d}$ be a matrix of which each row is just $p_i^T$. It is easy to find a unit vector $s_1$ such that\n$$\n\\sum_{i}(\\|p_i\\|^2 - \\langle p_i, s_1\\rangle^2) \\tag{1}\n$$\nis minimized. Here, $\\langle *, * \\rangle$ means inner product and $\\|*\\|$ is the length of a vector. $\\|p_i\\|^2 - \\langle p_i, s_1\\rangle^2$ therefore is the squared perpendicular distance from $p_i$ to the line specified by $s_1$. Facts in linear algebra tell that $s_1$ is just the right singular vector of $A$ that corresponds the largest singular value. Thus the optimization objective above can be answered by doing a SVD decomposition.\n\nMy question, however, is that how to find a unit vector $s_2$ that minimizes\n$$\n\\sum_i\\sqrt{\\|p_i\\|^2 - \\langle p_i, s_2\\rangle^2} \\tag{2}\n$$\ni.e. minimize sum of squared perpendicular distances to a line.\n\n• Is there any procedure like SVD solving the problem? or a paper on this topic? \n\n• Can we bound the difference between $s_1$ and $s_2$, e.g., is there a non-trivial bound on $\\|s_1 - s_2\\|$?\n\nIt is a common practice to use the squared one instead of the unsquared one as …",
+  "lean": "theorem main : ∀ d : ℕ, 2 ≤ d → ∃ (n : ℕ) (p : Fin n → EuclideanSpace ℝ (Fin d)),\n    Function.Injective p ∧\n    (∃ s₁ : EuclideanSpace ℝ (Fin d), ‖s₁‖ = 1 ∧\n      ∀ s : EuclideanSpace ℝ (Fin d), ‖s‖ = 1 → sqObj p s₁ ≤ sqObj p s) ∧\n    (∃ s₂ : EuclideanSpace ℝ (Fin d), ‖s₂‖ = 1 ∧\n      ∀ s : EuclideanSpace ℝ (Fin d), ‖s‖ = 1 → absObj p s₂ ≤ absObj p s) ∧\n    ∀ s₁ s₂ : EuclideanSpace ℝ (Fin d), ‖s₁‖ = 1 → ‖s₂‖ = 1 →\n      (∀ s : EuclideanSpace ℝ (Fin d), ‖s‖ = 1 → sqObj p s₁ ≤ sqObj p s) →\n      (∀ s : EuclideanSpace ℝ (Fin d), ‖s‖ = 1 → absObj p s₂ ≤ absObj p s) →\n      inner ℝ s₁ s₂ = 0",
+  "solution": {
+    "problem_id": "mo-201951",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229176",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T23:13:46.367089+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:31:26Z"
+}

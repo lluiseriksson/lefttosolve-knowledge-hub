@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a168317",
+  "title": "A168317: Eigensequence of triangle A168316.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A168317",
+  "module": "OMAStatements.S_oeis_a168317",
+  "file": "statements/oeis-a168317.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a168317.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectured convergent of a(n)/a(n-1) = phi^2 = 2.6180339... E.g.: a(19)/a(18) = 10310703/3938272 = 2.6180779....",
+  "lean": "theorem main :\n    Filter.Tendsto (fun n : ℕ => (a (n + 1) : ℝ) / a n) Filter.atTop\n      (nhds (((1 + Real.sqrt 5) / 2) ^ 2))",
+  "solution": {
+    "problem_id": "oeis-a168317",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229908",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-08T23:13:47.495289+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:31:22Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-264370",
+  "title": "Definition of orthosymplectic supergroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/264370",
+  "module": "OMAStatements.S_mo_264370",
+  "file": "statements/mo-264370.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264370.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I found two versions of definitions of orthosymplectic supergroups. It seems that they are not equivalent. I don't know which version of the definition is standard.\n\nThe first version of the definition is in the paper. The orthosymplectic supergroup $OSP(2p|n)$ is defined as follows.\n\nLet $A = A_0 \\oplus A_1$ be a supercommutative superalgebra, where elements in $A_0$ are even and elements in $A_1$ are odd, and\n\\begin{align}\nA_i A_j \\subset A_{i+j \\ (\\text{mod} \\ 2)}, \\quad i, j \\in \\{0, 1\\}.\n\\end{align}\n\nThe general linear Lie supergroup $GL(m|n)$ is defined by\n\\begin{align}\n& GL(m|n) = \\left\\{ \\left( \\begin{array}{c|c} X_{11} & Y_{12} \\\\ \\hline Y_{21} & X_{22} \\end{array} \\right) \\right\\}, \\\\\n& X_{11}=(x_{ij})_{i,j=1,\\ldots,m}, X_{22}=(x_{ij})_{i,j=m+1,\\ldots,m+n}, \\\\\n& Y_{12}=(y_{ij})_{\\substack{ i=1,\\ldots,m \\\\ j = m+1, \\ldots, m+n}}, Y_{21}=(y_{ij})_{\\substack{i=m+1,\\ldots,m+n \\\\ j = 1, \\ldots, m}},\n\\end{align}\nwhere $x_{ij} \\in A_0$ and $y_{ij} \\in A_1$ and $\\det(X_{11})\\neq 0$, $\\det(X_{22}) \\neq 0$.\n\nWe have\n\\begin{align}\nx_{ij} x_{kl} = x_{kl} x_{ij} \\\\\ny_{ij} y_{kl} = - y_{kl} y_{ij} \\\\\ny_{ij} x_{kl} = - x_{kl} y_{ij}.\n\\end{align}\n\nThe Lie supergroup $OSP(m|n)$ is …",
+  "lean": "theorem main :\n    ∀ m : ℕ, ∃ P : Matrix (Fin m ⊕ Fin m) (Fin m ⊕ Fin m) ℂ,\n      IsUnit P ∧ Pᵀ * splitForm m * P = 1 ∧\n      ∀ g : Matrix (Fin m ⊕ Fin m) (Fin m ⊕ Fin m) ℂ,\n        gᵀ * splitForm m * g = splitForm m ↔ (P⁻¹ * g * P)ᵀ * (P⁻¹ * g * P) = 1",
+  "solution": {
+    "problem_id": "mo-264370",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232930",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T06:24:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:31:05Z"
+}

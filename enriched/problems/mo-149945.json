@@ -1,0 +1,36 @@
+{
+  "id": "mo-149945",
+  "title": "maximal abelian extension of quadratic extension of $\\mathbb Q_p$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/149945",
+  "module": "OMAStatements.S_mo_149945",
+  "file": "statements/mo-149945.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-149945.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I read this article \"Local class field theory via Lubin-Tate theory\" http://arxiv.org/pdf/math/0606108v2.pdf. And I want to find the maximal abelian extensions for quadratic extensions of $\\mathbb Q_p,\\ p>2$. Of course there are only 3 quadratic extensions: $\\mathbb Q_p(\\sqrt{p}), \\mathbb Q_p(\\sqrt{\\varepsilon}),\\mathbb Q_p(\\sqrt{p\\varepsilon})$ (where $\\varepsilon$ is not a quadratic residue in $\\mathbb F_p$). Let $K$ be one of these extensions, and $\\mathbb F_q$ its residue field. According to this theory I just need to find a polynomial $f \\in \\mathcal O_K[T]$, such that $$\nf = \\pi T\\mod deg \\ 2, f=T^q \\mod \\mathfrak m ,\n$$ such that f has \"good roots\", and $f_m=f^{\\phi^{m-1}} \\circ ... f^{\\phi} \\circ f$ too.\nIn the case of $\\mathbb Q_p$ there is \"good polynomial\" $f=(T+1)^p-1$. But I can't create a \"good polynomial\" for quadratic case. Is there any good polynomials for quadratic cases?\n\nP.S. I have heard something that formal groups are related to elliptic curves, but I don't know much about latter. I'll be glad for any references to this theme.",
+  "lean": "theorem main :\n    ∀ (R : Type*) [CommRing R] [IsDomain R] [IsLocalRing R]\n      [Finite (IsLocalRing.ResidueField R)] (π : R),\n      π ∈ IsLocalRing.maximalIdeal R → π ∉ (IsLocalRing.maximalIdeal R)^2 →\n      let q := Nat.card (IsLocalRing.ResidueField R)\n      let f : R[X] := C π * X + X^q\n      (X^2 : R[X]) ∣ f - C π * X ∧\n      f.map (IsLocalRing.residue R) = X^q ∧\n      (∀ n : ℕ, (iterate f n).Monic ∧ (iterate f n).natDegree = q^n ∧\n        (iterate f n).map (IsLocalRing.residue R) = X^(q^n)) ∧\n      (∀ n : ℕ, ∃ g : R[X], iterate f (n+1) = iterate f n * g ∧\n        g.Monic ∧ g.natDegree = q^n * (q-1) ∧\n        g.IsEisensteinAt (IsLocalRing.maximalIdeal R) ∧ Irreducible g)",
+  "solution": {
+    "problem_id": "mo-149945",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204378",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T23:11:27.642867+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:31:46Z"
+}

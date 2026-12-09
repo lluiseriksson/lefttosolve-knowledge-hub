@@ -1,0 +1,37 @@
+{
+  "id": "mo-499881",
+  "title": "Proof that the unitary associator isomorphism is involutive when the first and last object coincide",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/499881",
+  "module": "OMAStatements.S_mo_499881",
+  "file": "statements/mo-499881.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499881.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the category of finite dimensional unitary representations of some compact group $ G $.\n\nAs described here we can define a map $ \\Phi_{i,j}^{k,m} $. Now suppose that $ V_i \\cong V_k $ (in other words $ i=k$ ), is it always the case that $ \\Phi_{i,j}^{i,m} $ is an involution\n$$\n(\\Phi_{i,j}^{i,m})^2=1\n$$\nThis is certainly true for $ G=\\mathrm{SU}(2) $ using properties of $ 6j $ symbols. It also seems to be true for some small cases for $ G=\\mathrm{SU}(3) $. Is it true in general?\n\nHere is a short fairly conceptual proof for the $ \\mathrm{SU}(2) $ case : For $ \\mathrm{SU}(2) $, when $ k=i $, tetrahedral symmetries imply\n$ \\big(\\Phi_{i,j}^{i,m}\\big)_{\\ell,n}=\\big(\\Phi_{i,j}^{i,m}\\big)_{n,\\ell} $ so $ \\Phi_{i,j}^{i,m} $ is symmetric. We are in a unitary category so the matrix $ \\Phi_{i,j}^{k,m} $ is unitary. Finally, noting that the $ 6j $ symbols for $ \\mathrm{SU}(2) $ are real, we can conclude that $ \\Phi_{i,j}^{i,m} $ is involutive as claimed.\n\nI'm working with the same conceptual intuition for the general case: $ \\Phi_{i,j}^{k,m} $ is basically always an orthogonal matrix, with respect to a suitable choice of basis. And since we have a symmetric tensor category then I …",
+  "lean": "theorem main :\n    (∀ (Γ A B M : Type*) [Group Γ] [AddCommGroup A] [Module ℂ A]\n      [AddCommGroup B] [Module ℂ B] [AddCommGroup M] [Module ℂ M]\n      (ρ : Representation ℂ Γ A) (τ : Representation ℂ Γ B) (σ : Representation ℂ Γ M)\n      (h : Multiplicity ρ τ σ), ∃ t : Multiplicity ρ τ σ,\n        (∀ m, t m = exchange (h m)) ∧ (∀ m, exchange (t m) = h m)) ∧\n    (∃ F : ℕ → ℕ → ((ℂ ⊗[ℂ] ℂ) →ₗ[ℂ] ℂ),\n      (∀ a b, ‖F a b ((1 : ℂ) ⊗ₜ[ℂ] (1 : ℂ))‖ = 1) ∧\n      (∀ a b (z : Circle) (x y : ℂ),\n        F a b (((z : ℂ)^a*x) ⊗ₜ[ℂ] ((z : ℂ)^b*y)) =\n          (z : ℂ)^(a+b) * F a b (x ⊗ₜ[ℂ] y)) ∧\n      (∃ i j : ℕ,\n        let one := (1 : ℂ) ⊗ₜ[ℂ] (1 : ℂ)\n        let l := F (i+j) i (F i j one ⊗ₜ[ℂ] 1)\n        let r := F i (j+i) (1 ⊗ₜ[ℂ] F j i one)\n        (l/r)^2 ≠ 1))",
+  "solution": {
+    "problem_id": "mo-499881",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229413",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T23:13:46.116309+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-09T06:31:30Z"
+}
