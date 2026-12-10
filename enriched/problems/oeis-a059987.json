@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a059987",
+  "title": "A059987: Lucky numbers generated from primes.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 24,
+  "points": 24,
+  "ref": "https://oeis.org/A059987",
+  "module": "OMAStatements.S_oeis_a059987",
+  "file": "statements/oeis-a059987.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a059987.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Start with natural numbers, apply sieve of Eratosthenes, then sieve of Ulam. This is an example of composition of sieve operators. Circa 1955, Polish mathematician Stanislaw Ulam (1909-1984) identified a particular sequence which he designated \"lucky numbers,\" which share many properties with primes (density, equivalent of twin primes, equivalent of Goldbach's conjecture). Other \"random primes\" which generalize the lucky numbers not only almost always satisfy the prime number theorem but also the Riemann Hypothesis. What can be said about composition of such \"random primes\"?",
+  "lean": "theorem main :\n    (∀ first : ℕ, Tendsto (fun N : ℕ =>\n      (survivors first (Nat.primeCounting N) : ℝ) / Nat.primeCounting N) atTop (𝓝 0)) ∧\n    (∀ first, StrictMono (term first)) ∧\n    (∀ first k, kept first k ↔ ∃ j, stream first j j = k) ∧\n    [term 0 0, term 0 1, term 0 2] = [2,5,11] ∧\n    [term 1 0, term 1 1, term 1 2] = [2,3,7]",
+  "solution": {
+    "problem_id": "oeis-a059987",
+    "handle": "rleshner",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/106529",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-10T13:46:55.615491+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:03:23Z"
+}

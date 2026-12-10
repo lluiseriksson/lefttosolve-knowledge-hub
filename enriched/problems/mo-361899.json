@@ -1,0 +1,36 @@
+{
+  "id": "mo-361899",
+  "title": "Path-covering for vertex-transitive graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/361899",
+  "module": "OMAStatements.S_mo_361899",
+  "file": "statements/mo-361899.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361899.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the following dummy problem:\n\nClaim - There exists $N$ such that for $n > N$, if $G_n$ be a connected directed vertex-transitive graph with $n$ vertices, then there exists a set $S$ of paths on $G_n$, such that $$\\bigcup_{P \\in S} P = V(G_n),$$ $$|S| < \\frac{n}{\\log(n)^4},$$ $$\\sum_{P \\in S} |P| < \\left( 1+\n\\frac{1}{\\log(n)^4}\\right)n.$$\n\nI am interested as my research involves trying to prove a similar claim with additional restrictions on $P$, but I am not sure how to begin attacking such a problem.\n\nOne idea I’ve thought might be useful is a Theorem of Gallai and Milgram:\n\nIf a digraph $G$ has independence number $\\alpha$, then $G$ can be partitioned into $\\alpha$ paths.",
+  "lean": "theorem main : ∃ N : ℕ, ∀ n : ℕ, N < n → ∀ E : Arcs n,\n    (∀ v, ¬ E v v) → WeaklyConnected E → VertexTransitive E →\n    ∃ S : Finset (List (Fin n)),\n      (∀ p ∈ S, DirectedPath E p) ∧\n      (∀ v : Fin n, ∃ p ∈ S, v ∈ p) ∧\n      (S.card : ℝ) < n / (Real.log n) ^ 4 ∧\n      ((∑ p ∈ S, p.length : ℕ) : ℝ) < (1 + 1 / (Real.log n) ^ 4) * n",
+  "solution": {
+    "problem_id": "mo-361899",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142262",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T13:57:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:02:59Z"
+}

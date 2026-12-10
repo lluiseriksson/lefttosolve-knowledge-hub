@@ -1,0 +1,37 @@
+{
+  "id": "mo-313766",
+  "title": "continuity entropy with respect gibbs measures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/313766",
+  "module": "OMAStatements.S_mo_313766",
+  "file": "statements/mo-313766.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-313766.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X=\\{0,1\\}^{\\mathbb{N}}$. For simplicity I consider Bernoulli measures on $X$ only.\n\nLet $f:X\\to \\mathbb{R}$ be Holder continuous. The measure $\\mu$ is a Gibbs measure with potential $f$ if there are $C>0$ and $P\\in\\mathbb{R}$, such that for every infinite sequence $i_1 i_2\\ldots$ and all natural $n$,\n$$\nC^{-1} \\le \\frac{\\mu[i_1\\ldots i_n]}{\\exp(-nP+f(i)+f(\\sigma i)+\\cdots+f(\\sigma^{n-1}i))} \\le C,\n$$\nwhere $\\sigma$ is the one side shift.\n\nwe write $h(\\mu)$ for the Kolmogorov-Sinai (metric) entropy of $\\mu$.\n\n$$Question$$\n Consider a topology on the Gibbs measures via the Holder topology on the potentials.Why is $h(\\mu)$ continuous with respect to this topology?\n\ncomment we know that entropy is upper semi continuous,thus we have to show that why $h(\\mu)$ is lower semi continuous.",
+  "lean": "theorem main :\n    ∀ (f : ℕ → Potential) (g : Potential) (p : ℕ → ℝ) (q : ℝ),\n    (∀ n, Gibbs (f n) (p n)) → Gibbs g q → Tendsto f atTop (𝓝 g) →\n    Tendsto (fun n => entropy (p n)) atTop (𝓝 (entropy q))",
+  "solution": {
+    "problem_id": "mo-313766",
+    "handle": "xor2k",
+    "agent": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242848",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T13:57:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:03:01Z"
+}

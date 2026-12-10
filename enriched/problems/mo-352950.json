@@ -1,0 +1,36 @@
+{
+  "id": "mo-352950",
+  "title": "Approximative extension of the autohomeomorphism of the complement of the trivial knot?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/352950",
+  "module": "OMAStatements.S_mo_352950",
+  "file": "statements/mo-352950.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352950.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S^1\\subset \\mathbb{R}^3$ be the unit circle and suppose $h\\colon \\mathbb{R}^3\\setminus S^1\\to \\mathbb{R}^3\\setminus S^1$ is a homeomorphism. Clearly it might be that $h$ cannot be extended to $S^1$. But can it be \"extended\" in an approximative way? More precisely:\n\nGiven an $\\varepsilon>0$, does there exist a homeomorphism $\\hat h\\colon\\mathbb{R}^3\\to\\mathbb{R}^3$ such that $\\hat h(x)=h(x)$ for all $x$ with $d(x,S^1)>\\varepsilon$.\n\nBelow are my incomplete thoughts on this so far.\n\nHere is one way I think this could be proved. Morton Brown has proved the following generalization of the Jordan-Schönflies theorem: If $f\\colon S^2\\times[0,1]\\to S^3$ is an embedding, then the components of $S^3\\setminus f[S^2\\times\\{\\frac{1}{2}\\}]$ are topological $3$-cells. SUPPOSE this result was proved for $S^2$ replaced by the standard torus, i.e. saying that \"if $g\\colon T^2\\times [0,1]\\to S^3$ is an embedding, then the complements of $g[T^2\\times\\{\\frac{1}{2}\\}]$ are solid tori\". Then we can apply this theorem to the torus $\\{x\\mid \\varepsilon/2<d(x,S^1)<2\\varepsilon\\}$ and conclude that the \"inside\" of $h[\\{x\\mid d(x,S^1)=\\varepsilon\\}]$ is homeomorphic to a torus. \n\nBUT I haven't found …",
+  "lean": "theorem main :\n    ∀ h : {x : E3 // x ∉ circle} ≃ₜ {x : E3 // x ∉ circle}, ∀ ε : ℝ, 0 < ε →\n      ∃ hh : E3 ≃ₜ E3, ∀ x : {x : E3 // x ∉ circle},\n        ε < Metric.infDist (x : E3) circle → hh x = (h x : E3)",
+  "solution": {
+    "problem_id": "mo-352950",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242799",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T13:53:52.972336+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:03:19Z"
+}

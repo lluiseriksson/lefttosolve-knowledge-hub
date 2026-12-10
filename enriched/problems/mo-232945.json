@@ -1,0 +1,36 @@
+{
+  "id": "mo-232945",
+  "title": "Number of Hamiltonian paths in the Hoffman-Singleton graph/Moore graphs?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/232945",
+  "module": "OMAStatements.S_mo_232945",
+  "file": "statements/mo-232945.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-232945.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does anyone happen to know how many Hamiltonian paths are in the Hoffman-Singleton graph, or have any idea on how I could count such paths?",
+  "lean": "theorem main : ∀ s t : V,\n    {l : List V | l.length = 49 ∧ (s :: l).Nodup ∧ route t s l}.ncard =\n      count t 49 s (Finset.univ.erase s)",
+  "solution": {
+    "problem_id": "mo-232945",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242794",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T13:50:06.808801+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:03:05Z"
+}

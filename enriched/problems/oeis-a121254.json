@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a121254",
+  "title": "A121254: Number of conjugated cycles composed of six carbons in (n,n)-nanotubes in terms of the number of naphthalene units.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 12,
+  "points": 26,
+  "ref": "https://oeis.org/A121254",
+  "module": "OMAStatements.S_oeis_a121254",
+  "file": "statements/oeis-a121254.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a121254.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n)=6a(n-1)-11a(n-2)+6a(n-3)-a(n-4)=4*A117202(n). G.f.: 4*x*(1-2*x+2*x^2)/(x^2-3*x+1)^2. [From R. J. Mathar, Mar 18 2009]",
+  "lean": "theorem main :\n    (∀ n : ℕ,difference (fun m => circuits m 6) n=0) ∧\n    (series 6*(1-3*X+X^2)^2=4*X*(1-2*X+2*X^2)) ∧\n    ((fun n => circuits n 6)=formula 1) ∧\n    ∀ n : ℕ,circuits n 6=4*(weightedFib n:ℤ)",
+  "solution": {
+    "problem_id": "oeis-a121254",
+    "handle": "SeonIkJeon",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242851",
+    "points": 26,
+    "contributors": null,
+    "created_at": "2026-12-10T13:57:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:03:13Z"
+}

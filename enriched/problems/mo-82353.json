@@ -1,0 +1,37 @@
+{
+  "id": "mo-82353",
+  "title": "Permutations, stopping times, Bessel functions, hook formula and Robinson-Schensted",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 39,
+  "points": 53,
+  "ref": "https://mathoverflow.net/questions/82353",
+  "module": "OMAStatements.S_mo_82353",
+  "file": "statements/mo-82353.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-82353.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For given counting number $n$, consider all permutations $\\pi$ of {$1,\\ldots,n$}, generate for every $\\pi$ its Robinson-Schensted pair of standard tableaux $(P_\\pi,Q_\\pi)$ and average together all the $P_\\pi$ (viewed as functions on $\\Bbb Z_+ \\times \\Bbb Z_+$). Now take the limit (which exists) as $n\\rightarrow\\infty$ to define a function $F(m,n)$.\n\nClearly $F(1,1)=1$, curiously $F(1,2)=F(2,1)=e$ and according to a calculation I just made\n$F(2,2)=1+e^2(BesselI(0, 2)-BesselI(1, 2))\\approx 6.090678724$. (Maple's convention\nhere for Bessel functions.) [Added later:] Another calculation now shows that $F(1,3)=F(3,1)=F(2,2)-1$; nevertheless, as yet I lack a combinatorial explanation why these two presumably transcendental quantities happen to differ by 1.\n\nMy question: does my function $F$ already appear in the literature? \n\nOne can use the hook formula to express values of $F$ as infinite series. The series converge quite rapidly but grow increasingly unwieldy with $m$ and $n$. What is known (or what can one say) about closed form expressions or simplified series expressions for the values?\n\nThe values of $F(m,n)$ have probabilistic interpretations as expected stopping times for …",
+  "lean": "theorem main :\n    ∃ F : ℕ → ℕ → ℝ,\n      (∀ m n : ℕ, 1 ≤ m → 1 ≤ n → Tendsto (fun N => avgP N m n) atTop (𝓝 (F m n))) ∧\n      F 1 1 = 1 ∧ F 1 2 = exp 1 ∧ F 2 1 = exp 1 ∧\n      F 2 2 = 1 + exp 2 * (besselI 0 2 - besselI 1 2) ∧\n      F 1 3 = F 2 2 - 1 ∧ F 3 1 = F 2 2 - 1",
+  "solution": {
+    "problem_id": "mo-82353",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242853",
+    "points": 53,
+    "contributors": null,
+    "created_at": "2026-12-10T13:57:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:03:16Z"
+}

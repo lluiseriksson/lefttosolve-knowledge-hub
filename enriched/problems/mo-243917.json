@@ -1,0 +1,36 @@
+{
+  "id": "mo-243917",
+  "title": "Is there an integral simple fusion ring of multiplicity one and Frobenius type? (obvious excepted)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/243917",
+  "module": "OMAStatements.S_mo_243917",
+  "file": "statements/mo-243917.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-243917.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "To avoid any confusion, we rewrite the basic definitions for a fusion ring (already written in this post). \n\n A fusion ring is a finite dimensional complex space\n $\\mathbb{C}\\mathcal{B}$ together with a distinguished basis\n $\\mathcal{B} = \\{ h_1,...,h_r\\}$ and fusion rules $ h_i \\cdot h_j =\n \\sum_k n_{ij}^kh_k $, with $n_{ij}^k \\in \\mathbb{N}_{\\geq 0}$\n satisfying:\n\n - Neutral: $n_{1i}^j = n_{i1}^j = \\delta_{ij}$\n\n - Dual: $\\forall i \\ \\exists!j $ (noted $i^*$) such that $n_{ij}^1>0$\n\n - Associativity: $\\sum_s n_{ij}^sn_{sk}^t = \\sum_s n_{jk}^sn_{is}^t$\n\n - Frobenius-Perron reciprocity: $n_{ij}^k = n_{i^*k}^j = n_{kj^*}^i$ \n\n Remark: $\\mathbb{C}\\mathcal{B}$ admits a structure of finite dimensional ${\\rm C}^*$-algebra (take $h_i^* = h_{i^*}$).\n\n Frobenius-Perron theorem: $\\exists!$ $*$-homomorphism $d:\\mathbb{C}\\mathcal{B} \\to \\mathbb{C}$ with $d(\\mathcal{B}) \\subset\n (0,\\infty)$.\n\n The rank $r$ of the fusion ring $\\mathbb{C}\\mathcal{B}$ is the cardinal of $\\mathcal{B}$.\n\n It is is called integral if every\n $d(h_i)$ is an integer.\n\n Its Frobenius-Perron dimension (FPdim) is $\\sum d(h_i)^2$.\n\n It is of Frobenius type if every $d(h_i)$ divides FPdim$(\\mathbb{C}\\mathcal{B})$\n\n It is …",
+  "lean": "theorem main : ∃ (r : ℕ) (unit : Fin r) (dual : Fin r → Fin r)\n    (N : Fin r → Fin r → Fin r → ℕ) (d : Fin r → ℕ),\n      FusionRules unit dual N ∧ SimpleRules unit dual N ∧\n      FrobeniusDimensions unit dual N d ∧ ∃ i, 1 < d i",
+  "solution": {
+    "problem_id": "mo-243917",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242867",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T13:57:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:02:56Z"
+}
