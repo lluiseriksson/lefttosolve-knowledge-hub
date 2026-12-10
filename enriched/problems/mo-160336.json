@@ -1,0 +1,36 @@
+{
+  "id": "mo-160336",
+  "title": "Is there an non-finite etale map of varieties in char 0 with constant fiber size?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/160336",
+  "module": "OMAStatements.S_mo_160336",
+  "file": "statements/mo-160336.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-160336.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a an algebraically closed field of char. $0$.\nIs there a morphism of varieties over $k$ which is:\n\n 1) etale\n\n 2) such that fibers at closed points all have the same size\n\n 3) yet not finite?",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharZero k],\n      ∃ (X Y : Scheme.{u}) (x : X ⟶ Spec (CommRingCat.of k))\n          (y : Y ⟶ Spec (CommRingCat.of k)) (f : X ⟶ Y),\n        LocallyOfFiniteType x ∧ QuasiCompact x ∧ IsSeparated x ∧ IsIntegral X ∧\n        LocallyOfFiniteType y ∧ QuasiCompact y ∧ IsSeparated y ∧ IsIntegral Y ∧\n        (f ≫ y = x) ∧ Etale f ∧ ¬ IsFinite f ∧\n        ∃ d : ℕ, ∀ y₀ : Y, IsClosed ({y₀} : Set Y) →\n          NumberOfClosedPoints (f.fiber y₀) = d",
+  "solution": {
+    "problem_id": "mo-160336",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240965",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T08:57:50.447059+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:16:35Z"
+}

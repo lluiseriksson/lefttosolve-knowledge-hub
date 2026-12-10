@@ -1,0 +1,37 @@
+{
+  "id": "mo-455911",
+  "title": "Is G(4,7) a Coxeter group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/455911",
+  "module": "OMAStatements.S_mo_455911",
+  "file": "statements/mo-455911.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-455911.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G(4, 7)$ be an abstract group with the presentation\n$$\\langle a,b,c | a^2 = b^2 = c^2 = 1, (ab)^4 = (bc)^4 = (ca)^4 = 1, (acbc)^7 = (baca)^7 = (cbab)^7 = 1 \\rangle $$\nRichard Schwartz considered a representation of $G(4,7)$ into $PU(2,1)$ and extensively studied the image group denoted $\\Gamma(4,7)$, for instance, the topology of the complex hyperbolic surface $H^{2}_{\\mathbb{C}}/\\Gamma(4, 7)$. But I'm more curious about $G(4,7)$ itself.\n\nIs $G(4,7)$ a Coxeter group?\n\nWhether $G(4,7)$ is a torsion group in which every element has finite order?\n\nEdit: The second question has been answered in negative thanks to comments from Tom and Derek.\nI'd like to offer further context regarding the first question. Some topologists including me are interested in the end behavior of $G(4,7)$, for instance, is its boundary a Menger curve? Note that Jordane Granier in 2015 dissertation considered a similar group\n$$\\langle \\iota_1,\\dots, \\iota_6|\\iota_{i}^{3} = id, \\iota_{i}\\iota_{i+1} = \\iota_{i+1}\\iota_{i}, i\\in \\mathbb{Z}/6\\mathbb{Z} \\rangle$$\nIt has been shown that this is a hyperbolic group with a Menger curve boundary. This was proved using the classic characterization of hyperbolic group …",
+  "lean": "theorem main : ∃ (B : Type) (M : CoxeterMatrix B), Nonempty (G47 ≃* M.Group)",
+  "solution": {
+    "problem_id": "mo-455911",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241022",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T09:11:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:15:57Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-388955",
+  "title": "Mazur-Ulam bases in finite-dimensional Banach spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/388955",
+  "module": "OMAStatements.S_mo_388955",
+  "file": "statements/mo-388955.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-388955.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definition. A basis $e_1,\\dots,e_n$ of a finite-dimensional Banach space $X$ is called Mazur-Ulam if all vectors $e_1,\\dots,e_n$ have norm one and every self-isometry $f:S_X\\to S_X$ of the unit sphere $S_X=\\{x\\in X:\\|x\\|=1\\}$ that does not move the basic vectors is the identity map of $S_X$. Banach spaces are considered over the field of real numbers.\n\nProblem 1. Has every finite-dimensional Banach space a Mazur-Ulam basis?\n\nProblem 2. Is every basis in a finite-dimensional Banach space a Mazur-Ulam basis?\n\nThis problem was posed on 30 March 2021 by Taras Banakh on page 63 of Volume 3 of Lviv Scottish Book.\n\nPrize. A ticket to Lviv Opera Theater.\n\nRemark 1. The answer to Problem 2 (resp. 1) is affirmative for Banach spaces of dimension $\\le 2$ (resp. $\\le 3$).\n\nRemark 2. This problem is a partial case of a more general (still unsolved) Tingley's problem asking whether every bijective isometry between the unit spheres of two Banach spaces extends to a linear isometry of the Banach spaces.",
+  "lean": "theorem main :\n    ∀ (X : Type u) [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X],\n      ∃ e : Module.Basis (Fin (Module.finrank ℝ X)) ℝ X, IsMazurUlamBasis e",
+  "solution": {
+    "problem_id": "mo-388955",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241005",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T09:11:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:15:55Z"
+}

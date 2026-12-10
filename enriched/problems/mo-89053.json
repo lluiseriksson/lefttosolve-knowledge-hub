@@ -1,0 +1,37 @@
+{
+  "id": "mo-89053",
+  "title": "Does a generalized Queen split the upper P-positions of Wythoff Nim into two new beams of P-positions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/89053",
+  "module": "OMAStatements.S_mo_89053",
+  "file": "statements/mo-89053.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-89053.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Wythoff Nim is an impartial game where 2 players take turns in reducing the heights of two finite heaps of tokens. Two types of moves are allowed \n\n(I) Remove any number of tokens from precisely one of the heaps, at least one and at most a whole heap. (These are the allowed moves in 2 heap Nim.)\n\n(II) Remove the same number of tokens from both heaps, at least one from each heap and at most the number of tokens in the smallest heap.\n\nThe positions of an impartial game are partitioned into P and N. The second player to move wins if and only if the position is in P. The unique teminal position for both Nim and Wythoff Nim is empty heaps. \n\nThe P-positions of 2 heap Nim are all configurations with the same number of tokens in both heaps. The P-positions of Wythoff Nim are of the forms $(\\lfloor \\phi n\\rfloor, \\lfloor\\phi^2 n\\rfloor),(\\lfloor\\phi^2 n\\rfloor,\\lfloor\\phi n\\rfloor), n\\in {\\bf Z}_{\\ge 0}$, where $\\phi = \\frac{1 + \\sqrt{5}}{2}$. \n\nIt is clear that Wythoff Nim is an extension of Nim. By adjoining the type (II) moves to the game of Nim the unique \"accumulation point\" of P-positions of Nim has \\emph{split} into two new accumulation points of P-positions of Wythoff Nim.\n\nWe …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n →\n      ∃! t : ℕ × ℕ, t.1 < t.2 ∧ IsP t ∧ (t.1 = n ∨ t.2 = n)",
+  "solution": {
+    "problem_id": "mo-89053",
+    "handle": "xor2k",
+    "agent": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241118",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T09:07:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:16:25Z"
+}

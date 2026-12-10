@@ -1,0 +1,36 @@
+{
+  "id": "mo-260235",
+  "title": "$\\sum_{d\\leq x} (\\mu(d)/d) \\log x/d$: elementary estimates?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/260235",
+  "module": "OMAStatements.S_mo_260235",
+  "file": "statements/mo-260235.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-260235.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let \n$$F(x) = \\sum_{d\\leq x} \\frac{\\mu(d)}{d} \\log \\frac{x}{d}.$$\n\ns it possible/feasible to give an elementary proof of the fact that $F(x)= 1 + o(1)$ (and, ideally, $1+O(1/\\log x)$, or better)? By \"elementary\" I mean \"using the properties of $\\zeta(s)$ only for $\\Re(s)\\geq 1$, and of preference only for $s$ real\". (Call work with $s$ complex, $\\Re(s)\\geq 1$, \"semi-elementary\" if you wish.) I'd also need for it to be possible to make the bounds nicely explicit.\n\n[Note: I am well aware of Ramaré's and Balazard's work, which relies on estimates on $\\sum_{m\\leq x} \\mu(m)$ (derived in turn from estimates on $\\sum_{m\\leq x} \\Lambda(m)$). I am looking for (semi-)elementary estimates, in part because I would like something that can be easily adapted to analogous sums.]",
+  "lean": "theorem main :\n    Filter.Tendsto\n      (fun x : ℝ => ∑ d ∈ Finset.Icc 1 ⌊x⌋₊,\n        ((ArithmeticFunction.moebius d : ℤ) : ℝ) / (d : ℝ) * Real.log (x / (d : ℝ)))\n      Filter.atTop (nhds 1)",
+  "solution": {
+    "problem_id": "mo-260235",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241095",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T09:07:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:16:29Z"
+}

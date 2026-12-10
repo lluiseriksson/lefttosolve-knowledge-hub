@@ -1,0 +1,36 @@
+{
+  "id": "mo-360068",
+  "title": "Quotients of subspaces of $C(\\alpha)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/360068",
+  "module": "OMAStatements.S_mo_360068",
+  "file": "statements/mo-360068.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360068.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A well known problem, attributed to H. P. Rosenthal, asks whether or not every quotient of $C(\\alpha)$, $\\alpha$ countable ordinal, is $c_0$-saturated. As it is known, $C(\\alpha)$ are $c_0$-saturated and also every quotient of $C(\\alpha)$ contains $c_0$. Since a closed subspace of a quotient is a quotient of a closed subspace one may ask the following.\n\nQuestion I. Let $X$ be a closed subspace of $C(\\alpha)$. Is every quotient map $Q:X\\to X/Y$ not strictly singular ? In particular what is the answer when $X/Y\\cong c_0$ ?\n\nThis is formally a stronger question than the initial problem and has a positive answer when $X=C(\\alpha)$. A possible negative answer indicates that the problem probably also has a negative answer. Moreover, the above question has a negative answer if the following has a positive one.\n\nQuestion II. Does there exist a universal constant $C$ such that for every equivalent norm $|\\|\\cdot\\||$ on $c_0$, there exists a countable ordinal $\\alpha$ such that $(c_0,|\\|\\cdot\\||)$ is $C$-isomoprhic to a subspace of $C(\\alpha)$ ?",
+  "lean": "theorem main :\n    ∃ C : ℝ, 1 ≤ C ∧\n      ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X],\n        Nonempty (X ≃L[ℝ] VanishingSequences) →\n        ∃ α : Ordinal.{0}, Countable (Set.Iic α) ∧\n          ∃ f : X →L[ℝ] OrdinalFunctions α, ∃ a : ℝ, 0 < a ∧\n            ∀ x : X, a * ‖x‖ ≤ ‖f x‖ ∧ ‖f x‖ ≤ C * a * ‖x‖",
+  "solution": {
+    "problem_id": "mo-360068",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240980",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T08:57:47.294233+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:16:36Z"
+}

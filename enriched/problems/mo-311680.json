@@ -1,0 +1,37 @@
+{
+  "id": "mo-311680",
+  "title": "Lebesgue density theorem for \"doubling uniformly covering collections of subsets\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/311680",
+  "module": "OMAStatements.S_mo_311680",
+  "file": "statements/mo-311680.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311680.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for a version of Lebesgue density theorem that works when restricting to \"good\" collections of balls with respect to (not necessarily doubling) metric measure spaces. Specifically \n\nLet $(Z,d)$ be a compact metric space.\nLet $m$ be a Borel probability measure on $m$.\nLet $\\Omega$ be a collection of balls with the following property.\n\nThere exists A,D,C>0 such that \n\na)If $B(x_1,r_1)$ and $B(x_2,r_2)$ are in $\\Omega$ with $r_2>r_1/A$ then\n$m(B(x_2,r_2))\\geq D m(B(x_1,r_1))$\n\nb)For each $r>0$ the set of balls in $\\Omega$ of radius between $Cr$ and \n$C^{-1}r$ cover $Z$.\n\nc) For each $x\\in Z$ there exist balls in $\\Omega$ of arbitrarily small radius centered at $x$.\n\nThen for any measurable $A\\subset Z$ for almost any $a\\in A$\n\n$$\\sup_{r\\to 0:B(a,r)\\in \\Omega}m(B(a,r)\\cap A)/m(B(a,r))\\to 1$$\n Does such a result (or a similar one) exist?",
+  "lean": "theorem main : ¬ (∀ (Z : Type) [MetricSpace Z] [CompactSpace Z]\n    [MeasurableSpace Z] [BorelSpace Z] (μ : Measure Z) [IsProbabilityMeasure μ]\n    (Ω : Set (Set Z)), admissible μ Ω → ∀ E : Set Z, MeasurableSet E →\n    ∀ᵐ x ∂μ, x ∈ E → ∀ ε t : ℝ, 0 < ε → 0 < t →\n      ∃ r : ℝ, 0 < r ∧ r < t ∧ Metric.ball x r ∈ Ω ∧\n        1 - ε < (μ (Metric.ball x r ∩ E)).toReal / (μ (Metric.ball x r)).toReal)",
+  "solution": {
+    "problem_id": "mo-311680",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241079",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T09:07:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:16:02Z"
+}

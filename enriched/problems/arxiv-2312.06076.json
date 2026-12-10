@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2312.06076",
+  "title": "On the H-type deviation of step two Carnot groups",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2312.06076",
+  "module": "OMAStatements.S_arxiv_2312_06076",
+  "file": "statements/arxiv-2312.06076.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2312.06076.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recalling that $δ({\\mathbb F}_{2,m}) = \\sqrt{(m-2)/m}$, where ${\\mathbb F}_{2,m}$ is the free step two Carnot group of rank $m$, we conjecture that $δ({\\mathbb G}) \\le \\sqrt{(m-2)/m}$ for all step two rank $m$ groups.\n\nThe H-type deviation, $δ({\\mathbb G})$, of a step two Carnot group ${\\mathbb G}$ quantifies the extent to which ${\\mathbb G}$ deviates from the geometrically and algebraically tractable class of Heisenberg-type (H-type) groups. In an earlier paper, the author defined this notion and used it to provide new analytic characterizations for the class of H-type groups. In addition, a quantitative conjecture relating the H-type deviation to the behavior of the $\\infty$-Laplacian of Folland's fundamental solution for the $2$-Laplacian was formulated; an affirmative answer to this conjecture would imply that all step two polarizable groups are of H-type. In this paper, we elucidate further properties of the H-type deviation. First, we show that $0\\le δ({\\mathbb G}) \\le 1$ for all step two Carnot groups ${\\mathbb G}$. Recalling that $δ({\\mathbb F}_{2,m}) = \\sqrt{(m-2)/m}$, where ${\\mathbb F}_{2,m}$ is the free step two Carnot group of rank $m$, we conjecture that $δ({\\mathbb G}) \\le \\sqrt{(m-2)/m}$ for all step two rank $m$ groups. We explicitly compute $δ({\\mathbb G})$ when ${\\mathbb G}$ is a product of Heisenberg groups …",
+  "lean": "theorem main : ∀ m k : ℕ, 2 ≤ m → 0 < k →\n    ∀ J : (Fin k → ℝ) →ₗ[ℝ] Mat m, Function.Injective J →\n    (∀ x i j, J x i j = -J x j i) →\n    deviation J ≤ Real.sqrt (((m : ℝ) - 2) / m)",
+  "solution": {
+    "problem_id": "arxiv-2312.06076",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241128",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-10T09:11:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:16:04Z"
+}

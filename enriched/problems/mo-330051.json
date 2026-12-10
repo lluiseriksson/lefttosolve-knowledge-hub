@@ -1,0 +1,37 @@
+{
+  "id": "mo-330051",
+  "title": "Is every compact smooth Riemannian manifold bilipschitz equivalent to a finite simplicial complex?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/330051",
+  "module": "OMAStatements.S_mo_330051",
+  "file": "statements/mo-330051.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330051.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a compact smooth Riemannian manifold. Then it admits a triangulation, i.e. a finite simplicial complex $K$ which is homeomorphic to $M$. Any such simplicial complex carries a natural metric - the path metric which concides with the usual metric on each simplex. Can we always choose $K$ so that with this path metric, it is bilipschitz equivalent to $M$ with the metric coming from its Riemannian structure?",
+  "lean": "theorem main :\n    ∀ {n : ℕ} (M : Type*) [EMetricSpace M]\n      [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold (𝓡 n) ∞ M]\n      [RiemannianBundle (fun x : M ↦ TangentSpace (𝓡 n) x)]\n      [IsContMDiffRiemannianBundle (𝓡 n) ∞ (EuclideanSpace ℝ (Fin n))\n        (fun x : M ↦ TangentSpace (𝓡 n) x)]\n      [IsRiemannianManifold (𝓡 n) M] [CompactSpace M],\n    ∃ (m : ℕ) (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin m))),\n      K.faces.Finite ∧\n      (∀ s ∈ K.faces, ∀ a ∈ s, ∀ b ∈ s, a ≠ b → dist a b = 1) ∧\n      ∃ (f : M ≃ₜ K.space) (C : ℝ≥0), 1 ≤ C ∧\n        ∀ x y : M,\n          simplexPathEDist K (f x) (f y) ≤ (C : ℝ≥0∞) * edist x y ∧\n          edist x y ≤ (C : ℝ≥0∞) * simplexPathEDist K (f x) (f y)",
+  "solution": {
+    "problem_id": "mo-330051",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/36205#proofs/mo-330051.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T08:51:23.913383+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:15:47Z"
+}

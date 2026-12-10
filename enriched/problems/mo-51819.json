@@ -1,0 +1,36 @@
+{
+  "id": "mo-51819",
+  "title": "Can lattice join be an element of residuated pair?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/51819",
+  "module": "OMAStatements.S_mo_51819",
+  "file": "statements/mo-51819.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-51819.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a classic (not Residuated) lattice, with standard definition of partial order via lattice join and meet operations, is it possible to satisfy Galois equivalence\n$$\n (x \\vee y) < z \\;\\Longleftrightarrow\\; x < (y / z).\n$$\nfor some binary operation $/$ ?\n\nEdit: One way to answer this is putting lattice axioms together with Galois condition into something like Mace4. Then finite model search reveals that lattice join $\\vee$ appears to have no adjoints, while meet $\\wedge$ has. The question is more subtle, however: is there adjoint for lattice meet operation in any lattice model?",
+  "lean": "theorem main :\n    (∀ (L : Type*) [Lattice L] (r : L → L → L),\n      (∀ x y z : L, x ⊔ y ≤ z ↔ x ≤ r y z) → Subsingleton L) ∧\n    (∃ r : Prop → Prop → Prop, ∀ x y z : Prop, x ⊓ y ≤ z ↔ x ≤ r y z) ∧\n    (¬ ∃ r : ℕ → ℕ → ℕ, ∀ x y z : ℕ, x ⊓ y ≤ z ↔ x ≤ r y z)",
+  "solution": {
+    "problem_id": "mo-51819",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241123",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T09:07:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:16:27Z"
+}

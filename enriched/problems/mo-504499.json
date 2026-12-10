@@ -1,0 +1,37 @@
+{
+  "id": "mo-504499",
+  "title": "On a conjecture of A. Shalev",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/504499",
+  "module": "OMAStatements.S_mo_504499",
+  "file": "statements/mo-504499.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504499.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\GL{GL}\\DeclareMathOperator\\SL{SL}$Let $p$ be a prime number, $G$ a pro-$p$ group, and $m$ a positive integer. We say that $H(G,m)$ holds if there is a function of $m$ that is an upper bound for the derived length of every finite quotient of $G$ that admits a fixed-point-free automorphism of order $m$. It is conjectured that $H(G,m)$ holds for all pro-$p$ groups $G$ and all $m$, cf. [Shalev, A., 1995. Finite p-groups. In Finite and locally finite groups. Proceedings of the NATO Advanced Study Institute held in Istanbul, Turkey, 14-27 August 1994. Kluwer Academic Publishers, pp. 401–450.]\n\nI know that it is true in the following cases.\n\n• $m$ is prime or $m=4$ for any $G$.\n\n• Any $m$, and the rank of the finite quotient groups of $G$ is bounded, cf. [A. Shalev, On almost fixed point free automorphisms, J. Algebra 157 (1993), 271-282.] For example, it is the case if $G=\\ker(\\GL_n(\\mathbb{Z}_{p})\\to \\GL_{n}(\\mathbb{F}_{p}))$ for $p\\geq 3,n\\geq 2$ where $\\mathbb{Z}_{p}$ denotes the ring of $p$-adic integers and $\\mathbb{F}_{p}$ denotes the finite field of order $p$.\n\nMy question is the following:\n\nIf $n\\geq 2,p\\geq 3$ and $G=\\ker(\\SL_{n}(\\mathbb{F}_{p}[[T]])\\to\n> …",
+  "lean": "theorem main :\n    ∀ p n : ℕ, p.Prime → 3 ≤ p → 2 ≤ n → ∀ m : ℕ, 1 ≤ m →\n      ∃ c : ℕ, ∀ (k : ℕ) (N : Subgroup (cong p n 1)) [N.Normal],\n        (cong p n k).subgroupOf (cong p n 1) ≤ N →\n        ∀ φ : MulAut (cong p n 1 ⧸ N), orderOf φ = m → (∀ x, φ x = x → x = 1) →\n          derivedSeries (cong p n 1 ⧸ N) c = ⊥",
+  "solution": {
+    "problem_id": "mo-504499",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241075",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T09:07:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:16:44Z"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "arxiv-2011.07386",
+  "title": "Modeling Random Walks to Infinity on Primes in $\\mathbb{Z}[\\sqrt{2}]$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2011.07386",
+  "module": "OMAStatements.S_arxiv_2011_07386",
+  "file": "statements/arxiv-2011.07386.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2011.07386.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Lastly, we perform a few moat calculations to show that the longest walk is likely to stay close to the asymptotes; hence, we conjecture that there is no walk to infinity on $\\mathbb{Z}[\\sqrt{2}]$ primes with steps of bounded length.\n\nAn interesting question, known as the Gaussian moat problem, asks whether it is possible to walk to infinity on Gaussian primes with steps of bounded length. Our work examines a similar situation in the real quadratic integer ring $\\mathbb{Z}[\\sqrt{2}]$ whose primes cluster near the asymptotes $y = \\pm x/\\sqrt{2}$ as compared to Gaussian primes, which cluster near the origin. We construct a probabilistic model of primes in $\\mathbb{Z}[\\sqrt{2}]$ by applying the prime number theorem and a combinatorial theorem for counting the number of lattice points whose absolute values of their norms are at most $r^2$. We then prove that it is impossible to walk to infinity if the walk remains within some bounded distance from the asymptotes. Lastly, we perform a few moat calculations to show that the longest walk is likely to stay close to the asymptotes; hence, we conjecture that there is no walk to infinity on $\\mathbb{Z}[\\sqrt{2}]$ primes with steps of bounded length.",
+  "lean": "theorem main : ∀ k : ℕ, ¬ ∃ s : ℕ → ℤ√2, Function.Injective s ∧ (∀ n, Prime (s n)) ∧\n    ∀ n, dist2 (s (n + 1)) (s n) ≤ (k : ℤ) ^ 2",
+  "solution": {
+    "problem_id": "arxiv-2011.07386",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240949",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T08:57:47.987898+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "arxiv-2011.07386.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 19,
+      "statement_preview": "∀ k : ℕ, ∃ (P : Finset (ℕ × ℤ)) (L : ℕ),\n    (∀ e ∈ P, e.1.Prime ∧ (e.1 : ℤ) ∣ e.2^2 - 2) ∧\n    ∀ s : ℕ → ℤ√2, Function.Injective s →\n      (∀ n, dist2 (s (n+1)) (s n) ≤ (k:ℤ)^2) →\n      ∃ n ≤ L, ∃ e ∈ P, (e.1 : ℤ) ∣ (s n).re + e.2*(s n).im"
+    },
+    {
+      "id": "arxiv-2011.07386.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 19,
+      "statement_preview": "∀ (z : ℤ√2) (p : ℕ) (r : ℤ), Prime z → p.Prime →\n    (p : ℤ) ∣ r^2-2 → (p : ℤ) ∣ z.re + r*z.im → z.norm.natAbs ≤ p^2"
+    },
+    {
+      "id": "arxiv-2011.07386.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 19,
+      "statement_preview": "∀ H M : ℕ, {z : ℤ√2 | z.norm.natAbs ≤ H ∧ ∃ w : ℤ√2, w ≠ z ∧\n    w.norm.natAbs ≤ H ∧ dist2 w z ≤ (M:ℤ)^2}.Finite"
+    }
+  ],
+  "enriched_utc": "2026-12-10T09:16:09Z"
+}

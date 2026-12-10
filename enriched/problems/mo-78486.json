@@ -1,0 +1,37 @@
+{
+  "id": "mo-78486",
+  "title": "Maximal set on hypersphere that does not contain pairs of orthogonal vectors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/78486",
+  "module": "OMAStatements.S_mo_78486",
+  "file": "statements/mo-78486.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-78486.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let R be a region on a hypersphere. Each point A of the hypersphere \nis associated with a vector pointing to A and with origin at\nthe centre of the hypersphere. So let me identify each point with a\nvector. I have the constraint that every pair of vectors in R is \nnot orthogonal. What is the maximal region R satisfying this\nconstraint? I guess that this region, up to rotations, is given\nby two opposite hypercones with 90 degrees angular aperture. This\nis intuitive, but the proof is not so simple to me.",
+  "lean": "theorem main : ∀ k : ℕ, 2 ≤ k →\n    ∀ A : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin (k + 1))) 1), MeasurableSet A →\n      (∀ x ∈ A, ∀ y ∈ A, ∑ i, (x : EuclideanSpace ℝ (Fin (k + 1))) i *\n        (y : EuclideanSpace ℝ (Fin (k + 1))) i ≠ 0) →\n      σ k A ≤ σ k (doubleCap k)",
+  "solution": {
+    "problem_id": "mo-78486",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241055",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T09:11:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:16:20Z"
+}

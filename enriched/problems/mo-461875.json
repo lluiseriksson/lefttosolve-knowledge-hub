@@ -1,0 +1,36 @@
+{
+  "id": "mo-461875",
+  "title": "Can we extend \"every finite lattice is a sublattice of partitions of a finite set\" to linear and/or finitary lattices?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/461875",
+  "module": "OMAStatements.S_mo_461875",
+  "file": "statements/mo-461875.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-461875.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Pudlák and Tůma https://link.springer.com/article/10.1007/BF02482893 proved that every finite lattice can be\nembedded as a sublattice of the partition lattice of a finite set.\nCan this be generalized in either of the following ways, or preferably both\ntogether?\n\n• If the finite lattice $L$ can be represented linearly as partitions\nof some set, can the embedding into the partition lattice of a finite set\n$B$ always be chosen to be linear? (Here, \"linear\" means that the\nrepresenting partitions commute with each other, in that if $x, y,\nz \\in B$ and $x \\equiv y$ in representative $\\phi(a)$ and $y\n\\equiv z$ in representative $\\phi(b)$, then there exists $y^\\prime \\in B$,\n$x \\equiv y^\\prime$ in $\\phi(b)$, and $y^\\prime\n\\equiv z$ in $\\phi(a)$. This is a strong condition on\n$L$, including that it is Arguesian.)\n\n• Relax the condition on $L$ from finite to finitary, that is,\nevery principal (lower) ideal is finite. Clearly $L$ as a whole cannot be\nrepresented by partitions of any finite set $B$. But can we require\nthat given any principal ideal $[\\hat{0}, x]$ of $L$, restricting the\nrepresentation to the ideal makes it \"quasi-finite\" in some suitable\nsense? I think the natural requirement …",
+  "lean": "theorem main :\n    ∀ (L : Type) [Lattice L] [Finite L],\n      (∃ (X : Type) (φ : L → Setoid X), IsLinearRep φ) →\n      ∃ (B : Type) (_ : Finite B) (ψ : L → Setoid B), IsLinearRep ψ",
+  "solution": {
+    "problem_id": "mo-461875",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241032",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T09:11:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:16:17Z"
+}

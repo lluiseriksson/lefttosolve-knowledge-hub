@@ -1,0 +1,36 @@
+{
+  "id": "mo-100361",
+  "title": "A question about automorphisms of $II_1$ factors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/100361",
+  "module": "OMAStatements.S_mo_100361",
+  "file": "statements/mo-100361.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-100361.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When one studies automorphisms of $II_1$ factors, one usually looks at the point norm topology - It is a well known result of Effros that if a $II_1$ factor $\\mathcal{M}$ does not have property $\\Gamma$, then Inn($\\mathcal{M}$) is closed in Aut($\\mathcal{M})$. The converse is also true : If Inn($\\mathcal{M}$) is closed in Aut($\\mathcal{M})$ in the point norm topology, then $\\mathcal{M}$ does not have property $\\Gamma$. \n\nHas anyone studied the topology of pointwise SOT(equivalent to pointwise 2-norm) convergence? Formally, a net of automorphisms $\\alpha_{\\beta}$ converges to the automorphism $\\alpha$ if for every $x$ in $\\mathcal{M}$, $||\\alpha(x) - \\alpha_{\\beta}(x)||_2 \\rightarrow 0$.\n\nIs is known, for instance, whether the inner automorphisms are always dense in Aut($\\mathcal{M}$) in this topology? \n\nEdit: Jesse Peterson is right - I was confusing topologies. Also, the statement that Inner automorphisms are closed in the point 2 - norm topology on Aut(M) $\\Leftrightarrow $ The $II_1$ factor does not have property $\\Gamma$ is theorem XIX.3.8 in Takesaki III. I thought it was due to Effros, but Takesaki does not give a reference.",
+  "lean": "theorem main :\n    ∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n      (M : VonNeumannAlgebra H), IsTypeII₁ M →\n      ∀ (α : M.toStarSubalgebra ≃⋆ₐ[ℂ] M.toStarSubalgebra)\n        (F : Finset M.toStarSubalgebra) (V : Finset H) (ε : ℝ),\n        0 < ε → ∃ u : unitary M.toStarSubalgebra,\n          ∀ x ∈ F, ∀ ξ ∈ V,\n            ‖((α x : H →L[ℂ] H) -\n              (((u : M.toStarSubalgebra) * x * star (u : M.toStarSubalgebra)) :\n                H →L[ℂ] H)) ξ‖ < ε",
+  "solution": {
+    "problem_id": "mo-100361",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241052",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T09:11:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:16:40Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-265658",
+  "title": "An inequality on graph with blocks",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/265658",
+  "module": "OMAStatements.S_mo_265658",
+  "file": "statements/mo-265658.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-265658.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a graph $G$, a block is a maximal subgraph which has no cut-vertex or articulation vertex. For example in the given figure there are four blocks; these are induced subgraphs on vertex sets $B_1=\\{v_1,v_2,v_3\\},\\ B_2=\\{v_3,v_4\\},\\ B_3=\\{v_3,v_6,v_5, v_7\\}, \\ B_4=\\{v_7,v_8,v_9\\}$. \n\nLet graph $G$ has $n$ vertices, and there are $k$ number of blocks $B_1, B_2, \\dots, B_k$ having $n_1,n_2,\\dots n_k$ number of vertices, respectively. Then, the following relation holds\n$$n=\\sum_{i=1}^{k}(n_i-1)+1.$$ \nNow, I have following two questions. \n\n• Let the blocks $B_1, B_2, \\dots, B_k$ have $t_1, t_2, \\dots, t_k$ number of cut-vertices of $G$, respectively. Then what can be a relation between $n, ~ n_i$, and $t_i$.\n\n• For which combinations of $n_i$, and $t_i$ the following inequality is true.\n$$\\sum_{i=1}^{k}2^{t_i}(n_i-t_i)^{2.81}< n^{2.81}.$$\n\nSolution of any of above two problems is welcome.",
+  "lean": "theorem main : ∀ n k : ℕ, 0 < n → 0 < k → ∀ size cuts : Fin k → ℕ,\n    realized n k size cuts ↔\n      n = 1 + ∑ i, (size i - 1) ∧\n      ((k = 1 ∧ ∀ i, 1 ≤ size i ∧ cuts i = 0) ∨\n       (2 ≤ k ∧ (∀ i, 2 ≤ size i ∧ 1 ≤ cuts i ∧ cuts i ≤ size i) ∧\n        1 + ∑ i, (cuts i - 1) ≤ k - 1))",
+  "solution": {
+    "problem_id": "mo-265658",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240978",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T08:57:47.702552+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:16:00Z"
+}

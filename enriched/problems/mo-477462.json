@@ -1,0 +1,36 @@
+{
+  "id": "mo-477462",
+  "title": "Continuous maps between Peano continua",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/477462",
+  "module": "OMAStatements.S_mo_477462",
+  "file": "statements/mo-477462.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-477462.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A Peano continuum is a compact connected metrizable space which is locally connected. It is called nondegenerate if it has more than one point.\nDenote by $C(X,Y)$ the space of all continuous maps from $X$ to $Y$. By the Hahn-Mazurkiewicz theorem, every Peano continuum is a continuous image of $I=[0,1]$. Also, e.g. by the classical result, that every separable metrizable space can be embedded to the Hilbert cube $I^\\omega$, it follows, that every nondegenerate Peano continuum can be continuously mapped onto $I$. Using that we can deduce that for nondegenerate Peano continua $X, Y$, the spaces $C(X, I)$ and $C(I, Y)$ are quite rich and consequently the space $C(X,Y)$ (considered with the uniform topology) is quite rich. However, I do not know the answer to the following question.\n\nQuestions: Are the following conditions true for all nondegenerate Peano continua $X, Y$?\n\n• The point $id\\in C(X,X)$ is not isolated.\n\n• The space $C(X,Y)$ does not contain an isolated point.\n\n• $\\forall f\\in C(X,Y)\\quad \\forall \\varepsilon>0\\quad \\exists g\\in C(X,Y):$\n\\begin{align*} |g-f|<\\varepsilon\\quad \\And\\quad g \\text{ is locally constant on a dense open set}.\n\\end{align*}\n\nNote: A map $g\\in C(X,Y)$ …",
+  "lean": "theorem main :\n    ∀ (X : Type) (t : TopologicalSpace X),\n      @IsPeanoContinuum X t → Nontrivial X →\n        ∀ (Y : Type) (tY : TopologicalSpace Y),\n          @IsPeanoContinuum Y tY → Nontrivial Y →\n            (∀ f : @ContinuousMap X Y t tY, ¬ @IsolatedMap X Y t tY f) ∧\n              ¬ @IsolatedMap X X t t (@ContinuousMap.id X t)",
+  "solution": {
+    "problem_id": "mo-477462",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241040",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T09:11:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:16:18Z"
+}

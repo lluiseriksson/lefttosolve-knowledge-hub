@@ -1,0 +1,36 @@
+{
+  "id": "mo-428494",
+  "title": "Extrema of real analytic Eisenstein series and more general modular functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/428494",
+  "module": "OMAStatements.S_mo_428494",
+  "file": "statements/mo-428494.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-428494.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The real analytic Eisenstein series defined by the Poincare sum\n\n$$E(s,z)=\\sum_{(m,n)\\neq (0,0)} {y^s\\over |mz+n|^{2s}}$$\n\nfor $z\\in{\\mathbb H}$ and ${\\rm Re}(s)>1$ is a manifestly $SL(2,{\\mathbb Z})$ invariant modular function. It has a meromorphic continuation in $s$ but we will not need it for now.\n\nThe questions are about the local and global extrema of $E(s,z)$ on the fundamental domain of $SL(2,\\mathbb{Z})$. We restrict to the case of $s\\in\\mathbb{R}$ and $s>1$ for now. Let us start with two observations.\n\nO1: It is clear that the points $z=i$ and $z=e^{\\pi i\\over 3}$ are local extrema of $E(s,z)$. This is because these points are preserved by finite order subgroups of $SL(2,\\mathbb{Z})$ and so the derivatives in $z$ vanish at these points.\n\nO2: Numerically, it appears that $z=i$ and $z=e^{\\pi i\\over 3}$ are the only local extrema of $E(s,z)$ in the fundamental domain. Furthermore $z=i$ is a saddle point whereas $z=e^{\\pi i \\over 3}$ is the global minimum.\n\nHere are the questions:\n\nQ1: Is the observation O2 above actually true (known)? In other words, are $z=i$ and $z=e^{\\pi i/3}$ the only two extrema for $E(s,z)$ with $s\\in \\mathbb{R}$ and $s>1$? Furthermore $z=i$ is always …",
+  "lean": "theorem main :\n    ∀ s : ℝ, 1 < s →\n      (∀ z : ℂ, 0 < z.im → fderiv ℝ (E s) z = 0 →\n        SLEquiv z Complex.I ∨ SLEquiv z rho) ∧\n      (fderiv ℝ (E s) Complex.I = 0 ∧ ¬ IsLocalMin (E s) Complex.I ∧\n        ¬ IsLocalMax (E s) Complex.I) ∧\n      (∀ z : ℂ, 0 < z.im → E s rho ≤ E s z)",
+  "solution": {
+    "problem_id": "mo-428494",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241074",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T09:07:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:16:31Z"
+}

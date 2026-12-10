@@ -1,0 +1,36 @@
+{
+  "id": "mo-377377",
+  "title": "Can geometric point counting detect prime powers?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/377377",
+  "module": "OMAStatements.S_mo_377377",
+  "file": "statements/mo-377377.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377377.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's call a polynomial $P(x)\\in \\mathbb Z[x]$ realizable if there exists some polynomial-count scheme $X$ over $\\mathbb Z$ that satisfies $|X(\\mathbb F_q)|=P(q)$, for all prime powers $q$.\n\nSuppose $n$ is a positive integer that is not a prime power. Can one always find a realizable polynomial that satisfies $P(n)<0$?",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n → ¬ IsPrimePow n →\n    ∃ P : Polynomial ℤ, Realizable P ∧ P.eval (n : ℤ) < 0",
+  "solution": {
+    "problem_id": "mo-377377",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "The Council",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241000",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T09:11:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:15:52Z"
+}
