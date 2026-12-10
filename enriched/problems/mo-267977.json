@@ -1,0 +1,36 @@
+{
+  "id": "mo-267977",
+  "title": "Values attained by the coheight of $(H \\setminus H^\\times)^k$ as a function of $H$ and $k$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/267977",
+  "module": "OMAStatements.S_mo_267977",
+  "file": "statements/mo-267977.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-267977.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Edit (Apr 24, 2017). I'm updating this post in the light of the latest developments of a related thread.\n\nLet $H$ be a multiplicatively written, commutative monoid, and set $M := H \\setminus H^\\times$, where $H^\\times$ is the group of units of $H$. Note that $M$ is an ideal of $H$ if and only if $H$ is Dedekind-finite, because $MH \\ne H$ if and only if $xy \\in H^\\times$ for some $x \\in H \\setminus H^\\times$ and $y \\in H$, and we can use an observation of Benjamin Steinberg to conclude. Moreover, the following are equivalent:\n\n• $M$ is an ideal of $H$.\n\n• $M$ is a prime ideal of $H$.\n\n• $M$ is the maximum element of the poset of proper ideals of $H$ ordered by $\\subseteq$.\n\nGiven $k \\in \\mathbf N^+$, we denote by $\\mu_k(H)$ the supremum of all $n \\in \\mathbf N^+$ for which there exist prime ideals $\\mathfrak p_1, \\ldots, \\mathfrak p_n$ of $H$ such that $\\mathfrak p_{i-1} \\subsetneq \\mathfrak p_i$ for each $i \\in [\\![1, n]\\!]$, where $\\sup \\emptyset := 0$ and $\\mathfrak p_0 := M^k := \\{x_1 \\cdots x_k: x_1, \\ldots, x_k \\in M\\}$. To wrap it in buzzwords, $\\mu_k(H)$ is the coheight of $M^k$ relative to the fundamental ideal system of $H$. \n\nWe get from elsewhere and a trivial induction …",
+  "lean": "theorem main :\n    ∀ (H : Type*) [Monoid H], ∀ (k : ℕ), 0 < k → mu H k ≤ 1",
+  "solution": {
+    "problem_id": "mo-267977",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242726",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T13:35:44.959162+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:49:17Z"
+}

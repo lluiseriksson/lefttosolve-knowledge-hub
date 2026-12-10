@@ -1,0 +1,36 @@
+{
+  "id": "mo-203006",
+  "title": "Push-forward of sum of two maps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/203006",
+  "module": "OMAStatements.S_mo_203006",
+  "file": "statements/mo-203006.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-203006.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X=R^n$ and $Y=R^m$ be two Euclidean spaces with $m<n$. Let $\\varphi$ and $\\phi$ are two smooth maps from $X$ to $Y$, and $\\mu$ a probability measure on $X$. Is there any relationship between $(\\varphi+\\phi)_\\#\\mu$ with $\\varphi_\\#\\mu$ and $\\phi_\\#\\mu$ (where $\\#$ denotes the push-forward of a measure)?",
+  "lean": "theorem main :\n    (∀ (n m : ℕ), m < n → ∀ (μ : Measure (Coordinates n)) [IsProbabilityMeasure μ]\n      (f g : Coordinates n → Coordinates m), ContDiff ℝ ⊤ f → ContDiff ℝ ⊤ g →\n      let joint := μ.map (fun x => (f x, g x))\n      joint.map Prod.fst = μ.map f ∧ joint.map Prod.snd = μ.map g ∧\n        joint.map (fun z => z.1 + z.2) = μ.map (fun x => f x + g x)) ∧\n    (∃ (μ : Measure (Coordinates 2)) (f g h : Coordinates 2 → ℝ),\n      IsProbabilityMeasure μ ∧ ContDiff ℝ ⊤ f ∧ ContDiff ℝ ⊤ g ∧ ContDiff ℝ ⊤ h ∧\n        μ.map g = μ.map h ∧ μ.map (fun x => f x + g x) ≠ μ.map (fun x => f x + h x))",
+  "solution": {
+    "problem_id": "mo-203006",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242792",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T13:35:40.435996+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:49:16Z"
+}

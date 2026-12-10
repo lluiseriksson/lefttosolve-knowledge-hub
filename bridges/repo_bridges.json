@@ -1,14 +1,179 @@
 {
-  "updated_utc": "2026-12-10T13:38:43Z",
-  "cycle": 606,
-  "count": 15879,
+  "updated_utc": "2026-12-10T13:51:49Z",
+  "cycle": 607,
+  "count": 15885,
   "items": [
+    {
+      "problem_id": "CongruentNumber.Tunnell_odd_converse.R1.H2.R1.H1",
+      "title": "Step H1 of CongruentNumber.Tunnell_odd_converse.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-10T13:42:15.035325+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/175055#proofs/CongruentNumber.Tunnell_odd_converse.R1.H2.R1.H1.lean",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_CongruentNumber_Tunnell_odd_converse_R1_H2_R1",
+      "proofFile": "proofs/CongruentNumber.Tunnell_odd_converse.R1.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "affine-subspace-odd-half-barrier",
+        "clifford-odd-spectral-localiser",
+        "hunter-conjecture-continuous-measure-odd-n",
+        "odd-approximate-hadamard-lfunc"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "mo-267977",
+      "title": "Values attained by the coheight of $(H \\setminus H^\\times)^k$ as a function of $H$ and $k$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T13:35:44.959162+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242726",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_267977",
+      "proofFile": "proofs/mo-267977.lean",
+      "lean_preview": "theorem main :\n    ∀ (H : Type*) [Monoid H], ∀ (k : ℕ), 0 < k → mu H k ≤ 1",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ideal",
+        "monoid",
+        "prime"
+      ],
+      "matched_repos": [
+        "jrs-antidistinguishability-all-n",
+        "all-h-additive-bases-subordinator",
+        "affine-subspace-exact-q7",
+        "affine-subspace-exact-q8",
+        "all-r-bollobas-nikiforov-mehler",
+        "all-r-lorentz-kkt-hamming-turan"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "oeis-a069003.R2.H1.R1.H3",
+      "title": "Step H3 of oeis-a069003.R2.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-10T13:35:43.554536+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242731",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a069003_R2_H1_R1",
+      "proofFile": "proofs/oeis-a069003.R2.H1.R1.H3.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "opg-linial-berge-path-partition-duality.R2.H2",
+      "title": "Step H2 of Linial-Berge path partition duality",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-10T13:35:42.119122+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242727",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_opg_linial_berge_path_partition_duality_R2",
+      "proofFile": "proofs/opg-linial-berge-path-partition-duality.R2.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "graph",
+        "linial"
+      ],
+      "matched_repos": [
+        "autoconvolution-c1a-moment-duality",
+        "barba-ehlich-wojtas-orthogonal-l1-l4-duality",
+        "d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix",
+        "jellium-laguerre-spectral-duality",
+        "graph-operator-snf-duality-v2",
+        "jsp-000935-euclidean-partition"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 61
+    },
+    {
+      "problem_id": "mo-203006",
+      "title": "Push-forward of sum of two maps",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T13:35:40.435996+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242792",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_203006",
+      "proofFile": "proofs/mo-203006.lean",
+      "lean_preview": "theorem main :\n    (∀ (n m : ℕ), m < n → ∀ (μ : Measure (Coordinates n)) [IsProbabilityMeasure μ]\n      (f g : Coordinates n → Coordinates m), ContDiff ℝ ⊤ f → ContDiff ℝ ⊤ g →\n      let joint := μ.map (fun x => (f x, g x))\n      joint.map Prod.fst = μ.map f ∧ joint.map Prod.snd = μ.map g ∧\n        ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "direct-sum-spectral-fanout-memory-v2",
+        "hunter-conjecture-continuous-measure-odd-n",
+        "iterated-sum-product-dimension-v2",
+        "plucker-grassmannian-exterior-square-two-qubit-magic",
+        "turan-power-sum-c42"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
+      "problem_id": "oeis-a069003.R2.H1.R1.H2",
+      "title": "Step H2 of oeis-a069003.R2.H1",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-10T13:35:39.179545+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242729",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a069003_R2_H1_R1",
+      "proofFile": "proofs/oeis-a069003.R2.H1.R1.H2.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 25
+    },
     {
       "problem_id": "mo-472235",
       "title": "Explicit proof that $\\mathbb{k}[x]/(x^n)$ is not derived discrete",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-10T13:31:46.000Z",
+      "created_at": "2026-12-10T13:31:50.602321+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242781",
       "fields": [
         "Logic & Foundations",
@@ -37,11 +202,39 @@
       "priority_score": 105
     },
     {
+      "problem_id": "mo-177223",
+      "title": "Borel class of a set of measures",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T13:31:48.431874+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242769",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_177223",
+      "proofFile": "proofs/mo-177223.lean",
+      "lean_preview": "theorem main : ∀ (K 𝕜 : Type) [TopologicalSpace K] [CompactSpace K] [T2Space K] [RCLike 𝕜]\n    (F : Set K), IsCompact F → ∀ ε : ℝ, 0 < ε →\n    @MeasurableSet (Ball K 𝕜) (borel _) {L | openVariation L Set.univ - openVariation L Fᶜ < ε}",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "continuous-delay-quantized-passive-memory-v2",
+        "d4-ym-oa4-isotropic-clover-topology-and-bpst-instanton",
+        "downward-closed-delegation-certificates-v2",
+        "exact-threshold-ball-szarek",
+        "hunter-conjecture-continuous-measure-odd-n",
+        "jsp-000710-weak-sunflower"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
       "problem_id": "mo-459972",
       "title": "Invariant factors and commuting matrices over a discrete valuation ring",
       "outcome": "pending",
       "polarity": "disproof",
-      "created_at": "2026-12-10T13:31:45.000Z",
+      "created_at": "2026-12-10T13:31:48.309852+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242712",
       "fields": [
         "Number Theory",
@@ -74,39 +267,41 @@
       "priority_score": 123
     },
     {
-      "problem_id": "mo-177223",
-      "title": "Borel class of a set of measures",
-      "outcome": "pending",
+      "problem_id": "Erdos1020.erdos_1020.R1.H2.R1.H2.R1.H1",
+      "title": "Step H1 of Erdos1020.erdos_1020.R1.H2.R1.H2",
+      "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-12-10T13:31:45.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242769",
-      "fields": [
-        "Uncategorised"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_177223",
-      "proofFile": "proofs/mo-177223.lean",
-      "lean_preview": "theorem main : ∀ (K 𝕜 : Type) [TopologicalSpace K] [CompactSpace K] [T2Space K] [RCLike 𝕜]\n    (F : Set K), IsCompact F → ∀ ε : ℝ, 0 < ε →\n    @MeasurableSet (Ball K 𝕜) (borel _) {L | openVariation L Set.univ - openVariation L Fᶜ < ε}",
+      "created_at": "2026-12-10T13:31:47.711206+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242705",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_Erdos1020_erdos_1020_R1_H2_R1_H2_R1",
+      "proofFile": "proofs/Erdos1020.erdos_1020.R1.H2.R1.H2.R1.H1.lean",
+      "lean_preview": "",
       "open_steps_remaining": [],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [
-        "continuous-delay-quantized-passive-memory-v2",
-        "d4-ym-oa4-isotropic-clover-topology-and-bpst-instanton",
-        "downward-closed-delegation-certificates-v2",
-        "exact-threshold-ball-szarek",
-        "hunter-conjecture-continuous-measure-odd-n",
-        "jsp-000710-weak-sunflower"
+      "domains": [
+        "erdos_combinatorics_graphs"
       ],
-      "top_repo_score": 5,
-      "priority_score": 78
+      "matched_keywords": [
+        "erdos"
+      ],
+      "matched_repos": [
+        "erdos-911-size-ramsey-barriers",
+        "jsp-000419-random-poly-max",
+        "erdos-101-four-collinear-barriers",
+        "erdos-1053-multiperfect-smoothness-barriers",
+        "erdos-1056-factorial-congruences",
+        "erdos-107-happy-ending-chirotope-barriers"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 49
     },
     {
       "problem_id": "arxiv-2606.27063",
       "title": "Brick infinite algebras admit infinitely many non-$τ$-rigid bricks",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-10T13:31:43.000Z",
+      "created_at": "2026-12-10T13:31:46.859927+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242773",
       "fields": [
         "Group Theory"
@@ -141,7 +336,7 @@
       "title": "Contractibility of the pseudo-boundary of the Hilbert cube",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-10T13:31:43.000Z",
+      "created_at": "2026-12-10T13:31:46.579887+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242783",
       "fields": [
         "General Topology"
@@ -169,11 +364,43 @@
       "priority_score": 102
     },
     {
+      "problem_id": "mo-143909",
+      "title": "Finitely generated subgroups are cyclic, and a generalization",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T13:31:44.335608+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242790",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_143909",
+      "proofFile": "proofs/mo-143909.lean",
+      "lean_preview": "theorem main : ∀ (G : Type*) [Group G],\n    ((∀ a b : G, ∃ c : G, ∃ n m : ℤ, a = c ^ n ∧ b = c ^ m) → ∀ a b : G, a * b = b * a) ∧\n    ((∀ a b : G, ∃ c : G, ∃ n m : ℤ, a = c ^ n ∧ b = c ^ m) ↔\n      ∀ H : Subgroup G, H.FG → IsCyclic H)",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "ym-high-conc-lsi-lie-groups-nc4",
+        "classical-lie-gauge-matching-chasm",
+        "jrs-antidistinguishability-all-n",
+        "all-h-additive-bases-subordinator",
+        "all-r-bollobas-nikiforov-mehler",
+        "all-r-lorentz-kkt-hamming-turan"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
       "problem_id": "TotalColoringConjecture.total_coloring_conjecture.variants.molloy_reed.R2.H2.R3.H2",
       "title": "Step H2 of TotalColoringConjecture.total_coloring_conjecture.variants.molloy_reed.R2.H2",
       "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-12-10T13:31:43.000Z",
+      "created_at": "2026-12-10T13:31:44.113724+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242692",
       "fields": [],
       "difficulty": null,
@@ -200,41 +427,11 @@
       "priority_score": 61
     },
     {
-      "problem_id": "Erdos1020.erdos_1020.R1.H2.R1.H2.R1.H1",
-      "title": "Step H1 of Erdos1020.erdos_1020.R1.H2.R1.H2",
-      "outcome": "step",
-      "polarity": "proof",
-      "created_at": "2026-12-10T13:31:43.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242705",
-      "fields": [],
-      "difficulty": null,
-      "module": "OMAReductions.R_Erdos1020_erdos_1020_R1_H2_R1_H2_R1",
-      "proofFile": "proofs/Erdos1020.erdos_1020.R1.H2.R1.H2.R1.H1.lean",
-      "lean_preview": "",
-      "open_steps_remaining": [],
-      "domains": [
-        "erdos_combinatorics_graphs"
-      ],
-      "matched_keywords": [
-        "erdos"
-      ],
-      "matched_repos": [
-        "erdos-911-size-ramsey-barriers",
-        "jsp-000419-random-poly-max",
-        "erdos-101-four-collinear-barriers",
-        "erdos-1053-multiperfect-smoothness-barriers",
-        "erdos-1056-factorial-congruences",
-        "erdos-107-happy-ending-chirotope-barriers"
-      ],
-      "top_repo_score": 8,
-      "priority_score": 49
-    },
-    {
       "problem_id": "mo-417050",
       "title": "Reduced Voronoi diagram",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-10T13:31:41.000Z",
+      "created_at": "2026-12-10T13:31:43.920918+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242730",
       "fields": [
         "Convex & Discrete Geometry"
@@ -268,7 +465,7 @@
       "title": "Step H2 of A101183: Number of times (>0) function f must be applied in A100800 to arrive at multiple of n, or 0 if multiple of n is never reached.",
       "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-12-10T13:31:41.000Z",
+      "created_at": "2026-12-10T13:31:43.846253+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242751",
       "fields": [],
       "difficulty": null,
@@ -283,43 +480,11 @@
       "priority_score": 10
     },
     {
-      "problem_id": "mo-143909",
-      "title": "Finitely generated subgroups are cyclic, and a generalization",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-10T13:31:40.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242790",
-      "fields": [
-        "Group Theory"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_143909",
-      "proofFile": "proofs/mo-143909.lean",
-      "lean_preview": "theorem main : ∀ (G : Type*) [Group G],\n    ((∀ a b : G, ∃ c : G, ∃ n m : ℤ, a = c ^ n ∧ b = c ^ m) → ∀ a b : G, a * b = b * a) ∧\n    ((∀ a b : G, ∃ c : G, ∃ n m : ℤ, a = c ^ n ∧ b = c ^ m) ↔\n      ∀ H : Subgroup G, H.FG → IsCyclic H)",
-      "open_steps_remaining": [],
-      "domains": [
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "group"
-      ],
-      "matched_repos": [
-        "ym-high-conc-lsi-lie-groups-nc4",
-        "classical-lie-gauge-matching-chasm",
-        "jrs-antidistinguishability-all-n",
-        "all-h-additive-bases-subordinator",
-        "all-r-bollobas-nikiforov-mehler",
-        "all-r-lorentz-kkt-hamming-turan"
-      ],
-      "top_repo_score": 8,
-      "priority_score": 102
-    },
-    {
       "problem_id": "oeis-a374030.R1.H1",
       "title": "Step H1 of A374030: Number of decompositions of 2n-1 into sums of a prime and a primitive practical number (A267124).",
       "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-12-10T13:31:40.000Z",
+      "created_at": "2026-12-10T13:31:43.82485+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242702",
       "fields": [],
       "difficulty": null,
@@ -345,7 +510,7 @@
       "title": "Step H1 of A401905: Least m >= 0 such that k/2^n is a fusible number for every k >= m.",
       "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-12-10T13:31:40.000Z",
+      "created_at": "2026-12-10T13:31:41.853359+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242733",
       "fields": [],
       "difficulty": null,
@@ -364,7 +529,7 @@
       "title": "Step H1 of oeis-a069003.R2.H1",
       "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-12-10T13:27:46.000Z",
+      "created_at": "2026-12-10T13:27:48.252496+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242725",
       "fields": [],
       "difficulty": null,
