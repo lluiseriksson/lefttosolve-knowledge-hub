@@ -1,0 +1,36 @@
+{
+  "id": "mo-355954",
+  "title": "Densest safe disk packing",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/355954",
+  "module": "OMAStatements.S_mo_355954",
+  "file": "statements/mo-355954.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355954.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Inspired by current regulations regarding the minimal distance to be kept among people to prevent spreading of the COVID-19 virus and the maximal number of people in a group that is not subjected to that distance-regulation, I'd like to ask the following:\n\ngiven \n\n• a minimal distance $R\\ \\gt\\ 0$ to be kept between individuals in a \"group\"\n\n• a maximal number $k$ of individuals that are not subjected to the minimal-distance rule for groups, i.e. for each individual there are maximally $k-1$ others that are closer than $R$.\n\nModeling the individuals as unit circles leads to the\n\nQuestion:\n\nhow many unit disks can be maximally packed in a square with sidelength $a=n*R$ under the constraint that for each disk the distance of the $k$-th nearest disk is at least $R$.",
+  "lean": "theorem main :\n    (∀ (R n : ℝ) (k : ℕ), 0 < R → 0 < n → 0 < k →\n      let a := n * R\n      IsGreatest {m : ℕ | ∃ s, SafePacking a R k s ∧ s.card = m} (maxSafePacking a R k) ∧\n      maxSafePacking a R k ≤ k * maxSafePacking a R 1 ∧\n      maxSafePacking a R k ≤ k * maxPointPacking (n - 2 / R) ∧\n      maxSafePacking a R k ≤ k * maxPointPacking n ∧\n      (maxSafePacking a R k : ℝ) * Real.pi ≤ a ^ 2 ∧\n      (a < 2 → maxSafePacking a R k = 0) ∧\n      (R ≤ 2 → maxSafePacking a R k = maxSafePacking a 2 1) ∧\n      (2 * (k : ℝ) ≤ a ∧ Real.sqrt 2 * (a - 2) < R → maxSafePacking a R k = k)) ∧\n    (∀ L : ℝ, 0 ≤ L →\n      IsGreatest {m : ℕ | ∃ c, PointPacking L c ∧ c.card = m} (maxPointPacking L) ∧\n      (Nat.floor L + 1) ^ 2 ≤ maxPointPacking L ∧\n      (maxPointPacking L : ℝ) * (Real.pi / 4) ≤ (L + 1) ^ 2) ∧\n    (∀ (n ε : ℝ) (k : ℕ), 0 < n → 0 < ε → ε < n → 0 < k →\n      ∃ R₀ : ℝ, 0 < R₀ ∧ ∀ R : ℝ, R₀ ≤ R →\n        k * maxPointPacking (n - ε) ≤ maxSafePacking (n * R) R k)",
+  "solution": {
+    "problem_id": "mo-355954",
+    "handle": "isaiahadams7",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239848",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T05:50:40.862519+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:06:39Z"
+}

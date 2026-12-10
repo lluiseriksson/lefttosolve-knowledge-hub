@@ -1,0 +1,36 @@
+{
+  "id": "mo-267607",
+  "title": "When is a 2D homogenous potential essentially self-adjoint? What about the potential $V(x,y)=x^4+y^4-\\lambda x^2y^2$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/267607",
+  "module": "OMAStatements.S_mo_267607",
+  "file": "statements/mo-267607.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-267607.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I consider the operator\n$$\n-\\Delta+V$$\nfor some potential $V(x)$ for $(x,y)\\in\\mathbb{R}^2$, as the closure of the corresponding operator on smooth compactly supported functions. If I assume that\n$$\nV(tx,ty)=t^4V(x,y)\n$$\nare there any criteria that make the operator non self-adjoint? For instance, if I take\n$$\nV(x,y)=x^4+y^4-\\lambda x^2y^2\n$$\nthen for $\\lambda\\leq 2$ the operator is self-adjoint but what happens for $\\lambda>2$? I'm thinking, is there some condition in terms of positivity at $\\infty$ in all directions that's equivalent to self adjointness?",
+  "lean": "theorem main : ∀ lam : ℝ,\n    ((∀ x y, 0 ≤ V lam x y) ↔ lam ≤ 2) ∧\n    (2 < lam → ∀ M : ℝ, ∃ x y, V lam x y < M)",
+  "solution": {
+    "problem_id": "mo-267607",
+    "handle": "shingokmg",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203951",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T22:51:17.249743+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:06:53Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-84224",
+  "title": "Multiple Transversal Pullback",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/84224",
+  "module": "OMAStatements.S_mo_84224",
+  "file": "statements/mo-84224.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-84224.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have three smooth manifolds $M_1$, $M_2$ and $N$ and two\nsmooth maps $f_1:M_1 \\rightarrow N$ and $f_2:M_2 \\rightarrow N$. Than an important and central construction in differential topology is the $transversal$ $pullback$ \n\n$$M_1 \\times_{f_1Nf_2} M_2 = \\\\lbrace\\left(x_1,x_2 \\right) \\in M_1 \\times M_2 |f_1(x_1)=f_2(x_2) \\rbrace$$\n\nA proof that it is a manifold goes like:\n\n$M_1 \\times_{f_1Nf_2} M_2 = (f_1 \\times f_2 )^{−1}(\\Delta)$, where $f_1 \\times f_2 : M_1 \\times M_2 \\rightarrow N \\times N$ and\nwhere $\\Delta$ is the diagonal of $N \\times N$ , and $f_1 \\times f_2$ is transversal to $\\Delta$ if and only if $f_1$ and $f_2$ are transversal.\n\n================================================================================\n\nNow the question is, can we extend this to multiple transversal pullbacks? For example a \"three times pullback\":\n\n$M_1 \\times_{f_1Nf_2} M_2 \\times_{f_2Nf_3} M_3 = \\lbrace \\left(x_1,x_2,x_3 \\right) \\in M_1 \\times M_2 \\times M_3 |f_1(x_1)=f_2(x_2); f_2(x_2)=f_3(x_3) \\rbrace$\n\nis this well defined as a smooth manifold and if yes how is it proofed?\n\nAnd is there another generalization to the $n$-times transversal pullback?",
+  "lean": "theorem main :\n    ∀ {E₁ E₂ E₃ F : Type*}\n    [NormedAddCommGroup E₁] [NormedSpace ℝ E₁] [FiniteDimensional ℝ E₁]\n    [NormedAddCommGroup E₂] [NormedSpace ℝ E₂] [FiniteDimensional ℝ E₂]\n    [NormedAddCommGroup E₃] [NormedSpace ℝ E₃] [FiniteDimensional ℝ E₃]\n    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    {M₁ M₂ M₃ N : Type*}\n    [TopologicalSpace M₁] [ChartedSpace E₁ M₁] [IsManifold 𝓘(ℝ, E₁) ∞ M₁]\n    [TopologicalSpace M₂] [ChartedSpace E₂ M₂] [IsManifold 𝓘(ℝ, E₂) ∞ M₂]\n    [TopologicalSpace M₃] [ChartedSpace E₃ M₃] [IsManifold 𝓘(ℝ, E₃) ∞ M₃]\n    [TopologicalSpace N] [ChartedSpace F N] [IsManifold 𝓘(ℝ, F) ∞ N]\n    (f₁ : M₁ → N) (f₂ : M₂ → N) (f₃ : M₃ → N),\n    ContMDiff 𝓘(ℝ, E₁) 𝓘(ℝ, F) ∞ f₁ →\n    ContMDiff 𝓘(ℝ, E₂) 𝓘(ℝ, F) ∞ f₂ →\n    ContMDiff 𝓘(ℝ, E₃) 𝓘(ℝ, F) ∞ f₃ →\n    (∀ (x₁ : M₁) (x₂ : M₂) (x₃ : M₃), f₁ x₁ = f₂ x₂ → f₂ x₂ = f₃ x₃ →\n      ∀ w : F × F × F, ∃ (v₁ : E₁) (v₂ : E₂) (v₃ : E₃) (t : F),\n        (tder f₁ x₁ v₁ + t,\n          tder f₂ x₂ v₂ + t,\n          tder f₃ x₃ v₃ + t) = w) →\n    ∀ p ∈ {p : M₁ × M₂ × M₃ | f₁ p.1 = f₂ p.2.1 ∧ f₂ p.2.1 = f₃ p.2.2},\n      ∃ Φ : PartialDiffeomorph (𝓘(ℝ, E₁).prod (𝓘(ℝ, E₂).prod 𝓘(ℝ, E₃))) 𝓘(ℝ, E₁ × E₂ × E₃)\n          (M₁ × M₂ × M₃) (E₁ × E₂ × E₃) ∞,\n        p ∈ Φ.source ∧ ∃ K : Submodule ℝ (E₁ × E₂ × E₃), ∀ q ∈ Φ.source,\n          (f₁ q.1 = f₂ q.2.1 ∧ f₂ q.2.1 = f₃ q.2.2) ↔ Φ q ∈ K",
+  "solution": {
+    "problem_id": "mo-84224",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239868",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T05:50:39.393737+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:07:22Z"
+}

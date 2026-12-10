@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a299322",
+  "title": "A299322: Ranks of {2,3}-power towers with neither consecutive 2's nor consecutive 3's; see Comments.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 8,
+  "points": 24,
+  "ref": "https://oeis.org/A299322",
+  "module": "OMAStatements.S_oeis_a299322",
+  "file": "statements/oeis-a299322.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a299322.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectures from Colin Barker, Feb 09 2018: G.f.: x*(1 + x + x^2 + x^4 - 2*x^5 + 2*x^6 - 2*x^7 + x^8) / ((1 - x)*(1 + x^2)*(1 - 2*x^2)). a(n) = a(n-1) + a(n-2) - a(n-3) + 2*a(n-4) - 2*a(n-5) for n >= 10.",
+  "lean": "theorem main :\n    (PowerSeries.mk fun n => if n = 0 then (0 : ℤ) else (a n : ℤ)) *\n        ((1 - X) * (1 + X ^ 2) * (1 - 2 * X ^ 2)) =\n      X * (1 + X + X ^ 2 + X ^ 4 - 2 * X ^ 5 + 2 * X ^ 6 - 2 * X ^ 7 + X ^ 8) ∧\n    ∀ n : ℕ, 10 ≤ n →\n      (a n : ℤ) = a (n - 1) + a (n - 2) - a (n - 3) + 2 * a (n - 4) - 2 * a (n - 5)",
+  "solution": {
+    "problem_id": "oeis-a299322",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229931",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-08T23:13:46.190388+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:06:46Z"
+}

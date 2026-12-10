@@ -1,0 +1,36 @@
+{
+  "id": "mo-455929",
+  "title": "Does uniform convergence on compacts of drifts in rough differential equation imply convergence of solutions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/455929",
+  "module": "OMAStatements.S_mo_455929",
+  "file": "statements/mo-455929.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-455929.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the RDE\n\n$$dY^n=b_n(Y^n) \\, dt+\\sigma(Y^n) \\, d\\mathbf X$$\n\nwhere $\\mathbf X$ is a rough path, $\\sigma$ is as smooth as you'd like and $b_n$ are Lipschitz. If $b_n\\to b$ uniformly then Friz-Victoir theorem 12.11 gives that $Y^n\\to Y$ in sup norm. What if $b_n\\to b$ uniformly on compacts, does the same hold?",
+  "lean": "theorem main :\n    ∃ (b : ℝ → ℝ) (bN Y : ℕ → ℝ → ℝ),\n      (∀ n, ∃ K : ℝ≥0, LipschitzWith K (bN n)) ∧\n      (∀ K : Set ℝ, IsCompact K →\n        TendstoUniformlyOn bN b atTop K) ∧\n      (∀ n, Y n 0 = 0 ∧ ∀ t ∈ Set.Icc (0 : ℝ) 1,\n        HasDerivWithinAt (Y n) (bN n (Y n t)) (Set.Icc 0 1) t) ∧\n      ¬ ∃ y : ℝ, Tendsto (fun n => Y n 1) atTop (𝓝 y)",
+  "solution": {
+    "problem_id": "mo-455929",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203575",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T22:30:52.409402+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:07:09Z"
+}

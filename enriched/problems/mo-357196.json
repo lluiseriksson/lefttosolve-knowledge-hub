@@ -1,0 +1,37 @@
+{
+  "id": "mo-357196",
+  "title": "Stably deforming vector bundles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/357196",
+  "module": "OMAStatements.S_mo_357196",
+  "file": "statements/mo-357196.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-357196.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth projective variety. $V_1$ and $V_2$ are two vector bundles on $X\\times \\mathbb{A}^1$ such that $V_1|_{X\\times \\{0\\}}\\cong V_2|_{X\\times \\{0\\}}$ and $V_1|_{X\\times \\{1\\}}\\cong V_2|_{X\\times \\{1\\}}$. Is it possible to deform $V_1\\oplus K$ to $V_2\\oplus K$ for some vector bundle $K$? More precisely is there a vector bundle $V$ on $X\\times \\mathbb{A}^1\\times\\mathbb{A}^1$ such that $V|_{X\\times \\mathbb{A}^1\\times\\{0\\}}\\cong V_1\\oplus K$ and $V|_{X\\times \\mathbb{A}^1\\times\\{1\\}}\\cong V_2\\oplus K$? If so is it possible to find a deformation that it stays constant on the lines $X\\times \\{0\\} \\times \\mathbb{A}^1$ and $X\\times \\{1\\} \\times \\mathbb{A}^1$? ($X$ is a variety over a finite field if that matters.)\n\nEdit 1: The answer to the first question is yes but still I don't know the answer to the second one. The conditions of the problem implies that $V_1$ and $V_2$ are equal to each other in $K_0(X\\times \\mathbb{A}^1)$. A trick due to Heller implies that whenever two elements in $K_0$ are equal you can find $K$ such that $V_1\\oplus K$ and $V_2\\oplus K$ are extensions of same two vector bundles. Now it is well known that you can deform any two extensions to each other. …",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] [Finite k] (X : Scheme.{u})\n    (f : X ⟶ Spec (CommRingCat.of k)) [IsIntegral X] [Smooth f]\n    (projective : IsProjectiveOver f)\n    (V₁ V₂ : (AffineLine X).Modules)\n    (hV₁ : IsVectorBundle V₁) (hV₂ : IsVectorBundle V₂)\n    (h₀ : Nonempty ((Scheme.Modules.pullback (endpoint X 0)).obj V₁ ≅\n      (Scheme.Modules.pullback (endpoint X 0)).obj V₂))\n    (h₁ : Nonempty ((Scheme.Modules.pullback (endpoint X 1)).obj V₁ ≅\n      (Scheme.Modules.pullback (endpoint X 1)).obj V₂)),\n    ∃ (K : (AffineLine X).Modules) (V : (AffineLine (AffineLine X)).Modules),\n      IsVectorBundle K ∧ IsVectorBundle V ∧\n      Nonempty ((Scheme.Modules.pullback (endpoint (AffineLine X) 0)).obj V ≅ V₁ ⊞ K) ∧\n      Nonempty ((Scheme.Modules.pullback (endpoint (AffineLine X) 1)).obj V ≅ V₂ ⊞ K)",
+  "solution": {
+    "problem_id": "mo-357196",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229574",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T23:13:46.624249+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:06:44Z"
+}

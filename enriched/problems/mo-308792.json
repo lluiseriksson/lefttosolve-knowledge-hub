@@ -1,0 +1,37 @@
+{
+  "id": "mo-308792",
+  "title": "Density of closed orbits on hyperbolic surfaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/308792",
+  "module": "OMAStatements.S_mo_308792",
+  "file": "statements/mo-308792.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-308792.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well-known that the set of closed geodesics on a closed hyperbolic surface is dense. \n\nMy questions: \n\n• If this property still holds on finite-area hyperbolic surfaces, infinite-area hyperbolic surfaces or even orbifolds? Counter-examples?\n\n• If there is a general result for all cases under some conditions?",
+  "lean": "theorem main :\n    ∀ z0 : ℂ, 0 < z0.im → ∀ ε : ℝ, 0 < ε →\n      ∃ a b c d : ℤ, a * d - b * c = 1 ∧ 2 < |a + d| ∧\n        ∃ p q : ℝ, p ≠ q ∧ (c : ℝ) * p ^ 2 + ((d : ℝ) - a) * p - b = 0 ∧\n          (c : ℝ) * q ^ 2 + ((d : ℝ) - a) * q - b = 0 ∧\n          ∃ z : ℂ, 0 < z.im ∧ dist z z0 < ε ∧\n            (z.re - (p + q) / 2) ^ 2 + z.im ^ 2 = ((p - q) / 2) ^ 2",
+  "solution": {
+    "problem_id": "mo-308792",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239856",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T05:50:41.069966+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:06:33Z"
+}

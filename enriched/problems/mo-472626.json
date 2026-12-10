@@ -1,0 +1,36 @@
+{
+  "id": "mo-472626",
+  "title": "Stability of analytic continuation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/472626",
+  "module": "OMAStatements.S_mo_472626",
+  "file": "statements/mo-472626.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-472626.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(Q,\\| \\cdot \\|)$ be a certain Banach space of entire functions, say certain functions of finite order that satisfy a growth condition of the form $|f(z)| \\leq c e^{a|z|^\\gamma}$ for some $c,a,\\gamma > 0$. Let $K \\subset \\mathbb C$ be a compact set. Clearly, each $f \\in Q$ can be extended uniquely from its values on $\\mathbb C \\setminus K$ to whole $\\mathbb C$. Are there results that quantify this statement, in the sense that the analytic continuation can be done in a stable way, e.g., in the sense that an inequality of the form\n$$\n\\| f-g \\| \\leq C \\| R(f)-R(g) \\|\n$$\nholds where $R$ denotes the operator\n$$\nRf(z) = f(z), \\ z \\in \\mathbb C \\setminus K, \\quad Rf(z)=0, \\ z \\in K.\n$$",
+  "lean": "theorem main : ∀ (a γ ρ : ℝ), 0 < a → 0 < γ → 0 ≤ ρ → ∀ (K : Set ℂ), IsCompact K →\n    K ⊆ Metric.closedBall (0 : ℂ) ρ → ∀ f g : ℂ → ℂ, Differentiable ℂ f → Differentiable ℂ g →\n    BddAbove (Set.range fun z => ‖f z‖ * weight a γ z) →\n    BddAbove (Set.range fun z => ‖g z‖ * weight a γ z) →\n    wnorm a γ (fun z => f z - g z) ≤\n      Real.exp (a * ρ ^ γ) * wnorm a γ (fun z => R K f z - R K g z)",
+  "solution": {
+    "problem_id": "mo-472626",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229752",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T22:51:13.149891+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:06:55Z"
+}

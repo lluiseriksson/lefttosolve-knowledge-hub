@@ -1,0 +1,37 @@
+{
+  "id": "mo-407275",
+  "title": "An Akbulut cork with a simple equation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/407275",
+  "module": "OMAStatements.S_mo_407275",
+  "file": "statements/mo-407275.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-407275.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there an Akbulut cork that is diffeomorphic to a complex affine surface that can be given by a simple equation? (for example a surface given by zeros of a low-degree polynomial in $\\mathbb C^3$)\n\nHere is a definition of an Akbulut cork: https://en.wikipedia.org/wiki/Akbulut_cork note that it is contractible by definition.",
+  "lean": "theorem main : ∀ (C S : Type) [TopologicalSpace C] [ChartedSpace (EuclideanHalfSpace 4) C] [IsManifold (modelWithCornersEuclideanHalfSpace 4) ∞ C] [TopologicalSpace S] [ChartedSpace (Fin 2 → ℂ) S] [IsManifold 𝓘(ℝ, Fin 2 → ℂ) ∞ S], ((modelWithCornersEuclideanHalfSpace 4).boundary C).Nonempty → ¬ Nonempty (Diffeomorph (modelWithCornersEuclideanHalfSpace 4) 𝓘(ℝ, Fin 2 → ℂ) C S ∞)",
+  "solution": {
+    "problem_id": "mo-407275",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203995",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T22:52:44.850049+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:06:51Z"
+}

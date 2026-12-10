@@ -1,0 +1,37 @@
+{
+  "id": "mo-176075",
+  "title": "Separation of topological group elements by invariant neighbourhooods",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/176075",
+  "module": "OMAStatements.S_mo_176075",
+  "file": "statements/mo-176075.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-176075.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a topological group that is Hausdorff, that is, for every pair $(g,h)$ of distinct elements of $G$, there exist disjoint open sets $U_g$ and $U_h$ such that $g \\in U_g$ and $h \\in U_h$.\n\nSay $g$ and $h$ are invariantly separated if $U_g$ and $U_h$ can be chosen to be invariant under conjugation in $G$.\n\nNow let $K$ be the set of elements that are not invariantly separated from the identity. Equivalently, $K$ is the intersection of all closed invariant identity neighbourhoods in $G$.\n\nIt often happens that $K$ is non-trivial: for instance in the $ax+b$ group over $\\mathbb{R}$, $K$ consists of all the translations.\n\nDoes it ever happen that $K \\not= \\{1\\}$, but $K \\cap U = \\{1\\}$ for some identity neighbourhood $U$? Having $1$ isolated in $K$ ensures that the group is distal, i.e. there are no conjugacy classes that approach the identity, but perhaps there is some other way for invariant separation to fail. A locally compact example would be especially interesting.",
+  "lean": "theorem main :\n    ∃ (G : Type) (groupG : Group G) (topologyG : TopologicalSpace G),\n      letI := groupG\n      letI := topologyG\n      T2Space G ∧ IsTopologicalGroup G ∧ LocallyCompactSpace G ∧\n        (∃ x ∈ invariantCore G, x ≠ 1) ∧\n        ∃ U : Set G, U ∈ 𝓝 (1 : G) ∧ invariantCore G ∩ U = {1}",
+  "solution": {
+    "problem_id": "mo-176075",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239857",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T05:50:40.326645+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:06:06Z"
+}

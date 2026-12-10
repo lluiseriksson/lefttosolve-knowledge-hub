@@ -1,0 +1,36 @@
+{
+  "id": "mo-302574",
+  "title": "Is this condition equivalent to being a matroid quotient?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/302574",
+  "module": "OMAStatements.S_mo_302574",
+  "file": "statements/mo-302574.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302574.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here is the condition, which arose in contemplating polytopes associated to matroid quotients:\n\n Let $M$ and $N$ be matroids on $E$. If $X \\subseteq Y \\subseteq E$ such that $X$ is indepedent in $N$ and $Y$ is spanning in $M$, then $X$ is independent in $M$ and $Y$ is spanning in $N$.\n\nIf $M \\to N$ is a matroid quotient, then this condition does hold. \n\nProof: First, recall that $M \\to N$ is a matroid quotient if and only if the following exchange condition holds: \nif $B_N$ is a basis of $N$, $B_M$ is a basis of $M$, and $i \\in B_N - B_M$, then there exists $j \\in B_M - B_N$ such that $B_N-i+j$ and $B_M-j+i$ are both bases. This follows since the fundamental cocircuit of $(B_N,i)$ and fundamental circuit of $(B_M,i)$ must intersect in more than one element.\n\nIf $X\\subseteq Y \\subseteq E$ such that $X$ is independent in $N$ and $Y$ is spanning in $M$, then there is a basis $B_N \\supseteq X$ of $N$ and a basis $B_M \\subseteq Y$ of $M$, respectively. To show $Y$ is spanning in $N$: Let $B \\supset X$ be a basis of $N$ such that $|B-Y|$ is minimized. Then if $x \\in B - Y$, $x$ is not in $B_M$, and the above exchange condition gives a $y \\in B_M - B$ such that $B - x + y$ is a basis of …",
+  "lean": "theorem main : ¬ ∀ (α : Type) (M N : Matroid α), M.E = N.E → M.E.Finite →\n    (Condition M N ↔ IsQuotient M N)",
+  "solution": {
+    "problem_id": "mo-302574",
+    "handle": "cclyles",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/72270",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-10T05:51:58.190472+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:06:24Z"
+}

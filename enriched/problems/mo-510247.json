@@ -1,0 +1,37 @@
+{
+  "id": "mo-510247",
+  "title": "Continuous cohomology of a profinite group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/510247",
+  "module": "OMAStatements.S_mo_510247",
+  "file": "statements/mo-510247.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-510247.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a profinite group action on a topological space $X$. Milnor proved\nthat there exists a universal principal $G$-bundle $E_{G}\\longrightarrow\nB_{G}$. So $\\pi _{1}\\left( B_{G}\\right) $ acts on the cohomology groups $%\nH^{\\ast }\\left( X;%\n%TCIMACRO{\\U{211a} }%\n%BeginExpansion\n\\mathbb{Q}\n%EndExpansion\n\\right) $.\n\nThere's an issue I've read about in a few places but I'm not entirely sure\nabout. Continuous cohomology of $G$ coincides with the sheaf cohomology of\nthe classifying space $B_{G}$ with coefficients in the locally constant\nsheaf $\\mathcal{H}^{\\ast }\\left( X;%\n%TCIMACRO{\\U{211a} }%\n%BeginExpansion\n\\mathbb{Q}\n%EndExpansion\n\\right) $.\n\nThat is, is $H_{cont}^{i}\\left( G;H^{\\ast }\\left( X;%\n%TCIMACRO{\\U{211a} }%\n%BeginExpansion\n\\mathbb{Q}\n%EndExpansion\n\\right) \\right) \\cong H^{i}\\left( B_{G};\\mathcal{H}^{\\ast }\\left( X,%\n%TCIMACRO{\\U{211a} }%\n%BeginExpansion\n\\mathbb{Q}\n%EndExpansion\n\\right) \\right) $?\nIn his paper article https://www.jstor.org/stable/1996690, David Wigner makes such a claim in Theorem 4.\n\nIn this case $H^{i}\\left( B_{G};\\mathcal{H}^{\\ast }\\left( X,%\n%TCIMACRO{\\U{211a} }%\n%BeginExpansion\n\\mathbb{Q}\n%EndExpansion\n\\right) \\right) =0$ for $i\\geq 1$?",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    [CompactSpace G] [TotallyDisconnectedSpace G]\n    (M : Type) [AddCommGroup M] [Module ℚ M] [DistribMulAction G M]\n    (_ : ∀ m : M, IsOpen {g : G | g • m = m}) (n : ℕ) (f : (Fin (n + 1) → G) → M),\n    IsLocallyConstant f → dcoch (n + 1) f = 0 →\n      ∃ h : (Fin n → G) → M, IsLocallyConstant h ∧ dcoch n h = f",
+  "solution": {
+    "problem_id": "mo-510247",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239872",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T05:50:39.000329+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:06:21Z"
+}

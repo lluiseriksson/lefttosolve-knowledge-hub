@@ -1,0 +1,37 @@
+{
+  "id": "mo-57390",
+  "title": "criteria for reduced fibres",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/57390",
+  "module": "OMAStatements.S_mo_57390",
+  "file": "statements/mo-57390.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-57390.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was wondering if it is foolish to ask if there is a criteria on a morphism $f: X \\to Y$ between separated schemes of finite type over a perfect field which will assure that all the scheme theoretic fibers over closed points of $Y$ are reduced. I can assume that the morphism $f$ is flat and finite.\n\nAs a commutative algebra question this becomes the following: Let $\\phi: A \\to B$ be a flat, finite morphism between finite type $k$-algebras over a perfect field. Is there a criteria on $\\phi$ which will ensure that for every maximal ideal $m$ of $A$ the algebra $B / \\phi(m)$ is reduced?",
+  "lean": "theorem main : ∀ (k A B : Type) [Field k] [PerfectField k] [CommRing A] [CommRing B]\n    [Algebra k A] [Algebra k B] [Algebra.FiniteType k A] [Algebra.FiniteType k B]\n    [Algebra A B] [IsScalarTower k A B] [Module.Finite A B] [Module.Flat A B],\n    (∀ m : Ideal A, m.IsMaximal → IsReduced (B ⧸ m.map (algebraMap A B))) ↔\n      Algebra.Etale A B",
+  "solution": {
+    "problem_id": "mo-57390",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239862",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T05:50:39.476287+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:07:19Z"
+}

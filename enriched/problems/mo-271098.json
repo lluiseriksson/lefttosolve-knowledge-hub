@@ -1,0 +1,37 @@
+{
+  "id": "mo-271098",
+  "title": "Is there a star Lindelöf topological group which is not star countable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/271098",
+  "module": "OMAStatements.S_mo_271098",
+  "file": "statements/mo-271098.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-271098.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm interested in this question:\n\nIs there a star Lindelöf topological group which is not star countable?\n\nA topological space $X$ is said to be star countable if whenever $\\mathscr{U}$ is an open cover of $X$, there is a countable subspace $K$ of $X$ such that $X = \\operatorname{St}(K,\\mathscr{U})$.\n\nA topological space $X$ is said to be star Lindelöf if whenever $\\mathscr{U}$ is an open cover of $X$, there is a Lindelöf subspace $K$ of $X$ such that $X = \\operatorname{St}(K,\\mathscr{U})$.\n\nNote that every star countable space is star Lindelöf, and a star Lindelöf space may not be star countable.\n\nSince a Lindelöf topological group may not be countable or separable, thus I believe a star Lindelöf topological group may not be star countable. But I can not find a counterexample.\n\nCould you help me? Thanks ahead.",
+  "lean": "theorem main :\n    ∃ (G : Type) (grp : Group G) (top : TopologicalSpace G),\n      letI := grp\n      letI := top\n      T2Space G ∧ IsTopologicalGroup G ∧ starLindelof G ∧ ¬ starCountable G",
+  "solution": {
+    "problem_id": "mo-271098",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239867",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T05:50:39.466039+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:06:08Z"
+}

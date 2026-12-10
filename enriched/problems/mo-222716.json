@@ -1,0 +1,37 @@
+{
+  "id": "mo-222716",
+  "title": "Differential operators acting on the Schwartz space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/222716",
+  "module": "OMAStatements.S_mo_222716",
+  "file": "statements/mo-222716.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-222716.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked a similar question on math stack exchange but didn't get an answer so I will try to ask it here. Any help/suggestion is most than welcome!\nLet $D$ be a linear differential operator with polynomial coefficients on $\\mathbb{R}^n$. Thus\n\n$$\\displaystyle D=\\sum_{\\lvert \\alpha\\rvert\\leqslant k} P_\\alpha(x) \\frac{\\partial^{\\lvert \\alpha\\rvert}}{\\partial x^\\alpha}$$\n\nwhere the $P_\\alpha$'s are polynomial functions on $\\mathbb{R}^n$. Consider $D$ as an endomorphism of the space of Schwartz functions $\\mathcal{S}(\\mathbb{R}^n)$. My question is now the following:\n\nIs the image of $D$ a closed subspace of $\\mathcal{S}(\\mathbb{R}^n)$ (for its natural Frechet topology)? Is there any good reason for that? Even an answer in the particular case $n=1$ would be greatly appreciated!",
+  "lean": "theorem main :\n    ∃ (a : ℝ) (_ : 0 < a) (_ : Irrational a) (D : Schwartz →L[ℝ] Schwartz),\n      (∀ (f : Schwartz) (z : Domain), D f z = fderiv ℝ (f : Domain → ℂ) z (rotationField a z)) ∧\n      ¬ IsClosed (Set.range D)",
+  "solution": {
+    "problem_id": "mo-222716",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239879",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T05:50:41.351873+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:06:00Z"
+}

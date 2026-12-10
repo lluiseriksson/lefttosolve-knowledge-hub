@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2003.06867",
+  "title": "Bounds for exit times of Brownian motion and the first Dirichlet eigenvalue for the Laplacian",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2003.06867",
+  "module": "OMAStatements.S_arxiv_2003_06867",
+  "file": "statements/arxiv-2003.06867.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2003.06867.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For this class of domains we conjecture that the cube is extremal.\n\nFor domains in $\\mathbb{R}^d$, $d\\geq 2$, we prove universal upper and lower bounds on the product of the bottom of the spectrum for the Laplacian to the power $p>0$ and the supremum over all starting points of the $p$-moments of the exit time of Brownian motion. It is shown that the lower bound is sharp for integer values of $p$ and that for $p \\geq 1$, the upper bound is asymptotically sharp as $d\\to\\infty$. For all $p>0$, we prove the existence of an extremal domain among the class of domains that are convex and symmetric with respect to all coordinate axes. For this class of domains we conjecture that the cube is extremal.",
+  "lean": "theorem main : ∀ (d : ℕ), 2 ≤ d → ∀ p : ℝ, 0 < p →\n    ∀ (Ω : Type*) [MeasurableSpace Ω] (μ : Measure Ω) (B : ℝ≥0 → Ω → Space d),\n      IsStandardBrownianMotion μ B →\n      (⨆ D : {D : Set (Space d) // IsSymmetricConvexDomain D},\n        ENNReal.ofReal (Real.rpow (firstDirichletEigenvalue D.val) p) *\n          (⨆ x : D.val, exitMoment μ B p D.val x.val)) =\n      ENNReal.ofReal (Real.rpow (firstDirichletEigenvalue (cube d)) p) *\n        exitMoment μ B p (cube d) 0",
+  "solution": {
+    "problem_id": "arxiv-2003.06867",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239841",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T05:50:40.918777+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:05:57Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-474055",
+  "title": "Which posets arise from closed, transitive relations?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/474055",
+  "module": "OMAStatements.S_mo_474055",
+  "file": "statements/mo-474055.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474055.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This a follow up question of Chain components and posets.\n\nLet $X$ be a compact metric space and $R\\subset X^2$ a closed, transitive relation. Denote by $|R|=\\{x\\in X: xR x\\}$ the diagonal of $R$.\nThe relation $x\\sim y \\Leftrightarrow x R y\\ \\land\\ y R x $ is an equivalence relation on $|R|$ and the equivalence classes form a poset if we say that $A\\le_R B$ for $A,B\\in |R|/_{\\sim}$, if $x Ry$ for some $x\\in A$ and $y\\in B$.\n\nIs there an explicit characterization of the posets that can/cannot arise in this way given the metric space $X$?",
+  "lean": "theorem main :\n    ∀ (X P : Type) [TopologicalSpace X] [CompactSpace X] [T2Space X] [PartialOrder P],\n      (∃ R : X → X → Prop, IsClosed {xy : X × X | R xy.1 xy.2} ∧ Transitive R ∧\n        ∃ f : {x : X // R x x} → P, Function.Surjective f ∧\n          ∀ x y, R x.val y.val ↔ f x ≤ f y) ↔\n      (∃ (D : Set X) (t : TopologicalSpace P), letI := t\n        IsClosed D ∧ T2Space P ∧ IsClosed {uv : P × P | uv.1 ≤ uv.2} ∧\n          ∃ f : D → P, Continuous f ∧ Function.Surjective f)",
+  "solution": {
+    "problem_id": "mo-474055",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203850",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T22:42:51.118612+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:07:04Z"
+}
