@@ -1,0 +1,37 @@
+{
+  "id": "mo-319879",
+  "title": "Does an fppf cohomological class annihilated by an etale cover come from etale cohomological group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/319879",
+  "module": "OMAStatements.S_mo_319879",
+  "file": "statements/mo-319879.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-319879.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a scheme, $F$ a sheaf on the fppf site of $X$, and $\\alpha\\in H^i_{\\mathrm{fppf}}(X,F)$ such that it is trivialized by an etale cover of $X$. Does $\\alpha$ lie in the image of the canonical map $$H^i_{\\mathrm{\\acute{e}t}}(X,F)\\rightarrow H^i_{\\mathrm{fppf}}(X,F)?$$\nI think the answer is yes for $i=1$. Let $\\varepsilon$ be the forgetful map from the fppf site to the etale site. Since the Leray spectrals sequence $H^p_{\\mathrm{\\acute{e}t}}(X,R^q\\varepsilon_*F)$ gives a short exact sequence\n$$0\\rightarrow H^1_{\\mathrm{\\acute{e}t}}(X,F)\\xrightarrow{f} H^1_{\\mathrm{fppf}}(X,F)\\xrightarrow{g} H^0_{\\mathrm{\\acute{e}t}}(X,R^1\\varepsilon_*F)$$\nSince $\\alpha$ is trivialized by some etale cover, $g(\\alpha)=0$. Hence $\\alpha\\in\\mathrm{Im}(f)$.\n\nMore generally, how about the situation if we replace etale (resp. fppf) by $E_1$ (resp. $E_2$)? Here $E_1,E_2$ are two Grothendieck topologies such that $E_2$ is finer than $E_1$?",
+  "lean": "theorem main :\n    ∀ (X : Scheme.{u}) (F : Sheaf (FppfSite X) Ab.{u + 1}) (i : ℕ)\n      (a : Cohomology F i (Over.mk (𝟙 X))),\n    (∃ U : X.Cover Scheme.etalePrecoverage,\n      ∀ j : U.I₀, restrictClass (Over.homMk (U.f j) : Over.mk (U.f j) ⟶ Over.mk (𝟙 X)) a = 0) →\n    ∃ b : Cohomology ((etaleDirectImage X).obj F) i (Over.mk (𝟙 X)),\n      comparison F i (Over.mk (𝟙 X)) b = a",
+  "solution": {
+    "problem_id": "mo-319879",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/43643#proofs/mo-319879.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:38:19.609192+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:51:09Z"
+}

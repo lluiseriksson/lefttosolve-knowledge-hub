@@ -1,0 +1,36 @@
+{
+  "id": "mo-280109",
+  "title": "Obstruction to lifting coherent sheaves on discrete valuation ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/280109",
+  "module": "OMAStatements.S_mo_280109",
+  "file": "statements/mo-280109.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-280109.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a discrete valuation ring with algebraically closed residue field $k$. Let $K:=\\mathrm{Frac}(R)$ the fraction field of $R$. Suppose $K$ is of characteristic zero. Denote by $\\overline{K}$ the algebraic closure of $K$ and $\\overline{R}$ the integral closure of $R$ in $\\overline{K}$. Since $k$ is algebraically closed, the residue field of $\\overline{R}$ is $k$.\n\nLet $\\pi:\\mathcal{X} \\to \\mathrm{Spec}(R)$ be a flat family of projective varieties and smooth generic fiber $\\mathcal{X}_{K}$. Denote by $\\overline{\\pi}:\\mathcal{X}_{\\overline{R}} \\to \\mathrm{Spec}(\\overline{R})$ the base change of $\\pi$ under the natural inclusion $R \\hookrightarrow \\overline{R}$. Note that the generic fiber of $\\overline{\\pi}$ is again smooth\nand the special fiber is the same as $\\mathcal{X}_k$ (as $k$ is algebraically closed). Let $E$ be a coherent sheaf on $\\mathcal{X}_k$. My question is:\n\nIf $E$ lifts to a coherent sheaf $E_{\\overline{R}}$ on $\\mathcal{X}_{\\overline{R}}$ (in the sense, $E_{\\overline{R}}$ is flat over $\\overline{R}$ and $E_{\\overline{R}} \\otimes_{\\overline{R}} k \\cong E$) does it also lift to a coherent sheaf on $\\mathcal{X}$ i.e., does there exists a coherent sheaf $E_R$ on …",
+  "lean": "theorem main : ∀ (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] (t : R),\n    Irreducible t →\n      (∀ a b : R, a * b = t → (IsUnit a ↔ ¬ IsUnit b)) ∧\n      (¬ ∃ a b : R, a * b = t ∧ a ∈ IsLocalRing.maximalIdeal R ∧ b ∈ IsLocalRing.maximalIdeal R) ∧\n      ∀ (S : Type*) [CommRing S] [IsLocalRing S] [Algebra R S] [IsLocalHom (algebraMap R S)]\n        (s : S), s ^ 2 = algebraMap R S t →\n          s * s = algebraMap R S t ∧ s ∈ IsLocalRing.maximalIdeal S",
+  "solution": {
+    "problem_id": "mo-280109",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/43820#proofs/mo-280109.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:39:15.495544+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:51:06Z"
+}

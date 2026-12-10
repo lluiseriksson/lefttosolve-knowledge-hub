@@ -1,0 +1,37 @@
+{
+  "id": "mo-200172",
+  "title": "Map of the Klein quartic from $CP^2$ to $R^3$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/200172",
+  "module": "OMAStatements.S_mo_200172",
+  "file": "statements/mo-200172.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-200172.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Klein quartic $\\mathcal{Q}$ is cut out of $\\mathbb{CP}^2$ by the homogeneous equation $$x^3 y + y^3 z + z^3 x = 0.$$ It has 168 orientation preserving automorphisms and includes several copies of the tetrahedral group (with twelve elements).\n\nIs there a nice way to take the points of $\\mathcal{Q}$ in $\\mathbb{CP}^2$, map them to $\\mathbb{R}^3$ (preserving one of the tetrahedral symmetry groups) and so produce an embedded, compact, genus three surface?\n\nThere are already a number of models of the Klein quartic in $\\mathbb{R}^3$. So far we've found the two by Joe Christy and Greg Egan (see this webpage by John Baez) and also a version by Carlo Sequin. As far as we (Saul Schleimer and I) can tell, these are all \"topological\" models and not obtained by mapping from $\\mathcal{Q} \\subset \\mathbb{CP}^2$ in some sensible way.",
+  "lean": "theorem main : ∀ s : ℂ, s ^ 2 = -7 →\n    (∀ x y z : ℂ, F s y (-x) z = F s x y z) ∧\n    (¬ ∃ x y z l : ℂ, (x, y, z) ≠ (0, 0, 0) ∧ F s x y z = 0 ∧\n        y = l * x ∧ -x = l * y ∧ z = l * z) ∧\n    (∀ x y z l : ℂ, (x, y, z) ≠ (0, 0, 0) → F s x y z = 0 →\n        -x = l * x → -y = l * y → z = l * z →\n        z = 0 ∧ x ≠ 0 ∧ (y / x) ^ 4 + a s * (y / x) ^ 2 + 1 = 0) ∧\n    (∀ t : ℂ, t ^ 4 + a s * t ^ 2 + 1 = 0 → F s 1 t 0 = 0) ∧\n    {t : ℂ | t ^ 4 + a s * t ^ 2 + 1 = 0}.ncard = 4",
+  "solution": {
+    "problem_id": "mo-200172",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/43691#proofs/mo-200172.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T20:39:30.878947+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:51:46Z"
+}

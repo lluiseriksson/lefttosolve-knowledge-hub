@@ -1,0 +1,36 @@
+{
+  "id": "mo-458595",
+  "title": "Classification of restricted Lie algebras of reductive groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/458595",
+  "module": "OMAStatements.S_mo_458595",
+  "file": "statements/mo-458595.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458595.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Lie{Lie}$Let $G/K$ be a reductive group over a field $K$. In characteristic $0$ the Lie algebra is invariant under base change of fields, so to understand $\\Lie(G)$ it is enough to understand $\\Lie(G_{\\overline{K}})$. Both semisimple Lie algebras and reductive groups over $\\overline{K}$ are classified by root systems and Dynkin diagrams. So in this case $\\Lie(G)$ roughly contains the information of the isomorphism (isogeny?) class of $G_{\\overline{K}}$.\n\nIf $K=\\mathbb{F}_q$ is a finite field we can consider $\\Lie(G)$ as a restricted Lie algebra. Does the restricted Lie algebra contains more information about $G$ than its Lie algebra? E.g. do they exist $G,G'$ having isomorphic Lie algebras, but not restricted Lie algebras? I could also ask the question replacing the restricted Lie algebra by the universal enveloping algebra $U\\mathfrak{g}$ over $\\mathbb{F}_q$ (without divided powers).",
+  "lean": "theorem main :\n    (∀ (k : Type) [Field k] [Finite k] (p : ℕ) [Fact p.Prime] [CharP k p],\n      let L := FiniteField.Extension k p 2\n      let V := (Algebra.lmul k (k × k)).range\n      let W := (Algebra.lmul k L).range\n      letI : LieRing V := LieRing.ofAssociativeRing\n      letI : LieRing W := LieRing.ofAssociativeRing\n      Nonempty (unitsGroup k (k × k) ≅ splitGroup k) ∧\n      Nonempty (restrictAlgebras k L ⋙ unitsGroup k L ≅ splitGroup L) ∧\n      (∃ e, tangentChart k (k × k) e) ∧ (∃ e, tangentChart k L e) ∧\n      Nonempty (V ≃ₗ⁅k⁆ W) ∧\n      ¬ ∃ e : V ≃ₗ⁅k⁆ W, ∀ a, e (a ^ p) = (e a) ^ p) ∧\n    (∀ (k : Type) [Field k] (A B : Type) [LieRing A] [LieRing B]\n      [LieAlgebra k A] [LieAlgebra k B],\n      Nonempty (A ≃ₗ⁅k⁆ B) →\n      Nonempty (UniversalEnvelopingAlgebra k A ≃ₐ[k] UniversalEnvelopingAlgebra k B))",
+  "solution": {
+    "problem_id": "mo-458595",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245895",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:36:10.474557+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:50:31Z"
+}

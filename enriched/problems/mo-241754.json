@@ -1,0 +1,37 @@
+{
+  "id": "mo-241754",
+  "title": "Equivariant sheaves over affine schemes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/241754",
+  "module": "OMAStatements.S_mo_241754",
+  "file": "statements/mo-241754.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-241754.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field, let $G$ be a linear algebraic group over $k$ and \nlet $A$ be a commutative $k$-algebra which is acted on by $G$.\n\nWe say that an $A$-module $M$ is a $(G,A)$-module if it satisfies the following two properties:\n\n1) $M$ is a rational $G$-module (over $k$)\n\n2) The multiplication map $A \\otimes M \\rightarrow M$ is a morphism of \nrational $G$-modules. \n\nIf we let $X=\\text{Spec}(A)$ and view $M$ as a quasi-coherent sheaf on $X$,\nthen giving $M$ the structure of a $(G,A)$-module should be equivalent to giving it the structure of a $G$-equivariant sheaf on $X$\n(see https://en.wikipedia.org/wiki/Equivariant_sheaf). Is there an easy, explict way to see why these two definitions coincide?",
+  "lean": "theorem main :\n    ∀ (k H A M : Type u) [Field k] [CommRing H] [HopfAlgebra k H] [Algebra.FiniteType k H]\n      [CommRing A] [Algebra k A] [AddCommGroup M] [Module A M],\n    Smooth (mapSpec (algebraMap k H)) →\n    ∀ action : AlgebraAction k H A,\n      letI : Module k M := Module.compHom M (algebraMap k A)\n      letI : IsScalarTower k A M := IsScalarTower.of_compHom k A M\n      ∃ correspondence : RationalModuleStructure action M ≃\n          EquivariantSheafStructure action (tilde (ModuleCat.of A M)),\n        ∀ r, MatchesCoaction action r (correspondence r)",
+  "solution": {
+    "problem_id": "mo-241754",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/42976#proofs/mo-241754.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:37:53.044694+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:52:01Z"
+}

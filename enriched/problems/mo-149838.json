@@ -1,0 +1,37 @@
+{
+  "id": "mo-149838",
+  "title": "Cohomology and conifold transition for the quintic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/149838",
+  "module": "OMAStatements.S_mo_149838",
+  "file": "statements/mo-149838.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-149838.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Y\\subset \\mathbb{C}P^4$ be the quintic threefold given by the equation $$X^5_0+X^5_1+X^5_2+X^5_3+X^5_4+5X_0X_1X_2X_3X_4=0$$\nit has 125 singular points whose links are homeomorphic to $S^2\\times S^3$. This threefold is a deformation of a smooth Calabi-Yau manifold $Y_{\\epsilon}$\n$$X^5_0+X^5_1+X^5_2+X^5_3+X^5_4+5(1+\\epsilon)X_0X_1X_2X_3X_4=0$$ \nThe Betti numbers of $Y$ are: $b_0=b_6=1$, $b_1=b_5=0$, $b_2=1$, $b_3=103$, $b_4=25$, those of $Y_{\\epsilon}$ are: $b_0=b_6=1$, $b_1=b_5=0$, $b_2=b_4=1$, $b_3=204$.\n\nFor a small value of $\\epsilon$ one can perform a conifold transition:\n\n• one can contract 125 3-spheres in $Y_{\\epsilon}$ and get $Y$, \n\n• each singular point of $Y$ is the vertex of a cone whose base is $S^2\\times S^3$, we can replace each of this singular point by a copy of $\\mathbb{C}P^1$, we get a Calabi-Yau manifold $Y_s$ wich is a small resolution of $Y$.\n\nI have some very naive questions on conifold transitions:\n\nIn this case conifold transitions depend on choices of 125 3-cycles which are 125 embedded 3-spheres in $Y_{\\epsilon}$ whose contractions kill a copy of $\\mathbb{Z}^{\\oplus 101}$ in $H_3(Y_{\\epsilon},\\mathbb{Z})\\cong \\mathbb{Z}^{\\oplus 204}$. \n\n1) How do we …",
+  "lean": "theorem main : ∃ x : Fin 5 → ℂ, x ≠ 0 ∧\n    (∑ i, x i ^ 5) + 5 * ∏ i, x i = 0 ∧\n    ∀ i, 5 * x i ^ 4 + 5 * ∏ j ∈ Finset.univ.erase i, x j = 0",
+  "solution": {
+    "problem_id": "mo-149838",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/43690#proofs/mo-149838.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T20:39:28.349832+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:51:49Z"
+}

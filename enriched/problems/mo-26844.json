@@ -1,0 +1,37 @@
+{
+  "id": "mo-26844",
+  "title": "Some sort of descent theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/26844",
+  "module": "OMAStatements.S_mo_26844",
+  "file": "statements/mo-26844.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-26844.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth, projective curve defined over a finite field $k$. We denote by $\\overline{X}$ it's extension to the algebraic closure $\\overline{k}$. All the questions are about coherent sheaves.\n\nUnder what conditions can we say that a sheaf $\\mathcal{F}$ on $\\overline{X}$ comes, by tensorization, from a sheaf on $X$?\n\nIs it true that if $\\mathcal{F}$ on $\\overline{X}$ is stable under the Frobenius morphism then it comes from a sheaf on $X$?\n\nWhat about the extensions of two sheaves on $X$? Namely, let $\\mathcal{F,G}$ be two sheaves on $X$. Is it true that the (sheaf)extensions of these two sheaves on $X$ are the extensions of $\\mathcal{F}\\otimes\\overline{k}$ and $\\mathcal{G}\\otimes\\overline{k}$ that are stable under the Frobenius?\n\nWhat if, for two sheaves $\\mathcal{F},\\mathcal{G}$ on $X$ we have an extension $\\mathcal{E}\\otimes\\overline{k}$ of $\\mathcal{F}\\otimes\\overline{k}$ and $\\mathcal{G}\\otimes\\overline{k}$, is it true that $\\mathcal{E}$ is an extension of $\\mathcal{F},\\mathcal{G}$?\n\nThe two last questions look to me like some sort of descent for morphisms at the derived categories level.\n\nEdit: I forgot to specify that \"sheaf\"=\"coherent sheaf\" in this topic.",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] [Fintype k] (X : Scheme.{u}) [Nonempty X]\n      (s : X ⟶ Spec (.of k)) [SmoothOfRelativeDimension 1 s],\n    IsProjectiveOverField s →\n    ∀ F : (curveBaseChange s).Modules, IsCoherent F →\n    Nonempty ((Scheme.Modules.pullback (coefficientFrobenius s)).obj F ≅ F) →\n    ∃ G : X.Modules, IsCoherent G ∧\n      Nonempty ((Scheme.Modules.pullback (pullback.fst s (closureProjection k))).obj G ≅ F)",
+  "solution": {
+    "problem_id": "mo-26844",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/43464#proofs/mo-26844.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:39:05.231442+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:51:53Z"
+}

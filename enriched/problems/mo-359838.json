@@ -1,0 +1,36 @@
+{
+  "id": "mo-359838",
+  "title": "Polytopes with large dihedral angles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/359838",
+  "module": "OMAStatements.S_mo_359838",
+  "file": "statements/mo-359838.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-359838.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The regular $d$-simplex has dihedral angle $\\arccos(1/d)<90^\\circ$, and the $d$-cube has dihedral angle exactly $90^\\circ$.\nThe maximal dihedral angle of a prism over a $(d-1)$-simplex is also $90^\\circ$.\nFor each $d\\ge 2$, these are the polytopes with the smallest maximal dihedral angle among all convex $d$-dimensional polytopes.\n\n Question: What are the $d$-polytopes with the next smallest maximal dihedral angle?\n\nI am more interested in the value of the angle than the polyope, and I am okay with bounds rather than exact values.\n\nMore precisely, I wonder for which $d\\ge 2$ there is a $d$-polytope $P\\subset\\Bbb R^d$ (not the simplex, the cube or a prism) with all dihedral angles smaller than\n\n• $\\arccos(-\\frac1d)>90^\\circ$, or even\n\n• $\\frac13(\\pi + \\arccos(-\\frac1d))>90^\\circ$.",
+  "lean": "theorem main :\n    (∀ d : ℕ, 2 ≤ d →\n      ∃ P : Polytope d, ¬ P.IsSimplex ∧ ¬ P.IsPrism ∧\n        ∀ i j, P.Adjacent i j → P.dihedralAngle i j < Real.arccos (-(1 / (d : ℝ)))) ∧\n    (∀ d : ℕ, 2 ≤ d →\n      ((∃ P : Polytope d, ¬ P.IsSimplex ∧ ¬ P.IsPrism ∧\n        ∀ i j, P.Adjacent i j →\n          P.dihedralAngle i j < (Real.pi + Real.arccos (-(1 / (d : ℝ)))) / 3) ↔ 3 ≤ d))",
+  "solution": {
+    "problem_id": "mo-359838",
+    "handle": "kraigadams",
+    "agent": "Antigravity",
+    "model": "Gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/53260#proofs/mo-359838.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:40:16.401754+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:51:40Z"
+}

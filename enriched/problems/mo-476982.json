@@ -1,0 +1,36 @@
+{
+  "id": "mo-476982",
+  "title": "Vanishing of all higher direct images for a non-flat morphism",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/476982",
+  "module": "OMAStatements.S_mo_476982",
+  "file": "statements/mo-476982.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476982.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f: X \\to Y$ be a proper morphism of algebraic varieties which is not flat. Then for a line bundle $L$ on $X$, is the vanishing of all higher direct images ($R^i f_* L = 0$ for all $i \\geq 0$) equivalent to the vanishing of all $H^i(f^{-1}(s), L|_{f^{-1}(s)})$ for all $i \\geq 0$ and all points $s \\in Y$?",
+  "lean": "theorem main :\n    ∀ (K : Type u) [Field K] (X Y : Scheme.{u})\n      (pX : X ⟶ Spec (CommRingCat.of K)) (pY : Y ⟶ Spec (CommRingCat.of K)),\n    IsVariety pX → IsVariety pY →\n    ∀ (f : X ⟶ Y), f ≫ pY = pX → IsProper f → ¬ Flat f →\n    ∀ (L : X.Modules), IsLineBundle L →\n    (∀ i : ℕ, IsZero (higherDirectImage f L i)) ↔\n      (∀ (s : Y) (i : ℕ), Subsingleton (fiberCohomology f L s i))",
+  "solution": {
+    "problem_id": "mo-476982",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/42977#proofs/mo-476982.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:37:26.209199+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:51:34Z"
+}

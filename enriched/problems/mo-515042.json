@@ -1,0 +1,37 @@
+{
+  "id": "mo-515042",
+  "title": "Is every infinite subset of the torsion points of a simple formal group Zariski dense?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/515042",
+  "module": "OMAStatements.S_mo_515042",
+  "file": "statements/mo-515042.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-515042.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a $d$-dimensional $p$-divisible formal Lie group over $\\mathbb Z_p$, with underlying formal scheme $\\operatorname{Spf}\\mathbb Z_p[[X_1,\\ldots,X_d]]$. Suppose that $F$ is $\\text{simple}$, in the sense that it has no proper positive-dimensional formal subgroup.\n\nI would like to know whether the following statement is true:\n\nIf $Z\\subseteq \\operatorname{Tors}(F)(\\mathbb C_p)$ is infinite, then $Z$ is Zariski dense in the underlying formal $d$-dimensional polydisc $\\mathfrak m_{\\mathbb C_p}^{\\,d}$.\n\nMy argument is as follows.\n\nLet $X:=\\overline{Z}^{\\,\\mathrm{Zar}}\\subseteq F$ be the Zariski closure of $Z$ in the underlying formal scheme of $F$. Since $Z\\subseteq \\operatorname{Tors}(F)$\nis infinite, I would like to apply the $p$-adic Manin-Mumford theorem\nfor $p$-divisible formal Lie groups to conclude that $X$ contains a translate $\\tau+H$, where $\\tau$ is a torsion point of $F$ and $H\\subseteq F$ is a positive-dimensional formal subgroup. This $p$-adic Manin-Mumford theorem follows from Theorem 1.1 of this paper published in IMRN)\n\nSince $F$ is simple, there is no proper positive-dimensional formal subgroup of $F$. Hence one would have $H=F$.\n\nIt would then follow that …",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (d : ℕ)\n    (F : FormalLieGroup (PadicInt p) d),\n    IsPDivisible p F → IsSimple F →\n    ∀ Z : Set (Fin d → PadicComplex p), Z ⊆ Torsion p F → Z.Infinite →\n      IsFormallyZariskiDense p Z",
+  "solution": {
+    "problem_id": "mo-515042",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245983",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:43:14.967831+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:50:38Z"
+}

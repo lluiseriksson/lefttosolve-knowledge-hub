@@ -1,0 +1,36 @@
+{
+  "id": "mo-266458",
+  "title": "Extension of Paley-Wiener-Schwartz theorem to vector-valued distributions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/266458",
+  "module": "OMAStatements.S_mo_266458",
+  "file": "statements/mo-266458.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266458.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H_{j} := (H_{j}, \\| \\cdot \\|_{H_{j}} ), j=0,1$ be a Hilbert space, and set\n\\begin{equation*}\n{\\mathscr S}'(\\mathbb{R}^{n}, H_0; H_1) := {\\mathscr L}( {\\mathscr S}(\\mathbb{R}^{n}, H_0), H_1)\n\\end{equation*}\nwhere ${\\mathscr S}(\\mathbb{R}^{n}, H_0)$ denotes the space of Schwartz functions $\\phi \\colon \\mathbb{R}^{n} \\to H_0$. (Bergh & Lofstrom's book: Interpolation Spaces, page 134)\n\nThen clearly ${\\mathscr S}(\\mathbb{R}^{n}, {\\mathscr L}(H_0,H_1)) \\subset L^{p}(\\mathbb{R}^{n}, {\\mathscr L}(H_0,H_1)) \\subset {\\mathscr S}'(\\mathbb{R}^{n}, H_0; H_1)$.\n\nI wonder whether the Paley-Wiener-Schwartz theorem can be extended to this space of vector-valued tempered distributions. I imagine a statement like this one:\n\nTheorem: An entire analytic fucntion $U \\colon \\mathbb{C}^{n} \\to {\\mathscr L}(H_0,H_1)$ is the Fourier-Laplace transform of a distribution $u \\in {\\mathscr E}'(\\mathbb{R}^{n}, H_0; H_1)$ with support in the ball $B[0,R]$ if and only if for some positive constants $c$ and $N$ we have $\\| U(\\zeta) \\|_{{\\mathscr L}(H_0,H_1)} \\leqslant c (1+|\\zeta|)^{N}\\exp(R |Im \\, \\zeta|)$, for every $\\zeta \\in \\mathbb{C}^{n}$.\n\nHere, ${\\mathscr E}'(\\mathbb{R}^{n}, H_0; H_1):={\\mathscr L}( …",
+  "lean": "theorem main : ∀ (n : ℕ) (H₀ H₁ : Type*)\n    [NormedAddCommGroup H₀] [InnerProductSpace ℂ H₀] [CompleteSpace H₀]\n    [NormedAddCommGroup H₁] [InnerProductSpace ℂ H₁] [CompleteSpace H₁]\n    (R : ℝ) (hR : 0 ≤ R) (U : ComplexSpace n → (H₀ →L[ℂ] H₁))\n    (_ : AnalyticOnNhd ℂ U Set.univ),\n    (∃ u : CompactDistribution n H₀ H₁, u.supportedIn (Metric.closedBall 0 R) ∧\n      ∀ (ζ : ComplexSpace n) (v : H₀), U ζ v = u.toLinearMap (fourierLaplaceTest ζ v)) ↔\n    ∃ c N : ℝ, 0 < c ∧ 0 < N ∧\n      ∀ ζ : ComplexSpace n, ‖U ζ‖ ≤ c * (1 + ‖ζ‖) ^ N * Real.exp (R * ‖imagPart ζ‖)",
+  "solution": {
+    "problem_id": "mo-266458",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245936",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:38:54.916899+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:51:58Z"
+}

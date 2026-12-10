@@ -1,0 +1,36 @@
+{
+  "id": "mo-127916",
+  "title": "Minimizing/Maximizing the tail of the convex combinations of Chi Squared i.i.d random variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/127916",
+  "module": "OMAStatements.S_mo_127916",
+  "file": "statements/mo-127916.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-127916.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider $N$ i.i.d random variables, $X_{1}, X_{2}, \\ldots, X_{N}$ , that are chi-squared of degree $K \\geq 2$. Also consider the following 3 vectors:\n\n\\begin{eqnarray*}\n\\bar{a} &=& (\\frac{1}{N},\\frac{1}{N},\\ldots,\\frac{1}{N}) \\cr\na^{0} &=& (1,0,\\ldots,0) \\cr\n\\hat{a} &=& (\\hat{a_{1}},\\hat{a_{2}},\\ldots,\\hat{a_{N}}) \\; \\text{where } \\hat{a_{j}} \\geq 0 \\; \\forall j \\;\\; \\text{and } \\sum_{j=1}^{N} \\hat{a_{j}} = 1\n\\end{eqnarray*}\nNote that they all sum to 1 (so the mean is preserved) and in terms of \"majorization\" we can say:\n$$\n\\bar{a} \\prec \\hat{a}\n$$\n$$\n\\hat{a} \\prec a^{0} \n$$\nwhere $a \\prec b$ means that $a$ is majorized by $b$.\n\nAlso let $0 \\leq \\epsilon \\leq 1$ be a small. Now I am wondering under what conditions can we say the following:\n\n$$\nPr(|\\sum_{j=1}^{N} \\bar{a_{j}} X_{j} - K | \\geq \\epsilon K) \\leq Pr(|\\sum_{j=1}^{N} \\hat{a_{j}} X_{j} - K | \\geq \\epsilon K)\n$$\n$$\nPr(|\\sum_{j=1}^{N} \\hat{a_{j}} X_{j} X_{j} - K | \\geq \\epsilon K) \\leq Pr(|\\sum_{j=1}^{N} a_{j}^{0} X_{j} - K | \\geq \\epsilon K)\n$$\n\nAny ideas?\n\nThanks for reading",
+  "lean": "theorem main :\n    (∀ N K : ℕ, 2 ≤ K → ∀ w : Fin N → ℝ, ∀ square : Bool, ∀ e : ℝ,\n      (∀ m, mass K w square false e m ≤ tail K w square e ∧\n        tail K w square e ≤ 1-mass K w square true e m) ∧\n      Tendsto (fun m => 1-mass K w square true e m) atTop (𝓝 (tail K w square e))) ∧\n    (let ν := chi 2\n     ν.real {x : ℝ | 2 ≤ |x-2|} < ν.real {x : ℝ | 2 ≤ |x^2-2|})",
+  "solution": {
+    "problem_id": "mo-127916",
+    "handle": "seionwon",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/45240#proofs/mo-127916.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:38:15.992646+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:51:25Z"
+}

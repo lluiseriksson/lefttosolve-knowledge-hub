@@ -1,0 +1,36 @@
+{
+  "id": "mo-28961",
+  "title": "[Solved] Multiplicity of a Poincaré divisor at the points of order 2",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/28961",
+  "module": "OMAStatements.S_mo_28961",
+  "file": "statements/mo-28961.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-28961.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ an abelian variety /$k$, char($k$)=0, $k=\\overline k$, and be $\\widehat{X}$ its dual. With $P$ I will denote the (normalized) Poincaré bundle over $X\\times_k\\widehat X$. We have an action of $Z/2Z$ over the abelian variety $X\\times_k\\widehat X$, given by the product $i\\times i$ of the two inversions. Since the $P$ is symmetric there is a unique isomorphism $\\rho:P\\longrightarrow(i\\times i)^*P$ such that $\\rho(0,\\widehat 0)=$ identity over $P(0,\\widehat 0)$. Given a point of order 2 $(x,\\alpha)\\in X\\times_k\\widehat X$ one can define $e(x,\\alpha)$ as the scalar quantity, $a$ such that $\\rho(x,\\alpha)$ is given by multiplication by $a$. This is either 1 or -1.\nMy question is:\nIs there a quick way to find the quantity $e(x,\\alpha)$ for the points of the form (x,\\widheat 0) with $x$ a point of order two? Could it be that it is always 1?\n\nI know from Mumford (On the equation defining abelian varieties I, Proposition 2 pg 307) that if $D$ is a symmetric divisor such that $P=O_X(D)$ then \n$$e(x,\\alpha)=(-1)^{m(x,\\alpha)-m(0,\\widehat 0)}$$\nwhere $m(x,\\alpha)$ denote the multiplicity on $D$ at $(x,\\alpha)$. What I do not know is how a symmetric divisor $D$ such that $P=O_X(D)$ looks …",
+  "lean": "theorem main :\n    ∀ {k : Type u} [Field k] [CharZero k] [IsAlgClosed k]\n    {X Y : Over (Spec (CommRingCat.of k))}\n    [GrpObj X] [IsCommMonObj X] [GrpObj Y] [IsCommMonObj Y],\n    IsAbelianVariety X → IsAbelianVariety Y →\n    ∀ (P : (X ⊗ Y).left.Modules), IsNormalizedPoincare X Y P →\n    ∀ (rho : P ≅ (Scheme.Modules.pullback (ι[X] ⊗ₘ ι[Y]).left).obj P),\n    ActsAsIdentityOnFiber rho (lift η[X] η[Y]).left →\n    ∀ (x : 𝟙_ (Over (Spec (CommRingCat.of k))) ⟶ X), orderOf x = 2 →\n      ActsAsIdentityOnFiber rho (lift x η[Y]).left",
+  "solution": {
+    "problem_id": "mo-28961",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245937",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:43:14.255913+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:51:37Z"
+}

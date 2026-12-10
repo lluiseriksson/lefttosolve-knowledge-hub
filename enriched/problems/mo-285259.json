@@ -1,0 +1,36 @@
+{
+  "id": "mo-285259",
+  "title": "Polynomials on spaces of matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/285259",
+  "module": "OMAStatements.S_mo_285259",
+  "file": "statements/mo-285259.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-285259.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{P}^N$ be the projective space parametrizing $n\\times n$ non-zero matrices modulo scalar multiplication, and let $\\mathbb{P}^M\\subset\\mathbb{P}^N$ be the subspaces of symmetric matrices. \n\nIn $\\mathbb{P}^N$ we have a stratification $X_1\\subset X_2\\subset \\dots \\subset X_r \\subset \\dots \\subset \\mathbb{P}^N$ where a general point of $X_r$ corresponds to a rank $r$ matrix. Such stratification restricts to the corresponding stratification $Y_r = X_r\\cap \\mathbb{P}^M$ of the space of symmetric matrices. \n\nAssume there exists a polynomial of degree $d$ on $\\mathbb{P}^M$ having multiplicity $m_r$ along $Y_r$ for all $r$. Can we affirm then that there exists a polynomial of degree $d$ on $\\mathbb{P}^N$ having multiplicity $m_r$ along $X_r$ for all $r$ ?",
+  "lean": "theorem main :\n    ∀ (n d : ℕ), 0 < n → ∀ m : ℕ → ℕ,\n      (∃ f : MvPolynomial (Sym2 (Fin n)) ℂ, f ≠ 0 ∧ f.IsHomogeneous d ∧\n        ∀ r : ℕ, 1 ≤ r → r ≤ n →\n          vanishesToOrder (rankIdeal symmetricMatrixOfEntries r) (m r) f) →\n      (∃ f : MvPolynomial (Fin n × Fin n) ℂ, f ≠ 0 ∧ f.IsHomogeneous d ∧\n        ∀ r : ℕ, 1 ≤ r → r ≤ n →\n          vanishesToOrder (rankIdeal matrixOfEntries r) (m r) f)",
+  "solution": {
+    "problem_id": "mo-285259",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/43465#proofs/mo-285259.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T20:39:12.197197+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:51:51Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-91135",
+  "title": "two versions of the nested interval property",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/91135",
+  "module": "OMAStatements.S_mo_91135",
+  "file": "statements/mo-91135.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-91135.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There appear to be two different nested interval properties for the reals with the punchline \"... then the intersection of the intervals is non-empty\", and I'd like to know their respective histories (and the appropriate terminology to use for distinguishing between them). Here I am not concerned with the issue of \"singleton-icity\" of the intersection; only non-emptiness.\n\nIn one version (which I believe is due to Cantor), the length of the intervals is assumed to shrink down to 0; in the other version, their lengths are not constrained.\n\nOne sense in which the two properties are inequivalent is that there are non-archimedean ordered fields that satisfy the first but not the second. (Side question: Which is the preferred spelling, \"archimedean\" or \"archimedian\"? The number of Google hits for each spelling is about 800,000, so we can't use the Google-hits heuristic to decide, though Google seems to think that the former is preferred.) Specifically, consider the ordered field of formal Laurent series in $x$ over the reals, \"ordered by size at zero\" (so that effectively we're adjoining a formal infinitesimal $x$ to the reals). This ordered field satisfies the first nested interval …",
+  "lean": "theorem main :\n    ¬ ∀ a b : ℕ → Lex (HahnSeries ℤ ℝ), Monotone a → Antitone b → (∀ n, a n ≤ b n) →\n      ∃ y : Lex (HahnSeries ℤ ℝ), ∀ n, a n ≤ y ∧ y ≤ b n",
+  "solution": {
+    "problem_id": "mo-91135",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/43693#proofs/mo-91135.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:39:38.106393+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:51:43Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2006.04195",
+  "title": "On locally homogeneous pseudo-Riemannian compact einstein manifolds",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2006.04195",
+  "module": "OMAStatements.S_arxiv_2006_04195",
+  "file": "statements/arxiv-2006.04195.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2006.04195.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that these are basically the only possible locally homogeneous Einstein pseudo-Riemannian compact manifolds using T.\n\nWe ask a general question: what are locally homogeneous compact pseudo-Riemannian Einstein manifolds? We show that any standard compact Clifford-Klein form of a simple non-compact Lie group admits at least one Einstein metric. We conjecture that these are basically the only possible locally homogeneous Einstein pseudo-Riemannian compact manifolds using T. Kobayashi's conjecture as a guiding principle.",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n → ∃ t₁ t₂ : ℝ, 0 < t₁ ∧ t₁ < t₂ ∧ P n t₁ = 0 ∧ P n t₂ = 0",
+  "solution": {
+    "problem_id": "arxiv-2006.04195",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/43667#proofs/arxiv-2006.04195.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T20:36:02.302486+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:51:17Z"
+}

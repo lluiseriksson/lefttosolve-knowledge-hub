@@ -1,0 +1,36 @@
+{
+  "id": "mo-300655",
+  "title": "Hilbert 90 for higher K-groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/300655",
+  "module": "OMAStatements.S_mo_300655",
+  "file": "statements/mo-300655.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300655.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a field $F$, Let $K_n(F)$ be the Quillen's $n$-th K-group of $F$.Then $K_0(F)\\cong \\mathbb{Z}$, $K_1(F)\\cong F^\\times$.\n\nFor a finite Galois extension $L/K$, $K_n(L)$ are Galois modules.\nThen $\\mathrm{H}^1(L/K,K_0(L))=0$ trivially holds, and $\\mathrm{H}^1(L/K,K_1(L))=0$ by Hilbert 90.\n\nIn Srinivas's book Algebraic K-Theory, Page 161, it is proved there if $L/K$ is a cyclic extension, then $\\mathrm{H}^1(L/K,K_2(L))=0$. \n\nFor general Galois extension $L/K$, do we have $\\mathrm{H}^1(L/K,K_2(L))=0$?\n\nDo we have more Hilbert 90 style results on higher K-groups?",
+  "lean": "theorem main : ∀ (K L : Type*) [Field K] [Field L] [Algebra K L]\n    [FiniteDimensional K L] [IsGalois K L],\n    letI : SMul (L ≃ₐ[K] L) (K₂ L) := ⟨fun σ x => galoisRep K L σ x⟩\n    ∀ c : (L ≃ₐ[K] L) → K₂ L,\n      groupCohomology.IsCocycle₁ c → groupCohomology.IsCoboundary₁ c",
+  "solution": {
+    "problem_id": "mo-300655",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245989",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T20:43:16.599085+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:50:29Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-96267",
+  "title": "Optimal transport warping implementation in Matlab",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/96267",
+  "module": "OMAStatements.S_mo_96267",
+  "file": "statements/mo-96267.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-96267.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am implementing the paper \"Optimal Mass Transport for Registration and Warping\", my goal being to put it online as I just cannot find any eulerian mass transportation code online and this would be interesting at least for the research community in image processing.\n\nThe paper can be summarized as follows :\n\n- find an initial map $u$ using 1D histogram matchings along the x and y coordinates\n\n- solve for the fixed point of $u_t = \\frac{1}{\\mu_0} Du \\nabla^\\perp\\triangle^{-1}div(u^\\perp)$ , where $u^\\perp$ stands for a 90 degrees counter clockwise rotation, $\\triangle^{-1}$ for the solution of the poisson equation with Dirichlet boundary conditions (=0), and $Du$ is the determinant of the Jacobian matrix.\n\n- stability is guaranteed for a timestep $dt<\\min|\\frac{1}{\\mu_0}\\nabla^\\perp\\triangle^{-1}div(u^\\perp)|$\n\nFor numerical simulations (performed on a regular grid), they indicate using matlab's poicalc for solving the poisson equation, they use centered finite differences for spatial derivatives, except for $Du$ which is computed using an upwind scheme.\n\nUsing my code, the energy functional and curl of the mapping are properly decreasing for a couple iterations (from a few tens …",
+  "lean": "theorem main :\n    (∀ (u : Point → Point) (J : Point →L[ℝ] Point) (p v : Point),\n      HasFDerivAt u J p → HasLineDerivAt ℝ u (J v) p v) ∧\n    (∀ a b c d : ℝ, (∀ v, jacobianApply a b c d v = determinantApply a b c d v) ↔\n      (a = 0 ∧ b = 0 ∧ c = 0 ∧ d = 0) ∨ (a = 1 ∧ b = 0 ∧ c = 0 ∧ d = 1)) ∧\n    (∀ courant c s : ℝ, c^2 + s^2 = 1 →\n      gainSquared courant c s - 1 =\n        courant*(1-c)*(courant*(2+3*(1-c))-2*(1-c))) ∧\n    (∀ courant c s : ℝ, 0 < courant → c < 1 → c^2+s^2 = 1 →\n      (gainSquared courant c s ≤ 1 ↔ courant ≤ 2*(1-c)/(2+3*(1-c)))) ∧\n    (∀ courant η : ℝ, 0 < courant → 0 < η → ∃ c s : ℝ, c^2+s^2 = 1 ∧\n      0 < 1-c ∧ 1-c < η ∧ 1 < gainSquared courant c s) ∧\n    (∀ a b center x y lo hi : ℝ, 0 ≤ a → 0 ≤ b → a+b ≤ 1 →\n      lo ≤ center → center ≤ hi → lo ≤ x → x ≤ hi → lo ≤ y → y ≤ hi →\n      lo ≤ firstOrder a b center x y ∧ firstOrder a b center x y ≤ hi) ∧\n    (∀ (n : ℕ) (w e q : Fin n → ℝ) (h : ℝ),\n      let A := ∑ i, w i*e i*q i\n      let B := ∑ i, w i*(q i)^2\n      energyAlong w e q h - energyAlong w e q 0 = h*(2*A+h*B) ∧\n      (0 < h → 0 < B →\n        (energyAlong w e q h < energyAlong w e q 0 ↔ h < -2*A/B)))",
+  "solution": {
+    "problem_id": "mo-96267",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "GPT-6.2 Astra (high), collaborative",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/52434#proofs/mo-96267.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:39:47.369304+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:51:02Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-225468",
+  "title": "An $\\ell$-adic local system which is trivial on every fiber of a morphism",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/225468",
+  "module": "OMAStatements.S_mo_225468",
+  "file": "statements/mo-225468.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-225468.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f: X \\to Y$ be a morphism with connected fibers, where $X, Y$ are smooth algebraic varieties (I am specifically interested in the case when $f$ is a Zariski locally trivial fibration with connected fibers). Let $L$ be an $\\ell$-adic local system on $X$ which is trivial when restricted to every fiber of $f$. Is it true that $L$ is isomorphic to the (non-derived) pullback of its (non-derived) pushforward $f^* f_* L$, that is the (non-derived) adjunction morphism is an isomorphism?",
+  "lean": "theorem main : ∀ {k : Type u} [Field k] {X Y : Scheme.{u}}\n    (sX : X ⟶ spectrum k) (sY : Y ⟶ spectrum k) (f : X ⟶ Y)\n    (_hf : f ≫ sY = sX) (_hX : IsSmoothVarietyOver sX) (_hY : IsSmoothVarietyOver sY)\n    (_hconn : ∀ y : Y, ConnectedSpace (f.fiber y))\n    (ℓ : ℕ) [Fact ℓ.Prime] (E : Type (u + 1)) [NormedField E]\n    [NormedAlgebra ℚ_[ℓ] E] [FiniteDimensional ℚ_[ℓ] E]\n    (L : AdicSheaf E X) (_hL : IsAdicLocalSystem L)\n    (_htriv : ∀ (K : Type u) [Field K] [IsAlgClosed K] (y : spectrum K ⟶ Y),\n      AdicConstant ((SheafOfModules.pullback.{u + 1}\n        (coefficientMap E (pullback.fst f y))).obj L)),\n    IsIso ((adicAdjunction E f).counit.app L)",
+  "solution": {
+    "problem_id": "mo-225468",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245898",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T20:36:10.154+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:52:08Z"
+}

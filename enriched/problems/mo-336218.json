@@ -1,0 +1,36 @@
+{
+  "id": "mo-336218",
+  "title": "Trace of Frobenius on $p$-adic Tate module",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/336218",
+  "module": "OMAStatements.S_mo_336218",
+  "file": "statements/mo-336218.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-336218.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a finite field of characteristic $p>0$ with $q$ elements. Denote $K=W(k)[1/p]$. \nLet $E$ be an elliptic curve over $W(k)$ with good reduction. \nChoose a lifting $\\mathrm{Frob} \\in \\mathrm{Gal}(\\bar K/K)$ of the $q$-th power map on $\\overline{k}$ such that $\\chi(\\mathrm{Frob})=1$, here $\\chi$ is the $p$-adic cyclotomic character.\nRecall that the trace of $\\mathrm{Frob}$ on $\\ell$-adic Tate module does not depend on the choice of the prime number $\\ell(\\neq p)$ and is equal to $ a_q := 1 + \\# k - \\# E(k) $.\n\nQuestion: Is the trace of $\\mathrm{Frob}$ on the $p$-adic Tate module still equal to $a_q$?",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (k : Type*) [Field k] [Finite k] [CharP k p]\n      (E : WeierstrassCurve (WittVector p k)) [E.IsElliptic]\n      (σ : AlgebraicClosure (WittFraction p k) ≃ₐ[WittFraction p k]\n        AlgebraicClosure (WittFraction p k)),\n      IsArithmeticFrobenius (R := WittVector p k) p (Nat.card k) σ →\n      FixesCyclotomicRoots p σ →\n      letI : DecidableEq (AlgebraicClosure (WittFraction p k)) := Classical.decEq _\n      ∀ (n : ℕ), 0 < n →\n      ∀ b : (Fin 2 → ZMod (p ^ n)) ≃+\n        torsionPoints (E.baseChange (AlgebraicClosure (WittFraction p k))).toAffine.Point\n          (p ^ n),\n        torsionTrace (p ^ n)\n          (WeierstrassCurve.Affine.Point.map (W' := E.toAffine) σ.toAlgHom) b =\n          ((1 + (Nat.card k : ℤ) -\n            (Nat.card (E.map (WittVector.constantCoeff (p := p) (R := k))).toAffine.Point : ℤ) : ℤ) :\n              ZMod (p ^ n))",
+  "solution": {
+    "problem_id": "mo-336218",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/43041#proofs/mo-336218.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:38:32.09441+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:50:34Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "wp-characterize-all-algebraic-number-fields-that-have-some-power-basis",
+  "title": "Characterize all algebraic number fields that have some power basis.",
+  "source": "Wikipedia list (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 80,
+  "points": 96,
+  "ref": "https://en.wikipedia.org/wiki/Algebraic_number_field#Bases_for_number_fields",
+  "module": "OMAStatements.S_wp_characterize_all_algebraic_number_fields_that_have_some_power_basis",
+  "file": "statements/wp-characterize-all-algebraic-number-fields-that-have-some-power-basis.lean",
+  "line": 0,
+  "proofFile": "proofs/wp-characterize-all-algebraic-number-fields-that-have-some-power-basis.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n →\n    ∃ pb : PowerBasis ℤ (NumberField.RingOfIntegers (CyclotomicField n ℚ)),\n      IsPrimitiveRoot (pb.gen : CyclotomicField n ℚ) n ∧ pb.dim = n.totient",
+  "solution": {
+    "problem_id": "wp-characterize-all-algebraic-number-fields-that-have-some-power-basis",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/43694#proofs/wp-characterize-all-algebraic-number-fields-that-have-some-power-basis.lean",
+    "points": 96,
+    "contributors": null,
+    "created_at": "2026-12-10T20:39:41.02297+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:51:19Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-335890",
+  "title": "Stable m-Calabi Yau property for Frobenius categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/335890",
+  "module": "OMAStatements.S_mo_335890",
+  "file": "statements/mo-335890.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-335890.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a Frobenius category. The stable category $\\underline{C}$ is called $m$-Calabi Yau in case it is Hom-finite and there is a functorial duality\n$D \\underline{Hom}(X,Y)=\\underline{Hom}(Y,\\Omega^{-m}(X))$ for $X,Y \\in C$.\n\n Question: In case we have just $\\dim( \\underline{Hom}(X,Y))=\\dim(\\underline{Hom}(Y,\\Omega^{-m}(X)))$ for $X,Y \\in C$ (and Hom-finiteness) instead, is this enough for being $m$-Calabi Yau?\n\nIm especially interested when $C$ is the module category of a Frobenius algebra.",
+  "lean": "theorem main :\n    ∀ [HasFiniteBiproducts C] (E : ExactStructure C) (frobenius : E.IsFrobenius)\n    (Q : C ⥤ S) (stable : IsStableQuotient E Q)\n    (susp : S ≌ S) (suspension : IsStableSuspension (k := k) E Q susp) (m : ℤ)\n    (homFinite : ∀ X Y : C, FiniteDimensional k (Q.obj X ⟶ Q.obj Y))\n    (dim_eq : ∀ X Y : C, Module.finrank k (Q.obj X ⟶ Q.obj Y) =\n      Module.finrank k (Q.obj Y ⟶ (susp ^ m).functor.obj (Q.obj X))),\n    HasCalabiYauDuality k (susp ^ m).functor",
+  "solution": {
+    "problem_id": "mo-335890",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/43284#proofs/mo-335890.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:39:23.444742+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:50:43Z"
+}

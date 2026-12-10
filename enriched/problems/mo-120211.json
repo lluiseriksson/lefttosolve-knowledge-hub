@@ -1,0 +1,71 @@
+{
+  "id": "mo-120211",
+  "title": "Is there a flow criterion for a graph being planar?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/120211",
+  "module": "OMAStatements.S_mo_120211",
+  "file": "statements/mo-120211.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-120211.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given the set od propagators (say momenta flows) on a Feynman diagram (flow network), I would like to decide whether this diagram is planar or not.\n\nI know that non-planar diagrams manifest different \"mixing\" between independent propagators (for different loops), but I can not find any general rule, hence my question: are there any flow criteria for a graph being planar or not?\n\nEdit: I found out that network flows are also called \"weighted graphs\", and the idea crossed my mind: if there could be defined a notion of \"independent weights\" of loops (considering graph theory, these are called circuits or cycles perhaps), the mixing of such weights would probably give the demanded distinction. Maybe some resolution of a graph to independent cycles (not in common sense, but rather with respect to their weight) would be necessary?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)), Planar G ↔\n      ∃ (k : ℕ) (b : Fin k → Edge G → ZMod 2),\n        (∀ i, IsFlow (b i)) ∧\n        (∀ x : Edge G → ZMod 2, IsFlow x →\n          ∃! c : Fin k → ZMod 2, ∀ e, x e = ∑ i, c i * b i e) ∧\n        ∀ e, Nat.card {i : Fin k // b i e ≠ 0} ≤ 2",
+  "solution": {
+    "problem_id": "mo-120211",
+    "handle": "laurilehtinen",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/46924#reductions/mo-120211.R1.lean#closed",
+    "points": 4,
+    "contributors": [
+      "laurilehtinen"
+    ],
+    "created_at": "2026-12-10T20:37:08.210364+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-120211.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "let IsSub := fun {m n : ℕ} (H : SimpleGraph (Fin m)) (G : SimpleGraph (Fin n)) =>\n    ∃ (φ : Fin m ↪ Fin n) (P : Edge H → List (Fin n)),\n      (∀ e, (P e).IsChain G.Adj ∧ (P e).Nodup ∧ (P e).head? = some (φ e.1.1) ∧ (P e).getLast? = some (φ"
+    },
+    {
+      "id": "mo-120211.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "let IsSub := fun {m n : ℕ} (H : SimpleGraph (Fin m)) (G : SimpleGraph (Fin n)) =>\n    ∃ (φ : Fin m ↪ Fin n) (P : Edge H → List (Fin n)),\n      (∀ e, (P e).IsChain G.Adj ∧ (P e).Nodup ∧ (P e).head? = some (φ e.1.1) ∧ (P e).getLast? = some (φ"
+    },
+    {
+      "id": "mo-120211.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "let SG := fun m => SimpleGraph (Fin m)\n  let Δc : Set Point := {q | 0 ≤ q.2 ∧ q.2 ≤ 1 - |q.1|}\n  let Δo : Set Point := {q | 0 < q.2 ∧ q.2 < 1 - |q.1|}\n  let Δu : Set Point := {q | 0 < q.2 ∧ q.2 ≤ 1 - |q.1|}\n  let ic := Icc (0:ℝ) 1; let io :"
+    },
+    {
+      "id": "mo-120211.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "let Δc : Set Point := {q | 0 ≤ q.2 ∧ q.2 ≤ 1 - |q.1|}\n  let Δo : Set Point := {q | 0 < q.2 ∧ q.2 < 1 - |q.1|}\n  let Δu : Set Point := {q | 0 < q.2 ∧ q.2 ≤ 1 - |q.1|}\n  let ic := Icc (0:ℝ) 1; let io := Ioo (0:ℝ) 1\n  ∀ n (G : SimpleGraph (Fin"
+    }
+  ],
+  "enriched_utc": "2026-12-10T20:50:53Z"
+}

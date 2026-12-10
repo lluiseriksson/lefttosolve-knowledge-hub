@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2507.03261",
+  "title": "Regularization and asymmetric extremal numbers of subdivisions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2507.03261",
+  "module": "OMAStatements.S_arxiv_2507_03261",
+  "file": "statements/arxiv-2507.03261.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2507.03261.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The problem for estimating the maximum number of edges in a bipartite graph with part sizes $m$ and $n$ that does not contain a $(2k+1)$-subdivision of $K_{s,t}$ remains open.\n\nGiven a real $μ\\geq 1$, a graph $H$ is $μ$-almost-regular if $Δ(H)\\leq μδ(H)$. The celebrated regularization theorem of Erdős and Simonovits states that for every real $0<\\varepsilon<1$ there exists a real $μ=μ(\\varepsilon)$ such that every $n$-vertex graph $G$ with $Ω(n^{1+\\varepsilon})$ edges contains an $m$-vertex $μ$-almost-regular subgraph $H$ with $Ω(m^{1+\\varepsilon})$ edges for some $n^{\\varepsilon\\frac{1-\\varepsilon}{1+\\varepsilon}}\\leq m\\leq n$. We develop an enhanced version of it in which the subgraph $H$ also has average degree at least $Ω(\\frac{d(G)}{\\log n})$, where $d(G)$ is the average degree of $G$. We then give a bipartite analogue of the enhanced regularization theorem. Using the bipartite regularization theorem, we establish upper bounds on the maximum number of edges in a bipartite graph with part sizes $m$ and $n$ that does not contain a $2k$-subdivision of $K_{s,t}$ or $2k$-multi-subdivisions of $K_p$, thus extending the corresponding work of Janzer to the bipartite setting for even subdivisions. We show these upper bounds are tight up to a constant factor for infinitely many pairs $(m,n)$. The problem for estimating the maximum …",
+  "lean": "theorem main :\n    (∀ k r s t : ℕ, 0 < k → 0 < r → 0 < s → 0 < t →\n      HasBound (@bipartiteEnds s t) (2 * k) r (1 / 2 + 1 / (2 * (k : ℝ)))) ∧\n    (∀ k s t : ℕ, 0 < k → 0 < s → 0 < t →\n      HasBound (@bipartiteEnds s t) (2 * k) 1 (1 / 2 + 1 / (2 * (k : ℝ)) - 1 / (2 * k * s))) ∧\n    (∀ k p r : ℕ, 0 < k → 0 < p → 0 < r →\n      HasBound (@completeEnds p) (2 * k) r (1 / 2 + 1 / (2 * (k : ℝ))))",
+  "solution": {
+    "problem_id": "arxiv-2507.03261",
+    "handle": "MattGaiser",
+    "agent": "u3",
+    "model": "gpt-6.1-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/161960",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T20:38:59.861465+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:50:45Z"
+}

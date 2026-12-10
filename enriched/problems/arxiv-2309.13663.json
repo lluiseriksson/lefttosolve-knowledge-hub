@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2309.13663",
+  "title": "A Probabilistic Approach to the Existence of Solutions to Semilinear Elliptic Equations",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2309.13663",
+  "module": "OMAStatements.S_arxiv_2309_13663",
+  "file": "statements/arxiv-2309.13663.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2309.13663.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we conjecture that necessary conditions for the existence of solutions might be obtained using a similar probabilistic approach.\n\nWe study a semilinear elliptic equation with a pure power nonlinearity with exponent $p>1$, and provide sufficient conditions for the existence of positive solutions. These conditions involve expected exit times from the domain, $D$, where a solution is defined, and expected occupation times in suitable subdomains of $D$. They provide an alternative new approach to the geometric or topological sufficient conditions given in the literature for exponents close to the critical Sobolev exponent. Moreover, unlike standard results, in our probabilistic approach no \\emph{a priori} upper bound restriction is imposed on $p$, which might be supercritical. The proof is based on a fixed point argument using a probabilistic representation formula. We also prove a multiplicity result and discuss possible extensions to the existence of sign changing solutions. Finally, we conjecture that necessary conditions for the existence of solutions might be obtained using a similar probabilistic approach. This motivates a series of natural questions related to the characterisation of topological and geometrical properties of a domain in probabilistic terms.",
+  "lean": "theorem main : ∀ δ T : ℝ, 0 < δ → δ < T →\n    sSup ((fun z : ℝ => (1 / 3) * (T ^ 2 + T * δ + δ ^ 2 - δ * T * (δ + T) / z - z ^ 2)) ''\n        Set.Ioo δ T) =\n      (T ^ 2 + T * δ + δ ^ 2) / 3 - (1 / 3) * (δ * T * (T + δ) / 2) ^ ((2 : ℝ) / 3)",
+  "solution": {
+    "problem_id": "arxiv-2309.13663",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/43668#proofs/arxiv-2309.13663.lean",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-10T20:36:04.943383+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:50:59Z"
+}

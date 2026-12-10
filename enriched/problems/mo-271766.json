@@ -1,0 +1,36 @@
+{
+  "id": "mo-271766",
+  "title": "What is the time complexity of the largest singular value and its vectors?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/271766",
+  "module": "OMAStatements.S_mo_271766",
+  "file": "statements/mo-271766.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-271766.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Full zero-error SVD on an $m \\times n$ matrix $A$ would cost $O(\\min(m^2n,mn^2))$. What is the time complexity if we need only the largest singular value and its corresponding vectors? I think it is $O(mn)$, but I'm not sure. I can't see a precise answer from the previous discussions.",
+  "lean": "theorem main : ∀ (n : ℕ) (c : Fin (n + 1) → ℝ),\n    (∀ k (hk : k ≤ n), (C c ^ k).mulVec (Pi.single 0 1) = Pi.single ⟨k, Nat.lt_succ_of_le hk⟩ 1) ∧\n    ((C c).transpose * C c).trace = n + ∑ i, c i ^ 2",
+  "solution": {
+    "problem_id": "mo-271766",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/43653#proofs/mo-271766.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:38:03.867712+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:51:12Z"
+}

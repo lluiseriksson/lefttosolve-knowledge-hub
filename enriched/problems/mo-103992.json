@@ -1,0 +1,36 @@
+{
+  "id": "mo-103992",
+  "title": "Standard exact sequence for a complete intersection",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/103992",
+  "module": "OMAStatements.S_mo_103992",
+  "file": "statements/mo-103992.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-103992.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $P$ is a variety over $\\mathbb{C}$ (in my case $P$ might have slight singularities), and $V=D_1\\cap\\dotsb\\cap D_r$ is a complete intersection. Then, it is claimed exists the so called \"Standard exact sequence for a complete intersection\": \n\n$$0 \\to \\mathscr O_{V}(-D_1) \\oplus \\cdots \\oplus \\mathscr O_{V}(-D_r) \\to \\Omega_{P}^{1}|_V \\to \\Omega_{V}^1 \\to 0$$\n\nDoes anyone know how to show the above exact sequence? Or point out some reference having discussiong about such things? Moreover, what are the corresponding sequence for the $p$-forms (i.e. the sequence tells something about $\\Omega_{P}^{p}|_V $ and $\\Omega_{V}^p $ )?",
+  "lean": "theorem main : ∀ (P : Scheme) (p : P ⟶ Spec (CommRingCat.of ℂ))\n    [IsIntegral P] [IsSeparated p] [QuasiCompact p] [LocallyOfFiniteType p]\n    (r : ℕ) (D : Fin r → P.IdealSheafData)\n    (hCartier : AreEffectiveCartier D) (hCI : IsCompleteIntersection D)\n    (U : P.affineOpens) (f : Fin r → Γ(P, U)) (hf : LocalEquations D U f),\n    letI : Algebra ℂ Γ(P, U) :=\n      ((Scheme.ΓSpecIso (CommRingCat.of ℂ)).inv ≫ p.appLE ⊤ U.1\n        (by simp)).hom.toAlgebra\n    ChartSequence ((⨆ j, D j).ideal U) f",
+  "solution": {
+    "problem_id": "mo-103992",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/43283#proofs/mo-103992.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:39:22.01359+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:51:22Z"
+}
