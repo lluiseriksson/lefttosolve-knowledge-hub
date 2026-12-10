@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a275888",
+  "title": "A275888: First differences of A275884.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 19,
+  "ref": "https://oeis.org/A275888",
+  "module": "OMAStatements.S_oeis_a275888",
+  "file": "statements/oeis-a275888.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a275888.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Weak conjecture: a(n) <= 4. Does a 5 ever appear? · The weak conjecture is true: all terms are 1, 2, 3 or 4, so a 5 never appears. Moreover, the observations in the previous comment hold for all n: there are exactly 156 such words, of lengths 2 to 26, five of them contain a 4, and 63 of them are faithful (Ho, 2026).",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ a275888 n ∧ a275888 n ≤ 4",
+  "solution": {
+    "problem_id": "oeis-a275888",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233224",
+    "points": 19,
+    "contributors": null,
+    "created_at": "2026-12-09T07:20:42.755192+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:53:14Z"
+}

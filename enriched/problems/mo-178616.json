@@ -1,0 +1,36 @@
+{
+  "id": "mo-178616",
+  "title": "A question on partial fraction decompositions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/178616",
+  "module": "OMAStatements.S_mo_178616",
+  "file": "statements/mo-178616.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-178616.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question concerns the mapping from the poles of a rational function to the coefficients of its partial fraction decomposition. In general, this mapping is not injective. I want to identify some \"minimal\" restriction on the domain to make it injective. I conjecture that the restriction described below is sufficient, but I do not see how to approach the proof for higher degrees.\n\nReferences describing similar work would be appreciated.\n\nWe assume that the rational function is the inverse of a polynomial of degree $p\\in \\mathbb{N}_{\\geq 1}$, and we restrict the possible poles as follows.\n\nLet $m\\in\\mathbb{N}_{\\geq 0}$ with $2m\\leq p$, and consider sets $\\{s_n \\}_{n=1}^p$ of the form\n\n$\\quad \\ s_1=a_1+ib_1$, $ \\ \\ \\ \\ \\ s_2=a_1 -i b_1$, ...\n\n$s_{2m-1}=a_m + ib_m$, $\\ \\ s_{2m}=a_m - ib_m$, \n\n$s_{2m+1}=a_{m+1}$, ...\n\n$\\quad \\ s_{p}= a_{p-m}$\n\nsatisfying the following:\n\n• $a_n<0$ for every $n$\n\n• $a_{n_1}\\neq a_{n_2}$ for $n_1\\neq n_2$\n\n• $b_n>0$ for $1 \\leq n \\leq m$\n\nLet $\\mathcal{S}_{p,m}$ denote the collection of all such sets.\nFor fixed $p$ and $m$, let $\\{s_n\\}_{n=1}^p \\in \\mathcal{S}_{p,m}$. Then the conditions above imply that the numbers $s_n^2$ are distinct, so we have the …",
+  "lean": "theorem main : ∀ p m : ℕ, 0 < p → 2 * m ≤ p →\n    ∀ s t : Fin p → ℂ, Admissible m s → Admissible m t →\n    (∀ i, (s i).re = (t i).re) → s ≠ t →\n    ¬ ∃ σ : ℝ, σ ≠ 0 ∧ ∀ i, inverseCoefficient s i = (σ : ℂ) * inverseCoefficient t i",
+  "solution": {
+    "problem_id": "mo-178616",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209242",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T13:44:13.429635+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:52:42Z"
+}

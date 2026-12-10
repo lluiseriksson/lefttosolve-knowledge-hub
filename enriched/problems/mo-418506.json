@@ -1,0 +1,36 @@
+{
+  "id": "mo-418506",
+  "title": "Find weak approximation by smooth unit vector fields for Sobolev fields on manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/418506",
+  "module": "OMAStatements.S_mo_418506",
+  "file": "statements/mo-418506.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418506.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am considering the Sobolev space of unit tangent vector fields on a compact manifold:\n$Γ_{W^{1,2}}(M, UTM)$.\nI would like to approximate those weakly with smooth vector fields ($Γ_{C^∞}(M, UTM)$).\n\nWhen $M$ is just a flat domain $Ω ⊆ ℝ^n$, those unit vector fields are functions into the sphere: $W^{1,2}(Ω, ^{n-1})$.\nFor those there is the following theorem A:\n\nLet $M$, $N$ be compact smooth manifolds, with $M$ simply connected. For $u ∈ W^{1,2}(M, N)$ there exists a sequence $(u^{(k)})_k$ with $u^{(k)} ∈ C^{∞}(M, N)$ so that $u^{(k)}$ converges weakly to $u$.\n\npage 225 in Pakzad, M.R., Rivière, T.: Weak density of smooth maps for the Dirichlet\nenergy between manifolds. Geom. Funct. Anal. 13(1), 223–257 (2003). doi:10.1007/s000390300006\n\nI would like to proof the following version (Theorem B):\n\nLet $M$ be compact simply connected smooth manifold. For $u ∈ Γ_{W^{1,2}}(M, UTM)$ there exists a sequence $(u^{(k)})_k$ with $u^{(k)} ∈ Γ_{C^{∞}}(M, UTM)$ so that $u^{(k)}$ converges weakly to $u$.\n\nCan you point me to how to proof this, probably using Theorem A ?\n\nDefinitions\n\n$W^{1,2}(M, N)$ is defined to be $\\{u ∈ W^{1,2}(M, ℝ^N) ;\\, u(p) ∈ N \\text{ a.e. on } M\\}$ where $N ⊆ ℝ^N$ is …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (H : Type*) (M : Type*) [TopologicalSpace H]\n      [TopologicalSpace M] [T2Space M] [ChartedSpace H M] [CompactSpace M]\n      [SimplyConnectedSpace M] (I : ModelWithCorners ℝ (Coord n) H)\n      [IsManifold I ∞ M]\n      (g : ContMDiffRiemannianMetric I ∞ (Coord n) (TangentSpace I : M → Type)),\n      (range I = univ ∨\n        ∃ a : Coord n →L[ℝ] ℝ, a ≠ 0 ∧ range I = {y | 0 ≤ a y}) →\n      ∀ u : Field (M := M) I, IsSobolev I u → IsAEUnitField I g u →\n        ∃ v : ℕ → Field (M := M) I,\n          (∀ k, IsUnitField I g (v k) ∧\n            ContMDiff I (I.prod (𝓘(ℝ, Coord n))) ∞\n              (fun x => TotalSpace.mk' (Coord n) x (v k x))) ∧\n          WeakSobolevLimit I v u",
+  "solution": {
+    "problem_id": "mo-418506",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/35753#proofs/mo-418506.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T07:43:12.475003+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:52:24Z"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "mo-81423",
+  "title": "Secretary problem extensions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/81423",
+  "module": "OMAStatements.S_mo_81423",
+  "file": "statements/mo-81423.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-81423.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the Classical Secretary problem (also known as Marriage, Sultan's Dowry, Gogol problems),\n\n1) There are n candidates ordered from the best to the worst (no ties). We know n.\n\n2) The candidates arrive sequentially in random order (uniform distribution).\n\n3) We can only determine the relative ranks as they arrive (and can not know the absolute ranks).\n\n4) We can accept or reject a candidate. When a candidate is rejected she cannot be recalled.\n\nWe want to choose the very best candidate and have to find the optimal strategy and its probability of success.\n\nIn these extensions (with 1,2,3,4 as in the Classical Secretary problem) , we have to to find the optimal strategy and its probability of success if:\n\nProblem 1: We want to choose the very best OR the worst (only one selection).\n\nProblem 2: We want to choose the median candidate (only one selection).\n\nProblem 3: We want to choose the very best AND the worst (two selections).",
+  "lean": "theorem main :\n    (∀ m : ℕ,\n      optValue 1 (BestOrWorst (2 * m + 1)) = ((m : ℝ) + 1) / (2 * (m : ℝ) + 1) ∧\n      optValue 1 (BestOrWorst (2 * m + 2)) = ((m : ℝ) + 1) / (2 * (m : ℝ) + 1)) ∧\n    (∀ n : ℕ, 1 ≤ n →\n      Adapted (halfRule n) ∧\n      (successProb 1 (BestOrWorst n) (halfRule n) : ℝ) = optValue 1 (BestOrWorst n)) ∧\n    Tendsto (fun m : ℕ => optValue 1 (Median (2 * m + 1))) atTop (𝓝 0) ∧\n    Tendsto (fun n : ℕ => optValue 2 (BestAndWorst n)) atTop (𝓝 (Real.exp (-2)))",
+  "solution": {
+    "problem_id": "mo-81423",
+    "handle": "Alegonca",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195580#closed",
+    "points": 4,
+    "contributors": [
+      "Alegonca",
+      "zlutao663939-hub"
+    ],
+    "created_at": "2026-12-10T07:47:22.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-81423.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "(∀ n : ℕ, 1 ≤ n → Adapted (halfRule n)) ∧\n    ∀ m : ℕ,\n      successProb 1 (BestOrWorst (2 * m + 1)) (halfRule (2 * m + 1)) =\n          ((m : ℚ) + 1) / (2 * (m : ℚ) + 1) ∧\n        successProb 1 (BestOrWorst (2 * m + 2)) (halfRule (2 * m + 2"
+    },
+    {
+      "id": "mo-81423.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "(∀ (m : ℕ) (s : Rule (2 * m + 1)), Adapted s →\n      successProb 1 (BestOrWorst (2 * m + 1)) s ≤ ((m : ℚ) + 1) / (2 * (m : ℚ) + 1)) ∧\n    (∀ (m : ℕ) (s : Rule (2 * m + 2)), Adapted s →\n      successProb 1 (BestOrWorst (2 * m + 2)) s ≤ ((m :"
+    }
+  ],
+  "enriched_utc": "2026-12-10T07:52:56Z"
+}

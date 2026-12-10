@@ -1,0 +1,36 @@
+{
+  "id": "mo-473027",
+  "title": "Upper bound of $-r’’_\\nu(x)/r’_\\nu(x)$ where $r_\\nu(x)=I_{\\nu+1}(x)/I_\\nu(x)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/473027",
+  "module": "OMAStatements.S_mo_473027",
+  "file": "statements/mo-473027.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-473027.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Please see the bottom of the post for an updated version of the question.\n\nOriginal Question. I’m looking for an analytical proof of an upper bound for $-r’’_\\nu(x)/r’_\\nu(x)$ for $\\nu \\ge 0$ and $x \\ge 0$, where $r_\\nu(x)=I_{\\nu+1}(x)/I_\\nu(x)$ and $I_\\nu(x)$ is the modified Bessel function of the first kind with order $\\nu$ and argument $x$. The derivatives are taken with respect to $x$.\n\nThe background is I’m looking at Newton’s method to find the root of $r_\\nu(x)=\\rho$ given $\\nu \\ge 0$ and some $0 < \\rho < 1$. It is known that $0 < r_\\nu(x) < 1$, $r_\\nu’(x) > 0$, $r’’_\\nu(x) < 0$, so Newton’s method works well. The upper bound in the question is used to bound the (initial) convergence rate.\n\nNumerical experiment shows $-r’’/r’$ is bounded by 1 (not tight) when $\\nu = 0$, and the bound is smaller for larger $\\nu$. However, I’m unable to find any analytical result on this.\n\nAny help would be very much appreciated!\n\nUpdate 1. What I have got so far is the following. It is known that (Amos, 1974, Eq. 12)\n\n$$\nr’ = 1-\\frac{2\\nu+1}{x}r-r^2\n$$\n\nand that (Amos, 1974, Eq. 15)\n\n$$\nr' < \\frac{r}{x}\n$$\n\nIt follows …",
+  "lean": "theorem main :\n    ∃ U : ℝ → ℝ,\n      (∀ ν : ℝ, -(1 : ℝ) / 2 ≤ ν → ∀ x : ℝ, 0 < x →\n        newtonCurvature ν x ≤ U ν) ∧\n      Tendsto U atTop (𝓝 (0 : ℝ))",
+  "solution": {
+    "problem_id": "mo-473027",
+    "handle": "CoyStan",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181794",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:14:00.914363+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:52:39Z"
+}

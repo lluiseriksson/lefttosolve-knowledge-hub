@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2008.13423",
+  "title": "A Chain of Normalizers in the Sylow $2$-subgroups of the symmetric group on $2^n$ letters",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2008.13423",
+  "module": "OMAStatements.S_arxiv_2008_13423",
+  "file": "statements/arxiv-2008.13423.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2008.13423.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Partial results and computational experiments lead us to conjecture that, for large values of $n$, the index of a normalizer in the consecutive one does not depend on $n$.\n\nOn the basis of an initial interest in symmetric cryptography, in the present work we study a chain of subgroups. Starting from a Sylow $2$-subgroup of AGL(2,n), each term of the chain is defined as the normalizer of the previous one in the symmetric group on $2^n$ letters. Partial results and computational experiments lead us to conjecture that, for large values of $n$, the index of a normalizer in the consecutive one does not depend on $n$. Indeed, there is a strong evidence that the sequence of the logarithms of such indices is the one of the partial sums of the numbers of partitions into at least two distinct parts.",
+  "lean": "theorem main : ∀ (G : Type) [Group G] (A B H : Subgroup G), A.Normal → A ⊓ B = ⊥ → A ⊔ B = ⊤ →\n    B ≤ H →\n    (∀ x ∈ Subgroup.normalizer ((H ⊓ A : Subgroup G) : Set G) ⊓ A, ∀ b ∈ B,\n      x * b * x⁻¹ * b⁻¹ ∈ H) →\n    B ≤ Subgroup.normalizer\n        ((Subgroup.normalizer ((H ⊓ A : Subgroup G) : Set G) ⊓ A : Subgroup G) : Set G) ∧\n      (Subgroup.normalizer ((H ⊓ A : Subgroup G) : Set G) ⊓ A) ⊓ B = ⊥ ∧\n      Subgroup.normalizer (H : Set G) =\n        (Subgroup.normalizer ((H ⊓ A : Subgroup G) : Set G) ⊓ A) ⊔ B",
+  "solution": {
+    "problem_id": "arxiv-2008.13423",
+    "handle": "rtflynn",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240407",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T07:47:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:52:30Z"
+}

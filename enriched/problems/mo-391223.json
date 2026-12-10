@@ -1,0 +1,36 @@
+{
+  "id": "mo-391223",
+  "title": "p-adic logarithms with fixed precision",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/391223",
+  "module": "OMAStatements.S_mo_391223",
+  "file": "statements/mo-391223.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-391223.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Probably this is easy, but we would like to see it on paper.\n\nLet $p$ be prime and $D,g,n$ positive integers.\n\nLet $A=g^n \\bmod p^D$.\n\nLet $\\log(p,a,D)$ be the p-adic logarithm with precision $D$.\nIn pari/gp notation: $\\log(p,a,D)=$log(a+O(p^D)).\n$\\log(p,a,D)$ is efficiently computable.\n\nDefine $dlog(p,g,A,D)=\\frac{\\log(p,A,D)}{\\log(p,g,D)}$.\n\nIs is true that $dlog(p,g,A,D) \\bmod{p^{D-1}} = n \\bmod{p^{D-1}}$?\n\nWe tested hundreds of large tuples for experimental support.\n\nThis might have some cryptography application for discrete\nlogarithms modulo prime powers.\n\nWe are interested in the discrete logarithm of $A$ in base $g$.\n\nFor this reason we generated hundreds of tuples $p,g,D,n$\nand the code below correctly computed $n \\mod{p^{D-1}}$.\n\nComments suggest constraints on $g$ but the implementation works\nfor arbitrary $g$.\n\nAdding pari/gp code due to comments\n\nYou can run in it in a browser:\nhttps://pari.math.u-bordeaux.fr/gp.html\n\n [code]",
+  "lean": "theorem main :\n    ∃ dlog : ℕ → ℕ → ℕ → ℕ → ℕ,\n      ∀ (p g D n : ℕ), p.Prime → 0 < g → 0 < D →\n        dlog p g (g^n % p^D) D % p^(D-1) = n % p^(D-1)",
+  "solution": {
+    "problem_id": "mo-391223",
+    "handle": "rtflynn",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240395",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T07:47:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:52:33Z"
+}

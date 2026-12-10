@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a137938",
+  "title": "A137938: Number of 4-way intersections in the interior of a regular 6n-gon.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A137938",
+  "module": "OMAStatements.S_oeis_a137938",
+  "file": "statements/oeis-a137938.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a137938.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I checked the following conjecture up to n=210: \"An n-gon with n=30k has 5n points where 6 or 7 diagonals meet and no interior point other than the center where more than 7 diagonals meet; If k is odd, then 6 diagonals meet in each of 4n points and 7 diagonals meet in each of n points; If k is even, then no groups of exactly 6 diagonals meet in a point, while exactly 7 diagonals meet in each of 5n points (all points interior excluding the center).\"",
+  "lean": "theorem main :\n    (∀ k : ℕ, 1 ≤ k → count6 (30 * k) + count7 (30 * k) = 5 * (30 * k)) ∧\n    (∀ k : ℕ, 1 ≤ k → Odd k → count6 (30 * k) = 4 * (30 * k) ∧\n      count7 (30 * k) = 30 * k) ∧\n    (∀ k : ℕ, 1 ≤ k → Even k → count6 (30 * k) = 0 ∧\n      count7 (30 * k) = 5 * (30 * k)) ∧\n    (∀ k : ℕ, 1 ≤ k → ∀ p ∈ pts (30 * k), p ≠ 0 → mult (30 * k) p ≤ 7)",
+  "solution": {
+    "problem_id": "oeis-a137938",
+    "handle": "ember-lab-admin",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163199",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-10T07:41:26.477846+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:52:59Z"
+}

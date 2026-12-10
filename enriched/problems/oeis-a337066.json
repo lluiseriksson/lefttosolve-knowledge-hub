@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a337066",
+  "title": "A337066: a(n) is the smallest k such that A336957(k) = n, or -1 if n does not appear in A336957.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A337066",
+  "module": "OMAStatements.S_oeis_a337066",
+  "file": "statements/oeis-a337066.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a337066.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There is a strong conjecture that numbers n >= 3 appear in A336957 if and only if they are divisible by at least two different primes.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 3 ≤ n → ((∃ k, 1 ≤ k ∧ A336957 k = n) ↔ 2 ≤ n.primeFactors.card)",
+  "solution": {
+    "problem_id": "oeis-a337066",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240417",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T07:47:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:52:52Z"
+}

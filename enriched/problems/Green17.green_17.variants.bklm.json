@@ -1,0 +1,89 @@
+{
+  "id": "Green17.green_17.variants.bklm",
+  "title": "Bhangale, Khot, Liu and Minzer.",
+  "source": "Green's 100 Open Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 31,
+  "fame": 70,
+  "points": 26,
+  "ref": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.17",
+  "module": "FormalConjectures.GreensOpenProblems.«17»",
+  "file": "FormalConjectures/GreensOpenProblems/17.lean",
+  "line": 146,
+  "proofFile": "proofs/Green17.green_17.variants.bklm.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "**Bhangale, Khot, Liu and Minzer.** There are constants $c, C > 0$ such that every set\n$A \\subseteq \\mathbb{F}_3^n$ of density at least $C (\\log \\log \\log n)^{-c}$ contains a 3-term\nprogression with nonzero common difference in $\\{0, 1\\}^n$.\n\nThis is [BKLM24, Theorem 3] for $\\Sigma = \\mathbb{F}_3$ and\n$S = \\{(x, x + a, x + 2a) : x \\in \\mathbb{F}_3, a \\in \\{0, 1\\}\\}$, as in [BKLM24, Section 1.2.1]:\nthree points of $A$, not all equal, with $(x_i, y_i, z_i) \\in S$ for all $i$ form such a\nprogression. We state it for large $n$, where $\\log \\log \\log n > 0$.",
+  "lean": "theorem green_17.variants.bklm :\n    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ᶠ n : ℕ in atTop, ∀ A : Finset (𝔽₃ n),\n      C / Real.log (Real.log (Real.log n)) ^ c * 3 ^ n ≤ (A.card : ℝ) → HasRestrictedAP A",
+  "solution": {
+    "problem_id": "Green17.green_17.variants.bklm",
+    "handle": "survexman",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110158#closed",
+    "points": 2,
+    "contributors": [
+      "58trgrgy2s-oss",
+      "AlexZander-666"
+    ],
+    "created_at": "2026-12-09T13:28:57.591471+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Green17.green_17.variants.bklm.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ ∃ c : ℝ, 0 < c ∧ ∃ D : ℕ, 0 < D ∧\n    ∀ (n : ℕ) (f g h : 𝔽₃ n → ℝ),\n      (∀ x, |f x| ≤ 1) → (∀ x, |g x| ≤ 1) → (∀ x, |h x| ≤ 1) →\n      c * |((∑ x : 𝔽₃ n, ∑ b : Fin n → Bool,\n          f x * g (x + fun i => if b i "
+    },
+    {
+      "id": "Green17.green_17.variants.bklm.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "∀ α : ℝ, 0 < α → α ≤ 1 →\n    ∃ C : ℝ, 1 ≤ C ∧ ∀ η : ℝ, 0 < η → η ≤ 1 →\n      ∃ δ : ℝ, Real.exp (-(C * η ^ (-C))) ≤ δ ∧ δ ≤ 1 / 2 ∧\n        ∀ (n : ℕ) (f : 𝔽₃ n → ℝ), (∀ x, |f x| ≤ 1) →\n          η ≤ ∑ J : Finset (Fin n), α ^ J.card * (1 - α)"
+    },
+    {
+      "id": "Green17.green_17.variants.bklm.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ ∃ c : ℝ, 0 < c ∧ ∃ D : ℕ, 0 < D ∧\n    ∀ (n : ℕ) (f g h : 𝔽₃ n → ℝ),\n      (∀ x, |f x| ≤ 1) → (∀ x, |g x| ≤ 1) → (∀ x, |h x| ≤ 1) →\n      c * |((∑ x : 𝔽₃ n, ∑ b : Fin n → Bool,\n          f x * g (x + fun i => if b i "
+    },
+    {
+      "id": "Green17.green_17.variants.bklm.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ α : ℝ, 0 < α → α ≤ 1 →\n    ∃ C : ℝ, 1 ≤ C ∧ ∀ η : ℝ, 0 < η → η ≤ 1 →\n      ∃ δ : ℝ, Real.exp (-(C * η ^ (-C))) ≤ δ ∧ δ ≤ 1 / 2 ∧\n        ∀ (n : ℕ) (f : 𝔽₃ n → ℝ), (∀ x, |f x| ≤ 1) →\n          η ≤ ∑ J : Finset (Fin n), α ^ J.card * (1 - α)"
+    },
+    {
+      "id": "Green17.green_17.variants.bklm.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∃ C₁ : ℝ, 1 ≤ C₁ ∧ ∀ ε : ℝ, 0 < ε → ε ≤ 1 →\n    ∃ δ : ℝ, Real.exp (-(C₁ * ε ^ (-C₁))) ≤ δ ∧ δ ≤ 1 / 2 ∧\n      ∀ (n : ℕ) (f g h : 𝔽₃ n → ℝ),\n        (∀ x, |f x| ≤ 1) → (∀ x, |g x| ≤ 1) → (∀ x, |h x| ≤ 1) →\n        ε ≤ |((∑ x : 𝔽₃ n, ∑ b : Fi"
+    },
+    {
+      "id": "Green17.green_17.variants.bklm.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∃ C₂ : ℝ, 1 ≤ C₂ ∧ ∀ (m : ℕ) (f : 𝔽₃ m → ℝ) (P : Fin m → ZMod 3 → ℂ) (δ : ℝ),\n    0 < δ → δ ≤ 1 / 2 →\n    (∀ x, |f x| ≤ 1) →\n    (∀ i, ∑ a : ZMod 3, ‖P i a‖ ^ 2 ≤ 3) →\n    δ ≤ ‖(∑ x : 𝔽₃ m, (f x : ℂ) * ∏ i : Fin m, P i (x i)) / (3 : ℂ) ^ m‖"
+    }
+  ],
+  "enriched_utc": "2026-12-10T07:53:02Z"
+}

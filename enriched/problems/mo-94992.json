@@ -1,0 +1,37 @@
+{
+  "id": "mo-94992",
+  "title": "#P version of SUBSET SUM",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/94992",
+  "module": "OMAStatements.S_mo_94992",
+  "file": "statements/mo-94992.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-94992.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The decision version of the SUBSET SUM problem asks the following: Given a set of integers $S =$ {$a_1, ..., a_n$}, is there a subset $S'$ of $S$ such that the sum of the elements in $S'$ is equal to zero. This problem is NP-complete.\n\nThe corresponding #P problem asks HOW MANY subsets of $S$ sum to zero. \n\nDoes anyone know of a pseudo-polynomial time algorithm for solving this enumeration version of the problem? It seems that it would have to be polynomial in the number of elements in S, the size of the elements in S, and the number of subsets that sum to zero. Beyond that, I don't know what the algorithm would look like. Perhaps a simple dynamic programming solution exists, but I'm not sure what it is.\n\nThanks,\nCharles",
+  "lean": "theorem main : ∀ (xs : List ℤ) (target : ℤ),\n    subsetSumTable xs target =\n      (xs.sublists').countP (fun ys => decide (ys.sum = target))",
+  "solution": {
+    "problem_id": "mo-94992",
+    "handle": "rtflynn",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240401",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T07:47:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:52:21Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-124540",
+  "title": "(Co)limit computations for diagrams of Vector Spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/124540",
+  "module": "OMAStatements.S_mo_124540",
+  "file": "statements/mo-124540.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-124540.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix a field $K$ and consider a finite directed graph $\\Gamma$ where multiple edges between a pair of vertices are allowed so long as the total number of edges is finite. Associate to each vertex $v$ a finite-dimensional $K$-vector space $K_v$, and to each edge $(u,v)$ a linear map $f_{uv}:K_u \\to K_v$. There is no commutativity requirement on the composition along different paths between the same two vertices. Those familiar with representation theory will immediately recognize this as a (nice and finite) quiver representation.\n\nNow, $\\Gamma$ may also be interpreted as a finite diagram in the category of vector spaces with linear maps as morphisms and as such, it has a (co)limit. Here is my question:\n\n Is there software which takes such a finite quiver representation $\\Gamma$ as input and computes a basis for $\\lim(\\Gamma)$ as a vector space along with all the matrices $\\lim(\\Gamma) \\to K_v$ expressed in that basis for each vertex $v$ of $\\Gamma$? And similarly, is there software to compute a basis for $\\text{colim}(\\Gamma)$ along with the matrices $v \\to \\text{colim}(\\Gamma)$?\n\nIn principle everything is finite-dimensional linear algebra: the computations should be tractable and …",
+  "lean": "theorem main : ∀ {K P E : Type} [Field K] [Fintype P] [Fintype E] [DecidableEq P]\n      (V : P → Type) [∀ v, AddCommGroup (V v)] [∀ v, Module K (V v)]\n      (s t : E → P) (f : ∀ e, V (s e) →ₗ[K] V (t e))\n      (W : Type) [AddCommGroup W] [Module K W],\n    (∀ a : ∀ v, W →ₗ[K] V v,\n      (∀ e, f e ∘ₗ a (s e) = a (t e)) ↔\n        ∃! u : W →ₗ[K] (constraints s t f).ker,\n          ∀ v, proj v ∘ₗ (constraints s t f).ker.subtype ∘ₗ u = a v) ∧\n    (∀ b : ∀ v, V v →ₗ[K] W,\n      (∀ e, b (t e) ∘ₗ f e = b (s e)) ↔\n        ∃! u : ((∀ v, V v) ⧸ (relations s t f).range) →ₗ[K] W,\n          ∀ v, u ∘ₗ (relations s t f).range.mkQ ∘ₗ single K V v = b v)",
+  "solution": {
+    "problem_id": "mo-124540",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/21696#proofs/mo-124540.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T14:18:21.993045+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:52:36Z"
+}

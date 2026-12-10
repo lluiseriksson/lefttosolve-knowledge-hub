@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2506.19675",
+  "title": "On the global breadth of finite groups with nontrivial partitions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2506.19675",
+  "module": "OMAStatements.S_arxiv_2506_19675",
+  "file": "statements/arxiv-2506.19675.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2506.19675.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Then we show that $\\mathcal{H}$ contains projective special linear groups, projective general linear groups and Suzuki groups, supporting the conjecture that all finite groups with nontrivial partitions belong to $\\mathcal{H}$.\n\nIn a series of recent contributions on the notion of global breadth $\\mathbf{B}(G)$ of a finite group $G$, it was interesting to observe the structural conditions arising from the classification of finite groups of $\\mathbf{B}(G)=8$. This motivated the study of a new class of finite groups, namely $\\mathcal{H}=\\{G \\ | \\ G \\ \\mbox{satisfies the condition } \\ |G| \\le \\mathbf{B}(G)(\\mathbf{B}(G) + 1)\\}$ and very little is known about $\\mathcal{H}$. Here we focus on the groups with nontrivial partitions (according to the terminology of Baer, Kegel and Kontorovich), determining first that $\\mathbf{B}(G)$ is achieved via the local breadth in connection with the order of maximal cyclic subgroups. Then we show that $\\mathcal{H}$ contains projective special linear groups, projective general linear groups and Suzuki groups, supporting the conjecture that all finite groups with nontrivial partitions belong to $\\mathcal{H}$. The presence of large families of simple groups in $\\mathcal{H}$ is shown for the first time here.",
+  "lean": "theorem main :\n    globalBreadth (Equiv.Perm (Fin 4)) = 5 ∧ InClassH (Equiv.Perm (Fin 4))",
+  "solution": {
+    "problem_id": "arxiv-2506.19675",
+    "handle": "rtflynn",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240402",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T07:47:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:52:19Z"
+}

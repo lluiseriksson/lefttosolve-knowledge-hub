@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2309.05149",
+  "title": "From Erdos-Renyi graphs to Linial-Meshulam complexes via the multineighbor construction",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2309.05149",
+  "module": "OMAStatements.S_arxiv_2309_05149",
+  "file": "statements/arxiv-2309.05149.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2309.05149.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Unlike the Linial-Meshulam measure on the same complexes there can be correlations between pairs of $(t-1)$-faces but we conjecture that the two measures converge in total variation for certain parameter sequences.\n\nThe $m$-neighbor complex of a graph is the simplicial complex in which faces are sets of vertices with at least $m$ common neighbors. We consider these complexes for Erdos-Renyi random graphs and find that for certain explicit families of parameters the resulting complexes are with high probability $(t-1)$-dimensional with all $(t-2)$-faces and each $(t-1)$-face present with a fixed probability. Unlike the Linial-Meshulam measure on the same complexes there can be correlations between pairs of $(t-1)$-faces but we conjecture that the two measures converge in total variation for certain parameter sequences.",
+  "lean": "theorem main : ∀ k : ℕ, 0 < k → ∃ n : ℕ → ℕ,\n    (∀ m, 2 ≤ n m) ∧ Tendsto n atTop atTop ∧\n    Tendsto (fun m => variation (edgeProb (n m) k) (faceProb (n m) k m)\n      (multipleNeighbor (n := n m) m) (linialMeshulam (n := n m) (k := k)))\n      atTop (nhds 0)",
+  "solution": {
+    "problem_id": "arxiv-2309.05149",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240384",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-10T07:47:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:52:14Z"
+}

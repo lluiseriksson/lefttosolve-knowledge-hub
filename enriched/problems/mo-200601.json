@@ -1,0 +1,37 @@
+{
+  "id": "mo-200601",
+  "title": "Number of elements in a fiber",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/200601",
+  "module": "OMAStatements.S_mo_200601",
+  "file": "statements/mo-200601.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-200601.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A\\subseteq B$ be normal affine domains over an algebraically closed field of characteristic 0. If it is given that the corresponding morphism of schemes Spec $B\\rightarrow$ Spec $A$ is quasi-finite, and the degree of the field extension [$\\mathbb{Q}(B):\\mathbb{Q}(A)]$ is $d$, how can one show that over each maximal ideal of $A$, there exist at most $d$ many maximal ideals of $B$? \n(Any elementary proof and/or a proper reference will be appreciated.)",
+  "lean": "theorem main : ∀ (k A B K L : Type*) [Field k] [IsAlgClosed k] [CharZero k]\n    [CommRing A] [IsDomain A] [IsIntegrallyClosed A]\n    [CommRing B] [IsDomain B] [IsIntegrallyClosed B]\n    [Algebra k A] [Algebra k B] [Algebra A B] [IsScalarTower k A B]\n    [Algebra.FiniteType k A] [Algebra.FiniteType k B] [Algebra.QuasiFinite A B]\n    [Field K] [Field L] [Algebra A K] [Algebra A L] [Algebra B L] [Algebra K L]\n    [IsFractionRing A K] [IsFractionRing B L] [IsScalarTower A B L] [IsScalarTower A K L], Function.Injective (algebraMap A B) →\n    ∀ p : Ideal A, p.IsMaximal →\n      ENat.card {q : Ideal B // q.IsMaximal ∧ q.comap (algebraMap A B) = p} ≤\n        (Module.finrank K L : ℕ∞)",
+  "solution": {
+    "problem_id": "mo-200601",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with gpt-6.2-sol subagents",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/104488",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:45:23.614434+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:53:16Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a325946",
+  "title": "A325946: Maximum number of intercardinal adjacencies among all n-celled polyplets.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 20,
+  "ref": "https://oeis.org/A325946",
+  "module": "OMAStatements.S_oeis_a325946",
+  "file": "statements/oeis-a325946.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a325946.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In general, when n = 7p^2 - 10p + 4 the n tiles can be arranged into the shape of a regular octagon with side length p and 28p^2 - 54p + 26 intercardinal adjacencies. We conjecture these are optimal.",
+  "lean": "theorem main :\n    ∀ p : ℕ, 1 ≤ p →\n      maxIntercardinalAdj (7 * p ^ 2 + 4 - 10 * p) = 28 * p ^ 2 + 26 - 54 * p",
+  "solution": {
+    "problem_id": "oeis-a325946",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234220",
+    "points": 20,
+    "contributors": null,
+    "created_at": "2026-12-09T11:55:29.193683+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:53:05Z"
+}

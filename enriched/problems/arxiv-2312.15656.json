@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2312.15656",
+  "title": "Unconditionally stable exponential integrator schemes for the 2D Cahn-Hilliard equation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2312.15656",
+  "module": "OMAStatements.S_arxiv_2312_15656",
+  "file": "statements/arxiv-2312.15656.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2312.15656.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As a result, solving such models via EI schemes remains open for a long time.\n\nPhase field models are gradient flows with their energy naturally dissipating in time. In order to preserve this property, many numerical schemes have been well-studied. In this paper we consider a well-known method, namely the exponential integrator method (EI). In the literature a few works studied several EI schemes for various phase field models and proved the energy dissipation by either requiring a strong Lipschitz condition on the nonlinear source term or certain $L^\\infty$ bounds on the numerical solutions (maximum principle). However for phase field models such as the (non-local) Cahn-Hilliard equation, the maximum principle no longer exists. As a result, solving such models via EI schemes remains open for a long time. In this paper we aim to give a systematic approach on applying EI-type schemes to such models by solving the Cahn-Hilliard equation with a first order EI scheme and showing the energy dissipation. In fact second order EI schemes can be handled similarly and we leave the discussion in a subsequent paper. To our best knowledge, this is the first work to handle phase field models without assuming any strong Lipschitz condition or $L^\\infty$ boundedness. Furthermore, we will analyze the $L^2$ error and present some numerical simulations to demonstrate the dynamics.",
+  "lean": "theorem main : ∀ (τ : ℝ) (y α β : ℕ → ℝ), 0 < τ →\n    (∀ n : ℕ, 1 ≤ n → 0 ≤ y n ∧ 0 ≤ α n ∧ 0 ≤ β n) →\n    (∀ n : ℕ, (y (n + 1) - y n) / τ ≤ α n * y n + β n) →\n    ∀ m : ℕ, 1 ≤ m →\n      y m ≤ Real.exp (τ * ∑ n ∈ Finset.range m, α n) *\n        (y 0 + ∑ k ∈ Finset.range m, β k)",
+  "solution": {
+    "problem_id": "arxiv-2312.15656",
+    "handle": "rtflynn",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240398",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-10T07:47:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:52:32Z"
+}

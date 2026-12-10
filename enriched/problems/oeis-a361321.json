@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a361321",
+  "title": "A361321: Lexicographically earliest infinite sequence of distinct elements of A000469 such that, for n > 2, a(n) has a common factor with a",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A361321",
+  "module": "OMAStatements.S_oeis_a361321",
+  "file": "statements/oeis-a361321.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a361321.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: The sequence is a permutation of A000469.",
+  "lean": "theorem main : Set.BijOn a (Set.Ici 1) {m : ℕ | P m}",
+  "solution": {
+    "problem_id": "oeis-a361321",
+    "handle": "leandromusser",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164672",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T07:41:21.914785+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a361321.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ d p : ℕ, 2 ≤ d → p.Prime → Squarefree (p * d) →\n    (∀ N : ℕ, ∃ n ≥ N, d ∣ a n) → (∀ N : ℕ, ∃ n ≥ N, (p * d) ∣ a n)"
+    },
+    {
+      "id": "oeis-a361321.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ m : ℕ, 2 ≤ m → P m → (∀ N : ℕ, ∃ n ≥ N, m ∣ a n) → ∃ n ≥ 1, a n = m"
+    }
+  ],
+  "enriched_utc": "2026-12-10T07:52:26Z"
+}

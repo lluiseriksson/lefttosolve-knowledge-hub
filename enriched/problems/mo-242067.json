@@ -1,0 +1,66 @@
+{
+  "id": "mo-242067",
+  "title": "Characterizing the RSK corespondance",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/242067",
+  "module": "OMAStatements.S_mo_242067",
+  "file": "statements/mo-242067.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-242067.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Robinson-Schensted-Knuth correspondence is an algorithm which takes as input a word $w$ on the alphabet $\\{1,\\dots,n\\}$ of length $k$ and returns a pair of a tableau $P(w)$ and a standard tableau $Q(w)$ of the same shape and of size $k$. This algorithm enjoys a lot of nice properties and is compatible with many operations on words and on tableau. While this algorithm is fairly easy to run on examples i find it hard to \"recognize it\" abstractly. \n\nBasically I'm in the following situation: I have an algorithm which takes a word $w$ of length $k$ and produces a pair of a tableau $P'(w)$ and a standard tableau $Q'(w)$ of the same shape such that:\n\n• The weight of $P'(w)$ is the weight of $w$, i.e. the entries of $P'(w)$ are the letters of $w$ with the correct multiplicities.\n\n• For any word $w$ and any letter $i$, $Q'(w)\\subset Q'(wi)$ so $Q'$ is \"the recording tableau of the algorithm producing $P'$\".\n\n• It coincides with RSK on Yamanouchi words.\n\nMy question is:\n\n How far am I to show that my bijection coincides with RSK ? Or at least to show that $Q=Q'$ ? Are there some general unicity results about the RKS correspondence ?",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (f : Correspondence), SatisfiesConditions n rightYamanouchi f →\n      ∀ w ∈ words n, (f w).2 = (rsk w).2) ∧\n    (∀ n : ℕ, (∀ f : Correspondence, SatisfiesConditions n rightYamanouchi f →\n      ∀ w ∈ words n, f w = rsk w) ↔ n ≤ 2) ∧\n    (∀ n : ℕ, (∀ f : Correspondence, SatisfiesConditions n leftYamanouchi f →\n      ∀ w ∈ words n, (f w).2 = (rsk w).2) ↔ n ≤ 1)",
+  "solution": {
+    "problem_id": "mo-242067",
+    "handle": "thread3d",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220288#closed",
+    "points": 4,
+    "contributors": [
+      "MBimrose",
+      "shirasemory",
+      "zlutao663939-hub"
+    ],
+    "created_at": "2026-12-10T07:47:22.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-242067.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (n : ℕ) (f : Correspondence), SatisfiesConditions n rightYamanouchi f →\n    ∀ w ∈ words n, (f w).2 = (rsk w).2"
+    },
+    {
+      "id": "mo-242067.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ n : ℕ, (∀ f : Correspondence, SatisfiesConditions n rightYamanouchi f →\n    ∀ w ∈ words n, f w = rsk w) ↔ n ≤ 2"
+    },
+    {
+      "id": "mo-242067.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ n : ℕ, (∀ f : Correspondence, SatisfiesConditions n leftYamanouchi f →\n    ∀ w ∈ words n, (f w).2 = (rsk w).2) ↔ n ≤ 1"
+    }
+  ],
+  "enriched_utc": "2026-12-10T07:52:57Z"
+}
