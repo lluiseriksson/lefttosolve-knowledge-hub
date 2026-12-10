@@ -1,0 +1,37 @@
+{
+  "id": "mo-460020",
+  "title": "Compact-open Topology for Partial Maps?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/460020",
+  "module": "OMAStatements.S_mo_460020",
+  "file": "statements/mo-460020.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-460020.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked the same question on MathStackExchange a month ago and received no answer. I feel that this would be more suitable for MathOverflow.\n\nCompact open topology is one of the most common ways of turning the set of continuous maps between two topological spaces into a topological space. Suppose $X, Y$ are topological spaces, and let $K\\subseteq X$ be a compact subset and $U\\subseteq Y$ be an open subset. $$V_{K, U}=\\{f: X\\to Y \\mid f(K)\\subseteq U\\}$$ Then the collection of all such $V_{K, U}$ is a subbase for the compact-open topology on $C(X, Y).$\n\nA partial map $f: X\\rightharpoonup Y$ is a function from some subset $X_f\\subseteq X$ to $Y.$ To define continuity in this context, consider the totalization\n$$\\widetilde{f}(x) =\n\\begin{cases}\nf(x), & \\text{if $x\\in X_f$} \\\\\n\\star, & \\text{if $x\\notin X_f$}\n\\end{cases}$$ where $\\star\\notin Y,$ and equip $\\widetilde{Y}=Y\\cup\\{\\star\\}$ with the smallest topology extending that of $Y.$ i.e., $U\\subseteq \\widetilde{Y}$ is open iff $U=\\widetilde{Y}$ or $U$ is open in $Y.$ Then claim $f: X\\rightharpoonup Y$ is continuous iff $\\widetilde{f}: X\\to\\widetilde{Y}$ is continuous. Observe that this definition doesn't alter the continuity of …",
+  "lean": "theorem main :\n    ∀ (X Y : Type*) [TopologicalSpace X] [TopologicalSpace Y] (D : Set X) (f : D → Y),\n      let _ : TopologicalSpace (Option Y) := partialTarget Y\n      (Continuous (totalize D f) ↔ IsOpen D ∧ Continuous f) ∧\n      (∀ K : Set X, IsCompact K → ∀ U : Set (Option Y), IsOpen U →\n        (totalize D f '' K ⊆ U ↔\n          U = univ ∨ ∀ x, x ∈ K → ∃ hx : x ∈ D, f ⟨x, hx⟩ ∈ Option.some ⁻¹' U))",
+  "solution": {
+    "problem_id": "mo-460020",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208977",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T13:19:52.211758+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:22:21Z"
+}

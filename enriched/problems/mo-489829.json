@@ -1,0 +1,36 @@
+{
+  "id": "mo-489829",
+  "title": "Is the no-arbitrage principle a cohomological result?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/489829",
+  "module": "OMAStatements.S_mo_489829",
+  "file": "statements/mo-489829.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489829.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The no-arbitrage principle in finance asserts that there are no opportunities for risk-free profits in financial markets.\nThis feels like suggesting a certain cohomology group may be trivial.\nEach financial security has a price, and we can interpret exchange rates between them as transition functions. These exchange rates should be consistent across any three securities, resembling the cocycle condition in cohomology.\nHowever, due to the lack of familiarity with financial markets, I am uncertain whether this intuition can be formulated as a precise mathematical result. Any thoughts?",
+  "lean": "theorem main : ∀ (A : Type*) [Nonempty A] (r : A → A → ℝ),\n (∀ a b, 0 < r a b) → (∀ a b, r a b * r b a = 1) →\n ((∀ a xs, chain r a xs a ≤ 1) ↔\n ∃ p : A → ℝ, (∀ a, 0 < p a) ∧ ∀ a b, r a b = p b / p a)",
+  "solution": {
+    "problem_id": "mo-489829",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205748",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:06:00.332725+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:22:16Z"
+}

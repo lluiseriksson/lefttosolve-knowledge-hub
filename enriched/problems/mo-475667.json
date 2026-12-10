@@ -1,0 +1,36 @@
+{
+  "id": "mo-475667",
+  "title": "Weighted inclusion-exclusion principle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 30,
+  "ref": "https://mathoverflow.net/questions/475667",
+  "module": "OMAStatements.S_mo_475667",
+  "file": "statements/mo-475667.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-475667.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb A := \\{A_1,\\dots,A_n\\}$ be a collection of finite sets, and for $J\\subseteq[n]$ let $A_J:=\\bigcap_{j\\in J} A_j$. Inclusion-exclusion principle gives the number of elements belonging to at least one set from $\\mathbb A$ as\n$$\\bigg|\\bigcup_{j\\in[n]} A_j\\bigg| = \\sum_{\\emptyset\\ne J\\subseteq [n]} (-1)^{|J|-1} |A_J|.$$\nIt can further be shown that the number of elements belonging to exactly one set from $\\mathbb A$ can be expressed as\n$$\\sum_{J\\subseteq [n]} (-1)^{|J|-1} |A_J|\\cdot |J|.$$\nMore generally, the number of elements belonging to exactly $k$ sets from $\\mathbb A$ is given by\n$$\\sum_{J\\subseteq [n]} (-1)^{|J|-k} |A_J|\\cdot \\binom{|J|}k.$$\n\nSo, for functions $f(x)=(-1)^k\\binom{x}{k}$ we have nice interpretations for the expression:\n$$\\sum_{J\\subseteq [n]} (-1)^{|J|} |A_J|\\cdot f(|J|).$$\n\nQ: Are there any other functions $f$, for which the expression above has a nice combinatorial interpretation?",
+  "lean": "theorem main : ∀ (n : ℕ) (α : Type) [DecidableEq α] (A : Fin n → Finset α) (k : ℕ), 1 ≤ k →\n    ((((Finset.univ.biUnion A).filter\n        (fun x => (Finset.univ.filter (fun i => x ∈ A i)).card = k)).card : ℕ) : ℤ) =\n      ∑ J : Finset (Fin n), (-1 : ℤ) ^ (J.card - k) *\n        ((((Finset.univ.biUnion A).filter (fun x => ∀ j ∈ J, x ∈ A j)).card : ℕ) : ℤ) *\n        ((J.card.choose k : ℕ) : ℤ)",
+  "solution": {
+    "problem_id": "mo-475667",
+    "handle": "caa1982",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/94672",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-06T17:33:30.775856+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:22:27Z"
+}

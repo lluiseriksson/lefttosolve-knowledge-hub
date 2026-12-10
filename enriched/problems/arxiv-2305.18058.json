@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2305.18058",
+  "title": "Derived category of moduli of parabolic bundles on $\\mathbb{P}^1$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2305.18058",
+  "module": "OMAStatements.S_arxiv_2305_18058",
+  "file": "statements/arxiv-2305.18058.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2305.18058.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We propose a conjecture on the structure of the bounded derived category of coherent sheaves of the moduli space rank $2$ parabolic bundles on $\\mathbb{P}^1$.",
+  "lean": "theorem main : ∀ g : ℕ, 1 ≤ g →\n    ∑ t ∈ Finset.range g, (g + 1 - t).choose 2 * (2 * g + 1).choose t = g * 4 ^ (g - 1)",
+  "solution": {
+    "problem_id": "arxiv-2305.18058",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207926",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-06T16:17:21.868662+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:22:13Z"
+}

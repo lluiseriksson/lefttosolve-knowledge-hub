@@ -1,0 +1,36 @@
+{
+  "id": "mo-347257",
+  "title": "A fairly straightforward balls-and-urns problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/347257",
+  "module": "OMAStatements.S_mo_347257",
+  "file": "statements/mo-347257.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347257.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in the following question, which is stated in the abstract of [1]:\n\n An urn contains $r$ different balls. Balls are drawn with replacement until any $k$ balls have\n been obtained at least $m$ times each. How many draws are necessary?\n\nThe cited paper solves this problem using Poissonization for various special cases (e.g. $k=1$ or $k=r$ and so on) but I cannot find a reference for the most general case, asymptotic or otherwise. Is there a name for this general problem, and are there any known solutions (or upper bounds) for it, assuming that $r\\to\\infty$?\n\n[1] Holst, Lars. \"On birthday, collectors', occupancy and other classical urn problems.\" International Statistical Review/Revue Internationale de Statistique (1986): 15-27.",
+  "lean": "theorem main : ∀ (r k m t : ℕ), 0 < r → k ≤ r →\n    ((Finset.univ.filter (fun word : Fin t → Fin r =>\n        reached k m (frequency word))).card : ℚ) / (r : ℚ)^t =\n      (successfulWords (r := r) k m t 0 : ℚ) / (r : ℚ)^t",
+  "solution": {
+    "problem_id": "mo-347257",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207167",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:18:54.672564+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:22:10Z"
+}

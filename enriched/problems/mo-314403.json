@@ -1,0 +1,36 @@
+{
+  "id": "mo-314403",
+  "title": "Minkowski isometries",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/314403",
+  "module": "OMAStatements.S_mo_314403",
+  "file": "statements/mo-314403.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314403.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider theorem 1.7 from chapter III of 'Elementary differential geometry' by O'Neill. It says that:\n\nTheorem 1.7: If $\\phi$ is an isometry of $E^3 $, then there exists a unique translation $T$ and a unique linear transformation $\\psi$ such that $\\phi = T\\psi$. \n\nNow, consider the relativistic interval defined on $R^n$ as usual, i.e. $I(x,y) = \\sqrt{\\sum (x_i - y_i)^2 - c^2(x_n - y_n)^2}$. We say that $\\phi$ is a minkowskian isometry from $R^n$ to $R^n$ just in case for any x,y $\\in R^n$, $I(x,y) = I(\\phi(x), \\phi(y))$.\n\nThe question is: does the theorem 1.7 transfer immediately to the minkowskian isometry? That is, can we decompose uniquely the Minkowskian isometry into a translation $T'$ in Minkowski space and a linear transformation $\\psi'$ (which would be represented by a Lorentz matrix) ?",
+  "lean": "theorem main : ∀ (n : ℕ) (c : ℝ), 0 < c →\n    ∀ φ : (Fin (n + 1) → ℝ) → (Fin (n + 1) → ℝ),\n      (∀ x y, I n c (φ x) (φ y) = I n c x y) →\n      ∃ (a : Fin (n + 1) → ℝ) (ψ : (Fin (n + 1) → ℝ) →ₗ[ℝ] (Fin (n + 1) → ℝ)),\n        (∀ x, φ x = ψ x + a) ∧\n        (∀ v, Q n c (ψ v) = Q n c v) ∧\n        (∀ (a' : Fin (n + 1) → ℝ) (ψ' : (Fin (n + 1) → ℝ) →ₗ[ℝ] (Fin (n + 1) → ℝ)),\n          (∀ x, φ x = ψ' x + a') → a' = a ∧ ψ' = ψ)",
+  "solution": {
+    "problem_id": "mo-314403",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206416",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:11:47.81805+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:22:20Z"
+}

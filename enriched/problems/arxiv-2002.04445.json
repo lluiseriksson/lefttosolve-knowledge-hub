@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2002.04445",
+  "title": "Monogenic period equations are cyclotomic polynomials",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2002.04445",
+  "module": "OMAStatements.S_arxiv_2002_04445",
+  "file": "statements/arxiv-2002.04445.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2002.04445.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $e\\geq4$, we conjecture all monogenic period equations to be cyclotomic polynomials.\n\nWe study monogeneity in {\\sl period equations}, $ψ_e(x)$, the auxiliary equations introduced by Gauss to solve cyclotomic polynomials by radicals. All monogenic $ψ_e(x)$ of degrees $4 \\leq e \\leq 250$ are determined for extended intervals of primes $p=ef+1$, and found to coincide either with cyclotomic polynomials, or with simple de Moivre reduced forms of cyclotomic polynomials. The former case occurs for $p=e+1$, and the latter for $p=2e+1$. For $e\\geq4$, we conjecture all monogenic period equations to be cyclotomic polynomials. Totally real period equations are of interest in applications of quadratic discrete-time dynamical systems.",
+  "lean": "theorem main :\n    ∀ (p e f : ℕ) [Fact p.Prime], 4 ≤ e → p = e * f + 1 →\n      IsMonogenicGenerator (period p e) → f = 1 ∨ f = 2",
+  "solution": {
+    "problem_id": "arxiv-2002.04445",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241641",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T11:11:21.615453+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:21:58Z"
+}

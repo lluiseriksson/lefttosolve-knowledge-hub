@@ -1,0 +1,36 @@
+{
+  "id": "mo-421499",
+  "title": "Is there a residue sum formula in quaternionic analysis?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/421499",
+  "module": "OMAStatements.S_mo_421499",
+  "file": "statements/mo-421499.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-421499.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In complex analysis, there is a formula involving the residues of complex functions that one can employ to find the value of certain infinite series.\n\nIf the function $f: \\mathbb{C} \\to \\mathbb{C} $ satisfies certain conditions$\\raise0.9ex\\small \\hbox{a}$, sums can be evaluated by means of this theorem according to the following result: $$\\lim_{N \\to +\\infty} \\sum_{k=-N}^{N} f(k) = - \\ \\{ \\text{sum of the residues of } \\pi f(z) \\cot(\\pi z) \\text{ at the poles of }f(z) \\} . \\tag{*}\\label{star}$$\n\nIt appears to be the case that residues also exist and can be computed in quaternionic analysis:\n\n• According to Differentiable functions of quaternion variables by Lüdkovsky and Oystaeyen (see also the MSE question Is there a residue theorem for Quaternions?), one can obtain residues of functions in quaternionic analysis as well.\n\n• In Section 9 of Quaternionic analysis, author Anthony Sudbery also shows there's an analogue of the residue theorem in quaternionic analysis.\n\nI am curious$\\raise0.9ex\\small\\hbox{b}$ as to whether it may be possible to formulate an analogue of \\eqref{star} for a function $g$ of a quaternionic variable.\n\nQuestions:\n\n• Does an analogue of \\eqref{star} exist for …",
+  "lean": "theorem main :\n    ∀ (P : Finset ℍ) (f : ℍ → ℍ),\n      (∀ m : ℤ, (m : ℍ) ∉ P) →\n      (∀ q : ℍ, q ∉ P → DifferentiableAt ℝ f q ∧ fueter f q = 0) →\n      (∃ (C R : ℝ) (k : ℕ), 0 < C ∧ 0 < R ∧ 1 < k ∧\n        ∀ q : ℍ, q ∉ P → R ≤ ‖q‖ → ‖f q‖ ≤ C / ‖q‖ ^ k) →\n      ∃ residues : ℍ → ℍ,\n        (∀ a ∈ P, Tendsto (pairedFlux f a) (𝓝[>] (0 : ℝ)) (𝓝 (residues a))) ∧\n        HasSum (fun m : ℤ => f (m : ℍ)) (-∑ a ∈ P, residues a)",
+  "solution": {
+    "problem_id": "mo-421499",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "gemini-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/61235#proofs/mo-421499.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:11:26.390471+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:22:05Z"
+}
