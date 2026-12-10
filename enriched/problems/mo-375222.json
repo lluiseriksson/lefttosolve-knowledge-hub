@@ -1,0 +1,37 @@
+{
+  "id": "mo-375222",
+  "title": "Optimal way to group points in the plane into clusters",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/375222",
+  "module": "OMAStatements.S_mo_375222",
+  "file": "statements/mo-375222.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375222.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a strictly decreasing sequence $d = (d_k)_{k\\ge 1}$ of distances in $(0,1)$. Given a constant $C>2$, we say that $d$ has the $C$-grouping property if any finite non-empty subset $S$ (of the unit disc in $\\mathbb C$) is clustered around some subset $S'\\subset S$ in the sense that: (1) $|x - y|\\ge Cd_{|S'|}$ for any $x\\ne y$ in $S'$ and (2) every $z\\in S$ has a unique $x\\in S'$ with $|z - x|\\le d_{|S'|}$.\n\nFor example, we can show that the sequence $(e_C)_k = C^{-k}$ has the $C$-grouping property for any $C>2$. Indeed, take a maximal (with respect to inclusion) subset $S'\\subset S$ such that we have $|x - y|> C^{1-|S'|}$ for all $x\\ne y$ in $S'$. Then, given any point $z\\in S\\setminus S'$, we must have $\\inf_{x\\in S'}|z-x|\\le C^{-|S'|}$ since otherwise we can add $z$ to $S'$ (contradicting its maximality). Note that in this example, for any given $C$, the sequence $e_C$ decays exponentially to $0$ as $k\\to\\infty$.\n\nIs it possible to find examples of $C$-grouping sequences $d$, for any given $C\\ge 3$, which don't decay exponentially (e.g., which have a lower bound like $e^{-ck^\\alpha}\\lesssim d_k$ for some $0<\\alpha<1$ and $c>0$)? Going a bit further, can we find examples …",
+  "lean": "theorem main : ∀ C : ℝ, 3 ≤ C → ¬ ∃ d : ℕ → ℝ,\n    StrictAnti d ∧ (∀ n, 0 < d n ∧ d n < 1) ∧ HasGrouping C d ∧\n    ¬ (∃ A q : ℝ, 0 < A ∧ 0 < q ∧ q < 1 ∧ ∀ n : ℕ, d n ≤ A*q^n)",
+  "solution": {
+    "problem_id": "mo-375222",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240533",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T08:00:50.235822+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:17:21Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-373717",
+  "title": "Rotation set vs existence of rotation number",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/373717",
+  "module": "OMAStatements.S_mo_373717",
+  "file": "statements/mo-373717.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373717.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f\\colon \\mathbb{S}^{1}\\to\\mathbb{S}^{1}$ be a continuous function of degree 1 and $F\\colon \\mathbb{R}\\to \\mathbb{R}$ a lift of $f.$ One can define, for each $x\\in \\mathbb{R}$, the rotation number to be $$\\rho\\left(F,x\\right)=\\limsup_{n\\to\\infty}\\frac{1}{n}\\left(F^{n}(x)-x\\right)$$ and the rotation set $$\\rho(F)=\\overline{\\left\\{\\rho\\left(F,x\\right) \\ : \\ x\\in \\mathbb{R}\\right\\} }.$$\n\nThis set can be either a single point or a closed interval.\n\nWhen $f$ is an orientation-preserving homeomorphism, we can say more: that for every point $x\\in \\mathbb{R},$ the limit $$\\rho\\left(F,x\\right)=\\lim_{n\\to\\infty}\\frac{1}{n}\\left(F^{n}(x)-x\\right)$$ exists.\n\nMy question: I was told that, when $\\rho(F)$ is an interval, there are points where the limit $\\rho\\left(F,x\\right)=\\lim_{n\\to\\infty}\\frac{1}{n}\\left(F^{n}(x)-x\\right)$ don't exist. How can I show it? Is there any simple example for degree one circle map $f$?",
+  "lean": "theorem main :\n    ∀ (f : C(AddCircle (1 : ℝ), AddCircle (1 : ℝ))) (F : ℝ → ℝ),\n    Continuous F →\n    (∀ x : ℝ, (↑(F x) : AddCircle (1 : ℝ)) = f (↑x : AddCircle (1 : ℝ))) →\n    (∀ x : ℝ, F (x + 1) = F x + 1) →\n    (∃ a b : ℝ, a < b ∧\n      closure (Set.range (fun x : ℝ => Filter.limsup (displacement F x) Filter.atTop)) =\n        Set.Icc a b) →\n    ∃ x : ℝ, ¬ ∃ r : ℝ, Filter.Tendsto (displacement F x) Filter.atTop (nhds r)",
+  "solution": {
+    "problem_id": "mo-373717",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240532",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T08:00:50.860307+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:17:51Z"
+}

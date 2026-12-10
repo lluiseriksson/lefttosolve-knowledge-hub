@@ -1,0 +1,36 @@
+{
+  "id": "mo-280054",
+  "title": "Necessary and Sufficient condition for Sharpness of Bombieri and Vaaler's result on Siegel's lemma?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/280054",
+  "module": "OMAStatements.S_mo_280054",
+  "file": "statements/mo-280054.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-280054.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This Wikipedia page currently quotes Bombieri and Vaaler's result on Siegel's lemma: \n\nSuppose we are given a system of $m$ linear equations in $n$ unknowns such that $n>m$, say \n\n$a_{11}x_1+\\dots+a_{1n}x_n=0$\n\n$\\dots$\n\n$a_{m1}x_1+\\dots+a_{mn}x_n=0$\n\nwhere the coefficients are rational integers, not all $0$, and bounded by $B$. The system then has a solution \n\n$(x_1,x_2,\\dots,x_n)$\n\nwith the $x$s all rational integers, not all $0$, and bounded by\n\n$(nB)^{m/(n-m)}.$\n\nBombieri and Vaaler ($1983$) gave the following sharper bound for the $x$'s:\n\n$\\max|x_j|\\leq\\Big(D^{-1}\\sqrt{\\mathsf{det}(AA^T)}\\Big)^{1/(n-m)}$\n\nwhere $D$ is the greatest common divisor of the $m$ by $m$ minors of the matrix $A$, and $A^T$ is its transpose.\n\nI want to know under what conditions on $A$ we can guarantee an '$\\alpha$ - factor gap'. Denote $\\Lambda$ to be set of solution vectors $(x_1,\\dots,x_n)\\in\\Bbb Z^n$ for the system ($\\Lambda$ is the kernel lattice).\n\nGiven $\\alpha\\in(0,1)$, '$\\alpha$ - factor gap' guarantee basically means the inequality\n$$\\alpha\\Big(D^{-1}\\sqrt{\\mathsf{det}(AA^T)}\\Big)^{1/(n-m)}\\leq\\min_{(x_1,\\dots,x_n)\\in\\Lambda}\\max|x_j|\\leq\\Big(D^{-1}\\sqrt{\\mathsf{det}(AA^T)}\\Big)^{1/(n-m)}$$ …",
+  "lean": "theorem main :\n  ∀ (m n : ℕ), 0 < m → m < n →\n  ∀ (A : Matrix (Fin m) (Fin n) ℤ), IsFullRowRank A →\n  ∀ (D : ℕ), 0 < D → IsMinorGCD A D →\n  ∀ (α : ℝ), 0 < α → α < 1 →\n    (∃ T : ℕ,\n       α ^ (n-m) * (T : ℝ) ≤ minimaProduct A ∧\n       minimaProduct A ≤ (T : ℝ) ∧\n       (T : ℝ) ≤ Real.rpow ((n-m : ℕ) : ℝ)\n                      (((n-m : ℕ) : ℝ) / 2) * covolume A D) →\n    α * BVBound A D ≤ (shortest A : ℝ) ∧\n    (shortest A : ℝ) ≤ BVBound A D",
+  "solution": {
+    "problem_id": "mo-280054",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240625",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T08:04:36.585337+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:17:32Z"
+}

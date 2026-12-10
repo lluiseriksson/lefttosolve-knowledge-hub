@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1905.00721",
+  "title": "On some average properties of convex mosaics",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1905.00721",
+  "module": "OMAStatements.S_arxiv_1905_00721",
+  "file": "statements/arxiv-1905.00721.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1905.00721.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We prove that for every $\\bar h^{\\star} \\in (d, 2^{d-1}]$ there exists a convex mosaic with harmonic degree $\\bar h^{\\star}$ and we conjecture that there exist no $d$-dimensional mosaic outside this range.\n\nIn a convex mosaic in $\\mathbb{R} ^d$ we denote the average number of vertices of a cell by $\\bar v$ and the average number of cells meeting at a node by $\\bar n$. Except for the $d=2$ planar case, there is no known formula prohibiting points in any range of the $[\\bar n, \\bar v]$ plane (except for the unphysical $\\bar n, \\bar v < d+1$ strips). Nevertheless, in $d=3$ dimensions if we plot the 28 points corresponding to convex uniform honeycombs, the 28 points corresponding to their duals and the 3 points corresponding to Poisson-Voronoi, Poisson-Delaunay and random hyperplane mosaics, then these points appear to accumulate on a narrow strip of the $[\\bar n, \\bar v]$ plane. To explore this phenomenon we introduce the harmonic degree $\\bar h= \\bar n\\bar v/(\\bar n + \\bar v)$ of a $d$-dimensional mosaic. We show that the observed narrow strip on the $[\\bar n, \\bar v]$ plane corresponds to a narrow range of $\\bar h$. We prove that for every $\\bar h^{\\star} \\in (d, 2^{d-1}]$ there exists a convex mosaic with harmonic degree $\\bar h^{\\star}$ and we conjecture that there exist no $d$-dimensional mosaic outside this range. We also …",
+  "lean": "theorem main : ∀ d : ℕ, 1 ≤ d →\n    (∀ v : ℕ → ℝ, (d : ℝ) + 1 ≤ v 0 →\n      (∀ k, v (k + 1) = ((d : ℝ) + 1) ^ 2 * v k / ((d : ℝ) + 1 + v k)) →\n      Tendsto v atTop (𝓝 ((d : ℝ) * ((d : ℝ) + 1))) ∧\n        Tendsto (fun k => harmonicDegree ((d : ℝ) + 1) (v k)) atTop (𝓝 (d : ℝ))) ∧\n    (harmonicDegree (((d + 1).factorial : ℕ) : ℝ) ((d : ℝ) + 1) =\n        (((d + 1).factorial : ℕ) : ℝ) / (1 + ((d.factorial : ℕ) : ℝ)) ∧\n      (d : ℝ) ≤ (((d + 1).factorial : ℕ) : ℝ) / (1 + ((d.factorial : ℕ) : ℝ)) ∧\n      (((d + 1).factorial : ℕ) : ℝ) / (1 + ((d.factorial : ℕ) : ℝ)) < (d : ℝ) + 1) ∧\n    (∀ n v : ℝ, (d : ℝ) + 1 ≤ n → (d : ℝ) + 1 ≤ v →\n      ((d : ℝ) + 1) / 2 ≤ harmonicDegree n v)",
+  "solution": {
+    "problem_id": "arxiv-1905.00721",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240569",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T08:00:51.734766+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:17:42Z"
+}

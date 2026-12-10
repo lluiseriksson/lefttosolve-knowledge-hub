@@ -1,0 +1,36 @@
+{
+  "id": "mo-317210",
+  "title": "An Ehrhart positivity question related to Schur polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/317210",
+  "module": "OMAStatements.S_mo_317210",
+  "file": "statements/mo-317210.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-317210.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the Schur polynomial $s_\\lambda(x_1,\\dotsc,x_k)$.\nIt is easy to see from the hook-content formula for counting the number of semi-standard tableaux, that the function\n$$\nn \\to s_{n \\lambda}(1,1,\\dotsc,1) = |SSYT(n \\lambda,k)|\n$$\nis a polynomial in $n$ with non-negative coefficients.\nHere, $SSYT(\\lambda,k)$ denotes the set of semi-standard tableaux of shape $\\lambda$, and no entry exceeding $k$. The notation $n\\lambda$ denotes element-wise multiplication.\n\nNow, what about the map\n$$n \\to s_{n \\lambda/n\\mu}(1,1,\\dotsc,1) = |SSYT(n \\lambda/n\\mu,k)|$$\nwhere we now consider skew Schur polynomials?\n\nIt is easy to prove that this is again a polynomial (it is the Ehrhart polynomial of certain Gelfand-Tsetlin polytopes), but there is a notorious lack of a hook-content formula for counting skew SSYTs.\n\nIs there some argument that proves that the above map is a polynomial with non-negative coefficients?",
+  "lean": "theorem main :\n    ∀ (k : ℕ) (lam mu : List ℕ), lam.Pairwise (· ≥ ·) → mu.Pairwise (· ≥ ·) →\n      mu.length ≤ lam.length → (∀ i, mu.getD i 0 ≤ lam.getD i 0) →\n      ∃ P : Polynomial ℚ, (∀ i, 0 ≤ P.coeff i) ∧\n        ∀ n : ℕ, 1 ≤ n → P.eval (n : ℚ) = (numSSYT lam mu k n : ℚ)",
+  "solution": {
+    "problem_id": "mo-317210",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240552",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T08:00:52.74635+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:17:00Z"
+}

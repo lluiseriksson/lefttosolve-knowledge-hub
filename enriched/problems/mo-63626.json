@@ -1,0 +1,36 @@
+{
+  "id": "mo-63626",
+  "title": "Sticking subgroups in different directions - symmetric group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/63626",
+  "module": "OMAStatements.S_mo_63626",
+  "file": "statements/mo-63626.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-63626.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let H be a subgroup of Sym(n) that is not too large - say $|H| = |Sym(n)|^{o(1)}$. (A group that is especially interesting in this context is the abelian group H = {products of powers of $\\pi_1$,...,$\\pi_k$}, where $\\pi_1$,$\\pi_2$,...,$\\pi_k$ are disjoint cycles of distinct lengths, k about $\\sqrt{n}$, each length also about $\\sqrt{n}$.) \n\nIf I conjugate H by a few random elements, will H stick in different directions? To make this precise: will the map\n\n$H \\times H \\times ... \\times H \\to Sym(n)$ given by\n\n$(h_1,h_2,...,h_l)\\mapsto g_1 h_1 g_1^{-1} ... g_l h_l g_l^{-1}$ ($l=O(1)$)\n\nbe in some sense close to being injective for g_1,...,g_l random elements of Sym(n)? (By \"close to being injective\", I mean, say, that if two tuples $(h_1,h_2,...,h_l)$, $(h_1',h_2',...,h_l')$ map to the same element of Sym(n), then one of the elements $h_1 h_1'^{-1}$, ... , $h_l h_l'^{-1}$ has small support (support < 0.1n, say).)",
+  "lean": "theorem main :\n    ∀ (H : (n : ℕ) → Subgroup (Equiv.Perm (Fin n))),\n      (∀ d : ℕ, ∀ᶠ n in atTop, (Nat.card (H n)) ^ d ≤ n.factorial) →\n      ∀ l : ℕ → ℕ, (∃ L : ℕ, ∀ᶠ n in atTop, l n ≤ L) →\n        Tendsto (fun n : ℕ =>\n          (Nat.card {g : Fin (l n) → Equiv.Perm (Fin n) //\n            ∀ x y : Fin (l n) → H n, x ≠ y → word g x = word g y →\n              ∃ i : Fin (l n), 10 * Nat.card {j : Fin n //\n                ((x i : Equiv.Perm (Fin n)) * (y i : Equiv.Perm (Fin n))⁻¹) j ≠ j} < n} : ℝ) /\n          (Nat.card (Fin (l n) → Equiv.Perm (Fin n)) : ℝ)) atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-63626",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240592",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T08:00:50.033198+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:17:56Z"
+}

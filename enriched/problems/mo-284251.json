@@ -1,0 +1,36 @@
+{
+  "id": "mo-284251",
+  "title": "Rank of Truncations of Block Binomial Coefficient Matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/284251",
+  "module": "OMAStatements.S_mo_284251",
+  "file": "statements/mo-284251.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-284251.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to compute the ranks of sub-matrices of matrices of a block Pascal type: \n$$\nM^{(n, m)} = \\begin{bmatrix}\n L_{n} & 0 & 0 & \\ldots & 0 \\\\\n ZL_{n-1} & L_{n-1} & 0 & \\ldots & 0 \\\\\n Z^2L_{n-2} & ZL_{n-2} & L_{n-2} & \\ldots & 0 \\\\\n \\vdots & \\vdots & \\vdots & \\ddots & \\vdots \\\\\n Z^mL_{n-m} & Z^{m-1}L_{n-m} & Z^{m-2}L_{n-m} & \\ldots & L_{n-m}\\end{bmatrix},\n$$\nwhere $L_n$ is the $n$ x $n$ lower triangular Pascal matrix with coefficients\n $$(L_n)_{jk} = \\binom{j}{k}$$ and $Z^iL_n$ a right shifted lower triangular Pascal matrix with coefficients\n$$(Z^iL_n)_{jk} = \\begin{cases}\\binom{j-i}{k}, \\quad &j-i \\geq 0\\\\ 0, \\quad &j-i < 0\\end{cases}.$$\nFor example \n$$A=M^{(2,2)} = \\left[\\begin{array}{ccc|cc|c}\n 1 & 0 & 0 & 0 & 0 & 0 \\\\\n 1 & 1 & 0 & 0 & 0 & 0 \\\\\n 1 & 2 & 1 & 0 & 0 & 0 \\\\\n\\hline\n 0 & 1 & 0 & 1 & 0 & 0 \\\\\n 0 & 1 & 1 & 1 & 1 & 0 \\\\\n\\hline\n 0 & 0 & 1 & 0 & 1 & 1 \\\\\n\\end{array}\\right].$$\n\nI am considering truncations of these matrices, for example \n\n$$A_{[1,2:5],[0:4]} = \\left[\\begin{array}{ccc|cc}\n 1 & 1 & 0 & 0 & 0 \\\\\n 1 & 2 & 1 & 0 & 0 \\\\\n\\hline\n 0 & 1 & 0 & 1 & 0 \\\\\n 0 & 1 & 1 & 1 & 1 \\\\\n\\hline\n 0 & 0 & 1 & 0 & 1 \\\\\n\\end{array}\\right],$$ which has rank 4.\n\nMight there be a …",
+  "lean": "theorem main : (A.submatrix Fin.succ Fin.castSucc).rank = 4",
+  "solution": {
+    "problem_id": "mo-284251",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240643",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T08:04:32.517077+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:17:40Z"
+}

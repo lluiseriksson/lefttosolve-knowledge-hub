@@ -1,0 +1,36 @@
+{
+  "id": "mo-28358",
+  "title": "Combinatorics of signed oriented graphs/skew-symmetric matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/28358",
+  "module": "OMAStatements.S_mo_28358",
+  "file": "statements/mo-28358.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-28358.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a \"complete\" signed graph on $n$ vertices indexed by\n$1,2,\\dots,n$, that is, a graph in which any two distinct vertices $i$ and $j$ are connected by an oriented edge.\nFor each pair of vertices $i$ and $j$, write $v_{ij}=1$ or $-1$ depending on whether the connecting edge\ngoes from $i$ to $j$ or from $j$ to $i$, respectively, and $v_{ii}=0$. The corresponding\nadjacency matrix $V=(v_{ij})_{1\\le i,j\\le n}$\nis a skew-symmetric matrix with entries\n$\\pm1$ only outside the main diagonal. In particular, its determinant is 0 for $n$ odd and nonnegative\nfor $n$ even; by a simple parity argument it can be shown that $\\det(V)$ is odd (hence positive) in the latter case.\nOn the other hand, $\\det(V)$ seems to assume all possible odd positive values restricted only by\nHadamard's_inequality.\n\nMy general question is whether the condition $\\det(V)=1$ imposes some known combinatorial structure\nin the set of complete signed oriented graphs (or maybe in a reasonable subset of this set).\nSome kind of related questions is whether the matrix $V$ in general imposes some interesting\ncombinatorial structure of the underlying graph (I even do not the answer in the case when $v_{ij}$\ndepends only on …",
+  "lean": "theorem main : ∀ n : ℕ, Even n → ∀ V : Matrix (Fin n) (Fin n) ℤ,\n    IsSignedTournament V → Odd V.det",
+  "solution": {
+    "problem_id": "mo-28358",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240516",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T08:00:49.569497+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:17:06Z"
+}

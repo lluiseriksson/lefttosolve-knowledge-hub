@@ -1,0 +1,37 @@
+{
+  "id": "mo-480599",
+  "title": "Semiclassical limit of spectral gap of Schrödinger operators with nonsmooth potential",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/480599",
+  "module": "OMAStatements.S_mo_480599",
+  "file": "statements/mo-480599.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480599.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega$ be a connected compact subset of $\\mathbb{R}^d$. It is well known that for a smooth potential $V:\\Omega \\to \\mathbb{R}$ that has a unique nondegenerate minimum $V(0) = 0$, the operator $H = -h^2\\Delta + V$ will have its spectral gap converge to that of a simpler operator $H = -h^2\\Delta + \\frac{1}{2} x^\\intercal A x $ when $h \\to +0$, where $A \\succ 0$ is the Hessian of $V(x)$ at $x=0$. This is basically saying that the local behavior of $H$ can be approximated by replacing $V$ with its quadratic equivalent. See e.g. Theorem 11.3 of [HS]. (Actually the whole low-energy spectrum will converge too, though not uniformly.)\n\nMy question is, do we know any kind of similar results when $V$ is only continuous but not smooth?\n\nUpdate (Oct 14). The domain of $V$ changed from $\\mathbb{R}^d$ to $\\Omega$ in order to avoid tricky behavior of $V$ at infinity.\n\n[HS] Hislop, Peter D., and Israel Michael Sigal. Introduction to spectral theory: With applications to Schrödinger operators. Vol. 113. Springer Science & Business Media, 2012.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (Ω : Set (E n)) (a : Fin (n+1) → ℝ) (V : E n → ℝ),\n      IsOpen Ω → IsCompact (closure Ω) → 0 ∈ Ω →\n      (∀ i, 0 < a i) → ContinuousOn V (closure Ω) → V 0 = 0 →\n      (∀ x ∈ closure Ω, x ≠ 0 → 0 < V x) →\n      Tendsto (fun x => (V x - ∑ i, a i * (x i)^2) / ‖x‖^2)\n        (nhdsWithin 0 ({0}ᶜ : Set (E n))) (nhds 0) →\n      let ground := ∑ i, Real.sqrt (a i)\n      let gap := 2 * sInf (Set.range (fun i => Real.sqrt (a i)))\n      Tendsto (fun h : ℝ => (minmax Ω h V 1 / h, minmax Ω h V 2 / h))\n        (nhdsWithin 0 (Set.Ioi 0)) (nhds (ground, ground + gap)) ∧\n      Tendsto (fun h : ℝ => (minmax Ω h V 2 - minmax Ω h V 1) / h)\n        (nhdsWithin 0 (Set.Ioi 0)) (nhds gap)",
+  "solution": {
+    "problem_id": "mo-480599",
+    "handle": "mrcoven94",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240617",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T08:04:35.768558+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:16:59Z"
+}

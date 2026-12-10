@@ -1,0 +1,36 @@
+{
+  "id": "mo-456149",
+  "title": "Can you prove and/or generalize this formula involving the Möbius function at n = square free numbers for elliptic curve related sequence in the OEIS?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/456149",
+  "module": "OMAStatements.S_mo_456149",
+  "file": "statements/mo-456149.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-456149.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $g(n)$ be the Dirichlet inverse of the Euler totient function:\n\n$$g(n) = \\sum\\limits_{d|n} d \\cdot \\mu(d)$$\n\nand let $f(x,y)$ be the elliptic equation:\n$$f(x,y)=x^3 - x^2 - y^2 - y$$\n\nShow that the OEIS sequence A002070 is equal to:\n\n$$A002070(n) = \\sum _{k=1}^{p_n} \\left(\\sum _{y=1}^{p_n} \\left(\\sum _{x=1}^{p_n} \\frac{g(k) \\left[\\gcd (f(x,y),p_n)=k\\right]}{p_n}\\right)\\right)$$\nstarting:\n\n [code] \nwhere: $$\\left[\\gcd (f(x,y),p_n)=k\\right]$$\nis the Iverson bracket.\n\nAssociated Mathematica 8.0.1 program to verify the conjecture for the 25 first terms:\n\n [code] \nOEIS sequence A002070 has the name:\n\nCoefficient of x^p (p = n-th prime) in x * Product_{k>=1} (1-x^k)^2*(1-x^11k)^2.\n\nEdit 10.10.2023:\n\n$$A366450(n) = \\sum _{k=1}^{n} \\left(\\sum _{y=1}^{n} \\left(\\sum _{x=1}^{n} \\frac{g(k) \\left[\\gcd (f(x,y),n)=k\\right]}{n}\\right)\\right)$$\n\nQuestion: Prove or disprove: $\\text{A366450(A005117(n)) = A006571(A005117(n))}$\n\nwhere $\\text{A006571 = Expansion of q*Product_{k>=1} (1-q^k)^2*(1-q^(11*k))^2.}$\nhttps://oeis.org/A006571\n\nhttps://oeis.org/A005117\n\n$\\text{A005117 = Squarefree numbers: numbers that are not divisible by a square greater than 1.}$\n\n [code] \nCompared to A006571:\n\n [code] …",
+  "lean": "theorem main :\n    ∀ m : ℕ, 1 ≤ m → Squarefree m → A366450 m = (A006571 m : ℚ)",
+  "solution": {
+    "problem_id": "mo-456149",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240531",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T08:00:50.8171+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:17:04Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-312427",
+  "title": "Sum of all projective dimensions of simple modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/312427",
+  "module": "OMAStatements.S_mo_312427",
+  "file": "statements/mo-312427.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-312427.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X_{n,t}$ be the set of all finite dimensional algebras (we can assume they are given by a connected quiver and admissible relations) that have global dimension equal to $n$ and $t$ simple modules.\nFor such an algebra $A$, define $\\phi(A):= \\sum\\limits_{k=1}^{t}{pd(S_k)}$ as the sum of all projective dimension of the simple modules $S_k$ of $A$.\n\nQuestion:\n\n What is $r_{n,t} :=max \\{ \\phi(A) | A \\in X_{n,t} \\}$ and \n $s_{n,t} :=min \\{ \\phi(A) | A \\in X_{n,t} \\}$\n for $n \\geq 1$ and $t \\geq 2$?\n\nFor $n=1$ we have $r_{1,t}=t-1$ and $s_{1,t}=1$. \n\nNote that in general there is a simple module $W$ that is a submodule of a projective module and thus $pd(W) \\leq t-1$, which shows that $r_{n,t} \\leq nt-1$.\n\nFor $n=2$, we have that the Auslander algebra $A$ of $K[x]/(x^t)$ has global dimension 2 and $t$ simple modules with $\\phi(A)=2t-1$, which shows that $r_{2,t}=2t-1$.\n\nThis leads to the question:\n\n Do we have $r_{n,t}=nt-1$?",
+  "lean": "theorem main :\n    ∀ (n t : ℕ), 1 ≤ n → 2 ≤ t →\n      ∃ (k A : Type u) (_ : Field k) (_ : Ring A) (_ : Algebra k A)\n        (_ : Module.Finite k A),\n        globalDimension A = n ∧\n          ∃ (S : Fin t → ModuleCat.{u} A),\n            (∀ i, Simple (S i)) ∧\n              (∀ i j, i ≠ j → IsEmpty (S i ≅ S j)) ∧\n                (∀ (M : ModuleCat.{u} A), Simple M → ∃ i, Nonempty (M ≅ S i)) ∧\n                  ∃ (p : Fin t → ℕ),\n                    (∀ i, projectiveDimension (S i) = p i) ∧\n                      ∑ i, p i = n * t - 1",
+  "solution": {
+    "problem_id": "mo-312427",
+    "handle": "elisemory",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240578",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T08:00:51.712325+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:17:28Z"
+}

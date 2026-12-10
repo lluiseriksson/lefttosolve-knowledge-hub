@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2509.01602",
+  "title": "Joint equidistribution of newforms",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2509.01602",
+  "module": "OMAStatements.S_arxiv_2509_01602",
+  "file": "statements/arxiv-2509.01602.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2509.01602.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $F$ is a newform on $Y_q$, we conjecture that the pushforward measure $(ι_q)_\\ast(\\lvert F \\rvert^2 μ_q)$ converges weakly to the uniform measure $μ_1 \\times μ_1$, as $q$ tends to infinity.\n\nLet $Y_1$ be a compact arithmetic hyperbolic surface associated to a maximal quaternion order, let $Y_q$ be a cover associated to an Eichler suborder of prime level $q$, and let $ι_q$ be embedding of $Y_q$ as the Hecke correspondence into $Y_1 \\times Y_1$. Let $μ_1$ and $μ_q$ be the invariant probability measures on $Y_1$ and $Y_q$, respectively. If $F$ is a newform on $Y_q$, we conjecture that the pushforward measure $(ι_q)_\\ast(\\lvert F \\rvert^2 μ_q)$ converges weakly to the uniform measure $μ_1 \\times μ_1$, as $q$ tends to infinity. We prove this conjecture with an effective rate of equidistribution, assuming GRH.",
+  "lean": "theorem main : ∀ {R : Type*} [CommRing R] (a b c d e f : R)\n    (hab : a * b = 1) (hcd : c * d = 1) (hef : e * f = 1),\n    ((a + b) ^ 2 + (c + d) * (e + f)) ^ 2 =\n        3 + symFour a b + 3 * symTwo a b + symTwo c d * symTwo e f +\n          symTwo c d + symTwo e f + 2 * symTwo a b * (c + d) * (e + f) +\n          2 * (c + d) * (e + f) ∧\n      ((a + b) ^ 2 + (c + d) ^ 2) ^ 2 =\n        6 + symFour a b + 5 * symTwo a b + 2 * symTwo a b * symTwo c d +\n          symFour c d + 5 * symTwo c d",
+  "solution": {
+    "problem_id": "arxiv-2509.01602",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240721",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T08:13:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:17:58Z"
+}

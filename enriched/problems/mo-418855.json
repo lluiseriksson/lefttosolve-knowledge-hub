@@ -1,0 +1,36 @@
+{
+  "id": "mo-418855",
+  "title": "Stability of successive minima with respect to the metric on the space of lattices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/418855",
+  "module": "OMAStatements.S_mo_418855",
+  "file": "statements/mo-418855.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418855.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal L$ be the space of unimodular (covolume one) lattices in $\\mathbb R^d$. The $i$-th successive minimum of $L\\in \\mathcal L$, denoted $\\lambda_i(L)$ is the infimum of the radii of the balls containing $i$-linearly independent vectors in $L$.\n\nRecall that the space of unimodular lattices can be identified with $G/\\Gamma$ where $G=\\text{SL}(d,\\mathbb R)$ and $\\Gamma=\\text{SL}(d,\\mathbb Z)$. There is a $G$-invariant (Riemannian) metric $\\text{dist}$ on $G/\\Gamma$.\n\nI wonder if we have any inequality like\n\n$$ |\\lambda_i(g\\mathbb Z^d)- \\lambda_i(h\\mathbb Z^d)| \\le C_d \\text{dist}(g\\Gamma, h\\Gamma), \\forall g,h \\in G, \\forall i$$\n\nor like\n\n$$ |\\log \\lambda_i(g\\mathbb Z^d)- \\log \\lambda_i(h\\mathbb Z^d)| \\le C_d \\text{dist}(g\\Gamma, h\\Gamma), \\forall g,h \\in G, \\forall i$$\n\nfor some $C_d>0$ that only depends on the dimension $d$. (Or RHS can be replaced by a nonlinear function of $\\text{dist}(g\\Gamma, h\\Gamma)$)",
+  "lean": "theorem main :\n    (∀ (d i : ℕ), 1 ≤ i → i ≤ d → ∀ g h : SpecialLinearGroup (Fin d) ℝ,\n      |Real.log (succMin d (lattice d (g : Matrix (Fin d) (Fin d) ℝ)) i)\n        - Real.log (succMin d (lattice d (h : Matrix (Fin d) (Fin d) ℝ)) i)| ≤ rho d g h) ∧\n    (∀ d : ℕ, 2 ≤ d → ∀ C : ℝ, ∃ g h : SpecialLinearGroup (Fin d) ℝ,\n      C * rho d g h < |succMin d (lattice d (g : Matrix (Fin d) (Fin d) ℝ)) d\n        - succMin d (lattice d (h : Matrix (Fin d) (Fin d) ℝ)) d|)",
+  "solution": {
+    "problem_id": "mo-418855",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240648",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T08:04:32.970289+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:17:38Z"
+}

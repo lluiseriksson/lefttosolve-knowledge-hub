@@ -1,0 +1,36 @@
+{
+  "id": "mo-320200",
+  "title": "A possible characterization of stratifiable spaces?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/320200",
+  "module": "OMAStatements.S_mo_320200",
+  "file": "statements/mo-320200.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-320200.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us recall that a regular topological space is semi-stratifiable if each point $x\\in X$ has a countable family of neighborhoods $(U_n(x))_{n\\in\\omega}$ such that each closed subset $F\\subset X$ is equal to the intersection $\\bigcap_{n\\in\\omega}U_n[F]$ of its neighborhoods $U_n[F]=\\bigcup_{x\\in F}U_n(x)$.\n\nIf, moreover, $F=\\bigcap_{n\\in\\omega}\\overline{U_n[F]}$, then the space $X$ is called stratifiable. \n\nBasic information on stratifiable spaces can be found in this survey paper of Gruenhage.\n\n Definition. A topological space $X$ is called an \n\n $\\bullet$ $r'$-space its set $X'$ of non-isolated point is a retract of $X$;\n\n $\\bullet$ hereditarily $r'$-space if each subspace of $X$ is an $r'$-space. \n\nObserve that each separable $r'$-space has separable set $X'$ of non-isolated points.\n\nIt can be shown that each stratifiable space is a (hereditary) $r'$-space. \n\nOn the other hand, any uncountable Mrowka-Isbell space $X$ is semi-stratifiable but fails to be an $r'$-space (since it is separable but its set $X'$ of non-isolated points is not separable).\n\n Question. Is each semi-stratifiable hereditary $r'$-space $X$ stratifiable?\n\n What will be the answer if we additionally assume …",
+  "lean": "theorem main : ∀ (X : Type) [TopologicalSpace X] [T3Space X], IsSemiStratifiable X →\n    IsHereditarilyRPrimeSpace X → IsStratifiable X",
+  "solution": {
+    "problem_id": "mo-320200",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240568",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T08:00:52.488964+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:18:03Z"
+}

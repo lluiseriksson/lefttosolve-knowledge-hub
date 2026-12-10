@@ -1,0 +1,37 @@
+{
+  "id": "mo-385729",
+  "title": "The existence of $n$-sided cells in regular $m$-gons",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/385729",
+  "module": "OMAStatements.S_mo_385729",
+  "file": "statements/mo-385729.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385729.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For any integer $n >= 3$, does there exist a regular\n$m$-gon with all diagonals drawn containing a cell with $n$ sides?\nSee A342222 and its cross-references.\nRegular polygon on the Wiki.\n\nThe image from Scott R. Shannon illustrates the case $n=14$.",
+  "lean": "theorem main : ∀ n : ℕ, 3 ≤ n → ∃ m : ℕ, 3 ≤ m ∧ ∃ x ∈ cutInterior m,\n    ((closure (connectedComponentIn (cutInterior m) x)).extremePoints ℝ).ncard = n",
+  "solution": {
+    "problem_id": "mo-385729",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240588",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T08:00:50.183487+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:18:08Z"
+}

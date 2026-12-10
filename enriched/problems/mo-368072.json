@@ -1,0 +1,37 @@
+{
+  "id": "mo-368072",
+  "title": "Some conjectural congruences involving Domb numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/368072",
+  "module": "OMAStatements.S_mo_368072",
+  "file": "statements/mo-368072.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368072.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Domb numbers are given by\n$$D_n=\\sum_{k=0}^n\\binom{n}{k}^2\\binom{2k}k\\binom{2(n-k)}{n-k}\\ \\ \\ (n=0,1,2,\\ldots).$$\nSuch numbers have combinatorial interpretation, see, e.g., http://oeis.org/A002895.\n\nI have the following three conjectures on congruences involving the Domb numbers.\n\nConjecture 1 (2019). For any odd prime $p$, we have\n$$\\sum_{k=1}^{p-1}\\frac{D_k}k\\equiv\\left(\\frac p3\\right)\\frac 25pB_{p-2}\\left(\\frac13\\right)\\pmod{p^2},$$\nwhere $(-)$ is the Legendre symbol and $B_{p-2}(x)$ is the Bernoulli polynomial of degree $p-2$.\n\nConjecture 2 (2020). For any prime $p>5$, we have\n$$\\sum_{k=1}^{p-1}\\frac1k\\left(D_k-\\frac{4D_{k-1}}{64^{k-1}}\\right)\\equiv-\\frac{16}3p^2B_{p-3}\\pmod{p^3},$$\nwhere $B_0,B_1,\\ldots$ are the Bernoulli numbers.\n\nConjecture 3 (2013). For any prime $p>3$, we have\n$$\\det[D_{i+j}]_{0\\le i,j\\le p-1}\\equiv\\begin{cases}(\\frac{-1}p)(4x^2-2p)\\pmod{p^2}&\\mbox{if}\\ p=x^2+3y^2\\ (x,y\\in\\mathbb Z),\\\\0\\pmod{p^2}&\\mbox{if}\\ p\\equiv 2\\pmod 3.\\end{cases}$$\n\nConjectures 1 and 3 appeared in Conjecture 79 of my published paper Open Conjectures on Congruences. I have not made Conjecture 2 public before, I can prove the congruence in Conjecture 2 modulo $p$.\n\nQUESTION. Any …",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → 3 < p →\n    (∀ x y : ℤ, (p : ℤ) = x ^ 2 + 3 * y ^ 2 →\n      hankelDet p ≡ jacobiSym (-1) p * (4 * x ^ 2 - 2 * p) [ZMOD (p : ℤ) ^ 2]) ∧\n    (p % 3 = 2 → hankelDet p ≡ 0 [ZMOD (p : ℤ) ^ 2])",
+  "solution": {
+    "problem_id": "mo-368072",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240557",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T08:00:51.097373+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:17:47Z"
+}

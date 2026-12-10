@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2503.11734",
+  "title": "On the records and zeros of a deterministic random walk",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2503.11734",
+  "module": "OMAStatements.S_arxiv_2503_11734",
+  "file": "statements/arxiv-2503.11734.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2503.11734.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In particular, we conjecture that the records of deterministic random walks are $ξ$-Ostrowski automatic for a quadratic rotation number $ξ$.\n\nWe settle two questions on sequence A120243 in the OEIS that were raised by Clark Kimberling and partly solve a conjecture of Van de Lune and Arias de Reyna. We extend Kimberling's questions to the framework of deterministic random walks, automatic sequences, and linear recurrences. Our results indicate that there may be a deeper connection between these structures. In particular, we conjecture that the records of deterministic random walks are $ξ$-Ostrowski automatic for a quadratic rotation number $ξ$.",
+  "lean": "theorem main :\n    ∀ ξ : ℝ, Irrational ξ → (minpoly ℚ ξ).natDegree = 2 →\n      ∃ alphabet states : ℕ, ∃ M : DFA (Fin alphabet) (Fin states),\n        (∀ n : ℕ, ∃ w : List (Fin alphabet), represents ξ (w.map Fin.val) n) ∧\n        (∀ (n : ℕ) (w : List (Fin alphabet)), represents ξ (w.map Fin.val) n →\n          (w ∈ M.accepts ↔ isRecord ξ n))",
+  "solution": {
+    "problem_id": "arxiv-2503.11734",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240590",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T08:00:51.664022+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:17:44Z"
+}

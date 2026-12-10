@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-10T08:05:55Z` (Cycle #583).
+Updated `2026-12-10T08:18:44Z` (Cycle #584).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -68,19 +68,19 @@ Updated `2026-12-10T08:05:55Z` (Cycle #583).
 ## Top Active Reduction Trees (Last 24h Surge)
 
 - **`Erdos107.erdos_107`**: `249` steps solved in last 24h (`466` total solved steps)
-- **`Erdos1052.erdos_1052`**: `117` steps solved in last 24h (`4417` total solved steps)
+- **`Erdos1052.erdos_1052`**: `120` steps solved in last 24h (`4419` total solved steps)
 - **`mo-234062`**: `84` steps solved in last 24h (`104` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `44` steps solved in last 24h (`205` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `43` steps solved in last 24h (`379` total solved steps)
-- **`Erdos396.erdos_396`**: `33` steps solved in last 24h (`1077` total solved steps)
+- **`Erdos396.erdos_396`**: `35` steps solved in last 24h (`1075` total solved steps)
 - **`Erdos101.erdos_101`**: `27` steps solved in last 24h (`1394` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `25` steps solved in last 24h (`88` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `17` steps solved in last 24h (`1025` total solved steps)
 - **`Erdos19.erdos_19`**: `13` steps solved in last 24h (`69` total solved steps)
 - **`Green14.W_3_15`**: `13` steps solved in last 24h (`129` total solved steps)
-- **`oeis-a381616`**: `10` steps solved in last 24h (`15` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `9` steps solved in last 24h (`201` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `9` steps solved in last 24h (`69` total solved steps)
+- **`oeis-a381616`**: `9` steps solved in last 24h (`15` total solved steps)
 - **`oeis-a263979`**: `8` steps solved in last 24h (`47` total solved steps)
 - **`Erdos128.erdos_128`**: `7` steps solved in last 24h (`32` total solved steps)
 - **`Erdos1160.erdos_1160.variants.sum`**: `6` steps solved in last 24h (`200` total solved steps)

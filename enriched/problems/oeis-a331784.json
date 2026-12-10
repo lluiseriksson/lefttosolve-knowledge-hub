@@ -1,0 +1,101 @@
+{
+  "id": "oeis-a331784",
+  "title": "A331784: Lexicographically earliest sequence of positive integers that have at most one prime index already in the sequence, counting multi",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A331784",
+  "module": "OMAStatements.S_oeis_a331784",
+  "file": "statements/oeis-a331784.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a331784.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: A331912(n)/a(n) -> 1 as n -> infinity.",
+  "lean": "theorem main : Filter.Tendsto (fun n : ℕ => (b n : ℝ) / (a n : ℝ)) Filter.atTop (nhds 1)",
+  "solution": {
+    "problem_id": "oeis-a331784",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240619",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T08:04:37.088427+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a331784.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∃ X : ℕ, ∀ x : ℕ, X ≤ x →\n    ((2 - 1 : ℕ) : ℝ) * (x : ℝ) ≤\n      (2 : ℝ) * (Nat.count P2 (x + 1) : ℝ) * Real.log (Real.log (x : ℝ)) ∧\n    (2 : ℝ) * (Nat.count P2 (x + 1) : ℝ) * Real.log (Real.log (x : ℝ)) ≤\n      ((2 + 1 : ℕ) : ℝ) * (x : ℝ"
+    },
+    {
+      "id": "oeis-a331784.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ k : ℕ, 3 ≤ k → ∃ X : ℕ, ∀ x : ℕ, X ≤ x →\n    ((k - 1 : ℕ) : ℝ) * (x : ℝ) ≤\n      (k : ℝ) * (Nat.count P2 (x + 1) : ℝ) * Real.log (Real.log (x : ℝ)) ∧\n    (k : ℝ) * (Nat.count P2 (x + 1) : ℝ) * Real.log (Real.log (x : ℝ)) ≤\n      ((k + 1 :"
+    },
+    {
+      "id": "oeis-a331784.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "(∀ k : ℕ, 2 ≤ k → ∃ X : ℕ, ∀ x : ℕ, X ≤ x →\n    ((k - 1 : ℕ) : ℝ) * (x : ℝ) ≤\n      (k : ℝ) * (Nat.count P2 (x + 1) : ℝ) * Real.log (Real.log (x : ℝ)) ∧\n    (k : ℝ) * (Nat.count P2 (x + 1) : ℝ) * Real.log (Real.log (x : ℝ)) ≤\n      ((k + 1 "
+    },
+    {
+      "id": "oeis-a331784.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ k : ℕ, 2 ≤ k → ∃ X : ℕ, ∀ x : ℕ, X ≤ x →\n    ((k - 1 : ℕ) : ℝ) * (x : ℝ) ≤\n      (k : ℝ) * (Nat.count P2 (x + 1) : ℝ) * Real.log (Real.log (x : ℝ)) ∧\n    (k : ℝ) * (Nat.count P2 (x + 1) : ℝ) * Real.log (Real.log (x : ℝ)) ≤\n      ((k + 1 :"
+    },
+    {
+      "id": "oeis-a331784.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ P : ℕ → Prop,\n  (∀ n : ℕ, P n ↔ 0 < n ∧\n    (n.primeFactorsList.filter (fun p => P p.primeCounting)).length ≤ 1) →\n  (fun x : ℕ => (Nat.count P (x+1) : ℝ)) ~[atTop]\n    (fun x => (x:ℝ) / Real.log (Real.log x))"
+    },
+    {
+      "id": "oeis-a331784.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ P : ℕ → Prop,\n  (∀ n : ℕ, P n ↔ 0 < n ∧\n    (n.primeFactors.filter (fun p => P p.primeCounting)).card ≤ 1) →\n  (fun x : ℕ => (Nat.count P (x+1) : ℝ)) ~[atTop]\n    (fun x => (x:ℝ) / Real.log (Real.log x))"
+    },
+    {
+      "id": "oeis-a331784.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "(∀ m : ℕ, 1 ≤ m → ∃ N₀ : ℕ, ∀ n ≥ N₀, 1 ≤ OMA.S_oeis_a331784.a n ∧\n      m * OMA.S_oeis_a331784.b n ≤ (m + 1) * OMA.S_oeis_a331784.a n ∧\n      m * OMA.S_oeis_a331784.a n ≤ (m + 1) * OMA.S_oeis_a331784.b n) →\n    Filter.Tendsto (fun n : ℕ =>"
+    },
+    {
+      "id": "oeis-a331784.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ m : ℕ, 1 ≤ m → ∃ N₀ : ℕ, ∀ n ≥ N₀, 1 ≤ OMA.S_oeis_a331784.a n ∧\n    m * OMA.S_oeis_a331784.b n ≤ (m + 1) * OMA.S_oeis_a331784.a n ∧\n    m * OMA.S_oeis_a331784.a n ≤ (m + 1) * OMA.S_oeis_a331784.b n"
+    }
+  ],
+  "enriched_utc": "2026-12-10T08:17:02Z"
+}

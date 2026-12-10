@@ -1,0 +1,36 @@
+{
+  "id": "mo-470946",
+  "title": "Strengthening the Kovner-Besicovich theorem: Does every unit-area convex set in the plane contain a centrally symmetric hexagon of area $2/3$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/470946",
+  "module": "OMAStatements.S_mo_470946",
+  "file": "statements/mo-470946.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470946.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Kovner-Besicovich theorem states that every convex set $S$ in the plane contains a centrally symmetric subset $C$ of at least $2/3$ the area of $S$, and that this bound is sharp for triangular $S$. In the triangular case, $C$ is given by a hexagon whose vertices are $1/3$ of the way across each side:\n\nI am curious whether we can always use a hexagonal $C$ in this setting, or if there are unit-area $S$ such that the largest centrally symmetric hexagon in $S$ has area less than $2/3$, and if so what the true lower bound is. (It is certainly at least $1/2$, since all convex planar sets contain a parallelogram of at least half their area.)",
+  "lean": "theorem main : ∀ K : Set (EuclideanSpace ℝ (Fin 2)), Convex ℝ K → IsCompact K → volume K = 1 →\n    ∃ c u v w : EuclideanSpace ℝ (Fin 2), symHexagon c u v w ⊆ K ∧\n      (2 / 3 : ENNReal) ≤ volume (symHexagon c u v w)",
+  "solution": {
+    "problem_id": "mo-470946",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240616",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T08:04:35.560485+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:17:36Z"
+}

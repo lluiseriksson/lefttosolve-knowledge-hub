@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2505.03976",
+  "title": "A generalized character related to the local structure and representation theory of a finite group",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2505.03976",
+  "module": "OMAStatements.S_arxiv_2505_03976",
+  "file": "statements/arxiv-2505.03976.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2505.03976.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that this is always a character, and may be afforded by a projective $RG$-module, where $R$ is an appropriate complete discrete valuation ring whose residue field has characteristic $p$.\n\nWe consider the generalized character $Ψ_{1,p,G}$ of a finite group $G$ which vanishes on all $p$-singular elements of $G$ and whose value at each $p$-regular $y \\in G$ is the number of $p$-elements of $C_{G}(y)$. We conjecture that this is always a character, and may be afforded by a projective $RG$-module, where $R$ is an appropriate complete discrete valuation ring whose residue field has characteristic $p$. We examine a number of case where this is the case, and consider consequences for the representation theory and character theory of $G$ when this conjecture is known to hold. In particular, we prove, among other things, that the conjecture is valid for all primes $p$ in the case that $G \\cong {\\rm PSL}(2,q)$ or ${\\rm SL}(2,q)$ for every prime power $q$.",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Fintype G] (p : ℕ), p.Prime →\n      ∃ V : FDRep ℂ G, ∀ y : G, V.character y = psi G p y",
+  "solution": {
+    "problem_id": "arxiv-2505.03976",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240582",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T08:00:50.858607+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:17:20Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-412026",
+  "title": "Does a constant-volume continuous deformation imply the existence of a volume-preserving continuous deformation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/412026",
+  "module": "OMAStatements.S_mo_412026",
+  "file": "statements/mo-412026.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-412026.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For measurable ${\\bf A} \\subset R^{n}$, let $\\mu({\\bf A})$ be the $n$-dimensional measure of $\\bf A$.\n\nLet ${\\bf B} \\subset R^{n}$ be homeomorphic to the closed unit ball. Let $\\Gamma:{\\bf B} \\times [0,1] \\mapsto R^{n}$ be a continuous function such that $\\Gamma(\\cdot,0)$ is the identity; and for all $t \\in [0,1]$, $\\Gamma(\\cdot,t)$ is a homeomorphism, and $\\mu(\\Gamma({\\bf B},t)) = \\mu({\\bf B})$.\n\nDoes there exist a continuous function $\\Phi:{\\bf B} \\times [0,1] \\mapsto R^{n}$ such that $\\Phi(\\cdot,0)$ is the identity, and for all $t \\in [0,1]$, $\\Phi(\\cdot,t)$ is a homeomorphism, $\\Phi({\\bf B},t) = \\Gamma({\\bf B},t)$ and for all measurable ${\\bf A} \\subset \\bf B$, $\\mu(\\Phi({\\bf A},t)) = \\mu({\\bf A})$?\n\nThat is, $\\Gamma$ preserves the overall volume of $\\bf B$ but may change the volume of subsets. Can you change $\\Gamma$ into a $\\Phi$ that has the same overall image but preserves the volume of every subset?\n\nI'm chiefly interested in $n=2$ and $n=3$.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (B : Set (EuclideanSpace ℝ (Fin n))),\n      Nonempty (B ≃ₜ Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) 1) →\n      ∀ Γ : B × unitInterval → EuclideanSpace ℝ (Fin n),\n        Continuous Γ →\n        (∀ x : B, Γ (x, 0) = x) →\n        (∀ t : unitInterval, Topology.IsEmbedding fun x : B => Γ (x, t)) →\n        (∀ t : unitInterval, volume (Set.range fun x : B => Γ (x, t)) = volume B) →\n        ∃ Φ : B × unitInterval → EuclideanSpace ℝ (Fin n),\n          Continuous Φ ∧\n          (∀ x : B, Φ (x, 0) = x) ∧\n          (∀ t : unitInterval, Topology.IsEmbedding fun x : B => Φ (x, t)) ∧\n          (∀ t : unitInterval,\n            (Set.range fun x : B => Φ (x, t)) = Set.range fun x : B => Γ (x, t)) ∧\n          ∀ t : unitInterval, ∀ A : Set (EuclideanSpace ℝ (Fin n)), A ⊆ B → MeasurableSet A →\n            volume ((fun x : B => Φ (x, t)) '' {x : B | (x : EuclideanSpace ℝ (Fin n)) ∈ A}) =\n              volume A",
+  "solution": {
+    "problem_id": "mo-412026",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240555",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T08:00:50.078509+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:17:53Z"
+}

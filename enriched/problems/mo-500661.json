@@ -1,0 +1,37 @@
+{
+  "id": "mo-500661",
+  "title": "Weak convergence of measures in Hilbert space and convergence of norms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/500661",
+  "module": "OMAStatements.S_mo_500661",
+  "file": "statements/mo-500661.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-500661.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H$ be a separable infinite-dimensional Hilbert space over $\\mathbb{R}$ with norm $\\|\\cdot\\|$.\n\nLet $\\{\\mu_\\alpha\\}$ be a net of Borel probability measures on $H$, and let $\\mu$ be a Borel probability measure on $H$. Suppose that:\n\n(1) $\\mu_\\alpha$ converges weakly to $\\mu$ with respect to the weak topology $\\sigma(H,H^*)$ on $H$, i.e.\n$$\n\\int_H f\\,d\\mu_\\alpha \\to \\int_H f\\,d\\mu \\quad \\forall f\\in C_b(H, \\sigma(H,H^*)).\n$$\n\n(2) The norms converge in expectation:\n$$\n\\int_H \\|x\\| \\,\\mu_\\alpha(dx) \\to \\int_H \\|x\\| \\,\\mu(dx),\n$$\nso that $\\|x\\|$ is integrable with respect to all $\\mu_\\alpha$ and $\\mu$.\n\nQuestion: Does it follow that the images of the measures under the norm converge weakly on $\\mathbb{R}$, i.e.\n$$\n\\mu_\\alpha \\circ \\|\\cdot\\|^{-1} \\to \\mu \\circ \\|\\cdot\\|^{-1} \\quad \\text{in the sense that} \\quad\n\\int_H g(\\|x\\|)\\,\\mu_\\alpha(dx) \\to \\int_H g(\\|x\\|)\\,\\mu(dx)\n$$\nfor all bounded continuous $g:\\mathbb{R}\\to\\mathbb{R}$ (for example $g(r) = \\arctan r$)?\n\nAdditional questions\n\n(A) Do assumptions (1) and (2) imply uniform integrability of the norm from some index $\\alpha_0$? In other words, does there exist $\\alpha_0$ such …",
+  "lean": "theorem main :\n    ∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n    [TopologicalSpace.SeparableSpace H] (hH : ¬ FiniteDimensional ℝ H)\n    [MeasurableSpace H] [BorelSpace H]\n    {ι : Type*} [Preorder ι] [IsDirected ι (· ≤ ·)] [Nonempty ι]\n    (μs : ι → Measure H) [∀ a, IsProbabilityMeasure (μs a)]\n    (μ : Measure H) [IsProbabilityMeasure μ]\n    (h1 : ∀ f : BoundedContinuousFunction (WeakSpace ℝ H) ℝ,\n      Filter.Tendsto (fun a => ∫ x, f (toWeakSpace ℝ H x) ∂(μs a)) Filter.atTop\n        (nhds (∫ x, f (toWeakSpace ℝ H x) ∂μ)))\n    (hint : ∀ a, Integrable (fun x => ‖x‖) (μs a))\n    (hintμ : Integrable (fun x => ‖x‖) μ)\n    (h2 : Filter.Tendsto (fun a => ∫ x, ‖x‖ ∂(μs a)) Filter.atTop (nhds (∫ x, ‖x‖ ∂μ))),\n    ∀ g : BoundedContinuousFunction ℝ ℝ,\n      Filter.Tendsto (fun a => ∫ x, g ‖x‖ ∂(μs a)) Filter.atTop (nhds (∫ x, g ‖x‖ ∂μ))",
+  "solution": {
+    "problem_id": "mo-500661",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240608",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T08:04:34.006625+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:17:11Z"
+}
