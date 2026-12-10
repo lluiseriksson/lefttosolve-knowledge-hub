@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a257843",
+  "title": "A257843: Numbers k for which the lexicographically first integer solution (x,y,z) of 4/k = 1/x + 1/y + 1/z with 0 < x < y < z, is different",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 20,
+  "points": 38,
+  "ref": "https://oeis.org/A257843",
+  "module": "OMAStatements.S_oeis_a257843",
+  "file": "statements/oeis-a257843.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a257843.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Related to the Erdős-Straus conjecture, see A073101 for more details.",
+  "lean": "theorem main :\n    (Sol 89 23 690 61410 ∧ ∀ a b c, Sol 89 a b c → LexLE 23 690 61410 a b c) ∧\n      (Sol 89 24 306 108936 ∧ ∀ a b c, Sol 89 a b c → c ≤ 108936) ∧\n      IsTerm 89",
+  "solution": {
+    "problem_id": "oeis-a257843",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/43146#proofs/oeis-a257843.lean",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-10T08:50:21.944552+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:00:31Z"
+}

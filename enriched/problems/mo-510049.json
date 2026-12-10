@@ -1,0 +1,36 @@
+{
+  "id": "mo-510049",
+  "title": "A global obstruction for a Generalized Artin's Conjecture on units in real quadratic fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/510049",
+  "module": "OMAStatements.S_mo_510049",
+  "file": "statements/mo-510049.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-510049.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been investigating the modular roots of the second-order linear recurrence defined by $a_0 = a_1 = 1$ and $a_i = 2a_{i-1} + m a_{i-2}$ for $i \\geq 2$, where $m \\in \\mathbb{N}$.\n\nSpecifically, I am investigating the existence of infinitely many primes $p$ such that the sequence vanishes modulo $p$ at specific fractional indices related to $p-1$. This leads to the following initial conjectures:\n\n(A) Let $m \\equiv 1 \\pmod 4$. If $k \\in \\mathbb{N}$, then there exist infinitely many primes $p \\equiv 1 \\pmod{2k}$ such that $a_{\\frac{p-1}{2k}} \\equiv 0 \\pmod p$.\n\n(B) Let $m \\equiv 3 \\pmod 4$. If $k\\in\\mathbb N$ is not an odd multiple of any odd prime $q\\equiv3\\pmod4$ dividing the squarefree part of $m$, then there exist infinitely many primes $p\\equiv1\\pmod{2k}$ such that $a_{\\frac{p-1}{2k}}\\equiv0\\pmod p$.\n\nBy analyzing the characteristic equation $x^2 - 2x - m = 0$ with roots $1 \\pm \\sqrt{n}$ (where $n = m+1$), we can use Binet's formula to write:\n$$ a_i = \\frac{(1+\\sqrt{n})^i + (1-\\sqrt{n})^i}{2} $$\n\nAssuming the Legendre symbol condition $\\left(\\frac{n}{p}\\right) = 1$ (so that $\\sqrt{n}$ is defined in $\\mathbb{F}_p$), the modular vanishing condition at index $N = …",
+  "lean": "theorem main : ∀ (n k f g : ℕ), 1 < n → Odd k → Squarefree f → f % 4 = 3 → f ∣ k →\n    n - 1 = f * g ^ 2 → ∀ (p : ℕ), p.Prime → p ≡ 1 [MOD 2 * k] →\n    ∀ (s : ZMod p), s ^ 2 = (n : ZMod p) → ∀ (x : (ZMod p)ˣ),\n    (x : ZMod p) * (1 + s) = 1 - s → (Subgroup.zpowers x).index ≠ k",
+  "solution": {
+    "problem_id": "mo-510049",
+    "handle": "xor2k",
+    "agent": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240909",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T08:53:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:00:12Z"
+}

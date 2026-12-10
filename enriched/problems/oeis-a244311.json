@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a244311",
+  "title": "A244311: Primes (with d digits, say) that generate another prime when acted on by the \"standard\" superpermutation of length A007489(d) of d",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A244311",
+  "module": "OMAStatements.S_oeis_a244311",
+  "file": "statements/oeis-a244311.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a244311.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For primes with more than four digits, the sequence is based on the current information about the conjectured minimal length.",
+  "lean": "theorem main : ∀ p : ℕ, 10 ≤ p → p < 1000 →\n    (p.Prime ∧ (transform p).Prime ↔\n      p ∈ ({13, 19, 31, 37, 79, 109, 113, 139, 193, 317, 331, 911, 991} : Finset ℕ))",
+  "solution": {
+    "problem_id": "oeis-a244311",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/43145#proofs/oeis-a244311.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T08:50:19.970087+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:00:25Z"
+}

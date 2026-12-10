@@ -1,0 +1,36 @@
+{
+  "id": "mo-498181",
+  "title": "connectivity of union and intersection of abstract simplicial complexes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/498181",
+  "module": "OMAStatements.S_mo_498181",
+  "file": "statements/mo-498181.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498181.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An abstract simplicial complex $C$ is called $k$-connected if for every triangulation $T$ of $S^i$ for $-1\\le i\\le k$ and for every simplicial map $f:V(T)\\rightarrow V(C)$, $T$ can be extended to a triangulation $T'$ of $B^{i+1}$ (so on the boundary of $B^{i+1}$, $T'$ is same as $T$) and $f$ can be extended to a simplicial map $f':V(T')\\rightarrow V(C)$ (so $f'\\mid_{V(T)}=f$.)\n\nThe connectivity $conn(C)$ of $C$ is the maximum number $k$ such that $C$ is $k$-connected.\n\nI find one result (without proof) saying that for two abstract simplicial complexes $C$ and $D$,\n$$conn(C\\cup D)\\ge min(conn(C), conn(D), conn(C\\cap D)+1). $$\nAnd I want to know why this is true.\n\nMy feeling is that we can set $k$ equals to the RHS and looks into the k-truncation of the complexes. While I am not sure how to deal with the +1 term.",
+  "lean": "theorem main :\n    ∀ {V : Type u} (C D : PreAbstractSimplicialComplex V),\n      min (conn C) (min (conn D) (conn (C ⊓ D) + 1)) ≤ conn (C ⊔ D)",
+  "solution": {
+    "problem_id": "mo-498181",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/36129#proofs/mo-498181.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T08:49:55.229541+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:00:54Z"
+}

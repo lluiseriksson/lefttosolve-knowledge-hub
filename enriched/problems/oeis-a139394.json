@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a139394",
+  "title": "A139394: a(n) = A024899(n)-A024898(n).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A139394",
+  "module": "OMAStatements.S_oeis_a139394",
+  "file": "statements/oeis-a139394.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a139394.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Zak Seidov, Nov 12 2008: Conjecture: a(n) > 0, except n=1,2,3,6,24, when a(n)=0. This fact can be apparently explained by existence of twin primes.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n →\n    (n ∈ ({1, 2, 3, 6, 24} : Finset ℕ) → a n = 0) ∧\n    (n ∉ ({1, 2, 3, 6, 24} : Finset ℕ) → 0 < a n)",
+  "solution": {
+    "problem_id": "oeis-a139394",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167056",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-10T08:51:33.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a139394.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∀ n : ℕ, 1 ≤ n → n ≤ 3000 → (n ∈ ({1, 2, 3, 6, 24} : Finset ℕ) → a n = 0) ∧ (n ∉ ({1, 2, 3, 6, 24} : Finset ℕ) → 0 < a n)"
+    },
+    {
+      "id": "oeis-a139394.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 16,
+      "statement_preview": "∀ n : ℕ, 3000 < n → (n ∈ ({1, 2, 3, 6, 24} : Finset ℕ) → a n = 0) ∧ (n ∉ ({1, 2, 3, 6, 24} : Finset ℕ) → 0 < a n)"
+    }
+  ],
+  "enriched_utc": "2026-12-10T09:01:05Z"
+}

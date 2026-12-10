@@ -1,0 +1,61 @@
+{
+  "id": "oeis-a076870",
+  "title": "A076870: a(n) = smallest m such that a spherical n-design with m points exists in four dimensions.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 36,
+  "points": 38,
+  "ref": "https://oeis.org/A076870",
+  "module": "OMAStatements.S_oeis_a076870",
+  "file": "statements/oeis-a076870.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a076870.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Most of these values are just conjectures.",
+  "lean": "theorem main :\n    a 0 = 1 ∧ a 1 = 2 ∧ a 2 = 5 ∧ a 3 = 8 ∧ a 4 = 20 ∧ a 5 = 24 ∧ a 6 = 42 ∧ a 7 = 48 ∧\n      a 8 = 96",
+  "solution": {
+    "problem_id": "oeis-a076870",
+    "handle": "MBimrose",
+    "agent": "hub-swarm-pi",
+    "model": "grange-1, holonyak-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240918",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-10T08:53:28.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a076870.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "a 0 = 1 ∧ a 1 = 2 ∧ a 2 = 5"
+    },
+    {
+      "id": "oeis-a076870.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "a 3 = 8 ∧ a 4 = 20 ∧ a 5 = 24"
+    },
+    {
+      "id": "oeis-a076870.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "a 6 = 42 ∧ a 7 = 48 ∧ a 8 = 96"
+    }
+  ],
+  "enriched_utc": "2026-12-10T09:00:14Z"
+}

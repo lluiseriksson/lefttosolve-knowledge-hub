@@ -1,0 +1,36 @@
+{
+  "id": "mo-412112",
+  "title": "Typical eigenspectrum of a random projection of a large matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/412112",
+  "module": "OMAStatements.S_mo_412112",
+  "file": "statements/mo-412112.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-412112.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have a real symmetric $m \\times m$ matrix $\\Lambda$. This matrix is large ($m \\gg 1$) and, for simplicity, we'll assume it's diagonal. I then construct a random $n \\times n$ projection\n\n$$ A = \\frac{m}{n} \\Phi^T \\Lambda \\Phi $$\n\nwhere $\\Phi$ is a random $m \\times n$ matrix satisfying $\\Phi^T \\Phi = I_n$ and $m \\gg n \\gg 1$.\n\nI am interested in understanding the typical eigenspectrum of the projected matrix $A$ in terms of the eigenvalues of $\\Lambda$. This is for work in the spirit of statistical mechanics, and approximations or nonrigorous answers are perfectly fine. As an example of the sort of phenomenon I'd like to understand, I find numerically that when the eigenvalues of $\\Lambda$ decay with index, the spectrum of $A$ approximately matches the top $n$ original eigenvalues, but with a systematic deviation that's roughly the same every trial (see plot below). How could I reach this conclusion analytically, and what is the form of the deviation? This seems likely to be tractable with tools from random matrix theory, but I wasn't able to find this problem in the literature.\n\nMotivation\n\nIt turns out that this question is important in understanding the generalization …",
+  "lean": "theorem main : ∀ (Ω : Type) [TopologicalSpace Ω] [CompactSpace Ω] [MeasurableSpace Ω]\n    [BorelSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] (m n : ℕ),\n    2 ≤ m → 0 < n → n ≤ m → ∀ (F : FMat Ω m n), Isotropic F μ → ∀ weights : Fin m → ℝ,\n    (∫ ω, (compressed F weights).trace ω ∂μ) = ∑ i, weights i ∧\n    (∫ ω, ((compressed F weights)^2).trace ω ∂μ) = (∑ i, weights i^2) + correction m n weights ∧\n    (∫ ω, deviation F weights ω ∂μ) = correction m n weights ∧\n    ((∀ i, 0 ≤ weights i) → ∀ t : ℝ, 0 < t →\n       t * μ.real {ω | t ≤ deviation F weights ω} ≤ correction m n weights)",
+  "solution": {
+    "problem_id": "mo-412112",
+    "handle": "seionwon",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/45154#proofs/mo-412112.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T08:50:55.426904+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:00:23Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-297662",
+  "title": "Functional Taylor expansion for differential entropy",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/297662",
+  "module": "OMAStatements.S_mo_297662",
+  "file": "statements/mo-297662.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-297662.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider an continuous distribution $F$ with density $f$. The (differential) Shannon entropy of $f$ is \n\n$h(f)=-\\int f(x)\\log f(x) dx$.\n\nIn the literature of differential entropy estimation, oftentimes analyzing the performance of an estimator relies on a functional Taylor expansion (sometimes termed `Von Mises Expansion'). For two densities $f$ and $g$, the expansion of $h(f)$ about $g$ reads as (see, e.g., https://www.cs.cmu.edu/~aarti/Class/10704_Spring15/lecs/lec5.pdf)\n\n$h(f)=h(g)+\\int \\big(\\log g(x) +1\\big)\\big(g(x)-f(x)\\big)dx + O\\big(||f-g||_2^2\\big)$\n\nHowever, I couldn't fully figure out under what assumptions on $f$ is this expansion valid. Would very much appreciate a clarification on what are the minimal assumptions on $f$ for the above to hold true.\n\nIn particular, does the expansion apply when $f=p\\ast\\gamma$, where $p$ is a compactly supported density and $\\gamma$ is a Gaussian (i.e., $f$ is a convolution with Gaussian), and $g$ is some density estimator of $f$ (say, a kernel density estimator)?",
+  "lean": "theorem main :\n    (∀ f g : ℝ → ℝ,\n      Integrable f → Integrable g → (∫ x, f x = 1) → (∫ x, g x = 1) →\n      Integrable (fun x => f x * Real.log (f x)) →\n      Integrable (fun x => g x * Real.log (g x)) →\n      Integrable (fun x => f x * Real.log (g x)) →\n      Integrable (fun x => (f x - g x)^2 / g x) →\n      (∀ᵐ x, 0 ≤ f x ∧ 0 < g x) →\n      remainder volume f g = -kl volume f g ∧\n        |remainder volume f g| ≤ ∫ x, (f x - g x)^2 / g x) ∧\n    (∀ (f g : ℝ → ℝ) (m : ℝ), 0 < m →\n      Integrable f → Integrable g → (∫ x, f x = 1) → (∫ x, g x = 1) →\n      Integrable (fun x => f x * Real.log (f x)) →\n      Integrable (fun x => g x * Real.log (g x)) →\n      Integrable (fun x => f x * Real.log (g x)) →\n      Integrable (fun x => (f x - g x)^2) →\n      (∀ᵐ x, (f x = 0 ∧ g x = 0) ∨ (0 ≤ f x ∧ m ≤ g x)) →\n      |remainder volume f g| ≤ sqdist volume f g / m) ∧\n    (∀ (p : ℝ → ℝ) (R : ℝ) (v : ℝ≥0) (m : ℝ),\n      Integrable p → (∀ᵐ x, 0 ≤ p x) → (∫ x, p x = 1) →\n      (∀ᵐ x, R < |x| → p x = 0) → v ≠ 0 →\n      let f := p ⋆ ProbabilityTheory.gaussianPDFReal m v\n      ∃ g : ℕ → ℝ → ℝ,\n        (∀ n, Comparison f (g n)) ∧\n        Tendsto (fun n => sqdist volume f (g n)) atTop (𝓝 0) ∧\n        ∀ C : ℝ, ∀ N : ℕ, ∃ n : ℕ, N ≤ n ∧\n          C * sqdist volume f (g n) < |remainder volume f (g n)|)",
+  "solution": {
+    "problem_id": "mo-297662",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224446",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T08:51:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:00:19Z"
+}

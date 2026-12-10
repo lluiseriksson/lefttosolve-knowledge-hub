@@ -1,0 +1,36 @@
+{
+  "id": "mo-294411",
+  "title": "Periodicity of density of laminated lattices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/294411",
+  "module": "OMAStatements.S_mo_294411",
+  "file": "statements/mo-294411.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-294411.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Sphere Packings, Lattices and Groups, Conway and Sloane explore laminated lattices. If we let $X_d$ be the set of $d$-dimensional Euclidean lattices where every pair of points are separated by distance at least $2$ (so as to induce packings of unit spheres), then the sets of laminated lattices are defined as follows:\n\n• $\\mathcal{L}_0 = \\{ \\Lambda_0 \\}$ contains the one-point lattice.\n\n• $\\mathcal{L}_{n+1}$ is the subset of $\\{ \\Lambda_{n+1} \\in X_{n+1} : \\exists \\Lambda_n \\in \\mathcal{L}_n \\textrm{ isometrically embedded in } \\Lambda_{n+1} \\}$ consisting of the lattices of maximal density (minimal determinant).\n\nLet $\\lambda_n$ be the determinant of the lattices $\\Lambda_n \\in \\mathcal{L}_n$. Then, for $0 \\leq n \\leq 24$, Conway and Sloane prove the following remarkable facts:\n\n• $\\lambda_{24+n} = 2^{-n} \\lambda_n$ for all $0 \\leq n \\leq 24$\n\n• $\\lambda_{24-n} = \\lambda_n$ for all $0 \\leq n \\leq 24$\n\nIf we define $f(n) := \\log_2 \\lambda_n + \\frac{1}{96} n(24-n)$ then these identities become, respectively:\n\n• $f(24 + n) = f(n)$ for all $0 \\leq n \\leq 24$\n\n• $f(24 - n) = f(n)$ for all $0 \\leq n \\leq 24$\n\nDoes the first identity generalise to all $n \\in \\mathbb{N}$? This would be …",
+  "lean": "theorem main :\n    ∀ (lam : ℕ → ℝ)\n      (b : (n : ℕ) → Basis (Fin (n + 24)) ℝ (EuclideanSpace ℝ (Fin (n + 24)))),\n      lam 0 = 1 →\n      (∀ n, lam (n + 24) = (volume (ZSpan.fundamentalDomain (b n))).toReal ^ 2) →\n      (∀ n, ∀ v ∈ Submodule.span ℤ (Set.range (b n)), v ≠ 0 → 2 ≤ ‖v‖) →\n      ¬ ∀ n, lam (n + 24) = lam n / 2 ^ n",
+  "solution": {
+    "problem_id": "mo-294411",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240912",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T08:53:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:00:59Z"
+}

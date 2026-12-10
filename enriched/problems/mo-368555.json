@@ -1,0 +1,37 @@
+{
+  "id": "mo-368555",
+  "title": "Primitive collections as lattice generators for the Mori cone",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/368555",
+  "module": "OMAStatements.S_mo_368555",
+  "file": "statements/mo-368555.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368555.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking at the following theorem from \"Toric Varieties\" by Cox, Little and Schenk:\n\nTheorem 6.4.11: If $X_{\\Sigma}$ is a simplicial toric variety, then\n$\\overline{NE}(X_{\\Sigma}) = \\large{\\Sigma}_P \\mathbf{R}_{\\geq\n0}r(P)$, where the sum is over all primitive collections $P$.\n\nSuch primitive collections $P$ gives rise to a 1-cycle in $N_1(X_{\\Sigma})$ represented by an element $r(P) = (b_{\\rho})_{\\rho \\in \\Sigma(1)} \\in \\mathbf{R}^{\\Sigma(1)}$, which can be shown to represent an effective class. Assuming that $X_{\\Sigma}$ is a smooth projective variety, it is easy to show that the numbers $b_{\\rho}$ are integral, in which case $r(P)$ sits inside $\\overline{NE}(X_{\\Sigma}) \\cap \\mathbf{Z}^n$.\n\nApparently, it is not known whether the $r(P)$'s always generate $\\overline{NE}(X_{\\Sigma}) \\cap \\mathbf{Z}^n$ as a semigroup.\n\nHowever, I'm interested in the low-dimensional cases, specifically dimension 3.\n\nMy question is: Is it known, or can it be shown that the $r(P)$'s generate $\\overline{NE}(X_{\\Sigma}) \\cap \\mathbf{Z}^n$ for $X_{\\Sigma}$ smooth, projective and of dimension $3$?",
+  "lean": "theorem main :\n    ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (v : ι → Fin 3 → ℤ) (C : Finset (Finset ι)),\n      IsSmoothCompleteFan v C → IsProjective v C →\n      ∀ b : ι → ℤ, (fun i => (b i : ℝ)) ∈ moriCone v C →\n        (fun i => (b i : ℝ)) ∈ AddSubmonoid.closure (primitiveRelations v C)",
+  "solution": {
+    "problem_id": "mo-368555",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240851",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T08:51:32.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:00:41Z"
+}

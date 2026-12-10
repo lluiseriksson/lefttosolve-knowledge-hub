@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1901.03787",
+  "title": "Localizing the $E_2$ page of the Adams spectral sequence",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1901.03787",
+  "module": "OMAStatements.S_arxiv_1901_03787",
+  "file": "statements/arxiv-1901.03787.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1901.03787.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We compute up to the $E_9$ page of an Adams spectral sequence in the category $\\mathrm{Stable}(P)$ converging to $b_{10}^{-1}\\mathrm{Ext}_P(\\mathbb{F}_3,\\mathbb{F}_3)$, and conjecture that the spectral sequence collapses at $E_9$.\n\nThere is only one nontrivial localization of $π_*S_{(p)}$ (the chromatic localization at $v_0=p$), but there are infinitely many nontrivial localizations of the Adams $E_2$ page for the sphere. The first non-nilpotent element in the $E_2$ page after $v_0$ is $b_{10}\\in \\mathrm{Ext}_A^{2p(p-1)-2}(\\mathbb{F}_p,\\mathbb{F}_p)$. We work at $p=3$ and study $b_{10}^{-1}\\mathrm{Ext}_P(\\mathbb{F}_3,\\mathbb{F}_3)$ (where $P$ is the algebra of dual reduced powers), which agrees with the infinite summand $\\mathrm{Ext}_P(\\mathbb{F}_3,\\mathbb{F}_3)$ of $\\mathrm{Ext}_A(\\mathbb{F}_3,\\mathbb{F}_3)$ above a line of slope ${1\\over 23}$. We compute up to the $E_9$ page of an Adams spectral sequence in the category $\\mathrm{Stable}(P)$ converging to $b_{10}^{-1}\\mathrm{Ext}_P(\\mathbb{F}_3,\\mathbb{F}_3)$, and conjecture that the spectral sequence collapses at $E_9$. We also give a complete calculation of $b_{10}^{-1}\\mathrm{Ext}_P^*(\\mathbb{F}_3,\\mathbb{F}_3[ξ_1^3])$.",
+  "lean": "theorem main : ∀ (p : ℕ) (w : (ℕ →₀ ℕ) × (ℕ →₀ ℕ)), Admissible p w →\n    let c := (w.1 + w.2).mapRange (min (p - 1)) (Nat.min_zero _)\n    let top := (c, w.2 - (c - w.1))\n    Admissible p top ∧ Above top w ∧\n      ∀ x, Admissible p x → Above x w → Above top x",
+  "solution": {
+    "problem_id": "arxiv-1901.03787",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240723",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T08:46:47.113347+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:00:28Z"
+}

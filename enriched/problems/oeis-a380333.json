@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a380333",
+  "title": "A380333: Where prime race 8m+3 vs. 8m+7 is tied.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A380333",
+  "module": "OMAStatements.S_oeis_a380333",
+  "file": "statements/oeis-a380333.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a380333.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: There is no prime on the negative y-axis of the Cartesian grid defined in A379643, meaning that prime p does not exist such that pi{8,3}(p) - pi{8,7}(p) = 0 and pi{8,5}(p) - pi{8,1}(p) < 0, where pi_{m,b}(x) is the number of primes <= x which are congruent to b (mod m).",
+  "lean": "theorem main : ¬ ∃ p : ℕ, p.Prime ∧\n    (primeCountingMod p 8 3 : ℤ) - primeCountingMod p 8 7 = 0 ∧\n    (primeCountingMod p 8 5 : ℤ) - primeCountingMod p 8 1 < 0",
+  "solution": {
+    "problem_id": "oeis-a380333",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240846",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T08:53:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:00:07Z"
+}

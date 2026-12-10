@@ -1,0 +1,36 @@
+{
+  "id": "mo-112010",
+  "title": "Integrating a Bessel Bridge",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/112010",
+  "module": "OMAStatements.S_mo_112010",
+  "file": "statements/mo-112010.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-112010.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Preliminaries\n\nAn order-3 Bessel Process is the one-dimensional stochastic process $X$ described by $X(t) = \\sqrt{W_1(t)^2 + W_2(t)^2 + W_3(t)^2}$, where each $W_k$ is an independent Brownian Motion. It is known that this process is equivalent to a Brownian Motion conditioned to always be positive.\n\nA Bessel Bridge is a Bessel Process on time interval $[0, 1]$, conditioned to have start point $(0, x_0)$ and end point $(1, x_f)$.\n\nMy Question\n\nI am trying to find a density function for the random variable $\\int_0^1 \\beta_3(t) dt$, where $\\beta_3(t)$ is a random realization of an order-3 Bessel Bridge.\n\nA Possibly Useful Fact\n\nWhen $x_0 = x_f = 0$, the Bessel Bridge is called a Brownian Excursion Process, and the density function for its integral is known.\n\nThanks!",
+  "lean": "theorem main : ∀ (x y : ℝ) (W : Measure Paths), 0≤x → 0≤y → wiener W →\n    volume.withDensity (density x y W) = areaLaw x y W ∧ IsProbabilityMeasure (areaLaw x y W)",
+  "solution": {
+    "problem_id": "mo-112010",
+    "handle": "seionwon",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44877#proofs/mo-112010.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T08:50:36.658836+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:00:52Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-425858",
+  "title": "A K3 cover over a Del Pezzo surface",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/425858",
+  "module": "OMAStatements.S_mo_425858",
+  "file": "statements/mo-425858.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-425858.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V \\rightarrow \\mathbb P^2$ be the blow-up at two distinct points. ($V$ is a Del Pezzo surface of degree 7.)\nChoose a smooth curve $C$ from the linear system $|-2K_V|$ and let $S \\rightarrow V$ be the double cover, branched along $C$.\nThen $S$ is a K3 surface whose Picard rank is at least three.\n\nAssume that $S$ is of Picard rank $three$.\n\nMy question is:\n\nCan $S$ be embedded into $\\mathbb P^3$?\n\nThis question is equivalent to finding a very ample divisor $H$ of $S$ with $H^2 =4$.\nSince we know completely the intersection form on $Pic(S)$, one can try (in fact, I have been trying) to find a primitive divisor class $L$ such that\n\n• $L^2 = 4$,\n\n• there is no divisor $D$ such that $D^2 = 0$ and $D \\cdot L = 1, 2$.\n\n• there is no divisor $E$ such that $E^2 = −2$ and $E \\cdot L = 0$.\n\nA result of Saint-Donat guarantees that $L$ or $-L$ is very ample.\n\nMy ultimate goal is to find out whether the following set is unbounded:\n\n{$C \\cdot L$ : $L$ is a very ample divisor on S with $L^2 =4$ }.\n\nIs this set really unbounded?",
+  "lean": "theorem main :\n    {v : ℤ × ℤ × ℤ | v.2.2 ^ 2 - v.1 ^ 2 - v.2.1 ^ 2 = 2}.Infinite ∧\n      ¬ ∃ x y z : ℤ, 0 < x ∧ 0 < y ∧ x + y < z ∧ z ^ 2 - x ^ 2 - y ^ 2 = 2",
+  "solution": {
+    "problem_id": "mo-425858",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/43128#proofs/mo-425858.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T08:50:41.271838+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:00:50Z"
+}

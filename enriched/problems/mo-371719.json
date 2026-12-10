@@ -1,0 +1,36 @@
+{
+  "id": "mo-371719",
+  "title": "Question about Zariski cancelation problem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/371719",
+  "module": "OMAStatements.S_mo_371719",
+  "file": "statements/mo-371719.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-371719.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $\\mathbb{Q}[t_1,\\ldots, t_n] = A[x_1,\\ldots, x_{n-1}]$ has it been proven that $A\\cong\\mathbb{Q}[t]$?",
+  "lean": "theorem main :\n    ∀ (m : ℕ) (A : Type*) [CommRing A],\n      (MvPolynomial (Fin m) A ≃+* MvPolynomial (Fin (m + 1)) ℚ) →\n      Nonempty (A ≃+* Polynomial ℚ)",
+  "solution": {
+    "problem_id": "mo-371719",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240849",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T08:51:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:01:01Z"
+}

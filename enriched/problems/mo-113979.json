@@ -1,0 +1,36 @@
+{
+  "id": "mo-113979",
+  "title": "Complex Finite Dimensional Representation of GL(N,C)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/113979",
+  "module": "OMAStatements.S_mo_113979",
+  "file": "statements/mo-113979.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-113979.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What are all the complex finite dimensional linear representation of $GL(N,\\mathbb{C})$?\n\nWe already know all the complex finite dimensional linear representation of SU(N).",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n →\n    (∃ χ : GL (Fin n) ℂ →* ℂˣ,\n        ∀ A : GL (Fin n) ℂ, (χ A : ℂ) = ((‖(A : Matrix (Fin n) (Fin n) ℂ).det‖ : ℝ) : ℂ)) ∧\n      (∃ ρ : GL (Fin n) ℂ →* GL (Fin 2) ℂ,\n        ∀ A : GL (Fin n) ℂ, (ρ A : Matrix (Fin 2) (Fin 2) ℂ) =\n          !![1, ((Real.log ‖(A : Matrix (Fin n) (Fin n) ℂ).det‖ : ℝ) : ℂ); 0, 1]) ∧\n      ¬ DifferentiableAt ℂ\n          (fun t : ℂ => ((‖(t • (1 : Matrix (Fin n) (Fin n) ℂ)).det‖ : ℝ) : ℂ)) 1 ∧\n      ¬ DifferentiableAt ℂ\n          (fun t : ℂ => ((Real.log ‖(t • (1 : Matrix (Fin n) (Fin n) ℂ)).det‖ : ℝ) : ℂ)) 1",
+  "solution": {
+    "problem_id": "mo-113979",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/43144#proofs/mo-113979.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T08:50:17.739247+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:01:07Z"
+}

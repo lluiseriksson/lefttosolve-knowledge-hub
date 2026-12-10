@@ -1,0 +1,37 @@
+{
+  "id": "erdos-335",
+  "title": "Erdős Problem 335",
+  "source": "Erdős Problems (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 58,
+  "points": 74,
+  "ref": "https://www.erdosproblems.com/335",
+  "module": "OMAStatements.S_erdos_335",
+  "file": "statements/erdos-335.lean",
+  "line": 0,
+  "proofFile": "proofs/erdos-335.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    HasDensity A (2 / 5) ∧ HasDensity B (2 / 5) ∧\n      HasDensity (Set.image2 (· + ·) A B) (2 / 5 + 2 / 5)",
+  "solution": {
+    "problem_id": "erdos-335",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/43127#proofs/erdos-335.lean",
+    "points": 74,
+    "contributors": null,
+    "created_at": "2026-12-10T08:50:39.145902+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:00:04Z"
+}

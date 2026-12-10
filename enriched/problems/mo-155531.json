@@ -1,0 +1,36 @@
+{
+  "id": "mo-155531",
+  "title": "Homomesy in perfect matchings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/155531",
+  "module": "OMAStatements.S_mo_155531",
+  "file": "statements/mo-155531.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-155531.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume $n \\geq 2$. Let $\\mathcal{M}_n$ denote the set of perfect matchings on $[2n] := \\{1,\\ldots,2n\\}$, i.e., the set of partitions of $[2n]$ into pairs. For $M \\in \\mathcal{M}_n$, and $p = \\{a,b\\}$,$q = \\{c,d\\} \\in M$ with $a < b$, $c < d$, and $a<c$, we say the pairs $p$ and $q$ are aligned if $a < b < c < d$. Denote the number of alignments of a matching $M$ by $\\mathrm{al}(M) := |\\{ \\{p,q\\} \\subset M\\colon p \\textrm{ and } q \\textrm{ are aligned}\\}|$.\n\nIs it possible to find a partition $O_n$ of $\\mathcal{M}_n$ so that for every $\\mathcal{O} \\in O_n$ we have \n\n• $|\\mathcal{O}| = 3$;\n\n• $\\sum_{M \\in \\mathcal{O}} \\mathrm{al}(M) = \\binom{n}{2}$?\n\nEDIT:\n\nI can add the following context to the problem if it helps. Recall that we say $p$ and $q$ are nesting if $a < c < d < b$ and we say they are crossing if $a < c < b < d$. Let $\\mathrm{ne}(M)$ denote the number of nestings of $M$, and $\\mathrm{cr}(M)$ the number of crossings. The statement would follow easily if we had $\\sum_{M \\in \\mathcal{M}_n} x_1^{\\mathrm{ne}(M)}x_2^{\\mathrm{cr}(M)}x_3^{\\mathrm{al}(M)} = \\sum_{M \\in \\mathcal{M}_n} x_{w(1)}^{\\mathrm{ne}(M)}x_{w(2)}^{\\mathrm{cr}(M)}x_{w(3)}^{\\mathrm{al}(M)}$ for all $w \\in S_3$, …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 2 ≤ n → ∃ P : Finpartition (Finset.univ : Finset (Matching n)),\n      ∀ O ∈ P.parts, O.card = 3 ∧ ∑ M ∈ O, al M = n.choose 2",
+  "solution": {
+    "problem_id": "mo-155531",
+    "handle": "dtcrb",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/153818",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T08:51:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:01:02Z"
+}

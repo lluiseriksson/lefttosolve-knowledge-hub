@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1810.05630",
+  "title": "Strichartz estimates for the Schroedinger equation on non-rectangular two-dimensional tori",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1810.05630",
+  "module": "OMAStatements.S_arxiv_1810_05630",
+  "file": "statements/arxiv-1810.05630.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1810.05630.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We propose a conjecture for long time Strichartz estimates on generic (non-rectangular) flat tori.\n\nWe propose a conjecture for long time Strichartz estimates on generic (non-rectangular) flat tori. We proceed to partially prove it in dimension 2. Our arguments involve on the one hand Weyl bounds; and on the other hands bounds on the number of solutions of Diophantine problems.",
+  "lean": "theorem main :\n    ∀ d : ℕ, 0 < d →\n      ∀ᵐ a : Upper d → ℝ ∂volume, InRegion a →\n        ∀ p ε : ℝ, 2 ≤ p → 0 < ε →\n          ∃ K : ℝ, 0 < K ∧\n            ∀ (N T : ℝ), 1 ≤ N → 1 ≤ T →\n              ∀ f : (Fin d → ℤ) →₀ ℂ,\n                (∀ k ∈ f.support, ∑ i, (k i : ℝ) ^ 2 ≤ N ^ 2) →\n                (∫ t in Set.Icc 0 T,\n                  ∫ x in Set.Icc (0 : Fin d → ℝ) 1,\n                    ‖evolution a f t x‖ ^ p) ^ (1 / p) ≤\n                  K * N ^ ε *\n                    (N ^ ((d : ℝ) / 2 - ((d : ℝ) + 2) / p) +\n                      T ^ (1 / p) * ∑ n ∈ Finset.range (d + 1),\n                        N ^ ((n : ℝ) / 2 - ((n : ℝ) ^ 2 + 2 * n) / p)) *\n                    Real.sqrt (∑ k ∈ f.support, ‖f k‖ ^ 2)",
+  "solution": {
+    "problem_id": "arxiv-1810.05630",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240792",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T08:51:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:00:35Z"
+}

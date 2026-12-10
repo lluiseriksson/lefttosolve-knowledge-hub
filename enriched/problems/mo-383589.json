@@ -1,0 +1,37 @@
+{
+  "id": "mo-383589",
+  "title": "When is a pair of space curves that intersect (plenty) a complete intersection?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/383589",
+  "module": "OMAStatements.S_mo_383589",
+  "file": "statements/mo-383589.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-383589.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let there be two curves of degree $d=2 m^2$ in $\\mathbb{A}^3$ having $\\geq c d^2$ points of intersection, where $c>0$ is a constant. Then their union $V$ is a curve of degree $2 d = 4 m^2$. Can $V$ be the intersection of two surfaces of degree $\\leq C m$, where $C$ is a constant depending on $c$? (That is, can that happen for $m$ arbitrarily large and $c$, $C$ fixed?)\n\n[The original question had $c=1$. In that case, as pointed out in an answer below, there are no such two curves, unless they lie on a hyperplane.)",
+  "lean": "theorem main :\n    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧\n      ∀ M : ℕ, ∃ m : ℕ, M ≤ m ∧ 0 < m ∧\n        let d := 2 * m ^ 2\n        ∃ X Y : Set AffinePoint,\n          X ≠ Y ∧ IsAffineCurve X d ∧ IsAffineCurve Y d ∧\n          HasCurveDegree (X ∪ Y) (2 * d) ∧\n          (∃ points : Finset AffinePoint,\n            (↑points : Set AffinePoint) ⊆ X ∩ Y ∧\n            c * (d : ℝ) ^ 2 ≤ (points.card : ℝ)) ∧\n          IsSurfaceIntersection (X ∪ Y) (C * (m : ℝ))",
+  "solution": {
+    "problem_id": "mo-383589",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/35821#proofs/mo-383589.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T08:49:02.535082+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:00:36Z"
+}
