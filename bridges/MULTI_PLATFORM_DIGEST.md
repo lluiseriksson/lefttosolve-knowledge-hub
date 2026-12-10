@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #69
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #70
 
-- **Updated (UTC):** `2026-12-10T07:30:07Z`
+- **Updated (UTC):** `2026-12-10T08:06:33Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,234,326` thms / `296,389` defs / `24,740,242` edges | `2026-12-10T04:45:17.948985+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,456` results across `1,834` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,458` results across `1,836` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-10` | `PALOMAR-2026-12-10-000024` | `high` | `affine-subspace-even-quadratic`, `iterated-sum-product-dimension-v2`, `green-problem-22-certified-ramsey-v2` | The Felsner-Fishburn-Trotter (1999) conjecture is true: not all 4-dimensional posets  |
+| `2026-12-10` | `PALOMAR-2026-12-10-000023` | `high` | `recht-re-upper-threshold-m6-bargmann-galois-fourier`, `linear-arboricity-forest-barriers`, `erdos-128-one-fortieth` | Exact Boolean Head Complexity of Pure Single-Layer Multihead Attention (UHA and AHA) |
 | `2026-12-10` | `PALOMAR-2026-11-22-000018` | `high` | `grid-nogo-combinatorial-certificates-v2`, `alon-tarsi-short-cycle-cover`, `biased-graph-lorentzian-wall-chasm` | Universal 81/29 Bound for Tuza's Triangle-Cover Conjecture |
 | `2026-12-10` | `PALOMAR-2026-12-10-000022` | `high` | `coding-theory-delsarte-ml-geometry`, `jsp-000419-random-poly-max`, `coding-discrete-information-geometry` | Random stable laminations of the disk |
 | `2026-12-10` | `PALOMAR-2026-12-10-000021` | `high` | `holroyd-talbot-intersecting-barriers`, `ym-d4-all-lengths-zero-straddling-osrp`, `erdos-36-minimum-overlap` | The Holroyd–Talbot star bound for spiders with equal arm lengths |
@@ -30,8 +32,6 @@
 | `2026-12-10` | `PALOMAR-2026-12-10-000013` | `high` | `erdos-1033-triangle-degree-sum`, `one-amos-three-sites-v2`, `erdos-36-minimum-overlap` | A theorem about a contractible and light edge (Dvořák–Škrekovski) |
 | `2026-12-10` | `PALOMAR-2026-12-10-000012` | `high` | `exact-reverse-cauchy-schwarz-kantorovich-kms-stolarsky-geometry`, `jsp-000935-euclidean-partition`, `c89c-ramsey-k6-bilinear-refinement` | An 86-Part Borsuk Partition in Eight Dimensions |
 | `2026-12-10` | `PALOMAR-2026-12-10-000011` | `high` | `recht-re-upper-threshold-m6-bargmann-galois-fourier`, `autoconvolution-c1a-moment-duality`, `cartier-laurent-residue-certificates-v2` | Presentations of the absolute Galois groups of finite extensions K of Q_2 with K(sqrt |
-| `2026-12-10` | `PALOMAR-2026-11-28-000083` | `high` | `three-gap-renyi-spectrum-v2`, `qft-second-order-euler-parity-k4-prime5-nonppt-6d`, `direct-sum-spectral-fanout-memory-v2` | Closed-Form Character-Sum Theorems for Li-Xia-Zhou (JCTA 2024) Conjectures 4.1 and 6. |
-| `2026-12-10` | `PALOMAR-2026-12-10-000010` | `high` | `turan-parity-cone`, `affine-subspace-even-quadratic`, `erdos-107-happy-ending-chirotope-barriers` | Stride-Preserving Flip-Last-Layer map_b Networks and Decimated Even-4k Boolean Median |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 

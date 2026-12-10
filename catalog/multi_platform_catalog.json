@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-10T07:30:07Z",
-  "cycle": 69,
+  "updated_utc": "2026-12-10T08:06:33Z",
+  "cycle": 70,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,95 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2456,
-        "projects": 1834
+        "results": 2458,
+        "projects": 1836
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000024",
+          "title": "The Felsner-Fishburn-Trotter (1999) conjecture is true: not all 4-dimensional posets are planar ellipse orders",
+          "arxiv_cats": [
+            "math.CO",
+            "math.MG",
+            "math.LO"
+          ],
+          "repository": "david44hello/paper_felsner-fishburn-trotter-ellipse-orders",
+          "trust": "high",
+          "published_at": "2026-12-10T07:37:56Z",
+          "abstract": "The self-contained Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, 263 lines, module mode, pure term-mode definitions with zero tactic proof blocks and 9 deliberate sorry placeholders as statement-side Comparator scaffolding, zero external hypotheses) directly compar",
+          "theorem_names": [
+            "EllipseOrdersRegistry.thm_1_1_main",
+            "EllipseOrdersRegistry.prop_1_2_collinear_3d",
+            "EllipseOrdersRegistry.cor_5_12_case_ii_refutation",
+            "EllipseOrdersRegistry.thm_6_3_near_disk_reduction",
+            "EllipseOrdersRegistry.thm_1_1_trig2_to_neardisk",
+            "EllipseOrdersRegistry.prop_7_1_grid_3_4"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "graph",
+            "hall",
+            "ramsey",
+            "ring"
+          ],
+          "matched_repos": [
+            "affine-subspace-even-quadratic",
+            "iterated-sum-product-dimension-v2",
+            "green-problem-22-certified-ramsey-v2",
+            "lonely-runner-rational-witnesses",
+            "alternating-product-free-kernels",
+            "erdos-101-four-collinear-barriers"
+          ],
+          "top_repo_score": 18,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000023",
+          "title": "Exact Boolean Head Complexity of Pure Single-Layer Multihead Attention (UHA and AHA)",
+          "arxiv_cats": [
+            "cs.CC",
+            "cs.LG",
+            "cs.LO"
+          ],
+          "repository": "axiom-archivist/mha-head-complexity-lean4",
+          "trust": "high",
+          "published_at": "2026-12-10T07:31:34Z",
+          "abstract": "Zero-Mathlib, module-system Lean 4.35.0 formalization of seven exact universal and small-N head-complexity theorems for pure single-layer Multihead Attention with fixed CLS query and linear readout (explicitly without an MLP/FFN layer) over Boolean inputs {0,1}^N, modeled with ar",
+          "theorem_names": [
+            "MHAHeadComplexity.uha_xor_head_lower_bound",
+            "MHAHeadComplexity.uha_threshold_head_lower_bound",
+            "MHAHeadComplexity.uha_threshold_two_exact_upper_bound",
+            "MHAHeadComplexity.aha_threshold_one_head_upper_bound",
+            "MHAHeadComplexity.aha_xor_one_head_impossible",
+            "MHAHeadComplexity.nope_aha_xor_unbounded_heads_impossible"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "boolean",
+            "circuit",
+            "complexity",
+            "hall",
+            "np"
+          ],
+          "matched_repos": [
+            "recht-re-upper-threshold-m6-bargmann-galois-fourier",
+            "linear-arboricity-forest-barriers",
+            "erdos-128-one-fortieth",
+            "hypercube-w4-single-edge-q5",
+            "all-r-lorentz-kkt-hamming-turan",
+            "erdos-222-two-squares-gap-barriers"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-11-22-000018",
@@ -1415,75 +1500,6 @@
           ],
           "top_repo_score": 12,
           "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000051",
-          "title": "Finite Balian–Low asymptotics for Gabor windows: relative asymptotic optimality of finite Hermite windows",
-          "arxiv_cats": [
-            "math.CA",
-            "math.FA"
-          ],
-          "repository": "JosiahPark/balian-low-palomar",
-          "trust": "high",
-          "published_at": "2026-12-09T18:52:58Z",
-          "abstract": "Formalization of J. Park's note on the finite Balian–Low problem for critical orthonormal Gabor systems on C^N, N = d². For the difference energy E_N(f) = ‖(I − T)f‖² + ‖(I − T)Ff‖² and the minimum a_d of d² E_N over windows whose d² Gabor translates and modulations are orthonorm",
-          "theorem_names": [
-            "BLT.zakIndex_bijective",
-            "BLT.ip_gabor_orthonormal_iff_zak_norm",
-            "BLT.zak_zakInv",
-            "BLT.zakInv_admissible",
-            "BLT.zak_energy_identity_of_isTwisted",
-            "BLT.total_charge_one"
-          ],
-          "domains": [
-            "yang_mills_lattice_qft"
-          ],
-          "matched_keywords": [
-            "plaquette"
-          ],
-          "matched_repos": [
-            "affine-subspace-odd-half-barrier",
-            "d4-ym-sun-quantum-phase",
-            "nonabelian-hypercube-plaquette-curvature",
-            "plucker-grassmannian-exterior-square-two-qubit-magic",
-            "antidistinguishability-asymptotic-law",
-            "pde-spectral-energy-cfl-geometry"
-          ],
-          "top_repo_score": 9,
-          "priority_score": 77
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000050",
-          "title": "OEIS A363102: Primality of Continued Fraction Denominators a(n) for n ≥ 3",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "shaivsaga/oeis-a363102-lean",
-          "trust": "high",
-          "published_at": "2026-12-09T18:39:57Z",
-          "abstract": "Standalone Lean 4 / Mathlib formalization proving Conjecture 1 of OEIS A363102 (`OeisA363102.a_eq_one_or_prime`): for every natural number `n ≥ 3`, the closed-form sequence `a(n) = (n^2 - 2) / gcd(n^2 - 2, 2 * A051403(n - 3) + n * A051403(n - 4))` is either `1` or prime. The stat",
-          "theorem_names": [
-            "OeisA363102.a_eq_one_or_prime"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "continued fraction",
-            "prime"
-          ],
-          "matched_repos": [
-            "one-amos-three-sites-v2",
-            "respaldo-riemann-prime-resolvent",
-            "downward-closed-delegation-certificates-v2",
-            "cartier-laurent-residue-certificates-v2",
-            "edge-reconstruction-certificates-v2",
-            "erdos-128-one-fortieth"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 74
         }
       ]
     },
@@ -3769,6 +3785,26 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "bd1200d69e",
+          "date": "2026-12-10T04:55:23",
+          "message": "feat(GreensOpenProblems/84): prove green_84.variants.ultraflat_mod (#8717)"
+        },
+        {
+          "sha": "bd17bf5031",
+          "date": "2026-12-10T04:54:43",
+          "message": "feat(Wikipedia/PowerfulNumbersDensity): link the Palomar entry for `error_term_improvement` (#9362)"
+        },
+        {
+          "sha": "91754b7e69",
+          "date": "2026-12-10T04:37:01",
+          "message": "Add Erdős Problem 1127 (ℝⁿ as countably many distinct-distance sets) (#4221)"
+        },
+        {
+          "sha": "350f68c2e8",
+          "date": "2026-12-10T04:36:48",
+          "message": "feat(ErdosProblems/514): growth of entire functions along paths (#8514)"
+        },
+        {
           "sha": "1c5830fcfa",
           "date": "2026-12-10T04:23:37",
           "message": "Record amplification invariance when one spectrum has at most two values (#8995)"
@@ -3787,26 +3823,6 @@
           "sha": "642056c889",
           "date": "2026-12-10T04:23:26",
           "message": "feat(OEIS/179524): prove conjecture5 (#8789)"
-        },
-        {
-          "sha": "22de7b419e",
-          "date": "2026-12-10T04:23:03",
-          "message": "feat(CollatzConjecture): add Collatz m-cycles, Rhin Diophantine bound, and m <= 91 formal proof link (#8014)"
-        },
-        {
-          "sha": "7cd7746702",
-          "date": "2026-12-10T04:22:51",
-          "message": "feat(ErdosProblems/573): disprove Erdos573.erdos_573 (#8877)"
-        },
-        {
-          "sha": "6854377365",
-          "date": "2026-12-10T04:22:47",
-          "message": "feat(GreensOpenProblems/25): prove Green25.green_25.upper (#8876)"
-        },
-        {
-          "sha": "e7e6b1fc40",
-          "date": "2026-12-10T04:22:42",
-          "message": "feat(ErdosProblems/876): disprove Erdos876.erdos_876.parts.i (#8873)"
         }
       ]
     }
