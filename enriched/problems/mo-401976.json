@@ -1,0 +1,37 @@
+{
+  "id": "mo-401976",
+  "title": "Rational mapping from affine space to projective space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/401976",
+  "module": "OMAStatements.S_mo_401976",
+  "file": "statements/mo-401976.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401976.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This problem is highly related to this one. Over there I learnt about the Segal's problem regarding the rational mapping spaces. There seems to be a generalization of the result of the Segal for continuous rational mapping spaces from $\\mathbb{CP}^n$ to $\\mathbb{CP}^m$ due to Mostovoy. The continuous rational mapping seems to be something different than just the rational mapping. It means a regular map that can be extended to a continuous map (from a Zariski dense open). I was wondering whether it is possible to get an understanding of the colimit of homology/homotopy groups of regular mapping space from $U\\subset \\mathbb{A}^n$ Zariski open to $\\mathbb{CP}^m$, where colimit is taken over all such $U$'s. You can assume the degree can be arbitrarily large. (I am not quite sure whether this follows from the Mostovoy's work or not.).\n\nEdit: I am adding another question that might be trivial but I cannot figure it out. Is it possible to extend a regular map $U\\subseteq \\mathbb{CP}^n\\rightarrow \\mathbb{CP}^m$ to a continuous map $\\mathbb{CP}^n\\rightarrow \\mathbb{CP}^m$. (Such a extension does not exist if we replace continuous by regular.)",
+  "lean": "theorem main : ∀ n m : ℕ, ∃ (U : Set (CP (n + 2))) (f : CP (n + 2) → CP (m + 1)),\n    IsZariskiOpen U ∧ U.Nonempty ∧ IsRegularOn U f ∧\n    ¬ ∃ g : CP (n + 2) → CP (m + 1), Continuous g ∧ ∀ p ∈ U, g p = f p",
+  "solution": {
+    "problem_id": "mo-401976",
+    "handle": "LeGenAI",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243172",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:47:22.268556+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:59:30Z"
+}

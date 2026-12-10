@@ -1,0 +1,36 @@
+{
+  "id": "mo-373917",
+  "title": "Probability of a particle surviving forever",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/373917",
+  "module": "OMAStatements.S_mo_373917",
+  "file": "statements/mo-373917.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373917.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a particle whose position is driven by the following equation:\n\n$$Y_t = y + t + W_t + C\\min\\big(1,(Y_t+1)^+\\big)\\Lambda_t,\\quad \\mbox{for all } 0\\le t<\\tau_*,$$\n\nwhere $y>0$, $0<C<1$, $(W_t)_{t\\ge 0}$ is a standard Brownian motion,\n\n$$\\Lambda_t:=\\log\\big(\\mathbb P(\\tau>t)\\big),\\quad \\tau:=\\inf\\{t\\ge 0: Y_t\\le 0\\}$$\n\nand\n\n$$\\tau_*:=\\inf\\left\\{t\\ge 0: \\mathbb P\\big(\\inf_{0\\le s\\le t} Y_s\\le 0\\big)=1\\right\\}.$$\n\nWe say the particle is absorbed once it hits zero. Could we show $\\mathbb P(\\tau=\\infty)=\\mathbb P(Y_t>0, \\forall t\\ge 0)>0$? Any answers, references or remarks are highly appreciated!\n\nPersonal thoughts : Consider an alternative SDE\n\n$$X_t = y + t + W_t + C\\min\\big(1,(X_t+1)^+\\big)\\log(\\lambda),\\quad \\mbox{for all } t\\ge 0,$$\n\nwhere $\\lambda:=\\mathbb P(X_t>0, \\forall t\\ge 0)$. Using a comparison argument, it can be shown that $Y_t\\ge X_t$ for all $t\\ge 0$. Therefore,\n\n$$\\mathbb P(Y_t>0, \\forall t\\ge 0)\\ge \\mathbb P(X_t>0, \\forall t\\ge 0)=\\lambda.$$\n\nIt remains to show $\\lambda>0$. As noted that, on the event\n$\\left\\{X_t>0, \\forall t\\ge 0\\right\\}$, it follows that $X$ has the same law as $(y + t + W_t + C\\log(\\lambda))_{t\\ge 0}$ knowing that $Z_t>0, \\forall t\\ge 0$. …",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)\n    [IsProbabilityMeasure P] (W Y : ℝ≥0 → Ω → ℝ),\n    IsBrownianReal W P → Measurable (hitTime Y) → StoppedEquation P W Y →\n    extinctionTime P Y ≤ ((1 / 256 : ℝ≥0) : ℝ≥0∞) ∧\n      ∃ Z : ℝ≥0 → Ω → ℝ, Measurable (hitTime Z) ∧ StoppedEquation P W Z ∧\n        extinctionTime P Z = extinctionTime P Y ∧\n        (∀ t : ℝ≥0, (t : ℝ≥0∞) < extinctionTime P Y → Z t = Y t) ∧\n        P {ω | hitTime Z ω = ⊤} = 0 ∧ P {ω | ∀ t : ℝ≥0, 0 < Z t ω} = 0",
+  "solution": {
+    "problem_id": "mo-373917",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243179",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:47:30.673523+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:00:23Z"
+}

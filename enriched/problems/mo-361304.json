@@ -1,0 +1,37 @@
+{
+  "id": "mo-361304",
+  "title": "Stokes's Theorem with singularities on projective line",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/361304",
+  "module": "OMAStatements.S_mo_361304",
+  "file": "statements/mo-361304.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361304.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a complex manifold and $\\omega\\in \\Omega(X\\times \\mathbb{P}^1)$ a form. I met the following identity: \n$$\\int_{\\mathbb{P}^1}(\\partial_z\\bar{\\partial}_z\\omega) \\log|z|^2=\\int_{\\mathbb{P}^1}\\omega\\partial_z\\bar{\\partial}_z\\log|z|^2 $$\n\nwhere $\\partial_z,\\bar{\\partial}_z$ denote the differential operators on $\\mathbb{P}^1$. \n\nMy question is how can we use Stokes's theorem (in the integration by parts) here given that the function $\\log|z|^2$ has singularities at $0$ and $\\infty$.\n\nReferences: http://www.math.stonybrook.edu/~leontak/On%20Bott-Chern%20forms%20and%20their%20applications.pdf page 24, Soulé's \"Lecture on Arakelov Geometry\" page 81 (top).",
+  "lean": "theorem main : ∀ f : ℝ × ℝ → ℂ, (∀ k : ℕ, ContDiff ℝ k f) → HasCompactSupport f →\n    ∫ p : ℝ × ℝ, (Real.log (p.1 ^ 2 + p.2 ^ 2) : ℂ) *\n      ((1 / 4 : ℂ) * (fderiv ℝ (fun q => fderiv ℝ f q (1, 0)) p (1, 0) +\n        fderiv ℝ (fun q => fderiv ℝ f q (0, 1)) p (0, 1))) = (Real.pi : ℂ) * f (0, 0)",
+  "solution": {
+    "problem_id": "mo-361304",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243188",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:47:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:59:34Z"
+}

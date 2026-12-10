@@ -1,0 +1,37 @@
+{
+  "id": "mo-499508",
+  "title": "Probability that five random unit disks fit in a disk of radius 3",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/499508",
+  "module": "OMAStatements.S_mo_499508",
+  "file": "statements/mo-499508.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499508.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Ten Digit Problems (in An Invitation to Mathematics: From Competitions to Research, Springer, 2011, pages 119–136), Lloyd Trefethen considers putting disks of unit radius randomly inside a disk of radius 3, subject only to the constraint that they not overlap any previous disk. He observes that at least three disks will always fit.\n\nHe then asks for the probability $p$ that five disks will fit, and estimates $p\\approx 0.053$.\n\nQuestion: What is $p$ to ten decimal places?\n\nYou might ask for the motivation. Trefethen notes that this is an instance of a \"Tanemura parking problem,\" which is of interest in chemistry and physics. But Trefethen is a numerical analyst, and his primary interest is in efficient algorithms. He is not claiming that knowing this particular value of $p$ to ten digits is of particular mathematical importance. Rather, the point is that our apparent inability to compute more than 3 decimal places highlights a gap in our algorithmic toolkit. Trefethen writes, \"There must be a way to solve it to high accuracy! … I think a slick\nsolution is still waiting to be found.\" Although Trefethen worked on the problem himself for a while with some students, it seems that it …",
+  "lean": "theorem main : 0 < p ∧ p < 1",
+  "solution": {
+    "problem_id": "mo-499508",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242999",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-10T14:31:33.991441+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:00:17Z"
+}

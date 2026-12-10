@@ -1,0 +1,36 @@
+{
+  "id": "mo-341930",
+  "title": "Differential of the Rabinowitz Action Functional",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/341930",
+  "module": "OMAStatements.S_mo_341930",
+  "file": "statements/mo-341930.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-341930.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On an exact Hamiltonian system $(M,d\\alpha,H)$ define the Rabinowitz action functional \n$$\\mathcal{A}^H \\colon C^\\infty(\\mathbb{S}^1,M) \\times (0,+\\infty) \\to \\mathbb{R}$$\nby\n$$\\mathcal{A}^H(\\gamma,\\tau) := \\int_{\\mathbb{S}^1}\\gamma^*\\alpha - \\int_{\\mathbb{S}^1}H(\\gamma(t))dt.$$\nFollowing the book The Restricted Three-Body Problem and Holomorphic Curves by Frauenfelder/Koert, p. 97 it is claimed that\n$$d\\mathcal{A}^H_{(\\gamma,\\tau)}(X,\\widehat{\\tau}) = \\int_{\\mathbb{S}^1}\\gamma^*\\mathcal{L}_X\\alpha - \\tau \\int_{\\mathbb{S}^1}dH(X) - \\widehat{\\tau}\\int_{\\mathbb{S}^1}H \\circ \\gamma$$ \nfor any pair\n$$(X,\\widehat{\\tau}) \\in T_\\gamma C^\\infty(\\mathbb{S}^1,M) \\times \\mathbb{R} = \\Gamma(\\gamma^*TM) \\times \\mathbb{R}.$$\nI do not understand this computation. I mean, it is clear to me that to compute the differential (or merely define it in that infinite-dimensional setting), we pick a variation of $(\\gamma,\\tau)$, for example\n$$\\Gamma(\\varepsilon,t) := (\\exp_{\\gamma(t)}^\\nabla(\\varepsilon X_t), \\tau + \\varepsilon \\widehat{\\tau}).$$\nThen \n$$d\\mathcal{A}^H_{(\\gamma,\\tau)}(X,\\widehat{\\tau}) = \\frac{d}{d\\varepsilon}\\bigg\\vert_{\\varepsilon = 0}\\mathcal{A}^H(\\Gamma(\\varepsilon,\\cdot)).$$ So in …",
+  "lean": "theorem main :\n    ∀ [FiniteDimensional ℝ E] [T2Space M] [SecondCountableTopology M]\n    [IsManifold 𝓘(ℝ, E) ∞ M]\n    (α : OneForm (E := E) (M := M))\n    (hα : ContMDiff (𝓘(ℝ, E).tangent) 𝓘(ℝ) ∞\n      (fun p : TangentBundle 𝓘(ℝ, E) M => α p.1 p.2))\n    (hω : ∀ (p : M) (u : TangentSpace 𝓘(ℝ, E) p),\n      (∀ v : TangentSpace 𝓘(ℝ, E) p, exteriorDerivative α p u v = 0) → u = 0)\n    (H : M → ℝ) (hH : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ H)\n    (Γ : ℝ × ℝ → M) (δ : ℝ) (hδ : 0 < δ)\n    (hΓ : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E) ∞ Γ\n      (Metric.ball (0 : ℝ) δ ×ˢ (Set.univ : Set ℝ)))\n    (hperiodic : ∀ s ∈ Metric.ball (0 : ℝ) δ,\n      Function.Periodic (fun t => Γ (s, t)) 1),\n    let γ : ℝ → M := fun t => Γ (0, t)\n    let X : (t : ℝ) → TangentSpace 𝓘(ℝ, E) (γ t) :=\n      fun t => velocity (fun s => Γ (s, t)) 0\n    (∫ t in (0 : ℝ)..1,\n      deriv (fun s => α (Γ (s, t)) (velocity (fun r => Γ (s, r)) t)) 0) =\n    ∫ t in (0 : ℝ)..1,\n      exteriorDerivative α (γ t) (X t) (velocity γ t) +\n        deriv (fun r => α (γ r) (X r)) t",
+  "solution": {
+    "problem_id": "mo-341930",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243000",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:31:37.830516+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:59:54Z"
+}

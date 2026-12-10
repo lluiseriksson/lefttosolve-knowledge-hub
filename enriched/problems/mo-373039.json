@@ -1,0 +1,36 @@
+{
+  "id": "mo-373039",
+  "title": "Projective space over general schemes as quotient",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/373039",
+  "module": "OMAStatements.S_mo_373039",
+  "file": "statements/mo-373039.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373039.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a general scheme $S$ and the projective scheme $\\mathbb{P}^n_S$ over $S$.\n\nQuestion: Is it possible to construct it as a quotient of an (open? affine?) subscheme $W_n\\subset \\mathbb{A}^{n+1}_S$ modulo the action of the multiplicative group $\\mathbb{G}_m$?\n\nI understand that, if $S=\\operatorname{Spec}(K)$, $K$ a field, then one can take $W_n=\\mathbb{A}^{n+1}\\setminus \\{(0,\\dots,0)\\}$, but over a more general affine scheme, say $S=\\operatorname{Spec}(R)$, $R$ a ring, my guess was that the points of the (hypothetical) scheme $W_n$ should be something like\n$$W_n(R)=\\{(a_0,\\dots,a_n)\\in R^{n+1} \\mid a_0R+\\cdots +a_nR=R\\}$$\nand I am not sure if this functor is representable by an scheme.\n\nMay be my confusion is to expect that for a general ring one would have $$\\mathbb{P}^n(R)\\cong W_n(R)/\\mathbb{G}_m(R).$$",
+  "lean": "theorem main : ∀ m : ℕ, ∃ K : Submodule (ℤ√(-5)) (Fin (m + 2) → ℤ√(-5)),\n    Module.Invertible (ℤ√(-5)) ((Fin (m + 2) → ℤ√(-5)) ⧸ K) ∧\n    ∀ a : Fin (m + 2) → ℤ√(-5), Ideal.span (Set.range a) = ⊤ →\n      K ≠ LinearMap.ker (Fintype.linearCombination (ℤ√(-5)) a)",
+  "solution": {
+    "problem_id": "mo-373039",
+    "handle": "LeGenAI",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243162",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:47:23.861619+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:59:41Z"
+}

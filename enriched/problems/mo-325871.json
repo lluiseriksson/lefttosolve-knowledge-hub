@@ -1,0 +1,36 @@
+{
+  "id": "mo-325871",
+  "title": "Scheme of relative connected components",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/325871",
+  "module": "OMAStatements.S_mo_325871",
+  "file": "statements/mo-325871.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325871.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f\\colon Y\\to X$ be a morphism of schemes. Assume $f$ is finitely presented, flat, with geometrically reduced fibers. Then Romagny has proved that the \"functor of relative geometric connected components\", that sends any $X$-scheme $T$ to the set of open subschemes $U\\hookrightarrow Y\\times_X T$ such that $U_t$ is a connected component of $Y_t$ for every geometric point $t$ of $T$, is representable by an algebraic space Z, étale and finitely presented over $X$. \n\nAssume now that every connected component of a fiber of $f$ is geometrically connected. Is it true that $Z$ is a scheme ? The étale map $Z\\to X$ will then have split fibers (i.e., $Z_x$ is the direct sum of finitely many copies of $\\mathrm{Spec}\\; \\kappa(x)$ for all $x\\in X$), and I have the impression that the should imply that $Z$ is a scheme, but my intuition can be wrong.",
+  "lean": "theorem main :\n    ∀ {X Y : Scheme.{u}} (f : Y ⟶ X),\n      LocallyOfFinitePresentation f → QuasiCompact f → QuasiSeparated f →\n      Flat f → GeometricallyReduced f → FiberComponentsGeometricallyConnected f →\n      ∃ (Z : Scheme.{u}) (p : Z ⟶ X) (U : (pullback f p).Opens),\n        IsRelativeComponent (pullback.snd f p) U ∧\n          ∀ (T : Scheme.{u}) (q : T ⟶ X),\n            Set.BijOn\n              (fun g : { g : T ⟶ Z // g ≫ p = q } =>\n                (pullback.map f q f p (𝟙 Y) g.val (𝟙 X)\n                  (by simp) (by simpa using g.property.symm)) ⁻¹ᵁ U)\n              Set.univ {W | IsRelativeComponent (pullback.snd f q) W}",
+  "solution": {
+    "problem_id": "mo-325871",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242993",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T14:31:37.145895+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:59:56Z"
+}

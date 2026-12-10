@@ -1,0 +1,37 @@
+{
+  "id": "mo-450034",
+  "title": "The definition of a homogeneous vector bundle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/450034",
+  "module": "OMAStatements.S_mo_450034",
+  "file": "statements/mo-450034.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450034.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a homogeneous space $G/H$ a homogeneous vector bundle has a total space of the form $G \\times_{\\rho} V$, where $(V,\\rho)$ is a representation of $H$ and $G \\times_{\\rho} V$ is the set of equivalence classes of elements of $G \\times V$ where $(gh,v) ~ (g,hv)$. The projection map is then defined by $\\pi([g,v]) = g H$. I guess that there is an equivalent version of the definition of a homogeneous vector bundle that does not explicitly mention any $H$-module. Something as a vector bundle $F$ together with a left $G$-action $G \\times F \\to F$ . . . but this looks too weak . . . what is the definition (assuming it exists) and how is the equivalence established?",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (H : Subgroup G)\n    (hsec : ∀ x : G ⧸ H, ∃ U ∈ nhds x, ∃ s : G ⧸ H → G,\n      ContinuousOn s U ∧ ∀ y ∈ U, ((s y : G) : G ⧸ H) = y)\n    (F : Type) (E : G ⧸ H → Type) [∀ x, AddCommGroup (E x)] [∀ x, Module ℝ (E x)]\n    [∀ x, TopologicalSpace (E x)] [TopologicalSpace (TotalSpace F E)]\n    (hproj : Continuous (TotalSpace.proj : TotalSpace F E → G ⧸ H))\n    (hinc : ∀ x, Topology.IsInducing (fun v : E x => (⟨x, v⟩ : TotalSpace F E)))\n    (A : G → TotalSpace F E → TotalSpace F E)\n    (hA1 : ∀ e, A 1 e = e) (hAmul : ∀ g g' e, A (g * g') e = A g (A g' e))\n    (hAcont : Continuous (fun p : G × TotalSpace F E => A p.1 p.2))\n    (hAlin : ∀ g x, ∃ L : E x →ₗ[ℝ] E (g • x), ∀ v, A g ⟨x, v⟩ = ⟨g • x, L v⟩),\n    ∃ ρ : H →* Module.End ℝ (E ((1 : G) : G ⧸ H)),\n      (∀ (h : H) v, A h ⟨((1 : G) : G ⧸ H), v⟩ = ⟨((1 : G) : G ⧸ H), ρ h v⟩) ∧\n      ∃ Φ : Quot (AssocRel H ρ) ≃ₜ TotalSpace F E,\n        ∀ (g : G) v, Φ (Quot.mk _ (g, v)) = A g ⟨((1 : G) : G ⧸ H), v⟩",
+  "solution": {
+    "problem_id": "mo-450034",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243170",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:47:23.388908+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:59:43Z"
+}

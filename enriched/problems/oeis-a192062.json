@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a192062",
+  "title": "A192062: Square Array T(ij) read by antidiagonals (from NE to SW) with columns 2j being the denominators of continued fraction convergents ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A192062",
+  "module": "OMAStatements.S_oeis_a192062",
+  "file": "statements/oeis-a192062.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a192062.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture re relation of A192062 to the sequence of primes: T(2*n,j) = A(n,j)*T(n,j) where A(n,j) is from the square array A191971. There, A(3*n,j) = A(n,j)*B(n,j) where B(n,j) are integers. It appears further that B(5*n,j)=B(n,j)*C(n,j); C(7*n,j)= C(n,j)*D(n,j); D(11*n,j) = D(n,j)*E(n,j); E(13*n,j) = E(n,j)*F(n,j) and F(17*n,j) = F(n,j)*G(n,j) where C(n,j), D(n,j) etc. are all integers. My conjecture is that this property continues indefinitely and follows the sequence of primes.",
+  "lean": "theorem main :\n    (∀ n j : ℕ, T j (2 * n) = A j n * T j n) ∧\n    ∃ Q : ℕ → ℕ → ℕ → ℤ,\n      (∀ n j, Q 0 n j = A j n) ∧\n      ∀ k n j, Q k (Nat.nth Nat.Prime (k + 1) * n) j = Q k n j * Q (k + 1) n j",
+  "solution": {
+    "problem_id": "oeis-a192062",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243182",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T14:47:30.880751+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:59:32Z"
+}

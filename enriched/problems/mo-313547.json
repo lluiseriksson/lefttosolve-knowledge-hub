@@ -1,0 +1,36 @@
+{
+  "id": "mo-313547",
+  "title": "Differential operators on $G/K$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/313547",
+  "module": "OMAStatements.S_mo_313547",
+  "file": "statements/mo-313547.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-313547.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a connected Lie group and $K$ a compact subgroug of $G$. The question is about the algebra of the differential operators $Diff(G/K)$ on $G/K.$ Let $U(\\mathfrak g)$ denote the universal envelopeing algebra for the Lie algebra $\\mathfrak g $ for $G.$ Three natural ways to produce differential operators are: $L : U(\\mathfrak g) \\rightarrow Diff(G/K) $ is the map that send $D$ to left differentiation by $D$. $R: U(\\mathfrak g)^K \\rightarrow Diff(G/K)$ is the map that sends $D$ to a left invariant differential operator. And finally $M : C^\\infty (G/K) \\rightarrow Diff(G/K)$ the map that sends $f$ in multiplication by $f$. The the union of the respective image of $ L,R,M$ generates a subalgebra of $Diff(G/K)$. Is this subalgebra the whole algebra?. Certainly, locally is a true.",
+  "lean": "theorem main : ∀ {E G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    [FiniteDimensional ℝ E] [Group G] [TopologicalSpace G] [T2Space G]\n    [SecondCountableTopology G] [ConnectedSpace G] [ChartedSpace E G]\n    [LieGroup 𝓘(ℝ, E) ∞ G]\n    (K : Subgroup G) (_hK : IsCompact (K : Set G))\n    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n    [ChartedSpace F (G ⧸ K)] [IsManifold 𝓘(ℝ, F) ∞ (G ⧸ K)]\n    (hq : Manifold.IsSubmersion 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ (QuotientGroup.mk : G → G ⧸ K)),\n    (↑(Algebra.adjoin ℝ (generators K ⟨QuotientGroup.mk, hq.contMDiff⟩)) :\n      Set (Module.End ℝ (SmoothFunctions (E := F) (X := G ⧸ K)))) =\n      {D | ∃ n, operatorOrderLE n D}",
+  "solution": {
+    "problem_id": "mo-313547",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243020",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T14:31:34.646735+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:00:11Z"
+}

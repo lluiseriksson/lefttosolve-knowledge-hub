@@ -1,0 +1,37 @@
+{
+  "id": "mo-483720",
+  "title": "Effective action of unbounded operators on subspaces outside their domains of definition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/483720",
+  "module": "OMAStatements.S_mo_483720",
+  "file": "statements/mo-483720.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483720.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a densely defined, self-adjoint operator\n\n$$\nH: \\mathcal{D} \\rightarrow \\mathscr{H}.\n$$\nAssume for simplicity that $H$ is nonnegative.\n\nWe want to effectively restrict this operator $H$ to a subspace $P\\mathscr{H}$. Here $P: \\mathscr{H} \\rightarrow \\mathscr{H}$ is an orthogonal projection. We assume that the subspace $P\\mathscr{H} $ to which we want to restrict is not contained in the domain of $H$ (i.e. $P\\mathscr{H} \\nsubseteq \\mathcal{D}$).\n\nIf $P$ is finite dimensional, we may define a regularized operator $H_f$ acting on $P\\mathscr{H}$ as follows:\n\nConsider a continuous injective function\n$\nf: [0,\\infty) \\rightarrow [0,\\infty)\n$\nsatisfying\n\n$$\n\\lim_{\\lambda \\rightarrow \\infty} f(\\lambda) = 0.\n$$\n\nThe operator $f(H): \\mathscr{H} \\rightarrow \\mathscr{H}$ is thus bounded. Hence the operator\n$$\nPf(H)P: P\\mathscr{H} \\rightarrow P\\mathscr{H}\n$$\n\nis well-defined. It is not hard to see that it is also non-negative. Thus we may define an effective operator $H_f: P\\mathscr{H} \\rightarrow P\\mathscr{H}$ as\n$$\nH_f = f^{-1}(Pf(H)P).\n$$\n\n• Are there references that discuss these ideas?\n\n• Is there a neat characterization of $H_f$. (Even if only for the resolvent case $f(\\cdot) = (1 …",
+  "lean": "theorem main : ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]\n    (H : E →ₗ.[ℂ] E), Dense (H.domain : Set E) →\n    (∀ x y : H.domain, inner ℂ (H x) (y : E) = inner ℂ (x : E) (H y)) →\n    (∀ x : H.domain, 0 ≤ (inner ℂ (x : E) (H x)).re) →\n    (∀ v : E, ∃ x : H.domain, (x : E) + H x = v) →\n    ∀ (B : E →L[ℂ] E), (∀ v : E, ∃ hv : B v ∈ H.domain, B v + H ⟨B v, hv⟩ = v) →\n    ∀ (K : Submodule ℂ E) [FiniteDimensional ℂ K],\n    ∀ u ∈ K, ∃ y ∈ K,\n      (∀ y' ∈ K, K.starProjection (B y') = u → y' = y) ∧\n      K.starProjection (B y) = u ∧\n      (∃ x : H.domain, K.starProjection (x : E) = u ∧\n        (inner ℂ (x : E) ((x : E) + H x)).re = (inner ℂ u y).re) ∧\n      (∀ x : H.domain, K.starProjection (x : E) = u →\n        (inner ℂ u y).re ≤ (inner ℂ (x : E) ((x : E) + H x)).re)",
+  "solution": {
+    "problem_id": "mo-483720",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243166",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:47:23.881829+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:59:24Z"
+}

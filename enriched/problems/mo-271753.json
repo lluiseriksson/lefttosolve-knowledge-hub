@@ -1,0 +1,36 @@
+{
+  "id": "mo-271753",
+  "title": "Is there a Handle Approximation theorem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/271753",
+  "module": "OMAStatements.S_mo_271753",
+  "file": "statements/mo-271753.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-271753.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The cellular approximation theorem states that given a continuous map between two CW complexes $f : X \\to Y$, then $f$ is homotopic to a cellular map - that is some map $f'$ with $f'(X_n) \\subset Y_n$ for all $n$ where $X_n$ is the $n$-skeleton of $X$. \n\nThe simplicial approximation theorem states that given a continuous map between two simplicial complexes $f : K \\to L$ then $f$ is homotopic to map $f'$ such that there are subdivisions of the simplicial structures on $K$ and $L$ and such that $f'$ is simplicial with respect to the new simplicial decompositions. \n\nI frequently think about manifolds and I typically consider my manifolds as being given with handle decompositions. Let $M$ and $N$ be two (smooth compact closed connected if you like) manifolds together with handle decompositions $M = h_1^0 \\cup \\cdots \\cup h_l^n$ and $N = j_1^0 \\cup \\cdots \\cup j_k^m$. Denote by $M_i$ the union of all of the handles of index less than or equal to $i$ of $M$ and similarly for $N$. Consider a (smooth) map $f : M \\to N$. \n\nIs $f$ homotopic to a map $f'$ so that $f'(M_i) \\subset N_i$ for all $i$? Or better, do there exist handle decompositions of $M$ and $N$ (possibly different from those …",
+  "lean": "theorem main :\n    ∀ {n m : ℕ} {M : Type u} {N : Type v}\n      [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n      [TopologicalSpace N] [T2Space N] [SecondCountableTopology N]\n      (D : HandleDecomposition n M) (E : HandleDecomposition m N) (f : C(M, N)),\n      ∃ g : C(M, N), ContinuousMap.Homotopic f g ∧\n        ∀ i : ℕ, MapsTo g (D.stage i) (E.stage i)",
+  "solution": {
+    "problem_id": "mo-271753",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243032",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T14:31:34.861458+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:00:09Z"
+}

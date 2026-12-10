@@ -1,0 +1,36 @@
+{
+  "id": "mo-243061",
+  "title": "Ring structure on cohomology of groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/243061",
+  "module": "OMAStatements.S_mo_243061",
+  "file": "statements/mo-243061.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-243061.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $G$ is a finite group and that $A$ is an arbitrary $G$-module. Then we know that can define the cohomology groups of $G$ with coefficients in $A$ in the usual way and we denote the latter by $H^{∗}(G;A)$. However, I never read that for an arbitrary $G$-module we can define a \"product\" on cohomology groups that gives the structure of a graded ring, whilst we are talking about the associative graded-commutative ring (given by the so-called cup product) whether $A=Z,F$, with the latter being an arbitrary field and both they've been treated in that case as trivial GG-modules. Why we don't have ring structure in the case where the coefficients are given by non-trivial $G$-modules?\n\nP.S.\nExcuse me if you find the question simple, but I am looking desperately for an answer. Thank you!",
+  "lean": "theorem main : ∀ (G A : Type u) [Group G] [Finite G] [Ring A] [MulSemiringAction G A],\n    let V := coefficientRep G A\n    let H : ℕ → Type u := fun n => groupCohomology V n\n    ∃ S : DirectSum.GRing H,\n      letI : DirectSum.GRing H := S\n      (∃ z : groupCohomology.cocycles V 0,\n        (∀ g, groupCohomology.iCocycles V 0 z g = (1 : A)) ∧\n        groupCohomology.π V 0 z = GradedMonoid.GOne.one (A := H)) ∧\n      (∀ (p q : ℕ) (x : groupCohomology.cocycles V p)\n          (y : groupCohomology.cocycles V q),\n        ∃ z : groupCohomology.cocycles V (p + q),\n          (∀ g, groupCohomology.iCocycles V (p + q) z g =\n            cupCochain (G := G) (A := A) (groupCohomology.iCocycles V p x)\n              (groupCohomology.iCocycles V q y) g) ∧\n          groupCohomology.π V (p + q) z =\n            GradedMonoid.GMul.mul (A := H)\n              (groupCohomology.π V p x) (groupCohomology.π V q y))",
+  "solution": {
+    "problem_id": "mo-243061",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243009",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:31:36.998412+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:00:04Z"
+}

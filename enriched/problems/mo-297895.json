@@ -1,0 +1,36 @@
+{
+  "id": "mo-297895",
+  "title": "The geometric meaning of the sign in the functional equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/297895",
+  "module": "OMAStatements.S_mo_297895",
+  "file": "statements/mo-297895.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-297895.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth projective variety of dimension $n=\\dim X$ over a finite field $\\mathbb{F}_q$. As is well known, its zeta function satisfies a functional equation of the form\n$$Z(X,q^{-n}T^{-1})=\\pm q^{n E/2}t^{E}\\zeta(X,T),$$\nwhere $E$ is the Euler characteristic of $X$. The question is, what is the sign? The obvious guess is that it only depends on $E$ so the equation may be written in a slightly more precise form as\n$$Z(X,q^{-n}T^{-1})=(-q^{n/2}t)^{E}\\zeta(X,T).$$\nThis is true for curves, projective spaces $\\mathbb{P}^n$ and some other simple examples. But I do not know if it is true in general (and if not, what is really the meaning of the sign). \n\nEDIT. As was pointed out in the comments, the sign was calculated by Deligne in \"La Conjecture de Weil, I\". (I should have read it before asking, but my French is awful and I never got beyond the first page.) The sign is positive for odd $n$ and is equal to $(-1)^N$ for even $n$, where $N$ is the multiplicity of the eigenvalue $q^{n/2}$ of the Frobenius action in the middle cohomology $H^n(X,\\mathbb{Q}_l)$.\n\nNow, we have $(-1)^E=(-1)^{N+N'}$ where $N'$ is the multiplicity of $-q^{n/2}$.\n(It is due to Poincare duality and the …",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] [Finite k] (X : Scheme.{u})\n      (f : X ⟶ Spec (CommRingCat.of k)) (n : ℕ)\n      (hIntegral : IsIntegral X) (hSmooth : Smooth f) (hProjective : IsProjectiveOver f)\n      (hDim : topologicalKrullDim (↑X : Type u) = ((n : ℕ∞) : WithBot ℕ∞))\n      (Z : RatFunc ℝ) (hZeta : IsZetaFunction f Z),\n    let q : ℝ := Nat.card k\n    let T : RatFunc ℝ := RatFunc.X\n    let E := eulerCharacteristic Z\n    RatFunc.eval (RatFunc.C (K := ℝ)) ((RatFunc.C (q ^ n) * T)⁻¹) Z =\n      (-RatFunc.C (Real.sqrt (q ^ n)) * T) ^ E * Z",
+  "solution": {
+    "problem_id": "mo-297895",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243031",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T14:31:33.91484+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:00:21Z"
+}

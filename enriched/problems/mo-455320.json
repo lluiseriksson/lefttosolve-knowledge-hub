@@ -1,0 +1,36 @@
+{
+  "id": "mo-455320",
+  "title": "Epimorphisms in Kleisli categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/455320",
+  "module": "OMAStatements.S_mo_455320",
+  "file": "statements/mo-455320.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-455320.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I recently asked a question about characterizing epimorphisms in ${\\bf Rel} = {\\rm Kl}(P)$, where $P:\\bf Set \\to Set$ is the covariant powerset monad.\n\nIn my question I observed that a morphism $R : A \\to B$ in ${\\rm Kl}(P)$ is epi whenever $\\delta^*R : \\delta^*A \\to B$ is epi in $\\bf Set$, where the latter is the pullback of $R$ along the unit $\\delta_B :B \\to PB$ of $P$:\n\nThis amounts to say that $R$ is 'surjective on singletons'.\n\nThis observation actually works for any monad $(P, \\delta, \\mu)$ on any category $\\cal C$, provided the necessary pullback exists. In fact consider the following commutative diagram:\n\nThe bottom strings of morphisms (there's two) express composition of $R:A \\to B$ and $S,T:B \\to C$ in ${\\rm Kl}(P)$. Assume that indeed those two strings are equal, then by commutativity of the diagram the top two strings are also equal. Then if we assume $R$ is 'epi relative to the unit', meaning $\\delta^* R$ is an epimorphism in $\\cal C$, then we can conclude $S=T$. Hence we proved $RS = RT \\implies S=T$, i.e. that $R$ is epi in ${\\rm Kl}(P)$.\n\nNow, for the case of relations, Peter LeFanu Lumsdaine proved (in his answer to the aforementioned question) this condition is …",
+  "lean": "theorem main :\n    ∃ (M : Type → Type) (inst : Monad M), @LawfulMonad M inst ∧\n      ∃ (A B : Type) (R : A → M B), @KlEpi M inst A B R ∧ ¬ (∀ b : B, ∃ a : A, R a = pure b)",
+  "solution": {
+    "problem_id": "mo-455320",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243167",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:47:23.931332+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:00:24Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-328348",
+  "title": "Is polar decomposition of a smooth map Sobolev?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/328348",
+  "module": "OMAStatements.S_mo_328348",
+  "file": "statements/mo-328348.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-328348.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivation:\n\nLet $\\mathbb{D}^2$ be the closed unit disk. I am studying the \"elastic energy\" functional $E(f)=\\int_{\\mathbb{D}^2} \\text{dist}^2(df,\\text{SO}_2)$, where $f \\in C^{\\infty}(\\mathbb{D}^2,\\mathbb{R}^2)$.\n\nDenoting by $Q(df)$ the closest special orthogonal matrix to $df$, we have $E(f)=\\int_{\\mathbb{D}^2} |df-Q(df)|^2$, so the behaviour of $Q(df)$ naturally plays a key role in the analysis; \n\nThe question:\n\nLet $f:\\mathbb{D}^2 \\to \\mathbb{R}^2$ be real-analytic in the interior of $\\mathbb{D}^2$ and smooth on whole $\\mathbb{D}^2$. Suppose that $\\det df>0$ almost everywhere. Set\n$$U:= \\{ p \\in \\mathbb{D}^2 \\, | \\, \\det df>0\\},$$\n\nand let $Q=Q(df)=df(\\sqrt{df^Tdf})^{-1}$ be the \northogonal polar factor of $df$; $\\sqrt{}$ is the unique symmetric positive-definite square root. $Q$ is well-defined on $U$-in particular it is defined a.e. on $\\mathbb{D}^2$, and the restriction $Q|_U$ is smooth (even real-analytic in $U \\cap \\text{int}(\\mathbb{D}^2)$). \n\n Question: Does $Q \\in W^{1,p}_{loc}(\\mathbb{D}^2,\\mathbb{R}^{4})$ for some $p \\ge 1$? \n\nEdit: For a start, I would be very happy to know if the classical derivatives of $Q$ (which exists on $U$) are in $L^1_{loc}(\\mathbb{D}^2)$; …",
+  "lean": "theorem main :\n    ∀ (f : Plane → Plane) (Q : Plane → Mat),\n      AnalyticOnNhd ℝ f disk → ContDiffOn ℝ ∞ f closedDisk →\n      (∀ᵐ z ∂volume.restrict disk, 0 < (jacobian f z).det) →\n      (∀ᵐ z ∂volume.restrict disk, IsPolarFactor (jacobian f z) (Q z)) →\n      ∃ p : ℝ, 1 ≤ p ∧ LocalSobolev p Q",
+  "solution": {
+    "problem_id": "mo-328348",
+    "handle": "Jingbei-Bai",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182189#proofs/mo-328348.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T14:38:18.366789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:59:27Z"
+}

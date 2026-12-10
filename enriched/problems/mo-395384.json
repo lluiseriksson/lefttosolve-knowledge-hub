@@ -1,0 +1,37 @@
+{
+  "id": "mo-395384",
+  "title": "Products of projective spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/395384",
+  "module": "OMAStatements.S_mo_395384",
+  "file": "statements/mo-395384.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-395384.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a question about projective spaces which is either well known or totally misconceived, and it would be nice to know which. It arose from looking at the pure state spaces on finite dimensional $C^*$-algebras, which is why it is initially written using norm one notation (with corresponding quotient by $U_1$). The idea is to relate $\\mathbb{CP}^{n+m-1}$ to a product of $\\mathbb{CP}^{n-1}$ and $\\mathbb{CP}^{m-1}$. This is of course impossible by using a cartesian product, the problem is how to modify it.\n\nWrite a nonzero vector $v\\in \\mathbb{C}^{n+m}$ with $|v|^2=1$ as $v=(u,w)$ for $u\\in \\mathbb{C}^{n}$ and $w\\in \\mathbb{C}^{m}$. There is a map $$\\mathbb{CP}^{n+m-1}\\to \\frac{\\mathbb{CP}^{n-1}\\times \\mathbb{CP}^{m-1}\\times[0,1]}{\\sim}$$ which sends $$ [(u,w)] \\mapsto \\Big[ [u/\\sqrt{|u|}],[w/\\sqrt{|w|}],|u|^2\\Big] $$\nwhere the equivalence relation $\\sim$ collapses one projective space at 0 and the other at 1 to avoid problems with zero vectors.\n\nI am hoping that this is well known (with apologies to experts in the field), and that there is an algebraic version of the construction which is better behaved (this map is certainly neither injective, as it loses the relative phase of …",
+  "lean": "theorem main : ∀ n m : ℕ,\n    ∃ φ : Projectivization ℂ (Fin (n + 1) ⊕ Fin (m + 1) → ℂ) → Quotient (collapse n m),\n      Continuous φ ∧ Function.Surjective φ ∧\n      -- the asker's formula where both parts are nonzero\n      (∀ (u : Fin (n + 1) → ℂ) (w : Fin (m + 1) → ℂ) (hu : u ≠ 0) (hw : w ≠ 0)\n          (h : Sum.elim u w ≠ 0),\n        φ (Projectivization.mk ℂ (Sum.elim u w) h) =\n          Quotient.mk (collapse n m)\n            (Projectivization.mk ℂ u hu, Projectivization.mk ℂ w hw, tt u w)) ∧\n      -- the collapsed ends\n      (∀ (u : Fin (n + 1) → ℂ) (hu : u ≠ 0) (h : Sum.elim u (0 : Fin (m + 1) → ℂ) ≠ 0)\n          (b : Projectivization ℂ (Fin (m + 1) → ℂ)),\n        φ (Projectivization.mk ℂ (Sum.elim u 0) h) =\n          Quotient.mk (collapse n m) (Projectivization.mk ℂ u hu, b, 1)) ∧\n      (∀ (w : Fin (m + 1) → ℂ) (hw : w ≠ 0) (h : Sum.elim (0 : Fin (n + 1) → ℂ) w ≠ 0)\n          (a : Projectivization ℂ (Fin (n + 1) → ℂ)),\n        φ (Projectivization.mk ℂ (Sum.elim 0 w) h) =\n          Quotient.mk (collapse n m) (a, Projectivization.mk ℂ w hw, 0)) ∧\n      -- the fibres of `φ` are exactly the orbits of the relative phase circle\n      (∀ (v v' : Fin (n + 1) ⊕ Fin (m + 1) → ℂ) (hv : v ≠ 0) (hv' : v' ≠ 0),\n        φ (Projectivization.mk ℂ v hv) = φ (Projectivization.mk ℂ v' hv') ↔\n          ∃ θ c : ℂ, ‖θ‖ = 1 ∧ c ≠ 0 ∧\n            (∀ a, v' (Sum.inl a) = c * θ * v (Sum.inl a)) ∧ (∀ b, v' (Sum.inr b) = c * v (Sum.inr b)))",
+  "solution": {
+    "problem_id": "mo-395384",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243193",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:47:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:59:35Z"
+}

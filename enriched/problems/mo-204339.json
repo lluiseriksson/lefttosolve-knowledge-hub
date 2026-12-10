@@ -1,0 +1,36 @@
+{
+  "id": "mo-204339",
+  "title": "Contraction of the maximal submodule in a Verma module",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/204339",
+  "module": "OMAStatements.S_mo_204339",
+  "file": "statements/mo-204339.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-204339.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\mathfrak{g}$ is a real semisimple Lie algebra, $\\mathfrak{g} = \\mathfrak{k} \\oplus \\mathfrak{p}$ is a Cartan decomposition, and $\\mathfrak{h}$ is a Cartan subalgebra of $\\mathfrak{k}$. Assume $\\mathfrak{g}$ and $\\mathfrak{k}$ have equal ranks, so that $\\mathfrak{h}$ is also a Cartan subalgebra of $\\mathfrak{g}$. \n\nFix $\\lambda$ in $\\mathfrak{h}^\\star$, write $M(\\lambda)$ for the Verma module of highest weight $\\lambda$, and $N(\\lambda)$ for its maximal proper submodule. Suppose $\\lambda$ is such that the quotient is finite-dimensional. \n\nNow, if $t$ is a nonzero real number, define $\\varphi_{t} \\in GL(\\mathfrak{g})$ by $\\varphi_{t}(X_{\\mathfrak{k}}+X_{\\mathfrak{p}}) = X_{\\mathfrak{k}}+ t \\cdot X_{\\mathfrak{p}}$ when $X_{\\mathfrak{k}}$ is in $\\mathfrak{k}$ and $X_{\\mathfrak{p}}$ in $\\mathfrak{p}$. Going through the definitions, $\\varphi_{t}$ induces a linear map, say $\\tilde{\\varphi}_{t}$, from $M(\\lambda)$ to itself.\n\nCould it be that $N(\\lambda)$ is $\\tilde{\\varphi}_{t}$-stable ?\n\nFor $\\mathfrak{g} = \\mathfrak{sl}(2, \\mathbb{R})$ it is if I'm not mistaken, but I do not understand the general situation at all.\n\n(For $\\mathfrak{sl}(2, \\mathbb{R})$, because there is only …",
+  "lean": "theorem main :\n    ∀ {G : Type*} [LieRing G] [LieAlgebra ℝ G] [FiniteDimensional ℝ G]\n      [LieAlgebra.IsSemisimple ℝ G] (D : CartanDecomposition G)\n      (h : LieSubalgebra ℝ D.compact) [h.IsCartanSubalgebra]\n      [(h.map D.compact.incl).IsCartanSubalgebra]\n      (direction : complexCartan (h.map D.compact.incl))\n      (regular : IsRegular _ direction)\n      (weight : Module.Dual ℂ (complexCartan (h.map D.compact.incl)))\n      (N : Submodule (Enveloping (Complexification G)) (Verma _ direction weight))\n      (maximal : IsCoatom N)\n      (finiteQuotient : FiniteDimensional ℂ (Verma _ direction weight ⧸ N))\n      (n : ℕ) (e : Fin n → Complexification G)\n      (independent : LinearIndependent ℂ e)\n      (span_eq : Submodule.span ℂ (Set.range e) =\n        Submodule.span ℂ (positiveRootVectors _ (-direction)))\n      (root_vectors : ∀ i, e i ∈ positiveRootVectors _ (-direction))\n      (t : ℝ) (ht : t ≠ 0)\n      (c : (Fin n → ℕ) →₀ ℂ),\n      c.sum (fun m a => (a • Submodule.Quotient.mk (pbwMonomial e m) :\n        Verma _ direction weight)) ∈ N →\n      c.sum (fun m a => ((a * (t : ℂ) ^ noncompactDegree D e m) •\n        Submodule.Quotient.mk (pbwMonomial e m) : Verma _ direction weight)) ∈ N",
+  "solution": {
+    "problem_id": "mo-204339",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243055",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:35:40.946114+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:59:50Z"
+}

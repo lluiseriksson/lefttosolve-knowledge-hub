@@ -1,0 +1,36 @@
+{
+  "id": "mo-307590",
+  "title": "Convolution of sheaves on R",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/307590",
+  "module": "OMAStatements.S_mo_307590",
+  "file": "statements/mo-307590.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-307590.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand a basic computation of convolution. Throughout, $R$ is the real line as a topological group and $k$ is some base field. I would like to understand the computation of the convolution\n\n$k_{(a,b)} \\star k_{[0,\\infty)}$.\n\nI believe this convolution should be $k_{[a,\\infty)}[-1]$, but I am unable to prove this.\n\nIn general, the stalk at $t \\in R$ is (by Beck-Chevalley) the compactly supported cohomology of $k_{(a,b)} \\boxtimes k_{[0,\\infty)}$ restricted to the line $\\{t_1 + t_2 = t\\} \\subset R^2$. In what follows, $A<B$ are real numbers:\n\n• When $t>b$, the stalk is $R\\Gamma_c(k_{(A,B)}) \\simeq k[-1]$, the reduced cohomology of the circle, as one is computing the compactly supported cohomology of an open interval. \n\n• When $a<t\\leq b$, the stalk is $R\\Gamma_c(k_{[A,B)})$. By the short exact sequence $k_{(-\\infty,A)} \\to k_{(-\\infty,B)} \\to k_{[A,B)}$, the stalk is thus zero. (The map $k_{(-\\infty,A)} \\to k_{(-\\infty,B)}$ induces an isomorphism on compactly supported cohomology.)\n\n• When $t=a$, the stalk is the compactly supported cohomology of $R$ with respect to a skyscraper sheaf. The skyscraper sheaf is flabby, so we conclude that the stalk at $t=0$ is a …",
+  "lean": "theorem main : ∀ (k : Type u) [Field k] (a b : ℝ), a < b →\n    Nonempty (convolution k a b ≅\n      (DerivedCategory.singleFunctor (ModuleSheaf k realLine.{u}) 1).obj\n        (closedRaySheaf k a))",
+  "solution": {
+    "problem_id": "mo-307590",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243016",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:31:33.990743+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:00:18Z"
+}
