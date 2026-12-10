@@ -1,0 +1,36 @@
+{
+  "id": "mo-453969",
+  "title": "Asymptotic distribution of the extreme, standardized order statistics of uniform distribution?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/453969",
+  "module": "OMAStatements.S_mo_453969",
+  "file": "statements/mo-453969.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453969.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\{U_{k, n}\\}_{k=1}^n$, denote the order statistics of a sample of $n$ iid uniform $[0, 1]$ variates.\n\nNote that, marginally $U_{k, n}$ is distributed $\\mathrm{Beta}(k, n+1 -k)$.\nTherefore, let us denote the corresponding mean and variance parameters, respectively, by\n$$\n\\mu_{k, n} = \\frac{k}{n+1} \\quad \\mbox{and} \\quad \\sigma^2_{k,n} = \\frac{k (n+1 - k)}{(n+1)^2(n+2)}. \n$$\nLet us define the extreme values\n$$\nY_n = \\max_{1 \\leq k \\leq n} \\frac{U_{k, n} - \\mu_{k, n}}{\\sigma_{k, n}} \n\\quad \\mbox{and} \\quad \nZ_n = \\min_{1 \\leq k \\leq n} \\frac{U_{k, n} - \\mu_{k, n}}{\\sigma_{k, n}} \n$$\nIs it possible to derive the asymptotic distributions of $Y_n$ and $Z_n$,marginally, as $n \\to \\infty$?",
+  "lean": "theorem main : ∀ y z : ℝ,\n    Tendsto (fun n : ℕ => upperCDF n y) atTop (𝓝 0) ∧\n    Tendsto (fun n : ℕ => lowerCDF n z) atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-453969",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233412",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T07:35:03.838419+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:23:03Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-221409",
+  "title": "By replacing the Laver tables with nearly distributive fake Laver tables, can one produce algebras where the period of 1 grows fast?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/221409",
+  "module": "OMAStatements.S_mo_221409",
+  "file": "statements/mo-221409.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-221409.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am now generalizing the notion of the classical Laver table and the fake Laver table to a larger class of algebras. A sequence of algebras $(\\{1,...,2^{n}\\},*_{n})_{n\\in\\omega}$ is said to be a Laver-table like sequence if \n\n• $2^{n}*_{n}x=x$ for each $x\\in\\{1,...,2^{n}\\}$\n\n• $x*_{n}1=x+1$ for all x such that $1\\leq x<2^{n}$\n\n• $x*_{n}2^n=2^n$ for all $x$\n\n• The mapping $\\phi_{n}:(\\{1,...,2^{n+1}\\},*_{n+1})\\rightarrow(\\{1,...,2^{n}\\},*_{n})$ defined by $\\phi_{n}(x)=x$ for $1\\leq x\\leq 2^{n}$ and $\\phi_{n}(x)=x-2^{n}$ for $x>2^n$ is a homomorphism.\n\n• For each $x\\in\\{1,...,2^{n}\\}$ there is some $m$ with $m\\leq n$ so that\nthe sequence $(x*_{n}1,x*_{n}2,x*_{n}3,...,x*_{n}2^{m})$ is strictly increasing and where\n$x*_{n}y=x*_{n}(y+2^m)$ for all $y$ satisfying $1\\leq y<y+2^m\\leq 2^n$. We shall write $o(*_{n},x)$ for such an $m$. \n\nStatement 5 simply means that these the rows of the multiplication tables of these Laver like tables are periodic with a period that divides $2^n$ and the $x$-th row is an increasing sequence of numbers that begins at $x+1$ and ends at $2^n$.\n\nFor example, the classical Laver tables and the fake laver tables are both Laver-table like sequences.\n\nIf …",
+  "lean": "theorem main :\n    (∀ δ : ℝ, δ < 1 → ∀ v : ℕ, 1 ≤ v →\n      ∃ op : ℕ → ℕ → ℕ → ℕ, IsLaverFamily op ∧ (∀ n : ℕ, δ ≤ density op n) ∧\n        ∃ f : ℕ → ℕ, Nat.Primrec f ∧\n          ∀ n : ℕ, ∃ m : ℕ, n ≤ m ∧ HasRowPeriod op (f n) v m) ∧\n    (∀ δ : ℝ, δ < 1 →\n      ∃ op : ℕ → ℕ → ℕ → ℕ, IsLaverFamily op ∧\n        (∃ n : ℕ, density op n < 1) ∧ (∀ n : ℕ, δ < density op n))",
+  "solution": {
+    "problem_id": "mo-221409",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233381",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T07:28:11.943267+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:23:20Z"
+}

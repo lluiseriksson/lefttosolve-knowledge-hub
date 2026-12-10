@@ -1,0 +1,36 @@
+{
+  "id": "mo-164739",
+  "title": "What is the general form of the duality transform for the Fock space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/164739",
+  "module": "OMAStatements.S_mo_164739",
+  "file": "statements/mo-164739.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-164739.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in properties of the symmetric Fock space, looked at via the associated Wiener space. It is well known that for a Hilbert space $k$, the symmetric Fock space $$\\mathcal{F}(L^2(\\mathbb{R}_+; k))\\cong W,$$\nwhere $W$ is the Wiener space, i.e. the space associated to a Wiener process taking its values in $k$. This isomorphism is sometimes called the Wiener-Ito-Segal isomorphism or the duality transform (for reference cf. e.g. D. Nualart, The Malliavin Calculus and Related Topics). However, usually the transform is only described explicitly for exponential vectors of real valued functions via\n$$U\\varepsilon(f) \\mapsto \\exp(\\int_0^t f(s) {\\rm d}W_s -\\frac12 \\|f\\|^2).$$\n\nFrom this one can derive that the sum of the annihilation and creation operator on the Fock space corresponds to multiplication by Brownian motion on the Wiener space.\n\nMy questions are:\n\n• How does this transform work for vectors other than (real) exponentials? For example, for vectors only supported on a particular number of particles?\n\n• How can we see other multiplication operators on the Wiener space as operators on Fock space?\n\nI come from a more mathematical background - I wouldn't be surprised if …",
+  "lean": "theorem main : ∀ {Ω H : Type*} [MeasurableSpace Ω] [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n    (P : Measure Ω) (W : H → Ω → ℝ), IsGaussianProcess W P →\n    (∀ h, ∫ ω, W h ω ∂P = 0) →\n    (∀ h g, ∫ ω, W h ω * W g ω ∂P = inner ℝ h g) →\n    ∀ (h g : H), ‖h‖ = 1 → ‖g‖ = 1 → ∀ n m : ℕ,\n      ∫ ω, aeval (W h ω) (hermite n) * aeval (W g ω) (hermite m) ∂P\n        = if n = m then (n.factorial : ℝ) * (inner ℝ h g) ^ n else 0",
+  "solution": {
+    "problem_id": "mo-164739",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233355",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T07:28:19.180293+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:23:11Z"
+}

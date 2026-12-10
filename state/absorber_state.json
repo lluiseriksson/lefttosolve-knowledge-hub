@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 570,
-  "last_cycle_utc": "2026-12-10T05:12:33Z",
-  "last_total_solved": 54118,
+  "cycles_run": 571,
+  "last_cycle_utc": "2026-12-10T05:27:46Z",
+  "last_total_solved": 54124,
   "last_by_outcome": {
     "open": 3093,
     "pending": 18569,
     "misstated": 1927,
     "known": 8639,
     "warmup": 82,
-    "step": 21808
+    "step": 21814
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -9689,6 +9689,9 @@
     "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H2.R2.H1",
     "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H2.R2.H2",
     "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H2.R2.H3",
+    "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H2.R3.H1",
+    "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H2.R3.H2",
+    "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H2.R3.H3",
     "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H2.R1.H1.R2.H1",
     "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H2.R1.H1.R2.H2",
     "Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H2.R1.H1.R2.H3",
@@ -13638,6 +13641,7 @@
     "Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R2.H2.R1.H2",
     "Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H1",
     "Erdos64.erdos_64.R1.H1.R1.H1.R2.H2.R1.H2",
+    "Erdos64.erdos_64.R1.H1.R1.H2.R1.H1.R1.H2",
     "Erdos64.erdos_64.R1.H1.R1.H2.R1.H1.R2.H2",
     "Erdos64.erdos_64.R1.H1.R1.H2.R1.H1.R3.H2",
     "Erdos64.erdos_64.R1.H1.R1.H2.R2.H1",
@@ -17288,6 +17292,7 @@
     "OeisA2326.conjecture2.R1.H1",
     "OeisA2326.conjecture2.R1.H2.R1.H1",
     "OeisA2326.conjecture2.R2.H1",
+    "OeisA2326.conjecture2.R2.H2.R1.H1",
     "OeisA2326.conjecture2.R3.H1",
     "OeisA232616.conjecture_1",
     "OeisA232616.conjecture_2.R1.H2",
@@ -41140,6 +41145,7 @@
     "oeis-a103274.R1.H2.R1.H1",
     "oeis-a103287",
     "oeis-a103290",
+    "oeis-a103469.R1.H1",
     "oeis-a103513.R1.H1",
     "oeis-a103528",
     "oeis-a103573",
@@ -54634,21 +54640,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 471,
-      "utc": "2026-12-08T10:51:35Z",
-      "total_solved": 50390,
-      "new_absorbed": 0,
-      "enriched_now": 15,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 16772,
-        "misstated": 1927,
-        "known": 8495,
-        "warmup": 82,
-        "step": 20021
-      }
-    },
-    {
       "cycle": 472,
       "utc": "2026-12-08T11:04:56Z",
       "total_solved": 50387,
@@ -56131,6 +56122,21 @@
         "known": 8639,
         "warmup": 82,
         "step": 21808
+      }
+    },
+    {
+      "cycle": 571,
+      "utc": "2026-12-10T05:27:46Z",
+      "total_solved": 54124,
+      "new_absorbed": 6,
+      "enriched_now": 21,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 18569,
+        "misstated": 1927,
+        "known": 8639,
+        "warmup": 82,
+        "step": 21814
       }
     }
   ]

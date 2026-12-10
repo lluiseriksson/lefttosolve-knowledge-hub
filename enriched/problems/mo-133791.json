@@ -1,0 +1,36 @@
+{
+  "id": "mo-133791",
+  "title": "Intersection of localization with finitely generated subalgebra of fraction field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/133791",
+  "module": "OMAStatements.S_mo_133791",
+  "file": "statements/mo-133791.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-133791.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a (commutative) noetherian integral domain. Let $I$ be a prime ideal of $R$. Let $S$ be a finitely generated $R$-subalgebra of $\\mathrm{Frac}(R)$.\n\n• Is $S \\cap R_I$ necessarily finitely generated as an $R$-algebra?\n\n• If not, is the image of $S \\cap R_I$ in $R_I/IR_I = \\mathrm{Frac}(R/I)$ finitely generated as an $R/I$-algebra?\n\n• If not, what if $R$ is not just noetherian but excellent (e.g., a finitely generated algebra over a field)?",
+  "lean": "theorem main :\n    IsNoetherianRing R ∧ Algebra.FiniteType ℚ R ∧\n    ∃ (I : Ideal R) (hI : I.IsPrime) (S : Subalgebra R (FractionRing R)),\n      letI := hI\n      let T := S.comap (localEmbedding (A := R) I)\n      S.FG ∧ ¬ T.FG ∧ ¬ residueFG (A := R) I T",
+  "solution": {
+    "problem_id": "mo-133791",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233114",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T07:20:40.268698+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:23:26Z"
+}

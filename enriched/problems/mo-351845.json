@@ -1,0 +1,37 @@
+{
+  "id": "mo-351845",
+  "title": "Which plane curves can be harmonically parametrized?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/351845",
+  "module": "OMAStatements.S_mo_351845",
+  "file": "statements/mo-351845.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-351845.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this question, a “(closed oriented plane) curve” $\\Gamma$ will mean a continuous map $f \\colon \\mathbb{U} \\to \\mathbb{C}$ where $\\mathbb{U} := \\{z\\in\\mathbb{C} : |z|=1\\}$ is the unit circle, modulo right-composition by orientation-preserving homeomorphisms $\\varphi\\colon\\mathbb{U}\\to\\mathbb{U}$. Any such $f$ (i.e. any of the $f\\circ\\varphi$ defining the curve) will be called a “parametrization” of the curve $\\Gamma$.\n\nI'm willing to add any reasonable regularity conditions on $\\Gamma$ if they help in answering the question, e.g., piecewise $C^1$ or even $C^\\infty$.\n\nSay that a curve $\\Gamma$ is harmonically parametrizable iff it admits a parametrization $f \\colon \\mathbb{U} \\to \\mathbb{C}$ (see above) such that the Fourier coefficients $(c_k(f))_{k\\in\\mathbb{Z}}$ of $f$ are zero for all $k<0$: this then allows us to see $f$ as the restriction to $\\mathbb{U} = \\partial\\Delta$ of a continuous function $F$ on the closed unit disk $\\overline{\\Delta}$ that is holomorphic on the open unit disk $\\Delta$ (namely, $F$ is the Poisson integral of $f$, or equivalently $F(z) = \\sum_{k=0}^{+\\infty} c_k z^k$; see also this question).\n\nMore generally, if $k_0\\in\\mathbb{Z}$ say that $\\Gamma$ is …",
+  "lean": "theorem main :\n    (∀ (k₀ : ℤ) (f : Circle → ℂ), 0 ≤ k₀ → Continuous f →\n      (∃ a b : ℂ, ∀ z, ∃ t : ℝ, f z = a + t * b) → IsHarm k₀ f → ∃ c : ℂ, ∀ z, f z = c) ∧\n    (IsHarm (-1) (fun z : Circle => ((z : ℂ).re : ℂ)) ∧\n      ¬ ∃ c : ℂ, ∀ z : Circle, (((z : ℂ).re : ℂ)) = c)",
+  "solution": {
+    "problem_id": "mo-351845",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233455",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T07:35:03.353252+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:23:05Z"
+}

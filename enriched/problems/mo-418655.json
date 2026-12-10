@@ -1,0 +1,36 @@
+{
+  "id": "mo-418655",
+  "title": "Different definition of Cox rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/418655",
+  "module": "OMAStatements.S_mo_418655",
+  "file": "statements/mo-418655.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418655.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definition: Let $X$ be a normal projective variety with finitely generated Picard group. Define the Cox ring of $X$ as the multisection ring $$\\text{Cox}(X)=\\bigoplus_{(m_1,\\ldots,m_k)\\in \\mathbb{N}^k} \\text{H}^0(X,m_1L_1+\\ldots+m_kL_k),$$\nwhere $L_1,\\ldots,L_k$ are a basis of $\\text{Pic}(X)_{\\mathbb{Q}}$ and whose affine hull contains $\\overline{\\text{Eff}(X)}$.\n\nThis is the Hu-Keel defintion of Cox ring, and I would like to understand why the second extra property is required, since by looking at the literature it looks like there are very few cases in which this condition is asked, and there is no explanation to that. In particular, these are my doubts:\n\n• Why do they add this condition: I know it's vague, and it is a definition so it is not correct or wrong a priori, but for istance can we always find such a basis?\n\n• What do they mean by affine hull: I suspect they mean the convex hull, but these are two different notions.\n\nI apologize in advance for this low-level (and probably not research-oriented) question, I've asked the same question on MSE without receving an proper answer (I've then deleted since they were equal, and here there are some comments), thus I understand if …",
+  "lean": "theorem main : ∀ (k : ℕ) (C : Set (Fin k → ℝ)), IsClosed C → Convex ℝ C →\n    (∀ c : ℝ, 0 ≤ c → ∀ x ∈ C, c • x ∈ C) → (∀ x, x ∈ C → -x ∈ C → x = 0) →\n    ∃ b : Fin k → (Fin k → ℝ), LinearIndependent ℝ b ∧ (∀ i j, ∃ q : ℚ, b i j = q) ∧\n      ∀ x ∈ C, ∃ c : Fin k → ℝ, (∀ i, 0 ≤ c i) ∧ x = ∑ i, c i • b i",
+  "solution": {
+    "problem_id": "mo-418655",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233350",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T07:28:17.133458+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:23:15Z"
+}

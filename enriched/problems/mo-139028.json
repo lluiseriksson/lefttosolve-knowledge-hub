@@ -1,0 +1,36 @@
+{
+  "id": "mo-139028",
+  "title": "Can I conclude that a morphism of vector bundles is zero if it is so fiberwise?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/139028",
+  "module": "OMAStatements.S_mo_139028",
+  "file": "statements/mo-139028.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-139028.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f: X \\rightarrow Y$ be a flat morphism of locally noetherian schemes and $\\varphi: \\mathcal U \\rightarrow \\mathcal V$ a map of vector bundles (locally free sheaves of finite rank) on $X$.\n\nI want to test when $\\varphi$ is the zero map. What I have is the following information:\n\nFor each point $y \\in Y$ the induced map\n\n$\\varphi_{|X_y}:\\mathcal U_{|X_y} \\rightarrow \\mathcal V_{|X_y}$\n\nis zero. Here, $X_y$ denotes the scheme-theoretic fiber of $y$, and the notation $(.)_{|X_y}$ means that one takes pullback along the natural map $X_y\\rightarrow X$.\n\nIs this information sufficient to conclude that $\\varphi =0$ ?\nIf not, are there additional assumptions on the schemes or on $f$ that would imply the vanishing of $\\varphi$ ?\n\nNote that I do not want to assume that the cokernel of $\\varphi$ is locally free. If necessary we may assume $X$ as reduced.\n\nMaybe to consider the special case $Y=X$ and $f=id$ can also be enlightening.\n\nAny helpful comment on this would be highly appreciated.",
+  "lean": "theorem main :\n    (∀ (S R P Q : Type) [CommRing S] [CommRing R] [Algebra S R]\n      [IsNoetherianRing S] [IsNoetherianRing R] [Module.Flat S R] [IsReduced R]\n      [AddCommGroup P] [Module R P] [Module S P] [IsScalarTower S R P]\n      [Module.Finite R P] [Module.Projective R P]\n      [AddCommGroup Q] [Module R Q] [Module S Q] [IsScalarTower S R Q]\n      [Module.Finite R Q] [Module.Projective R Q]\n      (φ : P →ₗ[R] Q), FiberVanishes S R P Q φ → φ = 0) ∧\n    (∀ (R : Type) [CommRing R] [IsNoetherianRing R], ¬ IsReduced R →\n      ∃ φ : R →ₗ[R] R, FiberVanishes R R R R φ ∧ φ ≠ 0)",
+  "solution": {
+    "problem_id": "mo-139028",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233456",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T07:35:03.170428+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:23:07Z"
+}

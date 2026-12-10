@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-10T05:12:33Z` (Cycle #570). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-10T05:27:45Z` (Cycle #571). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (7343 enriched items)
+## Domain: `algebra_complexity_coding_info` (7353 enriched items)
 
 - **`mo-191665`** (`pending` / `disproof`, 2026-12-10) — Bounded functions dense in Sobolev Spaces
   - Repos: `differential-spectral-isoperimetric-geometry`, `functional-operator-fredholm-geometry`, `special-function-complete-monotonicity-geometry`, `noncommutative-trace-operator-mean-geometry` | Detail: `enriched/problems/mo-191665.json`
@@ -64,7 +64,7 @@ Updated `2026-12-10T05:12:33Z` (Cycle #570). Each entry includes the Lean 4 theo
   - Repos: `coding-discrete-information-geometry`, `convex-body-affine-volume-geometry`, `convex-variational-ball-geometry`, `discrete-integral-hardy-carleman-hilbert-opial-geometry` | Detail: `enriched/problems/mo-426077.json`
   - Lean: `theorem main :     ∃ ω : Ultrafilter ℕ, ((ω : Filter ℕ) ≤ Filter.cofinite) ∧       (∀ (M : Type u) [MetricSpace M],         ∃ f : Ultrapower ω (Ultrapower ω M) → Ultrapower ω M,   `
 
-## Domain: `analytic_number_theory_arithmetic` (4220 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (4224 enriched items)
 
 - **`mo-244375`** (`pending` / `proof`, 2026-12-10) — Galois categories and the connected components functor
   - Repos: `cyclotomic-galois-equiangular-lines`, `lovasz-theta-triangle-free-thresholds`, `recht-re-upper-threshold-m6-bargmann-galois-fourier`, `heilmann-lieb-finite-free-commutators` | Detail: `enriched/problems/mo-244375.json`
@@ -120,8 +120,18 @@ Updated `2026-12-10T05:12:33Z` (Cycle #570). Each entry includes the Lean 4 theo
 - **`Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R3.H1.R2.H1.R3.H2`** (`step` / `proof`, 2026-12-10) — Step H2 of Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R3.H1.R2.H1
   - Repos: `odd-approximate-hadamard-lfunc`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R3.H1.R2.H1.R3.H2.json`
 
-## Domain: `erdos_combinatorics_graphs` (2882 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2889 enriched items)
 
+- **`oeis-a103469.R1.H1`** (`step` / `proof`, 2026-12-10) — Step H1 of A103469: Number of polyominoes consisting of 3 regular unit n-gons.
+  - Repos: `biased-graph-lorentzian-wall-chasm`, `graph-operator-snf-duality-v2`, `psd-graph-positivity-clifford-chasm`, `spectral-graph-extremal-geometry` | Detail: `enriched/problems/oeis-a103469.R1.H1.json`
+- **`Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H2.R3.H1`** (`step` / `proof`, 2026-12-10) — Step H1 of Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H2
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1033-triangle-degree-sum`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H2.R3.H1.json`
+- **`Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H2.R3.H2`** (`step` / `proof`, 2026-12-10) — Step H2 of Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H2
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1033-triangle-degree-sum`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H2.R3.H2.json`
+- **`Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H2.R3.H3`** (`step` / `proof`, 2026-12-10) — Step H3 of Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H2
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1033-triangle-degree-sum`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H2.R3.H3.json`
+- **`Erdos64.erdos_64.R1.H1.R1.H2.R1.H1.R1.H2`** (`step` / `proof`, 2026-12-10) — Step H2 of Erdos64.erdos_64.R1.H1.R1.H2.R1.H1
+  - Repos: `erdos-1033-triangle-degree-sum`, `erdos-1-sum-distinct-n9`, `erdos-911-size-ramsey-barriers`, `jsp-000656-list-chromatic-random` | Detail: `enriched/problems/Erdos64.erdos_64.R1.H1.R1.H2.R1.H1.R1.H2.json`
 - **`Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2`** (`step` / `proof`, 2026-12-10) — Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3
   - Repos: `erdos-107-happy-ending-chirotope-barriers`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.json`
 - **`mo-425944.R1.H1`** (`step` / `proof`, 2026-12-10) — Step H1 of Tiling with triangles with same Steiner ellipses
@@ -157,21 +167,8 @@ Updated `2026-12-10T05:12:33Z` (Cycle #570). Each entry includes the Lean 4 theo
   - Repos: `odd-approximate-hadamard-lfunc`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H2.R1.H2.R2.H3.json`
 - **`Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R3.H1.R2.H1.R3.H2`** (`step` / `proof`, 2026-12-10) — Step H2 of Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R3.H1.R2.H1
   - Repos: `odd-approximate-hadamard-lfunc`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R3.H1.R2.H1.R3.H2.json`
-- **`Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R4.H2.R3.H2`** (`step` / `proof`, 2026-12-10) — Step H2 of Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R4.H2
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-107-happy-ending-chirotope-barriers` | Detail: `enriched/problems/Erdos1052.erdos_1052.R3.H2.R1.H2.R1.H2.R4.H2.R3.H2.json`
-- **`Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R2.H2.R1.H2.R1.H2.R2.H2`** (`step` / `proof`, 2026-12-10) — Step H2 of Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R2.H2.R1.H2.R1.H2
-  - Repos: `jsp-000853-set-mappings`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos101.erdos_101.R3.H2.R2.H2.R3.H2.R2.H2.R1.H2.R1.H2.R2.H2.json`
-- **`opg-extremal-4-neighbour-bootstrap-percolation-in-the-hypercube`** (`pending` / `proof`, 2026-12-10) — Extremal $4$-Neighbour Bootstrap Percolation in the Hypercube
-  - Repos: `spectral-graph-extremal-geometry`, `extremal-polynomial-approximation-geometry`, `hypercube-affine-statistics-infimum`, `hypercube-birkhoff-gap-v3` | Detail: `enriched/problems/opg-extremal-4-neighbour-bootstrap-percolation-in-the-hypercube.json`
-  - Lean: `theorem main :     ∀ d : ℕ, 4 ≤ d → d ≠ 5 →       m (hypercube d) 4 = (d * (d ^ 2 + 3 * d + 14) + 23) / 24 + 1`
-  - **Open reduction steps remaining (7):** `opg-extremal-4-neighbour-bootstrap-percolation-in-the-hypercube.R2.H1, opg-extremal-4-neighbour-bootstrap-percolation-in-the-hypercube.R2.H2, opg-extremal-4-neighbour-bootstrap-percolation-in-the-hypercube.R2.H3, opg-extremal-4-neighbour-bootstrap-percolation-in-the-hypercube.R2.H4, opg-extremal-4-neighbour-bootstrap-percolation-in-the-hypercube.R1.H1`
-- **`mo-426874`** (`pending` / `proof`, 2026-12-10) — Multiple integral with diagonal constraint (short-range)
-  - Repos: `harmonic-uncertainty-frame-geometry`, `hypercube-birkhoff-gap-v3`, `hypercube-generalized-turan-q4`, `hypercube-statistics-q5` | Detail: `enriched/problems/mo-426874.json`
-  - Lean: `theorem main :     ∀ c K : ℝ≥0, ∃ n : ℕ, 2 ≤ n ∧       ENNReal.ofReal ((K : ℝ) * (c : ℝ) ^ n) <         diagonalIntegral n (1 / 8) (1 / 2) (1 / 2)`
-- **`Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R3.H1.R1.H2.R1.H4`** (`step` / `proof`, 2026-12-10) — Step H4 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R3.H1.R1.H2
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-107-happy-ending-chirotope-barriers` | Detail: `enriched/problems/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.R1.H3.R3.H1.R1.H2.R1.H4.json`
 
-## Domain: `general` (2591 enriched items)
+## Domain: `general` (2594 enriched items)
 
 - **`arxiv-2307.00440`** (`pending` / `proof`, 2026-12-10) — Friezes over $\mathbb Z[\sqrt{2}]$
   - Repos: `conditional-maintenance-work-v2`, `conway-golay-srg-complement-quantum-antidistinguishability`, `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `exact-apollonian-descartes-soddy-ptolemy-casey-inversive-geometry` | Detail: `enriched/problems/arxiv-2307.00440.json`
@@ -232,7 +229,7 @@ Updated `2026-12-10T05:12:33Z` (Cycle #570). Each entry includes the Lean 4 theo
   - Repos: `affine-subspace-even-quadratic`, `iterated-sum-product-dimension-v2`, `jsp-000853-set-mappings`, `noncommutative-trace-operator-mean-geometry` | Detail: `enriched/problems/mo-462635.json`
   - Lean: `theorem main : ∀ (c : ℝ), 0 < c →     (∀ x : ℝ, value c x = fullStep c (value c) x ∧       value c x ≤ explicitBound c x ∧ explicitBound c x < ∞) ∧     (∀ x : ℝ, 1 < |x| → ∃ μ : ℝ,`
 
-## Domain: `spectral_matrix_operator_pde` (4368 enriched items)
+## Domain: `spectral_matrix_operator_pde` (4370 enriched items)
 
 - **`mo-191665`** (`pending` / `disproof`, 2026-12-10) — Bounded functions dense in Sobolev Spaces
   - Repos: `differential-spectral-isoperimetric-geometry`, `functional-operator-fredholm-geometry`, `special-function-complete-monotonicity-geometry`, `noncommutative-trace-operator-mean-geometry` | Detail: `enriched/problems/mo-191665.json`

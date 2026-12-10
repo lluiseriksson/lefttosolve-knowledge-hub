@@ -1,0 +1,37 @@
+{
+  "id": "mo-227710",
+  "title": "Generator of a $\\bigoplus_{n=0}^\\infty \\mathbb{Z}/2\\mathbb{Z}$-action",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/227710",
+  "module": "OMAStatements.S_mo_227710",
+  "file": "statements/mo-227710.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-227710.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T$ be a measure-preserving action of a group $G$ on a Lebesgue space $X$. That means that $T$ associates an automorphism (i.e. an invertible measure-preserving transformation) $T^g$ of $X$ to every $g \\in G$, and the map $g \\mapsto T^g$ is a group homomorphism from $G$ to the group of automorphisms of $X$. \n\nGiven a finite or countable partition $P=\\{B_i\\}_{i \\in A}$ of $X$, denote by $P(x) \\in A$ the index $i$ of the block $B_i$ to which a point $x \\in X$ belongs. This provides a map $\\phi\\colon X \\to A^G$ by defining $\\phi(x)$ to be the function $f_x\\colon G \\to A$, $g \\mapsto P(T^g x)$. The set $A^G$ is equipped with the product topology and the Borel $\\sigma$-algebra, and the map $\\phi$ carries the probability measure $\\mu$ on $X$ to a probability measure $\\nu$ on $A^G$. \n\nNow assume $G$ is countable, hence $A^G$ is a Lebesgue space. \nSay that $P$ is a generating partition if the map $\\phi$ is an isomorphism of Lebesgue spaces. This is equivalent to require that the $\\sigma$-algebra $\\bigvee_{g \\in G} \\sigma(T^g P)$ is the full $\\sigma$-algebra on $X$, up to negligible sets. \n\nWhen $G=\\bigoplus_{n=0}^\\infty \\mathbb{Z}/2\\mathbb{Z}$ and the action is ergodic (i.e. $\\mu(T^gB …",
+  "lean": "theorem main : ∀ (X : Type) [MeasurableSpace X] [StandardBorelSpace X]\n    (μ : Measure X) [IsProbabilityMeasure μ] (T : Finset ℕ → X → X),\n    (∀ x, T ∅ x = x) →\n    (∀ g h x, T (g ∆ h) x = T g (T h x)) →\n    (∀ g, MeasurePreserving (T g) μ μ) →\n    (∀ᵐ x ∂μ, Function.Injective (fun g => T g x)) →\n    (∀ A : Set X, MeasurableSet A → (∀ g, T g ⁻¹' A =ᵐ[μ] A) →\n      μ A = 0 ∨ μ A = 1) →\n    ∃ P : X → ℕ, Measurable P ∧ ∃ S : Set X, MeasurableSet S ∧ μ Sᶜ = 0 ∧\n      S.InjOn (fun x g => P (T g x))",
+  "solution": {
+    "problem_id": "mo-227710",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233348",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T07:28:19.3727+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:23:10Z"
+}

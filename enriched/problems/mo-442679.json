@@ -1,0 +1,37 @@
+{
+  "id": "mo-442679",
+  "title": "Automatic complete boundedness for bilinear and multilinear maps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/442679",
+  "module": "OMAStatements.S_mo_442679",
+  "file": "statements/mo-442679.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-442679.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\cb}{\\mathrm{cb}}$Let $T : X \\rightarrow Y$ be a bounded linear map between Banach spaces. We have the following results concerning automatic complete boundedness:\n\n• $\\|T : X \\rightarrow \\min(Y)\\|_{\\cb} = \\|T\\|$, no matter the operator space structure on $X$.\n\n• In particular, $\\|T : \\min(X) \\rightarrow \\min(Y)\\|_{\\cb} = \\|T\\|$.\n\n• $\\|T : \\max(X) \\rightarrow Y\\|_{\\cb} = \\|T\\|$, no matter the operator space structure on $Y$.\n\n• In particular, $\\|T : \\max(X) \\rightarrow \\max(Y)\\|_{\\cb} = \\|T\\|$.\n\nLet $T : X_1 \\times \\cdots \\times X_n \\rightarrow Y$ be a multilinear map between Banach spaces. Let us consider the notion of complete boundedness associated to the Haagerup tensor product (in the book Operator Spaces, by Effros and Ruan, this notion is called multiplicative boundedness).\n\nI am curious about whether we have versions of 1, 2, 3, and 4 in that situation. I already know we cannot have 1: consider the map $T : \\ell_2 \\times \\ell_2 \\rightarrow \\mathbb{C}$ given by $T(x, y) = \\langle x, \\overline{y}\\rangle$. Then the corresponding linear map $\\tilde{T} : C \\otimes_h R \\rightarrow \\mathbb{C}$ cannot be completely bounded, since $C \\otimes_h R = S_{\\infty}$.\n\nWhat …",
+  "lean": "theorem main : ∃ k, Automatic k false ∨ Automatic k true",
+  "solution": {
+    "problem_id": "mo-442679",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233443",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T07:35:03.134433+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:23:09Z"
+}
