@@ -1,0 +1,36 @@
+{
+  "id": "mo-285569",
+  "title": "Local vs global homogeneity of topological spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/285569",
+  "module": "OMAStatements.S_mo_285569",
+  "file": "statements/mo-285569.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-285569.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in the relation between global and local homogeneity of topological spaces. On one extreme we have rigid spaces, i.e., topological spaces with trivial homeomorphism group.\n\nQuestion. Does there exist a rigid topological space $X$ such that any two points $x,y\\in X$ have homeomorphic neighborhoods $O_x,O_y$ (and moreover a homeomorphism $h:O_x\\to O_y$ can be chosen so that $h(x)=y$)?",
+  "lean": "theorem main :\n    ∃ (X : Type) (_ : TopologicalSpace X),\n      Nontrivial X ∧ IsRigid X ∧ LocallyHomogeneous X",
+  "solution": {
+    "problem_id": "mo-285569",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242297",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:40:43.087499+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:51:37Z"
+}

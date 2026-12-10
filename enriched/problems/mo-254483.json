@@ -1,0 +1,36 @@
+{
+  "id": "mo-254483",
+  "title": "Quasiprimes in arithmetic progressions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/254483",
+  "module": "OMAStatements.S_mo_254483",
+  "file": "statements/mo-254483.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-254483.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let\n\n$$\\Lambda_z(n) = \\sum_{d|n, d>z} \\mu(d) \\log(d/z).$$\n\nAs S. Graham proved in 1978,\n\n$$\\sum_{n\\leq x} |\\Lambda_z(n)|^2 \\sim x \\log(x/z).$$\n\nprovided $x\\geq z$.\n\nWe also know that, by the large sieve or Brun-Titchmarsh,\n\n$$\\sum_{a mod q} \\left|\\mathop{\\sum_{n\\leq x}}_{n\\equiv a \\mod q} \\Lambda(n)\\right|^2$$\n\nis at most about $2 x^2/q$.\n\nQuestion: can one bound\n\n$$\\sum_{a mod q} \\left|\\mathop{\\sum_{n\\leq x}}_{n\\equiv a \\mod q} \\Lambda_z(n)\\right|^2$$\n\nby at most about a constant times $x^2/q$?\n\n(Of course one can bound it by $x^2 \\log(x/z)/q$, by Graham's 1978 bound plus Cauchy-Schwarz. The better bound $x^2/q$ is easy for $q$ and $z$ small. I am interested in seeing a proof that works for $x/q\\leq z\\leq x$.)",
+  "lean": "theorem main :\n    ∃ C : ℝ, 0 < C ∧ ∃ X0 : ℝ, ∀ (x : ℝ) (q : ℕ) (z : ℝ),\n      X0 ≤ x → 0 < x → 0 < q → x / (q : ℝ) ≤ z → z ≤ x →\n      residueMomentAtReal x q z ≤ C * x ^ 2 / (q : ℝ)",
+  "solution": {
+    "problem_id": "mo-254483",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242253",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T12:35:01.810969+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:51:34Z"
+}

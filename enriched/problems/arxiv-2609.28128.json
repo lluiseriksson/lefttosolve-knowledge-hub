@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.28128",
+  "title": "Inverse knapsack at two capacities: which pairs of value-cardinality hulls are realizable?",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.28128",
+  "module": "OMAStatements.S_arxiv_2609_28128",
+  "file": "statements/arxiv-2609.28128.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.28128.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Exact finite certificates establish agreement of the scalar and witness conditions on six specified domains; sufficiency of uncapped EC remains open.\n\nOne item set evaluated at two capacities $R<D$ produces two concave hulls of optimal value against cardinality. We ask which prescribed pairs arise. Exchange arguments give a necessary system on vertex witnesses, exchange closure (EC), whose scalar consequences form the linear closure. We exhibit a pair satisfying every scalar test that fails EC, so the linear closure is strictly larger already at larger terminal count three; and a globally coherent EC witness admitting no common-size representation although its target pair is realizable. Under a cardinality cap, a four-band classification of one family gives exact thresholds for cap-four realizability, uncapped realizability and the vertex-only capped closure. Pairs whose larger terminal count is at most two are characterized. Under the explicit encoding the decision problem lies in $Σ_2^p$ and is polynomial-time for fixed terminal cardinalities. Exact finite certificates establish agreement of the scalar and witness conditions on six specified domains; sufficiency of uncapped EC remains open.",
+  "lean": "theorem main : ∀ W R : Hull, W.Valid → R.Valid → (EC W R ↔ FWC W R)",
+  "solution": {
+    "problem_id": "arxiv-2609.28128",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/157464",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T12:31:49.210224+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:51:57Z"
+}

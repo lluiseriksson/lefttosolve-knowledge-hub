@@ -1,0 +1,36 @@
+{
+  "id": "mo-119973",
+  "title": "Using Lindstrom's theorem to prove Craig interpolation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/119973",
+  "module": "OMAStatements.S_mo_119973",
+  "file": "statements/mo-119973.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-119973.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "[EDIT: The theorem I call \"Beth definability\" below is apparently not generally called that (wikipedia notwithstanding; see https://math.stackexchange.com/questions/288450/two-forms-of-beths-theorem). Everything I've written below is still valid, both for the theorem actually called Beth definability and for the result I talk about, but I just want to make clear at the outset that my terminology is very nonstandard.]\n\nLindstrom's theorem is the statement that first-order logic is maximal among the class of regular logics with the compactness and downward Lowenheim-Skolem properties (for a precise statement, see e.g. Ebbinghaus/Flum's book, or \"Model-Theoretic Logics\" ed. Barwise/Feferman). I'm currently reading \"The theorems of Beth and Craig in abstract model theory. I.\" by Makowsky and Shelah. On page 216, they say - referring to Lindstrom's Theorem on the maximality of first-order logic, and similar maximality theorems - that \"most of the proofs of such maximality theorems also give a proof of Craig's theorem.\"\n\nI interpret that sentence as saying that the proof methods can be adapted to yield a proof of Craig's theorem in the appropriate logic, rather than saying that Craig …",
+  "lean": "theorem main :\n    -- (1a) EC(L) ⊆ Δ(L) and Δ(L) extends L while making all Δ(L) classes elementary\n    (∀ (V : VocSystem) (L : AbstractLogic V) (τ : V.Voc) (K : V.Str τ → Bool),\n      IsEC L (fun M => K M = true) → IsDelta L K) ∧\n    (∀ (V : VocSystem) (L : AbstractLogic V) (hreg : DeltaRegular L),\n      ExtendsBool L (deltaClosure L hreg) ∧\n      ∀ (τ : V.Voc) (K : V.Str τ → Bool),\n        IsDelta L K → IsEC (deltaClosure L hreg) (fun M => K M = true)) ∧\n    -- (1b) Craig interpolation implies Δ-interpolation\n    (∀ (V : VocSystem) (L : AbstractLogic V),\n      HasCraigInterp L → HasDeltaInterp L) ∧\n    -- (1c) Lindstrom maximality for any Δ-preserved property P implies Δ-interpolation\n    (∀ (V : VocSystem) (P : AbstractLogic V → Prop) (L : AbstractLogic V)\n        (hreg : DeltaRegular L),\n      IsLindstromMaximal P L →\n      (P L → P (deltaClosure L hreg)) →\n      HasDeltaInterp L) ∧\n    -- (2a) Positive witness: CompleteFin3Logic has both Craig and Δ-interpolation\n    (HasCraigInterp CompleteFin3Logic ∧ HasDeltaInterp CompleteFin3Logic) ∧\n    -- (2b) Sharp separation witness: GapLogic has Δ-interpolation but NOT Craig interpolation\n    (HasDeltaInterp GapLogic ∧ ¬ HasCraigInterp GapLogic)",
+  "solution": {
+    "problem_id": "mo-119973",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242298",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:40:45.731646+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:51:59Z"
+}

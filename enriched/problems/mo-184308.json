@@ -1,0 +1,37 @@
+{
+  "id": "mo-184308",
+  "title": "relations between derived categories of ind-A and A",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/184308",
+  "module": "OMAStatements.S_mo_184308",
+  "file": "statements/mo-184308.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-184308.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be an abelian category and $indA$ be its ind category. I want to know the relations between $D^b(A)$ and $D^b(indA)$. For example, I find in another question that if $A$ is thick in $indA$, then $D^b(A)$ is fully embedded in $D^b(indA)$. In particular, I wonder if under certain conditions about $A$, we can construct the triangulated category $D^b(indA)$ directly from $D^b(A)$ by just using its triangulated structure (and not using t-structure)?",
+  "lean": "theorem main :\n    (∀ (E : DerivedEmbedding) (k : ZIdx) (X Y : E.Obj0),\n       Nonempty (Equiv (E.Hom0 X (E.shift0 k Y)) (E.Hom1 (E.embed X) (E.shift1 k (E.embed Y))))) ∧\n    (∀ (T : TriangHomModel) (G C X : T.Obj),\n       InThickGen T G C → IsHomBoundedAt T G X → IsHomBoundedAt T C X) ∧\n    (∀ (T : TriangHomModel) (G₁ G₂ : T.Obj),\n       MutuallyGenerate T G₁ G₂ →\n       ∀ X : T.Obj, IsHomBoundedAt T G₁ X ↔ IsHomBoundedAt T G₂ X) ∧\n    (∀ (T : TriangHomModel) (G X : T.Obj),\n       IsHomBoundedAt T G X ↔ ∀ C : T.Obj, InThickGen T G C → IsHomBoundedAt T C X) ∧\n    (MutuallyGenerate GradedF2Derived deg0Obj deg1Obj ∧\n     (∀ X : GradedObj, IsCohomBounded X ↔ IsHomBoundedAt GradedF2Derived deg0Obj X) ∧\n     IsHomBoundedAt GradedF2Derived deg0Obj deg0Obj ∧\n     ¬ IsHomBoundedAt GradedF2Derived deg0Obj unboundedObj ∧\n     IsCohomBounded deg0Obj ∧\n     ¬ IsHomBoundedAt DualNumbersDerived deg0Obj deg0Obj)",
+  "solution": {
+    "problem_id": "mo-184308",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242325",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:40:43.375249+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:52:09Z"
+}

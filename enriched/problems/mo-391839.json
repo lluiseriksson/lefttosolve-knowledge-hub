@@ -1,0 +1,37 @@
+{
+  "id": "mo-391839",
+  "title": "Topological dimension, Hausdorff dimension, and Lipschitz mappings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/391839",
+  "module": "OMAStatements.S_mo_391839",
+  "file": "statements/mo-391839.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-391839.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I can prove the following result. Here $\\operatorname{dim} X$ stands for the topological dimension and $\\mathcal{H}^n$ denotes the Hausdorff measure.\n\nTheorem. Suppose that $f:\\mathbb{R}^n\\supset\\Omega\\to X$, $\\Omega$ open, is a Lipschitz continuous map onto a metric space $X$, $f(\\Omega)=X$. Then $\\operatorname{dim} X=n$ if and only if $\\mathcal{H}^n(X)>0$.\n\nQuestion. Is it a known result?\n\nThe following result is due to Szpilrain: If $\\mathcal{H}^{n+1}(X)=0$, then\n$\\operatorname{dim} X\\leq n$, see (see Unknown work of Nöbeling on topological/Hausdorff dimension).\nHence, the implication $\\operatorname{dim} X=n$ $\\implies$ $\\mathcal{H}^n(X)>0$ follows.\nAlso $\\mathcal{H}^{n+1}(X)=0$ (Lipschitz image of a subset of $\\mathbb{R}^n$)\nso $\\operatorname{dim} X\\leq n$ and it remains to show that if $\\mathcal{H}^n(X)>0$, then $\\operatorname{dim} X\\geq n$.\n\nMy proof of this fact is not particularly difficult (2 pages in LaTeX), but at the same time it is not elementary as it is based on the Kirchheim-Rademacher theorem (https://mathoverflow.net/a/324877/121665) and the Kirchheim area formula. On the other hand the theorem stated above sounds rather classical so I wonder if the result has …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (X : Type u) [MetricSpace X] [MeasurableSpace X] [BorelSpace X]\n      (Ω : Set (EuclideanSpace ℝ (Fin n))) (f : Ω → X) (K : NNReal),\n      IsOpen Ω → LipschitzWith K f → Function.Surjective f →\n      (smallInductiveDimension X = (n : ℕ) ↔\n        0 < MeasureTheory.Measure.hausdorffMeasure (n : ℝ) (Set.univ : Set X))",
+  "solution": {
+    "problem_id": "mo-391839",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242312",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:40:44.146947+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:51:31Z"
+}

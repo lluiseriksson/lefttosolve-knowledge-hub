@@ -1,0 +1,37 @@
+{
+  "id": "mo-428420",
+  "title": "Even and odd part of the Hochschild and cyclic homology of a super-algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/428420",
+  "module": "OMAStatements.S_mo_428420",
+  "file": "statements/mo-428420.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-428420.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a $\\mathbb Z_2$-graded $k$-algebra, where $k$ is a field of characteristic $0$. Then we know that the tensor product of $A$ with itself is also $\\mathbb Z_2$-graded by\n\n$$(A\\otimes_k A)_0:=A_0\\otimes_kA_0\\oplus A_1\\otimes_k A_1\\tag{1}\\label{1}$$\n\nand\n\n$$(A\\otimes_k A)_1:=A_0\\otimes_kA_1\\oplus A_1\\otimes_k A_0.\\tag{2}\\label{2}$$\n\nThe above $\\mathbb Z_2$-grading of the tensor product induces a $\\mathbb Z_2$-grading on the $\\mathbb Z_2$-graded Hochschild homology and on the $\\mathbb Z_2$-graded cyclic homology of $A$.\n\nIs there an explicit formula for the even and the odd part the $\\mathbb Z_2$-graded Hochschild homology $HH_n(A)$ and the $\\mathbb Z_2$-graded cyclic homology $HC_n(A)$ similar to Identities \\eqref{1} and \\eqref{2}?\n\nIn particular, I would like to understand the grading on the left- and the right-hand side of the baby example\n\\begin{gather*}\nHH_n(\\mathbb C[\\epsilon])=HH_n(\\mathbb C[\\epsilon])_0\\oplus HH_n(\\mathbb C[\\epsilon])_1=\\mathbb C\\omega_n^1\\oplus\\mathbb C\\omega_n^2,\\tag{3}\\label{3} \\\\\nHC_n(\\mathbb C[\\epsilon])=HC_n(\\mathbb C[\\epsilon])_0\\oplus HC_n(\\mathbb C[\\epsilon])_1=HC_n(\\mathbb C)\\oplus\\mathbb C,\\tag{4}\\label{4}\n\\end{gather*}\n\nwhere …",
+  "lean": "theorem main :\n    (∀ (A0 A1 B0 B1 C0 C1 : AbGrp)\n        (dIn0 : AbHom A0 B0) (dIn1 : AbHom A1 B1)\n        (dOut0 : AbHom B0 C0) (dOut1 : AbHom B1 C1),\n      Nonempty\n        (Homology (AbHom.prod dIn0 dIn1) (AbHom.prod dOut0 dOut1) ≃\n         Homology dIn0 dOut0 × Homology dIn1 dOut1)) ∧\n    (∀ (ι : Type) (deg : ι → Bool) (mul : ι → ι → ι),\n      (∀ a b, deg (mul a b) = xor (deg a) (deg b)) →\n      (∀ (pre suf : List ι) (a b : ι),\n        totalZ2Deg deg (pre ++ [mul a b] ++ suf) = totalZ2Deg deg (pre ++ [a, b] ++ suf)) ∧\n      (∀ (xs : List ι) (a : ι),\n        totalZ2Deg deg (a :: xs) = totalZ2Deg deg (xs ++ [a]))) ∧\n    ((∀ n : Nat, 1 ≤ n → dualLastFaceSign 1 n = -1) ∧\n     (∀ n : Nat, dualCyclicSign 1 n = 1) ∧\n     (∀ m : Nat,\n       omega1Parity (2 * m) = false ∧ omega2Parity (2 * m) = true ∧\n       omega1Parity (2 * m + 1) = true ∧ omega2Parity (2 * m + 1) = false) ∧\n     (∀ k : KField,\n       Nonempty (Homology (dualHHB k) (dualHHB k) ≃ k.Carrier))) ∧\n    (∀ (k : CharZeroField) (m : Nat),\n      Nonempty (HCEvenDegEvenPart k.toKField m ≃ k.Carrier) ∧\n      Nonempty (HCEvenDegOddPart k.toKField m ≃ k.Carrier) ∧\n      Nonempty (HCOddDegEvenPart k.toKField m ≃ k.Carrier) ∧\n      Nonempty (HCOddDegOddPart k.toKField m ≃ PUnit)) ∧\n    ((dualLastFaceSign 0 2 = 1 ∧ (1 : Int) + dualLastFaceSign 0 2 ≠ 0) ∧\n     (∃ (k3 : KField) (cls0 cls1 : HCOddDegOddPart k3 1),\n       k3.ofNat 3 = k3.zero ∧ cls1 ≠ cls0))",
+  "solution": {
+    "problem_id": "mo-428420",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242300",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:40:44.612967+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:51:41Z"
+}

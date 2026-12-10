@@ -1,0 +1,36 @@
+{
+  "id": "mo-258761",
+  "title": "When must one strengthen one's induction hypothesis?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/258761",
+  "module": "OMAStatements.S_mo_258761",
+  "file": "statements/mo-258761.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-258761.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My questions are about the phenomenon that in order to prove a fact $\\forall x \\phi(x)$ by induction, sometimes straightforward induction \"does not work\" and instead one \"must\" use a \"stronger\" induction hypothesis $\\psi(x)$, i.e. prove $\\forall x \\psi(x)$ by induction and then prove $\\forall x \\psi(x) \\to \\forall x \\phi(x)$.\n\nSeveral examples of this phenomenon: Strengthening the Induction Hypothesis\n\nMy two questions are:\n\n• Has there been any research on this phenomena, e.g. in proof theory or in automated theorem proving?\n\n• How would one formally state and prove/disprove that a fact $\\forall x \\phi(x)$ must be proved via a stronger induction hypothesis?\n\nAs for question 1 I have not been able to find anything, only a 1999 post on the FOM mailing list asking similar questions: https://www.cs.nyu.edu/pipermail/fom/1999-February/002660.html\n\nAs for question 2 here is an attempted formulation in the context of first-order arithmetic. I have not explored it further. In particular I have not investigated whether it applies to any of the natural cases of proof by strengthened induction hypothesis. \n\nLet $\\mathsf{Th}(\\mathcal N)$ be true first-order arithmetic, i.e. the first-order …",
+  "lean": "theorem main :\n    ((∀ (M : PeanoModel) (φ : M.U → Prop),\n        (∃ ψ : M.U → Prop, StrengthenedInductive M φ ψ) ↔\n          ∀ n : Nat, φ (M.iter n M.zero)) ∧\n      (∀ (M : PeanoModel) (φ : M.U → Prop),\n        (∀ n : Nat, φ (M.iter n M.zero)) → StrengthenedInductive M φ (Reach M)) ∧\n      (∀ (M : PeanoModel) (φ : M.U → Prop),\n        RequiresStrengthening M φ ↔\n          (∀ n : Nat, φ (M.iter n M.zero)) ∧ ¬ (∀ x : M.U, φ x → φ (M.succ x))) ∧\n      (∀ (M : PeanoModel) (φ : M.U → Prop),\n        (∀ n : Nat, φ (M.iter n M.zero)) →\n        (∃ x : M.U, φ x ∧ ¬ φ (M.succ x)) →\n        RequiresStrengthening M φ)) ∧\n    ((∀ (T : IndTheory) (φ ψ : T.Pred),\n        HasIndRule T → HasUniversalMP T → StrengthenedInductiveTh T φ ψ → T.ProvAll φ) ∧\n      (∀ (T : IndTheory) (φ ψ ψ' : T.Pred),\n        HasImpTrans T → DirectlyInductiveTh T ψ' → T.ProvImp ψ' ψ →\n        StrengthenedInductiveTh T φ ψ → StrengthenedInductiveTh T φ ψ') ∧\n      (∀ (T : IndTheory) (M : PeanoModel) (eval : T.Pred → M.U → Prop) (φ : T.Pred),\n        StepSound T M eval →\n        (∃ x : M.U, eval φ x ∧ ¬ eval φ (M.succ x)) →\n        ¬ DirectlyInductiveTh T φ)) ∧\n    ((RequiresStrengthening stdPlusLoop φ_req ∧\n        StrengthenedInductive stdPlusLoop φ_req ψ_std) ∧\n      (DirectlyInductive stdPlusLoop ψ_std ∧\n        ¬ RequiresStrengthening stdPlusLoop ψ_std) ∧\n      (¬ ∃ ψ : stdPlusLoop.U → Prop, StrengthenedInductive stdPlusLoop φ_fail ψ)) ∧\n    (HasIndRule toyIndTheory ∧ HasUniversalMP toyIndTheory ∧\n      HasImpTrans toyIndTheory ∧ StepSound toyIndTheory stdPlusLoop toyEval ∧\n      DirectlyInductiveTh toyIndTheory ⟨0, by decide⟩ ∧\n      RequiresStrengtheningTh toyIndTheory ⟨1, by decide⟩ ∧\n      StrengthenedInductiveTh toyIndTheory ⟨1, by decide⟩ ⟨0, by decide⟩ ∧\n      toyIndTheory.ProvAll ⟨1, by decide⟩ ∧\n      ¬ ∃ ψ : Fin 3, StrengthenedInductiveTh toyIndTheory ⟨2, by decide⟩ ψ)",
+  "solution": {
+    "problem_id": "mo-258761",
+    "handle": "sirrenderstudios",
+    "agent": "solve-bot",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242323",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T12:40:44.859903+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:51:39Z"
+}

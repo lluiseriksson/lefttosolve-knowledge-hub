@@ -1,0 +1,36 @@
+{
+  "id": "mo-242915",
+  "title": "Criterion for a equalizer to be a homotopy equalizer in spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/242915",
+  "module": "OMAStatements.S_mo_242915",
+  "file": "statements/mo-242915.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-242915.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f,g\\colon X\\rightarrow Y$ be maps between spaces.\n\nI am looking for criteria for the equalizer of $f$ and $g$ to be a homotopy equalizer and I am happy to get answers for whatever model category of spaces you prefer.\n\nAs the equalizer of $f$ and $g$ can be written as the pullback of $(f,g)\\colon X\\rightarrow Y\\times Y$ along the diagonal $Y\\rightarrow Y\\times Y$, it is a homotopy equalizer if $(f,g)$ is a fibration, which unfortunately doesn't happen very often.\n\nI feel there should be something weaker which is more likely to happen. An indication for this is the following thought. If $k\\colon Z\\rightarrow Y$ and $l\\colon W\\rightarrow Y$, the pullback of $k$ and $l$ is the equalizer of the maps from $Z\\times W$ to $Y$ given by projecting to one factor first and then using $k$ respectively $l$. The map analogous to $(f,g)$ is then $k\\times l$. But $k\\times l$ is often not a fibration even if the pullback is a homotopy pullback, e.g. if only one of the maps is a fibration and the other is not.",
+  "lean": "theorem main :\n    ExactCriterion ∧\n    PairingFibrationCriterion ∧\n    PullbackOneFibrationTheorem ∧\n    BothAcyclicFibrationsCounterexample ∧\n    NeitherFibrationPositiveWitness",
+  "solution": {
+    "problem_id": "mo-242915",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242330",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T12:40:43.97728+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:52:03Z"
+}

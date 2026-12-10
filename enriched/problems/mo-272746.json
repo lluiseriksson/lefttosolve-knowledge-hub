@@ -1,0 +1,36 @@
+{
+  "id": "mo-272746",
+  "title": "Equivalence of Rathjen's continuum hypothesis and another form of the CH without choice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/272746",
+  "module": "OMAStatements.S_mo_272746",
+  "file": "statements/mo-272746.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272746.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(This question is already posted on Math SE but it isn't answered, so I ask same question on this site.)\n\nThe following form of a continuum hypothesis occurs in Rathjen's paper \"Indefiniteness in semi-intuitionistic set theories: On a conjecture of Feferman\":\n\n Every non-empty subset $A$ of $\\mathbb{R}$ is a surjective image of $\\omega$ or $\\mathbb{R}$ is a surjective image of $A$. That is, $$\\forall A\\subseteq \\mathbb{R} \\exists f : (A\\neq\\varnothing \\to f : \\omega \\twoheadrightarrow A \\>\\vee\\> f: A\\twoheadrightarrow \\mathbb{R}).$$\n\nZFC can prove the Rathjen's continuum hypothesis is equivalent in following form of a continuum hypothesis:\n\n There is no set $A$ such that $\\aleph_0<|A|<2^{\\aleph_0}$\n\nbut it doesn't seem obvious it is equivalent in ZF. I believe they are not equivalent but I can't prove this. Thanks in advance. \n\n(As a consequence, I have a doubt that we can definitely say Rathjen's paper shows SCS can't prove $\\mathsf{CH\\lor\\lnot CH}$, but I don't want to go further before knowing whether two forms of the continuum hypothesis are equivalent in ZF.)\n\nAsaf notices the second form of the CH implies Rathjen's one. Here is a proof in ZF:\nAssume that $A$ is an infinite …",
+  "lean": "theorem main :\n    (Inj Nat Cantor ∧ ¬ Surj Nat Cantor ∧ ¬ Nonempty (Cantor ≃ Nat) ∧\n      Nonempty (Cantor ≃ Cantor × Cantor)) ∧\n    ((NoIntermSurjCH → RathjenCH) ∧ (EquivCH → RathjenCH)) ∧\n    ((PartitionPrincipleCantor → RathjenCH → CardCH_Inj) ∧\n      (PartitionPrincipleCantor → RathjenCH →\n        ¬ ∃ A : Cantor → Prop,\n          Inj Nat {x : Cantor // A x} ∧\n          ¬ Inj {x : Cantor // A x} Nat ∧\n          ¬ Inj Cantor {x : Cantor // A x}) ∧\n      (PartitionPrincipleCantor → CantorBernsteinCantor → (RathjenCH ↔ EquivCH))) ∧\n    ((Z4Inj z4Nat z4Triv ∧ Z4Inj z4Triv z4Nat ∧ Z4Surj z4Nat z4Triv) ∧\n      (Z4Inj z4Nat z4Interm ∧ ¬ Z4Inj z4Interm z4Nat ∧\n        Z4Surj z4Interm z4Space ∧ ¬ Z4Inj z4Space z4Interm))",
+  "solution": {
+    "problem_id": "mo-272746",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242342",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:40:44.082369+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:51:43Z"
+}

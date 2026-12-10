@@ -1,0 +1,36 @@
+{
+  "id": "mo-386995",
+  "title": "The forgetful functor from Groups to Semigroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/386995",
+  "module": "OMAStatements.S_mo_386995",
+  "file": "statements/mo-386995.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386995.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While teaching this term I found myself reminded of the fact that the \"usual\" definition of a group homomorphism is really the definition of a semigroup homomorphism, applied to semigroups that happen to be groups. By this I mean that if $G$ and $H$ are groups and $\\phi:G \\to H$ is a semigroup homomorphism, then one can deduce that $\\phi(e_G)=e_H$ and $\\phi(x^{-1})=\\phi(x)^{-1}$ for all $x\\in G$. So in particular, groups that happen to be isomorphic as semigroups are isomorphic as groups (this is actually the consequence I needed, for my own peace of mind).\n\n(Remark: this is in contrast with what happens with rings-without-identity and their homomorphisms, compared with unital rings and unital ring homomorphisms.)\n\nOn a related note: I have a vague memory of seeing something which was either on the n-category café blog, or something that John Baez linked to elsewhere, which led the reader through the proof that if $S$ is a semigroup for which each left translation $L_a: x\\mapsto ax$ and each right translation $R_a: x\\mapsto xa$ are bijective, then $S$ is actually a group. Once again this indicates that groups are not semigroups with extra data but semigroups whose binary operation …",
+  "lean": "theorem main :\n    (∀ (G H : Type*) [Group G] [Group H] (f : G →ₙ* H), f 1 = 1 ∧ ∀ x, f x⁻¹ = (f x)⁻¹) ∧\n    (∀ (S : Type*) [Semigroup S] [Nonempty S],\n      (∀ a : S, Function.Bijective (fun x => a * x)) →\n      (∀ a : S, Function.Bijective (fun x => x * a)) →\n      ∃ e : S, (∀ x, e * x = x ∧ x * e = x) ∧ ∀ x, ∃ y, x * y = e ∧ y * x = e)",
+  "solution": {
+    "problem_id": "mo-386995",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242295",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:40:44.074546+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:51:25Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-243922",
+  "title": "When is the restriction map $res:H^2(G,U(1))\\to H^2(Z_p\\times Z_p,U(1))$ not the zero map?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/243922",
+  "module": "OMAStatements.S_mo_243922",
+  "file": "statements/mo-243922.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-243922.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider $G$ to be a finite group with non-trivial Schur Multipler $H^2(G,U(1))$, where $G$ acts trivially on the circle group $U(1)$.\n\nBy Example of a Schur-nontrivial group with no abelian subgroup of the form $H\\times H$?, $G$ must have a subgroup of the form $Z_p\\times Z_p$ for some prime $p$. \n\nMy question is: under what conditions on $G$ can we guarantee that the restriction map $res_{Z_p\\times Z_p}:H^2(G,U(1))\\to H^2(Z_p\\times Z_p,U(1))$ is not the zero map for some $p$ such that $Z_p\\times Z_p\\subsetneq G$?\n\nIs this satisfied by most $G$, in some quantifiable sense?\n\nThe only way I know to approach this is using the fact that, for any Sylow p-subgroup P, $res_P$ is injective from the $p$-primary part of $H^2(G,U(1))$. But here, $Z_p\\times Z_p$ is not necessarily Sylow. So I do not know how to use this in general. I would be grateful for some guidance towards other ways to approach the problem.\n\nAs a simple counterexample, $G=Z_4\\times Z_4$ properly contains only $Z_2\\times Z_2$, onto which $res$ is the zero map.\n\nThis is likely too broad of a question, so I am also interested in limiting cases. For example, if we restrict $G$ to be abelian this should be easier, making use …",
+  "lean": "theorem main :\n    -- Part 1: Commutator pairing invariant & Z₂ × Z₂ characterization\n    (∀ (G A : AbGrp) (ω ω₁ ω₂ : Cocycle2 G.toGrp A),\n      (∀ x, commPairing ω x x = A.zero) ∧\n      (∀ x y z, commPairing ω (G.add x y) z =\n        A.add (commPairing ω x z) (commPairing ω y z)) ∧\n      (∀ x y z, commPairing ω x (G.add y z) =\n        A.add (commPairing ω x y) (commPairing ω x z)) ∧\n      (CohomEq2 G.toGrp A ω₁ ω₂ → ∀ x y, commPairing ω₁ x y = commPairing ω₂ x y)) ∧\n    (∀ (A : AbGrp), IsDivisible2 A →\n      ∀ (ω : Cocycle2 Z2xZ2 A),\n        IsCoboundary2 Z2xZ2 A ω ↔\n          commPairing ω (znGen1 2 (by decide)) (znGen2 2 (by decide)) = A.zero) ∧\n    -- Part 2: Obstruction / vanishing criterion for abelian groups\n    (∀ (G A : AbGrp) (n : Nat) (hn : 1 < n)\n      (ι : GrpHom (znSqGrp n (Nat.lt_trans Nat.zero_lt_one hn)) G.toGrp),\n      ((∃ g, G.nsmul n g = ι.fn (znGen1 n hn)) ∨\n       (∃ g, G.nsmul n g = ι.fn (znGen2 n hn))) →\n      ∀ ω : Cocycle2 G.toGrp A,\n        commPairing (resCocycle2 ι ω) (znGen1 n hn) (znGen2 n hn) = A.zero) ∧\n    (∀ (G A : AbGrp) (ι : GrpHom Z2xZ2 G.toGrp),\n      IsDivisible2 A →\n      ((∃ g, G.add g g = ι.fn (znGen1 2 (by decide))) ∨\n       (∃ g, G.add g g = ι.fn (znGen2 2 (by decide)))) →\n      ∀ ω : Cocycle2 G.toGrp A, IsCoboundary2 Z2xZ2 A (resCocycle2 ι ω)) ∧\n    -- Part 3: Retraction / direct-factor non-vanishing criterion\n    (∀ (G : Grp) (A : AbGrp) (n : Nat) (hn : 1 < n)\n      (ι : GrpHom (znSqGrp n (Nat.lt_trans Nat.zero_lt_one hn)) G)\n      (r : GrpHom G (znSqGrp n (Nat.lt_trans Nat.zero_lt_one hn))),\n      (∀ x, r.fn (ι.fn x) = x) →\n      (∃ a : A.Carrier, a ≠ A.zero ∧ A.nsmul n a = A.zero) →\n      ∃ ω : Cocycle2 G A,\n        ¬ IsCoboundary2 (znSqGrp n (Nat.lt_trans Nat.zero_lt_one hn)) A (resCocycle2 ι ω)) ∧\n    -- Part 4: Concrete MO #243922 counterexample (Z₄ × Z₄) & positive witness (Z₂ × Z₂ × Z₂)\n    (IsDivisible2 dyadicCircle ∧\n     (∃ a : dyadicCircle.Carrier, a ≠ dyadicCircle.zero ∧ dyadicCircle.add a a = dyadicCircle.zero) ∧\n     (∃ ω : Cocycle2 Z4xZ4 dyadicCircle, ¬ IsCoboundary2 Z4xZ4 dyadicCircle ω) ∧\n     (∀ (ι : GrpHom Z2xZ2 Z4xZ4) (ω : Cocycle2 Z4xZ4 dyadicCircle),\n       IsCoboundary2 Z2xZ2 dyadicCircle (resCocycle2 ι ω)) ∧\n     (∃ (ι : GrpHom Z2xZ2 Z2xZ2xZ2) (ω : Cocycle2 Z2xZ2xZ2 dyadicCircle),\n       (∀ x y, ι.fn x = ι.fn y → x = y) ∧\n       (∃ g : Z2xZ2xZ2.Carrier, ∀ x, ι.fn x ≠ g) ∧\n       ¬ IsCoboundary2 Z2xZ2 dyadicCircle (resCocycle2 ι ω)))",
+  "solution": {
+    "problem_id": "mo-243922",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242333",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:40:43.631794+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:52:07Z"
+}

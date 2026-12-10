@@ -1,0 +1,36 @@
+{
+  "id": "mo-443726",
+  "title": "A measure of non-reflexivity of Banach spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/443726",
+  "module": "OMAStatements.S_mo_443726",
+  "file": "statements/mo-443726.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-443726.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a Banach space and define\n\n$\\gamma(X)=\\sup\\{|\\lim\\limits_{n}\\lim\\limits_{m}\\langle x^{*}_{m},x_{n}\\rangle-\\lim\\limits_{m}\\lim\\limits_{n}\\langle x^{*}_{m},x_{n}\\rangle|:(x_{n})_{n}$ is a sequence in $B_{X}$, $(x^{*}_{m})_{m}$ is a sequence in $B_{X^{*}}$ and all the involved limits exist$\\}$.\n\nObviously, $\\gamma(X)=0$ if and only if $X$ is reflexive. Moreover, $\\gamma(X)\\geq 1$ for every non-reflexive space $X$. Here are some examples.\n\n• $\\gamma(c_{0})=1$ (due to A. Kryczka, S. Prus and M. Szczepanik, 2000).\n\n• $\\gamma(\\ell_{1})=2$ (due to B. Cascales, O. F. K. Kalenda, and J. Spurn'{y}, 2012). Consequently, $\\gamma(L_{1}[0,1])=\\gamma(C[0,1])=\\gamma(\\ell_{\\infty})=2$. Actually, I observe that $\\gamma(X)=2$ provided that $X$ contains a complemented subspace isomorphic to $\\ell_{1}$.\n\n• $\\gamma(\\mathcal{J})=1$, where $\\mathcal{J}$ is the James space. This is due to myself.\n\nQuestion 1. $\\gamma(X)=1$ or $2$ for every non-reflexive Banach space $X$ ?\n\nQuestion 2. For each $t\\in [1,2]$, is there a Banach space $X$ with $\\gamma(X)=t$ ?\n\nThank you !",
+  "lean": "theorem main :\n    ∀ (X : Type u) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X],\n      ¬ Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ X) →\n      gamma X = 1 ∨ gamma X = 2",
+  "solution": {
+    "problem_id": "mo-443726",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242322",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T12:40:43.791002+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:51:27Z"
+}

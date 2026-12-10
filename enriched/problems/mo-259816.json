@@ -1,0 +1,36 @@
+{
+  "id": "mo-259816",
+  "title": "Functorial description of mod-2 homology of an abelian group $A$ in terms of $A/2$ and ${}_2A.$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/259816",
+  "module": "OMAStatements.S_mo_259816",
+  "file": "statements/mo-259816.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-259816.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be an abelian group and $p$ be a prime. If $p\\ne 2,$ there is a very nice functorial description of the homology algebra $H_*(A,\\mathbb Z/p):$\n$$H_*(A,\\mathbb Z/p)\\cong \\Lambda^*(A/p)\\otimes \\Gamma^{*/2}({}_pA),$$\nwhere $\\Lambda^*$ denotes the exterior algebra, $\\Gamma^*$ denotes the divided power algebra and ${}_pA$ denotes $p$-torsion of $A$ (see Theorem 6.6 in Chapter V of Brown's \"Cohomology of groups\"). I like this isomorphism (like = it is useful for me) because\n\n1) It is functorial.\n\n2) The right part depends only on $A/p$ and ${}_pA$.\n\nThere is also such an isomorphism for $p=2$ but it is not functorial. And I do not like it because of this. \n\nFor any prime $p$ (including $p=2$) there is a short exact sequence of functors\n$$0\\longrightarrow \\Lambda^2(A/p) \\longrightarrow H_2(A,\\mathbb Z/p)\\longrightarrow {}_pA \\longrightarrow 0.$$\nI like this short exact sequence because it gives a functorial 'description' of $H_2(A,\\mathbb Z/2)$ in terms of $A/2$ and ${}_2A.$ The word 'description' here in a weak sense because it is not an isomorphism. But it is ok for me. \n\nQuestion: Is there a functorial 'description' of $H_n(A,\\mathbb Z/2)$ in terms of $A/2$ and ${}_2A$? Here …",
+  "lean": "theorem main :\n    -- (1) Universal natural maps, complex property, surjectivity, and quadratic Pontryagin law at p = 2\n    (∃ iota : ∀ (A : AbGroup), Ext2 A 2 → H2 A 2,\n      (∀ A a b, iota A (ext2Wedge 2 a b) = Quot.mk _ (pontryaginCycle 2 a b)) ∧\n      (∀ A x y, iota A (ext2Add x y) = h2Add (iota A x) (iota A y)) ∧\n      (∀ A B (f : AbHom A B) x, h2Map f (iota A x) = iota B (ext2Map f x)) ∧\n      (∀ A B (f : AbHom A B) x, torMap f (betaH2 A 2 x) = betaH2 B 2 (h2Map f x)) ∧\n      (∀ A x, betaH2 A 2 (iota A x) = torZero A 2) ∧\n      (∀ A a, betaH2 A 2 (secH2 A 2 a) = a) ∧\n      (∀ A (a b : TorSub A 2),\n        secH2 A 2 (torAdd a b) =\n          h2Add (h2Add (secH2 A 2 a) (secH2 A 2 b)) (iota A (ext2Wedge 2 a.1 b.1)))) ∧\n    -- (2) Unconditional non-functoriality obstruction at p = 2\n    ((¬ ∃ s : ∀ (A : AbGroup), TorSub A 2 → H2 A 2,\n        (∀ A a, betaH2 A 2 (s A a) = a) ∧\n        (∀ A a b, s A (torAdd a b) = h2Add (s A a) (s A b)) ∧\n        (∀ A B (f : AbHom A B) a, h2Map f (s A a) = s B (torMap f a))) ∧\n     (¬ ∃ Φ : ∀ (A : AbGroup), H2 A 2 ≃ Ext2 A 2 × TorSub A 2,\n        (∀ A x y, Φ A (h2Add x y) =\n          (ext2Add (Φ A x).1 (Φ A y).1, torAdd (Φ A x).2 (Φ A y).2)) ∧\n        (∀ A B (f : AbHom A B) x,\n          Φ B (h2Map f x) = (ext2Map f (Φ A x).1, torMap f (Φ A x).2)))) ∧\n    -- (3) Sharp contrast at odd prime p = 3: natural additive splitting for all abelian groups\n    ((∀ A a, betaH2 A 3 (secH2 A 3 a) = a) ∧\n     (∀ A (a b : TorSub A 3),\n       secH2 A 3 (torAdd a b) = h2Add (secH2 A 3 a) (secH2 A 3 b)) ∧\n     (∀ A B (f : AbHom A B) a, h2Map f (secH2 A 3 a) = secH2 B 3 (torMap f a)) ∧\n     (Quot.mk (H2Rel z3SqGroup 3)\n        (pontryaginCycle 3 (⟨1, by decide⟩, ⟨0, by decide⟩) (⟨0, by decide⟩, ⟨1, by decide⟩)) ≠\n      h2Zero z3SqGroup 3)) ∧\n    -- (4) Cartan's functorial filtration in all degrees n ≥ 0 + non-degenerate witnesses\n    ((∀ L n (x : KunnethBasis L n), cartanWeight x.1 ≤ n / 2) ∧\n     (∀ L n k, 2 * k ≤ n →\n       Nonempty (CartanGr L n k ≃\n         ExtBasis (dimMod2 L) (n - 2 * k) × GammaBasis (dimTor2 L) k)) ∧\n     (∀ L n k, n < 2 * k → CartanGr L n k → False) ∧\n     (secH2 z2Group 2 ⟨true, rfl⟩ ≠ h2Zero z2Group 2) ∧\n     (∀ x : Ext2 z2Group 2, x = ext2Zero z2Group 2) ∧\n     (Quot.mk (H2Rel v4Group 2) (pontryaginCycle 2 (true, false) (false, true)) ≠\n       h2Zero v4Group 2) ∧\n     (∀ a : TorSub z3Group 2, a.1 = z3Group.zero))",
+  "solution": {
+    "problem_id": "mo-259816",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242339",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T12:40:42.869463+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:51:50Z"
+}

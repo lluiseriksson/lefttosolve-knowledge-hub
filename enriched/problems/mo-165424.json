@@ -1,0 +1,36 @@
+{
+  "id": "mo-165424",
+  "title": "Naturality of the nullhomotopies in Waldhausen's fibration theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/165424",
+  "module": "OMAStatements.S_mo_165424",
+  "file": "statements/mo-165424.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-165424.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall Waldhausen's fibration theorem, called 'localization theorem' in Thomason-Trobaugh: if $v\\subset w\\subset \\mathcal C$ are categories of weak equivalences in a category with cofibrations $\\mathcal C$, then under some hypotheses of saturation, extension and cylinder, the inclusions yield a homotopy fibration sequence:\n\n$Kv\\mathcal C^w\\to Kv\\mathcal C\\to Kw\\mathcal C$.\n\nThe specified nullhomotopy is given as follows: there is a weak equivalence from 0 to the inclusion $\\mathcal vC^w\\to w\\mathcal C$ that thus induces a homotopy on $K$-theory (prop. 1.3.1 Waldhausen).\n\nMy question is the following. Suppose we have another $v'\\subset w'\\subset \\mathcal C'$ under the same hypotheses, and suppose we have an exact functor $F:\\mathcal C\\to \\mathcal C'$ sending $v$ to $v'$ and $w$ to $w'$. Then consider the two homotopy fibration sequences given by the theorem above; they fit into a strictly commutative ladder diagram.\n\nNow take the homotopy fiber of the second map in both homotopy fibrations. Call them $X$ and $X'$. Considering a functorial construction of homotopy fibers, we have another strictly commutative ladder diagram.\n\nConsider the induced maps $Kv\\mathcal C^w\\to X$ and …",
+  "lean": "theorem main :\n    (∀ (I : Interval) (A B C A' B' C' : PtSpace)\n        (i : PtMap A B) (j : PtMap B C) (i' : PtMap A' B') (j' : PtMap B' C')\n        (H : Nullhomotopy I i j) (H' : Nullhomotopy I i' j')\n        (L : SequenceLadder i j i' j'),\n      (∀ a, (hofibMap I L.f1 L.f2 L.comm_right).toFun (comparisonMap I i j H a) =\n            comparisonMap I i' j' H' (L.f0.toFun a)) ↔\n      (∀ a t, L.f2.toFun (H.hom a t) = H'.hom (L.f0.toFun a) t)) ∧\n    (∀ (I : Interval) (A B C A' B' C' : PtSpace)\n        (i : PtMap A B) (j : PtMap B C) (i' : PtMap A' B') (j' : PtMap B' C')\n        (L : SequenceLadder i j i' j')\n        (G : GoodwillieFactorization I i j) (G' : GoodwillieFactorization I i' j'),\n      GoodwillieLadder L G G' →\n      (∀ a t, L.f2.toFun (G.nullhomotopy.hom a t) = G'.nullhomotopy.hom (L.f0.toFun a) t) ∧\n      (∀ a, (hofibMap I L.f1 L.f2 L.comm_right).toFun (comparisonMap I i j G.nullhomotopy a) =\n            comparisonMap I i' j' G'.nullhomotopy (L.f0.toFun a))) ∧\n    (∀ (C D : ZeroCat) (F : StrictZeroFunctor C D) (X : C.Obj),\n      HEq (F.map (C.fromZero X)) (D.fromZero (F.obj X))) ∧\n    (∃ (I : Interval) (A B C A' B' C' : PtSpace)\n        (i : PtMap A B) (j : PtMap B C) (i' : PtMap A' B') (j' : PtMap B' C')\n        (L : SequenceLadder i j i' j')\n        (G : GoodwillieFactorization I i j) (G' : GoodwillieFactorization I i' j')\n        (_GL : GoodwillieLadder L G G')\n        (x1 x2 : Hofib I j')\n        (H'_alt : Nullhomotopy I i' j') (a0 : A.Carrier),\n      I.t0 ≠ I.t1 ∧\n      x1 ≠ x2 ∧\n      (∀ a, (hofibMap I L.f1 L.f2 L.comm_right).toFun (comparisonMap I i j G.nullhomotopy a) =\n            comparisonMap I i' j' G'.nullhomotopy (L.f0.toFun a)) ∧\n      ((hofibMap I L.f1 L.f2 L.comm_right).toFun (comparisonMap I i j G.nullhomotopy a0) ≠\n       comparisonMap I i' j' H'_alt (L.f0.toFun a0)))",
+  "solution": {
+    "problem_id": "mo-165424",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242320",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:40:43.855645+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:52:05Z"
+}
