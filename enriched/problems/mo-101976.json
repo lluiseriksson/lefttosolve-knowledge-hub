@@ -1,0 +1,36 @@
+{
+  "id": "mo-101976",
+  "title": "The Lefschetz hyperplane section theorem for class groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/101976",
+  "module": "OMAStatements.S_mo_101976",
+  "file": "statements/mo-101976.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-101976.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a normal projective variety over $\\mathbb{C}$ and $D \\subset X$ be a reduced ample Cartier divisor which is normal. \nThen we have a restriction homomorphism $r \\colon {\\rm Cl} X \\rightarrow {\\rm Cl} D$ and \n$r_{\\mathbb{Q}} \\colon {\\rm Cl} X \\otimes \\mathbb{Q} \\rightarrow {\\rm Cl} D \\otimes \\mathbb{Q}$. \n\nQuestion Assume that $\\dim X \\ge 3$. Is $r_{\\mathbb{Q}}$ injective? \n\nActually, I can assume that $\\dim X = 3$, $X$ and $D$ have only rational hypersurface singularities and $H^1(X, \\mathcal{O}_X) = 0 = H^2(X, \\mathcal{O}_X)$. \n\n(Added again) My tentative argument contained a gap.",
+  "lean": "theorem main :\n    ∀ (X D : Scheme) [IsIntegral X] [IsNoetherian X] [IsNoetherian D]\n      [AlgebraicGeometry.IsReduced D]\n      (s : X ⟶ Spec (CommRingCat.of ℂ)) (i : D ⟶ X),\n    IsNormalScheme X →\n    IsNormalScheme D →\n    IsAmpleEffectiveCartier s i →\n    3 ≤ topologicalKrullDim X →\n    ∀ (a a' : RationalClassGroup X) (b : RationalClassGroup D),\n      ClassRestrictsTo i a b → ClassRestrictsTo i a' b → a = a'",
+  "solution": {
+    "problem_id": "mo-101976",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/34127#proofs/mo-101976.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T23:39:03.162835+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:24:31Z"
+}

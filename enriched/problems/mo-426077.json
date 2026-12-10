@@ -1,0 +1,36 @@
+{
+  "id": "mo-426077",
+  "title": "ultrapower(ultrapower)=ultrapower",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/426077",
+  "module": "OMAStatements.S_mo_426077",
+  "file": "statements/mo-426077.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-426077.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a nonprincipal ultrafilter $\\omega$ on $\\mathbb N$ such that for any metric space $M$ there is an isometry\n$$(M^\\omega)^\\omega\\to M^\\omega?$$\n(In other words, the $\\omega$-power of $\\omega$-power of $M$ is isometric to the $\\omega$-power of $M$.)\n\nComments.\n\n• You may assume that $M$ has finite diameter, otherwise $M^\\omega$ is an $\\infty$-metric space; that is, distance between points might take infinite value.\n\n• I want to thank Will Brian for pointing to this post of Andreas Blass. It solves my problem negatively, at least if one assumes some natural condition on the isometry.",
+  "lean": "theorem main :\n    ∃ ω : Ultrafilter ℕ, ((ω : Filter ℕ) ≤ Filter.cofinite) ∧\n      (∀ (M : Type u) [MetricSpace M],\n        ∃ f : Ultrapower ω (Ultrapower ω M) → Ultrapower ω M,\n          Function.Bijective f ∧ (∀ x y, edist (f x) (f y) = edist x y))",
+  "solution": {
+    "problem_id": "mo-426077",
+    "handle": "mattdorman",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239408",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T04:18:19.314182+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:24:41Z"
+}

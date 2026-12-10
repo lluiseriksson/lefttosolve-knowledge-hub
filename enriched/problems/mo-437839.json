@@ -1,0 +1,36 @@
+{
+  "id": "mo-437839",
+  "title": "Loop-suspension of degree d map of sphere",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/437839",
+  "module": "OMAStatements.S_mo_437839",
+  "file": "statements/mo-437839.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437839.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f\\colon S^n \\rightarrow S^n$ be a basepoint preserving map of degree $d \\geq 1$. We then get an induced map $\\Omega \\Sigma(f)\\colon \\Omega \\Sigma S^n \\rightarrow \\Omega \\Sigma S^n$. There is another map $g\\colon \\Omega \\Sigma S^n \\rightarrow \\Omega \\Sigma S^n$ taking a based loop $\\gamma$ in $\\Sigma S^n$ to $\\gamma^d$, where $\\gamma^d$ uses the loop product (and thus goes around $\\gamma$ a total of $d$ times).\n\nThese maps seem pretty similar. Question: is $\\Omega \\Sigma(f)$ homotopic to $g$? Or at least is the diagram\n\n$$\\require{AMScd}\\begin{CD}\nS^n @>{f}>> S^n \\\\\n@VVV @VVV \\\\\n\\Omega \\Sigma S^n @>{g}>> \\Omega \\Sigma S^n\n\\end{CD}$$\n\ncommutative up to homotopy?",
+  "lean": "theorem main :\n    ∀ (n d : ℕ), 1 ≤ d → ∀ (f : C(Sphere n, Sphere n))\n      (hf : f (sphereBasepoint n) = sphereBasepoint n), HasDegree f d →\n      (loopedSuspension f hf).Homotopic (loopPowerMap (suspensionBasepoint (sphereBasepoint n)) d)",
+  "solution": {
+    "problem_id": "mo-437839",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/34128#proofs/mo-437839.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:39:05.059174+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:24:29Z"
+}

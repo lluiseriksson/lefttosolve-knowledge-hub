@@ -1,0 +1,36 @@
+{
+  "id": "mo-341313",
+  "title": "Which knot invariants have no known diagram-independent descriptions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/341313/which-knot-invariants-have-no-known-diagram-independent-descriptions",
+  "module": "OMAStatements.S_mo_341313",
+  "file": "statements/mo-341313.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-341313.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\n    ∀ (p n m : ℕ) (cr : Fin m → Fin n × Fin n × Fin n),\n      ∃ e : {c // IsColoring p cr c} ≃ {x // IsReflectionRep p cr x},\n        ∀ c i, (e c).1 i = DihedralGroup.sr (c.1 i)",
+  "solution": {
+    "problem_id": "mo-341313",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/38494#proofs/mo-341313.lean",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-09T23:38:44.57927+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:24:33Z"
+}

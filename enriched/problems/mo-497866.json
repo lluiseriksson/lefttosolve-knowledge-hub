@@ -1,0 +1,36 @@
+{
+  "id": "mo-497866",
+  "title": "Is pulling back vector bundles to the projective space bundle conservative and essentially injective?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/497866",
+  "module": "OMAStatements.S_mo_497866",
+  "file": "statements/mo-497866.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-497866.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "To prove the splitting principle, we often consider pulling back a vector bundle $p: E \\to M$ to the total space of the projective space bundle $q: P E \\to M$, whose fiber at $x \\in M$ is the projective space of $E_x$. This pullback process gives a functor\n\n$$ q^\\ast : \\mathsf{Vect}(M) \\to \\mathsf{Vect}(PE)$$\n\nwhere $\\mathsf{Vect}(M)$ is the category of vector bundles over $M$ and $\\mathsf{Vect}(PE)$ is the category of vector bundles over $PE$.\n\nI have a couple of questions about this functor $q^*$:\n\n• Is it conservative? That is, if we have a map of vector bundles over $M$, say $f: X \\to Y$, and $q^\\ast f: q^\\ast X \\to q^\\ast Y$ is an isomorphism, must $f$ be an isomorphism?\n\n• Is it essentially injective? That is, if $X$ and $Y$ are vector bundles over $M$, and $q^\\ast X$ and $q^\\ast Y$ are isomorphic, must $X$ and $Y$ be isomorphic as well?\n\nIt's probably worth noting that neither of these properties implies the other for an arbitrary functor, though they do under suitable conditions.\n\nIn all of the above $M$ is a paracompact Hausdorff space, I'm considering topological vector bundles, and I'm assuming the fibers of $E$ have nonzero dimension. Also, while people often pull back …",
+  "lean": "theorem main :\n    ∀ {𝕜 M : Type*} [RCLike 𝕜] [TopologicalSpace M] [ParacompactSpace M] [T2Space M]\n    (E X Y : M → Type*)\n    [∀ x, AddCommGroup (E x)] [∀ x, Module 𝕜 (E x)] [TopologicalSpace (Total E)]\n    [∀ x, AddCommGroup (X x)] [∀ x, Module 𝕜 (X x)] [TopologicalSpace (Total X)]\n    [∀ x, AddCommGroup (Y x)] [∀ x, Module 𝕜 (Y x)] [TopologicalSpace (Total Y)]\n    (hE : IsTopologicalVectorBundle 𝕜 E) (hX : IsTopologicalVectorBundle 𝕜 X)\n    (hY : IsTopologicalVectorBundle 𝕜 Y) (hEpos : ∀ x, Nontrivial (E x))\n    (f : ∀ x, X x →ₗ[𝕜] Y x) (hf : Continuous (totalMap f)),\n    IsHomeomorph (pullbackTotalMap (projectiveProjection (𝕜 := 𝕜) (E := E)) f) →\n      IsHomeomorph (totalMap f)",
+  "solution": {
+    "problem_id": "mo-497866",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/34466#proofs/mo-497866.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:37:39.73549+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:24:39Z"
+}

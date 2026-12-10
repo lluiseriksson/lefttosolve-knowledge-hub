@@ -1,0 +1,36 @@
+{
+  "id": "mo-61782",
+  "title": "what is the largest gap between rank and approximate rank",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/61782",
+  "module": "OMAStatements.S_mo_61782",
+  "file": "statements/mo-61782.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-61782.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\epsilon$-approximation rank of a matrix $M$ is the minimum rank of a real matrix $A$ which differs from $M$ at most $\\epsilon$ in each entry. Associating any function $f:X\\times Y\\rightarrow${1,-1} with a $(1,-1)$ matrix $M_f$ of size $|X|\\times |Y|$. We know the log of rank of $M_f$ is lower bound of deterministic communication complexity of $f$ and the log of approximation rank of $M_f$ is lower bound of randomized communication complexity. The largest gap between deterministic communication complexity and randomized communication complexity is exponential. So how about the largest gap between rank and approximation rank?",
+  "lean": "theorem main :\n    ∀ (m n : ℕ) (M : Matrix (Fin m) (Fin n) ℝ), (∀ i j, M i j = 1 ∨ M i j = -1) →\n      M.rank = 2 → ∀ ε : ℝ, 0 ≤ ε → ε < 1 →\n        (∀ A : Matrix (Fin m) (Fin n) ℝ, (∀ i j, |A i j - M i j| ≤ ε) → 2 ≤ A.rank) ∧\n          ∃ A : Matrix (Fin m) (Fin n) ℝ, (∀ i j, |A i j - M i j| ≤ ε) ∧ A.rank = 2",
+  "solution": {
+    "problem_id": "mo-61782",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/38047#proofs/mo-61782.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T23:37:57.474758+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:24:35Z"
+}

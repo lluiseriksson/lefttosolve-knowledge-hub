@@ -1,0 +1,36 @@
+{
+  "id": "mo-424611",
+  "title": "Turn a growing 1D lattice of size $N(t)$ into a constant size lattice by change of variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/424611",
+  "module": "OMAStatements.S_mo_424611",
+  "file": "statements/mo-424611.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424611.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am studying some stochastic process (a voter model for example) on a finite size lattice of 1 dimension and of size $N_t$. However $N_t$ grows at rate $\\lambda$ and can be represented as follows:\n\n\\begin{equation}\nN_t=N_0+ \\tilde{N}_t\n\\end{equation}\nWhere $N_0$ is the initial size of the lattice and $\\tilde{N}_t$ follows a Poisson process, i.e.:\n\\begin{equation}\n\\mathbb{P}(N_t=k)=\\frac{(\\lambda t)^k}{k!} e^{-\\lambda t}\n\\end{equation}\n\nAlthough the growth process is independent from the dynamics of the studied model, it is a bit tricky to study the dynamics. I suspect it would be possible to perform some change variable from $t$ to $\\tau$ such that $N(\\tau)$ is now constant. Would this be possible?\n\nIs there any classic literature on stochastic processes on growing lattices? There does not seem to be some well established key words so maybe someone knows more about it here... Thanks.",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n      (rate : ℝ) (_hrate : 0 < rate) (initial : ℕ) (arrivals : Ω → NNReal → ℕ)\n      (_hlaw : ∀ (t : NNReal) (k : ℕ),\n        μ {ω | arrivals ω t = k} =\n          ENNReal.ofReal (Real.exp (-(rate * (t : ℝ))) *\n            (rate * (t : ℝ)) ^ k / (k.factorial : ℝ)))\n      (τ : NNReal → NNReal) (_hτ : ∃ s t : NNReal, τ s ≠ τ t),\n      ¬ (∀ᵐ ω ∂μ, ∀ s t : NNReal,\n          initial + arrivals ω (τ s) = initial + arrivals ω (τ t))",
+  "solution": {
+    "problem_id": "mo-424611",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237857",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T23:41:52.013491+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:24:17Z"
+}

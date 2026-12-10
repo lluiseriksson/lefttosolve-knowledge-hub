@@ -1,0 +1,36 @@
+{
+  "id": "mo-81205",
+  "title": "Non standard algebraic geometry: shadows of varieties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/81205",
+  "module": "OMAStatements.S_mo_81205",
+  "file": "statements/mo-81205.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-81205.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this question $\\mathbb F$ is a field and $P({\\mathbb F}^{n+1})$ is the projective space of dimension $n$ over $\\mathbb F$. The term algebraic variety means a subset of $P({\\mathbb F}^{n+1})$ which is the set of zeroes of finitely many homogeneous polynomials with coefficients in $\\mathbb F$. The field $\\mathbb K$ is the field of non-standard complex numbers (real and imaginary parts are hyperreal) and $\\mathbb C$ is the subfield of complex numbers. If V is a variety in $P({\\mathbb K}^{n+1})$, is the shadow of V a variety in $P({\\mathbb C}^{n+1})$ ? A point is in the shadow of V means it has some projective coordinates in ${\\mathbb C}^{n+1}$ infinitesimally close to some projective coordinates in ${\\mathbb K}^{n+1}$ of some point in V.",
+  "lean": "theorem main :\n    ∀ {H : Type*} [Field H] [LinearOrder H] [IsStrictOrderedRing H] [IsRealClosed H]\n      (e : ℝ →+*o H) (_ : ¬ Function.Surjective e)\n      (n : ℕ) (V : Set (ProjectiveSpace (AlgebraicClosure H) n)),\n      (IsProjectiveZeroLocus V → IsProjectiveZeroLocus (shadow e V))",
+  "solution": {
+    "problem_id": "mo-81205",
+    "handle": "mattdorman",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239410",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T04:18:21.276049+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:24:13Z"
+}

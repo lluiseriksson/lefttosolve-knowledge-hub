@@ -1,0 +1,37 @@
+{
+  "id": "mo-194242",
+  "title": "Symmetric power of an etale map of curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/194242",
+  "module": "OMAStatements.S_mo_194242",
+  "file": "statements/mo-194242.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-194242.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be an algebraically closed field and $f\\colon X \\rightarrow Y$ an etale morphism of smooth curves over $k$. Let $f^{[n]}\\colon X^{[n]} \\rightarrow Y^{[n]}$ be the induced morphism on $n$-th symmetric powers. Is $f^{[n]}$ also etale? Clearly, affine $X$ and $Y$ suffice for the purposes of the question.\n\nIt seems from VA.'s answer to Smoothness of Symmetric Powers that the answer is yes, but his argument is too terse for me; in particular, I don't understand how to harmlessly pass to formal completions. I would be grateful if someone could give a more detailed explanation.\n\nEDIT. As abx noted in the comments, my question is based on a false expectation. Give this, let me modify the question: how does one prove that $X^{[n]}$ is $k$-smooth by reducing to the $X = \\mathbb{A}^1_k$ case? That is, how to carry out the reduction?",
+  "lean": "theorem main : ∀ (k : Type) [Field k], (2 : k) ≠ 0 →\n    (∀ x1 x2 : k, F (x1 + x2, x1 * x2) = (x1 ^ 2 + x2 ^ 2, x1 ^ 2 * x2 ^ 2)) ∧\n    ∀ a : k, a ≠ 0 →\n      {e : k × k | F e = (2 * a ^ 2, a ^ 4)} = {(2 * a, a ^ 2), (-2 * a, a ^ 2), (0, -a ^ 2)} ∧\n      (2 * a, a ^ 2) ≠ (-2 * a, a ^ 2) ∧ (2 * a, a ^ 2) ≠ (0, -a ^ 2) ∧\n      (-2 * a, a ^ 2) ≠ (0, -a ^ 2)",
+  "solution": {
+    "problem_id": "mo-194242",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/38012#proofs/mo-194242.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:39:07.083398+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:24:27Z"
+}

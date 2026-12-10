@@ -1,0 +1,37 @@
+{
+  "id": "mo-346445",
+  "title": "Pointwise convergence of the eigenfunctions expansion of $f(x)=\\frac{1}{|x|}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/346445",
+  "module": "OMAStatements.S_mo_346445",
+  "file": "statements/mo-346445.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346445.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega\\subset \\mathbb{R}^n$ a bounded domain with smooth boundary, $0<\\lambda_1\\leq \\lambda_2 \\leq \\dots \\leq \\lambda_k\\leq \\dots$ the Dirichlet eigenvalues and $\\{w_k\\}_{k=1}^{+\\infty}$ an $L^2(\\Omega)$-orthonormal basis made of eigenfunctions ordered by the corresponding eigenvalues. Actually, using rigged Hilbert spaces, $\\{w_k\\}_{k=1}^{+\\infty}$ (up to renormalization) is an orthonormal basis in $H^1(\\Omega)$. Hence for any $f\\in H^1(\\Omega)$ we have $$\\sum_{k=1}^{N}a_k w_k(x)\\to f(x) \\quad \\text{in}\\quad H^1(\\Omega),\\quad \\text{where}\\quad a_k:=\\int_{\\Omega}w_k(x) f(x) \\,dx.$$\n\nFurthermore it is well-known that $w_k(x)\\in C^\\infty(\\bar{\\Omega})$ and is real analytical in $\\Omega$.\n\nSuppose that $\\Omega \\subset \\mathbb{R}^3$ and $\\Omega$ contains the origin.\n\nMain questions.\n\n• Can we hope that the convergence of $\\sum_{k=1}^N a_k w_k(x)$ to $f(x)=\\frac{1}{|x|}$ is pointwise a.e. pointwise in any compact set $K\\subset \\Omega\\setminus \\{0\\}$? In such case, what can we say about the asymptotic behaviour of the series $S(x)=\\sum_{k=1}^{+\\infty}a_kw_k(x)$ near $x=0$ (suspecting that $S(x) \\sim \\frac{1}{|x|} )$?\n\n• If $\\Omega=B_1(0)$, using that the eigenfunctions of the …",
+  "lean": "theorem main :\n    (∀ j k : ℕ, 1 ≤ j → 1 ≤ k →\n      ∫ x in Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1, w j x * w k x =\n        if j = k then 1 else 0) ∧\n    ∀ x : EuclideanSpace ℝ (Fin 3), 0 < ‖x‖ → ‖x‖ < 1 →\n      Tendsto (fun N : ℕ => ∑ k ∈ Finset.Icc 1 N,\n          (∫ y in Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1, w k y * ‖y‖⁻¹) * w k x)\n        atTop (𝓝 ‖x‖⁻¹)",
+  "solution": {
+    "problem_id": "mo-346445",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237862",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:41:52.930942+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:24:16Z"
+}

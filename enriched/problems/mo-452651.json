@@ -1,0 +1,36 @@
+{
+  "id": "mo-452651",
+  "title": "Minimum number of points on sphere which cannot be covered by three double caps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/452651",
+  "module": "OMAStatements.S_mo_452651",
+  "file": "statements/mo-452651.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452651.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is the minimum number of points on the sphere $S^d \\subset \\mathbb{R}^{d+1}$ which cannot be covered by $d+1$ double caps? A double cap is defined to be a set $\\{x \\in S^d: |\\langle x,a \\rangle| > 1/\\sqrt{2}\\}$ where $a \\in S^d$.\n\nI am particularly interested in the case $d=2$.\n\nThe following theorem by Alexandru Damian can be used to construct a lower bound. See here for a sketch of a proof and here for the original related question by Joseph O'Rourke.\n\nTheorem. Let $P \\subset S^d$ be a finite subset with cardinality $|P|$ and $A \\subset S^d$ be a subset with spherical measure $\\sigma^d(A)$ (normalised such that $\\sigma^d(S^d)=1$). Then the following holds:\n\n$$\\nexists R \\in SO(3):R(P) \\subseteq A \\Rightarrow |P|>\\frac{1}{1-\\sigma^d(A)}.$$\n\nSo (for $d=2$) choosing $A$ to be three disjoint double caps centred on three mutually orthogonal points we have $\\sigma^2(A)=3-\\frac{3}{\\sqrt2}$, so any point set $P$ which cannot be covered by three double caps must satisfy:\n\n$$|P|>\\frac{1}{1-(3-3/\\sqrt2)}=8.2426\\ldots$$\n\ni.e. any eight points on $S^2$ can be covered by three double caps.\n\nGiven this argument makes no use of the geometry of the set $A$ it seems to me to be a fairly weak …",
+  "lean": "theorem main :\n    ∀ P : Fin 13 → Fin 3 → ℝ,\n      P = ![![1, 0, 0], ![0, 1, 0], ![0, 0, 1], ![0, 1, 1], ![0, -1, 1], ![1, 0, 1],\n        ![-1, 0, 1], ![1, 1, 0], ![-1, 1, 0], ![1, 1, 1], ![1, -1, 1], ![-1, 1, 1],\n        ![-1, -1, 1]] →\n      ∀ a : Fin 3 → Fin 3 → ℝ, (∀ j, a j ⬝ᵥ a j = 1) →\n        ∃ i : Fin 13, ∀ j : Fin 3,\n          |(Real.sqrt (P i ⬝ᵥ P i))⁻¹ • P i ⬝ᵥ a j| ≤ 1 / Real.sqrt 2",
+  "solution": {
+    "problem_id": "mo-452651",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/38045#proofs/mo-452651.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T23:37:55.660262+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:24:36Z"
+}

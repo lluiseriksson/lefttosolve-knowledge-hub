@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2510.00679",
+  "title": "Affine vertex operator superalgebra $L_{\\hat{sl(2|1)}}(\\mathcal{k},0)$ at boundary admissible level",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2510.00679",
+  "module": "OMAStatements.S_arxiv_2510_00679",
+  "file": "statements/arxiv-2510.00679.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2510.00679.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that $L_{\\widehat{sl(2|1)}}(\\mathcal{k},0)$ is rational in the category $\\mathcal{O}$ at boundary admissible level $\\mathcal{k}$ and there are finitely many irreducible weak $L_{\\widehat{sl(2|1)}}(\\mathcal{k},0)$-modules in the category $\\mathcal{O}$, where the irreducible modules are exactly the admissible modules of level $\\mathcal{k}$ for $\\widehat{sl(2|1)}$.\n\nLet $L_{\\widehat{sl(2|1)}}(\\mathcal{k},0)$ be the simple affine vertex operator superalgebra associated to the affine Lie superalgebra $\\widehat{sl(2|1)}$ with admissible level $\\mathcal{k}$. We conjecture that $L_{\\widehat{sl(2|1)}}(\\mathcal{k},0)$ is rational in the category $\\mathcal{O}$ at boundary admissible level $\\mathcal{k}$ and there are finitely many irreducible weak $L_{\\widehat{sl(2|1)}}(\\mathcal{k},0)$-modules in the category $\\mathcal{O}$, where the irreducible modules are exactly the admissible modules of level $\\mathcal{k}$ for $\\widehat{sl(2|1)}$. In this paper, we first prove this conjecture at boundary admissible level $-\\frac{1}{2}$. Then we give an example to show that outside of the boudary levels, $L_{\\widehat{sl(2|1)}}(\\mathcal{k},0)$ is not rational in the category $\\mathcal{O}$. Furthermore, we consider the $\\mathbb{Q}$-graded vertex operator superalgebras $(L_{\\widehat{sl(2|1)}}(\\mathcal{k},0),ω_ξ)$ associated to a family of new …",
+  "lean": "theorem main :\n    (∀ a b : ℂ, (eval ![a, b] p₁ = 0 ∧ eval ![a, b] p₂ = 0) ↔\n      (a = 0 ∧ b = 0) ∨ (a = -1 / 2 ∧ b = 0) ∨ (a = 0 ∧ b = -1 / 2) ∨\n        (a = 1 / 2 ∧ b = 1 / 2)) ∧\n    Ideal.span {p₁, p₂} = I₁ * I₂ * I₃ * I₄ ∧\n    Ideal.span {p₁, p₂} = I₁ ⊓ I₂ ⊓ I₃ ⊓ I₄",
+  "solution": {
+    "problem_id": "arxiv-2510.00679",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113167",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T04:18:18.863715+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:24:01Z"
+}

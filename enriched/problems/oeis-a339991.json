@@ -1,0 +1,101 @@
+{
+  "id": "oeis-a339991",
+  "title": "A339991: The number of steps that n requires to reach 1 under the map: m -> m/2 if m is even, m-> m^2 - 1 if m is an odd prime, otherwise m",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A339991",
+  "module": "OMAStatements.S_oeis_a339991",
+  "file": "statements/oeis-a339991.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a339991.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) is never equal to -1.",
+  "lean": "theorem main :\n    -- Every positive integer reaches 1 under iteration of f.\n    ∀ n : ℕ, 0 < n → ∃ k : ℕ, f^[k] n = 1",
+  "solution": {
+    "problem_id": "oeis-a339991",
+    "handle": "PianothShaveck",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/61838#proofs/oeis-a339991.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T04:11:39.354804+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a339991.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ p : ℕ, p.Prime → p % 4 = 3 → ∃ B : ℕ, ∀ j : ℕ, f^[j] p ≤ B"
+    },
+    {
+      "id": "oeis-a339991.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ p : ℕ, p.Prime → p % 4 = 3 →\n    ∀ j k : ℕ, 0 < k → (f^[j] p) % 2 = 1 → (f^[j] p).Prime →\n      f^[k] (f^[j] p) ≠ f^[j] p\n\nprivate lemma step_pos {n : ℕ} (hn : 1 < n) : 0 < f n := by\n  by_cases he : n % 2 = 0\n  · rw [f_even n he]\n    omeg"
+    },
+    {
+      "id": "oeis-a339991.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ p : ℕ, p.Prime → p % 4 = 1 →\n    ∃ B : ℕ, ∀ N : ℕ, ∃ k : ℕ, N ≤ k ∧ f^[k] p ≤ B"
+    },
+    {
+      "id": "oeis-a339991.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ p : ℕ, p.Prime → p % 4 = 1 →\n    ∀ q : ℕ, q.Prime → q % 2 = 1 →\n      (∃ j : ℕ, f^[j] p = q) →\n      (∀ k : ℕ, q ≤ f^[k] q) →\n      ∀ t : ℕ, 0 < t → f^[t] q ≠ q\n\nprivate lemma f_pos_of_two_le {n : ℕ} (hn : 2 ≤ n) : 0 < f n := by\n  by_case"
+    },
+    {
+      "id": "oeis-a339991.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ p : ℕ, p.Prime → p % 4 = 1 → ∃ k : ℕ, f^[k] p = 1"
+    },
+    {
+      "id": "oeis-a339991.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ p : ℕ, p.Prime → p % 4 = 3 → ∃ k : ℕ, f^[k] p = 1"
+    },
+    {
+      "id": "oeis-a339991.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "let allowed := fun prime : ℕ => prime.Prime ∧ Odd prime ∧\n    ∀ exponent : ℕ, prime ≠ 2 ^ (exponent + 1) - 1 ∧ prime ≠ 2 ^ exponent + 1\n  let edge := fun prime next : ℕ => ∃ width : ℕ, next = (prime ^ 2 - 1) / 2 ^ width ∧\n    ∀ bit < width,"
+    },
+    {
+      "id": "oeis-a339991.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "let allowed := fun prime : ℕ => prime.Prime ∧ Odd prime ∧\n    ∀ exponent : ℕ, prime ≠ 2 ^ (exponent + 1) - 1 ∧ prime ≠ 2 ^ exponent + 1\n  let edge := fun prime next : ℕ => ∃ width : ℕ, next = (prime ^ 2 - 1) / 2 ^ width ∧\n    ∀ bit < width,"
+    }
+  ],
+  "enriched_utc": "2026-12-10T04:24:05Z"
+}

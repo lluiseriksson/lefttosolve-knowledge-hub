@@ -1,0 +1,36 @@
+{
+  "id": "mo-212557",
+  "title": "Genus of a plane curve of the form $\\prod_{i=1}^n (a_iX+b_iY+Z) = Z^n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/212557",
+  "module": "OMAStatements.S_mo_212557",
+  "file": "statements/mo-212557.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-212557.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does anybody know the genus of the following (projective) plane curve?: \n$$\\prod_{i=1}^n (a_iX+b_iY+Z) = Z^n$$\nwhere the $a_i$'s and the $b_i$'s are complex numbers with $a_j \\ne a_i\\ne b_i \\ne b_j$ for every $i\\ne j$.",
+  "lean": "theorem main : ∀ p : ℕ, Odd p → 3 ≤ p → ∀ i j k : ℕ,\n    i ∈ Finset.Icc 1 ((p - 1) / 2) → j ∈ Finset.Icc 1 ((p - 1) / 2) →\n    k ∈ Finset.Icc 1 ((p - 1) / 2) → i ≠ j → j ≠ k → i ≠ k →\n    (!![a p i, b p i, 1; a p j, b p j, 1; a p k, b p k, 1] : Matrix (Fin 3) (Fin 3) ℝ).det ≠ 0",
+  "solution": {
+    "problem_id": "mo-212557",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/38013#proofs/mo-212557.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T23:39:07.786217+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:24:25Z"
+}

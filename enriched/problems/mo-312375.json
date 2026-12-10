@@ -1,0 +1,37 @@
+{
+  "id": "mo-312375",
+  "title": "Random walks in arrangements of lines in the plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/312375",
+  "module": "OMAStatements.S_mo_312375",
+  "file": "statements/mo-312375.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-312375.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\cal{A}_n$ be a simple arrangement of $n$ lines in $\\mathbb{R}^2$.\n(Simple: each pair of lines meet in a distinct point, i.e.,\nno three lines pass through the same point.)\nStart a random walk at an arrangement vertex $v_0$.\nChoose to walk along one of the lines $L_0$ passing through $v_0$,\nand turn left or right with equal probability at the next vertex $v_1$.\nThen walk along the line $L_1$, where $v_1 = L_1 \\cap L_0$. Turn at\n$v_2 = L_1 \\cap L_2$, and so on.\n(Never proceed straight through; never back-up.)\n\nAn arrangement of $25$ lines. Random walk starting at $v_0$.\n\n Q1. As a function of $n$, which arrangements $\\cal{A}_n$ of $n$ lines\n have the highest probability that the walk will revisit some $v_0$?\n\nIf the four cells incident to $v_0$ are two triangles and two quadrilaterals,\nthen there should be at least a\n$$\n\\tfrac{1}{16} + \\tfrac{1}{16} + \\tfrac{1}{32} + \\tfrac{1}{32} = \\tfrac{3}{16}\n$$\nchance of returning to $v_0$.\nFor example, for one triangle,\nchoose $L_0$ and a direction along $L_0$—$\\frac{1}{4}$,\nthen turn left twice—$\\frac{1}{2} \\frac{1}{2}$;\nso return to $v_0$ by traversing that triangle\nwith probability $\\frac{1}{16}$.\n\nEventually, any walk will escape to …",
+  "lean": "theorem main : ∀ (n : ℕ), 2 ≤ n →\n    (returnWinners n).Nonempty ∧ (escapeWinners n).Nonempty ∧\n    ∀ a : Lines n, Simple a →\n    (∀ v : Inc n,\n      Tendsto (exitAt a v) atTop (nhds (exitQ (table a) v : ℝ)) ∧\n      Tendsto (returnAt a v) atTop (nhds (returnQ (table a) v : ℝ))) ∧\n    (∀ v : Inc n, (table a, v) ∈ returnWinners n ↔\n      ∀ b : Lines n, Simple b → ∀ w : Inc n,\n        (⨆ k, returnAt b w k) ≤ ⨆ k, returnAt a v k) ∧\n    (table a ∈ escapeWinners n ↔\n      ∀ b : Lines n, Simple b → ∀ v : Inc n, ∃ w : Inc n,\n        (⨆ k, exitAt a v k) ≤ ⨆ k, exitAt b w k)",
+  "solution": {
+    "problem_id": "mo-312375",
+    "handle": "seionwon",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/43913#proofs/mo-312375.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:40:19.24903+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:24:20Z"
+}

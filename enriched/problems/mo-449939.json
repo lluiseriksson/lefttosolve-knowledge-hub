@@ -1,0 +1,37 @@
+{
+  "id": "mo-449939",
+  "title": "Integral over quotient of discrete group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/449939",
+  "module": "OMAStatements.S_mo_449939",
+  "file": "statements/mo-449939.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449939.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Y$ be a proper metric space. By a lattice we mean a discontinuous group of isometries $\\Gamma$ with compact quotient $Y/\\Gamma$. You may also assume that $\\Gamma$ acts freely. Suppose we are given a Radon measure on $Y$ which is invariant under all isometries. Let $\\phi$ be a continuous map on $Y$, invariant under all isometries. I would like to know if under these circumstances the number\n$$\n\\frac1{\\mathrm{vol}(Y/\\Gamma)}\\int_{Y/\\Gamma}\\phi(x)\\,dx\n$$\nis independent of the choice of $\\Gamma$.\nIf it isn't, are there canonical restrictions, under which it is?",
+  "lean": "theorem main : Independence.{u} False ∧ (¬ Independence.{u} False → Independence.{u} True)",
+  "solution": {
+    "problem_id": "mo-449939",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/45250#proofs/mo-449939.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T04:10:58.803672+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:23:58Z"
+}

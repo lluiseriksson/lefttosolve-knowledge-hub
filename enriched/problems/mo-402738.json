@@ -1,0 +1,36 @@
+{
+  "id": "mo-402738",
+  "title": "The range of $\\int_M \\kappa_g ds$ where $g$ varies in all possible real analytic metrics on $M$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/402738",
+  "module": "OMAStatements.S_mo_402738",
+  "file": "statements/mo-402738.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402738.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a real analytic open surface(A non compact 2 dimensional manifold without boundary).\n\nFor every number $\\lambda\\in \\mathbb{R}$, is there a real analytic Riemannian metric on $M$ with\n$$\\int_M \\kappa ds=\\lambda$$",
+  "lean": "theorem main : ∀ (U : Set (ℝ × ℝ)), IsOpen U → U.Nonempty → ∀ lam : ℝ,\n    ∃ u : ℝ × ℝ → ℝ, AnalyticOnNhd ℝ u U ∧\n      MeasureTheory.IntegrableOn (fun p => gaussCurv u p * Real.exp (2 * u p)) U ∧\n      ∫ p in U, gaussCurv u p * Real.exp (2 * u p) = lam",
+  "solution": {
+    "problem_id": "mo-402738",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237897",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:41:53.179588+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:24:14Z"
+}

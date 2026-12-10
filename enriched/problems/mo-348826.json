@@ -1,0 +1,37 @@
+{
+  "id": "mo-348826",
+  "title": "Derivative estimates for Laplace eigenfunctions on Riemannian manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/348826",
+  "module": "OMAStatements.S_mo_348826",
+  "file": "statements/mo-348826.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-348826.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In $\\mathbb{R}^2$ (or more generally in $\\mathbb{R}^n$), if $f : \\mathbb{R}^2 \\rightarrow \\mathbb{R}$ satisfies $\\Delta f+ f=0$, then we can write the following regularity/derivative estimates for $f$: for any $j \\in \\mathbb{N}$ and any $r>0$, there are constants $C_{r,j} >0$ the following holds\n\\begin{align*}\n|\\nabla^j f(0)|^2 \\leq C_{r,j} \\int_{B(0,r)} f^2(x,y) dx dy.\n\\end{align*}\nThe proof of this involves considering the harmonic function $g$ defined on $\\mathbb{R}^3$ by $g(x,y,z) := f(x,y) e^{z}$, getting the regularity/ derivative estimates for the harmonic function $g$ and then transfering this information to get regularity estimates for $f$. And this involves using the Mean Value Property for harmonic functions on $\\mathbb{R}^3$.\n\nSuppose now that $h:\\mathbb{R}^2 \\rightarrow \\mathbb{R}$ satisfies $\\Delta h + \\lambda h=0$, then similar estimates hold on the wave length scale, more precisely the following hold with the same constants as the one above\n\\begin{align*}\n|\\nabla^j h(0)|^2 \\leq C_{r,j} \\lambda^{j+1} \\int_{B(0,r/\\sqrt{\\lambda})} h^2(x,y) dx dy.\n\\end{align*}\n\nI am interested in similar regularity/derivative estimates on two dimensional Riemannian manifold $M$. My …",
+  "lean": "theorem main :\n    (∀ (w : Plane → ℝ) (r₀ R : ℝ), 0 < R → R < r₀ →\n      ContDiffOn ℝ ⊤ w (Metric.ball 0 r₀) → (∀ x ∈ Metric.ball 0 r₀, 0 < w x) →\n      ∀ j : ℕ, ∃ C : ℝ, 0 < C ∧\n        ∀ (eig : ℝ) (f : Plane → ℝ), 1 ≤ eig →\n          ContDiffOn ℝ ⊤ f (Metric.ball 0 r₀) →\n          (∀ x ∈ Metric.ball 0 r₀, lap f x + eig * w x * f x = 0) →\n          ‖iteratedFDeriv ℝ j f 0‖^2 ≤ C * eig^(j+1) *\n            (∫ x in Metric.ball 0 (R / Real.sqrt eig), f x ^ 2 * w x)) ∧\n    (∀ (R : ℝ), 0 < R → ∀ j : ℕ, ∃ C : ℝ, 0 < C ∧\n      ∀ (n : ℕ), 0 < n → ∀ f : Plane → ℝ, ContDiff ℝ ⊤ f →\n        let eig : ℝ := (n : ℝ) * (n + 1)\n        (∀ x, lap f x + eig * sphereDensity x * f x = 0) →\n        Integrable (fun x => f x^2 * sphereDensity x) volume →\n        ‖iteratedFDeriv ℝ j f 0‖^2 ≤ C * eig^(j+1) *\n          (∫ x in sphereBall (R / Real.sqrt eig), f x ^ 2 * sphereDensity x))",
+  "solution": {
+    "problem_id": "mo-348826",
+    "handle": "mattdorman",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239412",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T04:18:18.586829+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:24:11Z"
+}
