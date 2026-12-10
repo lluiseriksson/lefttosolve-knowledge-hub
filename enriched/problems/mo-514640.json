@@ -1,0 +1,36 @@
+{
+  "id": "mo-514640",
+  "title": "Dimension metric of the Hamming graph H(4,6)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/514640",
+  "module": "OMAStatements.S_mo_514640",
+  "file": "statements/mo-514640.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-514640.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it known the dimension metric of the Hamming graph H(4,6)?\n\nSee for definitions and some asymptotic result of the dimension metric of Hamming graphs:\nExplicit, small resolving sets for Hamming graphs\n\nThis number is related to so-called static mastermind game: (see https://arxiv.org/pdf/math/0507527 for further information)",
+  "lean": "theorem main : IsLeast {k : ℕ | ∃ S : Finset Word, S.card = k ∧ Resolves S} 10",
+  "solution": {
+    "problem_id": "mo-514640",
+    "handle": "h1neolzr7f",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186434",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T02:54:23.754995+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:07:36Z"
+}

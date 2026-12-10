@@ -1,0 +1,37 @@
+{
+  "id": "mo-496440",
+  "title": "Flag spheres, h-polynomials and log-concavity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/496440",
+  "module": "OMAStatements.S_mo_496440",
+  "file": "statements/mo-496440.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496440.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following is a major conjecture due to S. Gal\n\nLet $\\Delta$ be a flag simplicial complex that triangulates a sphere of dimension $d$. Then, the $h$-polynomial, $h_{\\Delta}(x) = h_0 + h_1x+\\cdots + h_dx^d$ of $\\Delta$ can be written as\n$$h_{\\Delta}(x) = \\sum_{i=0}^{\\lfloor d/2\\rfloor} \\gamma_i\\, x^i(1+x)^{d-2i},$$\nwhere $\\gamma_i\\geq 0$ for $i=0,\\ldots,\\lfloor d/2\\rfloor$.\n\nSymmetric polynomials that can be expanded as above with nonnegative coefficients are called $\\gamma$-positive. It is not hard to prove that if $h_{\\Delta}(x)$ is real-rooted, then it is $\\gamma$-positive. In the same paper in which Gal posed the above conjecture, he showed that in fact $h_{\\Delta}(x)$ need not be real-rooted.\n\nMy question is this:\n\nDoes anyone know an example of a flag sphere whose $h$-polynomial does not have log-concave coefficients?\n\nI suspect this is not the first time someone formulates this question. It is pretty natural, because the real-rootedness of the $h$-polynomial implies its log-concavity. In Gal's counterexample to real-rootedness the resulting polynomial is log-concave.\n\nNote: $\\gamma$-positivity and log-concavity are properties that do not imply one another (i.e., it's easy …",
+  "lean": "theorem main :\n    ∃ (d n : ℕ) (G : SimpleGraph (Fin n)),\n      (∀ s : Finset (Fin n), G.IsClique (s : Set (Fin n)) → s.card ≤ d) ∧\n      (∃ s : Finset (Fin n), G.IsClique (s : Set (Fin n)) ∧ s.card = d) ∧\n      Nonempty (Realization G ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1) ∧\n      ¬ ∀ i : ℕ, 1 ≤ i → i < d →\n          (hPoly G d).coeff (i - 1) * (hPoly G d).coeff (i + 1) ≤ (hPoly G d).coeff i ^ 2",
+  "solution": {
+    "problem_id": "mo-496440",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239119",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T02:57:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:07:42Z"
+}

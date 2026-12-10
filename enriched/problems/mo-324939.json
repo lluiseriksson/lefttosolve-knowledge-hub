@@ -1,0 +1,37 @@
+{
+  "id": "mo-324939",
+  "title": "Any f.p. faithful simple module over a primitive group ring?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/324939",
+  "module": "OMAStatements.S_mo_324939",
+  "file": "statements/mo-324939.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-324939.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a ring $R$ is primitive if it has a faithful simple left module. Let $G$ be a countable discrete group and $R=\\mathbb{k}G$, where $\\mathbb{k}$ denotes some field or $\\mathbb{Z}$. \n\nThere are many work studying whether the group ring $R$ is primitive, see e.g. chapter 7 in D. Passman's book ``The algebraic structure of group rings.\" \n\nFor example, by a result of Formanek, if $\\mathbb{k}$ is any field, and $G=F_2$, the non-abelian free group on two generators, then $\\mathbb{k}G$ is primitive. \n\nClearly, a simple module is finitely generated, here is the question:\n\nIs there a faithful simple left module over $\\mathbb{k}F_2$ which is finitely presented? \n\nI am also interested in $\\mathbb{k}=\\mathbb{Z}$ and other groups with primitive group rings.",
+  "lean": "theorem main :\n    (∀ (k : Type u) [Field k],\n      ¬ ∃ M : ModuleCat.{v} (MonoidAlgebra k (FreeGroup (Fin 2))),\n        FaithfulSMul (MonoidAlgebra k (FreeGroup (Fin 2))) M ∧\n        IsSimpleModule (MonoidAlgebra k (FreeGroup (Fin 2))) M ∧\n        Module.FinitePresentation (MonoidAlgebra k (FreeGroup (Fin 2))) M) ∧\n    (¬ ∃ M : ModuleCat.{v} (MonoidAlgebra ℤ (FreeGroup (Fin 2))),\n      FaithfulSMul (MonoidAlgebra ℤ (FreeGroup (Fin 2))) M ∧\n      IsSimpleModule (MonoidAlgebra ℤ (FreeGroup (Fin 2))) M ∧\n      Module.FinitePresentation (MonoidAlgebra ℤ (FreeGroup (Fin 2))) M)",
+  "solution": {
+    "problem_id": "mo-324939",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239204",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T03:02:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:07:50Z"
+}

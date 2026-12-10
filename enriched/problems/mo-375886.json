@@ -1,0 +1,54 @@
+{
+  "id": "mo-375886",
+  "title": "Prove that the real part of this limit converges to $\\frac{1}{2}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/375886",
+  "module": "OMAStatements.S_mo_375886",
+  "file": "statements/mo-375886.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375886.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $s= 1/3 + 14i$.\nProve that the real part of this limit converges to $\\frac{1}{2}$:\n\n$$\n\\Re\\lim_{n \\rightarrow \\infty}\n \\left(\n \\left[\n 1-\n \\left(\n \\sum _{k=1}^n \\frac{(-1)^{k-1} \\binom{n-1}{k-1}}{\\zeta(\\tfrac{k}{n}+s)}\n \\Bigg/\n \\sum _{k=1}^n \\frac{(-1)^{k-1} \\binom{n-1}{k-1}}{\\zeta(\\tfrac{k}{n}+s+\\tfrac{1}{n})}\n \\right)\n \\right]^{-1}\n +\\frac1n + s\n \\right) = \\frac{1}{2}.\n$$\nMathematica 8.0.1:\n\n [code] \n\nOutput:\n\n0.50000000000000000000000000000000000000000000000000000000000000000000\n\n000000000000000000000000000000 +\n\n14.134725141734693790457251983562470270784257115699243175685567460149\\ 96342980925676494901039317156101 I\n\nPari GP:\n\n [code] \nCopy Paste via mouse button and press Shift Enter in Pari GP to compute.\n\nThe working precision in Pari GP is not as good as in Mathematica. Therefore $n=30$ instead of $n=100$.",
+  "lean": "theorem main :\n    ∃ L : ℂ, Filter.Tendsto z Filter.atTop (nhds L) ∧ L.re = 1 / 2",
+  "solution": {
+    "problem_id": "mo-375886",
+    "handle": "h1neolzr7f",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186443",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-10T02:54:27.022919+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-375886.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 25,
+      "statement_preview": "∃ L : ℂ, Filter.Tendsto OMA.S_mo_375886.z Filter.atTop (nhds L)"
+    },
+    {
+      "id": "mo-375886.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 25,
+      "statement_preview": "∀ L : ℂ, Filter.Tendsto OMA.S_mo_375886.z Filter.atTop (nhds L) → L.re = 1 / 2"
+    }
+  ],
+  "enriched_utc": "2026-12-10T03:08:16Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-217654",
+  "title": "Primes with prescribed digits in two bases",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/217654",
+  "module": "OMAStatements.S_mo_217654",
+  "file": "statements/mo-217654.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-217654.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A result of Harman and Katai tells us that if $n$ is large, and $A$ is a subset of $\\{1,\\ldots, n\\}$ is of size $|A|=r<c \\sqrt{n}/\\log n$, then the number of primes up to $N=2^n$ with the $j$-th binary coefficients being prescribed is about $2^{-r} N/\\log N$. See Bourgain for recent developments.\n\nMy question is whether one can do a similar result with two bases; namely, to simultaneously prescribe some of the coefficients, say, in both the binary expansion and the ternary expansion?",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n →\n  let N := 2^(n+2)\n  let k := Nat.log 3 (N-1)\n  0 < k ∧ 3^k < N ∧\n  ((Finset.range N).filter (fun p => Nat.Prime p ∧ digit 2 n p = 0 ∧\n    digit 2 (n+1) p = 0 ∧ digit 3 k p = 1)).card = 0",
+  "solution": {
+    "problem_id": "mo-217654",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239104",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:57:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:07:40Z"
+}

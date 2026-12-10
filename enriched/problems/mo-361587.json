@@ -1,0 +1,37 @@
+{
+  "id": "mo-361587",
+  "title": "What is the smallest dimension that allows finding $n$ points at distances $|x_i-x_j|^{\\delta/2}$, where $0<\\delta<1$, and $x \\in \\mathbb{R}^n$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/361587",
+  "module": "OMAStatements.S_mo_361587",
+  "file": "statements/mo-361587.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361587.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $x_1,\\cdots,x_n \\in \\mathbb{R}$, are there $\\xi_1,\\cdots,\\xi_n \\in \\mathbb{R}^s$, such that \n$|x_i-x_j|^{\\delta}=||\\xi_i-\\xi_j||^2$, $0<\\delta<1$, what is the smallest $s$ to guarantee the existence of $\\xi_i$s for any $x_i\\in\\mathbb{R}$?",
+  "lean": "theorem main :\n    ∀ (n s : ℕ) (δ : ℝ), 0 < n → 0 < δ → δ < 1 →\n      (n - 1 ≤ s ↔ ∀ x : Fin n → ℝ,\n        ∃ ξ : Fin n → EuclideanSpace ℝ (Fin s),\n          ∀ i j : Fin n, |x i - x j| ^ δ = ‖ξ i - ξ j‖ ^ 2)",
+  "solution": {
+    "problem_id": "mo-361587",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239259",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T03:02:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:07:47Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-133655",
+  "title": "Regularity of solution of nonlinear equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/133655",
+  "module": "OMAStatements.S_mo_133655",
+  "file": "statements/mo-133655.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-133655.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi!\n\nLet $L$ be a linear elliptic operator of order $4$ with smooth and bounded coefficients on the ball \n\n$B_1$ of $R^{2n}$ and let $N\\in C_{loc}^{0,\\alpha}(R^{3})$.\n\nLet $f\\in C^{0,\\alpha}(B_1)$ and suppose i have a function $u\\in C^{4,\\gamma}(B_{1})$ with $\\gamma<\\alpha$ s.t.\n\n$$Lu+ N(\\nabla^{2} u,\\nabla^{3}u,\\nabla^{4}u)=f$$\n\nMoreover i know that \n\n$$ \\left\\|N(\\nabla^{2} u,\\nabla^{3}u,\\nabla^{4}u)\\right\\|_{C^{0,\\gamma}} <\\left\\|Lu\\right\\|_{C^{0,\\gamma}}$$\n\ndoes it follow that $u\\in C^{4,\\alpha}(B_{1/2})$?",
+  "lean": "theorem main :\n    (∀ ξ : Plane, (1 / 2 : ℝ) * ‖ξ‖ ^ 4 ≤ ξ 0 ^ 4 + ξ 1 ^ 4) ∧\n    ∃ (v : ℝ → ℝ) (N : ℝ × ℝ × ℝ → ℝ) (f : Plane → ℝ),\n      let γ : NNReal := ⟨1 / 2, by norm_num⟩\n      let α : NNReal := ⟨3 / 4, by norm_num⟩\n      let u : Plane → ℝ := v ∘ EuclideanSpace.proj 0\n      let B₁ := Metric.ball (0 : Plane) 1\n      let Bhalf := Metric.ball (0 : Plane) (1 / 2)\n      γ < α ∧ α < 1 ∧\n      (∀ z, ∃ r > 0, ∃ C : NNReal, HolderOnWith C α N (Metric.ball z r)) ∧\n      (∃ C : NNReal, HolderOnWith C α f B₁) ∧\n      HolderRegular γ B₁ u ∧\n      (∀ x ∈ B₁, ellipticOperator u x + jetNonlinearity N u x = f x) ∧\n      holderNorm γ B₁ (jetNonlinearity N u) < holderNorm γ B₁ (ellipticOperator u) ∧\n      ¬ HolderRegular α Bhalf u",
+  "solution": {
+    "problem_id": "mo-133655",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239190",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T02:57:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:07:58Z"
+}

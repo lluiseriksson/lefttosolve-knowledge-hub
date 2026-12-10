@@ -1,0 +1,37 @@
+{
+  "id": "mo-51367",
+  "title": "Are there cohomology classes on a hyperkähler manifolds which pull back to the Stiefel-Whitney classes on every Lagrangian submanifold?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/51367",
+  "module": "OMAStatements.S_mo_51367",
+  "file": "statements/mo-51367.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-51367.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a bit of a stab in the dark but I was wondering if anyone has defined cohomology classes on a hyperkähler manifold which pull back to the Stiefel-Whitney classes on any submanifold which is Lagrangian in two of the symplectic structures, which implies that it is symplectic in the third (and thus holomorphic in the compatible complex structure).\n\nAs evidence that this is not completely insane, let me note that \n\n if two submanifolds Lagrangian in a symplectic structure $A$ and $B$ intersect cleanly, then the pull-backs of $w_i(A)$ and $w_i(B)$ to $A\\cap B$ are equal. \n\nProof. Consider the symplectic form on the restrictions of the tangent bundles of $A$ and $B$ to the intersection. Its kernel is the tangent bundle of the intersection, and it pairs the normal bundles of the intersection in A and B non-degenerately. Since dual vector bundles have the same Stiefel-Whitney classes, the Whitney product formula shows that the Stiefel-Whitney classes of the pull-backs (and thus the pull-backs of the Stiefel-Whitney classes) agree.\n\nI don't think that this is enough to show that a class like I have asked for exists, but it does show that one method of trying to prove that one …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (M : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n      [ChartedSpace (E (4 * n)) M] [IsManifold (model (4 * n)) ∞ M]\n      [IsManifold (model (4 * n)) 2 M] (H : Hyperkahler (m := 4 * n) (M := M)),\n      0 < n →\n      ∃ c : Cochain M 2, coboundary c = 0 ∧\n        ∀ (L : Type) [TopologicalSpace L] [T2Space L] [SecondCountableTopology L]\n          [ChartedSpace (E (2 * n)) L] [IsManifold (model (2 * n)) ∞ L]\n          (f : C(L, M)) (i j : Fin 3),\n          i ≠ j →\n          Topology.IsEmbedding f →\n          ContMDiff (model (2 * n)) (model (4 * n)) ∞ f →\n          (∀ x, Function.Injective (mfderiv (model (2 * n)) (model (4 * n)) f x)) →\n          (∀ x v w, ∀ k ∈ ({i, j} : Set (Fin 3)),\n            let D := mfderiv (model (2 * n)) (model (4 * n)) f x\n            H.metric (f x) (H.J k (f x) (D v)) (D w) = 0) →\n          ∃ (w : Cochain L 2) (b : Cochain L 1),\n            RepresentsW2 (d := 2 * n) w ∧ pullback f c - w = coboundary b",
+  "solution": {
+    "problem_id": "mo-51367",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239111",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:57:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:08:00Z"
+}

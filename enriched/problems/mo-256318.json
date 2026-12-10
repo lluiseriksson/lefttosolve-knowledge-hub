@@ -1,0 +1,37 @@
+{
+  "id": "mo-256318",
+  "title": "Lazard's theorem and Hopf structures on the polynomial algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/256318",
+  "module": "OMAStatements.S_mo_256318",
+  "file": "statements/mo-256318.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-256318.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be an algebraically closed field of characteristic $0$. A well-known result of Lazard's states that an algebraic group which is isomorphic as a variety to an affine space is unipotent (M. Lazard, Sur nilpotence de certains groupes algebriques, C.R.A.S. Paris 241 (1955), 1687-1689.).\n\nIn the language of Hopf algebras, this says that any Hopf algebra isomorphic as an algebra to $k[x_{1}, \\ldots, x_{n}]$, for some $n$, is necessarily connected as a Hopf algebra (i.e. the sum of its simple subcoalgebras is just the base field, $k$).\n\nLazard's original proof of this result is completely in the language of algebraic groups, and involved passing to finite fields (see 'How to use finite fields for problems concerning infinite fields', Serre, https://arxiv.org/pdf/0903.0517.pdf Theorem 4.1, for a brief description). My question is as follows:\n\n(a) Is there a known proof of Lazard's result purely in the language of Hopf algebras?\n\n(b) Is there perhaps a simpler proof which does not involve passing to finite fields if one considers this Hopf-theoretic approach?\n\nEdit: Here's one possible idea, but I'm not sure if it helps.\n\nLet $H$ be a Hopf algebra, isomorphic as an algebra to …",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharZero k]\n      (H : Type v) [Ring H] [HopfAlgebra k H]\n      (n : ℕ), Nonempty (H ≃ₐ[k] MvPolynomial (Fin n) k) →\n      coradical k H = LinearMap.range (Algebra.linearMap k H)",
+  "solution": {
+    "problem_id": "mo-256318",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239214",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T03:02:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:07:25Z"
+}

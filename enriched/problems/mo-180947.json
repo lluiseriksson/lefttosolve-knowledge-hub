@@ -1,0 +1,36 @@
+{
+  "id": "mo-180947",
+  "title": "Accessible subgroups of free groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/180947",
+  "module": "OMAStatements.S_mo_180947",
+  "file": "statements/mo-180947.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180947.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a nonabelian free finitely generated group, and $F = G_0 \\rhd G_1 \\rhd G_2 \\dots$ a strictly descending subnormal chain of subgroups ($G_n \\lhd G_{n-1}$ for each $n \\in \\mathbb{N}$) each closed in $F$ (with respect to the profinite topology). Set $$H = \\bigcap_{n \\in \\mathbb{N}} G_n$$\n\nIs it possible for $H$ to be nontrivial and finitely generated?\n\nSince it seems possible, I further assume that $[F : G_n] < \\infty$ for $n \\in \\mathbb{N}$ making the assumption on being closed in the profinite topology superfluous.",
+  "lean": "theorem main : ∀ r : ℕ, 2 ≤ r →\n    ∃ G : ℕ → Subgroup (FreeGroup (Fin r)),\n      G 0 = ⊤ ∧\n      StrictAnti G ∧\n      (∀ n, ((G (n + 1)).subgroupOf (G n)).Normal) ∧\n      (∀ n, (G n).FiniteIndex) ∧\n      (⨅ n, G n) ≠ ⊥ ∧\n      (⨅ n, G n).FG",
+  "solution": {
+    "problem_id": "mo-180947",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239102",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T02:50:41.038814+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:07:38Z"
+}

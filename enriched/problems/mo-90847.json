@@ -1,0 +1,36 @@
+{
+  "id": "mo-90847",
+  "title": "Geodesics for a Cone Metric",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/90847",
+  "module": "OMAStatements.S_mo_90847",
+  "file": "statements/mo-90847.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-90847.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here is a question that I hope/suspect is elementary but cannot find a reference for. Suppose we are given a surface, S, with a conformally Euclidean metric, |f(z)||dz|, where f(z) is meromorphic. Puncture the surface S at all of the zeroes and poles of f(z) (at the \"cone points\"), and denote the resulting surface S*.\n\nIs it true that there exists a unique geodesic in every homotopy class of curves in S*?\n\nThanks!",
+  "lean": "theorem main :\n    (∀ z : ℂ, AnalyticAt ℂ coefficient z) ∧\n    (∀ z : ℂ, HasDerivAt develop (coefficient z) z) ∧\n    (∀ z v : ℂ, ‖(fderiv ℂ develop z) v‖ = ‖coefficient z‖ * ‖v‖) ∧\n    (∀ z : PuncturedPlane, ∃ e : OpenPartialHomeomorph ℂ ℂ,\n      z.val ∈ e.source ∧ e.source ⊆ {w | coefficient w ≠ 0} ∧\n        (e : ℂ → ℂ) = develop) ∧\n    Nonempty (Path onePoint iPoint) ∧\n    (∀ p : Path onePoint iPoint, ¬ IsGeodesic p) ∧\n    ∃ γ : C(Circle, PuncturedPlane), ∀ δ : C(Circle, PuncturedPlane),\n      γ.Homotopic δ → ¬ IsGeodesic (loopPath δ)",
+  "solution": {
+    "problem_id": "mo-90847",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239132",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T02:54:26.966964+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:08:02Z"
+}

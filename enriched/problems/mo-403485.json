@@ -1,0 +1,36 @@
+{
+  "id": "mo-403485",
+  "title": "Curves of constant width that contain triangles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/403485",
+  "module": "OMAStatements.S_mo_403485",
+  "file": "statements/mo-403485.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403485.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Wikipedia references: Curve of constant width,\nReuleaux polygon.\n\nWe record a pair of questions on the same lines as Smallest 3-ellipses that contain triangles.\n\nQuestions:\n\n• How does one find and characterize the smallest curves of constant width that contain a given triangle? 'Smallest' can mean 'least area' or 'least perimeter' or... and may have different answers. We consider only convex constant width curves.\n\n• And what about the largest constant width curves that are contained in a given triangle?\n\nGuess: The largest area constant width curve contained in any triangle might be a (possibly irregular) Reuleux polygon. The contained constant width curve with largest perimeter may not be formed of circular arcs.\n\nNote added on October 18th, 2023: We can also ask inside-out versions of these questions; for example, given a constant width curve, is the triangle for which it is the smallest containing/ largest embedded constant width curve unique? How to find it/them?",
+  "lean": "theorem main :\n    ∀ T : Affine.Triangle ℝ Plane, ∃ (K : Set Plane) (w : ℝ),\n      ReuleauxPolygon K w ∧ K ⊆ T.closedInterior ∧\n      ∀ (L : Set Plane) (v : ℝ), BodyOfWidth L v → L ⊆ T.closedInterior →\n        MeasureTheory.volume L ≤ MeasureTheory.volume K",
+  "solution": {
+    "problem_id": "mo-403485",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-carbon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239151",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:54:24.835767+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:07:44Z"
+}

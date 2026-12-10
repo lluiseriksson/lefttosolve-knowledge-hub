@@ -1,0 +1,36 @@
+{
+  "id": "mo-380464",
+  "title": "Pettis vs. Dunford integrability of operator valued functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/380464",
+  "module": "OMAStatements.S_mo_380464",
+  "file": "statements/mo-380464.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-380464.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a Banach space $X$ and a measure space $(\\Omega ,\\mu )$, one says that a function\n$$\n f:\\Omega \\to X\n $$\nis Dunford integrable, or scalarly integrable if, for every $\\varphi $ in the topological dual $X'$, the function\n$$\n x\\in \\Omega \\mapsto \\varphi \\big (f(x)\\big )\\in \\mathbb C\n $$\nbelongs to $L^1(\\Omega , \\mu )$.\n\nIf, in addition, for every measurable subset $E\\subseteq \\Omega $, there exists $x_E\\in X$ such that\n$$\n \\int_E\\varphi \\big (f(x)\\big )\\, d\\mu (x) = \\varphi (x_E), \\quad\\forall \\varphi \\in X',\n $$\nthen $f$ is said to be Pettis integrable and each $x_E$ is called the Pettis integral of $f$ over $E$.\n\nIf $X$ is reflexive, every Dunford integrable function is Pettis integrable (this follows easily from the Closed Graph\nand the Riesz-Fischer Theorems).\n\nOn the downside, there are elementary examples of Dunford integrable $c_0$-valued functions which are not Pettis\nintegrable.\n\nMy questions are thus:\n\nQuestion 1. Is there a Dunford integrable function taking values in $B(H)$ (bounded operators on Hilbert's space)\nwhich is not Pettis integrable?\n\nQuestion 2. Given a non-reflexive space $X$, can one prove that there exists a Dunford integrable $X$-valued function\nwhich …",
+  "lean": "theorem main : ∃ f : ℕ → Operators,\n    (∀ φ : Operators →L[ℂ] ℂ, MeasureTheory.Integrable (fun n => φ (f n)) .count) ∧\n    ¬ (∀ s : Set ℕ, MeasurableSet s → ∃ T : Operators,\n      ∀ φ : Operators →L[ℂ] ℂ,\n        (∫ n in s, φ (f n) ∂MeasureTheory.Measure.count) = φ T)",
+  "solution": {
+    "problem_id": "mo-380464",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239187",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T02:54:26.427875+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:07:30Z"
+}

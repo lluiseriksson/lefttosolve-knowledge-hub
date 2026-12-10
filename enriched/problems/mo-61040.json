@@ -1,0 +1,37 @@
+{
+  "id": "mo-61040",
+  "title": "Computing the Chern class for a flat line bundle using the holonomy group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/61040",
+  "module": "OMAStatements.S_mo_61040",
+  "file": "statements/mo-61040.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-61040.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a Riemann surface of genus $g \\geq 2$. I would like to consider flat line bundles on $X$. Flat line bundles can be identified with representations $\\pi_1(X) \\rightarrow U(1)$. From Chern-Weil theory it is known that the Chern class of such a line bundle vanishes in rationally. \nOn the other hand, one may construct from each representation \n$\\rho: \\pi_1(X) \\rightarrow U(1)$ a line bundle $E_{\\rho}$ and a mapping which associates $\\rho$ with $c_1(E_{\\rho})$. This mapping is a homomorphism where the kernel of this homomorphism detects trivial line bundles and the image the Chern classes.\n\nMoreover, it is known from the theorem of Ambrose-Singer that the holonomy group of a flat bundle is discrete. \n\nSo my question's are:\nGiven the discrete holonomy group of a flat line bundle, is it possible to compute its Chern class?\nMore generally, is this possible for flat complex vector bundles on Riemann surfaces?\n\nAnother question which is related:\nHow much of the topological information can one detect from the holonomy bundle associated to the holonomy group?",
+  "lean": "theorem main : ∀ (g : ℕ), 2 ≤ g → ∀ (ρ : Surface g →* Circle) (θ : Surface g → ℝ), (∀ x, Circle.exp (θ x) = ρ x) → ∃ n : Surface g → ℤ, ∀ x y, θ x + θ y - θ (x*y) = ((n x + n y - n (x*y) : ℤ) : ℝ) * (2*Real.pi)",
+  "solution": {
+    "problem_id": "mo-61040",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239106",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:50:38.131551+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:08:10Z"
+}

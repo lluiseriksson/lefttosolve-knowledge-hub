@@ -1,0 +1,37 @@
+{
+  "id": "mo-182088",
+  "title": "Cesaro summation of a particular Dirichlet series associated with $\\zeta(s)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/182088",
+  "module": "OMAStatements.S_mo_182088",
+  "file": "statements/mo-182088.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-182088.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If you've investigated the error in Perron's formula in general, you've probably noticed that Cesaro summation $$\\lim_{x\\rightarrow\\infty}\\sum_{n\\leq x} \\left(1-\\frac{\\log n}{\\log x}\\right)\\frac{a_n}{n^s}$$ sometimes works on the abscissa of convergence of the ordinary Dirichlet series. \n\nLet $\\rho=\\beta+i\\gamma$ denote non-trivial zeros of $\\zeta(s)$. By truncating the integral representation and estimating the tail, one can prove that for $\\sigma\\geq \\sup \\beta $ we have\n$$\\sum_{n\\leq x} \\left(1-\\frac{\\log n}{\\log x}\\right)\\frac{\\Lambda(n)-1}{n^s}=-\\frac{\\zeta'(s)}{\\zeta(s)}-\\zeta(s)+O\\left(\\frac{1}{\\log x}\\right)$$ except when $s=\\rho$, at which points the sum diverges like $\\log x$. \n\nI have seen some graphs of the partial sums when $s=1/2+it$ compared with $$-\\frac{\\zeta'(1/2+it)}{\\zeta(1/2+it)}-\\zeta(1/2+it)$$ and the results are quite compelling. \nHowever, if the Riemann hypothesis is false, divergent terms of modulus $$\\frac{x^{\\beta-1/2}}{\\log x |\\gamma-t|}$$ must be added for every zero with $\\beta>1/2$, and these will only show up on a graph with sufficiently many terms, or for sufficiently large $t$. Worse still, if there is a conspiracy between the imaginary ordinates …",
+  "lean": "theorem main :\n    ∀ s : ℂ, s ≠ 1 → (∀ ρ : ℂ, IsNontrivialZero ρ → ρ.re ≤ s.re) →\n      (riemannZeta s ≠ 0 →\n        (fun x : ℝ => cesaroSum s x - (-deriv riemannZeta s / riemannZeta s - riemannZeta s))\n          =O[atTop] (fun x : ℝ => (1 : ℝ) / Real.log x)) ∧\n      (riemannZeta s = 0 →\n        cesaroSum s =Θ[atTop] Real.log)",
+  "solution": {
+    "problem_id": "mo-182088",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239117",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:57:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:07:56Z"
+}

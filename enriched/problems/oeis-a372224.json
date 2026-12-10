@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a372224",
+  "title": "A372224: The size of the smallest critical set of hints needed to uniquely solve a generalized n X n Sudoku board.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 20,
+  "points": 38,
+  "ref": "https://oeis.org/A372224",
+  "module": "OMAStatements.S_oeis_a372224",
+  "file": "statements/oeis-a372224.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a372224.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When n is prime, a(n) is the size of smallest critical set of an n X n Latin square, which is conjectured to equal A002620(n). · When n is prime, a(n) is conjectured to equal A002620(n).",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → scs p = p ^ 2 / 4",
+  "solution": {
+    "problem_id": "oeis-a372224",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239114",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-10T02:57:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:07:55Z"
+}

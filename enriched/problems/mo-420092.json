@@ -1,0 +1,37 @@
+{
+  "id": "mo-420092",
+  "title": "\"Whenever we have some interesting invariant of spaces, we try to cook up a space that represents this invariant\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/420092",
+  "module": "OMAStatements.S_mo_420092",
+  "file": "statements/mo-420092.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420092.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In his essay Classifying Spaces Made Easy\nBaez writes:\n\nWe've seen this trick a couple of times lately, and it's actually a\nbig theme in homotopy theory: whenever we have some interesting\ninvariant of spaces, we try to cook up a space that \"represents\" this\ninvariant. I could say a LOT more about THIS idea, but that would\npropel us into further heights of abstraction, when what I really want\nis to come down to earth a bit\n\nWhat is it about? (maybe Baez talked about this in later issues of \"This Week's Finds\"?) Where can I read more about this?",
+  "lean": "theorem main : ∀ {C : Type w} [Category.{v} C] (F : Cᵒᵖ ⥤ Type v),\n    (F.IsRepresentable ↔ ∃ (R : C) (u : F.obj (Opposite.op R)),\n      ∀ (X : C) (a : F.obj (Opposite.op X)), ∃! f : X ⟶ R, F.map f.op u = a) ∧\n    (∀ (R : C) (u : F.obj (Opposite.op R)),\n      (∃ e : yoneda.obj R ≅ F, yonedaEquiv e.hom = u) ↔\n      ∀ X : C, Function.Bijective (fun f : X ⟶ R => F.map f.op u)) ∧\n    (∀ (R S : C), (yoneda.obj R ≅ F) → (yoneda.obj S ≅ F) → Nonempty (R ≅ S))",
+  "solution": {
+    "problem_id": "mo-420092",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239108",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:54:23.184146+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:08:18Z"
+}

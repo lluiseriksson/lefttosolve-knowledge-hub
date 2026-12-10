@@ -1,0 +1,36 @@
+{
+  "id": "mo-114079",
+  "title": "Rational viewing points in a polygon",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/114079",
+  "module": "OMAStatements.S_mo_114079",
+  "file": "statements/mo-114079.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-114079.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We refer to the question posed in Seeing the vertices of a polygon with rational angles, but now ask for constructions or for the existence of rational viewing points. We'll call a point $p$ inside (or on) a polygon $P$ a rational viewing point if all of the angles formed by $p$ together with any two adjacent vertices of $P$ are rational multiples of $\\pi$.\n\nProblem 1. Suppose we have a convex polygon $P$, and there exists a rational viewing point in (or on) $P$. Must there exist infinitely many rational viewing points in (or on) $P$ ? \n\nProblem 2. We observe that whenever we have a vanishing sum of roots of unity, with any real coefficients, then we may consider the individual summands as vertices of a polygon $P$, with the origin as a rational viewing point. In this case, are there always other rational viewing points in (or on) $P$ ?",
+  "lean": "theorem main :\n    ∃ (v : Fin 8 → ℂ) (r : Fin 8 → ℝ),\n      StrictPolygon v ∧\n      (∀ i, 0 < r i ∧\n        v i = (r i : ℂ) * Complex.exp (((i.val : ℝ) * Real.pi / 4 : ℝ) * Complex.I)) ∧\n      (∑ i, v i) = 0 ∧\n      RationalViewing v 0 ∧\n      (∀ p, RationalAngles v p → p = 0)",
+  "solution": {
+    "problem_id": "mo-114079",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239196",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T02:57:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:08:14Z"
+}
