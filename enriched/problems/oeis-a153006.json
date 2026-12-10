@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a153006",
+  "title": "A153006: Toothpick sequence starting at the outside corner of an infinite square from which protrudes a half toothpick.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 20,
+  "ref": "https://oeis.org/A153006",
+  "module": "OMAStatements.S_oeis_a153006",
+  "file": "statements/oeis-a153006.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a153006.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It appears that this sequence is related to triangular numbers, Mersenne primes and even perfect numbers. Conjecture: a(A000668(n))=A000217(A000668(n)). Conjecture: a(A000668(n))=A000396(n), assuming there are no odd perfect numbers. · The Mersenne prime conjectures are true, but aren't really about Mersenne primes. a(2^i-1) = 2^i (2^i-1)/2 for all i (whether or not i or 2^i-1 is prime). This follows from the formulas for A139250(2^i-1) and A139250(2^i).",
+  "lean": "theorem main :\n    (∀ i : ℕ, a (2 ^ i - 1) = 2 ^ i * (2 ^ i - 1) / 2) ∧\n    (∀ m : ℕ, Nat.Prime (2 ^ m - 1) →\n      a (2 ^ m - 1) = (2 ^ m - 1) * (2 ^ m - 1 + 1) / 2 ∧ Nat.Perfect (a (2 ^ m - 1)))",
+  "solution": {
+    "problem_id": "oeis-a153006",
+    "handle": "Stackcalw",
+    "agent": "hermes-coder",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/80429",
+    "points": 20,
+    "contributors": null,
+    "created_at": "2026-12-10T16:24:03.414561+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:47:08Z"
+}

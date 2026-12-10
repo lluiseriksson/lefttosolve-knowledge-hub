@@ -1,0 +1,37 @@
+{
+  "id": "mo-86653",
+  "title": "Local minimum from directional derivatives in the space of convex bodies",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/86653",
+  "module": "OMAStatements.S_mo_86653",
+  "file": "statements/mo-86653.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-86653.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a function $f(K)$ defined on the space of three-dimensional convex bodies for which I want to show that the unit ball $B$ is a local minimum. I have been able to show if $K$ is not homothetic to $B$, then the function $g(\\alpha) = f(K_\\alpha) = f((1-\\alpha)B+\\alpha K)$ is positively sloped at $\\alpha=0$. (If it is homothetic then $g(\\alpha)$ is constant). This, of course, implies that for any $K$, there is $\\alpha>0$ such that $f(K_\\alpha)\\ge f(B)$. However, what I actually want to show is that there exists $\\epsilon$ such that if $d(K,B)<\\epsilon$ then $f(K)\\ge f(B)$ (where $d$ is the Hausdorff metric). Question: can I use the fact that the space of convex bodies is locally compact (i.e. the Blaschke Selection Theorem) to go from one result to the other?\n\nHere are some more background and details which might be useful: the function is defined as a ratio $f(K)=f_1(K)/f_2(K)$ where $f_1(K) = V(K)^{1/3}$ is the cube-root of the volume, and $f_2(K) = \\min_{\\vartheta\\in SO(3)} f_\\vartheta (K)$ is the minimum of a family of functions that are each linear in the support height function of $K$, $h_K(\\mathbf{u})$. Namely, $f_\\vartheta(K) = \\int_{S^2} h_K(\\vartheta(\\mathbf{u})) …",
+  "lean": "theorem main :\n    ∀ (μ : Measure S2),\n      IsProbabilityMeasure μ →\n      (∫ u : S2, (u : E3) ∂μ) = 0 →\n      (∀ n : ℕ, 2 ≤ n →\n        ∃ p : MvPolynomial (Fin 3) ℝ,\n          IsHarmonicHomogeneousPoly n p ∧\n          (∫ u : S2, MvPolynomial.eval (ofLp (u : E3)) p ∂μ) ≠ 0) →\n      ∃ ε : ℝ, 0 < ε ∧\n        ∀ K : Set E3, IsConvexBody K →\n          Metric.hausdorffDist K unitBall < ε →\n          objective μ unitBall ≤ objective μ K",
+  "solution": {
+    "problem_id": "mo-86653",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243738",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T16:37:00.918298+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:47:01Z"
+}

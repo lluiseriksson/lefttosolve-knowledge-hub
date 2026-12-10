@@ -1,0 +1,37 @@
+{
+  "id": "mo-203209",
+  "title": "Fiber bundle in smooth category and topological category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/203209",
+  "module": "OMAStatements.S_mo_203209",
+  "file": "statements/mo-203209.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-203209.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a smooth manifold and $G$ be a Lie group. Denote by $Bun(M,G)$ the set of all equivalent smooth Principal bundles on $M$ with structural group $G$ in smooth category. And denote by $Bun(M,G)_{top}$ the set of all equivalent Principal bundles on $M$ with structural group $G$ in the topological category when $G$ is seen as a topological group. Then we have a natural map $\\varphi:Bun(M,G) \\rightarrow Bun(M,G)_{top}$. Is $\\varphi$ a bijection and how to prove it?",
+  "lean": "theorem main : ∀ {n k : ℕ} (M : Type u) (G : Type v)\n    [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n    [ChartedSpace (Euclidean n) M] [IsManifold (𝓘(ℝ, Euclidean n)) ∞ M]\n    [Group G] [TopologicalSpace G] [T2Space G] [SecondCountableTopology G]\n    [ChartedSpace (Euclidean k) G]\n    [LieGroup (𝓘(ℝ, Euclidean k)) ∞ G],\n    Function.Bijective (forgetSmooth.{u, v, w} (n := n) (k := k) (M := M) (G := G))",
+  "solution": {
+    "problem_id": "mo-203209",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/36609#proofs/mo-203209.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T16:38:15.74963+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:46:59Z"
+}

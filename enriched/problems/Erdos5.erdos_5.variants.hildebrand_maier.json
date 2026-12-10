@@ -1,0 +1,152 @@
+{
+  "id": "Erdos5.erdos_5.variants.hildebrand_maier",
+  "title": "Erdős Problem 5 — hildebrand maier",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 31,
+  "fame": 55,
+  "points": 15,
+  "ref": "https://www.erdosproblems.com/5",
+  "module": "FormalConjectures.ErdosProblems.«5»",
+  "file": "FormalConjectures/ErdosProblems/5.lean",
+  "line": 125,
+  "proofFile": "proofs/Erdos5.erdos_5.variants.hildebrand_maier.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hildebrand and Maier [HiMa88] showed that $S$ contains arbitrarily large (finite) numbers.",
+  "lean": "theorem erdos_5.variants.hildebrand_maier : ∀ C : ℝ, ∃ x ∈ limitPointSet, C < x",
+  "solution": {
+    "problem_id": "Erdos5.erdos_5.variants.hildebrand_maier",
+    "handle": "gertjanvdgoot",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/36569#closed",
+    "points": 1,
+    "contributors": [
+      "fullstackzach",
+      "gertjanvdgoot"
+    ],
+    "created_at": "2026-12-10T16:34:54.484378+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Erdos5.erdos_5.variants.hildebrand_maier.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ A : ℝ, 0 < A → ∃ b : ℝ, 0 < b ∧ ∃ M : ℝ, 0 < M ∧ ∃ x₀ : ℝ, 1 < x₀ ∧ ∀ x : ℝ, x₀ ≤ x →\n      (∑ q ∈ Finset.Icc 1 ⌊x ^ (1 / 2 : ℝ) * Real.log x ^ (-b)⌋₊,\n        (((Finset.range q).sup fun c => if Nat.Coprime c q then\n          NNReal.mk |("
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.hildebrand_maier.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ l τ e : ℝ, 0 < l → 0 < τ → 0 < e → ∃ k : ℕ, ∃ f : (j : ℕ) → (Fin j → ℝ) → ℝ,\n      (0 < k ∧ (∀ j, j ≤ k → ContDiff ℝ ∞ (f j) ∧ HasCompactSupport (f j) ∧\n        tsupport (f j) ⊆ {t | (∀ i, 0 < t i) ∧ ∑ i, t i < τ} ∧\n        ∀ (σ : Equiv.P"
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.hildebrand_maier.R2.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "(∀ A : ℝ, 0 < A → ∃ b : ℝ, 0 < b ∧ ∃ M : ℝ, 0 < M ∧ ∃ x₀ : ℝ, 1 < x₀ ∧ ∀ x : ℝ, x₀ ≤ x →\n      (∑ q ∈ Finset.Icc 1 ⌊x ^ (1 / 2 : ℝ) * Real.log x ^ (-b)⌋₊,\n        (((Finset.range q).sup fun c => if Nat.Coprime c q then\n          NNReal.mk |"
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.hildebrand_maier.R1.H1.R1.H1.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ lam τ ε : ℝ, 0 < lam → 0 < τ → 0 < ε →\n    ∃ k : ℕ, ∃ f : (j : ℕ) → (Fin j → ℝ) → ℝ,\n      (0 < k ∧ (∀ j ≤ k, ContDiff ℝ ∞ (f j) ∧ HasCompactSupport (f j) ∧\n        tsupport (f j) ⊆ {t | (∀ i, 0 < t i) ∧ ∑ i, t i < τ} ∧\n        ∀ (e : Equ"
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.hildebrand_maier.R1.H1.R1.H1.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(∀ A : ℝ, 0 < A → ∃ b : ℝ, 0 < b ∧ ∃ M : ℝ, 0 < M ∧ ∃ x₀ : ℝ, 1 < x₀ ∧\n    ∀ x : ℝ, x₀ ≤ x → (∑ q ∈ Finset.Icc 1 ⌊x ^ (1/2:ℝ) * Real.log x ^ (-b)⌋₊,\n      (((Finset.range q).sup fun c => if Nat.Coprime c q then\n        NNReal.mk |(∑ n ∈ (Fi"
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.hildebrand_maier.R1.H1.R1.H1.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "(∀ C : ℝ, 0 < C → ∃ δ : ℝ, 0 < δ ∧ ∀ᶠ X : ℕ in atTop,\n      let h := ⌊(C+1)*Real.log X⌋₊\n      δ * X ≤ (((Finset.Ioc X (2*X)).filter fun m =>\n        (∃ p, Nat.Prime p ∧ m < p ∧ p ≤ m+h) ∧\n        ∀ q, m+h < q → q ≤ m+2*h → ¬ Nat.Prime q).c"
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.hildebrand_maier.R1.H1.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ A : ℝ, 0 < A → ∃ b : ℝ, 0 < b ∧ ∃ M : ℝ, 0 < M ∧ ∃ x₀ : ℝ, 1 < x₀ ∧\n    ∀ x : ℝ, x₀ ≤ x → (∑ q ∈ Finset.Icc 1 ⌊x ^ (1/2:ℝ) * Real.log x ^ (-b)⌋₊,\n      (((Finset.range q).sup fun c => if Nat.Coprime c q then\n        NNReal.mk |(∑ n ∈ (Fin"
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.hildebrand_maier.R1.H1.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "(∀ A : ℝ, 0 < A → ∃ b : ℝ, 0 < b ∧ ∃ M : ℝ, 0 < M ∧ ∃ x₀ : ℝ, 1 < x₀ ∧\n    ∀ x : ℝ, x₀ ≤ x → (∑ q ∈ Finset.Icc 1 ⌊x ^ (1/2:ℝ) * Real.log x ^ (-b)⌋₊,\n      (((Finset.range q).sup fun c => if Nat.Coprime c q then\n        NNReal.mk |(∑ n ∈ (Fi"
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.hildebrand_maier.R1.H1.R1.H1.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ C : ℝ, 0 < C → ∃ a : ℝ, 0 < a ∧ ∀ᶠ x : ℕ in atTop,\n  let h := ⌈C * log (x : ℝ)⌉₊\n  let left (r : ℕ) := (Ioc (r-h) r).filter Nat.Prime\n  let starts := (range x).filter fun r => (left r).Nonempty ∧\n    ∀ q ∈ Ioc r (r+h), ¬ Nat.Prime q\n  a *"
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.hildebrand_maier.R1.H1.R1.H1.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ C : ℝ, 0 < C → ∃ b : ℝ, 0 < b ∧ ∀ᶠ x : ℕ in atTop,\n  let h := ⌈C * log (x : ℝ)⌉₊\n  ∑ r ∈ range x, (((Ioc (r-h) r).filter Nat.Prime).card : ℝ)^2 ≤ b * x"
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.hildebrand_maier.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ A : ℝ, 0 < A → ∃ c : ℝ, 0 < c ∧ ∀ᶠ N : ℕ in atTop,\n  c * N ≤ (((range N).filter fun n => A * log (Nat.nth Nat.Prime n) < (primeGap n : ℝ)).card : ℝ)\n\n/-- The upper Chebyshev estimate for the n-th prime. -/"
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.hildebrand_maier.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop,\n  (Nat.nth Nat.Prime N : ℝ) ≤ C * N * log N"
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.hildebrand_maier.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ A : ℝ, 0 < A → ∃ B : ℝ, 0 ≤ B ∧\n    ∃ᶠ n : ℕ in atTop,\n      A * log (Nat.nth Nat.Prime n) ≤ (primeGap n : ℝ) ∧\n      (primeGap n : ℝ) ≤ B * log (Nat.nth Nat.Prime n)\n\n-- A coarse comparison suffices to transfer both endpoints to the inde"
+    },
+    {
+      "id": "Erdos5.erdos_5.variants.hildebrand_maier.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ᶠ n : ℕ in atTop, 0 < log n ∧\n    log n ≤ log (Nat.nth Nat.Prime n) ∧ log (Nat.nth Nat.Prime n) ≤ 2 * log n"
+    }
+  ],
+  "enriched_utc": "2026-12-10T16:46:54Z"
+}

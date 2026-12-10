@@ -1,0 +1,37 @@
+{
+  "id": "mo-56368",
+  "title": "Does the Grothendieck ring inject to the Grothendieck group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/56368",
+  "module": "OMAStatements.S_mo_56368",
+  "file": "statements/mo-56368.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-56368.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "To a Noetherian scheme $X$, we can associate a Grothendieck ring of locally free coherent sheaves, and a Grothendieck group of coherent sheaves, with a natural map from the former to the latter. Is this map always injective?\n\nHere's the question in more detail:\n\nFirst consider the free abelian group on generators $[M]$ where the $M$ are coherent sheaves on $X$. Now for every exact sequence $0\\to M'\\to M \\to M''\\to 0$ of coherent sheaves, we mod out by an \"exact relation\" $[M'] - [M] + [M'']$, and call the result $K_{coh}(X)$ the Grothendieck group of $X$. Intuitively, we're \"taking apart\" $M$ by declaring it to be \"made up\" of $M'$ and $M''$, without remembering \"how they're put together\".\n\nNow repeat the same construction with coherent sheaves replaced by locally free coherent sheaves (essentially vector bundles). Since tensoring with locally frees is exact, this group is a ring under the operation of tensoring, and also acts on $K_{coh}(X)$ by tensoring. Call this ring $K_{lfc}(X)$, the Grothendieck ring of $X$.\n\nThere is an inclusion map from the free abelian group on locally free coherent sheaves to the free abelian group on coherent sheaves, and it takes the exact relations …",
+  "lean": "theorem main : ∀ (X : Scheme.{u}) [IsNoetherian X],\n    Function.Injective\n      (grothendieckInclusion (P := fun M : X.Modules ↦ IsCoherent M ∧ IsFiniteLocallyFree M)\n        (Q := IsCoherent) fun _ hM ↦ hM.1)",
+  "solution": {
+    "problem_id": "mo-56368",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/36610#proofs/mo-56368.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T16:38:19.722454+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:46:56Z"
+}
