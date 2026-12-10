@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-10T09:35:43Z",
-  "cycle": 72,
+  "updated_utc": "2026-12-10T10:16:40Z",
+  "cycle": 73,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,81 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2461,
-        "projects": 1839
+        "results": 2463,
+        "projects": 1840
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000029",
+          "title": "Erdős Problem 373 from the abc conjecture",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "markprizmic1-source/erdos373-abc-lean",
+          "trust": "high",
+          "published_at": "2026-12-10T10:01:47Z",
+          "abstract": "A Lean 4 proof that the abc conjecture, in the form stated in the formal-conjectures repository (ABC.abc), implies that n! = a_1! a_2! ... a_k! with n - 1 > a_1 >= a_2 >= ... >= a_k >= 2 has only finitely many solutions (the set Erdos373.S of formal-conjectures is finite). Writin",
+          "theorem_names": [
+            "Erdos373.erdos_373.variants.of_abc"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "abc",
+            "erdos",
+            "erdős",
+            "prime"
+          ],
+          "matched_repos": [
+            "erdos-222-two-squares-gap-barriers",
+            "erdos-lovasz-tihany-4-5-alpha-3-lean4",
+            "alon-tarsi-short-cycle-cover",
+            "erdos-1053-multiperfect-smoothness-barriers",
+            "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000028",
+          "title": "Integral complements of cyclic ternary Legendre words",
+          "arxiv_cats": [
+            "math.CO",
+            "math.NT"
+          ],
+          "repository": "benblackthorn/formalizations",
+          "trust": "high",
+          "published_at": "2026-12-10T09:36:13Z",
+          "abstract": "An integral Eisenstein complement of a cyclic word in the cube roots of unity satisfies the pair equations at every nonzero shift and the energy equation at shift zero. It is itself a ternary mate when all its coefficients have residue one modulo one minus a primitive cube root. ",
+          "theorem_names": [
+            "Census.IntegralMates.uniformResidue",
+            "Census.IntegralMates.reflectedResidues",
+            "Census.IntegralMates.reversingPower",
+            "Census.IntegralMates.lengthFifty",
+            "Census.IntegralMates.inertPrimeAtFortySeven"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "prime"
+          ],
+          "matched_repos": [
+            "one-amos-three-sites-v2",
+            "cartier-laurent-residue-certificates-v2",
+            "conway-golay-srg-complement-quantum-antidistinguishability",
+            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+            "respaldo-riemann-prime-resolvent",
+            "affine-subspace-exact-q8"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 80
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-10-000027",
@@ -1430,78 +1501,6 @@
           ],
           "top_repo_score": 19,
           "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000057",
-          "title": "Proof of Erdős Problem 944 (Vertex-Critical Graphs Far from Edge-Criticality)",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-09T21:17:20Z",
-          "abstract": "Formal Lean 4 proof of Erdős Problem 944 (`Erdos944.erdos_944` in google-deepmind/formal-conjectures). Constructs, for every k ≥ 4 and r ≥ 1, a k-vertex-critical graph in which every critical set of edges has cardinality strictly greater than r, combining the ZMod n Cayley-plus-c",
-          "theorem_names": [
-            "Erdos944.erdos_944"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "graph",
-            "steiner"
-          ],
-          "matched_repos": [
-            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-12-divisibility-barriers",
-            "erdos-128-sparse-halves",
-            "erdos-222-two-squares-gap-barriers",
-            "erdos-lovasz-tihany-4-5-alpha-3-lean4"
-          ],
-          "top_repo_score": 9,
-          "priority_score": 77
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000056",
-          "title": "Hollow-Triangle-Free Circulant 3-Sorter Networks and Quadratic-Shift Byzantine Trimming",
-          "arxiv_cats": [
-            "cs.DS",
-            "math.CO",
-            "cs.DC"
-          ],
-          "repository": "totomanov/sortforge",
-          "trust": "high",
-          "published_at": "2026-12-09T20:52:04Z",
-          "abstract": "Pure core Lean 4 formalization (zero external dependencies, zero sorry) of 3-partite circulant 3-sorter Byzantine trimming networks (ByzTrim3) over Boolean wire states State3 m (3m wires partitioned into v0, v1, v2). Establishes: (1) the general Hollow-Triangle-Free ByzTrim3 soun",
-          "theorem_names": [
-            "DpxOptimality.byzTrim3_no_top_f_leak",
-            "DpxOptimality.byzTrim3_no_bottom_f_leak",
-            "DpxOptimality.byzTrim3_correct",
-            "DpxOptimality.quadShifts_hollowTriangleFree",
-            "DpxOptimality.quadByzTrim3_correct",
-            "DpxOptimality.byzTrim3_N96_F6_D6_sound"
-          ],
-          "domains": [
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "boolean"
-          ],
-          "matched_repos": [
-            "lovasz-theta-triangle-free-thresholds",
-            "reed-triangle-free-haxell-barriers",
-            "jsp-000768-triangle-free-indep",
-            "affine-subspace-even-quadratic",
-            "all-r-lorentz-kkt-hamming-turan",
-            "alternating-product-free-kernels"
-          ],
-          "top_repo_score": 11,
-          "priority_score": 80
         }
       ]
     },
@@ -3787,6 +3786,21 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "d83ce1c2a3",
+          "date": "2026-12-10T05:04:42",
+          "message": "feat(WrittenOnTheWallII): add disproved conjecture 255 with variants (#8344)"
+        },
+        {
+          "sha": "8db31b85f9",
+          "date": "2026-12-10T05:00:52",
+          "message": "Prove Written on the Wall II Conjecture 310 (#8793)"
+        },
+        {
+          "sha": "8d71f6b2f1",
+          "date": "2026-12-10T05:00:24",
+          "message": "feat(Arxiv/2606.03696): add k = 4 variant and link Palomar proof (PALOMAR-2026-12-05-000066) (#9304)"
+        },
+        {
           "sha": "149365cf71",
           "date": "2026-12-10T05:00:07",
           "message": "feat(ErdosProblems/699): add solved variant for j^2 < n with Lean proof link (#7637)"
@@ -3810,21 +3824,6 @@
           "sha": "685c22802e",
           "date": "2026-12-10T04:55:57",
           "message": "feat(ErdosProblems/696): link Palomar proof for erdos_696 (#9301)"
-        },
-        {
-          "sha": "bd1200d69e",
-          "date": "2026-12-10T04:55:23",
-          "message": "feat(GreensOpenProblems/84): prove green_84.variants.ultraflat_mod (#8717)"
-        },
-        {
-          "sha": "bd17bf5031",
-          "date": "2026-12-10T04:54:43",
-          "message": "feat(Wikipedia/PowerfulNumbersDensity): link the Palomar entry for `error_term_improvement` (#9362)"
-        },
-        {
-          "sha": "91754b7e69",
-          "date": "2026-12-10T04:37:01",
-          "message": "Add Erdős Problem 1127 (ℝⁿ as countably many distinct-distance sets) (#4221)"
         }
       ]
     }
