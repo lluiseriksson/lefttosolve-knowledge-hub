@@ -1,0 +1,37 @@
+{
+  "id": "mo-368243",
+  "title": "Level sets of the polynomial function $^2+^2−+−$ over $\\mathbb{F}_$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/368243",
+  "module": "OMAStatements.S_mo_368243",
+  "file": "statements/mo-368243.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368243.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let be an odd prime and assume $^2+ax+1$ is irreducible over the field $\\mathbb{F}_p$. The polynomial function\n\n$$\\Psi:\\mathbb{F}_p^2⟶\\mathbb{F}_p,\\quad (x,y)\\mapsto ^2+^2−x+y-axy$$\n\nis surjective, as proved here: Image of a polynomial function $x^2+y^2-x+y-axy$ over $\\mathbb{F}_p$.\n\nI would like to compute a set of representatives of the classes of the kernel of $\\Psi$ (i.e., the relation $\\ker(\\Psi)=\\{(x,y,t,w)\\in \\mathbb{F}_p^4, \\, \\Psi(,)=\\Psi(t,w)\\})$. So basically I would like to have an explicit set of $p-1$ elements of $\\mathbb{F}_p^2$ that take on all the nonzero values in $\\mathbb{F}_p$ when you apply $\\Psi$. (Finding a solution to $\\Psi(x,y)=0$ is obvious.)\n\nIs there a way to do this in general, regardless of the value of $p$?",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime], Odd p → ∀ a : ZMod p,\n    Irreducible ((X : (ZMod p)[X]) ^ 2 + C a * X + 1) →\n    ∃ R : Finset (ZMod p × ZMod p), R.card = p - 1 ∧\n      Set.BijOn (psi a) (R : Set _) {t | t ≠ 0}",
+  "solution": {
+    "problem_id": "mo-368243",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/78348",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T14:19:58.975378+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:34:49Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-237668",
+  "title": "The functional equation $T(x\\otimes y)=T(x)\\otimes T(y)$ on certain $C^{*}$ algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/237668",
+  "module": "OMAStatements.S_mo_237668",
+  "file": "statements/mo-237668.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-237668.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a name for the following property of a $C^{*}$ algebra $A$?\n\n$$A \\simeq A \\otimes A\\;\\;\\; \\text{The spatial tensor product}$$\n\nExample of this situation is $A=C(X)$ where $X$ is the Cantor set or $A=\\mathcal{K}$ where $\\mathcal{K}$ is the algebra of compact operators on a separable Hilbert space.\n\nFor any such $C^{*}$ algebra, after fixing an isomorphisms between the two algebras, one can consider the following functional equation\n\n$$T(a\\otimes b)=T(a) \\otimes T(b), \\;\\;\\; T(a^{*})=(T(a))^{*}$$\nwhere $T$ is a linear operator on $A$.\n\n Does this imply that $T$ is a bounded operator?\n Is there a non scalar example of such $T$ for $A=\\mathcal{K}$, the algebra of compact operators?",
+  "lean": "theorem main :\n    ∀ (A B : Type u) [NonUnitalCStarAlgebra A] [NonUnitalCStarAlgebra B]\n      (j : (A ⊗[ℂ] A) →⋆ₙₐ[ℂ] B) (_ : IsSpatialTensorSquare A B j)\n      (e : B →⋆ₙₐ[ℂ] A) (_ : Function.Bijective e) (T : A →ₗ[ℂ] A),\n      (∀ a b : A, T (e (j (a ⊗ₜ[ℂ] b))) = e (j (T a ⊗ₜ[ℂ] T b))) →\n      (∀ a : A, T (star a) = star (T a)) →\n      ∃ C : ℝ, 0 ≤ C ∧ ∀ a : A, ‖T a‖ ≤ C * ‖a‖",
+  "solution": {
+    "problem_id": "mo-237668",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242991",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:27:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:34:58Z"
+}

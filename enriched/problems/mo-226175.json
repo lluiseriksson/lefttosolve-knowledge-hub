@@ -1,0 +1,37 @@
+{
+  "id": "mo-226175",
+  "title": "A relation between a ring with its polynomial ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/226175",
+  "module": "OMAStatements.S_mo_226175",
+  "file": "statements/mo-226175.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-226175.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\{f_i(x)\\}_{i\\in I}$ be a subset of $R[x]$ where $R[x]$ is the polynomial ring of $R$(a commutative ring with identity). If the ring $R/\\langle f_i^2(n)-f_i(n)\\rangle_{i\\in I, n\\in A}$, for every subset $A $ of $ \\mathbb{Z} $,\nhas finitely many idempotent elements. How can we verify that $R[x]/\\langle f_i^2(x)-f_i(x)\\rangle_{i\\in I}$ has finitely many idempotent elements.",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] (I : Type) (f : I → Polynomial R),\n      (∀ (A : Set ℤ),\n        {e : R ⧸ Ideal.span {r : R | ∃ (i : I) (n : ℤ), n ∈ A ∧\n            r = ((f i).eval (n : R)) ^ 2 - (f i).eval (n : R)} |\n          IsIdempotentElem e}.Finite) →\n      {e : Polynomial R ⧸ Ideal.span {p : Polynomial R | ∃ i : I, p = (f i) ^ 2 - f i} |\n        IsIdempotentElem e}.Finite",
+  "solution": {
+    "problem_id": "mo-226175",
+    "handle": "xor2k",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/78010",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:06:14.37394+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:34:51Z"
+}

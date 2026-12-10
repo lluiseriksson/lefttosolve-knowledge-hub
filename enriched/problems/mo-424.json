@@ -1,0 +1,36 @@
+{
+  "id": "mo-424",
+  "title": "When does a transitive action of a profinite group have an infinite orbit?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/424",
+  "module": "OMAStatements.S_mo_424",
+  "file": "statements/mo-424.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "That is: suppose G is a profinite group acting 1-transitively (but maybe not regularly) on a set X. Is there a reasonable criterion for when there is a g in G and a point a in X such that the g-orbit of a is infinite?\n\nI wonder if it's enough to have a family (g_i, a_i) of pairs in G times X such that the g_i-orbit of a_i has size at least i.\n\nAlso, does anybody study these things much? A google search for \"profinite group action\" yields only a few hits; \"profinite permutation group(s)\" yields none.",
+  "lean": "theorem main :\n    ∀ (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]\n      [T2Space G] [TotallyDisconnectedSpace G]\n      (X : Type*) [TopologicalSpace X] [DiscreteTopology X] [MulAction G X] [ContinuousSMul G X]\n      [MulAction.IsPretransitive G X],\n      Finite X ∧ ∀ (g : G) (a : X), (Set.range fun n : ℤ => g ^ n • a).Finite",
+  "solution": {
+    "problem_id": "mo-424",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242943",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T14:19:04.242597+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:34:53Z"
+}

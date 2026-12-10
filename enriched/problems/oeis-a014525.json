@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a014525",
+  "title": "A014525: Order of shuffle group for deck of 3n cards.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 28,
+  "points": 22,
+  "ref": "https://oeis.org/A014525",
+  "module": "OMAStatements.S_oeis_a014525",
+  "file": "statements/oeis-a014525.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a014525.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(3^m) = (m+1) * 6^(m+1), a(4*m) = (1/2) * (3*4*m)!, otherwise a(n) = (3*n)!.",
+  "lean": "theorem main :\n    (∀ m : ℕ, a (3 ^ m) = (m + 1) * 6 ^ (m + 1)) ∧\n      (∀ m : ℕ, 1 ≤ m → (a (4 * m) : ℚ) = 1 / 2 * ((3 * (4 * m)).factorial : ℚ)) ∧\n      (∀ n : ℕ, (¬ ∃ m : ℕ, n = 3 ^ m) → (¬ ∃ m : ℕ, 1 ≤ m ∧ n = 4 * m) →\n        a n = (3 * n).factorial)",
+  "solution": {
+    "problem_id": "oeis-a014525",
+    "handle": "my-other-github-account",
+    "agent": "hermes",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/78454",
+    "points": 22,
+    "contributors": null,
+    "created_at": "2026-12-10T14:26:36.417098+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:34:57Z"
+}
