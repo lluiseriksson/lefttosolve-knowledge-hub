@@ -1,0 +1,37 @@
+{
+  "id": "mo-203055",
+  "title": "Using $\\mathcal{U(H)}$ as a model for $EG$ and working with the Fredholm Operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/203055",
+  "module": "OMAStatements.S_mo_203055",
+  "file": "statements/mo-203055.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-203055.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{H}$ be a unitary universe for some group $G$. As $\\mathcal{H}$ is a faithful representation the representation map is an injection $G \\to \\mathcal{U(H)}$, so there's a free $G$ action on $\\mathcal{U(H)}$. By Kuiper's theorem $\\mathcal{U(H)}$ is also non-equivariantly contractible. So therefore it's a model for $EG$.\n\nI am unsure as to the choice of topology of $\\mathcal{U(H)}$ to make the following work (all the maps and actions are continuous). We can have $\\mathcal{U(H)}$ act on the Fredholm operators $\\mathcal{F(H)}$ via conjugation. Thus the standard action of $G$ on $\\mathcal{F(H)}$ factors though $\\mathcal{U(H)}$. \n\nI know that the standard action of $G$ on $\\mathcal{F(H)}$ is not continuous, but that in the appendix of \"Twisted K-theory\" by Atiyah and Segal they produce a replacement set of objects $\\mathcal{F} _{G-\\text{cont.}} (\\mathcal {H})$ and $\\mathcal{U} _{G-\\text{cont.}} (\\mathcal {H})$ where the conjugation action by $G$ is continuous. As my action of $G$ on $\\mathcal{U(H)}$ is basically composition (different from theirs) is it a continuous action?\n\nEDIT: By the paper that @DavidRoberts linked in the comments, we have $\\mathcal{U(H)}$ has a free …",
+  "lean": "theorem main : ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n    (G : Type) [Group G] [TopologicalSpace G] (ρ : G →* unitary (H →L[ℂ] H))\n    (_ : ∀ v : H, Continuous fun g : G => (ρ g : H →L[ℂ] H) v),\n    (@Continuous (G × unitary (H →L[ℂ] H)) (unitary (H →L[ℂ] H))\n      (@instTopologicalSpaceProd _ _ _ (strongTop H)) (strongTop H)\n      (fun q => ρ q.1 * q.2)) ∧\n    (@Continuous (unitary (H →L[ℂ] H) × unitary (H →L[ℂ] H)) (unitary (H →L[ℂ] H))\n      (@instTopologicalSpaceProd _ _ (strongTop H) (strongTop H)) (strongTop H)\n      (fun q => q.1 * q.2)) ∧\n    (@Continuous (unitary (H →L[ℂ] H)) (unitary (H →L[ℂ] H)) (strongTop H) (strongTop H)\n      (fun u => star u))",
+  "solution": {
+    "problem_id": "mo-203055",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239806",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T05:43:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:52:24Z"
+}

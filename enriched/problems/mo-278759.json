@@ -1,0 +1,37 @@
+{
+  "id": "mo-278759",
+  "title": "Improved dimension subgroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/278759",
+  "module": "OMAStatements.S_mo_278759",
+  "file": "statements/mo-278759.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-278759.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a group $G$,\n one can define\n (see below)\n a descending sequence of subgroups\n $K^s(G)$, $s=1,2,\\dots$,\n satisfying\n $$\n \\gamma^s(G)\\subseteq K^s(G)\\subseteq D^s(G),\n $$\n where\n $\\gamma^s(G)$ is the lower central series and\n $D^s(G)$ are the dimension subgroups.\n\nThe question is whether\n $K^s(G)=\\gamma^s(G)$\n for all $G$ and $s$.\n\nDefinition of $K^s(G)$.\n Take an epimorphism $p\\colon F\\to G$ from a free group;\n let $R\\subseteq F$ be its kernel.\n Consider\n the group ring $\\mathbb ZF$ and\n the additive subgroup\n (not an ideal)\n $$\n \\Delta_F^s+\\Delta_R\\subseteq\\mathbb ZF,\n $$\n where\n $\\Delta_F^s$ is the $s$th power of the augmentation ideal and\n $\\Delta_R$ is the augmentation ideal of the subring\n $\\mathbb ZR\\subseteq\\mathbb ZF$.\n Consider the preimage\n $$\n L=i^{-1}(1+\\Delta_F^s+\\Delta_R)\\subseteq F,\n $$\n where $i\\colon F\\to\\mathbb ZF$ is the canonical embedding.\n One easily verifies that\n $L$ is a subgroup containing $R$.\n It follows that\n $$L=p^{-1}(K)$$\n for some gubgroup $K\\subseteq G$.\n This $K$ does not depend on the choice of $F$ and $p$.\n We define $K^s(G)=K$.",
+  "lean": "theorem main : ∀ (α : Type) (R : Subgroup (FreeGroup α)), R.Normal → ∀ s : ℕ, 1 ≤ s →\n    ∀ f : FreeGroup α, MonoidAlgebra.of ℤ (FreeGroup α) f - 1 ∈ augPow (FreeGroup α) s ⊔ augR R →\n      f ∈ R ⊔ (⊤ : Subgroup (FreeGroup α)).lowerCentralSeries (s - 1)",
+  "solution": {
+    "problem_id": "mo-278759",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239681",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T05:36:49.894078+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:52:30Z"
+}

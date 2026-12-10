@@ -1,0 +1,36 @@
+{
+  "id": "mo-317311",
+  "title": "Show the spectral radius of a matrix is smaller than 1",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/317311",
+  "module": "OMAStatements.S_mo_317311",
+  "file": "statements/mo-317311.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-317311.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\hat{\\bf H}$ be a $p\\hat{N}\\times p \\hat{N}$ sparse matrix consisting of $p\\times p$ blocks, where each block is of size $\\hat{N}\\times\\hat{N}$. The values in $\\hat{\\bf H}$ is illustrated below (empty places are zero):\n\nThe infinite norm of $\\hat{\\bf H}$ is obviously 1, and I know spectral radius is no larger than any natural norm. My question is how do I prove the spectral radius of this matrix is smaller than 1?\n\nI did a simple numerical experiment, and found the claim should hold. If $p \\to \\infty$ and $\\hat{N} \\to \\infty$, then the spectral radius should approach to 1. \n\nIf we fix $p = 5$ and let $\\hat{N}$ go from 5 to 100, we have\n\nIf we fix $\\hat{N} = 10$ and let $p$ go from 5 to 100, we have",
+  "lean": "theorem main : ∀ (p N : ℕ), 1 ≤ p → 1 ≤ N →\n    spectralRadius ℂ (H p N) < 1",
+  "solution": {
+    "problem_id": "mo-317311",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239800",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T05:43:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:52:22Z"
+}

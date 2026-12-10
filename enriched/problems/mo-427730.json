@@ -1,0 +1,36 @@
+{
+  "id": "mo-427730",
+  "title": "Left adjoint that preserves acyclic fibrations or weak equivalences",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/427730",
+  "module": "OMAStatements.S_mo_427730",
+  "file": "statements/mo-427730.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427730.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a Quillen adjunction with left adjoint $L: \\mathcal{C} \\longrightarrow \\mathcal{D}$ and right adjoint $R:\\mathcal{D} \\longrightarrow \\mathcal{C}$, then we know that $L$ preserves cofibrations and acyclic cofibrations, and equivalently, $R$ preserves fibrations and acyclic fibrations.\n\nMy question is whether there is some condition on $R$ from which we can conclude that $L$ preserves weak equivalences or acyclic fibrations? In fact, the goal is to show that $L$ preserves cofibrant replacements.\n\nI am in the situation where $R$ is fully faithful and preserves weak equivalences, fibrations and cofibrations. Do these properties also translate to $L$?\n\nThanks for any leads!",
+  "lean": "theorem main :\n    ∃ (C D : Type) (_ : SmallCategory C) (_ : SmallCategory D)\n      (_ : ModelCategory C) (_ : ModelCategory D) (L : C ⥤ D) (R : D ⥤ C),\n      Nonempty (L ⊣ R) ∧ Nonempty R.FullyFaithful ∧\n      (∀ ⦃X Y : C⦄ (f : X ⟶ Y), cofibrations C f → cofibrations D (L.map f)) ∧\n      (∀ ⦃X Y : C⦄ (f : X ⟶ Y),\n        trivialCofibrations C f → trivialCofibrations D (L.map f)) ∧\n      (∀ ⦃X Y : D⦄ (f : X ⟶ Y), cofibrations D f → cofibrations C (R.map f)) ∧\n      (∀ ⦃X Y : D⦄ (f : X ⟶ Y), fibrations D f → fibrations C (R.map f)) ∧\n      (∀ ⦃X Y : D⦄ (f : X ⟶ Y), weakEquivalences D f → weakEquivalences C (R.map f)) ∧\n      ∃ (X Y : C) (f : X ⟶ Y), IsCofibrant X ∧ trivialFibrations C f ∧\n        ¬ weakEquivalences D (L.map f)",
+  "solution": {
+    "problem_id": "mo-427730",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239827",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T05:47:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:52:45Z"
+}

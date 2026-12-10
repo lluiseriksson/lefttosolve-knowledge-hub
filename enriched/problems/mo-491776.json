@@ -1,0 +1,36 @@
+{
+  "id": "mo-491776",
+  "title": "How to apply Kolmogorov's continuity criterion to a Karhunen–Loève expansion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/491776",
+  "module": "OMAStatements.S_mo_491776",
+  "file": "statements/mo-491776.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491776.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Disclaimer: I also made this post about a month ago on stackexchange, see here.\n\nI would like to understand the proof of the following theorem, which is a simpler version of Corollary 4.24 from Martin Hairer's lecture notes on stochastic PDEs, see here. The content of this post is really not about stochastic PDEs, but just about understanding a consequence of Kolmogorov's continuity criterion.\n\nTheorem Let $\\{\\eta_k\\}_{k\\ge 0}$ be countably many i.i.d. standard Gaussian random variables. Let $\\{f_k\\}_{k\\ge 0} \\subset \\operatorname{Lip}([0,1],\\mathbb{R})$. Suppose that there is some $\\delta\\in (0,2)$ such that\n$$\nS_1^2 = \\sum_{k\\ge 0} \\Vert f_k \\Vert_{L^{\\infty}}^2 < \\infty\n\\quad \\text{and} \\quad\nS_2^2 = \\sum_{k\\ge 0} \\Vert f_k \\Vert_{L^{\\infty}}^{2-\\delta} \\operatorname{Lip}(f_k)^{\\delta} <\\infty,\n$$\nand define $f = \\sum_{k\\ge 0} \\eta_k f_k$. Then $f$ is almost surely bounded and Hölder continuous for every Hölder exponent smaller than $\\delta/2$.\n\n• My first question is: In what sense does $\\sum_{k\\ge 0} \\eta_k f_k$ converge? I have some vague understanding, see 1.1. and 1.2. below, but I am not sure what is the right way to look at this in the context of the theorem.\n\n• For …",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω]\n    (P : Measure Ω) [IsProbabilityMeasure P]\n    (η : ℕ → Ω → ℝ) (hη : ∀ i, Measurable (η i))\n    (f : ℕ → C(I, ℝ))\n    (F : Ω → Lp ℝ 2 (volume : Measure I)) (G : Ω → I → ℝ)\n    (hL2 : ∀ᵐ ω ∂P,\n      Tendsto (fun n => ContinuousMap.toLp 2 (volume : Measure I) ℝ\n        (∑ i ∈ Finset.range n, η i ω • f i)) atTop (𝓝 (F ω)))\n    (hPoint : ∀ x : I, ∀ᵐ ω ∂P,\n      Tendsto (fun n => ∑ i ∈ Finset.range n, η i ω * f i x) atTop (𝓝 (G ω x)))\n    (hCont : ∀ᵐ ω ∂P, Continuous (G ω)),\n    ∀ᵐ ω ∂P, ∃ g : C(I, ℝ),\n      ContinuousMap.toLp 2 (volume : Measure I) ℝ g = F ω ∧\n      ∀ x : I, g x = G ω x",
+  "solution": {
+    "problem_id": "mo-491776",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239732",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T05:41:03.99479+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:53:26Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-292503",
+  "title": "Formally unramified morphisms and open diagonals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/292503",
+  "module": "OMAStatements.S_mo_292503",
+  "file": "statements/mo-292503.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292503.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R\\to S$ be a commutative unital $R$-algebra with dual arrow $X\\to Y$. If I understand correctly, an open diagonal $\\Delta_{X/Y}:X\\to X\\times _YX$ always implies $X\\to Y$ is formally unramified, and the converse holds if $X\\to Y$ is of finite type. Since everything is local it seems the same implications are valid for schemes (perhaps replacing 'finite type' with 'locally finite type').\n\nFor any continuous map between topological spaces, local injectivity is equivalent to having an open diagonal.\n\nThus it seems the naive description of non-ramification - local injectivity - is generally stronger than the one using nilpotents and particularly tangent vectors. In differential geometry the opposite is true by virtue of the local form of smooth immersions of smooth manifolds. The only obstruction is locally constant rank.\n\nQuestions.\n\n• What are some geometric examples of formally unramified morphisms of (affine) schemes with non-open diagonal? What is the intuition?\n\n• Is being essentially of finite type enough? That is, if $X\\to Y$ is formally unramified and essentially of finite type, will $\\Delta_{X/Y}$ be open (in the affine case)?",
+  "lean": "theorem main : ∀ (F : Type) [Field F] [Finite F] (ι : Type) [Infinite ι],\n    Algebra.FormallyUnramified F (ι → F) ∧\n    ¬ IsOpenImmersion\n      (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.lmul' F (S := ι → F)).toRingHom))",
+  "solution": {
+    "problem_id": "mo-292503",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239814",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T05:47:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:53:22Z"
+}

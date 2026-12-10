@@ -1,0 +1,36 @@
+{
+  "id": "mo-176634",
+  "title": "calculating the Hilbert polynomial of a scheme given its primary decomposition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/176634",
+  "module": "OMAStatements.S_mo_176634",
+  "file": "statements/mo-176634.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-176634.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a scheme $X$ in $\\mathbb{P}^n$, let $I_X$ be its, saturated, associated ideal. Suppose that a primary decomposition of this ideal is given by \n$$\nI_X =I_1 \\cap \\ldots \\cap I_2 \n$$\nI was wondering if the Hilbert polynomial of $p_{X}(t)$ can be given in terms of the Hilbert polynomials associated to the schemes defined by $I_i$ and their intersections. For example, adding a zero dimensional scheme $l_p \\in \\mathbb{P}^r$ increases the Hilbert polynomial by $h^0(\\mathcal{O}_{l_p})$. Similarly, adding a component, $Y$, of dimension equal to \n$\\max(dim(\\mathcal{Z}(I_i)))$ increases the highest degree's coefficient. \n\nI collected examples here and there ...but I am wondering if there is a big picture that I am missing. \n\nThanks!",
+  "lean": "theorem main : ∀ (k : Type) [Field k] (n : ℕ)\n    (I J : Ideal (MvPolynomial (Fin (n + 1)) k)), IsHomogIdeal I → IsHomogIdeal J →\n    ((∀ t : ℕ, hilbertFn (I ⊓ J) t + hilbertFn (I ⊔ J) t = hilbertFn I t + hilbertFn J t) ∧\n     (∀ P Q R S : Polynomial ℚ,\n        (∀ᶠ t : ℕ in Filter.atTop, P.eval (t : ℚ) = hilbertFn (I ⊓ J) t) →\n        (∀ᶠ t : ℕ in Filter.atTop, Q.eval (t : ℚ) = hilbertFn (I ⊔ J) t) →\n        (∀ᶠ t : ℕ in Filter.atTop, R.eval (t : ℚ) = hilbertFn I t) →\n        (∀ᶠ t : ℕ in Filter.atTop, S.eval (t : ℚ) = hilbertFn J t) →\n        P + Q = R + S))",
+  "solution": {
+    "problem_id": "mo-176634",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239805",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T05:43:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:52:09Z"
+}

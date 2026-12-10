@@ -1,0 +1,36 @@
+{
+  "id": "mo-126771",
+  "title": "Quantum Coordinate Algebras at Roots of Unity and Non-Standard Irrep Types",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/126771",
+  "module": "OMAStatements.S_mo_126771",
+  "file": "statements/mo-126771.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-126771.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\frak{g}$ be a complex semi-simple Lie algebra of rank $n$, and $U_q(\\frak{g})$ the corresponding Drinfeld-Jimbo algebra. As is well-known, for $q$ not a root of unity, the irreducible finite-dimensional representations of $U_q(\\frak{g})$ are divided into $2^n$ types, corresponding to elements of the $n^{\\text{th}}$-Cartesian power of the set {$+,-$}. The classical representations are recovered as those corresponding to $(1,1, \\dots, 1)$, and are called Type 1. One defines the coordinate algebra ${\\cal O}_q[G]$ to be the direct sum of the coordinate functions of the Type 1 irreducible representation. When $q = 1$, the algebraic Peter-Weyl tells us that we recover the coordinate algebra of the connected compact semi-simple Lie group $G$ corresponding to $\\frak{g}$. \n\nWith the background recalled, let me now enquire:\n\n(i) What happens when one takes the direct sum of the coordinate algebras all the irreducible representations, ie irreps of all types? One should recover the Hopf dual of $U_q(\\frak{g})$. Thus, I would guess that this means that ${\\cal O}_q[G]$ is strictly smaller that the Hopf dual?\n\n(ii) What happens when $q$ is a root of unity? The irrep theory becomes a lot …",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ (A : Matrix (Fin n) (Fin n) ℤ) (d : Fin n → ℕ),\n    (∀ i, 0 < d i) →\n    ((∀ i, A i i = 2) ∧ (∀ i j, i ≠ j → A i j ≤ 0) ∧\n      (∀ i j, (d i : ℤ) * A i j = (d j : ℤ) * A j i) ∧\n      (Matrix.of fun i j => (((d i : ℤ) * A i j : ℤ) : ℝ)).PosDef) →\n    ∀ (q : ℂ), q ≠ 0 → (∀ m : ℕ, 0 < m → q ^ m ≠ 1) →\n    ((Oq n A d q : Set (Uq n A d q → ℂ)) ⊆ HopfDual n A d q) ∧\n      ∃ f ∈ HopfDual n A d q, f ∉ Oq n A d q",
+  "solution": {
+    "problem_id": "mo-126771",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239808",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T05:47:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:52:32Z"
+}

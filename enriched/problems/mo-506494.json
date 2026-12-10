@@ -1,0 +1,37 @@
+{
+  "id": "mo-506494",
+  "title": "Bohr compactification vs Stone-Čech compactification for the Bohr topology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/506494",
+  "module": "OMAStatements.S_mo_506494",
+  "file": "statements/mo-506494.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506494.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a locally compact Abelian (LCA) group and $G'$ the group of its continuous characters.\n\nLet $\\sigma(G, G')$ denote the Bohr topology on $G$, i.e., the weakest topology for which every character $\\chi \\in G'$ is continuous.\n\nThis makes $(G,\\sigma(G,G'))$ a totally bounded Hausdorff topological group.\n\nDenote by $H$ the closure in the uniform norm of the linear span of $G'$; thus $H$ consists exactly of the almost periodic functions on $G$.\n\nIt is well known that $H$ is the space of almost periodic functions on $G$, and that the Bohr compactification $bG$ (a compact abelian group) satisfies\n$$\nH\\;=\\;\\mathrm{AP}(G)\\;\\cong\\; C(bG)\\qquad(\\text{via pullback by the canonical map }\\iota\\!:G\\to bG).\n$$\n\nOn the other hand, the algebra $C_b\\bigl(G,\\,\\sigma(G,G')\\bigr)$ is canonically identified with $C\\bigl(\\beta(G,\\sigma(G,G'))\\bigr)$, the continuous functions on the Stone-Čech compactification of the topological space $(G,\\sigma(G,G'))$.\n\nQestion.\nIs it true in general that\n$$\nH\\;=\\;C_b\\bigl(G,\\,\\sigma(G,G')\\bigr) ? \\tag{*}\n$$\nEquivalently (and this is the formulation I would prefer references for):\n\ndoes the Bohr compactification $bG$ coincide (homeomorphically) with the …",
+  "lean": "theorem main :\n    ∃ f : ℝ → ℂ, @Continuous ℝ ℂ bohrTopology inferInstance f ∧\n      (∃ C : ℝ, ∀ x : ℝ, ‖f x‖ ≤ C) ∧ f ∉ almostPeriodic",
+  "solution": {
+    "problem_id": "mo-506494",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239810",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T05:47:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:52:47Z"
+}

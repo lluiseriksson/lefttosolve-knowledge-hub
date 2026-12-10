@@ -1,0 +1,37 @@
+{
+  "id": "mo-219943",
+  "title": "Young-Fibonacci lattice and purely periodic continued fractions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/219943",
+  "module": "OMAStatements.S_mo_219943",
+  "file": "statements/mo-219943.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-219943.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Fibonacci lattice $\\mathcal{F}$ is the poset of all finite words consisting of 1's and 2's where a word $v$ covers a word $u$ if $v$ is obtained from $v$ by either (a) inserting a 1 in $u$ prior to its leftmost 1 or (b) changing the leftmost 1 occurring in $u$ into a 2. Let $\\mathcal{L}$ be the partially ordered set obtained by \"vetting\" the Young-Fibonacci lattice of all \"constant\" words --- i.e. all words of length at least two of the form $11 \\dots 1$ and $22 \\dots 2$. Interpret\nthe remaining words as purely periodic continued fractions; e.g.\nthe word $1121$ would correspond to the quadratic surd $\\tau$ defined by\n\n\\begin{equation} \\tau \\ = \\ {1 \\over {1 + {\\displaystyle 1 \\over {\\displaystyle 1 + {\\displaystyle 1 \\over {\\displaystyle 2 + {\\displaystyle 1 \\over {\\displaystyle 1 + \\tau} }}}}} }} \\end{equation}\n\nRecall that the Lagrange number $L(\\tau)$ of a positive real number $\\tau$ is defined as\n\n\\begin{equation} \\text{sup} \\, \\Bigg\\{ L \\ : \\ \\Big| \\tau - {p \\over q} \\Big| < {1 \\over {Lq^2}} \\ \\, \\begin{array}{l} \\text{for infinitely may reduced} \\\\ \\text{postive rational numbers ${p \\over q}$} \\end{array} \\Bigg\\} \\end{equation}\n\nFinite words consisting of 1's and 2's …",
+  "lean": "theorem main :\n    (∀ u v : List FibChar, Covers u v → wordWeight v = wordWeight u + 1) ∧\n    (∀ n : ℕ,\n      (wordsOfWeight n).length = Nat.fib (n + 1) ∧\n      (∀ w ∈ wordsOfWeight n, wordWeight w = n) ∧\n      (wordsOfWeight n).Nodup) ∧\n    (∀ (w : List FibChar) (τ : ℝ), w ≠ [] → 0 < τ → 0 < cfMap w τ ∧ cfMap w τ < 1) ∧\n    (cfMap [FibChar.one] ((Real.sqrt 5 - 1) / 2) = (Real.sqrt 5 - 1) / 2 ∧\n     cfMap [FibChar.two] (Real.sqrt 2 - 1) = Real.sqrt 2 - 1 ∧\n     cfMap [FibChar.one, FibChar.one, FibChar.two, FibChar.one] ((2 * Real.sqrt 6 - 2) / 5) =\n       (2 * Real.sqrt 6 - 2) / 5)",
+  "solution": {
+    "problem_id": "mo-219943",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239802",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T05:43:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:52:35Z"
+}

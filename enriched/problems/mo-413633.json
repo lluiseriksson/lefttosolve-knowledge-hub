@@ -1,0 +1,36 @@
+{
+  "id": "mo-413633",
+  "title": "Conjecture on convergence of iterated near-matrix square root",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/413633",
+  "module": "OMAStatements.S_mo_413633",
+  "file": "statements/mo-413633.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-413633.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here is a simple problem that has stumped me for some time; sharing with the community, as I suspect it has been solved somewhere, or is immediately implied by the correct theorem.\n\nLet $\\textbf{diag}: \\mathbb{R}^n_+ \\to \\mathbb{R}^{n \\times n}$ represent the operation of taking a vector $v$ and constructing a matrix with $v$ on the diagonal. We'll assume we only operate on vectors with positive elements (this is the meaning of the notation $\\mathbb{R}^n_+$), so that the resulting matrix is in particular positive definite.\n\nLet $\\textbf{diagpart}: \\mathbb{R}^{n \\times n} \\to \\mathbb{R}^n$ represent the operation of extracting the diagonal elements of a matrix as a vector. Let $A$ be some symmetric positive-definite matrix--from the application which serves as the source of this problem, we may take $A$ to have all elements at least 1 if desired, but I think this is likely unnecessary.\n\nDefine $ \\phi: \\mathbb{R}^n_+ \\to \\mathbb{R}^n_+$ by\n\n$$ \\phi(v) = \\textbf{diagpart}\\left(\\sqrt{\\textbf{diag}(v)^{1/2} A \\textbf{diag}(v)^{1/2}}\\right) $$\n\nConjecture: $\\phi$ has a unique fixed point on $\\mathbb{R}^n_+$, and iterates of $\\phi$ converge to this fixed point from any initial vector …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℝ), A.PosDef →\n      ∃ v : Fin n → ℝ, (∀ i, 0 < v i) ∧ phi A v = v ∧\n        (∀ w : Fin n → ℝ, (∀ i, 0 < w i) → phi A w = w → w = v) ∧\n        (∀ w : Fin n → ℝ, (∀ i, 0 < w i) →\n          Filter.Tendsto (fun k : ℕ => (phi A)^[k] w) Filter.atTop (nhds v))",
+  "solution": {
+    "problem_id": "mo-413633",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239706",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T05:36:48.907186+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:52:19Z"
+}

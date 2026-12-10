@@ -1,0 +1,37 @@
+{
+  "id": "mo-488197",
+  "title": "Interchanging limits",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/488197",
+  "module": "OMAStatements.S_mo_488197",
+  "file": "statements/mo-488197.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488197.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following definition is by Sinclair, G.E. A finitely additive generalization of the Fichtenholz–Lichtenstein theorem. Transactions of the American Mathematical Society. 1974;193:359-74.\n\nA function $f : X \\times Y \\to R$ is double-limit continuous (DLC) if, whenever for a sequence $x_{m}$ in $X$ and a sequence $y_{n}$ in $Y$ both limits\n$$\\lim_{m \\to \\infty}\\lim_{n \\to \\infty}f(x_{m},y_{n})\\text{ and }\\lim_{n \\to \\infty}\\lim_{m \\to \\infty}f(x_{m},y_{n})$$\nexist, they are equal.\n\nConsider the following special case: $X = \\mathbb{N}$ is the set of natural numbers, $Y \\subseteq \\{0,1\\}^{\\mathbb{N}}$, and $f$ is defined by $f(x,y) = y_{x}$. Consider also the statements:\n\nStatement 1: \"There is an uncountable set $Y$ such that $f$ is DLC\".\n\nStatement 2: \"There is a perfect set $Y$ such that $f$ is DLC\".\n\nQuestion: Is statement 1 false in ZFC? statement 2? Are the statements independent of ZFC?",
+  "lean": "theorem main :\n    (∀ Y : Set (ℕ → Bool), DLC Y → Y.Countable) ∧\n    ¬ ∃ Y : Set (ℕ → Bool), Y.Nonempty ∧ Perfect Y ∧ DLC Y",
+  "solution": {
+    "problem_id": "mo-488197",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239828",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T05:47:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:53:19Z"
+}

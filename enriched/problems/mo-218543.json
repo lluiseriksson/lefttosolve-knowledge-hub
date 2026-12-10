@@ -1,0 +1,37 @@
+{
+  "id": "mo-218543",
+  "title": "Above/below directed graph on cells of arrangement of lines",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/218543",
+  "module": "OMAStatements.S_mo_218543",
+  "file": "statements/mo-218543.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218543.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question concerns the structure of a directed graph\nbuilt on the cells of an arrangement of lines.\nMy basic question is whether this graph has been\nstudied before, perhaps in another guise. I also ask a specific\nquestion.\n\nLet $\\cal A$ be an arrangement of $n$ lines in $\\mathbb{R}^2$,\nwith no line vertical, and no two lines parallel.\nI associate to $\\cal A$ a directed graph $G$,\nwith each node a cell of $\\cal A$,\nand $a \\to b$ iff cell $a$ is adjacently above $b$\nin the sense that (1) $a$ and $b$ share an edge $e$,\nand (2) for a point $p$ in the interior of $e$,\npoints vertically just below $p$ lie in $b$, and points\nvertically just above $p$ lie in $a$.\nThus $e$ is an upper edge of $b$ and a lower edge of $a$.\n\nLet $L^+$ be the line of $\\cal A$ with the largest positive slope,\nand $L^-$ the line with the steepest negative slope.\n(From the assumptions, $L^+$ and $L^-$ are unique and distinct.)\nThen there is a unique unbounded cell $A$ of $\\cal A$ that is\nbounded by $L^+$ and $L^-$ and has no cell adjacently above it,\nand similarly there is a unique unbounded cell $B$, also\nbounded by $L^+$ and $L^-$, which has no cell adjacently below.\nSo $A$ is the unique source of $G$, and …",
+  "lean": "theorem main :\n    (∀ {n : ℕ} (m b : Fin n → ℝ) (u v : Fin n → Bool),\n      AboveEdge m b u v → level u = level v + 1) ∧\n    (∀ {n : ℕ} (m b : Fin n → ℝ) (u v : Fin n → Bool) (L : ℕ),\n      DirPath m b u v L → level u = level v + L) ∧\n    (∀ {n : ℕ} (m b : Fin n → ℝ) (u : Fin n → Bool) (L : ℕ),\n      0 < L → ¬ DirPath m b u u L) ∧\n    (∀ {n : ℕ} (m b : Fin n → ℝ),\n      IsRealized m b (topCell n) ∧\n      IsRealized m b (botCell n) ∧\n      (∀ u, ¬ AboveEdge m b u (topCell n)) ∧\n      (∀ v, ¬ AboveEdge m b (botCell n) v) ∧\n      (∀ L, DirPath m b (topCell n) (botCell n) L → L = n))",
+  "solution": {
+    "problem_id": "mo-218543",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239735",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T05:41:02.014845+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:52:26Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-368066",
+  "title": "Composition in function fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/368066",
+  "module": "OMAStatements.S_mo_368066",
+  "file": "statements/mo-368066.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368066.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k=\\mathbb F_q\\left(\\!\\left(\\frac1T\\right)\\!\\right)$. One has the map: $\\circ:k\\times\\{v\\in k\\mid\\deg(v)>0\\}\\to k$ defined by $f\\circ g=\\sum_{n\\ge-m}a_ng^{-n}$ where $f=\\sum_{n\\ge-m}a_n\\frac1{T^n}$ ($m\\in\\mathbb N_0$, $a_n\\in\\mathbb F_q$).\nDenote by $\\Omega$ a completion of $\\overline k$ for the valuation $-\\deg$. Can one extend $\\circ$ continuously to $\\Omega\\times \\{v\\in\\Omega\\mid\\deg(v)>0\\}$?",
+  "lean": "theorem main : ∀ (F Ω : Type*) [Field F] [Fintype F] [NormedField Ω] [CompleteSpace Ω],\n    ∀ j : AlgebraicClosure (LaurentSeries F) →+* Ω, DenseRange j →\n    (∀ a b : Ω, ‖a + b‖ ≤ max ‖a‖ ‖b‖) →\n    let e := j.comp (algebraMap (LaurentSeries F) (AlgebraicClosure (LaurentSeries F)))\n    (∀ (f : LaurentSeries F) (m : ℤ), ‖e f‖ < (2 : ℝ) ^ (-m) ↔\n      ∀ i : ℤ, i ≤ m → f.coeff i = 0) →\n    ∃ c : Ω × {y : Ω // 1 < ‖y‖} → Ω, Continuous c ∧\n      ∀ f g : LaurentSeries F, ∀ hg : 1 < ‖e g‖,\n        c (e f, ⟨e g, hg⟩) =\n          ∑' i : ℤ, e (algebraMap F (LaurentSeries F) (f.coeff i)) * (e g) ^ (-i)",
+  "solution": {
+    "problem_id": "mo-368066",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142739",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T05:47:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:52:52Z"
+}

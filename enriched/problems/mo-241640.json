@@ -1,0 +1,37 @@
+{
+  "id": "mo-241640",
+  "title": "Invariant functions on the dual Lie algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/241640",
+  "module": "OMAStatements.S_mo_241640",
+  "file": "statements/mo-241640.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-241640.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a real Lie group and $\\mathfrak{g}$ the corresponding Lie algebra. Let $\\mathfrak{g}^*$ be the dual of the Lie algebra. Then we have the coadjoint action of $G$ on $\\mathfrak{g}^*$. \n\nConsider a $G$-invariant (w.r.t. the coadjoint action) embedded submanifold $U \\subset \\mathfrak{g}^*$, such that the maximal-dimensional orbits in $U$ are embedded submanifolds. Let \n$$k := \\dim U, \\qquad \\ell := \\max_{x \\in U} \\dim (G.x),$$\nand fix a point $z \\in U$ such that $\\dim (G.z) = \\ell$. \n\nCan we find $G$-invariant polynomials $f_1, \\dots, f_{k-\\ell} \\colon U \\to \\mathbb{R}$ such that the function $F :=(f_1, \\dots, f_{k-\\ell}) \\colon U \\to \\mathbb{R}^{k-\\ell}$ is a submersion at $z$?\n\nEdit: By polynomials on $U$, I mean polynomials on $\\mathfrak{g}^*$ restricted to $U$. And by $G$-invariant, that the restricted polynomials are $G$-invariant on $U$ and not necessarily on the whole of $\\mathfrak{g}^*$.",
+  "lean": "theorem main :\n    (∀ f : MvPolynomial (Fin 3) ℝ,\n      (∀ g : Matˣ, IsG g → ∀ p : Fin 3 → ℝ, p 1 ≠ 0 → eval (coAct g p) f = eval p f) →\n        ∃ c : ℝ, ∀ p : Fin 3 → ℝ, p 1 ≠ 0 → eval p f = c) ∧\n    (∃ h : (Fin 3 → ℝ) → ℝ,\n      (∀ g : Matˣ, IsG g → ∀ p : Fin 3 → ℝ, p 1 ≠ 0 → h (coAct g p) = h p) ∧\n      ∀ p : Fin 3 → ℝ, p 1 ≠ 0 →\n        ∃ φ : (Fin 3 → ℝ) →L[ℝ] ℝ, φ ≠ 0 ∧ HasFDerivAt h φ p)",
+  "solution": {
+    "problem_id": "mo-241640",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239809",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T05:43:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:52:12Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-359626",
+  "title": "Is the center of an abelian rigid monoidal category, abelian?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/359626",
+  "module": "OMAStatements.S_mo_359626",
+  "file": "statements/mo-359626.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-359626.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is the Drinfeld-Majid center of an abelian rigid monoidal category, abelian? \n[stated in 1J of On the center of fusion categories\" by Bruguières and Virelizier (link at Virelizier's page)]\n\nIn particular, I’m not seeing why any monomorphism in the center would have to be a kernel of a morphism? (I’m relatively happy with the other axioms holding, but if anyone has a reference where this is discuss explicitly, it’s appreciated )",
+  "lean": "theorem main : ∀ (C : Type u) [Category.{v} C] [MonoidalCategory C]\n    [RigidCategory C] [Abelian C], Nonempty (Abelian (Center C))",
+  "solution": {
+    "problem_id": "mo-359626",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239818",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T05:47:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:52:51Z"
+}

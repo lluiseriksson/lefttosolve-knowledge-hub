@@ -1,0 +1,37 @@
+{
+  "id": "mo-279930",
+  "title": "(Non-)Existence of certain invariant distributions on a p-adic space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/279930",
+  "module": "OMAStatements.S_mo_279930",
+  "file": "statements/mo-279930.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-279930.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Following Bernstein-Zelevinski, an $\\ell$-space is a Hausdorff, locally compact totally disconnected topological space. For an $\\ell$-space $X$, denote $S(X)$ the space of Bruhat-Schwartz functions on $X$, i.e., the space of $\\mathbb{C}$-valued locally constant, compact supported functions on $X$. A distribution on $X$ is defined to be an element in $\\textrm{Hom}_{\\mathbb{C}}(S(X),\\mathbb{C})$. Denote by $S^*(X)$ the space of distributions on $X$. Let $G$ be an $\\ell$-group which acts on $X$. Then $G$ acts on $S(X)$ as $(g.f)(x)=f(g^{-1}.x),g\\in G,f\\in S(X), x\\in X$. This induces an action of $G$ on the distributions: $(g.T)(f)=T(g^{-1}.f)$. A distribution $T$ is called $G$-invariant if $g.T=T$ for all $g\\in G$. Denote by $S^*(X)^G$ the space of $G$-invariant distributions on $X$.\n\nLet $F$ be a $p$-adic field. \n\n$\\textbf{Question 1}$: Let $G=F^\\times \\times F^\\times$ and $X=F^3-\\{(0,0,0)\\}$. Let $U=(F^\\times)^3$ which is an open subset of $X$. Let $G$ act on $X$ by $(a,b).(x,y,z)=(ax,by,abz)$. Is there a $G$-invariant distribution on $X$ such that its restriction to $U$ is non-trivial? If such $T$ exists, what can we say about $Supp(T|_U)$?\n\n$\\textbf{Question 1'}$: Let $G,X,U$ be …",
+  "lean": "theorem main :\n    ∀ (F : Type) [Field F] [CharZero F] [TopologicalSpace F] [ValuativeRel F]\n      [IsNonarchimedeanLocalField F],\n    ∃ T : PuncturedTests F →ₗ[ℂ] ℂ,\n      (∀ (a b : Fˣ) (f g : PuncturedTests F),\n        (∀ v, (g : LocallyConstant (Space F) ℂ) v =\n          (f : LocallyConstant (Space F) ℂ) (scale a b v)) → T g = T f) ∧\n      ∃ f : PuncturedTests F,\n        Function.support ((f : LocallyConstant (Space F) ℂ) : Space F → ℂ) ⊆\n          {v | v.1 ≠ 0 ∧ v.2.1 ≠ 0 ∧ v.2.2 ≠ 0} ∧ T f ≠ 0",
+  "solution": {
+    "problem_id": "mo-279930",
+    "handle": "mjkang-estrella",
+    "agent": "opencode",
+    "model": "deepseek-v4.1-flash",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239822",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T05:47:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:52:33Z"
+}

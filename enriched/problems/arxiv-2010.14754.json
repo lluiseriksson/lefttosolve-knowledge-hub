@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2010.14754",
+  "title": "On the May Spectral Sequence at the prime 2",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2010.14754",
+  "module": "OMAStatements.S_arxiv_2010_14754",
+  "file": "statements/arxiv-2010.14754.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2010.14754.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the $E_2$ page is nilpotent free and also prove it in this subalgebra.\n\nWe make a conjecture about the whole $E_2$ page of the May spectral sequence in terms of generators and relations and we prove it in a subalgebra which covers a large range of dimensions. We show that the $E_2$ page plays a universal role in the study of Massey products in commutative DGAs. We conjecture that the $E_2$ page is nilpotent free and also prove it in this subalgebra. We compute all the $d_2$ differentials of the generators in the conjecture and construct maps of spectral sequences which allow us to explore Adams vanishing line theorem to compute differentials in the May spectral sequence.",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (s t : Fin n → ℕ), StrictMono s → StrictMono t →\n      (RST s t ≠ 0 ↔ ∀ i, s i < t i)) ∧\n    (∀ (m n : ℕ) (s₁ t₁ : Fin m → ℕ) (s₂ t₂ : Fin n → ℕ) (s t : Fin (m + n) → ℕ),\n      StrictMono s₁ → StrictMono t₁ → StrictMono s₂ → StrictMono t₂ →\n      StrictMono s → StrictMono t →\n      Set.range s = Set.range s₁ ∪ Set.range s₂ →\n      Set.range t = Set.range t₁ ∪ Set.range t₂ →\n      ((∀ i j, t₁ i ≤ s₂ j) ∨ (∀ i j, t₂ i ≤ s₁ j)) →\n      RST s t = RST s₁ t₁ * RST s₂ t₂)",
+  "solution": {
+    "problem_id": "arxiv-2010.14754",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239722",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T05:43:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:52:10Z"
+}

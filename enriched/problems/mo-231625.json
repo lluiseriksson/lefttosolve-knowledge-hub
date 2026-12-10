@@ -1,0 +1,36 @@
+{
+  "id": "mo-231625",
+  "title": "Critical set of a self similar structure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/231625",
+  "module": "OMAStatements.S_mo_231625",
+  "file": "statements/mo-231625.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231625.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A self similar structure is a triple $L=(K, S, \\{F_i\\})$ where $K$ is a compact metric space, $S$ is a finite set and for every $i\\in S$ the functions $F_i:K\\rightarrow K $ are injective and continuous. In such a way that there exist a surjective function $\\pi:\\Sigma \\rightarrow K$ and $\\pi\\circ \\sigma_i=F_i\\circ\\pi$.\n\nHere $\\Sigma$ is the ultrametric space with letters $S$. \n\nThe set $C_L^K=\\bigcup_{i\\not= j}F_i(K)\\cap F_j(K)$ is called the critical set of the self similar structure $L$. Each $F_i$ has exactly one fixed point. I want to know if there exists some self similar structure with its critical set containing some of the fixed points. The classical examples I have found do not; I want to know if this works in general.\n\nEDIT: Indeed it is easy to find an example with these characteristics. We can choose $K=[-1,1]$ and the functions $F_1(x)=\\frac{1}{2}x, F_2(x)=-\\frac{1}{2}x, F_3(x)=\\frac{1}{2}x+\\frac{1}{2},F_4(x)=-\\frac{1}{2}x-\\frac{1}{2}$ then the point $0$ is a fixed point of $F_1$ and $F_2$. \n\nThen I will impose an aditional condition. I want that the self similar structure be minimal. \n\nAll the notions I mentioned here are in Analysis on fractals (Kigami, 2001) in …",
+  "lean": "theorem main :\n    ∃ (K : Set (ℝ × ℝ)) (m : ℕ) (F : Fin m → K → K) (π : (ℕ → Fin m) → K),\n      IsCompact K ∧\n      (∀ i, Continuous (F i) ∧ Function.Injective (F i) ∧ ∃! p, F i p = p) ∧\n      Continuous π ∧ Function.Surjective π ∧\n      (∀ i s, π (prepend i s) = F i (π s)) ∧\n      (∀ w : List (Fin m), ∃ x ∈ Set.range (wordMap F w),\n        ∀ v : List (Fin m), v.length = w.length → v ≠ w →\n          x ∉ Set.range (wordMap F v)) ∧\n      (∃ (i j k : Fin m) (p : K), i ≠ j ∧\n        p ∈ Set.range (F i) ∧ p ∈ Set.range (F j) ∧ F k p = p)",
+  "solution": {
+    "problem_id": "mo-231625",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239702",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T05:36:48.117918+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:53:05Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-468905",
+  "title": "Prokhorov's theorem for countably many random measures on a Polish space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/468905",
+  "module": "OMAStatements.S_mo_468905",
+  "file": "statements/mo-468905.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-468905.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for help to show the following lemma:\n\nLemma Let $(\\Omega,\\mathcal A,\\mathbb P)$ be a complete, standard Borel probability space and $\\mathcal X$ a Polish space. Let $\\mathcal P(\\mathcal X)$ be the set of probability measures on $\\mathcal X$ equipped with the topology of weak convergence. Let $\\mathcal Q = \\{P_n\\mid n\\in\\mathbb N\\}$ be a countable collection of random measures on $\\mathcal X$.\nAssume that the set $E=\\{\\mathcal Q\\text{ is closed and sequentially compact}\\}\\subset \\Omega$ is measurable and has probability 1.\nThen, for all $\\epsilon > 0$, there exists a random compact subset $K_\\epsilon$ of $\\mathcal X$ such that $P_n(K_\\epsilon) \\geq 1 - \\epsilon$ for all $n\\in\\mathbb{N}$, a.s.\n\nSome comments:\n\n• $\\mathcal X$ is equipped with its Borel $\\sigma$-algebra $\\mathcal B(\\mathcal X)$\n\n• I define a random measure as a Markov kernel from $\\mathcal B(\\mathcal X)\\times \\Omega$ to $[0,1]$, as in [Kal17]\n\n• Random compact sets are measurable maps $(\\Omega,\\mathcal A)\\to (\\mathcal{K}(\\mathcal{X}),\\mathcal B(\\tau))$, where $\\mathcal{K}(\\mathcal X)$ is the set of nonempty compact subsets of $\\mathcal X$ equipped with $\\tau$ is an appropriate topology and the …",
+  "lean": "theorem main :\n    ∀ {Ω : Type u} {X : Type v} [MeasurableSpace Ω]\n    [MetricSpace X] [CompleteSpace X] [SecondCountableTopology X]\n    [MeasurableSpace X] [BorelSpace X]\n    (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (P : ℕ → Kernel Ω X) [∀ n, IsMarkovKernel (P n)]\n    (hE :\n      let Q (ω : Ω) : Set (ProbabilityMeasure X) := Set.range fun n : ℕ =>\n        (⟨P n ω, inferInstance⟩ : ProbabilityMeasure X)\n      let E := {ω | IsClosed (Q ω) ∧ IsSeqCompact (Q ω)}\n      MeasurableSet E ∧ μ E = 1)\n    (ε : ℝ), 0 < ε →\n    letI : MeasurableSpace (NonemptyCompacts X) := borel _\n    ∃ K : Ω → NonemptyCompacts X, Measurable K ∧\n      ∀ᵐ ω ∂μ, ∀ n : ℕ, 1 - ENNReal.ofReal ε ≤ P n ω (K ω : Set X)",
+  "solution": {
+    "problem_id": "mo-468905",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239733",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T05:41:02.202809+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:52:58Z"
+}

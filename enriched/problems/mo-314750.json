@@ -1,0 +1,36 @@
+{
+  "id": "mo-314750",
+  "title": "Interesting Subgroups of $SU(2^n)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/314750",
+  "module": "OMAStatements.S_mo_314750",
+  "file": "statements/mo-314750.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314750.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm a physicist, so please forgive me if this question is wrong or simplistic, but are there any subgroups of $SU(2^n)$ which are isomorphic to $SU(k)$ for some $k \\geq 2$, which do not have a non-trivial intersection with $SU(2)^{\\otimes n}$ (i.e., not just $\\mathrm{id}^{\\otimes n}$)?",
+  "lean": "theorem main :\n    (∀ n : ℕ, 2 ≤ n → ∃ f : SU (Fin 2) →* SU (Qubits n),\n      Function.Injective f ∧\n        ∀ x : SU (Fin 2), ∀ g : Fin n → SU (Fin 2),\n          (f x).val = localProduct g → f x = 1) ∧\n    (∀ n : ℕ, n < 2 → ¬ ∃ (k : ℕ) (f : SU (Fin k) →* SU (Qubits n)),\n      2 ≤ k ∧ Function.Injective f ∧\n        ∀ x : SU (Fin k), ∀ g : Fin n → SU (Fin 2),\n          (f x).val = localProduct g → ∃ t : ℂ,\n            (f x).val = t • (1 : Matrix (Qubits n) (Qubits n) ℂ))",
+  "solution": {
+    "problem_id": "mo-314750",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239812",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T05:47:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:52:49Z"
+}
