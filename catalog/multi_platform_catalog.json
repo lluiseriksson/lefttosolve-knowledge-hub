@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-10T08:49:32Z",
-  "cycle": 71,
+  "updated_utc": "2026-12-10T09:35:43Z",
+  "cycle": 72,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,93 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2459,
-        "projects": 1837
+        "results": 2461,
+        "projects": 1839
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000027",
+          "title": "Counting Steiner designs with prescribed color profiles",
+          "arxiv_cats": [
+            "math.CO",
+            "math.PR"
+          ],
+          "repository": "jtraverso/latinon-entropy-ldp",
+          "trust": "high",
+          "published_at": "2026-12-10T09:15:10Z",
+          "abstract": "Labeled Steiner designs S(2,q,n) (sets of q-cliques of K_n covering every pair exactly once) with a vertex coloring into a fixed finite nonempty color set C. Hypotheses and caps, all explicit in the Lean statements: block size q >= 3; every color class has at least rho*n vertices",
+          "theorem_names": [
+            "KqR75.ProfileLDP.designProfileLDP_probability",
+            "KqR75.UpperCounting.eventually_card_designFibre_upper_entropy",
+            "KqR75.PhysicalCompletion.eventually_designFibre_bilateral"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "clique",
+            "coloring",
+            "design",
+            "entropy",
+            "np",
+            "ring",
+            "steiner"
+          ],
+          "matched_repos": [
+            "recht-re-upper-threshold-m6-bargmann-galois-fourier",
+            "erdos36-fiber-box-sdp-038058",
+            "quantum-k-sudakov-fernique-exact-constant",
+            "all-r-lorentz-kkt-hamming-turan",
+            "jrs-antidistinguishability-all-n",
+            "jsp-000853-set-mappings"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 110
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000026",
+          "title": "Hard-Gap Gonek–Hejhal Negative Moments, Subharmonic-Disk Bounds, Möbius Shell Floor, and Sub-Horizon Pair Correlation",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "syz51/hardgap-gonek-hejhal-barrier1-palomar",
+          "trust": "high",
+          "published_at": "2026-12-10T08:50:17Z",
+          "abstract": "End-to-end Lean 4 / Mathlib formalization of four flagship analytic number theory theorems on the Riemann zeta-function ζ(s), its derivative ζ'(ρ) at nontrivial zeros, and the Möbius function μ(n), stated directly in canonical Mathlib primitives with zero custom definitions and z",
+          "theorem_names": [
+            "HardGapBarrier1.Headline.thm_hardgap_gonek_hejhal_moments",
+            "HardGapBarrier1.Headline.thm_subharmonic_disk_adversarial_and_uniform_cap",
+            "HardGapBarrier1.Headline.thm_rh_log_chowla_and_mobius_shell_floor",
+            "HardGapBarrier1.Headline.thm_rh_subhorizon_pair_correlation_l1"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "hall",
+            "möbius",
+            "polynomial",
+            "prime",
+            "riemann",
+            "zeta"
+          ],
+          "matched_repos": [
+            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+            "erdos-222-two-squares-gap-barriers",
+            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+            "extremal-polynomial-approximation-geometry",
+            "coding-discrete-information-geometry",
+            "d4-ym-balaban-b2-fluctuation-gap-and-scale-matched-glueball-qmc"
+          ],
+          "top_repo_score": 15,
+          "priority_score": 110
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-11-27-000088",
@@ -1418,86 +1501,6 @@
             "alternating-product-free-kernels"
           ],
           "top_repo_score": 11,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000055",
-          "title": "Pure-XOR Half-Mirror Merging and Multi-Way Top-K Selection Networks",
-          "arxiv_cats": [
-            "cs.DS",
-            "cs.DM"
-          ],
-          "repository": "totomanov/sortforge",
-          "trust": "high",
-          "published_at": "2026-12-09T20:27:45Z",
-          "abstract": "Pure core Lean 4 formalization (zero external dependencies, zero sorry) of pure-XOR half-mirror multi-way Top-K selection schedules on Boolean wire arrays (0-1 inputs). Establishes: (1) exact bitwise XOR pairing identities for half-mirror masks 2^s - 1 and power-of-2 masks 2^j un",
-          "theorem_names": [
-            "HalfMirrorMerge.xor_pow2_sub_one",
-            "HalfMirrorMerge.xor_pow2_lo",
-            "HalfMirrorMerge.xor_pow2_hi",
-            "HalfMirrorMerge.halfMirror_block_topK_bitonic",
-            "HalfMirrorMerge.bitonicCleanup_sorts",
-            "HalfMirrorMerge.halfMirrorUnordered_length"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "artin",
-            "boolean",
-            "np",
-            "ring"
-          ],
-          "matched_repos": [
-            "dwz-fourth-power-surplus-barriers",
-            "kneser-xor-power-cliques",
-            "grid-nogo-combinatorial-certificates-v2",
-            "erdos-222-two-squares-gap-barriers",
-            "lattice-gauge-block-coercivity-v2",
-            "noncommuting-block-quantum-diffusion-v2"
-          ],
-          "top_repo_score": 9,
-          "priority_score": 92
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000054",
-          "title": "Zero-Blend Cyclic Schedules and Exact Z_B x Z_4 Cayley Bounds for Two-Register Top-L Selection",
-          "arxiv_cats": [
-            "cs.DS",
-            "cs.DM",
-            "math.CO"
-          ],
-          "repository": "totomanov/sortforge",
-          "trust": "high",
-          "published_at": "2026-12-09T20:09:21Z",
-          "abstract": "Pure core Lean 4 formalization (zero external dependencies, zero sorry) of zero-blend 2-register Boolean Top-L selection schedules, where each round permutes the second L-lane Boolean register by a bijection pi : Bij L and applies uniform lane-wise (min, max) with the first regis",
-          "theorem_names": [
-            "CayleyTopL.schedule_topL_iff_covering",
-            "CayleyTopL.zero_blend_rounds_lower_bound",
-            "CayleyTopL.cyclic_schedule_topL_sound",
-            "CayleyTopL.cross_block_lower_bound",
-            "CayleyTopL.cayley_ZBxZ4_topL_sound",
-            "CayleyTopL.cayley_ZBxZ4_exact_optimal"
-          ],
-          "domains": [
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "boolean",
-            "ring"
-          ],
-          "matched_repos": [
-            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
-            "covering-spectral-gap-dichotomy",
-            "jsp-000419-random-poly-max",
-            "projective-cayley-bacharach-ricci",
-            "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
-            "qft-snf-euler-optimality-dyson-beta-quaternionic-exterior"
-          ],
-          "top_repo_score": 10,
           "priority_score": 80
         }
       ]
@@ -3784,6 +3787,21 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "149365cf71",
+          "date": "2026-12-10T05:00:07",
+          "message": "feat(ErdosProblems/699): add solved variant for j^2 < n with Lean proof link (#7637)"
+        },
+        {
+          "sha": "ea7ae65568",
+          "date": "2026-12-10T04:59:27",
+          "message": "feat(ErdosProblems/21): add `f 3 = 6` variant and link Palomar proof (#9820)"
+        },
+        {
+          "sha": "885a95f998",
+          "date": "2026-12-10T04:59:23",
+          "message": "feat(ErdosProblems/1063): add solved lower bound variants with Lean proof links (#7552)"
+        },
+        {
           "sha": "1395422585",
           "date": "2026-12-10T04:59:01",
           "message": "feat(ErdosProblems/687, 970): record the (log)^(1/8) bounds with a Palomar proof (#9283)"
@@ -3807,21 +3825,6 @@
           "sha": "91754b7e69",
           "date": "2026-12-10T04:37:01",
           "message": "Add Erdős Problem 1127 (ℝⁿ as countably many distinct-distance sets) (#4221)"
-        },
-        {
-          "sha": "350f68c2e8",
-          "date": "2026-12-10T04:36:48",
-          "message": "feat(ErdosProblems/514): growth of entire functions along paths (#8514)"
-        },
-        {
-          "sha": "1c5830fcfa",
-          "date": "2026-12-10T04:23:37",
-          "message": "Record amplification invariance when one spectrum has at most two values (#8995)"
-        },
-        {
-          "sha": "bff94b9ad7",
-          "date": "2026-12-10T04:23:34",
-          "message": "feat(ErdosProblems/566): disprove Erdos566.erdos_566 (#8878)"
         }
       ]
     }
