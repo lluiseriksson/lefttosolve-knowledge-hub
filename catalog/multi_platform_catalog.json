@@ -1,14 +1,22 @@
 {
-  "updated_utc": "2026-12-10T13:52:32Z",
-  "cycle": 78,
+  "updated_utc": "2026-12-10T14:36:36Z",
+  "cycle": 79,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
-      "generated_at": "2026-12-10T10:47:36.949215+00:00",
-      "total_theorems": 1241570,
-      "total_definitions": 298480,
-      "total_edges": 25391171,
+      "generated_at": "2026-12-10T13:45:18.225389+00:00",
+      "total_theorems": 1245211,
+      "total_definitions": 299882,
+      "total_edges": 25735609,
       "environments": [
+        {
+          "dir": "0df444a",
+          "toolchain": "leanprover/lean4:v4.33.1",
+          "theorems": 1208255,
+          "definitions": 292950,
+          "solutions": 1233743,
+          "edges": 25558278
+        },
         {
           "dir": "c5ea003",
           "toolchain": "leanprover/lean4:v4.30.0",
@@ -16,14 +24,6 @@
           "definitions": 6070,
           "solutions": 17786,
           "edges": 123363
-        },
-        {
-          "dir": "0df444a",
-          "toolchain": "leanprover/lean4:v4.33.1",
-          "theorems": 1204614,
-          "definitions": 291548,
-          "solutions": 1230986,
-          "edges": 25213840
         },
         {
           "dir": "777aaa6",
@@ -43,10 +43,85 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2472,
-        "projects": 1849
+        "results": 2474,
+        "projects": 1851
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000040",
+          "title": "The Spectral Wegner Conjecture up to Spectral Radius 3/sqrt(2)",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "jquesnelle/spectral-wegner-3-over-sqrt2-lean",
+          "trust": "high",
+          "published_at": "2026-12-10T14:04:36Z",
+          "abstract": "Proves Conjecture 6.2 (the Spectral Wegner Conjecture) of Abiad, Coutinho, Kumar, Juliano, and Tait unconditionally for every integer k >= 1 and real 1 <= r <= 3/sqrt(2): the spectral-radius-bounded distance-k chromatic and clique numbers satisfy chi_lambda(k, r) = omega_lambda(k",
+          "theorem_names": [
+            "SpectralWegner3Sqrt2.spectral_wegner_3_over_sqrt2"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "chromatic",
+            "clique",
+            "spectral"
+          ],
+          "matched_repos": [
+            "qudit-bohnenblust-hille-chromatic-tightness",
+            "boyle-handelman-niep-spectral-barriers",
+            "chromatic-ceilings-detailed-balance-chiral-rectification",
+            "clifford-odd-spectral-localiser",
+            "covering-spectral-gap-dichotomy",
+            "direct-sum-spectral-fanout-memory-v2"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 89
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000039",
+          "title": "Finite Tolerant Radon Upper Bounds and Refutation of the Generalized McMullen Formula",
+          "arxiv_cats": [
+            "math.CO",
+            "math.MG",
+            "cs.CG"
+          ],
+          "repository": "truth-mines/tolerant-radon-bounds",
+          "trust": "high",
+          "published_at": "2026-12-10T13:59:02Z",
+          "abstract": "Standalone Lean 4.35.0 formalization over Mathlib proving universal finite counting upper bounds for tolerant Radon partitions in Euclidean space and universal finite lower bounds for k-neighborly reorientations of uniform oriented matroids, together with explicit kernel-checked ",
+          "theorem_names": [
+            "TolerantRadon.exists_tolerant_radon_partition",
+            "TolerantRadon.tolerantRadonThreshold_le",
+            "TolerantRadon.tolerant_radon_117",
+            "TolerantRadon.tolerantRadonThreshold_15_3_le",
+            "TolerantRadon.tolerantRadonThreshold_38_2_le",
+            "TolerantRadon.tolerantRadonThreshold_1000_2_le"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "hall",
+            "matroid",
+            "ring"
+          ],
+          "matched_repos": [
+            "all-r-lorentz-kkt-hamming-turan",
+            "one-amos-three-sites-v2",
+            "recht-re-upper-threshold-m6-bargmann-galois-fourier",
+            "jsp-000935-euclidean-partition",
+            "iterated-sum-product-dimension-v2",
+            "exact-threshold-ball-szarek"
+          ],
+          "top_repo_score": 14,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-03-000074",
@@ -1411,65 +1486,6 @@
           ],
           "top_repo_score": 12,
           "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000004",
-          "title": "Proof of OEIS A180017 Conjecture (All Integers Occur Infinitely Often as s_3(n) - s_2(n))",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-10T01:13:28Z",
-          "abstract": "Formal Lean 4 proof of Charles R Greathouse IV's 2013 OEIS A180017 conjecture (`OeisA180017.conjecture` in google-deepmind/formal-conjectures), showing that every integer z appears infinitely often as a(n) = s_3(n) - s_2(n), the difference between the base-3 and base-2 digit sums",
-          "theorem_names": [
-            "OeisA180017.conjecture"
-          ],
-          "domains": [],
-          "matched_keywords": [],
-          "matched_repos": [
-            "ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc",
-            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
-            "ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4",
-            "ym-d4-all-lengths-zero-straddling-osrp",
-            "ym-su2-exact-single-trace-bootstrap",
-            "all-r-bollobas-nikiforov-mehler"
-          ],
-          "top_repo_score": 9,
-          "priority_score": 62
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000003",
-          "title": "Existence of a Periodic Golay Pair of Length 106",
-          "arxiv_cats": [
-            "math.CO",
-            "cs.DM"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-10T00:57:38Z",
-          "abstract": "Formal Lean 4 proof of Arxiv2408_15611.exists_periodic_golay_pair_106 (canonicalized namespace for Arxiv.«2408.15611».exists_periodic_golay_pair_106 in google-deepmind/formal-conjectures), resolving the smallest undecided length reported by Lumsden, Kotsireas, and Bright (arXiv:2",
-          "theorem_names": [
-            "Arxiv2408_15611.exists_periodic_golay_pair_106"
-          ],
-          "domains": [
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "golay"
-          ],
-          "matched_repos": [
-            "jrs-antidistinguishability-all-n",
-            "conway-golay-srg-complement-quantum-antidistinguishability",
-            "erdos-170-autocorrelation",
-            "iterated-sum-product-dimension-v2",
-            "reed-muller-diagonal-nullity-golay",
-            "all-h-additive-bases-subordinator"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 74
         }
       ]
     },
@@ -3713,6 +3729,11 @@
       "formal_papers_has_yaml": true,
       "formal_papers_commits": [
         {
+          "sha": "7308d778fb",
+          "date": "2026-12-10T13:55:40",
+          "message": "ci(pages): trigger GitHub Pages deployment"
+        },
+        {
           "sha": "7537be1fb5",
           "date": "2026-12-10T09:32:21",
           "message": "Internal change."
@@ -3746,14 +3767,14 @@
           "sha": "2f7ec71040",
           "date": "2026-12-09T14:43:22",
           "message": "Fix verified citations in active PaperLib JSONL"
-        },
-        {
-          "sha": "49b5d41e2a",
-          "date": "2026-12-09T14:55:22",
-          "message": "PaperLib: prove the Murphy-Petridis-Pham-Rudnev-Stevens arbitrary-field 7/3 isosceles bound and discharge murp"
         }
       ],
       "formal_conjectures_commits": [
+        {
+          "sha": "477aa813a5",
+          "date": "2026-12-10T05:10:53",
+          "message": "feat(ErdosProblems/831): add h 5 = 4 variant with Palomar formal proof (#9682)"
+        },
         {
           "sha": "2f8f224d24",
           "date": "2026-12-10T05:10:51",
@@ -3788,11 +3809,6 @@
           "sha": "7b32478813",
           "date": "2026-12-10T05:09:24",
           "message": "feat(ErdosProblems/725): record answer and link Palomar proof (#9404)"
-        },
-        {
-          "sha": "2598ff427d",
-          "date": "2026-12-10T05:09:20",
-          "message": "feat(GreensOpenProblems/98): mark green_98 disproved and link Palomar proof (#9286)"
         }
       ]
     }

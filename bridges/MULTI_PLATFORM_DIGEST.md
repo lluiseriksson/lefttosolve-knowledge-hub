@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #78
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #79
 
-- **Updated (UTC):** `2026-12-10T13:52:32Z`
+- **Updated (UTC):** `2026-12-10T14:36:36Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -8,8 +8,8 @@
 | Platform | Scale | Snapshot / Freshness | Role for MSI / `pc-main` / `lenovo-ym` |
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
-| **Prove2Me / Formalpedia** | `1,241,570` thms / `298,480` defs / `25,391,171` edges | `2026-12-10T10:47:36.949215+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,472` results across `1,849` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Prove2Me / Formalpedia** | `1,245,211` thms / `299,882` defs / `25,735,609` edges | `2026-12-10T13:45:18.225389+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
+| **Palomar Registry** | `2,474` results across `1,851` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-10` | `PALOMAR-2026-12-10-000040` | `high` | `qudit-bohnenblust-hille-chromatic-tightness`, `boyle-handelman-niep-spectral-barriers`, `chromatic-ceilings-detailed-balance-chiral-rectification` | The Spectral Wegner Conjecture up to Spectral Radius 3/sqrt(2) |
+| `2026-12-10` | `PALOMAR-2026-12-10-000039` | `high` | `all-r-lorentz-kkt-hamming-turan`, `one-amos-three-sites-v2`, `recht-re-upper-threshold-m6-bargmann-galois-fourier` | Finite Tolerant Radon Upper Bounds and Refutation of the Generalized McMullen Formula |
 | `2026-12-10` | `PALOMAR-2026-12-03-000074` | `high` | `exact-disk-markov-grotzsch-bounds`, `all-r-bollobas-nikiforov-mehler`, `all-r-lorentz-kkt-hamming-turan` | Uniform coefficient bound (< 85084/100000) for Krzyż's conjecture |
 | `2026-12-10` | `PALOMAR-2026-12-10-000038` | `high` | `jsp-000455-induced-ramsey`, `jsp-000419-random-poly-max`, `jsp-000656-list-chromatic-random` | Hypergraph container lemmas |
 | `2026-12-10` | `PALOMAR-2026-12-10-000037` | `high` | `classical-lie-gauge-matching-chasm`, `additive-bases-laplace-fourier`, `localized-weil-positivity-v2` | Analytic Equivalences to the Riemann Hypothesis: Distinct-Zero Li, L² Beurling–Nyman, |
@@ -30,8 +32,6 @@
 | `2026-12-10` | `PALOMAR-2026-12-10-000029` | `high` | `erdos-222-two-squares-gap-barriers`, `erdos-lovasz-tihany-4-5-alpha-3-lean4`, `alon-tarsi-short-cycle-cover` | Erdős Problem 373 from the abc conjecture |
 | `2026-12-10` | `PALOMAR-2026-12-10-000028` | `high` | `one-amos-three-sites-v2`, `cartier-laurent-residue-certificates-v2`, `conway-golay-srg-complement-quantum-antidistinguishability` | Integral complements of cyclic ternary Legendre words |
 | `2026-12-10` | `PALOMAR-2026-12-10-000027` | `high` | `recht-re-upper-threshold-m6-bargmann-galois-fourier`, `rate-inheritance-principle-v2`, `erdos36-fiber-box-sdp-038058` | Counting Steiner designs with prescribed color profiles |
-| `2026-12-10` | `PALOMAR-2026-12-10-000026` | `high` | `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `erdos-222-two-squares-gap-barriers`, `exact-eigenvalue-localization-spread-polynomial-root-geometry` | Hard-Gap Gonek–Hejhal Negative Moments, Subharmonic-Disk Bounds, Möbius Shell Floor,  |
-| `2026-12-10` | `PALOMAR-2026-11-27-000088` | `high` | `autoconvolution-c1a-moment-duality`, `levine-hat-c99-fourier-sdp`, `cartier-laurent-residue-certificates-v2` | Unconditional lower bound C1a >= 138/100 for Tao's Sidon autocorrelation constant |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
@@ -58,8 +58,8 @@
 
 ## DeepMind `formal-papers` Recent Activity
 
+- `2026-12-10T13:55:40` (`7308d778fb`): ci(pages): trigger GitHub Pages deployment
 - `2026-12-10T09:32:21` (`7537be1fb5`): Internal change.
 - `2026-12-09T21:24:33` (`86a41d1afd`): Internal change.
 - `2026-12-09T21:04:58` (`4573418837`): ci(pages): drop invalid deploy-pages timeout above 600s cap
 - `2026-12-09T19:22:33` (`b7acf701b4`): docs: add Citing section to README.md and CITATION.cff
-- `2026-12-09T17:29:22` (`367d5ee435`): website: link period repos to main & bump pages timeout
