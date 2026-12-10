@@ -1,0 +1,37 @@
+{
+  "id": "mo-480040",
+  "title": "Parabolic smoothing for semilinear PDE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/480040",
+  "module": "OMAStatements.S_mo_480040",
+  "file": "statements/mo-480040.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480040.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the semilinear energy-critical parabolic PDE in $\\mathbb{R}^3$\n\\begin{align}\n\\partial_t u &= \\Delta u + |u|^{4/(n-2)}u = \\Delta u + u^5\\\\\nu(0,x) &= u_0\\in \\smash{\\dot{H}}^1(\\mathbb{R}^n).\n\\end{align}\n\nI am trying to understand the smoothing effects of the above flow. Brezis–Cazenave here proved\n\nTheorem: Assume $q>N(p-1) / 2$ (resp. $q=N(p-1) / 2$ ) and $q \\geq 1$ (resp. $q>1), N \\geq 1$. Given any $u_0 \\in L^q(\\Omega)$, there exist a time $T=T\\left(u_0\\right)>0$ and a unique function $u \\in C\\left([0,T], L^q(\\Omega)\\right)$ with $u(0)=u_0$, which is a classical solution of $\\partial_t u = \\Delta u + |u|^{p-1}u$ on $(0, T) \\times\\bar{\\Omega}$ (in the Duhamel sense).\n\nMoreover, we have:\n\n(i) Smoothing effect and continuous dependence, namely\n\n$$ \\|u(t)-v(t)\\|_{L^q}+t^{N / 2 q}\\|u(t)-v(t)\\|_{L^{\\infty}} \\leq C\\left\\|u_0-v_0\\right\\|_{L^q} $$\n\nfor all $t \\in(0, T]$ where $T=\\min \\left\\{T\\left(u_0\\right), T\\left(v_0\\right)\\right\\}$ and $C$ can be estimated in terms of $\\left\\|u_0\\right\\|_{L^a}$ and $\\left\\|v_0\\right\\|_{L^q}$.\n\n(ii) $\\lim_{t \\downarrow 0} t^{N / 2 q}\\|u(t)\\|_{L^{\\infty}}=0$.\n\n(iii) If $u_0 \\geq 0$, then $u(t) \\geq 0$ for all $t \\in\\left[0, …",
+  "lean": "theorem main : ∃ u : ℝ → EuclideanSpace ℝ (Fin 3) → ℝ,\n    (∀ t, ContDiff ℝ 2 (u t)) ∧\n    (∀ t x, HasDerivAt (fun s => u s x) (Laplacian.laplacian (u t) x + |u t x| ^ 4 * u t x) t) ∧\n    Integrable (fun x => ‖fderiv ℝ (u 0) x‖ ^ 2) ∧ MemLp (u 0) 6 ∧\n    ∀ t > 0, ∫⁻ s in Set.Ioi t, ∫⁻ x, ENNReal.ofReal (|u s x| ^ 10) = ⊤",
+  "solution": {
+    "problem_id": "mo-480040",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237941",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:45:38.495883+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:12:24Z"
+}

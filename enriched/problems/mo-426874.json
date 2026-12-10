@@ -1,0 +1,37 @@
+{
+  "id": "mo-426874",
+  "title": "Multiple integral with diagonal constraint (short-range)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/426874",
+  "module": "OMAStatements.S_mo_426874",
+  "file": "statements/mo-426874.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-426874.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for an upper bound on the following integral:\n\n$$\\int_{X_{\\delta}}\\prod_{j\\neq i=1}^{n}\\left ( \\frac{\\delta}{\\min (\\max(\\epsilon, |a_i-a_j|),\\delta)}\\right )^{b} \\prod_{i=1}^{n} da_{i},$$\n\nwhere $0<\\epsilon<\\delta<1$, $0<b<1$ and the set $X_{\\delta}$ is the points in the hypercube $[0,1]^{n}$ where (*) each $a_i$ is $\\delta$-close to at least one other $a_j$ i.e. $|a_i-a_j|<\\delta$.\n\nSpecifically, I want a bound of the form $c^{n}\\delta^{kn}, c,k>0$ (and if there are terms like $\\epsilon^{-a}$, I hope to have $a>0$ be small as possible). I hope to avoid bounds with factorials like $n! c^{n}\\delta^{kn}$. Any suggestions are welcome.\n\nPS: The condition (*) arose because the original integral contains\n\n$$\\int E\\left[\\prod_{i\\geq 1} (e^{U(a_{i})}-1)\\right]\\prod_i da_i,$$\n\nwhere $U(a_{i})$ are normalized Gaussians i.e. $E[e^{U(a_{i})}]=1$ and with short-range correlation $R(s,t)=E[U(s)U(t)]=b\\ln\\left(\\frac{\\delta}{\\min (\\max(\\epsilon, |t-s|),\\delta)}\\right)$.\n\nOne reasonable approach is to use the derivations for the Selberg/Dirichlet/Dixon-Anderson integral. However I come across an issue in trying to handle the (*)-condition. For example, one can start by ordering the …",
+  "lean": "theorem main :\n    ∀ c K : ℝ≥0, ∃ n : ℕ, 2 ≤ n ∧\n      ENNReal.ofReal ((K : ℝ) * (c : ℝ) ^ n) <\n        diagonalIntegral n (1 / 8) (1 / 2) (1 / 2)",
+  "solution": {
+    "problem_id": "mo-426874",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239373",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T04:03:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:11:59Z"
+}

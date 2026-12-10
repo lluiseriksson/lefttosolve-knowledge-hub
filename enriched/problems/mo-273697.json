@@ -1,0 +1,37 @@
+{
+  "id": "mo-273697",
+  "title": "Fractional iteration of a variant of the $\\sin()$ function - how to fractionally iterate $ f(x)=\\sum_{k=1}^\\infty (-1)^k a_{2k}x^{2k}$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/273697",
+  "module": "OMAStatements.S_mo_273697",
+  "file": "statements/mo-273697.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-273697.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was reconsidering the fractional iteration of the sine-function and remembering that the power series for the fractional iterates have convergence radius zero I looked at the variant of the sine with different bases, defined by $$ \\sin_b(x) = (\\exp(\\beta x î) - \\exp( - \\beta x î))/(2 î) = (b^{xî}- b^{-xî})/(2î) $$ where $\\beta:=\\log b$.\n\nOf course, $\\sin_b(x) = \\sin(\\beta x)$ . For $0 \\lt \\beta \\lt 1$ the fixpoint is zero and it seems that the power series for the fractional iterates have nonzero radius of convergence, as well as the power series for the Schroeder-function. \n\nThe problem which I face now occurs for $\\beta=\\pi/2$. Then the function $f(x)=\\sin_b(x)$ has an attracting fixpoint at $t=1$ and I determine the formal power series for the Schroeder-function by $g(x) = f(x+t)-t $ getting something like \n$$\\small g(x) = -1.23370055 x^2 + 0.253669508 x^4 - 0.0208634808 x^6 + 0.000919260275 x^8 - O(x^{10}) \n$$\n$\\qquad \\qquad $ (which seems to be simply $\\cos_b(x)-1 = \\cos(\\beta x)-1 $ ) \n\nNicely the function has no constant term, but I don't know how to handle this case where also the linear term is zero. \n\n So, how would I proceed here to arrive at a formal power series for …",
+  "lean": "theorem main :\n    ∃ F : ℝ → PowerSeries ℝ,\n      (∀ t, 0 ≤ t → PowerSeries.constantCoeff (F t) = 0) ∧\n      F 0 = PowerSeries.X ∧ F 1 = shiftedSine ∧\n      ∀ s t, 0 ≤ s → 0 ≤ t → F (s + t) = (F s).subst (F t)",
+  "solution": {
+    "problem_id": "mo-273697",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239416",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T04:03:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:11:54Z"
+}

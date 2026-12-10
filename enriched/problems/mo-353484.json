@@ -1,0 +1,37 @@
+{
+  "id": "mo-353484",
+  "title": "On some characteristics of continuous maps $S^n \\to \\mathbb{R}^n$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/353484",
+  "module": "OMAStatements.S_mo_353484",
+  "file": "statements/mo-353484.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353484.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've asked this question about two month ago in math exchange but there were no answer to it.\nAny information or paper relating to this question is appreciated.\n\nBy the Borsuk-Ulam theorem we know that every continuous map $M:S^n\\to \\mathbb{R}^n$ has a point in its range that is the image of two points in the domain. By considering this, I am curious to see what amount of this double points would exist for such maps and what we can say about the set of points in the range which are the image of one or odd number of points in the domain for all maps.\n\nIt is known that for every continuous non-one element range map $f_1:S^1\\to \\mathbb{R}$ there are properties which state that for an even $e\\in \\mathbb{N}$ the set of points in its range which their preimage have exactly $e$ points is uncountable and for evey odd $o\\in \\mathbb{N}$ the $o$-point set in the codomain $\\mathbb{R}$ has countable elements. \n\nAlso intuition maybe says something similar but more complex about two dimensional continuous maps $f_2:S^2\\to \\mathbb{R}^2$, where the dimension of $f_2(S^2)$ is $2$ (the same as codomain $\\mathbb{R}^2$ dimension).\nIt states that the $o$-point sets in $\\mathbb{R}^2$ where $o\\in …",
+  "lean": "theorem main : ∃ f : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 → ℝ × ℝ,\n    Continuous f ∧ (interior (Set.range f)).Nonempty ∧\n      ∀ n : ℕ, 0 < n → interior {p : ℝ × ℝ | (f ⁻¹' {p}).encard = n} = ∅",
+  "solution": {
+    "problem_id": "mo-353484",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237859",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:41:53.513921+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:12:37Z"
+}

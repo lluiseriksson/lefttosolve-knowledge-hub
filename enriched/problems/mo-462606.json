@@ -1,0 +1,37 @@
+{
+  "id": "mo-462606",
+  "title": "If the operators $B_i'$ satisfy an inequality, prove that $B_1'+\\dotsb+ B_n'$ also satisfies the same inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/462606",
+  "module": "OMAStatements.S_mo_462606",
+  "file": "statements/mo-462606.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462606.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Related: On a deceptively tricky calculus problem.\n\nThe way that Leonard Gross proves the log Sobolev inequality is in the following stages:\n\n• He proves that for any operator $B$ that satisfies the log Sobolev inequality $\\int f^2 \\log \\frac{f}{\\lVert f\\rVert_2}d\\mu\\leq \\langle Bf,f\\rangle$, the operator $e^{-tB}$ is hypercontractive.\n\n• He then proves the log Sobolev inequality for carefully chosen operators $B_i$ on the discrete probability space $\\{-1,1\\}$ with $\\{1/2,1/2\\}$ as the corresponding probabilities.\n\n• He then uses Segal's lemma [Lemma 1.4 from Segal - Construction of Non-Linear Local Quantum Processes: I] to show that if $e^{-tB_i}$ are hypercontractive, then $e^{-t(B_1+\\dots B_n)}$ is also hypercontractive, and hence $(B_1+\\dotsb+ B_n)$ satisfies the log Sobolev inequality. He then uses the central limit theorem to take the continuous limit and prove the log Sobolev inequality for the Gaussian measure.\n\nI have operators $B'_i$ which satisfy the inequality $$\\int f^2 \\left(\\log \\frac{f}{\\lVert f\\rVert_2}\\right)^2 d\\mu\\leq \\langle B_i'f,f\\rangle$$ on discrete probability spaces $\\{-1,1\\}$ with probabilities $\\{1/2,1/2\\}$. However in order to prove that $B'_1+\\dotsb+ …",
+  "lean": "theorem main :\n    ∃ (n : ℕ) (B : Fin n → (Bool → ℝ) →ₗ[ℝ] (Bool → ℝ)),\n      (∀ i (g : Bool → ℝ), (∀ b, 0 ≤ g b) →\n        squaredLogSum g ≤ ∑ b, g b * B i g b) ∧\n      ∃ f : (Fin n → Bool) → ℝ, (∀ x, 0 < f x) ∧\n        (∑ x, f x * ∑ i, coordinateAction (B i) i f x) < squaredLogSum f",
+  "solution": {
+    "problem_id": "mo-462606",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239407",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T04:03:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:12:02Z"
+}

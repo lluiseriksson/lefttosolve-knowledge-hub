@@ -1,0 +1,37 @@
+{
+  "id": "mo-323371",
+  "title": "Periodic modules in Frobenius algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/323371",
+  "module": "OMAStatements.S_mo_323371",
+  "file": "statements/mo-323371.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323371.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a finite dimensional Frobenius algebra and assume there exists an indecomposable periodic module $M$, that is $\\Omega^n(M) \\cong M$ for some $n$.\n\n Question: Does this imply that there is an indecomposable periodic module $N$ that is a submodule of $A$?",
+  "lean": "theorem main :\n    ∀ (K A : Type) [Field K] [Ring A] [Algebra K A] [Module.Finite K A],\n      IsFrobeniusAlgebra K A →\n      (∃ (M : ModuleCat.{0} A),\n        Module.Finite A M ∧ IsIndecomposable A M ∧ IsPeriodic A M) →\n      ∃ (N : Submodule A A),\n        IsIndecomposable A N ∧ IsPeriodic A (ModuleCat.of A N)",
+  "solution": {
+    "problem_id": "mo-323371",
+    "handle": "mattdorman",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239395",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T04:03:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:11:41Z"
+}

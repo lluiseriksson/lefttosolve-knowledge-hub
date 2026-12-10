@@ -1,0 +1,37 @@
+{
+  "id": "mo-506862",
+  "title": "Measurability of various hulls in a locally convex space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/506862",
+  "module": "OMAStatements.S_mo_506862",
+  "file": "statements/mo-506862.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506862.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a locally convex space over $\\mathbb{R}$, and let $X^*$ denote its topological dual. The cylindrical $\\sigma$-algebra $\\mathcal E(X)$ is defined as the smallest $\\sigma$-algebra on $X$ such that every continuous linear functional $f \\in X^*$ is measurable (with respect to the Borel $\\sigma$-algebra on the scalar field).\nEquivalently,\n$$\n\\mathcal E(X) = \\bigl( F^{-1}(B)\\colon\\ F=(f_1,f_2,\\dots), f_n \\in X^*,\\; B \\in \\mathcal{B}(\\mathbb{R}^\\infty) \\bigr).$$\n\nLet $\\mu$ be a finite positive measure on $(X, \\mathcal E(X))$. Denote by $\\mathcal E(X)_\\mu$ the $\\mu$-completion of $\\mathcal E(X)$, i.e., the smallest $\\sigma$-algebra containing $\\mathcal E(X)$ and all subsets of $\\mu$-null sets from $\\mathcal E(X)$.\n\nGiven a set $A\\subset X$, we consider the following constructions:\n\nThe convex hull\n$$\n\\text{conv} A = \\Bigl\\{ \\sum_{i=1}^n \\lambda_i x_i\\colon\\ n \\in \\mathbb{N},\\; \\lambda_i \\ge 0,\\; \\sum_{i=1}^n \\lambda_i = 1,\\; x_i \\in A \\Bigr\\}.\n$$\nThe absolutely convex hull\n$$\n\\text{absconv} A = \\Bigl\\{ \\sum_{i=1}^n \\alpha_i x_i\\colon\\ n \\in \\mathbb{N},\\; \\alpha_i \\in \\mathbb{R},\\; \\sum_{i=1}^n |\\alpha_i| \\le 1,\\; x_i \\in A \\Bigr\\}.\n$$\nThe linear span\n$$\n\\text{span} A = \\Bigl\\{ …",
+  "lean": "theorem main :\n    ∃ (X : Type) (_ : AddCommGroup X) (_ : Module ℝ X) (_ : TopologicalSpace X)\n      (_ : IsTopologicalAddGroup X) (_ : ContinuousSMul ℝ X) (_ : LocallyConvexSpace ℝ X),\n      letI : MeasurableSpace X := cylindrical X\n      ∃ (μ : Measure X) (A : Set X),\n        IsFiniteMeasure μ ∧ MeasurableSet A ∧ A.Nonempty ∧\n          (¬ NullMeasurableSet (convexHull ℝ A) μ) ∧\n          (¬ NullMeasurableSet (absoluteHull A) μ) ∧\n          (¬ NullMeasurableSet (Submodule.span ℝ A : Set X) μ)",
+  "solution": {
+    "problem_id": "mo-506862",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239380",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T04:03:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:12:08Z"
+}

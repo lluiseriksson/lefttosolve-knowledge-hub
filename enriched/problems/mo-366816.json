@@ -1,0 +1,37 @@
+{
+  "id": "mo-366816",
+  "title": "What is the asymptotics of the Fourier transform of $\\exp(-x^4)$ for large wave numbers?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/366816",
+  "module": "OMAStatements.S_mo_366816",
+  "file": "statements/mo-366816.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-366816.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Fourier transform of $\\exp(-x^4)$ has an analytical expression, it's the difference of two generalized hypergeometric functions:\n\n$\\int d x \\ e^{-x^4} e^{ikx} = 2 \\ \\Gamma(\\frac{5}{4}) \\ _0F_2(;\\frac{1}{2},\\frac{3}{4};\\frac{k^4}{256}) - \\frac{k^2}{4} \\Gamma(\\frac{3}{4}) _0F_2(;\\frac{5}{4},\\frac{3}{2};\\frac{k^4}{256})$\n\nThe asymptotics of the 0F2 is known, but the two series for large k just cancel, so how can one get the asymptotics of the Fourier transform of $\\exp(-x^4)$ as $k \\rightarrow \\infty$?",
+  "lean": "theorem main :\n    Tendsto (fun r : ℝ =>\n      (r * Real.exp (3 / 2 * r ^ 4) : ℝ) * (∫ x : ℝ, kernel (4 * r ^ 3) x) -\n        (2 * (Complex.exp (Complex.I * ((3 * (Real.sqrt 3 / 2) * r ^ 4 : ℝ) : ℂ)) * gauss).re : ℝ))\n      atTop (𝓝 (0 : ℂ))",
+  "solution": {
+    "problem_id": "mo-366816",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239374",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T04:03:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:11:36Z"
+}

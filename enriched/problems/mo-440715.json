@@ -1,0 +1,36 @@
+{
+  "id": "mo-440715",
+  "title": "Integral identity for critical points of the Ginzburg-Landau functional",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/440715",
+  "module": "OMAStatements.S_mo_440715",
+  "file": "statements/mo-440715.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-440715.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading a paper of Comte and Mironescu [CM96], where they discuss critical points $v = v_{\\epsilon}: G \\to \\mathbf{C}$ of the (non-magnetic) Ginzburg–Landau functional\n$E_\\epsilon(v) = \\frac{1}{2} \\int_G \\lvert \\nabla v \\rvert^2 + \\frac{1}{4 \\epsilon^2} \\int_G (1 - \\lvert v \\rvert^2)^2$, defined on a starshaped domain $G \\subset \\mathbf{R}^2$.\n\nHow is the identity \\eqref{1} proved? The authors refer to a paper of Bethuel, Brezis and Helein [BBH93] (and specifically the proof of Proposition 1), but I can't find the relevant argument: no identity of the sort seems to be used there.\n\nOn page 203, in the course of a derivation of an estimate for such a critical point $v = \\lvert v \\rvert \\mathrm{e}^{\\mathrm{i} \\varphi}$, they use an integral identity stating that\n\\begin{equation}\n\\label{1}\\tag{1}\n\\int_{\\partial B_{C\\epsilon}(x_j^\\epsilon)} \\lvert v \\rvert^2 \\frac{\\partial \\varphi}{\\partial \\nu} = 0.\n\\end{equation}\nThe integral is over the boundary of a disk $B_{C\\epsilon}(x_j^\\epsilon)$ of radius $C\\epsilon$ around a 'bad point' $x_j^\\epsilon$. The points $x_1^\\epsilon,\\dots,x_J^\\epsilon$ are called 'bad' because the discs around them contain the zero set of $v$, where $\\varphi$ …",
+  "lean": "theorem main : ∀ (G : Set ℂ) (hG : IsOpen G)\n    (hstar : ∃ a ∈ G, StarConvex ℝ a G)\n    (v : ℂ → ℂ) (hv : ContDiffOn ℝ 2 v G)\n    (ε : ℝ) (hε : 0 < ε)\n    (hcrit : ∀ z ∈ G, Δ v z + (((1 - ‖v z‖ ^ 2) / ε ^ 2 : ℝ) : ℂ) * v z = 0)\n    (c : ℂ) (r : ℝ) (hr : 0 < r)\n    (hdisk : Metric.closedBall c r ⊆ G)\n    (hboundary : ∀ z ∈ Metric.sphere c r, (1 / 2 : ℝ) ≤ ‖v z‖),\n    (∀ z ∈ Metric.sphere c r, ∃ φ, IsLocalPhase v z φ) ∧\n    (∀ z ∈ G, ∀ ρ φ : ℂ → ℝ,\n      DifferentiableAt ℝ ρ z → DifferentiableAt ℝ φ z →\n      (v =ᶠ[𝓝 z] fun w => (ρ w : ℂ) * Complex.exp ((φ w : ℂ) * Complex.I)) →\n      ∀ e : ℂ, current v z e = ρ z ^ 2 * fderiv ℝ φ z e) ∧\n    (∀ φ : ℂ → ℂ → ℝ, (∀ z ∈ Metric.sphere c r, IsLocalPhase v z (φ z)) →\n      (∫ θ in (0 : ℝ)..(2 * Real.pi),\n        let z := c + (r : ℂ) * unitNormal θ\n        r * ‖v z‖ ^ 2 * fderiv ℝ (φ z) z (unitNormal θ)) = 0)",
+  "solution": {
+    "problem_id": "mo-440715",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239375",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T04:03:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:12:04Z"
+}

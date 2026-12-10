@@ -1,0 +1,37 @@
+{
+  "id": "mo-401750",
+  "title": "Product of subgroups of a unipotent algebraic group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/401750",
+  "module": "OMAStatements.S_mo_401750",
+  "file": "statements/mo-401750.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401750.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As the title suggests, the question is about products of subgroups of a unipotent algebraic group. I will work with max-spec for algebraic groups over fields, and given an algebraic group $G$, by writing $g\\in G$ I will mean $g$ is a point of the underlying set of $G$.\n\nLet $G$ be a unipotent algebraic group over an algebraically closed field $k$ of characteristic zero. Let $H$ and $K$ be algebraic subgroups of $G$ (over $k$). By Kostant-Rosenlicht theorem,\n$$HK := \\{hk : h\\in H, k\\in K\\}$$\nis a closed subset of $G$. Let $(HK)_a$ be the closed subvariety of $G$ with underlying set $HK$. We have\n$$(HK)_a(k) = H(k)K(k).$$\nMy question is about $R$-valued points for an arbitrary commutative $k$-algebra $R$. Is it true that\n$$(HK)_a(R) = H(R)K(R) \\,?$$",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] [IsAlgClosed k] [CharZero k]\n      (n : ℕ) (G : Subgroup (Matrix.GeneralLinearGroup (Fin n) k))\n      (hGclosed : IsZariskiClosed (subgroupMatrices G))\n      (hGunipotent : ∀ g : G, IsNilpotent (g.val.val - 1))\n      (H K : Subgroup (Matrix.GeneralLinearGroup (Fin n) k))\n      (hH : H ≤ G) (hK : K ≤ G)\n      (hHclosed : IsZariskiClosed (subgroupMatrices H))\n      (hKclosed : IsZariskiClosed (subgroupMatrices K))\n      (R : Type v) [CommRing R] [Algebra k R],\n      affinePoints (subgroupMatrices H * subgroupMatrices K) R =\n        affinePoints (subgroupMatrices H) R * affinePoints (subgroupMatrices K) R",
+  "solution": {
+    "problem_id": "mo-401750",
+    "handle": "mattdorman",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239400",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T04:03:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:11:33Z"
+}

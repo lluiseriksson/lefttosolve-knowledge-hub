@@ -1,0 +1,36 @@
+{
+  "id": "mo-386287",
+  "title": "Is this Beppo-Levi curl space a Banach space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/386287",
+  "module": "OMAStatements.S_mo_386287",
+  "file": "statements/mo-386287.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386287.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us define the quotient space:\n\n$$ V = \\{ \\mathbf{u} \\in L^2_{loc}(\\mathbb{R}^3; \\mathbb{R}^3) : \\operatorname{curl} \\mathbf u \\in L^2(\\mathbb{R}^3; \\mathbb{R}^3) \\} / \\nabla H^1_{loc}(\\mathbb{R}^3). $$\n\nMy question is whether or not this is a Banach space equipped with the norm:\n\n$$\\| [\\mathbf u] \\|_V = \\left( \\int_{\\mathbb R^3} |\\operatorname{curl} \\mathbf u|^2 \\right)^{1/2}. $$\n\nI would proceed as follows: to see that $\\| \\cdot \\|_V$ is actually a norm, notice that $\\operatorname{curl} \\mathbf u =0$ in $L^2$ implies $\\operatorname{curl} \\mathbf u = 0$ in $\\mathcal{D}'$, whence by the generalized Poincaré lemma (for currents) $\\mathbf u = \\nabla T \\in L^2_{loc}$ for some $T \\in \\mathcal{D}'$. It follows that $T$ itself is in $L^2_{loc}$ and in conclusion $[\\mathbf u] = [0]$.\n\nNow let $([\\mathbf u_j])_j$ be a Cauchy sequence, then $(\\operatorname{curl} \\mathbf u_j)$ is Cauchy in $L^2$ and we find $\\mathbf g \\in L^2$ such that $\\operatorname{curl} \\mathbf u_j \\rightarrow \\mathbf g$ in $L^2$. It remains to prove that $\\mathbf g$ is the (distributional) curl of an $L^2_{loc}$ vector field, which is the delicate part. It is rather easy to show that $\\operatorname{div} \\mathbf g = …",
+  "lean": "theorem main :\n    ∃ (group : NormedAddCommGroup CurlQuotient),\n      letI : NormedAddCommGroup CurlQuotient := group\n      ∃ (space : NormedSpace ℝ CurlQuotient),\n        letI : NormedSpace ℝ CurlQuotient := space\n        CompleteSpace CurlQuotient ∧\n          ((0 : CurlQuotient).val = gradientCoset 0) ∧\n          (∀ u v : CurlField, (classOf u + classOf v).val = gradientCoset (u.field + v.field)) ∧\n          (∀ (c : ℝ) (u : CurlField), (c • classOf u).val = gradientCoset (c • u.field)) ∧\n          (∀ u : CurlField, ‖classOf u‖ = Real.sqrt (∫ x, ‖u.curl x‖ ^ 2))",
+  "solution": {
+    "problem_id": "mo-386287",
+    "handle": "mattdorman",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239403",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T04:03:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:11:30Z"
+}

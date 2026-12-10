@@ -1,0 +1,36 @@
+{
+  "id": "mo-424418",
+  "title": "Is there a bijection between elements in algebraic closure of F2 and all bi-infinite periodic sequences made of 0 and 1, filling the properties below?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/424418",
+  "module": "OMAStatements.S_mo_424418",
+  "file": "statements/mo-424418.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424418.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(And if so, how can I describe the \"multiplication\" on the sequence?)\n\nWe consider a bijection, denoted by $f$, from the algebraic closure of $\\mathbb{F}_2$, named $\\bar{\\mathbb{F}_2}$, to the set $S\\subset\\{(b_j)_{j=-\\infty}^{\\infty} : b_j \\in \\{0,1\\}\\}$ which contains all the periodicly repeating 0-1 sequences, or to say, $S:=\\{(b_j)_{j=-\\infty}^{\\infty} : b_j \\in \\{0,1\\}, \\exists T \\in \\mathbb{N}^+, \\forall j \\in \\mathbb{Z}, b_j = b_{j+T}\\}$. Denote the k-th entry of $f(x)\\in S$ by $f_k(x)$. We hope the bijection to fulfill the properties below:\n\n• The addition on $\\bar{\\mathbb{F}_2}$ is mapped onto the bitwise xor on $S$, or to say, for all $x,y \\in \\bar{\\mathbb{F}_2}$ and $k \\in \\mathbb{Z}$, $f_k(x+y) = f_k(x) \\oplus f_k(y)$ where $\\oplus$ represents the exclusive or.\n\n• For any nonzero number $x \\in \\bar{\\mathbb{F}_2}$ with minimal polynomial $p(x)$, the period of $f(x)$ is equal to the degree of $p(x)$. Moreover, for any two numbers $x$ and $y$ with the same minimal polynomial, the sequences $f(x)$ and $f(y)$ is identical up to a translation, i.e. exists an integer $t$, for each integer $k$, $f_k(x)=f_{k+t}(y)$.\n\n• For any number $x \\in \\bar{\\mathbb{F}_2}$, $f(x^2)$ is …",
+  "lean": "theorem main :\n    (∃ f g : K ≃ Stream, Good f ∧ Good g ∧\n      ¬ ∃ σ : K ≃ₐ[F] K, ∀ x, g x = f (σ x)) ∧\n    (∀ f : K ≃ Stream, Good f → ∀ (n : ℕ) (hn : 0 < n),\n      ∃ B : Fin n → Fin n → F,\n        ∀ x y : K, IsPeriod (f x).val n → IsPeriod (f y).val n →\n          ∀ k : ℤ, (f (x * y)).val k =\n            ∑ i : Fin n, ∑ j : Fin n,\n              (f x).val (i.val : ℤ) * (f y).val (j.val : ℤ) *\n              B (residue n hn (k - i.val)) (residue n hn (j.val - (i.val : ℤ))))",
+  "solution": {
+    "problem_id": "mo-424418",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239371",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T04:03:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:11:48Z"
+}

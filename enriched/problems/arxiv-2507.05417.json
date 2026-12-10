@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2507.05417",
+  "title": "Invertibility for non-Hermitian and symmetric random band matrices with sublinear bandwidth and discrete entries",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2507.05417",
+  "module": "OMAStatements.S_arxiv_2507_05417",
+  "file": "statements/arxiv-2507.05417.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2507.05417.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As the bandwidth is sublinear in the dimension, estimating the invertibility and least singular values of these matrices is a well-known open problem.\n\nA well-known result in random matrix theory, proven by Kahn, Komlós and Szemerédi in 1995, states that a square random matrix with i.i.d. uniform $\\{\\pm 1\\}$ entries is invertible with probability $1-\\exp(-Ω(n))$. As a natural generalization of the model, we consider the invertibility of a class of random band matrices with independent entries where the bandwidth $d_n$ scales like $n^α$, for some $α\\in(0,1)$. The band matrix model we consider is sufficiently general and covers existing models such as the block band matrix and periodic band matrix, allowing great flexibility in the variance profile. As the bandwidth is sublinear in the dimension, estimating the invertibility and least singular values of these matrices is a well-known open problem. We make progress towards the invertibility problem by showing that, when $α>\\frac{2}{3}$ and when the random variables are i.i.d. uniformly distributed on $\\{\\pm 1+c\\}$ for any fixed integer $c$, then the band matrix is invertible with probability $1-\\exp(-Ω(n^{α/2}))$. Previously, even invertibility with probability $1-o(1)$ was not known for these band matrix models except in the very special case of block band matrices. We then …",
+  "lean": "theorem main : ∀ α : ℝ, 1 / 2 < α → α < 1 → ∀ β : ℝ, 0 < β →\n    ∃ c γ : ℝ, 0 < c ∧ 0 < γ ∧ ∃ N : ℕ,\n      ∀ (n d : ℕ), N ≤ n → (n : ℝ) ^ α ≤ (d : ℝ) →\n        (d : ℝ) ≤ (n : ℝ) ^ (1 - β) →\n        ∀ background : Matrix (Fin n) (Fin n) ℤ,\n          singularProbability d background ≤ Real.exp (-c * (n : ℝ) ^ γ)",
+  "solution": {
+    "problem_id": "arxiv-2507.05417",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239365",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T04:03:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:11:46Z"
+}

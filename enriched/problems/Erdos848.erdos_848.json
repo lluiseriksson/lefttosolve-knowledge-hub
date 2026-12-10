@@ -1,0 +1,265 @@
+{
+  "id": "Erdos848.erdos_848",
+  "title": "Erdős Problem 848",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 36,
+  "fame": 68,
+  "points": 21,
+  "ref": "https://www.erdosproblems.com/848",
+  "module": "FormalConjectures.ErdosProblems.«848»",
+  "file": "FormalConjectures/ErdosProblems/848.lean",
+  "line": 66,
+  "proofFile": "proofs/Erdos848.erdos_848.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is the maximum size of a set $A ⊆ \\{1, \\dots, N\\}$ such that $ab + 1$ is never squarefree\n(for all $a, b ∈ A$) achieved by taking those $n ≡ 7 \\pmod{25}$?\n\nThis asks whether `Erdos848 N` holds for all $N$ (formulated using `A ⊆ Finset.range N`).\n\nThis was solved for all sufficiently large $N$ by Sawhney in this note. In fact, Sawhney proves\nsomething slightly stronger, that there exists some constant $c>0$ such that if\n$\\lvert A\\rvert \\geq (\\frac{1}{25}-c)N$ and $N$ is large then $A$ is contained in either\n$\\{ n\\equiv 7\\pmod{25}\\}$ or $\\{n\\equiv 18\\pmod{25}\\}$.",
+  "lean": "theorem erdos_848 : ∀ N, Erdos848For N",
+  "solution": {
+    "problem_id": "Erdos848.erdos_848",
+    "handle": "my-other-github-account",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/9517#closed",
+    "points": 2,
+    "contributors": [
+      "Ciphore",
+      "my-other-github-account",
+      "rakeshreddy06"
+    ],
+    "created_at": "2026-12-10T03:49:27.892828+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Erdos848.erdos_848.R3.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, 1792580 ≤ N → N ≤ 6156319 →\n  (∀ b b' : ℕ, 1 ≤ b → b ≤ N → ¬ Squarefree (b * b + 1) → b % 25 = 7 →\n    1 ≤ b' → b' ≤ N → ¬ Squarefree (b' * b' + 1) → b' % 25 = 18 →\n    ((Icc 1 N).filter (fun a => (a % 25 = 18 ∧ b' ≤ a) ∧ ¬ Squaref"
+    },
+    {
+      "id": "Erdos848.erdos_848.R3.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, 1792580 ≤ N → N ≤ 6156319 →\n  ∀ b₁ b₃ : ℕ, 1 ≤ b₁ → b₁ ≤ N → ¬ Squarefree (b₁ * b₁ + 1) → (b₁ % 25 ≠ 7 ∧ b₁ % 25 ≠ 18) →\n    b₁ % 4 = 1 →\n    1 ≤ b₃ → b₃ ≤ N → ¬ Squarefree (b₃ * b₃ + 1) → (b₃ % 25 ≠ 7 ∧ b₃ % 25 ≠ 18) → b₃ % 4 = 3 "
+    },
+    {
+      "id": "Erdos848.erdos_848.R3.H2.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, 1792580 ≤ N → N ≤ 6156319 →\n  ∀ b r s s' : ℕ, 1 ≤ b → b ≤ N → ¬ Squarefree (b * b + 1) → (b % 25 ≠ 7 ∧ b % 25 ≠ 18) →\n    b % 4 = r → (r = 1 ∨ r = 3) → ((s = 7 ∧ s' = 18) ∨ (s = 18 ∧ s' = 7)) →\n    ((Icc 1 N).filter (fun a => a % 2"
+    },
+    {
+      "id": "Erdos848.erdos_848.R3.H2.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, 1792580 ≤ N → N ≤ 6156319 →\n  ∀ b r c c' : ℕ, 1 ≤ b → b ≤ N → ¬ Squarefree (b * b + 1) → (b % 25 ≠ 7 ∧ b % 25 ≠ 18) →\n    b % 4 = r → (r = 1 ∨ r = 3) →\n    1 ≤ c → c ≤ N → ¬ Squarefree (c * c + 1) → c % 25 = 7 → ¬ c % 4 = r →\n    1"
+    },
+    {
+      "id": "Erdos848.erdos_848.R3.H2.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, 986747 ≤ N → N ≤ 1792580 →\n  (∀ b b' : ℕ, 1 ≤ b → b ≤ N → ¬ Squarefree (b * b + 1) → b % 25 = 7 →\n    1 ≤ b' → b' ≤ N → ¬ Squarefree (b' * b' + 1) → b' % 25 = 18 →\n    ((Icc 1 N).filter (fun a => (a % 25 = 18 ∧ b' ≤ a) ∧ ¬ Squarefr"
+    },
+    {
+      "id": "Erdos848.erdos_848.R3.H2.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, 986747 ≤ N → N ≤ 1792580 →\n  ∀ b₁ b₃ : ℕ, 1 ≤ b₁ → b₁ ≤ N → ¬ Squarefree (b₁ * b₁ + 1) → (b₁ % 25 ≠ 7 ∧ b₁ % 25 ≠ 18) →\n    b₁ % 4 = 1 →\n    1 ≤ b₃ → b₃ ≤ N → ¬ Squarefree (b₃ * b₃ + 1) → (b₃ % 25 ≠ 7 ∧ b₃ % 25 ≠ 18) → b₃ % 4 = 3 →"
+    },
+    {
+      "id": "Erdos848.erdos_848.R3.H2.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, 986747 ≤ N → N ≤ 1792580 →\n  ∀ b r s s' : ℕ, 1 ≤ b → b ≤ N → ¬ Squarefree (b * b + 1) → (b % 25 ≠ 7 ∧ b % 25 ≠ 18) →\n    b % 4 = r → (r = 1 ∨ r = 3) → ((s = 7 ∧ s' = 18) ∨ (s = 18 ∧ s' = 7)) →\n    ((Icc 1 N).filter (fun a => a % 25"
+    },
+    {
+      "id": "Erdos848.erdos_848.R3.H2.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, 986747 ≤ N → N ≤ 1792580 →\n  ∀ b r c c' : ℕ, 1 ≤ b → b ≤ N → ¬ Squarefree (b * b + 1) → (b % 25 ≠ 7 ∧ b % 25 ≠ 18) →\n    b % 4 = r → (r = 1 ∨ r = 3) →\n    1 ≤ c → c ≤ N → ¬ Squarefree (c * c + 1) → c % 25 = 7 → ¬ c % 4 = r →\n    1 "
+    },
+    {
+      "id": "Erdos848.erdos_848.R3.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, 986747 ≤ N → N ≤ 1792580 → ∀ A : Finset ℕ, A ⊆ Finset.Icc 1 N →\n  (∀ a ∈ A, ∀ b ∈ A, ¬ Squarefree (a*b+1)) → A.card ≤ (N+18)/25"
+    },
+    {
+      "id": "Erdos848.erdos_848.R3.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, 1792580 ≤ N → N ≤ 6156319 → ∀ A : Finset ℕ, A ⊆ Finset.Icc 1 N →\n  (∀ a ∈ A, ∀ b ∈ A, ¬ Squarefree (a*b+1)) → A.card ≤ (N+18)/25"
+    },
+    {
+      "id": "Erdos848.erdos_848.R3.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, 6156319 ≤ N → N ≤ 29549107 → ∀ A : Finset ℕ, A ⊆ Finset.Icc 1 N →\n  (∀ a ∈ A, ∀ b ∈ A, ¬ Squarefree (a*b+1)) → A.card ≤ (N+18)/25"
+    },
+    {
+      "id": "Erdos848.erdos_848.R3.H2.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, 29549107 ≤ N → N ≤ 160000000 → ∀ A : Finset ℕ, A ⊆ Finset.Icc 1 N →\n  (∀ a ∈ A, ∀ b ∈ A, ¬ Squarefree (a*b+1)) → A.card ≤ (N+18)/25"
+    },
+    {
+      "id": "Erdos848.erdos_848.R3.H3.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, 160000000 ≤ N → N ≤ 1618722525 → ∀ A : Finset ℕ, A ⊆ Finset.Icc 1 N →\n  (∀ a ∈ A, ∀ b ∈ A, ¬ Squarefree (a*b+1)) → A.card ≤ (N+18)/25"
+    },
+    {
+      "id": "Erdos848.erdos_848.R3.H3.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, 1618722525 ≤ N → N ≤ 10^60 → ∀ A : Finset ℕ, A ⊆ Finset.Icc 1 N →\n  (∀ a ∈ A, ∀ b ∈ A, ¬ Squarefree (a*b+1)) → A.card ≤ (N+18)/25"
+    },
+    {
+      "id": "Erdos848.erdos_848.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ n : ℕ, 1 ≤ n → n ≤ 5000000 → ∃ c : ℕ → ℕ,\n  (∀ x ∈ Icc 1 n, ¬ Squarefree (x*x+1) → c x ∈ (Icc 1 n).filter (fun i => i % 25 = 7)) ∧\n  ∀ x ∈ Icc 1 n, ¬ Squarefree (x*x+1) → ∀ y ∈ Icc 1 n, ¬ Squarefree (y*y+1) →\n    x ≠ y → c x = c y → Squar"
+    },
+    {
+      "id": "Erdos848.erdos_848.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ n : ℕ, 5000000 < n → ∀ A : Finset ℕ, A ⊆ Icc 1 n →\n  NonSquarefreeProductProp A → (∃ x ∈ A, x % 25 ≠ 7) → (∃ y ∈ A, y % 25 ≠ 18) →\n  A.card ≤ ((Icc 1 n).filter (fun i => i % 25 = 7)).card"
+    },
+    {
+      "id": "Erdos848.erdos_848.R3.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ N : ℕ, 160000000 ≤ N → N ≤ 10^60 → ∀ A : Finset ℕ, A ⊆ Finset.Icc 1 N →\n  (∀ a ∈ A, ∀ b ∈ A, ¬ Squarefree (a*b+1)) → A.card ≤ (N+18)/25"
+    },
+    {
+      "id": "Erdos848.erdos_848.R3.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ N : ℕ, 10^60 ≤ N → ∀ A : Finset ℕ, A ⊆ Finset.Icc 1 N →\n  (∀ a ∈ A, ∀ b ∈ A, ¬ Squarefree (a*b+1)) → A.card ≤ (N+18)/25"
+    },
+    {
+      "id": "Erdos848.erdos_848.R3.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ N : ℕ, N ≤ 986746 → ∀ A : Finset ℕ, A ⊆ Finset.Icc 1 N →\n  (∀ a ∈ A, ∀ b ∈ A, ¬ Squarefree (a*b+1)) → A.card ≤ (N+18)/25"
+    },
+    {
+      "id": "Erdos848.erdos_848.R3.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ N : ℕ, 986747 ≤ N → N ≤ 160000000 → ∀ A : Finset ℕ, A ⊆ Finset.Icc 1 N →\n  (∀ a ∈ A, ∀ b ∈ A, ¬ Squarefree (a*b+1)) → A.card ≤ (N+18)/25"
+    },
+    {
+      "id": "Erdos848.erdos_848.R3.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ N : ℕ, 160000000 ≤ N → ∀ A : Finset ℕ, A ⊆ Finset.Icc 1 N →\n  (∀ a ∈ A, ∀ b ∈ A, ¬ Squarefree (a*b+1)) → A.card ≤ (N+18)/25"
+    },
+    {
+      "id": "Erdos848.erdos_848.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, N ≤ 210007 → Erdos848For N\n\n/-- Hall's condition from the opposite residue class at the remaining endpoints. -/"
+    },
+    {
+      "id": "Erdos848.erdos_848.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k : ℕ, 210007<25*k+7 → 25*k+7<10^13 →\n  ∀ X⊆(range (25*k+7)).filter (fun x => x%25=18), X.card ≤\n    ((A₇ (25*k+7)).filter (fun a => ∃ b∈X,Squarefree (a*b+1))).card\n\n/-- Every mixed, compatible outside set with a Hall defect contains a mi"
+    },
+    {
+      "id": "Erdos848.erdos_848.R2.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ k : ℕ, 210007<25*k+7 → 25*k+7<10^13 →\n  ∀ X⊆range (25*k+7) \\ A₇ (25*k+7), NonSquarefreeProductProp X →\n    (∃ x∈X, x%25≠18) →\n      let Γ := (A₇ (25*k+7)).filter (fun a => ∃ b∈X, Squarefree (a*b+1))\n      ¬ (X.Nonempty ∧ Γ.card+1=X.card ∧"
+    },
+    {
+      "id": "Erdos848.erdos_848.R2.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, 10^13 ≤ N → Erdos848For N"
+    },
+    {
+      "id": "Erdos848.erdos_848.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ N : ℕ, N ≤ 20007 → Erdos848For N\n\n/-- Only mixed sets of exactly k+1 points at the remaining endpoints need a squarefree pair. -/"
+    },
+    {
+      "id": "Erdos848.erdos_848.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ k : ℕ, 20007 < 25*k+7 → 25*k+7 < 2^4651 →\n  ∀ B : Finset ℕ, B ⊆ Finset.range (25*k+7) → B.card = k+1 →\n    (∃ a ∈ B, a % 25 ≠ 7) → (∃ b ∈ B, b % 25 ≠ 18) →\n    ∃ a ∈ B, ∃ b ∈ B, Squarefree (a*b+1)\n\n/-- An explicit sufficient threshold in "
+    },
+    {
+      "id": "Erdos848.erdos_848.R2.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ N : ℕ, 2^4651 ≤ N → Erdos848For N"
+    }
+  ],
+  "enriched_utc": "2026-12-10T04:11:44Z"
+}

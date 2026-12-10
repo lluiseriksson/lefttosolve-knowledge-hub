@@ -1,0 +1,37 @@
+{
+  "id": "mo-457683",
+  "title": "Is the global solution to this ODE bounded?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/457683",
+  "module": "OMAStatements.S_mo_457683",
+  "file": "statements/mo-457683.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-457683.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider\n$$\\dot{\\theta_i}=-\\sum_{j=1}^nA_{ij}\\sin(\\theta_i-\\theta_j),\\ i\\in\\{1,2,\\cdots,n\\}$$\nwhere $A_{ij}$ is adjacency matrix of a connected simple graph, and the vector $\\theta=[\\theta_1,\\cdots,\\theta_n]\\in\\mathbb{R}^n$.\n\nMy question is: is the global solution to this ODE bounded? I.e. for any initial condition $\\theta(0)\\in\\,\\mathbb{R}^n$, can we or when can we conclude that there exists a nonnegative $M\\in\\mathbb{R}$ such that $\\|\\theta(t)\\|\\leq M$, where $\\|\\cdot\\|$ is certain norm in $\\mathbb{R}^n$ (as long as the Bolzano-Weierstrass theorem in $\\Bbb R^n$ is correct in this norm sense)?\n\nAdditional information:\n\nWe can represent the $\\theta_i$ as angle on a unit circle, and simulate the ode to see how these $n$ angles move on the circle. If the solution is unbounded, then in the simulation we should see there exists an angle moves in one direction forever, and never stop.\nAccording to numerical experiments, I never observe this type of phenemenon. I conjecture that the solution is indeed bounded, or at least, the set of unbounded solutions is very 'thin', maybe in the sense of measure zero.",
+  "lean": "theorem main : ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj], G.Connected →\n    ∀ θ : ℝ → (Fin n → ℝ),\n      (∀ t, 0 ≤ t → HasDerivWithinAt θ (field G (θ t)) (Set.Ici 0) t) →\n        ∃ M : ℝ, ∀ t, 0 ≤ t → ‖θ t‖ ≤ M",
+  "solution": {
+    "problem_id": "mo-457683",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237925",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:45:43.363783+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:12:20Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-476259",
+  "title": "A differential equation and recurrence related to P-partitions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/476259",
+  "module": "OMAStatements.S_mo_476259",
+  "file": "statements/mo-476259.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476259.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in polynomials $G_n(z)$ defined by the recurrence\n$$G_{n+1}(z) - 2G_n(z) + (1-nz)G_{n-1}(z)=0$$\nfor $n\\ge1$ with the initial values $G_0(z) = 1$ and $G_1(z) = 1$.\nThe next few values are $G_2(z) = 1+z$, $G_3(z) = 1+4z$, $G_4(z) = 1+10z + 3z^2$. I'd like to find a formula or generating function for these polynomials, which are related to certain P-partitions.\n\nLet $g(x,z) = \\sum_{n=0}^\\infty G_{n+1}(z)\\, x^n/n!$. Then $g=g(x,z)$ satisfies the differential equation\n$g'' -2g'+g =xzg'+2zg$, with initial conditions $g(0)=1$, where the prime is the derivative with respect to $x$. From this it is not hard to show that\n$g(x,1) =e^{x^2/2+2x}$.\n\nMaple claims to solve this differential equation in terms of the Kummer $M$ and $U$ functions. (The Kummer $M$ function is just the confluent hypergeometric function $_1F_1$ and the Kummer $U$ function is related.) However the formula that Maple gives involves terms like $M(-1/(2z), 1/2, 2/z)$ that that are singular at $z=0$. Is there a formula for $g(x,z)$ that can be used to compute its coefficients?\n(I would also be interested in a combinatorial interpretation to the polynomials $G_n(z)$; it's not hard to show that its …",
+  "lean": "theorem main :\n    ∀ G : ℕ → ℤ[X], G 0 = 1 → G 1 = 1 →\n      (∀ n : ℕ, 1 ≤ n → G (n + 1) - 2 * G n + (1 - (n : ℤ[X]) * X) * G (n - 1) = 0) →\n      ∀ n k : ℕ, (G n).coeff k =\n        ∑ V ∈ (Finset.Icc 1 n).powersetCard (2 * k),\n          ∏ v ∈ V with Even (V.filter (fun u => u < v)).card, (v : ℤ)",
+  "solution": {
+    "problem_id": "mo-476259",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237940",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T23:45:41.013683+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:12:22Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-222417",
+  "title": "Connectivity of the group of invertible elements of $C(S^{2})\\otimes A$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/222417",
+  "module": "OMAStatements.S_mo_222417",
+  "file": "statements/mo-222417.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-222417.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For what type of $C^{*}$ algebras $A$, the group of invertible elements of $C(S^{2}) \\otimes A$ is a connected group?\n\nAll finite dimensional $A$ satisfy this property. \n\n Is it true to say that $A$ satisfy the above property if and only if the group of invertible elements of $A$ is connected?",
+  "lean": "theorem main :\n    ∀ (A : Type*) [CStarAlgebra A],\n      (IsConnected { f : ContinuousMap\n          ↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) A | IsUnit f } ↔\n        IsConnected { a : A | IsUnit a })",
+  "solution": {
+    "problem_id": "mo-222417",
+    "handle": "mattdorman",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239396",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T04:03:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:11:50Z"
+}

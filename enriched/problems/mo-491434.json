@@ -1,0 +1,36 @@
+{
+  "id": "mo-491434",
+  "title": "Modular forms of weight 24 and level one",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/491434",
+  "module": "OMAStatements.S_mo_491434",
+  "file": "statements/mo-491434.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491434.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the $\\mathbb{Z}$-lattice consisting of modular forms $f=\\sum_{n\\geq0}a_n q^n$ of weight $24$ and level $1$ such that $a_n$ is an integer for $n\\geq1$. This is a full rank lattice of the space $M_{24}(\\Gamma_0(1))$. I need a basis of this lattice whose elements are in terms of the modular forms $R$ and $Q$ (Ramanujan notations).\nThank you for your help in advance.",
+  "lean": "theorem main :\n    (∀ a b c : ℤ, ∃ f : ModularForm 𝒮ℒ 24, InLattice f ∧\n        ⇑f = fun z => (a : ℂ) * b₁ z + (b : ℂ) * b₂ z + (c : ℂ) * b₃ z) ∧\n    (∀ f : ModularForm 𝒮ℒ 24, InLattice f ↔\n        ∃ a b c : ℤ, ⇑f = fun z => (a : ℂ) * b₁ z + (b : ℂ) * b₂ z + (c : ℂ) * b₃ z) ∧\n    (∀ a b c : ℤ,\n        (fun z => (a : ℂ) * b₁ z + (b : ℂ) * b₂ z + (c : ℂ) * b₃ z) = 0 →\n          a = 0 ∧ b = 0 ∧ c = 0)",
+  "solution": {
+    "problem_id": "mo-491434",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239405",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T04:03:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:11:43Z"
+}

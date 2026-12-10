@@ -1,0 +1,37 @@
+{
+  "id": "mo-206492",
+  "title": "Low height integer points on a rank variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/206492",
+  "module": "OMAStatements.S_mo_206492",
+  "file": "statements/mo-206492.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-206492.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M_i$ be fixed rectangular matrices with integer coefficients less than $n$. Consider the variety defined by the condition\n$$\n \\mathrm{rank}(\\lambda_1M_1 + \\lambda_2M_2 + ... + \\lambda_kM_k) = 1.\n$$\n\nAssume that there is an integral point $(\\lambda_1, ..., \\lambda_k)$ lying on this variety, can we then guarantee that there is an integral point with the height (maximal absolute value of the coordinates) bounded polynomially in $n$ (the exponent may depend on $k$ and the size of the matrices)? \n\nP. S.\n\nIt might be related to the Birch-Davenport theorem, so with high probability this question is either known or out of reach for current methods (which would be ok to know), but I couldn't find a reference.",
+  "lean": "theorem main :\n    ∀ k rows cols : ℕ, ∃ C d : ℕ, 0 < C ∧\n      ∀ (N : ℕ), 1 ≤ N →\n        ∀ M : Fin k → Matrix (Fin rows) (Fin cols) ℤ,\n          (∀ s i j, (M s i j).natAbs < N) →\n          (∃ coeff : Fin k → ℤ, (combination M coeff).rank = 1) →\n          ∃ coeff : Fin k → ℤ, (combination M coeff).rank = 1 ∧\n            ∀ s, (coeff s).natAbs ≤ C * N ^ d",
+  "solution": {
+    "problem_id": "mo-206492",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237879",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T23:41:56.279794+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:12:30Z"
+}

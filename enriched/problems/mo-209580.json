@@ -1,0 +1,36 @@
+{
+  "id": "mo-209580",
+  "title": "Determinant Evaluation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/209580",
+  "module": "OMAStatements.S_mo_209580",
+  "file": "statements/mo-209580.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-209580.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a closed form (something involving a ratio of products) for:\n\n$$\\det\\left[\\binom{a_i+c}{a_i-i+j}\\right]_{1\\leq i,j\\leq t},$$\n\nwhere $a_i,c$ are positive integers? I think with $c=0$ this is basically a LGV determinant but, with $c>0$ I'm not so sure.",
+  "lean": "theorem main :\n    (∀ (t : ℕ) (a : Fin t → ℕ), (binomMat a 0).det = 1) ∧\n    (∀ (a₁ a₂ c : ℕ), 1 ≤ a₂ →\n      ((a₁ + 1 : ℤ) * (c + 1 : ℤ)) * (binomMat ![a₁, a₂] c).det =\n        ((Nat.choose (a₁ + c) a₁ : ℤ) * (Nat.choose (a₂ + c) a₂ : ℤ)) *\n          ((a₁ + 1 : ℤ) * (c + 1 : ℤ) - (c : ℤ) * (a₂ : ℤ))) ∧\n    (∀ (a c : ℕ), 1 ≤ a →\n      ((a + 1 : ℤ) * (c + 1 : ℤ)) * (binomMat ![a, a] c).det =\n        ((Nat.choose (a + c) a : ℤ) ^ 2) * ((a + c + 1 : ℤ)))",
+  "solution": {
+    "problem_id": "mo-209580",
+    "handle": "LeGenAI",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239372",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T04:03:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:11:57Z"
+}

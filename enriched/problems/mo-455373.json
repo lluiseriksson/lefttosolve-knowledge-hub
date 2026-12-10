@@ -1,0 +1,36 @@
+{
+  "id": "mo-455373",
+  "title": "Distributive law of the non-empty list comonad over the non-empty list monad",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/455373",
+  "module": "OMAStatements.S_mo_455373",
+  "file": "statements/mo-455373.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-455373.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Preliminaries\n\nA monad is a triple $(M, \\eta, \\mu)$, with $M$ a functor, $\\eta : \\mathit{id} \\Rightarrow M$ and $\\mu : M^2 \\Rightarrow M$ two natural transformations such that the following diagrams commute.\n\nFor example, the triple $M_L = (L, \\eta_L, \\mu_L)$ is the non-empty list monad, with $L X = X^+$ (i.e., non-empty lists), $\\mu_L([l_1, ..., l_n]) = l_1 \\ \\mathrm{++}\\ ...\\ \\mathrm{++}\\ l_n$ (i.e., concatenation), and $\\eta_L(x) = [x]$ (i.e., singleton list) for $x \\in X$.\n\nA comonad is a triple $(W, \\epsilon, \\delta)$, with $W$ a functor, $\\epsilon : W \\Rightarrow \\mathit{id}$ and $\\delta : W \\Rightarrow W^2$ two natural transformations such that the following diagrams commute.\n\nFor example, the triple $W_L = (L, \\epsilon_L, \\delta_L)$ is the non-empty list comonad, with $\\epsilon_L([x_1, ..., x_n]) = x_1$ (i.e., returns the head of the list), and $\\delta_L([x_1, x_2, x_3]) = [[x_1, x_2, x_3], [x_2, x_3], [x_3]]$ (i.e., returns the list of tails).\n\nA distributive law of the comonad $(W, \\epsilon, \\delta)$ over the monad $(M, \\eta, \\mu)$ is a natural transformation $\\xi : WM \\Rightarrow MW$ such that the following diagrams commute.\n\nAs a candidate for a distributive law, we …",
+  "lean": "theorem main :\n    (∃ ξ : (∀ {α : Type}, L (L α) → L (L α)), ListLaw ξ) ∧\n    ¬ (∃ ξ : (∀ {α : Type}, L (P α) → P (L α)), SetLaw ξ)",
+  "solution": {
+    "problem_id": "mo-455373",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239376",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T04:03:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:12:06Z"
+}

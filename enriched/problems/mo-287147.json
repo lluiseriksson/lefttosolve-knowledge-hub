@@ -1,0 +1,37 @@
+{
+  "id": "mo-287147",
+  "title": "Hausdorff dimension of radial limit sets for divergence type subgroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/287147",
+  "module": "OMAStatements.S_mo_287147",
+  "file": "statements/mo-287147.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287147.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a proper $CAT(-1)$ space.\nLet $\\Gamma<Isom(X)$ be a subgroup of divergence type. \nIs it true that the Hausdorff dimension of the radial limit set of $\\Gamma$ in $\\partial X$ is equal to the Hausdorff dimension of the entire limit set?\n\nHere, I mean Hausdorff dimension with respect to the metric on the boundary coming from the Gromov product.\n\nRemark: I know the $\\Gamma$ conformal (Patterson-Sullivan) measure gives full mass to the radial limit set, and also that the critical exponent is equal to the Hausdorff dimension of the radial limit set.\nHowever this doesn't quite answer this question since in this generality the Patterson-Sullivan measure is not the Hausdorff measure.",
+  "lean": "theorem main :\n    ∀ (X : Type*) [MetricSpace X] [ProperSpace X],\n      HasCATMinusOneComparison X →\n      ∀ (o : X) (Γ : Subgroup (X ≃ᵢ X)), IsDivergenceType Γ o →\n        ∃ m : MetricSpace (Boundary o), IsBourdonMetric o m ∧\n          (letI : MetricSpace (Boundary o) := m\n           dimH (radialLimitSet Γ o) = dimH (limitSet Γ o))",
+  "solution": {
+    "problem_id": "mo-287147",
+    "handle": "mattdorman",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239415",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T04:03:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:11:31Z"
+}

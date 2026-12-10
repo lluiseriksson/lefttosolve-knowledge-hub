@@ -1,0 +1,37 @@
+{
+  "id": "mo-470377",
+  "title": "When do the different notions of homotopy inside a general simplicial set agree?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/470377",
+  "module": "OMAStatements.S_mo_470377",
+  "file": "statements/mo-470377.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470377.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\defeq}{\\overset{\\mathrm{def}}{=}}\\newcommand{\\rmR}{\\mathrm{R}}\\newcommand{\\rmL}{\\mathrm{L}}\\newcommand{\\End}{\\mathrm{End}}\\newcommand{\\Hom}{\\mathrm{Hom}}$This question is a sequel to my earlier question, Do the various notions of morphism spaces of simplicial sets agree on the underived level?.\n\nMorphism Spaces\n\nGiven a simplicial set $X_\\bullet$ and 0-simplices $x,y\\in X_0$, we have a few different notions of morphism spaces of $X_\\bullet$, including in particular the left- and right-pinched morphism spaces\n\\begin{align*}\n\\Hom^{\\rmL}_{X}(x,y) &\\defeq X_{x/}\\times_{X}\\{y\\},\\\\\n\\Hom^{\\rmR}_{X}(x,y) &\\defeq \\{x\\}\\times_{X}X_{/y}\n\\end{align*}\nof $X_\\bullet$ studied in Kerodon, Tag 01KW, as well as its (non-pinched/two-sided) morphism space\n$$\\Hom_{X}(x,y)\\defeq\\{x\\}\\times_{X}\\mathrm{Fun}(\\Delta^{1},X_\\bullet)\\times_{X}\\{y\\}$$\nstudied in Kerodon, Tag 01J4.\n\nThe 0-simplices of these morphism spaces are the 1-simplices of $X_\\bullet$ from $x$ to $y$, and their 1-simplices look like this:\n\nWe also have comparison maps\n\\begin{align*}\n\\iota^{\\rmL}_{x,y} &\\colon \\Hom^{\\rmL}_{X}(x,y) \\hookrightarrow \\Hom_{X}(x,y),\\\\\n\\iota^{\\rmR}_{x,y} &\\colon \\Hom^{\\rmR}_{X}(x,y) \\hookrightarrow …",
+  "lean": "theorem main : ∃ (X : SSet.{0}) (x y : X _⦋0⦌) (f g : Edge x y),\n    Relation.EqvGen LeftStep f g ∧ Relation.EqvGen TwoSidedStep f g ∧\n      ¬ Relation.EqvGen RightStep f g",
+  "solution": {
+    "problem_id": "mo-470377",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237945",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:49:36.612301+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:12:15Z"
+}
