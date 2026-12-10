@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #62
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #63
 
-- **Updated (UTC):** `2026-12-10T02:56:56Z`
+- **Updated (UTC):** `2026-12-10T03:34:21Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,231,569` thms / `296,309` defs / `24,735,010` edges | `2026-12-10T01:45:18.183364+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,443` results across `1,824` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,444` results across `1,824` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-10` | `PALOMAR-2026-11-28-000083` | `high` | `three-gap-renyi-spectrum-v2`, `direct-sum-spectral-fanout-memory-v2`, `affine-subspace-even-quadratic` | Closed-Form Character-Sum Theorems for Li-Xia-Zhou (JCTA 2024) Conjectures 4.1 and 6. |
+| `2026-12-10` | `PALOMAR-2026-12-10-000010` | `high` | `turan-parity-cone`, `affine-subspace-even-quadratic`, `boolean-fourier-arrow-geometry` | Stride-Preserving Flip-Last-Layer map_b Networks and Decimated Even-4k Boolean Median |
 | `2026-12-10` | `PALOMAR-2026-12-10-000009` | `high` | `iterated-sum-product-dimension-v2`, `permanent-determinant-tensor-rank-chasm`, `one-amos-three-sites-v2` | Two lower bounds for the tensor rank of 3x2xm matrix multiplication over every field: |
 | `2026-12-10` | `PALOMAR-2026-12-10-000008` | `high` | `erdos-911-size-ramsey-barriers`, `erdos-12-divisibility-barriers`, `erdos-107-happy-ending-chirotope-barriers` | Proof of Erdős Problem 1183 Part (iii) (Monochromatic Union-Closed Families) |
 | `2026-12-10` | `PALOMAR-2026-12-10-000007` | `high` | `erdos-1-sum-distinct-n9`, `erdos-1033-triangle-degree-sum`, `erdos-107-happy-ending-chirotope-barriers` | Erdős Problem 160 (Improved Upper Bound) |
@@ -30,8 +32,6 @@
 | `2026-12-09` | `PALOMAR-2026-12-09-000064` | `high` | `erdos-911-size-ramsey-barriers`, `jsp-000455-induced-ramsey`, `jsp-000853-set-mappings` | Affirmative Resolution of Owings's Sumset Conjecture (Erdos Problem 1199) |
 | `2026-12-09` | `PALOMAR-2026-12-09-000063` | `high` | `erdos-36-minimum-overlap`, `erdos-101-four-collinear-barriers`, `erdos-1033-triangle-degree-sum` | Almost-Everywhere Pointwise Lower Bound for Lebesgue Functions (Erdos Problem 1132 Pa |
 | `2026-12-09` | `PALOMAR-2026-12-09-000062` | `high` | `erdos-222-two-squares-gap-barriers`, `erdos-791-additive-2-bases`, `erdos-687-jacobsthal-sieve-barriers` | Disproof of the O(log N) Additive Complement Bound for Primes (Erdos Problem 32 Varia |
-| `2026-12-09` | `PALOMAR-2026-12-09-000061` | `high` | `hypercube-vertex-q3`, `hypercube-vertex-turan-q5`, `hypercube-w4-single-edge-q5` | Disproof of Jaeger's Petersen Coloring Conjecture |
-| `2026-12-09` | `PALOMAR-2026-12-09-000060` | `high` | `erdos-911-size-ramsey-barriers`, `erdos-1056-factorial-block-products`, `erdos-107-happy-ending-chirotope-barriers` | Disproof of Erdős Problem 664 (Block Design Variant) |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 

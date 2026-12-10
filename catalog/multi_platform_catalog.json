@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-10T02:56:56Z",
-  "cycle": 62,
+  "updated_utc": "2026-12-10T03:34:21Z",
+  "cycle": 63,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,90 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2443,
+        "results": 2444,
         "projects": 1824
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-11-28-000083",
+          "title": "Closed-Form Character-Sum Theorems for Li-Xia-Zhou (JCTA 2024) Conjectures 4.1 and 6.1 and Direct Adjacency Spectrum of Cay(S_23, C(23, {19, 22, 23}))",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "mathdiscoveries/cayley-graphs-second-eigenvalue",
+          "trust": "high",
+          "published_at": "2026-12-10T03:09:16Z",
+          "abstract": "Lean 4.35 + Mathlib formalization addressing Conjectures 4.1 and 6.1 of Li, Xia, and Zhou (JCTA 206 (2024) 105885, arXiv:2302.04022v1). For all odd n >= 7, the compared general-order theorems prove Conjecture 4.1 and weakened Conjecture 6.1 (<=), characterize equality via I = O u",
+          "theorem_names": [
+            "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1",
+            "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1_identity",
+            "CayleyGraphsSecondEigenvalueChallenge.F41_boundary",
+            "CayleyGraphsSecondEigenvalueChallenge.F41_pos",
+            "CayleyGraphsSecondEigenvalueChallenge.conjecture_4_1_singleton",
+            "CayleyGraphsSecondEigenvalueChallenge.conjecture_6_1_false"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "eigenvalue",
+            "frobenius",
+            "graph",
+            "hall",
+            "np"
+          ],
+          "matched_repos": [
+            "three-gap-renyi-spectrum-v2",
+            "direct-sum-spectral-fanout-memory-v2",
+            "affine-subspace-even-quadratic",
+            "hypercube-birkhoff-gap-v3",
+            "erdos-1033-triangle-degree-sum",
+            "iterated-sum-product-dimension-v2"
+          ],
+          "top_repo_score": 16,
+          "priority_score": 110
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000010",
+          "title": "Stride-Preserving Flip-Last-Layer map_b Networks and Decimated Even-4k Boolean Medians",
+          "arxiv_cats": [
+            "cs.DS",
+            "math.CO",
+            "cs.CR"
+          ],
+          "repository": "totomanov/sortforge",
+          "trust": "high",
+          "published_at": "2026-12-10T02:54:46Z",
+          "abstract": "Pure core Lean 4 formalization (zero external dependencies, zero sorry) of a stride-preserving oblivious median construction on 4k Boolean wires. Establishes: (1) the Flip-Last-Layer map_b Soundness Theorem (flipLastLayer_mapB_sound), proving that for any k : Nat and prefix pref ",
+          "theorem_names": [
+            "CkksSingerMapB.flipLastLayer_mapB_sound",
+            "CkksSingerMapB.decimated_median_exact",
+            "CkksSingerMapB.flipLastLayer_decimated_median_end_to_end"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "boolean",
+            "graph",
+            "np"
+          ],
+          "matched_repos": [
+            "turan-parity-cone",
+            "affine-subspace-even-quadratic",
+            "boolean-fourier-arrow-geometry",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-128-one-fortieth",
+            "erdos-128-sparse-halves"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-10-000009",
@@ -1418,79 +1498,6 @@
           ],
           "top_repo_score": 15,
           "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000037",
-          "title": "Lossless Search Reductions, Layered Standardization, and Double-Deletion Monotonicity for Median Selection Networks",
-          "arxiv_cats": [
-            "cs.LO",
-            "math.CO",
-            "cs.DM"
-          ],
-          "repository": "totomanov/sortforge",
-          "trust": "high",
-          "published_at": "2026-12-09T13:07:16Z",
-          "abstract": "Pure core Lean 4 formalization (zero external dependencies, zero sorry) of complete search-space reduction and structural monotonicity theorems for Boolean odd- and even-median selection networks under both parallel depth and comparator-count cost measures. Formalizes exact Boole",
-          "theorem_names": [
-            "MedianOptimality.stdTail_length",
-            "MedianOptimality.stdTail_isStandard",
-            "MedianOptimality.stdTail_perm_bijective",
-            "MedianOptimality.stdTail_equiv",
-            "MedianOptimality.stdLayered_sound",
-            "MedianOptimality.odd_median_canonical_reduction"
-          ],
-          "domains": [
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "boolean"
-          ],
-          "matched_repos": [
-            "special-function-complete-monotonicity-geometry",
-            "turan-parity-cone",
-            "affine-subspace-even-quadratic",
-            "exact-complete-carlen-maas-depolarizing",
-            "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse",
-            "boolean-fourier-arrow-geometry"
-          ],
-          "top_repo_score": 11,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000036",
-          "title": "Conditional two-sided ZF independence of the exact 171-state machine",
-          "arxiv_cats": [
-            "math.LO",
-            "cs.LO"
-          ],
-          "repository": "jamesyc/BusyBeaver",
-          "trust": "high",
-          "published_at": "2026-12-09T12:54:00Z",
-          "abstract": "The literal blank-tape machine never halts. For one closed membership sentence representing its internal run, consistency of ordinary ZF precludes a ZF proof of nonhalting. Arithmetic Sigma-1 soundness precludes proofs of either polarity. The source development contains the proof",
-          "theorem_names": [
-            "ZF171.halts_iff_refutation",
-            "ZF171.nonhalting",
-            "ZF171.unprovable_halting_sentence",
-            "ZF171.two_sided_independence"
-          ],
-          "domains": [
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "np"
-          ],
-          "matched_repos": [
-            "mimo-fir-channel-mixing-calibration-v2",
-            "quantum-calibration-activation-v2",
-            "conditional-maintenance-work-v2",
-            "dobrushin-ising-quasilocal-state-v2",
-            "downward-closed-delegation-certificates-v2",
-            "erdos-128-one-fortieth"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 71
         }
       ]
     },
@@ -3776,6 +3783,11 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "08428abdc2",
+          "date": "2026-12-10T02:28:53",
+          "message": "feat(Paper/ReedOmegaDeltaChi): link proof of reed_conjecture_Δ_6_ω_2 (#9152)"
+        },
+        {
           "sha": "17acd0f27d",
           "date": "2026-12-09T23:11:33",
           "message": "feat(Wikipedia/ChebyshevBias): link a Lean proof of `littlewood_mod_four_sign_changes` (#8342)"
@@ -3809,11 +3821,6 @@
           "sha": "5b82719ff8",
           "date": "2026-12-09T14:56:15",
           "message": "feat(Arxiv/1701.04475): Naslund's crossing problem and lower bounds (#8018)"
-        },
-        {
-          "sha": "75c9514f29",
-          "date": "2026-12-09T14:56:10",
-          "message": "feat(ErdosProblems): add Erdős Problem 1220 (#6631)"
         }
       ]
     }
