@@ -1,0 +1,37 @@
+{
+  "id": "mo-408787",
+  "title": "Calculation of the homotopy colimit of a diagram of spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/408787",
+  "module": "OMAStatements.S_mo_408787",
+  "file": "statements/mo-408787.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408787.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a small category $I$. There exists a small diagram $D:I^{op}\\to {\\rm Top}$ where ${\\rm Top}$ is a convenient category for doing algebraic topology such that for all small diagrams $X:I\\to {\\rm Top}$, the coend $\\int^{i} X(i)\\times D(i)$ has the homotopy type of ${\\rm hocolim\\ } X$ (e.g. see Model categories and their localizations Remark 18.5.4). For example $D(i)=|B(i\\!\\downarrow\\! I)^{op}|$.\n\nIs there a way to characterize these diagrams $D:I^{op}\\to {\\rm Top}$\n?",
+  "lean": "theorem main :\n    -- (1) Necessity (Co-Yoneda): coend with representable I(i0, -) recovers D(i0),\n    --     so computing hocolim on representables forces D to be objectwise contractible.\n    (∀ (I : SmallCat) (D : GpdDiagram (opCat I)),\n      (∀ i₀ : I.Obj, WeaklyEquivGpd (CoendGpd (repDiagram I i₀) D) (D.obj i₀)) ∧\n      ((∀ i₀ : I.Obj, IsContractibleGpd (CoendGpd (repDiagram I i₀) D)) →\n        IsObjContractible D))\n    ∧\n    -- (2) Sufficiency & Uniqueness: any two projective cofibrant, objectwise\n    --     contractible diagrams D1, D2 : I^op -> Gpd yield equivalent coends\n    --     for every diagram X : I -> Gpd.\n    (∀ (I : SmallCat) (D₁ D₂ : GpdDiagram (opCat I)),\n      IsProjCofibrant D₁ → IsObjContractible D₁ →\n      IsProjCofibrant D₂ → IsObjContractible D₂ →\n      ∀ (X : GpdDiagram I),\n        WeaklyEquivGpd (CoendGpd X D₁) (CoendGpd X D₂))\n    ∧\n    -- (3) & (4) Non-degenerate Positive & Negative Witnesses on the same span\n    --     category I = (b <- a -> c) and suspension diagram X:\n    --     D_bar is projective cofibrant & objectwise contractible with non-contractible\n    --     coend (hocolim = S^1), whereas constant D_* is objectwise contractible\n    --     yet NOT projective cofibrant and has contractible coend (ordinary colim = *),\n    --     hence CoendGpd X D_bar is NOT equivalent to CoendGpd X D_*.\n    (∃ (I : SmallCat) (X : GpdDiagram I) (D_bar D_star : GpdDiagram (opCat I)),\n      IsProjCofibrant D_bar ∧\n      IsObjContractible D_bar ∧\n      ¬ IsContractibleGpd (CoendGpd X D_bar) ∧\n      IsObjContractible D_star ∧\n      ¬ IsProjCofibrant D_star ∧\n      IsContractibleGpd (CoendGpd X D_star) ∧\n      ¬ WeaklyEquivGpd (CoendGpd X D_bar) (CoendGpd X D_star))",
+  "solution": {
+    "problem_id": "mo-408787",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242406",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T12:55:41.90576+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:12Z"
+}

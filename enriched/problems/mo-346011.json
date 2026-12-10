@@ -1,0 +1,37 @@
+{
+  "id": "mo-346011",
+  "title": "Coarsifying persistence modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/346011",
+  "module": "OMAStatements.S_mo_346011",
+  "file": "statements/mo-346011.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346011.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The context\n\nLet $I=[0,∞)$ and consider the category of persistence modules $(V,π)$ indexed over $I$ satisfying:\n\n• For all $t$ in $I$ but a closed discrete set of points $T$, there exists a neighborhood of $t$ on which $π$ is an isomorphism.\n\n• For all $t$ in $I$ there exists some $ε$ such that $π$ is an isomorphism on $(t-ε,t]$.\n\nFor any continuous monotonous map $f:I→I$, we can consider the shifted module $(V[f],π[f])$ defined by:\n$$\n V[f]_t := V_{ft}, \\quad π[f]_{s,t} = π_{fs,ft}.\n$$\nIf $f:I→I$ also satisfies $f≥\\mathrm{Id}$ (i.e. $fx≥x$ for all $x∈I$), then we get a natural morphism of persistence modules $V→V[f]$ (This can be more generally described as having a functor $\\cdot[f]$ associated to $f$, and for any $f\\leq g$ an associated natural transformation $\\cdot[f] \\to \\cdot[g]$).\n\nLet $O_I$ denote the monoid of continuous monotonous maps $f:I→I$ and $O_I⁺$ the submonoid of those with $f≥\\mathrm{Id}$.\n\nWe can say that two persistence modules $V,W$ are $(f,g)$-interleaved, for $f,g∈O_I⁺$ if there exist morphisms $F:V→W[f]$ and $G:W→V[g]$ making the usual diagrams commute.\n\nAll this is for instance treated in this paper of Bubenik, de Silva, Scott in a way more general …",
+  "lean": "theorem main :\n    -- (1a) Composition of generalized interleavings\n    (∀ (V W U : PersMod) (f1 g1 f2 g2 : ShiftMap),\n      Nonempty (Interleaving V W f1 g1) →\n      Nonempty (Interleaving W U f2 g2) →\n      Nonempty (Interleaving V U (f2.comp f1) (g1.comp g2))) ∧\n    -- (1b) Canonical two-sided inverse isomorphism on colimits at infinity\n    (∀ (V W : PersMod) (f g : ShiftMap) (I : Interleaving V W f g),\n      (∀ x : ColimInfty V, colimMapOfShift I.toV (colimMapOfShift I.toW x) = x) ∧\n      (∀ y : ColimInfty W, colimMapOfShift I.toW (colimMapOfShift I.toV y) = y)) ∧\n    -- (2) Sublevel-set coarse interleaving stability\n    (∀ (X : Type) (f g : X → Nat) (rho theta : ShiftMap),\n      (∀ x : X, f x ≤ rho.toFun (g x)) →\n      (∀ x : X, g x ≤ theta.toFun (f x)) →\n      Nonempty (Interleaving (sublevelPersMod X f) (sublevelPersMod X g) theta rho)) ∧\n    -- (3a) Coarse-equivalence stability for Vietoris-Rips pi_0 persistence\n    (∀ (X Y : NatMetricSpace) (rho theta : ShiftMap) (c : Nat),\n      Nonempty (CoarseEquiv X Y rho theta c) →\n      Nonempty (Interleaving (vrPi0 X) (vrPi0 Y)\n        (ShiftMap.comp (ShiftMap.add c) rho)\n        (ShiftMap.comp (ShiftMap.add c) theta))) ∧\n    -- (3b) Quasi-isometry affine scaling stability (d_aff(V_X, V_Y) <= d_aff(X, Y))\n    (∀ (X Y : NatMetricSpace) (A B c : Nat) (hA : 1 ≤ A),\n      Nonempty (QuasiIsometry X Y A B c hA) →\n      Nonempty (Interleaving (vrPi0 X) (vrPi0 Y)\n        (ShiftMap.affine A (B + c) hA)\n        (ShiftMap.affine A (B + c) hA))) ∧\n    -- (4a) Positive witness: uniform (2, 0)-quasi-isometric family (X_n, Y_n)\n    --      separating coarse/affine interleaving from every additive shift delta\n    (∃ (X Y : Nat → NatMetricSpace),\n      (∀ n : Nat, Nonempty (QuasiIsometry (X n) (Y n) 2 0 0 (by decide))) ∧\n      (∀ n : Nat, Nonempty (Interleaving (vrPi0 (X n)) (vrPi0 (Y n))\n        (ShiftMap.affine 2 0 (by decide)) (ShiftMap.affine 2 0 (by decide)))) ∧\n      (∀ delta : Nat, ∃ n : Nat,\n        ¬ Nonempty (Interleaving (vrPi0 (X n)) (vrPi0 (Y n))\n          (ShiftMap.add delta) (ShiftMap.add delta)))) ∧\n    -- (4b) Negative witness: persistence modules not (f, g)-interleaved for ANY f, g in O_I^+\n    (∃ (V1 V2 : PersMod),\n      Nonempty (V1.obj 0) ∧ Nonempty (V2.obj 0) ∧\n      (∀ f g : ShiftMap, ¬ Nonempty (Interleaving V1 V2 f g)))",
+  "solution": {
+    "problem_id": "mo-346011",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242384",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:55:42.261377+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:31Z"
+}

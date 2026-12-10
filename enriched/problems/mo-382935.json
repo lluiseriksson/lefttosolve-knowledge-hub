@@ -1,0 +1,36 @@
+{
+  "id": "mo-382935",
+  "title": "CCCs, computational calculi and point-surjectivity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/382935",
+  "module": "OMAStatements.S_mo_382935",
+  "file": "statements/mo-382935.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-382935.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The models of some computational calculi are in a correspondence with Cartesian Closed Categories with an object $U$ that has some relationship to its exponential object $U^U$ e.g. a retraction between $U$ and $U^U$ gives $\\lambda$-algebra whereas those with enough points and $U \\cong U^U$ admitting extensionality\n\nOne possible relationship between $U$ and $U^U$ is (weak) point-surjectivity which is defined as there existing a function $\\phi : U \\rightarrow U^U$ such that for all points $p: 1 \\rightarrow U^U$, there exists a point $u : 1 \\rightarrow U$ and $\\phi \\circ u = p$.\n\nThis relationship is relevant to $\\lambda$-calculi as the $F: D \\rightarrow D^D$ sided arrow in the retraction for lambda models and in the isomorphism can be seen to be point-surjective. Furthermore point-surjectivity appears in Lawvere's Fixed Point Theorem which can be used to derive the First-Fixed-Point theorem for the (I have written a derivation here however it has been rushed so apologies for mistakes).\n\nA question that I have been contemplating is whether point-surjectivity corresponds to any existing class of automata or combinatorial calculi. Longo and Moggi in \"A Category-Theoretic …",
+  "lean": "theorem main :\n    -- (1a) Universal representability of endomorphisms\n    (∀ (C : CCC) (U : C.Obj) (φ : C.Hom U (C.exp U U)),\n      PointSurjective C φ →\n      ∀ f : C.Hom U U, ∃ c : C.Pt U, Represents C φ c f) ∧\n    -- (1b) Combinators derivable from point-surjectivity alone (I, M, F, constants, composition)\n    (∀ (C : CCC) (U : C.Obj) (φ : C.Hom U (C.exp U U)),\n      PointSurjective C φ →\n      (∃ I : C.Pt U, ∀ x : C.Pt U, app C φ I x = x) ∧\n      (∃ M : C.Pt U, ∀ x : C.Pt U, app C φ M x = app C φ x x) ∧\n      (∃ F : C.Pt U, ∀ x y : C.Pt U, app C φ (app C φ F x) y = y) ∧\n      (∀ a : C.Pt U, ∃ c : C.Pt U, ∀ x : C.Pt U, app C φ c x = a) ∧\n      (∀ a b : C.Pt U, ∃ c : C.Pt U, ∀ x : C.Pt U,\n        app C φ c x = app C φ a (app C φ b x))) ∧\n    -- (1c) Lawvere's Fixed Point Theorem & First Fixed Point Theorem\n    (∀ (C : CCC) (U : C.Obj) (φ : C.Hom U (C.exp U U)),\n      PointSurjective C φ →\n      (∀ g : C.Hom U U, ∃ x : C.Pt U, C.comp g x = x) ∧\n      (∀ a : C.Pt U, ∃ x : C.Pt U, app C φ a x = x)) ∧\n    -- (1d) Retraction implies point-surjectivity and full combinatory completeness (K and S)\n    (∀ (C : CCC) (U : C.Obj) (φ : C.Hom U (C.exp U U)),\n      HasSection C φ →\n      PointSurjective C φ ∧ IsCombinatoryAlgebra C φ) ∧\n    -- (2a) Non-trivial positive witness: uReflObj in EquivScottCCC has ≥ 2 points and a retraction\n    ((∃ u₀ u₁ : EquivScottCCC.Pt uReflObj, u₀ ≠ u₁) ∧\n     (∃ φ : EquivScottCCC.Hom uReflObj (EquivScottCCC.exp uReflObj uReflObj),\n        HasSection EquivScottCCC φ)) ∧\n    -- (2b) Strict separation witness: uSepObj in EquivScottCCC has ≥ 2 points and a\n    -- point-surjective φ : U → U^U with no section\n    ((∃ u₀ u₁ : EquivScottCCC.Pt uSepObj, u₀ ≠ u₁) ∧\n     (∃ φ : EquivScottCCC.Hom uSepObj (EquivScottCCC.exp uSepObj uSepObj),\n        PointSurjective EquivScottCCC φ ∧ ¬ HasSection EquivScottCCC φ)) ∧\n    -- (2c) Non-existence witness: no φ : Bool → Bool^Bool in SetCCC is point-surjective\n    (∀ φ : SetCCC.Hom Bool (SetCCC.exp Bool Bool), ¬ PointSurjective SetCCC φ)",
+  "solution": {
+    "problem_id": "mo-382935",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242398",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:55:41.386541+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:38Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-359038",
+  "title": "Simple, explicit, functorial cylinder object in CDGA",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/359038",
+  "module": "OMAStatements.S_mo_359038",
+  "file": "statements/mo-359038.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-359038.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the model category of graded commutative dg-algebras CDGA over $\\mathbb{Q}$ (with the projective model structure) there is a simple, functorial construction of a path object given by tensoring with the dga of polynomial differential forms on the interval. This construction comes from the simplicial model category structure on CDGA.\n\nIs there is a similar, explicit construction of a cylinder object? If so, what is a good reference?",
+  "lean": "theorem main :\n    ∃ (Q : CharZeroField),\n      Q.carrier = QCarrier ∧\n      (∀ K : CharZeroField, Nonempty (Omega1PathSpec K)) ∧\n      (∀ K : CharZeroField, Nonempty (FunctorialPathSpec K)) ∧\n      (∀ K : CharZeroField, Nonempty (FunctorialCylSpec K)) ∧\n      (∀ K : CharZeroField, ∃ spec : PolyCDGACylSpec K, FoldObstruction K spec)",
+  "solution": {
+    "problem_id": "mo-359038",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242389",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:55:46.833007+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:27Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-320326",
+  "title": "Could we characterize injective objects in the category of $G$-equivariant sheaves?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/320326",
+  "module": "OMAStatements.S_mo_320326",
+  "file": "statements/mo-320326.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-320326.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field and $X$ be a topological space. We consider Sh$(X)$, the category of sheaves of $k$-vector spaces on $X$.\n\nLet $G$ be a topological group which act on $X$ continuously from the left. Consider the simplicial space $[G\\backslash X]_{\\cdot}$ where\n$$\n[G\\backslash X]_n=\\underbrace{G\\times \\ldots \\times G}_{n\\text{ copies of }G\\text{'s}}\\times X\n$$\nwith structural maps\n$$\nd_0(g_1,\\ldots, g_n,x)=(g_2,\\ldots,g_n,g_1^{-1}x);\n$$\n$$\nd_i(g_1,\\ldots, g_n,x)=(g_1,\\ldots, g_ig_{i+1},\\ldots, g_n,x), ~1\\leq i\\leq n-1;\n$$\n$$\nd_n(g_1,\\ldots, g_n,x)=(g_1,\\ldots, g_{n-1},x);\n$$\nand\n$$\ns_0(g_1,\\ldots, g_n,x)=(e,g_1,\\ldots, g_n,x);\n$$\n$$\ns_i(g_1,\\ldots, g_n,x)=(g_1,\\ldots, g_i,e , g_{i+1},\\ldots, g_nx),~1\\leq i\\leq n-1;\n$$\n$$\ns_n(g_1,\\ldots, g_n,x)=(g_1,\\ldots, g_n,e,x).\n$$ \n\nA $G$-equivariant sheaf on $X$ is a pair $(\\mathcal{F},\\theta)$, where $\\mathcal{F}\\in \\text{Sh}(X)$ and $\\theta$ is an isomorphism\n$$\n\\theta: d_0^*\\mathcal{F}\\overset{\\sim}{\\to} d_1^*\\mathcal{F},\n$$\nsatisfying the cocycle condition\n$$\nd_2^*\\theta\\circ d_0^*\\theta=d_1^*\\theta, \\text{ and } s_0^*\\theta=\\text{id}_{\\mathcal{F}}.\n$$\nWe denote the category of $G$-equivariant sheaves on $X$ by $\\text{Sh}_G(X)$. It is …",
+  "lean": "theorem main :\n    (∀ {E C : Cat} (B : ExactBiAdjunction E C) (I : E.Obj),\n      (Injective E I ↔ (Injective C (B.For.obj I) ∧ Retracts E (B.adjR.unit I))) ∧\n      (Injective E I ↔ ∃ J : C.Obj, Injective C J ∧ IsRetractOf E I (B.Coind.obj J))) ∧\n    ((∃ B : ExactBiAdjunction (finRepZ2Cat fieldF3) (finVectCat fieldF3), B.For = z2For fieldF3) ∧\n      (∀ n : Nat, Injective (finVectCat fieldF3) n) ∧\n      (∀ X : Z2Rep fieldF3, Injective (finRepZ2Cat fieldF3) X) ∧\n      (signRepF3.act ≠ (finVectCat fieldF3).id (1 : Nat) ∧ Injective (finRepZ2Cat fieldF3) signRepF3)) ∧\n    ((∃ B : ExactBiAdjunction (finRepZ2Cat fieldF2) (finVectCat fieldF2), B.For = z2For fieldF2) ∧\n      (∀ n : Nat, Injective (finVectCat fieldF2) n) ∧\n      Injective (finRepZ2Cat fieldF2) (z2CoindObj fieldF2 1)) ∧\n    (Injective (finVectCat fieldF2) ((z2For fieldF2).obj (trivRep fieldF2)) ∧\n      (∀ B : ExactBiAdjunction (finRepZ2Cat fieldF2) (finVectCat fieldF2),\n        B.For = z2For fieldF2 → ¬ Retracts (finRepZ2Cat fieldF2) (B.adjR.unit (trivRep fieldF2))) ∧\n      ¬ Injective (finRepZ2Cat fieldF2) (trivRep fieldF2))",
+  "solution": {
+    "problem_id": "mo-320326",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242375",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:52:06.38727+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:45Z"
+}

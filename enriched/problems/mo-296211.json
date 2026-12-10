@@ -1,0 +1,37 @@
+{
+  "id": "mo-296211",
+  "title": "The Curry Howard Isomorphism and models for an intuitionistic modal logic and its bimodal translation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/296211",
+  "module": "OMAStatements.S_mo_296211",
+  "file": "statements/mo-296211.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-296211.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question regards the Curry Howard Isomorphism and how it constrains models in the case of a particular logic.\n\nConsider quantified Lax Logic $QLL$. \n\n• https://pdfs.semanticscholar.org/468e/34f4974a087fb297beb897ecb127f763d504.pdf\n\n• https://www.uni-bamberg.de/fileadmin/uni/fakultaeten/wiai_professuren/grundlagen_informatik/papersMM/pll.pdf\n\nThis is an intuitionistic modal logic consisting of the usual axioms for intuitionistic logic to which is adjoined a modal operator $\\bigcirc$, obeying the following axioms (plus proof rule Modus Ponens and the rule \"from $M \\supset N$ infer $\\bigcirc M \\supset \\bigcirc N$\"):\n\n$$\\text{Axiom} \\bigcirc R: \\hspace{0.5cm}M \\supset \\bigcirc M$$\n$$\\text{Axiom} \\bigcirc M: \\hspace{0.8cm} (\\thinspace \\bigcirc \\bigcirc M\\thinspace) \\supset \\bigcirc M$$\n$$\\text{Axiom} \\bigcirc S: \\hspace{0.8cm}(\\bigcirc M \\land \\bigcirc N) \\supset \\bigcirc(M \\land N)$$\n\n$\\bigcirc$ behaves in some ways like a necessity modal, and in some ways like a possibility modal (Axioms $\\bigcirc R$ and $\\bigcirc M$ are typical of a modality of possibility $\\Diamond$, while $\\bigcirc S$ is typical for necessity $\\Box$); in fact, there exists a translation of the logic into …",
+  "lean": "theorem main :\n    -- (1a) Proof-theoretic equivalence of Fairtlough–Mendler Lax Logic and Moggi's bind calculus\n    (∀ (Γ : List LaxForm) (A : LaxForm), LaxProv Γ A ↔ BindProv Γ A) ∧\n    -- (1b) Curry–Howard computational soundness in every strong monad on Type 0\n    (∀ (M : StrongMonad) (ρ : Nat → Type 0) (Γ : List LaxForm) (A : LaxForm),\n      LaxProv Γ A → Nonempty (evalCtx M ρ Γ → evalForm M ρ A)) ∧\n    -- (1c) Soundness of the bimodal S4 Gödel translation on every BimodalFrame\n    (∀ (Fr : BimodalFrame) (V : Nat → Fr.W → Prop) (Γ : List LaxForm) (A : LaxForm),\n      LaxProv Γ A →\n      ∀ w : Fr.W, (∀ B ∈ Γ, bimodalEval Fr V B w) → bimodalEval Fr V A w) ∧\n    -- (1d) Algebraic Heyting–nucleus soundness & Classical Modal Collapse Theorem\n    ((∀ (H : LaxHeyting) (ρ : Nat → H.Carrier) (A : LaxForm),\n        LaxProv [] A → H.le H.top (heytingEval H ρ A)) ∧\n     (∀ H : LaxHeyting, IsBoolean H → H.le (H.nuc H.bot) H.bot →\n        ∀ a : H.Carrier, H.nuc a = a)) ∧\n    -- (2a) Non-collapse and fallible-world independence in PLL\n    (¬ LaxProv [] (LaxForm.imp (LaxForm.lax (LaxForm.var 0)) (LaxForm.var 0)) ∧\n     ¬ LaxProv [] (LaxForm.imp (LaxForm.lax LaxForm.bot) LaxForm.bot)) ∧\n    -- (2b) Intuitionistic non-collapse even with ¬◯⊥ (3-element Heyting chain witness)\n    (threeChainHeyting.le (threeChainHeyting.nuc threeChainHeyting.bot) threeChainHeyting.bot ∧\n     (∃ a : threeChainHeyting.Carrier, threeChainHeyting.nuc a ≠ a) ∧\n     ¬ LaxProv [LaxForm.imp (LaxForm.lax LaxForm.bot) LaxForm.bot]\n         (LaxForm.imp (LaxForm.lax (LaxForm.var 0)) (LaxForm.var 0)))",
+  "solution": {
+    "problem_id": "mo-296211",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242356",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:48:19.383073+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:59Z"
+}

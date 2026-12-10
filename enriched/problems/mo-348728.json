@@ -1,0 +1,36 @@
+{
+  "id": "mo-348728",
+  "title": "Separating a countable closed set from a point",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/348728",
+  "module": "OMAStatements.S_mo_348728",
+  "file": "statements/mo-348728.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-348728.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let be a separable metrizable space. An intersection of clopen subsets of $X$ is called a C-set. \n\nQuestion. If each singleton of $X$ is a C-set, $A\\subseteq X$ is closed and countable, $x\\in X\\setminus A,\\,$ and $A\\cup \\{x\\}$ is a C-set, then is there a clopen subset of $X$ containing $A$ and missing $x$?\n\nThis question may be connected to Is there an almost strongly zero-dimensional space which is not strongly zero-dimensional and Do $G_\\delta$-measurable maps preserve dimension?.",
+  "lean": "theorem main :\n    ∀ (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X]\n      [TopologicalSpace.MetrizableSpace X],\n      (∀ y : X, IsCSet ({y} : Set X)) →\n      ∀ (A : Set X) (x : X), IsClosed A → A.Countable → x ∉ A → IsCSet (A ∪ {x}) →\n        ∃ U : Set X, IsClopen U ∧ A ⊆ U ∧ x ∉ U",
+  "solution": {
+    "problem_id": "mo-348728",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242417",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T12:55:41.729922+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:17Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-275557",
+  "title": "Automorphisms that preserve every algebraically closed set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/275557",
+  "module": "OMAStatements.S_mo_275557",
+  "file": "statements/mo-275557.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-275557.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T$ be a theory, and $A$ be an algebraically closed set. Let $L$ be the lattice of algebraically closed subsets of $A$. Can one understand the kernel of the natural map $\\chi: Aut(A) \\to Aut(L)$? (The image of this map is also interesting to study, but it really is the kernel I'd like to know about.)\n\nWhen $T$ is \"nice\" (maybe some kind of stability condition) and $A$ is \"large enough\" (maybe some kind of rank condition EDIT: as became clear in the discussion in the comments, more than just a size condition is necessary -- some kind of \"complexity\" or \"nondegeneracy\" condition on the algebraic closure operation is probably necessary), I would hope that the following are canonically isomorphic:\n\n• $\\ker \\chi$;\n\n• The center $Z(Aut(\\overline{\\{\\emptyset\\}}))$ of the automorphism group of the minimal algebraic set;\n\n• The center $Z(Aut(U))$ of the automorphism group of a monster model;\n\n• The group of $\\emptyset$-definable automorphisms of $\\overline{\\{\\emptyset\\}}$.\n\nDoes some statement along these lines hold?\n\nIt at least works out in ACF, where $\\ker \\chi$ consists only of Frobenius automorphisms as soon as the transcendence degree of $A$ is at least 2.\n\nEDIT In view of the …",
+  "lean": "theorem main :\n    -- Part 1: Pointwise characterization and normality of ker χ\n    (∀ (C : ClosureSpace) (f g : ClosureAut C),\n      (InKerChi C f ↔\n        ∀ a : C.Carrier, C.cl (fun y => y = a) (f.fn a) ∧ C.cl (fun y => y = a) (f.inv a)) ∧\n      InKerChi C (ClosureAut.id C) ∧\n      (InKerChi C f → InKerChi C g → InKerChi C (ClosureAut.comp g f)) ∧\n      (InKerChi C f → InKerChi C (ClosureAut.symm f)) ∧\n      (InKerChi C f → InKerChi C (ClosureAut.comp g (ClosureAut.comp f (ClosureAut.symm g))))) ∧\n    -- Part 2: Non-degeneracy and ker χ = Scalars = Z(GL₂(K)) over any field K\n    (∀ (K : FieldData),\n      IsNonDegenerate (vecSpanCl K) ∧\n      ∀ (T : LinAut K),\n        (InKerChi (vecSpanCl K) (linAutToClosureAut K T) ↔\n          ∃ c : K.Carrier, c ≠ K.zero ∧ ∀ v, T.fn v = (K.mul c v.1, K.mul c v.2)) ∧\n        ((∃ c : K.Carrier, c ≠ K.zero ∧ ∀ v, T.fn v = (K.mul c v.1, K.mul c v.2)) ↔\n          ∀ (G : LinAut K) (v : K.Carrier × K.Carrier), T.fn (G.fn v) = G.fn (T.fn v))) ∧\n    -- Part 3: Concrete positive witness (𝔽₃²) and degenerate counterexample (blockSpace)\n    (IsNonDegenerate (vecSpanCl fieldF3) ∧\n     (∃ T : LinAut fieldF3,\n       T.fn (fieldF3.one, fieldF3.zero) ≠ (fieldF3.one, fieldF3.zero) ∧\n       InKerChi (vecSpanCl fieldF3) (linAutToClosureAut fieldF3 T) ∧\n       ∀ (G : LinAut fieldF3) (v : fieldF3.Carrier × fieldF3.Carrier),\n         T.fn (G.fn v) = G.fn (T.fn v)) ∧\n     ¬ IsNonDegenerate blockSpace ∧\n     (∀ x : blockSpace.Carrier, ¬ blockSpace.cl (fun _ => False) x) ∧\n     (∃ f : ClosureAut blockSpace,\n       f.fn (⟨0, by decide⟩, ⟨0, by decide⟩) ≠ (⟨0, by decide⟩, ⟨0, by decide⟩) ∧\n       InKerChi blockSpace f ∧\n       ¬ InCenter blockSpace f))",
+  "solution": {
+    "problem_id": "mo-275557",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242348",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:48:21.716857+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:23Z"
+}

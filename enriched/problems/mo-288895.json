@@ -1,0 +1,37 @@
+{
+  "id": "mo-288895",
+  "title": "A theorem of Gugenheim on twisted tensor products",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/288895",
+  "module": "OMAStatements.S_mo_288895",
+  "file": "statements/mo-288895.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288895.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $A$ is a DGA algebra and $C$ a DGA coalgebra. An $(A,C)$-bimodule is an object $M$ that is both a right $A$-module and a left $C$-comodule in the evident compatible way. An $(A,C)$-bundle is an $(A,C)$-bimodule with a differential whose underlying $(A,C)$-bimodule is $C\\otimes A$. Thus, for example, a twisted tensor product $C\\otimes_t A$ is an $(A,C)$-bundle.\n\nIn the article Differential homological algebra by Husemoller, Moore and Stasheff, there is a Remark 1.7 (page 26 here). This says that in the article On a theorem of E.H. Brown by Gugenheim (available here), it is proven that every $(A,C)$-bundle is a twisted tensor product. I scanned the paper by Gugenheim but couldn't pin down where this is done.\n\nI would highly appreciate if someone that is familiar with this article or the result cited in Remark 1.7 can pin down where this is proven and, if possible, provide other comprehensive references.\n\nContext (Update 24/12) I would like to show that every minimal free resolution $C\\otimes A$ of the trivial module $k$ of a graded connected $k$-algebra $A$ arises as a twisted tensor product $C\\otimes_t A$ where $t :C\\longrightarrow A$ is a $\\gamma$-cochain (in the sense of …",
+  "lean": "theorem main :\n    -- (1) Gugenheim's theorem: ACBundle C A ≃ TwistingCochain C A with explicit maps\n    (∀ (R : CommRingData) (C : FinDGCoalg R) (A : DGAlg R),\n      ∃ e : ACBundle C A ≃ TwistingCochain C A,\n        (∀ B i, (e B).τ i = extractCochain B i) ∧\n        (∀ T f j, (e.symm T).D f j = twistedDiff T.τ f j) ∧\n        (∀ (B : ACBundle C A) f j, B.D f j = twistedDiff (extractCochain B) f j)) ∧\n    -- (2) Functorial pushforward of twisting cochains along DGA morphisms\n    (∀ (R : CommRingData) (C : FinDGCoalg R) (A A' : DGAlg R) (φ : DGAlgHom A A')\n        (T : TwistingCochain C A),\n      ∃ T' : TwistingCochain C A',\n        (∀ i, T'.τ i = φ.toFun (T.τ i)) ∧\n        (∀ f j, φ.toFun (twistedDiff T.τ f j) = twistedDiff T'.τ (fun i => φ.toFun (f i)) j)) ∧\n    -- (3) Non-degenerate positive and negative witnesses\n    ((∃ T : TwistingCochain gamma2Coalg dualNumDGAlg,\n        T.τ ⟨1, by decide⟩ ≠ dualNumDGAlg.zero ∧\n        ∃ f j, twistedDiff T.τ f j ≠ tensorDiff0 gamma2Coalg dualNumDGAlg f j) ∧\n     ((∀ k, intDGAlg.parity (gamma2BadCochain k) =\n          intDGAlg.neg (intDGAlg.smul (signR intRing (gamma2Coalg.deg k)) (gamma2BadCochain k))) ∧\n      mcExpr gamma2BadCochain ⟨2, by decide⟩ ≠ intDGAlg.zero ∧\n      ∃ f j,\n        twistedDiff gamma2BadCochain (twistedDiff gamma2BadCochain f) j ≠ intDGAlg.zero) ∧\n     (∃ D : TensorCarr gamma2Coalg dualNumDGAlg → TensorCarr gamma2Coalg dualNumDGAlg,\n        (∀ f g j, D (fun i => dualNumDGAlg.add (f i) (g i)) j = dualNumDGAlg.add (D f j) (D g j)) ∧\n        (∀ r f j, D (fun i => dualNumDGAlg.smul r (f i)) j = dualNumDGAlg.smul r (D f j)) ∧\n        (∀ f j, parityTensor (D f) j = dualNumDGAlg.neg (D (parityTensor f) j)) ∧\n        (∀ f a j, D (rAct f a) j =\n          dualNumDGAlg.add (rAct (D f) a j) (rAct (parityTensor f) (dualNumDGAlg.d a) j)) ∧\n        (∀ f j, D (D f) j = dualNumDGAlg.zero) ∧\n        (∀ τ : Fin gamma2Coalg.rank → dualNumDGAlg.Carrier,\n          ∃ f j, D f j ≠ twistedDiff τ f j)))",
+  "solution": {
+    "problem_id": "mo-288895",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242351",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:48:23.537981+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:05:53Z"
+}

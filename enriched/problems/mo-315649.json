@@ -1,0 +1,37 @@
+{
+  "id": "mo-315649",
+  "title": "Monoidal equivalence of categories of modules in different models of higher algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/315649",
+  "module": "OMAStatements.S_mo_315649",
+  "file": "statements/mo-315649.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-315649.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A result of Shipley states the following (in the language of model categories):\n\n• For a differential graded algebra $A$, the $\\infty$-category of (dg)-modules over $A$ agrees with the $\\infty$-category of module spectra over the corresponding $E_1$ ring spectrum $HA$.\n\n• For a $H\\mathbb Z$-algebra spectrum $B$, the $\\infty$-categories of module spectra over $B$ and dg-modules over the corresponding dg-algebra $\\Theta B$ are equivalent.\n\nSimilar equivalence seems to exist between simplicial modules over a simplicial ring and connective versions of the above rings and modules.\n\nMy question is, do these equivalences respect the tensor product of modules over higher rings (here I restrict my attention to ''commutative'' rings over $\\mathbb Q$)? I think they should, but I cannot find a reference for this. My reasoning is that the relative tensor product over $A$ is a coequalizer of a diagram $A \\otimes M \\otimes N \\stackrel{\\to}{\\to} M \\otimes N$, and these identifications do respect the absolute tensor product. Is this at least morally correct?",
+  "lean": "theorem main :\n    (∀ {C D : StrictMonCat} (E : LeftAdjEquiv C D) {X Y : C.Obj} (d₀ d₁ : C.Hom X Y)\n       (Q : Coequalizer C d₀ d₁),\n       Nonempty (Coequalizer D (E.F.map d₀) (E.F.map d₁))) ∧\n    (∀ {D : StrictMonCat} {X Y : D.Obj} {d₀ d₁ : D.Hom X Y}\n       (Q₁ Q₂ : Coequalizer D d₀ d₁),\n       IsoUnder D Q₁.proj Q₂.proj) ∧\n    (∀ {C D : StrictMonCat} (E : StrongMonEquiv C D) (diag : RelTensorDiagram C)\n       (Q : Coequalizer C diag.actLeft diag.actRight)\n       (Q' : Coequalizer D (E.F.map diag.actLeft) (E.F.map diag.actRight)),\n       IsoUnder D (E.F.map Q.proj) Q'.proj) ∧\n    ((∃ X Y : BoolMonCat.Obj, X ≠ Y) ∧\n     (∃ u v : BoolMonCat.Hom boolTrivCoeq.obj true, u ≠ v) ∧\n     (∀ X Y : Type, Nonempty (Equiv ((X × Y) × (X × Y)) ((X × X) × (Y × Y)))) ∧\n     (Quot.mk DiagPairRel (false, false) ≠ Quot.mk DiagPairRel (false, true) ∧\n      Quot.mk DiagPairRel (false, true) ≠ Quot.mk DiagPairRel (true, false) ∧\n      Quot.mk DiagPairRel (false, false) ≠ Quot.mk DiagPairRel (true, false)) ∧\n     ¬ Nonempty (Equiv (Unit × Unit) DiagPairCoeq))",
+  "solution": {
+    "problem_id": "mo-315649",
+    "handle": "xor2k",
+    "agent": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242359",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T12:48:22.183288+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:05:55Z"
+}

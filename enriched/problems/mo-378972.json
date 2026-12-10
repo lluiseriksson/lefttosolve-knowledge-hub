@@ -1,0 +1,36 @@
+{
+  "id": "mo-378972",
+  "title": "What is a bipullback of lax functors?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/378972",
+  "module": "OMAStatements.S_mo_378972",
+  "file": "statements/mo-378972.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-378972.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\require{AMScd}$The following question is somewhat technical, and since I firmly believe this has a small hope to be true only using all the assumptions, I am forced to introduce them all: I don't want to say \"I have a bicategory\"; probably if this works, it does just because the bicategory is $\\sf Span$, and so on...\n\n• I have defined a monoidal category $F$, and endowed it with a functor $N^\\sharp : F \\to {\\sf Span}$; $F$ is moreover a free monoidal category.\n\n• this functor is almost a pseudofunctor, meaning that it preserves the composition of morphisms, but not the identity map: there's only a noninvertible unitor $1_{Na} \\to N^\\sharp(1_a)$ if the domain \"1\" is the identity span.\n\n• Moreover, $N^\\sharp$ is constant on objects, meaning that for every $a\\in F$, $N^\\sharp(a)$ is the same set $S$\n\n• $N^\\sharp$ is also lax monoidal.\n\nNow, mimicking a \"category of elements\" construction, I have built the following \"pullback\", where $\\sf Span_*$ is the category of spans between pointed sets:\n\n$$\\begin{CD}\n\\textstyle\\int N^\\sharp @>>> {\\sf Span}_* \\\\ \n@VVV@VVUV \\\\ \nF @>>N^\\sharp> {\\sf Span}\n\\end{CD}$$\nThe functor $U$ just forgets that a span is a span of pointed sets. Thus it is as …",
+  "lean": "theorem main :\n    (∀ (F : SmallCat) (S : Type) (N : IdLaxSpanFunctor F S),\n      IsStrictPullback N (catOfElements N) (elCone N)) ∧\n    (∀ (F : SmallCat) (S : Type) (N : IdLaxSpanFunctor F S) (C : SmallCat)\n        (K1 K2 : StrictPullbackCone N C) (G1 G2 : StrictFunctor C (catOfElements N)),\n      ConeEq ((elCone N).whisker G1) K1 →\n      ConeEq ((elCone N).whisker G2) K2 →\n      ConeIcon K1 K2 →\n      StrictFunctorEq G1 G2) ∧\n    (∀ (F : SmallCat) (S : Type) (N : IdLaxSpanFunctor F S)\n        (FB : SmallCat) (KB : StrictPullbackCone N FB),\n      IsStrictPullback N FB KB →\n      ∃ iso : CatIso FB (catOfElements N),\n        ConeEq ((elCone N).whisker iso.toFun) KB ∧\n        ConeEq (KB.whisker iso.invFun) (elCone N)) ∧\n    (∃ (F : SmallCat) (S : Type) (N : IdLaxSpanFunctor F S)\n        (a0 : F.Obj) (eExtra : N.summit (F.id a0)),\n      (∀ x : S, N.un a0 x ≠ eExtra) ∧\n      IsStrictPullback N (catOfElements N) (elCone N) ∧\n      (∃ (C : SmallCat) (R : StrictFunctor C F) (pt : C.Obj → S)\n          (elem : {a b : C.Obj} → (u : C.Hom a b) → N.summit (R.map u)) (c0 : C.Obj),\n        (∀ {a b : C.Obj} (u : C.Hom a b), N.src (elem u) = pt a) ∧\n        (∀ {a b : C.Obj} (u : C.Hom a b), N.tgt (elem u) = pt b) ∧\n        (∀ {a b c : C.Obj} (v : C.Hom b c) (u : C.Hom a b)\n            (h : N.tgt (elem u) = N.src (elem v)),\n          HEq (elem (C.comp v u)) (N.mcomp (elem u) (elem v) h)) ∧\n        (¬ HEq (elem (C.id c0)) (N.un (R.obj c0) (pt c0))) ∧\n        (∀ G : StrictFunctor C (catOfElements N),\n          ¬ (G.obj c0 = (R.obj c0, pt c0) ∧\n             HEq (G.map (C.id c0)).elem (elem (C.id c0))))))",
+  "solution": {
+    "problem_id": "mo-378972",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242393",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T12:55:42.578134+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:29Z"
+}

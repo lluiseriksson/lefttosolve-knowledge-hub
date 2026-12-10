@@ -1,0 +1,36 @@
+{
+  "id": "mo-313487",
+  "title": "A serendipitous connection between Isbell duality and Yoneda structures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/313487",
+  "module": "OMAStatements.S_mo_313487",
+  "file": "statements/mo-313487.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-313487.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Another questions about unidetermined monads.\n\n EDIT: Here a note with a few more details on what they are: link\n\nLet $T : C^o \\to C$ be such a monad, so that the multiplication $\\mu_A$ is determined by the unit from the equation $T\\eta_A = \\mu_A$.\n\nLet moreover $T$ be lax idempotent, so that $T$ satisfies the following property:\n\n let $a : TA\\to A$ be an algebra; then $a\\dashv \\eta_A$ is an adjunction\n\n(so that for example $a$ is uniquely determined up to iso).\n\nApply $T$ to this adjunction, and you will get an adjunction $Ta\\dashv \\mu_A$.\n\nIn the special case where $T$ is the presheaf construction $T$ not only reverses 1-cells, but also 2-cells; a similar definition applies. \n\nFor such a $T$, $\\eta_A$ is the Yoneda embedding of $A$ and $T\\eta$ the functor $[(TA)^o,Set]\\to TA$ that restricts the functor $\\lambda F.\\zeta(F)$ to representables, giving a presheaf $\\lambda a.\\zeta(A(-,a))$.\n\nBut then its left adjoint $Ta$ must be determined by the universal property of $\\text{Lan}_{\\eta_A}$, and it turns out that if $F\\in TA$ its yoneda extension acts as follows\n$$\n\\begin{align*}\n\\text{Lan}_{\\eta_A}F(G) &\\cong \\int^{a :A}Fa\\times TA^o(\\eta_A(a),G)\\\\\n&\\cong \\int^{a:A}Fa\\times …",
+  "lean": "theorem main :\n    -- (1a) Full Isbell adjunction O ⊣ Spec^op on any small category A\n    (∀ A : SmallCat, Nonempty (IsbellAdjunction A)) ∧\n    -- (1b) Representable compatibility and Isbell self-duality of representables\n    (∀ (A : SmallCat) (a : A.Obj),\n      Nonempty (CoPshIso (isbellO A (yoneda A a)) (coyoneda A a)) ∧\n      Nonempty (PshIso (isbellSpec A (coyoneda A a)) (yoneda A a)) ∧\n      IsPshIso (isbellUnit A (yoneda A a))) ∧\n    -- (1c) Serendipitous connection: restriction along y_A recovers O(F) and G\n    (∀ (A : SmallCat) (F : Presheaf A),\n      Nonempty (CoPshIso (restrictCoAlongYoneda A (corepOnPsh A F)) (isbellO A F))) ∧\n    (∀ (A : SmallCat) (G : Presheaf A),\n      Nonempty (PshIso (restrictContraAlongYoneda A (repOnPsh A G)) G)) ∧\n    -- (1d) Unidetermined lax-idempotent monads: T(a) ⊣ μ_A and algebra uniqueness\n    (∀ (K : PosetCat) (M : UnideterminedLaxIdemMonad K) (A : K.Obj)\n        (a a' : K.Hom (M.T A) A),\n      M.IsAlg a → M.IsAlg a' →\n      K.Adj (M.Tmap a) (M.μ A) ∧ K.le a a' ∧ K.le a' a) ∧\n    -- (2a) Positive witnesses\n    (IsPshIso (isbellUnit OneCat (yoneda OneCat ())) ∧\n      ∃ a : IntPosetCat.Hom (intUnideterminedMonad.T ()) (),\n        intUnideterminedMonad.IsAlg a ∧\n        IntPosetCat.Adj a (intUnideterminedMonad.η ()) ∧\n        IntPosetCat.Adj (intUnideterminedMonad.Tmap a) (intUnideterminedMonad.μ ())) ∧\n    -- (2b) Contrast witness: boolPsh on OneCat is not Isbell-self-dual\n    (¬ IsPshIso (isbellUnit OneCat boolPsh))",
+  "solution": {
+    "problem_id": "mo-313487",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242363",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:48:23.669261+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:19Z"
+}

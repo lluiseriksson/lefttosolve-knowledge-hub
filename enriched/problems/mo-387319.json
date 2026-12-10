@@ -1,0 +1,37 @@
+{
+  "id": "mo-387319",
+  "title": "All functors \"are\" left adjoints, and applications?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/387319",
+  "module": "OMAStatements.S_mo_387319",
+  "file": "statements/mo-387319.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387319.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Throughout this thread, let us assume smallness.\n\nAll functors \"are\" left adjoints\n\nLet $D \\xrightarrow{F} C$ be any functor, which induces\n\n$$ D \\xrightarrow{F} \\hat{C}$$\n\nby compositing the Yoneda embedding of $C$. There is a natural map going backward, but only to the free cocompletion of $D$.\n\n$$ \\hat{D} \\xleftarrow{R} \\hat{C}$$\n\nwhich is defined by $R(c)(d) := \\hat{C}(F(d),c)$. Then by the density theorem and the cocompleteness of $\\hat{C}$, one can construct (by co-end) a left adjoint of $R$ that extends $F$\n\n$$ \\hat{D} \\xrightarrow{L} \\hat{C}.$$\n\nSo one can say that all functors \"are\" left adjoints, if they are happy to think of the free cocompletions as the natural extension\n\nExplicit example\n\nWhen $D$ is simply $\\Delta$, then $\\hat{D}$ is just $(sSet.)$. So any functor $F$ from $\\Delta$ to $C$ admits an adjunction between $(sSet.)$ and $\\hat{C}$. In particular, take $C = (Top.)$, which is cocomplete already, we have an adjunction\n\n$$ (sSet.) \\leftrightarrows (Top.). $$\n\nIn fact, this adjunction is a Quillen equivalence. This allows us to \"model\" topological space well by simplicial sets.\n\nQuestion\n\nBut $D$ and $C$ can be quite general! And in any case, we have the …",
+  "lean": "theorem main :\n    -- (1a) Yoneda lemma and Yoneda-nerve ≅ restriction F*\n    (∀ (C : SmallCat) (c : C.Obj) (P : Presheaf C),\n      Nonempty (NatTrans (yoneda C c) P ≃ P.obj c)) ∧\n    (∀ (D C : SmallCat) (F : Functor D C) (P : Presheaf C),\n      Nonempty (PshIso (nervePsh F P) (resPsh F P))) ∧\n    -- (1b) Universal presheaf triple adjunction Lan_F ⊣ F* ⊣ Ran_F and Lan_F ⊣ nerve_F\n    (∀ (D C : SmallCat) (F : Functor D C),\n      Nonempty (PshAdjunction (lanPsh F) (lanPshMap F) (resPsh F) (resPshMap F)) ∧\n      Nonempty (PshAdjunction (lanPsh F) (lanPshMap F) (nervePsh F) (nervePshMap F)) ∧\n      Nonempty (PshAdjunction (resPsh F) (resPshMap F) (ranPsh F) (ranPshMap F))) ∧\n    -- (1c) Extension along Yoneda embeddings and preservation of binary coproducts\n    (∀ (D C : SmallCat) (F : Functor D C) (d : D.Obj),\n      Nonempty (PshIso (lanPsh F (yoneda D d)) (yoneda C (F.mapObj d)))) ∧\n    (∀ (D C : SmallCat) (F : Functor D C) (Q₁ Q₂ : Presheaf D),\n      Nonempty (PshIso (lanPsh F (coprodPsh Q₁ Q₂))\n        (coprodPsh (lanPsh F Q₁) (lanPsh F Q₂)))) ∧\n    -- (1d) Full faithfulness of F implies the adjunction unit η_Q is an isomorphism for all Q\n    (∀ (D C : SmallCat) (F : Functor D C),\n      FullFaithful F → ∀ (Q : Presheaf D), IsPshIso (lanUnit F Q)) ∧\n    -- (2a) Non-degenerate positive witnesses: functors with no right adjoint in SmallCat\n    (¬ HasRightAdjoint collapseFunctor ∧\n      ¬ HasRightAdjoint inclFunctor ∧\n      Nonempty (FullFaithful inclFunctor)) ∧\n    -- (2b) Contrast witness: without full faithfulness, the unit need not be an isomorphism\n    (¬ IsPshIso (lanUnit collapseFunctor (yoneda Discrete2Cat true)))",
+  "solution": {
+    "problem_id": "mo-387319",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242401",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T12:55:42.527865+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:08Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-345634",
+  "title": "Relative Ext of Avramov-Martsinkovsky as a derived Hom",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/345634",
+  "module": "OMAStatements.S_mo_345634",
+  "file": "statements/mo-345634.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345634.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Avramov-Martsinkovsky (http://mathserver.neu.edu/~martsinkovsky/Relative.pdf) have defined an exotic version of Ext between two modules over (for simplicity) Gorenstein rings. The basic idea of their construction in the Gorenstein case is to treat \"totally reflexive\" modules (=modules of G-dimension zero) as the analogue of projective modules. One then takes suitable left resolutions by these modules to obtain this exotic Ext. \n\nI am wondering whether anyone had formulated a \"relative derived category\" where these Exts are the Hom groups in the category? As a concrete question:\nPositselski has defined exotic versions of derived categories in https://arxiv.org/pdf/0905.2621.pdf. Are the derived categories studied in Section 3.9 related to the [AM] construction? \n\nRemark: I am aware of \"stable module categories,\" which I gather play the role that I want with \"relative Ext\" replaced by \"Tate cohomology.\"",
+  "lean": "theorem main :\n    (∀ (K : HomotopyCatWithRel) (X Y : K.Obj) (P P' : GProperRes K X),\n       Nonempty (Equiv (K.HomK P.obj Y) (K.HomK P'.obj Y))) ∧\n    (∀ (K : HomotopyCatWithRel) (R : GResAssignment K),\n       (∀ X : K.Obj, relLocMap K R (K.idK X) = relDerivedId K R X) ∧\n       (∀ {X Y Z : K.Obj} (f : K.HomK X Y) (g : K.HomK Y Z),\n          relLocMap K R (K.compK f g) =\n          relDerivedComp K R (relLocMap K R f) (relLocMap K R g)) ∧\n       (∀ {X Y : K.Obj} (s : K.HomK X Y), K.IsGQis s →\n          ∃ v : RelDerivedHom K R Y X,\n            relDerivedComp K R (relLocMap K R s) v = relDerivedId K R X ∧\n            relDerivedComp K R v (relLocMap K R s) = relDerivedId K R Y)) ∧\n    (∀ (K : HomotopyCatWithRel) (R : GResAssignment K) (M N : K.Obj)\n       (P : GProperRes K M) (n : Nat),\n       Nonempty (Equiv (RelExt K P n N) (RelDerivedHom K R M (K.shift n N)))) ∧\n    (∀ (K : HomotopyCatWithRel) (R : GResAssignment K) (G N : K.Obj)\n       (_w : GProjWitness K G) (n : Nat),\n       Nonempty (Equiv (RelDerivedHom K R G (K.shift n N)) (K.HomK G (K.shift n N)))) ∧\n    ((∃ u v : RelDerivedHom DualNumRelModel DualNumRelRes (0 : Nat) (DualNumRelModel.shift 0 (0 : Nat)), u ≠ v) ∧\n     (∀ (n : Nat) (u v : RelDerivedHom DualNumRelModel DualNumRelRes (0 : Nat)\n        (DualNumRelModel.shift (n + 1) (0 : Nat))), u = v) ∧\n     (∀ n : Nat, ∃ u v : DualNumAbsModel.HomK (0 : Nat) (DualNumAbsModel.shift n (0 : Nat)), u ≠ v) ∧\n     (∀ (n : Nat) (u v : DualNumAbsModel.HomK ((n + 1 : Nat)) (0 : Nat)), u = v) ∧\n     (∀ n : Nat, ∃ u v : DualNumTateModel.HomK (0 : Nat) (DualNumTateModel.shift n (0 : Nat)), u ≠ v) ∧\n     (∀ n : Nat, ∃ u v : DualNumTateModel.HomK ((n + 1 : Nat)) (0 : Nat), u ≠ v))",
+  "solution": {
+    "problem_id": "mo-345634",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242380",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T12:55:49.697552+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:25Z"
+}

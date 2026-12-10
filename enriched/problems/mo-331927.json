@@ -1,0 +1,36 @@
+{
+  "id": "mo-331927",
+  "title": "Translation functor on parabolic Verma module",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/331927",
+  "module": "OMAStatements.S_mo_331927",
+  "file": "statements/mo-331927.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-331927.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to prove that following proposition by using Theorems/propositions in Representations of Semisimple Lie Algebras in the BGG Category $\\mathcal{O}$.\n\nDefine\n$\n\\Lambda := \\{\\nu \\in \\mathfrak{h}^* : \\langle\\nu,\\alpha^\\lor\\rangle \\in \\mathbb{Z} \\ \\text{for all }\\alpha \\in \\Phi^+\\}.\n$\n\nDefine\n$\n\\Lambda^+ := \\{\\nu \\in \\mathfrak{h}^* : \\langle\\nu,\\alpha^\\lor\\rangle \\in \\mathbb{Z}^{\\ge 0} \\ \\text{for all }\\alpha \\in \\Phi^+\\}.\n$\n\nDefine\n$\n\\Lambda^+_I := \\{\\nu \\in \\mathfrak{h}^* : \\langle\\nu,\\alpha^\\lor\\rangle \\in \\mathbb{Z}^{\\ge 0} \\ \\text{for all }\\alpha \\in \\Phi^+_I\\}.\n$\n\nThe $\\mathbb{Z}$-span $\\Lambda_r$ of $\\Phi$ is called the root lattice.\n\nRecall that a weight $\\eta\\in \\mathfrak{h}^*$ is antidominant if $\\langle \\eta+\\rho,\\alpha^{\\lor}\\rangle\\not\\in\\mathbb{Z}^{>0}$ for all $\\alpha\\in \\Phi^+$.\n\nFor $w \\in W$ and $\\eta\\in \\mathfrak{h}^*$, define a shifted action of $W$ (called\nthe dot action) by $w \\cdot \\eta := w(\\eta + \\rho) - \\rho$. If $\\eta, \\nu \\in \\mathfrak{h}^*$, then we say that $\\eta$ and $\\nu$\nare linked if for some $w \\in W$, we have $\\nu = w \\cdot \\eta$. \n\nThe weight\n$\\eta \\in \\mathfrak{h}^*$ is regular if $|W \\cdot \\eta| = |W|$ or, equivalently, if $\\langle \\eta + …",
+  "lean": "theorem main :\n    (∀ (k : KField) (A A' B B' : KVec k)\n        (phi : KLinIso A A') (psi : KLinIso B B') (f : KLin A B),\n      IsNonZeroLin f →\n      ∃ a' : A'.Carrier, psi.toLin.toFun (f.toFun (phi.invLin.toFun a')) ≠ B'.zero) ∧\n    (∀ (k : KField) (r : Nat) (A : Fin r → KVec k) (B : KVec k)\n        (f' fT : (i : Fin r) → KLin (A i) B)\n        (c : Fin r → k.Carrier),\n      (∀ i, IsNonZeroLin (fT i)) →\n      (∀ i, IsScalarMulLin (c i) (f' i) (fT i)) →\n      (∀ i, c i ≠ k.zero) ∧\n      (∃ D : KLinIso (finDirectSum A) (finDirectSum A),\n        (∀ x, sumMapFun fT x = sumMapFun f' (D.toLin.toFun x)) ∧\n        (∀ x, sumMapFun f' x = sumMapFun fT (D.invLin.toFun x))) ∧\n      (∀ b, InImage (sumMapFun fT) b ↔ InImage (sumMapFun f') b)) ∧\n    (∀ (k : KField) (r : Nat) (A : Fin r → KVec k) (B : KVec k)\n        (f' fT : (i : Fin r) → KLin (A i) B)\n        (c : Fin r → k.Carrier),\n      (∀ i, IsNonZeroLin (fT i)) →\n      (∀ i, IsScalarMulLin (c i) (f' i) (fT i)) →\n      Nonempty (Coker (sumMapFun fT) ≃ Coker (sumMapFun f')) ∧\n      (∀ (Q1 Q2 : KVec k)\n          (C1 : UnivCoker (sumMapFun fT) Q1)\n          (C2 : UnivCoker (sumMapFun f') Q2),\n        ∃ u : KLinIso Q1 Q2,\n          (∀ b, u.toLin.toFun (C1.proj.toFun b) = C2.proj.toFun b) ∧\n          (∀ b, u.invLin.toFun (C2.proj.toFun b) = C1.proj.toFun b))) ∧\n    ((∃ (k : KField) (A : Fin 2 → KVec k) (B : KVec k)\n        (f' fT : (i : Fin 2) → KLin (A i) B) (c : Fin 2 → k.Carrier)\n        (bOverlap : B.Carrier),\n        (∀ i, IsNonZeroLin (fT i)) ∧\n        (∀ i, IsScalarMulLin (c i) (f' i) (fT i)) ∧\n        (∃ x, sumMapFun fT x ≠ sumMapFun f' x) ∧\n        bOverlap ≠ B.zero ∧\n        InImage (f' ⟨0, Nat.zero_lt_two⟩).toFun bOverlap ∧\n        InImage (f' ⟨1, Nat.lt_succ_self 1⟩).toFun bOverlap ∧\n        (∀ b, InImage (sumMapFun fT) b ↔ InImage (sumMapFun f') b)) ∧\n     (∃ (k : KField) (A : Fin 2 → KVec k) (B : KVec k)\n        (f' fT : (i : Fin 2) → KLin (A i) B) (c : Fin 2 → k.Carrier)\n        (bMiss : B.Carrier),\n        (∀ i, IsScalarMulLin (c i) (f' i) (fT i)) ∧\n        c ⟨1, Nat.lt_succ_self 1⟩ = k.zero ∧\n        InImage (sumMapFun f') bMiss ∧\n        ¬ InImage (sumMapFun fT) bMiss) ∧\n     (∃ (k : KField) (A B : KVec k) (f' fT : KLin A B) (bMiss : B.Carrier),\n        (∀ a1 a2, f'.toFun a1 = f'.toFun a2 → a1 = a2) ∧\n        (∀ a1 a2, fT.toFun a1 = fT.toFun a2 → a1 = a2) ∧\n        IsNonZeroLin f' ∧\n        IsNonZeroLin fT ∧\n        (∀ c : k.Carrier, ¬ IsScalarMulLin c f' fT) ∧\n        InImage fT.toFun bMiss ∧\n        ¬ InImage f'.toFun bMiss))",
+  "solution": {
+    "problem_id": "mo-331927",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242377",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:55:47.006023+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:00Z"
+}

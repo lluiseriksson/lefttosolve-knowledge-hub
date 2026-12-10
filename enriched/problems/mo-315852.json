@@ -1,0 +1,36 @@
+{
+  "id": "mo-315852",
+  "title": "Is there an analogue of final functors for genuine 2-categorical limits",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/315852",
+  "module": "OMAStatements.S_mo_315852",
+  "file": "statements/mo-315852.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-315852.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A functor $I\\to J$ of $1$-categories is called final, if each undercategory $(j, I)$ is connected.\n\nMore generally, for $(\\infty,1)$-categories there is an analogous notion where one requires the undercategories $I_{j/}$ to be weakly contractible.\n\nIn both of these cases, the main property is that final functors $I\\to J$ identify $J$-colimits with $I$-colimits. This also handles the case of pseudo colimits in $2$-categories since these don't make use of non-invertible $2$-cells (see this question).\n\nMy question is about the genuine 2-categorical case:\n\nGiven a diagram (i.e. a $2$-functor) $F\\colon J\\to \\mathcal C$ in some $2$-category, where $J$ is equipped with a set of marked $1$-cells. A $\\sigma$-limit (see, e.g., this paper) of $F$ is a universal co-cone which commutes up to specified $2$-cells and such that each such $2$-cell which lives over a marked arrow is invertible. (This specializes to lax limits by marking only identities and to pseudo limits by marking all arrows in $J$).\n\n Is there a good notion of a final $2$-functor $f\\colon I\\to J$ between $2$-categories such that $f$ will identify $J$-shaped $\\sigma$-limits with $I$-shaped $\\sigma$-limits?\n\nEDIT: In the very …",
+  "lean": "theorem main :\n    (∀ (I J : SmallCat) (f : Functor1 I J),\n      InitialWitness1 f →\n      ∀ (C : SmallCat) (D : Functor1 J C) (X : C.Obj),\n        ∃ e : Cone1 D X ≃ Cone1 (D.comp f) X,\n          ∀ c : Cone1 D X, e c = c.restrict f) ∧\n    (∀ (I J : SmallCat) (MI : Marking I) (MJ : Marking J)\n        (f : Functor1 I J) (hf : ∀ {a b} (u : I.Hom a b), MI.mem u → MJ.mem (f.map u)),\n      MarkedRetraction MI MJ f →\n      ∀ (C : Poset2Cat) (F : Diagram2 J C) (X : C.Obj),\n        ∃ e : SigmaCone MJ F X ≃ SigmaCone MI (F.precomp f) X,\n          ∀ c : SigmaCone MJ F X, e c = c.restrict f hf) ∧\n    (Nonempty (InitialWitness1 inc0) ∧\n     (∃ e : SigmaCone (markAll arrowCat) constTwoDiag PUnit.unit ≃\n            SigmaCone (markAll unitCat) (constTwoDiag.precomp inc0) PUnit.unit,\n        ∀ c, e c = c.restrict inc0 (fun _ _ => trivial)) ∧\n     (∃ (hf : ∀ {a b} (u : unitCat.Hom a b), (markId unitCat).mem u → (markId arrowCat).mem (inc0.map u))\n        (c1 c2 : SigmaCone (markId arrowCat) constTwoDiag PUnit.unit),\n        c1 ≠ c2 ∧ c1.restrict inc0 hf = c2.restrict inc0 hf))",
+  "solution": {
+    "problem_id": "mo-315852",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242367",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:48:22.527101+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:55Z"
+}

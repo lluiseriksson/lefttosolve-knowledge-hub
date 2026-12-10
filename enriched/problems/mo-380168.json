@@ -1,0 +1,37 @@
+{
+  "id": "mo-380168",
+  "title": "Differentials in spectral sequences and Massey products",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/380168",
+  "module": "OMAStatements.S_mo_380168",
+  "file": "statements/mo-380168.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-380168.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a multiplicative spectral sequence such as the cohomological Serre spectral. It is known that differentials will satisfy a Leibniz rule. Is there a clean statement involving differentials and Massey products. For example, if $d^{r_1}(x_1)d^{r_2}(x_2)=0$ and $d^{r_2}(x_2)d^{r_3}(x_3)=0$, then is some differential equal to the Massey product of $d^{r_1}(x_1), d^{r_2}(x_2)$ and $d^{r_3}(x_3)$ under certain conditions? Is there a reference that talks about this?",
+  "lean": "theorem main :\n    MasseyCocycleTheorem ∧\n    MayMasseyLeibnizTheorem ∧\n    DifferentialHitsMasseyTheorem ∧\n    MasseyIndeterminacyTheorem ∧\n    ConcreteNonDegenerateWitness",
+  "solution": {
+    "problem_id": "mo-380168",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242397",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:55:42.623603+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:05:52Z"
+}

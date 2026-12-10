@@ -1,0 +1,37 @@
+{
+  "id": "mo-379275",
+  "title": "3x3 lemma in triangulated categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/379275",
+  "module": "OMAStatements.S_mo_379275",
+  "file": "statements/mo-379275.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379275.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently reading Le Stum's Rigid Cohomology and have encountered the following passage (proof of Proposition 5.2.16):\n\nThe deduction made here seems to be purely \"triangulated category-theoretical\", using a statement of the following sort:\n\n(\"Triangulated 3x3 lemma\") Given a diagram as above, if all columns and two of the rows form exact triangles, we have that the third row is also exact.\n\nThis statement, if true, would be a direct analogue of the 3x3 lemma in abelian categories. Unfortunately I am not familiar with a version of this result in derived or triangulated categories. However it is not clear to me that it is possible to deduce the result here, even in the setting of derived categories (which we are in in the passage above) (it's not clear since I see no reason why the entire diagram would arise from a 3x3 array with exact sequences).\n\nThe only related result I found is the one considered in this question, however I again don't see how could be applicable, since the 3x3 array formed there needn't coincide with the one I have here*.\n\nTherefore here is my question: is there a version of the nine lemma in triangulated categories like I have outlined above? Maybe at …",
+  "lean": "theorem main :\n    -- Clause 1: Universal counterexample to the naive triangulated 3x3 lemma\n    (∀ (TC : TriangulatedCat) (V : TC.T.Obj),\n      TC.T.id V ≠ TC.T.zero V V →\n      ∃ D : Diagram3x3 TC,\n        TC.dist D.row1 ∧ TC.dist D.row2 ∧\n        TC.dist D.col1 ∧ TC.dist D.col2 ∧ TC.dist D.col3 ∧\n        TC.T.comp (TC.S.map D.h₁) D.c₃ = TC.T.comp (TC.S.map D.a₃) D.h₃ ∧\n        TC.T.comp D.g₃ D.f₃ = TC.T.zero D.A₃ D.C₃ ∧\n        TC.T.comp D.h₃ D.g₃ = TC.T.zero D.B₃ (TC.S.obj D.A₃) ∧\n        ¬ TC.dist D.row3) ∧\n    -- Clause 2: Genuine Triangulated 3x3 Lemma (May Lemma 2.6 / BBD Prop. 1.1.11)\n    (∀ (TC : TriangulatedCat)\n      {A₁ B₁ C₁ A₂ B₂ C₂ A₃ B₃ : TC.T.Obj}\n      (f₁ : TC.T.Hom A₁ B₁) (g₁ : TC.T.Hom B₁ C₁) (h₁ : TC.T.Hom C₁ (TC.S.obj A₁))\n      (f₂ : TC.T.Hom A₂ B₂) (g₂ : TC.T.Hom B₂ C₂) (h₂ : TC.T.Hom C₂ (TC.S.obj A₂))\n      (a₁ : TC.T.Hom A₁ A₂) (a₂ : TC.T.Hom A₂ A₃) (a₃ : TC.T.Hom A₃ (TC.S.obj A₁))\n      (b₁ : TC.T.Hom B₁ B₂) (b₂ : TC.T.Hom B₂ B₃) (b₃ : TC.T.Hom B₃ (TC.S.obj B₁)),\n      TC.T.comp b₁ f₁ = TC.T.comp f₂ a₁ →\n      TC.dist ⟨A₁, B₁, C₁, f₁, g₁, h₁⟩ →\n      TC.dist ⟨A₂, B₂, C₂, f₂, g₂, h₂⟩ →\n      TC.dist ⟨A₁, A₂, A₃, a₁, a₂, a₃⟩ →\n      TC.dist ⟨B₁, B₂, B₃, b₁, b₂, b₃⟩ →\n      ∃ D : Diagram3x3 TC,\n        D.row1 = ⟨A₁, B₁, C₁, f₁, g₁, h₁⟩ ∧\n        D.row2 = ⟨A₂, B₂, C₂, f₂, g₂, h₂⟩ ∧\n        D.col1 = ⟨A₁, A₂, A₃, a₁, a₂, a₃⟩ ∧\n        D.col2 = ⟨B₁, B₂, B₃, b₁, b₂, b₃⟩ ∧\n        TC.dist D.row3 ∧ TC.dist D.col3) ∧\n    -- Clause 3: Hom(Σ A₁, C₂) = 0 implies uniqueness of c₁ and middling-goodness\n    (∀ (TC : TriangulatedCat)\n      {A₁ B₁ C₁ A₂ B₂ C₂ A₃ B₃ : TC.T.Obj}\n      (f₁ : TC.T.Hom A₁ B₁) (g₁ : TC.T.Hom B₁ C₁) (h₁ : TC.T.Hom C₁ (TC.S.obj A₁))\n      (f₂ : TC.T.Hom A₂ B₂) (g₂ : TC.T.Hom B₂ C₂) (h₂ : TC.T.Hom C₂ (TC.S.obj A₂))\n      (a₁ : TC.T.Hom A₁ A₂) (a₂ : TC.T.Hom A₂ A₃) (a₃ : TC.T.Hom A₃ (TC.S.obj A₁))\n      (b₁ : TC.T.Hom B₁ B₂) (b₂ : TC.T.Hom B₂ B₃) (b₃ : TC.T.Hom B₃ (TC.S.obj B₁)),\n      TC.T.comp b₁ f₁ = TC.T.comp f₂ a₁ →\n      TC.dist ⟨A₁, B₁, C₁, f₁, g₁, h₁⟩ →\n      TC.dist ⟨A₂, B₂, C₂, f₂, g₂, h₂⟩ →\n      TC.dist ⟨A₁, A₂, A₃, a₁, a₂, a₃⟩ →\n      TC.dist ⟨B₁, B₂, B₃, b₁, b₂, b₃⟩ →\n      (∀ u : TC.T.Hom (TC.S.obj A₁) C₂, u = TC.T.zero (TC.S.obj A₁) C₂) →\n      (∀ c₁ c₁' : TC.T.Hom C₁ C₂,\n        TC.T.comp c₁ g₁ = TC.T.comp g₂ b₁ →\n        TC.T.comp c₁' g₁ = TC.T.comp g₂ b₁ →\n        c₁ = c₁') ∧\n      (∀ c₁ : TC.T.Hom C₁ C₂,\n        TC.T.comp c₁ g₁ = TC.T.comp g₂ b₁ →\n        TC.T.comp (TC.S.map a₁) h₁ = TC.T.comp h₂ c₁ →\n        ∃ D : Diagram3x3 TC,\n          D.row1 = ⟨A₁, B₁, C₁, f₁, g₁, h₁⟩ ∧\n          D.row2 = ⟨A₂, B₂, C₂, f₂, g₂, h₂⟩ ∧\n          D.col1 = ⟨A₁, A₂, A₃, a₁, a₂, a₃⟩ ∧\n          D.col2 = ⟨B₁, B₂, B₃, b₁, b₂, b₃⟩ ∧\n          HEq D.c₁ c₁ ∧ TC.dist D.row3 ∧ TC.dist D.col3)) ∧\n    -- Clause 4: Non-degenerate model witness (nontrivial triangulated category exists)\n    (∃ (TC : TriangulatedCat) (V : TC.T.Obj), TC.T.id V ≠ TC.T.zero V V)",
+  "solution": {
+    "problem_id": "mo-379275",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242395",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T12:55:41.364131+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:40Z"
+}

@@ -1,8 +1,1167 @@
 {
-  "updated_utc": "2026-12-10T12:55:20Z",
-  "cycle": 603,
-  "count": 15788,
+  "updated_utc": "2026-12-10T13:09:59Z",
+  "cycle": 604,
+  "count": 15823,
   "items": [
+    {
+      "problem_id": "mo-345634",
+      "title": "Relative Ext of Avramov-Martsinkovsky as a derived Hom",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:55:49.697552+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242380",
+      "fields": [
+        "General Algebra",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_345634",
+      "proofFile": "proofs/mo-345634.lean",
+      "lean_preview": "theorem main :\n    (∀ (K : HomotopyCatWithRel) (X Y : K.Obj) (P P' : GProperRes K X),\n       Nonempty (Equiv (K.HomK P.obj Y) (K.HomK P'.obj Y))) ∧\n    (∀ (K : HomotopyCatWithRel) (R : GResAssignment K),\n       (∀ X : K.Obj, relLocMap K R (K.idK X) = relDerivedId K R X) ∧\n       (∀ {X Y Z : K.Obj} (",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "ring"
+      ],
+      "matched_repos": [
+        "projective-cayley-bacharach-ricci",
+        "iterated-sum-product-dimension-v2",
+        "dense-sidon-projective-barriers",
+        "erdos-128-one-fortieth",
+        "exact-projective-incidence-triangle-centers-conic-geometry",
+        "one-amos-three-sites-v2"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-417992",
+      "title": "Hypercovers with sieves",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:55:48.542766+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242416",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_417992",
+      "proofFile": "proofs/mo-417992.lean",
+      "lean_preview": "theorem main :\n    (∀ (C : SmallCat) (X : C.Obj) (R : Sieve C X),\n      IsPullback (sieveIncl R) (sieveIncl R) (sieveFst R) (sieveSnd R) ∧\n      pshComp (sieveDiag R) (sieveFst R) = pshId (sieveToPSh R) ∧\n      pshComp (sieveFst R) (sieveDiag R) = pshId (sieveFiberProd R)) ∧\n    (∀ (C : SmallCat) (J",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring",
+        "sieve"
+      ],
+      "matched_repos": [
+        "jrs-antidistinguishability-all-n",
+        "jsp-001003-sums-of-products",
+        "all-h-additive-bases-subordinator",
+        "covering-spectral-gap-dichotomy",
+        "erdos-687-jacobsthal-sieve-barriers",
+        "all-r-bollobas-nikiforov-mehler"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-419215",
+      "title": "How does Gabriel–Ulmer duality extend to (limit, colimit) sketches?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:55:47.413898+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242419",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_419215",
+      "proofFile": "proofs/mo-419215.lean",
+      "lean_preview": "theorem main :\n    (∀ (s t u : Sketch), Function.Bijective (sketchCurry s t u)) ∧\n    (∀ (s t : Sketch),\n      sketchComp (tensorSymm s t) (tensorSymm t s) = sketchId (tensorSketch s t) ∧\n      sketchComp (tensorUnitRight s) (tensorUnitRightInv s) = sketchId (tensorSketch s unitSketch) ∧\n      sketc",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "monoid",
+        "operator",
+        "tensor"
+      ],
+      "matched_repos": [
+        "jellium-laguerre-spectral-duality",
+        "affine-subspace-even-quadratic",
+        "autoconvolution-c1a-moment-duality",
+        "barba-ehlich-wojtas-orthogonal-l1-l4-duality",
+        "cartan-symmetric-space-synchronization",
+        "d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "mo-331927",
+      "title": "Translation functor on parabolic Verma module",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:55:47.006023+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242377",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_331927",
+      "proofFile": "proofs/mo-331927.lean",
+      "lean_preview": "theorem main :\n    (∀ (k : KField) (A A' B B' : KVec k)\n        (phi : KLinIso A A') (psi : KLinIso B B') (f : KLin A B),\n      IsNonZeroLin f →\n      ∃ a' : A'.Carrier, psi.toLin.toFun (f.toFun (phi.invLin.toFun a')) ≠ B'.zero) ∧\n    (∀ (k : KField) (r : Nat) (A : Fin r → KVec k) (B : KVec k)\n     ",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft"
+      ],
+      "matched_keywords": [
+        "lie algebra"
+      ],
+      "matched_repos": [
+        "d4-ym-1loop-perturbation-tetrahedral-action-and-lambda-scale",
+        "d4-ym-magic-isotropic-lambda",
+        "lie-lindblad-milnor-spin-parity",
+        "ym-high-conc-lsi-lie-groups-nc4",
+        "lattice-gauge-large-field-suppression-v2",
+        "ym-d4-all-lengths-zero-straddling-osrp"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-359038",
+      "title": "Simple, explicit, functorial cylinder object in CDGA",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:55:46.833007+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242389",
+      "fields": [
+        "Logic & Foundations",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_359038",
+      "proofFile": "proofs/mo-359038.lean",
+      "lean_preview": "theorem main :\n    ∃ (Q : CharZeroField),\n      Q.carrier = QCarrier ∧\n      (∀ K : CharZeroField, Nonempty (Omega1PathSpec K)) ∧\n      (∀ K : CharZeroField, Nonempty (FunctorialPathSpec K)) ∧\n      (∀ K : CharZeroField, Nonempty (FunctorialCylSpec K)) ∧\n      (∀ K : CharZeroField, ∃ spec : PolyCDGA",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "polynomial",
+        "ring",
+        "tensor"
+      ],
+      "matched_repos": [
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "extremal-polynomial-approximation-geometry",
+        "projective-cayley-bacharach-ricci",
+        "quantum-k-polynomial-confinement",
+        "polynomial-decomposition-reconfig-certificates-v2",
+        "exact-projective-incidence-triangle-centers-conic-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-292397",
+      "title": "Long exact sequence of Quillen derived functors",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:55:46.637157+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242373",
+      "fields": [
+        "General Topology",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_292397",
+      "proofFile": "proofs/mo-292397.lean",
+      "lean_preview": "theorem main :\n    (∀ (A : ModelHomotopyCat) (B : StableHomotopyCat) (F : LeftDerivedFunctor A B)\n       {X Y Z : A.Obj} (f : A.Hom X Y) (g : A.Hom Y Z),\n       A.IsCofiberSeq f g → HasFullLES B (F.map f) (F.map g)) ∧\n    (∀ (A : ModelHomotopyCat) (B : StableHomotopyCat) (F : LeftDerivedFunctor A B)",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "spectral"
+      ],
+      "matched_repos": [
+        "signed-simplicial-brouwer-chasm",
+        "clifford-odd-spectral-localiser",
+        "covering-spectral-gap-dichotomy",
+        "direct-sum-spectral-fanout-memory-v2",
+        "gaussian-elliptic-wick-spectral-turan",
+        "jellium-laguerre-spectral-duality"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-488374",
+      "title": "Theories ambivalent to formula complexity",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:55:46.573826+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242415",
+      "fields": [
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_488374",
+      "proofFile": "proofs/mo-488374.lean",
+      "lean_preview": "theorem main :\n    ((∀ φ₀ ψ : ExtForm, IsBase φ₀ → IsBase (elimDef φ₀ ψ)) ∧\n      (∀ φ₀ ψ : ExtForm, IsBase ψ → elimDef φ₀ ψ = ψ) ∧\n      (∀ φ₀ ψ : ExtForm, IsBase φ₀ → elimDef φ₀ (elimDef φ₀ ψ) = elimDef φ₀ ψ) ∧\n      (∀ φ₀ ψ : ExtForm, qRank (elimDef φ₀ ψ) ≤ qRank ψ + qRank φ₀)) ∧\n    (IsAmbivalen",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity",
+        "ring"
+      ],
+      "matched_repos": [
+        "jrs-antidistinguishability-all-n",
+        "all-h-additive-bases-subordinator",
+        "conditional-maintenance-work-v2",
+        "all-r-bollobas-nikiforov-mehler",
+        "all-r-lorentz-kkt-hamming-turan",
+        "erdos86-c4-full-q4"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-352843",
+      "title": "Promonoidal categories as $S$-algebras",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:55:45.654267+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242388",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_352843",
+      "proofFile": "proofs/mo-352843.lean",
+      "lean_preview": "theorem main :\n    (∃ (toPromon : ∀ {A : SmallCat}, PseudoSAlg A → PromonoidalCat A),\n      (∀ {A B : SmallCat} (α : PseudoSAlg A) (β : PseudoSAlg B) (p : Prof A B),\n        PseudoSAlgMor α β p → Nonempty (StrongPromonProf (toPromon α) (toPromon β) p)) ∧\n      (∃ (P_B : PseudoSAlg (catDisc Bool)) (P",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "monoid",
+        "np"
+      ],
+      "matched_repos": [
+        "levine-hat-c99-fourier-sdp",
+        "alternating-product-free-kernels",
+        "iterated-sum-product-dimension-v2",
+        "hypercube-vertex-q4-q5",
+        "jsp-000853-set-mappings",
+        "plucker-grassmannian-exterior-square-two-qubit-magic"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
+    {
+      "problem_id": "mo-380168",
+      "title": "Differentials in spectral sequences and Massey products",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:55:42.623603+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242397",
+      "fields": [
+        "General Topology",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_380168",
+      "proofFile": "proofs/mo-380168.lean",
+      "lean_preview": "theorem main :\n    MasseyCocycleTheorem ∧\n    MayMasseyLeibnizTheorem ∧\n    DifferentialHitsMasseyTheorem ∧\n    MasseyIndeterminacyTheorem ∧\n    ConcreteNonDegenerateWitness",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "spectral"
+      ],
+      "matched_repos": [
+        "spin-product-ising-spectral-law-frustration-collapse",
+        "clifford-odd-spectral-localiser",
+        "covering-spectral-gap-dichotomy",
+        "direct-sum-spectral-fanout-memory-v2",
+        "gaussian-elliptic-wick-spectral-turan",
+        "jellium-laguerre-spectral-duality"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-378972",
+      "title": "What is a bipullback of lax functors?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:55:42.578134+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242393",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_378972",
+      "proofFile": "proofs/mo-378972.lean",
+      "lean_preview": "theorem main :\n    (∀ (F : SmallCat) (S : Type) (N : IdLaxSpanFunctor F S),\n      IsStrictPullback N (catOfElements N) (elCone N)) ∧\n    (∀ (F : SmallCat) (S : Type) (N : IdLaxSpanFunctor F S) (C : SmallCat)\n        (K1 K2 : StrictPullbackCone N C) (G1 G2 : StrictFunctor C (catOfElements N)),\n      ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "monoid"
+      ],
+      "matched_repos": [
+        "free-lsi-circle-sharp-constant",
+        "alternating-product-free-kernels",
+        "gauss-pearson-finite-free-svd",
+        "jrs-antidistinguishability-all-n",
+        "quantum-k-sudakov-fernique-exact-constant",
+        "unitary-finite-free-information-theory"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-387319",
+      "title": "All functors \"are\" left adjoints, and applications?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:55:42.527865+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242401",
+      "fields": [
+        "General Algebra",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_387319",
+      "proofFile": "proofs/mo-387319.lean",
+      "lean_preview": "theorem main :\n    -- (1a) Yoneda lemma and Yoneda-nerve ≅ restriction F*\n    (∀ (C : SmallCat) (c : C.Obj) (P : Presheaf C),\n      Nonempty (NatTrans (yoneda C c) P ≃ P.obj c)) ∧\n    (∀ (D C : SmallCat) (F : Functor D C) (P : Presheaf C),\n      Nonempty (PshIso (nervePsh F P) (resPsh F P))) ∧\n    -",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np"
+      ],
+      "matched_repos": [
+        "unit-equilateral-density-c100-lean-c60",
+        "alternating-product-free-kernels",
+        "unitary-finite-free-information-theory",
+        "all-h-additive-bases-subordinator",
+        "all-r-lorentz-kkt-hamming-turan",
+        "gauss-pearson-finite-free-svd"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 105
+    },
+    {
+      "problem_id": "mo-346011",
+      "title": "Coarsifying persistence modules",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:55:42.261377+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242384",
+      "fields": [
+        "General Topology",
+        "Convex & Discrete Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_346011",
+      "proofFile": "proofs/mo-346011.lean",
+      "lean_preview": "theorem main :\n    -- (1a) Composition of generalized interleavings\n    (∀ (V W U : PersMod) (f1 g1 f2 g2 : ShiftMap),\n      Nonempty (Interleaving V W f1 g1) →\n      Nonempty (Interleaving W U f2 g2) →\n      Nonempty (Interleaving V U (f2.comp f1) (g1.comp g2))) ∧\n    -- (1b) Canonical two-sided in",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "csp",
+        "monoid"
+      ],
+      "matched_repos": [
+        "convex-body-affine-volume-geometry",
+        "all-h-additive-bases-subordinator",
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "extremal-polynomial-approximation-geometry",
+        "affine-subspace-sharp-thresholds",
+        "quantum-cloning-estimation-geometry"
+      ],
+      "top_repo_score": 16,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-409609",
+      "title": "When semi-simple subcategories \"extend\" to hearts of t-structures?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:55:42.167487+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242407",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_409609",
+      "proofFile": "proofs/mo-409609.lean",
+      "lean_preview": "theorem main :\n    (∀ (C : TriangulatedCat) (T : TStructure C) (A : C.Obj → Prop),\n       IsExtClosed C T.le0 ∧\n       IsExtClosed C T.ge0 ∧\n       IsExtClosed C (Heart T) ∧\n       HasNegExtVanishing C (Heart T) ∧\n       ((∀ X, A X → Heart T X) →\n         HasNegExtVanishing C A ∧\n         (∀ X, GenA",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "ym-d4-zero-margin-osrp-m34-8p8x-direct-1p22e5-su17dk-bbg0605-L10-mc",
+        "direct-sum-spectral-fanout-memory-v2",
+        "downward-closed-delegation-certificates-v2",
+        "exact-2d-su2-yang-mills-lean-v2",
+        "grassmannian-spherical-4designs-exterior-non-hadamard",
+        "non-tracial-asymmetric-quantum-bsm-ricci"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-408787",
+      "title": "Calculation of the homotopy colimit of a diagram of spaces",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:55:41.90576+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242406",
+      "fields": [
+        "General Algebra",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_408787",
+      "proofFile": "proofs/mo-408787.lean",
+      "lean_preview": "theorem main :\n    -- (1) Necessity (Co-Yoneda): coend with representable I(i0, -) recovers D(i0),\n    --     so computing hocolim on representables forces D to be objectwise contractible.\n    (∀ (I : SmallCat) (D : GpdDiagram (opCat I)),\n      (∀ i₀ : I.Obj, WeaklyEquivGpd (CoendGpd (repDiagram I i",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "all-r-bollobas-nikiforov-mehler",
+        "all-r-lorentz-kkt-hamming-turan",
+        "d4-ym-oa4-isotropic-clover-topology-and-bpst-instanton",
+        "free-lsi-circle-sharp-constant",
+        "plucker-grassmannian-exterior-square-two-qubit-magic",
+        "projective-cayley-bacharach-ricci"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-345712",
+      "title": "Categorical semantics of the identity type",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:55:41.889969+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242382",
+      "fields": [
+        "General Algebra",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_345712",
+      "proofFile": "proofs/mo-345712.lean",
+      "lean_preview": "theorem main :\n    -- (1a) Equivalence of diagonal factorization with the two projection-section laws\n    (∀ (C : CtxCat) (n : Nat) (X : C.Obj (n + 1)) (I : IdTypeForm C X),\n      ReflFactorsDiag I ↔ (ReflIsCompositeSection I ∧ ReflIsSecondSection I)) ∧\n    -- (1b) Equivalence of Def B.1.3 J-elimina",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "davies-heisenberg-cut-witness-v2",
+        "erdos86-c4-full-q4",
+        "plucker-grassmannian-exterior-square-two-qubit-magic",
+        "affine-subspace-quotient-l1-proj-jbs-c56",
+        "full-bosonic-fermionic-gurvits-barnum-balls",
+        "positive-grassmannian-plucker-chasm"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-352830",
+      "title": "Characterizing the left / right classes of (weak) factorization systems in locally presentable categories",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:55:41.851872+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242385",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_352830",
+      "proofFile": "proofs/mo-352830.lean",
+      "lean_preview": "theorem main :\n    (∀ (C : SmallCat) (S : MorClass C),\n      RightClosed (RLP S) ∧ RightClosed (ROrth S) ∧\n      LeftClosed (LLP S) ∧ LeftClosed (LOrth S)) ∧\n    (∀ (C : SmallCat) (M : MorClass C),\n      RightClosed M →\n      HasMPullbacks M →\n      (∀ {X Y : C.Obj} (f : C.Hom X Y),\n        ∃ (E : C",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "all-r-bollobas-nikiforov-mehler",
+        "all-h-additive-bases-subordinator",
+        "all-r-lorentz-kkt-hamming-turan",
+        "barba-ehlich-wojtas-orthogonal-l1-l4-duality",
+        "blaschke-surgery-half-barrier",
+        "complex-seidel-congruence-classes"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-348728",
+      "title": "Separating a countable closed set from a point",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-10T12:55:41.729922+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242417",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_348728",
+      "proofFile": "proofs/mo-348728.lean",
+      "lean_preview": "theorem main :\n    ∀ (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X]\n      [TopologicalSpace.MetrizableSpace X],\n      (∀ y : X, IsCSet ({y} : Set X)) →\n      ∀ (A : Set X) (x : X), IsClosed A → A.Countable → x ∉ A → IsCSet (A ∪ {x}) →\n        ∃ U : Set X, IsClopen U ∧ A ⊆ U ∧ ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "downward-closed-delegation-certificates-v2",
+        "erdos128-matching-intersection",
+        "iterated-sum-product-dimension-v2",
+        "jsp-000753-measurable-differences",
+        "jsp-000853-set-mappings",
+        "tuza-general-mad-249-35"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
+      "problem_id": "mo-382935",
+      "title": "CCCs, computational calculi and point-surjectivity",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:55:41.386541+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242398",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_382935",
+      "proofFile": "proofs/mo-382935.lean",
+      "lean_preview": "theorem main :\n    -- (1a) Universal representability of endomorphisms\n    (∀ (C : CCC) (U : C.Obj) (φ : C.Hom U (C.exp U U)),\n      PointSurjective C φ →\n      ∀ f : C.Hom U U, ∃ c : C.Pt U, Represents C φ c f) ∧\n    -- (1b) Combinators derivable from point-surjectivity alone (I, M, F, constants, c",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc",
+        "all-r-bollobas-nikiforov-mehler",
+        "d4-ym-magic-isotropic-lambda",
+        "full-bosonic-fermionic-gurvits-barnum-balls",
+        "positive-grassmannian-plucker-chasm",
+        "universal-ancilla-collapse-ricci-curvature"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-379275",
+      "title": "3x3 lemma in triangulated categories",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:55:41.364131+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242395",
+      "fields": [
+        "General Algebra",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_379275",
+      "proofFile": "proofs/mo-379275.lean",
+      "lean_preview": "theorem main :\n    -- Clause 1: Universal counterexample to the naive triangulated 3x3 lemma\n    (∀ (TC : TriangulatedCat) (V : TC.T.Obj),\n      TC.T.id V ≠ TC.T.zero V V →\n      ∃ D : Diagram3x3 TC,\n        TC.dist D.row1 ∧ TC.dist D.row2 ∧\n        TC.dist D.col1 ∧ TC.dist D.col2 ∧ TC.dist D.col3 ∧",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "row-sums-method-not-theorem-v2",
+        "all-r-bollobas-nikiforov-mehler",
+        "all-r-lorentz-kkt-hamming-turan",
+        "plucker-grassmannian-exterior-square-two-qubit-magic",
+        "universal-ancilla-collapse-ricci-curvature",
+        "non-tracial-kms-ancilla-collapse-ricci"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 87
+    },
+    {
+      "problem_id": "mo-229859",
+      "title": "Factorization system in a derivator",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:55:41.249618+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242428",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_229859",
+      "proofFile": "proofs/mo-229859.lean",
+      "lean_preview": "theorem main :\n    (∀ (C : SmallCat) (f g : Arrow C),\n       DerivOrth (repPrederivator C) f g ↔ ClassicalOrth C f g) ∧\n    (∀ (C : SmallCat) (A : C.Obj) (f g : Arrow C),\n       ClassicalOrth C (idArrow C A) g ∧ ClassicalOrth C f (idArrow C A)) ∧\n    (∀ (C : SmallCat) {A B D : C.Obj} (f₁ : C.Hom A B",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "affine-subspace-cubic-universal-quarter-c55",
+        "cyclotomic-galois-equiangular-lines",
+        "equiangular-lines-ldlt-snf-v2",
+        "hadamard-kronecker-rayleigh-equiangular-lines",
+        "jsp-000493-determined-lines",
+        "nonabelian-frobenius-seidel-equiangular-lines"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
+    },
+    {
+      "problem_id": "mo-225675",
+      "title": "Functoriality of $\\mathsf{Cu}$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:55:40.982039+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242372",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_225675",
+      "proofFile": "proofs/mo-225675.lean",
+      "lean_preview": "theorem main :\n    (∀ S : CuSystem,\n      (∀ x, CuntzLe S x x) ∧\n      (∀ {x y z}, CuntzLe S x y → CuntzLe S y z → CuntzLe S x z) ∧\n      (∀ q : Cu S, CuLe S q q) ∧\n      (∀ {q1 q2 q3 : Cu S}, CuLe S q1 q2 → CuLe S q2 q3 → CuLe S q1 q3) ∧\n      (∀ {q1 q2 : Cu S}, CuLe S q1 q2 → CuLe S q2 q1 → q1 = q",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "c*-algebra",
+        "group",
+        "monoid",
+        "operator"
+      ],
+      "matched_repos": [
+        "entropic-ricci-complete-graph-potts",
+        "exact-complete-carlen-maas-depolarizing",
+        "graph-operator-snf-duality-v2",
+        "quantum-hedetniemi-operator-calculus",
+        "fluctuation-operator-modulus-v2",
+        "noncommutative-trace-operator-mean-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-320326",
+      "title": "Could we characterize injective objects in the category of $G$-equivariant sheaves?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:52:06.38727+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242375",
+      "fields": [
+        "Logic & Foundations",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_320326",
+      "proofFile": "proofs/mo-320326.lean",
+      "lean_preview": "theorem main :\n    (∀ {E C : Cat} (B : ExactBiAdjunction E C) (I : E.Obj),\n      (Injective E I ↔ (Injective C (B.For.obj I) ∧ Retracts E (B.adjR.unit I))) ∧\n      (Injective E I ↔ ∃ J : C.Obj, Injective C J ∧ IsRetractOf E I (B.Coind.obj J))) ∧\n    ((∃ B : ExactBiAdjunction (finRepZ2Cat fieldF3) (f",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group"
+      ],
+      "matched_repos": [
+        "d4-ym-topological-admissibility",
+        "d4-ym-topological-charge-bpst-instanton-and-susceptibility",
+        "lattice-gauge-large-field-suppression-v2",
+        "lovasz-theta-triangle-free-thresholds",
+        "signed-simplicial-brouwer-chasm",
+        "tuza-general-mad-249-35"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 93
+    },
+    {
+      "problem_id": "mo-383887",
+      "title": "Describing the points of a glued topos",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:52:05.803808+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242370",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_383887",
+      "proofFile": "proofs/mo-383887.lean",
+      "lean_preview": "theorem main :\n    (∀ {L_Y L_X : BDL} (f : BDLHom L_Y L_X) (T : BDL),\n       Nonempty (Equiv (BDLHom (gluedFrame f) T) (GluedPointData f T))) ∧\n    (∀ {L_Y L_X : BDL} (f : BDLHom L_Y L_X),\n       Nonempty (Equiv (BDLHom (gluedFrame f) boolBDL)\n         (BDLHom L_X boolBDL ⊕ BDLHom L_Y boolBDL))) ∧\n ",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "artin",
+        "frame",
+        "graph"
+      ],
+      "matched_repos": [
+        "direct-sum-spectral-fanout-memory-v2",
+        "hypercube-generalized-turan-q4",
+        "turan-parity-cone",
+        "tuza-general-mad-249-35",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 132
+    },
+    {
+      "problem_id": "mo-299115",
+      "title": "What good is a cofibration of categories?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:52:05.802531+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242361",
+      "fields": [
+        "General Topology",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_299115",
+      "proofFile": "proofs/mo-299115.lean",
+      "lean_preview": "theorem main :\n    -- (1) Universal right Quillen property\n    (∀ (A B : SmallCat) (f : CatFunctor A B) (E D : GpdDiagram B)\n        (p : DiagramNatTrans E D),\n      (IsProjFibration p → IsProjFibration (restrictNatTrans f p)) ∧\n      (IsProjTrivFibration p → IsProjTrivFibration (restrictNatTrans f ",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "monoid",
+        "sieve"
+      ],
+      "matched_repos": [
+        "projective-cayley-bacharach-ricci",
+        "schoenberg-bures-projective-snowflaking-collapse",
+        "d4-ym-oa4-isotropic-clover-topology-and-bpst-instanton",
+        "erdos-687-jacobsthal-sieve-barriers",
+        "full-bosonic-fermionic-gurvits-barnum-balls",
+        "grid-nogo-combinatorial-certificates-v2"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "oeis-a026225",
+      "title": "A026225: Numbers of the form 3^i * (3k+1).",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:50:00.098014+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76813",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 37,
+      "module": "OMAStatements.S_oeis_a026225",
+      "proofFile": "proofs/oeis-a026225.lean",
+      "lean_preview": "theorem main : ∀ m : ℕ, 1 ≤ m → (IsRecord m ↔ (m = 1 ∨ ¬ InA026225 m))",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "conway-golay-srg-complement-quantum-antidistinguishability"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 74
+    },
+    {
+      "problem_id": "arxiv-1910.00209",
+      "title": "Orders generated by character values",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-10T12:48:24.451955+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164966",
+      "fields": [
+        "Group Theory"
+      ],
+      "difficulty": 70,
+      "module": "OMAStatements.S_arxiv_1910_00209",
+      "proofFile": "proofs/arxiv-1910.00209.lean",
+      "lean_preview": "theorem main : ∀ (G : Type) [Group G] [Fintype G], Nontrivial G →\n    ∃ d : ℕ, d ∣ Fintype.card G ∧ d < Fintype.card G ∧\n      ∀ x ∈ ringInt G, (d : ℂ) * x ∈ Subring.closure (charValues G)",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
+        "nonppt-global-closure-sl3-rank2-prime3-quintic-qft-prime11",
+        "sharp-costs-semigroups-forgotten-order-v2",
+        "affine-subspace-closure-rigidity",
+        "gksl-closure-healing-thermal-ricci",
+        "higher-order-self-convolution-bh-sets"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 121
+    },
+    {
+      "problem_id": "mo-313487",
+      "title": "A serendipitous connection between Isbell duality and Yoneda structures",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:48:23.669261+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242363",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_313487",
+      "proofFile": "proofs/mo-313487.lean",
+      "lean_preview": "theorem main :\n    -- (1a) Full Isbell adjunction O ⊣ Spec^op on any small category A\n    (∀ A : SmallCat, Nonempty (IsbellAdjunction A)) ∧\n    -- (1b) Representable compatibility and Isbell self-duality of representables\n    (∀ (A : SmallCat) (a : A.Obj),\n      Nonempty (CoPshIso (isbellO A (yoneda",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "np",
+        "zeta"
+      ],
+      "matched_repos": [
+        "wigner-renyi-duality-hermite-mana-householder-magic",
+        "char2-self-reciprocal-kloosterman-v2",
+        "autoconvolution-c1a-moment-duality",
+        "full-bosonic-fermionic-gurvits-barnum-balls",
+        "special-function-complete-monotonicity-geometry",
+        "universal-commutator-closure-ricci"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 120
+    },
+    {
+      "problem_id": "mo-288895",
+      "title": "A theorem of Gugenheim on twisted tensor products",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:48:23.537981+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242351",
+      "fields": [
+        "Logic & Foundations",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_288895",
+      "proofFile": "proofs/mo-288895.lean",
+      "lean_preview": "theorem main :\n    -- (1) Gugenheim's theorem: ACBundle C A ≃ TwistingCochain C A with explicit maps\n    (∀ (R : CommRingData) (C : FinDGCoalg R) (A : DGAlg R),\n      ∃ e : ACBundle C A ≃ TwistingCochain C A,\n        (∀ B i, (e B).τ i = extractCochain B i) ∧\n        (∀ T f j, (e.symm T).D f j = twis",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ring",
+        "tensor"
+      ],
+      "matched_repos": [
+        "alternating-product-free-kernels",
+        "permanent-determinant-tensor-rank-chasm",
+        "gauss-pearson-finite-free-svd",
+        "jsp-001003-sums-of-products",
+        "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
+        "drg-ceiling-breakers-twisted-grassmann-ricci"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-296482",
+      "title": "What additional property does the antipode give on the category of all modules over an Hopf algebra?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:48:23.416184+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242358",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_296482",
+      "proofFile": "proofs/mo-296482.lean",
+      "lean_preview": "theorem main :\n    -- (1a) Universal internal Hom adjunction in ActMod M for every bialgebra M\n    (∀ (M : MonoidBialg) (U V W : ActMod M),\n      Nonempty (ActHom (tensorMod U V) W ≃ ActHom U (ihomMod V W))) ∧\n    -- (1b) Five-way equivalence characterizing existence of an antipode\n    (∀ M : Monoid",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "frame",
+        "galois",
+        "monoid",
+        "ring",
+        "tensor"
+      ],
+      "matched_repos": [
+        "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse",
+        "all-r-lorentz-kkt-hamming-turan",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "affine-subspace-factor1-rigidity",
+        "all-r-bollobas-nikiforov-mehler",
+        "grassmannian-spherical-4designs-exterior-non-hadamard"
+      ],
+      "top_repo_score": 13,
+      "priority_score": 138
+    },
+    {
+      "problem_id": "mo-295117",
+      "title": "Coend formula for derived enriched left Kan extension",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:48:23.39433+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242353",
+      "fields": [
+        "General Algebra",
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_295117",
+      "proofFile": "proofs/mo-295117.lean",
+      "lean_preview": "theorem main :\n    -- Clause 1: Coend formula for left Kan extension (f_! ⊣ f^*)\n    (∀ (C D M : SmallCat) (f : CatFunctor C D) (X : CatFunctor C M)\n       (E : D.Obj → M.Obj)\n       (_hE : ∀ d : D.Obj, IsCoend C M (repContra f d) X (E d)),\n       ∃ (lan : CatFunctor D M),\n         (∀ d, lan.obj d =",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "prime",
+        "ring",
+        "tensor"
+      ],
+      "matched_repos": [
+        "jrs-antidistinguishability-all-n",
+        "all-h-additive-bases-subordinator",
+        "all-r-bollobas-nikiforov-mehler",
+        "all-r-lorentz-kkt-hamming-turan",
+        "d4-ym-oa4-isotropic-clover-topology-and-bpst-instanton",
+        "erdos-222-two-squares-gap-barriers"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-315852",
+      "title": "Is there an analogue of final functors for genuine 2-categorical limits",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:48:22.527101+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242367",
+      "fields": [
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_315852",
+      "proofFile": "proofs/mo-315852.lean",
+      "lean_preview": "theorem main :\n    (∀ (I J : SmallCat) (f : Functor1 I J),\n      InitialWitness1 f →\n      ∀ (C : SmallCat) (D : Functor1 J C) (X : C.Obj),\n        ∃ e : Cone1 D X ≃ Cone1 (D.comp f) X,\n          ∀ c : Cone1 D X, e c = c.restrict f) ∧\n    (∀ (I J : SmallCat) (MI : Marking I) (MJ : Marking J)\n       ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "all-h-additive-bases-subordinator",
+        "all-r-bollobas-nikiforov-mehler",
+        "all-r-lorentz-kkt-hamming-turan",
+        "grassmannian-spherical-4designs-exterior-non-hadamard",
+        "universal-ancilla-collapse-ricci-curvature"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 84
+    },
+    {
+      "problem_id": "mo-315649",
+      "title": "Monoidal equivalence of categories of modules in different models of higher algebra",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:48:22.183288+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242359",
+      "fields": [
+        "General Topology",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_315649",
+      "proofFile": "proofs/mo-315649.lean",
+      "lean_preview": "theorem main :\n    (∀ {C D : StrictMonCat} (E : LeftAdjEquiv C D) {X Y : C.Obj} (d₀ d₁ : C.Hom X Y)\n       (Q : Coequalizer C d₀ d₁),\n       Nonempty (Coequalizer D (E.F.map d₀) (E.F.map d₁))) ∧\n    (∀ {D : StrictMonCat} {X Y : D.Obj} {d₀ d₁ : D.Hom X Y}\n       (Q₁ Q₂ : Coequalizer D d₀ d₁),\n       ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "monoid",
+        "ring",
+        "tensor"
+      ],
+      "matched_repos": [
+        "alternating-product-free-kernels",
+        "higher-dim-sparse-rulers",
+        "iterated-sum-product-dimension-v2",
+        "permanent-determinant-tensor-rank-chasm",
+        "signed-simplicial-brouwer-chasm",
+        "ym-gww-free-lsi-phase-diagram"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "oeis-a095811.R1.H1",
+      "title": "Step H1 of A095811: Greatest number, not divisible by 4, having exactly n partitions into three squares.",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:48:21.915999+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242365",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a095811_R1",
+      "proofFile": "proofs/oeis-a095811.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "one-amos-three-sites-v2",
+        "three-gap-renyi-spectrum-v2"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 25
+    },
+    {
+      "problem_id": "mo-275557",
+      "title": "Automorphisms that preserve every algebraically closed set",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:48:21.716857+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242348",
+      "fields": [
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_275557",
+      "proofFile": "proofs/mo-275557.lean",
+      "lean_preview": "theorem main :\n    -- Part 1: Pointwise characterization and normality of ker χ\n    (∀ (C : ClosureSpace) (f g : ClosureAut C),\n      (InKerChi C f ↔\n        ∀ a : C.Carrier, C.cl (fun y => y = a) (f.fn a) ∧ C.cl (fun y => y = a) (f.inv a)) ∧\n      InKerChi C (ClosureAut.id C) ∧\n      (InKerChi C f ",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "complexity",
+        "csp",
+        "frobenius",
+        "group"
+      ],
+      "matched_repos": [
+        "lattice-gauge-large-field-suppression-v2",
+        "nonabelian-frobenius-seidel-equiangular-lines",
+        "algebraic-entropy-gauge-cmi-v2",
+        "nonppt-global-closure-sl3-rank2-prime3-quintic-qft-prime11",
+        "cyclotomic-galois-equiangular-lines",
+        "hadamard-kronecker-rayleigh-equiangular-lines"
+      ],
+      "top_repo_score": 15,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-304615",
+      "title": "Flat Model Structure on $\\mathbf{Ch}(\\mathbf{Mod}(\\mathcal{O}_X))$ computes pullback / pushforward",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:48:19.669283+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242362",
+      "fields": [
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_304615",
+      "proofFile": "proofs/mo-304615.lean",
+      "lean_preview": "theorem main :\n    (∀ (MY MX : FlatModelCat) (adj : RingedFlatAdjunction MY MX),\n       (∀ {A B} (i : MY.Hom A B), MY.IsTrivCofib i → MX.IsTrivCofib (adj.pullMap i)) ∧\n       (∀ {E F} (p : MX.Hom E F), MX.IsFib p → MY.IsFib (adj.pushMap p))) ∧\n    (∀ (MY MX : FlatModelCat) (adj : RingedFlatAdjunctio",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "monoid",
+        "ring",
+        "tensor"
+      ],
+      "matched_repos": [
+        "alternating-product-free-kernels",
+        "iterated-sum-product-dimension-v2",
+        "permanent-determinant-tensor-rank-chasm",
+        "erdos-723-projective-plane-kernels",
+        "jsp-000710-weak-sunflower",
+        "lonely-runner-8p-kernels"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
+    },
+    {
+      "problem_id": "mo-296211",
+      "title": "The Curry Howard Isomorphism and models for an intuitionistic modal logic and its bimodal translation",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T12:48:19.383073+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242356",
+      "fields": [
+        "General Algebra",
+        "Logic & Foundations"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_296211",
+      "proofFile": "proofs/mo-296211.lean",
+      "lean_preview": "theorem main :\n    -- (1a) Proof-theoretic equivalence of Fairtlough–Mendler Lax Logic and Moggi's bind calculus\n    (∀ (Γ : List LaxForm) (A : LaxForm), LaxProv Γ A ↔ BindProv Γ A) ∧\n    -- (1b) Curry–Howard computational soundness in every strong monad on Type 0\n    (∀ (M : StrongMonad) (ρ : Nat →",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "boolean",
+        "frame",
+        "operator"
+      ],
+      "matched_repos": [
+        "quantum-hedetniemi-operator-calculus",
+        "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
+        "non-tracial-kms-ancilla-collapse-ricci",
+        "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse",
+        "classical-lie-gauge-matching-chasm",
+        "action-memory-diamond-passive-networks-v2"
+      ],
+      "top_repo_score": 14,
+      "priority_score": 123
+    },
     {
       "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H1.R2.H4.R1.H3",
       "title": "Step H3 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H1.R2.H4",
@@ -501672,29 +502831,6 @@
       ],
       "top_repo_score": 8,
       "priority_score": 100
-    },
-    {
-      "problem_id": "oeis-a026225",
-      "title": "A026225: Numbers of the form 3^i * (3k+1).",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-11-30T23:20:22.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76813",
-      "fields": [
-        "Number Theory"
-      ],
-      "difficulty": 37,
-      "module": "OMAStatements.S_oeis_a026225",
-      "proofFile": "proofs/oeis-a026225.lean",
-      "lean_preview": "theorem main : ∀ m : ℕ, 1 ≤ m → (IsRecord m ↔ (m = 1 ∨ ¬ InA026225 m))",
-      "open_steps_remaining": [],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [
-        "conway-golay-srg-complement-quantum-antidistinguishability"
-      ],
-      "top_repo_score": 5,
-      "priority_score": 74
     },
     {
       "problem_id": "oeis-a364366",

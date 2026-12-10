@@ -1,0 +1,36 @@
+{
+  "id": "mo-352843",
+  "title": "Promonoidal categories as $S$-algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/352843",
+  "module": "OMAStatements.S_mo_352843",
+  "file": "statements/mo-352843.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352843.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A promonoidal category is a pseudomonoid in the monoidal bicategory $\\bf Prof$, where the monoidal structure is given (on objects) by the product of categories.\n\nI would like to show that promonoidal categories are, as a consequence, algebras for a pseudomonad $S: {\\bf Prof}\\to{\\bf Prof}$. \n\nMy ultimate goal is to understand what is a co/lax/pseudo/morphism of algebras in this case, i.e. a \"promonoidal profunctor\" $p : B°\\times A\\to Set$ that \"preserves the promonoidal structure\".\n\nI expect these two conditions to be equivalent:\n\n• $p$ is a pseudo-algebra morphism\n\n• $p$ induces a strong monoidal functor $\\hat p : [A°,Set]\\to [B°,Set]$, where presheaf categories are endowed with the Day convolution product.\n\nIf the promonoidal structure on $A$ or $B$ is representable, this is in turn equivalent to \n\n• The mates $p^\\lhd : B° \\to [A,Set]$ or $p^\\rhd : A \\to [B°,Set]$ are strong monoidal, if the codomain has the convolution monoidal product. \n\nSuitably laxified, 2. and 3. define co/lax algebra morphisms for the same $\\bar S$.\n\nUsing a general theorem about lifting monad to Kleisli categories of other monads, I can show that there is a lifting $\\bar S : {\\bf Prof} \\to {\\bf Prof}$ of …",
+  "lean": "theorem main :\n    (∃ (toPromon : ∀ {A : SmallCat}, PseudoSAlg A → PromonoidalCat A),\n      (∀ {A B : SmallCat} (α : PseudoSAlg A) (β : PseudoSAlg B) (p : Prof A B),\n        PseudoSAlgMor α β p → Nonempty (StrongPromonProf (toPromon α) (toPromon β) p)) ∧\n      (∃ (P_B : PseudoSAlg (catDisc Bool)) (P_U : PseudoSAlg catUnit),\n        P_B.act = xorProf ∧\n        (¬ ∃ a₀ : Bool, Nonempty (ProfIso augProf (repProfToUnit (catDisc Bool) a₀))) ∧\n        Nonempty (PseudoSAlgMor P_B P_U augProf) ∧\n        Nonempty (StrongDayMonoidal (toPromon P_B) (toPromon P_U) augProf))) ∧\n    (∀ {A B : SmallCat} (M_A : PromonoidalCat A) (M_B : PromonoidalCat B) (p : Prof A B),\n      Nonempty (LaxPromonProf M_A M_B p ≃ LaxDayMonoidal M_A M_B p) ∧\n      Nonempty (StrongPromonProf M_A M_B p ≃ StrongDayMonoidal M_A M_B p)) ∧\n    ((∃ L : LaxSAlg catUnit, L.act = oddArityProf ∧\n        Nonempty (ProfIso (profId catUnit) (restrictEta L.act))) ∧\n      ¬ ∃ P : PseudoSAlg catUnit, P.act = oddArityProf)",
+  "solution": {
+    "problem_id": "mo-352843",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242388",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:55:45.654267+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:06Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-345712",
+  "title": "Categorical semantics of the identity type",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/345712",
+  "module": "OMAStatements.S_mo_345712",
+  "file": "statements/mo-345712.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345712.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Appendix B of the article Simplicial Model of Univ. Foundations, Definition B.1.3 specifies the structure for identity types in a contextual category $\\mathcal{C}$ (which in particular is equipped with a grading $\\coprod_nOb_n{\\mathcal{C}}$ of its objects and a choice of projection morphism $p_X$ for each $X\\in Ob_{n+1}{\\mathcal{C}}$), in part as follows:\n\n• for any $\\left(\\Gamma, A\\right)\\in Ob_{n+1}{\\mathcal{C}}$ and sections $a$ and $b$ of $p_A$, an object $\\left(\\Gamma, A, p_A^{\\ast}{A}, \\mathsf{Id}_A\\right)$;\n\n• for each such $\\left(\\Gamma, A\\right)$, a section $\\mathsf{refl}_A$ of the composite $p_{p^{\\ast}{A}} \\circ p_{\\mathsf{Id_A}}$. \n\n• for each $\\left(\\Gamma, A, p_A^{\\ast}{A}, \\mathsf{Id}_A, B\\right)\\in Ob_{n+4}{\\mathcal{C}}$ and map $d: \\left(\\Gamma, A\\right) \\to \\left(\\Gamma, A, p_A^{\\ast}{A}, \\mathsf{Id}_A, B\\right)$ satisfying $p_B \\circ d = \\mathsf{refl}_A$, a section $\\mathsf{J}_{B,d}$ of $p_B$ such that $\\mathsf{J}_{B,d} \\circ \\mathsf{refl}_A =d$.\n\n(Here, notation such as $(\\Gamma, A)$ refers to any object $Y$ in $\\mathcal{C}$ such that $\\text{ft}(Y) = \\Gamma$, and notation such as $p_A$ refers to the projection map $(\\Gamma, A)\\to \\Gamma$.)\n\nIn particular, …",
+  "lean": "theorem main :\n    -- (1a) Equivalence of diagonal factorization with the two projection-section laws\n    (∀ (C : CtxCat) (n : Nat) (X : C.Obj (n + 1)) (I : IdTypeForm C X),\n      ReflFactorsDiag I ↔ (ReflIsCompositeSection I ∧ ReflIsSecondSection I)) ∧\n    -- (1b) Equivalence of Def B.1.3 J-eliminator with Awodey-Warren LLP against display maps\n    (∀ (C : CtxCat) (n : Nat) (X : C.Obj (n + 1)) (I : IdTypeForm C X),\n      HasJElim C I ↔ HasLLPAgainstDisplay C I) ∧\n    -- (1c) Symmetry morphism derived from diagonal factorization + J-eliminator\n    (∀ (C : CtxCat) (n : Nat) (X : C.Obj (n + 1)) (I : IdTypeForm C X),\n      I.idProj = (I.ft_idObj ▸ C.proj I.idObj) →\n      ReflFactorsDiag I → HasJElim C I → HasSymmetry I) ∧\n    -- (2a) Positive witness: standard type-theoretic model satisfies full Def B.1.3\n    (∀ (n : Nat) (X : SetCtxCat.Obj (n + 1)),\n      ReflFactorsDiag (stdIdType X) ∧ HasJElim SetCtxCat (stdIdType X)) ∧\n    -- (2b) Contrast witness 1: section of p_{p*A} ∘ p_{Id_A} + J-elim does NOT imply diagonal\n    (ReflIsCompositeSection twistedIdForm ∧\n      HasJElim SetCtxCat twistedIdForm ∧\n      ¬ ReflFactorsDiag twistedIdForm) ∧\n    -- (2c) Contrast witness 2: diagonal factorization alone does NOT imply J-eliminator\n    (ReflFactorsDiag trivIdForm ∧\n      ¬ HasJElim SetCtxCat trivIdForm)",
+  "solution": {
+    "problem_id": "mo-345712",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242382",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T12:55:41.889969+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:34Z"
+}

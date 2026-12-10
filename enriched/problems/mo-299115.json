@@ -1,0 +1,37 @@
+{
+  "id": "mo-299115",
+  "title": "What good is a cofibration of categories?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/299115",
+  "module": "OMAStatements.S_mo_299115",
+  "file": "statements/mo-299115.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-299115.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm working on a problem where I have a cofibration of $V$-enriched categories $f: A\\to B$, and would like to study the induced functor on presheaves $[B,V] \\to [A,V]$. We can assume $V$ is a combinatorial, simplicial, monoidal model category, and satisfies pretty much whatever model category properties you want. By a cofibration of $V$-categories we mean a cofibration in the Berger-Moerdijk model structure. We can also assume $[B,V]$ and $[A,V]$ have projective model structures. If you don't like enriched categories, I'm also happy with the unenriched case, just to have some new ideas (so, a cofibration then is in the folk model structure, i.e. injective on objects).\n\nMy collaborator and I have been trying to prove that, for $X$ and $Y$ bifibrant in $B$, then the morphism of simplicial mapping spaces $Map_{[B,V]}(X,Y) \\to Map_{[A,V]}(f^* X, f^* Y)$ is a fibration.\n\n (1) Is this true?\n\nIn general, I don't really know how to use the hypothesis, i.e. I don't know what $f$ being a cofibration buys me, from the point of view of presheaves $[B,V]\\to [A,V]$.\n\n (2) Is anything known about the collection of functors between presheaf categories induced by cofibrations?\n\nThanks!",
+  "lean": "theorem main :\n    -- (1) Universal right Quillen property\n    (∀ (A B : SmallCat) (f : CatFunctor A B) (E D : GpdDiagram B)\n        (p : DiagramNatTrans E D),\n      (IsProjFibration p → IsProjFibration (restrictNatTrans f p)) ∧\n      (IsProjTrivFibration p → IsProjTrivFibration (restrictNatTrans f p)))\n    ∧\n    -- (2) Counterexample to Question (1) for a folk cofibration\n    (∃ (A B : SmallCat) (f : CatFunctor A B) (X Y : GpdDiagram B),\n      IsFolkCofibration f ∧\n      IsProjCofibrant X ∧\n      IsProjCofibrant Y ∧\n      (∃ η₁ η₂ : DiagramNatTrans X Y, η₁ ≠ η₂) ∧\n      ¬ IsIsofibration (restrictMap f X Y))\n    ∧\n    -- (3) Positive characterization (Full Sieve Theorem)\n    (∀ (B : SmallCat) (S : DecidableSieve B),\n      IsFolkCofibration (sieveIncl S) ∧\n      ∀ (X Y : GpdDiagram B),\n        IsProjCofibrant X →\n        IsIsofibration (restrictMap (sieveIncl S) X Y))\n    ∧\n    -- (4) Non-degenerate positive witness\n    (∃ (B : SmallCat) (S : DecidableSieve B) (X Y : GpdDiagram B),\n      (∃ b₁ b₂ : B.Obj, S.mem b₁ = true ∧ S.mem b₂ = false) ∧\n      IsFolkCofibration (sieveIncl S) ∧\n      IsProjCofibrant X ∧\n      IsProjCofibrant Y ∧\n      (∃ η₁ η₂ : DiagramNatTrans X Y, η₁ ≠ η₂) ∧\n      IsIsofibration (restrictMap (sieveIncl S) X Y))",
+  "solution": {
+    "problem_id": "mo-299115",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242361",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:52:05.802531+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:49Z"
+}

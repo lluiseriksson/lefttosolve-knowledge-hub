@@ -1,0 +1,37 @@
+{
+  "id": "mo-292397",
+  "title": "Long exact sequence of Quillen derived functors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/292397",
+  "module": "OMAStatements.S_mo_292397",
+  "file": "statements/mo-292397.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292397.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F:\\mathcal A\\to \\mathcal B$ be an additive right exact functor between abelian categories $\\mathcal A$ and $\\mathcal B$. Then for a short exact sequence\n$$\n0\\to A\\to B\\to C\\to 0\n$$\nin $\\mathcal A$ there is a long exact sequence of derived functors of $F$:\n$$\n\\dots \\to L_1 F(B)\\to L_1 F(C)\\to F(A)\\to F(B)\\to F(C)\\to 0\n$$\n\nI wonder what can we say in a more general case when $\\mathcal A$ is a model category and $\\mathcal B$ is a stable model category and $F$ be a left Quillen functor. In practice I mostly care about the case when these categories are categories of simplicial objects and $\\mathcal B$ admits Dold-Kan correspondence (i.e. equivalent to bounded below chain complexes in some abelian category). If we start with cofiber sequence \n$$\nA\\to B\\to C\n$$\nof course, we have a long exact sequence\n$$\n\\dots \\pi_1 LF(C)\\to F(A) \\to F(B) \\to F(C) \\to 0\n$$\n\nbut how much can we tell for a fiber sequence $A\\to B \\to C$ ? Intuitively, there may be some (Leray-Serre like ?) spectral sequence instead of a long exact sequence. Thx.",
+  "lean": "theorem main :\n    (∀ (A : ModelHomotopyCat) (B : StableHomotopyCat) (F : LeftDerivedFunctor A B)\n       {X Y Z : A.Obj} (f : A.Hom X Y) (g : A.Hom Y Z),\n       A.IsCofiberSeq f g → HasFullLES B (F.map f) (F.map g)) ∧\n    (∀ (A : ModelHomotopyCat) (B : StableHomotopyCat) (F : LeftDerivedFunctor A B),\n       IsStableModel A →\n       ∀ {X Y Z : A.Obj} (f : A.Hom X Y) (g : A.Hom Y Z),\n         A.IsFiberSeq f g → HasFullLES B (F.map f) (F.map g)) ∧\n    (∀ (A : ModelHomotopyCat) (B : StableHomotopyCat) (F : LeftDerivedFunctor A B)\n       {X Y Z Q : A.Obj} (f : A.Hom X Y) (g : A.Hom Y Z)\n       (p : A.Hom Y Q) (q : A.Hom Q Z) (k : Nat),\n       A.IsCofiberSeq f p → A.comp q p = g →\n       ((∀ n, n < k → IsAbIso (B.piMap n (F.map q))) →\n         HasTruncatedLES B (F.map f) (F.map g) k) ∧\n       ((∀ n, IsAbIso (B.piMap n (F.map q))) →\n         HasFullLES B (F.map f) (F.map g))) ∧\n    (∀ (A : ModelHomotopyCat) (B : StableHomotopyCat) (F : LeftDerivedFunctor A B)\n       {X Y Z Q : A.Obj} (f : A.Hom X Y) (g : A.Hom Y Z)\n       (p : A.Hom Y Q) (q : A.Hom Q Z) (hp : A.IsCofiberSeq f p),\n       A.comp q p = g →\n       ∀ (δ : ∀ n : Nat, AbHom (B.pi (n + 1) (F.obj Z)) (B.pi n (F.obj X))),\n         (∀ n x, (δ n).toFun ((B.piMap (n + 1) (F.map q)).toFun x) =\n                 (B.bdry n (F.map_cofiber hp)).toFun x) →\n         (∀ n, IsExactAt (B.piMap n (F.map f)) (B.piMap n (F.map g))) →\n         (∀ n, IsExactAt (B.piMap (n + 1) (F.map g)) (δ n)) →\n         (∀ n, IsExactAt (δ n) (B.piMap n (F.map f))) →\n         (∀ n, IsBijectiveAbHom (B.piMap (n + 1) (F.map q)))) ∧\n    (IsStableModel StableF2Model ∧\n     UnstableLoopModel.IsFiberSeq mapOmegaToPt mapPtToS2 ∧\n     (∀ n, n < 3 → IsAbIso (GradedF2Stable.piMap n (homologyLeftDerived.map mapSuspToS2))) ∧\n     HasTruncatedLES GradedF2Stable\n       (homologyLeftDerived.map mapOmegaToPt) (homologyLeftDerived.map mapPtToS2) 3 ∧\n     (¬ IsAbIso (GradedF2Stable.piMap 3 (homologyLeftDerived.map mapSuspToS2))) ∧\n     (∀ δ : AbHom (GradedF2Stable.pi 3 s2Obj) (GradedF2Stable.pi 2 omegaS2Obj),\n       ¬ IsExactAt δ (GradedF2Stable.piMap 2 (homologyLeftDerived.map mapOmegaToPt))))",
+  "solution": {
+    "problem_id": "mo-292397",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242373",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:55:46.637157+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:02Z"
+}

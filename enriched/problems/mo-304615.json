@@ -1,0 +1,36 @@
+{
+  "id": "mo-304615",
+  "title": "Flat Model Structure on $\\mathbf{Ch}(\\mathbf{Mod}(\\mathcal{O}_X))$ computes pullback / pushforward",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/304615",
+  "module": "OMAStatements.S_mo_304615",
+  "file": "statements/mo-304615.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304615.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a ringed space $(X,\\mathcal{O})$ of can construct the flat model structure on chain complexes of $\\mathcal{O}$-modules:\n\n• Weak equivalences are quasi-isomorphisms\n\n• The fibrations are epimorphisms with dg-cotorsion kernels\n\n• The cofibrations are monomorphisms with dg-flat cokernels\n\nGillespie (2006) constructed this and showed that it is monoidal, i.e. the derived tensor product can be computed via cofibrant resolutions.\n\nDoes this model category structure also make the pullback / pushforward adjunction into a Quillen adjunction?\nMore precisely, given a morphism of ringed spaces $f:(X,\\mathcal{O}_X)\\rightarrow (Y,\\mathcal{O}_Y)$ is $f^*\\dashv f_*$ a Quillen adjunction?\n\nIf not in general, what conditions are needed on $f$, $X$, or $Y$?",
+  "lean": "theorem main :\n    (∀ (MY MX : FlatModelCat) (adj : RingedFlatAdjunction MY MX),\n       (∀ {A B} (i : MY.Hom A B), MY.IsTrivCofib i → MX.IsTrivCofib (adj.pullMap i)) ∧\n       (∀ {E F} (p : MX.Hom E F), MX.IsFib p → MY.IsFib (adj.pushMap p))) ∧\n    (∀ (MY MX : FlatModelCat) (adj : RingedFlatAdjunction MY MX),\n       (IsQuillenAdjunction adj ↔\n         ∀ {A B} (i : MY.Hom A B), MY.IsCofib i → MX.IsCofib (adj.pullMap i)) ∧\n       (IsQuillenAdjunction adj ↔\n         ∀ {E F} (p : MX.Hom E F), MX.IsTrivFib p → MY.IsTrivFib (adj.pushMap p))) ∧\n    IsQuillenAdjunction idF2Adj ∧\n    (SpanSheafModel.IsTrivFib epiP1ToI1 ∧\n     ¬ F2ModelStruct.IsTrivFib (spanSheafAdj.pushMap epiP1ToI1) ∧\n     F2ModelStruct.IsCofib (F2Hom.zero f2Zero f2One) ∧\n     ¬ SpanSheafModel.IsCofib (spanSheafAdj.pullMap (F2Hom.zero f2Zero f2One)) ∧\n     ¬ IsQuillenAdjunction spanSheafAdj)",
+  "solution": {
+    "problem_id": "mo-304615",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242362",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:48:19.669283+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:57Z"
+}

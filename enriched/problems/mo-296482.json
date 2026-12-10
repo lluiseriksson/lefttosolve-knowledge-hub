@@ -1,0 +1,36 @@
+{
+  "id": "mo-296482",
+  "title": "What additional property does the antipode give on the category of all modules over an Hopf algebra?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/296482",
+  "module": "OMAStatements.S_mo_296482",
+  "file": "statements/mo-296482.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-296482.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that many constructions involving bialgebras extends to monoidal categories, and often becomes more natural in that framework.\n\nIf one cares about the category of finite dimensional modules, then the existence of an antipode on a given bialgebra is equivalent to the rigidity of its category of finite dimensional modules. \n\nI wonder what happens if one cares instead about the category of all modules on some Hopf algebra $H$. At first I thought existence of an antipode was equivalent to existence of internal Hom's in $H-mod$, which clearly generalizes being rigid: if $V,W$ are $H$-modules, then the internal Hom from $V$ to $W$ is the space of linear maps between those, equipped with the adjoint action (which does of course involve the antipode). But it turns out that modules over a bialgebra also have internal Hom's for abstract non-sense reasons: the functors \"tensoring with $V$\" on either side are cocontinuous so they have right adjoints. WHat is true is that a bialgebra is an Hopf algebra iff the fiber functor to Vect is compatible with internal Hom's, and in fact the same holds for Hopf monads.\n\nBut this characterization does involve the fiber functor, which I …",
+  "lean": "theorem main :\n    -- (1a) Universal internal Hom adjunction in ActMod M for every bialgebra M\n    (∀ (M : MonoidBialg) (U V W : ActMod M),\n      Nonempty (ActHom (tensorMod U V) W ≃ ActHom U (ihomMod V W))) ∧\n    -- (1b) Five-way equivalence characterizing existence of an antipode\n    (∀ M : MonoidBialg,\n      (HasAntipode M ↔ FiberFunctorClosed M) ∧\n      (FiberFunctorClosed M ↔ ProjectionFormula M) ∧\n      (ProjectionFormula M ↔ FusionOpsBijective M) ∧\n      (FusionOpsBijective M ↔ GaloisMapsBijective M)) ∧\n    -- (1c) Uniqueness, structural laws of the antipode, and explicit M-module iso to adjHomMod\n    (∀ (M : MonoidBialg) (S : M.Carrier → M.Carrier) (hS : IsAntipode M S),\n      (∀ S', IsAntipode M S' → S' = S) ∧\n      (S M.one = M.one) ∧\n      (∀ m n, S (M.mul m n) = M.mul (S n) (S m)) ∧\n      (∀ m, S (S m) = m) ∧\n      (∀ (V W : ActMod M),\n        ∃ e : ActIso (ihomMod V W) (adjHomMod M S hS V W),\n          e.toHom.fn = fiberComp V W)) ∧\n    -- (2a) Non-trivial Hopf witness: z2Bialg\n    ((∃ a b : z2Bialg.Carrier, a ≠ b) ∧ HasAntipode z2Bialg) ∧\n    -- (2b) Finite non-Hopf contrast witness: boolAndBialg\n    (¬ HasAntipode boolAndBialg ∧\n     ¬ FiberFunctorClosed boolAndBialg ∧\n     (¬ ∃ f : (ihomMod (regMod boolAndBialg) (trivMod boolAndBialg Bool)).Carrier,\n        fiberComp (regMod boolAndBialg) (trivMod boolAndBialg Bool) f = id)) ∧\n    -- (2c) Infinite cancellative non-Hopf contrast witness: natAddBialg\n    ((∀ p q, leftGalois natAddBialg p = leftGalois natAddBialg q → p = q) ∧\n     ¬ HasAntipode natAddBialg ∧\n     ¬ FiberFunctorClosed natAddBialg)",
+  "solution": {
+    "problem_id": "mo-296482",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242358",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T12:48:23.416184+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:21Z"
+}

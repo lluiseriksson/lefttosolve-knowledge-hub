@@ -1,0 +1,37 @@
+{
+  "id": "mo-295117",
+  "title": "Coend formula for derived enriched left Kan extension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/295117",
+  "module": "OMAStatements.S_mo_295117",
+  "file": "statements/mo-295117.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-295117.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f: \\mathbf{C} \\to \\mathbf{D}$ be a functor between small categories and $\\mathbf{M}$ a cocomplete category. Then we have the coend formula\n$$ (f_! X)(d) = \\int^{c \\in \\mathbf{C}} \\mathbf{D} (f(c),d) \\otimes X(c) \\quad (*) $$\nfor the left Kan extension of a functor $X : \\mathbf{C} \\to \\mathbf{M}$ along $f$.\n\nNow assume that all categories and functors involved here are enriched over simplicial sets (for example). Then the same formula holds for the enriched left Kan extension when interpreted correctly (in terms of tensoring over simplicial sets).\n\nIn the next step assume that $\\mathbf{C}, \\mathbf{D}$ and $\\mathbf{M}$ are actually a simplicial model categories. This is the setup discussed in:\n\nncatlab.org/nlab/show/homotopy+Kan+extension\n\nI would like to see a formula like $(*)$ for the $derived\\ enriched$ left Kan extension, preferrably using the derived hom and maybe a replacement of $X$?\n\nFor the case where $\\mathbf{C}$ and $\\mathbf{D}$ are just enriched over simplicial sets, but not treated as model categories, I found a model for the derived enriched left Kan extension in Riehl's $Categorical\\ Homotopy\\ Theory$ using the bar construction, but can we maybe express it …",
+  "lean": "theorem main :\n    -- Clause 1: Coend formula for left Kan extension (f_! ⊣ f^*)\n    (∀ (C D M : SmallCat) (f : CatFunctor C D) (X : CatFunctor C M)\n       (E : D.Obj → M.Obj)\n       (_hE : ∀ d : D.Obj, IsCoend C M (repContra f d) X (E d)),\n       ∃ (lan : CatFunctor D M),\n         (∀ d, lan.obj d = E d) ∧\n         (∀ Y : CatFunctor D M,\n           Nonempty (Equiv (NatTrans lan Y) (NatTrans X (compFunctor Y f))))) ∧\n    -- Clause 2: Two-sided bar construction (homotopy coend) properties\n    ((∀ (C : SmallCat) (G : ContraFunctor C) (X : CovFunctor C) (n : Nat)\n        (i : Fin (n + 2)) (j : Fin (n + 3)) (hij : i.1 < j.1)\n        (b : BarElem C G X (n + 2)),\n        barFace i (barFace j b) =\n          barFace ⟨j.1 - 1, by omega⟩ (barFace ⟨i.1, by omega⟩ b)) ∧\n     (∀ (C : SmallCat) (G : ContraFunctor C) (X : CovFunctor C) (n : Nat)\n        (i : Fin (n + 2)) (j : Fin (n + 1)) (hij : i.1 ≤ j.1)\n        (b : BarElem C G X n),\n        barDegen i (barDegen j b) =\n          barDegen ⟨j.1 + 1, by omega⟩ (barDegen ⟨i.1, by omega⟩ b)) ∧\n     (∀ (C : SmallCat) (G : ContraFunctor C) (X : CovFunctor C) (n : Nat)\n        (j : Fin (n + 1)) (b : BarElem C G X n),\n        barFace ⟨j.1, by omega⟩ (barDegen j b) = b ∧\n        barFace ⟨j.1 + 1, by omega⟩ (barDegen j b) = b) ∧\n     (∀ (C : SmallCat) (G : ContraFunctor C) (X : CovFunctor C),\n        Nonempty (Equiv (BarPi0 C G X) (TypeCoend C G X))) ∧\n     (∀ (C : SmallCat) (X : CovFunctor C) (c : C.Obj),\n        (∀ x : X.obj c, barAug c (barExtraDegenAug c x) = x) ∧\n        (∀ (n : Nat) (b : BarElem C (repContraSelf C c) X n),\n          barFace ⟨n + 1, by omega⟩ (barExtraDegen c b) = b)) ∧\n     (∀ (C D : SmallCat) (f : CatFunctor C D) (X X' : CovFunctor C)\n        (τ : (c : C.Obj) → Equiv (X.obj c) (X'.obj c))\n        (d : D.Obj) (n : Nat),\n        Function.Bijective (barMapX (repContra f d) (fun c => (τ c).toFun) (n := n)) ∧\n        (∀ {d₁ d₂ d₃ : D.Obj} (w : D.Hom d₂ d₃) (v : D.Hom d₁ d₂)\n           (b : BarElem C (repContra f d₁) X n),\n          barLanMapD f X (D.comp w v) b = barLanMapD f X w (barLanMapD f X v b)))) ∧\n    -- Clause 3: Negative witness — naive coend fails while homotopy coend succeeds\n    (IsQuasiIso (idChMap intDeg0Ch) ∧\n     IsQuasiIso (chMapToZero coneIdCh) ∧\n     ¬ IsQuasiIso (chMapToZero spanColimPrimeCh) ∧\n     (∃ z : ChHomology spanColimPrimeCh 1, z ≠ chHomZero spanColimPrimeCh 1) ∧\n     IsQuasiIso (spanHocolimMap\n       (iL := incDeg0ToCone) (iR := incDeg0ToCone)\n       (iL' := chMapToZero intDeg0Ch) (iR' := chMapToZero intDeg0Ch)\n       (idChMap intDeg0Ch) (chMapToZero coneIdCh) (chMapToZero coneIdCh)\n       (fun _ _ => rfl) (fun _ _ => rfl))) ∧\n    -- Clause 4: Non-degenerate positive witness for coend\n    (∃ (C : SmallCat) (G : ContraFunctor C) (X : CovFunctor C)\n       (a b : TypeCoend C G X), a ≠ b)",
+  "solution": {
+    "problem_id": "mo-295117",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242353",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T12:48:23.39433+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:53Z"
+}

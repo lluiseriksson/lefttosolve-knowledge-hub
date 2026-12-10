@@ -1,0 +1,36 @@
+{
+  "id": "mo-225675",
+  "title": "Functoriality of $\\mathsf{Cu}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/225675",
+  "module": "OMAStatements.S_mo_225675",
+  "file": "statements/mo-225675.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-225675.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have always been happy with the proof of the functoriality of the Cuntz semigroup $\\mathsf{Cu}$ given in arXiv:0902.3381, where the isomorphism\n$$\\mathsf{Cu}(A)\\cong W(A\\otimes K)$$\nis used, $A$ being any C*-algebra, and the functor can be though of as going from the category of C*-algebras to that of partially ordered monoids. I went back to the paper arXiv:0705.0341, where the stabilised functor $\\mathsf{Cu}$ was introduced because I wanted to see how the functoriality of this map was proven within their approach. I might be overlooking something, for the argument that is given there does not seem complete to me.\n\nTo abstract a bit, consider a set $S_A$, depending on a C*-algebra $A$, where a relation $\\ll$ and an equivalence $\\cong$ are defined. We say that $s,t\\in S$ are such that $s\\precsim t$ if\n\n$$\\forall s'\\ll s\\qquad\\exists t'\\ll t\\qquad |\\qquad s'\\cong t'.$$\n\nDenote by $\\sim$ the antisymmetrisation of $\\precsim$, that is say that $s\\sim t$ if $s\\precsim t$ and $t\\precsim s$.\n\nThe functor $\\mathsf{Cu}$ sends a $*$-homomorphism $f:A\\to B$ between C*-algebras to a map $\\mathsf{Cu} : \\mathsf{Cu}(A) \\to \\mathsf{Cu}(B)$, where $\\mathsf{Cu}(A)$ and $\\mathsf{Cu}(B)$ arise as …",
+  "lean": "theorem main :\n    (∀ S : CuSystem,\n      (∀ x, CuntzLe S x x) ∧\n      (∀ {x y z}, CuntzLe S x y → CuntzLe S y z → CuntzLe S x z) ∧\n      (∀ q : Cu S, CuLe S q q) ∧\n      (∀ {q1 q2 q3 : Cu S}, CuLe S q1 q2 → CuLe S q2 q3 → CuLe S q1 q3) ∧\n      (∀ {q1 q2 : Cu S}, CuLe S q1 q2 → CuLe S q2 q1 → q1 = q2)) ∧\n    (∀ (A B C : CuSystem) (F : A.Carrier → B.Carrier) (G : B.Carrier → C.Carrier),\n      IsCuMorphism A B F →\n      IsCuMorphism B C G →\n      IsCuMorphism A C (fun x => G (F x)) ∧\n      (∃ (f : Cu A → Cu B) (g : Cu B → Cu C) (h : Cu A → Cu C),\n        (∀ s, f (cuMk A s) = cuMk B (F s)) ∧\n        (∀ {q1 q2}, CuLe A q1 q2 → CuLe B (f q1) (f q2)) ∧\n        (∀ s, g (cuMk B s) = cuMk C (G s)) ∧\n        (∀ {q1 q2}, CuLe B q1 q2 → CuLe C (g q1) (g q2)) ∧\n        (∀ s, h (cuMk A s) = cuMk C (G (F s))) ∧\n        (∀ q : Cu A, h q = g (f q)))) ∧\n    ((cuMk cuSysA ⟨0, Nat.zero_lt_succ 2⟩ ≠ cuMk cuSysA ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩) ∧\n     (swap12 ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩ ≠ ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩) ∧\n     IsCuMorphism cuSysA cuSysA swap12 ∧\n     (∀ {x y}, cuSysA.iso x y → cuSysB.iso (incBad x) (incBad y)) ∧\n     (∀ {x y}, cuSysA.wb x y → cuSysB.wb (incBad x) (incBad y)) ∧\n     (¬ IsCuMorphism cuSysA cuSysB incBad) ∧\n     CuntzEquiv cuSysA\n       ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩\n       ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))⟩ ∧\n     ¬ CuntzLe cuSysB\n       (incBad ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩)\n       (incBad ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))⟩) ∧\n     ¬ CuntzEquiv cuSysB\n       (incBad ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩)\n       (incBad ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))⟩))",
+  "solution": {
+    "problem_id": "mo-225675",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242372",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:55:40.982039+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:44Z"
+}

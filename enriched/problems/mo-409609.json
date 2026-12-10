@@ -1,0 +1,36 @@
+{
+  "id": "mo-409609",
+  "title": "When semi-simple subcategories \"extend\" to hearts of t-structures?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/409609",
+  "module": "OMAStatements.S_mo_409609",
+  "file": "statements/mo-409609.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409609.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a semi-simple abelian subcategory of a triangulated category $C$ that \"generates\" $A$ (that is, $C$ equals its own smallest triangulated subcategory that is closed under direct summands and contains $A$), and assume that there are no $C$-extensions of negative degrees between objects of $A$ (that is, no non-zero $C$-morphisms $X\\to Y[i]$ for $X,Y\\in A$ and $i>0$).\n\nUnder which assumptions it is known that $A$ lies in the heart of a bounded $t$-structure on $C$? I am interested in rather \"general\" formulations; something similar to Theorem 7.1 of Keller B., Nicolas P., Weight structures and simple dg modules for positive dg algebras // Int. Math. Res. Not., vol. 2013(5), 2013, 1028–1078 (this is Theorem 8.1 at https://arxiv.org/abs/1009.5904). I have met the term \"simple-minded collection\" in this context (Definition 3.2 of Koenig S., Yang D., Silting Objects, Simple-Minded Collections, t-Structures and Co-t-Structures for Finite-Dimensional Algebras// Doc. Math. 19 (2014), 403-438; however, I am not much interested in \"very concrete\" derived categories).",
+  "lean": "theorem main :\n    (∀ (C : TriangulatedCat) (T : TStructure C) (A : C.Obj → Prop),\n       IsExtClosed C T.le0 ∧\n       IsExtClosed C T.ge0 ∧\n       IsExtClosed C (Heart T) ∧\n       HasNegExtVanishing C (Heart T) ∧\n       ((∀ X, A X → Heart T X) →\n         HasNegExtVanishing C A ∧\n         (∀ X, GenAisle C A X → T.le0 X) ∧\n         (∀ Y, GenCoAisle C A Y → T.ge0 Y))) ∧\n    (∀ (C : TriangulatedCat) (A : C.Obj → Prop),\n       HasNegExtVanishing C A →\n       (∀ X, GenAisle C A X → GenAisle C A (C.shift X)) ∧\n       (∀ Y, GenCoAisle C A Y → GenCoAisle C A (C.invShift Y)) ∧\n       (∀ X Y, GenAisle C A X → GenCoAisle C A Y → HomZero C X (C.invShift Y)) ∧\n       (∀ X, A X → GenAisle C A X ∧ GenCoAisle C A X) ∧\n       (HasTruncations C (GenAisle C A) (GenCoAisle C A) →\n         (∃ T : TStructure C,\n           (∀ X, T.le0 X ↔ GenAisle C A X) ∧\n           (∀ Y, T.ge0 Y ↔ GenCoAisle C A Y) ∧\n           (∀ X, A X → Heart T X)) ∧\n         (∀ T' : TStructure C, (∀ X, A X → Heart T' X) →\n           (∀ X, T'.le0 X ↔ GenAisle C A X) ∧\n           (∀ Y, T'.ge0 Y ↔ GenCoAisle C A Y)))) ∧\n    (HasNegExtVanishing BoundedGradedF2 deg0Subcat ∧\n     HasTruncations BoundedGradedF2\n       (GenAisle BoundedGradedF2 deg0Subcat)\n       (GenCoAisle BoundedGradedF2 deg0Subcat) ∧\n     (∀ X, (GenAisle BoundedGradedF2 deg0Subcat X ∧\n            GenCoAisle BoundedGradedF2 deg0Subcat X) ↔ deg0Subcat X)) ∧\n    ((¬ HasNegExtVanishing BoundedGradedF2 badTwoDegSubcat) ∧\n     (∀ T : TStructure BoundedGradedF2, ¬ (∀ X, badTwoDegSubcat X → Heart T X)) ∧\n     HasNegExtVanishing BoundedGradedF2 zeroSubcat ∧\n     ¬ HasTruncations BoundedGradedF2\n       (GenAisle BoundedGradedF2 zeroSubcat)\n       (GenCoAisle BoundedGradedF2 zeroSubcat))",
+  "solution": {
+    "problem_id": "mo-409609",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242407",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T12:55:42.167487+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:10Z"
+}

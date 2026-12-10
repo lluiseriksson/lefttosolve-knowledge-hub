@@ -1,0 +1,36 @@
+{
+  "id": "mo-417992",
+  "title": "Hypercovers with sieves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/417992",
+  "module": "OMAStatements.S_mo_417992",
+  "file": "statements/mo-417992.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-417992.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a covering family $\\{Y_i \\to X\\}$ and the induced sieve $R \\subseteq X$, the subpresheaf of all maps to $X$ that factor through some $Y_i$. The family gives me an induced Cech nerve $C_\\bullet$ with $C_n = \\bigsqcup Y_{i_1} \\times_X \\cdots \\times_X Y_{i_n}$. One could instead refine this by choosing any cover of the intersection $D_1 \\to \\bigsqcup Y_i \\times_X Y_j$ and then iteratively picking a cover of the coskeleton of the piece of $D_\\bullet$ constructed so far to get a hypercover.\n\nI want to do the same thing with sieves. I have an actual application in mind -- a functor that is compatible with injections but not surjections. The naive guess doesn't seem to work: $R \\times_X R = R$, so a cover is just another sieve $D_1 \\subseteq R$ that also covers $X$. The goal is to compute cohomology by taking the limit of cohomology of the hypercovers as in Verdier's hypercovering theorem.\n\nSince hypercovers modify the fiber products $Y_i \\times_X Y_j$, maybe the right thing to do is to let $R$ no longer be a presheaf. Rather than demand $Y_i \\times_X Y_j$ is in $R$, the cover $D_1$ would be in $R$. The condition ``if $S \\to T$ and $T \\in R$, then $S$ is covered by objects of …",
+  "lean": "theorem main :\n    (∀ (C : SmallCat) (X : C.Obj) (R : Sieve C X),\n      IsPullback (sieveIncl R) (sieveIncl R) (sieveFst R) (sieveSnd R) ∧\n      pshComp (sieveDiag R) (sieveFst R) = pshId (sieveToPSh R) ∧\n      pshComp (sieveFst R) (sieveDiag R) = pshId (sieveFiberProd R)) ∧\n    (∀ (C : SmallCat) (J : GrothendieckTopology C) (X : C.Obj) (R D1 : Sieve C X),\n      J.Covers X R → SieveSub D1 R →\n      ((∀ (U : C.Obj) (f : C.Hom U X), R.mem U f → J.Covers U (pullbackSieve D1 f)) ↔\n        J.Covers X D1)) ∧\n    (∀ (C : SmallCat) (J : GrothendieckTopology C) (F : Presheaf C) (X : C.Obj)\n      (K : PreHypercover C X),\n      IsSheaf J F → IsSieveHypercover J K →\n      Function.Injective (hyperRes F K) ∧\n      Function.Bijective (forgetRefinement F K) ∧\n      (Function.Bijective (hyperRes F K) ↔ Function.Bijective (hyperRes F (cechNerve K)))) ∧\n    (∀ (C : SmallCat) (J : GrothendieckTopology C) (F : Presheaf C) (X : C.Obj)\n      (R : Sieve C X) (D1 : Presheaf C) (d0 d1 : PShHom D1 (sieveToPSh R))\n      (heq : ∀ (U : C.Obj) (z : D1.val U), (d0.app U z).1 = (d1.app U z).1),\n      let K : PreHypercover C X := ⟨sieveToPSh R, sieveIncl R, D1, d0, d1, heq⟩\n      IsSheaf J F → IsSieveHypercover J K →\n      Function.Bijective (hyperRes F K)) ∧\n    (∀ (C : SmallCat) (J : GrothendieckTopology C) (X : C.Obj) (R : MapFamily C X),\n      IsLocalCoverFamily J R → IsSieveHypercover J (herrHypercover R)) ∧\n    ((¬ ∀ (U V : Open2) (f : Open2Cat.Hom U Open2.full) (g : Open2Cat.Hom V U),\n        herrCoverFull U f → herrCoverFull V (Open2Cat.comp g f)) ∧\n      IsLocalCoverFamily open2Top herrCoverFull ∧\n      IsSheaf open2Top natLocConst ∧\n      Function.Bijective (hyperRes natLocConst (herrHypercover herrCoverFull)) ∧\n      ¬ Function.Bijective (hyperRes badPresheaf (herrHypercover herrCoverFull)) ∧\n      ¬ IsSheaf open2Top badPresheaf ∧\n      ¬ IsLocalCoverFamily open2Top badCoverFull ∧\n      ¬ Function.Injective (hyperRes natLocConst (herrHypercover badCoverFull)))",
+  "solution": {
+    "problem_id": "mo-417992",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242416",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T12:55:48.542766+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:05:57Z"
+}

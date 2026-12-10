@@ -1,0 +1,36 @@
+{
+  "id": "mo-488374",
+  "title": "Theories ambivalent to formula complexity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/488374",
+  "module": "OMAStatements.S_mo_488374",
+  "file": "statements/mo-488374.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488374.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A common aspect of mathematical reasoning that formal proof environments can struggle to capture is the way mathematicians often work without paying any attention to the underlying formal language -- specifically ignoring the distinctions between formula, relations and terms.\n\nBut this seems to be a feature that only certain theories have. If we replace full comprehension by $\\Delta^1_1$-Comprehension all the sudden we can't be ambivalent about the distinctions between terms, relations and other formula. But all the natural theories we usually work in seem to be ambivalent to the exact form and complexity of formulas.\n\nIs there a name for this kind of ambivalence? Are there any papers on this? Formally I mean something like we don't change what is proved (in the original language) by adding a new relation symbol $R$ to the language and the axiom $(\\forall x,y,z)(\\phi(x,y,z) \\iff R(x,y,z))$ -- and maybe something similar for skolem functions given unique existence.\n\nSo extension by definition is a good start but I want the theory to be ambivalent between formula in the extended language and in the original language, i.e., comprehension works equally well in the new language with …",
+  "lean": "theorem main :\n    ((∀ φ₀ ψ : ExtForm, IsBase φ₀ → IsBase (elimDef φ₀ ψ)) ∧\n      (∀ φ₀ ψ : ExtForm, IsBase ψ → elimDef φ₀ ψ = ψ) ∧\n      (∀ φ₀ ψ : ExtForm, IsBase φ₀ → elimDef φ₀ (elimDef φ₀ ψ) = elimDef φ₀ ψ) ∧\n      (∀ φ₀ ψ : ExtForm, qRank (elimDef φ₀ ψ) ≤ qRank ψ + qRank φ₀)) ∧\n    (IsAmbivalent FullComp ∧ ∀ k : Nat, ¬ IsAmbivalent (BoundedComp k)) ∧\n    (∀ (Admissible : ExtForm → Prop) (φ₀ : ExtForm),\n      IsAmbivalent Admissible → IsBase φ₀ → IsConservativeExt Admissible φ₀) ∧\n    ((BaseProv FullComp MetaSent.taut ∧ ¬ BaseProv FullComp MetaSent.bot ∧\n        ¬ ExtProv FullComp (iterQuant 1 (ExtForm.atom 0)) MetaSent.bot ∧\n        IsConservativeExt FullComp (iterQuant 1 (ExtForm.atom 0))) ∧\n      (∀ k : Nat,\n        BaseProv (BoundedComp k) MetaSent.taut ∧\n        ¬ BaseProv (BoundedComp k) MetaSent.bot ∧\n        IsBaseSent (MetaSent.comp (iterQuant (k + 1) (ExtForm.atom 0))) ∧\n        ExtProv (BoundedComp k) (iterQuant (k + 1) (ExtForm.atom 0))\n          (MetaSent.comp (iterQuant (k + 1) (ExtForm.atom 0))) ∧\n        ¬ BaseProv (BoundedComp k)\n          (MetaSent.comp (iterQuant (k + 1) (ExtForm.atom 0))) ∧\n        ¬ IsConservativeExt (BoundedComp k) (iterQuant (k + 1) (ExtForm.atom 0))))",
+  "solution": {
+    "problem_id": "mo-488374",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "deepseek/deepseek-v4.1-flash",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242415",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:55:46.573826+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:04Z"
+}

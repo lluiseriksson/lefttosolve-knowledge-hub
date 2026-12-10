@@ -1,0 +1,36 @@
+{
+  "id": "mo-352830",
+  "title": "Characterizing the left / right classes of (weak) factorization systems in locally presentable categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/352830",
+  "module": "OMAStatements.S_mo_352830",
+  "file": "statements/mo-352830.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352830.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal M \\subseteq Mor(\\mathcal C)$ be a class of morphisms in a locally presentable category.\n\n• It's well-known that $\\mathcal M$ is the left half of an accessible orthogonal factorization system iff $\\mathcal M$ is accessible (as a full subcategory of the morphism category $\\mathcal C^{[1]}$), and is closed under colimits in $\\mathcal C^{[1]}$, cobase-change, composition, and isomorphisms.\n\n• Analogously (though perhaps this is less well-known), $\\mathcal M$ is the right class of an accessible orthogonal factorization system iff it is accessible and accessibly-embedded in $\\mathcal C^{[1]}$, and closed under limits in $\\mathcal C^{[1]}$, base-change, composition, and isomorphisms. The proof of course is not dual -- one observes that under these conditions, $\\mathcal M$ is accessibly-reflective in $\\mathcal C^{[1]}$, shows that one leg of each unit map must be an isomorphism, so that the reflector provides factorizations, and then verifies a few things.\n\nIn the case of weak factorization systems (wfs), the situation can't be quite so simple. For one thing, not all accessible wfs on a locally presentable category are cofibrantly-generated, so any \"small generation\" …",
+  "lean": "theorem main :\n    (∀ (C : SmallCat) (S : MorClass C),\n      RightClosed (RLP S) ∧ RightClosed (ROrth S) ∧\n      LeftClosed (LLP S) ∧ LeftClosed (LOrth S)) ∧\n    (∀ (C : SmallCat) (M : MorClass C),\n      RightClosed M →\n      HasMPullbacks M →\n      (∀ {X Y : C.Obj} (f : C.Hom X Y),\n        ∃ (E : C.Obj) (l : C.Hom X E) (r : C.Hom E Y), IsCodomainReflection M f l r) →\n      IsOFS (LOrth M) M) ∧\n    ((∃ (C : SmallCat) (L R : MorClass C)\n        (X1 Y1 X2 Y2 X3 Y3 : C.Obj)\n        (fL : C.Hom X1 Y1) (fR : C.Hom X2 Y2) (fMid : C.Hom X3 Y3),\n      IsOFS L R ∧ IsWFS L R ∧\n      (L fL ∧ ¬ R fL) ∧ (R fR ∧ ¬ L fR) ∧ (¬ L fMid ∧ ¬ R fMid)) ∧\n     (∃ (C : SmallCat) (M_bad : MorClass C),\n      (∀ {X Y : C.Obj} (f : C.Hom X Y), IsIso f → M_bad f) ∧\n      (∀ L : MorClass C, ¬ IsWFS L M_bad) ∧\n      (∀ L : MorClass C, ¬ IsOFS L M_bad)))",
+  "solution": {
+    "problem_id": "mo-352830",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242385",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:55:41.851872+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:06:14Z"
+}
