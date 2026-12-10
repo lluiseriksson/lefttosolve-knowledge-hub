@@ -1,0 +1,36 @@
+{
+  "id": "wp-rendezvous-problem",
+  "title": "Rendezvous problem",
+  "source": "Wikipedia list (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Game Theory & Economics"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 80,
+  "points": 96,
+  "ref": "https://en.wikipedia.org/wiki/Rendezvous_problem",
+  "module": "OMAStatements.S_wp_rendezvous_problem",
+  "file": "statements/wp-rendezvous-problem.lean",
+  "line": 0,
+  "proofFile": "proofs/wp-rendezvous-problem.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main : rendezvousValue = cohatoExpectedTime",
+  "solution": {
+    "problem_id": "wp-rendezvous-problem",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239305",
+    "points": 96,
+    "contributors": null,
+    "created_at": "2026-12-10T03:09:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:19:56Z"
+}

@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-10T03:08:56Z` (Cycle #560).
+Updated `2026-12-10T03:20:55Z` (Cycle #561).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -20,6 +20,8 @@ Updated `2026-12-10T03:08:56Z` (Cycle #560).
   - Open step: `Erdos1053.erdos_1053.R1.H2`
 - **`mo-294407`** (1 open steps remaining; repos: coding-discrete-information-geometry, convex-body-affine-volume-geometry, ym-d4-all-lengths-zero-straddling-osrp, affine-subspace-conic-nonsquare, affine-subspace-exact-q8, affine-subspace-factor1-rigidity)
   - Open step: `mo-294407.R1.H2`
+- **`oeis-a335315`** (1 open steps remaining; repos: erdos-1-sum-distinct-n9, jsp-000853-set-mappings, respaldo-riemann-prime-resolvent, turan-power-sum-c42, erdos-1033-triangle-degree-sum, direct-sum-spectral-fanout-memory-v2)
+  - Open step: `oeis-a335315.R1.H2`
 - **`arxiv-2402.02199`** (1 open steps remaining; repos: erdos128-matching-intersection, kneser-xor-power-cliques, eulerian-bipartite-c4-packing, iterated-sum-product-dimension-v2, plucker-grassmannian-exterior-square-two-qubit-magic, erdos-222-two-squares-gap-barriers)
   - Open step: `arxiv-2402.02199.R1.H2`
 - **`Homogeneous.monolithicSpace_exists_nhds_generated_countable`** (1 open steps remaining; repos: ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4, ym-sharp-free-circular-lsi-compact-groups, d4-ym-topological-admissibility, d4-ym-topological-charge-bpst-instanton-and-susceptibility, tuza-general-mad-249-35)
@@ -62,26 +64,24 @@ Updated `2026-12-10T03:08:56Z` (Cycle #560).
   - Open step: `Green4.large_green_4.R2.H2`
 - **`erdos-870`** (1 open steps remaining; repos: erdos-107-happy-ending-chirotope-barriers, jsp-000853-set-mappings, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-1053-multiperfect-smoothness-barriers, erdos-1056-factorial-congruences)
   - Open step: `erdos-870.R1.H2`
-- **`mo-119134`** (1 open steps remaining; repos: affine-subspace-even-quadratic, grid-nogo-combinatorial-certificates-v2, iterated-sum-product-dimension-v2, jsp-000912-divisor-ratio-sum, sharp-costs-semigroups-forgotten-order-v2, bessel-ratio-riccati-hierarchy-v3)
-  - Open step: `mo-119134.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos107.erdos_107`**: `260` steps solved in last 24h (`429` total solved steps)
-- **`Erdos1052.erdos_1052`**: `129` steps solved in last 24h (`4370` total solved steps)
-- **`mo-234062`**: `97` steps solved in last 24h (`104` total solved steps)
-- **`RamseyNumbers.ramsey_number_four_five`**: `58` steps solved in last 24h (`200` total solved steps)
+- **`Erdos107.erdos_107`**: `265` steps solved in last 24h (`439` total solved steps)
+- **`Erdos1052.erdos_1052`**: `125` steps solved in last 24h (`4370` total solved steps)
+- **`mo-234062`**: `96` steps solved in last 24h (`104` total solved steps)
+- **`RamseyNumbers.ramsey_number_four_five`**: `57` steps solved in last 24h (`200` total solved steps)
 - **`Green14.W_3_15`**: `37` steps solved in last 24h (`120` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `33` steps solved in last 24h (`378` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `28` steps solved in last 24h (`85` total solved steps)
-- **`Erdos101.erdos_101`**: `25` steps solved in last 24h (`1386` total solved steps)
+- **`Erdos101.erdos_101`**: `26` steps solved in last 24h (`1387` total solved steps)
 - **`Erdos396.erdos_396`**: `23` steps solved in last 24h (`1062` total solved steps)
 - **`Erdos19.erdos_19`**: `22` steps solved in last 24h (`65` total solved steps)
-- **`mo-264127`**: `22` steps solved in last 24h (`37` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `16` steps solved in last 24h (`199` total solved steps)
 - **`Erdos114.erdos_114`**: `15` steps solved in last 24h (`26` total solved steps)
 - **`oeis-a381616`**: `11` steps solved in last 24h (`15` total solved steps)
 - **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `10` steps solved in last 24h (`94` total solved steps)
+- **`mo-264127`**: `9` steps solved in last 24h (`37` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `8` steps solved in last 24h (`1017` total solved steps)
 - **`Erdos1160.erdos_1160.variants.sum`**: `8` steps solved in last 24h (`200` total solved steps)
 - **`Erdos1135.erdos_1135`**: `8` steps solved in last 24h (`47` total solved steps)
@@ -89,10 +89,10 @@ Updated `2026-12-10T03:08:56Z` (Cycle #560).
 - **`oeis-a263979`**: `7` steps solved in last 24h (`46` total solved steps)
 - **`Erdos128.erdos_128`**: `7` steps solved in last 24h (`32` total solved steps)
 - **`erdos-132`**: `7` steps solved in last 24h (`23` total solved steps)
-- **`oeis-a059958`**: `6` steps solved in last 24h (`7` total solved steps)
 - **`oeis-a376118`**: `6` steps solved in last 24h (`13` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `6` steps solved in last 24h (`64` total solved steps)
 - **`Erdos1182.erdos_1182.variants.small_values`**: `5` steps solved in last 24h (`21` total solved steps)
+- **`oeis-a059958`**: `5` steps solved in last 24h (`7` total solved steps)
 - **`oeis-a007374`**: `5` steps solved in last 24h (`7` total solved steps)
 - **`mo-433746`**: `5` steps solved in last 24h (`5` total solved steps)
 - **`oeis-a350400`**: `5` steps solved in last 24h (`9` total solved steps)

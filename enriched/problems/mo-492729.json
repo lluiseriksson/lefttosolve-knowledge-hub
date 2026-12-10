@@ -1,0 +1,37 @@
+{
+  "id": "mo-492729",
+  "title": "Size of smooth maps with differential in a given subgroup of GL",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/492729",
+  "module": "OMAStatements.S_mo_492729",
+  "file": "statements/mo-492729.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492729.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\def\\RR{\\mathbb{R}}$Let $G$ be a connected Lie subgroup of $GL_n(\\RR)$. Then we can think about smooth maps $f:U \\to V$ from one open set $U \\subset \\RR^n$ to $V \\subset \\RR^n$, such that $Df \\in G$ everywhere in $U$. It seems to me that, for different $G$, we get very different behavior:\n\n• If $G$ is $SO_n$, this is isometries. An isometry is determined by its first order derivatives. If $G$ is $\\RR_{>0} SO_n$ for $n \\geq 3$, this is conformal maps and, by a theorem of Louisville, a conformal map in dimension $\\geq 3$ is determined by its first and second derivatives.\n\n• If $G$ is $\\RR_{>0} SO_2$, we are dealing with conformal maps in dimension $2$. No finite number of derivatives determines a conformal map in dimension $2$, but we do have analytic continuation -- a conformal map in dimension $2$ is determined by its Taylor series at every point. The same also works for $\\text{GL}_m(\\mathbb{C})$ inside $\\text{GL}_{2m}(\\mathbb{R})$.\n\n• If $G = GL_n$, then we have all local diffeomorphisms and, due to the existence of bump functions, even the full Taylor series of a local diffeomorphism doesn't determine it. I believe the same thing is true for $SL_n$ and $SP_{2m}$ (volume …",
+  "lean": "theorem main :\n    (∀ (ι : Type) [Fintype ι] [DecidableEq ι] (G : Subgroup (GL ι ℝ)) (u w : ι → ℝ),\n      u ≠ 0 → w ≠ 0 →\n      (∀ t : ℝ, ∃ g ∈ G, (g : Matrix ι ι ℝ) = NormedSpace.exp (t • Matrix.vecMulVec u w)) →\n      ∀ U : Set (ι → ℝ), IsOpen U → ∀ p ∈ U,\n        ∃ f : (ι → ℝ) → ι → ℝ, ContDiff ℝ ∞ f ∧\n          (∀ x, ∃ g ∈ G, (g : Matrix ι ι ℝ) = jac f x) ∧\n          f =ᶠ[𝓝 p] id ∧\n          (∀ k : ℕ, iteratedFDeriv ℝ k f p = iteratedFDeriv ℝ k id p) ∧\n          ∃ x ∈ U, f x ≠ x) ∧\n    (∀ (ι : Type) [Fintype ι] [DecidableEq ι], 2 ≤ Fintype.card ι →\n      ∀ U : Set (ι → ℝ), IsOpen U → ∀ p ∈ U,\n        ∃ f : (ι → ℝ) → ι → ℝ, ContDiff ℝ ∞ f ∧\n          (∀ x, (jac f x).det = 1) ∧\n          f =ᶠ[𝓝 p] id ∧\n          (∀ k : ℕ, iteratedFDeriv ℝ k f p = iteratedFDeriv ℝ k id p) ∧\n          ∃ x ∈ U, f x ≠ x) ∧\n    (∀ (l : Type) [Fintype l] [DecidableEq l] [Nonempty l],\n      ∀ U : Set (l ⊕ l → ℝ), IsOpen U → ∀ p ∈ U,\n        ∃ f : (l ⊕ l → ℝ) → l ⊕ l → ℝ, ContDiff ℝ ∞ f ∧\n          (∀ x, jac f x ∈ Matrix.symplecticGroup l ℝ) ∧\n          f =ᶠ[𝓝 p] id ∧\n          (∀ k : ℕ, iteratedFDeriv ℝ k f p = iteratedFDeriv ℝ k id p) ∧\n          ∃ x ∈ U, f x ≠ x)",
+  "solution": {
+    "problem_id": "mo-492729",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237742",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:34:18.34414+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:19:29Z"
+}

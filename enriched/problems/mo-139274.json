@@ -1,0 +1,37 @@
+{
+  "id": "mo-139274",
+  "title": "Generalized flag complex?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/139274",
+  "module": "OMAStatements.S_mo_139274",
+  "file": "statements/mo-139274.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-139274.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume we glue an $n$-dimensional simplicial complex $K$\nfrom copies of an $n$-simplex $\\Delta$ with fixed spherical metric.\nWe may think that $\\Delta$ has colored vertices\nand we glue so that the colors match.\n\nIf $\\Delta$ is right angled then $K$ forms a $\\mathrm{CAT}(1)$ space\nif and only if $K$ is flag; (i.e., $K$ and all its links have no triangles).\n\n Is there a similar condition (if and/or only if) in the case if $\\Delta$ is a spherical Coxeter simplex? (say for the quotient $\\Delta=\\mathbb S^{n}/S_{n+2}$)\n\nComments.\n\n• It is easy to make a similar condition if $\\Delta$ is 1-dimensional. After that you can get an iff condition for the joints of finite number of 1-simplexes. Note that right-angles simples is joint of finite number of 0-dimensional simplexes, so this is a bit more general and the proof is almost identical.\n\n• At the moment I do not see a condition for the spherical triangle with angles $\\tfrac\\pi2$, $\\tfrac\\pi3$ and $\\tfrac\\pi3$, which is $\\mathbb S^{2}/S_4$. This should be something like this: \"no quadrilateral for the vertices with angle $\\tfrac\\pi3$ and yet something\". The \"no quadrilateral\" condition guarantees* that $K$ is locally $\\mathrm{CAT}(1)$ and …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 2 ≤ n →\n      ¬ ∃ (F : Set (FinColoredComplex n)),\n        ∀ K : FinColoredComplex n, K.IsPure →\n          (IsCAT1 K ↔ ∀ H ∈ F, ¬ HasInducedSubcomplex K H)",
+  "solution": {
+    "problem_id": "mo-139274",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238268",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T01:08:40.257859+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:19:42Z"
+}

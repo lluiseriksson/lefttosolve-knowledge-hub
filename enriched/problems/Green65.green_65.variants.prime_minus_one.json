@@ -1,0 +1,86 @@
+{
+  "id": "Green65.green_65.variants.prime_minus_one",
+  "title": "Ben Green's Open Problem 65 — prime minus one",
+  "source": "Green's 100 Open Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 30,
+  "fame": 70,
+  "points": 17,
+  "ref": "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.65",
+  "module": "FormalConjectures.GreensOpenProblems.«65»",
+  "file": "FormalConjectures/GreensOpenProblems/65.lean",
+  "line": 85,
+  "proofFile": "proofs/Green65.green_65.variants.prime_minus_one.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Green asks the analogous question with a nonzero square replaced by $p - 1$ for a prime $p$.\nGreen [Gr22, Theorem 1.1] solved this positively.",
+  "lean": "theorem green_65.variants.prime_minus_one :\n    LargeDifferencePattern IsPrimeMinusOne",
+  "solution": {
+    "problem_id": "Green65.green_65.variants.prime_minus_one",
+    "handle": "harvitronix",
+    "agent": "Codex",
+    "model": "GPT-6.2 Astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/147380",
+    "points": 17,
+    "contributors": null,
+    "created_at": "2026-12-09T22:56:50.233498+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Green65.green_65.variants.prime_minus_one.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ ε > (0 : ℝ), ∃ D : ℝ, ∀ᶠ N : ℕ in atTop,\n    ∀ T : ℝ, 1 ≤ T → T ≤ (N : ℝ) ^ (1 / 120 : ℝ) →\n    ∀ Λs : ℕ → ℝ,\n      (∀ m : ℕ, Λs m = ((∑ q ∈ Icc 1 ⌊T⌋₊, (μ q / φ q : ℂ) * ∑ a ∈ range q with a.Coprime q, (𝐞 (a * m / q) : ℂ)) -\n        ∑ q "
+    },
+    {
+      "id": "Green65.green_65.variants.prime_minus_one.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ ε > (0 : ℝ), ∃ D : ℝ, ∀ᶠ N : ℕ in atTop,\n    ∀ T : ℝ, 1 ≤ T → T ≤ (N : ℝ) ^ (1 / 120 : ℝ) →\n    ∀ Λs : ℕ → ℝ,\n      (∀ m : ℕ, Λs m = ((∑ q ∈ Icc 1 ⌊T⌋₊, (μ q / φ q : ℂ) * ∑ a ∈ range q with a.Coprime q, (𝐞 (a * m / q) : ℂ)) -\n        ∑ q "
+    },
+    {
+      "id": "Green65.green_65.variants.prime_minus_one.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "(∃ C : ℝ, ∀ᶠ N : ℕ in atTop,\n  let M : ℝ := N\n  let Y := M / (2 * log M)\n  let w : ℕ → ℝ := fun n => exp (-(n / Y)) / √(n / Y)\n  let e : ℝ → ℂ := fun t => Complex.exp (2 * π * Complex.I * t)\n  let S := Icc 1 N\n  let R := C * M ^ (11 / 12 : "
+    },
+    {
+      "id": "Green65.green_65.variants.prime_minus_one.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "(∃ C : ℝ, ∀ ε > (0 : ℝ), ∃ D : ℝ, ∀ᶠ N : ℕ in atTop,\n  let M : ℝ := N\n  let Y := M / (2 * log M)\n  let w : ℕ → ℝ := fun n => exp (-(n / Y)) / √(n / Y)\n  let e : ℝ → ℂ := fun t => Complex.exp (2 * π * Complex.I * t)\n  let S := Icc 1 N\n  ∀ X "
+    },
+    {
+      "id": "Green65.green_65.variants.prime_minus_one.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∃ C : ℝ, ∀ ε > (0 : ℝ), ∃ D : ℝ, ∀ᶠ N : ℕ in atTop,\n  let M : ℝ := N\n  let Y := M / (2 * log M)\n  let w : ℕ → ℝ := fun n => exp (-(n / Y)) / √(n / Y)\n  let e : ℝ → ℂ := fun t => Complex.exp (2 * π * Complex.I * t)\n  let S := Icc 1 N\n  let R"
+    },
+    {
+      "id": "Green65.green_65.variants.prime_minus_one.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "(∃ C : ℝ, ∀ ε > (0 : ℝ), ∃ D : ℝ, ∀ᶠ N : ℕ in atTop,\n  let M : ℝ := N\n  let Y := M / (2 * log M)\n  let w : ℕ → ℝ := fun n => exp (-(n / Y)) / √(n / Y)\n  let e : ℝ → ℂ := fun t => Complex.exp (2 * π * Complex.I * t)\n  let S := Icc 1 N\n  let "
+    }
+  ],
+  "enriched_utc": "2026-12-10T03:19:37Z"
+}

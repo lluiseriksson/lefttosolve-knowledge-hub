@@ -1,0 +1,37 @@
+{
+  "id": "mo-430311",
+  "title": "Converse theorem for zeta universality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/430311",
+  "module": "OMAStatements.S_mo_430311",
+  "file": "statements/mo-430311.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-430311.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Voronin's Universality Theorem for $\\zeta(s)$ is that the zeta function can uniformly approximate any non-vanishing holomorphic function to any degree of accuracy in the right-half of the critical strip. Precisely, suppose $h(s)$ is a non-vanishing holomorphic function defined on a open set $U$ in the right-half of the critical strip such that the complement of $U$ is connected. Then for any $\\epsilon > 0$ there exists a $t \\ge 0$ such that\n\n$$\\max_{s \\in U}|\\zeta(s+it)-h(s)| < \\epsilon.$$\n\nIt is also known that the lower density for the set of such values of $t$ is positive. There is also an analogous universality theorem for Dirichlet $L$-series $L(s,\\chi)$, some Hecke $L$-series (also joint universality), and for some Dekekind zeta functions. The Davenport Heilbronn function\n\n$$f(s) = 1+\\frac{\\xi}{2^{s}}+\\frac{\\xi}{3^{s}}-\\frac{1}{4^{s}}+\\frac{0}{5^{s}}+\\cdots$$\n\nwhich is a Dirichlet series with period $5$ also satisfies universality (but in the strong sense by approximating functions with zeros). In all of these cases, the underlying function is defined by a Dirichlet series in the right-half plane. I'm curious if there has been any investigation towards a converse theorem for …",
+  "lean": "theorem main :\n    (∀ f g : ℂ → ℂ, Universal f → TendsToZeroInStrip g → Universal (f + g)) ∧\n    TendsToZeroInStrip (fun z => 1 / (z ^ 2 + 1))",
+  "solution": {
+    "problem_id": "mo-430311",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/38416#proofs/mo-430311.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:37:24.04261+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:19:25Z"
+}

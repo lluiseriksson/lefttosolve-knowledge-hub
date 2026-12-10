@@ -1,0 +1,37 @@
+{
+  "id": "mo-295723",
+  "title": "Forcing $A_1x,\\dotsc,A_Kx$ to lie in a proper subspace",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/295723",
+  "module": "OMAStatements.S_mo_295723",
+  "file": "statements/mo-295723.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-295723.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(This is a re-worked version of a question I asked several days ago.)\n\nLet $J$ be the all-one matrix with $m$ rows and $n$ columns, and suppose that $J=A_1+\\dotsb+A_K$ is a decomposition of $J$ into a sum of zero-one matrices, each one having at most one element equal to $1$ in every row and in every column (forcing $K\\ge\\max\\{m,n\\}$). Must there exist a non-zero vector $x\\in\\mathbb C^n$ such that $A_1x,\\dotsc,A_Kx$ all lie in a proper subspace of $\\mathbb C^m$? (Notice that this is equivalent to the existence of non-zero $x\\in\\mathbb C^n$ and $y\\in\\mathbb C^m$ such that $y^tA_1x=\\dotsb=y^tA_Kx=0$, so that $m$ and $n$ enter symmetrically the problem.)\n\nThe answer depends on $K$. If $K=\\max\\{m,n\\}$, then assuming $m\\le n$ for definitness, each matrix $A_i$ contains exactly one non-zero element in every row, and one can take $x=(1,\\dotsc,1)$. If $K=m+n-1$, then $x\\in\\mathbb C^n$ with the property in question may fail to exist, though this is less immediate to see. \n\nIf some value of $K$ works, then so does any smaller value, by further decomposing the matrices $A_i$. Thus, the problem exhibits a threshold behavior. Is $m+n-2$ the threshold?\n\n Is it true that if $J=A_1+\\dotsb+A_K$ …",
+  "lean": "theorem main :\n    ∀ (m n K : ℕ), 0 < m → 0 < n → K + 2 = m + n →\n      ∀ A : Fin K → Matrix (Fin m) (Fin n) ℂ,\n        (∀ k i j, A k i j = 0 ∨ A k i j = 1) →\n        (∀ k i j j', A k i j = 1 → A k i j' = 1 → j = j') →\n        (∀ k i i' j, A k i j = 1 → A k i' j = 1 → i = i') →\n        (∀ i j, (∑ k, A k i j) = 1) →\n        ∃ (x : Fin n → ℂ) (y : Fin m → ℂ),\n          x ≠ 0 ∧ y ≠ 0 ∧ ∀ k, dotProduct y ((A k).mulVec x) = 0",
+  "solution": {
+    "problem_id": "mo-295723",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237652",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T23:19:41.36179+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:19:49Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-476650",
+  "title": "The diagonal operators and unconditionality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/476650",
+  "module": "OMAStatements.S_mo_476650",
+  "file": "statements/mo-476650.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476650.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following is well-known:\n\nTheorem: Let $X$ be a Banach space with an unconditional basis $(e_n)_n$.\nThen the space of the diagonal operators with respect the basis $(e_n)_n$ endowed with\nthe operator norm is isomorphic to $l_{\\infty}(\\mathbb{N})$.\n\nThe proof of the theorem is an easy consequence of the unconditionality of $(e_n)_n$. In fact the following holds:\n\nFor every unconditional basis $(e_n)_n$ there exists $ M \\ge 1$ such that for every $(a_n)_n$, $(b_n)_n$ real sequences, we have,\n\n$$\\Big\\|\\sum_{n}b_na_ne_n \\Big\\| \\leq M \\sup_n |b_n| \\Big\\|\\sum_na_ne_n\\Big\\|$$\n\nand this yields the result.\n\nThis naturally leads to the following question:\n\nQuestion 1: Let $X$ be a Banach space with a Schauder basis $(e_n)_n$ such that the space of the diagonal operators is isomorphic to $l_{\\infty}(\\mathbb{N})$. Is the basis then unconditional?\n\nThe following could be easier to answer:\n\nQuestion 2: Under the assumptions of Question 1 does there exist an unconditional subsequence of $(e_n)_n$?",
+  "lean": "theorem main :\n    ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]\n      (b : SchauderBasis ℝ X),\n      Nonempty (diagonal b ≃L[ℝ] lp (fun _ : ℕ => ℝ) ⊤) →\n        ∀ x : X, HasSum (fun n : ℕ => b.coord n x • b n) x",
+  "solution": {
+    "problem_id": "mo-476650",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237322",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:04:03.601605+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:19:31Z"
+}

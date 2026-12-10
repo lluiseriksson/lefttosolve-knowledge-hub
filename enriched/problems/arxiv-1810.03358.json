@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1810.03358",
+  "title": "Algorithms for local optimization of OPLS energy for large protein structures",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1810.03358",
+  "module": "OMAStatements.S_arxiv_1810_03358",
+  "file": "statements/arxiv-1810.03358.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1810.03358.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "But for the large molecules ($10^4$ atoms and more) this is still an open problem.\n\nMany problems arise in computational biology can be reduced to the minimization of energy function, that determines on the geometry of considered molecule. The solution of this problem allows in particular to solve folding and docking problems in structural biology. For the small molecules this problem is well solved. But for the large molecules ($10^4$ atoms and more) this is still an open problem. In this work we consider energy minimization problem (OPLS force field) for the large molecules but with good enough initial (starting) point. In the paper one can find a biological explanation of this assumption. Due to this assumption we reduce the global optimization problem to the local one. We compare different methods: gradient-free methods, gradient type methods (gradient method, fast gradient method, conjugate gradients (CG), LBFGS), high-order (tensor) methods. We observe that the most convenient ones in GPU realization are fast gradient descent with special line-search and CG (Polak--Ribiere--Polyak), LBFGS (memory = 3 iteration). Finally, we demonstrate how all these method work on real data set provided by BIOCAD.",
+  "lean": "theorem main :\n    (∀ (ε σ α : ℝ), 0 < ε → 0 < σ →\n      (∃ M : ℝ, ∀ r : ℝ, 0 < r → M ≤ nonbondedPairEnergy ε σ α r) ∧\n      (∀ E_cap : ℝ, ∃ δ : ℝ, 0 < δ ∧\n        ∀ r : ℝ, 0 < r → nonbondedPairEnergy ε σ α r ≤ E_cap → δ ≤ r)) ∧\n    (∀ (N : ℕ) (bonds : List (BondTerm N)) (ε σ q : Fin N → ℝ) (C_cul : ℝ)\n      (auxEnergy : Conformation N → ℝ) (M_aux : ℝ),\n      (∀ b ∈ bonds, 0 ≤ b.K) →\n      (∀ i, 0 < ε i) →\n      (∀ i, 0 < σ i) →\n      (∀ x, M_aux ≤ auxEnergy x) →\n      (∃ E_min : ℝ, ∀ x : Conformation N, IsCollisionFree x →\n        E_min ≤ oplsEnergy bonds ε σ q C_cul auxEnergy x) ∧\n      (∀ E_cap : ℝ, ∃ δ : ℝ, 0 < δ ∧\n        ∀ x : Conformation N, IsCollisionFree x →\n          oplsEnergy bonds ε σ q C_cul auxEnergy x ≤ E_cap →\n          ∀ i j : Fin N, i ≠ j → δ ≤ ‖x i - x j‖)) ∧\n    (∀ (m : ℕ) (E : EuclideanSpace ℝ (Fin m) → ℝ) (L E_inf : ℝ)\n      (x₀ : EuclideanSpace ℝ (Fin m)),\n      0 < L →\n      Differentiable ℝ E →\n      (∀ x y, ‖gradRn E x - gradRn E y‖ ≤ L * ‖x - y‖) →\n      (∀ x, E_inf ≤ E x) →\n      (∀ t : ℕ,\n        E (gdStep E L (t + 1) x₀) ≤ E (gdStep E L t x₀) - (1 / (2 * L)) * ‖gradRn E (gdStep E L t x₀)‖ ^ 2) ∧\n      (∀ k : ℕ, 1 ≤ k →\n        ∃ t < k, ‖gradRn E (gdStep E L t x₀)‖ ^ 2 ≤ 2 * L * (E x₀ - E_inf) / (k : ℝ)))",
+  "solution": {
+    "problem_id": "arxiv-1810.03358",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238290",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T01:08:40.551853+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:19:39Z"
+}
