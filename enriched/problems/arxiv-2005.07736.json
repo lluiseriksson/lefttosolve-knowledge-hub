@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2005.07736",
+  "title": "Homology supported in Lagrangian submanifolds in mirror quintic threefolds",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2005.07736",
+  "module": "OMAStatements.S_arxiv_2005_07736",
+  "file": "statements/arxiv-2005.07736.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2005.07736.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the orbit in homology with coefficients in $\\mathbb{Z}$ can be determined by these orbits with coefficients in $\\mathbb{Z}_p$.\n\nIn this note we study homological cycles in the mirror quintic Calabi-Yau threefold which can be realized by special Lagrangian submanifolds. We have used Picard-Lefschetz theory to establish the monodromy action and to study the orbit of Lagrangian vanishing cycles. For many prime numbers $p$ we can compute the orbit modulo $p$. We conjecture that the orbit in homology with coefficients in $\\mathbb{Z}$ can be determined by these orbits with coefficients in $\\mathbb{Z}_p$.",
+  "lean": "theorem main :\n    (∀ p : ℕ, p.Prime → p ≠ 2 → p ≠ 3 → (M0 ^ p).map (Int.cast : ℤ → ZMod p) = 1) ∧\n    (M0 ^ 4).map (Int.cast : ℤ → ZMod 2) = 1 ∧\n    (M0 ^ 9).map (Int.cast : ℤ → ZMod 3) = 1 ∧\n    (∀ p : ℕ, p.Prime → (M1 ^ p).map (Int.cast : ℤ → ZMod p) = 1)",
+  "solution": {
+    "problem_id": "arxiv-2005.07736",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210745",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T16:53:22.759903+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:28:26Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-392503",
+  "title": "Norm of a Taylor approximation of a multivariate function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/392503",
+  "module": "OMAStatements.S_mo_392503",
+  "file": "statements/mo-392503.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392503.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a function $f:\\mathbb{R}^n\\to\\mathbb{R}^m$. My goal is to bound the first order Taylor approximation of $f$. Given $x,x'\\in\\mathbb{R}^n$ I have that\n\\begin{equation}\nf(x)-f(x')\\approx (x-x')^TDf(x')+(x-x')^THf(x')(x-x')+\\mathcal{O}\\left(\\left\\Vert x-x' \\right\\Vert^3\\right),\n\\end{equation}\nwhere $Df(x')$ and $Hf(x')$ define the Jacobian and Hessian w.r.t $x'$, respectively. Taking the 2-norm of each side we get\n\n\\begin{align}\n\\left\\Vert f(x)-f(x')-(x-x')^TDf(x')\\right\\Vert_2&\\leq \\left\\Vert(x-x')^THf(x')(x-x')\\right\\Vert_2\\\\\n&\\leq\\left\\Vert H f(x')\\right \\Vert_2\\left\\Vert x-x'\\right \\Vert^2_2 \\quad (\\text{operator norm}).\\\\\n&\\leq C \\left\\Vert x-x'\\right \\Vert^2_2\\\\\n\\end{align}\n\nMy goal is to bound (and find $C$) such that $\\left\\Vert Hf(x') \\right \\Vert_2\\leq C$. The confusion I have is that as $f:\\mathbb{R}^n\\to\\mathbb{R}^m$, the Jacobian and Hessian are both tensors. Is the correct approach to split $f=(f_1,f_2,\\dots,f_n)$ and take $n$ separate Taylor approximations of $f_j:\\mathbb{R}\\to \\mathbb{R}^m$ for $j=1:n$ and then we would have $\\left\\Vert Hf(x') \\right \\Vert_2^2=\\sum_{j=1}^n\\left\\Vert Hf_j(x') \\right\\Vert_2^2$ where $Hf_j(x')$ is the individual Hessian of $f_j$ at …",
+  "lean": "theorem main : ∀ {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]\n  [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]\n  (f : E → F) (x y : E) (M : ℝ), 0 ≤ M →\n  (∀ t ∈ Icc (0 : ℝ) 1, ContDiffAt ℝ 2 f (x + t • y)) →\n  (∀ t ∈ Icc (0 : ℝ) 1, ‖iteratedFDeriv ℝ 2 f (x + t • y)‖ ≤ M) →\n  ‖f (x + y) - f x - fderiv ℝ f x y‖ ≤ (M / 2) * ‖y‖ ^ 2",
+  "solution": {
+    "problem_id": "mo-392503",
+    "handle": "marcusbuffett",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/147240",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T07:12:07.620864+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:28:08Z"
+}

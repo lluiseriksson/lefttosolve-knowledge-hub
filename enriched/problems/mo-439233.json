@@ -1,0 +1,37 @@
+{
+  "id": "mo-439233",
+  "title": "Approximate versions of Segre's Theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/439233",
+  "module": "OMAStatements.S_mo_439233",
+  "file": "statements/mo-439233.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-439233.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider projective $2$-space over a finite field of odd prime characteristic $p$. We say a set of points, $A$, in this space is an arc if any line meets it in at most two points. We say that an arc is complete if it is not contained in a larger arc. It isn't hard to see an arc has size at most $p+1$.\n\nA well-known result of Segre states the following:\n\nAn arc of size $p+1$ is a conic\n\nHere a conic is basically an algebraic set defined by an equation of degree at most two.\nIt seems that having a robust structure theorem for arcs that are almost of maximal size might be helpful in studying certain questions in this setting. To my surprise, I recently learned that there might be some hope of this. Namely in 1990 Voloch proved the following remarkable relaxation of Segre's result\n\nAn arc of size $\\frac{44}{45} p +O(1)$ is contained within a conic.\n\nMy question is how much more robust can one get in terms of approximate versions. Here are some specific questions:\n\nWhat is the best known lower bound on the constant in Voloch's theorem. In other words, what is the largest known family of complete arcs that are not contained within a conic (in fields of prime order)?\n\nIt would be great …",
+  "lean": "theorem main : ∀ A : Finset (Fin 3 → ZMod 3), IsArc A → A.card ≤ 4",
+  "solution": {
+    "problem_id": "mo-439233",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207141",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:17:21.884849+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:28:36Z"
+}

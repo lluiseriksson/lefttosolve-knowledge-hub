@@ -1,0 +1,36 @@
+{
+  "id": "mo-475757",
+  "title": "Diagram 4.3.3.2, I, in \"Catégories Tannakiennes\" by S. Rivano",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/475757",
+  "module": "OMAStatements.S_mo_475757",
+  "file": "statements/mo-475757.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-475757.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\require{AMScd}\\DeclareMathOperator\\Hom{Hom}$In Catégories Tannakiennes by N. Saavedra, chapter I, diagram 4.3.3.2, he claims (as far as I can tell) that the following diagram commutes:\n$$\\begin{CD} F(X^{\\vee} \\otimes Y) @>>> F(\\underline{\\Hom}(X,Y))\\\\\n@AcAA @VF_{X,Y}VV\\\\\nF(X^{\\vee}) \\otimes F(Y)\\\\\n@VF_{X,\\mathbf{1}} \\otimes \\mathrm{id}VV @VVV\\\\\nF(X)^{\\vee} \\otimes F(Y) @>>> \\underline{\\Hom}(FX,FY)\n\\end{CD}$$\nHere, we assume that $F$ is a tensor functor between rigid tensor categories,\nwhere $F_{X,Y}$ is the induced map coming from $F(\\text{ev})$ (suppressing the natural isomorphism $c$ coming from $F$ as a tensor functor) under the natural isomorphism $\\Hom(F(\\underline{\\Hom}(X,Y)) \\otimes F(X),F(Y)) \\simeq \\Hom(F(\\underline{\\Hom}(X,Y)),\\underline{\\Hom}(FX,FY))$, and $F_{X,\\mathbf{1}}$ has the obvious interpretation from this.\n\nAs far as I can see (I don't know much French), N. Saavedra gives no explanation for the commutativity of this diagram. He later (5.2.2, I) shows that $F_{X,\\mathbf{1}}$ is an isomorphism, and since all the other maps in the diagram above are isomorphisms, it then easily follows from the commutativity of the above diagram that $F_{X,Y}$ is an …",
+  "lean": "theorem main :\n    ∀ (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C] [MonoidalClosed C]\n      (D : Type u₂) [Category.{v₂} D] [MonoidalCategory D] [MonoidalClosed D]\n      (F : C ⥤ D) [F.Monoidal] (X Y : C),\n      Functor.LaxMonoidal.μ F (X ⟶[C] 𝟙_ C) Y ≫ F.map (dualToHom X Y) ≫ homComparison F X Y =\n        dualComparison F X ▷ F.obj Y ≫ dualToHom (F.obj X) (F.obj Y)",
+  "solution": {
+    "problem_id": "mo-475757",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207620",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:49:36.809646+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:28:28Z"
+}

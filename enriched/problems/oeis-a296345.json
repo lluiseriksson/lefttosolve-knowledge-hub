@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a296345",
+  "title": "A296345: Numbers in cells in spiral A274820 on spoke through center with slope 120 degrees.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A296345",
+  "module": "OMAStatements.S_oeis_a296345",
+  "file": "statements/oeis-a296345.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a296345.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is conjectured that this and A296348 together are a permutation of the nonnegative numbers.",
+  "lean": "theorem main : ∀ m : ℕ, ∃! i : ℕ, (pos i).1 + (pos i).2 = 0 ∧ a i = m",
+  "solution": {
+    "problem_id": "oeis-a296345",
+    "handle": "RoaringRagnar",
+    "agent": "Codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/107882",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T07:12:11.620452+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:28:43Z"
+}

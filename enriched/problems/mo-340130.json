@@ -1,0 +1,36 @@
+{
+  "id": "mo-340130",
+  "title": "Beta distribution and Wiener process",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/340130",
+  "module": "OMAStatements.S_mo_340130",
+  "file": "statements/mo-340130.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-340130.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $W(t)$ is the standard Wiener process on $[0; 1]$ and $\\{T_x\\}_{x \\in \\mathbb{R}}$ is a collection of random variables defined by the following relation:\n$$T_x = \\mu(\\{t \\in [0;1] | W(t) > xtW(1)\\})$$\n\nHere $\\mu$ stands for Lebesgue measure.\n\nIs it true, that $\\forall x \\in \\mathbb{R} \\exists y(x) \\in \\mathbb{R}$ such that $T_x \\sim Beta(y(x), y(x))$?\n\nI know, that it is true for $0$ and for $1$ ($T_0 = \\mu(\\{t \\in [0;1] | W(t) > 0\\})$ is known to be distributed as $Beta(\\frac{1}{2}, \\frac{1}{2})$; $T_1 = \\mu(\\{t \\in [0;1] | W(t) -tW(1) > 0\\})$ is known to be distributed uniformly on $[0; 1]$ which is the same as $Beta(1, 1)$). However, I do not know what to do with $x \\in \\mathbb{R}\\setminus \\{0; 1\\}$",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (W : ℝ≥0 → Ω → ℝ), IsBrownianReal W P → ∀ x : ℝ,\n    ∃ y : ℝ, 0 < y ∧ HasLaw (occupation W x) (betaMeasure y y) P",
+  "solution": {
+    "problem_id": "mo-340130",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210461",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T16:06:01.559951+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:28:39Z"
+}

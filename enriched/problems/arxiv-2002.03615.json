@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2002.03615",
+  "title": "Automorphisms of compact Kähler manifolds with slow dynamics",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2002.03615",
+  "module": "OMAStatements.S_arxiv_2002_03615",
+  "file": "statements/arxiv-2002.03615.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2002.03615.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that this is true for any dimension.\n\nWe study the automorphisms of compact Kähler manifolds having slow dynamics. By adapting Gromov's classical argument, we give an upper bound on the polynomial entropy and study its possible values in dimensions $2$ and $3$. We prove that every automorphism with sublinear derivative growth is an isometry ; a counter-example is given in the $C^{\\infty}$ context, answering negatively a question of Artigue, Carrasco-Olivera and Monteverde on polynomial entropy. Finally, we classify minimal automorphisms in dimension $2$ and prove they exist only on tori. We conjecture that this is true for any dimension.",
+  "lean": "theorem main : ∀ {X : Type*} [MetricSpace X] [CompactSpace X] (f : X ≃ₜ X),\n    polynomialEntropyBelow f 1 →\n    ∀ ε : ℝ, 0 < ε → ∃ k : ℕ, 0 < k ∧ ∀ x : X,\n      ∃ j : ℕ, 0 < j ∧ j ≤ k ∧ dist x (f^[j] x) ≤ ε",
+  "solution": {
+    "problem_id": "arxiv-2002.03615",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207275",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-06T21:33:01.837606+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:28:13Z"
+}

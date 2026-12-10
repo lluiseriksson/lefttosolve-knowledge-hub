@@ -1,0 +1,37 @@
+{
+  "id": "mo-468401",
+  "title": "Estimating $p$th moment bound of error between small noise SDE and ODE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/468401",
+  "module": "OMAStatements.S_mo_468401",
+  "file": "statements/mo-468401.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-468401.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a $d$-dimensional standard Brownian motion $W$, and a locally Lipschitz function $b: \\mathbb{R}^d \\rightarrow \\mathbb{R}^d$, consider an SDE:\n\n$$dX_t^\\varepsilon = b(X_t) dt + \\varepsilon^t dW_t,\\quad\\text{where $0 < \\varepsilon < 1$.}$$\n\nLet's assume that this SDE satisfies the integrability criteria required for the well-posedness.\n\nAs $t \\rightarrow \\infty$, this SDE becomes an ODE:\n\n$$dX_t= b(X_t) dt.$$\n\nHow could we estimate the $p$th moment bound of error between $X_t^\\varepsilon$, and $X_t$ for $p \\geq 1$ for any $t > 0$?\n\nIf $b$ is globally Lipschitz, we can use the usual coupling method, and apply Gronwall's inequality. Even in this case, we get an estimate that depends on time, where the bounding coefficient blows up exponentially. So it would be a finite-time result.\n\nI have looked through potentially relevant post:\nSmall noise limits with irregular drift.\n\nBut such result is for bounded $b(X_t)$.\n\nI also have gone through this paper: \"ZERO NOISE LIMIT OF A STOCHASTIC DIFFERENTIAL\nEQUATION INVOLVING A LOCAL TIME\" by Kuwada and Matsumura, but their result is local in time, and is one-dimensional result.\n\nCould someone recommend some relevant literature on this?\n\nI …",
+  "lean": "theorem main : (∀ a t : ℝ, 0 < a → 0 ≤ t →\n    mse a t = (exp (2*t) - exp (-2*a*t)) / (2*(1+a))) ∧\n    (∀ a : ℝ, 0 < a → ∀ M : ℝ, 0 ≤ M → ∃ t : ℝ, 0 ≤ t ∧ M < mse a t) ∧\n    (∀ a : ℝ, 0 < a →\n      (exp 2 - 1) / (2*(1+a)) ≤ mse a 1 ∧ mse a 1 ≤ exp 2 / (2*(1+a)))",
+  "solution": {
+    "problem_id": "mo-468401",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/12854#proofs/mo-468401.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:49:11.779405+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:28:30Z"
+}

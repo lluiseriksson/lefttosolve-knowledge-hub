@@ -1,0 +1,37 @@
+{
+  "id": "mo-474428",
+  "title": "Partial fraction expansions of meromorphic functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/474428",
+  "module": "OMAStatements.S_mo_474428",
+  "file": "statements/mo-474428.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474428.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Sorry if this question (inspired by the recent flurry of activity around a \"new\" formula for $\\pi$) is too naive.\n\nImitating what one does with Hadamard products, one can try to do the same with sums.\nConsider $\\Gamma(x)$. It has poles at $0$, $-1$,... with known residues, so we can write\n$$\\Gamma(x)=\\sum_{n\\ge0}\\dfrac{(-1)^n}{n!(x+n)}+f(x)\\;,$$\nwhere $f(x)$ is an entire function. $f$ cannot be $0$ (for instance make $x\\to\\infty$), and we readily find that $f(x)=\\int_1^\\infty t^{x-1}e^{-t}\\,dt$. Good.\n\nNow let's do the same with the beta function $B(x,y)=\\Gamma(x)\\Gamma(y)/\\Gamma(x+y)$ considering $y$ as a fixed parameter. One finds that\n$$\\dfrac{\\Gamma(x)\\Gamma(y)}{\\Gamma(x+y)}=\\sum_{n\\ge0}\\dfrac{(1-y)_n}{n!(x+n)}+g(x,y)$$\nfor some function $g(x,y)$ which has no more poles in $x$, where $(a)_n$ is the (rising) Pochhammer symbol. For $x$, $y$ real the series converges only for $y>0$ I believe. Is there a \"trivial\" way to see that $g(x,y)$ is identically $0$ (if it is indeed $0$) ?",
+  "lean": "theorem main : ∀ (x : ℂ) (y : ℝ), 0 < x.re → 0 < y →\n    HasSum (fun n : ℕ => (((ascPochhammer ℝ n).eval (1 - y) : ℝ) : ℂ) /\n        ((n.factorial : ℂ) * (x + n)))\n      (Complex.Gamma x * Complex.Gamma y / Complex.Gamma (x + y))",
+  "solution": {
+    "problem_id": "mo-474428",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205106",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T16:17:21.944283+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:28:33Z"
+}

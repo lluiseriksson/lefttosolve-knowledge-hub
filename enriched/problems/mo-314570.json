@@ -1,0 +1,37 @@
+{
+  "id": "mo-314570",
+  "title": "Derived invariant acyclic algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/314570",
+  "module": "OMAStatements.S_mo_314570",
+  "file": "statements/mo-314570.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314570.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Call a connected quiver algebra $A=KQ/I$ (finite quiver Q and admissible ideal I) derived-invariant in case every quiver algebra derived equivalent to $A$ is even isomorphic to $A$.\nFor example local and preprojective algebras are derived invariant.\n\n Question: What are the derived invariant algebras with acyclic Q?\n\nIt seems to me that there are not really many, but I cant find an argument. The only examples I can think of are Q just a point and Q the Dynkin diagram $\\mathcal{A_2}$ with $I=0$ (all hereditary algebras with at least 3 simple modules should be not dervied invariant). \n\nThus the question:\n\n Is there an acyclic quiver algebra with at least 3 simples modules that is derived invariant?",
+  "lean": "theorem main :\n    ∃ (k A : Type u) (_ : Field k) (_ : IsAlgClosed k) (_ : Ring A)\n      (_ : Algebra k A) (_ : Module.Finite k A)\n      (_ : EnoughProjectives (ModuleCat.{u} A)),\n      IsBasicModule (ModuleCat.of A A) ∧\n        IsAcyclicExtQuiver (k := k) (A := A) ∧\n          (∃ (t : ℕ) (S : Fin t → ModuleCat.{u} A),\n            3 ≤ t ∧\n              (∀ i, Simple (S i)) ∧\n                (∀ i j, i ≠ j → IsEmpty (S i ≅ S j)) ∧\n                  (∀ (M : ModuleCat.{u} A), Simple M → ∃ i, Nonempty (M ≅ S i))) ∧\n            ∀ (B : Type u) [Ring B] [Algebra k B] [Module.Finite k B],\n              IsBasicModule (ModuleCat.of B B) →\n                IsDerivedEquivalent A B →\n                  Nonempty (A ≃ₐ[k] B)",
+  "solution": {
+    "problem_id": "mo-314570",
+    "handle": "ddanila",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207355",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T17:24:31.016062+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:28:24Z"
+}

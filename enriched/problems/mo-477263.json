@@ -1,0 +1,36 @@
+{
+  "id": "mo-477263",
+  "title": "When do quotients of $G$-vector bundles exist?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/477263",
+  "module": "OMAStatements.S_mo_477263",
+  "file": "statements/mo-477263.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-477263.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's work in the category of smooth (paracompact, Hausdorff) manifolds. Let $M$ be a manifold and $G$ a Lie group acting on $M$. Suppose $E$ is a $G$-vector bundle on $M$ (that is, $G$ acts on $E$ by bundle automorphisms in a fashion lifting the action on $M$). Suppose $E'$ is a $G$-subbundle of $E$.\n\nWhat are the most general conditions under which the quotient vector bundle $E/E'$ is a $G$-vector bundle? I.e., under which the $G$-vector bundle structures on $E$ and $E'$ induce a (necessarily unique) $G$-bundle structure on the quotient vector bundle $E/E'$ which satisfies the universal property of the quotient of $E$ by $E'$ in the category of $G$-vector bundles?\n\nEDIT: as pointed out by nandor below, the $G$-actions on $E$ and $E'$ induce a well-defined pointwise $G$-action on $E/E'$. However, the crux is to prove this action is smooth.\n\nA sufficient condition for this is that $E'$ admit a $G$-invariant complement in $E$. Is this condition also necessary?\n\nIf $G$ is compact, then $E/E'$ always exists as a $G$-vector bundle: by averaging with respect to Haar measure, a $G$-invariant bundle metric $h$ exists on $E$ and the $h$-orthocomplement $(E')^\\perp$ is a $G$-invariant …",
+  "lean": "theorem main : (∀ (S : ∀ b, Submodule ℝ (E b)) (q : ∀ b, E b →ₗ[ℝ] Q b) (s : ∀ b, Q b →ₗ[ℝ] E b),\n  (∀ b, LinearMap.ker (q b) = S b) → (∀ b x, q b (s b x) = x) → SmoothMap (F:=F) (D:=D) I E Q q → SmoothMap (F:=D) (D:=F) I Q E s → ∀ (a : ∀ (g : G) b, E b →ₗ[ℝ] E (g • b)), Acts (F:=F) I J E a → (∀ g b x, x ∈ S b → a g b x ∈ S (g • b)) → ∃! c : ∀ (g : G) b, Q b →ₗ[ℝ] Q (g • b), Acts (F:=D) I J Q c ∧ (∀ g b x, c g b (q b x) = q _ (a g b x)) ∧ ∀ (d : ∀ (g : G) b, T b →ₗ[ℝ] T (g • b)), Acts (F:=L) I J T d → ∀ (f : ∀ b, E b →ₗ[ℝ] T b), SmoothMap (F:=F) (D:=L) I E T f → (∀ g b x, f _ (a g b x) = d g b (f b x)) → (∀ b, S b ≤ LinearMap.ker (f b)) → ∃! k : ∀ b, Q b →ₗ[ℝ] T b, SmoothMap (F:=D) (D:=L) I Q T k ∧ (∀ g b x, k _ (c g b x) = d g b (k b x)) ∧ ∀ b x, k b (q b x) = f b x) ∧\n  (ContDiff ℝ ∞ (fun p : ℝ × (ℝ × ℝ) => shear p.1 p.2) ∧ (∀ x, shear 0 x = x) ∧ (∀ t u x, shear (t+u) x = shear t (shear u x)) ∧ (∀ t x, (shear t x).2 = x.2) ∧ ¬ ∃ s : ℝ →ₗ[ℝ] (ℝ × ℝ), (∀ y, (s y).2 = y) ∧ ∀ t y, shear t (s y) = s y)",
+  "solution": {
+    "problem_id": "mo-477263",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-477263.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T21:22:06.769189+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:28:20Z"
+}
