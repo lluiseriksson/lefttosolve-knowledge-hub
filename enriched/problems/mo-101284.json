@@ -1,0 +1,37 @@
+{
+  "id": "mo-101284",
+  "title": "For a group with one end does the property of connected spheres follow?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/101284",
+  "module": "OMAStatements.S_mo_101284",
+  "file": "statements/mo-101284.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-101284.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "One of my friends is studying group actions on the circle, and he ended up with a question in geometrical group theory. Let us consider a finitely generated group $G$ with generators $g_1, \\ldots g_n$. The notion of a length of an element $g$ can be given as a length of a minimal representation of $g$ in terms of generators.\n\nLet me recall a classical definition of a group with one end. If $G$ is a connected, locally path connected, locally compact topological space. Then $G$ has one end if given a compact subset $K \\subset G$, there is a compact set $L$: $K \\subset L$ such\nthat for any $x,y \\in G \\setminus L$ there is a path in $G \\setminus K$ joining $x$ and $y$.\n\nFor a group with one end let us define a property, that rises from the studies of group actions on the circle, namely a property of connected spheres: \nFor any ball $B_R$ let us take a nonbounded component of its compliment $(B_R)^c_{\\infty}$: this component is unique since our group has one end.\n\nThen we say, that a group has a property of connected spheres if there exists $C>0$ such that for any ball $B_R$ of radius $R$ the points in the fiber $(B_R)^c_{\\infty} \\cap B_{R+C} $ could be connected by the path in the …",
+  "lean": "theorem main :\n    lamplighter.Connected ∧ oneEnd ∧\n      ∀ C : ℕ, 0 < C → ∃ (R : ℕ) (a b : Configuration),\n        a ∈ annulus R C ∧ b ∈ annulus R C ∧\n          lamplighter.dist origin a = R + 1 ∧ lamplighter.dist origin b = R + 1 ∧\n          ¬ reachInside (annulus R C) a b",
+  "solution": {
+    "problem_id": "mo-101284",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245663",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:10:54.925482+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:22:34Z"
+}

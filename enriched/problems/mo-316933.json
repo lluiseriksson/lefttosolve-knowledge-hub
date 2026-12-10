@@ -1,0 +1,36 @@
+{
+  "id": "mo-316933",
+  "title": "Maximal subalgebras in polynomial ring $\\mathbb{R}[x]$ over the field $\\mathbb{R}$ of real numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/316933",
+  "module": "OMAStatements.S_mo_316933",
+  "file": "statements/mo-316933.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-316933.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question. What are the maximal subalgebras of polynomial ring $\\mathbb{R}[x]$ over the field of real numbers?",
+  "lean": "theorem main :\n    (∀ z : ℂ, z.im ≠ 0 → ∃ A : Subalgebra ℝ ℝ[X],\n      (A : Set ℝ[X]) = {f | aeval z (derivative f) = 0} ∧ IsCoatom A ∧\n        Module.finrank ℝ (ℝ[X] ⧸ Subalgebra.toSubmodule A) = 2) ∧\n    (∀ z w : ℂ, z.im ≠ 0 → w.im ≠ 0 → w ≠ z → w ≠ (starRingEnd ℂ) z →\n      ∃ A : Subalgebra ℝ ℝ[X], (A : Set ℝ[X]) = {f | aeval z f = aeval w f} ∧ IsCoatom A ∧\n        Module.finrank ℝ (ℝ[X] ⧸ Subalgebra.toSubmodule A) = 2)",
+  "solution": {
+    "problem_id": "mo-316933",
+    "handle": "Salofe",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245529",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:01:43.911568+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:22:27Z"
+}

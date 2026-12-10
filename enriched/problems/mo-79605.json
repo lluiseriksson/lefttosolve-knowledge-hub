@@ -1,0 +1,36 @@
+{
+  "id": "mo-79605",
+  "title": "Laurent expansion coefficients for the reciprocal of the Riemann zeta function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/79605",
+  "module": "OMAStatements.S_mo_79605",
+  "file": "statements/mo-79605.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-79605.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\rho$ denote a non-trivial zero of $\\zeta(s)$ and $l_n(\\rho)$ the $n$th coefficient in the Laurent expansion of $1/\\zeta(s)$ about $\\rho$. For example, if the pole is simple then we have $l_{-1}(\\rho)=1/\\zeta'(\\rho)$. \n\nMy motivation is to understand the asymptotics of these sequences, the reasons for which I will briefly explain: Firstly, on intuitive grounds, these sequences encode the radii of convergence of the expansions at each $\\rho$ and thus the vertical distribution of poles. However, I believe that a lot more can be said in connection with the horizontal distribution of zeros by considering the sequence $s:\\mathbb{N}\\rightarrow\\mathbb{R}$, defined by\n $$s(n)=\\sum_{\\rho}\\frac{l_{n}(1-\\rho)}{\\rho\\zeta'(\\rho)},$$\nassuming all the poles are simple (one would have to modify $s(n)$ otherwise). The quantity $l$ in\n $$\\frac{1}{l}=\\limsup_{n\\rightarrow\\infty}\\sqrt[n]{|s(n)|}$$(if it exists) is the radius of convergence of a certain power series, and measures twice the horizontal distance from the critical line to a zero of $\\zeta(s)$ off the line, if any exist. Thus, establishing that $l>0$ establishes that there is a strip of non-zero width about the critical line …",
+  "lean": "theorem main : ∀ ρ : ℂ, riemannZeta ρ = 0 →\r\n    ∃ (m : ℕ) (c : ℕ → ℂ), 0 < m ∧ analyticOrderAt riemannZeta ρ = m ∧\r\n      IsLaurentExpansion ρ m c ∧ c 0 = (zetaCoeff ρ m)⁻¹ ∧\r\n      ∀ n : ℕ, (∑ k ∈ Finset.range (n+1), zetaCoeff ρ k * c (n-k)) =\r\n        if n = m then 1 else 0",
+  "solution": {
+    "problem_id": "mo-79605",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245675",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T20:10:54.719435+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:21:59Z"
+}

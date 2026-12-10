@@ -1,0 +1,36 @@
+{
+  "id": "mo-85441",
+  "title": "Velocity field of fluid and Maurer-Cartan form?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/85441",
+  "module": "OMAStatements.S_mo_85441",
+  "file": "statements/mo-85441.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-85441.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Chatting with an engineer, he suggested me to have a look to a certain book in order to \nunderstand what fluid mechanics is about (I know nothing about the subject). But this question is not about fluid mechanics in general, it's a bit more specific (and much, much more basic). \n\nStarting to read the aforementioned book, I couldn't help stopping by the first sentence because I felt the need to 'translate' things into mathematiquese in order to understand. What is a fluid motion? Well, just like a rigid motion on $M=\\mathbb{R}^3$ is a smooth map $\\varphi:\\mathbb{R}\\to\\mathrm{Euc}^{+}(3)$, we can take a fluid motion to be a smooth map $\\varphi:\\mathbb{R}\\times M\\to M$ such that the induced map is a diffeomorphism at every time, $\\varphi:\\mathbb{R}\\to\\mathrm{Diff}(M)$, $(t,x)\\mapsto\\varphi_t(x)$. (We also assume $\\varphi_0=\\mathrm{id}_M$). $\\varphi$ is not assumed to be a flow in general, i.e. need not verify $\\varphi_t\\circ\\varphi_s=\\varphi_{t+s}$ and $\\varphi_t^{-1}=\\varphi_{-t}$. Then, the notion of velocity field $v(t,x)$ of the fluid was mentioned, which is assumed to be, at a time $t$ and point $x\\in M=\\mathbb{R}^3$, the velocity of a material particle passing through position …",
+  "lean": "theorem main :\n    ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]\n      (φ : ℝ → E ≃ E),\n      ContDiff ℝ ⊤ (fun p : ℝ × E => φ p.1 p.2) →\n      (∀ t, ContDiff ℝ ⊤ (φ t).symm) →\n      φ 0 = Equiv.refl E →\n      ∃! v : ℝ → E → E,\n        (∀ t a, HasDerivAt (fun s => φ s a) (v t (φ t a)) t) ∧\n        (∀ t x, v t x = deriv (fun s => φ s ((φ t).symm x)) t) ∧\n        (∀ t x, HasDerivAt (fun s => φ s ((φ t).symm x)) (v t x) t) ∧\n        (∀ t a, HasDerivAt (fun s => (φ t).symm (φ s a))\n          ((fderiv ℝ (φ t).symm (φ t a)) (v t (φ t a))) t) ∧\n        (∀ (ψ : E ≃ E) (t x),\n          HasDerivAt (fun s => φ s (ψ x)) (v t (φ t (ψ x))) t) ∧\n        (∀ (ψ : E ≃ E), (∀ y, DifferentiableAt ℝ ψ y) →\n          ∀ t x, HasDerivAt (fun s => ψ (φ s x))\n            ((fderiv ℝ ψ (φ t x)) (v t (φ t x))) t)",
+  "solution": {
+    "problem_id": "mo-85441",
+    "handle": "Salofe",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245748",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:14:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:22:51Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-246829",
+  "title": "Smoothly compactifying equilateral hyperbolic polygons",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/246829",
+  "module": "OMAStatements.S_mo_246829",
+  "file": "statements/mo-246829.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-246829.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Start with the two dimensional hyperbolic plan, H2. \n\nThen make a huge (non-ideal) equilateral polygon (with a number of sides that is large and a multiple of four). I want to identify the sides of the polygon to make a smooth space with no conical singularities.\n\nObviously this is only possible if the sum of the exterior angles is 2$ \\pi$. (Then by the Gauss-Bonnet theorem this sets of the size of the polygon in terms of the number of sides.) Suppose the sum of the interior angles is 2$\\pi$.\n\nMy question: how much freedom do I have in deciding which side to identify with which side?\n\nI know one way to do it - label the successive sides $A, B, \\bar{A}, \\bar{B}, C, D, \\bar{C}, \\bar{D}$ going round, and then identify $A$ with $\\bar{A}$ etc. My question is whether this is the only way to do it. \n\nIn my example the sides are identified with another side that is nearest-neighbor-but-one. Can I make an identification that is smooth in which they are identified with much more distant sides?",
+  "lean": "theorem main : ∀ (g : ℕ) [NeZero g] (θ : ZMod (4*g) → ℝ),\n    (∀ i, 0 < θ i) → (∑ i, θ i) = 2 * Real.pi →\n    (∀ (p : ZMod (4*g) → ZMod (4*g)) (r : ZMod (4*g) → Bool),\n      Function.Involutive p → (∀ i, p i ≠ i) → (∀ i, r (p i) = r i) →\n      ((∀ i, ConeAngle p r θ i = 2 * Real.pi) ↔ ∀ i j, Vertex p r i j)) ∧\n    (∃ p : ZMod (4*g) → ZMod (4*g), Function.Involutive p ∧\n      (∀ i, p i ≠ i) ∧ (∀ i, (p i - i).val = 2*g) ∧\n      ∀ i, ConeAngle p (fun _ => true) θ i = 2 * Real.pi)",
+  "solution": {
+    "problem_id": "mo-246829",
+    "handle": "Salofe",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245711",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:14:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:22:54Z"
+}

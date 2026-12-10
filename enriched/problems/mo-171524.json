@@ -1,0 +1,36 @@
+{
+  "id": "mo-171524",
+  "title": "Szegő curve for partial sum of Taylor series of Riemann $\\Xi(z)$ function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/171524",
+  "module": "OMAStatements.S_mo_171524",
+  "file": "statements/mo-171524.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-171524.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am sorry that this is long post. But it might be of interest to you.\n\nThis post is related to zeros of partial sum of Taylor series of $e^x-1$.\n\nEntire functions $e^z$, $\\cos(z)$, and $\\sin(z)$ can be represented by the following Taylor series:\n$$ e^z = \\sum_{k=0}^\\infty \\frac{1}{k!}z^{k} $$\n$$ \\cos(z) = \\sum_{k=0}^\\infty \\frac{(-1)^k}{(2k)!}z^{2k} $$\n$$ \\sin(z) = \\sum_{k=0}^\\infty \\frac{(-1)^k}{(2k+1)!}z^{2k+1} $$\n\nLet us define the corresponding partial sums (polynomials in $z$) as:\n$$ e_n(z) = \\sum_{k=0}^n \\frac{1}{k!}z^{k} $$\n$$ \\cos_n(z) = \\sum_{k=0}^{[n/2]} \\frac{(-1)^k}{(2k)!}z^{2k} \\text{ (n even)}$$\n$$ \\sin_n(z) = \\sum_{k=0}^{[(n-1)/2]} \\frac{(-1)^k}{(2k+1)!}z^{2k+1} \\text{ (n odd)}$$\n\nSzegő (1924) showed that the zeros of polynomials $e_n(nz)$ clustered on a Jordan curve (now is refered as Szegő curve in the literature): $|ze^{1-z}|=1, |z|≤1$. \n\nSzegő also showed that zeros of polynomials $\\sin_n(nz)$ and $\\cos_n(nz)$ clustered on the joint of curve (1) $|-ize^{1+iz}|=1, |z|≤1, Im(z)\\ge 0$, curve (2) $|ize^{1-iz}|=1, |z|≤1, Im(z)\\le 0$ and line segment $(-\\frac{1}{e},+\\frac{1}{e})$.\n\nFor detailed information, please refer to papers by Kappert (1996) \"On the zeros of …",
+  "lean": "theorem main :\n    rootsCollapse (sectionPolynomial 1 0 1) id ∧\n    rootsCollapse (sectionPolynomial 2 0 (-1)) (fun n => 2 * n) ∧\n    rootsCollapse (sectionPolynomial 2 1 (-1)) (fun n => 2 * n + 1)",
+  "solution": {
+    "problem_id": "mo-171524",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245689",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:14:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:22:31Z"
+}

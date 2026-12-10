@@ -1,0 +1,36 @@
+{
+  "id": "mo-145391",
+  "title": "On the existence of Graph Monomorphism",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/145391",
+  "module": "OMAStatements.S_mo_145391",
+  "file": "statements/mo-145391.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-145391.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A graph monomorphism is an injective graph homomorphism. Determining existence of Graph monomorphism between graph pairs is computationally hard. \n\nAssume we talk only about classes of undirected graphs with no loops and no multiple edges.\n\nWhat are some of the broad techniques that have been used to show existence of monomorphisms between pairs of structured graphs?\n\nAlso, for classes of graphs that have 'explicit' homomorphisms, what techniques have been used to show that they can be extended to monomorphisms?\n\nIs there a survey from an algebraic or spectral view point?\n\n(Note that there are standard results which prohibit homomorphisms such as the no homomorphism lemma. My question is on graphs which pass these tests.)",
+  "lean": "theorem main :\n    ∀ (V W X : Type*) [Finite V] [DecidableEq W]\n      (G : SimpleGraph V) (H : SimpleGraph W) (K : SimpleGraph X)\n      (f : G →g K) (π : H →g K) (choices : V → Finset W),\n    (∀ v, ∀ w ∈ choices v, π w = f v) →\n    (∀ u v, G.Adj u v → ∀ a ∈ choices u, ∀ b ∈ choices v, H.Adj a b) →\n    ((∀ s : Finset V, s.card ≤ (s.biUnion choices).card) ↔\n      ∃ g : G →g H, Function.Injective g ∧ (∀ v, g v ∈ choices v) ∧\n        (∀ v, π (g v) = f v))",
+  "solution": {
+    "problem_id": "mo-145391",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245607",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:08:12.251502+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:22:15Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-182256",
+  "title": "If matrices describe simplices, what do matrix operations describe?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/182256",
+  "module": "OMAStatements.S_mo_182256",
+  "file": "statements/mo-182256.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-182256.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we are given a $d \\times d$ matrix $M$ with rows $m_1, \\dots, m_d$.\n\nThis matrix describes a simplex, namely the convex closure of the origin with the vectors $m_1, \\dots, m_d$.\n\nNow, scaling the matrix by a scalar $s$ means scaling the simplex by the scalar $s$. And, say, multiplication from the right by a matrix means transforming that simplex.\n\nGoing further, you can view matrix operations as operations on simplices (with an ordering of their vertices and one vertex at the origin). Can you describe matrix operations in geometric terms, as operations on simplices? For example, what is the product of two simplices? What about the transpose, what about the inverse?",
+  "lean": "theorem main : ∀ (d : ℕ) (M N : Matrix (Fin d) (Fin d) ℝ),\n    rowSimplex (M * N) = N.vecMulLinear '' rowSimplex M ∧\n    (∀ u v : Fin d → ℝ, (Mᵀ.vecMulLinear u) ⬝ᵥ v = u ⬝ᵥ (M.vecMulLinear v)) ∧\n    (M.det ≠ 0 →\n      M⁻¹.vecMulLinear '' rowSimplex M = rowSimplex (1 : Matrix (Fin d) (Fin d) ℝ) ∧\n      (∀ i, M.vecMulLinear (M⁻¹.row i) = (1 : Matrix (Fin d) (Fin d) ℝ).row i))",
+  "solution": {
+    "problem_id": "mo-182256",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245612",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:08:14.007983+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:22:10Z"
+}

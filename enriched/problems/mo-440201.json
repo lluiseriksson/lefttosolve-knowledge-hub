@@ -1,0 +1,37 @@
+{
+  "id": "mo-440201",
+  "title": "Algebras sitting inside reproducing kernel Hilbert space other than multiplier algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/440201",
+  "module": "OMAStatements.S_mo_440201",
+  "file": "statements/mo-440201.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-440201.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\mathcal{H}$ is a reproducing kernel Hilbert space. If the kernel is normalized then the multiplier algebra $\\mathcal{M}$ is an algebra that is sitting inside $\\mathcal{H}$. Is there any other algebra sitting inside RKHS with some conditions? If yes, what are all the algebras?\n\nRKHS Definition\nLet $X$ be a set, we call $\\mathcal{H} \\subset \\mathcal{F}(X,\\mathbb{F})$ a RKHS on $X$ if\n\n1.$\\mathcal{H}$ is a vector subspace of $\\mathcal{F}(X,\\mathbb{F})$.\n\n2.$\\mathcal{H}$ is endowed with an inner product $\\langle , \\rangle $ with respect to which $\\mathcal{H}$ is a Hilbert space.\n\n3.$\\forall$ $x\\in X$, the evaluational functional $E_x: \\mathcal{H} \\rightarrow \\mathbb{F}$ defined by $E_x(f)=f(x)$ is bounded.",
+  "lean": "theorem main :\n    (∀ {𝕜 X E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]\n      [InnerProductSpace 𝕜 E] [CompleteSpace E] (J : E →ₗ[𝕜] (X → 𝕜)),\n      Normalized J →\n        (∀ S, Algebra.adjoin 𝕜 S ∈ AlgebrasIn J.range ↔ ProductsIn J.range S) ∧\n        AlgebrasIn J.range = {A | ∃ S, ProductsIn J.range S ∧ A = Algebra.adjoin 𝕜 S} ∧\n        ∃ M : Subalgebra 𝕜 (X → 𝕜), M ∈ AlgebrasIn J.range ∧\n          ∀ f, f ∈ M ↔ Multiplies J.range f) ∧\n    (∃ J : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ((Bool × Bool) → ℝ),\n      Normalized J ∧ ∃ A ∈ AlgebrasIn J.range, ∃ f ∈ A, ¬ Multiplies J.range f)",
+  "solution": {
+    "problem_id": "mo-440201",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245717",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:14:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:21:53Z"
+}

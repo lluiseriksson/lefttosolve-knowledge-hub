@@ -1,0 +1,37 @@
+{
+  "id": "mo-92855",
+  "title": "immanant of a matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/92855",
+  "module": "OMAStatements.S_mo_92855",
+  "file": "statements/mo-92855.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-92855.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "hello,\n\nLet $\\lambda=(\\lambda_1,\\ldots ,\\lambda_k)$ be a partition of $n$ and let $\\chi_{\\lambda}$ be the corresponding irreducible character of the symmetric group $S_n$.\n\nThe immanant of a matrix $A\\in M_n(\\mathbb{C})$ is defined to be \n\n$$Imm_{\\lambda}(A)=\\sum_{\\sigma\\in S_n}\\chi_{\\lambda}(\\sigma)a_{1\\sigma(1)}\\ldots a_{n\\sigma(n)}.$$\n\nThe determinant is the special case in which the character is the alternating character and the permanent the case where the character is the principal character. both, the determinant and the permanent, can be defined naturally in a field of positive characteristic $p$. My question is:\nhow can we generalize the remaining immanants to a field of positive characteristic $p$?\n\nthank you",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (V : Type) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]\n      (ρ : Representation ℂ (Equiv.Perm (Fin n)) V), ρ.IsIrreducible →\n      ∃! c : Equiv.Perm (Fin n) → ℤ, ∀ σ, (c σ : ℂ) = ρ.character σ) ∧\n    (∀ (R : Type) [CommRing R] (n : ℕ) (c : Equiv.Perm (Fin n) → ℤ)\n      (A : Matrix (Fin n) (Fin n) ℤ),\n      immanant c (A.map (Int.castRingHom R)) = ((immanant c A : ℤ) : R)) ∧\n    (∀ (R : Type) [CommRing R] (n : ℕ) (A : Matrix (Fin n) (Fin n) R),\n      immanant (fun σ => (Equiv.Perm.sign σ : ℤ)) A = A.det ∧\n      immanant (fun _ => 1) A = A.permanent)",
+  "solution": {
+    "problem_id": "mo-92855",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245724",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:14:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:21:45Z"
+}

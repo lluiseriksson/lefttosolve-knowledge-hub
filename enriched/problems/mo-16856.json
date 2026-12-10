@@ -1,0 +1,36 @@
+{
+  "id": "mo-16856",
+  "title": "Confidence in linear regression results",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/16856",
+  "module": "OMAStatements.S_mo_16856",
+  "file": "statements/mo-16856.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-16856.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have two sequences of x and y values x[1]...x[n] y[1]...y[n]. I know that for some k and j, y[t]=mX[t]+b when k<t<j (m and b are unknown). That is, y is linearly dependent on x for some subsequence. My goal is to find the subsequence that is most likely to have that linear relation. Obviously, finding a subsequence of length 2 is meaningless. \n\nI was thinking about using a t-test, but I'm far from an expert. What would you do?",
+  "lean": "theorem main :\n    ∃ (n : ℕ) (d : Data n) (I J : Interval) (P Q : PMF (Data n × Interval)),\n      Function.Injective d.1 ∧ I ≠ J ∧ Fits d I ∧ Fits d J ∧\n      (∀ (e : Data n) (K : Interval), P (e, K) ≠ 0 → Fits e K) ∧\n      (∀ (e : Data n) (K : Interval), Q (e, K) ≠ 0 → Fits e K) ∧\n      (∀ e, evidence P e = evidence Q e) ∧ evidence P d = 1 ∧\n      (∀ K, K ≠ I → posterior P d K < posterior P d I) ∧\n      (∀ K, K ≠ J → posterior Q d K < posterior Q d J)",
+  "solution": {
+    "problem_id": "mo-16856",
+    "handle": "Salofe",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245706",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:14:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:22:45Z"
+}

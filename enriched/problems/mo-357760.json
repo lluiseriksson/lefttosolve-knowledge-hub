@@ -1,0 +1,37 @@
+{
+  "id": "mo-357760",
+  "title": "Useful notion for locally convex spaces - well known?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/357760",
+  "module": "OMAStatements.S_mo_357760",
+  "file": "statements/mo-357760.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-357760.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In my current work the following property of maps between locally convex spaces showed up at several places and proved to be useful. It seems quite elementary to me, so I would like to know whether it already has an established name or is equivalent to some other property.\n\nLet $f: U\\rightarrow F$ be a (possibly non-linear) map between an open set $U\\subset E$ of a locally convex space into another locally convex space $F$. Suppose for every continuous semi-norm $\\Vert \\cdot \\Vert$ on $F$ there exists a non-decreasing function $\\omega:[0,\\infty)\\rightarrow [ 0,\\infty)$ and a continuous semi-norm $\\Vert \\cdot \\Vert'$ on $E$ such that $$ \\Vert f(x)\\Vert \\le \\omega(\\Vert x \\Vert')\\quad \\text{ for all } x \\in U.$$\nLet's for now call such a map 'robust'. It's clear that the concatenation of robust maps, when defined, is robust again. Further, linear maps (defined on $U=E$) are robust if and only if they are continuous.\n\nMy main example of a non-linear robust map is concatenation\n$$ C^\\infty(M)\\rightarrow C^\\infty(M), a \\mapsto \\chi \\circ a,\n$$\nwhere $M$ is a smooth manifold and $\\chi:\\mathbb{C}\\rightarrow \\mathbb{C}$ is a smooth function that is well behaved, e.g. all of its …",
+  "lean": "theorem main :\n    (∀ (E F : Type) [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]\n      [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [IsTopologicalAddGroup F]\n      [ContinuousSMul ℝ F] [LocallyConvexSpace ℝ F] (U : Set E) (f : E → F),\n      HasSeminormControl U f → MapsBounded U f) ∧\n    (∀ (E F : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]\n      [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] (U : Set E) (f : E → F),\n      MapsBounded U f → HasSeminormControl U f) ∧\n    ∃ f : (ℕ → ℝ) → ℝ, MapsBounded Set.univ f ∧ ¬ HasSeminormControl Set.univ f",
+  "solution": {
+    "problem_id": "mo-357760",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245638",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:08:16.83261+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:23:04Z"
+}

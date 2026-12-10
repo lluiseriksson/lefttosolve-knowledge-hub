@@ -1,0 +1,36 @@
+{
+  "id": "mo-445103",
+  "title": "Convergent condition in the definition of free profinite groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/445103",
+  "module": "OMAStatements.S_mo_445103",
+  "file": "statements/mo-445103.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-445103.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a (perhaps simple) question about free pro-$C$ constructions.\n\nDefinition. Let $X$ be a set. The free pro-$C$ group over $X$ is a pro-$C$ group $F$ together a $1$-convergent map $f: X \\to F$ satisfying the universal property: whenever $g: X \\to G$ is a $1$-convergent map to a pro-$C$ group, there is a unique $1$-convergent map $\\varphi: F \\to G$ such that $\\varphi f = g$.\n\nThis is the definition of Wilson's book. Assuming this definition?\n\nWhy is the $1$-convergent condition essential?\n\nRibes-Zalesskii makes slightly different: the natural generalization of free group to profinite case when we want to define a free pro-$C$ group on a profinite space $X$ (or pointed profinite space) not asks for convergent condition, it needs $F = \\overline{\\langle f(X) \\rangle}$. For any set $X$, take the one-point compactification $X \\cup \\{\\ast\\}$ and so this definition works for $(X \\cup \\{\\ast\\},\\ast)$. We have the $1$-convergent map\n$$X \\hookrightarrow X \\cup \\{\\ast\\} \\to F(X \\cup \\{\\ast\\},\\ast)$$\nThe free pro-$C$ group on $X$ is actually the free pro-$C$ group on $(X \\cup \\{\\ast\\},\\ast)$. So\n\nit seems to me that this condition essentially is another way to asks for density.\n\nIn the …",
+  "lean": "theorem main :\n    ∀ (X : Type*) [Infinite X] (P : Finset X → Type*)\n      [∀ s, Group (P s)] [∀ s, TopologicalSpace (P s)]\n      (r : ∀ s t : Finset X, s ⊆ t → P t →* P s)\n      (g : X → Limit r),\n      (∀ x s, x ∉ s → (g x).val s = 1) →\n      let e : Limit r := ⟨fun _ => 1, fun _ _ _ => map_one _⟩\n      Tendsto g cofinite (𝓝 e) ∧\n        ∀ (H : Type*) [Group H] [TopologicalSpace H] [DiscreteTopology H] (h : H),\n          h ≠ 1 →\n          ¬ ∃ φ : Limit r → H, Continuous φ ∧ φ e = 1 ∧ ∀ x, φ (g x) = h",
+  "solution": {
+    "problem_id": "mo-445103",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245639",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:08:16.662616+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:22:02Z"
+}

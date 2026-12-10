@@ -1,0 +1,36 @@
+{
+  "id": "mo-487088",
+  "title": "$\\displaystyle\\sum_{n\\leq x} \\mu(n)/n^\\rho = \\cdots$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/487088",
+  "module": "OMAStatements.S_mo_487088",
+  "file": "statements/mo-487088.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487088.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\rho$ be a non-trivial zero of the Riemann zeta function $\\zeta(s)$. Assume $\\Re \\rho = 1/2$. Can one say something meaningful about\n\n$$\\sum_{n\\leq x} \\frac{\\mu(n)}{n^\\rho}$$\n\nfor $x$ large? What can be said about its rate of growth in terms of $1/\\zeta'(\\rho) = \\mathrm{Res}_{s=\\rho} 1/\\zeta(s)$, for instance?\n\nYou can assume, if needed, that all zeros with imaginary part having absolute value $\\leq 2 |\\Im \\rho|$ lie on the line $\\Re s = 1/2$.",
+  "lean": "theorem main :\n    ∀ ρ : ℂ, ρ.re = 1 / 2 → riemannZeta ρ = 0 → deriv riemannZeta ρ ≠ 0 →\n      (∀ C : ℝ, 0 ≤ C → C < ‖(deriv riemannZeta ρ)⁻¹‖ →\n        ∀ N : ℕ, ∃ x : ℕ, N ≤ x ∧ 1 < x ∧\n          C * Real.log x < ‖twistedSum ρ x‖) ∧\n      ((∃ C : ℝ, 0 ≤ C ∧\n          ∀ᶠ x : ℕ in atTop, ‖twistedSum ρ x‖ ≤ C * Real.log x) →\n        RiemannHypothesis) ∧\n      (∀ L : ℂ, Tendsto (fun x : ℕ => twistedSum ρ x / (Real.log x : ℂ)) atTop (nhds L) →\n        L = (deriv riemannZeta ρ)⁻¹)",
+  "solution": {
+    "problem_id": "mo-487088",
+    "handle": "elisemory",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245738",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:14:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:22:57Z"
+}

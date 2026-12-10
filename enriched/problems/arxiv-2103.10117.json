@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2103.10117",
+  "title": "On the noncommutative Poisson geometry of certain wild character varieties",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2103.10117",
+  "module": "OMAStatements.S_arxiv_2103_10117",
+  "file": "statements/arxiv-2103.10117.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2103.10117.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this article we conjecture that, via the Kontsevich-Rosenberg principle, the natural Poisson structure on each colored multiplicative quiver variety is induced by an $H_0$-Poisson structure on the underlying fission algebra which, in turn, is obtained from a Hamiltonian double quasi-Poisson algebra attached to the colored quiver.\n\nTo show that certain wild character varieties are multiplicative analogues of quiver varieties, Boalch introduced colored multiplicative quiver varieties. They form a class of (nondegenerate) Poisson varieties attached to colored quivers whose representation theory is controlled by fission algebras: noncommutative algebras generalizing the multiplicative preprojective algebras of Crawley-Boevey and Shaw. Previously, Van den Bergh exploited the Kontsevich-Rosenberg principle to prove that the natural Poisson structure of any (non-colored) multiplicative quiver variety is induced by an $H_0$-Poisson structure on the underlying multiplicative preprojective algebra; indeed, it turns out that this noncommutative structure comes from a Hamiltonian double quasi-Poisson algebra constructed from the quiver itself. In this article we conjecture that, via the Kontsevich-Rosenberg principle, the natural Poisson structure on each colored multiplicative quiver variety is induced by an $H_0$-Poisson structure on …",
+  "lean": "theorem main :\n    ∀ {R : Type*} [Ring R] (e₁ e₂ v₁₂ v₂₁ w₁₂ w₂₁ g₁ g₂ g₂inv : R),\n    v₁₂ * e₂ = v₁₂ → e₂ * v₂₁ = v₂₁ →\n    g₂inv * g₂ = e₂ → g₂ * g₂inv = e₂ →\n    g₂ = e₂ + v₂₁ * v₁₂ → w₁₂ = v₁₂ * g₂inv → w₂₁ = g₂inv * v₂₁ →\n    g₁ = e₁ - w₁₂ * g₂ * w₂₁ →\n    w₁₂ * g₂ * w₂₁ = e₁ - g₁ ∧\n    v₁₂ * w₂₁ = e₁ - g₁ ∧\n    w₁₂ * v₂₁ = e₁ - g₁ ∧\n    v₂₁ * v₁₂ = g₂ - e₂ ∧\n    g₂ * w₂₁ * v₁₂ = g₂ - e₂ ∧\n    v₂₁ * w₁₂ * g₂ = g₂ - e₂",
+  "solution": {
+    "problem_id": "arxiv-2103.10117",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245539",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T20:01:44.947203+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:22:42Z"
+}

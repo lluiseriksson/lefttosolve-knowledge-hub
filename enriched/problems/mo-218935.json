@@ -1,0 +1,37 @@
+{
+  "id": "mo-218935",
+  "title": "A question about the approximation of convex cones",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/218935",
+  "module": "OMAStatements.S_mo_218935",
+  "file": "statements/mo-218935.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218935.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the following question which maybe is too naive.\n\nLet $K$ be a convex cone on $\\mathbf{R}^n$. Can we approximate $K$ by a sequence of polyhedral convex cone $K_i$ such that for any compactly supported continuous function $f$, the following holds?:\n$$\n \\lim_{i\\to\\infty} \\int_{\\partial K_i} f(x) dx = \\int_{\\partial K} f(x) dx\n$$\nHere the integrals are taken with respect to the restriction of Lebesgue measure on the boundary of $K$ and $K_i$.",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 1 ≤ n →\n      ∀ (K : ConvexCone ℝ (EuclideanSpace ℝ (Fin n))),\n        ∃ K_seq : ℕ → ConvexCone ℝ (EuclideanSpace ℝ (Fin n)),\n          (∀ i, IsPolyhedralCone (K_seq i)) ∧\n          ∀ (f : EuclideanSpace ℝ (Fin n) → ℝ),\n            Continuous f → HasCompactSupport f →\n              Filter.Tendsto\n                (fun i =>\n                  ∫ x in frontier (K_seq i : Set (EuclideanSpace ℝ (Fin n))), f x\n                    ∂MeasureTheory.Measure.hausdorffMeasure ((n : ℝ) - 1))\n                Filter.atTop\n                (nhds\n                  (∫ x in frontier (K : Set (EuclideanSpace ℝ (Fin n))), f x\n                    ∂MeasureTheory.Measure.hausdorffMeasure ((n : ℝ) - 1)))",
+  "solution": {
+    "problem_id": "mo-218935",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/35992#proofs/mo-218935.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:12:33.008972+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:22:59Z"
+}

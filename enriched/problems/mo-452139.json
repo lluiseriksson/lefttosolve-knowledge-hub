@@ -1,0 +1,36 @@
+{
+  "id": "mo-452139",
+  "title": "Concentration for Hamming balls",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/452139",
+  "module": "OMAStatements.S_mo_452139",
+  "file": "statements/mo-452139.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452139.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that Lipschitz functions on the Boolean $n$-cube endowed with the Hamming metric satisfy concentration properties. Specifically, most of their values lie in a range of width $O(\\sqrt n)$.\n\nDo similar results exist for functions on a Hamming ball of radius $\\alpha n$, where $\\alpha$ is, say, a constant?\n\nMy literature search gave me positive results for $\\alpha = 1/2$ since such Hamming balls are in fact bi-Lipschitz equivalent to the $(n-1)$-cube. Also positive results exist for \"biased coin measures\" on the $n$-cube, which resemble smoothed out Hamming balls, but I wasn't able to find anything for general Hamming balls.",
+  "lean": "theorem main : ∀ α : ℝ, 0 < α → α < 1 → ∀ δ : ℝ, 0 < δ → ∃ C : ℝ, ∀ n : ℕ,\n    ∀ f : (Fin n → Bool) → ℝ, LipschitzOnBall (hammingBall n (α * n)) f →\n      ∃ m : ℝ,\n        (((hammingBall n (α * n)).filter fun x => C * Real.sqrt n < |f x - m|).card : ℝ) ≤\n          δ * (hammingBall n (α * n)).card",
+  "solution": {
+    "problem_id": "mo-452139",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245634",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:08:16.663974+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:23:07Z"
+}

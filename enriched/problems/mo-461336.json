@@ -1,0 +1,37 @@
+{
+  "id": "mo-461336",
+  "title": "Known relations between mutual information and covering number?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/461336",
+  "module": "OMAStatements.S_mo_461336",
+  "file": "statements/mo-461336.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-461336.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a question about statistical learning theory. Consider a hypothesis class $\\mathcal{F}$, parameterized by real vectors $w \\in \\mathbb{R}^p$. Suppose I have a data distribution $D \\sim \\mu$ and a learning algorithm $P_{\\mathcal{F}|D}$. We can assume, if it's helpful, that $\\mu$ concentrates isoperimetrically/has sub-Gaussian tails (ie. for Lipschitz functions $g$, we have $g(X), E[g(X)]$ are close with high probability under $\\mu$). I can combine them to get a distribution over my hypothesis class $P_{\\mathcal{F}}(f) = E_{\\mu}[P_{\\mathcal{F}|D}(f)]$. Each hypothesis $f_w$ is parameterized by $w \\in \\mathbb{R}^p$. Then I can define the set $$\\mathcal{F}_m = \\{ f \\in \\mathcal{F} : P_{\\mathcal{F}}(f) \\ge 1 - \\delta \\}$$ for some small $\\delta$, or equivalently because of our parameterization I can define $$\\mathcal{W}_m = \\{ w \\in \\mathbb{R}^p : P_{\\mathcal{F}}(f_w) \\ge 1 - \\delta \\}$$ This is the set of hypothesis that are probable under the distribution $P_{\\mathcal{F}}$. I want to know how I can bound the covering number of this set can be related to the mutual information between the distributions $\\mu$ and $P_{\\mathcal{F}|D}$ where $D \\sim \\mu$. Are there any such known …",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n →\n  ∃ p q : Fin n → Fin n → ℝ,\n    (∀ i j, 0 ≤ p i j ∧ 0 ≤ q i j) ∧\n    (∑ i, ∑ j, p i j) = 1 ∧ (∑ i, ∑ j, q i j) = 1 ∧\n    (∀ i, row p i = (n : ℝ)⁻¹ ∧ row q i = (n : ℝ)⁻¹) ∧\n    (∀ j, col p j = (n : ℝ)⁻¹ ∧ col q j = (n : ℝ)⁻¹) ∧\n    (∀ δ, probable p δ = probable q δ) ∧\n    (∀ (δ : ℝ) (ε : NNReal),\n      Metric.coveringNumber ε (probable p δ) = Metric.coveringNumber ε (probable q δ)) ∧\n    mutualInfo p = Real.log n ∧ mutualInfo q = 0 ∧\n    mutualInfo p ≠ mutualInfo q",
+  "solution": {
+    "problem_id": "mo-461336",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245726",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:14:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:21:47Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-304453",
+  "title": "When is Radon-Nikodym derivative induced by a proper map of manifolds bounded?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/304453",
+  "module": "OMAStatements.S_mo_304453",
+  "file": "statements/mo-304453.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304453.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X,Y$, be compact complex manifolds, and let $f:X\\to Y$ be a smooth, proper (i.e. for each $y\\in Y$, $f^{-1}(y)$ is a compact set) and surjective map. Choose metrics on $X,Y$ and let $\\mu_X, \\mu_Y$ be the corresponding measures. Define the measure $\\nu$ on $Y$ by $\\nu(A)= \\mu_X(f^{-1}(A))$ for any measurable $A\\subset Y$. Then $\\mu_Y << \\nu$, hence by Radon-Nykodym theorem, there exists a measurable function $g:Y\\to [0,\\infty)$ so that for any measurable $A\\subset Y$, we have $ \\mu_Y(A) = \\int_A g d\\nu $. \n\nMy question is, when can we say that $g$ is bounded almost everywhere?(e.g. can we choose metrics on $X,Y$ in a way so that $g$ would be bounded?)\nWhat if $X,Y$ are no longer compact? Then what conditions are needed so that $g$ would be bounded?",
+  "lean": "theorem main :\n    ∀ {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]\n      (f : X → Y), Measurable f →\n      ∀ (μ μ' : Measure X) (ν ν' : Measure Y),\n      [SigmaFinite (μ.map f)] → [SigmaFinite (μ'.map f)] →\n      [SigmaFinite ν] → [SigmaFinite ν'] →\n      ν ≪ μ.map f → ν' ≪ μ'.map f →\n      Dominated μ μ' → Dominated μ' μ → Dominated ν ν' → Dominated ν' ν →\n      (BoundedDerivative ν (μ.map f) ↔ Dominated ν (μ.map f)) ∧\n      (BoundedDerivative ν (μ.map f) ↔ BoundedDerivative ν' (μ'.map f))",
+  "solution": {
+    "problem_id": "mo-304453",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245576",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:08:14.285254+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:23:13Z"
+}

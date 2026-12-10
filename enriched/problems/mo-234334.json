@@ -1,0 +1,37 @@
+{
+  "id": "mo-234334",
+  "title": "Sign of bivariate polynomial evaluated over two algebraic numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/234334",
+  "module": "OMAStatements.S_mo_234334",
+  "file": "statements/mo-234334.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-234334.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to compute the sign of a bivariate polynomial $f$ evaluated over two algebraic numbers $a$, $b$. The numbers are in \"isolating interval representation\" meaning that each one is defined by one square-free univariate polynomial $g$ and two rational endpoints. All the coefficients are integers.\n\nI more-or-less understand what to do to find out the sign of univariate polynomial $f$ evaluated over single algebraic number $a$: I compute generalized Sturm sequence or pseudo-remainder sequence of $f$ and $g$, evaluate the sequence twice over each of the endpoints of $a$ and count the number of sign changes.\n\nBut I don't understand how to compute the PRS of a bivariate polynomial and an univariate polynomial. The problem is that I don't know how to find the reminder of a bivariate and an univariate polynomial. Is there a way do divide bivariate polynomial by univariate polynomial? Should I perhaps somehow (how?) \"transform\" the bivariate polynomial into univariate one and do as before?\n\nI also read that it should be possible to consider a bivariate polynomial ($f \\in Z[x, y]$) as univariate polynomial in ($f \\in (Z[y])[x]$) by means of \"binary segmentation\". Is this how should …",
+  "lean": "theorem main : ∀ (f : Polynomial (Polynomial ℤ)) (g : Polynomial ℤ), g ≠ 0 →\n  ∃ (k : ℕ) (q r : Polynomial (Polynomial ℤ)),\n    C (C (g.leadingCoeff ^ (2 * k))) * f = g.map (C : ℤ →+* Polynomial ℤ) * q + r ∧\n    r.degree < g.degree ∧\n    ∀ a b : ℝ, g.eval₂ (Int.castRingHom ℝ) a = 0 →\n      r.eval₂ (eval₂RingHom (Int.castRingHom ℝ) b) a =\n        (g.leadingCoeff : ℝ) ^ (2 * k) *\n          f.eval₂ (eval₂RingHom (Int.castRingHom ℝ) b) a",
+  "solution": {
+    "problem_id": "mo-234334",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245608",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:08:13.854064+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:22:13Z"
+}
