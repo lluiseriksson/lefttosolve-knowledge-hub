@@ -1,0 +1,36 @@
+{
+  "id": "mo-180069",
+  "title": "Orders of certain quotients of power series rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/180069",
+  "module": "OMAStatements.S_mo_180069",
+  "file": "statements/mo-180069.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180069.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Lambda_d := \\mathbb{Z}_p[[T_1, \\ldots, T_d]]$ denote the ring of formal power series in $d$ variables over the ring of $p$-adic integers. Suppose that $g \\in \\Lambda_d$ is an irreducible element, let $n$ be a positive natural number, and define $$E := \\Lambda_d/(g^n).$$ Let $A \\subseteq E$ be a $\\Lambda_d$-submodule, i.e., $A = C/(g^n)$ for some ideal $C$ of $\\Lambda_d$ containing $g^n$. We assume that $C$ contains two coprime elements.\n\nLet now $f_1, \\ldots, f_d$ denote monic polynomials in $\\mathbb{Z}_p[T_1], \\ldots, \\mathbb{Z}_p[T_d]$, respectively.\n\nI would like to prove the following statement:\n\n$E/((f_1, \\ldots, f_d) \\cdot E)$ is finite if and only if $A/((f_1, \\ldots, f_d) \\cdot A)$ is finite, and in this case \n$$ |A/((f_1, \\ldots, f_d) \\cdot A)| \\; \\ge \\; |E/((f_1, \\ldots, f_d) \\cdot E)| .$$\n\nIf $d = 1$, then one can show that in fact \n $$ |A/((f_1, \\ldots, f_d) \\cdot A)| \\; = \\; |E/((f_1, \\ldots, f_d) \\cdot E)| .$$ This is basically an application of the Snake Lemma.\n\nFor $d > 1$, however, there exist examples where the order of $|A/((f_1, \\ldots, f_d) \\cdot A)|$ is strictly larger. For example, let $d = 3$, $g = p$ and $f_i = T_i$, respectively. Let $A := …",
+  "lean": "theorem main :\n    ∀ (p d : ℕ) [Fact p.Prime] (g : Series p d) (hg : Irreducible g)\n    (n : ℕ) (hn : 0 < n) (C : Ideal (Series p d)) (hpow : g ^ n ∈ C)\n    (hcop : ∃ a ∈ C, ∃ b ∈ C, IsRelPrime a b)\n    (f : Fin d → Polynomial (PadicInt p)) (hmonic : ∀ i, (f i).Monic),\n    let K : Ideal (Series p d) := Ideal.span {g ^ n}\n    let E := Series p d ⧸ K\n    let π := Ideal.Quotient.mk K\n    let A : Ideal E := C.map π\n    let I : Ideal E := Ideal.span (Set.range fun i : Fin d =>\n      π ((f i).eval₂ MvPowerSeries.C (MvPowerSeries.X i)))\n    let QA := A ⧸ (I • (⊤ : Submodule E A))\n    (Finite (E ⧸ I) ↔ Finite QA) ∧ (Finite (E ⧸ I) → Nat.card (E ⧸ I) ≤ Nat.card QA)",
+  "solution": {
+    "problem_id": "mo-180069",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241178",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T09:19:51.908579+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:32:10Z"
+}

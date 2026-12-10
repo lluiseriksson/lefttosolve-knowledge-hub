@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2003.03889",
+  "title": "A New Class of $A$ Stable Summation by Parts Time Integration Schemes with Strong Initial Conditions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2003.03889",
+  "module": "OMAStatements.S_arxiv_2003_03889",
+  "file": "statements/arxiv-2003.03889.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2003.03889.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Since integration by parts is an important tool when deriving energy or entropy estimates for differential equations, one may conjecture that some form of summation by parts (SBP) property is involved in provably stable numerical methods.\n\nSince integration by parts is an important tool when deriving energy or entropy estimates for differential equations, one may conjecture that some form of summation by parts (SBP) property is involved in provably stable numerical methods. This article contributes to this topic by proposing a novel class of $A$ stable SBP time integration methods which can also be reformulated as implicit Runge-Kutta methods. In contrast to existing SBP time integration methods using simultaneous approximation terms to impose the initial condition weakly, the new schemes use a projection method to impose the initial condition strongly without destroying the SBP property. The new class of methods includes the classical Lobatto IIIA collocation method, not previously formulated as an SBP scheme. Additionally, a related SBP scheme including the classical Lobatto IIIB collocation method is developed.",
+  "lean": "theorem main : ∀ (s : ℕ) (D M : Matrix (Fin s) (Fin s) ℝ) (tL tR : Fin s → ℝ),\n    IsSBP D M tL tR → NullspaceConsistent D →\n    Set.BijOn (fun v => D *ᵥ v) {v | tL ⬝ᵥ v = 0} (Set.range fun v => D *ᵥ v) ∧\n    ∀ o : Fin s → ℝ, o ≠ 0 → adjoint M D *ᵥ o = 0 →\n      (filter M o * filter M o = filter M o ∧\n        M * filter M o = (filter M o)ᵀ * M ∧\n        (∀ u, filter M o *ᵥ u = u ↔ u ∈ Set.range fun v => D *ᵥ v) ∧\n        ∀ u, 0 ≤ u ⬝ᵥ M *ᵥ (filter M o *ᵥ u)) ∧\n      ∀ J : (Fin s → ℝ) → (Fin s → ℝ), (∀ v, tL ⬝ᵥ v = 0 → J (D *ᵥ v) = v) →\n        (∀ f, D *ᵥ J (filter M o *ᵥ f) = filter M o *ᵥ f) ∧\n        ∀ (u₀ : ℝ) (f u : Fin s → ℝ),\n          u = u₀ • 1 + J (filter M o *ᵥ f) → D *ᵥ u = filter M o *ᵥ f",
+  "solution": {
+    "problem_id": "arxiv-2003.03889",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241143",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T09:19:49.342107+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:32:25Z"
+}

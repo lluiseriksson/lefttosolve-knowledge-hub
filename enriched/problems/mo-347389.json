@@ -1,0 +1,37 @@
+{
+  "id": "mo-347389",
+  "title": "Distance between two algebraic sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/347389",
+  "module": "OMAStatements.S_mo_347389",
+  "file": "statements/mo-347389.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347389.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We are in $M_n(\\mathbb{R})$ equipped with the Frobenius norm $||A||^2=tr(AA^T)$.\n\nLet $Z=\\{(A,B)\\in M_n(\\mathbb{R})^2;A^2-AB-B^2=0\\}$ and $T=O(n)^2$. It is easy to see that $Z\\cap T=\\emptyset$ and obvious that $Z$ is a cone and $T$ a compact set..\n\nThus $m_n=\\min_{(A,B)\\in Z,(X,Y)\\in T}(||A-X||^2+||B-Y||^2)>0$. \n\n$\\textbf{Question}.$ Is it true that $m_n=n(1-2/\\sqrt{5})$ ?\n\n$\\textbf{Miscellaneous}$. 1. if $(A,B)\\in Z$, then $A,B$ are simultaneously triangularizable (at least over $\\mathbb{C})$.\n\n• Numerical calculations for $n=2,3,4$ seem to support this conjecture; moreover this bound would be reached for $X_0=I_n,Y_0=permut(n,\\cdots,1)$ and $A_0,B_0\\in M_n(\\mathbb{Q}\\sqrt{5})$.\n\nFor example, when $n=4$, $A_0,B_0$ are\n\nNote that the considered bound is reached in other points of $Z\\times T$ whose coordinates are more complicated.\n\n• If $A_0,B_0,X_0,Y_0$ realize $m_n$, then (for the Frobenius scalar product)\n\n$(A_0-X_0,B_0-Y_0)$ is orthogonal to the tangent space of $Z$ in $(A_0,B_0)$ AND to the tangent space of $T$ in $(X_0,Y_0)$.\n\n• What prompted me to ask this question is the explicit form of the conjectured solution. \n\nNote that the \"$\\sqrt{5}$\" term may come from the equation …",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n →\n    IsLeast {v : ℝ | ∃ A B X Y : Mat n,\n      A ^ 2 - A * B - B ^ 2 = 0 ∧ orthogonal X ∧ orthogonal Y ∧\n        v = frobSq (A - X) + frobSq (B - Y)}\n      ((n : ℝ) * (1 - 2 / Real.sqrt 5))",
+  "solution": {
+    "problem_id": "mo-347389",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241183",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T09:19:49.958812+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:32:14Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-428881",
+  "title": "Fourier transform harmonic oscillator eigenstates",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/428881",
+  "module": "OMAStatements.S_mo_428881",
+  "file": "statements/mo-428881.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-428881.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The normalized eigenfunctions of the quantum harmonic oscillator are\n$$\\psi_{n}(x)= \\frac{1}{\\sqrt{2^n n!}} e^{-x^2/2}H_n(x),$$\nwhere $n \\in \\mathbb N_0$ and $H_n$ is the $n$-th Hermite polynomial, see also here.\n\nI am curious if there exists a closed-form expression of the Fourier transform\n$$F_{n,m}(k):=\\int_{\\mathbb R} \\psi_n(x)\\psi_m(x) e^{-ikx} \\ dx$$\nfor any possible pair $n$, $m$.",
+  "lean": "theorem main : ∀ (n m : ℕ) (k : ℝ),\n    (∫ x : ℝ, psi n x * psi m x * exp (-(I * (k : ℂ)) * x)) =\n      (Real.sqrt Real.pi : ℂ) / (D n * D m) *\n      ((H n * H m).sum (fun j a => a * ((I/2)^j * (H j).eval (-(k : ℂ)/2) *\n        exp (-((k : ℂ)^2)/4))))",
+  "solution": {
+    "problem_id": "mo-428881",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241176",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T09:19:49.3845+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:32:07Z"
+}

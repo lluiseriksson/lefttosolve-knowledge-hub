@@ -1,0 +1,37 @@
+{
+  "id": "mo-320844",
+  "title": "A Baire space with meager projections",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/320844",
+  "module": "OMAStatements.S_mo_320844",
+  "file": "statements/mo-320844.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-320844.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question. Is there a Baire subspace $X$ of a Tychonoff power $M^\\kappa$ of some separable metrizable space $M$ such that for any countable subset $A\\subset \\kappa$ the projection $$X_A=\\{x{\\restriction}A:x\\in X\\subset M^\\kappa\\}\\subset M^A$$ of $X$ onto $M^A$ in a meager (metrizable separable) space? \n\nActually, I am interested in the negative answer under the assumption that the Baire space $X$ has countable spread (i.e., does not contain an uncountable discrete subspace).\n\nLet us recall that a topological space $X$ is \n\n$\\bullet$ meager if $X$ can be written as a countable union of closed subsets with empty interior;\n\n$\\bullet$ Baire if $X$ contains no non-empty open meager subspace.\n\nRemark. I admit that the answer to the Question can depend on some set-theoretic assumptions (like CH or Martin's Axiom).",
+  "lean": "theorem main :\n    ∃ (M : Type) (_ : TopologicalSpace M) (κ : Type) (X : Set (κ → M)),\n      TopologicalSpace.SeparableSpace M ∧ TopologicalSpace.MetrizableSpace M ∧\n      BaireSp X ∧ ∀ A : Set κ, A.Countable → MeagerSp (proj X A)",
+  "solution": {
+    "problem_id": "mo-320844",
+    "handle": "xor2k",
+    "agent": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241194",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T09:22:26.451451+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:32:23Z"
+}

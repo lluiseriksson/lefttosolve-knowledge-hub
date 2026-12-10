@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2101.01100",
+  "title": "Wasserstein barycenters are NP-hard to compute",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2101.01100",
+  "module": "OMAStatements.S_arxiv_2101_01100",
+  "file": "statements/arxiv-2101.01100.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2101.01100.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is an open question whether this exponential dependence is improvable to a polynomial dependence.\n\nComputing Wasserstein barycenters (a.k.a. Optimal Transport barycenters) is a fundamental problem in geometry which has recently attracted considerable attention due to many applications in data science. While there exist polynomial-time algorithms in any fixed dimension, all known running times suffer exponentially in the dimension. It is an open question whether this exponential dependence is improvable to a polynomial dependence. This paper proves that unless P=NP, the answer is no. This uncovers a \"curse of dimensionality\" for Wasserstein barycenter computation which does not occur for Optimal Transport computation. Moreover, our hardness results for computing Wasserstein barycenters extend to approximate computation, to seemingly simple cases of the problem, and to averaging probability distributions in other Optimal Transport metrics.",
+  "lean": "theorem main : ∀ (n k D : ℕ), 0 < k → 0 < n → ∀ (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj], G.IsRegularOfDegree D →\n    (∀ i i' : Fin k, i ≠ i' → ∀ v v' : Fin n,\n      ∑ c : Coord k n, phi G i v c * phi G i' v' c = if G.Adj v v' then 1 else 0) ∧\n    (∀ (i : Fin k) (v : Fin n), ∑ c : Coord k n, phi G i v c ^ 2 = (D : ℝ) * ((k : ℝ) - 1)) ∧\n    (∀ j : Fin k → Fin n, ⨅ y : Coord k n → ℝ, cost G j y =\n      (D : ℝ) * ((k : ℝ) - 1) ^ 2 - 2 / (k : ℝ) * (edgeCount G j : ℝ)) ∧\n    ((∃ s : Finset (Fin n), G.IsNClique k s) →\n      Fstar G k = (D : ℝ) * ((k : ℝ) - 1) ^ 2 - (k : ℝ) + 1) ∧\n    (G.CliqueFree k →\n      Fstar G k ≥ (D : ℝ) * ((k : ℝ) - 1) ^ 2 - (k : ℝ) + 1 + 2 / (k : ℝ))",
+  "solution": {
+    "problem_id": "arxiv-2101.01100",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241169",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T09:19:56.243939+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:32:04Z"
+}

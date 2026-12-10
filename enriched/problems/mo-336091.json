@@ -1,0 +1,36 @@
+{
+  "id": "mo-336091",
+  "title": "Universal closure of schemes à la Nagata",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/336091",
+  "module": "OMAStatements.S_mo_336091",
+  "file": "statements/mo-336091.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-336091.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Nagata compactification theorem is the following fundamental result:\n\n Let $S$ be a qcqs scheme. Let $X$ be a separated $S$-scheme of finite type. Then there exists a proper $S$-scheme $\\overline{X}$ and a quasi-compact $S$-open immersion $X\\rightarrow \\overline{X}$.\n\nB. Conrad has written a detailed proof with some exposition of the importance of the result too.\n\nIn some context, I need to work with schemes that are not locally of finite type. It would be great if there is a result along the lines of\n\n Let $S$ be a qcqs scheme. Let $X$ be a separated quasi-compact $S$-scheme. Then there exists a separated universally closed $S$-scheme $\\overline{X}$ and a quasi-compact $S$-open immersion $X\\rightarrow \\overline{X}$. (Desideratum, not a theorem).\n\nFor me specifically it is OK to assume that $S$ is the Spec of a perfect field and that $X$ is Noetherian regular. I guess, however, most general result (with a reasonably short formulation) is aesthetically speaking more appropriate.\n\nIt may be germane to mention that universally closed morphisms are quasi-compact.",
+  "lean": "theorem main : ∀ (S X : Scheme) (f : X ⟶ S),\n    CompactSpace S → QuasiSeparatedSpace S → IsSeparated f → QuasiCompact f →\n    ∃ (Y : Scheme) (g : Y ⟶ S) (j : X ⟶ Y),\n      j ≫ g = f ∧ IsSeparated g ∧ UniversallyClosed g ∧ IsOpenImmersion j ∧ QuasiCompact j",
+  "solution": {
+    "problem_id": "mo-336091",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241180",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T09:19:50.986732+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:32:12Z"
+}

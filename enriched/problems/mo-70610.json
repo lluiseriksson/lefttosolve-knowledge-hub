@@ -1,0 +1,36 @@
+{
+  "id": "mo-70610",
+  "title": "Hash functions and inner product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/70610",
+  "module": "OMAStatements.S_mo_70610",
+  "file": "statements/mo-70610.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-70610.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As part of a research project on derandomization of linear threshold functions I am working on, I am trying to understand the following problem:\n\n Is there a small (polynomial rather than exponential) family of hash functions from $[k]$ to $[n]$, where $k \\ll n$, say, $n^{\\epsilon}$, which guarantee a \"high inner product\" with constant probability for every vector in $\\mathbb R^n$?\n\nThe term \"high inner product\" should be interpreted as follows:\nthe result of the hash function represents a vector in the binary hypercube, with $1$ in every bucket which a coordinate of $[k]$ is mapped into, and $-1$ elsewhere. Given a vector $v \\in \\mathbb R^n$, I would like at least a small constant factor of my hash functions to have an inner product which is above the expectation.\n\nIs this possible? Does someone here have an idea for some pointers?",
+  "lean": "theorem main :\n    ∀ (n k : ℕ), k < n →\n      ∀ (ι : Type*) [Fintype ι] [Nonempty ι] (H : ι → Fin k → Fin n),\n        ∃ j : Fin n, ∀ C : ℝ, 0 < C → fracAbove H (coord j C) ≤ (k : ℝ) / (n : ℝ)",
+  "solution": {
+    "problem_id": "mo-70610",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241164",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T09:19:49.464024+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:32:15Z"
+}
