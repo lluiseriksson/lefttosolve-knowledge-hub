@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-10T02:20:28Z",
-  "cycle": 61,
+  "updated_utc": "2026-12-10T02:56:56Z",
+  "cycle": 62,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,82 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2441,
+        "results": 2443,
         "projects": 1824
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000009",
+          "title": "Two lower bounds for the tensor rank of 3x2xm matrix multiplication over every field: Yang's bound plus one for m >= 12, and 63m <= 13R",
+          "arxiv_cats": [
+            "cs.CC",
+            "math.AG",
+            "math.RA"
+          ],
+          "repository": "Justus42/matmul-rank-n2m",
+          "trust": "high",
+          "published_at": "2026-12-10T02:38:15Z",
+          "abstract": "For a field K, the tensor rank R_K(<n,l,m>) is the least number r of products in a bilinear algorithm A*B = sum_{t<r} alpha_t(A) beta_t(B) C_t for the product of an n x l and an l x m matrix over K, with linear forms alpha_t, beta_t and fixed matrices C_t. This entry proves in Le",
+          "theorem_names": [
+            "MatMulRank.rank_three_two_yang_plus_one",
+            "MatMulRank.rank_three_two_slope_63_13"
+          ],
+          "domains": [
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "matrix",
+            "tensor"
+          ],
+          "matched_repos": [
+            "iterated-sum-product-dimension-v2",
+            "permanent-determinant-tensor-rank-chasm",
+            "one-amos-three-sites-v2",
+            "d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix",
+            "c89c-ramsey-k6-bilinear-refinement",
+            "direct-sum-spectral-fanout-memory-v2"
+          ],
+          "top_repo_score": 17,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000008",
+          "title": "Proof of Erdős Problem 1183 Part (iii) (Monochromatic Union-Closed Families)",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "miraleung/formal-conjectures-proofs",
+          "trust": "high",
+          "published_at": "2026-12-10T02:20:58Z",
+          "abstract": "Unconditional Lean 4 proof of Erdos1183.erdos_1183.parts.iii from google-deepmind/formal-conjectures, establishing that for every real c and sufficiently large n, every 2-colouring of the subsets of {1,...,n} contains a monochromatic union-closed family of size greater than n^c, ",
+          "theorem_names": [
+            "Erdos1183.erdos_1183.parts.iii"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "chromatic",
+            "colouring",
+            "erdos",
+            "erdős",
+            "ring"
+          ],
+          "matched_repos": [
+            "erdos-911-size-ramsey-barriers",
+            "erdos-12-divisibility-barriers",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-128-one-fortieth",
+            "erdos-128-sparse-halves",
+            "erdos-lovasz-tihany-4-4-alpha-3-lean4"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-10-000007",
@@ -1419,71 +1491,6 @@
           ],
           "top_repo_score": 7,
           "priority_score": 71
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000035",
-          "title": "SignCollapse: the sign collapse and the Liouville twist for quartic Gauss sums",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "jkfarland-bot/SignCollapse",
-          "trust": "high",
-          "published_at": "2026-12-09T12:27:38Z",
-          "abstract": "David, Dunn, Hamieh and Lin (arXiv:2306.11875) give the residue at s = 5/4 of the series of quartic Gauss sums g_4(nu, c) over primary c = 0 mod alpha in a class beta mod 4 as a sum over the divisors of alpha, each summand carrying four signs and, on one branch, a change of class",
-          "theorem_names": [
-            "SignCollapse.primary_iff",
-            "SignCollapse.norm_mod_four",
-            "SignCollapse.norm_mod_eight",
-            "SignCollapse.quarter_eq_e",
-            "SignCollapse.e_eq_im",
-            "SignCollapse.primary_mul"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic",
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "frobenius",
-            "sieve"
-          ],
-          "matched_repos": [
-            "plucker-grassmannian-exterior-square-two-qubit-magic",
-            "turan-power-sum-c42",
-            "lean-gaussian-field",
-            "qft-snf-euler-optimality-dyson-beta-quaternionic-exterior",
-            "quantum-divergence-synchronization-dichotomy",
-            "all-r-lorentz-kkt-hamming-turan"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000034",
-          "title": "The Holroyd–Talbot bound for spiders with three- and four-edge arms",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "thriller1982/holroyd-talbot-mixed-3-4",
-          "trust": "high",
-          "published_at": "2026-12-09T12:06:07Z",
-          "abstract": "Non-strict Holroyd–Talbot for spiders with positive numbers p and q of three-edge and four-edge arms, throughout 1 ≤ r ≤ floor((p+q+1)/2). A full star centred at any fixed three-edge-arm leaf attains the largest size.",
-          "theorem_names": [
-            "Mixed.full_leaf_star_bound"
-          ],
-          "domains": [],
-          "matched_keywords": [],
-          "matched_repos": [
-            "holroyd-talbot-intersecting-barriers",
-            "erdos86-c4-full-q4",
-            "hypercube-edge-c6-q4",
-            "hypercube-edge-punctured-q3",
-            "birkhoff-permanental-star-barriers",
-            "edge-reconstruction-certificates-v2"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 59
         }
       ]
     },
