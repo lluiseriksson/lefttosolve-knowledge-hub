@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-10T15:13:11Z",
-  "cycle": 80,
+  "updated_utc": "2026-12-10T15:55:27Z",
+  "cycle": 81,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,38 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2476,
-        "projects": 1853
+        "results": 2477,
+        "projects": 1854
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000043",
+          "title": "The Full-Block MSRD Conjecture in Dimension Four over Quadratic Extensions",
+          "arxiv_cats": [
+            "math.CO",
+            "cs.IT"
+          ],
+          "repository": "jquesnelle/msrd-full-blocks-dim4-m2-lean",
+          "trust": "high",
+          "published_at": "2026-12-10T15:12:22Z",
+          "abstract": "Resolves the full-block case k = 4, m = 2 of the Maximum Sum-Rank Distance (MSRD) conjecture of Astore and Zullo unconditionally in both odd and even characteristic: for any finite field F = F_q, quadratic extension K/F, and t >= 4 two-dimensional F-subspaces U_1, ..., U_t <= K^4",
+          "theorem_names": [
+            "MSRDFullBlocksDim4.msrd_full_blocks_dim4_m2"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "affine-subspace-even-quadratic",
+            "iterated-sum-product-dimension-v2",
+            "hunter-conjecture-continuous-measure-odd-n",
+            "permanent-determinant-tensor-rank-chasm",
+            "affine-subspace-odd-half-barrier",
+            "chebyshev-block-sensitivity-bounds"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 65
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-10-000042",
@@ -1441,44 +1469,6 @@
             "erdos-lovasz-tihany-4-4-alpha-3-lean4"
           ],
           "top_repo_score": 12,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000007",
-          "title": "Erdős Problem 160 (Improved Upper Bound)",
-          "arxiv_cats": [
-            "math.CO",
-            "math.NT"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-10T02:05:50Z",
-          "abstract": "Formal Lean 4 proof of Erdos160.erdos_160.better_upper and Erdos160.erdos_160.known_upper from google-deepmind/formal-conjectures showing h(n) = O(n^(log 7 / log 19)) = o(n^(2/3)) via an explicit base-19 digitwise lift of a 7-coloring of Z/19Z in which every nontrivial 4-term ari",
-          "theorem_names": [
-            "Erdos160.erdos_160.better_upper",
-            "Erdos160.erdos_160.known_upper"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "arithmetic progression",
-            "coloring",
-            "erdos",
-            "erdős",
-            "ring"
-          ],
-          "matched_repos": [
-            "erdos-1-sum-distinct-n9",
-            "erdos-1033-triangle-degree-sum",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-128-one-fortieth",
-            "erdos-222-two-squares-gap-barriers",
-            "erdos-791-additive-2-bases"
-          ],
-          "top_repo_score": 10,
           "priority_score": 95
         }
       ]
@@ -3765,44 +3755,44 @@
       ],
       "formal_conjectures_commits": [
         {
-          "sha": "3ec29122e7",
-          "date": "2026-12-10T05:10:55",
-          "message": "feat(WrittenOnTheWallII): add Conjecture 427 (disproved) (#8700)"
+          "sha": "d1f0321935",
+          "date": "2026-12-10T05:15:38",
+          "message": "Paper: Borwein et al. (1996) open problems on Giuga sequences (3, 7, 8 solved; 3-primes, 9 open) (#8428)"
         },
         {
-          "sha": "52c5a9346a",
-          "date": "2026-12-10T05:10:55",
-          "message": "fix(ErdosProblems/597): add CH hypothesis to `erdos_597.variants.baumgartner` (#8971)"
+          "sha": "c140a0614e",
+          "date": "2026-12-10T05:15:29",
+          "message": "feat(ErdosProblems/1101): mark part ii solved and link Palomar proof (#9291)"
         },
         {
-          "sha": "477aa813a5",
-          "date": "2026-12-10T05:10:53",
-          "message": "feat(ErdosProblems/831): add h 5 = 4 variant with Palomar formal proof (#9682)"
+          "sha": "de1f2c0fb2",
+          "date": "2026-12-10T05:15:19",
+          "message": "Mark Weak Tiling Problem 4.2 as solved (#9686)"
         },
         {
-          "sha": "2f8f224d24",
-          "date": "2026-12-10T05:10:51",
-          "message": "feat(OEIS/217785): add conjecture_4 if-direction variant and link Palomar proof (#9235)"
+          "sha": "b9b6bd3056",
+          "date": "2026-12-10T05:14:59",
+          "message": "feat(WrittenOnTheWallII): add Conjecture 399b (#8221)"
         },
         {
-          "sha": "3f71fe2240",
-          "date": "2026-12-10T05:10:51",
-          "message": "feat(ErdosProblems/19): add n ≤ 10 variant (Hindman) (#8499)"
+          "sha": "08ce7e78e5",
+          "date": "2026-12-10T05:14:44",
+          "message": "feat(Wikipedia/Kaplansky): link formal proofs for char-zero direct finiteness and Unit Conjecture disproof (#8"
         },
         {
-          "sha": "3d3d92a9af",
-          "date": "2026-12-10T05:10:38",
-          "message": "feat(ErdosProblems/561): add BEFRS 1978 star-forest upper bound variant and link Palomar proof (#9232)"
+          "sha": "b31544461f",
+          "date": "2026-12-10T05:14:42",
+          "message": "feat(ErdosProblems/1038): link Palomar proof (PALOMAR-2026-12-05-000054) and add 229/125 lower bound variant ("
         },
         {
-          "sha": "98fc3cdd7c",
-          "date": "2026-12-10T05:10:09",
-          "message": "feat(Arxiv/2604.22375): state Conjecture 1 on visibly pushdown sets in groups (#9245)"
+          "sha": "f1944caa24",
+          "date": "2026-12-10T05:14:31",
+          "message": "Link registered Lean proofs for two Mahler measure bounds (#8109)"
         },
         {
-          "sha": "d6e4f17beb",
-          "date": "2026-12-10T05:09:58",
-          "message": "feat(WrittenOnTheWallII/GraphConjecture133): add 4 solved variants and link Palomar proof (#9230)"
+          "sha": "0f159b4fc9",
+          "date": "2026-12-10T05:13:50",
+          "message": "feat(WrittenOnTheWallII/GraphConjecture61): mark conjecture 61 as solved (#8310)"
         }
       ]
     }
