@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-10T06:47:51Z",
-  "cycle": 68,
+  "updated_utc": "2026-12-10T07:30:07Z",
+  "cycle": 69,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,87 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2455,
-        "projects": 1833
+        "results": 2456,
+        "projects": 1834
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-11-22-000018",
+          "title": "Universal 81/29 Bound for Tuza's Triangle-Cover Conjecture",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "mathdiscoveries/tuza-triangle-cover",
+          "trust": "high",
+          "published_at": "2026-12-10T07:12:28Z",
+          "abstract": "For every finite simple graph G, 29 * tau(G) <= 81 * nu(G), where nu(G) is the triangle packing number and tau(G) is the triangle transversal number; that is, tau(G) <= (81/29) nu(G) ~= 2.793103 nu(G), below Sichen Wang's 165/59 bound (arXiv:2609.13831). Extending Wang's MIT-lice",
+          "theorem_names": [
+            "TuzaChallenge.tuza_bound_81_29_nat",
+            "TuzaChallenge.tuza_bound_81_29",
+            "TuzaChallenge.exists_small_triangle_transversal_81_29",
+            "TuzaChallenge.nu_complete4",
+            "TuzaChallenge.tau_complete4",
+            "TuzaChallenge.tuza_bound_81_29_strict"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "graph",
+            "hall"
+          ],
+          "matched_repos": [
+            "grid-nogo-combinatorial-certificates-v2",
+            "alon-tarsi-short-cycle-cover",
+            "biased-graph-lorentzian-wall-chasm",
+            "hypercube-vertex-turan-q5",
+            "graph-operator-snf-duality-v2",
+            "lovasz-theta-triangle-free-thresholds"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000022",
+          "title": "Random stable laminations of the disk",
+          "arxiv_cats": [
+            "math.PR"
+          ],
+          "repository": "igor-kortchemski/random-stable-laminations",
+          "trust": "high",
+          "published_at": "2026-12-10T06:52:49Z",
+          "abstract": "Lean 4 formalization of every numbered statement of \"Random stable laminations of the disk\" by Igor Kortchemski. A critical offspring distribution μ satisfying (H_θ), 1 < θ ≤ 2, codes Boltzmann random dissections of a polygon, which are laminations of the disk. Six results are co",
+          "theorem_names": [
+            "BGW.Skorokhod.instFunLikeDElemRealIccOfNat._proof_1",
+            "BGW.Skorokhod.dist_eq_j1Dist",
+            "BGW.Skorokhod.instBorelSpace",
+            "BGW.Skorokhod.strictMono_succHorizon",
+            "BGW.StableTrees.isCadlag_scaleLoc",
+            "BGW.StableTrees.isCadlag_stopLoc"
+          ],
+          "domains": [
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "coding",
+            "np",
+            "ring",
+            "spectral"
+          ],
+          "matched_repos": [
+            "coding-theory-delsarte-ml-geometry",
+            "jsp-000419-random-poly-max",
+            "coding-discrete-information-geometry",
+            "extremal-polynomial-approximation-geometry",
+            "iterated-sum-product-dimension-v2",
+            "nonppt-global-closure-sl3-rank2-prime3-quintic-qft-prime11"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 89
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-10-000021",
@@ -1407,74 +1484,6 @@
           ],
           "top_repo_score": 8,
           "priority_score": 74
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000049",
-          "title": "Polynomial-time recognition of isohedral polycubes",
-          "arxiv_cats": [
-            "math.MG",
-            "cs.CG"
-          ],
-          "repository": "vltanh/lean4-isohedral-polycube",
-          "trust": "high",
-          "published_at": "2026-12-09T18:17:18Z",
-          "abstract": "A polycube is a finite face-connected union of unit lattice cubes. One deterministic binary single-tape Turing machine decides whether a polycube given by its voxel centres admits a tile-transitive tiling of Euclidean three-space, in polynomial time in the binary input length. Th",
-          "theorem_names": [
-            "IsohedralPolycubeChallenge.voxelsCode_injective",
-            "IsohedralPolycubeChallenge.polynomial_isohedral_recognition"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "hall",
-            "np",
-            "polynomial",
-            "ring"
-          ],
-          "matched_repos": [
-            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
-            "one-amos-three-sites-v2",
-            "complex-polynomial-szego-mahler-geometry",
-            "erdos-1033-triangle-degree-sum",
-            "extremal-polynomial-approximation-geometry",
-            "hypercube-w4-single-edge-q5"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000048",
-          "title": "The Holroyd–Talbot star bound for spiders of arbitrary arm lengths",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "thriller1982/holroyd-talbot-general-spiders",
-          "trust": "high",
-          "published_at": "2026-12-09T17:55:14Z",
-          "abstract": "For every finite spider with arbitrary positive integral arm lengths, a preferred leaf star is maximum among intersecting families of independent sets at every non-strict Holroyd–Talbot rank.",
-          "theorem_names": [
-            "General.Palomar.graph_holroydTalbot"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "graph"
-          ],
-          "matched_repos": [
-            "holroyd-talbot-intersecting-barriers",
-            "psd-graph-positivity-clifford-chasm",
-            "spectral-graph-extremal-geometry",
-            "biased-graph-lorentzian-wall-chasm",
-            "gauge-baryonic-graph-chasm",
-            "graph-operator-snf-duality-v2"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 80
         }
       ]
     },
@@ -3760,6 +3769,31 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "1c5830fcfa",
+          "date": "2026-12-10T04:23:37",
+          "message": "Record amplification invariance when one spectrum has at most two values (#8995)"
+        },
+        {
+          "sha": "bff94b9ad7",
+          "date": "2026-12-10T04:23:34",
+          "message": "feat(ErdosProblems/566): disprove Erdos566.erdos_566 (#8878)"
+        },
+        {
+          "sha": "b99dafc145",
+          "date": "2026-12-10T04:23:30",
+          "message": "feat(OEIS/179524): prove conjecture4 (#8791)"
+        },
+        {
+          "sha": "642056c889",
+          "date": "2026-12-10T04:23:26",
+          "message": "feat(OEIS/179524): prove conjecture5 (#8789)"
+        },
+        {
+          "sha": "22de7b419e",
+          "date": "2026-12-10T04:23:03",
+          "message": "feat(CollatzConjecture): add Collatz m-cycles, Rhin Diophantine bound, and m <= 91 formal proof link (#8014)"
+        },
+        {
           "sha": "7cd7746702",
           "date": "2026-12-10T04:22:51",
           "message": "feat(ErdosProblems/573): disprove Erdos573.erdos_573 (#8877)"
@@ -3773,31 +3807,6 @@
           "sha": "e7e6b1fc40",
           "date": "2026-12-10T04:22:42",
           "message": "feat(ErdosProblems/876): disprove Erdos876.erdos_876.parts.i (#8873)"
-        },
-        {
-          "sha": "bd5d4fa397",
-          "date": "2026-12-10T04:22:36",
-          "message": "feat(ErdosProblems/1066): disprove higher-dimensional variant of Erdős Problem 1066 (#8862)"
-        },
-        {
-          "sha": "f748a8081f",
-          "date": "2026-12-10T04:22:20",
-          "message": "Link Lean 4 formal proofs for Erdős Problem #727 (k_1 and k_1_2) (#9256)"
-        },
-        {
-          "sha": "a239edee93",
-          "date": "2026-12-10T04:22:11",
-          "message": "feat(Wikipedia/ReinhardtConjecture): add the Reinhardt conjecture (#7999)"
-        },
-        {
-          "sha": "b1d6105109",
-          "date": "2026-12-10T04:22:00",
-          "message": "feat(OpenQuantumProblems/15): add separability from spectrum (#9354)"
-        },
-        {
-          "sha": "b1c0814cc1",
-          "date": "2026-12-10T04:21:56",
-          "message": "feat(OpenQuantumProblems/40): add the refined Bessis–Moussa–Villani conjecture (#9355)"
         }
       ]
     }
