@@ -1,0 +1,36 @@
+{
+  "id": "mo-228422",
+  "title": "Generalization of a 1D unitary representation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/228422",
+  "module": "OMAStatements.S_mo_228422",
+  "file": "statements/mo-228422.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-228422.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Probably a very naive question, but I'd be grateful for any input. Consider 1D representations of finite group $G$: $\\chi(g) \\chi(h) = \\chi(g h)$ with $\\chi(g)\\in \\text{U}(1)$, and $\\chi(1)=1$. The set of all such $\\chi$ is also denoted $H^1(G,\\text{U}(1))$. \n\nSuppose $G$ comes with a homomorphism $\\alpha: G \\rightarrow \\mathbb{Z}_2= \\{1,-1\\}$. I've encountered (in a physics context) class functions obeying condition $ \\chi(g h) =\\chi(g)^{\\alpha(h)} \\chi(h)^{\\alpha(g)}$ and with $\\chi(g)\\in \\text{U}(1)$, and $\\chi(1)=1$. My question is: Given a $G$ and fixing an $\\alpha$, is there a succinct name for the set of all such $\\chi$? Could you recommend some references?",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Finite G] (α : G →* ℤˣ) (χ : G → Circle),\n    (χ 1 = 1 ∧ (∀ g h, χ (g * h) = χ (h * g)) ∧\n      ∀ g h, χ (g * h) = χ g ^ (α h : ℤ) * χ h ^ (α g : ℤ)) ↔\n    ∃! ρ : G →* Circle, ∀ g, χ g = ρ g ^ (α g : ℤ)",
+  "solution": {
+    "problem_id": "mo-228422",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra, v13-eureka-lite-wave15",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186369#proofs/mo-228422.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T08:31:18.417421+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:43:15Z"
+}

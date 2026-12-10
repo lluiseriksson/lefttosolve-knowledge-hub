@@ -1,0 +1,36 @@
+{
+  "id": "mo-448993",
+  "title": "Are the following two characterisations of symplectic modules, using the language of form rings, the same?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/448993",
+  "module": "OMAStatements.S_mo_448993",
+  "file": "statements/mo-448993.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-448993.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Page 205 of the book Classical Groups and Algebraic K-Theory defines a symplectic module to be an arbitrary quadratic module $(M,h,q)$ over a form ring $(R,\\Lambda)$ with $(J,\\varepsilon)$ where $J=\\operatorname{id}_R$, $\\varepsilon=-1$ and $\\Lambda=R$. In particular, this implies that $R$ is commutative.\n\nNotably, the above differs from any instance of a trace-valued skew-Hermitian module (defined on the same page) in that the latter can't have $J=\\operatorname{id}_R$ (but must still have $J^2=\\operatorname{id}_R$). However, I'm thinking we can turn the former into an instance of the latter, making the former seemingly redundant!\n\nMy observation is that given the above form ring, we can define the following form ring $(R',\\Lambda')$:\n\n• $R'$ is the $2 \\times 2$ matrices over $R$,\n\n• $\\Lambda' = \\{\\lambda I_{2\\times2} \\mid \\lambda \\in R\\}$,\n\n• $\\begin{pmatrix}a & b \\\\ c & d \\end{pmatrix}^{J'} = \\begin{pmatrix}d & -b \\\\ -c & a \\end{pmatrix}$,\n\n• $\\varepsilon' = -1$.\n\nAny quadratic module over $(R',\\Lambda')$ becomes a quadratic module over $(R,\\Lambda)$ by restriction of scalars along the inclusion $(R,\\Lambda) \\hookrightarrow(R',\\Lambda')$. Question: Can all quadratic modules over …",
+  "lean": "theorem main : ∃ f : K →ₗ[K] K →ₗ[K] K,\n    (∀ x y, f x y - f y x = 0) ∧ IsEmpty (Module Aᵐᵒᵖ K)",
+  "solution": {
+    "problem_id": "mo-448993",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra, v13-eureka-lite-wave15",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186369#proofs/mo-448993.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T08:31:22.174747+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:42:58Z"
+}

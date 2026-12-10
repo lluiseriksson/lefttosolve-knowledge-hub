@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2111.01213",
+  "title": "Finite Representation Property for Relation Algebra Reducts",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2111.01213",
+  "module": "OMAStatements.S_arxiv_2111_01213",
+  "file": "statements/arxiv-2111.01213.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2111.01213.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here we conjecture that the FRP fails for a Relation Algebra reduct if and only if it contains both composition and negation, or both composition and meet.\n\nThe decision problem of membership in the Representation Class of Relation Algebras (RRA) for finite structures is undecidable. However, this does not hold for many Relation Algebra reduct languages. Two well known properties that are sufficient for decidability are the Finite Axiomatisability (FA) of the representation class and the Finite Representation Property (FRP). Furthermore, neither of the properties is stronger that the other, and thus, neither is also a necessary condition. Although many results are known in the area of FA, the FRP remains unknown for the majority of the reduct languages. Here we conjecture that the FRP fails for a Relation Algebra reduct if and only if it contains both composition and negation, or both composition and meet. We then show the right-to-left implication of the conjecture holds and present preliminary results that suggest the left-to-right implication.",
+  "lean": "theorem main : ∀ sig : Set Op, Op.neg ∈ sig → Op.comp ∈ sig →\n    ∃ (α : Type) (A : Set (Rel α)), A.Finite ∧ A.Nonempty ∧\n      ∃ closed : Closed sig A, ¬ HasFiniteRepresentation sig A closed",
+  "solution": {
+    "problem_id": "arxiv-2111.01213",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/113158",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T08:29:59.978875+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:43:21Z"
+}

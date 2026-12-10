@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-10T08:32:19Z` (Cycle #585).
+Updated `2026-12-10T08:48:48Z` (Cycle #586).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,26 +67,26 @@ Updated `2026-12-10T08:32:19Z` (Cycle #585).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos107.erdos_107`**: `254` steps solved in last 24h (`471` total solved steps)
-- **`Erdos1052.erdos_1052`**: `122` steps solved in last 24h (`4419` total solved steps)
+- **`Erdos107.erdos_107`**: `252` steps solved in last 24h (`471` total solved steps)
+- **`Erdos1052.erdos_1052`**: `127` steps solved in last 24h (`4422` total solved steps)
 - **`mo-234062`**: `84` steps solved in last 24h (`104` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `44` steps solved in last 24h (`205` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `43` steps solved in last 24h (`379` total solved steps)
-- **`Erdos396.erdos_396`**: `35` steps solved in last 24h (`1075` total solved steps)
-- **`Erdos101.erdos_101`**: `27` steps solved in last 24h (`1394` total solved steps)
-- **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `25` steps solved in last 24h (`88` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `17` steps solved in last 24h (`1027` total solved steps)
+- **`Erdos396.erdos_396`**: `39` steps solved in last 24h (`1077` total solved steps)
+- **`Erdos101.erdos_101`**: `28` steps solved in last 24h (`1394` total solved steps)
+- **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `24` steps solved in last 24h (`88` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `19` steps solved in last 24h (`1027` total solved steps)
 - **`Erdos19.erdos_19`**: `14` steps solved in last 24h (`70` total solved steps)
 - **`Green14.W_3_15`**: `13` steps solved in last 24h (`129` total solved steps)
 - **`oeis-a376118`**: `12` steps solved in last 24h (`19` total solved steps)
+- **`oeis-a263979`**: `9` steps solved in last 24h (`47` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `9` steps solved in last 24h (`201` total solved steps)
 - **`oeis-a381616`**: `9` steps solved in last 24h (`15` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `8` steps solved in last 24h (`69` total solved steps)
-- **`oeis-a263979`**: `8` steps solved in last 24h (`47` total solved steps)
 - **`Erdos128.erdos_128`**: `7` steps solved in last 24h (`32` total solved steps)
+- **`SumnerUniversalTournamentConjecture.sumner_conjecture`**: `6` steps solved in last 24h (`14` total solved steps)
 - **`Erdos1160.erdos_1160.variants.sum`**: `6` steps solved in last 24h (`200` total solved steps)
 - **`Erdos1135.erdos_1135`**: `6` steps solved in last 24h (`47` total solved steps)
-- **`SumnerUniversalTournamentConjecture.sumner_conjecture`**: `5` steps solved in last 24h (`14` total solved steps)
 - **`Erdos1182.erdos_1182.variants.small_values`**: `5` steps solved in last 24h (`21` total solved steps)
 - **`mo-433746`**: `5` steps solved in last 24h (`5` total solved steps)
 - **`Constant14.c14_lower_bound`**: `4` steps solved in last 24h (`6` total solved steps)

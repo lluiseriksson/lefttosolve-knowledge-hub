@@ -1,0 +1,37 @@
+{
+  "id": "mo-324744",
+  "title": "$\\text{Determinant}=(\\sum \\text{Determinant})^2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/324744",
+  "module": "OMAStatements.S_mo_324744",
+  "file": "statements/mo-324744.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-324744.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Denote by $\\delta_{n-1}=(n-1,n-2,\\dots,1,0,0,\\dots)$ the staircase partition and the embedded partition\n$\\lambda=(\\lambda_1,\\lambda_2,\\dots)\\subset\\delta_{n-1}$.\n\n QUESTION 1. Is this true?\n $$\\det\\left[\\binom{i+j-1}{2j-i-1}+\\binom{i+j-2}{2j-i-2}\\right]_{i,j=1}^n=\n\\left(\\sum_{\\lambda\\,\\subset\\,\\delta_{n-1}}\n\\det\\left[\\binom{n-i}{\\lambda_j-j+i}\\right]_{i,j=1}^n\\right)^2.$$\n\nA diagonal version of this (relative to the RHS) takes the form:\n\n QUESTION 2. Is this true?\n $$\\det\\left[\\binom{i+j-2}{2j-i-1}\\right]_{i,j=1}^n=\n\\sum_{\\lambda\\,\\subset\\,\\delta_{n-1}}\n\\left(\\det\\left[\\binom{n-i}{\\lambda_j-j+i}\\right]_{i,j=1}^n\\right)^2.$$",
+  "lean": "theorem main :\n    ∀ n : ℕ, 1 ≤ n →\n      (M1 n).det = (∑ l ∈ stair n, D n l) ^ 2 ∧\n        (M2 n).det = ∑ l ∈ stair n, D n l ^ 2",
+  "solution": {
+    "problem_id": "mo-324744",
+    "handle": "xor2k",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/74660",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T08:20:41.393492+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:43:18Z"
+}

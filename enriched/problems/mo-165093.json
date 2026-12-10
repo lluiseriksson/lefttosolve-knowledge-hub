@@ -1,0 +1,53 @@
+{
+  "id": "mo-165093",
+  "title": "Is it always optimal to evenly split search space in Rényi-Ulam game?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/165093",
+  "module": "OMAStatements.S_mo_165093",
+  "file": "statements/mo-165093.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-165093.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that we want to find one of finitely many elements (called pivot) by asking binary questions (one after the other) of which for at most $e$ we might get an incorrect answer and our goal is to minimize the number of questions needed in the worst case. This is known as the Rényi-Ulam game, for more basic info, see Wikipedia. For more info see the Pelc survey and Cicalese's book.\n\nAfter some questions have been asked, we can classify the elements depending on how many answers must be incorrect if the given element is the pivot. If this number is greater than $e$ then the given element cannot be the pivot, while in every other case it can be, so our goal is to have at most one element for which at most $e$ lies are possible. The state is the vector that gives the number of elements in each class, e.g., $(x_0,\\ldots,x_e)$, so our goal is to have $\\sum_i x_i=1$. A question can be also represented by a vector $(q_0,\\ldots,q_e)$ which describes for how many elements from each class the answer would be YES.\n\nSuppose after some questions we are in a state $(2x_0,\\ldots,2x_e)$. Is it possible that the even splitting question $(x_0,\\ldots,x_e)$ is not optimal, i.e., there is another …",
+  "lean": "theorem main :\n    ∀ e : ℕ, ∀ x : Fin (e + 1) → ℕ, ∀ k : ℕ,\n      (∃ q : Fin (e + 1) → ℕ, q ≤ (fun i => 2 * x i) ∧\n        Win k (yesState (fun i => 2 * x i) q) ∧ Win k (noState (fun i => 2 * x i) q)) →\n      Win k (yesState (fun i => 2 * x i) x) ∧ Win k (noState (fun i => 2 * x i) x)",
+  "solution": {
+    "problem_id": "mo-165093",
+    "handle": "bdolan02",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/154861",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T08:39:27.283492+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-165093.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (e k : ℕ) (x q : Fin (e + 1) → ℕ), x (Fin.last e) = 0 →\n    5 ≤ ∑ i, Function.update (x + prev x) (Fin.last e) 0 i →\n    (Finset.univ.filter (fun i => 0 < x i)).card = 2 →\n    k + 1 < ∑ i, (e + 1 - i.val) * Function.update (x + prev x) (F"
+    },
+    {
+      "id": "mo-165093.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (e k : ℕ) (x q : Fin (e + 1) → ℕ), x (Fin.last e) = 0 →\n    5 ≤ ∑ i, Function.update (x + prev x) (Fin.last e) 0 i →\n    3 ≤ (Finset.univ.filter (fun i => 0 < x i)).card →\n    k + 1 < ∑ i, (e + 1 - i.val) * Function.update (x + prev x) (F"
+    }
+  ],
+  "enriched_utc": "2026-12-10T08:43:11Z"
+}

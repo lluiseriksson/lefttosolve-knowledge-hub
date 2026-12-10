@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1912.06771",
+  "title": "On the spectrum of random walks on complete finite $d$-ary trees",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1912.06771",
+  "module": "OMAStatements.S_arxiv_1912_06771",
+  "file": "statements/arxiv-1912.06771.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1912.06771.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As an application, we apply our results to get a lower bound for the interchange process on complete, finite d-ary trees, which we conjecture to be sharp.\n\nIn the present paper, we determine the full spectrum of the simple random walk on finite, complete $d$-ary trees. We also find an eigenbasis for the transition matrix. As an application, we apply our results to get a lower bound for the interchange process on complete, finite d-ary trees, which we conjecture to be sharp.",
+  "lean": "theorem main :\n    ∀ d : ℕ, 2 ≤ d → ∀ ε : ℝ, 0 < ε → ε < 1 →\n      Tendsto (fun h : ℕ =>\n        let n : ℝ := nodeCount d h\n        (mixingTime d h ε : ℝ) / (n ^ 2 * Real.log n / ((d : ℝ) - 1))) atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "arxiv-1912.06771",
+    "handle": "mattk7",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/155654",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T08:36:16.37103+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:43:13Z"
+}
