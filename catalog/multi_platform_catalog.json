@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-10T11:36:02Z",
-  "cycle": 75,
+  "updated_utc": "2026-12-10T12:25:19Z",
+  "cycle": 76,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,49 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2467,
-        "projects": 1844
+        "results": 2468,
+        "projects": 1845
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000034",
+          "title": "Algorithmic mechanism design with investment: investment guarantees (Akbarpour, Kominers, Li, Li and Milgrom 2023)",
+          "arxiv_cats": [
+            "econ.TH",
+            "cs.GT"
+          ],
+          "repository": "Arthur742Ramos/investment-guarantees-lean",
+          "trust": "high",
+          "published_at": "2026-12-10T11:48:20Z",
+          "abstract": "A Lean 4 / Mathlib formalization of the investment-guarantee results of Akbarpour, Kominers, K. M. Li, S. Li and Milgrom, \"Algorithmic Mechanism Design With Investment\" (Econometrica 2023). For finitely many bidders and outcomes, values in products of closed intervals of the nonn",
+          "theorem_names": [
+            "akllm_lemma_2_2_weaklyMonotone",
+            "akllm_lemma_2_2",
+            "akllm_proposition_2_5",
+            "akllm_proposition_2_7",
+            "akllm_theorem_2_6",
+            "akllm_theorem_2_9"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "design",
+            "monotone"
+          ],
+          "matched_repos": [
+            "global-ratio-monotonicity-von-mises-v2",
+            "monotone-ground-state-hardy-lieb-thirring",
+            "killed-von-mises-bridge-ratio-monotonicity-v2",
+            "all-r-lorentz-kkt-hamming-turan",
+            "recht-re-upper-threshold-m6-bargmann-galois-fourier",
+            "extremal-polynomial-approximation-geometry"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-10-000033",
@@ -1443,40 +1482,6 @@
           ],
           "top_repo_score": 14,
           "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000062",
-          "title": "Disproof of the O(log N) Additive Complement Bound for Primes (Erdos Problem 32 Variant)",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-09T23:05:16Z",
-          "abstract": "Formal Lean 4 disproof of the O(log N) bound for additive complements to the primes (`Erdos32.erdos_32.variants.log_bound` in google-deepmind/formal-conjectures). Formalizes Artyom Radomskii's elementary sieve and large-shift argument from scratch (Mertens estimates, squarefree d",
-          "theorem_names": [
-            "Erdos32.erdos_32.variants.log_bound"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "prime",
-            "sieve"
-          ],
-          "matched_repos": [
-            "erdos-222-two-squares-gap-barriers",
-            "erdos-791-additive-2-bases",
-            "erdos-687-jacobsthal-sieve-barriers",
-            "additive-bases-laplace-fourier",
-            "conway-golay-srg-complement-quantum-antidistinguishability",
-            "erdos-12-divisibility-barriers"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
         }
       ]
     },
@@ -3762,6 +3767,21 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "6de7b3754e",
+          "date": "2026-12-10T05:08:38",
+          "message": "feat(WrittenOnTheWallII): add Conjecture 213 (#8229)"
+        },
+        {
+          "sha": "d18d8a17df",
+          "date": "2026-12-10T05:08:16",
+          "message": "feat(Paper/LagariasOdlyzko): low-density subset-sum attack fails above density 1/c₀ (#8448)"
+        },
+        {
+          "sha": "62b16f7aab",
+          "date": "2026-12-10T05:08:13",
+          "message": "feat(WrittenOnTheWallII/GraphConjecture154): add disproved Conjecture 154 and link Palomar entry (#8526)"
+        },
+        {
           "sha": "fc4acdfc6e",
           "date": "2026-12-10T05:08:05",
           "message": "Record the large-prime lower bound for Erdős 1180 (#8543)"
@@ -3785,21 +3805,6 @@
           "sha": "3228a27528",
           "date": "2026-12-10T05:06:34",
           "message": "feat: add Kannan–Lovász–Simonovits inequality for locally Lipschitz tests (#7712)"
-        },
-        {
-          "sha": "d83ce1c2a3",
-          "date": "2026-12-10T05:04:42",
-          "message": "feat(WrittenOnTheWallII): add disproved conjecture 255 with variants (#8344)"
-        },
-        {
-          "sha": "8db31b85f9",
-          "date": "2026-12-10T05:00:52",
-          "message": "Prove Written on the Wall II Conjecture 310 (#8793)"
-        },
-        {
-          "sha": "8d71f6b2f1",
-          "date": "2026-12-10T05:00:24",
-          "message": "feat(Arxiv/2606.03696): add k = 4 variant and link Palomar proof (PALOMAR-2026-12-05-000066) (#9304)"
         }
       ]
     }
