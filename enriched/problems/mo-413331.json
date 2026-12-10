@@ -1,0 +1,36 @@
+{
+  "id": "mo-413331",
+  "title": "kernels of states on C* algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/413331",
+  "module": "OMAStatements.S_mo_413331",
+  "file": "statements/mo-413331.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-413331.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a unital $C^*$ algebra $A$ and a subspace $W\\subset A$ which does not contain 1, (a) what conditions on $W$ are needed to show that there is at least one normalised state whose kernel contains $W$, and (b) what conditions on $W$ are needed so say that there is exactly one such state?\n\nI am sure that this is a known problem, and would be very happy if some people could point me in the right direction. This problem arose in considering integrals on noncommutative spaces and the corresponding divergences of noncommutative vector fields.",
+  "lean": "theorem main : ∀ (A : Type u) [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A]\n    (W : Submodule ℂ A),\n    ((∃ φ : A →ₚ[ℂ] ℂ, φ 1 = 1 ∧ ∀ w ∈ W, φ w = 0) ↔ ∀ w ∈ W, 1 ≤ ‖(1 : A) - w‖) ∧\n    ((∃ φ : A →ₚ[ℂ] ℂ, φ 1 = 1 ∧ ∀ w ∈ W, φ w = 0) ↔\n      ¬ ∃ w ∈ W, ∃ δ : ℝ, 0 < δ ∧ algebraMap ℝ A δ ≤ w + star w) ∧\n    ((∃! φ : A →ₚ[ℂ] ℂ, φ 1 = 1 ∧ ∀ w ∈ W, φ w = 0) ↔\n      (∀ w ∈ W, 1 ≤ ‖(1 : A) - w‖) ∧\n      ∀ a : A, IsSelfAdjoint a → ∀ ε : ℝ, 0 < ε → ∃ t : ℝ, ∃ w₁ ∈ W, ∃ w₂ ∈ W,\n        algebraMap ℝ A t + (w₁ + star w₁) ≤ a ∧\n        a ≤ algebraMap ℝ A (t + ε) + (w₂ + star w₂))",
+  "solution": {
+    "problem_id": "mo-413331",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238807",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:30:23.939327+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:43:12Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-473801",
+  "title": "Isometry group of the Fubini-Study metric on complex projective spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/473801",
+  "module": "OMAStatements.S_mo_473801",
+  "file": "statements/mo-473801.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-473801.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(\\mathbb CP^n,g_{FS})$ be the complex projective space equipped with the standard Fubini-Study metric.\n\nWhat is the Riemannian isometry group of $(\\mathbb CP^n,g_{FS})$? It seems to me that its identity component must be the projective unitary group.",
+  "lean": "theorem main : ∀ n : ℕ,\n    (∀ f : CP n → CP n,\n      ((∀ p q : CP n, fsDist (f p) (f q) = fsDist p q) ↔\n        ((∃ U : EuclideanSpace ℂ (Fin (n + 1)) →ₗᵢ[ℂ] EuclideanSpace ℂ (Fin (n + 1)),\n            f = Projectivization.map U.toLinearMap U.injective) ∨\n          (∃ U : EuclideanSpace ℂ (Fin (n + 1)) →ₗᵢ⋆[ℂ] EuclideanSpace ℂ (Fin (n + 1)),\n            f = Projectivization.map U.toLinearMap U.injective)))) ∧\n    (1 ≤ n → ∃ U : EuclideanSpace ℂ (Fin (n + 1)) →ₗᵢ⋆[ℂ] EuclideanSpace ℂ (Fin (n + 1)),\n      ∀ W : EuclideanSpace ℂ (Fin (n + 1)) →ₗᵢ[ℂ] EuclideanSpace ℂ (Fin (n + 1)),\n        Projectivization.map U.toLinearMap U.injective ≠\n          Projectivization.map W.toLinearMap W.injective)",
+  "solution": {
+    "problem_id": "mo-473801",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238839",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:30:24.865284+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:42:52Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-222534",
+  "title": "Trace space of $\\{ t^su \\in L^2(0,\\infty;X) \\mid t^su_t \\in L^2(0,\\infty;Y)\\}$ for $s \\in (-\\frac 12, \\frac 12)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/222534",
+  "module": "OMAStatements.S_mo_222534",
+  "file": "statements/mo-222534.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-222534.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $s \\in (-\\frac 12,\\frac 12)$ and let $X=D(\\Lambda)$ be a Hilbert space with $\\Lambda$ the infinitesimal generator of a bounded semigroup of class $C^0$ in $Y$ (which is another Hilbert space), and $\\Lambda = A^{\\frac 12}$ with $A$ a self-adjoint positive operator. \n\nI'm looking for trace theorems regarding functions belonging to the space $W:= \\{ t^su \\in L^2(0,\\infty;X) \\mid t^su_t \\in L^2(0,\\infty;Y)\\}$\n\nThe norm in this space $W$ is\n$$\\lVert u \\rVert_W^2 = \\int_0^\\infty t^{2s} \\lVert u(t) \\rVert_{X}^2 + t^{2s}\\lVert u_t(t) \\rVert_{Y}^2.$$\n\nI am looking for a result that says that the trace $u|_{t=0}$ for $u \\in W$ belongs to the space $(X,Y)_{\\frac 12 + s} = D(\\Lambda^{\\frac 12 - s})$. I want boundedness of the trace operator.\n\nI have seen Lions address this kind of issue in his book with Dautray but his assumptions on $s$ is too restrictive (needs to be positive). Also the weight here ($t^s$) is of Muckenhoupt type so I expect a nice result.",
+  "lean": "theorem main :\n    ∀ s : ℝ, -(1 / 2 : ℝ) < s → s < 1 / 2 →\n      ∃ C : ℝ, 0 < C ∧\n        ∀ {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) [SFinite μ] (lam : Ω → ℝ),\n          Measurable lam → (∀ ω, 0 ≤ lam ω) →\n          (∀ U V : ℝ → Ω → ℂ,\n            Measurable (Function.uncurry U) → Measurable (Function.uncurry V) →\n            IsACWithDeriv μ U V →\n            traceNormSq μ lam s (U 0) ≤ ENNReal.ofReal C * energyW μ lam s U V) ∧\n          (∀ f : Ω → ℂ, Measurable f →\n            ∃ U V : ℝ → Ω → ℂ,\n              Measurable (Function.uncurry U) ∧ Measurable (Function.uncurry V) ∧\n              IsACWithDeriv μ U V ∧ U 0 = f ∧\n              energyW μ lam s U V ≤ ENNReal.ofReal C * traceNormSq μ lam s f)",
+  "solution": {
+    "problem_id": "mo-222534",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238916",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T02:33:56.659246+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:42:51Z"
+}

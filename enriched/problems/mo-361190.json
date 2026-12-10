@@ -1,0 +1,36 @@
+{
+  "id": "mo-361190",
+  "title": "Conjugacy of elements in a parabolic subgroup",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/361190",
+  "module": "OMAStatements.S_mo_361190",
+  "file": "statements/mo-361190.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361190.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a complex connected reductive group, and let $P \\subseteq G$ be a parabolic subgroup. My question is the following: if $g$ and $h$ are elements of $P$ which are conjugate as elements of $G$, are they necessarily also conjugate in $P$? \n\nEdit: In order to rule out the cases pointed out in the comments, I'm refining my question. \nLet $U \\subset P$ be the unipotent radical, and $L = P/U$ the reductive quotient. Let $g$ and $h$ be elements of $P$, which project to the same element in $L$, and which are conjugate as elements of $G$. Are they then necessarily also conjugate in $P$?\n\nFurther Edit:\nIf $g$ and $h$ are elements of $P$ which project to the same element of $L$, and if $g$ and $h$ both lie in some (but not necessarily the same) Levi subgroup, then they are conjugate in $P$. This is because all Levi subgroups are conjugate by an element of $U$, and so we can conjugate $g$ and $h$ into the same Levi (without changing their projection), and then they must be equal. This implies that without loss of generality, we can assume that $g$ and $h$ have the same semisimple component. \n\nNow there are counter-examples if we do not require $h$ and $g$ to lie in some Levi. For …",
+  "lean": "theorem main :\n    Upper g ∧ Inv g ∧ Upper h ∧ Inv h ∧\n    (∀ i, g i i = 1 ∧ h i i = 1) ∧\n    Inv s ∧ s * g = h * s ∧\n    ¬ ∃ X : M, Upper X ∧ Inv X ∧ X * g = h * X",
+  "solution": {
+    "problem_id": "mo-361190",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238980",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:37:20.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:43:02Z"
+}

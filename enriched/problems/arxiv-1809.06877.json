@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1809.06877",
+  "title": "Codimension and Projective Dimension up to Symmetry",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Commutative Algebra"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1809.06877",
+  "module": "OMAStatements.S_arxiv_1809_06877",
+  "file": "statements/arxiv-1809.06877.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1809.06877.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the projective dimensions also grow eventually linearly.\n\nSymmetric ideals in increasingly larger polynomial rings that form an ascending chain are investigated. We focus on the asymptotic behavior of codimensions and projective dimensions of ideals in such a chain. If the ideals are graded it is known that the codimensions grow eventually linearly. Here this result is extended to chains of arbitrary symmetric ideals. Moreover, the slope of the linear function is explicitly determined. We conjecture that the projective dimensions also grow eventually linearly. As part of the evidence we establish two non-trivial lower linear bounds of the projective dimensions for chains of monomial ideals. As an application, this yields Cohen-Macaulayness obstructions.",
+  "lean": "theorem main :\n    ∀ (K : Type*) [Field K] (c i : ℕ), 0 < c →\n      ∀ I : (n : ℕ) → Ideal (ChainRing K c n),\n        IsIncInvariant i I → (∀ n : ℕ, 0 < n → I n ≠ ⊤) →\n          ∃ (a b : ℤ) (N : ℕ), 0 < N ∧\n            ∀ n : ℕ, N ≤ n → ∃ d : ℕ,\n              CategoryTheory.projectiveDimension\n                (ModuleCat.of (ChainRing K c n) (ChainRing K c n ⧸ I n)) =\n                  ((d : ℕ∞) : WithBot ℕ∞) ∧\n              (d : ℤ) = a * (n : ℤ) + b",
+  "solution": {
+    "problem_id": "arxiv-1809.06877",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238840",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T02:30:24.819589+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:43:08Z"
+}

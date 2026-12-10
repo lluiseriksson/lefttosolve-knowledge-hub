@@ -1,0 +1,36 @@
+{
+  "id": "mo-458039",
+  "title": "Elementary proof Hilbert-Mumford stability criterion for $\\operatorname{GL}_n(\\mathbb{C})$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/458039",
+  "module": "OMAStatements.S_mo_458039",
+  "file": "statements/mo-458039.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458039.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In An elementary proof of the Hilbert-Mumford criterion, B. Sury gives an elementary proof of the Hilbert-Mumford semi-stability criterion for $G = \\operatorname{GL}_n(\\mathbb{C})$ (and $G = \\operatorname{SL}_n(\\mathbb{C})$) acting linearly on a finite dimensional $\\mathbb{C}$ vector space. To be more precise, the result he proves is (essentially) the following:\n\nLet $V$ be a finite dimensional $\\mathbb{C}$ vector space, $v \\in V \\backslash \\{0\\}$ and $G = \\operatorname{GL}_n(\\mathbb{C})$ (or $G = \\operatorname{SL}_n(\\mathbb{C})$) seen as a Zariski-closed subgroup of $\\operatorname{GL}(V))$. Then $0 \\notin \\overline{G.v}$ (closure in the Hermitian topology) if and only if forall one parameter subgroup $\\varphi : \\mathbb{C}^* \\longrightarrow G$, we have $\\mu(v,\\varphi) \\geq 0$ (where $\\mu(v, \\varphi)$ is the opposite of the smallest weight of the action of $\\varphi$ on a non-zero component of $v$).\n\nLet me first sketch the proof of Sury (which I find aesthetically appealing) and then ask my question. We proceed by double contraposition and proves that $0 \\in \\overline{G.v}$ if and only if there is a one parameter subgroup $\\varphi : \\mathbb{C}^* \\longrightarrow G$ such that $\\mu(v, …",
+  "lean": "theorem main :\n    ∀ (n N : ℕ) (ρ : Matrix.GeneralLinearGroup (Fin n) ℂ →* Matrix.GeneralLinearGroup (Fin N) ℂ),\n      Continuous (fun g : Matrix.GeneralLinearGroup (Fin n) ℂ =>\n        ((ρ g : Matrix.GeneralLinearGroup (Fin N) ℂ) : Matrix (Fin N) (Fin N) ℂ)) →\n      ∀ (P : Matrix.GeneralLinearGroup (Fin N) ℂ) (χ : Fin N → Fin n → ℤ),\n      (∀ (g : Matrix.GeneralLinearGroup (Fin n) ℂ) (t : Fin n → ℂ),\n          (g : Matrix (Fin n) (Fin n) ℂ) = Matrix.diagonal t →\n          ((ρ g : Matrix.GeneralLinearGroup (Fin N) ℂ) : Matrix (Fin N) (Fin N) ℂ) =\n            (P : Matrix (Fin N) (Fin N) ℂ) * Matrix.diagonal (fun j => ∏ i, t i ^ χ j i) *\n              ((P⁻¹ : Matrix.GeneralLinearGroup (Fin N) ℂ) : Matrix (Fin N) (Fin N) ℂ)) →\n      ∀ v : Fin N → ℂ,\n      (∀ (g : Matrix.GeneralLinearGroup (Fin n) ℂ) (a : Fin n → ℤ), a ≠ 0 →\n          ∃ j : Fin N,\n            (((P⁻¹ * ρ g⁻¹ : Matrix.GeneralLinearGroup (Fin N) ℂ) : Matrix (Fin N) (Fin N) ℂ)\n              *ᵥ v) j ≠ 0 ∧ ∑ i, a i * χ j i < 0) →\n      IsClosed (Set.range (fun g : Matrix.GeneralLinearGroup (Fin n) ℂ =>\n        ((ρ g : Matrix.GeneralLinearGroup (Fin N) ℂ) : Matrix (Fin N) (Fin N) ℂ) *ᵥ v))",
+  "solution": {
+    "problem_id": "mo-458039",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238827",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:30:23.283552+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:42:54Z"
+}

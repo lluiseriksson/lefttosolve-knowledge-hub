@@ -1,0 +1,37 @@
+{
+  "id": "mo-48509",
+  "title": "What to call the following variant of tame ramification",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/48509",
+  "module": "OMAStatements.S_mo_48509",
+  "file": "statements/mo-48509.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-48509.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $R \\subseteq S$ is a generically separable extension of 1-dimensional normal domains (you can assume that $R$ is local if you'd like) of equal-characteristic $p > 0$ (for simplicity, as you'll see, it's not really needed).\n\nSuppose that for each point $x \\in \\text{Spec} R$, there exists a point $y \\in \\text{Spec} S$ such that $R_x \\subseteq S_y$ has tame ramification (ie, the residue field extension is separable and if we write, $r = us^n$ where $r$ and $s$ are uniformizers for $R_x$ and $S_y$ respectively, then $p \\not | n$).\n\nQuestion: Does this condition have a name? (ie, weakly tame, domesticated :-), etc)\n\nI think this condition is also the same as requiring that the trace map $\\text{Tr}: S \\to R$ is surjective. In the case that $R \\subseteq S$ is generically Galois, Kerz and Schmidt have called this surjective trace condition cohomologically tamely ramified. Has anyone else seen a name for this surjective trace condition especially in the non-1-dimensional case?",
+  "lean": "theorem main : ∀ (R : Type u) (S : Type v) (K : Type w) (L : Type x) [CommRing R] [CommRing S]\n    [IsDedekindDomain R] [IsDedekindDomain S] [Algebra R S] [Module.IsTorsionFree R S]\n    [Module.Finite R S] [Field K] [Field L] [Algebra R K] [IsFractionRing R K] [Algebra S L]\n    [IsFractionRing S L] [Algebra K L] [Algebra R L] [IsScalarTower R K L] [IsScalarTower R S L]\n    [Algebra.IsSeparable K L],\n    ¬ IsField R →\n    (Function.Surjective (Algebra.intTrace R S) ↔\n      ∀ p : Ideal R, p.IsMaximal →\n        ∃ P : Ideal S, ∃ (_ : P.IsPrime) (_ : P.LiesOver p),\n          ¬ ringChar (R ⧸ p) ∣ P.ramificationIdx R ∧ Algebra.IsSeparable (R ⧸ p) (S ⧸ P))",
+  "solution": {
+    "problem_id": "mo-48509",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238847",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:30:25.332955+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:43:24Z"
+}

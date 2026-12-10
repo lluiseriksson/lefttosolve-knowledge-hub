@@ -1,0 +1,37 @@
+{
+  "id": "mo-434950",
+  "title": "For which operads $O$ does $\\operatorname{coAlg}_O(C) = C$ whenever $C$ is cartesian monoidal?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/434950",
+  "module": "OMAStatements.S_mo_434950",
+  "file": "statements/mo-434950.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-434950.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $O$ be an operad, and let $D$ be a symmetric monoidal category. Then there is a forgetful functor $\\operatorname{Alg}_O(D) \\to D$. This functor is an equivalence in either of the following cases:\n\n• If $D$ is cocartesian monoidal and $O = E_\\infty$;\n\n• If $D$ is cocartesian monoidal and $O = E_1$.\n\nQuestion: For which operads $O$ does the statement\n\nFor all cocartesian monoidal $D$, the forgetful functor $\\operatorname{Alg}_O(D) \\to D$ is an equivalence.\n\nhold?\n\nNotes:\n\n• If $D$ is cocartesian monoidal, we have $D = \\operatorname{Alg}_{E_\\infty}(D)$, so that $\\operatorname{Alg}_O(D) = \\operatorname{Alg}_O(\\operatorname{Alg}_{E_\\infty}(D)) = \\operatorname{Alg}_{O \\otimes E_\\infty}(D)$. So a sufficient condition is that the Boardman-Vogt tensor product have $O \\otimes E_\\infty = E_\\infty$. By a theorem of Schlank and Yanovski, this holds whenever $O$ is reduced, i.e. $O$ is single-colored and $O(0) = O(1) = \\ast$.\n\nThis covers a great many examples, but maybe it's true even more generally? And I'd be interested to understand the case of enriched operads as well.",
+  "lean": "theorem main :\n    (∀ O : Operad,\n      (∀ (D : Type 1) [Category.{0} D] [HasFiniteCoproducts D], (Alg.forget O D).IsEquivalence) ↔\n        ((IsEmpty (O.ops PEmpty) → ∀ (S : Type) [Finite S], Nonempty (O.ops S) → Nat.card S = 1) ∧\n          ∀ (N : Type) [Monoid N] (h : O.ops PUnit → N), h O.unit = 1 →\n            (∀ u v, h (O.mul u v) = h u * h v) →\n            (∀ (S : Type) [Finite S] (o : O.ops S) (s : S) (c c' : ∀ s' : S, s' ≠ s → O.ops PEmpty),\n              h (O.ins o s c) = h (O.ins o s c')) →\n            ∀ u, h u = 1)) ∧\n    (Nontrivial ((Operad.endOperad Bool).ops PUnit) ∧\n      ∀ (D : Type 1) [Category.{0} D] [HasFiniteCoproducts D],\n        (Alg.forget (Operad.endOperad Bool) D).IsEquivalence)",
+  "solution": {
+    "problem_id": "mo-434950",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238819",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:30:24.497424+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:42:57Z"
+}

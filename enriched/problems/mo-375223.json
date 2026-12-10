@@ -1,0 +1,36 @@
+{
+  "id": "mo-375223",
+  "title": "Extension of Lipschitz functions that preserve the Frobenius norm of the Jacobian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/375223",
+  "module": "OMAStatements.S_mo_375223",
+  "file": "statements/mo-375223.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375223.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n,m\\ge 1$ be integers and let $f:E\\to R^m$ be $L$-Lipschitz for some subset $E\\subset R^n$.\n\nKirszbraun's theorem, https://en.wikipedia.org/wiki/Kirszbraun_theorem, states that there exists another $L$-Lipschitz function $\\bar f:R^n\\to R^m$ such that $f=\\bar f$ on $E$ and $\\bar f$ is called an extension of $f$.\n\nI am wondering about similar extensions of $f$ that maintain the Frobenius norm of the gradient (instead of the operator norm in Kirszbraun's theorem).\n\n• Assume that $E$ is open. By Rademacher's theorem, the Frechet derivative $D(x)$ (viewed as the matrix of size $m\\times n$ such that $f(x+h)=f(x) + D(x)h + o(\\|h\\|)$) exists at almost every $x$.\n\nProve or disprove that there always exists an extension $\\bar f$ such that the essential supremum of the Frobenius norm $\\|\\bar D(x)\\|_F$ of the the Frechet derivative $\\bar D(x)$ of $\\bar f$ is no more than the essential supremum of $\\|D(x)\\|_F$.\n\nEdit: the above question is actually not well posed: if for instance $E_1,...,E_k$ are disjoint open sets and $f$ is constant on each open set then $D(x)=0$ on $E=E_1\\cup...\\cup E_k$. This is because we lack a ``global'' property akin to bounds on the Frobenius norm of $D(x)$ (a …",
+  "lean": "theorem main : ∀ (E : Set ℝ) (f : ℝ → ℝ) (L : NNReal) (C : ℝ),\n    IsOpen E → LipschitzOnWith L f E → 0 ≤ C →\n    (∀ᵐ x ∂MeasureTheory.volume.restrict E, |deriv f x| ≤ C) →\n    ∃ (g : ℝ → ℝ) (K : NNReal), LipschitzWith K g ∧\n      Set.EqOn g f E ∧ (∀ᵐ x ∂MeasureTheory.volume, |deriv g x| ≤ C)",
+  "solution": {
+    "problem_id": "mo-375223",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238969",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T02:34:00.41918+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:42:49Z"
+}

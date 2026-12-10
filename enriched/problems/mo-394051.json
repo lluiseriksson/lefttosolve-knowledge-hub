@@ -1,0 +1,36 @@
+{
+  "id": "mo-394051",
+  "title": "Under what hypotheses can a limit of presheaf categories, in $\\mathsf{CAT}$, be computed as presheaves on a colimit",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/394051",
+  "module": "OMAStatements.S_mo_394051",
+  "file": "statements/mo-394051.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394051.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose\n\n$$ \\mathsf{X}:\\mathsf{J} \\longrightarrow \\mathsf{CAT} $$\n\nfactors through the functor\n\n$$ \\mathsf{Cat}^{\\mathsf{op}} \\longrightarrow \\mathsf{CAT} $$\n\nwhich sends a small category $\\mathsf{A}$ to the category of presheaves $\\widehat{\\mathsf{A}}$ and sends a functor $f:\\mathsf{A} \\rightarrow \\mathsf{B}$ to the inverse image functor $f^*:\\widehat{\\mathsf{B}} \\rightarrow \\widehat{\\mathsf{A}}$. What further hypotheses are necessary so that the conical limit, in $\\mathsf{CAT}$ of the diagram $\\mathsf{X}$ may be computed as presheaves on the colimit of the factoring of $\\mathsf{X}$ through $\\mathsf{Cat}^{\\mathsf{op}}$?\n\nI know from \"THE BICATEGORY OF TOPOI AND SPECTRA\" by J. C. COLE ( http://tac.mta.ca/tac/reprints/articles/25/tr25.pdf ) that this works for some limits taken in the category of toposes, but the forgetful functor$\\mathsf{Topos} \\longrightarrow \\mathsf{CAT}$ admits a right 2-adjoint, so in general those limits of toposes do not agree with the limits of the underlying categories.\n\nHowever, this does work sometimes, for example:\n\n• products (definitely) (take the coproduct before taking presheaves)\n\n• op-lax limits of arrows (I think) (take the collage before taking …",
+  "lean": "theorem main : ∀ (J : Type w) [SmallCategory J] (D : J ⥤ Cat.{w, w}) (c : Cocone D),\n    IsColimit c → Nonempty (IsLimit (psh.mapCone c.op))",
+  "solution": {
+    "problem_id": "mo-394051",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238800",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:30:23.171642+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:43:26Z"
+}

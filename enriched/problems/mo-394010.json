@@ -1,0 +1,37 @@
+{
+  "id": "mo-394010",
+  "title": "Homogenized Mehta integral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/394010",
+  "module": "OMAStatements.S_mo_394010",
+  "file": "statements/mo-394010.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394010.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $a=(a_1,a_2)$ and $b=(b_1,b_2)$ in $\\mathbb{C}^2$ let me use the notation from classical invariant theory\n$$\n(ab)=a_1b_2-a_2b_1\\ .\n$$\nIf I run out of letters $a,b,c,\\ldots$, then I will switch to $a^{(1)},a^{(2)},a^{(3)},\\ldots$\n\nConsider the following homogenized analogue of the complex Mehta integral\n$$\n\\int_{(\\mathbb{C}^2)^n}\ne^{-\\sum_{i=1}^n\\sum_{\\ell=1}^2|a^{(i)}_{\\ell}|^2}\n\\prod_{1\\le i<j\\le n}|(a^{(i)}a^{(j)})|^{2\\gamma}\\ \n\\prod_{i=1}^n\\prod_{\\ell=1}^{2}\\frac{d\\Re a^{(i)}_{\\ell}d\\Im a^{(i)}_{\\ell}}{\\pi}\\ .\n$$\n\nIs there a simple explicit formula for it?\n\nThis was inspired from this other MO question\n\nIntegration of a function over 7-sphere",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (γ : ℝ), n ≤ 1 → mehta n γ = 1) ∧\n    (∀ (n : ℕ) (γ : ℝ), 2 ≤ n →\n      (mehta n γ < ⊤ ↔ -(2 : ℝ) / n < γ)) ∧\n    (∀ (n k : ℕ), mehta n (k : ℝ) = (gaussianMoment (fun _ : Pair n => k) : ℝ≥0∞)) ∧\n    (∀ n : ℕ, mehta n 1 =\n      ((n.factorial * (∏ j ∈ Finset.range n, j.factorial) ^ 2 : ℕ) : ℝ≥0∞)) ∧\n    (∀ γ : ℝ, -1 < γ →\n      mehta 2 γ = ENNReal.ofReal (Real.Gamma (γ + 2) * Real.Gamma (γ + 1))) ∧\n    (∀ (n : ℕ) (γ : ℝ), 2 ≤ n → -(2 : ℝ) / n < γ →\n      Tendsto (fun m : ℕ => (Real.Gamma (2 + γ * ((n : ℝ) - 1))) ^ n *\n        approximation n γ m) atTop (𝓝 (mehta n γ).toReal))",
+  "solution": {
+    "problem_id": "mo-394010",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238795",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:30:24.639861+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:43:10Z"
+}

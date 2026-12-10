@@ -1,0 +1,37 @@
+{
+  "id": "mo-101044",
+  "title": "Computing the measure of the projection on the torus of a semialgebraic set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/101044",
+  "module": "OMAStatements.S_mo_101044",
+  "file": "statements/mo-101044.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-101044.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V \\subseteq \\mathbb{R}^n$ be a set cut out by a system of finitely many polynomial equations and inequalities with integer coefficients. Let $W$ be the set of all points in the box $[0,1]^n$ that are congruent mod 1 to some point of $V$. I would like to know whether or not there is an algorithm for determining if a given rational number is equal to, greater than or less than the Lebesgue measure of $W$. There may not be one, in light of this argument, which proves, in effect, that there is no algorithm to determine if $W=[0,1]^n$.\n\nNote that one can effectively produce arbitrarily accurate lower bounds on the measure of $W$, by breaking up $V$ into small pieces and translating more and more of these pieces to $[0,1]^n$. The problem is, I don't see how to get arbitrarily accurate upper bounds on the measure of $W$.",
+  "lean": "theorem main :\n    ∃ algorithm : ℕ × SystemCode × ℚ → Option Bool,\n      Computable algorithm ∧\n        ∀ (n : ℕ) (system : SystemCode) (q : ℚ),\n          let m := (volume (projectedSet n system)).toReal\n          match algorithm (n, system, q) with\n          | none => (q : ℝ) = m\n          | some true => (q : ℝ) > m\n          | some false => (q : ℝ) < m",
+  "solution": {
+    "problem_id": "mo-101044",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238810",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T02:30:19.891498+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:43:15Z"
+}

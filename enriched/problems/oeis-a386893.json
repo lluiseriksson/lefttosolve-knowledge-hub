@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a386893",
+  "title": "A386893: Minimal number of Farey fractions in between two fractions that are not similarly ordered.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 30,
+  "ref": "https://oeis.org/A386893",
+  "module": "OMAStatements.S_oeis_a386893",
+  "file": "statements/oeis-a386893.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a386893.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: For all n >= 92, a(n) = floor(n/4) + d, where d is either 1, 2, 2 or 4, depending on whether n is congruent to 0, 1, 2, or 3 modulo 4 [van Doorn (2025)].",
+  "lean": "theorem main : ∀ n : ℕ, 92 ≤ n →\n    a n = n / 4 + (if n % 4 = 0 then 1 else if n % 4 = 3 then 4 else 2)",
+  "solution": {
+    "problem_id": "oeis-a386893",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239001",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-10T02:37:20.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:43:04Z"
+}

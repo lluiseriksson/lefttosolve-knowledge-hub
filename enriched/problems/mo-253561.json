@@ -1,0 +1,36 @@
+{
+  "id": "mo-253561",
+  "title": "When is the limit computable in the sense of computable analysis?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/253561",
+  "module": "OMAStatements.S_mo_253561",
+  "file": "statements/mo-253561.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-253561.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume a function $f(x,y)$ over the real numbers that is computable in the sense of computable analysis. Let $g(x) = \\lim_{y \\to \\infty}f(x,y)$. I have two questions:\n\n1) Under what conditions does $g(x)$ exist?\n\n2) Assume $g(x)$ exist? Is it always computable? If not, then under what conditions it is computable?",
+  "lean": "theorem main :\n    (∀ (f : ℝ → ℝ → ℝ) (x : ℝ),\n      (∃ L : ℝ, Tendsto (f x) atTop (𝓝 L)) ↔\n      ∀ ε : ℝ, 0 < ε → ∃ Y : ℝ, ∀ y z : ℝ,\n        Y ≤ y → Y ≤ z → dist (f x y) (f x z) < ε) ∧\n    (∃ f : ℝ → ℝ → ℝ, ComputableReal₂ f ∧\n      ∀ x L : ℝ, ¬ Tendsto (f x) atTop (𝓝 L)) ∧\n    (∃ (f : ℝ → ℝ → ℝ) (g : ℝ → ℝ), ComputableReal₂ f ∧\n      (∀ x, Tendsto (f x) atTop (𝓝 (g x))) ∧ ¬ ComputableReal g) ∧\n    (∀ (f : ℝ → ℝ → ℝ) (g : ℝ → ℝ), ComputableReal₂ f →\n      (∀ x, Tendsto (f x) atTop (𝓝 (g x))) →\n      (∃ T : ℕ × ℕ → ℕ, Computable T ∧ ∀ (R n : ℕ) (x y : ℝ),\n        |x| ≤ R → (T (R,n) : ℝ) ≤ y → dist (f x y) (g x) ≤ err n) →\n      ComputableReal g)",
+  "solution": {
+    "problem_id": "mo-253561",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238970",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T02:34:02.50284+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:43:21Z"
+}
