@@ -1,0 +1,36 @@
+{
+  "id": "mo-242103",
+  "title": "quasi-nilpotent part of a dual operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/242103",
+  "module": "OMAStatements.S_mo_242103",
+  "file": "statements/mo-242103.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-242103.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definitions and notation.\n\nLet $X$ be a complex Banach space and $T\\in\\mathcal{L}(X)$ a continuous linear operator on $X$. We define the quasi-nilpotent part of $T$ as\n\\begin{equation*}H_0(T):=\\left\\{x\\in X:\\lim_{n\\to\\infty}\\|T^nx\\|^{1/n}=0\\right\\}.\\end{equation*}\nNote that $H_0(T)$ is a $T$-invariant linear subspace of $X$, although perhaps not a closed subspace. Trivially, we have the inclusion\n\\begin{equation*}\\mathcal{N}^\\infty(T):=\\bigcup_{n=1}^\\infty\\mathcal{N}(T^n)\\subseteq H_0(T),\\end{equation*}\nwhere $\\mathcal{N}(\\cdot)$ denotes the null space AKA kernel.\n\nI am given an operator $T\\in\\mathcal{L}(X)$ satisfying the following (somewhat bizarre) conditions:\n\n(i) $0\\in\\partial\\sigma(T)$,\n\n(ii) $\\partial\\sigma(T)\\subseteq\\sigma_p(T)$ (where $\\sigma_p(\\cdot)$ denotes the point spectrum),\n\n(iii) $\\sigma_p(T^*)=\\emptyset$,\n\n(iv) $\\sigma(T)$ is connected and has infinite cardinality,\n\n(v) the null spaces $\\mathcal{N}(T^n)$, $n\\in\\mathbb{N}$, have finite and strictly increasing dimension,\n\n(vi) $\\mathcal{N}^\\infty(T)$ is dense in $X$,\n\n(vii) for every $x\\in X$ the space $[T^nx]_{n=0}^\\infty$ is either finite-dimensional or all of $X$, and\n\n(viii) for every linearly independent set …",
+  "lean": "theorem main : ∀ {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace X]\n    (T : X →L[ℂ] X),\n    0 ∈ frontier (spectrum ℂ T) →\n    (∀ μ ∈ frontier (spectrum ℂ T), Module.End.HasEigenvalue T.toLinearMap μ) →\n    (∀ (μ : ℂ) (φ : X →L[ℂ] ℂ), φ.comp T = μ • φ → φ = 0) →\n    IsConnected (spectrum ℂ T) → (spectrum ℂ T).Infinite →\n    (∀ n : ℕ, Module.Finite ℂ (T ^ n).ker) →\n    (∀ n : ℕ, Module.finrank ℂ (T ^ n).ker < Module.finrank ℂ (T ^ (n + 1)).ker) →\n    Dense (⋃ n : ℕ, ((T ^ n).ker : Set X)) →\n    (∀ x : X, Module.Finite ℂ\n      (Submodule.span ℂ (range fun n : ℕ => (T ^ n) x)).topologicalClosure ∨\n      (Submodule.span ℂ (range fun n : ℕ => (T ^ n) x)).topologicalClosure = ⊤) →\n    (∀ u : ℕ → X, LinearIndependent ℂ u →\n      (∀ n, ∃ μ, Module.End.HasEigenvector T.toLinearMap μ (u n)) →\n      (Submodule.span ℂ (range u)).topologicalClosure = ⊤) →\n    ¬ ∃ φ : X →L[ℂ] ℂ, φ ≠ 0 ∧ QuasiNilpotentFunctional T φ",
+  "solution": {
+    "problem_id": "mo-242103",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246124",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T21:15:37.18955+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:29:43Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-437069",
+  "title": "Proportion of edges within a fraction of the diameter",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/437069",
+  "module": "OMAStatements.S_mo_437069",
+  "file": "statements/mo-437069.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437069.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G = (V,E)$ be a finite, connected $k$-regular graph of diameter $D$. Fixing some $\\epsilon>0$ and letting $v$ be a (random) element of $V$, what proportion of the other edges are at most $\\epsilon\\cdot D$ steps away from $v$?\n\nTo be more exact, I'm looking at Ramanujan graphs that are $l+1$ regular for some prime $l$, and hence I know that if $n = |V|$, the diameter will be very close to $\\log_l(n)$. For my purposes, $n = M^2\\cdot p$ for some other primes $M$ and $p$ (which will be very large), so the diameter will be $2\\log_l(M)+\\log_l(p)$. I start at some edge $v_0$ and can only make at most $\\log_l(M)$ steps, so if $M$ is about $p$, this is 1/3 of the total diameter.\n\nI'm curious if I can say something about the chance that a random vertex $v\\in V$ will be reachable under this setup, i.e. the chance that $d(v,v_0)\\leq \\log_l(M)$.\n\nAny help is much appreciated!",
+  "lean": "theorem main :\n    ∀ {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],\n      G.Connected → ∀ (d : ℕ), G.IsRegularOfDegree d → ∀ (v : V) (r : ℕ),\n        (reachedVertices G v r).card ≤ 1 + d * ∑ i ∈ Finset.range r, (d - 1) ^ i ∧\n        ∀ l M p : ℕ, 2 ≤ l → d = l + 1 → l ^ r ≤ M → Fintype.card V = M ^ 2 * p →\n          ((reachedVertices G v r).card : ℝ) / Fintype.card V ≤ 3 / ((M : ℝ) * p)",
+  "solution": {
+    "problem_id": "mo-437069",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246146",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T21:15:36.927569+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:30:12Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-236505",
+  "title": "Mutual Information - Correlation, Continuous Random Variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/236505",
+  "module": "OMAStatements.S_mo_236505",
+  "file": "statements/mo-236505.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236505.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the Gaussian case $I(X,Y)=f( \\varrho )$ where $\\varrho $ is the correlation coefficient, and $f$ is a known increasing function. Is there any known joint distribution where the $f$ is not strictly increasing, so for big values of $\\varrho $ the $I(X,Y)$ might be small. Is there any way to construct such a distribution by applying a transformation on a random variable and by using a known distribution?",
+  "lean": "theorem main :\n    ∃ p q : JointHistogram,\n      0 ≤ correlation p ∧ correlation p < correlation q ∧\n        mutualInformation q < mutualInformation p",
+  "solution": {
+    "problem_id": "mo-236505",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246190",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T21:23:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:29:27Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-253356",
+  "title": "Matrices in $SL(2,\\mathbb{C})$ with characteristic polynomial defined over a subring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/253356",
+  "module": "OMAStatements.S_mo_253356",
+  "file": "statements/mo-253356.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-253356.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R\\subset\\mathbb{C}$ be a subring, and let $A,B\\in SL(2,\\mathbb{C})$ be matrices such that $A,B,AB$ all have trace in $R$.\n\nFor which $R$ can we then deduce that $A,B$ are simultaneously conjugate to a pair of matrices in $SL(2,R)$?\n\nIn particular I'm wondering about $R = \\mathbb{Z}, \\mathbb{Q}$, or a general number field.\n\n(Each of $A,B$ is conjugate to a matrix in $SL(2,R)$, see the comments.)",
+  "lean": "theorem main : ∀ R : Subring ℂ, (∀ z ∈ R, z.im = 0) →\n    ∃ A B : Matrix (Fin 2) (Fin 2) ℂ, A.det = 1 ∧ B.det = 1 ∧\n      A.trace ∈ R ∧ B.trace ∈ R ∧ (A * B).trace ∈ R ∧\n      ¬ ∃ P : GL (Fin 2) ℂ,\n        (∀ i j, ((P : Matrix (Fin 2) (Fin 2) ℂ) * A * (P⁻¹ : GL (Fin 2) ℂ)) i j ∈ R) ∧\n        (∀ i j, ((P : Matrix (Fin 2) (Fin 2) ℂ) * B * (P⁻¹ : GL (Fin 2) ℂ)) i j ∈ R)",
+  "solution": {
+    "problem_id": "mo-253356",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246048",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T21:15:36.134624+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:29:25Z"
+}

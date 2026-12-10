@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a365440",
+  "title": "A365440: Square array read by upward antidiagonals: T(n,k) is the n-th number j with the property that the parts of the symmetric represent",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A365440",
+  "module": "OMAStatements.S_oeis_a365440",
+  "file": "statements/oeis-a365440.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a365440.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture 1: column k gives the row numbers of the triangle A364639 where the rows are [1, A036563(k+1) zeros, -1, 1] or where the rows start with [1, A036563(k+1) zeros, -1, 1] and the remaining terms are zeros. · Conjecture 2: every column gives a subsequence of A246955. · Conjecture 3: the sequence is infinite.",
+  "lean": "theorem main :\n    (∀ k n : ℕ, 0 < k → 0 < n →\n      (inColumn n k ↔ ∀ i : ℕ, difference n i = (expected k)[i]?.getD 0)) ∧\n    (∀ k n : ℕ, 0 < k → inColumn n k → ∃ s t : Finset Cell, twoParts n s t) ∧\n    {n : ℕ | ∃ k : ℕ, 0 < k ∧ inColumn n k}.Infinite",
+  "solution": {
+    "problem_id": "oeis-a365440",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246119",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T21:15:39.91579+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:29:49Z"
+}

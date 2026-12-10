@@ -1,0 +1,36 @@
+{
+  "id": "mo-244403",
+  "title": "What's the connection between Galois objects and Galois closed objects?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/244403",
+  "module": "OMAStatements.S_mo_244403",
+  "file": "statements/mo-244403.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244403.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An object in a free coproduct completion is Galois closed if it has no nontrivial coverings, i.e every covering morphism is split by the identity.\n\nAn object of a Galois category is a Galois object if its quotient by its automorphism group is the terminal object.\n\nWhat is the connection between Galois objects and Galois closed objects?",
+  "lean": "theorem main : ∀ (C : Type*) [Category C] [GaloisCategory C]\n    (X : C) [IsConnected X],\n    let closed := ∀ (Y : C) [IsConnected Y] (f : Y ⟶ X) [Epi f],\n      ∃ s : X ⟶ Y, s ≫ f = 𝟙 X\n    (closed ↔ ∀ (A : C) [IsGalois A] (f : A ⟶ X), IsIso f) ∧\n      (closed → IsGalois X)",
+  "solution": {
+    "problem_id": "mo-244403",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246142",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T21:18:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:29:37Z"
+}

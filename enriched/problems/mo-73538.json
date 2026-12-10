@@ -1,0 +1,36 @@
+{
+  "id": "mo-73538",
+  "title": "Surface fitting with convexity requirement",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/73538",
+  "module": "OMAStatements.S_mo_73538",
+  "file": "statements/mo-73538.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-73538.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi all,\n\nConsider a cloud of points in 3D space (x,y,z). The data is well-behaved, once plotted the surface looks like some sort of spheroid. I assumed a form for the fitting function f(x,y,z) = c1 x^2 + c2 y^2 + c3 z^2 + c4 x^2y^2 + ..etc\n\nThe coefficients were obtained using a least squares approximation. My only problem is that the surface has some concave portions. Does anyone know how to express a constraint that would generate the coefficients (c1,c2, ...) but ensure convexity at all points?\n\nThanks a lot!\n\nJ",
+  "lean": "theorem main : ∀ p : MvPolynomial (Fin 3) ℝ,\n    (∀ (x v : Fin 3 → ℝ) (t : ℝ), 0 ≤ (linePolynomial p x v).derivative.derivative.eval t) →\n    ∀ a : ℝ, Convex ℝ {x : Fin 3 → ℝ | MvPolynomial.eval x p ≤ a}",
+  "solution": {
+    "problem_id": "mo-73538",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246125",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T21:15:36.005429+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:30:14Z"
+}

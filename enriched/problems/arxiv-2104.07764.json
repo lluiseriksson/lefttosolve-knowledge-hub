@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2104.07764",
+  "title": "Towards a dichotomy for the switch list homomorphism problem for signed graphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2104.07764",
+  "module": "OMAStatements.S_arxiv_2104_07764",
+  "file": "statements/arxiv-2104.07764.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2104.07764.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture a characterisation for signed graphs that can be switched to graphs such that every negative edge is also positive, and prove the characterisation in the case that the signed graph is reflexive.\n\nWe make advances towards a structural characterisation of the signed graphs $H$ for which the list switch $H$-colouring problem $\\operatorname{LSwHom}(H)$ problem is polynomial time solvable. We conjecture a characterisation for signed graphs that can be switched to graphs such that every negative edge is also positive, and prove the characterisation in the case that the signed graph is reflexive.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (H : PrGraph n),\n      ((¬ H.InvertiblePair ∧ ¬ H.Chain) ↔ H.ParitySpecialMin) ∧\n      (H.ParitySpecialMin ↔ H.HasSemiConservativeWNU)",
+  "solution": {
+    "problem_id": "arxiv-2104.07764",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246118",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T21:15:38.27424+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:29:20Z"
+}

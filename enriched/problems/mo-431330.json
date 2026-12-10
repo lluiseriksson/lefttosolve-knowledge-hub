@@ -1,0 +1,36 @@
+{
+  "id": "mo-431330",
+  "title": "Counting the number of free bases of $F_n$ with elements of bounded length",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/431330",
+  "module": "OMAStatements.S_mo_431330",
+  "file": "statements/mo-431330.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-431330.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a free group of finite rank and fix a free generating set $X$ of $F$. Let $P_r$ denote the set of all free generating sets of $F$ whose elements have length bounded by $r$ (when considered as words in $X$).\n\nI'm curious if there already exist in the literature results which approximate the size of $P_r$, or at least give some asympotics on the growth of $|P_r|$ as $r \\to \\infty$?",
+  "lean": "theorem main : ∀ n r : ℕ, n ^ r ≤ Nat.card (BasisSets n (r + 1)) ∧\n  Nat.card (BasisSets n (r + 1)) ≤ ((r + 2) * ((n + 1) * 2) ^ (r + 1)) ^ (n + 1)",
+  "solution": {
+    "problem_id": "mo-431330",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246169",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T21:18:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:29:46Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-354480",
+  "title": "When will a monad satisfy Moggi’s “equalizer” property?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/354480",
+  "module": "OMAStatements.S_mo_354480",
+  "file": "statements/mo-354480.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354480.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I’m interested in finding when ($V$)-monads will satisfy the universal property that $\\eta$ equalizes $\\eta_T, T\\eta$. I’m particularly interested in the case for monads on presheaf categories or that arise from morphism of limit theories.",
+  "lean": "theorem main :\n    ∀ (C : Type u) [Category.{v} C] (D : Type u') [Category.{v'} D]\n      (L : C ⥤ D) (R : D ⥤ C) (a : L ⊣ R) (Y : C),\n      Nonempty (IsLimit (unitFork a Y)) ↔\n        ∀ (X : C) (g : L.obj X ⟶ L.obj Y),\n          g ≫ L.map (a.unit.app Y) = L.map (a.unit.app X) ≫ L.map (R.map g) →\n            ∃! f : X ⟶ Y, L.map f = g",
+  "solution": {
+    "problem_id": "mo-354480",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246170",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T21:23:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:30:08Z"
+}

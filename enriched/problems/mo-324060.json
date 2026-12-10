@@ -1,0 +1,36 @@
+{
+  "id": "mo-324060",
+  "title": "Breuer-Guralnick-Kantor conjecture and infinite 3/2-generated groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/324060",
+  "module": "OMAStatements.S_mo_324060",
+  "file": "statements/mo-324060.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-324060.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A group $G$ is called $\\frac{3}{2}$-generated if every non-trivial element is contained in a generating pair, i.e. $$\\forall g \\in G \\setminus \\{e \\}, \\ \\exists g' \\in G \\text{ such that } \\langle g,g' \\rangle = G.$$ \n\nSee this nice poster of Scott Harper.\n\nProposition: If $G$ is $\\frac{3}{2}$-generated then every proper quotient of $G$ is cyclic (proof).\n\nConjecture (B.G.K.): A finite group is $\\frac{3}{2}$-generated iff every proper quotient is cyclic.\n\nTheorem (G.K.): Every finite simple group is $\\frac{3}{2}$-generated. \n\nQuestion: Can the above conjecture be extended to $2$-generated groups?\n\n In other words: Is there a (known) counter-example for such groups?\n\nIn particular: Is every $2$-generated infinite simple group $\\frac{3}{2}$-generated? \n\nExamples: the Tarski monster groups are infinite simple and $\\frac{3}{2}$-generated. \n\nObviously, any infinite simple group which is not $2$-generated (like the infinite alternating group $A_{\\infty}$ which is not finitely generated) has every proper quotient cyclic, but is not $\\frac{3}{2}$-generated. \n\nBonus question: Is there a finitely generated simple group which is not $2$-generated?\n\nThere are these notions of strictly simple …",
+  "lean": "theorem main :\n    ¬ (∀ (G : Type) [Group G],\n        (∃ a b : G, Subgroup.closure ({a, b} : Set G) = ⊤) →\n          ((∀ a : G, a ≠ 1 →\n              ∃ b : G, Subgroup.closure ({a, b} : Set G) = ⊤) ↔\n            ∀ (N : Subgroup G) [N.Normal], N ≠ ⊥ → IsCyclic (G ⧸ N)))",
+  "solution": {
+    "problem_id": "mo-324060",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246110",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T21:15:34.868571+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:30:03Z"
+}

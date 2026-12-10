@@ -1,0 +1,36 @@
+{
+  "id": "mo-426031",
+  "title": "Proving that a product of reflections and an orthogonal matrix is in $\\mathrm{SO}_*(V)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/426031",
+  "module": "OMAStatements.S_mo_426031",
+  "file": "statements/mo-426031.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-426031.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V=(V,b)$ be a finite-dimensional vector space equipped with $b$ a symmetric and positive definite bilinear form. And let $\\{e_1,\\dotsc,e_n\\}$ be a orthonormal basis for the subspace $\\ker((P_A)^t)$ ($P_A$ is defined below).\n\nFor a matrix $A \\in \\mathrm{O}(V)$, let $\\mathrm{O}_*(V)$ be the subset of $\\mathrm{O}(V)$ such that the matrix $P_A:=\\frac{A-JAJ}{2}$ is invertible, where $J$ is a complex structure (a matrix such that $J^2=-1$).\n\nLet $n=\\dim \\ker(P_A)$. For every $j \\in \\{1,\\dotsc,n\\}$ we define the reflexions $r_j$ such that $r_j(e_j)=-Je_j$, $r_j(Je_j)=-e_j$ and $r_j(v)=v$ for any $v \\in V$ such that $b(v,e_j)=b(v,Je_j)=0$. Finally, let $$R:=r_1r_2\\dotsm r_n \\in \\mathrm{O}(V).$$\n\nI need to prove that $$RA \\in \\mathrm{SO}_*(V),$$ where similarly as $\\mathrm{O}(V)$: $\\mathrm{SO}_*(V)$ is the subset of $\\mathrm{SO}(V)$ such that $P_B:=\\frac{B-JBJ}{2}$ is invertible.\n\nI already proved that $RA \\in \\mathrm{SO}(V)$; the only thing that I haven’t been able to figure out is to prove that $\\frac{1}{2}(RA-JRAJ)$ is invertible, since $n$ can be even or odd.\n\nAlso, $P_{r_j}$ is not invertible since $\\det(r_j)=-1$.\n\nWhat is a good and optimized approach to deal with the product of …",
+  "lean": "theorem main :\n    ∀ (d n : ℕ) (J A : Matrix (Fin d) (Fin d) ℝ)\n      (e : Fin n → Fin d → ℝ) (r : Fin n → Matrix (Fin d) (Fin d) ℝ),\n      J * J = -1 →\n      A.transpose * A = 1 →\n      LinearIndependent ℝ e →\n      (∀ i j, dotProduct (e i) (e j) = if i = j then 1 else 0) →\n      (∀ v, (linearPart J A).transpose *ᵥ v = 0 ↔\n        v ∈ Submodule.span ℝ (Set.range e)) →\n      (∀ i, (r i).transpose * r i = 1 ∧\n        r i *ᵥ e i = -(J *ᵥ e i) ∧\n        r i *ᵥ (J *ᵥ e i) = -e i ∧\n        ∀ v, dotProduct v (e i) = 0 → dotProduct v (J *ᵥ e i) = 0 → r i *ᵥ v = v) →\n      let B := (List.ofFn r).prod * A\n      B.transpose * B = 1 ∧ B.det = 1 ∧ (linearPart J B).det ≠ 0",
+  "solution": {
+    "problem_id": "mo-426031",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246139",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T21:15:37.531701+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:29:22Z"
+}
