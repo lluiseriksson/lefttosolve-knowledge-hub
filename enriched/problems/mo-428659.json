@@ -1,0 +1,37 @@
+{
+  "id": "mo-428659",
+  "title": "Invariant Spaces of Hypergraphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/428659",
+  "module": "OMAStatements.S_mo_428659",
+  "file": "statements/mo-428659.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-428659.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following arose from a question in model theory (specifically in the model theory of modules).\n\nFix an arity $k$. Let $[\\mathbb{Q}]^k$ denote the set of all subsets of $\\mathbb{Q}$ of cardinality $k$. Let $X_k$ be the set of all finite subsets of $[\\mathbb{Q}]^k$; i.e. $X_k$ is the set of all finite $k$-uniform hypergraphs with vertices from $\\mathbb{Q}$.\n\n$X_k$ is a group under symmetric difference, and as such it is in fact a vector space over $\\mathbb{F}_2$, the field of two elements. For a basis we can take the hypergraphs with a single edge. Now $\\mbox{Aut}(\\mathbb{Q}, <)$ (the automorphism group of the ordered rationals) acts on $X_k$ by permuting the vertices. Given $H \\in X_k$ let $\\mathcal{O}(H)$ denote its orbit under $\\mbox{Aut}(\\mathbb{Q}, <)$. Say that $Y \\leq X_k$ is invariant if whenever $H \\in Y$, then also $\\mathcal{O}(H) \\subseteq Y$.\n\nQuestion. What are the invariant subspaces of $X_k$?\n\nThis question is somewhat vague; to be more precise, we can instead ask: how many invariant subspaces of $X_k$ are there? (I expect finitely many.)\n\nAs an example, if $k = 0$ then $X_k$ has dimension one, and hence only has two subspaces (both invariant): $0$ and itself. If …",
+  "lean": "theorem main : ∀ k : ℕ, {W : Submodule (ZMod 2) (Finset ℚ →₀ ZMod 2) |\n    W ≤ X k ∧ ∀ g : ℚ ≃o ℚ, ∀ f ∈ W, act g f ∈ W}.Finite",
+  "solution": {
+    "problem_id": "mo-428659",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241275",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T09:31:34.788114+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:46:31Z"
+}

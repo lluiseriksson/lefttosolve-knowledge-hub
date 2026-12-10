@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2606.19742",
+  "title": "Extremal eigenvalues of combinatorial Hodge Laplacians",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 40,
+  "ref": "https://arxiv.org/abs/2606.19742",
+  "module": "OMAStatements.S_arxiv_2606_19742",
+  "file": "statements/arxiv-2606.19742.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2606.19742.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that $λ_{\\max}(L_k^{\\mathrm{up}})$ is in fact non-increasing in $k$, equivalently that $σ_{\\max}(\\partial_{k+1})\\leσ_{\\max}(\\partial_k)$, and prove this unconditionally in two cases: when every missing $(k+1)$-face has at most $k+1$ missing facets, and for shifted complexes, where we also identify the extremal eigenvalue exactly, as the number of vertices lying in a $(k+1)$-face.\n\nFor a finite simplicial complex on $[n]$, the combinatorial Hodge Laplacian splits as $L_k=L_k^{\\mathrm{up}}+L_k^{\\mathrm{down}}$, and Duval and Reiner showed that $λ_{\\max}(L_k^{\\mathrm{up}})\\le n$ in every dimension. We conjecture that $λ_{\\max}(L_k^{\\mathrm{up}})$ is in fact non-increasing in $k$, equivalently that $σ_{\\max}(\\partial_{k+1})\\leσ_{\\max}(\\partial_k)$, and prove this unconditionally in two cases: when every missing $(k+1)$-face has at most $k+1$ missing facets, and for shifted complexes, where we also identify the extremal eigenvalue exactly, as the number of vertices lying in a $(k+1)$-face. In general we prove \\[ λ_{\\max}\\big(L_k^{\\mathrm{up}}\\big)\\ \\le\\ ν_{k-1}+\\tfrac1{k+2}\\big(n-ν_{k-1}\\big), \\qquad ν_{k-1}=λ_{\\max}\\big(L_{k-1}^{\\mathrm{up}}\\big), \\] refining that ceiling. The proofs run through a localization on the cycle space $\\ker\\partial_k$, which turns the comparison into a statement about the complement. In …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (X : FaceFamily n), IsSimplicial X →\n      ∀ k : ℕ, 1 ≤ k → boundaryNorm X (k + 1) ≤ boundaryNorm X k",
+  "solution": {
+    "problem_id": "arxiv-2606.19742",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75287",
+    "points": 40,
+    "contributors": null,
+    "created_at": "2026-12-10T09:27:32.562544+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:46:11Z"
+}

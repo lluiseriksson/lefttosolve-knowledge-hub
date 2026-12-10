@@ -1,0 +1,36 @@
+{
+  "id": "mo-86873",
+  "title": "When are time changes of Feller-Dynkin processes still Feller-Dynkin processes?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/86873",
+  "module": "OMAStatements.S_mo_86873",
+  "file": "statements/mo-86873.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-86873.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A Markov process $X_t$ on $E$ is a Feller-Dynkin (or sometimes just Feller) process if its semigroup is a strongly continuous, sub-Markov semigroup $\\{P_t:t\\geq 0\\}$ of linear operators on $C_0(E)$ (my definition comes from the text of Rogers and Williams or see Wikipedia).\n\nI am wondering what is known about when a time change of a Feller-Dynkin process is still Feller-Dynkin. I believe that I have read that this is not true in general (and can be a tricky thing to determine). I would be curious to see an example where this fails and also to know if the Feller-Dynkin property is preserved if the time change is nice enough.\n\nFor what it's worth, the time changes I am interested in are actually $C^{\\infty}$. I do not need the Feller property to be preserved, but thinking about it made me realize I do not have a very good feeling for these sort of things.",
+  "lean": "theorem main :\n    ∃ (flow : ℝ≥0 → ℝ → ℝ) (clock : ℝ × ℝ → ℝ),\n      IsFellerFlow flow ∧ ContDiffOn ℝ ∞ clock (Ici 0 ×ˢ univ) ∧\n      (∀ x, clock (0, x) = 0 ∧ StrictMono (fun t : ℝ≥0 => clock (t, x)) ∧\n        Tendsto (fun t : ℝ≥0 => clock (t, x)) atTop atTop) ∧\n      ∃ changed : ℝ≥0 → ℝ → ℝ,\n        (∀ (t : ℝ≥0) x, ∃ s : ℝ≥0, (s : ℝ) = clock (t, x) ∧ changed t x = flow s x) ∧\n        IsFlow changed ∧ (∀ t, Continuous (changed t)) ∧ ¬ IsFellerFlow changed",
+  "solution": {
+    "problem_id": "mo-86873",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241261",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T09:32:00.280203+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:46:38Z"
+}

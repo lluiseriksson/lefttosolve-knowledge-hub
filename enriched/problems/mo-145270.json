@@ -1,0 +1,36 @@
+{
+  "id": "mo-145270",
+  "title": "Ribbon Algebras and Co-(dual)-quasi-triangular Hopf Algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/145270",
+  "module": "OMAStatements.S_mo_145270",
+  "file": "statements/mo-145270.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-145270.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As is well-known, one can use the coquasi-triangular structure $\\cal R$ of $U_q(\\frak{g})$ to give it's category of (right) modules $\\cal{M}_{U_q(\\frak{g})}$ the structure of a braided monoidal category. Moreover, one use $\\cal R$ to give $\\cal{M}_{U_q(\\frak{g})}$ the structure of a ribbon category.\n\nOn the coordinate algebra side $G_q$, one can also the coquasi-triangular structure $r$ to give $\\cal{M}^{G_q}$ the structure of a braided monoidal category. What I would like to know is can one use $r$ to give $\\cal{M}^{G_q}$ the structure of a ribbon category.",
+  "lean": "theorem main :\n    -- Part 1: Coquasitriangular -> Braided Monoidal Category M^H_fd\n    (∀ (R : CommRingData) (H : FinHopfAlg R) (C : Coquasitriangular H),\n      (∀ (V W : RightComod H),\n        IsRightComodCoact H (prodBasis V.basis W.basis) (tensorCoact V W) ∧\n        (∀ p q c,\n          bSum R (prodBasis W.basis V.basis) (fun y => R.mul (braidMat C V W p y) (tensorCoact W V y q c)) =\n          bSum R (prodBasis V.basis W.basis) (fun x => R.mul (tensorCoact V W p x c) (braidMat C V W x q))) ∧\n        matMul R (braidInvMat C V W) (braidMat C V W) = matId R (prodBasis V.basis W.basis) ∧\n        matMul R (braidMat C V W) (braidInvMat C V W) = matId R (prodBasis W.basis V.basis)) ∧\n      (∀ (V V' W W' : RightComod H)\n          (f : V.basis.Carrier → V'.basis.Carrier → R.Carrier)\n          (g : W.basis.Carrier → W'.basis.Carrier → R.Carrier),\n        IsComodHom V V' f → IsComodHom W W' g →\n        matMul R (braidMat C V' W') (tensorMat R f g) =\n        matMul R (tensorMat R g f) (braidMat C V W)) ∧\n      (∀ (U V W : RightComod H),\n        -- Hexagon 1: Psi_{U ⊗ V, W}\n        (∀ p q,\n          bSum R H.basis (fun a => bSum R H.basis (fun b =>\n            R.mul (R.mul (tensorCoact U V p.1 q.2 a) (W.coact p.2 q.1 b)) (C.r a b))) =\n          matMul R (assocMat R W.basis U.basis V.basis)\n            (matMul R (tensorMat R (braidMat C U W) (matId R V.basis))\n              (matMul R (assocInvMat R U.basis W.basis V.basis)\n                (matMul R (tensorMat R (matId R U.basis) (braidMat C V W))\n                  (assocMat R U.basis V.basis W.basis)))) p q) ∧\n        -- Hexagon 2: Psi_{U, V ⊗ W}\n        (∀ p q,\n          bSum R H.basis (fun a => bSum R H.basis (fun b =>\n            R.mul (R.mul (U.coact p.1 q.2 a) (tensorCoact V W p.2 q.1 b)) (C.r a b))) =\n          matMul R (assocInvMat R V.basis W.basis U.basis)\n            (matMul R (tensorMat R (matId R V.basis) (braidMat C U W))\n              (matMul R (assocMat R V.basis U.basis W.basis)\n                (matMul R (tensorMat R (braidMat C U V) (matId R W.basis))\n                  (assocInvMat R U.basis V.basis W.basis)))) p q) ∧\n        -- Yang-Baxter equation on (U ⊗ V) ⊗ W\n        (matMul R\n          (matMul R (tensorMat R (braidMat C V W) (matId R U.basis))\n            (matMul R (assocInvMat R V.basis W.basis U.basis)\n              (matMul R (tensorMat R (matId R V.basis) (braidMat C U W))\n                (assocMat R V.basis U.basis W.basis))))\n          (tensorMat R (braidMat C U V) (matId R W.basis)) =\n        matMul R (assocInvMat R W.basis V.basis U.basis)\n          (matMul R (tensorMat R (matId R W.basis) (braidMat C U V))\n            (matMul R (assocMat R W.basis U.basis V.basis)\n              (matMul R (tensorMat R (braidMat C U W) (matId R V.basis))\n                (matMul R (assocInvMat R U.basis W.basis V.basis)\n                  (matMul R (tensorMat R (matId R U.basis) (braidMat C V W))\n                    (assocMat R U.basis V.basis W.basis))))))))) ∧\n    -- Part 2: Coribbon -> Ribbon C",
+  "solution": {
+    "problem_id": "mo-145270",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241264",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T09:32:04.481207+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:46:36Z"
+}

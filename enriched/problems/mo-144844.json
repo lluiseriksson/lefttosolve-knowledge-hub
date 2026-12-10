@@ -1,0 +1,36 @@
+{
+  "id": "mo-144844",
+  "title": "Quotient of a category by a group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/144844",
+  "module": "OMAStatements.S_mo_144844",
+  "file": "statements/mo-144844.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-144844.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a group acting on a category $\\mathcal{C}$; that is, a monoidal functor $G\\rightarrow \\mathrm{Aut}(\\mathcal{C})$, where the latter is the 2-group of auto-equivalences of $G$. Explicitly, this means for every $g\\in G$ we have an functor $F_g : \\mathcal{C}\\rightarrow \\mathcal{C}$ such that $F_1$ is the identity functor and the functor $F_{g^{-1}}$ is the quasi-inverse to $F_g$. Moreover, for every pair $g,h\\in G$, we have a fixed isomorphism of functors $i_{g,h}:F_{gh} \\rightarrow F_g \\circ F_h$, so that for for any triple $g,h,k\\in G$, we have the equality $i_{h,k} i_{g,hk}=i_{g,h}i_{gh,k}$ of isomorphisms $F_{ghk} \\rightarrow F_g\\circ F_h \\circ F_k$.\n\nQuestion 1: How does one define the quotient category $\\mathcal{C}/G$? \n\nPresumably, giving an action of $G$ on $\\mathcal{C}$ in the above sense is equivalent to giving a pseudo-functor $BG\\rightarrow \\mathbf{Cat}$ where $BG$ denotes the one object groupoid corresponding to $G$ and $\\mathbf{Cat}$ denotes the 2-category of all small categories. Therefore, the quotient I am asking about should be the (pseudo) 2-colimit of this functor. There are general constructions of 2-limits discussed for example, here: …",
+  "lean": "theorem main :\n    -- (1) Explicit pseudo 2-colimit `C // G` and its universal property\n    (∀ (G : Grp) (C : Cat) (A : CatAction G C),\n      ∃ (Q : Cat) (ι : Functor C Q) (j : ∀ (g : G.G) (X : C.Obj), Q.Hom (ι.obj X) (ι.obj ((A.F g).obj X))),\n        (∀ (g : G.G) (X : C.Obj), IsIso Q (j g X)) ∧\n        (∀ D : Cat, Nonempty (Functor Q D ≃ EquivCocone A D))) ∧\n    -- (2a) Equivariantization `C^G` with faithful forgetful functor to `C`\n    (∀ (G : Grp) (C : Cat) (A : CatAction G C),\n      ∃ (E : Cat) (U : Functor E C),\n        E.Obj = EquivObj A ∧\n        (∀ (X Y : E.Obj) (f₁ f₂ : E.Hom X Y), U.map f₁ = U.map f₂ → f₁ = f₂)) ∧\n    -- (2b) Additive preservation for equivariantization of preadditive categories\n    (∀ (G : Grp) (C : PreAddCat) (A : CatAction G C.toCat),\n      (∀ g : G.G, IsAdditiveFunctor (A.F g)) →\n      ∃ (E : PreAddCat) (U : Functor E.toCat C.toCat),\n        E.Obj = EquivObj A ∧ IsAdditiveFunctor U) ∧\n    -- (3a) Separating witness: `ℤ/2ℤ` swap on discrete `Bool` makes `false ≅ true` in `C // G`\n    -- while `C.Hom false true` is empty and `EquivObj A` is empty\n    (∃ (G : Grp) (C : Cat) (A : CatAction G C) (x y : C.Obj),\n      IsEmpty (C.Hom x y) ∧\n      IsEmpty (EquivObj A) ∧\n      ∃ (Q : Cat) (ι : Functor C Q),\n        (∀ D : Cat, Nonempty (Functor Q D ≃ EquivCocone A D)) ∧\n        ∃ f : Q.Hom (ι.obj x) (ι.obj y), IsIso Q f) ∧\n    -- (3b) Nontrivial additive equivariantization witness (`ℤ/2ℤ` sign-flip on `Int`)\n    (∃ (G : Grp) (C : PreAddCat) (A : CatAction G C.toCat),\n      (∀ g : G.G, IsAdditiveFunctor (A.F g)) ∧\n      ∃ (E₁ E₂ : EquivObj A), E₁.X = E₂.X ∧ E₁ ≠ E₂)",
+  "solution": {
+    "problem_id": "mo-144844",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241258",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T09:32:48.109274+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:46:16Z"
+}

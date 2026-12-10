@@ -1,0 +1,36 @@
+{
+  "id": "mo-140747",
+  "title": "For an $(\\infty,1)$-topos, is the object functor from groupoid objects to the topos a fibration, cofibration?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/140747",
+  "module": "OMAStatements.S_mo_140747",
+  "file": "statements/mo-140747.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-140747.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is kind of suggested by the question Is the category of group objects in an $(\\infty,1)$-topos reflective as a subcategory of the groupoid objects?\n\nQuestion: If $\\mathcal C$ in an $(\\infty,1)$ topos, is the functor from groupoid objects internal to $\\mathcal C$ to $\\mathcal C$ given by the objects in some sense both a fibration and a cofibration? I expect for the latter one needs some kind of natural number object. \n\nIn the case of sets, the cofibration property gives for a groupoid $G$ and a function $f: Ob(G) \\to Y$ a new groupoid say $f_*(G)$ with object set $Y$ and the appropriate universal property: see Higgins' book Categories and Groupoids. The topological application is the effect on the fundamental groupoid $\\pi_1(X,X_0)$ of vertex identifications of a CW-complex $X$. \n\nIn particular, if $Y$ is a singleton, we get a group from a groupoid. One can make this construction include free groups and free products of groups.",
+  "lean": "theorem main :\n    (∀ (C : SmallCat) (F : OFS C), IsDomFibration C F.isE) ∧\n    (∀ (C : SmallCat) (F : OFS C), HasPushouts C →\n      IsDomOpfibration C F.isE ∧\n      (∀ (T : TerminalObj C), HasGroupObjectReflection C T F.isE)) ∧\n    (∀ (G H : SmallGpd) (X : Type) (f : X → G.Obj) (h : H.Obj → X),\n      Nonempty (GpdHomOver H (pullbackGpd G f) h ≃ GpdHomOver H G (fun x => f (h x)))) ∧\n    (∀ (G H : SmallGpd) (Y : Type) (f : G.Obj → Y) (h : Y → H.Obj),\n      Nonempty (GpdHomOver (higginsGpd G f) H h ≃ GpdHomOver G H (fun x => h (f x)))) ∧\n    (∀ n : Nat, n ≠ 0 →\n      gpdPow (higginsGpd intervalGpd (fun _ => PUnit.unit)) freeLoopGen n ≠\n        (higginsGpd intervalGpd (fun _ => PUnit.unit)).id PUnit.unit) ∧\n    (¬ IsDomFibration finSetCat (@isMonoFin))",
+  "solution": {
+    "problem_id": "mo-140747",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241253",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T09:32:04.601861+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:46:23Z"
+}

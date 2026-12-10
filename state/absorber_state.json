@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 589,
-  "last_cycle_utc": "2026-12-10T09:35:06Z",
-  "last_total_solved": 54750,
+  "cycles_run": 590,
+  "last_cycle_utc": "2026-12-10T09:47:15Z",
+  "last_total_solved": 54764,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 18863,
+    "pending": 18872,
     "misstated": 1927,
     "known": 8640,
     "warmup": 82,
-    "step": 22145
+    "step": 22150
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -14133,6 +14133,7 @@
     "Erdos699.erdos_699.R1.H1",
     "Erdos699.erdos_699.R2.H1",
     "Erdos699.erdos_699.R2.H2.R1.H1",
+    "Erdos699.erdos_699.R3.H1.R1.H3",
     "Erdos699.erdos_szekeres_strengthening.R1.H2",
     "Erdos699.erdos_szekeres_strengthening.R1.H2.R1.H2",
     "Erdos699.erdos_szekeres_strengthening.R1.H3",
@@ -18057,6 +18058,7 @@
     "PrimeTuplesConjecture.prime_tuples_conjecture.R1.H2.R1.H1",
     "PrimesAndPerfectSquares.infinite_prime_sq_add_one.R1.H1",
     "PrimorialPrime.infinitely_many_primorial_primes.R1.H1.R1.H1",
+    "PrimorialPrime.infinitely_many_primorial_primes.variants.composite_kummer.R1.H1.R1.H1",
     "PrimorialPrime.infinitely_many_primorial_primes.variants.composite_kummer.R1.H2",
     "ProthPrime.infinitely_many_proth_primes.R1.H1",
     "ProthPrime.infinitely_many_proth_primes_multiplier_three.R1.H1",
@@ -22696,6 +22698,7 @@
     "mo-128381.R1.H1",
     "mo-128399",
     "mo-128433",
+    "mo-128471",
     "mo-128507",
     "mo-12853",
     "mo-128602",
@@ -23057,6 +23060,7 @@
     "mo-140594",
     "mo-140631",
     "mo-140686",
+    "mo-140747",
     "mo-140773",
     "mo-140780",
     "mo-140790",
@@ -23163,6 +23167,7 @@
     "mo-144545",
     "mo-144585",
     "mo-144709",
+    "mo-144844",
     "mo-144853",
     "mo-144873",
     "mo-144892",
@@ -23178,6 +23183,7 @@
     "mo-145182",
     "mo-145183",
     "mo-145218",
+    "mo-145270",
     "mo-145331",
     "mo-145398",
     "mo-145467",
@@ -24497,6 +24503,7 @@
     "mo-197894.R1.H3",
     "mo-197896",
     "mo-197975",
+    "mo-198038",
     "mo-198048",
     "mo-198061",
     "mo-198072",
@@ -27267,6 +27274,7 @@
     "mo-269926",
     "mo-269929",
     "mo-269970",
+    "mo-269997",
     "mo-270052",
     "mo-270075",
     "mo-270095",
@@ -28383,6 +28391,7 @@
     "mo-299162",
     "mo-299179",
     "mo-299195",
+    "mo-299256",
     "mo-299260",
     "mo-299288",
     "mo-299309",
@@ -33871,6 +33880,7 @@
     "mo-428596",
     "mo-428636",
     "mo-428655",
+    "mo-428659",
     "mo-428672",
     "mo-428694",
     "mo-428699",
@@ -38101,6 +38111,7 @@
     "mo-86662",
     "mo-86665",
     "mo-86861",
+    "mo-86873",
     "mo-86876",
     "mo-86884",
     "mo-86961",
@@ -40307,6 +40318,7 @@
     "oeis-a065919",
     "oeis-a065941",
     "oeis-a065942",
+    "oeis-a066023.R2.H1",
     "oeis-a066023.R3.H2.R1.H2.R1.H2",
     "oeis-a066023.R3.H2.R1.H2.R1.H3.R1.H1",
     "oeis-a066052",
@@ -46807,6 +46819,7 @@
     "oeis-a252354",
     "oeis-a252477.R1.H1",
     "oeis-a252477.R1.H2.R1.H2",
+    "oeis-a252486.R1.H1",
     "oeis-a252487.R1.H1",
     "oeis-a252491",
     "oeis-a252505",
@@ -47424,6 +47437,7 @@
     "oeis-a265402.R1.H1.R1.H2.R1.H1",
     "oeis-a265402.R1.H1.R1.H2.R1.H2",
     "oeis-a265402.R1.H2",
+    "oeis-a265416.R1.H1",
     "oeis-a265427",
     "oeis-a265428",
     "oeis-a265429",
@@ -54962,6 +54976,7 @@
     "wp-crossing-number.R1.H1",
     "wp-cycle-double-cover-conjecture",
     "wp-cycle-double-cover-conjecture.R1.H1",
+    "wp-cycle-double-cover-conjecture.R1.H2",
     "wp-de-polignac-s-conjecture.R1.H1",
     "wp-degree-diameter-problem",
     "wp-deligne-s-conjecture-on-hochschild-cohomology",
@@ -55248,21 +55263,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R2.H3"
   ],
   "cycle_history": [
-    {
-      "cycle": 490,
-      "utc": "2026-12-08T16:58:58Z",
-      "total_solved": 50728,
-      "new_absorbed": 2,
-      "enriched_now": 2,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 16953,
-        "misstated": 1927,
-        "known": 8509,
-        "warmup": 82,
-        "step": 20164
-      }
-    },
     {
       "cycle": 491,
       "utc": "2026-12-08T17:12:25Z",
@@ -56746,6 +56746,21 @@
         "known": 8640,
         "warmup": 82,
         "step": 22145
+      }
+    },
+    {
+      "cycle": 590,
+      "utc": "2026-12-10T09:47:15Z",
+      "total_solved": 54764,
+      "new_absorbed": 15,
+      "enriched_now": 20,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 18872,
+        "misstated": 1927,
+        "known": 8640,
+        "warmup": 82,
+        "step": 22150
       }
     }
   ]

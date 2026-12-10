@@ -1,0 +1,36 @@
+{
+  "id": "mo-128471",
+  "title": "Mayer-Vietoris on Fibered Products",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/128471",
+  "module": "OMAStatements.S_mo_128471",
+  "file": "statements/mo-128471.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-128471.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $M \\xrightarrow{p} X$ is a surjective submersion of smooth manifolds. Define the fibered product in this case: $$M \\times_X M = \\{ (m_1, m_2) \\in M \\times M | p(m_1) = p(m_2) \\}$$\nand let $U = \\coprod\\limits_{\\alpha}U_{\\alpha}$ such that $\\bigcup\\limits_{\\alpha}U_{\\alpha} = M$. Then we have an induced map $U \\xrightarrow{\\pi}X$ and the following diagram:\n$$U \\times_X U \\times_X U \\xrightarrow{\\pi_{12}, \\pi_{23}, \\pi_{13}} U \\times_X U \\xrightarrow{\\pi_{1}, \\pi_{2}} U \\xrightarrow{\\pi} X$$\n(please excuse my notation on the multiple arrows, I don't know how to nicely tex that in here.)\nI am looking for a version of Mayer-Vietoris on differential forms induced by this diagram. Perhaps I can split it into two diagrams (the left three and the right three) and that would still be sufficient. The notes by Moerdijk I am reading through used Bott-Tu as a reference but I couldn't find anything useful in there. If I need to generate my own spectral sequence, that is fine, and I would relish learning opportunity but I wasn't sure if somehow Mayer-Vietoris on these fibered products was already well-known.\n\nEdit: Specifically, given a closed 2-form $\\kappa$ on $U \\times_X U$, which …",
+  "lean": "theorem main :\n    -- (1) Exactness of the fibered-product Mayer–Vietoris sequence\n    (∀ (R : CommRingStruct) (U X : Type) (cov : SubmersionCover R U X) (Ω : FormDegree R),\n      (∀ ω₁ ω₂ : (Ω.space X).Carrier, Ω.pull cov.π ω₁ = Ω.pull cov.π ω₂ → ω₁ = ω₂) ∧\n      (∀ α : (Ω.space U).Carrier,\n        Ω.pull (fibProj2 cov.π) α = Ω.pull (fibProj1 cov.π) α ↔\n        ∃ ξ : (Ω.space X).Carrier, Ω.pull cov.π ξ = α) ∧\n      (∀ κ : (Ω.space (FibProd2 cov.π)).Carrier,\n        (Ω.space (FibProd3 cov.π)).add\n          (Ω.pull (fibProj12 cov.π) κ) (Ω.pull (fibProj23 cov.π) κ) =\n          Ω.pull (fibProj13 cov.π) κ ↔\n        ∃ lam : (Ω.space U).Carrier,\n          (Ω.space (FibProd2 cov.π)).add\n            (Ω.pull (fibProj2 cov.π) lam)\n            ((Ω.space (FibProd2 cov.π)).neg (Ω.pull (fibProj1 cov.π) lam)) = κ)) ∧\n    -- (2) Bundle gerbe 3-curvature descent\n    (∀ (R : CommRingStruct) (U X : Type) (cov : SubmersionCover R U X) (D : DeRhamSegment R)\n       (κ : (D.form2.space (FibProd2 cov.π)).Carrier),\n      D.d2 κ = (D.form3.space (FibProd2 cov.π)).zero →\n      (D.form2.space (FibProd3 cov.π)).add\n        (D.form2.pull (fibProj12 cov.π) κ) (D.form2.pull (fibProj23 cov.π) κ) =\n        D.form2.pull (fibProj13 cov.π) κ →\n      ∃ (lam : (D.form2.space U).Carrier) (ξ : (D.form3.space X).Carrier),\n        (D.form2.space (FibProd2 cov.π)).add\n          (D.form2.pull (fibProj2 cov.π) lam)\n          ((D.form2.space (FibProd2 cov.π)).neg (D.form2.pull (fibProj1 cov.π) lam)) = κ ∧\n        D.d2 lam = D.form3.pull cov.π ξ ∧\n        D.d3 ξ = (D.form4.space X).zero) ∧\n    -- (3) Independence of the 3-curvature cohomology class [ξ] from the choice of λ\n    (∀ (R : CommRingStruct) (U X : Type) (cov : SubmersionCover R U X) (D : DeRhamSegment R)\n       (κ : (D.form2.space (FibProd2 cov.π)).Carrier)\n       (lam1 lam2 : (D.form2.space U).Carrier)\n       (ξ1 ξ2 : (D.form3.space X).Carrier),\n      (D.form2.space (FibProd2 cov.π)).add\n        (D.form2.pull (fibProj2 cov.π) lam1)\n        ((D.form2.space (FibProd2 cov.π)).neg (D.form2.pull (fibProj1 cov.π) lam1)) = κ →\n      (D.form2.space (FibProd2 cov.π)).add\n        (D.form2.pull (fibProj2 cov.π) lam2)\n        ((D.form2.space (FibProd2 cov.π)).neg (D.form2.pull (fibProj1 cov.π) lam2)) = κ →\n      D.d2 lam1 = D.form3.pull cov.π ξ1 →\n      D.d2 lam2 = D.form3.pull cov.π ξ2 →\n      ∃ β : (D.form2.space X).Carrier,\n        (D.form3.space X).add ξ2 ((D.form3.space X).neg ξ1) = D.d2 β) ∧\n    -- (4) Non-degenerate positive witness (non-zero κ, λ, and closed 3-curvature ξ)\n    (∃ (κ : (witnessDeRham.form2.space (FibProd2 boolCover.π)).Carrier)\n       (lam : (witnessDeRham.form2.space Bool).Carrier)\n       (ξ : (witnessDeRham.form3.space Unit).Carrier),\n      κ ≠ (witnessDeRham.form2.space (FibProd2 boolCover.π)).zero ∧\n      lam ≠ (witnessDeRham.form2.space Bool).zero ∧\n      ξ ≠ (witnessDeRham.form3.space Unit).zero ∧\n      witnessDeRham.d2 κ = (witnessDeRham.form3.space (FibProd2 boolCover.π)).zero ∧\n      (witnessDeRham.form2.space (",
+  "solution": {
+    "problem_id": "mo-128471",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241250",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T09:32:11.578724+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:46:20Z"
+}

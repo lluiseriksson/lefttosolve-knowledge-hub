@@ -1,0 +1,37 @@
+{
+  "id": "mo-269997",
+  "title": "On point sets with many distinct distances",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/269997",
+  "module": "OMAStatements.S_mo_269997",
+  "file": "statements/mo-269997.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269997.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P$ be a set of $n$ points in the plane and let $D$ be the set of Euclidean distances determined by the pairs of points in $P$. Suppose that for each $d \\in D$ there are at most $5$ (unordered) pairs $(A,B) \\in P \\times P$ so that $AB=d$. \n\n Must $P$ contain a subset of points $P'$ of size $\\Omega(n)$ so that\n the segments with endpoints in $P'$ have all distinct distances?\n\nAs stated, it seems like the answer is most likely no. For example, if all points from $P$ lie on the $x$-axis, then there exists a set $A \\subset \\mathbb{Z}$ with $r_{A}(x) \\leq 4$ for each $x \\in \\mathbb{Z}$ such that no subset $A' \\subset A$ of size $|A'| > 2|A|^{2/3}$ is a Sidon set. See for instance Dubickas, Schoen, Silva, Šarka, Finding large co-Sidon subsets in sets with a given additive energy, European Journal of Combinatorics, 34 (2013) 1144-1157. \n\nHowever, what if we assume that say no line in the plane contains $\\Omega(n)$ points from $P$? Can we extract such a subset $P'$? Are there any two-dimensional obstructions?",
+  "lean": "theorem main : ∃ c : ℝ, 0 < c ∧ ∃ N : ℕ, ∀ (I : Type) [Fintype I] (p : I → ℂ),\n    Function.Injective p → N ≤ Fintype.card I →\n    (∀ d, (segmentsAt p d).ncard ≤ 5) →\n    ∃ Q : Finset I, c * Fintype.card I ≤ (Q.card : ℝ) ∧\n      ∀ a ∈ Q, ∀ b ∈ Q, ∀ a' ∈ Q, ∀ b' ∈ Q, a ≠ b → a' ≠ b' →\n        dist (p a) (p b) = dist (p a') (p b') → s(a,b) = s(a',b')",
+  "solution": {
+    "problem_id": "mo-269997",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241209",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T09:31:59.234621+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:46:29Z"
+}

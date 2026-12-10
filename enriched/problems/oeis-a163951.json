@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a163951",
+  "title": "A163951: The number of functions in a finite set for which the sequence of composition powers ends in a length 2 cycle.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A163951",
+  "module": "OMAStatements.S_oeis_a163951",
+  "file": "statements/oeis-a163951.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a163951.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is to be seen as a conjecture, and the sequence ending with a length 2 cycle does not seem to have such an easy expression.",
+  "lean": "theorem main : ∀ n : ℕ, fixCount n = (n + 1) ^ (n - 1)",
+  "solution": {
+    "problem_id": "oeis-a163951",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75282",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T09:27:00.778309+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T09:46:34Z"
+}
