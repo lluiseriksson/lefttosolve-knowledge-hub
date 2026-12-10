@@ -1,0 +1,53 @@
+{
+  "id": "opg-the-crossing-number-of-the-hypercube",
+  "title": "The Crossing Number of the Hypercube",
+  "source": "Open Problem Garden",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 72,
+  "fame": 61,
+  "points": 78,
+  "ref": "https://www.openproblemgarden.org/op/the_crossing_number_of_the_hypercube",
+  "module": "OMAStatements.S_opg_the_crossing_number_of_the_hypercube",
+  "file": "statements/opg-the-crossing-number-of-the-hypercube.lean",
+  "line": 0,
+  "proofFile": "proofs/opg-the-crossing-number-of-the-hypercube.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main :\r\n    Tendsto (fun d : ℕ => (cr (hypercube d) : ℝ) / 4 ^ d) atTop (𝓝 (5 / 32))",
+  "solution": {
+    "problem_id": "opg-the-crossing-number-of-the-hypercube",
+    "handle": "samuelkahessay",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159784",
+    "points": 78,
+    "contributors": null,
+    "created_at": "2026-12-10T07:33:14.192148+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "opg-the-crossing-number-of-the-hypercube.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 39,
+      "statement_preview": "(∀ k : ℕ, ∃ N : ℕ, ∀ d ≥ N,\n      ((k : ℤ) + 1) * |32 * ((OMA.S_opg_the_crossing_number_of_the_hypercube.cr (OMA.S_opg_the_crossing_number_of_the_hypercube.hypercube d) : ℕ) : ℤ) - 5 * 4 ^ d| < 32 * 4 ^ d) →\n    Filter.Tendsto (fun d : ℕ =>"
+    },
+    {
+      "id": "opg-the-crossing-number-of-the-hypercube.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 39,
+      "statement_preview": "∀ k : ℕ, ∃ N : ℕ, ∀ d ≥ N,\n      ((k : ℤ) + 1) * |32 * ((OMA.S_opg_the_crossing_number_of_the_hypercube.cr (OMA.S_opg_the_crossing_number_of_the_hypercube.hypercube d) : ℕ) : ℤ) - 5 * 4 ^ d| < 32 * 4 ^ d"
+    }
+  ],
+  "enriched_utc": "2026-12-10T07:40:34Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-425232",
+  "title": "Fundamental solutions for weighted laplace equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/425232",
+  "module": "OMAStatements.S_mo_425232",
+  "file": "statements/mo-425232.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-425232.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the equation $L_w u = \\frac{1}{w}\\operatorname{div}(w\\nabla u) =f(x)$, on $\\mathbb{R}^n$ with radial weights $w(x)=w(|x|).$ Then I am interested in the fundamental solutions for the operator $L_w$.\n\nFor instance $w(x)=|x|^\\alpha$ for $\\alpha>0$ then $L_w u =0$ admits radial solutions of the form $u(r)=c_1r^{2-n-\\alpha}+c_2$ when $n\\geq 3.$ Then I am guessing that $\\frac{c}{|x|^{n+\\alpha-2}}$ could be a fundamental solution in this case. Is this true?",
+  "lean": "theorem main : ∀ (n α c₁ c₂ r : ℝ), 0 < r →\n    r ^ (n-1+α) * deriv (fun t : ℝ => c₁ * t ^ (2-n-α) + c₂) r =\n      c₁ * (2-n-α)",
+  "solution": {
+    "problem_id": "mo-425232",
+    "handle": "yongukpark",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186735#proofs/mo-425232.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T07:18:56.641849+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:40:39Z"
+}

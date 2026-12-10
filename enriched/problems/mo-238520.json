@@ -1,0 +1,37 @@
+{
+  "id": "mo-238520",
+  "title": "The Yamabe problem and $\\phi^4$ scalar field theory?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/238520",
+  "module": "OMAStatements.S_mo_238520",
+  "file": "statements/mo-238520.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-238520.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The other day I happened to be browsing this page on wikipedia: https://en.wikipedia.org/wiki/Mass_gap\n\nIn the middle of the page is the equation $$\\square\\phi+\\lambda\\phi^3=0$$ where $\\square$ is the spacetime Laplacian. This is the Euler-Lagrange equation for a scalar field theory with a quartic potential.\n\nBy coincidence, I also happened to be thinking about the Yamabe problem in dimension 4, and was browsing Parker and Lee's article on the subject http://www.ams.org/journals/bull/1987-17-01/S0273-0979-1987-15514-5/S0273-0979-1987-15514-5.pdf\n\nIf you plug n=4 into equation (1.2) on page 2 of that article, you get $$(6\\Delta+R)\\phi=\\lambda\\phi^3$$\nwhere $\\Delta$ is the Laplacian with positive spectrum. This is the equation that must be satisfied by a conformal change to a metric with constant scalar curvature. At a glance it is clear that these equations are basically the same.\n\nI tried Googling to see if there was any literature on this similarity. I assume someone else must have noticed this before, but couldn't find anything. I know that the Yamabe problem is a fundamental classical problem in Riemannian geometry, and that $\\phi^4$ field theory is fundamental to physics …",
+  "lean": "theorem main : ∀ (R k : ℝ) (φ : ℝ → ℝ) (x : ℝ),\n    DifferentiableAt ℝ (deriv φ) x →\n    -deriv (fun t => deriv (fun v => L R k (φ t) v) (deriv φ t)) x +\n      deriv (fun u => L R k u (deriv φ x)) (φ x) =\n    -6*deriv (deriv φ) x + R*φ x - k*(φ x)^3",
+  "solution": {
+    "problem_id": "mo-238520",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210307",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T15:52:35.996795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:40:43Z"
+}

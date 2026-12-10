@@ -1,0 +1,36 @@
+{
+  "id": "mo-239490",
+  "title": "Primitive element for a number field, and ramification",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/239490",
+  "module": "OMAStatements.S_mo_239490",
+  "file": "statements/mo-239490.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-239490.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K=\\mathbb Q(\\theta)$ be a number field with integral primitive element $\\theta$, and let $f(x)$ be the minimal polynomial of $\\theta$. Let $p$ be a rational prime. It's well known that if $p$ does not divide the discriminant of $f(x)$, then $p$ is unramified in $K$.\n\nI am interested in knowing whether a sort of converse for the above statement holds. Suppose a rational prime $p$ is unramified in a number field $K$. Is it always possible to find a primitive element $\\theta$ for $K$ such that $p$ does not divide the discriminant of the minimal polynomial of $\\theta$?\n\nI have a second question in the case where $K$ is a splitting field. Suppose that $K$ is the splitting field of a polynomial $F(x)\\in\\mathbb Q[x]$, and let $x_1,\\ldots, x_n$ be the roots of $F(x)$ in $K$. By the Primitive Element Theorem, there exists a primitive element for $K$ of the form $a_1x_1+\\cdots+a_nx_n$, where $a_i\\in\\mathbb Z$. Suppose that a rational prime $p$ is unramified in $K$. Is it possible to find a primitive element for $K$ having the above form and such that $p$ does not divide the discriminant of $\\theta$?",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] [NumberField K] (p : ℕ),\n      p.Prime → (¬ (p : ℤ) ∣ NumberField.discr K) →\n      ∃ θ : NumberField.RingOfIntegers K,\n        IntermediateField.adjoin ℚ ({(θ : K)} : Set K) = ⊤ ∧\n        (¬ (p : ℤ) ∣ Algebra.discr ℤ\n          (fun i : Fin (Module.finrank ℚ K) => θ ^ (i : ℕ)))",
+  "solution": {
+    "problem_id": "mo-239490",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209820",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:08:00.12375+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:40:56Z"
+}

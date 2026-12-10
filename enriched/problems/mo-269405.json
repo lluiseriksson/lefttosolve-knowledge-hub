@@ -1,0 +1,36 @@
+{
+  "id": "mo-269405",
+  "title": "Interesting approximate identity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/269405",
+  "module": "OMAStatements.S_mo_269405",
+  "file": "statements/mo-269405.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269405.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There is a numerical evidence that the following is approximatelly true\n$$\\int\\limits_0^1\\frac{x^2(\\pi-x)}{\\pi\\sin{x}}dx\\approx\\sin{\\left(\\frac{13\\pi}{46}\\right)}-\\sin{\\left(\\frac{6\\pi}{53}\\right)},$$\nup to $3\\times 10^{-10}$ relative precision. Is this just a coincidence or there is some reason why these two numbers are so close?\n\nI came to the alleged identity accidentally thanks to a comment (to https://mathoverflow.net/a/269054/32389) from https://mathoverflow.net/users/12489/agno who observed that \n$$\\int\\limits_0^\\pi\\frac{x^2(\\pi-x)}{\\pi\\sin{x}}dx=\\frac{7}{2}\\zeta(3).$$\n\nAs comments to the original version of the question have shown, the identity is only approximatelly true. So I reformulated the question.\n\nP.S. J.M. Borwein and D.H. Bailey in \"Future Prospects for Computer-Assisted Mathematics\" (https://cms.math.ca/notes/v37/n8/Notesv37n8.pdf) provide even more surprising example of a near identity: \n$$\\int\\limits_0^\\infty \\cos{2x}\\prod\\limits_{n=1}^\\infty \\cos{\\left(\\frac{x}{n}\\right)}\\,dx\\approx \\frac{\\pi}{8},$$\nwhere the two numbers begin to differ after 43(!) correct digits. In this case there exists an explanation: see pp. 219-224 in the book \"Experimental mathematics …",
+  "lean": "theorem main : relativeError ≤ 3 * 10 ^ (-10 : ℤ)",
+  "solution": {
+    "problem_id": "mo-269405",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206321",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T15:18:47.685209+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:40:46Z"
+}

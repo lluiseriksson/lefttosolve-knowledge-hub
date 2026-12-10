@@ -1,0 +1,37 @@
+{
+  "id": "mo-98703",
+  "title": "Additional Constraint Baum Welch for HMMs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/98703",
+  "module": "OMAStatements.S_mo_98703",
+  "file": "statements/mo-98703.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-98703.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to derive a special form of the Baum Welch algorithm where there is an additional constraint that the sum of emission probabilities over all states sums to one for each output symbol. There is a similar constraint that the sum of emission probabilities for all output symbols sums to one for each state, which is included in the common Baum Welch derivation.\n\nI'm following the derivation here http://ssli.ee.washington.edu/~bilmes/mypubs/bilmes1997-em.pdf on pages 11 and 12, and in particular I'm trying to add my constraint as a \nLagrangian multiplier for solving third case, $b_i(k)$. However, when I take the derivative of the function, the two constraints reduce to the sum of both Lagrangian multipliers (since each constraint contains exactly one instance of $b_i(k)$), which seems counterintuitive, as the sum of two Lagrange multipliers doesn't constrain the solution any further than one Lagrange multiplier. Is there a something I'm forgetting?\n\nThanks in advance for the help.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (counts : Matrix (Fin n) (Fin n) ℝ), (∀ i j, 0 ≤ counts i j) →\n      (∃ emissions ∈ doublyStochastic ℝ (Fin n),\n        ∀ candidate ∈ doublyStochastic ℝ (Fin n),\n          emissionLikelihood counts candidate ≤ emissionLikelihood counts emissions) ∧\n      ∀ emissions ∈ doublyStochastic ℝ (Fin n),\n        (∀ candidate ∈ doublyStochastic ℝ (Fin n),\n          emissionLikelihood counts candidate ≤ emissionLikelihood counts emissions) ↔\n        ∃ α β : Fin n → ℝ, ∀ i j,\n          0 ≤ α i + β j ∧ counts i j = emissions i j * (α i + β j)",
+  "solution": {
+    "problem_id": "mo-98703",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209868",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:15:19.239744+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:40:48Z"
+}

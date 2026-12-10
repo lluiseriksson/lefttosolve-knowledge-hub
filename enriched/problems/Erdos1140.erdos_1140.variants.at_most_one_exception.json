@@ -1,0 +1,133 @@
+{
+  "id": "Erdos1140.erdos_1140.variants.at_most_one_exception",
+  "title": "Erdős Problem 1140 — at most one exception",
+  "source": "Erdős Problems",
+  "kind": "known",
+  "category": "research solved",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 31,
+  "fame": 55,
+  "points": 12,
+  "ref": "https://www.erdosproblems.com/1140",
+  "module": "FormalConjectures.ErdosProblems.«1140»",
+  "file": "FormalConjectures/ErdosProblems/1140.lean",
+  "line": 79,
+  "proofFile": "proofs/Erdos1140.erdos_1140.variants.at_most_one_exception.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The known such $n$ are $2,5,7,13,31,61,181,199$. It is known that these are, with at most one\nexception, all such $n$. An even such $n$ must be prime (take $x = 0$), so $n = 2$. Theorem 4.1\nof Epure and Gica [EpGi10] implies that the only such\n$n\\equiv 1\\pmod{4}$ are $5,13,61,181$, and their method, coupled with a result of Mollin and\nWilliams [MoWi89], implies that the only such $n\\equiv 3\\pmod{4}$ are $7,31,199$, and at most one\nother exception.",
+  "lean": "theorem erdos_1140.variants.at_most_one_exception :\n    ({n : ℕ | Erdos1140Prop n} \\ {2, 5, 7, 13, 31, 61, 181, 199}).Subsingleton",
+  "solution": {
+    "problem_id": "Erdos1140.erdos_1140.variants.at_most_one_exception",
+    "handle": "parker-spec",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/73816",
+    "points": 12,
+    "contributors": null,
+    "created_at": "2026-12-10T07:15:17.463125+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "Erdos1140.erdos_1140.variants.at_most_one_exception.R1.H1.R1.H2.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n t : ℕ), n.Prime → t.Prime → Odd t → 2 * n = t ^ 2 + 1 → 3045 < t →\n    ∀ (K : Type) [Field K] [NumberField K] (s : K),\n      s ^ 2 = ((t ^ 2 + 1 : ℕ) : K) → Algebra.adjoin ℚ ({s} : Set K) = ⊤ →\n      NumberField.classNumber K = 2 → ∀ j"
+    },
+    {
+      "id": "Erdos1140.erdos_1140.variants.at_most_one_exception.R1.H1.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (n t : ℕ), n.Prime → t.Prime → Odd t → 2 * n = t ^ 2 + 1 → 3045 < t →\n    ∀ (K : Type) [Field K] [NumberField K] (s : K),\n      s ^ 2 = ((t ^ 2 + 1 : ℕ) : K) → Algebra.adjoin ℚ ({s} : Set K) = ⊤ →\n      NumberField.classNumber K = 2 →\n   "
+    },
+    {
+      "id": "Erdos1140.erdos_1140.variants.at_most_one_exception.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ n : ℕ, 2^29 < n → Erdos1140Prop n →\n    ∃ (K : Type) (_ : Field K) (_ : NumberField K),\n      Module.finrank ℚ K = 2 ∧ nrComplexPlaces K = 0 ∧ discr K = 8*(n:ℤ) ∧\n      dedekindZeta_residue K ≤ 4*Real.log (8*(n:ℝ))/Real.sqrt (8*(n:ℝ))"
+    },
+    {
+      "id": "Erdos1140.erdos_1140.variants.at_most_one_exception.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∃ E : Set ℤ, E.Subsingleton ∧\n    ∀ (K : Type) [Field K] [NumberField K], Module.finrank ℚ K = 2 →\n      nrComplexPlaces K = 0 → discr K ∉ E → (2:ℤ)^32 ≤ discr K →\n      (25:ℝ)⁻¹ * (discr K : ℝ)^(-(1/16:ℝ)) ≤ dedekindZeta_residue K"
+    },
+    {
+      "id": "Erdos1140.erdos_1140.variants.at_most_one_exception.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (n t : ℕ), n.Prime → t.Prime → Odd t → 2 * n = t ^ 2 + 1 → 3045 < t →\n    ∀ (K : Type) [Field K] [NumberField K] (s : K),\n      s ^ 2 = ((t ^ 2 + 1 : ℕ) : K) →\n      Algebra.adjoin ℚ ({s} : Set K) = ⊤ →\n      NumberField.classNumber K ≠ 2"
+    },
+    {
+      "id": "Erdos1140.erdos_1140.variants.at_most_one_exception.R1.H1.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (n t : ℕ), n.Prime → t.Prime → Odd t → 2 * n = t ^ 2 + 1 → t ≤ 3045 →\n    ∀ (K : Type) [Field K] [NumberField K] (s : K),\n      s ^ 2 = ((t ^ 2 + 1 : ℕ) : K) →\n      Algebra.adjoin ℚ ({s} : Set K) = ⊤ →\n      NumberField.classNumber K = 2"
+    },
+    {
+      "id": "Erdos1140.erdos_1140.variants.at_most_one_exception.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ n : ℕ, n.Prime → n%4=3 → (∃ y : ℕ, 2*n+2=(4*y)^2) →\n    (∀ p : ℕ, p.Prime → p ≠ 2 → p^2 ≤ 2*n → ∀ a : ZMod p, 2*a^2 ≠ (n:ZMod p)) →\n    IsPrincipalIdealRing (Zsqrtd (2*(n:ℤ)))\n\n/-- The class-number-one classification in the indicated Rich"
+    },
+    {
+      "id": "Erdos1140.erdos_1140.variants.at_most_one_exception.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (n t : ℕ), n.Prime → t.Prime → Odd t → 2*n=t^2+1 →\n    (∀ q : ℕ, q.Prime → 2<q → q<t → ¬ IsSquare ((2*n : ℕ) : ZMod q)) →\n    (∀ a b : ℕ, n ≠ a^2+2*b^2) →\n    ∃ (K : Type) (_ : Field K) (_ : NumberField K) (s : K),\n      s^2 = ((t^2+1 : ℕ"
+    },
+    {
+      "id": "Erdos1140.erdos_1140.variants.at_most_one_exception.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "{m : ℕ | 398 < m ∧ (∃ y : ℕ, m+2=(4*y)^2) ∧ Squarefree m ∧\n    IsPrincipalIdealRing (Zsqrtd (m:ℤ))}.Subsingleton"
+    },
+    {
+      "id": "Erdos1140.erdos_1140.variants.at_most_one_exception.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (n t : ℕ), n.Prime → t.Prime → Odd t → 2*n=t^2+1 →\n    ∀ (K : Type) [Field K] [NumberField K] (s : K), s^2 = ((t^2+1 : ℕ) : K) →\n    Algebra.adjoin ℚ ({s} : Set K) = ⊤ → NumberField.classNumber K = 2 → t ≤ 19"
+    },
+    {
+      "id": "Erdos1140.erdos_1140.variants.at_most_one_exception.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ n : ℕ, 199 < n → n.Prime → (n % 60 = 1 ∨ n % 60 = 49) → ¬ (\n      (∀ x : ℕ, n ≠ 2 * x^2 + 1) ∧\n      ∀ p : ℕ, p.Prime → p^2 ≤ n → ∀ r < p,\n        2 * r^2 + p < n → ¬ (2 * r^2 ≡ n [MOD p]))\n\n-- At most one further prime in the two survivi"
+    },
+    {
+      "id": "Erdos1140.erdos_1140.variants.at_most_one_exception.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "{n : ℕ | 199 < n ∧ n.Prime ∧ (n % 60 = 19 ∨ n % 60 = 31) ∧\n      (∀ x : ℕ, n ≠ 2 * x^2 + 1) ∧\n      ∀ p : ℕ, p.Prime → p^2 ≤ n → ∀ r < p,\n        2 * r^2 + p < n → ¬ (2 * r^2 ≡ n [MOD p])}.Subsingleton"
+    }
+  ],
+  "enriched_utc": "2026-12-10T07:40:35Z"
+}

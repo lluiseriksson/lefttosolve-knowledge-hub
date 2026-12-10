@@ -1,0 +1,36 @@
+{
+  "id": "mo-61234",
+  "title": "Bell polytopes with nontrivial symmetries",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/61234",
+  "module": "OMAStatements.S_mo_61234",
+  "file": "statements/mo-61234.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-61234.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Take $N$ parties, each of which receives an input $s_i \\in {1, \\dots, m_i}$ and produces an output $r_i \\in {1, \\dots, r_i}$, possibly in a nondeterministic manner. We are interested in joint conditional probabilities of the form $p(r_1r_2\\dots r_N|s_1s_2\\dots s_N)$. Bell polytope is the polytope spanned by the probability distributions of the form $p(r_1r_2\\dots r_N|s_1s_2\\dots s_N) = \\delta_{r_1, r_{1, s_1}}\\dots\\delta_{r_N, r_{N, s_N}}$ for all possible choices of numbers $r_{i,s_i}$ (in other words, each input $s_i$ produces a result $r_{i,s_i}$ either with probability 0 or 1, regardless of other players' inputs). Polytopes of this kind are of interest in quantum information theory.\n\nEvery Bell polytope has a certain amount of trivial symmetries, like permutation of parties or relabelling of inputs or outputs. Is it possible to give an explicit Bell polytope with nontrivial symmetries? (e.g. transformations of the polytope into itself that takes faces to faces and is not trivial in the above sense)\n\nBell polytopes in literature are usually characterized by their faces, given by sets of inequalities (Bell inequalities), which, however, usually do not have any manifest symmetry …",
+  "lean": "theorem main : ∃ (n : ℕ) (m o : Fin n → ℕ),\n    0 < n ∧ (∀ i, 0 < m i ∧ 0 < o i) ∧\n    ∃ T : Behavior m o ≃ Behavior m o,\n      T '' bell m o = bell m o ∧\n      (∀ F : Set (Behavior m o),\n        (Convex ℝ F ∧ IsExtreme ℝ (bell m o) F) ↔\n          (Convex ℝ (T '' F) ∧ IsExtreme ℝ (bell m o) (T '' F))) ∧\n      ∀ L : Relabeling m o, ∃ v : Strategy m o, T (vertex v) ≠ vertex (L.act v)",
+  "solution": {
+    "problem_id": "mo-61234",
+    "handle": "harryxo",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142205",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:11:50.350096+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:40:51Z"
+}

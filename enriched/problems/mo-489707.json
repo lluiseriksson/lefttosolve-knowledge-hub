@@ -1,0 +1,36 @@
+{
+  "id": "mo-489707",
+  "title": "A further problem about weakly compact sets forced to contain $0$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/489707",
+  "module": "OMAStatements.S_mo_489707",
+  "file": "statements/mo-489707.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489707.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be an infinite-dimensional real Banach space, let $K\\subset E$ be a weakly compact set and let $T:E^*\\to E^*$ be a continuous\noperator satisfying the following conditions:\n\n$(a)$ for every $\\varphi\\in E^*$, there exists a unique $\\tilde x\\in K$ such that\n$$T(\\varphi)(\\tilde x)=\\inf_{x\\in K}T(\\varphi)(x)\\leq 0\\ ;$$\n$(b)$ $\\sup_{\\varphi\\in E^*}\\|T(\\varphi)-\\varphi\\|_{E^*}<+\\infty.$\n\nQuestion: does $K$ necessarily contain $0$ ?",
+  "lean": "theorem main :\n    ∀ (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]\n      (K : Set E) (T : (E →L[ℝ] ℝ) → (E →L[ℝ] ℝ)),\n      ¬ FiniteDimensional ℝ E →\n      IsCompact (toWeakSpace ℝ E '' K) →\n      Continuous T →\n      (∀ φ : E →L[ℝ] ℝ, ∃! x : E, x ∈ K ∧ (∀ y ∈ K, T φ x ≤ T φ y) ∧ T φ x ≤ 0) →\n      (∃ C : ℝ, ∀ φ : E →L[ℝ] ℝ, ‖T φ - φ‖ ≤ C) →\n      (0 : E) ∈ K",
+  "solution": {
+    "problem_id": "mo-489707",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210310",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T15:52:35.96886+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:40:45Z"
+}

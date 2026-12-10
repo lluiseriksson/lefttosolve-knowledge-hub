@@ -1,0 +1,37 @@
+{
+  "id": "mo-364216",
+  "title": "Elliptic curves: about a passage in J. Silverman's \"Advanced topics of elliptic curves\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 30,
+  "ref": "https://mathoverflow.net/questions/364216",
+  "module": "OMAStatements.S_mo_364216",
+  "file": "statements/mo-364216.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364216.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Reading the proof of the main theorem of complex multiplication for elliptic curves over number fields in J. Silverman's book \"Advanced topics of elliptic curves\" I got stuck at a passage which looks quite innocuous but which I can not provide a reasonable proof about. On page 126, proving Proposition 4.2 the following statement is given. Let $p$ be a prime ideal in $\\mathbb{Z}$ which splits completely in the quadratic field extension $K$, so that $pO_{K}=\\mathfrak{p}\\mathfrak{q}$. Then it is always possible to find an ideal $\\mathfrak{a}$ in $O_{K}$, coprime with $pO_{K}$ and such that $\\mathfrak{a}\\mathfrak{p}$ is principal. I do not see any immediate reason why this should be true? I have found a paper by K. Conrad stating that for any $\\mathfrak{a}$ in $O_{K}$ then if $\\overline{\\mathfrak{a}}$ is the conjugate of $\\mathfrak{a}$ (the ideal of all conjugates of the elements of $\\mathfrak{a}$), we have that $\\mathfrak{a}\\overline{\\mathfrak{a}}$ is principal. This seems weaker than the statement in J. Silverman's book and still very complicated to prove. Is there any simple proof I am missing?",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [NumberField K], Module.finrank ℚ K = 2 →\n    ∀ (p : ℕ), p.Prime → ∀ (P Q : Ideal (𝓞 K)), P.IsPrime → Q.IsPrime → P ≠ Q →\n      Ideal.span {(p : 𝓞 K)} = P * Q →\n      ∃ a : Ideal (𝓞 K), a ⊔ Ideal.span {(p : 𝓞 K)} = ⊤ ∧ (a * P).IsPrincipal",
+  "solution": {
+    "problem_id": "mo-364216",
+    "handle": "ivillar",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/73975",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-10T07:26:21.226528+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:40:37Z"
+}
