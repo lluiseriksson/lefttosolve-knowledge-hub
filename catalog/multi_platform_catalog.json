@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-10T04:13:34Z",
-  "cycle": 64,
+  "updated_utc": "2026-12-10T04:49:13Z",
+  "cycle": 65,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,95 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2447,
-        "projects": 1826
+        "results": 2449,
+        "projects": 1828
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000015",
+          "title": "Measure-Theoretic Tensor-Product Additivity for Exponentially Decaying Kernels (Runde-Spronk-Wiersma Problem)",
+          "arxiv_cats": [
+            "math.FA",
+            "math.OA",
+            "math.RT",
+            "math.GR"
+          ],
+          "repository": "david44hello/paper_runde-spronk-wiersma-2026-operator-connes-amenability",
+          "trust": "high",
+          "published_at": "2026-12-10T04:32:20Z",
+          "abstract": "A standalone Lean 4.35.0 formalization of Proposition 4.3 (thm_measure_tensor_additivity) of \"Runde, Spronk, and Wiersma's (2026) connected-group and tensor-product problems for Fourier-Stieltjes algebras have negative answers\" (Dave Goel, v1.01, 33 pp.). The standalone Mathlib-o",
+          "theorem_names": [
+            "Rsw084Registry.thm_measure_tensor_additivity"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "fourier",
+            "group",
+            "hall",
+            "operator",
+            "tensor"
+          ],
+          "matched_repos": [
+            "one-amos-three-sites-v2",
+            "alternating-product-free-kernels",
+            "classical-lie-gauge-matching-chasm",
+            "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
+            "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse",
+            "nonabelian-frobenius-seidel-equiangular-lines"
+          ],
+          "top_repo_score": 14,
+          "priority_score": 110
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000014",
+          "title": "Fractional Chromatic Numbers of Planar and Algebraic Unit-Distance Graphs: Valuation-Coset Ceilings, Small-Order Obstructions, Compact Witnesses, and Spindle Co",
+          "arxiv_cats": [
+            "math.CO",
+            "math.MG",
+            "math.NT"
+          ],
+          "repository": "mathdiscoveries/hadwiger-nelson-fractional",
+          "trust": "high",
+          "published_at": "2026-12-10T04:09:25Z",
+          "abstract": "Lean 4 + Mathlib formalization of fractional chromatic numbers, valuation-coset ceilings, planar unit-distance witnesses, finite-field and mod-49 quotients, and spindle/torus barriers for the fractional Hadwiger-Nelson problem. Over K = Q(sqrt(3), sqrt(11)) and subfields, it prov",
+          "theorem_names": [
+            "HadwigerNelson.fractional_weak_duality",
+            "HadwigerNelson.hasFractionalChromaticNumber_of_primal_dual",
+            "HadwigerNelson.hasFractionalChromaticNumber_unique",
+            "HadwigerNelson.degree_two_deletion_invariance",
+            "HadwigerNelson.exists_coset_shift_map",
+            "HadwigerNelson.q_plane_two_colorable"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "chromatic",
+            "clique",
+            "coloring",
+            "graph",
+            "p-adic",
+            "ring"
+          ],
+          "matched_repos": [
+            "lovasz-theta-triangle-free-thresholds",
+            "reed-triangle-free-haxell-barriers",
+            "affine-subspace-even-quadratic",
+            "erdos-1033-triangle-degree-sum",
+            "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse",
+            "chromatic-ceilings-detailed-balance-chiral-rectification"
+          ],
+          "top_repo_score": 16,
+          "priority_score": 110
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-10-000013",
@@ -186,11 +271,11 @@
           ],
           "matched_repos": [
             "three-gap-renyi-spectrum-v2",
+            "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
             "direct-sum-spectral-fanout-memory-v2",
             "affine-subspace-even-quadratic",
             "hypercube-birkhoff-gap-v3",
-            "erdos-1033-triangle-degree-sum",
-            "iterated-sum-product-dimension-v2"
+            "erdos-1033-triangle-degree-sum"
           ],
           "top_repo_score": 16,
           "priority_score": 110
@@ -225,10 +310,10 @@
           "matched_repos": [
             "turan-parity-cone",
             "affine-subspace-even-quadratic",
-            "boolean-fourier-arrow-geometry",
             "erdos-107-happy-ending-chirotope-barriers",
             "erdos-128-one-fortieth",
-            "erdos-128-sparse-halves"
+            "erdos-128-sparse-halves",
+            "jsp-000656-list-chromatic-random"
           ],
           "top_repo_score": 10,
           "priority_score": 95
@@ -673,9 +758,9 @@
             "erdos-222-two-squares-gap-barriers",
             "erdos-791-additive-2-bases",
             "erdos-687-jacobsthal-sieve-barriers",
+            "additive-bases-laplace-fourier",
             "conway-golay-srg-complement-quantum-antidistinguishability",
-            "erdos-12-divisibility-barriers",
-            "covering-spectral-gap-dichotomy"
+            "erdos-12-divisibility-barriers"
           ],
           "top_repo_score": 12,
           "priority_score": 95
@@ -779,9 +864,9 @@
             "spectral-graph-extremal-geometry",
             "orth-matrix-rep-phase-transition",
             "erdos-142-ap-free-behrend-barriers",
-            "extremal-spectral-graph-envelopes",
             "biased-graph-lorentzian-wall-chasm",
-            "erdos-1033-triangle-degree-sum"
+            "erdos-1033-triangle-degree-sum",
+            "erdos-128-sparse-halves"
           ],
           "top_repo_score": 13,
           "priority_score": 95
@@ -925,12 +1010,12 @@
             "ring"
           ],
           "matched_repos": [
+            "dwz-fourth-power-surplus-barriers",
             "kneser-xor-power-cliques",
             "grid-nogo-combinatorial-certificates-v2",
             "erdos-222-two-squares-gap-barriers",
             "lattice-gauge-block-coercivity-v2",
-            "noncommuting-block-quantum-diffusion-v2",
-            "one-amos-three-sites-v2"
+            "noncommuting-block-quantum-diffusion-v2"
           ],
           "top_repo_score": 9,
           "priority_score": 92
@@ -968,8 +1053,8 @@
             "covering-spectral-gap-dichotomy",
             "jsp-000419-random-poly-max",
             "projective-cayley-bacharach-ricci",
-            "qft-snf-euler-optimality-dyson-beta-quaternionic-exterior",
-            "erdos-128-one-fortieth"
+            "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
+            "qft-snf-euler-optimality-dyson-beta-quaternionic-exterior"
           ],
           "top_repo_score": 10,
           "priority_score": 80
@@ -1243,15 +1328,15 @@
             "group"
           ],
           "matched_repos": [
+            "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
             "alternating-product-free-kernels",
             "gauss-pearson-finite-free-svd",
             "sharp-costs-semigroups-forgotten-order-v2",
             "unitary-finite-free-information-theory",
-            "unitary-multiplicative-finite-free-info",
-            "free-lsi-circle-sharp-constant"
+            "unitary-multiplicative-finite-free-info"
           ],
-          "top_repo_score": 7,
-          "priority_score": 71
+          "top_repo_score": 8,
+          "priority_score": 74
         },
         {
           "platform": "palomar",
@@ -1408,80 +1493,6 @@
           ],
           "top_repo_score": 10,
           "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-11-26-000008",
-          "title": "The Ouroboros Conjecture: Competing Attractors in Base 10 Among Last-Digit Collatz Maps",
-          "arxiv_cats": [
-            "math.NT",
-            "math.DS"
-          ],
-          "repository": "mathdiscoveries/the-ouroboros-conjecture",
-          "trust": "high",
-          "published_at": "2026-12-09T14:41:28Z",
-          "abstract": "Lean 4 (v4.35.0) + Mathlib formalization of the base-b last-digit Collatz family f_b(n) = n/2 (even n), (n mod b)*n + 1 (odd n), centered on the base-10 Ouroboros map f_10 and the open OuroborosConjecture. Its 38 compared theorems (proved in the solution library with zero sorry, ",
-          "theorem_names": [
-            "OuroborosChallenge.prop_base4_reaches_three_iff",
-            "OuroborosChallenge.prop_base4_iff_collatz",
-            "OuroborosChallenge.prop_base2_reaches_one",
-            "OuroborosChallenge.prop_base5_reaches_one",
-            "OuroborosChallenge.thm_terras_bound",
-            "OuroborosChallenge.thm_terras_density_one"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "collatz",
-            "hall"
-          ],
-          "matched_repos": [
-            "alon-tarsi-short-cycle-cover",
-            "one-amos-three-sites-v2",
-            "quantum-k-subcritical-convergence",
-            "all-r-lorentz-kkt-hamming-turan",
-            "cartier-laurent-residue-certificates-v2",
-            "erdos-128-one-fortieth"
-          ],
-          "top_repo_score": 14,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000041",
-          "title": "Zero Turán density under general uniformity conditions",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "xliu2022/zero-s-uniform-density-lean",
-          "trust": "high",
-          "published_at": "2026-12-09T14:20:22Z",
-          "abstract": "For each r ≥ 2 and every family S of proper coordinate tests, a finite r-uniform hypergraph with at least one edge has zero S-uniform Turán density exactly when its actual proper faces admit a layering. The density is the supremum over arbitrarily large forbidden-free hosts. A la",
-          "theorem_names": [
-            "ZeroSUniformDensity.characterization"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "graph",
-            "hypergraph",
-            "ring",
-            "turán"
-          ],
-          "matched_repos": [
-            "one-amos-three-sites-v2",
-            "hypercube-w4-single-edge-q5",
-            "lovasz-theta-triangle-free-thresholds",
-            "hypercube-vertex-q3",
-            "alternating-product-free-kernels",
-            "gauss-pearson-finite-free-svd"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 95
         }
       ]
     },
@@ -1529,11 +1540,11 @@
           ],
           "matched_repos": [
             "erdos-791-additive-2-bases",
+            "additive-bases-laplace-fourier",
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-1159-projective-blocking-caps"
+            "erdos-107-happy-ending-chirotope-barriers"
           ],
           "top_repo_score": 12,
           "priority_score": 110
@@ -1567,11 +1578,11 @@
           ],
           "matched_repos": [
             "erdos-791-additive-2-bases",
+            "additive-bases-laplace-fourier",
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-1159-projective-blocking-caps"
+            "erdos-107-happy-ending-chirotope-barriers"
           ],
           "top_repo_score": 12,
           "priority_score": 110
@@ -1636,11 +1647,11 @@
           ],
           "matched_repos": [
             "erdos-791-additive-2-bases",
+            "additive-bases-laplace-fourier",
             "dense-sidon-projective-barriers",
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
-            "erdos-1056-factorial-congruences",
-            "erdos-107-happy-ending-chirotope-barriers"
+            "erdos-1056-factorial-congruences"
           ],
           "top_repo_score": 12,
           "priority_score": 110
@@ -1704,11 +1715,11 @@
           ],
           "matched_repos": [
             "erdos-791-additive-2-bases",
+            "additive-bases-laplace-fourier",
             "dense-sidon-projective-barriers",
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
-            "erdos-1056-factorial-congruences",
-            "erdos-107-happy-ending-chirotope-barriers"
+            "erdos-1056-factorial-congruences"
           ],
           "top_repo_score": 12,
           "priority_score": 110
@@ -1835,11 +1846,11 @@
           ],
           "matched_repos": [
             "erdos-791-additive-2-bases",
+            "additive-bases-laplace-fourier",
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-1159-projective-blocking-caps"
+            "erdos-107-happy-ending-chirotope-barriers"
           ],
           "top_repo_score": 12,
           "priority_score": 110
@@ -1870,11 +1881,11 @@
           ],
           "matched_repos": [
             "erdos-791-additive-2-bases",
+            "additive-bases-laplace-fourier",
             "dense-sidon-projective-barriers",
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
-            "erdos-1056-factorial-congruences",
-            "erdos-107-happy-ending-chirotope-barriers"
+            "erdos-1056-factorial-congruences"
           ],
           "top_repo_score": 12,
           "priority_score": 110
@@ -1903,11 +1914,11 @@
           ],
           "matched_repos": [
             "erdos-791-additive-2-bases",
+            "additive-bases-laplace-fourier",
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-1159-projective-blocking-caps"
+            "erdos-107-happy-ending-chirotope-barriers"
           ],
           "top_repo_score": 12,
           "priority_score": 110
@@ -1938,11 +1949,11 @@
           ],
           "matched_repos": [
             "erdos-791-additive-2-bases",
+            "additive-bases-laplace-fourier",
             "dense-sidon-projective-barriers",
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
-            "erdos-1056-factorial-congruences",
-            "erdos-107-happy-ending-chirotope-barriers"
+            "erdos-1056-factorial-congruences"
           ],
           "top_repo_score": 12,
           "priority_score": 110
@@ -1971,11 +1982,11 @@
           ],
           "matched_repos": [
             "erdos-791-additive-2-bases",
+            "additive-bases-laplace-fourier",
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-1159-projective-blocking-caps"
+            "erdos-107-happy-ending-chirotope-barriers"
           ],
           "top_repo_score": 12,
           "priority_score": 110
@@ -2003,11 +2014,11 @@
           ],
           "matched_repos": [
             "erdos-791-additive-2-bases",
+            "additive-bases-laplace-fourier",
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-1159-projective-blocking-caps"
+            "erdos-107-happy-ending-chirotope-barriers"
           ],
           "top_repo_score": 12,
           "priority_score": 110
@@ -2359,11 +2370,11 @@
           ],
           "matched_repos": [
             "erdos-791-additive-2-bases",
+            "additive-bases-laplace-fourier",
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-1159-projective-blocking-caps"
+            "erdos-107-happy-ending-chirotope-barriers"
           ],
           "top_repo_score": 12,
           "priority_score": 110
@@ -2631,11 +2642,11 @@
           ],
           "matched_repos": [
             "erdos-791-additive-2-bases",
+            "additive-bases-laplace-fourier",
             "dense-sidon-projective-barriers",
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
-            "erdos-1056-factorial-congruences",
-            "erdos-107-happy-ending-chirotope-barriers"
+            "erdos-1056-factorial-congruences"
           ],
           "top_repo_score": 12,
           "priority_score": 110
@@ -2904,11 +2915,11 @@
           ],
           "matched_repos": [
             "erdos-791-additive-2-bases",
+            "additive-bases-laplace-fourier",
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-1159-projective-blocking-caps"
+            "erdos-107-happy-ending-chirotope-barriers"
           ],
           "top_repo_score": 12,
           "priority_score": 110
@@ -3007,11 +3018,11 @@
           ],
           "matched_repos": [
             "erdos-791-additive-2-bases",
+            "additive-bases-laplace-fourier",
             "erdos-101-four-collinear-barriers",
             "erdos-1053-multiperfect-smoothness-barriers",
             "erdos-1056-factorial-congruences",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-1159-projective-blocking-caps"
+            "erdos-107-happy-ending-chirotope-barriers"
           ],
           "top_repo_score": 12,
           "priority_score": 110
@@ -3042,10 +3053,10 @@
           "matched_repos": [
             "erdos-791-additive-2-bases",
             "erdos-911-size-ramsey-barriers",
+            "additive-bases-laplace-fourier",
             "c89c-ramsey-k6-bilinear-refinement",
             "erdos-101-four-collinear-barriers",
-            "erdos-1053-multiperfect-smoothness-barriers",
-            "erdos-1056-factorial-congruences"
+            "erdos-1053-multiperfect-smoothness-barriers"
           ],
           "top_repo_score": 12,
           "priority_score": 110
@@ -3830,15 +3841,15 @@
         "matrix"
       ],
       "matched_repos": [
+        "dwz-fourth-power-surplus-barriers",
         "recht-re-degree-6-7-upper-refutation",
         "lean-transfer-matrix",
         "orth-matrix-rep-phase-transition",
         "recht-re-upper-threshold-m6-bargmann-galois-fourier",
-        "d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix",
-        "matrix-isoperimetry-block-zeno-v2"
+        "d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix"
       ],
-      "top_repo_score": 8,
-      "priority_score": 104
+      "top_repo_score": 24,
+      "priority_score": 110
     }
   ],
   "top_sketch_targets": []
