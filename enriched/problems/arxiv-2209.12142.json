@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2209.12142",
+  "title": "The topology in the game controllability of multiagent systems",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2209.12142",
+  "module": "OMAStatements.S_arxiv_2209_12142",
+  "file": "statements/arxiv-2209.12142.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2209.12142.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we obtain the result of judging the controllability of the system directly according to the topological structure, and put forward the conjecture that there is no limitation of equivalent partition in GBCS.\n\nIn this paper, the graph based condition for the controllability of game based control system is presented when the control of regulator is not zero. A control framework which can describe realism well expressed as the game based control system (GBCS), was obtained in 2019, which, unfortunately, is not graph theoretically verifiable, and the regulator control input is assumed to be zero. However, based on a new established notion, strategy matrix, we propose a graph theory condition to judge the controllability of GBCS, instead of using algebraic conditions for complex mathematical calculations. More specifically, to tackle these issues, one needs to study the expression of Nash equilibrium actions when regulators control is not zero first. Based on this expression, the general formula of game controllability matrix is obtained, which provides theoretical support for studying the essential influence of topology on game based control system. The general formula is always affected by the specific matrix strategy matrix, composed of Nash equilibrium actions, and the matrix can not only be obtained by matrix …",
+  "lean": "theorem main : ∀ (n : ℕ) (g : Game n), g.assumptionOne →\n    ¬ g.controllable → g.obstruction",
+  "solution": {
+    "problem_id": "arxiv-2209.12142",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242931",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T14:07:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:18:55Z"
+}

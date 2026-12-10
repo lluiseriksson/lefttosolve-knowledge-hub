@@ -1,0 +1,37 @@
+{
+  "id": "mo-362736",
+  "title": "Is a closed connected semilattice of $C(I)$ path-connected?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/362736",
+  "module": "OMAStatements.S_mo_362736",
+  "file": "statements/mo-362736.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362736.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Gamma $ be a sub-lattice of the Banach space $\\big( B(S),\\|\\cdot\\|_\\infty\\big)$ of all bounded real valued functions on the set $S$ (meaning that for any $f,g\\in\\Gamma $ both functions $f\\wedge g: x\\mapsto \\min(f(x),g(x))$ and $f\\vee g: x\\mapsto\\max(f,g)$ belong to $\\Gamma$). \n\nThen, it is not hard to see that if $\\Gamma$ is closed and connected, it is also path-connected (details below). \n\nBut what if $\\Gamma$ is only assumed to be a closed $\\wedge$-semilattice, that is, $f\\wedge g\\in\\Gamma$ for any $f,g\\in\\Gamma$. Is it still true that $\\Gamma$ is path-connected? Additional hypotheses may be assumed, e.g. $S$ a topological space and $\\Gamma\\subset C_b(S)$. \n\n Question: Is a closed connected $\\wedge$-semilattice $\\Gamma$ of $C([0,1])$ path-connected? And if $\\Gamma$ is also compact?\n\n$$*$$\n\nDetails. Proof that a closed connected lattice $\\Gamma\\subset B(S)$ is path-connected (in fact, even locally path connected). \n\nRecall that, as a general fact, in a metric space $(\\Gamma,d)$, any pair of elements $f$ and $g$ of $\\Gamma$, for any $\\epsilon>0$, are connected by $\\epsilon$-chains. That means: for any $\\epsilon>0$ there is $m\\in\\mathbb{N}$ and \na finite sequence $(g_i)_{0\\le …",
+  "lean": "theorem main :\n    ∀ Γ : Set C(unitInterval, ℝ),\n      IsClosed Γ → IsConnected Γ → IsInfSemilattice Γ → IsPathConnected Γ",
+  "solution": {
+    "problem_id": "mo-362736",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242924",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:07:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:18:47Z"
+}

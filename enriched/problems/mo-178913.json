@@ -1,0 +1,36 @@
+{
+  "id": "mo-178913",
+  "title": "Integrating over the Intersection of Convex Regions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/178913",
+  "module": "OMAStatements.S_mo_178913",
+  "file": "statements/mo-178913.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-178913.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a way to integrate over the intersection of a finite collection of convex regions, using only the definition of the regions (i.e. without actually calculating the intersections)? \n\nThe concrete problem I have, is to integrate over the intersection of two ellipses and a parallelogram, all centered at the origin (the ellipses and the parallelogram also depend on additional parameters).\n\nWhile it would be possible to calculate the intersection, it lacks elegance and mathematical beauty and I wonder whether there is something analogous to lagrange multipliers. \n\nedit\n\nIn view of the answers and comments, I see the need of stressing, that calculating the intersection of regions refers to determining the intersection of the respective point sets of the given convex regions and not to determining the measure (i.e. area or volume) of the intersection.\n\nThe motivation is to avoid tedious calculations of the intersection of region boundaries in order to determine the region-intersection via a description of its boundary.",
+  "lean": "theorem main : ∀ (n : ℕ) (ι : Type) [Fintype ι]\n    (region : ι → Set (EuclideanSpace ℝ (Fin n)))\n    (f : EuclideanSpace ℝ (Fin n) → ℝ),\n    (∀ i, Convex ℝ (region i)) →\n    (∫ x in ⋂ i, region i, f x) =\n      ∫ x, (∏ i, (region i).indicator (fun _ => (1 : ℝ)) x) * f x",
+  "solution": {
+    "problem_id": "mo-178913",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242937",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T14:07:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:18:45Z"
+}

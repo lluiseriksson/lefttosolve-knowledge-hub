@@ -1,0 +1,36 @@
+{
+  "id": "mo-109569",
+  "title": "Constructing equivalent algebraic expressions for matrix equations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/109569",
+  "module": "OMAStatements.S_mo_109569",
+  "file": "statements/mo-109569.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-109569.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have an expression involving matrices, of the form:\n\n$$f(k)=x^T A_k^{-1}A x$$ \n\nwhere $x$ is a $1\\times N$ vector, $A_k = A + k I$ and $A$ is an $N\\times N$ matrix ($A_k$ is invertible for all $k$) and $k>0$. It is known that $f(k)$ is real and monotonic increasing, but nothing more. I need to further analyze the behaviour of $f(k)$ and the simplest way would be to plugin my matrices and plot it. However, this becomes computationally intensive for large $N$ as it involves calculating the inverses repeatedly. \n\nOne thought I had was to create a one-to-one map from $f(k)$ to an equivalent algebraic expression $g(k)$, which is easy to evaluate and investigate analytically. Indeed, if the expression had involved traces of inverses, one could've used the Stieltjes transform for some insight, but that doesn't seem likely here. \n\nMy question is: Are there general approaches/references I can look at to learn how to tackle such problems?",
+  "lean": "theorem main : ∀ (n : ℕ) (A : Matrix (Fin n) (Fin n) ℂ) (x : Fin n → ℂ),\n    (∀ k : ℝ, 0 < k → (shifted A k).det ≠ 0) →\n    (∀ k : ℝ, 0 < k → (value A x k).im = 0) →\n    MonotoneOn (fun k : ℝ => (value A x k).re) (Set.Ioi 0) →\n    ∃ P Q : Polynomial ℂ, P.natDegree ≤ n ∧ Q.natDegree ≤ n ∧\n      ∀ k : ℝ, 0 < k → Q.eval (k : ℂ) ≠ 0 ∧\n        value A x k = P.eval (k : ℂ) / Q.eval (k : ℂ)",
+  "solution": {
+    "problem_id": "mo-109569",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242938",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T14:07:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:18:34Z"
+}

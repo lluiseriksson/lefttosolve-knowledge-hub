@@ -1,0 +1,37 @@
+{
+  "id": "mo-434760",
+  "title": "(Non-)algebraic groups: regularity of multiplication does not imply regularity of Inversion?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/434760",
+  "module": "OMAStatements.S_mo_434760",
+  "file": "statements/mo-434760.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-434760.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fact/motivation:\n$\\DeclareMathOperator{\\inv}{inv}\\DeclareMathOperator{\\GL}{GL}$\nIf $G$ is a smooth manifold of dim.$n$ and a group, s.t. the multiplication\n$$\nm \\colon G \\times G \\to G\n$$\nis smooth, then it implies that the inversion\n$$\n\\inv \\colon G \\to G\n$$\nis smooth too. This is e.g. due to the 'Implicit Function Theorem' and can be found for example in https://services.math.duke.edu/~bryant/ParkCityLectures.pdf (The author does not require for a Lie group to have smooth inversion).\n\nBut I don't know of any similar statement for regular maps in algebraic geometry. So my question is:\n\nQuestion:\n\nDoes a similar statement (not) hold for algebraic (affine) groups? That is, is there any group, for instance of the form $G = V(I) \\subset \\mathbb{A}^n(k)$ over some algebraically closed field $k$ ($I \\subset k[X_1,\\ldots, X_n]$ ideal), such that the multiplication is regular but the inversion is not?\n\nNon-example:\n\nAll I could think of was for example $\\mathbb{A}^1(k)^{\\times}$, but this is in general not closed inside $\\mathbb{A}^1(k)$ (unless $k$ finite but then every map is polynomial), and if one 'closifies' it, i.e. understands it rather as $V(XY-1) \\subset \\mathbb{A}^2(k)$, this …",
+  "lean": "theorem main : ∀ (k : Type*) [Field k] [IsAlgClosed k] (n : ℕ)\n    (I : Ideal (MvPolynomial (Fin n) k)),\n    let V := {x : Fin n → k // ∀ p ∈ I, MvPolynomial.eval x p = 0}\n    ¬ ∃ grp : Group V,\n      letI : Group V := grp\n      (∀ i : Fin n, ∃ p : MvPolynomial (Fin n ⊕ Fin n) k,\n        ∀ x y : V, MvPolynomial.eval (Sum.elim x.val y.val) p = (x * y).val i) ∧\n      ¬ (∀ i : Fin n, ∃ p : MvPolynomial (Fin n) k,\n        ∀ x : V, MvPolynomial.eval x.val p = (x⁻¹).val i)",
+  "solution": {
+    "problem_id": "mo-434760",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242887",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:03:10.441755+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:18:36Z"
+}

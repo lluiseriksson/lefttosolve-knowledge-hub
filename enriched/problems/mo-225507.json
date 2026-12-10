@@ -1,0 +1,36 @@
+{
+  "id": "mo-225507",
+  "title": "Bounds for Bessel functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/225507",
+  "module": "OMAStatements.S_mo_225507",
+  "file": "statements/mo-225507.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-225507.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $0 < \\delta < 1$, and let $I_\\delta$ be the set of all complex numbers $\\mu$ such that $-1/2 + \\delta < \\Re \\mu < 1/2 -\\delta$. Is there a polynomial $P_\\delta$ such that for all $\\mu \\in I_\\delta$, \n$$\n\\sup_{y > 0} y^{1/2} \\frac{|K_\\mu(2 \\pi y)|}{|K_\\mu(2 \\pi)|} < P_\\delta(\\Im \\mu) \n$$\nwith $K_\\mu$ the $K$-Bessel function? \n\nIn general, are there any reasonable lower bounds on $K$-Bessel functions of non-real order? \n\nWe need this in a work on the distribution of rational points on a class of algebraic varieties. \n\nThanks!",
+  "lean": "theorem main : ∀ δ : ℝ, 0 < δ → δ < 1 →\n    ((∀ P : Polynomial ℝ, ∃ μ : ℂ, ∃ y : ℝ,\n      -(1 / 2 : ℝ) + δ < μ.re ∧ μ.re < 1 / 2 - δ ∧\n      0 < y ∧ K μ (2 * Real.pi) ≠ 0 ∧\n      P.eval μ.im <\n        Real.sqrt y * ‖K μ (2 * Real.pi * y)‖ / ‖K μ (2 * Real.pi)‖) ↔ δ < 1 / 2)",
+  "solution": {
+    "problem_id": "mo-225507",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242880",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T14:03:14.588415+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:18:51Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-330704",
+  "title": "A balls into bins problem with combinatorial constraints",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/330704",
+  "module": "OMAStatements.S_mo_330704",
+  "file": "statements/mo-330704.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330704.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We are given $m$ balls and $n$ bins, with $m \\ge n$. Each bin can contain at most $c$ balls (we assume that $c$ is an even integer). In a sequential fashion, at each time step, one ball is placed into one bin selected independently and uniformly at random from the set of non-full bins remained (i.e. the ones containing less than $c$ balls). \n\nQuestion: Given a positive integer $n'\\le n$, what is the minimum number of balls that it is necessary to place into bins in such a way that the expected number of bins containing at least $\\frac{c}{2}$ balls is equal to at least $n'$?\n\n(What about the minimum number of balls for having that the expected number of full bins is equal to at least $n'$?)",
+  "lean": "theorem main : ∀ (m n c q : ℕ), n ≤ m → 0 < q → q ≤ n → Even c →\n    ∃ kHalf kFull : ℕ,\n      kHalf ≤ n*c ∧\n      (q : ℚ) ≤ expected n c (c/2) kHalf (initialState n c) ∧\n      (∀ j : ℕ, j < kHalf → ¬ ((q : ℚ) ≤ expected n c (c/2) j (initialState n c))) ∧\n      (kHalf ≤ m ↔ ∃ j : ℕ, j ≤ m ∧ (q : ℚ) ≤ expected n c (c/2) j (initialState n c)) ∧\n      kFull ≤ n*c ∧\n      (q : ℚ) ≤ expected n c c kFull (initialState n c) ∧\n      (∀ j : ℕ, j < kFull → ¬ ((q : ℚ) ≤ expected n c c j (initialState n c))) ∧\n      (kFull ≤ m ↔ ∃ j : ℕ, j ≤ m ∧ (q : ℚ) ≤ expected n c c j (initialState n c))",
+  "solution": {
+    "problem_id": "mo-330704",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242926",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T14:07:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:18:49Z"
+}
