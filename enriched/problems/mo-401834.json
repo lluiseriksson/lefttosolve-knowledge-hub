@@ -1,0 +1,37 @@
+{
+  "id": "mo-401834",
+  "title": "Set of unit vectors such that among any three there is an orthogonal pair",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/401834",
+  "module": "OMAStatements.S_mo_401834",
+  "file": "statements/mo-401834.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401834.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was fascinated by the solutions of Problem 8 of the IMC 2021 contest, which can be summarized as:\n\nTheorem 1. Let $v_1,\\dotsc,v_N$ be distinct unit vectors in $\\mathbb{R}^n$ such that among any three there is an orthogonal pair. Then $N\\leq 2n$.\n\nNote that $N=2n$ is achieved by the union of two disjoint orthonormal bases. Particularly elegant is the third official solution, probably due to the only successful solver Ioannis Tzachristas, which proceeds by comparing the trace of the Gram matrix $G=(\\langle v_i,v_j\\rangle)$ and its square. Now let us assume that $N=2n$. Then the third solution eventually yields that the eigenvalues of $G$ are $0$ and $2$, both with multiplicity $n$. In particular, $G^2=2G$, whence\n$$\\sum_{k=1}^{2n}\\langle v_i,v_k\\rangle\\langle v_k,v_j\\rangle=2\\langle v_i,v_j\\rangle$$\nholds for any pair $(i,j)$. If we multiply both sides by $x_i x_j$ and sum up over the pairs $(i,j)$, we get the following geometric condition:\n$$\\sum_{k=1}^{2n}\\langle v,v_k\\rangle^2=2\\langle v,v\\rangle,\\qquad v\\in\\mathbb{R}^n.\\tag{$\\ast$}$$\nSo we obtained\n\nTheorem 2. Let $v_1,\\dotsc,v_{2n}$ be distinct unit vectors in $\\mathbb{R}^n$ such that among any three there is an orthogonal …",
+  "lean": "theorem main :\n    ∀ n : ℕ, ∀ v : Fin (2 * n) → EuclideanSpace ℝ (Fin n), Function.Injective v →\n      (∀ i, ‖v i‖ = 1) → OrthogonalPairInTriples v → TwoOrthonormalBases v",
+  "solution": {
+    "problem_id": "mo-401834",
+    "handle": "marcusbuffett",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149641",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T06:17:50.471816+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:13Z"
+}

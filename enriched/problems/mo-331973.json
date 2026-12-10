@@ -1,0 +1,36 @@
+{
+  "id": "mo-331973",
+  "title": "On a weak notion of sheaves on topological spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/331973",
+  "module": "OMAStatements.S_mo_331973",
+  "file": "statements/mo-331973.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-331973.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "First of all, I give my definition of weak sheaves:\n\n By a weak sheaf on a topological space $ X $, we mean a presheaf\n $F$ such that for all open covering $\\{ U_i\\}_{i\\in I} $ of $X$ sheaf\n condition holds; that is, the diagram\n\n \\begin{equation*} \n F(X)\\stackrel{}{\\rightarrow} \\prod_{i\\in\n I}F(U_i)\\stackrel{}{\\rightrightarrows}\\displaystyle\\prod_{(i,{i'})\\in\n I\\times I}F(U_i\\times_XU_{i'}) \n\\end{equation*} is an equalizer.\n\nNotice that this condition for other open subsets of $X$ is not necessary. While for a sheaf this condition holds for every open subset $U$ of $X$ and all open coverings $\\{ U_i\\}_{i\\in I} $ of $U$.\n\nUpdate 1: Clearly, every sheaf is a weak sheaf, but not conversely. As an example, if $S=\\{0,1\\}$, then the constant presheaf with the value $S$ on a non-empty space is a weak sheaf but not a sheaf.\n\nConsider weak sheaves as a full subcategory of the category of presheaves.\n\nNow my questions are \n\n (1) Does the category of \"weak sheaves\" constitute an (elementary) topos? or at least which properties of the category of sheaves are\n true for that of \"weak sheaves\"?\n\n (2) Is the category of \"weak sheaves\" of abelian groups an abelian category?\n\nIn sheaf theory, …",
+  "lean": "theorem main :\n    ¬ HasSubobjectClassifier (Weak Three (Type 0)).FullSubcategory ∧\n    IsEmpty (Abelian (Weak Three AddCommGrpCat.{0}).FullSubcategory)",
+  "solution": {
+    "problem_id": "mo-331973",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239889",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T06:25:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:20Z"
+}

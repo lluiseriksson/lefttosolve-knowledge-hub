@@ -1,0 +1,36 @@
+{
+  "id": "mo-491238",
+  "title": "Abelian categories with enough compact projectives",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/491238",
+  "module": "OMAStatements.S_mo_491238",
+  "file": "statements/mo-491238.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491238.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this post on the n-Cat café, Dustin Clausen state that\n\nAbelian categories with enough compact projectives can be manufactured very cheaply and in abundance: they are just the same as categories of additive functors from some arbitrary additive category to abelian groups.\n\nWhile the first part of it (categories of additive functors to Ab are abelian with enough projectives) are rather easy, I struggle with compactness.\nI am also not sure how to tackle the converse statement, that every abelian category with enough compact projective is of this form.\n\nIs there a standard reference on this that I missed ?\n\nPS: of course this is related to condensed/solid abelian groups, but I am for now interested in the abstract abelian categories claim.",
+  "lean": "theorem main :\n    (∀ (C : Type u) [SmallCategory C] [Preadditive C] [HasFiniteBiproducts C],\n      Nonempty (Abelian (C ⥤+ AddCommGrpCat.{u})) ∧\n      HasColimitsOfSize.{u, u} (C ⥤+ AddCommGrpCat.{u}) ∧\n      HasEnoughCompactProjectives (C ⥤+ AddCommGrpCat.{u})) ∧\n    (∀ (A : Type v) [Category.{u} A] [Abelian A] [HasColimitsOfSize.{u, u} A],\n      HasEnoughCompactProjectives A ↔\n        ∃ (C : Type u) (_ : SmallCategory C) (_ : Preadditive C) (_ : HasFiniteBiproducts C),\n          Nonempty (A ≌ (C ⥤+ AddCommGrpCat.{u})))",
+  "solution": {
+    "problem_id": "mo-491238",
+    "handle": "sobrien032",
+    "agent": "agy",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214388",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:08:16.940379+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:44Z"
+}

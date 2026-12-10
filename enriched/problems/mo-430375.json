@@ -1,0 +1,36 @@
+{
+  "id": "mo-430375",
+  "title": "High-dimensional uniform distribution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/430375",
+  "module": "OMAStatements.S_mo_430375",
+  "file": "statements/mo-430375.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-430375.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal X$ be either a subset of $\\mathbb R$ equipped with Lebesgue measure or a countable set with counting measure.\nThe Gibbs' principle in statistical physics asserts that if $(X_1 , \\dots, X_n) \\in \\mathcal X^n$ is distributed uniformly on\n$$\n\\left\\{ (x_1,\\dots,x_n)\\in \\mathcal X^n: \\frac{1}{n}\\sum_{i=1}^n f_a(x_i) \\in [m_a, m_a+\\delta], \\quad a=1,\\dots,k \\right\\}\n$$\nwhere $m_1,\\dots, m_k$ are fixed,\nthen as $n \\rightarrow \\infty$ and then $\\delta \\rightarrow 0$ , $X_1, \\dots, X_n $ are asymptotically i.i.d. with the marginal law\n$$\nP_X(x) \\propto e^{\\sum_{a=1}^k \\lambda_a m_a(x)} \\tag{1}\n$$\nwhere $(\\lambda_a)$ are such that\n$$\n\\mathbb E[f_a(X)] = m_a \\tag{2}\n$$\nNote that $P_X$ is also the probability law with maximum entropy subjected to the constraints (2).\n\nThis is not a mathematical theorem, it works for a lot of cases in physics and there are cases where it fails. For the physicists, asymptotically i.i.d. means that they can do the calculations with the easy i.i.d. distribution instead of the uniform distribution and get the same result.\n\nOne interesting example (https://arxiv.org/abs/1011.4043) in which this prniciple fails is when $\\mathcal X = (0, \\infty)$, with …",
+  "lean": "theorem main :\n  (∀ n δ, 0 < δ → shell n δ = {fun _ => none}) ∧\n  (∃ t : ℝ, (∑ a : A, p t a * f a) = 0 ∧ (∑ a : A, p t a * (-f a)) = 0) ∧\n  (∀ n δ, 0 < δ → mass n δ = 0) ∧\n  (∃ L : ℝ → ℝ, (∀ δ, 0 < δ → Filter.Tendsto (fun n => mass n δ) Filter.atTop (nhds (L δ))) ∧\n    Filter.Tendsto L (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)) ∧\n  (∀ t, 0 < p t (some true))",
+  "solution": {
+    "problem_id": "mo-430375",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/205688",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:22:43.837894+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:52Z"
+}

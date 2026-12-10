@@ -1,0 +1,36 @@
+{
+  "id": "mo-223384",
+  "title": "Is $U(C(\\beta \\mathbb{D}))/U_0(C(\\beta \\mathbb{D}))\\simeq K_1(C(\\beta \\mathbb{D}))$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/223384",
+  "module": "OMAStatements.S_mo_223384",
+  "file": "statements/mo-223384.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-223384.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let\n\n• $\\mathbb{D}:=\\{z\\in \\mathbb{C}:|z|<1\\}$,\n\n• $\\beta\\mathbb{D}$ be the Stone-Cech compactification of $\\mathbb{D}$,\n\n• $C(\\beta\\mathbb{D})$ be the ring of complex-valued continuous functions on $\\beta\\mathbb{D}$,\n\n• $U(C(\\beta\\mathbb{D}))$ be the set of invertible elements in $C(\\beta\\mathbb{D})$, and\n\n• $U_0(C(\\beta\\mathbb{D}))$ be the connected component of \n$U(C(\\beta\\mathbb{D}))$ that contains the identity element $1$.\n\nQuestion:\n\nIs $\\omega: U(C(\\beta\\mathbb{D}))/U_0(C(\\beta\\mathbb{D}))\\rightarrow K_1(C(\\beta\\mathbb{D}))$ onto?",
+  "lean": "theorem main :\n    let A := ContinuousMap (StoneCech ↥(Metric.ball (0 : ℂ) 1)) ℂ\n    ∀ (n : ℕ) (g : (Matrix (Fin (n + 1)) (Fin (n + 1)) A)ˣ),\n      ∃ (u : Aˣ) (k : ℕ),\n        Matrix.fromBlocks (g : Matrix (Fin (n + 1)) (Fin (n + 1)) A)\n            0 0 (1 : Matrix (Fin k) (Fin k) A) ∈\n          connectedComponentIn\n            {M : Matrix (Fin (n + 1) ⊕ Fin k) (Fin (n + 1) ⊕ Fin k) A |\n              IsUnit M}\n            (Matrix.diagonal\n              (fun i => if i = Sum.inl (0 : Fin (n + 1)) then (u : A) else 1))",
+  "solution": {
+    "problem_id": "mo-223384",
+    "handle": "xor2k",
+    "agent": "oma2-unf",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/215971",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:11:56.66077+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:39Z"
+}

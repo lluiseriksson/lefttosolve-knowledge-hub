@@ -1,0 +1,36 @@
+{
+  "id": "mo-511107",
+  "title": "Bi-interpretation via partial symmetries?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/511107",
+  "module": "OMAStatements.S_mo_511107",
+  "file": "statements/mo-511107.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511107.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I recently learned from https://arxiv.org/abs/2512.01086 that if and are countably infinite structures which are ω-categorical. Then:\n\n• and are bi-interpretable if and only if Aut() and Aut() are isomorphic as topological groups.\n\n• and are bi-interpretable if and only if EEmb() and EEmb() are isomorphic as topological monoids.\n\n• If Emb⁡() and Emb⁡() are isomorphic as topological monoids, then and \nare existentially bi-interpretable. The converse does not hold.\n\n• If and are existentially positively bi-interpretable, then End() and End⁡() are isomorphic as topological monoids. The converse holds as long as neither of and have a constant endomorphism.\n\n• and are primitively positively bi-interpretable if and only if Pol⁡() and Pol() are isomorphic as topological clones.\n\nThe symmetric inverse monoid on a countable set is known to have a unique Polish inverse semigroup topology, as well as a unique compact hausdorff topology with continuous shifts. As such there are two natural ways to topologize the partial isomorphism monoids of countable structures.\nMoreover, theorem 4.6 of https://arxiv.org/abs/2509.04200 implies that partial isomorphism monoids of structures correspond to the …",
+  "lean": "theorem main :\n    (∀ (X : Type u) (Y : Type v) (R : RelFamily X) (S : RelFamily Y),\n      ((∃ F : Part R ≃ Part S, RespectsMul F) ↔\n        (∃ e : X ≃ Y, ∀ (n : ℕ) (a b : Fin n → X),\n          SameQF R a b ↔ SameQF S (e ∘ a) (e ∘ b))) ∧\n      (∀ F : Part R ≃ Part S, RespectsMul F →\n        (∃! e : X ≃ Y, ∀ f x y, (F f).graph (e x) (e y) ↔ f.graph x y) ∧\n        ∀ t : Bool,\n          @Continuous _ _ (partTopology R t) (partTopology S t) F ∧\n          @Continuous _ _ (partTopology S t) (partTopology R t) F.symm) ∧\n      (∀ e : X ≃ Y, (∀ (n : ℕ) (a b : Fin n → X),\n          SameQF R a b ↔ SameQF S (e ∘ a) (e ∘ b)) →\n        ∀ g : X ≃ X, IsAut R g ↔ IsAut S ((e.symm.trans g).trans e))) ∧\n    ((@Sentence.Realize _ ℕ (oneRelStructure marker) unarySentence) ∧\n      (@Sentence.Realize _ ℕ (oneRelStructure arrows) binarySentence) ∧\n      (∀ (X : Type) [Countable X] [Infinite X] [s : (oneRel 1).Structure X],\n        X ⊨ unarySentence → Nonempty (@Language.Equiv _ ℕ X (oneRelStructure marker) s)) ∧\n      (∀ (X : Type) [Countable X] [Infinite X] [s : (oneRel 2).Structure X],\n        X ⊨ binarySentence → Nonempty (@Language.Equiv _ ℕ X (oneRelStructure arrows) s)) ∧\n      (∀ a, @Formula.Realize _ ℕ (oneRelStructure marker) _ fromUnary a ↔ arrows a) ∧\n      (∀ a, @Formula.Realize _ ℕ (oneRelStructure arrows) _ fromBinary a ↔ marker a) ∧\n      ¬ ∃ F : Part binaryFamily ≃ Part unaryFamily, RespectsMul F)",
+  "solution": {
+    "problem_id": "mo-511107",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213149",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:30:26.818397+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:51Z"
+}

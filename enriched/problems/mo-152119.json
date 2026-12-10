@@ -1,0 +1,36 @@
+{
+  "id": "mo-152119",
+  "title": "Orthonormal frame bundle orthogonal to a curve",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/152119",
+  "module": "OMAStatements.S_mo_152119",
+  "file": "statements/mo-152119.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-152119.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a duplicate of this question on math.stackexchange, since I got there not a single answer.\n\nLet $M$ be a $n$-dimensional smooth riemannian manifold and $\\varphi\\colon(-\\varepsilon,\\varepsilon)\\rightarrow M$ an embedding. $\\varphi$ will denote the image of $\\varphi$, too.\n\nConsider the bundle of $(n-k)$-frames in the normal bundle of $\\varphi$, where $k>2$. The fiber of this bundle is the orthonormal stiefel manifold $V_{n-k}(\\mathbb{R}^{n-1})$. This bundle is trivial by fixing one fiber and transporting it over the bundle via parallel transport of the Levi-Civita connection of $M$ along $\\varphi$. \n\nNow take a global section $\\eta$ of this bundle and consider the bundle of orthonormal $(k-1)$-frames in the normal bundle of $\\varphi$, which are orthogonal to $\\eta$. This gives me a bundle with fiber $V_{k-1}(\\mathbb{R}^{n-1-(n-k)})=V_{k-1}(\\mathbb{R}^{k-1})$.\n\nI am searching for an argument to show, that this second bundle is also smoothly trivial. The proof considered before doesn't work, because parallel transport along $\\varphi$ doesn't preserve beeing orthogonal to $\\eta$ in general. Can someone help me out by giving me a hint how to manage that?\n\nI don't want to use …",
+  "lean": "theorem main : ∀ (m r : ℕ) (ε : ℝ), 0 < ε →\n    ∀ (η : Fin m → ℝ → EuclideanSpace ℝ (Fin (m + r))),\n    (∀ i, ContDiffOn ℝ ∞ (η i) (Set.Ioo (-ε) ε)) →\n    (∀ t ∈ Set.Ioo (-ε) ε, Orthonormal ℝ (fun i => η i t)) →\n    ∃ ψ : Fin r → ℝ → EuclideanSpace ℝ (Fin (m + r)),\n      (∀ j, ContDiffOn ℝ ∞ (ψ j) (Set.Ioo (-ε) ε)) ∧\n      (∀ t ∈ Set.Ioo (-ε) ε, Orthonormal ℝ (fun j => ψ j t)) ∧\n      (∀ t ∈ Set.Ioo (-ε) ε, ∀ i j, inner ℝ (η i t) (ψ j t) = 0)",
+  "solution": {
+    "problem_id": "mo-152119",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239914",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T06:25:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:02Z"
+}

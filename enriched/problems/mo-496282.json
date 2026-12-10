@@ -1,0 +1,37 @@
+{
+  "id": "mo-496282",
+  "title": "How to understand Douglas' solution to the Plateau problem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/496282",
+  "module": "OMAStatements.S_mo_496282",
+  "file": "statements/mo-496282.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496282.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Douglas' solution to the Plateau problem in $\\mathbb{R}^3$ roughly relies on minimizing the $A$ functional\n\n$$A(g)=\\frac{1}{16\\pi}\\int_{S^1\\times S^1}d\\theta d\\phi \\dfrac{\\|g(\\theta)-g(\\phi)\\|^2}{\\sin^2\\frac{\\theta-\\phi}{2}}$$\n\nacting on maps $g : S^1 \\to \\mathbb{R}^3$ such that $g$ parameterizes the boundary contour $\\Gamma$. My way to understand this is as follows: a minimal embedding is a map $X:D\\to \\mathbb{R}^3$ where $D$ is the unit disk on the complex plane, such that it obeys the Laplace equation $\\partial\\bar\\partial X =0$ and the conformal condition $\\partial X\\cdot \\partial X = 0$ and $\\bar \\partial X\\cdot\\bar\\partial X =0$. The Plateau problem prescribes a boundary contour $\\Gamma$, but such contour can be parameterized in infinitely many different ways. If a parameterization is fixed, we can actually solve the Laplace equation with Dirichlet boundary conditions via the Poisson kernel.\n\nBut I guess then conformal condition is probably not obeyed in general. In other words: while this trivializes the differential equation and the boundary condition, it makes it very hard to solve the conformal condition a priori. This is to be contrasted with the Weierstrass-Enneper …",
+  "lean": "theorem main : ∀ (N : ℕ) (a b : ℕ → EuclideanSpace ℝ (Fin 3)),\n    douglasA (bdry N a b) = dirichletEnergy (ext N a b)",
+  "solution": {
+    "problem_id": "mo-496282",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239912",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T06:25:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:35:00Z"
+}

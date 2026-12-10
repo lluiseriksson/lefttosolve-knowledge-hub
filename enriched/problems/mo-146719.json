@@ -1,0 +1,37 @@
+{
+  "id": "mo-146719",
+  "title": "Ext groups of affine scheme",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/146719",
+  "module": "OMAStatements.S_mo_146719",
+  "file": "statements/mo-146719.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-146719.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a commutative ring. $\\textbf{Spec}(A)$ is the the\nspectrum of $A$. $M$ and $N$ are $A$-modules. $\\tilde{M}$ and\n$\\tilde{N}$ are sheaves associated on $\\textbf{Spec}(A)$\nrespectively.\n\nI want to know whether the following isomorphisms hold. Or is there\na counterexample?\n\n$\\textbf{Ext}^{n}_{\\textbf{Spec}(A)}(\\tilde{M},\\tilde{N})\\cong\\textbf{Ext}^{n}_{A}(M,N)$.\n$\\mathscr{E}xt^{n}_{\\textbf{Spec}(A)}(\\tilde{M},\\tilde{N})\\cong\\textbf{Ext}^{n}_{A}(M,N)^{\\tilde{}}$.\n\nWhen $\\textbf{Spec}(A)$ is noetherian and $M$ is finitely generated,\nthe above isomorphisms hold. (See Hartshorn's book\n${Algebraic~Geometry}$, page 238)\n\nAre there other conditions that guarantee the isomorphism?",
+  "lean": "theorem main : ∃ (A : CommRingCat.{0}) (M N : ModuleCat.{0} A) (f : A) (φ : M ⟶ N),\n    (Scheme.Modules.restrictFunctor\n      (Scheme.Opens.ι (PrimeSpectrum.basicOpen f : (Spec A).Opens))).map (tilde.map φ) = 0 ∧\n    ∀ k : ℕ, (f ^ k) • φ ≠ 0",
+  "solution": {
+    "problem_id": "mo-146719",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239907",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T06:25:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:04Z"
+}

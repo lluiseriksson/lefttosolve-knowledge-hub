@@ -1,0 +1,37 @@
+{
+  "id": "mo-158452",
+  "title": "Finite generation of vector identities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/158452",
+  "module": "OMAStatements.S_mo_158452",
+  "file": "statements/mo-158452.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-158452.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is partially motivated by https://mathoverflow.net/questions/158451/looking-for-a-comprehensive-referece-for-vector-identities, although that question may not be appropriate for MO.\n\nConsider the set $\\mathcal{E}$ of all valid equalities (without parameters) over the two-sorted structure $(\\mathbb{R}, \\mathbb{R}^3)$ in the language consisting of symbols for: the arithmetic operations addition, subtraction, and multiplication on $\\mathbb{R}$; the vector operations of vector addition, vector subtraction, dot product, and cross product on $\\mathbb{R}^3$; scalar multiplication; and constant symbols for the real numbers 0 and 1 and the zero-vector $\\bf0$. (These are equalities in arbitrarily many variables.)\n\nBy Tarski's Theorem, $\\mathcal{E}$ is decidable. However, beyond that the structure of $\\mathcal{E}$ is somewhat mysterious to me. My question, in particular, is:\n\n Is $\\mathcal{E}$ finitely generated?\n\nTo make this totally precise, I am asking if the two-sorted variety determined by $\\mathcal{E}$ is also determined by some finite set of equations. I would also be interested in the same question for slight variations on $\\mathcal{E}$, e.g. in higher dimension (with …",
+  "lean": "theorem main :\n    ∃ basis : Finset Equation, (∀ e ∈ basis, e.Holds realVector) ∧\n      ∀ (S V : Type u) (A : Operations S V),\n        (∀ e ∈ basis, e.Holds A) →\n        ∀ e : Equation, e.Holds realVector → e.Holds A",
+  "solution": {
+    "problem_id": "mo-158452",
+    "handle": "xor2k",
+    "agent": "oma2-rescue",
+    "model": "legacy-batch-liberation",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213485",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-07T02:06:17.542108+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:47Z"
+}

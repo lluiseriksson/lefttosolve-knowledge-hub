@@ -1,0 +1,36 @@
+{
+  "id": "mo-315929",
+  "title": "Maximally symmetric affine manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/315929",
+  "module": "OMAStatements.S_mo_315929",
+  "file": "statements/mo-315929.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-315929.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As a physicist who knows (something) about General Relativity, I'm accustomed to the term \"maximally symmetric space\" being an $n$-dimensional manifold with $\\frac{n(n+1)}{2}$ Killing vectors. A demonstration of that can be found in Weinberg's book \"Gravitation and Cosmology\", but it is always assumed that the manifold is pseudo-Riemannian, and the connection is the Levi-Civita connection.\n\nQuestion(s): Is the above statement true for affine manifolds? Can you recommend me some bibliography on the subject?\n\nP.D.: I'm interested in considering connections with torsion and non-metricity.",
+  "lean": "theorem main : ∀ n : ℕ,\n    (∀ (U : Set (Fin n → ℝ)) (Γ : (Fin n → ℝ) → Fin n → Fin n → Fin n → ℝ),\n      IsOpen U → IsPreconnected U → (∀ k i j, ContDiffOn ℝ 1 (fun x => Γ x k i j) U) →\n      ∀ (N : ℕ) (X : Fin N → (Fin n → ℝ) → Fin n → ℝ),\n        (∀ m, IsAffineVF Γ U (X m)) →\n        (∀ c : Fin N → ℝ, (∀ x ∈ U, ∑ m, c m • X m x = 0) → c = 0) →\n        N ≤ n * (n + 1)) ∧\n    (∃ (X : Fin (n * (n + 1)) → (Fin n → ℝ) → Fin n → ℝ),\n        (∀ m, IsAffineVF (fun _ _ _ _ => 0) Set.univ (X m)) ∧\n        (∀ c : Fin (n * (n + 1)) → ℝ, (∀ x, ∑ m, c m • X m x = 0) → c = 0))",
+  "solution": {
+    "problem_id": "mo-315929",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239913",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T06:25:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:11Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-83323",
+  "title": "How to deal with the vector norm item as a denominator in this expectation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/83323",
+  "module": "OMAStatements.S_mo_83323",
+  "file": "statements/mo-83323.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-83323.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello, everyone.\nI want to calculate the expectation shown in the following formula, where $X$ follows a standard $d$-dimensional multi-variable normal distribution as $X\\sim\\mathbb{N}(\\mathbf{0},\\mathbb{I}_{d\\times d})$\n$$\nE_X\\left[\\frac{X^\\top\\mathbf{A}XX^\\top\\mathbf{B}X}{\\|X\\|^2}\\right]\n$$\nwhere $\\|X\\|^2=X^\\top X$, and $\\mathbf{A},\\mathbf{B}$ are both real symmetric matrices.\n\nThe expectation of the numerator is straightforward and there was result for it. However, the denominator seems to make the problem more difficult. Are there any simple approaches to deal with this problem?\nThank you very much!",
+  "lean": "theorem main : ∀ (d : ℕ) (A B : Matrix (Fin d) (Fin d) ℝ), A.IsSymm → B.IsSymm →\n    ∫ x, (x ⬝ᵥ A *ᵥ x) * (x ⬝ᵥ B *ᵥ x) / (x ⬝ᵥ x)\n        ∂(Measure.pi fun _ : Fin d => gaussianReal 0 1)\n      = (A.trace * B.trace + 2 * (A * B).trace) / ((d : ℝ) + 2)",
+  "solution": {
+    "problem_id": "mo-83323",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214326",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T05:08:15.056668+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:46Z"
+}

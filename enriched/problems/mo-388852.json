@@ -1,0 +1,37 @@
+{
+  "id": "mo-388852",
+  "title": "Uniform boundedness of Green Function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/388852",
+  "module": "OMAStatements.S_mo_388852",
+  "file": "statements/mo-388852.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-388852.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This post has already been on StackExchange but hasn't received any answers. Since its origin is a research paper, I thought that maybe this forum might be a better place for it. If you disagree please be so kind to let me know and I'll delete it straight away.\n\nSo I am a complete beginner to Green's functions in stochastic and only need to use these for one proof: I need to show that the function\n$$\nF(x,y) = G_x(y)-\\frac 1 {2\\pi} \\ln d(x,y) \\textrm{ where } G_x(y) = - \\sum_{p\\in 2\\pi\\mathbb Z^2\\setminus \\{0\\}} \\frac {e^{ip(x-y)}} {|p|^2}\n$$\nis bounded uniformly when $y$ is in a small neighborhood of $x$. I came across that problem in this paper (p.7, Lem. 4).\n\nProgress:\n\n• Case $|p| > \\frac 1 {|z|}$: So far, I do know that the sum $G_x(y)$ is bounded uniformly over $z:=x-y$ when $x$ and $y$ are in a small neighborhood of each other. That is the first step of the proof.\n\n• Case $|p| \\leq \\frac 1 {|z|}$: The author then estimates that (and I can follow this step)\n$$\n- G_x(y) \\leq \\sum_p \\frac 1 {|p|^2} \\left(1-\\frac {(pz)^2}{4}\\right)\n$$\nand wants to show with this (that's where I struggle) that\n$$\n\\left|G_x(y) - \\sum_{p\\in 2\\pi\\mathbb Z^2\\setminus\\{0\\}, |p| \\leq |z|^{-1}}\\frac 1 …",
+  "lean": "theorem main : ∃ C : ℝ, ∀ a b : ℝ, 0 < a ^ 2 + b ^ 2 → a ^ 2 + b ^ 2 ≤ 1 / 16 → ∃ L : ℝ,\n    Tendsto (fun ε : ℝ => -∑' k : {k : ℤ × ℤ // k ≠ 0},\n      Real.exp (-ε * (4 * π ^ 2 * (((k.1.1 : ℝ)) ^ 2 + ((k.1.2 : ℝ)) ^ 2))) *\n        Real.cos (2 * π * ((k.1.1 : ℝ) * a + (k.1.2 : ℝ) * b)) /\n        (4 * π ^ 2 * (((k.1.1 : ℝ)) ^ 2 + ((k.1.2 : ℝ)) ^ 2)))\n      (nhdsWithin 0 (Set.Ioi 0)) (nhds L) ∧\n    |L - Real.log (Real.sqrt (a ^ 2 + b ^ 2)) / (2 * π)| ≤ C",
+  "solution": {
+    "problem_id": "mo-388852",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239892",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T06:25:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:17Z"
+}

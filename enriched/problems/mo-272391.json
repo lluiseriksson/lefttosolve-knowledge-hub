@@ -1,0 +1,36 @@
+{
+  "id": "mo-272391",
+  "title": "Can a closed rectifiable curve be \"bad\" in all directions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/272391",
+  "module": "OMAStatements.S_mo_272391",
+  "file": "statements/mo-272391.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272391.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How can one tell whether a point $P$ not on a closed rectifiable curve $C$ is inside or outside $C$? \n\nIf $C$ is piecewise smooth one can throw a ray $R$ from $P$ in a random direction and count the number of intersections between $C$ and $R$. Odd - $P$ is in; even - $P$ is out. If the a line segment of $C$ lies on $R$ one can either collapse it into a single point.\n\nNow, if $C$ is merely rectifiable then it's not clear that the number of intersections between $C$ and $R$ is going to be finite. Thus the questions:\n\nIs it possible for a rectifiable curve $C$ and a point $P$ be in such position that for a ray $R$ the number of intersections between $C$ and $R$ will be infinite (apart of line segments of $C$ lying on $R$)?\n\nIs it possible for the above travesty to happen for every ray $R$ from a fixed point $P$?",
+  "lean": "theorem main : ∃ (γ : ℝ → ℂ) (a b : ℝ), a < b ∧ ContinuousOn γ (Icc a b) ∧ γ a = γ b ∧\n    Set.InjOn γ (Set.Ico a b) ∧ eVariationOn γ (Icc a b) ≠ ⊤ ∧ ∃ P : ℂ, P ∉ γ '' Icc a b ∧\n    ∃ v : ℂ, v ≠ 0 ∧ (isolatedHits (γ '' Icc a b) (ray P v)).Infinite",
+  "solution": {
+    "problem_id": "mo-272391",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/149600",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T06:17:49.939811+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:28Z"
+}

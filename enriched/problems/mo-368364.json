@@ -1,0 +1,36 @@
+{
+  "id": "mo-368364",
+  "title": "On a degenerate SDE in the unit ball",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/368364",
+  "module": "OMAStatements.S_mo_368364",
+  "file": "statements/mo-368364.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368364.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a question about a diffusion process on the unit ball.\n\nIn this article J.S, the author considered the following SDE in the closed unit ball $E \\subset \\mathbb{R}^n$:\n\\begin{align*}\n(1)\\quad dX_t=\\sqrt{2(1-|X_t|^2)}\\,dB_t-cX_t\\,dt,\n\\end{align*}\nwhere $\\{B_t\\}_{t \\ge 0}$ is an $n$-dimensional Brownian motion, $|\\cdot|$ denotes the Euclidean norm on $\\mathbb{R}^n$ and $c$ is a nonnegative constant. We define an elliptic operator $(\\mathcal{A},\\text{Dom}(\\mathcal{A}))$ by $\\mathcal{A}=C^2(\\mathbb{R}^n)|_E$ and\n\\begin{align*}\n\\mathcal{A}f=(1-|x|^2)\\Delta f-c x\\cdot \\nabla f,\\quad f \\in \\text{Dom}(\\mathcal{A}).\n\\end{align*}\nThen, standard results from martingale problems show that there exists a diffusion process $\\{X_t\\}_{t \\ge 0}$ on $E$ such that\n$f(X_t)-f(x)-\\int_{0}^{t}\\mathcal{A}f(X_s)\\,ds \\quad(t \\ge 0,\\, x \\in E)\n$\nis a martingale. Thus, the SDE $(1)$ possesses a solution. Furthermore, we can show that the solution is unique in the sense of distribution (by the way, the pathwise uniqueness for (1) is a very profound problem).\n\nMy question is as follows.\n\nIf $c=0$, then $\\mathcal{A}$ is a weighted Laplacian on $E$ and the corresponding diffusion process $X$ is a …",
+  "lean": "theorem main : ∀ (n : ℕ) (_ : 0 < n) (c : ℝ), 0 < c →\n    ¬ ∃ (speed : (Fin n → ℝ) → ℝ) (b : Fin n → ℝ),\n      ∀ (x : Fin n → ℝ), (∑ j, (x j)^2) < 1 → ∀ f : (Fin n → ℝ) → ℝ,\n      ContDiff ℝ 2 f → (1 - ∑ j, (x j)^2) * lap f x - c * ∑ j, x j * D f j x =\n      speed x * (lap f x / 2 + ∑ j, b j * D f j x)",
+  "solution": {
+    "problem_id": "mo-368364",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-368364.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:18:01.719056+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:55Z"
+}

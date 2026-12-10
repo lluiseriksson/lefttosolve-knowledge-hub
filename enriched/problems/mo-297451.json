@@ -1,0 +1,36 @@
+{
+  "id": "mo-297451",
+  "title": "A formal condition for a functor to preserve compact objects",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/297451",
+  "module": "OMAStatements.S_mo_297451",
+  "file": "statements/mo-297451.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-297451.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $L\\dashv R : {\\cal C}\\leftrightarrows\\cal D$ be an adjunction in $\\bf Cat$. It is well-known that if $R$ is $\\alpha$-accessible then $L$ preserves $\\alpha$-presentable objects: if $J$ is an $\\alpha$-filtered category, then\n$$\n\\begin{align*}\n\\textstyle {\\cal D}(Lc,\\varinjlim_J d_j) &\\textstyle \\cong {\\cal C}(c, R(\\varinjlim_J d_j))\\\\\n& \\textstyle \\cong {\\cal C}(c, \\varinjlim_J Rd_j )\\\\\n& \\textstyle \\cong \\varinjlim_J {\\cal C}(c, Rd_j )\\\\\n& \\textstyle \\cong \\varinjlim_J {\\cal C}(Lc, d_j )\n\\end{align*}\n$$\nNow, I would like to know if the following abstraction of what happens makes sense, and if yes, how to prove it properly.\n\n• Definition. A functor $F : A\\to B$ is an $\\sf Ind$-cell if it preserves all Yoneda extensions $\\text{Lan}_y\\lambda$ of functors $\\lambda : G\\to A$:\n\n• Claim. if $L\\dashv F$ is an adjunction, and $F : {\\sf Ind}(G)\\to {\\sf Ind}(G')$ is an $\\sf Ind$-cell, then the left lifting $\\text{Lift}_y(Ly')$ exists in the diagram",
+  "lean": "theorem main :\n    ∃ L F : Ind G ⥤ Ind G, Nonempty (L ⊣ F) ∧\n      F.PreservesLeftKanExtensions (Ind.yoneda (C := G)) ∧\n      ¬ ∃ H : G ⥤ G, ∃ unit : Ind.yoneda ⋙ L ⟶ H ⋙ Ind.yoneda,\n        ∀ K : G ⥤ G, Function.Bijective\n          (fun e : H ⟶ K => unit ≫ whiskerRight e Ind.yoneda)",
+  "solution": {
+    "problem_id": "mo-297451",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216541",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:52:48.612063+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:33Z"
+}

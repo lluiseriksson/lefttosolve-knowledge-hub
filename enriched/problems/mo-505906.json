@@ -1,0 +1,37 @@
+{
+  "id": "mo-505906",
+  "title": "What are the current best known results for linear dispersive Strichartz estimates on the circle $\\mathbb{T}$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/505906",
+  "module": "OMAStatements.S_mo_505906",
+  "file": "statements/mo-505906.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-505906.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently trying to understand Strichartz estimates for linear disperive equations on the circle:\n$$\\begin{cases} \ni \\frac{\\partial u}{\\partial t}= \\Phi(\\sqrt{-\\partial^2_x})u\\:,\\: &\\text{ in } \\mathbb{T} \\times I \\\\\nu(\\cdot,0)=f\\:,&\\text{ on }\\:\\mathbb{T}\\:,\n\\end{cases}$$\nwhere $I$ is some suitable interval containing $0$.\nI have seen the results in (Bourgain, J. Fourier transform restriction phenomena for certain lattice subsets and applications to nonlinear evolution equations. GAFA 3 (1993), pp. 209-262) for the Schroedinger equation i.e. $\\Phi(\\lambda)=\\lambda^2$. But what about other fractional powers and also more general linear dispersive equations? But finding the literature as a newbie seems to be very difficult. So can someone please write some info down? More precisely,\n\nWhat are the current best known results for linear dispersive Strichartz estimates on the circle $\\mathbb{T}$?\n\nThis will be immensely helpful for a large chunk of new researchers like me to find a good list. Thanks in advance for help!",
+  "lean": "theorem main : ∀ (m : ℕ), Even m → 2 ≤ m → ∀ (S : Finset ℤ) (a : ℤ → ℂ),\n    ∫ x in (0 : ℝ)..2 * π, ∫ t in (0 : ℝ)..2 * π,\n        ‖∑ n ∈ S, a n * Complex.exp (Complex.I * ((n : ℂ) * (x : ℂ)\n            + ((|n| ^ m : ℤ) : ℂ) * (t : ℂ)))‖ ^ 4\n      ≤ 8 * π ^ 2 * (∑ n ∈ S, ‖a n‖ ^ 2) ^ 2",
+  "solution": {
+    "problem_id": "mo-505906",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239910",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T06:25:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:19Z"
+}

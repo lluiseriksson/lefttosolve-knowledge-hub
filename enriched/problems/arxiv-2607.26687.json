@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2607.26687",
+  "title": "Banach-valued graph limits: Graphon representability and Banach-space structure",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Functional Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2607.26687",
+  "module": "OMAStatements.S_arxiv_2607_26687",
+  "file": "statements/arxiv-2607.26687.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2607.26687.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a sequence of $X$-decorated graphs whose homomorphism densities converge against all $X^*$-decorated test graphs, we ask whether the limiting densities are represented by an $X$-valued graphon.\n\nWe study a graph-limit problem for Banach-decorated graphs. Given a sequence of $X$-decorated graphs whose homomorphism densities converge against all $X^*$-decorated test graphs, we ask whether the limiting densities are represented by an $X$-valued graphon. The results connect this graph-limit problem with Banach-space structure. If $X^*$ is separable, then the graphon representation property for graph sequences uniformly bounded in $L^p$ for every finite $p$ holds if and only if $X$ is reflexive. For Banach lattices, it is equivalent to the Radon--Nikodým property. For dual Banach spaces, it is equivalent to the conjunction of the Radon--Nikodým property and weak sequential completeness. In the bounded setting, the same characterization extends to arbitrary Banach spaces: for every Banach space $X$, the representation property for uniformly $L^\\infty$-bounded graph sequences holds if and only if $X$ has the Radon--Nikodým property and is weakly sequentially complete.",
+  "lean": "theorem main :\n    ∃ (X : Type) (_ : NormedAddCommGroup X) (_ : NormedSpace ℝ X) (_ : CompleteSpace X),\n      WeaklySeqComplete X ∧ HasRNP X ∧ ¬ Represents X",
+  "solution": {
+    "problem_id": "arxiv-2607.26687",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239921",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T06:25:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:00Z"
+}

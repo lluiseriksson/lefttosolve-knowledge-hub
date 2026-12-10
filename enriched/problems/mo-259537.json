@@ -1,0 +1,36 @@
+{
+  "id": "mo-259537",
+  "title": "Codifferential relative to a continuous metric",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/259537",
+  "module": "OMAStatements.S_mo_259537",
+  "file": "statements/mo-259537.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-259537.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $M$ is a smooth compact orientable manifold without boundary and $g$ a smooth Riemanniann metric on $M$, then one defines the usual $L^2$-inner product on differential forms by\n\n$$\\langle \\alpha,\\beta \\rangle_g = \\int_M \\ast_g \\alpha \\wedge \\beta,$$\n\nwhere $\\ast_g$ is the Hodge-star operator relative to $g$ and $\\alpha$ and $\\beta$ are smooth forms of the same degree. The codifferential $\\delta_g$ is then defined as the formal adjoint of the exterior differential $d$ (and equals $\\pm \\ast_g d \\ast_g$).\n\nMy question is: Is $\\delta_g$ well-defined when $g$ is only continuous?\n\nUnless I am missing some subtle point, $g$ still defines an $L^2$-inner product on smooth forms, so the formal adjoint of $d$ seems to be well-defined, although it may not be given by the formula $\\pm \\ast_g d \\ast_g$.\n\nThe reason this bothers me is the following example. Suppose $g$ is only continuous but its Riemannian volume form $\\Omega$ is smooth (this can happen). Consider the closed $(n-1)$-form $i_X \\Omega$, where $X$ is a smooth divergence-free vector field. Let $\\alpha = \\ast_g (i_X \\Omega)$. Then $\\alpha$ is the 1-form dual to $X$, i.e., $\\alpha(v) = g(X,v)$, for all $v$, hence only continuous. …",
+  "lean": "theorem main :\n    let w : ℝ → ℝ := fun x => 1 + Real.sqrt ‖(x : AddCircle (1 : ℝ))‖\n    let coefficient : ℝ → ℝ := fun x => (w x ^ 2)⁻¹\n    let periodMeasure : Measure ℝ := volume.restrict (Ioo (0 : ℝ) 1)\n    let metricVolume := periodMeasure.withDensity (fun x => ENNReal.ofReal ((w x)⁻¹))\n    Continuous coefficient ∧ Function.Periodic coefficient 1 ∧ (∀ x, 0 < coefficient x) ∧\n    ¬ ∃ codifferential : ℝ → ℝ, MemLp codifferential 2 metricVolume ∧\n      ∀ test : ℝ → ℝ, ContDiff ℝ ∞ test → Function.Periodic test 1 →\n        (∫ x, w x * deriv test x ∂periodMeasure) =\n          ∫ x, test x * (codifferential x / w x) ∂periodMeasure",
+  "solution": {
+    "problem_id": "mo-259537",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239917",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T06:25:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:23Z"
+}

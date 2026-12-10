@@ -1,0 +1,36 @@
+{
+  "id": "mo-309906",
+  "title": "Eigenvectors of sum of SO(3) matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/309906",
+  "module": "OMAStatements.S_mo_309906",
+  "file": "statements/mo-309906.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309906.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked this question before on MSE but go no answers. It seems that the problem is rather difficult so I thought of trying here. Given two matrices $A,B\\in SO(n)$, each describing a rotation by angles $\\alpha$ and $\\beta$ about axis $\\bar{a},\\bar{b}$, when does the sum $A+B$ have a real eigenvector independent of $\\alpha,\\beta$?\n\nI know that if $[A,B]=0$ then their sum has has a real eigenvector independent of their rotation angles; this is because they share eigenspaces, their rotation axis is the same, and the sum $A+B$ has an angle independent eigenvector equal to the (joint) rotation axis. But is this the only case?\n\nAlso, what if the matrices just general SO(n) elements?",
+  "lean": "theorem main :\n    (∀ (a b : Fin 3 → ℝ), dotProduct a a = 1 → dotProduct b b = 1 →\n      (∀ θ : ℝ, IsSO (rodrigues a θ)) ∧\n      ((∃ v : Fin 3 → ℝ, v ≠ 0 ∧ ∀ α β : ℝ, ∃ lam : ℝ,\n          (rodrigues a α + rodrigues b β) *ᵥ v = lam • v) ↔\n        (∀ α β : ℝ, rodrigues a α * rodrigues b β = rodrigues b β * rodrigues a α)) ∧\n      ((∀ α β : ℝ, rodrigues a α * rodrigues b β = rodrigues b β * rodrigues a α) ↔\n        (b = a ∨ b = -a))) ∧\n    (∀ n : ℕ, 4 ≤ n →\n      ∃ (A B : ℝ → Matrix (Fin n) (Fin n) ℝ),\n        (∀ θ, IsSO (A θ) ∧ IsSO (B θ)) ∧\n        (A 0 = 1 ∧ ∀ α α', A (α + α') = A α * A α') ∧\n        (B 0 = 1 ∧ ∀ β β', B (β + β') = B β * B β') ∧\n        (∃ α β, A α * B β ≠ B β * A α) ∧\n        (∃ v : Fin n → ℝ, v ≠ 0 ∧ ∀ α β : ℝ, ∃ lam : ℝ, (A α + B β) *ᵥ v = lam • v))",
+  "solution": {
+    "problem_id": "mo-309906",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131441",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T06:17:50.081274+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:06Z"
+}

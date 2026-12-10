@@ -1,0 +1,36 @@
+{
+  "id": "mo-479468",
+  "title": "Second variation formula in Spivak, Volume 4",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/479468",
+  "module": "OMAStatements.S_mo_479468",
+  "file": "statements/mo-479468.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-479468.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\alpha: (-\\varepsilon,\\varepsilon) \\times [0,1] \\to M$ be a smooth variation of geodesics on a Riemannian manifold $M$, not necessarily fixed at endpoints. Then in Spivak, Volume 4, Chapter 8, Theorem 1, it is proved that if $V = \\partial_s \\alpha$, and if $T = \\partial_t \\alpha$, then the energy function $L(s) = \\int_0^1 (1/2) g(T,T)$ satisfies $L''(0) = - g( V, \\nabla_V T )|_0^1$, where $\\nabla$ is the Levi-Civita connection. But my calculations seems to reach a different conclusion. Namely, if we differentiate the energy function twice we get\n\n$$ L''(0) = \\int_0^1 g( \\nabla_V \\nabla_V T, T ) + g( \\nabla_V T, \\nabla_V T) $$\n\nNow\n\n$$\\begin{align*}g(\\nabla_V T, \\nabla_V T) &= g(\\nabla_T V, \\nabla_T V)\\\\\n&= T \\{ g( V, \\nabla_V T) \\} - g(V, \\nabla_T \\nabla_T V).\\end{align*}$$\n\nOn the other hand,\n\n$$\\begin{align*}g(\\nabla_V \\nabla_V T, T) &= g( \\nabla_V \\nabla_T V, T )\\\\\n&= g( \\nabla_T \\nabla_V V, T ) + g( R(V,T) V, T )\\\\\n&= T \\{ g(\\nabla_V V, T) \\} - g( \\nabla_V V, \\nabla_T T ) - g( V, R(V,T) T) \\\\\n&= T \\{ g(\\nabla_V V, T) \\} - g( V, R(V,T) T).\n\\end{align*}$$\n\nPutting these two bounds together and noting that $g(V, \\nabla_V T) + g(\\nabla_V V, T) = V \\{ g(V, T) \\}$ gives …",
+  "lean": "theorem main :\n    ∃ a : ℝ → ℝ → ℝ,\n      ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℝ) ∞ (fun p : ℝ × ℝ => a p.1 p.2) ∧\n      (∀ s t, alongT a s t = 0) ∧\n      (∀ s t, tangentT a s t ≠ 0) ∧\n      deriv (tangentEnergy a) 0 = 0 ∧\n      deriv (deriv (tangentEnergy a)) 0 = 2 ∧\n      deriv (fun u => deriv (mixedEnergy a u) 0) 0 = 2 ∧\n      quotedBoundary a = 0 ∧\n      accelerationBoundary a = 2 ∧\n      correctedBoundary a = deriv (deriv (tangentEnergy a)) 0",
+  "solution": {
+    "problem_id": "mo-479468",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216035",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:16:12.084308+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:37Z"
+}

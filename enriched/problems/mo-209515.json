@@ -1,0 +1,36 @@
+{
+  "id": "mo-209515",
+  "title": "Catalogs/numbers/constructions of non-isomorphic conference matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/209515",
+  "module": "OMAStatements.S_mo_209515",
+  "file": "statements/mo-209515.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-209515.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in complete catalogs of non-isomorphic conference matrices, similar to those of Hadamard matrices. Do such catalogs exist? If yes, then where could they be found, and what is an accessible reference? If no catalogs exist, are there different construction methods?\n\nThank you in advance,\nPeter Goos\nKULeuven",
+  "lean": "theorem main :\n    (∀ n : ℕ, 2 ≤ n → ∀ C : Matrix (Fin n) (Fin n) ℤ, IsConferenceMatrix C → Even n) ∧\n    (∀ (n : ℕ) (C : Matrix (Fin n) (Fin n) ℤ) (s : Fin n → ℤ) (σ : Equiv.Perm (Fin n)),\n      IsConferenceMatrix C →\n      (∀ i, s i = 1 ∨ s i = -1) →\n      IsConferenceMatrix (Matrix.of fun i j => s i * s j * C (σ i) (σ j))) ∧\n    (∃ C : Matrix (Fin 2) (Fin 2) ℤ, IsConferenceMatrix C) ∧\n    (∃ C : Matrix (Fin 4) (Fin 4) ℤ, IsConferenceMatrix C) ∧\n    (∃ C : Matrix (Fin 6) (Fin 6) ℤ, IsConferenceMatrix C)",
+  "solution": {
+    "problem_id": "mo-209515",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239905",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T06:25:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:15Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-467493",
+  "title": "Limiting distribution of separated points in a unit square",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/467493",
+  "module": "OMAStatements.S_mo_467493",
+  "file": "statements/mo-467493.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467493.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n$ and $r$ be fixed, and consider the following process, with $S=\\emptyset$ to start:\n\n• For $i\\in\\{1,\\dots,n\\}$:\n\n• Sample a random point $X$ in the unit square.\n\n• If $X$ is a distance at least $r$ from all points in $S$, add it to $S$.\n\nMy question is, what is the distribution of the size of $S$ after the process completes? I am interested in limiting behavior, e.g. setting $r=c/\\sqrt{n}$ for fixed $c$ and letting $n\\to\\infty$.",
+  "lean": "theorem main :\n    IsProbabilityMeasure unitSquareLaw ∧\n    ∀ (ν : Measure Point) [IsProbabilityMeasure ν] (r : ℝ), 0 ≤ r →\n      ∀ (s : List Point) (w : ℕ → ℝ≥0∞),\n        distribution ν r 0 s w = w 0 ∧\n        ∀ n : ℕ, distribution ν r (n + 1) s w =\n          ∫⁻ x, (if Good r s x then\n            distribution ν r n (x :: s) (fun k => w (k + 1))\n          else distribution ν r n s w) ∂ν",
+  "solution": {
+    "problem_id": "mo-467493",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217817",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:37:57.346858+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:32Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-318774",
+  "title": "Second moment of ranks",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/318774",
+  "module": "OMAStatements.S_mo_318774",
+  "file": "statements/mo-318774.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-318774.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose vector $R$ is a random permutation of the integers\n1 through $n$ such that \n$$\n\\mathcal{P}\\left(R_i = 1\\right) = \\pi_i,\n$$\nfor given vector of probabilities $\\pi$. \nMoreover, assume a 'proportional' model for higher values:\n\\begin{align}\n\\mathcal{P}\\left(R_i = 2\\right) &= \\sum_{j \\ne i} \\frac{\\pi_j}{1 - \\pi_j} \\pi_i,\\\\\n\\mathcal{P}\\left(R_i = 3\\right) &= \\sum_{j \\ne i \\ne k,j \\ne k} \\frac{\\pi_j}{1 - \\pi_j} \\frac{\\pi_k}{1 - \\pi_j - \\pi_k}\\pi_i,\n\\end{align}\nand so on. Furthermore, these are a consequence of a kind of 'proportionality' of the probabilities, wherein:\n\\begin{align}\n\\mathcal{P}\\left(R_i = 2 \\left| R_j = 1\\right.\\right) &= \\frac{\\pi_j}{1 - \\pi_j} \\pi_i,\\\\\n\\mathcal{P}\\left(R_i = 3 \\left| R_j = 1, R_k = 2\\right.\\right) &= \n\\frac{\\pi_j}{1 - \\pi_j} \\frac{\\pi_k}{1 - \\pi_j - \\pi_k}\\pi_i,\n\\end{align}\nand so on.\n\nI am interested in the moments of $R$, in particular the second moment, $E\\left[R_i R_j\\right]$. \nHow can this be computed?\n\nFor the first moment of $R$, I got lucky: tried a few simple cases, noticed a pattern and proved it\nby induction. This is not so easy for higher order moments, and I was hoping there is a more elegant\napproach.\n\nNote: For more …",
+  "lean": "theorem main :\n  (∀ (w : A → ℝ) (_ : ∀ a, 0 < w a) (s : Finset A),\n    (∀ (t : Finset A), t ⊆ s → ∀ f : List A → ℝ,\n      average w s (fun xs => f (xs.filter (· ∈ t))) = average w t f) ∧\n    (∀ i ∈ s, ∀ j ∈ s,\n      average w s (fun xs => rank s i xs * rank s j xs) =\n        ∑ a ∈ s, ∑ b ∈ s,\n          average w ({a, i, b, j} : Finset A)\n            (fun xs => rankTerm a i xs * rankTerm b j xs)) ∧\n    (∀ (k : ℕ) (i : Fin k → A), (∀ l, i l ∈ s) →\n      average w s (fun xs => ∏ l, rank s (i l) xs) =\n        ∑ a ∈ Fintype.piFinset (fun _ : Fin k => s),\n          average w (comparisonLabels a i) (fun xs => ∏ l, rankTerm (a l) (i l) xs)) ∧\n    (∀ i ∈ s,\n      let n : ℝ := s.card\n      let m := average w s (fun xs => rank s i xs ^ 2)\n      1 ≤ m ∧ m ≤ n ^ 2 ∧\n        m - 1 ≤ (n + 1) * (∑ a ∈ s.erase i, w a / (w a + w i)) ∧\n        n ^ 2 - m ≤ 2 * n * (∑ a ∈ s.erase i, w i / (w a + w i)))) ∧\n  (∀ (s : Finset A) (i : A), i ∈ s →\n    ∀ {B : Type*} (l : Filter B) (w : B → A → ℝ),\n      (∀ᶠ x in l, ∀ a, 0 < w x a) →\n      (Tendsto (fun x => initialProbability (w x) s i) l (𝓝 1) →\n        Tendsto (fun x => squaredRankMean (w x) s i) l (𝓝 1)) ∧\n      ((∀ a ∈ s.erase i, Tendsto (fun x => w x i / w x a) l (𝓝 0)) →\n        Tendsto (fun x => squaredRankMean (w x) s i) l (𝓝 ((s.card : ℝ) ^ 2)))) ∧\n  (let l := 𝓝[Set.Ioi (0 : ℝ)] 0\n   let s : Finset (Fin 3) := Finset.univ\n   (∀ᶠ t in l, ∀ a, 0 < threeWeights t a) ∧\n   Tendsto (fun t => initialProbability (threeWeights t) s 1) l (𝓝 0) ∧\n   Tendsto (fun t => squaredRankMean (threeWeights t) s 1) l (𝓝 (13 / 2)) ∧\n   ¬ Tendsto (fun t => squaredRankMean (threeWeights t) s 1) l (𝓝 ((s.card : ℝ) ^ 2)))",
+  "solution": {
+    "problem_id": "mo-318774",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213438",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T01:59:10.398084+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:49Z"
+}

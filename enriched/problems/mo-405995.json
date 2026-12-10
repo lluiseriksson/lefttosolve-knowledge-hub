@@ -1,0 +1,37 @@
+{
+  "id": "mo-405995",
+  "title": "Condensed/liquid vector spaces and path integrals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/405995",
+  "module": "OMAStatements.S_mo_405995",
+  "file": "statements/mo-405995.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-405995.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "[Edited to take into account comments.]\n\nBackground\n\nOne approach to the problem of making rigorous various measures on spaces of paths (for example, the Wiener or Feynman measure) is the time-slicing approach. From what I understand of this approach, one essentially considers measures on the simpler space of piecewise linear continuous functions and hopes that taking finer and finer \"lattice\" lengths gives a well-defined limit for the integral.\n\nConsider,for instance, the set $Cont_{2^d}([0,1], \\mathbb{R}^n)$ of piecewise linear paths which break only at coordinates of the domain in the abelian group $\\mathbb{Z}[1/2^d]$. This is a $n\\cdot(2^d+1)$-dimensional space. By forgetting every other break point and interpolating, we get a map $Cont_{2^d} \\to Cont_{2^{d-1}}$ and these spaces form a natural inverse system. Likewise, we have inclusions $Cont_{2^{d-1}} \\to Cont_{2^{d}}$.\n\nThis sort of profinite limit structure makes me think of condensed sets as developed by Clausen and Scholze. Indeed, one can look at the above objects as condensed sets and then take the limit and colimit of these inverse and directed systems. We can call the resulting condensed vector spaces …",
+  "lean": "theorem main : ∀ n : ℕ,\n    (∀ S : CompHaus.{0}, Function.Bijective\n      (restrictToGrids n S ∘ getSamples (n := n) (S := S))) ∧\n    (∀ (S : CompHaus.{0}) (u v : Samples n S),\n      PathRelation n S u v ↔ ModulusRelation n S u v) ∧\n    ∃ h : projection n ≫ quotientMap n = translation n ≫ quotientMap n,\n      Nonempty (IsColimit (Cofork.ofπ (quotientMap n) h))",
+  "solution": {
+    "problem_id": "mo-405995",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/214427",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T05:11:40.775394+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:42Z"
+}

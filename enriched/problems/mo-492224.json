@@ -1,0 +1,37 @@
+{
+  "id": "mo-492224",
+  "title": "Ind extension of Stone duality is fully faithful",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/492224",
+  "module": "OMAStatements.S_mo_492224",
+  "file": "statements/mo-492224.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492224.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Pro{Pro}\\newcommand\\Fin{\\mathrm{Fin}}\\newcommand\\Top{\\mathrm{Top}}\\DeclareMathOperator\\Ind{Ind}\\DeclareMathOperator\\colim{colim}$By Stone duality, the natural map\n$$\\Pro(\\Fin)\\to \\Top$$\nis fully faithful,\nwhere $\\Fin$ is the category of finite sets, $\\Pro(-)$ denotes the pro-category, and $\\Top$ is the category of topological spaces. It is written in remark 2.4.19 (page 24) here that the ind-extension\n$$\\Ind(\\Pro(\\Fin))\\to \\Top$$\nis also fully faithful. Why is this true?\n\nRemark:\nLet us define a Stone space to be a topological space that is compact Hausdorff and totally disconnected. Then the essential image of $\\Pro(\\Fin)\\to \\Top$ is the full subcategory of Stone spaces. I believe the fully faithfulness of the ind-extension is equivalent to the following: If $S$ is a Stone space and $\\{T_{\\alpha}\\}_\\alpha$ is a filtered system of Stone spaces, then any continuous map $f:S\\to \\colim_\\alpha T_\\alpha$ factors through some $T_\\alpha$. (The colimit is in the category of topological spaces.) I am however unable to prove that such factorisation exists.",
+  "lean": "theorem main :\n    ∃ (J : Type) (_ : SmallCategory J) (_ : IsFiltered J)\n      (F : J ⥤ Profinite.{0}) (S : Profinite.{0})\n      (f : Profinite.toTopCat.obj S ⟶ colimit (F ⋙ Profinite.toTopCat)),\n      ¬ ∃ (j : J) (g : Profinite.toTopCat.obj S ⟶ Profinite.toTopCat.obj (F.obj j)),\n        g ≫ colimit.ι (F ⋙ Profinite.toTopCat) j = f",
+  "solution": {
+    "problem_id": "mo-492224",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239891",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T06:25:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:34:22Z"
+}
