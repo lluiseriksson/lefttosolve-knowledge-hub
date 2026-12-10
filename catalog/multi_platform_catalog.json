@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-10T06:11:03Z",
-  "cycle": 67,
+  "updated_utc": "2026-12-10T06:47:51Z",
+  "cycle": 68,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,73 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2453,
-        "projects": 1831
+        "results": 2455,
+        "projects": 1833
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000021",
+          "title": "The Holroyd–Talbot star bound for spiders with equal arm lengths",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "thriller1982/holroyd-talbot-uniform-spiders",
+          "trust": "high",
+          "published_at": "2026-12-10T06:32:11Z",
+          "abstract": "Let S be a spider with m ≥ 1 arms of the same positive edge length, and let μ(S) be the minimum cardinality of an inclusion-maximal independent set in S. For every integer r with 1 ≤ r ≤ ⌊μ(S)/2⌋, every pairwise intersecting family of independent r-sets in S has cardinality at mo",
+          "theorem_names": [
+            "Uniform.graph_holroydTalbot"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "graph"
+          ],
+          "matched_repos": [
+            "holroyd-talbot-intersecting-barriers",
+            "ym-d4-all-lengths-zero-straddling-osrp",
+            "erdos-36-minimum-overlap",
+            "hypercube-edge-khitting-q3-hierarchy",
+            "psd-graph-positivity-clifford-chasm",
+            "spectral-graph-extremal-geometry"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000020",
+          "title": "Mean monochromatic cluster size in plane tilings (MO 407222)",
+          "arxiv_cats": [
+            "math.CO",
+            "math.PR"
+          ],
+          "repository": "xunmenghuanyujian/mo407222-palomar",
+          "trust": "high",
+          "published_at": "2026-12-10T06:17:13Z",
+          "abstract": "Formal solution of MathOverflow question 407222. Colours are drawn independently and uniformly, and one samples either a cluster uniformly or a cell uniformly. The development proves the exact finite inclusion-exclusion identity for every finite patch, the infinite fixed-tile mea",
+          "theorem_names": [
+            "OMA.S_mo_407222.main"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "chromatic"
+          ],
+          "matched_repos": [
+            "jsp-001003-sums-of-products",
+            "row-sums-method-not-theorem-v2",
+            "tuza-general-mad-249-35",
+            "erdos-911-size-ramsey-barriers",
+            "hypercube-edge-c6-q4",
+            "hypercube-edge-khitting-q3-hierarchy"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 74
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-10-000019",
@@ -1412,76 +1475,6 @@
           ],
           "top_repo_score": 12,
           "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000047",
-          "title": "The hypergraph removal lemma",
-          "arxiv_cats": [
-            "math.CO",
-            "math.NT"
-          ],
-          "repository": "gdahia/HypergraphRemovalLemma",
-          "trust": "high",
-          "published_at": "2026-12-09T17:32:24Z",
-          "abstract": "Lean 4 formalization of the hypergraph removal lemma, following Tao's proof by a regularity lemma and a counting lemma for families of sets of maps J → V. The partite form is proved for an arbitrary family of subsets of J, with a density bound given by the Ackermann function. The",
-          "theorem_names": [
-            "HypergraphRemovalLemma.partite_hypergraph_removal'",
-            "Hypergraph.hypergraph_removal'",
-            "SimpleGraph.graph_removal'",
-            "HypergraphRemovalLemma.exists_ne_zero_injective_forall_add_nsmul_mem_of_ack_le_card'",
-            "HypergraphRemovalLemma.exists_ne_zero_forall_add_mul_mem_of_ack_le'",
-            "HypergraphRemovalLemma.exists_ne_zero_injOn_forall_add_smul_mem_of_ack_le_card'"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "graph",
-            "hypergraph"
-          ],
-          "matched_repos": [
-            "biased-graph-lorentzian-wall-chasm",
-            "graph-operator-snf-duality-v2",
-            "grid-nogo-combinatorial-certificates-v2",
-            "psd-graph-positivity-clifford-chasm",
-            "spectral-graph-extremal-geometry",
-            "stabilizer-hypergraph-chromatic-chasm"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 71
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000046",
-          "title": "A non-virtually-free group with decidable domino problem",
-          "arxiv_cats": [
-            "math.GR",
-            "math.DS"
-          ],
-          "repository": "VictorLiwentao/ballier-stein-domino",
-          "trust": "high",
-          "published_at": "2026-12-09T17:03:02Z",
-          "abstract": "A two-generator group admits a uniform decision algorithm for the domino problem and contains finite subgroups of unbounded order. Every nonempty subshift of finite type on this group has a point lifted from a finite quotient.",
-          "theorem_names": [
-            "BallierStein.counterexample"
-          ],
-          "domains": [
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "group"
-          ],
-          "matched_repos": [
-            "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
-            "alternating-product-free-kernels",
-            "gauss-pearson-finite-free-svd",
-            "sharp-costs-semigroups-forgotten-order-v2",
-            "unitary-finite-free-information-theory",
-            "unitary-multiplicative-finite-free-info"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 74
         }
       ]
     },
@@ -3767,6 +3760,36 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "7cd7746702",
+          "date": "2026-12-10T04:22:51",
+          "message": "feat(ErdosProblems/573): disprove Erdos573.erdos_573 (#8877)"
+        },
+        {
+          "sha": "6854377365",
+          "date": "2026-12-10T04:22:47",
+          "message": "feat(GreensOpenProblems/25): prove Green25.green_25.upper (#8876)"
+        },
+        {
+          "sha": "e7e6b1fc40",
+          "date": "2026-12-10T04:22:42",
+          "message": "feat(ErdosProblems/876): disprove Erdos876.erdos_876.parts.i (#8873)"
+        },
+        {
+          "sha": "bd5d4fa397",
+          "date": "2026-12-10T04:22:36",
+          "message": "feat(ErdosProblems/1066): disprove higher-dimensional variant of Erdős Problem 1066 (#8862)"
+        },
+        {
+          "sha": "f748a8081f",
+          "date": "2026-12-10T04:22:20",
+          "message": "Link Lean 4 formal proofs for Erdős Problem #727 (k_1 and k_1_2) (#9256)"
+        },
+        {
+          "sha": "a239edee93",
+          "date": "2026-12-10T04:22:11",
+          "message": "feat(Wikipedia/ReinhardtConjecture): add the Reinhardt conjecture (#7999)"
+        },
+        {
           "sha": "b1d6105109",
           "date": "2026-12-10T04:22:00",
           "message": "feat(OpenQuantumProblems/15): add separability from spectrum (#9354)"
@@ -3775,36 +3798,6 @@
           "sha": "b1c0814cc1",
           "date": "2026-12-10T04:21:56",
           "message": "feat(OpenQuantumProblems/40): add the refined Bessis–Moussa–Villani conjecture (#9355)"
-        },
-        {
-          "sha": "38f1c0ad61",
-          "date": "2026-12-10T04:21:51",
-          "message": "feat(GreensOpenProblems/93): mark the Odlyzko–Poonen conjecture solved (#9385)"
-        },
-        {
-          "sha": "3b056bb73a",
-          "date": "2026-12-10T04:21:47",
-          "message": "fix(GreensOpenProblems/77): Heilbronn's triangle problem has no n^(-2+o(1)) bound (#9396)"
-        },
-        {
-          "sha": "e8220070c3",
-          "date": "2026-12-10T04:21:34",
-          "message": "feat(Kourovka/20_52): add solved variant for m = 2^(3^r - 1) (#9811)"
-        },
-        {
-          "sha": "54914c8e4f",
-          "date": "2026-12-10T04:21:30",
-          "message": "Link Palomar proof for Equation677_not_implies_Equation255 (#9687)"
-        },
-        {
-          "sha": "6db7c07924",
-          "date": "2026-12-10T04:21:27",
-          "message": "feat(ErdosProblems/789): link formal proof for erdos_789.variants.isBigO_sq (#9357)"
-        },
-        {
-          "sha": "9104986295",
-          "date": "2026-12-10T04:21:23",
-          "message": "feat(ErdosProblems/688): link Lean 4 formal proof of lglglg_over_lglg_is_big_o (#9201)"
         }
       ]
     }

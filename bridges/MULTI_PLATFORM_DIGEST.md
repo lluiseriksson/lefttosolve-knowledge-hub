@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #67
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #68
 
-- **Updated (UTC):** `2026-12-10T06:11:03Z`
+- **Updated (UTC):** `2026-12-10T06:47:51Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,234,326` thms / `296,389` defs / `24,740,242` edges | `2026-12-10T04:45:17.948985+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,453` results across `1,831` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,455` results across `1,833` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-10` | `PALOMAR-2026-12-10-000021` | `high` | `holroyd-talbot-intersecting-barriers`, `ym-d4-all-lengths-zero-straddling-osrp`, `erdos-36-minimum-overlap` | The Holroyd–Talbot star bound for spiders with equal arm lengths |
+| `2026-12-10` | `PALOMAR-2026-12-10-000020` | `high` | `jsp-001003-sums-of-products`, `row-sums-method-not-theorem-v2`, `tuza-general-mad-249-35` | Mean monochromatic cluster size in plane tilings (MO 407222) |
 | `2026-12-10` | `PALOMAR-2026-12-10-000019` | `high` | `lovasz-theta-triangle-free-thresholds`, `hypercube-generalized-turan-q4`, `turan-parity-cone` | The Lovász theta number of generalized Mycielski graphs |
 | `2026-12-10` | `PALOMAR-2026-12-10-000018` | `high` | `classical-lie-gauge-matching-chasm`, `affine-subspace-even-quadratic`, `qft-snf-euler-optimality-dyson-beta-quaternionic-exterior` | Unconditional Algebraic, Diophantine, and Cohomological Core of Stelzig's (2022) Refi |
 | `2026-12-10` | `PALOMAR-2026-12-10-000017` | `high` | `holroyd-talbot-intersecting-barriers`, `birkhoff-permanental-star-barriers`, `jrs-antidistinguishability-all-n` | The Holroyd–Talbot star bound for uniform spiders of depth five |
@@ -30,8 +32,6 @@
 | `2026-12-10` | `PALOMAR-2026-12-10-000010` | `high` | `turan-parity-cone`, `affine-subspace-even-quadratic`, `erdos-107-happy-ending-chirotope-barriers` | Stride-Preserving Flip-Last-Layer map_b Networks and Decimated Even-4k Boolean Median |
 | `2026-12-10` | `PALOMAR-2026-12-10-000009` | `high` | `iterated-sum-product-dimension-v2`, `permanent-determinant-tensor-rank-chasm`, `one-amos-three-sites-v2` | Two lower bounds for the tensor rank of 3x2xm matrix multiplication over every field: |
 | `2026-12-10` | `PALOMAR-2026-12-10-000008` | `high` | `erdos-911-size-ramsey-barriers`, `erdos-12-divisibility-barriers`, `erdos-107-happy-ending-chirotope-barriers` | Proof of Erdős Problem 1183 Part (iii) (Monochromatic Union-Closed Families) |
-| `2026-12-10` | `PALOMAR-2026-12-10-000007` | `high` | `erdos-1-sum-distinct-n9`, `erdos-1033-triangle-degree-sum`, `erdos-107-happy-ending-chirotope-barriers` | Erdős Problem 160 (Improved Upper Bound) |
-| `2026-12-10` | `PALOMAR-2026-12-10-000006` | `high` | `erdos-222-two-squares-gap-barriers`, `erdos-1033-triangle-degree-sum`, `erdos-107-happy-ending-chirotope-barriers` | Improved Subexponential Upper Bound for Erdős Problem 1063 |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
