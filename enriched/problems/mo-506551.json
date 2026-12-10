@@ -1,0 +1,36 @@
+{
+  "id": "mo-506551",
+  "title": "Asymptotics of Sturm-Liouville eigenvalues",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/506551",
+  "module": "OMAStatements.S_mo_506551",
+  "file": "statements/mo-506551.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506551.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a Schrödinger-type Sturm-Liouville problem\n$$\n-y''(x)+q(x)y(x)=\\lambda^2y(x)\n$$\nwith boundary conditions $y(0)=y(1)=0$. Assume that $q(x)$ is smooth and bounded. Of course we then find a spectrum $\\lambda_1\\le\\lambda_2\\le\\cdots\\to\\infty$.\n\nIt is not too hard to work out the large-$n$ asymptotics of $\\lambda_n$:\n$$\n\\lambda_n\\sim \\pi n+\\frac{r_1}{(2\\pi n)}+\\frac{r_3}{(2\\pi n)^3}+\\frac{r_5}{(2\\pi n)^5}+\\cdots\n$$\nwhere\n$$\nr_i=-Q_i(r_1,r_3,\\dots,r_{i-2})+\\int_0^1P_i(q,q',q'',\\dots,q^{(i-1)})\\mathrm dx\n$$\nand $Q,P$ is a pair of families of polynomials,\n\\begin{align}\nQ_1&=0\\\\\nQ_3(x_1)&=2x_1^2\\\\\nQ_5(x_1,x_2)&=8 x_1^3 + 8 x_1x_2\\\\\nQ_7(x_1,x_2,x_3)&=40x_1^4+60x_1^2x_2+6x_2^2+12x_1x_3\\\\\nQ_9(x_1,x_2,x_3,x_4)&=224x_1^5+448x_1^3x_2+112x_1x_2^2+112x_1^2x_3+16x_2x_3+16x_1x_4\n\\end{align}\nas well as\n\\begin{align}\nP_1(x_1)&=x_1\\\\\nP_3(x_1,x_2,x_3)&=x_1^2-x_3\\\\\nP_5(x_1,x_2,x_3,x_4,x_5)&=2x_1^3-5x_2^2-6x_1x_3+x_5\\\\\nP_7(x_1,x_2,x_3,x_4,x_5,x_6,x_7)&=5x_1^4-50x_1x_2^2-30x_1^2x_3+19x_3^2+28x_2x_4+10x_1x_5-x_7\\\\\nP_9(x_1,x_2,x_3,x_4,x_5,x_6,x_7,x_8,x_9)&=14x_1^5-350x_1^2x_2^2-140x_1^3x_3+442x_2^2x_3+266x_1 x_3^2+392x_1x_2x_4-69x_4^2+70x_1^2x_5-110x_3x_5-54x_2x_6-14x_1x_7+x_9\n\\end{align}\netc.\n\nDo …",
+  "lean": "theorem main :\n    -- (1) Positive integrality and quasi-homogeneity of `Q_{2m+1}` and `P_{2m+1}`\n    ((∀ m d, d ∈ (invPoly m).support →\n        ∃ n : ℕ, 0 < n ∧ MvPolynomial.coeff d (invPoly m) = (n : ℚ)) ∧\n     (∀ m (t : ℚ) (a : ℕ → ℚ),\n        MvPolynomial.aeval (fun j => t ^ (j + 1) * a j) (invPoly m) =\n          t ^ (m + 1) * MvPolynomial.aeval a (invPoly m)) ∧\n     (∀ m (t : ℤ) (a : ℕ → ℤ),\n        MvPolynomial.aeval (fun k => t ^ (k + 2) * a k) (kdvPoly m) =\n          t ^ (2 * m + 2) * MvPolynomial.aeval a (kdvPoly m))) ∧\n    -- (2) Delmastro's functional equation (existence and uniqueness) and Lagrange inversion\n    (∀ (R : Type) [CommRing R] [Algebra ℚ R] (x : ℕ → R),\n      (∀ f : PowerSeries R, PowerSeries.constantCoeff f = 0 →\n        (f + (oddSeries x).subst\n          (PowerSeries.X * PowerSeries.invOfUnit (1 + 2 • (PowerSeries.X * f)) 1) = 0 ↔\n          f = delmastroSeries x)) ∧\n      (∀ I : ℕ → R,\n        oddSeries x = (oddSeries I).subst\n          (PowerSeries.X * PowerSeries.invOfUnit (1 + 2 • (PowerSeries.X * oddSeries x)) 1) ↔\n        ∀ m, x m = -MvPolynomial.aeval x (invPoly m) + I m)) ∧\n    -- (3) Exact agreement with Delmastro's explicit polynomials P_1, P_3, P_5 and Q_1, Q_3, Q_5, Q_7\n    ((kdvPoly 0 = MvPolynomial.X 0 ∧\n      kdvPoly 1 = MvPolynomial.X 0 ^ 2 - MvPolynomial.X 2 ∧\n      kdvPoly 2 = 2 * MvPolynomial.X 0 ^ 3 - 5 * MvPolynomial.X 1 ^ 2 -\n        6 * MvPolynomial.X 0 * MvPolynomial.X 2 + MvPolynomial.X 4) ∧\n     (invPoly 0 = 0 ∧\n      invPoly 1 = 2 * MvPolynomial.X 0 ^ 2 ∧\n      invPoly 2 = 8 * MvPolynomial.X 0 ^ 3 + 8 * MvPolynomial.X 0 * MvPolynomial.X 1 ∧\n      invPoly 3 = 40 * MvPolynomial.X 0 ^ 4 + 60 * MvPolynomial.X 0 ^ 2 * MvPolynomial.X 1 +\n        6 * MvPolynomial.X 1 ^ 2 + 12 * MvPolynomial.X 0 * MvPolynomial.X 2)) ∧\n    -- (4) All-orders singular inverse-square generalization: Hadamard finite-part integrals of\n    --     `P_{2m+1}` at `q(x) = (ν^2 - 1/4)/x^2` match the Hankel phase series for all `ν ∈ ℂ`\n    (∀ ν : ℂ,\n      (PowerSeries.exp ℂ).subst ((-2 * Complex.I) • oddSeries (singularKdVIntegral ν)) *\n        (hankelSeries ν).subst (-PowerSeries.X) = hankelSeries ν) ∧\n    -- (5) Analytic all-orders eigenvalue asymptotics for every singular centrifugal potential\n    --     `q(x) = ℓ(ℓ+1) / x^2` (`ℓ ∈ ℕ`) via the `(P, Q)` recursion\n    (∀ ℓ : ℕ, ∃ N₀ : ℕ, 1 ≤ N₀ ∧ ∃ lam : ℕ → ℝ,\n      StrictMonoOn lam {n | N₀ ≤ n} ∧\n      (∀ n, N₀ ≤ n → IsSingularDirichletEigenvalue ℓ (lam n)) ∧\n      ∀ M : ℕ, ∃ C : ℝ, ∀ n, N₀ ≤ n →\n        let a : ℝ := ((n : ℝ) + (ℓ : ℝ) / 2) * Real.pi\n        |lam n - (a + ∑ m ∈ Finset.range (M + 1),\n          singularR ((ℓ : ℝ) + 1 / 2) m / (2 * a) ^ (2 * m + 1))| ≤\n          C / (n : ℝ) ^ (2 * M + 3))",
+  "solution": {
+    "problem_id": "mo-506551",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241961",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:46:47.698118+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:02:09Z"
+}

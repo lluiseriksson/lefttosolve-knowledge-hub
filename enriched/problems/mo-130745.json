@@ -1,0 +1,37 @@
+{
+  "id": "mo-130745",
+  "title": "Grothendieck fibrations and classifying spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/130745",
+  "module": "OMAStatements.S_mo_130745",
+  "file": "statements/mo-130745.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-130745.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $$F:\\mathcal{D} \\to \\mathcal{C}$$ is a Grothendieck fibration of small categories, whose fibers are groupoids. Is there anything sensible which can be said about the induced morphism $$BF:B \\mathcal{D} \\to B\\mathcal{C}$$ between classifying spaces? It seems that Quillen's theorems do not buy us much when the fibers are groupoids, since fibers are homotopy equivalent if and only if they are equivalent as groupoids. I also care about the special case of discrete fibrations (i.e. the Grothendieck construction of a presheaf of sets). Is there some way of expressing the homotopy type of $B \\mathcal{D}$ in terms of the homotopy type of $B\\mathcal{C}$ together with the data of the psuedofunctor $$\\varphi:\\mathcal{C}^{op} \\to \\mathcal{Gpd}$$ classified by the fibration $F,$ which is computationally tractable, at least for \"nice enough\" $\\varphi$? I am aware of a spectral sequence involving the homology of a $\\mathcal{C}$-module derived from $\\varphi$ converging to the homology of $B\\mathcal{D},$ but I would really like something computable from knowing only the homotopy type of $B\\mathcal{C},$ not $\\mathcal{C}$ itself.",
+  "lean": "theorem main :\n    -- (1a) LocalSystemStructure yields functorial invertible transport on Π₁(BC)\n    (∀ (C : SmallCat) (φ : DiscreteFibration C) (L : LocalSystemStructure φ),\n      (∀ {a b c} (p : ZigZag C a b) (q : ZigZag C b c) (x : φ.obj c),\n        transport L (p.append q) x = transport L p (transport L q x)) ∧\n      (∀ {a b} (p : ZigZag C a b) (x : φ.obj a),\n        transport L p (transport L p.rev x) = x) ∧\n      (∀ {a b} (p : ZigZag C a b) (y : φ.obj b),\n        transport L p.rev (transport L p y) = y)) ∧\n    -- (1b) Converse: factoring through invertible ZigZag action forces every φ.map u bijective\n    (∀ (C : SmallCat) (φ : DiscreteFibration C)\n      (act : ∀ {a b}, ZigZag C a b → φ.obj b → φ.obj a),\n      (∀ {a b} (u : C.Hom a b) (x : φ.obj b), act (.fwd u (.nil b)) x = φ.map u x) →\n      (∀ {a b} (p : ZigZag C a b) (x : φ.obj a), act p (act p.rev x) = x) →\n      (∀ {a b} (p : ZigZag C a b) (y : φ.obj b), act p.rev (act p y) = y) →\n      ∀ {c c'} (u : C.Hom c c'), IsBijective (φ.map u)) ∧\n    -- (2a) Exact π₀(B(∫ φ)) characterization via zig-zag transport\n    (∀ (C : SmallCat) (φ : DiscreteFibration C) (L : LocalSystemStructure φ)\n      (a b : (grothCat φ).Obj),\n      SameComp (grothCat φ) a b ↔ ∃ p : ZigZag C a.1 b.1, transport L p b.2 = a.2) ∧\n    -- (2b) Basepoint monodromy-orbit formula + simply-connected fiber bijection\n    (∀ (C : SmallCat) (φ : DiscreteFibration C) (L : LocalSystemStructure φ)\n      (c0 c c' : C.Obj) (p : ZigZag C c0 c) (q : ZigZag C c0 c')\n      (x : φ.obj c) (x' : φ.obj c'),\n      SameComp (grothCat φ) ⟨c, x⟩ ⟨c', x'⟩ ↔\n        ∃ γ : ZigZag C c0 c0, transport L γ (transport L q x') = transport L p x) ∧\n    -- (3a) Negative witness: non-locally-constant fibration over contractible Δ¹\n    (∃ C : SmallCat, ∃ φ : DiscreteFibration C,\n      (∀ a b : C.Obj, SameComp C a b) ∧\n      (¬ ∀ {c c'} (u : C.Hom c c'), IsBijective (φ.map u)) ∧\n      (∃ c : C.Obj, ∃ x y : φ.obj c, x ≠ y ∧ SameComp (grothCat φ) ⟨c, x⟩ ⟨c, y⟩)) ∧\n    -- (3b) & (3c) Same base Bℤ: connected 2-fold cover (non-trivial monodromy) vs disconnected 2-fold cover\n    (∃ C : SmallCat, ∃ c0 : C.Obj,\n      (∃ φ₁ : DiscreteFibration C, ∃ _ : LocalSystemStructure φ₁,\n        ∃ x y : φ₁.obj c0, x ≠ y ∧ SameComp (grothCat φ₁) ⟨c0, x⟩ ⟨c0, y⟩) ∧\n      (∃ φ₂ : DiscreteFibration C, ∃ _ : LocalSystemStructure φ₂,\n        ∃ x y : φ₂.obj c0, x ≠ y ∧ ¬ SameComp (grothCat φ₂) ⟨c0, x⟩ ⟨c0, y⟩))",
+  "solution": {
+    "problem_id": "mo-130745",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242028",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T11:46:46.835234+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:02:33Z"
+}

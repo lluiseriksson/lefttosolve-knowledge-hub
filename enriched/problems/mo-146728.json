@@ -1,0 +1,36 @@
+{
+  "id": "mo-146728",
+  "title": "semiorthogonal decomposition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/146728",
+  "module": "OMAStatements.S_mo_146728",
+  "file": "statements/mo-146728.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-146728.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We consider $\\mathbb{P}^1$ and the semiorthogonal decomposition $<\\mathcal{O},\\mathcal{O}(1)>=D^b(\\mathbb{P}^1)$. Let $x$ be a closed point and $k(x)$ the corresponding skyscraper sheaf.\nEvery object $\\mathcal{F}$ in $D^b(\\mathbb{P}^1)$ is sitting in a triangle:\n\n$B\\rightarrow \\mathcal{F}\\rightarrow A\\rightarrow B[1]$, for $B$ in $<\\mathcal{O}(1)>$ and $A$ in $<\\mathcal{O}>$.\n\nNow my question:\nIs it possible to describe explicitely the objects $A$ and $B$ if $\\mathcal{F}=k(x)$?\nAnd is it possible to say anything about the support of the objects $A$ and $B$ in this case?",
+  "lean": "theorem main :\n    -- Part 1: Semiorthogonality of ⟨O, O(1)⟩\n    (∀ (k : KField),\n      (∀ (M : KronRep k), Nonempty (Equiv (KronHom (repO1 k) M) M.V1.Carrier)) ∧\n      (∀ (L E : KronRep k) (i : KronHom L E) (q : KronHom E (repO1 k)),\n        IsShortExact i q → ∃ s : KronHom (repO1 k) E, kronComp q s = kronId (repO1 k)) ∧\n      (∀ f : KronHom (repO1 k) (repO k), f = kronZeroHom (repO1 k) (repO k)) ∧\n      Nonempty (Equiv (KronHom (repO k) (repO1 k)) (k.Carrier × k.Carrier))) ∧\n    -- Part 2: Explicit semiorthogonal decomposition triangle B = O(1), A = O[1] for k(x)\n    (∀ (k : KField) (x : P1Point k),\n      IsShortExact (skyIncl k x) (skyProj k x) ∧\n      Function.Bijective (fun g : KronHom (repO1 k) (repO1 k) => kronComp (skyProj k x) g)) ∧\n    -- Part 3: Support dichotomy — full support for B = O(1) and A = O[1], point support {x} for k(x)\n    (∀ (k : KField) (x y : P1Point k),\n      (∃ f : KronHom (repO1 k) (repSkyscraper k y), f ≠ kronZeroHom (repO1 k) (repSkyscraper k y)) ∧\n      (∃ f : KronHom (repO k) (repSkyscraper k y), f ≠ kronZeroHom (repO k) (repSkyscraper k y)) ∧\n      ((∃ f : KronHom (repSkyscraper k x) (repSkyscraper k y),\n          f ≠ kronZeroHom (repSkyscraper k x) (repSkyscraper k y)) ↔ P1Eq x y) ∧\n      ((∀ g : KronHom (repO k) (repSkyscraper k y),\n          ∃ f : KronHom (repO1 k) (repSkyscraper k y),\n            kronComp f (skyIncl k x) = g) ↔ ¬ P1Eq x y)) ∧\n    -- Part 4: Concrete positive and negative witnesses over F_3\n    (∃ (k : KField) (x y : P1Point k),\n      ¬ P1Eq x y ∧\n      (∀ f : KronHom (repSkyscraper k x) (repSkyscraper k y),\n        f = kronZeroHom (repSkyscraper k x) (repSkyscraper k y)) ∧\n      Function.Bijective (fun f : KronHom (repO1 k) (repSkyscraper k y) =>\n        kronComp f (skyIncl k x)) ∧\n      (∃ fB : KronHom (repO1 k) (repSkyscraper k y),\n        fB ≠ kronZeroHom (repO1 k) (repSkyscraper k y)) ∧\n      (∃ fA : KronHom (repO k) (repSkyscraper k y),\n        fA ≠ kronZeroHom (repO k) (repSkyscraper k y)) ∧\n      (∃ h1 h2 : KronHom (repO k) (repO1 k),\n        h1 ≠ kronZeroHom (repO k) (repO1 k) ∧\n        h2 ≠ kronZeroHom (repO k) (repO1 k) ∧\n        h1 ≠ h2))",
+  "solution": {
+    "problem_id": "mo-146728",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242023",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T11:46:48.380694+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:02:29Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-350719",
+  "title": "Extended double 2-cocycle conditions: Mathematical structure behind?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/350719",
+  "module": "OMAStatements.S_mo_350719",
+  "file": "statements/mo-350719.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350719.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Note: For experts, to save your time, you can just read the highlighted texts and Eqs directly.\n\n• The ordinary group 2-cocycle condition:\n\nLet us remind the usual so-called homogeneous group 2-cocycle $\\mu(a,b,c)$ of cohomology group $H^2(G,U(1))$ where $U(1)=\\mathbb{R}/\\mathbb{Z}$ is given by\n\n $$\n\\frac{\\mu(b,c,d)\\mu(a,b,d)}{\\mu(a,c,d)\\mu(a,b,c)}=1.\n$$\n where all $a,b,c,d \\in G$.\n\n• We can focus on the case $G$ is a finite group (or even finite Abelian group if you want to simplify further.)\n\nSee References on group cohomogy: \n\n• Dijkgraaf-Witten (1990)\n\n• Wang-Gu-Wen (2014) Appendices on cocycle conditions\n\nThe homogeneous group 2-cocycle $\\mu(a,b,c)$ can be coverted to a homogeneous group 2-cocycle via\n$$\n\\omega(A,B):=\\omega(a d^{-1},b d^{-1})= \\mu(a d^{-1},b d^{-1},1).\n$$\nso if we define $a d^{-1}=A$ and $b d^{-1}=B$, $c d^{-1}=C$, then\n\n$$\n\\frac{\\mu(bd^{-1},cd^{-1},1)\\mu(ad^{-1} , b d^{-1},1)}{\\mu(a d^{-1},c d^{-1},1)\\mu(a c^{-1},b c^{-1},1)}=\\frac{\\mu(B,C,1)\\mu(A , B,1)}{\\mu(A,C,1)\\mu(AC^{-1}, BC^{-1},1)}=\n\\frac{\\omega(B,C)\\omega(A,B)}{\\omega(A,C)\\omega(A C^{-1},BC^{-1})}=1.\n$$\nor equivalently the 2-cocycle condition is:\n$$\n\\frac{\\mu(A,B,1)}{\\mu(AC^{-1}, …",
+  "lean": "theorem main :\n    -- (1) Explicit bijections Shift2Cocycle ≃ Hom2Cocycle and Shift2Cocycle ≃ Bar2Cocycle\n    (∀ (Γ : Grp) (M : AbGrp),\n      Nonempty (Shift2Cocycle Γ M ≃ Hom2Cocycle Γ M) ∧\n      Nonempty (Shift2Cocycle Γ M ≃ Bar2Cocycle Γ M)) ∧\n    -- (2) Transpose duality, subgroup closure, and injective embedding of H²_dbl(G, M)\n    (∀ (G : Grp) (M : AbGrp),\n      (∀ F : Cochain4 G M, IsEq1 G M F ↔ IsShift2Cocycle (prodGrp G G) M (toShift1 F)) ∧\n      (∀ F : Cochain4 G M, IsEq2 G M F ↔ IsEq1 G M (transpose4 F)) ∧\n      IsDouble2Cocycle G M (fun _ _ _ _ => M.zero) ∧\n      (∀ F₁ F₂ : Cochain4 G M,\n        IsDouble2Cocycle G M F₁ → IsDouble2Cocycle G M F₂ →\n          IsDouble2Cocycle G M (fun A B α β => M.add (F₁ A B α β) (F₂ A B α β))) ∧\n      (∀ F : Cochain4 G M,\n        IsDouble2Cocycle G M F →\n          IsDouble2Cocycle G M (fun A B α β => M.neg (F A B α β))) ∧\n      (∀ F : Cochain4 G M,\n        IsDouble2Cocycle G M F → IsDouble2Cocycle G M (transpose4 F)) ∧\n      (∃ π : DoubleH2 G M → ShiftH2 (prodGrp G G) M × ShiftH2 (prodGrp G G) M,\n        Function.Injective π)) ∧\n    -- (3) Universal antisymmetric double 2-cocycle & abelian commutator obstruction\n    ((∀ (G : Grp) (M : AbGrp) (φ : Bihom G M),\n        IsDouble2Cocycle G M (antisymDouble φ)) ∧\n     (∀ (Γ : Grp) (M : AbGrp) (ω : Γ.Carrier → Γ.Carrier → M.Carrier),\n        (∀ x y : Γ.Carrier, Γ.mul x y = Γ.mul y x) →\n        IsShift2Coboundary Γ M ω →\n        ∀ x y : Γ.Carrier, ω (Γ.mul x y) y = ω (Γ.mul y x) x)) ∧\n    -- (4) Non-degenerate positive witness: non-trivial class in H²_dbl(ℤ/3ℤ, ℤ/3ℤ)\n    (IsDouble2Cocycle z3Grp z3AbGrp (antisymDouble z3MulBihom) ∧\n      ¬ IsShift2Coboundary (prodGrp z3Grp z3Grp) z3AbGrp (toShift1 (antisymDouble z3MulBihom)) ∧\n      ¬ IsDouble2Coboundary z3Grp z3AbGrp (antisymDouble z3MulBihom)) ∧\n    -- (5) Non-degenerate separation witness: Eq. (1) holds while Eq. (2) fails\n    (IsEq1 z3Grp z3AbGrp z3SingleCup ∧ ¬ IsEq2 z3Grp z3AbGrp z3SingleCup)",
+  "solution": {
+    "problem_id": "mo-350719",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242026",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:46:46.501407+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:02:19Z"
+}

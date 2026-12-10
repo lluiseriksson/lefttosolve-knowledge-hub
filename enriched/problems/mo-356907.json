@@ -1,0 +1,36 @@
+{
+  "id": "mo-356907",
+  "title": "What is the fibrant replacement of an Eilenberg-MacLane space in unstable motivic homotopy theory?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/356907",
+  "module": "OMAStatements.S_mo_356907",
+  "file": "statements/mo-356907.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-356907.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "One can take an Eilenberg-MacLane space $K(A, n)$ for some abelian group $A$, and view it as (locally) constant simplicial sheaf on $Sch/k$, the category of schemes, or smooth schemes, over a field $k$. The model category for motivic homotopy category is the $\\mathbb{A}ˆ1$-localisation of the category of simplicial sheaves on $Sch/k$ with respect to the Nisnevich topology. \n\nIs the fibrant replacement of $K(A, n)$ in this model structure a motivic Eilenberg-MacLane space? I.e. does it represent some motivic cohomology group (one without any Tate twists)? This seems a bit unlikely. If not, what is it/what does it represent?",
+  "lean": "theorem main :\n    -- (1) Retraction characterization of 𝔸¹-locality\n    (∀ (S : A1Site) (F : NisRepresentable S),\n      IsA1Local F ↔ ∀ X (y : F.sec (S.A1 X)), F.pull (S.pr X) (F.pull (S.zeroSec X) y) = y) ∧\n    -- (2) Motivic fibrant-replacement collapse: 𝔸¹-local F inverts all generated 𝔸¹-equivalences\n    (∀ (S : A1Site) (F : NisRepresentable S),\n      IsA1Local F → ∀ {X Y} (f : S.Hom X Y), A1GenEquiv S f → IsBijective (F.pull f)) ∧\n    -- (3) Smooth schemes: π₀-invariance + vanishing of H^{n+1} implies 𝔸¹-locality in ALL degrees\n    (∀ (S : A1Site) (A : Type) (a0 : A) (C : ConstantSheafCohomology S A a0),\n      Pi0A1Invariant C → SmoothWeightZeroVanishing C → ∀ n, IsA1Local (C.H n)) ∧\n    -- (4a) Smooth-scheme positive witness (non-trivial H^0, vanishing H^{n+1}, all 𝔸¹-local)\n    (∃ S : A1Site, ∃ C : ConstantSheafCohomology S Int 0,\n      Pi0A1Invariant C ∧ SmoothWeightZeroVanishing C ∧ (∀ n, IsA1Local (C.H n)) ∧\n      (∃ X, ∃ x : (C.H 0).sec X, x ≠ (C.H 0).base X)) ∧\n    -- (4b) Singular nodal-curve witness: still 𝔸¹-local in all degrees, yet H^1 ≠ 0\n    (∃ S : A1Site, ∃ C : ConstantSheafCohomology S Int 0,\n      (∀ n, IsA1Local (C.H n)) ∧ ¬ SmoothWeightZeroVanishing C ∧\n      (∃ X, ∃ x : (C.H 1).sec X, x ≠ (C.H 1).base X)) ∧\n    -- (5) Negative witness: non-𝔸¹-local Nisnevich-representable functor\n    (∃ S : A1Site, ∃ F : NisRepresentable S, ¬ IsA1Local F)",
+  "solution": {
+    "problem_id": "mo-356907",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242025",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:46:46.462235+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:02:37Z"
+}

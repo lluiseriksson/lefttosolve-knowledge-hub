@@ -1,0 +1,37 @@
+{
+  "id": "mo-462061",
+  "title": "Do coproducts injections of Heyting algebras have left and right adjoints?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/462061",
+  "module": "OMAStatements.S_mo_462061",
+  "file": "statements/mo-462061.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462061.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given two Heyting algebras $A$ and $B$, let $A+B$ be their coproduct in the category of Heyting algebras. Is it true that the inclusion $A → A+B$ always has a left and a right adjoint ? (Actually, I want to know if the dual map of Esakia spaces is always open, which is stronger.)\n\nContext: In 1992, Pitts showed uniform interpolation for intuitionistic logic. It is deduced in the same paper that if $A$ is any Heyting algebra and if $B$ is finitely presented, then the canonical inclusion $A→A+B$ has a left and a right adjoint. Actually, the dual map between Esakia spaces is even open, see here. Hence I wonder if any inclusion of this form, with $B$ an arbitrary Heyting algebra, has a left and a right adjoint.\n\nHere is what I can show about the Heyting algebras $B$ satisfying this property (for all $A$):\n\n• They include all the free Heyting algebras over a distributive lattice. (i.e., the Heyting algebras presented by an arbitrary number of variables and by equations not using the implication)\n\n• They are closed under sub-Heyting algebras and arbitrary products.\n\n• They include all the finite Heyting algebras and all the linear Heyting algebras (satisfying $(a→b) ∨ (b→a) = ⊤$).\n\nIn …",
+  "lean": "theorem main :\n    ∀ (A B : HeytAlg.{u}) (c : BinaryCofan A B), IsColimit c →\n      (∃ l : c.pt → A, GaloisConnection l c.inl) ∧\n      (∃ r : c.pt → A, GaloisConnection c.inl r)",
+  "solution": {
+    "problem_id": "mo-462061",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242081",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:55:20.836638+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:02:27Z"
+}

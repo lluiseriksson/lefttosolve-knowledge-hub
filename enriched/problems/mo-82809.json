@@ -1,0 +1,36 @@
+{
+  "id": "mo-82809",
+  "title": "Torsion points of CM elliptic curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/82809",
+  "module": "OMAStatements.S_mo_82809",
+  "file": "statements/mo-82809.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-82809.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be an imaginary quadratic field, and $\\mathfrak{f}$ an integral ideal of $K$ which is stable under complex conjugation. Assume that $(1 + \\mathfrak{f} ) \\cap \\mathcal{O}_K^\\times = \\{1\\}$.\n\nThen $\\mathbb{C} / \\mathfrak{f}$ is an elliptic curve over $\\mathbb{C}$ with CM by $\\mathcal{O}_K$, and $1 \\in \\mathbb{C}$ maps to a primitive $\\mathfrak{f}$-torsion point; and it's a standard theorem that there is a pair $(E, \\alpha)$, consisting of an elliptic curve with CM by $\\mathcal{O}_K$ and a primitive $\\mathfrak{f}$-torsion point, defined over the ray class field $K(\\mathfrak{f})$ which becomes isomorphic to $(\\mathbb{C} / \\mathfrak{f}, 1)$ over $\\mathbb{C}$, and $(E, \\alpha)$ is unique up to unique isomorphism.\n\nHere's the question: can we find a model for $(E, \\alpha)$ over $K(\\mathfrak{f})^+ = K(\\mathfrak{f}) \\cap \\mathbb{R}$? I'm pretty sure we can descend $E$ to $K(\\mathfrak{f})^+$, but will the torsion point $\\alpha$ be rational over this smaller field too?\n\n(If the complex conjugation on $E(\\mathbb{C})$ arising from the $K(\\mathfrak{f})^+$ model of $E$ coincides with the natural complex conjugation on $\\mathbb{C} / \\mathfrak{f}$ this is immediate, but it's not completely …",
+  "lean": "theorem main :\n    ∀ (L : PeriodPair) (F : Subfield ℂ),\n      (1 : ℂ) ∉ L.lattice →\n      (∀ z ∈ L.lattice, conj z ∈ L.lattice) →\n      (∀ u : ℂ, u ≠ 0 → curve L u = curve L 1 → markX L u = markX L 1 →\n        markY L u = markY L 1 → u = 1) →\n      HasMarkedModel L F → HasMarkedModel L (F ⊓ Complex.ofRealHom.fieldRange)",
+  "solution": {
+    "problem_id": "mo-82809",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241957",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:46:48.186496+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:01:33Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-264186",
+  "title": "Is the set of rays through imaginary roots of a Kac-Moody algebra dense in the imaginary cone?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/264186",
+  "module": "OMAStatements.S_mo_264186",
+  "file": "statements/mo-264186.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264186.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{g}(A)$ be the Kac-Moody Lie algebra associated to an indecomposable generalized Cartan matrix $A$, and let $Z$ be the convex hull in $\\mathfrak{h}^*_{\\mathbb{R}}$ of the set $\\Delta_+^{im}\\cup \\{0\\}$. Then is the set of rays through $\\Delta_+^{im}$ dense in $Z$?\n\nSome context; if the answer is yes this seems like a pretty useful statement, and I came across this statement in Kac's book, proof of prop 5.9, page 66 (3rd edition), stating that every root basis is Weyl conjugate to the standard one $\\Pi$, or $-\\Pi$. There, the statement is claimed to follow from the following characterization of the imaginary roots: $\\alpha$ is an imaginary root if there is an element in the Weyl group $w$ such that $\\langle w(\\alpha),\\alpha^{\\vee}_i\\rangle\\leq 0$ for all $i$, and the support of $w(\\alpha)$ is connected.\n\nSome further context: where this statement appears in the proof of Prop 5.9 in Kac's book, it seems that we could get by with the weaker statement: \n\n\"Let $S$ be the closure of the rays through positive imaginary roots, then the intersection of $S$ with the unit sphere is connected.\"\n\nThis actually does seem to follow from the characterization of imaginary roots given …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (A : Cartan n) (hdiag : ∀ i, A i i = 2),\n      (∀ i j, i ≠ j → A i j ≤ 0) →\n      (∀ i j, A i j = 0 ↔ A j i = 0) →\n      (diagram A).Connected →\n      ((positiveImaginary A hdiag).Nonempty ↔\n        convexHull ℝ (insert 0 (realCoordinates '' positiveImaginary A hdiag)) ⊆\n          closure (rays A hdiag))",
+  "solution": {
+    "problem_id": "mo-264186",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242022",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T11:46:48.555634+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:02:03Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-388683",
+  "title": "Hurwitz numbers and $t$-cores",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/388683",
+  "module": "OMAStatements.S_mo_388683",
+  "file": "statements/mo-388683.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-388683.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For integers $k \\geq 0$ and $d \\geq 1$ let $H(k,d)$\nbe the Hurwitz number which, for the purposes\nof this posting, will be defined by:\n\n\\begin{equation}\n H(k,d)\n\\, := \\ d! \\, \\sum_{\\lambda \\, \\vdash d}\n\\, \\nu_{\\scriptscriptstyle T}^k(\\lambda)\n\\ \\ \\text{where} \\ \\nu_{\\scriptscriptstyle T}(\\lambda) := \\binom{d}{2} \\cdot\n{{\\chi^\\lambda_{\\scriptscriptstyle T}} \\over {\\dim(\\lambda)} } \n\\end{equation}\n\nand where $\\chi^\\lambda$ is the\ncharacter value of the irreducible representation $V_\\lambda$ of the symmetric group $S_d$ corresponding to the partition $\\lambda \\vdash d$ evaluated at any representative transposition (taken from the conjugacy class $T$ of all transpositions) and where $\\dim(\\lambda)$ is the dimension of $V_\\lambda$. The Hurwitz number $H(k,d)$ can be interpreted, using the Verlinde formula, as counting the\nthe number of homomorphisms (up to conjugation in $S_d$)\n\n\\begin{equation}\n\\rho : \\pi_1 \\Big( \\Bbb{T}^2_k , \\, \\mathrm{base \\, point}\\Big)\n\\longrightarrow S_d\n\\end{equation}\n\nwhere $\\Bbb{T}^2_k$ is the 2-torus with $k$ punctures.\nWe can assemble these Hurwitz numbers into the following\nbivariate generating function\n\n\\begin{equation}\n\\begin{array}{ll}\nH(x;q) …",
+  "lean": "theorem main :\n    (∀ ps : List Nat, IsValidPart ps →\n      IsValidPart (conjParts ps) ∧\n      size (conjParts ps) = size ps ∧\n      conjParts (conjParts ps) = ps ∧\n      nuT (conjParts ps) = -nuT ps ∧\n      (conjParts ps = ps → nuT ps = 0) ∧\n      (∀ t : Nat, IsTCore t (conjParts ps) ↔ IsTCore t ps))\n    ∧\n    (∀ (ps : List Nat) (k : Nat), IsValidPart ps →\n      IsValidPart (rhoIter k ps) ∧\n      (IsTCore 3 (rhoIter k ps) ↔ IsTCore 3 ps) ∧\n      size (rhoIter k ps) = size ps + k * firstPart ps + k * (k + 1) ∧\n      6 * nuT (rhoIter k ps) =\n        6 * nuT ps - 6 * (k : Int) * (size ps : Int) +\n        3 * (k : Int) * (firstPart ps : Int) * (firstPart ps : Int) +\n        3 * (k : Int) * ((k : Int) + 2) * (firstPart ps : Int) +\n        (k : Int) * ((k : Int) + 1) * (2 * (k : Int) + 1) ∧\n      (∀ a : Nat, 1 ≤ a → conjParts ps = ps →\n        size ps = a * (3 * a - 2) → firstPart ps = 3 * a - 2 →\n        size (rhoIter k ps) = a * (3 * a - 2) + (3 * a - 1) * k + k * k ∧\n        6 * nuT (rhoIter k ps) =\n          3 * ((a : Int) - 2) * (3 * (a : Int) - 2) * (k : Int) +\n          3 * (3 * (a : Int) - 2) * (k : Int) * ((k : Int) + 2) +\n          (k : Int) * ((k : Int) + 1) * (2 * (k : Int) + 1)) ∧\n      (∀ a : Nat, conjParts ps = ps →\n        size ps = a * (3 * a + 2) → firstPart ps = 3 * a →\n        size (rhoIter k ps) = a * (3 * a + 2) + (3 * a + 1) * k + k * k ∧\n        6 * nuT (rhoIter k ps) =\n          3 * (a : Int) * (3 * (a : Int) - 4) * (k : Int) +\n          9 * (a : Int) * (k : Int) * ((k : Int) + 2) +\n          (k : Int) * ((k : Int) + 1) * (2 * (k : Int) + 1)))\n    ∧\n    (∀ m : Nat,\n      IsValidPart (staircase m) ∧\n      conjParts (staircase m) = staircase m ∧\n      IsTCore 2 (staircase m) ∧\n      2 * size (staircase m) = m * (m + 1) ∧\n      nuT (staircase m) = 0)\n    ∧\n    (IsValidPart (rho [1]) ∧\n      IsTCore 3 (rho [1]) ∧\n      nuT (rho [1]) = 2 ∧\n      ¬ IsTCore 2 (rho [1]))",
+  "solution": {
+    "problem_id": "mo-388683",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242084",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T11:55:22.175449+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:02:23Z"
+}

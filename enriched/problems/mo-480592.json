@@ -1,0 +1,37 @@
+{
+  "id": "mo-480592",
+  "title": "Levelled trees and the homotopy transfer theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/480592",
+  "module": "OMAStatements.S_mo_480592",
+  "file": "statements/mo-480592.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480592.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In section 10.3.12 of Loday-Vallette's book \"Algebraic operads\", given a $P_\\infty$-algebra $(A,d,\\alpha)$ the Homotopy Transfer Theorem applied to $H_*(A,d)$ is studied. There, because the deformation retract provided by the homology satisfies the so-called side conditions, an $\\infty$-quasi-isomorphism $p_\\infty: (A,d,\\alpha) \\to (H_*(A), 0, \\alpha^{HTT})$ can be constructed.\n\nExplicitly, such an $\\infty$-quasi-isomorphism is given by the composite\n$$\np_\\infty = p_* \\circ T^c_{lev}(\\alpha, H) \\circ \\Delta^{lev},\n$$\nwhere\n\n• $p_*$ denotes $f \\mapsto p\\circ f$,\n\n• $\\Delta^{lev}(x)$ denotes the sum of all levelled trees that can be obtained by $\\Delta_{P^{\\textrm{¡}}}(x)$ (recall that this notation means \"the sum of trees that are obtained after decomposing $x$ as many times as possible\"). A levelled tree consists of a tree with \"levels\", which is the assignment of a number to every vertex (from $1$ to $n$, starting from the leaves and reaching the root at the end, and respecting the partial ordering of the tree).\n\n• $T^c_{lev}(\\alpha, H)$ is the map that \"first labels the vertices of a leveled tree by $\\alpha$ and the levels by $H$, and then composes the associated maps in …",
+  "lean": "theorem main :\n    -- (1) Tensor-trick deformation retract & side conditions on every `k`-edge level\n    (∀ (K : CommRingData) (R : DeformationRetract K) (k : Nat),\n      OpEq (compOp (powDiff R.A k) (powDiff R.A k)) zeroOp ∧\n      OpEq (compOp (powEvenOp R.p k) (powEvenOp R.i k)) idOp ∧\n      OpEq (addOp (compOp (powDiff R.A k) (levelHomotopy R k))\n                  (compOp (levelHomotopy R k) (powDiff R.A k)))\n           (addOp idOp (negOp (powEvenOp (compOp R.i R.p) k))) ∧\n      OpEq (compOp (levelHomotopy R k) (levelHomotopy R k)) zeroOp ∧\n      OpEq (compOp (powEvenOp R.p k) (levelHomotopy R k)) zeroOp ∧\n      OpEq (compOp (levelHomotopy R k) (powEvenOp R.i k)) zeroOp) ∧\n    -- (2) Structural vanishing laws for `T^c_lev(α, H)` and `p_∞` from the side conditions\n    (∀ (K : CommRingData) (R : DeformationRetract K),\n      (∀ {k₀ k₁ k₂ : Nat} (τ : LevelledTree K R.A k₀ k₁)\n          (α : SparseOp K (PowB R.A.B k₁) (PowB R.A.B k₂)),\n        OpEq (evalLevelledTree R (LevelledTree.step (LevelledTree.step τ idOp) α)) zeroOp) ∧\n      (∀ {k₀ k₁ k₂ : Nat} (β : SparseOp K (PowB R.A.B k₀) (PowB R.H.B k₁))\n          (α : SparseOp K (PowB R.A.B k₁) (PowB R.A.B k₂)),\n        OpEq (evalLevelledTree R\n          (LevelledTree.step (LevelledTree.single (compOp (powEvenOp R.i k₁) β)) α)) zeroOp) ∧\n      (∀ {k₀ k₁ : Nat} (τ : LevelledTree K R.A k₀ k₁),\n        OpEq (pInftyTree R (LevelledTree.step τ idOp)) zeroOp)) ∧\n    -- (3) & (4) Non-degenerate 2-level tree positive witness + separating counter-witness for `h ⊗ h`\n    (∃ (K : CommRingData) (R : DeformationRetract K) (τ : LevelledTree K R.A 1 1),\n      ¬ OpEq (pInftyTree R τ) zeroOp ∧\n      ¬ OpEq\n        (addOp\n          (compOp (addOp (whiskerLeftOp R.A.d) (whiskerRightOdd R.A.deg R.A.d))\n                  (naiveDiagOp R.A.deg R.h))\n          (compOp (naiveDiagOp R.A.deg R.h)\n                  (addOp (whiskerLeftOp R.A.d) (whiskerRightOdd R.A.deg R.A.d))))\n        (addOp idOp (negOp (tensorEvenOp (compOp R.i R.p) (compOp R.i R.p)))))",
+  "solution": {
+    "problem_id": "mo-480592",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242146",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:59:24.00979+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:01:47Z"
+}

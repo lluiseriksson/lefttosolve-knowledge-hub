@@ -1,0 +1,37 @@
+{
+  "id": "mo-89866",
+  "title": "Is it overkill to invoke Kirszbraun theorem to prove the following fact ?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/89866",
+  "module": "OMAStatements.S_mo_89866",
+  "file": "statements/mo-89866.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-89866.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a small enough convex triangle $(abc)$ in a (smooth or Alexandrov) surface $(X,d)$ of curvature greater than $-1$, let $(\\overline{abc})$ be its comparison triangle in $\\mathbb{H}^2$. Then there exist a $1$-Lipschitz map $\\varphi$ from the interior of $(abc)$ to the interior of $(\\overline{abc})$.\n\nUsing Kirszbraun theorem (for Alexandrov spaces, as stated by Lang and Schroeder or Alexander, Kapovitch and Petrunin) this is simple. Just identify the sides of $(abc)$ and $(\\overline{abc})$ in the usual way, this map is $1$-Lipschitz because of the curvature bound and we can apply Kirszbraun theorem to extend it to the interior of the triangle.\n\nI was wondering if one could explicitly build $\\varphi$ in this specific case.",
+  "lean": "theorem main :\n    ∀ (X : Type u) [MetricSpace X], HasCurvatureGeNegOne X →\n      ∀ (a b c : X) (γab γbc γca : ℝ → X),\n        IsGeodesicSegment a b γab →\n        IsGeodesicSegment b c γbc →\n        IsGeodesicSegment c a γca →\n        ∀ (a' b' c' : H2),\n          h2Dist a' b' = dist a b →\n          h2Dist b' c' = dist b c →\n          h2Dist c' a' = dist c a →\n          ∃ φ : X → H2,\n            (∀ x y : X, h2Dist (φ x) (φ y) ≤ dist x y) ∧\n            (∀ x : X, φ x ∈ h2Triangle a' b' c') ∧\n            (∀ t ∈ Set.Icc 0 (dist a b), φ (γab t) = h2Geodesic a' b' t) ∧\n            (∀ t ∈ Set.Icc 0 (dist b c), φ (γbc t) = h2Geodesic b' c' t) ∧\n            (∀ t ∈ Set.Icc 0 (dist c a), φ (γca t) = h2Geodesic c' a' t)",
+  "solution": {
+    "problem_id": "mo-89866",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241976",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:46:47.68105+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:02:30Z"
+}

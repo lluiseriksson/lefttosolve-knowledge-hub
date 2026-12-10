@@ -1,0 +1,36 @@
+{
+  "id": "mo-469786",
+  "title": "The tautness property and the continuity property of cohomology theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/469786",
+  "module": "OMAStatements.S_mo_469786",
+  "file": "statements/mo-469786.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-469786.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H^{\\ast }$ denote the Čech cohomology or Alexander-Spanier\ncohomology.\n\nDefinition: (Tautness property of cohomology) Let $X$ be a\nparacompact Hausdorff space and $A$ be a closed subspace of $X$. If $H^{\\ast\n}\\left( A\\right) =\\underrightarrow{\\lim }_{U\\supset A}H^{\\ast }\\left(\nU\\right) $, then $A$ is said to be tautly imbedded in $X$. Here $U$ runs\nover the neighborhoods of $A$ in $X$. If $A$ is tautly imbedded in $X$ for every closed subspace $A$, then the cohomology $H^*$ is said to be provide the tautness property.\n\nDefinition: (Continuity property of cohomology) Let $\\left\\{\nX_{i}:i\\in I\\right\\} $ be an inverse system of paracompact Hausdorff spaces\nand $X=\\underleftarrow{\\lim }X_{i}$. If $H^{\\ast }\\left( X\\right) =%\n\\underrightarrow{\\lim }H^{\\ast }\\left( X_{i}\\right) $, then $H^{\\ast }$ is\nsaid to provide the continuity property.\n\nIn most places, it uses the continuity property instead of the tautness\nproperty. My question is that are these two concepts equivalent?\n\nEdit: Capel [1] showed that tautness and continuity are equivalent for the Čech cohomology on compact pairs.\n\n[1] C. E. Capel. Inverse limit spaces.Duke Math. J. 21(2): 233-245 (June 1954) …",
+  "lean": "theorem main :\n    -- (1) Continuity implies Tautness for regular closed subspaces\n    (∀ (X : TopSpace) (A : X.Carrier → Prop), RegularClosed X A →\n      Nonempty (Homeo (subspaceTop X A) (invLimitTop (closedNbhdSystem X A))) ∧\n      (∀ (F : ContraFunctor),\n        IsContinuousAt F (closedNbhdSystem X A) → IsTautAt F X A)) ∧\n    -- (2) Mutual cofinality induces a bijection on direct limits\n    (∀ (S T : DirSystem), CofinalComparison S T → Nonempty (DirectLimit S ≃ DirectLimit T)) ∧\n    -- (3) H⁰(-; ℤ) is unconditionally taut-injective and taut under fiber separation\n    (∀ (X : TopSpace) (A : X.Carrier → Prop),\n      Function.Injective (tautnessMap h0Functor X A) ∧\n      (FiberSeparable X A → IsTautAt h0Functor X A)) ∧\n    -- (4) Non-degenerate counterexample: H⁰(-; ℤ) is taut on every discrete tail space, yet not continuous\n    ((∀ (n : tailInvSystem.dir.Idx) (A : (tailInvSystem.space n).Carrier → Prop),\n        IsTautAt h0Functor (tailInvSystem.space n) A) ∧\n     ((invLimitTop tailInvSystem).Carrier → False) ∧\n     (∃ u v : DirectLimit (applyFunctor h0Functor tailInvSystem), u ≠ v) ∧\n     ¬ IsContinuousAt h0Functor tailInvSystem) ∧\n    -- (5) Non-degenerate positive witness: H⁰(-; ℤ) is continuous and non-trivial on Fin 2 constant system\n    (IsContinuousAt h0Functor constFin2InvSystem ∧\n      ∃ u v : DirectLimit (applyFunctor h0Functor constFin2InvSystem), u ≠ v)",
+  "solution": {
+    "problem_id": "mo-469786",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242144",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T11:59:23.026977+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:02:20Z"
+}

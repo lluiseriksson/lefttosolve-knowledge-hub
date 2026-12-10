@@ -1,0 +1,36 @@
+{
+  "id": "mo-282234",
+  "title": "Herding sheep in a polygon",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/282234",
+  "module": "OMAStatements.S_mo_282234",
+  "file": "statements/mo-282234.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282234.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Imagine sheep fill a simple (simply connected) polygon $P$, except\nat one vertex $x$ there is no sheep.\nOne convex vertex $g$ of $P$ is a gate through which the sheep should pass.\nA herding dog sits at a vertex $x$ and barks.\nEvery sheep point $s$ moves along a radial line from $x$, until\n$s$ hits the boundary $\\partial P$.\nThen, if the forward vector $v$ from $s$ along $\\partial P$ has a strictly\npositive projection on the vector $xs$, then $s$ moves forward along $v$.\nIf the projection is zero or negative, $s$ is stuck.\n\nThe example below shows a polygon $P$ that is not entirely cleared\nfrom $x$, because the ray $xa$ is orthogonal to the edge $e$ incident to $g$,\nand the sheep above that ray are all stuck. (The barking penetrates\nthe fence $\\partial P$.)\nSo we could say that $P,g$ is not $1$-herdable from $x$. \n\nHowever, after the sheep have been cleared from $x$, the dog can walk along\nthe cleared boundary to $x'$, which then clears the remaining sheep because\nthe angle formed by $x' b$ with $e$ is obtuse.\nSo we could say $P,g$ is $2$-herdable from $x$.\n\nI am interested in characterizing the shapes of $P$ that are herdable\nfrom some $x$, $k$-herdable for any $k$.\nFor $k=1$, it …",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (v : Fin n → ℝ × ℝ), IsConvexPolygon v →\n      ((∃ (g x₀ : Fin n) (k : ℕ), IsKHerdable v g x₀ k) ↔ nonObtuseCount v ≤ 2) ∧\n      (nonObtuseCount v ≤ 2 →\n        ∃ (g x₀ : Fin n) (k : ℕ), k ≤ n - 2 ∧ IsKHerdable v g x₀ k)) ∧\n    (∀ (n : ℕ) (v : Fin n → ℝ × ℝ), IsConvexPolygon v →\n      ∀ g x₀ : Fin n, x₀ ≠ g →\n        (IsKHerdable v g x₀ 1 ↔\n          ∀ i : Fin n, i ≠ x₀ → i ≠ g →\n            0 < dot2 (v i - v x₀) (v (towardGate g x₀ i) - v i))) ∧\n    (∀ n : ℕ, 5 ≤ n →\n      IsConvexPolygon (regularPolygon n) ∧\n      nonObtuseCount (regularPolygon n) = 0 ∧\n      ∀ g x₀ : Fin n, ¬ IsKHerdable (regularPolygon n) g x₀ 1)",
+  "solution": {
+    "problem_id": "mo-282234",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242016",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:46:46.507853+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:02:35Z"
+}

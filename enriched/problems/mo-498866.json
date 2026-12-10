@@ -1,0 +1,36 @@
+{
+  "id": "mo-498866",
+  "title": "Using spectral sequences to prove the Mayer Vietoris sequence on local cohomology is exact",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/498866",
+  "module": "OMAStatements.S_mo_498866",
+  "file": "statements/mo-498866.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498866.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In \"On Some Local Cohomology Modules\" by Lyubeznik, specifically Theorem 2.1, he gives a spectral sequence and writes \"It is not hard to see that if n = 2, i.e. there are just two ideals, $I_1$ and $I_2$, the Mayer-Vietoris spectral sequence becomes the standard Mayer-Vietoris long exact sequence. \"\n\nI assume the standard Mayer-Vietoris long exact sequence is:\n$$ \\dots \\to H^{q-1}_{I_1 \\cap I_2}(M) \\to H^{q}_{I_1 +I_2}(M) \\to H^q_{I_1}(M) \\oplus H^q_{I_2}(M) \\to H^q_{I_1 \\cap I_2}(M) \\to \\dots $$\n\nHowever, I am not seeing it!\n\nI am just learning spectral sequences, using Ravi Vakil's \"The Rising Sea\" as a reference. As far as I can figure, here's what's happening in Lyubeznik's paper.\n\nLet $A$ be a commutative ring, let $I_1$ and $I_2$ be ideals in $A$, let $M$ be an $A$-module, and let $0 \\to M \\to E^0 \\to E^1 \\to \\dots $ be an injective resolution of $M$. We will create a double complex $E^{p,q}$, where $E^{-1,q}$ is the module $\\Gamma_{I_1+I_2}(\\Gamma_{I_1 \\cap I_2}(E^q))$ and $E^{0,q}$ is the module $\\Gamma_{I_1}(\\Gamma_{I_1+I_2}(E^q)) \\oplus \\Gamma_{I_2}(\\Gamma_{I_1 \\cap I_2}(E^q))$:\n\nThe horizontal maps are inclusion up to a sign, and the vertical maps are the restrictions …",
+  "lean": "theorem main :\n    -- (1) Horizontal-first collapse: H^n(Tot•) → H^n(C•) is bijective\n    (∀ {A B C : CochainComplex} (ses : ShortExactComplex A B C) (n : Int),\n      ∃ (p : Cohom (totComplex ses) n → Cohom C n),\n        (∀ x : Cocycle (totComplex ses) n, p (Quot.mk _ x) = Quot.mk _ (cocycleMap (totToC ses) n x)) ∧\n        Function.Bijective p) ∧\n    -- (2) Vertical-first 2-column filtration / Mayer–Vietoris long exact sequence\n    --     H^n(A) —Hf→ H^n(B) —j→ H^n(Tot) —q→ H^{n+1}(A) —Hf→ H^{n+1}(B),\n    --     with the horizontal-first bijection p : H^n(Tot) ≃ H^n(C) satisfying p ∘ j = Hg\n    (∀ {A B C : CochainComplex} (ses : ShortExactComplex A B C),\n      ∃ (Hf : ∀ n, Cohom A n → Cohom B n)\n        (Hg : ∀ n, Cohom B n → Cohom C n)\n        (j : ∀ n, Cohom B n → Cohom (totComplex ses) n)\n        (q : ∀ n, Cohom (totComplex ses) n → Cohom A (n + 1))\n        (p : ∀ n, Cohom (totComplex ses) n → Cohom C n),\n        (∀ n, Function.Bijective (p n)) ∧\n        (∀ n (x : Cocycle A n), Hf n (Quot.mk _ x) = Quot.mk _ (cocycleMap ses.f n x)) ∧\n        (∀ n (y : Cocycle B n), Hg n (Quot.mk _ y) = Quot.mk _ (cocycleMap ses.g n y)) ∧\n        (∀ n b, p n (j n b) = Hg n b) ∧\n        (∀ n b, j n b = cohomZero (totComplex ses) n ↔ ∃ a, Hf n a = b) ∧\n        (∀ n t, q n t = cohomZero A (n + 1) ↔ ∃ b, j n b = t) ∧\n        (∀ n a, Hf (n + 1) a = cohomZero B (n + 1) ↔ ∃ t, q n t = a)) ∧\n    -- (3) Torsion functor absorption & intersection identities\n    (∀ (R : CommRingStruct) (I₁ I₂ : Ideal R) (E : RModule R),\n      (∀ x : (gammaMod (idealInter I₁ I₂) E).Carrier,\n        InGamma I₁ (gammaMod (idealInter I₁ I₂) E) x ↔ InGamma I₁ E x.1) ∧\n      (∀ x : (gammaMod (idealInter I₁ I₂) E).Carrier,\n        InGamma (idealSum I₁ I₂) (gammaMod (idealInter I₁ I₂) E) x ↔ InGamma (idealSum I₁ I₂) E x.1) ∧\n      (∀ x : E.Carrier, InGamma (idealSum I₁ I₂) E x ↔ InGamma I₁ E x ∧ InGamma I₂ E x)) ∧\n    -- (4) Non-degenerate witness with E_∞^{vert,-1,1} = ker(H^1(f)) ≠ 0\n    (∃ (ses : ShortExactComplex witA witB witC) (a : Cohom witA 1) (c : Cohom witC 0),\n      a ≠ cohomZero witA 1 ∧\n      c ≠ cohomZero witC 0 ∧\n      (∀ b : Cohom witB 1, b = cohomZero witB 1)) ∧\n    -- (5) Non-degenerate torsion witness on ℤ/6ℤ\n    (InGamma (multIdeal 2) zMod6 ⟨3, by omega⟩ ∧\n      InGamma (multIdeal 3) zMod6 ⟨2, by omega⟩ ∧\n      (∀ x : zMod6.Carrier,\n        InGamma (idealSum (multIdeal 2) (multIdeal 3)) zMod6 x ↔ x = zMod6.zero))",
+  "solution": {
+    "problem_id": "mo-498866",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242151",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T11:59:23.217505+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:01:26Z"
+}

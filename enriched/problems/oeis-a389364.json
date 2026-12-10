@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a389364",
+  "title": "A389364: Harshad numbers h (terms of A005349) such that A389235(h) + 2 = A055642(h) and A385105(h) is a 2 digit number with digit sum 10.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 30,
+  "ref": "https://oeis.org/A389364",
+  "module": "OMAStatements.S_oeis_a389364",
+  "file": "statements/oeis-a389364.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a389364.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: 9723402 and 74401740 are the last terms with really new digits not seen before in the sequence. Onward trivial terms are only previous terms multiplied by 10^x (See links for not trivial terms).",
+  "lean": "theorem main :\n    Primitive 9723402 ∧ Primitive 74401740 ∧\n    (∀ h, Primitive h ↔ h∈origins) ∧\n    (∀ h, Qualifies h ↔ ∃ a ∈ origins, ∃ e : ℕ, h=a*10^e) ∧\n    (∀ h, Primitive h → h ≤ 9723402 ∨ h=74401740) ∧\n    origins.length=179",
+  "solution": {
+    "problem_id": "oeis-a389364",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242105",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-10T11:55:20.86313+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:01:59Z"
+}

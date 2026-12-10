@@ -1,0 +1,37 @@
+{
+  "id": "mo-455752",
+  "title": "Sequential colimit of iterated quotients of Cauchy sequences",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/455752",
+  "module": "OMAStatements.S_mo_455752",
+  "file": "statements/mo-455752.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-455752.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We work in constructive mathematics.\n\nThe sets and functions in the foundations form a Grothendieck topos, which means that all colimits exist, and in particular, that all sequential colimits exist. Given a sequence of sets $A_n$ and a sequence of functions $f_n:A_n \\to A_{n + 1}$, the sequential colimit of the diagram\n\n$$A_0 \\overset{f_0}\\to A_1 \\overset{f_1}\\to A_2 \\overset{f_2}\\to \\ldots$$\n\nis the set $A_\\infty$ with a sequence of functions $i_n:A_n \\to A_\\infty$ where $i_{n + 1}(f_{n}(e)) = i_{n}(e)$ for all elements $e \\in A_n$, such that for any other set $B$ and sequence of functions $j_n:A_n \\to B$ where $j_{n + 1}(f_{n}(e)) = j_{n}(e)$ for all elements $e \\in A_n$, there is a unique function $u_B:A_\\infty \\to B$ such that for all natural numbers $n$ and for all elemenets $e \\in A_n$, $u_B(i_n(e)) = j_n(e)$.\n\nLet $F$ be an Archimedean ordered field. $F$ is Cauchy complete if every Cauchy sequence in $F$ converges.\n\nNow, let us begin with the set of rational numbers $\\mathbb{Q}$. By taking the quotient set of equivalent Cauchy sequences of rational numbers, one gets the Cauchy real numbers $\\mathbb{R}_C$ with a unique injective field homomorphism $\\mathbb{Q} \\hookrightarrow …",
+  "lean": "theorem main :\n    (∀ (A : Nat → Type) (f : ∀ n, A n → A (n + 1)) (B : Type) (j : ∀ n, A n → B),\n        (∀ n e, j (n + 1) (f n e) = j n e) →\n        ∃ u : SeqColimit A f → B,\n          (∀ n e, u (seqInj n e) = j n e) ∧\n          (∀ u' : SeqColimit A f → B, (∀ n e, u' (seqInj n e) = j n e) → u' = u)) ∧\n    (∀ (F : TypeFunctor),\n        SeqColimPreservation F →\n        ∃ (alg : FAlgebra F),\n          alg.carrier = InitialIterColimit F ∧\n          Function.Bijective alg.alg ∧\n          ∀ (B : FAlgebra F),\n            ∃ h : alg.carrier → B.carrier,\n              (∀ y : F.obj alg.carrier, h (alg.alg y) = B.alg (F.map h y)) ∧\n              (∀ h' : alg.carrier → B.carrier,\n                (∀ y : F.obj alg.carrier, h' (alg.alg y) = B.alg (F.map h' y)) →\n                h' = h)) ∧\n    Nonempty (SeqColimPreservation optionFunctor) ∧\n    ¬ Function.Surjective dyadicQuotCauchyComparison",
+  "solution": {
+    "problem_id": "mo-455752",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242141",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T11:59:24.395997+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:01:45Z"
+}

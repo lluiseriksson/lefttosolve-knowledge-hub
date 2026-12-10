@@ -1,0 +1,36 @@
+{
+  "id": "mo-39048",
+  "title": "Second cohomology group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/39048",
+  "module": "OMAStatements.S_mo_39048",
+  "file": "statements/mo-39048.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-39048.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Dear Forum,\n\nLet A be an associative division algebra (i.e. a skew field), G a subgroup of the multiplicative group of A and E an extension of the additive group A+ of A by G such that G acts on A+ by multiplication in A. Is it true that E always splits? In other words is H^(G,A)=0? Best wishes, V.D. Mazurov",
+  "lean": "theorem main :\n    ∀ (A : Type u) [DivisionRing A] (G : Subgroup Aˣ)\n      (E : Type v) [Group E] (S : GroupExtension (Multiplicative A) E G),\n      (∀ (e : E) (a : A),\n        e * S.inl (Multiplicative.ofAdd a) * e⁻¹ =\n          S.inl (Multiplicative.ofAdd (((S.rightHom e : Aˣ) : A) * a))) →\n      Nonempty S.Splitting",
+  "solution": {
+    "problem_id": "mo-39048",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242126",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:59:23.358508+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:01:24Z"
+}

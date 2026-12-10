@@ -1,0 +1,36 @@
+{
+  "id": "mo-380141",
+  "title": "A formal theory of strength",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/380141",
+  "module": "OMAStatements.S_mo_380141",
+  "file": "statements/mo-380141.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-380141.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\cal K$ be a 2-category with products, and $A$ a pseudomonoid in $\\cal K$: this means that there are multiplication and unit 1-cells $\\otimes : A \\times A \\to A$ and $e : 1 \\to A$ such that associativity and unit hold.\n\nOne says that a endocell with strength is a endo-1-cell $t :A \\to A$ of $\\cal K$, endowed with a 2-cell $\\tau : \\otimes\\circ (1\\times t) \\Rightarrow t\\circ\\otimes $\n$$\\require{AMScd}\n\\begin{CD}\nA \\times A @>1\\times t>> A\\times A \\\\\n@V\\otimes VV \\tau @VV\\otimes V \\\\ \nA @>>t> A\n\\end{CD}\n$$ such that the equalities between diagrams of 2-cells\n$$\n\\begin{CD}\nA \\times 1@>1\\times e>> A\\times A @>>> A\\times A\\\\\n@|@VVV\\tau @VVV \\\\\nA\\times 1 @>>\\sim>A@>>>A\n\\end{CD} =\\quad\n\\begin{CD}\nA @>e\\times t>> A\\times A \\\\ \n@VtVV @VV\\otimes V\\\\\nA @= A\n\\end{CD}\n$$\n$$\n\\begin{CD}\nA\\times A\\times A @>>> A\\times A \\\\\n@VVV \\alpha @VVV \\\\\nA\\times A @>>> A\\\\\n@VVV\\tau @VVV\\\\\nA\\times A @>>> A\n\\end{CD}\n=\\quad\n\\begin{CD}\nA\\times A\\times A @>>> A\\times A\\times A @>>> A\\times A \\\\\n@VVV 1\\times t @VVV \\alpha @VVV\\\\\nA\\times A @>>> A\\times A @>>> A \\\\\n@VVV\\tau @VVV\\\\\nA @>>> A @. \n\\end{CD}\n$$\nall hold ($\\alpha$ is the associator of $\\otimes$). Evidently, if $\\cal K$ is the 2-category of categories …",
+  "lean": "theorem main :\n    -- (1a) Identity strength is a valid strength\n    (∀ (K : TwoCatWithProd) (A : PseudoMonoid K),\n      IsStrength A (K.id₁ A.carrier) (idStrength A)) ∧\n    -- (1b) Composition of strong endocells is a strong endocell\n    (∀ (K : TwoCatWithProd) (A : PseudoMonoid K) (S T : StrongEndo A),\n      IsStrength A (K.comp₁ S.t T.t) (compStrength A S.τ T.τ)) ∧\n    -- (1c) Strong 2-cells are closed under identity and vertical composition\n    (∀ (K : TwoCatWithProd) (A : PseudoMonoid K) (S T U : StrongEndo A),\n      (∃ idS : StrongCell₂ S S, idS.cell = K.id₂ S.t) ∧\n      (∀ (β : StrongCell₂ T U) (α : StrongCell₂ S T),\n        ∃ γ : StrongCell₂ S U, γ.cell = K.vcomp β.cell α.cell)) ∧\n    -- (2) Formal characterization: strong monads ≃ monoids in strong endocells\n    (∀ (K : TwoCatWithProd) (A : PseudoMonoid K),\n      Nonempty (StrongMonad A ≃ MonoidInStr A)) ∧\n    -- (3a) Positive witness: identity monad on orbBoolMon with orbTauParam false is a strong monad\n    (∃ M : StrongMonad orbBoolMon, M.t = SmallCat2.id₁ orbBoolCat) ∧\n    -- (3b) Non-uniqueness of strength & separation: orbTauParam true ≠ orbTauParam false is a\n    --      valid strength on id that fails the strong-monad unit law for id₂\n    (IsStrength orbBoolMon (SmallCat2.id₁ orbBoolCat) (orbTauParam true) ∧\n     orbTauParam true ≠ orbTauParam false ∧\n     SmallCat2.vcomp (SmallCat2.hcomp (SmallCat2.id₂ (SmallCat2.id₁ orbBoolCat)) (SmallCat2.id₂ orbBoolMon.mul)) (idStrength orbBoolMon) ≠\n       SmallCat2.vcomp (orbTauParam true) (SmallCat2.hcomp (SmallCat2.id₂ orbBoolMon.mul)\n         (SmallCat2.prod₂ (SmallCat2.id₂ (SmallCat2.id₁ orbBoolCat)) (SmallCat2.id₂ (SmallCat2.id₁ orbBoolCat))))) ∧\n    -- (3c) Non-triviality of strength axioms: orbTauBad is NOT a strength\n    (¬ IsStrength orbBoolMon (SmallCat2.id₁ orbBoolCat) orbTauBad) ∧\n    -- (3d) Non-existence of strength: orbConstFalse admits NO strength at all\n    (∀ τ, ¬ IsStrength orbBoolMon orbConstFalse τ)",
+  "solution": {
+    "problem_id": "mo-380141",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242083",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T11:55:21.261854+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:02:25Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-498432",
+  "title": "\"Non-Abelian\" \"extensions\" of Lie algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/498432",
+  "module": "OMAStatements.S_mo_498432",
+  "file": "statements/mo-498432.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498432.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Introduction\n\nIn traditional Lie algebra cohomology, one is able to classify extensions of a very specific type — given the following information:\n\n• Lie algebra $\\mathfrak g$\n\n• A $\\mathfrak g$-module $M$\n\nWe wish to endow $\\mathfrak g \\oplus M$ with a bracket such that it coincides with the the bracket on $\\mathfrak g$. Consider:\n$$[g+m,h+n]=[g,h]+[g,n]+[m,h]+[m,n]$$\n\nwhere $g,h\\in\\mathfrak g$ and $m,n\\in M$. We may simply the problem by assuming:\n\n• The bracket is trivial on $M$\n\nAnd further that the bracket is given by the $\\mathfrak g$-action on $M$, then the above reduces to:\n$$[g,h] + g\\cdot n - h\\cdot m $$\nWorking through the Jacobi identity, we find that it remains to study $[g,h]$, which splits into two parts:\n$$[g,h]=[g,h]_\\mathfrak g +[g,h]_M=[g,h]_\\mathfrak g +\\psi(g,h)$$\n\nThe only unknown in this setup is $\\psi$, which must be an anti-symmetric bilinear function:\n$$\\psi:\\wedge^2\\mathfrak g \\to M$$\nWhich lives in the chain group $C^2(\\mathfrak g, M)$. Finally, the Jacobiator and Lie algebra isomorphism class of the semidirect product gives us some hints at how to define the Chevalley–Eilenberg differential, and it follows from definition alone that $H^2_{CE}(\\mathfrak …",
+  "lean": "theorem main :\n    (∀ (R : CommRingData) (g m : LieAlg R),\n      Nonempty (CompatBracket g m ≃ DoubleTwistedDatum g m)) ∧\n    (∀ (R : CommRingData) (g m : LieAlg R),\n      Nonempty (NonAbExt g m ≃ NonAbCocycle g m) ∧\n      Nonempty (ExtClass g m ≃ H2Nab g m) ∧\n      ((∀ a b : m.Carrier, m.bracket a b = m.zero) →\n        ∃ e : NonAbCocycle g m ≃ CECocycle g m,\n          ∀ C₁ C₂, NonAbCocycleEquiv C₁ C₂ ↔ CECocycleEquiv (e C₁) (e C₂))) ∧\n    (∀ (R : CommRingData) (g m : LieAlg R),\n      Nonempty (SubalgCompatBracket g m ≃ MatchedPair g m)) ∧\n    (Quot.mk (@NonAbCocycleEquiv intRing abelZ2 abelZ1) heisenbergCocycle ≠\n      Quot.mk (@NonAbCocycleEquiv intRing abelZ2 abelZ1) (trivialNonAbCocycle abelZ2 abelZ1)) ∧\n    (∃ x y a,\n      aff1Z.add (curvedAffCocycle.α.toFun x (curvedAffCocycle.α.toFun y a))\n        (aff1Z.neg (curvedAffCocycle.α.toFun y (curvedAffCocycle.α.toFun x a))) ≠\n      curvedAffCocycle.α.toFun (abelZ2.bracket x y) a) ∧\n    (nontrivialMatchedPairZ.α.toFun 1 1 ≠ 0 ∧ nontrivialMatchedPairZ.β.toFun 1 1 ≠ 0) ∧\n    (¬ IsDoubleTwistedDatum obstructedRawDatum)",
+  "solution": {
+    "problem_id": "mo-498432",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242149",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T11:59:23.375521+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:01:23Z"
+}

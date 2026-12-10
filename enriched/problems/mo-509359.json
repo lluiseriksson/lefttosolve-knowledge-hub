@@ -1,0 +1,37 @@
+{
+  "id": "mo-509359",
+  "title": "Is the one-sided concentration function of a non-neg­ative integrable function absolutely continuous?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/509359",
+  "module": "OMAStatements.S_mo_509359",
+  "file": "statements/mo-509359.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509359.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $g\\in L^1_+\\!(0,1)$ define the one-sided concentration function\n$$\nQ_g(\\delta)\\;:=\\;\\sup_{0\\le x\\le 1-\\delta}\\int_x^{x+\\delta} g(t)\\,dt,\n\\qquad 0\\le \\delta\\le 1.\n$$\n\nIt is easy to check that $Q_g$ is non-decreasing and continuous.\n\nQuestion. Is $Q_g$ absolutely continuous on $[0,1]$ for every $g\\in L^1_+\\!(0,1)$?\n\nMotivation. If $f\\colon[0,1]\\to\\mathbb R$ is non-decreasing and absolutely continuous, then $g=f'\\ge 0$ a.e. and\n$$\n\\omega_f(\\delta)=Q_g(\\delta),\n$$\nso an affirmative answer would show that the modulus of continuity of every monotone absolutely continuous function is itself absolutely continuous. (The full signed case, where one must handle $\\sup_{0<s\\le\\delta}\\sup_x|\\int_x^{x+s}h|$ for a sign-changing $h$, appears to be strictly harder.)\n\nWhat I can prove. An adaptive excision argument reduces the problem to a geometric packing question. Fix pairwise disjoint parameter intervals $(a_k,b_k)\\subset(0,1)$, $k=1,\\dots,n$, and let $I_k=[x_k,x_k+b_k]$ be an optimal window for $Q_g(b_k)$, i.e. $\\int_{I_k}g=Q_g(b_k)$. For each $k$, any sub-interval $J_k\\subset I_k$ of length $a_k$ satisfies\n$$\nQ_g(b_k)-Q_g(a_k)\\;\\le\\;\\int_{I_k\\setminus J_k} g,\n$$\nsimply because …",
+  "lean": "theorem main :\n    ∀ g : ℝ → ℝ, IntegrableOn g (Set.Icc 0 1) volume →\n      (∀ᵐ t ∂volume.restrict (Set.Icc 0 1), 0 ≤ g t) →\n      AbsolutelyContinuousOnInterval (concentration g) 0 1",
+  "solution": {
+    "problem_id": "mo-509359",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242115",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:55:20.714211+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:01:43Z"
+}

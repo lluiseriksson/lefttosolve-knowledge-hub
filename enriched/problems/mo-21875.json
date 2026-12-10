@@ -1,0 +1,36 @@
+{
+  "id": "mo-21875",
+  "title": "Multiplication of extreme vector",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/21875",
+  "module": "OMAStatements.S_mo_21875",
+  "file": "statements/mo-21875.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-21875.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question might be elementary and standard.\n\nStandard Notions: Let $g$ be a semisimple Lie algebra. Let $\\pi=({\\alpha_{1},....\\alpha_{n}})$\nbe simple roots\n\n$P^{+}(\\pi)=\\Sigma\\mathbb{N}\\alpha _{i}$\n\nSuppose $\\lambda,\\nu\\in P^{+}(\\pi)$ and $e_{w\\lambda}, e_{w\\nu}$ are extreme vector. ($\\lambda,\\nu$ are highest weight and $w\\in W$, Weyl group).\n\nClaim 1: $e_{w\\lambda}\\otimes e_{w\\nu}$ is an extreme vector of weight vector $e_{w(\\lambda+\\nu)}$.(This has been done, easily follows from the definition of tensor products of representations)\n\nClaim 2: $e_{w\\lambda}\\otimes e_{w\\nu}=A^{*}e_{w(\\lambda+\\nu)}$, where $A^{*}$ is multiplicative set of invertible elements\n\nThere is a paper by A.Joseph talking about this observation. He claimed that it follows from Weyl Character formula. I think he might talk about the decomposition of tensor product of irreducible representations. However, I can not find a proof.\n\nAny comments are welcome.\n\nEdit: The paper I talked about is \"Faithfully flat embeddings for minimal primitive quotients of quantized enveloping algebras\" by Anthony Joseph. There is another paper by A.Rosenberg and V.Lunts on \"localization for quantum group\" page 138\n\nSection 2: …",
+  "lean": "theorem main :\n    -- Part 1: Claim 1 (e_{w lambda} ⊗ e_{w nu} is an extreme vector of weight w(lambda + nu))\n    (∀ (k : KField) (L : WeightLatticeData) (HIdx NIdx : Type)\n      (M1 M2 : LieWeightRep k L HIdx NIdx) (TP : LieTensorProduct M1 M2)\n      (w : L.W) (lam nu : L.P) (e1 : M1.V.Carrier) (e2 : M2.V.Carrier),\n      IsExtremeVec M1 w (L.wAct w lam) e1 →\n      IsExtremeVec M2 w (L.wAct w nu) e2 →\n      IsExtremeVec TP.T w (L.wAct w (L.add lam nu)) (TP.tens e1 e2)) ∧\n    -- Part 2: Dominance extremality & Weyl character convolution multiplicity 1\n    (∀ (L : WeightLatticeData) (w : L.W) (lam nu mu eta : L.P),\n      LeW L w mu (L.wAct w lam) →\n      LeW L w eta (L.wAct w nu) →\n      L.add mu eta = L.wAct w (L.add lam nu) →\n      mu = L.wAct w lam ∧ eta = L.wAct w nu) ∧\n    (∀ (L : WeightLatticeData) (w : L.W) (lam nu : L.P)\n      (chi1 : ExtremeCharacter L w (L.wAct w lam))\n      (chi2 : ExtremeCharacter L w (L.wAct w nu))\n      (pairs : List (L.P × L.P)),\n      (∀ p ∈ pairs, L.add p.1 p.2 = L.wAct w (L.add lam nu)) →\n      pairs.Nodup →\n      (L.wAct w lam, L.wAct w nu) ∈ pairs →\n      charConvSum chi1.mult chi2.mult pairs = 1) ∧\n    -- Part 3: Claim 2 (unique invertible scalar proportionality in 1-dim extreme weight space)\n    (∀ (k : KField) (V : KVec k) (InSpace : V.Carrier → Prop) (gen img : V.Carrier),\n      IsOneDimSpanned V InSpace gen →\n      InSpace img →\n      img ≠ V.zero →\n      ∃ c : k.Carrier, c ≠ k.zero ∧ gen = V.smul c img ∧\n        ∀ c' : k.Carrier, gen = V.smul c' img → c' = c) ∧\n    -- Part 4: Concrete sl_2(F_5) positive and negative witnesses\n    (∃ (k : KField) (V1 V2 T : Sl2Rep k)\n      (tens : V1.V.Carrier → V1.V.Carrier → T.V.Carrier)\n      (iota : V2.V.Carrier → T.V.Carrier)\n      (ep em : V1.V.Carrier) (e2p e2m : V2.V.Carrier),\n      (∀ u v, T.H (tens u v) = T.V.add (tens (V1.H u) v) (tens u (V1.H v))) ∧\n      (∀ u v, T.E (tens u v) = T.V.add (tens (V1.E u) v) (tens u (V1.E v))) ∧\n      (∀ u v, T.F (tens u v) = T.V.add (tens (V1.F u) v) (tens u (V1.F v))) ∧\n      (∀ x y, iota x = iota y → x = y) ∧\n      (∀ x, T.H (iota x) = iota (V2.H x)) ∧\n      (∀ x, T.E (iota x) = iota (V2.E x)) ∧\n      (∀ x, T.F (iota x) = iota (V2.F x)) ∧\n      sl2IsHighest V1 k.one ep ∧\n      sl2IsLowest V1 (k.neg k.one) em ∧\n      sl2IsHighest V2 (k.add k.one k.one) e2p ∧\n      sl2IsLowest V2 (k.neg (k.add k.one k.one)) e2m ∧\n      sl2IsHighest T (k.add k.one k.one) (tens ep ep) ∧\n      sl2IsLowest T (k.neg (k.add k.one k.one)) (tens em em) ∧\n      tens ep ep = iota e2p ∧\n      tens em em = iota e2m ∧\n      IsOneDimSpanned T.V (fun v => T.H v = T.V.smul (k.add k.one k.one) v) (tens ep ep) ∧\n      IsOneDimSpanned T.V (fun v => T.H v = T.V.smul (k.neg (k.add k.one k.one)) v) (tens em em) ∧\n      T.H (tens ep em) = T.V.zero ∧\n      T.E (tens ep em) ≠ T.V.zero ∧\n      T.F (tens ep em) ≠ T.V.zero ∧\n      T.H (tens em ep) = T.V.zero ∧\n      (∀ c : k.Carrier, tens ep em ≠ T.V.smul c (tens em ep)))",
+  "solution": {
+    "problem_id": "mo-21875",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242027",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T11:46:46.841174+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:02:17Z"
+}

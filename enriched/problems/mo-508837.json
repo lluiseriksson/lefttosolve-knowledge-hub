@@ -1,0 +1,36 @@
+{
+  "id": "mo-508837",
+  "title": "Some series related to $\\zeta(2n)$ II",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/508837",
+  "module": "OMAStatements.S_mo_508837",
+  "file": "statements/mo-508837.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-508837.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a continuation of the previous Question 508825.\n\nLet\n$$g(k,\\varepsilon)=\\frac{1}{(k+\\varepsilon)^2(k-\\varepsilon)^2\\binom{2 k}{k+\\varepsilon}},$$\nand\n$$G^{(n)}(k)=\\frac{\\partial^{n}}{\\partial \\varepsilon^{n}}g(k,\\varepsilon)\\biggr|_{\\varepsilon=0}.$$\nI discovered the following identities\n\n$$\\sum_{k=1}^\\infty G^{(2)}(k)=\\frac{1697}{648}\\zeta(6),\\tag{1}$$\n$$\\sum_{k=1}^\\infty G^{(4)}(k)=\\frac{105689}{1944}\\zeta(8),\\tag{2}$$\n$$\\sum_{k=1}^\\infty G^{(6)}(k)=\\frac{27326245}{11664}\\zeta(10),\\tag{3}$$\n$$\\sum_{k=1}^\\infty G^{(8)}(k)=\\frac{8996401435}{52488}\\zeta(12),\\tag{4}$$\nTherefore, we have the following conjecture\n\nConjecture 1\n$$\\sum_{k=1}^\\infty G^{(2n-4)}(k)=s_{2n}\\zeta(2n),\\tag{C}$$\nwhere\n$s_{2n}$ is a rational number and $n\\geq 2$.\n\nMy questions:\n\n• Are the identities (1)-(4) known? How can they be proven?\n\n• Does the conjecture 1 hold?\n\n• How to determine $s_{2n}$?",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n →\n    ∃ s : ℚ,\n      HasSum (fun k : ℕ => iteratedDeriv (2 * n - 4) (g ((k : ℝ) + 1)) 0)\n        ((s : ℝ) * (riemannZeta (2 * (n : ℂ))).re)",
+  "solution": {
+    "problem_id": "mo-508837",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242007",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T11:46:48.070899+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:02:04Z"
+}

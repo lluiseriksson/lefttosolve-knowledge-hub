@@ -1,0 +1,37 @@
+{
+  "id": "mo-296456",
+  "title": "Lyndon words and Hall basis",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/296456",
+  "module": "OMAStatements.S_mo_296456",
+  "file": "statements/mo-296456.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-296456.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for an algorithm to produce Hall basis from Lyndon words. First I will recall the definition of the Hall set following Serre's presentation. \n\nLet $X$ be a finite set and let $M(X)$ be the free Magma on $X$. Length of any word in $M(X)$ is denoted by $\\ell(w)$ and let $M^n(X)$ denote the set of elements of $M(X)$ of length $n$. A Hall set relative to $X$ is a totally ordered subset $H$ of $M(X)$ satisfying the following conditions:\n\n• If $u \\in H$, $v\\in H$ and $\\ell(u) < \\ell(v)$, then $u < v$ in the total order.\n\n• $X \\subseteq H$ and $H \\cap M^2(X)$ consists of the products $[x, y]$ with $x, y$ in $X$ and $x < y$.\n\n• An element $w$ of $M(X)$ of length $\\geq 3$ belongs to $H$ if and only if it is of the form $[a, [b, c]]$ with $a, b, c$ in $H$, $[b, c] \\in H$, $b \\leq a < [b, c]$ and $b < c$.\n\nOne can show that $H$ is a basis for the free Lie algebra on $X$. For instance:\n$$1,\\, 2,\\, [1,2],\\, [1,[1,2]],\\, [2,[1,2]]$$\nare elements of the Hall basis of length at most $3$. One can obtain another basis for a free algebra using bracketing Lyndon words. For instance \n$$[1,1,1,2,2]$$ is a Lyndon word and its bracketing produces the following element in the free Lie algebra …",
+  "lean": "theorem main :\n    (∀ (k : Nat) (H : GenHallSet (Fin k)),\n      ∃ e : { h : Magma (Fin k) // H.mem h } ≃ { w : List (Fin k) // IsLyndon w },\n        ∀ h : { h : Magma (Fin k) // H.mem h },\n          Conjugate h.val.foliage (e h).val ∧\n          h.val.len = (e h).val.length ∧\n          ∀ a : Fin k, h.val.foliage.count a = (e h).val.count a) ∧\n    (∀ k : Nat,\n      ∃ H : SerreHallSet (Fin k),\n        (∀ t, H.mem t ↔ serreHallMem t = true) ∧\n        (∀ u v, H.lt u v ↔ magmaLt u v = true)) ∧\n    (∀ (k : Nat) (H : SerreHallSet (Fin k)) (w : Magma (Fin k)),\n      3 ≤ w.len →\n      (H.mem w ↔\n        ∃ a b c : Magma (Fin k),\n          w = Magma.node a (Magma.node b c) ∧\n          H.mem a ∧ H.mem b ∧ H.mem c ∧ H.mem (Magma.node b c) ∧\n          (b = a ∨ H.lt b a) ∧ H.lt a (Magma.node b c) ∧ H.lt b c)) ∧\n    (IsLyndon lyndonWord5 ∧\n      lyndonTree lyndonWord5 = lyndonTree5 ∧\n      lyndonTree5.foliage = lyndonWord5 ∧\n      ∀ H : SerreHallSet (Fin 2), ¬ H.mem lyndonTree5) ∧\n    ((∀ t : Magma (Fin 2), t.len ≤ 3 →\n        (serreHallMem t = true ↔ t ∈ serreHallLenLe3)) ∧\n      serreHallMem serreHallTree5 = true ∧\n      serreHallTree5.len = 5 ∧\n      Conjugate serreHallTree5.foliage lyndonWord5)",
+  "solution": {
+    "problem_id": "mo-296456",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242044",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:55:21.099247+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:01:56Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-118659",
+  "title": "Compatibility between strength and costrength of a monoidal monad",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/118659",
+  "module": "OMAStatements.S_mo_118659",
+  "file": "statements/mo-118659.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-118659.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a closed monoidal category, and let $T : C \\to C$ be a monad on the underlying category. Let $\\sigma$ be a tensorial strength of $T$ and let $\\sigma'$ be a cotensorial strength of $T$. A good reference for these notions is the paper Logical relations for monadic types by J. Goubault-Larrecq, S. Lasota, D. Nowak. It is well-known that $\\sigma$ corresponds to a natural transformation\n\n$\\tau_{A,B} : \\underline{\\hom}(A,B) \\to \\underline{\\hom}(T(A),T(B))),$\n\nmaking $T$ a $C$-functor (at least in the case that $C$ is symmetric, see the early papers by Anders Kock). My first question is: Is it also known and written down somewhere that $\\sigma'$ corresponds $1:1$ to a natural transformation \n\n$\\tau'_{A,B} : T(\\underline{\\hom}(A,B)) \\to \\underline{\\hom}(A,T(B)),$\n\nsuch that two certain diagrams commute? In the introduction of Kock's paper Strong functors and monoidal monads this is mentioned without proof.\n\nRecall that $\\sigma$ and $\\sigma'$ are called compatible (so that $T$ becomes a monoidal monad) if the following diagrams commute.\n\n$$\\begin{matrix} A \\otimes T(B) \\otimes C & \\xrightarrow{\\sigma} & T(A \\otimes B) \\otimes C \\\\\\\\\n\\sigma' \\downarrow ~ & & ~ \\downarrow \\sigma' …",
+  "lean": "theorem main :\n    (∀ (C : ClosedMonoidalCat) (T : MonadOn C),\n      Nonempty (TensorialStrength T ≃ KockEnrichment T)) ∧\n    (∀ (C : ClosedMonoidalCat) (T : MonadOn C),\n      Nonempty (CotensorialStrength T ≃ CotensorialMate T)) ∧\n    (∀ (C : ClosedMonoidalCat) (T : MonadOn C)\n      (S : TensorialStrength T) (S' : CotensorialStrength T),\n      (CompatDiamond S S' ↔ MateDiamond (strengthToTau S) (costrengthToTau' S')) ∧\n      (CompatHeart S S' ↔ MateHeart (strengthToTau S) (costrengthToTau' S') S')) ∧\n    ((CompatDiamond (writerStrength z2Monoid) (writerCostrength z2Monoid) ∧\n      CompatHeart (writerStrength z2Monoid) (writerCostrength z2Monoid)) ∧\n     (CompatHeart (writerStrength leftZeroMonoid) (writerCostrength leftZeroMonoid) ∧\n      ¬ CompatDiamond (writerStrength leftZeroMonoid) (writerCostrength leftZeroMonoid)) ∧\n     ¬ CompatHeart gradedPhiStrength gradedPsiCostrength)",
+  "solution": {
+    "problem_id": "mo-118659",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242033",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:46:47.008862+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:02:15Z"
+}

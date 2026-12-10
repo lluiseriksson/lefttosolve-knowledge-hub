@@ -1,0 +1,37 @@
+{
+  "id": "mo-354628",
+  "title": "Direct image and infinite suspension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/354628",
+  "module": "OMAStatements.S_mo_354628",
+  "file": "statements/mo-354628.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354628.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a basic doubt regarding infinite suspension functor and the direct image. I write it for schemes but I guess it works the same for the topological setting so I welcome answers also from the topological setting. Let $f\\colon Y\\to X$ be a morphism of schemes, then we have direct image functors\n$$\nf_*\\colon \\mathbf{H}_\\bullet(Y)\\longrightarrow \\mathbf{H}_\\bullet (X) \\ \\ \\mbox{ and } \\ \\ f_*\\colon \\mathbf{SH}(Y) \\longrightarrow \\mathbf{SH}(X).\n$$\nLet $\\Sigma^\\infty\\colon \\mathbf{H}_\\bullet(Y)\\longrightarrow \\mathbf{SH}(Y) $ be the infinite suspension functor. \n\n Question: Are there conditions so that $\\Sigma^\\infty f_*$ equals $f_*\\Sigma^\\infty$? That is to say, are there conditions so that diagram \n $\\require{AMScd}$\n $$ \n\\begin{CD}\n\\mathbf{H}_\\bullet(Y)@>\\Sigma^\\infty >>\\mathbf{SH}(Y)\\\\\n@Vf_* VV@VVf_*V\\\\\n\\mathbf{H}_\\bullet(X)@>\\Sigma^\\infty>>\n\\mathbf{SH}(X)\n\\end{CD}\n$$\n commutes?\n\nI think that no. By abstract nonsense there is a natural transformation $\\Sigma^\\infty f_* \\longrightarrow f_*\\Sigma^\\infty$ (cf. map 1.2.5.1 from here) but I fail to produce an example that allows me to have some intuition on this, even assuming $f$ to be smooth. On the classic theory of sheaves in …",
+  "lean": "theorem main :\n    -- (1) Naturality of the canonical Beck–Chevalley mate β : Σ^∞_X ∘ f_*^H ⇒ f_*^S ∘ Σ^∞_Y\n    (∀ {HX HY SX SY : Cat} (sq : DirectImageSuspensionSquare HX HY SX SY)\n       {E E' : HY.Obj} (g : HY.Hom E E'),\n      SX.comp (sq.suspX.map (sq.fPushH.map g)) (directImageMate sq E') =\n      SX.comp (directImageMate sq E) (sq.fPushS.map (sq.suspY.map g))) ∧\n    -- (2) Positive criterion: adjoint equivalences force β_E to be an isomorphism\n    (∀ {HX HY SX SY : Cat} (sq : DirectImageSuspensionSquare HX HY SX SY),\n      IsAdjointEquiv sq.adjH → IsAdjointEquiv sq.adjS →\n      ∀ (E : HY.Obj), IsIso (directImageMate sq E)) ∧\n    -- (3) Smooth finite étale model f : pt ⊔ pt → pt with both positive and negative witnesses\n    (∃ sq : DirectImageSuspensionSquare PtdSetCat (ProdCat PtdSetCat) SupLatCat (ProdCat SupLatCat),\n      sq.fPullH = diagFunctor PtdSetCat ∧\n      sq.fPushH = ptdProdFunctor ∧\n      sq.fPullS = diagFunctor SupLatCat ∧\n      sq.fPushS = supLatProdFunctor ∧\n      -- (3a) Positive witness: β_{(A, 1)} is an isomorphism for every pointed set A\n      (∀ A : PtdSet, IsIso (directImageMate sq (A, PtdUnit))) ∧\n      -- (3b) Negative witness: β_{(S^0, S^0)} is NOT an isomorphism\n      (¬ IsIso (directImageMate sq (PtdS0, PtdS0))))",
+  "solution": {
+    "problem_id": "mo-354628",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242030",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:46:47.589208+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:02:11Z"
+}

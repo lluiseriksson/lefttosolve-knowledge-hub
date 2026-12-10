@@ -1,0 +1,37 @@
+{
+  "id": "mo-88992",
+  "title": "Slodowy slices for two-block nilpotents",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/88992",
+  "module": "OMAStatements.S_mo_88992",
+  "file": "statements/mo-88992.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-88992.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is about an isomorphism between two varieties of the form discussed in this thread; it is also related to an earlier question of mine.\n\nLet $z_n$ be the standard nilpotent of type $(n,n)$. For $1 \\leq k \\leq 2n-1$, let $P_k$ be the parabolic subgroup of $GL(2n)$ stabilizing a flag of the form $(0 \\subset V_1 \\subset \\cdots \\subset \\widehat{V_k} \\subset \\cdots \\subset V_{2n}=V)$. Let $S_n$ denote the Slodowy slice to $z_n$, and let $\\pi_k: T^* G/P_k \\rightarrow \\mathfrak{gl}_{2n}$ be the natural projection. Consider also the Borel $B \\subset GL(2n)$, and the Springer map $\\pi: T^*G/B \\rightarrow \\mathfrak{gl}_{2n}$. Then my question is: Why is $\\pi_k^{-1}(S_{n}) \\simeq \\pi^{-1}(S_{n-1})?$\n\nThis claim is made on page 10 (immediately after the proof of Lemma $5$) in this paper. I understand why $\\pi_k^{-1}(z_n) \\simeq \\pi^{-1}(z_{n-1})$ (this is the Lemma $5$ I just mentioned). This follows, since if $(0 \\subset V_1 \\subset \\cdots \\subset \\widehat{V_k} \\subset \\cdots \\subset V_{2n}=V) \\in \\pi_k^{-1}(z_n)$, it is stabilized by $z_n$, then $z_n V_{k+1}=V_{k-1}$ since $\\text{ker}(z_n)$ is $2$-dimensional; and we can map this flag to $(0 \\subset V_1 \\subset \\cdots \\subset …",
+  "lean": "theorem main :\n    (∀ (k : KField) (m : Nat) (G : Fin (m + 2) → KVec k)\n        (z : ShiftNilpotent G) (y : SlicePerturbation G),\n      ∃ invProj : WVec G → MVec G,\n        (∀ u : MVec G, invProj (projW (sliceOp z y (inclM u))) = u) ∧\n        (∀ w : WVec G, projW (sliceOp z y (inclM (invProj w))) = w)) ∧\n    (∀ (k : KField) (m : Nat) (G : Fin (m + 2) → KVec k)\n        (z : ShiftNilpotent G) (x : TransverseSliceElem z),\n      ∃ (psi : WVec G → GradedVec G) (phi : WVec G → WVec G),\n        (∀ w, ∃ v, sliceOp z x.pert v = psi w) ∧\n        (∀ w, projW (psi w) = w) ∧\n        (∀ v, psi (projW (sliceOp z x.pert v)) = sliceOp z x.pert v) ∧\n        (∀ w, sliceOp z x.pert (psi w) = psi (phi w)) ∧\n        (∀ v, projW (sliceOp z x.pert (sliceOp z x.pert v)) =\n          phi (projW (sliceOp z x.pert v))) ∧\n        ((∀ v, x.pert.toFun v = gZero) →\n          (∀ w, psi w = inclW w) ∧ (∀ w, phi w = z.applyW w))) ∧\n    (∀ (k : KField) (m : Nat) (G : Fin (m + 2) → KVec k)\n        (z : ShiftNilpotent G) (n kk : Nat) (hk1 : 1 ≤ kk) (hk2 : kk ≤ 2 * n - 1),\n      ∃ (phiFam : TransverseSliceElem z → WVec G → WVec G),\n        (∀ x : TransverseSliceElem z,\n          (∀ v, x.pert.toFun v = gZero) → ∀ w, phiFam x w = z.applyW w) ∧\n        Nonempty\n          ((Σ x : TransverseSliceElem z,\n              PartialFlagFiber gZero gAdd gNeg (sliceOp z x.pert) n kk hk1 hk2) ≃\n           (Σ x : TransverseSliceElem z,\n              FullFlagFiber wZero wAdd wNeg (phiFam x) n))) ∧\n    (∃ (z2 h2 f2 yPos xPos yBad xBad : F5Vec4 → F5Vec4)\n       (phiPos : F5Vec2 → F5Vec2) (vBad : F5Vec4),\n      (∀ v, f5Comm h2 z2 v = let r := z2 v; ((2 * r.1.1, 2 * r.1.2), (2 * r.2.1, 2 * r.2.2))) ∧\n      (∀ v, f5Comm h2 f2 v = let r := f2 v; ((-2 * r.1.1, -2 * r.1.2), (-2 * r.2.1, -2 * r.2.2))) ∧\n      (∀ v, f5Comm z2 f2 v = h2 v) ∧\n      (∀ v, f5Comm f2 yPos v = ((0, 0), (0, 0))) ∧\n      (∃ v, yPos v ≠ ((0, 0), (0, 0))) ∧\n      (∀ v, xPos v = let a := z2 v; let b := yPos v;\n        ((a.1.1 + b.1.1, a.1.2 + b.1.2), (a.2.1 + b.2.1, a.2.2 + b.2.2))) ∧\n      (∀ v, (xPos v).2 = (0, 0) → xPos v = ((0, 0), (0, 0))) ∧\n      (∀ v, (xPos (xPos v)).2 = phiPos (xPos v).2) ∧\n      (∃ w, phiPos w ≠ (0, 0)) ∧\n      (∀ w, phiPos (phiPos w) = (0, 0)) ∧\n      (∀ v, f5Comm f2 yBad v = ((0, 0), (0, 0))) ∧\n      (∀ v, xBad v = let a := z2 v; let b := yBad v;\n        ((a.1.1 + b.1.1, a.1.2 + b.1.2), (a.2.1 + b.2.1, a.2.2 + b.2.2))) ∧\n      xBad vBad ≠ ((0, 0), (0, 0)) ∧\n      (xBad vBad).2 = (0, 0) ∧\n      (∀ v, xBad v = ((0, 0), (0, 0)) → v = ((0, 0), (0, 0))))",
+  "solution": {
+    "problem_id": "mo-88992",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242153",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:59:23.25215+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:01:49Z"
+}

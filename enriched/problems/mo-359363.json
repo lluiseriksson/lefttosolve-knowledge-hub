@@ -1,0 +1,37 @@
+{
+  "id": "mo-359363",
+  "title": "Max-norm projection of a Hermitian matrix onto the set of positive semidefinite matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/359363",
+  "module": "OMAStatements.S_mo_359363",
+  "file": "statements/mo-359363.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-359363.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a given Hermitian matrix $A$ (i.e. complex matrix with $A_{ij}^{\\ast}=A_{ji}$) find its max-norm projection onto the set of complex positive semi-definite matrices: \n\n$$\\Pi(A)=\\mathrm{argmin}_{M\\succeq0}\\|A-M\\|_{\\infty}.$$ \n\nHere $\\|A\\|_{\\infty}=\\mathrm{max}_{ij}|A_{ij}|$ is the entry-wise max-norm. This problem has exact solution for the Frobenius and spectral matrix norm (see for example here). Is there a closed-form solution for the max-norm? Is there an efficient algorithm to calculate the projection and what is the computational cost (for $n\\times n$ complex matrix)?",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (A : Mat n), A.IsHermitian →\n      ∃ P Y : Mat n, P.PosSemidef ∧ dualFeasible Y ∧ -pair Y A = ‖A-P‖ ∧\n        (∀ Z : Mat n, dualFeasible Z → -pair Z A ≤ -pair Y A) ∧\n        ∀ X : Mat n, X.PosSemidef →\n          ((∀ Q : Mat n, Q.PosSemidef → ‖A-X‖ ≤ ‖A-Q‖) ↔ ‖A-X‖ = -pair Y A)) ∧\n    (∀ (n : ℕ) (A : Mat (n+1)), A.IsHermitian → ∀ T : ℕ, 0<T →\n      (streamApprox A T).PosSemidef ∧ ∀ Z : Mat (n+1), Z.PosSemidef →\n        ‖A-streamApprox A T‖ ≤ ‖A-Z‖ + descentRadius A / Real.sqrt T) ∧\n    (∀ (n : ℕ) (A : Mat (n+1)), A.IsHermitian → ∀ ε : ℝ, 0<ε →\n      (streamApprox A (stepsFor A ε)).PosSemidef ∧ ∀ Z : Mat (n+1), Z.PosSemidef →\n        ‖A-streamApprox A (stepsFor A ε)‖ ≤ ‖A-Z‖+ε) ∧\n    ∀ (a b : ℝ) (z : ℂ) (r : ℝ),\n      (∃ X : Mat 2, X.PosSemidef ∧ ‖X-doubleHerm a b z‖≤r) ↔ radiusTwo a b ‖z‖ ≤ r",
+  "solution": {
+    "problem_id": "mo-359363",
+    "handle": "dynamicwebpaige",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242101",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T11:55:21.6885+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:01:31Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-480619",
+  "title": "Is the poset in the following construction stationary $\\aleph_{\\alpha + 2}$-linked?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/480619",
+  "module": "OMAStatements.S_mo_480619",
+  "file": "statements/mo-480619.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480619.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\dom}{\\operatorname{dom}}\n\\newcommand{\\ran}{\\operatorname{ran}}$Definition: A poset $P$ is $\\mathbf{stationary}$ $\\kappa^{+}$-$\\mathbf{linked}$ if for every sequence of conditions $(p_{\\gamma} \\mid \\gamma < \\kappa^{+})$, there is a regerssive function $f: \\kappa^{+} \\to \\kappa^{+}$ (i.e. $f(\\gamma) < \\gamma$, for $\\gamma \\neq 0$), such that for some club $C \\subseteq \\kappa^{+}$ and for all $\\gamma, \\delta \\in C$ with cofinality $\\kappa$, $f(\\gamma) = f(\\delta)$ implies $p_{\\gamma}, p_{\\delta}$ are compatible.\n\nConstruction of the poset: Let $V$ be a model of $\\mathsf{SMP}_{2}(\\omega_{\\alpha + 1})$ ($\\alpha$ is some fixed countable ordinal). That implies (We do not need the exact definition of $\\mathsf{SMP}$, it just gives us the next statements):\n\n• $\\mathsf{GMA}_{\\omega_{\\alpha + 1}}$ (I will not give definition for $\\mathsf{GMA}_{\\omega_{\\alpha + 1}}$, since we do not need it. In fact we need to prove the stationary $\\aleph_{\\alpha + 2}$-linked in order to use $\\mathsf{GMA}$).\n\n• $2^{\\aleph_{\\alpha}} = \\aleph_{\\alpha + 1}$.\n\n• $2^{\\aleph_{\\alpha + 1}}$ is weakly inaccessible.\n\nNow let $\\aleph_{\\alpha + 2} \\leq \\lambda < 2^{\\aleph_{\\alpha + 1}}$ and $P$ be the poset …",
+  "lean": "theorem main : ∀ (α : Ordinal.{u}) (lam : Cardinal.{u}),\n    α.card ≤ ℵ₀ →\n    (2 : Cardinal.{u}) ^ (ℵ_ α) = ℵ_ (α + 1) →\n    (ℵ_ (α + 2)) ≤ lam → lam < (2 : Cardinal.{u}) ^ (ℵ_ (α + 1)) →\n    StationaryLinked (ℵ_ (α + 1)) (Condition (ℵ_ α) lam)",
+  "solution": {
+    "problem_id": "mo-480619",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242005",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T11:46:47.772018+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:02:07Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-325520",
+  "title": "Invariants of linear endomorphisms of tensor products",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/325520",
+  "module": "OMAStatements.S_mo_325520",
+  "file": "statements/mo-325520.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325520.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ and $W$ be two finite dimensional vector spaces over an algebraically closed field $K$ of characteristic zero. \nConsider the coordinate ring $K[\\mathrm{End}(V\\otimes W)]$ of the affine space of endomorphisms of $V\\otimes W$. The group $G=\\mathrm{PGL}(V)\\times \\mathrm{PGL}(W)$ acts on the affine space by conjugation, and therefore on the coordinate ring as well.\n\nQuestion: What is known about the invariant subalgebra $K[\\mathrm{End}(V\\otimes W)]^G$? \n\nIn case the dimension of either $V$ (or $W$) is 1 we just get $K[\\mathrm{End}(W)]^{\\mathrm{PGL}(W)}$, and this is the algebra spanned by the coefficients of the characteristic polynomial. In particular, we get a polynomial algebra. Do we get a polynomial algebra also if $\\dim(W)$ and $\\dim(V)$ are different from 1? If not, is there a description of this algebra by finite set of generators and relations? (which must depend on the dimensions of $V$ and $W$, of course)",
+  "lean": "theorem main :\n    ∀ K : AlgClosedCharZeroField, ¬ IsPolynomialAlgebra K",
+  "solution": {
+    "problem_id": "mo-325520",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242032",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:46:47.893534+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:01:39Z"
+}

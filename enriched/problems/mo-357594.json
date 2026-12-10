@@ -1,0 +1,37 @@
+{
+  "id": "mo-357594",
+  "title": "Attacking a network at minimum cost",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/357594",
+  "module": "OMAStatements.S_mo_357594",
+  "file": "statements/mo-357594.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-357594.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A target system is modelled as a giant, undirected, simple graph $G$ (simple meaning no hyperedge) that can be scrutinized in adequate detail to budget and plan the attack: its topology changes slowly w/r to the time it takes to complete the attack. Although the graph has size $|G| \\gg 1$, it is sparse: all its nodes have degree $O(1)$.\n\nAn attack against the graph consists in carefully choosing a subset of its nodes to disable them; that is, to cut all their incident edges. The attack is successful if the remaining subgraph has all its connected components of size $o(|G|)$. The cost of the attack is the total number of disabled nodes. I seek to establish that the graph will sustain any attack as long as the attackers limit their costs to $o(|G|)$. \n\nSince it would be pointless to disable a node of degree $1$ or $2$, assume WLOG that suitable preprocessing has reduced the graph $G$ to its $3$-kernel: the largest minor containing neither loops, nor redundant (that is, multiple) edges, nor any subgraph that is a rooted tree or a chain. In particular $G$ has only nodes of degree $\\ge 3$. To make the problem interesting, assume planarity analysis will not help any further.\n\nNow, my …",
+  "lean": "theorem main :\n    (∀ {n d p q m : Nat} (G : FinGraph n) (S : Fin n → Bool),\n      MaxDeg G d →\n      HasEdgeExpansion G p q →\n      AllComponentsLe G S m →\n      p * n ≤ (2 * q * d + p) * countVerts S + p * m)\n    ∧\n    (∀ {n d m : Nat} {lamN lamD : Int} (G : FinGraph n) (S : Fin n → Bool),\n      IsRegular G d →\n      HasSpectralBound G lamN lamD →\n      lamN ≤ lamD * (d : Int) →\n      AllComponentsLe G S m →\n      HasEdgeExpansion G (lamD * (d : Int) - lamN).toNat (2 * lamD.toNat) ∧\n      (lamD * (d : Int) - lamN) * ((n : Int) - (countVerts S : Int) - (m : Int)) ≤\n        4 * lamD * (d : Int) * (countVerts S : Int))\n    ∧\n    (∃ G : FinGraph 4,\n      IsConnected G ∧ IsRegular G 3 ∧ HasSpectralBound G (-1) 1 ∧ HasEdgeExpansion G 2 1)\n    ∧\n    (∀ r : Nat, 2 ≤ r →\n      ∃ (n : Nat) (G : FinGraph n) (S : Fin n → Bool),\n        n = 4 * r * r ∧\n        IsConnected G ∧\n        IsRegular G 3 ∧\n        4 * r * countVerts S = n ∧\n        AllComponentsLe G S (4 * r))",
+  "solution": {
+    "problem_id": "mo-357594",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242053",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T11:55:22.870931+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:01:51Z"
+}
