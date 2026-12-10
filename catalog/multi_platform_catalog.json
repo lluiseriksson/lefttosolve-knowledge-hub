@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-10T14:36:36Z",
-  "cycle": 79,
+  "updated_utc": "2026-12-10T15:13:11Z",
+  "cycle": 80,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,75 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2474,
-        "projects": 1851
+        "results": 2476,
+        "projects": 1853
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000042",
+          "title": "Random non-crossing plane configurations: A conditioned Galton-Watson tree approach",
+          "arxiv_cats": [
+            "math.PR"
+          ],
+          "repository": "igor-kortchemski/random-noncrossing-configurations",
+          "trust": "high",
+          "published_at": "2026-12-10T14:51:59Z",
+          "abstract": "Lean 4 formalization of every numbered result of arXiv:1201.3354v1, \"Random non-crossing plane configurations: A conditioned Galton-Watson tree approach\" by Nicolas Curien and Igor Kortchemski, with Conjecture 3.9 stated only. A uniform dissection of a polygon is coded by a leaf-",
+          "theorem_names": [
+            "MeasureTheory.isSigmaSubadditive_projectiveFamilyContent",
+            "ProbabilityTheory.IsPreBrownianReal.exists_continuous_modification",
+            "ProbabilityTheory.gaussianProjectiveFamily._proof_1",
+            "ProbabilityTheory.isProjectiveMeasureFamily_gaussianProjectiveFamily",
+            "ProbabilityTheory.gaussianLimit._proof_1",
+            "ProbabilityTheory.gaussianLimit._proof_2"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "np",
+            "ring"
+          ],
+          "matched_repos": [
+            "antidistinguishability-asymptotic-law",
+            "canonical-stiefel-lie-synchronization-dichotomy",
+            "jsp-000419-random-poly-max",
+            "classical-lie-gauge-matching-chasm",
+            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+            "hunter-conjecture-continuous-measure-odd-n"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000041",
+          "title": "Unconditional k-Set Rendezvous Bounds for Synchronizing Automata",
+          "arxiv_cats": [
+            "math.CO",
+            "cs.FL"
+          ],
+          "repository": "jquesnelle/rendezvous-k-sets-lean",
+          "trust": "high",
+          "published_at": "2026-12-10T14:31:19Z",
+          "abstract": "Proves three unconditional upper bounds on the k-set rendezvous time rdv(k, A) of synchronizing complete n-state deterministic finite automata without assuming strong connectivity: (1) rdv(5, A) <= rdv(3, A) + C(n, 2) + 6 for n >= 5, (2) self-contained rdv(5, A) <= ((5 - sqrt(5))",
+          "theorem_names": [
+            "RendezvousKSets.main_theorem"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "antidistinguishability-asymptotic-law",
+            "jsp-000853-set-mappings",
+            "quantum-mixed-state-grassmannian-antidistinguishability",
+            "dobrushin-ising-quasilocal-state-v2",
+            "entropic-ricci-complete-graph-potts",
+            "exact-complete-carlen-maas-depolarizing"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 56
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-10-000040",
@@ -1414,77 +1479,6 @@
             "erdos-791-additive-2-bases"
           ],
           "top_repo_score": 10,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000006",
-          "title": "Improved Subexponential Upper Bound for Erdős Problem 1063",
-          "arxiv_cats": [
-            "math.NT",
-            "math.CO"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-10T01:41:02Z",
-          "abstract": "Formal Lean 4 proof of Erdos1063.erdos_1063.better_upper from google-deepmind/formal-conjectures, proving the subexponential upper bound n_k = O(exp(12 k log log k / log k)) = o(k * lcm(1, ..., k - 1)) with concrete witness erdos_1063.better_upper.answer k = exp(12 k log log k / ",
-          "theorem_names": [
-            "Erdos1063.erdos_1063.better_upper"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "p-adic"
-          ],
-          "matched_repos": [
-            "erdos-222-two-squares-gap-barriers",
-            "erdos-1033-triangle-degree-sum",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-128-one-fortieth",
-            "erdos-791-additive-2-bases",
-            "erdos-101-four-collinear-barriers"
-          ],
-          "top_repo_score": 9,
-          "priority_score": 92
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000005",
-          "title": "Disproof of Erdős Problem 394 (Erdős–Hall Conjecture)",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-10T01:25:37Z",
-          "abstract": "Unconditional Lean 4 disproof of Erdos394.erdos_394.variants.hall_conjecture from google-deepmind/formal-conjectures. Challenge.lean exports the bare negation ¬ (∀ c < Real.log 2, ...); internally, Erdos394/HallDisproof.lean establishes this via the constructive witness c = 2/3 <",
-          "theorem_names": [
-            "Erdos394.erdos_394.variants.hall_conjecture"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "hall",
-            "prime",
-            "sieve"
-          ],
-          "matched_repos": [
-            "erdos-687-jacobsthal-sieve-barriers",
-            "erdos-1056-factorial-block-products",
-            "erdos-1159-projective-blocking-caps",
-            "erdos-128-one-fortieth",
-            "erdos-101-four-collinear-barriers",
-            "erdos-1033-triangle-degree-sum"
-          ],
-          "top_repo_score": 12,
           "priority_score": 95
         }
       ]
@@ -3771,6 +3765,16 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "3ec29122e7",
+          "date": "2026-12-10T05:10:55",
+          "message": "feat(WrittenOnTheWallII): add Conjecture 427 (disproved) (#8700)"
+        },
+        {
+          "sha": "52c5a9346a",
+          "date": "2026-12-10T05:10:55",
+          "message": "fix(ErdosProblems/597): add CH hypothesis to `erdos_597.variants.baumgartner` (#8971)"
+        },
+        {
           "sha": "477aa813a5",
           "date": "2026-12-10T05:10:53",
           "message": "feat(ErdosProblems/831): add h 5 = 4 variant with Palomar formal proof (#9682)"
@@ -3799,16 +3803,6 @@
           "sha": "d6e4f17beb",
           "date": "2026-12-10T05:09:58",
           "message": "feat(WrittenOnTheWallII/GraphConjecture133): add 4 solved variants and link Palomar proof (#9230)"
-        },
-        {
-          "sha": "c0976527b9",
-          "date": "2026-12-10T05:09:51",
-          "message": "feat(ErdosProblems/740): mark erdos_740 disproved and link Palomar proof (#9536)"
-        },
-        {
-          "sha": "7b32478813",
-          "date": "2026-12-10T05:09:24",
-          "message": "feat(ErdosProblems/725): record answer and link Palomar proof (#9404)"
         }
       ]
     }
