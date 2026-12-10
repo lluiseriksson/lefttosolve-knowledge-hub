@@ -1,0 +1,36 @@
+{
+  "id": "mo-427318",
+  "title": "Detecting product preserving functors in the Grothendieck construction",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/427318",
+  "module": "OMAStatements.S_mo_427318",
+  "file": "statements/mo-427318.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427318.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The straightening/unstraightening equivalence lets us describe functors from an $(\\infty,1)$-category $C$ into either the $(\\infty,1)$-category of anima $\\mathrm{An}$ or of $(\\infty,1)$-categories $\\mathrm{Cat}_\\infty$ as certain fibrations over $C$.\n\nWhat kind of extra conditions do I need to put on these fibrations to get, for example, finite product preserving functors?\n\nI am mostly interested in the case where $C$ really is the nerve of an ordinary category (like the syntactic category of a Lawvere theory).",
+  "lean": "theorem main :\n    -- (1) Exact IFF for Set-valued functors (discrete opfibrations)\n    (∀ (C : SmallCat) (P : FinProdData C) (F : SetFunctor C),\n      PreservesFinProdSet P F ↔ HasPreservedFinProdSet C F) ∧\n    -- (2) Characterization of p-cocartesian morphisms in ∫ F\n    (∀ (C : SmallCat) (F : CatFunctor C)\n       {p q : (grothCat C F).Obj} (φ : (grothCat C F).Hom p q),\n      IsCocartesian C F φ ↔ IsIso (F.obj q.1) φ.2) ∧\n    -- (3) Exact IFF for Cat-valued functors (Grothendieck opfibrations)\n    (∀ (C : SmallCat) (P : FinProdData C) (F : CatFunctor C),\n      PreservesFinProdCat P F ↔ CocartesianFinProdCond P F) ∧\n    -- (4a) Positive Set-valued witness: Lawvere model F(n) = (Fin n → Bool)\n    (∃ F : SetFunctor lawvereSetCat,\n      (∀ n, F.obj n = (Fin n → Bool)) ∧\n      PreservesFinProdSet lawvereSetProd F ∧\n      HasPreservedFinProdSet lawvereSetCat F) ∧\n    -- (4b) Positive non-discrete Cat-valued witness: Lawvere 2-model F(n) = (Fin n → 2)\n    (∃ F : CatFunctor lawvereSetCat,\n      (∀ n, (F.obj n).Obj = (Fin n → Bool)) ∧\n      (∃ (a b : (F.obj 1).Obj) (α : (F.obj 1).Hom a b), ¬ IsIso (F.obj 1) α) ∧\n      PreservesFinProdCat lawvereSetProd F ∧\n      CocartesianFinProdCond lawvereSetProd F) ∧\n    -- (5a) Negative Set-valued witness: fails terminal preservation\n    (∃ F : SetFunctor lawvereSetCat,\n      (∀ n, F.obj n = Bool) ∧\n      ¬ PreservesFinProdSet lawvereSetProd F ∧\n      ¬ HasPreservedFinProdSet lawvereSetCat F) ∧\n    -- (5b) Negative Set-valued witness: preserves terminal, fails binary products\n    (∃ F : SetFunctor lawvereSetCat,\n      (Nonempty (F.obj lawvereSetProd.term) ∧\n        ∀ x y : F.obj lawvereSetProd.term, x = y) ∧\n      ¬ PreservesFinProdSet lawvereSetProd F ∧\n      ¬ HasPreservedFinProdSet lawvereSetCat F) ∧\n    -- (5c) Negative Cat-valued witness: ∫ F has p-preserved finite products,\n    --      yet F does NOT preserve finite products (projections fail to be cocartesian)\n    (∃ F : CatFunctor unitCat,\n      F.obj () = arrowCat ∧\n      HasPreservedFinProdCat unitCat F ∧\n      ¬ PreservesFinProdCat unitCatProd F ∧\n      ¬ CocartesianFinProdCond unitCatProd F)",
+  "solution": {
+    "problem_id": "mo-427318",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238344",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T01:12:27.969563+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:45:02Z"
+}

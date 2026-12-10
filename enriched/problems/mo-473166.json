@@ -1,0 +1,37 @@
+{
+  "id": "mo-473166",
+  "title": "Gluing the outer functors between two recollements",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/473166",
+  "module": "OMAStatements.S_mo_473166",
+  "file": "statements/mo-473166.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-473166.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume there are two recollements of triangulated categories and the functors $f_1$ and $f_3$ below.\n\\begin{align*}\n\\begin{array}{rcccc}\n{\\mathbf{T}_1} & \\underset{\\underset{i_R}\\leftarrow}{\\overset{\\overset{i_L}\\leftarrow}\\to } &\\mathbf{T}_2& \\underset{\\underset{j_R}\\leftarrow}{\\overset{\\overset{j_L}\\leftarrow}\\to} &\\mathbf{T}_3 \\\\\nf_1 \\downarrow && \\color{red}{\\downarrow f_2} && \\downarrow f_3\\\\\n{\\mathbf{T}'_1} & \\underset{\\underset{i'_R}\\leftarrow}{\\overset{\\overset{i'_L}\\leftarrow}\\to } &\\mathbf{T}'_2& \\underset{\\underset{j'_R}\\leftarrow}{\\overset{\\overset{j'_L}\\leftarrow}\\to} &\\mathbf{T}'_3 \\\\\n\\end{array}\n\\end{align*}\n\nIs there any work which provides sufficient conditions in order to define a functor ${\\color{red} f_{\\color{red}2}}$ making the diagram commutative?\n\nCommutativity means that there should be six isomorphisms of compositions of functors: $$f_1 i_L \\cong i'_L f_2, \\quad \\ldots \\quad f_2 j_R \\cong j'_R f_3$$\nAll functors are meant to be exact functors of triangulated categories.\n\nThank you for reading.",
+  "lean": "theorem main :\n    -- (1) General Necessity for Any Two Triangulated Recollements:\n    --     Any exact f2 commuting with all 6 recollement functors forces compatibility\n    --     with both gluing functors (iL ∘ jR and iR ∘ jL).\n    (∀ {T1 T2 T3 T1' T2' T3' : TriangulatedCat.{u}}\n       (R : TriangulatedRecollement T1 T2 T3) (R' : TriangulatedRecollement T1' T2' T3')\n       (f1 : ExactFunctor T1 T1') (f2 : ExactFunctor T2 T2') (f3 : ExactFunctor T3 T3'),\n       TriangulatedRecollementCommutes R R' f1 f2 f3 →\n       Nonempty (NatIso (f1.toFunctor.comp (R.iL.toFunctor.comp R.jR.toFunctor))\n                        ((R'.iL.toFunctor.comp R'.jR.toFunctor).comp f3.toFunctor)) ∧\n       Nonempty (NatIso (f1.toFunctor.comp (R.iR.toFunctor.comp R.jL.toFunctor))\n                        ((R'.iR.toFunctor.comp R'.jL.toFunctor).comp f3.toFunctor))) ∧\n    -- (2) Split Triangulated Recollement Existence & Universal Sufficiency:\n    --     Every pair (T1, T3) forms a split triangulated recollement on T1 × T3,\n    --     and every pair of exact outer functors (f1, f3) glues to an exact f2\n    --     commuting with all 6 recollement functors.\n    (∀ (T1 T3 T1' T3' : TriangulatedCat.{u}),\n       ∃ (R : TriangulatedRecollement T1 (ProdTriangulatedCat T1 T3) T3)\n         (R' : TriangulatedRecollement T1' (ProdTriangulatedCat T1' T3') T3'),\n         Nonempty (NatIso (R.iL.toFunctor.comp R.jR.toFunctor)\n                          (PointedCat.zeroFunctor T3.toPointedCat T1.toPointedCat)) ∧\n         Nonempty (NatIso (R.iR.toFunctor.comp R.jL.toFunctor)\n                          (PointedCat.zeroFunctor T3.toPointedCat T1.toPointedCat)) ∧\n         ∀ (f1 : ExactFunctor T1 T1') (f3 : ExactFunctor T3 T3'),\n           ∃ (f2 : ExactFunctor (ProdTriangulatedCat T1 T3) (ProdTriangulatedCat T1' T3')),\n             TriangulatedRecollementCommutes R R' f1 f2 f3) ∧\n    -- (3) Exact Necessary & Sufficient Criterion for Comma-Glued Recollements:\n    --     For any pointed categories with cokernels and zero-preserving gluing functors Φ, Φ',\n    --     GlueCat carries a 6-functor recollement with gluing functor iR ∘ jL ≅ Φ,\n    --     and outer cokernel-preserving functors (f1, f3) glue to a 6-commuting f2\n    --     if and only if f1 ∘ Φ ≅ Φ' ∘ f3.\n    (∀ (C C' : PointedCatWithCokers.{u}) (D D' : PointedCat.{u})\n       (Φ : Functor D.toSmallCat C.toSmallCat) (hΦ0 : PreservesZero Φ)\n       (Φ' : Functor D'.toSmallCat C'.toSmallCat) (hΦ'0 : PreservesZero Φ'),\n       ∃ (R : CatRecollement C.toPointedCat (GlueCat C D Φ hΦ0) D)\n         (R' : CatRecollement C'.toPointedCat (GlueCat C' D' Φ' hΦ'0) D'),\n         Nonempty (NatIso (R.iR.comp R.jL) Φ) ∧\n         Nonempty (NatIso (R'.iR.comp R'.jL) Φ') ∧\n         ∀ (f1 : Functor C.toSmallCat C'.toSmallCat) (hf1 : PreservesCokers f1)\n           (f3 : Functor D.toSmallCat D'.toSmallCat) (hf3 : PreservesZero f3),\n           (∃ (f2 : Functor (GlueCat C D Φ hΦ0).toSmallCat (GlueCat C' D' Φ' hΦ'0).toSmallCat),\n              CatRecollementCommutes R R' f1",
+  "solution": {
+    "problem_id": "mo-473166",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238355",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T01:12:27.953611+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:45:05Z"
+}

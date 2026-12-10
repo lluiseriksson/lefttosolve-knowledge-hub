@@ -1,0 +1,36 @@
+{
+  "id": "mo-504072",
+  "title": "Can a pro-$p$ group be recovered from its group cohomology?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/504072",
+  "module": "OMAStatements.S_mo_504072",
+  "file": "statements/mo-504072.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504072.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a pro-$p$ group. Consider the graded algebras\n$$H^*(G,\\mathbb{Z}/p^n\\mathbb{Z}).$$\nDoes the structure of these graded algebras determine $G$ up to isomorphism? Feel free to add additional information like the canonical maps $H^*(G,\\mathbb{Z}/p^n\\mathbb{Z})\\to H^*(\\mathbb{Z}/p^{n+1}\\mathbb{Z})$ and $H^*(G,\\mathbb{Z}/p^{n+1}\\mathbb{Z})\\to H^*(\\mathbb{Z}/p^{n}\\mathbb{Z})$, but its not obvious to me that this is necessary.\n\nLet me explain some motivation for this question. First, I am restricting this to the category of pro-$p$ groups instead of profinite groups because the algebras\n$$H^*(\\mathbb{Z}_2*\\mathbb{Z}_3,\\mathbb{Z}/n\\mathbb{Z}) \\qquad\\text{and}\\qquad H^*(\\mathbb{Z}_2\\times\\mathbb{Z}_3,\\mathbb{Z}/n\\mathbb{Z})$$\nare isomorphic, where $*$ is profinite free product. This essentially follows from the cohomology of free products (see 4.1.4 of [1]) and the Hochschild-Serre spectral sequence, respectively. The groups $\\mathbb{Z}_2*\\mathbb{Z}_3$ and $\\mathbb{Z}_2\\times\\mathbb{Z}_3$ are not isomorphic because the first admits $S_3$ as a quotient and the second is abelian.\n\nI am also requiring that we know $H^*(G,\\mathbb{Z}/p^n\\mathbb{Z})$ for all $n$ rather than just $n=1$ …",
+  "lean": "theorem main :\n    ∀ (p : ℕ), p.Prime → ∀ (G : ProfiniteGrp.{u}) (H : ProfiniteGrp.{v}),\n      IsProP p G → IsProP p H →\n      (∀ n : ℕ, 0 < n → IsomorphicCohomology (ZMod (p ^ n)) G H) →\n      Nonempty (G ≃ₜ* H)",
+  "solution": {
+    "problem_id": "mo-504072",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/35227#proofs/mo-504072.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T03:27:29.491866+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:44:59Z"
+}

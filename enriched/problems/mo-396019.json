@@ -1,0 +1,36 @@
+{
+  "id": "mo-396019",
+  "title": "Coherence for biadjunctions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/396019",
+  "module": "OMAStatements.S_mo_396019",
+  "file": "statements/mo-396019.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396019.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are many ways to give a definition of a biadjunction. For instance, one may say that a pseudofunctor $F:\\mathcal{C}\\rightarrow \\mathcal{D}$ is left biadjoint to $G:\\mathcal{D}\\rightarrow \\mathcal{C}$ if there are pseudo-natural transformations $\\eta:Id_{\\mathcal{C}}\\rightarrow GF$ and $\\epsilon:FG\\rightarrow Id_{\\mathcal{D}}$ satisfying the triangle identities up to invertible modifications.\n\nNow, there is also a coherent version of the latter definition (see Gurski), where the modifications witnessing the triangle identites satisfy the swallowtail equations. The ncatlab entry for biadjunctions (and my intuition) makes me believe that every biadjunction can be made coherent, but I haven't been able to find a reference in the litterature. Does anybody know where to find one?",
+  "lean": "theorem main :\n    (∀ {C D : StrictTwoCat} {F : StrictTwoFunctor C D} {G : StrictTwoFunctor D C}\n      (B : Biadjunction F G),\n      SatisfiesFirstSwallowtail B ↔ SatisfiesSecondSwallowtail B) ∧\n    (∀ {C D : StrictTwoCat} {F : StrictTwoFunctor C D} {G : StrictTwoFunctor D C}\n      (B : Biadjunction F G),\n      ∃ β' : RightTriangleMod F G B.η B.ε,\n        IsCoherentBiadjunction ⟨B.η, B.ε, B.α, β'⟩ ∧\n        ∀ β'' : RightTriangleMod F G B.η B.ε,\n          SatisfiesSecondSwallowtail ⟨B.η, B.ε, B.α, β''⟩ →\n          ∀ Y : D.Obj, β''.cell Y = β'.cell Y) ∧\n    (∀ {C D : StrictTwoCat} {F : StrictTwoFunctor C D} {G : StrictTwoFunctor D C}\n      (B : Biadjunction F G),\n      ∃ α' : LeftTriangleMod F G B.η B.ε,\n        IsCoherentBiadjunction ⟨B.η, B.ε, α', B.β⟩ ∧\n        ∀ α'' : LeftTriangleMod F G B.η B.ε,\n          SatisfiesFirstSwallowtail ⟨B.η, B.ε, α'', B.β⟩ →\n          ∀ X : C.Obj, α''.cell X = α'.cell X) ∧\n    (∀ {C D : StrictTwoCat} {F : StrictTwoFunctor C D} {G : StrictTwoFunctor D C}\n      (B : Biadjunction F G) (X : C.Obj) (Y : D.Obj) (u u' : D.Hom (F.obj X) Y),\n      Nonempty (D.Cell u u' ≃\n        C.Cell (C.comp (G.map1 u) (B.η.comp1 X)) (C.comp (G.map1 u') (B.η.comp1 X)))) ∧\n    (∃ B_inc : Biadjunction (StrictTwoFunctor.id z2Delooping) (StrictTwoFunctor.id z2Delooping),\n      ¬ SatisfiesFirstSwallowtail B_inc ∧ ¬ SatisfiesSecondSwallowtail B_inc) ∧\n    (∃ B_coh : Biadjunction (StrictTwoFunctor.id z2Delooping) (StrictTwoFunctor.id z2Delooping),\n      IsCoherentBiadjunction B_coh ∧\n      B_coh.α.cell PUnit.unit ≠ z2Delooping.id₂ PUnit.unit ∧\n      B_coh.β.cell PUnit.unit ≠ z2Delooping.id₂ PUnit.unit)",
+  "solution": {
+    "problem_id": "mo-396019",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238280",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T01:08:42.058546+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:45:07Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-178744",
+  "title": "Pseudomodules, \"general coherence theorem\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/178744",
+  "module": "OMAStatements.S_mo_178744",
+  "file": "statements/mo-178744.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-178744.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A pseudomonoid is defined within a monoidal bicategory. It is like a monoid in a monoidal category except that the usual axioms hold up to coherent invertible 2-cells. Pseudomonoid is like a monoidal category, which is its example.\n\nPseudomodule, or a pseudo-actee for a pseudomonoid consists of an object on which the pseudomonoid acts, with the action axioms satisfied up to coherent invertible 2-cells. Has anyone seen such pseudomodules or similar notions such as a monoidal category-actee?\n\nAnd a more general question:\n\nCoherence for pseudomodules can be quite obviously understood in the \"all diagrams commute\" way. I believe that finitary coherence axioms follow from known coherence theorems. In fact coherence axioms for a pseudomonoid itself should also follow from these. However I can not think of a result in a widely known literature that would be readily applicable to situations as such. Does such a theorem exist?",
+  "lean": "theorem main :\n    -- (1) Redundant left module triangle\n    (∀ (C : MonCat.{u}) (P : Pseudomodule C) (A : C.Obj) (X : P.M.Obj),\n      P.M.comp (P.mUnit (P.actObj A X)).hom (P.mAssoc C.unitObj A X).hom =\n        P.actMap (C.leftUnitor A).hom (P.M.id X)) ∧\n    -- (2) Formal Coherence Theorem (\"All Diagrams Commute\")\n    (∀ (ι : Type u) (T₁ T₂ : ActExpr ι),\n      (Nonempty (ActPath T₁ T₂) ↔ normAct T₁ = normAct T₂) ∧\n      (∀ (p q : ActPath T₁ T₂), ActEq p q)) ∧\n    -- (3) Semantic Coherence in every pseudomodule\n    (∀ (ι : Type u) (C : MonCat.{u}) (P : Pseudomodule C)\n      (v : ι → C.Obj) (X : P.M.Obj) (T₁ T₂ : ActExpr ι) (p q : ActPath T₁ T₂),\n      (evalActIso P v X p).hom = (evalActIso P v X q).hom) ∧\n    -- (4) Strictification of any pseudomodule to a strict module over a strict monoidal category\n    (∀ (C : MonCat.{u}) (P : Pseudomodule C),\n      ∃ (Cstr : StrictMonCat.{u}) (Pstr : StrictModule Cstr),\n        Nonempty (StrongModEquiv P Pstr.toPseudomodule)) ∧\n    -- (5a) Non-degenerate positive witness: genuinely non-strict pseudomodule\n    (∃ (C : MonCat.{0}) (P : Pseudomodule C) (A B : C.Obj) (X : P.M.Obj),\n      P.actObj (C.tensorObj A B) X ≠ P.actObj A (P.actObj B X)) ∧\n    -- (5b) Non-degenerate negative witness: failure of coherence without module pentagon\n    (∃ (C : MonCat.{0}) (P : PrePseudomodule C) (A B D : C.Obj) (X : P.M.Obj),\n      P.M.comp (P.actMap (C.id A) (P.mAssoc B D X).hom)\n        (P.M.comp (P.mAssoc A (C.tensorObj B D) X).hom\n          (P.actMap (C.assoc A B D).hom (P.M.id X))) ≠\n        P.M.comp (P.mAssoc A B (P.actObj D X)).hom (P.mAssoc (C.tensorObj A B) D X).hom)",
+  "solution": {
+    "problem_id": "mo-178744",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238258",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T01:05:08.926943+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:45:18Z"
+}

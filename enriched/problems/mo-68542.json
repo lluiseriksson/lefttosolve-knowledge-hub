@@ -1,0 +1,36 @@
+{
+  "id": "mo-68542",
+  "title": "maximization of a quadratic function with a quadratic constraint",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/68542",
+  "module": "OMAStatements.S_mo_68542",
+  "file": "statements/mo-68542.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-68542.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the following quadratic maximization problem\n\n$\\max_{\\mathbf X} \\quad tr(\\mathbf A\\mathbf X\\mathbf B\\mathbf X^H)+tr(\\mathbf C\\mathbf X)+tr(\\mathbf C^H\\mathbf X^H)$ \n\nsubject to the quadratic constraint $tr(\\mathbf X \\mathbf X^H)\\leq r$ where $\\mathbf A, \\mathbf B \\succeq \\mathbf 0$ (positive semi-definite) and $\\mathbf C$ is any matrix (not necessarily hermitian).\n\nI am looking for a closed-form solution/structure for $\\mathbf X$ or even a nice upper bound. A simple upper bound of it can be found using inequality results, so we know that the problem has a finite maximum. \n\nI would really appreciate any help/comment/solution :)\n\nThanks in advance,\n\nSaeed",
+  "lean": "theorem main : ∀ {m n : ℕ}\n    (A : Matrix (Fin m) (Fin m) ℂ) (B : Matrix (Fin n) (Fin n) ℂ)\n    (C : Matrix (Fin n) (Fin m) ℂ)\n    (hA : A.PosSemidef) (hB : B.PosSemidef) (r : ℝ),\n    ((∃ X, maximizes A B C r X) ↔ 0 ≤ r) ∧\n    ∀ X, maximizes A B C r X ↔\n      (r = 0 ∧ X = 0) ∨\n      (0 < r ∧ frobSq X ≤ r ∧\n        ∃ μ : ℝ, 0 ≤ μ ∧\n          (∀ i j, hA.isHermitian.eigenvalues i * hB.isHermitian.eigenvalues j ≤ μ) ∧\n          ((μ : ℂ) • X - A * X * B = Cᴴ) ∧\n          μ * (frobSq X - r) = 0)",
+  "solution": {
+    "problem_id": "mo-68542",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238188",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T01:02:22.385079+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:45:21Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-254598",
+  "title": "Converting an $n$-connected space into an $n$-reduced simplicial set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/254598",
+  "module": "OMAStatements.S_mo_254598",
+  "file": "statements/mo-254598.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-254598.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For an $n$-connected simplicial set (or simplicial complex), does there exist an $n$-reduced simplicial set (that is, having the $n$-skeleton of a point) of the same homotopy type?\n\nIf yes, can it be constructed algorithmically from a given finite simplicial complex (assuming that we can explicitly contract each loop/sphere of dim $\\leq n$ in the original space, if necessary)?\n\nI aked this first on stackexchange but got no reply even after a bounty.",
+  "lean": "theorem main :\n    (∀ (S : SSet) (n : Nat) (v₀ : S.obj 0),\n      IsNReduced (eilenbergSub S n v₀) n (eilenbergPt S n v₀)) ∧\n    (∀ (S : SSet) (n : Nat) (v₀ : S.obj 0),\n      IsKanComplex S → IsKanComplex (eilenbergSub S n v₀)) ∧\n    (∀ (S : SSet) (n : Nat) (v₀ : S.obj 0),\n      IsKanComplex S → IsNConnected S n v₀ →\n      (∀ (m : Nat) (B : Boundary (eilenbergSub S n v₀) m),\n        (∃ σ : S.obj (m + 1), ∀ j : Fin (m + 2),\n          S.map (faceSimplexMap m j) σ = (B.faces j).1) →\n        ∃ σ' : (eilenbergSub S n v₀).obj (m + 1), ∀ j : Fin (m + 2),\n          (eilenbergSub S n v₀).map (faceSimplexMap m j) σ' = B.faces j) ∧\n      (∀ (m : Nat) (σ : S.obj m),\n        IsPointedSphere S v₀ m σ →\n        ∃ (τ : (eilenbergSub S n v₀).obj m) (h : S.obj (m + 1)),\n          S.map (faceSimplexMap m ⟨0, Nat.zero_lt_succ _⟩) h = σ ∧\n          ∀ j : Fin (m + 2), j.val ≠ 0 →\n            S.map (faceSimplexMap m j) h =\n              (if j.val = 1 then τ.1 else degPt S v₀ m))) ∧\n    (∀ (N : Nat) (G : FiniteTreeGraph N),\n      IsNReduced (contractTreeSSet G) 0 none) ∧\n    IsNReduced sphere2SSet 1 none",
+  "solution": {
+    "problem_id": "mo-254598",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238222",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T01:05:12.449924+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:45:09Z"
+}

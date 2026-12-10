@@ -1,0 +1,36 @@
+{
+  "id": "mo-313312",
+  "title": "Congruence for the product of quadratic residues + the product of quadratic non-residues",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/313312",
+  "module": "OMAStatements.S_mo_313312",
+  "file": "statements/mo-313312.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-313312.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question has been here on MSE for a long time, but it has not received a full answer. I bring it here: \n\n Find a prime $p$ such that $p \\equiv 1 \\bmod 4$ and such that the\n product in the range $[1,p-1]$ of the quadratic residues + the product\n in the range $[1,p-1]$ of the quadratic non-residues is divisible by\n $p^2$, or show that such a prime does not exist.\n\nNota: I know that for any prime $p$ such that $p \\equiv 3 \\bmod 4$, the product of the quadratic residues + the product of the quadratic non-residues is always divisible by $p^2$. I have check that this is not the case for all primes $p$ smaller than $400000$ and such that $p \\equiv 1 \\bmod 4$.",
+  "lean": "theorem main : ∃ p : ℕ, p.Prime ∧ p % 4 = 1 ∧ p ^ 2 ∣ prodQR p + prodQNR p",
+  "solution": {
+    "problem_id": "mo-313312",
+    "handle": "fkirovski",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/107372",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T03:34:52.213493+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:44:50Z"
+}

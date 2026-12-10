@@ -1,0 +1,36 @@
+{
+  "id": "mo-345678",
+  "title": "Existence of an open dense of a connected scheme such that the preimage under a surjective finite etale map is connected",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/345678",
+  "module": "OMAStatements.S_mo_345678",
+  "file": "statements/mo-345678.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345678.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a field, $G$ a smooth finite linear algebraic group over $K$, $X$ a proper reduced connected separated scheme of finite type over $K$, $g: Y \\to X$ a connected etale $G$-torsor over $X$ (so in particular $g$ is finite surjective and etale). Is the following statement true\n\n For any (Zariski) open dense $U \\subset X$ there exists an open dense $V \\subset X$ contained in $U$ such that $g^{-1}(V)$ is connected.\n\nIf not, what additional conditions can we put on $X$ so that it becomes true?",
+  "lean": "theorem main :\n    ∀ (K : Type u) [Field K] (G X Y : Scheme.{u})\n      (p : G ⟶ Spec (CommRingCat.of K)) [GrpObj (Over.mk p)] [Smooth p] [IsFinite p]\n      (x : X ⟶ Spec (CommRingCat.of K)) [IsProper x] [QuasiCompact x]\n      [IsReduced X] [ConnectedSpace X]\n      (g : Y ⟶ X) [ConnectedSpace Y] [IsFinite g] [Surjective g] [Etale g],\n      HasTorsorAction p x g →\n        ∀ U : Set X, IsOpen U → Dense U →\n          ∃ V : Set X, IsOpen V ∧ Dense V ∧ V ⊆ U ∧ _root_.IsConnected (g ⁻¹' V)",
+  "solution": {
+    "problem_id": "mo-345678",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/35568#proofs/mo-345678.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T03:27:40.235231+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:44:55Z"
+}

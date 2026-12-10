@@ -1,0 +1,37 @@
+{
+  "id": "mo-311551",
+  "title": "Space of change of basis matrices between two similar matrices - how to reduce it with additional tests?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/311551",
+  "module": "OMAStatements.S_mo_311551",
+  "file": "statements/mo-311551.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311551.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume we have two real symmetric $n\\times n$ matrices: $A, B$. We can easily test their similarity: $\\textrm{Tr}(A^k)=\\textrm{Tr}(B^k)$ for $k=1..n$. In this case both can be rotated to the same diagonal matrix $D=\\textrm{diag}(\\{\\lambda_i\\})$ made of their eigenvalues - there exist orthogonal $O_A,O_B$ such that: \n\n$$O_A A O_A^T=D=O_B^T BO_B\\qquad \\textrm{hence}\\qquad B=(O_B O_A)A(O_B O_A)^T$$\n\nmaking $(O_B O_A)$ a change of basis matrix between them. However, there are more of them if eigenspectrum is degenerated: we can insert $D=S^TDS$ to above equation for any orthogonal $S$ rotating inside blocks of identical values of $D$ (degenerated eigenvalues). It allows to characterize the space of change of basis matrices between $A$ and $B$:\n$$\\mathbf{O}:=\\{O:OO^T=I, B=O^T A O\\} = \\{O_B S O_A: D=S^T DS,\\ S^TS=I\\} $$\n\nThe general question is how to reduce possible $O$ by some additional tests? (beside $\\forall_k \\textrm{Tr}(A^k)=\\textrm{Tr}(B^k)$)\n\nBeing able to reduce it to permutations only, we would solve the graph isomorphism problem. Its hardest cases are strongly regular graphs(SRG) - which adjacency matrices are very degenerated: have always only 3 unique eigenvalues, making …",
+  "lean": "theorem main : ∃ A B : Matrix (Fin 40) (Fin 40) ℝ,\n    IsAdjacency A ∧ IsAdjacency B ∧\n    (∀ k : ℕ, trace (A ^ k) = trace (B ^ k)) ∧\n    (∀ (l : Fin 5 → ℕ) (k : ℕ),\n      trace (pattern (fun i => A ^ l i) ^ k) = trace (pattern (fun i => B ^ l i) ^ k)) ∧\n    ¬ ∃ σ : Equiv.Perm (Fin 40), ∀ i j, A (σ i) (σ j) = B i j",
+  "solution": {
+    "problem_id": "mo-311551",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238228",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T01:05:09.992498+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:45:16Z"
+}

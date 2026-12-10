@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a369658",
+  "title": "A369658: a(n) = 1 if n is not multiple of 3, but its arithmetic derivative is, otherwise 0.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A369658",
+  "module": "OMAStatements.S_oeis_a369658",
+  "file": "statements/oeis-a369658.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a369658.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: the asymptotic mean of this sequence is (2/3)*(1/3) = 2/9. Compare to the comment at A369653, but consider also the four lowermost rows of the table given at A369252 (and further generalizations to various number of primes), and also A007352, A096629, and how they affect such probabilities.",
+  "lean": "theorem main :\n    Filter.Tendsto (fun N : ℕ => (∑ n ∈ Finset.range N, (a n : ℝ)) / N) Filter.atTop\n      (nhds (2 / 9))",
+  "solution": {
+    "problem_id": "oeis-a369658",
+    "handle": "Mapika",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/108428",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T03:34:50.890948+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:44:52Z"
+}

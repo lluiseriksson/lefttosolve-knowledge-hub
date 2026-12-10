@@ -1,0 +1,37 @@
+{
+  "id": "mo-401766",
+  "title": "Tensor products of irreducible representations of $GL_{2}(\\mathbb{F}_{q})$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/401766",
+  "module": "OMAStatements.S_mo_401766",
+  "file": "statements/mo-401766.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401766.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Throughout the post $G = GL_{2}(\\mathbb{F}_{q})$ where $q$ is a prime power with the prime not being 2.\n\nLet $V_{1}$ and $V_{2}$ be cuspidal representations of $G$ over $\\mathbb{C}$. I can understand that every cuspidal representation of $G$ is of dimension $q - 1$ and that every such representation comes with a non-decomposable (sometimes called regular) character $\\tau$ of $\\mathbb{F}_{q^{2}}^{\\times}$. Recall that a character $\\tau$, of $\\mathbb{F}_{q^{2}}^{\\times}$ is non-decomposable (or regular) if $\\tau^{q} \\neq \\tau$.\n\nI can also understand that 2 cuspidal representations $V_{1}$ and $V_{2}$ with corresponding non-decomposable characters $\\tau_{1}$ and $\\tau_{2}$ are isomorphic if and only if $\\tau_{2} = \\tau_{1}$ or $\\tau_{2} = \\tau_{1}^{q}$.\n\nHere is where my question begins\n\nConsider $V_{1} \\otimes_{\\hspace{1pt}\\mathbb{C}} V_{2}$ as a representation of $G$ in the natural way. Is there anything we can say about how $V_{1} \\otimes_{\\hspace{1pt}\\mathbb{C}} V_{2}$ can be broken down into irreducible representations of $G$?\n\nI tried reading this paper https://www.tandfonline.com/doi/abs/10.1080/00927870008826973\nwhich tries to answer the question in Theorem 3.1 point number …",
+  "lean": "theorem main :\n    ∀ (F : Type u) [Field F] [Finite F], Odd (Nat.card F) →\n    ∀ (E : Type v) [Field E] [Finite E] [Algebra F E], Module.finrank F E = 2 →\n    ∀ (τ₁ τ₂ : MulChar E ℂ), τ₁ ^ Nat.card F ≠ τ₁ → τ₂ ^ Nat.card F ≠ τ₂ →\n    ∀ (V₁ V₂ : FDRep ℂ (GL₂ F)) [Simple V₁] [Simple V₂],\n      V₁.character = cuspidalCharacter τ₁ → V₂.character = cuspidalCharacter τ₂ →\n      ∃ W : ↥(constituents τ₁ τ₂) → FDRep ℂ (GL₂ F),\n        (∀ χ, Simple (W χ) ∧ (W χ).character = χ.val) ∧\n        Nonempty ((V₁ ⊗ V₂) ≅ ∐ W)",
+  "solution": {
+    "problem_id": "mo-401766",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/35226#proofs/mo-401766.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T03:27:27.665563+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:44:44Z"
+}

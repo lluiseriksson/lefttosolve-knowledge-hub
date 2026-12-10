@@ -1,0 +1,37 @@
+{
+  "id": "mo-471553",
+  "title": "Pairing on a Koszul dual pair",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/471553",
+  "module": "OMAStatements.S_mo_471553",
+  "file": "statements/mo-471553.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471553.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a graded quadratic algebra over a field $k$, and suppose that it admits the Koszul dual $A^!$. I want to know if there is a natural pairing $A\\otimes A^!\\to k$ or something similar to this. I found a vague statement on this line at the beginning of Section 1.4 of this note by Yanki Lekili, but there are no references there and I couldn't find any.\n\nI'm also interested in operads, and I welcome any analogous statement in operadic setting (my original motivation is coming from there).\n\nThank you.",
+  "lean": "theorem main :\n    -- (1) Canonical degree-preserving pairing `A^!_d \\times A^{\\text{!`}}_d -> K`\n    --     descends well-definedly from tensor pairing in every degree `d`,\n    --     and is non-degenerate in degree `1` (`V* \\times V -> K`).\n    (∀ (K : CommRingData) (Q : QuadData K) (d : Nat),\n      ∃ pairing : QuadAlgDeg (koszulDual Q) d → CoalgDeg Q d → K.carrier,\n        (∀ α (c : CoalgDeg Q d),\n          pairing (QuadAlgDeg.mk (koszulDual Q) α) c = pairTensor K Q.dim d α c.1) ∧\n        (∀ (α₁ α₂ : Tensor K Q.dim d) (c : CoalgDeg Q d),\n          pairing (QuadAlgDeg.mk (koszulDual Q) (tensorAdd K α₁ α₂)) c =\n            K.add (pairing (QuadAlgDeg.mk (koszulDual Q) α₁) c)\n                  (pairing (QuadAlgDeg.mk (koszulDual Q) α₂) c))) ∧\n    (∀ (K : CommRingData) (Q : QuadData K) (v : Tensor K Q.dim 1),\n      (∀ α : Tensor K Q.dim 1, pairTensor K Q.dim 1 α v = K.zero) →\n      v = tensorZero K) ∧\n    -- (2) Canonical twisting morphism `\\kappa : A^{\\text{!`}} -> A` satisfies\n    --     the Maurer-Cartan equation `(\\kappa \\star \\kappa)_2 = 0` in `A_2`.\n    (∀ (K : CommRingData) (Q : QuadData K) (r : CoalgDeg Q 2),\n      QuadAlgDeg.mk Q r.1 = QuadAlgDeg.zero Q 2) ∧\n    -- (3) Universal square-zero identity `\\tau^2 = 0` in `A_2 \\otimes A^!_2`\n    --     for `\\tau = \\sum_i e_i \\otimes e^i \\in A_1 \\otimes A^!_1` whenever `R`\n    --     admits a linear projection `P : V \\otimes V -> R`.\n    (∀ (K : CommRingData) (Q : QuadData K) (_ : LinearProj Q.rel)\n        (M : KMod K) (B : QuotientBilinear2 Q M),\n      M.ab.finSum (fun i : Fin Q.dim =>\n        M.ab.finSum (fun j : Fin Q.dim =>\n          B.eval (matBasis K i j) (matBasis K i j))) = M.ab.zero) ∧\n    -- (4) The Koszul differential `d : A_p \\otimes A^{\\text{!`}}_{q+1} -> A_{p+1} \\otimes A^{\\text{!`}}_q`\n    --     is well-defined on the quotient and satisfies `d^2 = 0` for all `p, q : Nat`.\n    (∀ (K : CommRingData) (Q : QuadData K),\n      ∃ d : ∀ (p q : Nat), KoszulComplex Q p (q + 1) → KoszulComplex Q (p + 1) q,\n        (∀ p q (x : KoszulPre Q p (q + 1)),\n          d p q (KoszulComplex.mk Q x) = KoszulComplex.mk Q (koszulDiffRaw Q x)) ∧\n        (∀ p q (z : KoszulComplex Q p (q + 2)),\n          d (p + 1) q (d p (q + 1) z) = KoszulComplex.zero Q (p + 2) q)) ∧\n    -- (5) Negative witness (`A = F_3[x]`, `A^! = \\Lambda(\\xi)`):\n    --     `A_2` is non-zero while `A^!_2 = 0`, so no left-nondegenerate bilinear pairing\n    --     `A_2 \\times A^!_2 -> F_3` exists.\n    ((∃ a : QuadAlgDeg quadPoly1 2, a ≠ QuadAlgDeg.zero quadPoly1 2) ∧\n     (∀ b : QuadAlgDeg (koszulDual quadPoly1) 2,\n        b = QuadAlgDeg.zero (koszulDual quadPoly1) 2)) ∧\n    -- (6) Positive non-degenerate witness (`A = Sym(F_3^2)`, `A^! = \\Lambda((F_3^2)*)`):\n    --     `R` admits a linear projection, both `A_2` and `A^!_2` are non-zero, and the\n    --     canonical pairing `A^!_2 \\times A^{\\text{!`}}_2 -> F_3` is non-zero.\n    (Nonempty (LinearProj quadSym2.rel) ∧\n     (∃ a : QuadAlgDeg quadSym2 2, a ≠ QuadAlgDeg.zero quadSym2 2) ∧\n     (∃ ",
+  "solution": {
+    "problem_id": "mo-471553",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238353",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T01:12:28.094058+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:45:00Z"
+}

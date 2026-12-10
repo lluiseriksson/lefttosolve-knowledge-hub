@@ -1,0 +1,36 @@
+{
+  "id": "mo-233180",
+  "title": "Cocycle condition for 2-groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/233180",
+  "module": "OMAStatements.S_mo_233180",
+  "file": "statements/mo-233180.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-233180.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know that if $\\omega_d(g_1, \\ldots, g_d)$ is an d-cocycle characterized by $H^d(G,U(1))$, it satisfies the co-cycle condition \n$(d\\omega_d)(g_1, \\ldots, g_{d+1}) = g_1.\\omega_d(g_2,\\ldots,g_{d+1}) + \\sum_{i=1}^d (-1)^i \\omega_d(g_1, \\ldots, g_{i-1}, g_i g_{i+1}, g_{i+2}, \\ldots, g_{d+1}) + (-1)^{d+1} \\omega_d(g_1, \\ldots,g_d) = 0$. \n\nIn the paper Higher symmetry and gapped phases of gauge theories (by Kapustin and Thorngren) the authors mention the cohomology of 2-groups, $H^d(\\mathbb{G},U(1))$. $\\mathbb{G} = \\{\\Pi_1,\\Pi_2,\\alpha,\\beta\\}$ where $\\Pi_1$ is any finite group, $\\Pi_2$ is a finite Abelian group, $\\alpha:\\Pi_1 \\rightarrow Aut(\\Pi_2)$ and $\\beta \\in H^3(\\Pi_1,\\Pi_2)$. Is there an equivalent of the co-cycle condition for any $d$? The authors mention the explicit result for $d=2$ in page 18 but not a general form.\n\nPS: I am a physicist so I apologize for any mistakes in the way I have phrased my question.",
+  "lean": "theorem main :\n    (∀ (G : TwoGroup) (n : Nat) (i : Fin (n + 2)) (j : Fin (n + 3)),\n      i.val < j.val → ∀ (σ : BGSimplex G (n + 2)),\n        faceMap i (faceMap j σ) =\n        faceMap ⟨j.val - 1, by omega⟩ (faceMap i.castSucc σ)) ∧\n    (∀ (G : TwoGroup) (A : GMod G.pi1) (d : Nat)\n      (ω : BGSimplex G d → A.ab.carrier) (σ : BGSimplex G (d + 2)),\n        coboundary A (coboundary A ω) σ = A.ab.zero) ∧\n    (∀ (G : TwoGroup) (A : GMod G.pi1) (d : Nat)\n      (ω : (Fin d → G.pi1.carrier) → A.ab.carrier) (σ : BGSimplex G (d + 1)),\n        coboundary A (fun τ => ω (simplexEdges τ)) σ =\n        barCoboundary A ω (simplexEdges σ)) ∧\n    (∀ (G : TwoGroup) (A : GMod G.pi1)\n      (f : G.pi1.carrier → G.pi1.carrier → G.pi2.ab.carrier → A.ab.carrier),\n        IsTwoGroupCocycle A (evalCochain2 f) ↔\n        ∀ (g₁ g₂ g₃ : G.pi1.carrier) (a₀₁₂ a₀₂₃ a₁₂₃ : G.pi2.ab.carrier),\n          A.ab.add\n            (A.ab.sub (A.act g₁ (f g₂ g₃ a₁₂₃)) (f (G.pi1.mul g₁ g₂) g₃ a₀₂₃))\n            (A.ab.sub\n              (f g₁ (G.pi1.mul g₂ g₃)\n                (G.pi2.ab.add\n                  (G.pi2.ab.sub (G.pi2.ab.add a₀₁₂ a₀₂₃) (G.pi2.act g₁ a₁₂₃))\n                  (G.beta g₁ g₂ g₃)))\n              (f g₁ g₂ a₀₁₂)) = A.ab.zero) ∧\n    (∀ (G : TwoGroup) (A : GMod G.pi1)\n      (lam : G.pi1.carrier → G.pi1.carrier → A.ab.carrier) (φ : GModHom G.pi2 A),\n        IsTwoGroupCocycle A (evalCochain2 (fun g₁ g₂ a => A.ab.add (lam g₁ g₂) (φ.toFun a))) ↔\n        ∀ g₁ g₂ g₃ : G.pi1.carrier,\n          A.ab.add (groupCoboundary2 A lam g₁ g₂ g₃) (φ.toFun (G.beta g₁ g₂ g₃)) = A.ab.zero) ∧\n    (∃ hβ : IsGroup3Cocycle modZ2Triv betaZ2,\n      (¬ ∃ c : Bool → Bool → Bool, ∀ g₁ g₂ g₃,\n        betaZ2 g₁ g₂ g₃ = groupCoboundary2 modZ2Triv c g₁ g₂ g₃) ∧\n      (¬ ∃ lam : Bool → Bool → Bool,\n        IsTwoGroupCocycle (G := ⟨grpZ2, modZ2Triv, betaZ2, hβ⟩) modZ2Triv\n          (evalCochain2 (G := ⟨grpZ2, modZ2Triv, betaZ2, hβ⟩) (A := modZ2Triv)\n            (fun g₁ g₂ a => xor (lam g₁ g₂) a)))) ∧\n    (∃ h0 : IsGroup3Cocycle modZ2Triv (fun _ _ _ => false),\n      IsTwoGroupCocycle (G := ⟨grpZ2, modZ2Triv, fun _ _ _ => false, h0⟩) modZ2Triv\n        (evalCochain2 (G := ⟨grpZ2, modZ2Triv, fun _ _ _ => false, h0⟩) (A := modZ2Triv)\n          (fun _ _ a => a)))",
+  "solution": {
+    "problem_id": "mo-233180",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238225",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T01:05:10.929497+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:45:11Z"
+}
