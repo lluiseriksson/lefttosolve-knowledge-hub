@@ -1,0 +1,36 @@
+{
+  "id": "mo-245644",
+  "title": "Finite Axiomatization of NBG and Foundation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/245644",
+  "module": "OMAStatements.S_mo_245644",
+  "file": "statements/mo-245644.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-245644.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does Mendelson's variant of Finite axiomatization of Class Comprehension Scheme of $NBG$ (referenced below) require Foundation?\n\nIn other words, is the axiom of Regularity necessary for deriving all axioms of class comprehension schema of $NBG$ from Mendelson's finite set of axioms?\n\nhttps://en.wikipedia.org/wiki/Von_Neumann%E2%80%93Bernays%E2%80%93G%C3%B6del_set_theory",
+  "lean": "theorem main :\n    ∀ (C : Type u) (mem : C → C → Prop) (pair : S mem → S mem → S mem),\n      FiniteClassAxioms mem pair →\n      ∀ (n m : ℕ) (p : Fin m → C) (φ : Predicative m n),\n        ∃ A : C, ∀ x : Fin (n + 1) → S mem,\n          mem (tuple pair n x).val A ↔ realize mem p φ x",
+  "solution": {
+    "problem_id": "mo-245644",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243372",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T15:46:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:49:54Z"
+}

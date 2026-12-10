@@ -1,0 +1,37 @@
+{
+  "id": "mo-180218",
+  "title": "Conjectural growth rate for ergodic sums of logarithms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/180218",
+  "module": "OMAStatements.S_mo_180218",
+  "file": "statements/mo-180218.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180218.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\theta, \\phi \\in [0,1)$, and consider the sums\n$$\nS_n(\\theta,\\phi)=\\sum_{k=0}^n \\log|e^{2\\pi i (k\\theta+\\phi)}-1|.\n$$\nThe possible boundedness from above of such sums plays a key role in analyzing the expansiveness of certain algebraic actions of the discrete Heisenberg group, which is why I'm interested. However, some numerical experiments indicate that for typical $\\theta$ and $\\phi$ these sums occasionally get as large as a constant times $\\log n$. \n\nQuestion: Is it true that for almost every pair $\\theta,\\phi$ there is a $c=c(\\theta,\\phi)$ with $0<c<\\infty$ such that\n$$\n\\limsup_{n\\to\\infty} \\frac{1}{\\log n} S_n(\\theta,\\phi) = c\\ ?\n$$",
+  "lean": "theorem main :\n    ∀ᵐ p : ℝ × ℝ ∂(volume.restrict (Set.Ico 0 1 ×ˢ Set.Ico 0 1)),\n      ∃ c : ℝ, 0 < c ∧\n        limsup (fun n : ℕ => (↑(rotationLogSum p.1 p.2 n / Real.log n) : EReal)) atTop =\n          (c : EReal)",
+  "solution": {
+    "problem_id": "mo-180218",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243425",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T15:42:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:49:49Z"
+}
