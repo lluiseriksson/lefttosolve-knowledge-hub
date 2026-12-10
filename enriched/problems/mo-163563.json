@@ -1,0 +1,36 @@
+{
+  "id": "mo-163563",
+  "title": "Are the only discrete groups with nontrivial p-adic Haar measure finite?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/163563",
+  "module": "OMAStatements.S_mo_163563",
+  "file": "statements/mo-163563.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-163563.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let K be a complete non-archimedean field (say $\\mathbb{C_p}$) and let G be a discrete group. Since {e} is an open p-compatible compact subgroup of G, G admits a (left) K-valued Haar measure $\\mu$. Obviously $\\mu(\\{g\\})=\\mu(\\{e\\})$ for all $g\\in G$. But now there is a canonical isometry of the space of (tight) measures M(G) and c0(G). Thus, the set of the points with $|\\mu(\\{x\\})|\\ge |\\mu(\\{e\\})|$ must be compact. Thus, the only discrete groups with nontrivial Haar measure are finite. What am I (possibly) doing wrong.",
+  "lean": "theorem main : ∀ (G K : Type*) [Group G] [NormedField K] [CompleteSpace K]\n    [IsUltrametricDist K] [DecidableEq G],\n    (∀ f : G → K, Vanishes f → HasSum f (counting f)) ∧\n    (∀ f h : G → K, Vanishes f → Vanishes h →\n      counting (fun x => f x + h x) = counting f + counting h) ∧\n    (∀ (a : K) (f : G → K), Vanishes f → counting (fun x => a * f x) = a * counting f) ∧\n    (∀ (g : G) (f : G → K), Vanishes f → counting (fun x => f (g*x)) = counting f) ∧\n    (∀ g : G, counting (fun x => if x = g then (1 : K) else 0) = 1) ∧\n    (∀ (f : G → K) (r : ℝ), Vanishes f → (∀ x, ‖f x‖ ≤ r) → ‖counting f‖ ≤ r) ∧\n    (Finite G ↔ ∃ w : G → K, Vanishes w ∧ (∃ x, w x ≠ 0) ∧ ∀ g x, w (g*x) = w x)",
+  "solution": {
+    "problem_id": "mo-163563",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244936",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T18:41:21.144184+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:03:53Z"
+}

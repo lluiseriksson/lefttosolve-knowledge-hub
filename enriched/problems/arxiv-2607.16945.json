@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2607.16945",
+  "title": "Explicit LCP of MDS Codes and LCD Codes on Hyperelliptic Curves via Mumford Representation",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2607.16945",
+  "module": "OMAStatements.S_arxiv_2607_16945",
+  "file": "statements/arxiv-2607.16945.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2607.16945.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivated by the explicit $q=5$ computation, we conjecture for odd prime powers $q\\ge5$ the existence of MDS LCD codes with parameters $[2q,q,q+1]_{q^2}$ arising from this construction.\n\nWe study algebraic geometry codes on hyperelliptic curves of genus $g \\geq 2$ equipped with a rational Weierstrass point, with a focus on complementarity properties. Our first contribution is a characterization of non-special divisors of degree $g$ and $g-1$ via the polynomial degrees of their reduced Mumford representation, reducing a classical geometric problem to a degree test on univariate polynomials. Using this, we construct Linear Complementary Pairs (LCP) of codes via polynomial arithmetic on the Jacobian and provide a criterion in terms of Mumford degrees for the resulting codes to be Maximum Distance Separable (MDS). Under a $2$-torsion condition in the Jacobian, equivalently a divisibility condition on the Mumford polynomials, we obtain explicit multipliers that turn these pairs into Linear Complementary Dual (LCD) codes. We give an MDS LCP with parameters $[8,4,5]_{16}$ in characteristic two, an MDS LCD code with parameters $[10,5,6]_{25}$ on the maximal hyperelliptic curve $y^2=x^5+x$, and an LCD code with parameters $[28,14]_{49}$ on $y^2=x^7+x$. Motivated by the explicit $q=5$ computation, we conjecture for odd prime powers …",
+  "lean": "theorem main :\n    ∀ (p e : ℕ), p.Prime → Odd p → 0 < e → 5 ≤ p ^ e →\n      ∀ (K : Type) [Field K] [DecidableEq K], Nat.card K = p ^ (2 * e) →\n      let q := p ^ e\n      ∃ (J : Type) (jAdd : AddCommGroup J) (jFin : Fintype J),\n        letI := jAdd\n        letI := jFin\n        ∃ (M : MumfordModel K J q) (a b : J) (d : Pair K),\n        (M.rep a).val.2 = [] ∧ Coeffs.degree (M.rep a).val.1 = genus q ∧\n        Coeffs.toPolynomial (M.rep a).val.1 ∣ ((Polynomial.X : K[X]) ^ q + (Polynomial.X : K[X])) ∧\n        Semireduced q d ∧ (Coeffs.toPolynomial d.1).natDegree = q ∧\n        Irreducible (Coeffs.toPolynomial d.1) ∧\n        SameClass (divisorIdeal q (M.rep b).val) (divisorIdeal q d) ∧\n        (∀ z : EvalPoint K q,\n          let m := Coeffs.eval (M.rep a).val.1 z.val.1 * Coeffs.eval d.1 z.val.1\n          m ≠ 0 ∧ IsSquare (m / (2 * z.val.2))) ∧\n        (∀ S : Finset (EvalPoint K q), S.card = q →\n          Coeffs.degree (M.rep (a + b - ∑ z ∈ S,\n            M.point z.val.1 z.val.2 (z.property.2.trans z.property.1.symm))).val.1 = genus q)",
+  "solution": {
+    "problem_id": "arxiv-2607.16945",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243959",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T16:55:30.338743+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:04:34Z"
+}

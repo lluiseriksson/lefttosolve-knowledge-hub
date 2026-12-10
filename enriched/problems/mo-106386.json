@@ -1,0 +1,36 @@
+{
+  "id": "mo-106386",
+  "title": "Can the Bockstein spectral sequence be used to compute cohomology rings ?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/106386",
+  "module": "OMAStatements.S_mo_106386",
+  "file": "statements/mo-106386.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-106386.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $G$ is a finite group then there is the so-called Bockstein spectral sequence $$E_2^n = H^n(G,\\mathbb{F}_p) \\Rightarrow \\begin{cases} \\mathbb{F}_p & n =0 \\newline 0 & n>0\\end{cases}$$ that can be used to compute the integral cohomology out of the mod-$p$ cohomology. In more detail, each non-zero element of $d_r(E_r^{n-1})\\subseteq E_r^n$ corresponds to a direct $\\mathbb{Z}/p^r$-summand of $H^n(G,\\mathbb{Z})$ (Corollary 5.9.12 in Weibel's Homological Algebra book). \n\nNow my question is whether it is possible to compute the integral cohomology ring of $G$ if the mod-$p$ cohomology rings for the primes dividing $|G|$ and the differentials in the associated Bockstein spectral sequences are known ?",
+  "lean": "theorem main :\n    -- Part 1: Multiplicative extension counterexample for EVERY p ≥ 2\n    (∀ (p : Nat) (hp : 2 ≤ p),\n      let hp0 : 0 < p := Nat.lt_of_lt_of_le (by decide) hp\n      let hpp : 0 < p * p := Nat.mul_pos hp0 hp0\n      let hplt : p < p * p := Nat.lt_of_lt_of_le (Nat.lt_add_of_pos_right hp0)\n        (by rw [← Nat.two_mul]; exact Nat.mul_le_mul_right p hp)\n      ∃ (A₀ A₁ : GradedCommRing) (E₁ E₂ : BocksteinPage)\n        (ρ₀ : GradedRingHom A₀ E₁.ring) (ρ₁ : GradedRingHom A₁ E₁.ring)\n        (e₀ : ∀ n, A₀.Comp n ≃ EvenComp (p * p) n)\n        (e₁ : ∀ n, A₁.Comp n ≃ EvenComp (p * p) n)\n        (eE : ∀ n, E₁.ring.Comp n ≃ BssComp p n),\n        e₀ 0 A₀.one = (1 : Int) ∧\n        (∀ n, e₀ n (A₀.zero n) = evenZero (p * p) hpp n) ∧\n        (∀ n (x y : A₀.Comp n), e₀ n (A₀.add x y) = evenAdd (p * p) (e₀ n x) (e₀ n y)) ∧\n        (∀ k l (x : A₀.Comp k) (y : A₀.Comp l),\n          e₀ (k + l) (A₀.mul x y) = evenMul (p * p) hpp (fZero (p * p) hpp) (e₀ k x) (e₀ l y)) ∧\n        e₁ 0 A₁.one = (1 : Int) ∧\n        (∀ n, e₁ n (A₁.zero n) = evenZero (p * p) hpp n) ∧\n        (∀ n (x y : A₁.Comp n), e₁ n (A₁.add x y) = evenAdd (p * p) (e₁ n x) (e₁ n y)) ∧\n        (∀ k l (x : A₁.Comp k) (y : A₁.Comp l),\n          e₁ (k + l) (A₁.mul x y) = evenMul (p * p) hpp ⟨p, hplt⟩ (e₁ k x) (e₁ l y)) ∧\n        HasPosExponent (p * p) A₀ ∧ ¬ HasPosExponent p A₀ ∧\n        HasPosExponent (p * p) A₁ ∧ ¬ HasPosExponent p A₁ ∧\n        E₂.ring = E₁.ring ∧\n        (∀ n, eE n (E₁.ring.zero n) = bssZero p hp0 n) ∧\n        (∀ n (x y : E₁.ring.Comp n), eE n (E₁.ring.add x y) = bssAdd p (eE n x) (eE n y)) ∧\n        (∀ m n (x : E₁.ring.Comp m) (y : E₁.ring.Comp n),\n          eE (m + n) (E₁.ring.mul x y) = bssMul p hp0 (eE m x) (eE n y)) ∧\n        (∀ n (x : E₁.ring.Comp n), eE (n + 1) (E₁.diff n x) = bssZero p hp0 (n + 1)) ∧\n        IsBssPageModel p hp0 (bssDiff2 p hp0) E₂ ∧\n        IsExactPos E₂ ∧\n        (∀ n (x : A₀.Comp n), eE n (ρ₀.toFun n x) = modPReduction p hp0 n (e₀ n x)) ∧\n        (∀ n (y : A₁.Comp n), eE n (ρ₁.toFun n y) = modPReduction p hp0 n (e₁ n y)) ∧\n        (∀ n (z : EvenComp (p * p) n), ρ₀.toFun n ((e₀ n).symm z) = ρ₁.toFun n ((e₁ n).symm z)) ∧\n        (∀ x : A₀.Comp 2, A₀.mul x x = A₀.zero 4) ∧\n        (∃ u : A₁.Comp 2, A₁.mul u u ≠ A₁.zero 4 ∧ ρ₁.toFun 4 (A₁.mul u u) = E₁.ring.zero 4) ∧\n        (GradedRingIso A₀ A₁ → False)) ∧\n    -- Part 2: Sharp positive boundary — exponent-p rings have faithful positive-degree squaring\n    (∀ (p : Nat) (hp : 2 ≤ p) (c : Fin p),\n      let hp0 : 0 < p := Nat.lt_of_lt_of_le (by decide) hp\n      ∃ (B : GradedCommRing),\n        IsEvenRingModel p hp0 c B ∧\n        HasPosExponent p B ∧\n        (c ≠ fZero p hp0 → ∃ u : B.Comp 2, B.mul u u ≠ B.zero 4) ∧\n        (c = fZero p hp0 → ∀ u : B.Comp 2, B.mul u u = B.zero 4)) ∧\n    -- Part 3: Concrete p = 2 contrast between A₁(2) (u² = 2v ≠ 0, vanishes mod 2) and B_exp(2) (u² = v ≠ 0)\n    (∃ (A₁ Bexp : GradedCommRing) (E₁ : BocksteinPage) (ρ₁ : GradedRingHom A₁ E₁.ring),\n      IsEvenRingModel 4 (by de",
+  "solution": {
+    "problem_id": "mo-106386",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244650",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:22:30.575594+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:04:26Z"
+}

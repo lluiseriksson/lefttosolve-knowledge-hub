@@ -1,0 +1,36 @@
+{
+  "id": "mo-137095",
+  "title": "Critical elliptic equation; kernel of linearized operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/137095",
+  "module": "OMAStatements.S_mo_137095",
+  "file": "statements/mo-137095.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-137095.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in the critical equation \n$- \\Delta w(x) = w(x)^p $ in $ R^N$ where $p=\\frac{N+2}{N-2}$. After translation the solutions of this equation are all radial with maximum at the origin (and there is an explicit formula). Lets assume $ w(x)>0$ is the radial solution of the above problem with the added condition that $w(0)=1$. \n\nDefine $ L(\\phi)= - \\Delta \\phi - p w(x)^{p-1} \\phi$. My interest is in the kernel of $L$ and lets not worry about the exact domain of $L$. \n\nSo we expect that $ \\phi_i:=w_{x_i}$ is in the kernel of $L$ for each $ 1 \\le i \\le N$. But also note the original equation is scale invariant and lets assume that $ w_\\lambda(x)$ satisfies the equation (without the constraint $w_\\lambda(0)=1$)) for all $ \\lambda >0$ with $ w_1(0)=1$. Then $ \\phi_{N+1}:=\\partial_\\lambda w_\\lambda(x)|_{\\lambda=1}$ is also in the kernel of $L$. \n\nSo my question is: is the kernel of $L$ given by $ \\{\\phi_i : 1 \\le i \\le N\\}$ or $ \\{ \\phi: 1 \\le i \\le N+1\\}$ or neither. \n\nThis answer is well known (just not by me and I haven't been able to locate the answer). I attempted to see if $\\phi_{N+1}$ is really a linear combination of the other terms (recall there is an explicit formula …",
+  "lean": "theorem main :\n    ∀ (N : ℕ) (w : Point N → ℝ),\n      3 ≤ N →\n      ContDiff ℝ 2 w →\n      (∀ x, 0 < w x) →\n      radial w →\n      (∀ x, w x ≤ w 0) →\n      w 0 = 1 →\n      (∀ x, -laplacian w x = Real.rpow (w x) (criticalExponent N)) →\n      dilationMode w ∉ Submodule.span ℝ (Set.range (fun i : Fin N => coordinateDeriv i w))",
+  "solution": {
+    "problem_id": "mo-137095",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244747",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:28:40.583442+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:03:56Z"
+}

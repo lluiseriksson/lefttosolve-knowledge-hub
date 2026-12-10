@@ -1,0 +1,37 @@
+{
+  "id": "mo-457111",
+  "title": "Does this matrix norm inequality have interesting application in other areas of mathematics?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/457111",
+  "module": "OMAStatements.S_mo_457111",
+  "file": "statements/mo-457111.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-457111.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In my new paper, one of the main theorems gives an upper bound for the spectral distance of a general real symmetric matrix to diagonal matrices:\n\nTheorem 3. ‎Let $A=[a_{ij}]$ be a real symmetric matrix of order $n>1$‎. ‎Then‎\n‎$$\\min_{D\\in \\mathcal{D}_n} \\Vert{A-D}\\Vert_{\\infty} \\;\\leq\\; \\frac{n}{2}\\max_{i\\neq j} |a_{ij}|,$$\n‎and the bound is sharp for all $n>1$‎.\n\n($\\mathcal{D}_n$ stands for the space of diagonal matrices of order $n$ and $\\Vert A\\Vert_\\infty$ denotes the \"spectral\" norm of the matrix $A$, which is the maximum singular value.)\n\nIt seems to me that this is a new and nontrivial bound for the distance to the nearest diagonal matrix, and should have some interesting applications or consequences in other areas of mathematics, specially algebraic combinatorics or quantum coherence. For the second, I also read a bunch of papers on coherence measure, without obtaining any remarkable relation between the above theorem and works there.\n\nDoes anyone have ideas or suggestions in this respect?",
+  "lean": "theorem main :\n    ∀ n : ℕ, 1 < n →\n      (∀ A : Matrix (Fin n) (Fin n) ℝ, A.IsHermitian →\n        diagonalDistance A ≤ (n : ℝ) / 2 * maxOffDiagonal A) ∧\n      (diagonalDistance (fun i j : Fin n => if i = j then 0 else 1) = (n : ℝ) / 2) ∧\n      ∀ (A : Matrix (Fin n) (Fin n) ℝ) (h : A.IsHermitian),\n        TransitiveSymmetry A → diagonalDistance A = spectralDiameter h / 2",
+  "solution": {
+    "problem_id": "mo-457111",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245121",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T19:13:11.9111+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:05:12Z"
+}

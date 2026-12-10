@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1912.05363",
+  "title": "Prelog Chow groups of self-products of degenerations of cubic threefolds",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1912.05363",
+  "module": "OMAStatements.S_arxiv_1912_05363",
+  "file": "statements/arxiv-1912.05363.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1912.05363.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is unknown whether smooth cubic threefolds have an (integral Chow-theoretic) decomposition of the diagonal, or whether they are stably rational or not in general.\n\nIt is unknown whether smooth cubic threefolds have an (integral Chow-theoretic) decomposition of the diagonal, or whether they are stably rational or not in general. As a first step towards making progress on these questions, we compute the (saturated numerical) prelog Chow group of the self-product of a certain degeneration of cubic threefolds.",
+  "lean": "theorem main : ∀ {R : Type*} [CommRing R] (P gamma Gamma : R)\n    (hg : gamma ^ 2 = -30 * gamma * P) (hG : Gamma ^ 2 = -30 * Gamma * P),\n    let h := 6 * P\n    let H := 6 * P\n    let e := -gamma\n    let E := -Gamma\n    let f := -gamma * P\n    let F := -Gamma * P\n    let point := gamma * Gamma * P\n    e ^ 2 * E = 30 * point ∧\n    e * E ^ 2 = 30 * point ∧\n    e * E * h = 6 * point ∧\n    e * E * H = 6 * point ∧\n    E * f = point ∧\n    e * F = point",
+  "solution": {
+    "problem_id": "arxiv-1912.05363",
+    "handle": "Salofe",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245425",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T19:44:04.859164+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:05:00Z"
+}

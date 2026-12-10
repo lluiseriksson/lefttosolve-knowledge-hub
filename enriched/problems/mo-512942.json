@@ -1,0 +1,36 @@
+{
+  "id": "mo-512942",
+  "title": "Mathematical interdependence of the No-Signaling theorem, Landauer's limit, and entropy monotonicity in quantum channels",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/512942",
+  "module": "OMAStatements.S_mo_512942",
+  "file": "statements/mo-512942.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512942.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to establish whether there is a rigorous mathematical interdependence between the macroscopic Second Law of thermodynamics (expressed as entropy monotonicity), the \"physicality of information\" (expressed via Landauer's limit and algorithmic complexity), and the No-Signaling theorem in quantum mechanics.\n\nIn quantum information theory, Landauer's principle provides a bridge between information and thermodynamics, asserting that the erasure of information (a non-injective logical operation) requires a minimum energy dissipation proportional to the change in von Neumann entropy: $\\Delta E \\ge k_B T \\Delta S$. Alternatively, using Zurek's physical entropy, we can mathematically define the total entropy of a system as the sum of its Shannon entropy and the Kolmogorov complexity (algorithmic information) of its macroscopic state.\n\nMy question concerns the mathematical consequences of relaxing the axioms that guarantee the Second Law, and how this propagates to the impossibility of superluminal information transfer (the No-Signaling theorem).\n\n• Axiomatic consequences of violating entropy monotonicity: If we construct a theoretical framework where the Second Law is strictly …",
+  "lean": "theorem main :\n    (∀ m M p : ℝ, 0 ≤ m → m < M → 0 < p → m ≤ p → p ≤ M →\n      (∀ q a, Admissible m M p q a → |a / p - q| ≤ fixedBias m M p) ∧\n      (∃ q a, Admissible m M p q a ∧ |a / p - q| = fixedBias m M p)) ∧\n    (∀ l u : ℝ, 0 < l → l < u →\n      (∀ p q a, Admissible (l ^ 2) (u ^ 2) p q a →\n        |a / p - q| ≤ (u - l) / (u + l)) ∧\n      (∃ q a, Admissible (l ^ 2) (u ^ 2) (l * u) q a ∧\n        |a / (l * u) - q| = (u - l) / (u + l))) ∧\n    (∀ (n k : ℕ) (ρ : Matrix (Fin n × Fin k) (Fin n × Fin k) ℂ)\n      (E : Matrix (Fin n) (Fin n) ℂ) (T : Matrix (Fin k) (Fin k) ℂ) (m M : ℝ),\n      ρ.PosSemidef → ρ.trace.re = 1 → (E - m • (1 : Matrix (Fin n) (Fin n) ℂ)).PosSemidef →\n      (M • (1 : Matrix (Fin n) (Fin n) ℂ) - E).PosSemidef →\n      T.PosSemidef → ((1 : Matrix (Fin k) (Fin k) ℂ) - T).PosSemidef →\n      Admissible m M\n        (expectation ρ (E ⊗ₖ (1 : Matrix (Fin k) (Fin k) ℂ)))\n        (expectation ρ ((1 : Matrix (Fin n) (Fin n) ℂ) ⊗ₖ T))\n        (expectation ρ (E ⊗ₖ T))) ∧\n    (∀ m M q : ℝ, 0 ≤ m → m ≤ M → M ≤ 1 → 0 ≤ q → q ≤ 1 →\n      ∃ (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) (E T : Matrix (Fin 2) (Fin 2) ℂ),\n        ρ.PosSemidef ∧ ρ.trace.re = 1 ∧\n        E.PosSemidef ∧ ((1 : Matrix (Fin 2) (Fin 2) ℂ) - E).PosSemidef ∧\n        (E - m • (1 : Matrix (Fin 2) (Fin 2) ℂ)).PosSemidef ∧\n        (M • (1 : Matrix (Fin 2) (Fin 2) ℂ) - E).PosSemidef ∧\n        T.PosSemidef ∧ ((1 : Matrix (Fin 2) (Fin 2) ℂ) - T).PosSemidef ∧\n        expectation ρ ((1 : Matrix (Fin 2) (Fin 2) ℂ) ⊗ₖ T) = q ∧\n        expectation ρ (E ⊗ₖ T) = M * q ∧\n        expectation ρ (E ⊗ₖ (1 : Matrix (Fin 2) (Fin 2) ℂ)) = M * q + m * (1 - q))",
+  "solution": {
+    "problem_id": "mo-512942",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177452#proofs/mo-512942.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:26:54.718759+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:04:43Z"
+}

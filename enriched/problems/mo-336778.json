@@ -1,0 +1,36 @@
+{
+  "id": "mo-336778",
+  "title": "Eigenvectors of graph Laplacian for spectral clustering",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/336778",
+  "module": "OMAStatements.S_mo_336778",
+  "file": "statements/mo-336778.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-336778.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the following questions regarding the graph Laplacian for spectral clustering:\n\n• What is the intuition behind projecting the Laplacian (D-A, where D is the degree matrix and A is the affinity matrix) along the k eigenvectors to determine k clusters in the dataset?\n\n• The paper: \"A tutorial on spectral clustering\" by Ulrike von Luxburg mentions that this projection should be done along the first k eigenvectors (eigenvectors with k smallest eigenvalues), while the papers on \"Self tuning spectral clustering\" by Lihi Zelnik-Manor and Pietro Perona and the Ng Jordan Weiss algorithm suggests selecting the eigenvectors with the largest eigenvalues. My question is why does one suggest selecting the smallest eigenvectors and the others the largest ones for projecting onto a subspace and what is the significance of each?\n\n• What is the significance of the second smallest eigenvalue being 0.1645?",
+  "lean": "theorem main :\n    ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    let L := G.lapMatrix ℝ\n    let energy : (V → ℝ) → ℝ := fun v =>\n      (∑ i : V, ∑ j : V, if G.Adj i j then (v i - v j) ^ 2 else 0) / 2\n    (Module.finrank ℝ L.toLin'.ker = Nat.card G.ConnectedComponent) ∧\n    (∀ v : V → ℝ, L *ᵥ v = 0 ↔ ∀ i j, G.Reachable i j → v i = v j) ∧\n    (∀ (v : V → ℝ) (e : ℝ), L *ᵥ v = e • v → energy v = e * (v ⬝ᵥ v)) ∧\n    (∀ (A : Matrix V V ℝ) (v : V → ℝ) (e : ℝ),\n      A *ᵥ v = e • v ↔ (1 - A) *ᵥ v = (1 - e) • v) ∧\n    (∀ (W : Matrix V V ℝ), W.IsSymm → (∀ i j, 0 ≤ W i j) →\n      let Lw := diagonal (fun i => ∑ j, W i j) - W\n      ∀ v : V → ℝ,\n        (v ⬝ᵥ Lw *ᵥ v) = (∑ i : V, ∑ j : V, W i j * (v i - v j) ^ 2) / 2 ∧\n        (Lw *ᵥ v = 0 ↔ ∀ i j, 0 < W i j → v i = v j))",
+  "solution": {
+    "problem_id": "mo-336778",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244156",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T17:15:43.902522+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:03:50Z"
+}

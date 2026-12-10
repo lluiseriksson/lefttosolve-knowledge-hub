@@ -1,0 +1,36 @@
+{
+  "id": "mo-270853",
+  "title": "Numerically solving for pseudo inverse of non-squared Vandermonde matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/270853",
+  "module": "OMAStatements.S_mo_270853",
+  "file": "statements/mo-270853.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-270853.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a linear system to solve, set up as:\n\n$\\bf{Ax}=\\bf{b}$\n\nwith a non-squared matrix A,\n\n$\n\\bf{A}=\n\\begin{bmatrix} \n1 & A_{1} & A_{1}^2 & \\cdots & A_{1}^n \\\\\n1 & A_{2} & A_{2}^2 & \\cdots & A_{2}^n \\\\\n\\vdots & \\vdots & \\vdots & \\ddots & \\vdots \\\\\n1 & A_{m} & A_{m}^2 & \\cdots & A_{m}^n\n\\end{bmatrix}\n$,\n\nwhere $m$ and $n$ satisfy $m<n$, and \n\n$A_{j} = \\exp((i-1)a_j) $.\n\nThis $a_j$ satisfy $a_j >0$, and $i$ is an imaginary unit. This matrix is not a pure Vandermonde matrix because it’s not a square matrix, but it has similar formula.\n\nI applied SVD and Tikhonov regularization to solve this system, but its solution is far from the true value. What method can I use to solve this? Is there any analytical solution for this system?\n\nThanks.",
+  "lean": "theorem main : ∀ (m n : ℕ) (a : Fin m → ℝ) (b : Fin m → ℂ), m < n → (∀ i, 0 < a i) →\n    let v : Fin m → ℂ := fun i => Complex.exp ((Complex.I - 1) * (a i : ℂ))\n    (∃ x : Fin (n + 1) → ℂ, ∀ i, ∑ j, v i ^ j.val * x j = b i) ↔\n      (∀ i j, v i = v j → b i = b j) ∧\n      ∀ (s : Finset ℂ), (∀ z, z ∈ s ↔ ∃ i, v i = z) →\n        ∀ i, ∑ j : Fin (n + 1), v i ^ j.val *\n          (Lagrange.interpolate s id (nodeValue v b)).coeff j.val = b i",
+  "solution": {
+    "problem_id": "mo-270853",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245468",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T19:57:24.248511+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:04:58Z"
+}

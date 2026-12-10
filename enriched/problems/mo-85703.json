@@ -1,0 +1,36 @@
+{
+  "id": "mo-85703",
+  "title": "Slightly improving bounds on two-color Ramsey numbers by globally pruning edges and counting connected vertices in instances of two-colored complete graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/85703",
+  "module": "OMAStatements.S_mo_85703",
+  "file": "statements/mo-85703.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-85703.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The two-color Ramsey number, $R(m, n)$, is the minimum number of vertices, $||V||$, in a complete graph necessary for there to exist a clique of order $m$ or an independent set of order $n$. In terms of the maximum clique or party problem, $R(m, n)$ is the minimum number of guests that must be invited to a gathering s.t. $m$ guests will mutually know one-another and $n$ will not know one-another. \n\nImagine one wants to slightly improve the bounds for $R(m, n)$ by attempting to find a graph $G_{ce}$ with $||V|| = N$ vertices where the above constraint is invalid. In this case, one might proceed by exhaustively searching through a random subset of possible two-colorings of the complete graph of $N$ vertices, which we'll denote $S$.\n\nHowever, there's a catch. We're only allowed to find a counterexample graph in $S$ by globally removing specific edges that are colored a particular way, and then counting the total number of connected vertices and colored edges of each type in the individual graphs. For example, if we label each of the $\\frac{N(N-1)}{2}$ edges in the two-colored graphs in $S$, we can decide to remove an edge with a specific label in all graphs if it is colored red …",
+  "lean": "theorem main :\n    ∀ (N m k : ℕ) (S : Finset (Colouring N))\n      (Gce : Colouring N),\n      Gce ∈ S →\n      IsRamseyCounterexample N m k Gce →\n      ∃ schedule : List (Edge N),\n        schedule.Nodup ∧ schedule.toFinset = Finset.univ ∧\n        ∀ G ∈ S,\n          (∀ i : ℕ, redCountAfter G schedule i =\n            redCountAfter Gce schedule i) →\n          G = Gce",
+  "solution": {
+    "problem_id": "mo-85703",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245442",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T19:57:23.190615+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:04:37Z"
+}

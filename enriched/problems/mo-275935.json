@@ -1,0 +1,36 @@
+{
+  "id": "mo-275935",
+  "title": "Density of Cliques in Random Graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/275935",
+  "module": "OMAStatements.S_mo_275935",
+  "file": "statements/mo-275935.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-275935.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've found and read a considerable amount about the density of cliques on non-random graphs, notably the paper \"The Clique Density Theorem\" by Reiher. I was wondering if there was any analogous work on the density of cliques on random graphs? I would love to learn about any results out there.",
+  "lean": "theorem main :\n    ∀ n r : ℕ, r ≤ n →\n      (∀ p : I, expectedDensity n r p = (p : ℝ) ^ r.choose 2) ∧\n      ConvexOn ℝ (Set.Icc 0 1) (fun p : ℝ =>\n        if h : p ∈ Set.Icc 0 1 then expectedDensity n r ⟨p, h⟩ else 0)",
+  "solution": {
+    "problem_id": "mo-275935",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245485",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T19:53:56.132448+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:04:40Z"
+}

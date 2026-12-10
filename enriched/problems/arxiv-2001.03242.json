@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2001.03242",
+  "title": "Zeroes of quaternionic modular forms and central $L$-values",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2001.03242",
+  "module": "OMAStatements.S_arxiv_2001_03242",
+  "file": "statements/arxiv-2001.03242.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2001.03242.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Local sign conditions force certain forms to have trivial zeroes, but we conjecture that almost all forms have no nontrivial zeroes.\n\nValues of quaternionic modular forms are related to twisted central $L$-values via periods and a theorem of Waldspurger. In particular, certain twisted $L$-values must be non-vanishing for forms with no zeroes. Here we study, theoretically and computationally, zeroes of definite quaternionic modular forms of trivial weight. Local sign conditions force certain forms to have trivial zeroes, but we conjecture that almost all forms have no nontrivial zeroes. In particular, almost all forms with appropriate local signs should have no zeroes. We show these conjectures follow from a conjecture on the average number of Galois orbits, and give applications to (non)vanishing of $L$-values.",
+  "lean": "theorem main :\n    ∀ {ι : Type*} [Fintype ι] (e : ι → ℕ) (φ : ι → ℂ),\n    (∀ i, 0 < e i) → φ ≠ 0 → (∑ i, φ i / (e i : ℂ)) = 0 →\n    max 2 ((∑ i, ‖φ i‖ ^ 2 / (e i : ℝ)) / ‖φ‖ ^ 2) ≤\n      ((nonzeroClasses φ).card : ℝ)",
+  "solution": {
+    "problem_id": "arxiv-2001.03242",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245023",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T19:04:12.019997+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:05:30Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1812.00047",
+  "title": "Plancherel formula for $\\mathrm{GL}_n(F)\\backslash \\mathrm{GL}_n(E)$ and applications to the Ichino-Ikeda and formal degree conjectures for unitary groups",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1812.00047",
+  "module": "OMAStatements.S_arxiv_1812_00047",
+  "file": "statements/arxiv-1812.00047.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1812.00047.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also give two applications of this Plancherel formula: first to the global Ichino-Ikeda conjecture for unitary groups by completing a comparison between local relative characters that was left open by W.\n\nWe establish an explicit Plancherel decomposition for $\\mathrm{GL}_n(F)\\backslash \\mathrm{GL}_n(E)$ where $E/F$ is a quadratic extension of local fields of characteristic zero by making use of a local functional equation for Asai $γ$-factors. We also give two applications of this Plancherel formula: first to the global Ichino-Ikeda conjecture for unitary groups by completing a comparison between local relative characters that was left open by W. Zhang and secondly to the Hiraga-Ichino-Ikeda conjecture on formal degrees in the case of unitary groups.",
+  "lean": "theorem main : ∀ {K : Type*} [Field K] [CharZero K] (n : ℕ)\n    (x y : Fin n → K), (∀ i, x i ≠ 0) → (∀ i, y i ≠ 0) →\n    (∏ i, (y i - x i) / (4 * x i * y i)) =\n      (1 / 2 : K) ^ n * ∑ s ∈ (Finset.univ : Finset (Fin n)).powerset,\n        (-1 : K) ^ s.card * (∏ i ∈ Finset.univ \\ s, (1 : K) / (2 * x i)) *\n          ∏ i ∈ s, (1 : K) / (2 * y i)",
+  "solution": {
+    "problem_id": "arxiv-1812.00047",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245020",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T19:04:11.592066+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:05:33Z"
+}

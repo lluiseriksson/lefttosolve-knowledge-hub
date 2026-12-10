@@ -1,0 +1,37 @@
+{
+  "id": "mo-484430",
+  "title": "What is known about the Jacobian group of Cayley graphs?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/484430",
+  "module": "OMAStatements.S_mo_484430",
+  "file": "statements/mo-484430.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-484430.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question 1. For which Cayley graphs is the Jacobian group known?\n\nQuestion 2. Are there any general principles that can help compute the Jacobian for particular classes of Cayley graphs?\n\nLet us consider a finite group and a chosen generating set . Using this setup, we construct the Cayley graph (,), where the vertices correspond to the elements of , and edges are determined by the generators in .\n\nThe Jacobian of a graph (also known as the critical group, sandpile group, or Picard group) is an abelian group associated with the graph’s Laplacian matrix. This group captures important combinatorial and algebraic properties of the graph, such as spanning tree enumeration and network dynamics. A formal definition of the Jacobian can be found in the following reference:\nhttps://doc.sagemath.org/html/en/thematic_tutorials/sandpile.html\n\nWhat is already known (examples):\n\n• Gluing of graphs and their Jacobians by A. Chilelli and J. Jun (Research on the structure of the Jacobian for the gluing of ordinary cycles);\n\n• On the Jacobian group of a cone over a circulant graph by L. Grunwald and I Mednykh (Investigation of the structure of the Jacobian for Cayley graphs of cyclic groups);\n\n• …",
+  "lean": "theorem main :\n    (∀ (n r : ℕ) (S : Finset ℕ), 0 < r → 2 * r < n →\n      r ∈ S → (∀ j ∈ S, 0 < j ∧ j ≤ r) →\n      Nonempty (Cokernel (laplacian n S) ≃ₗ[ℤ]\n        Cokernel ((recurrenceMatrix r S) ^ n - 1))) ∧\n    (∀ n : ℕ, 3 ≤ n →\n      Nonempty (Cokernel (laplacian n {1}) ≃ₗ[ℤ] (ℤ × ZMod n)))",
+  "solution": {
+    "problem_id": "mo-484430",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245473",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T19:57:31.234737+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:04:03Z"
+}

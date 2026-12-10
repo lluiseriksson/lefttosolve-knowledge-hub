@@ -1,0 +1,36 @@
+{
+  "id": "mo-205847",
+  "title": "Does the Boardman-Vogt tensor product of operads commute with their W-construction",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/205847",
+  "module": "OMAStatements.S_mo_205847",
+  "file": "statements/mo-205847.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-205847.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have absolutely no idea whether this is true or not but it could well be useful for me in the future if it is. If we have topological operads $\\mathcal{P}$ and $\\mathcal{Q}$ and we let $W$ denote Boardman-Vogt's functor for creating cofibrant resolutions of operads. Then, is this functor monoidal with respect to the Boardman-Vogt tensor product $\\otimes_{BV}$ of operads, i.e. do we have\n$$W(\\mathcal{P} \\otimes_{BV} \\mathcal{Q}) \\cong W\\mathcal{P} \\otimes_{BV} W\\mathcal{Q}$$\nIf anyone happens to know whether this is true or not, could you also either explain why or provide a reference to the result.",
+  "lean": "theorem main :\n    ∀ (P Q PQ WP WQ WPQ T : TopOperad.{u}),\n      IsBVTensor P Q PQ → IsW P WP → IsW Q WQ →\n      IsW PQ WPQ → IsBVTensor WP WQ T → OperadIso WPQ T",
+  "solution": {
+    "problem_id": "mo-205847",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245195",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T19:18:00.030212+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:05:09Z"
+}

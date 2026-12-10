@@ -1,0 +1,36 @@
+{
+  "id": "mo-161909",
+  "title": "Given a 2-category, is the hammock localization wrt the equivalences equivalent to taking the hom-wise nerve of the maximal subgroupoids?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/161909",
+  "module": "OMAStatements.S_mo_161909",
+  "file": "statements/mo-161909.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-161909.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a category $C$ enriched in categories. Here we have a natural class $W$ of equivalences, namely those morphisms having inverses up to 2-isomorphisms. One can take the hammock localization $L^H(C,W)$ and get a simplicial category. \n\nOn the other hand one can take the maximal subgroupoid of each $hom$-category (or simply suppose that the hom-categories were groupoids from the start, this wouldn't change the above notion of equivalence), apply the nerve functor $hom$-wise and get another simplicial category.\n\nAre these two simplicial categories Dwyer-Kan equivalent?\n\n[I am also interested in a particular case of this question, which would take too long to expose here, which has the feature that the $hom$-categories are preorders, and hence the maximal subgroupoids are simply equivalence relations on the sets of morphisms (i.e. the sets of objects of the hom-categories). Yet I couldn't see by hand that the hom-simplicial sets of the hammock localization are homotopy discrete...]",
+  "lean": "theorem main : ∀ (C : TwoCategory.{u}),\n    DwyerKanEquivalent (hammockLocalization C) (coreNerve C)",
+  "solution": {
+    "problem_id": "mo-161909",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245147",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T19:08:04.184537+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:05:18Z"
+}

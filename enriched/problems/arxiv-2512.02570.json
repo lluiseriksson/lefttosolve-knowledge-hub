@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2512.02570",
+  "title": "On Galois representations associated to mod $p$ Hilbert modular forms",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2512.02570",
+  "module": "OMAStatements.S_arxiv_2512_02570",
+  "file": "statements/arxiv-2512.02570.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2512.02570.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Furthermore, for any such irreducible Galois representation, we formulate a conjecture predicting the set of weights of eigenforms from which it arises.\n\nWe consider mod $p$ Hilbert modular forms for a totally real field $F$, viewed as sections of automorphic line bundles on Hilbert modular varieties in prime characteristic $p$. For a Hecke eigenform of arbitrary weight, we prove the existence of an associated two-dimensional representation of the absolute Galois group of $F$. Furthermore, for any such irreducible Galois representation, we formulate a conjecture predicting the set of weights of eigenforms from which it arises. This generalizes Edixhoven's variant of the weight part of Serre's Conjecture (in the case $F = \\mathbb{Q}$), and removes the restriction that $p$ be unramified in $F$ from prior work in this direction. We also establish one direction of a conjectural relation with the algebraic analogue of the weight part of Serre's Conjecture in this context. Finally, we prove results towards our conjecture in the case of partial weight one for real quadratic fields $F$ in which $p$ is ramified.",
+  "lean": "theorem main : ∀ (m₁ m₂ n₁ n₂ : ℤ) (h : (m₁ + m₂) % 2 = (n₁ + n₂) % 2),\n    ∃ u₁ u₂ : ℤ,\n      (m₁, m₂) = (n₁, n₂) + u₁ • ((-1, 3) : ℤ × ℤ) + u₂ • ((1, -1) : ℤ × ℤ)",
+  "solution": {
+    "problem_id": "arxiv-2512.02570",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245421",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T19:44:09.74586+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:04:15Z"
+}

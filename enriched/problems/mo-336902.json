@@ -1,0 +1,37 @@
+{
+  "id": "mo-336902",
+  "title": "On the difference of conditional differential entropy of two correlated random variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/336902",
+  "module": "OMAStatements.S_mo_336902",
+  "file": "statements/mo-336902.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-336902.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Problem Definition\n\nLet $\\mathbf{G}$ and $\\mathbf{S}$ be jointly distributed random variables where\n$\\mathbf{S}$ is continuous and is related to $\\mathbf{G}$ through a conditional pdf $f(s|g)$ defined for all g. \nThe conditional differential entropy of $\\mathbf{S}$ given $\\mathbf{G}$ is defined as\n\\begin{align}\\label{hsg}\nh(\\mathbf{S}|\\mathbf{G}) &= -\\int_{\\mathcal{G,S}}f(s,g)\\log(f(s|g))dsdg \\nonumber \\\\\n&= \\int_{\\mathcal{G,S}}f(s,g)\\log(\\frac{f(g)}{f(s,g)})dsdg.\n\\end{align}\nIf $f(\\mathbf{S}|\\mathbf{G}=g)$ is a Gaussian distribution centred at $g$, we want to proof the following expression is true:\n\\begin{align}\n\\label{definition_s_g}\n\\color{blue}\n{\n h(\\mathbf{S}|\\mathbf{G}) - h(\\mathbf{G}|\\mathbf{S}) > 0\n}\n\\end{align}\n\nThis is our idea to prove it, could someone check if our proof is correct?\n\nOur Proof\n\nUsing the above conditional entropy definition, $h(\\mathbf{S}|\\mathbf{G}) - h(\\mathbf{G}|\\mathbf{S})$ can be rewritten as:\n\\begin{align}\nh(\\mathbf{S}|\\mathbf{G}) - h(\\mathbf{G}|\\mathbf{S}) &= \\int_{\\mathcal{G,S}}f(s,g)\\log(\\frac{f(g)}{f(s,g)})dsdg \\nonumber \\\\ &- \\int_{\\mathcal{G,S}}f(s,g)\\log(\\frac{p(s)}{f(s,g)})dsdg \\nonumber \\\\\n&= …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (m : Fin n → ℝ) (v : ℝ≥0), 0 < n → Function.Injective m → 0 < v →\n      0 < obsGivenLabel m v - labelGivenObs m v",
+  "solution": {
+    "problem_id": "mo-336902",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244206",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T17:23:08.454505+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:04:49Z"
+}

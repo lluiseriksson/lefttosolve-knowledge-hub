@@ -1,0 +1,37 @@
+{
+  "id": "mo-152585",
+  "title": "cyclotomic polynomials of given degree",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/152585",
+  "module": "OMAStatements.S_mo_152585",
+  "file": "statements/mo-152585.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-152585.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a fast algorithm to generate all cyclotomic polynomials $\\Phi_n$ for which the degree of $\\Phi_n$ is a fixed constant $d?$ This is obviously related to the \"inverse totient\" function: compute all $n$ for which $\\phi(n) = d.$",
+  "lean": "theorem main : ∀ n : ℕ, (Polynomial.cyclotomic n ℚ).natDegree = n.totient",
+  "solution": {
+    "problem_id": "mo-152585",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244147",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T17:15:47.820984+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:04:32Z"
+}

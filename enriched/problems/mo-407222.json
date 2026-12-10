@@ -1,0 +1,72 @@
+{
+  "id": "mo-407222",
+  "title": "What is the average component size of a coloring?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/407222",
+  "module": "OMAStatements.S_mo_407222",
+  "file": "statements/mo-407222.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-407222.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Supose each cell of a big (or infinite) grid is colored at random by one of $k$ colors. Then the connected monochromatic components (here components are not supposed to contain \"wasp waists\", i.e., such a grid point is considered to separate two components) define a tiling of the plane. What is the average size of each such component?\n\nI am sure this has been examined before, but I can't find anything, and I don't have an idea how to tackle that \"globally\", without tedious local case-by-case considerations. The question can obviously be generalized from square cells to any kind of periodic (or even aperiodic, like e.g. Penrose-style) tiling of the plane, but also to grids / tilings in higher dimensions, which looks like hitting a whole beehive.\n\nSo I would like to ask the question first for the tilings of the plane by squares, triangles, hexagons or Penrose kites & darts.\n\nIs it possible that the average component size for given $k$ and any tiling depends only on the average number of tiles meeting at each \"corner\"?",
+  "lean": "theorem main :\n    (∀ (T : PlaneTiling) (cells : Finset T.Cell), cells.Nonempty → ∀ k : ℕ, 0 < k →\n      ∀ s : Sampling, meanOverColors s (T.onCells cells) k =\n        edgeAverage (T.onCells cells) k (meanInGraph s)) ∧\n    (∀ (T : PlaneTiling) (k : ℕ) [NeZero k] (v : T.Cell),\n      rootMean T k v = ⨆ r : ℕ, rootWindowSum T k v r) ∧\n    (∀ T : PlaneTiling, RequestedTiling T → ∀ k : ℕ, 0 < k → ∀ s : Sampling,\n      HasMean T s k (spatialAnswer T s k)) ∧\n    ¬ DeterminedByCorners .cluster ∧ ¬ DeterminedByCorners .cell",
+  "solution": {
+    "problem_id": "mo-407222",
+    "handle": "xunmenghuanyujian",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239339#closed",
+    "points": 4,
+    "contributors": [
+      "xunmenghuanyujian"
+    ],
+    "created_at": "2026-12-10T19:57:30.07955+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-407222.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ T : PlaneTiling, (T.regularGrid 4 ∨ T.regularGrid 3 ∨ T.regularGrid 6) →\n    ∀ (k : ℕ), 0 < k → ∀ s : Sampling, HasMean T s k (spatialAnswer T s k)"
+    },
+    {
+      "id": "mo-407222.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ T : PlaneTiling, IsPenroseP2 T →\n    (∃ a b : ℝ, ∃ center : T.Cell → Plane, 0 < a ∧ 0 < b ∧\n      ∀ i, Metric.ball (center i) a ⊆ interior (T.tile i).region ∧\n        (T.tile i).region ⊆ Metric.closedBall (center i) b) ∧\n    (∃ c : ℝ, 1 ≤"
+    },
+    {
+      "id": "mo-407222.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ T : PlaneTiling,\n    (∃ a b : ℝ, ∃ center : T.Cell → Plane, 0 < a ∧ 0 < b ∧\n      ∀ i, Metric.ball (center i) a ⊆ interior (T.tile i).region ∧\n        (T.tile i).region ⊆ Metric.closedBall (center i) b) →\n    (∃ c : ℝ, 1 ≤ c ∧ ∀ l r b t L"
+    },
+    {
+      "id": "mo-407222.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "(∀ (T : PlaneTiling) (cells : Finset T.Cell), cells.Nonempty → ∀ k : ℕ, 0 < k →\n    ∀ s : Sampling, meanOverColors s (T.onCells cells) k =\n      edgeAverage (T.onCells cells) k (meanInGraph s)) ∧\n  (∀ (T : PlaneTiling) (k : ℕ) [NeZero k] (v"
+    }
+  ],
+  "enriched_utc": "2026-12-10T20:04:07Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1802.08750",
+  "title": "Spectral stability of traveling fronts for nonlinear hyperbolic equations of bistable type",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1802.08750",
+  "module": "OMAStatements.S_arxiv_1802_08750",
+  "file": "statements/arxiv-1802.08750.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1802.08750.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This result is a first step in a more general program pertaining to the nonlinear stability of the fronts under small perturbations, a problem which remains open.\n\nThis paper addresses the existence and spectral stability of traveling fronts for nonlinear hyperbolic equations with a positive \"damping\" term and a reaction function of bistable type. Particular cases of the former include the relaxed Allen-Cahn equation and the nonlinear version of the telegrapher's equation with bistable reaction term. The existence theory of the fronts is revisited, yielding useful properties such as exponential decay to the asymptotic rest states and a variational formula for the unique wave speed. The spectral problem associated to the linearized equation around the front is established. It is shown that the spectrum of the perturbation problem is stable, that is, it is located in the complex half plane with negative real part, with the exception of the eigenvalue zero associated to translation invariance, which is isolated and simple. In this fashion, it is shown that there exists an spectral gap precluding the accumulation of essential spectrum near the origin. To show that the point spectrum is stable we introduce a transformation of the eigenfunctions that allows to employ energy estimates in the frequency regime. This method produces a …",
+  "lean": "theorem main : ∀ (A B c₀ : ℝ) (hA : 0 ≤ A) (hAB : A ≤ B) (hB : 0 < B)\n    (hc : 0 < c₀),\n    sSup (spectralRatio A B '' {p : ℝ × ℝ | 0 ≤ p.1 ∧ c₀ ≤ |p.2|}) ≤\n      A + 1 / c₀",
+  "solution": {
+    "problem_id": "arxiv-1802.08750",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244973",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T19:07:37.188183+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:05:24Z"
+}

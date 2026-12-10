@@ -1,0 +1,36 @@
+{
+  "id": "mo-273196",
+  "title": "Homology of an interesting Lie algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/273196",
+  "module": "OMAStatements.S_mo_273196",
+  "file": "statements/mo-273196.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-273196.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $U$ and $V$ be finite dimensional complex vector spaces (or perhaps graded vector spaces). \n\nLet $E(U)$ be the \"square zero extension\" $\\mathbb C \\oplus U$, made into a commutative ring in such a way that $1 \\in \\mathbb C$ is the unit element and any two elements of $U$ multiply to zero.\n\nLet $L(V)$ be the free Lie algebra on $V$. \n\nLet $\\mathfrak g$ be the Lie algebra $E(U) \\otimes_{\\mathbb C} L(V)$.\n\nQuestion: What is the Lie algebra homology $H_\\ast(\\mathfrak g,\\mathbb C)$? The answer will be some kind of polynomial functor in $U$ and $V$. (Or actually an analytic functor.) \n\nAny ideas on how to approach such a calculation would be appreciated. It seems natural to study this via the Hochschild-Serre spectral sequence, either applied to the subalgebra $\\mathbb C \\otimes L(V) \\subset \\mathfrak g$ or the Lie ideal $U \\otimes L(V) \\subset \\mathfrak g$, but I can't seem to calculate the answer from either one.",
+  "lean": "theorem main :\n    -- (1) Free Lie algebra homology reduction (homological dimension 1) for every L(V)-module M\n    (∀ (X : Type) [Fintype X] (M : Type) [AddCommGroup M] [Module ℂ M]\n        [LieRingModule (FreeLieAlgebra ℂ X) M] [LieModule ℂ (FreeLieAlgebra ℂ X) M],\n      Nonempty (LieHomology (FreeLieAlgebra ℂ X) M 0 ≃ₗ[ℂ]\n        (M ⧸ LinearMap.range (freeLieActionMap X M))) ∧\n      Nonempty (LieHomology (FreeLieAlgebra ℂ X) M 1 ≃ₗ[ℂ]\n        LinearMap.ker (freeLieActionMap X M)) ∧\n      ∀ p : ℕ, 2 ≤ p → Subsingleton (LieHomology (FreeLieAlgebra ℂ X) M p)) ∧\n    -- (2) Exact splitting & Hochschild-Serre collapse for 𝔤 = E(U) ⊗ L(V)\n    (∀ (U : Type) [AddCommGroup U] [Module ℂ U] [Module ℂᵐᵒᵖ U] [IsCentralScalar ℂ U]\n        (X : Type) [Fintype X],\n      Nonempty (LieHomology (SqZeroFreeLie U X) ℂ 0 ≃ₗ[ℂ] ℂ) ∧\n      ∀ n : ℕ,\n        Nonempty (LieHomology (SqZeroFreeLie U X) ℂ (n + 1) ≃ₗ[ℂ]\n          LieHomology (FreeLieAlgebra ℂ X) (ExtPow (U ⊗[ℂ] FreeLieAlgebra ℂ X) (n + 1)) 0 ×\n          LieHomology (FreeLieAlgebra ℂ X) (ExtPow (U ⊗[ℂ] FreeLieAlgebra ℂ X) n) 1)) ∧\n    -- (3) Explicit low-degree homology for all U and V\n    (∀ (U : Type) [AddCommGroup U] [Module ℂ U] [Module ℂᵐᵒᵖ U] [IsCentralScalar ℂ U]\n        (X : Type) [Fintype X],\n      Nonempty (LieHomology (SqZeroFreeLie U X) ℂ 1 ≃ₗ[ℂ]\n        (X → ℂ) × (U ⊗[ℂ] (X → ℂ))) ∧\n      Nonempty (LieHomology (FreeLieAlgebra ℂ X) (FreeLieAlgebra ℂ X) 0 ≃ₗ[ℂ] (X → ℂ)) ∧\n      Nonempty (LieHomology (FreeLieAlgebra ℂ X) (ExtPow (FreeLieAlgebra ℂ X) 2) 0 ≃ₗ[ℂ]\n        ExtPow (X → ℂ) 2)) ∧\n    -- (4) Complete period-2 shift solution for dim U = 1 (E(ℂ) = ℂ[ε]/(ε²))\n    (∀ (X : Type) [Fintype X],\n      (∀ q : ℕ, 2 ≤ q →\n        Nonempty (LieHomology (FreeLieAlgebra ℂ X) (ExtPow (FreeLieAlgebra ℂ X) (q + 2)) 0 ≃ₗ[ℂ]\n          LieHomology (FreeLieAlgebra ℂ X) (ExtPow (FreeLieAlgebra ℂ X) q) 1)) ∧\n      Nonempty (LieHomology (FreeLieAlgebra ℂ X) (FreeLieAlgebra ℂ X) 1 ≃ₗ[ℂ]\n        LieHomology (FreeLieAlgebra ℂ X) (ExtPow (FreeLieAlgebra ℂ X) 3) 0 × symBilin X)) ∧\n    -- (5) Complete PBW / Hochschild shift isomorphism on symmetric powers Sym^q L(V)\n    (∀ (X : Type) [Fintype X] (q : ℕ),\n      Nonempty (LieHomology (FreeLieAlgebra ℂ X) (pbwSymSubmodule X (q + 1)) 0 ≃ₗ[ℂ]\n        LieHomology (FreeLieAlgebra ℂ X) (pbwSymSubmodule X q) 1)) ∧\n    -- (6) Abelian case (dim V = 1) and exact finite-dimensional graded Euler characteristic\n    (∀ (U : Type) [AddCommGroup U] [Module ℂ U] [Module ℂᵐᵒᵖ U] [IsCentralScalar ℂ U]\n        (X : Type) [Fintype X],\n      (∀ [Unique X] (n : ℕ),\n        Nonempty (LieHomology (SqZeroFreeLie U X) ℂ n ≃ₗ[ℂ] ExtPow (TrivSqZeroExt ℂ U) n)) ∧\n      (∀ [FiniteDimensional ℂ U] (q m : ℕ),\n        FiniteDimensional ℂ (wedgeDeg U X q m) ∧\n        (Module.finrank ℂ (H0Deg U X q m) : ℤ) - (Module.finrank ℂ (H1Deg U X q m) : ℤ) =\n          (Module.finrank ℂ (wedgeDeg U X q (m + 1)) : ℤ) -\n            (Fintype.card X : ℤ) * (Module.finrank ℂ (wedgeDeg U X q m) : ℤ)))",
+  "solution": {
+    "problem_id": "mo-273196",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244401",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T17:59:56.261915+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:04:46Z"
+}

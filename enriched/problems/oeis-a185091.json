@@ -1,0 +1,139 @@
+{
+  "id": "oeis-a185091",
+  "title": "A185091: The smallest positive noncomposite q such that 2n-1 = 2p+q for some positive noncomposite p.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 21,
+  "points": 23,
+  "ref": "https://oeis.org/A185091",
+  "module": "OMAStatements.S_oeis_a185091",
+  "file": "statements/oeis-a185091.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a185091.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is a Goldbach conjecture variant that terms exist for 2n-1 >= 5.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 2 ≤ n →\n      ∃ p q : ℕ, noncomposite p ∧ noncomposite q ∧ 2 * n - 1 = 2 * p + q",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a185091.R2.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, 10151 < N → N ≤ 20000 → Odd N → 3 ∣ N → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ N = p + 2 * q"
+    },
+    {
+      "id": "oeis-a185091.R2.H2.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, 20000 < N → N ≤ 30000 → Odd N → 3 ∣ N → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ N = p + 2 * q"
+    },
+    {
+      "id": "oeis-a185091.R2.H2.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, 30000 < N → N ≤ 40000 → Odd N → 3 ∣ N → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ N = p + 2 * q"
+    },
+    {
+      "id": "oeis-a185091.R2.H2.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ N : ℕ, 40000 < N → Odd N → 3 ∣ N → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ N = p + 2 * q"
+    },
+    {
+      "id": "oeis-a185091.R2.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ N : ℕ, 10001 < N → N ≤ 20000 → Odd N → ¬ 3 ∣ N → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ N = p + 2 * q"
+    },
+    {
+      "id": "oeis-a185091.R2.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ N : ℕ, 20000 < N → N ≤ 30000 → Odd N → ¬ 3 ∣ N → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ N = p + 2 * q"
+    },
+    {
+      "id": "oeis-a185091.R2.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ N : ℕ, 30000 < N → N ≤ 40000 → Odd N → ¬ 3 ∣ N → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ N = p + 2 * q"
+    },
+    {
+      "id": "oeis-a185091.R2.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ N : ℕ, 40000 < N → Odd N → ¬ 3 ∣ N → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ N = p + 2 * q"
+    },
+    {
+      "id": "oeis-a185091.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ n : ℕ, 2 ≤ n → n ≤ 400 → ∃ p q : ℕ, noncomposite p ∧ noncomposite q ∧ 2 * n - 1 = 2 * p + q"
+    },
+    {
+      "id": "oeis-a185091.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ n : ℕ, 400 < n → ∃ p q : ℕ, noncomposite p ∧ noncomposite q ∧ 2 * n - 1 = 2 * p + q"
+    },
+    {
+      "id": "oeis-a185091.R2.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ N : ℕ, 10001 < N → N ≤ 10151 → Odd N → 3 ∣ N → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ N = p + 2 * q"
+    },
+    {
+      "id": "oeis-a185091.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ N : ℕ, 10151 < N → Odd N → 3 ∣ N → ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ N = p + 2 * q"
+    },
+    {
+      "id": "oeis-a185091.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ N : ℕ, 10001 < N → Odd N → ¬ 3 ∣ N →\n    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ N = p + 2 * q"
+    },
+    {
+      "id": "oeis-a185091.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ N : ℕ, 10001 < N → Odd N → 3 ∣ N →\n    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ N = p + 2 * q"
+    }
+  ],
+  "enriched_utc": "2026-12-10T20:10:44Z"
+}
