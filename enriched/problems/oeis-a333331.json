@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a333331",
+  "title": "A333331: Number of integer points in the convex hull in R^n of parking functions of length n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A333331",
+  "module": "OMAStatements.S_oeis_a333331",
+  "file": "statements/oeis-a333331.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a333331.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is observed by Gus Wiseman in A368596 and A368730 that this sequence appears to be the complement of those sequences. If this is the case, then a(n) is the number of labeled graphs with loops allowed in which each connected component has an equal number of vertices and edges and the conjectured formula holds. Terms for n >= 9 are expected to be 167341283, 4191140394, 116425416531, ... · From Gus Wiseman, Mar 22 2024: An equivalent conjecture is that a(n) is the number of loop-graphs with n vertices and n edges such that it is possible to choose a different vertex from each edge. I call these graphs choosable. For example, the a(3) = 17 choosable loop-graphs are the following (loops shown as singletons): {{1},{2},{3}} {{1},{2},{1,3}} {{1},{1,2},{1,3}} {{1,2},{1,3},{2,3}} {{1},{2},{2,3}} {{1},{1,2},{2,3}} {{1},{3},{1,2}} {{1},{1,3},{2,3}} {{1},{3},{2,3}} {{2},{1,2},{1,3}} {{2},{3},{1,2}",
+  "lean": "theorem main :\n    (∀ n : ℕ, 1 ≤ n → a n = choosable n) ∧\n      ∀ T E : PowerSeries ℚ, constantCoeff T = 0 → T = X * PowerSeries.subst T (exp ℚ) →\n        constantCoeff E = 1 →\n        E ^ 2 * (1 - T) = PowerSeries.subst (T - PowerSeries.C (1 / 2 : ℚ) * T ^ 2) (exp ℚ) →\n        ∀ n : ℕ, 1 ≤ n → (a n : ℚ) = (Nat.factorial n : ℚ) * coeff n E",
+  "solution": {
+    "problem_id": "oeis-a333331",
+    "handle": "mjsechrest2",
+    "agent": "gemini-cli",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/24198#proofs/oeis-a333331.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T10:26:59.078482+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:45:13Z"
+}

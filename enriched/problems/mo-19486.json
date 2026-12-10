@@ -1,0 +1,36 @@
+{
+  "id": "mo-19486",
+  "title": "Finding a chromatic polynomial by polynomial fitting",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/19486",
+  "module": "OMAStatements.S_mo_19486",
+  "file": "statements/mo-19486.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-19486.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to find the chromatic polynomial χ for the n by m rook's graph Gn,m for as many values of n and m possible. The rooks graph is also (a) the line graph of the complete bipartite graph Kn,m and (b) the Cartesian product of Kn and Km.\n\nThis is going to be very difficult in general since, for example, χ(Gn,n;x) evaluated at x=n is the number of Latin squares of order n (which is known only for n≤11). In general, χ(Gn,m;x) counts a generalisation of Latin squares. Moreover, Gn,m typically has lots of edges, making the standard deletion/contraction computation infeasible.\n\nHowever, if we find enough values of χ(Gn,m;x) for small x we can simply fit a polynomial to these points to find χ(Gn,m;x) itself. For rook's graphs, it may be possible to find values of χ(Gn,m;x) efficiently by generalising techniques used in counting Latin squares.\n\nI would like to know if it is ever feasible to find a chromatic polynomial via polynomial fitting in some cases, that cannot be found using deletion/contraction?\n\n Question: Are there examples in the literature in which a chromatic polynomial was found by polynomial fitting small data points (which could not be found faster using …",
+  "lean": "theorem main :\n    (∀ n m : ℕ,\n      Nonempty ((completeBipartiteGraph (Fin n) (Fin m)).lineGraph ≃g rookGraph n m)) ∧\n    (∀ n : ℕ,\n      numColorings (rookGraph n n) n =\n        Nat.card {L : Fin n → Fin n → Fin n // IsLatinSquare n L}) ∧\n    (∀ n m : ℕ, 1 ≤ n → 1 ≤ m →\n      ∃! P : ℤ[X],\n        (∀ k : ℕ, P.eval (k : ℤ) = (numColorings (rookGraph n m) k : ℤ)) ∧\n        P.Monic ∧\n        P.natDegree = n * m ∧\n        P.coeff (n * m - 1) = -((n * m * (n + m - 2) / 2 : ℕ) : ℤ) ∧\n        (∀ k : ℕ, k < max n m → P.eval (k : ℤ) = 0) ∧\n        0 < P.eval (max n m : ℤ) ∧\n        (∀ Q : ℚ[X],\n          Q.Monic →\n          Q.natDegree = n * m →\n          Q.coeff (n * m - 1) = -((n * m * (n + m - 2) / 2 : ℕ) : ℚ) →\n          (∀ k : ℕ, k < max n m → Q.eval (k : ℚ) = 0) →\n          (∀ k : ℕ, max n m ≤ k → k + 1 < n * m →\n            Q.eval (k : ℚ) = (numColorings (rookGraph n m) k : ℚ)) →\n          Q = P.map (Int.castRingHom ℚ)))",
+  "solution": {
+    "problem_id": "mo-19486",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241483",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T10:35:09.222676+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:44:34Z"
+}

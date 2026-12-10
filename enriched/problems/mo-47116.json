@@ -1,0 +1,37 @@
+{
+  "id": "mo-47116",
+  "title": "Schemes (as in algebraic geometry) and first-order logic.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/47116",
+  "module": "OMAStatements.S_mo_47116",
+  "file": "statements/mo-47116.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-47116.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Affine schemes are simply the Zariski spectra of commutative rings, and commutative rings occurs as models of a first-order theory. \n\nI would guess that general schemes do not naturally correspond to the models of any first-order theory and would like to know of any theorems that formalize this. \n\nI would also like to know of interesting first-order theories that do capture more general schemes than merely the affine ones. \n\nEven more interesting to me: first order theories that approximate/generalize scheme theory by allowing unintended models. For example, variables in the theory might range over partial sections of the structure sheaf, one relation might indicate when one section extends another, and another when two sections have the same domain. One would then formulate addition and multiplication as relations (with the various sections all required to have the same domain.) As above, I would guess that \"locally affine\" resists a first-order formulation in this language. Still one can consider the first-order theory of the models that have the form of schemes, then ask about systems of axioms for such a theory and what the non-scheme models look like.",
+  "lean": "theorem main :\n    -- (1) Coherent first-order local ring characterization:\n    --     `IsLocalFO` implies `0 ≠ 1`, additive closure of non-units, and every\n    --     proper ideal is contained in non-units; conversely, with decidable units,\n    --     `0 ≠ 1` and additive closure of non-units imply `IsLocalFO`.\n    ((∀ {R : Type} (rR : CRing R),\n        IsLocalFO rR →\n          rR.zero ≠ rR.one ∧ NonUnitsAddClosed rR ∧\n          ∀ (I : R → Prop), IsProperIdeal rR I → ∀ x : R, I x → ¬ IsUnit rR x) ∧\n     (∀ {R : Type} (rR : CRing R),\n        (∀ a : R, IsUnit rR a ∨ ¬ IsUnit rR a) →\n        rR.zero ≠ rR.one → NonUnitsAddClosed rR → IsLocalFO rR)) ∧\n    -- (2) Unit-reflection descent & counterexample:\n    --     unit-reflecting ring hom into a local ring forces domain to be local,\n    --     while `proj1F2 : 𝔽₂ × 𝔽₂ → 𝔽₂` fails unit-reflection and has non-local domain.\n    ((∀ {A B : Type} (rA : CRing A) (rB : CRing B) (f : CRingHom rA rB),\n        ReflectsUnits f → IsLocalFO rB → IsLocalFO rA) ∧\n     (IsLocalFO f2Ring ∧ ¬ ReflectsUnits proj1F2 ∧ ¬ IsLocalFO f2ProdRing)) ∧\n    -- (3) Internal local ring object over a point:\n    --     `pointPresheaf rR` is internally local iff `rR` satisfies `IsLocalFO`.\n    (∀ {R : Type} (rR : CRing R),\n      IsInternalLocal (pointPresheaf rR) ↔ IsLocalFO rR) ∧\n    -- (4) Scheme positive witness: `spec2Sheaf` (structure sheaf of `Spec(𝔽₂ × 𝔽₂)`)\n    --     IS an internal local ring object, yet its global sections `𝔽₂ × 𝔽₂`\n    --     are NOT a local ring.\n    (IsInternalLocal spec2Sheaf ∧ ¬ IsLocalFO (spec2Sheaf.ring twoPtLattice.top)) ∧\n    -- (5) Partial-section first-order model & unintended non-scheme witness:\n    --     for every ringed presheaf, `secExtends` is a preorder and `secSameDom`\n    --     is an equivalence relation; yet `pointPresheaf f2ProdRing` is a valid\n    --     ringed-space / partial-section model that fails `IsInternalLocal`.\n    ((∀ {Ω : Type} (L : OpenLattice Ω) (O : RingedPresheaf L),\n        (∀ s : PartialSec O, secExtends s s) ∧\n        (∀ s t u : PartialSec O, secExtends s t → secExtends t u → secExtends s u) ∧\n        (∀ s : PartialSec O, secSameDom s s) ∧\n        (∀ s t : PartialSec O, secSameDom s t → secSameDom t s) ∧\n        (∀ s t u : PartialSec O, secSameDom s t → secSameDom t u → secSameDom s u)) ∧\n     ¬ IsInternalLocal (pointPresheaf f2ProdRing))",
+  "solution": {
+    "problem_id": "mo-47116",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241392",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T10:26:07.072115+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:44:51Z"
+}

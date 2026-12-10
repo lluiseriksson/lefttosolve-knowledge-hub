@@ -1,0 +1,37 @@
+{
+  "id": "mo-514527",
+  "title": "Products/coproducts/biproducts in categories formed by the Int construction of Joyal, Verity and Street?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/514527",
+  "module": "OMAStatements.S_mo_514527",
+  "file": "statements/mo-514527.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-514527.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In their 1996 paper Traced Monoidal Categories, Joyal, Verity and Street introduced the axioms for a trace on a monoidal category, and then define the so-called Int construction, which freely turns a compact closed category from a traced monoidal category.\n\nGiven a traced monoidal catgory $\\mathbb{C}$, the monoidal structure of $\\mathrm{Int}(\\mathbb{C})$ is inherited pretty directly from $\\mathbb{C}$. However, the question of when $\\mathrm{Int}(\\mathbb{C})$ will have products, coproducts or biproducts seems to be much less well-studied.\n\nThe only paper I know on this topic is the 2009 paper Int Construction and Semibiproducts by Hoshino and Katsumata.\n\nAre there any other results on this topic that I have overlooked?",
+  "lean": "theorem main :\n    (∀ C : StrictTracedSMC, ∃ K : Cat, IsIntCat C K ∧\n      (HasFiniteProducts K ↔ HasFiniteCoproducts K) ∧\n      (HasFiniteCoproducts K ↔ HasFiniteBiproducts K) ∧\n      (HasFiniteBiproducts K → IsSemiAdditive K)) ∧\n    (∃ (C : StrictTracedSMC) (K : Cat), IsIntCat C K ∧\n      IsNonThin C.toCat ∧ IsNonThin K ∧ HasFiniteBiproducts K) ∧\n    (∃ (C : StrictTracedSMC) (K : Cat), IsIntCat C K ∧\n      IsNonThin C.toCat ∧ HasFiniteBiproducts C.toCat ∧\n      (¬ ∃ T : K.Obj, IsTerminal K T) ∧\n      ¬ HasFiniteProducts K ∧ ¬ HasFiniteCoproducts K ∧ ¬ HasFiniteBiproducts K)",
+  "solution": {
+    "problem_id": "mo-514527",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241400",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:35:12.630685+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:44:53Z"
+}

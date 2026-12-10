@@ -1,0 +1,37 @@
+{
+  "id": "mo-480715",
+  "title": "On a possible generalization of heat kernel semigroups on Lie groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/480715",
+  "module": "OMAStatements.S_mo_480715",
+  "file": "statements/mo-480715.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480715.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a compact matrix Lie group with Haar measure $\\mu$. Then the heat kernel $\\rho: G\\times (0,\\infty) \\rightarrow \\mathbb{R}$ satisfies\n\n(1) $\\rho(g_1g_2,t)=\\rho(g_2g_1,t)$ for all positive $t$,\n\n(2) $\\int_{G} \\rho(g_1g,t) \\rho(g^{-1}g_2,t)d\\mu(g)=\\rho(g_1g_2,2t)$ for all $g_1,g_2 \\in G$ and all $t$.\n\nI'm interested whether there exist (non-trivial) one-parameter families of functions on $G$ satisfying (1) and a generalization of the convolution semigroup property (2) which involves more than two integrands.\n\nMore specifically, given a positive integer $k$, do there exist a construction of (non-constant) smooth functions $\\rho_k: G\\times (0,\\infty)\\rightarrow \\mathbb{R}$ and $ \\phi_k:(0,\\infty) \\rightarrow (0,\\infty)$ such that $\\rho_1=\\rho$ (the heat kernel on $G$), $\\phi_1(t)=2t$, and $\\rho_k$ satisfies the condition (1) above as well as\n\n$$\\int_{G} \\rho_k(g_1g,t) \\rho_k(g^{-1}g_2,t)\\cdots \\rho_k(g_{2k-1}g,t) \\rho_k(g^{-1}g_{2k},t)d\\mu(g)=\\rho_k(g_1g_2\\cdots g_{2k-1} g_{2k},\\phi_k(t))$$ for all $g_1,\\ldots, g_{2k} \\in G$ and all $t$ ?",
+  "lean": "theorem main : ∀ {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n    [CompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G]\n    (μ : Measure G) [μ.IsHaarMeasure] [IsProbabilityMeasure μ]\n    (k : ℕ), 2 ≤ k → ∀ (f h : ContinuousMap G ℝ),\n    ((∀ a b : G, f (a * b) = f (b * a)) ∧\n      (∀ pairs : List (G × G), pairs.length = k →\n        (∫ x : G, (pairs.map (fun ab => f (ab.1 * x) * f (x⁻¹ * ab.2))).prod ∂μ) =\n          h ((pairs.map (fun ab => ab.1 * ab.2)).prod))) ↔\n      ∃ χ : G →* ℝ, Continuous χ ∧ (∀ x, χ x = 1 ∨ χ x = -1) ∧\n        (∀ x, f x = f 1 * χ x) ∧ (∀ x, h x = (f 1) ^ (2 * k) * χ x)",
+  "solution": {
+    "problem_id": "mo-480715",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241456",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T10:35:09.423534+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:44:33Z"
+}

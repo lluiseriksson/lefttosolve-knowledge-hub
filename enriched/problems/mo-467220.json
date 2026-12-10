@@ -1,0 +1,37 @@
+{
+  "id": "mo-467220",
+  "title": "Is there a version of 3-SAT that is NP-complete but grows like $2^n$ instead of $2^{n \\choose 3}$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/467220",
+  "module": "OMAStatements.S_mo_467220",
+  "file": "statements/mo-467220.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467220.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If I have $n$ variables and I want to write down all 3-SAT problems, the number of problems is $2^{8{n \\choose 3}}$, since each clause has 3 variables and each variable can be negated or not.\n\nBut empirically with SAT solvers, the hardest SAT problems have far fewer terms than this (if you have too few or too many terms SAT is easy to solve).\n\nI suspect there is a subclass of 3-SAT that grows like $2^{(c_0+c_1 n)}$ and is still NP-complete.\n\nDoes anyone know of such a class or have suggestions on how to construct it?\n\n(update)\n\nAs pointed out, if we allow n clauses but each of the clauses can choose from whatever variable they want, we get $O(n^2)^n=2^{2 n log n+o(n log n)}$ possible problems.\n\nIt seems like we need some kind of windowed-3-SAT where there are $n*k$ clauses and clauses in the span $[k*i,k*(i+1)]$ can choose from variables $x_{i-w}$ to $x_{i+w}$. This gives us a finite number of choices for each clause and hence exponential growth in the number of problems (in n).\n\nIs there some obvious reason this is/isn't NP-complete? (for W=0 it's obvious to me that it's not.And I could probably convince myself for w=1 it also isn't).\n\nTrying out random problems with minisat, it …",
+  "lean": "theorem main :\n    (∃ (InClass : ∀ n, CNF3 n → Prop)\n       (decideClass : ∀ n, CNF3 n → Bool)\n       (deg c : Nat)\n       (nVars : Nat → Nat)\n       (reduce : ∀ v, CNF3 v → CNF3 (nVars v)),\n      (∀ n φ, decideClass n φ = true ↔ InClass n φ) ∧\n      (∀ v, nVars v ≤ c * (v + 1) ^ deg) ∧\n      (∀ v φ, (reduce v φ).length ≤ c * (v + 1) ^ deg) ∧\n      (∀ v φ, InClass (nVars v) (reduce v φ)) ∧\n      (∀ v φ, Satisfiable φ ↔ Satisfiable (reduce v φ)) ∧\n      (∀ n, ∃ enum : Fin (2 ^ n) → Option (CNF3 n),\n        ∀ φ, InClass n φ → ∃ idx, enum idx = some φ)) ∧\n    (∀ (w n : Nat) (φ : CNF3 n),\n      IsWindowed w φ → (windowedDP w φ = true ↔ Satisfiable φ))",
+  "solution": {
+    "problem_id": "mo-467220",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241435",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T10:35:12.359847+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:44:46Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-93008",
+  "title": "The area of the intersection of convex sets with prescribed pairwise intersections",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/93008",
+  "module": "OMAStatements.S_mo_93008",
+  "file": "statements/mo-93008.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-93008.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider two numbers $a>b>0$. Let $A_1,A_2,A_3$ be three convex sets in ${\\mathbb R}^2$ such that $\\mu(A_i)=a$, $\\mu(A_i\\cap A_j)=b$ ($\\mu$ is the usual measure on ${\\mathbb R}^2$). What is the minimal possible value of $\\mu(A_1\\cap A_2\\cap A_3)$?\n\nSurely, if we omit the convexity assumption, the answer is trivial. But it is not necessary realizable by convex sets. Consider, for instance, the case $a=2b$: the answer is nonzero!\n\nIt seems that the optimal construction is the following one. Take a triangle $ABC$, and cut three trapezoids $A_BA_CBC$, $B_AB_CCA$, $C_AC_BBA$ (here $A_BA_C\\parallel BC$, $B_A,C_A\\in BC$, similar relations for the others). E.g., for $a=2b$ the altitude of the trapezoid is $2/5$ of the altitude of triangle; hence the answer in this case seems to be $1/16$.\n\nThe generalizations are also interesting. E.g., what happens if we fix the areas but omit the relation that they are equal?",
+  "lean": "theorem main : ∀ a b : ℝ, 0 < b → b < a → IsLeast (tripleValues a b) (minValue a b)",
+  "solution": {
+    "problem_id": "mo-93008",
+    "handle": "dynamicwebpaige",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241471",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-10T10:35:09.31209+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:45:01Z"
+}

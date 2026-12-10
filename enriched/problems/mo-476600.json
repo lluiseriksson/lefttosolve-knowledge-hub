@@ -1,0 +1,36 @@
+{
+  "id": "mo-476600",
+  "title": "Powerful functors and adjoints",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/476600",
+  "module": "OMAStatements.S_mo_476600",
+  "file": "statements/mo-476600.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476600.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand Street's proof Powerful Functors. In particular, proving that for a functor $p \\colon E \\to B$. The following are equivalent\n\n• the functor $p^* \\colon \\mathbf{Cat}/B \\to \\mathbf{Cat}/E$ has a right adjoint.\n\n• $p$ is a Conduche fibration\n\nThe beginning of the proof seems complicated. He uses coend calculus and later monadic functors. However, P. Johnstone uncomplicatedly (without coend calculus and monadic functors) showed that $(2) \\implies (1)$.\n\nI would like assistance with the intuition of coend calculus and monadic functors in relation to this. Perhaps a little bit of the explanation of the proof if possible.",
+  "lean": "theorem main :\n    (∀ {E B : SmallCat} (p : CatFunctor E B),\n      IsExponentiable p ↔ IsConduche p) ∧\n    (IsConduche collapse32 ∧ IsExponentiable collapse32 ∧\n      ∃ (L₁ L₂ : FactLift collapse32 (⟨Nat.zero_le 2⟩ : cat3.Hom .i0 .i2)\n          (cat2.id false) (⟨Or.inl rfl⟩ : cat2.Hom false true)),\n        L₁.mid ≠ L₂.mid ∧ FactStep L₁ L₂) ∧\n    (¬ IsConduche skip23 ∧ ¬ IsExponentiable skip23) ∧\n    ((∀ {e₀ e₂ : catDiam.Obj} (f : catDiam.Hom e₀ e₂) {b : cat3.Obj}\n        (α : cat3.Hom (diamTo3.onObj e₀) b) (β : cat3.Hom b (diamTo3.onObj e₂)),\n        cat3.comp β α = diamTo3.onHom f → Nonempty (FactLift diamTo3 f α β)) ∧\n      ¬ IsConduche diamTo3 ∧ ¬ IsExponentiable diamTo3)",
+  "solution": {
+    "problem_id": "mo-476600",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241373",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:26:09.373132+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:45:48Z"
+}

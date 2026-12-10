@@ -1,0 +1,37 @@
+{
+  "id": "mo-405269",
+  "title": "The free complete lattice on three generators, beyond ZF",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 38,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/405269",
+  "module": "OMAStatements.S_mo_405269",
+  "file": "statements/mo-405269.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-405269.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This was originally asked at MSE; although it is still under bounty it seems unlikely to be answered there.\n\n$\\mathsf{ZF}$ proves that there is no free complete lattice on three generators since any such lattice would have to surject onto the ordinals. This isn't a problem in the context of set theories which admit a universal set, such as $\\mathsf{NFU}$ or $\\mathsf{GPK}_\\infty^+$. However, in such theories recursive constructions (which are utterly unproblematic in $\\mathsf{ZF}$) become more complicated. So the status of the free complete lattice on three generators in such a theory is unclear to me:\n\nIs the existence of a free complete lattice on three generators consistent with either of $\\mathsf{NFU}$ or $\\mathsf{GPK_\\infty^+}$?\n\nOf course $\\mathsf{NFU}$ and $\\mathsf{GPK_\\infty^+}$ are not the only two set theories with a universal set, and I'd be interested in an answer for any such theory. My focus on these two is due to $(i)$ my impression that $\\mathsf{NFU}$ is the best-understood such set theory by far at the moment and $(ii)$ my personal liking of $\\mathsf{GPK_\\infty^+}$.\n\nEDIT: I forgot to include exactly what \"free complete lattice on three generators\" means for me in …",
+  "lean": "theorem main :\n    (∀ (M : Type u) (mem : M → M → Prop),\n      IsNFUModel M mem → ¬ HasFreeCompleteLattice3 M mem) ∧\n    (∀ (M : Type u) (mem : M → M → Prop),\n      IsGPKInftyPlusModel M mem → ¬ HasFreeCompleteLattice3 M mem)",
+  "solution": {
+    "problem_id": "mo-405269",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241463",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-10T10:35:09.849904+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:44:48Z"
+}

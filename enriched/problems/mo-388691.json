@@ -1,0 +1,36 @@
+{
+  "id": "mo-388691",
+  "title": "Morita equivalence for monoidal categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/388691",
+  "module": "OMAStatements.S_mo_388691",
+  "file": "statements/mo-388691.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-388691.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I came across this MO post and it got me thinking. In monoidal categories we can define module and bi-module categories, so what can we say about morita equivalence in this situation? Which of the Morita theorems still hold, and do the equivalent statements still hold for categories without a ring-like structure such as semigroups or pomonoids?",
+  "lean": "theorem main :\n    (∀ (S : Pomonoid) (m : MoritaIdempotent S),\n      Nonempty (PoActEquiv S (cornerPomonoid S m.e m.idem))) ∧\n    (∀ (S T : Pomonoid), Nonempty (SurjectiveMoritaContext S T) →\n      ∃ m : MoritaIdempotent S,\n        Nonempty (PomonoidIso T (cornerPomonoid S m.e m.idem)) ∧\n        Nonempty (PoActEquiv S T)) ∧\n    (∃ (S : Pomonoid) (m : MoritaIdempotent S),\n      m.e ≠ S.one ∧\n      (∃ a b : S.Carrier, S.le a b ∧ a ≠ b) ∧\n      Nonempty (PoActEquiv S (cornerPomonoid S m.e m.idem))) ∧\n    (∃ (S : Pomonoid) (e : S.Carrier) (hidem : S.mul e e = e),\n      e ≠ S.one ∧\n      (∀ u v : S.Carrier, S.mul (S.mul u e) v ≠ S.one) ∧\n      ¬ Nonempty (PoActEquiv S (cornerPomonoid S e hidem)))",
+  "solution": {
+    "problem_id": "mo-388691",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241381",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:26:09.084844+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:45:22Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-453830",
+  "title": "Which functions have all the common $\\forall\\exists$-properties of continuous functions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/453830",
+  "module": "OMAStatements.S_mo_453830",
+  "file": "statements/mo-453830.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453830.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is an attempt at partial progress towards this question. Meanwhile, Sam Sanders pointed out that my original term was already in use, as were a couple other back-up terms, so ... oh well.\n\nFor a syntactic class $\\Gamma$ and a topological space $\\mathcal{X}=(X;\\tau)$, say that a function $f:\\mathcal{X}\\rightarrow\\mathcal{X}$ is $\\Gamma$-continuish iff for every finite tuple of finite-arity continuous functions $\\overline{h}:\\mathcal{X}^{\\overline{a}}\\rightarrow\\mathcal{X}$ (with $h_i$ having arity $a_i$), every sentence $\\varphi$ in $\\Gamma$ which is true in the structure $$(X; \\overline{h},g)$$ whenever $g:\\mathcal{X}\\rightarrow\\mathcal{X}$ is continuous is also true in the structure $$(X;\\overline{h},f).$$\n\nFor nice spaces and strong enough $\\Gamma$, continuish is just continuous; in particular, in $\\mathbb{R}$ (with the usual topology) this happens when $\\Gamma$ is $\\forall\\exists\\forall$ (since we can get a pairing operation from the coordinate projections of a space-filling curve). The following question - to which I conjecture a positive answer - is an attempt to provide a \"signature-independent\" lower bound for the above-linked question:\n\nQuestion: Over $\\mathbb{R}$, is …",
+  "lean": "theorem main :\n    (∀ g : ℝ → ℝ, Continuous g → fixedPointSentence g) ∧\n    ∃ f : ℝ → ℝ,\n      (∀ a b : ℝ, a ≤ b → ∀ y ∈ Set.uIcc (f a) (f b),\n        ∃ z ∈ Set.Icc a b, f z = y) ∧\n      ¬ fixedPointSentence f",
+  "solution": {
+    "problem_id": "mo-453830",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241454",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T10:35:08.038725+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:45:06Z"
+}

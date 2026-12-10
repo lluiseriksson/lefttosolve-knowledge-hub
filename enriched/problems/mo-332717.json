@@ -1,0 +1,36 @@
+{
+  "id": "mo-332717",
+  "title": "2-categorical Yoneda embedding and limits",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/332717",
+  "module": "OMAStatements.S_mo_332717",
+  "file": "statements/mo-332717.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332717.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does the 2-categorical Yoneda embedding defined in A.2 Section 5 of `A study in derived algebraic geometry' (Gaitsgory and Rozenblyum, version of 2018-11-14) preserve limits for any $(\\infty,2)$-category? If not in general, does this hold for the $(\\infty,2)$-category of DG-categories with continuous functors?",
+  "lean": "theorem main :\n    (∀ (C : Strict2Cat) (X : C.Obj) (F : Presheaf2 C),\n      Nonempty (Equiv (NatTrans2 (yoneda2Obj C X) F) (F.obj X)) ∧\n      ∀ (η θ : NatTrans2 (yoneda2Obj C X) F),\n        Nonempty (Equiv (Modification η θ)\n          (F.hom (η.app X (C.id1 X)) (θ.app X (C.id1 X))))) ∧\n    (∀ (C : Strict2Cat) (X Y : C.Obj),\n      Nonempty (Equiv (NatTrans2 (yoneda2Obj C X) (yoneda2Obj C Y)) (C.Hom1 X Y)) ∧\n      ∀ (u v : C.Hom1 X Y),\n        Nonempty (Equiv (Modification (yoneda2Hom1 C u) (yoneda2Hom1 C v)) (C.Hom2 u v))) ∧\n    (∀ (C : Strict2Cat) (Q : Quiver) (D : PSh2Diagram Q C)\n      (L : Presheaf2 C) (P : PSh2Cone1 D L),\n      IsPSh2Limit C D L P ↔ IsPointwise2Limit C D L P) ∧\n    (∀ (C : Strict2Cat) (Q : Quiver) (D : Diagram2 Q C)\n      (L : C.Obj) (π : Cone1 D L),\n      Is2LimitCone C D L π ↔\n      IsPSh2Limit C (yoneda2Diagram C D) (yoneda2Obj C L) (yoneda2Cone1 C π)) ∧\n    ((∃ (x : finSetBool2CatOp.Obj) (f : finSetBool2CatOp.Hom1 x x)\n        (α β : finSetBool2CatOp.Hom2 f f), α ≠ β) ∧\n      Is2LimitCone finSetBool2CatOp finSetBool2CatOp_prodDiag (2 : Nat) finSetBool2CatOp_prodCone ∧\n      IsPSh2Limit finSetBool2CatOp (yoneda2Diagram finSetBool2CatOp finSetBool2CatOp_prodDiag)\n        (yoneda2Obj finSetBool2CatOp (2 : Nat))\n        (yoneda2Cone1 finSetBool2CatOp finSetBool2CatOp_prodCone)) ∧\n    (Is2ColimitCone finSetBool2Cat finSetBool2Cat_coprodDiag (2 : Nat) finSetBool2Cat_coprodCocone ∧\n      ¬ IsPSh2Colimit finSetBool2Cat (yoneda2Diagram finSetBool2Cat finSetBool2Cat_coprodDiag)\n        (yoneda2Obj finSetBool2Cat (2 : Nat))\n        (yoneda2Cocone1 finSetBool2Cat finSetBool2Cat_coprodCocone))",
+  "solution": {
+    "problem_id": "mo-332717",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241337",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:26:11.571398+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:45:46Z"
+}

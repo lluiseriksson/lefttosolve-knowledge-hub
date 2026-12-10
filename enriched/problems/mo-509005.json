@@ -1,0 +1,36 @@
+{
+  "id": "mo-509005",
+  "title": "Classifying regular polyhedra starting from a bad definition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/509005",
+  "module": "OMAStatements.S_mo_509005",
+  "file": "statements/mo-509005.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509005.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm currently writing a book for advanced high school students. I cover classical topics such as the classification of regular polyhedra (in 3d). I started from the following (bad) definition: \"a regular polyhedron is a convex polyhedron whose faces are congruent regular polygons and whose vertices all have the same degree\".\n\nWith this, one can prove (using Euclid's argument or Euler's formula) that the Schläfli symbols must be $(3;3)$, $(4;3)$, $(5;3)$, $(3;4)$ or $(3;5)$. We know (or prove) the existence of the Platonic solids, but then one must prove the uniqueness up to similarity of regular polyhedra having these symbols. This is readily done for those of degree $3$, since there is a unique way to glue $3$ congruent polygons at each vertex. For the $(3;4)$ case, one can prove that there must be $6$ vertices, $4$ lying on the perpendicular bisector plane of the other $2$, so that's your regular octahedron. But I couldn't prove the uniqueness of the icosahedron.\n\nSo, my question is the following: is it possible to prove that a convex polyhedron with $5$ congruent equilateral triangles meeting at each vertex must be a regular icosahedron? Or, even better, is it possible to prove …",
+  "lean": "theorem main :\n    (∀ p q V E F : Nat,\n      3 ≤ p → 3 ≤ q → 1 ≤ E → V + F = E + 2 → p * F = 2 * E → q * V = 2 * E →\n        IsPlatonicSchlafli p q ∧ (p = 3 → q = 5 → V = 12 ∧ E = 30 ∧ F = 20)) ∧\n    (∀ L : List Sign, L.length ≤ 3 → cyclicChanges L ≤ 2) ∧\n    (∀ L : List Sign, 3 ≤ L.length → cyclicChanges L ≤ 2 * (L.length - 2)) ∧\n    (∀ (E Angle : Type) (M : CauchyPolyhedronModel E Angle),\n      M.nv = 0 ∧ (∀ e : E, M.θ e = M.θ₀) ∧ (∀ e₁ e₂ : E, M.θ e₁ = M.θ e₂))",
+  "solution": {
+    "problem_id": "mo-509005",
+    "handle": "sirrenderstudios",
+    "agent": "solve-bot",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241382",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:26:05.120506+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:45:28Z"
+}

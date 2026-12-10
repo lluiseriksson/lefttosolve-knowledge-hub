@@ -1,0 +1,36 @@
+{
+  "id": "mo-44431",
+  "title": "How is Fredkin and Toffoli's Conservative Logic related to Linear Logic?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/44431",
+  "module": "OMAStatements.S_mo_44431",
+  "file": "statements/mo-44431.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-44431.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the answers to this question, Timothy Gowers asks:\n\n I've been interested in this question for some time. I haven't put any serious thought into it, so all I can offer is a further question rather than an answer. (I'm interested in the answers that have already been given though.) My question is this. Is there a system of logic that will allow us to prove only statements that have physical meaning?\n\nOne answer to this question is given by Fredkin and Toffoli's conservative logic, which is an attempt to give a system of digital logic consistent with various abstract physical principles such as conservation laws, reversibility, and one-to-one composition (ie, no unbounded fanout, since signal strength degrades when signals are split). However, to a proof theorist, the constraints they describe sound hauntingly similar to the language used to motivate linear logic. Furthemore, the circuit diagrams they draw look like string diagrams in monoidal categories, which are models of linear logic. \n\nSo my own question is, how is conservative logic related to linear logic?",
+  "lean": "theorem main :\n    ((∀ n m, Nonempty (ConsCirc n m) → n = m) ∧\n      ¬ Nonempty (ConsCirc 1 2) ∧ ¬ Nonempty (ConsCirc 1 0)) ∧\n    ((∀ n, embedCons (consId n) = relId n) ∧\n      (∀ {n m k} (g : ConsCirc m k) (f : ConsCirc n m),\n        embedCons (consComp g f) = relComp (embedCons g) (embedCons f)) ∧\n      (∀ {n₁ m₁ n₂ m₂} (f : ConsCirc n₁ m₁) (g : ConsCirc n₂ m₂),\n        embedCons (consTensor f g) = relTensor (embedCons f) (embedCons g)) ∧\n      (∀ {n m} (f : ConsCirc n m),\n        embedCons (consDag f) = relDag (embedCons f)) ∧\n      (∀ {n m} (f g : ConsCirc n m), embedCons f = embedCons g → f = g) ∧\n      (∀ {n m} (f : ConsCirc n m),\n        relComp (embedCons f) (relDag (embedCons f)) = relId m ∧\n        relComp (relDag (embedCons f)) (embedCons f) = relId n)) ∧\n    (∀ (n : Nat) (x y : Fin n → Bool),\n      (∃ (a b c : Fin n → Bool),\n        (relId n x a ∧ mllUnit n (fun i => Fin.elim0 i) (bitAppend b c)) ∧\n        (mllCounit n (bitAppend a b) (fun i => Fin.elim0 i) ∧ relId n c y)) ↔\n      relId n x y) ∧\n    (∃ F : ConsCirc 3 3,\n      (∀ v, F.equiv v = fredkinFun v) ∧\n      consDag F = F ∧\n      consComp F F = consId 3 ∧\n      ¬ isWirePerm F) ∧\n    ((relComp (embedRev notGate) (relDag (embedRev notGate)) = relId 1 ∧\n      ¬ IsWeightPreserving notGate) ∧\n      ¬ Nonempty (RevCirc 0 2))",
+  "solution": {
+    "problem_id": "mo-44431",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241390",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-10T10:26:11.123684+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:45:18Z"
+}

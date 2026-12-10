@@ -1,0 +1,37 @@
+{
+  "id": "mo-506040",
+  "title": "Sets which inductively define themselves (with just \"$+$\")",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/506040",
+  "module": "OMAStatements.S_mo_506040",
+  "file": "statements/mo-506040.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506040.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is related to the second part of this old question of mine.\n\nFor $A\\subseteq\\mathbb{N}$ say that $A$ is inductively self-defining iff - letting $U,V$ be fresh unary relation symbols - there is a finite $\\{+,U\\}$-theory $S$ such that the following hold, with $S'$ the analogue of $S$ gotten by replacing each $U$ with $V$ and $S^\\star$ being $S$ + $S'$ + the full induction scheme for $\\{+,U,V\\}$-formulas:\n\n• For each $n\\in\\mathbb{N}$ we have $S\\vdash U(\\underline{n})$ iff $n\\in A$, and $S\\vdash \\neg U(\\underline{n})$ iff $n\\not\\in A$;\n\n• $(\\mathbb{N};+,A)\\models S$; and\n\n• $S^\\star\\vdash \\forall x(U(x)\\leftrightarrow V(x))$.\n\nQuestion: What are the inductively self-defining sets?\n\nClearly any such set must be computable; however, I don't see how to narrow this down further. I don't even see how to show that not all computable sets are inductively self-defining, although in the absence of a definable pairing function it seems that any sufficiently sparse set should be a counterexample (e.g. $\\{2^{2^x}: x\\in\\mathbb{N}\\}$).\n\nEDIT: In response to a comment below, here's a (slightly?) nontrivial example of an inductively self-defining set. Let $A=\\{n^2:n\\in\\mathbb{N}\\}$ be the set of …",
+  "lean": "theorem main :\n    -- (1) Uniqueness and constructive countability of finite witness theories\n    ((∀ (A B : Nat → Prop) (S : List Formula),\n        IsIndSelfDefWitness A S → IsIndSelfDefWitness B S → ∀ n, A n ↔ B n) ∧\n     (∀ S : List Formula, decodeTheory (encodeTheory S) = S)) ∧\n    -- (2) Explicit diagonal set is NOT inductively self-defining\n    (¬ IsInductivelySelfDefining diagSet) ∧\n    -- (3) Every finite subset of ℕ is inductively self-defining\n    (∀ L : List Nat, IsInductivelySelfDefining (fun n => n ∈ L)) ∧\n    -- (4) Every arithmetic progression {a + d * k} (d ≥ 1) is inductively self-defining\n    (∀ a d : Nat, 1 ≤ d → IsInductivelySelfDefining (fun n => ∃ k : Nat, n = a + d * k)) ∧\n    -- (5) Powers of two {2^k : k ∈ ℕ} is inductively self-defining\n    (IsInductivelySelfDefining (fun n => ∃ k : Nat, n = 2 ^ k)) ∧\n    -- (6) Perfect squares {k^2 : k ∈ ℕ} is inductively self-defining\n    (IsInductivelySelfDefining (fun n => ∃ k : Nat, n = k * k)) ∧\n    -- (7) Non-degenerate concrete witnesses\n    (IsInductivelySelfDefining (fun n => ∃ k : Nat, n = k * k) ∧\n     IsInductivelySelfDefining (fun n => ∃ k : Nat, n = 2 ^ k) ∧\n     IsInductivelySelfDefining (fun n => ∃ k : Nat, n = 2 * k) ∧\n     IsInductivelySelfDefining (fun n => n ∈ [0, 2, 5]) ∧\n     ¬ IsInductivelySelfDefining diagSet)",
+  "solution": {
+    "problem_id": "mo-506040",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241399",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:35:13.460517+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:45:30Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-468519",
+  "title": "Reconstructing a matroid by its minors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/468519",
+  "module": "OMAStatements.S_mo_468519",
+  "file": "statements/mo-468519.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-468519.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Proposition 3.1.27 in Oxley's Matroid Theory says that given a matroid $M$ and an element $e\\in E(M)$ such that $e$ is not a loop or a coloop, the pair $(M/e, M\\setminus e)$ uniquely determines $M$. Is there any known algorithm that reconstructs $M$, given $M/e$ and $M\\setminus e$ where $e$ is not a coloop or loop?",
+  "lean": "theorem main :\n    ∀ (α : Type) (M : Matroid α) (e : α), M.IsNonloop e →\n      ∀ A : Set α, M.Indep A ↔\n        (e ∉ A ∧ (M ＼ {e}).Indep A) ∨ (e ∈ A ∧ (M ／ {e}).Indep (A \\ {e}))",
+  "solution": {
+    "problem_id": "mo-468519",
+    "handle": "jagraj28",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241466",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:35:13.452844+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:44:44Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-346247",
+  "title": "Displaying displayed categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/346247",
+  "module": "OMAStatements.S_mo_346247",
+  "file": "statements/mo-346247.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346247.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Displayed categories provide a natural categorification from classifying functions to the world of functors. The spirit of the idea is to encode a functor $ F: D \\to C $ using a suitable 2-functor (lax double functor, lax pseudofunctor, depending on context) $ F^{-1} : C \\to Span $ into the suitable 2-category (double category, bicategory) of spans of functions of sets. If we iterate this process again and construct a display functor $ F^{{-1}^{-1}} $ for $ F^{-1} $ and obtain some kind of 2-endofunctor $ Span\\to Span $, have we effectively encoded 1-categorical data into the suitably-monoidal 2-category of 2-endofunctors on $ Span $? Does this provide an embedding of the 2-category $ Cat $ of small categories into a monoidal 2-category?",
+  "lean": "theorem main :\n    (∀ (D C : SmallCat) (F : CatFunctor D C),\n      Nonempty (CatIsoOver C (totalProj (displayFunctor F)) F)) ∧\n    (∀ (C : SmallCat) (Φ : LaxSpanFunctor C),\n      Nonempty (LaxSpanIso (displayFunctor (totalProj Φ)) Φ)) ∧\n    (∀ (C D : SmallCat),\n      ∃ e : CatFunctor C D ≃ LaxEndoTrans (embedCat C) (embedCat D),\n        (∀ F, e F = embedFunctor F) ∧\n        (∀ (E : SmallCat) (G : CatFunctor D E) (F : CatFunctor C D),\n          embedFunctor (compCatFunctor G F) = compEndoTrans (embedFunctor G) (embedFunctor F))) ∧\n    (∀ (C D : SmallCat) (F G : CatFunctor C D),\n      ∃ e : NatTrans F G ≃ LaxEndoMod (embedFunctor F) (embedFunctor G),\n        ∀ θ, e θ = embedNatTrans θ) ∧\n    Nonempty (LaxEndoIso (embedCat terminalCat) idEndo) ∧\n    (∀ (C D : SmallCat),\n      Nonempty (LaxEndoIso (embedCat (prodCat C D)) (compEndo (embedCat C) (embedCat D)))) ∧\n    (constFalseFunctor ≠ constTrueFunctor ∧\n      Nonempty (LaxEndoMod (embedFunctor constFalseFunctor) (embedFunctor constTrueFunctor)) ∧\n      IsEmpty (LaxEndoMod (embedFunctor constTrueFunctor) (embedFunctor constFalseFunctor))) ∧\n    (∀ C : SmallCat, IsEmpty (LaxEndoIso (embedCat C) quadEndo))",
+  "solution": {
+    "problem_id": "mo-346247",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241352",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T10:26:11.891487+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:45:44Z"
+}

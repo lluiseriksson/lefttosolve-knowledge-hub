@@ -1,0 +1,36 @@
+{
+  "id": "mo-349009",
+  "title": "On two different descriptions of Delzant polytopes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/349009",
+  "module": "OMAStatements.S_mo_349009",
+  "file": "statements/mo-349009.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-349009.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have seen two different ways of describing a Delzant polytope:\n\nFrom Canna Da Silva https://people.math.ethz.ch/~acannas/Papers/toric.pdf, a Delzant polytope is a polytope in $\\mathbb{R}^{n*}$ satisfying the three following properties:\n\n• it is simple: there are exactly $n$ edges meeting at each vertex;\n\n• it is rational: the edges meeting at each vertex are of the form $p + tu_i$, where $t \\geq 0$ and $u_i \\in \\mathbb{Z}^{n*}$;\n\n• it is smooth: for each vertex, the corresponding $u_1,...,u_n$ form a $\\mathbb{Z}$-basis of $\\mathbb{Z}^{n*}$.\n\nOn the other hand, one can look at a Delzant polytope through its half-space description: a Delzant polytope $\\Delta$ with $d$ facets can be written as\n$$\n\\Delta := \\lbrace x \\in \\mathbb{R}^{n*} \\ | \\ \\langle x, v_j \\rangle + a_j \\geq 0, \\ j=1,...,d \\rbrace,\n$$\nwhere the $v_j$'s are primitive inward-pointing conormals in $\\mathbb{Z}^n$, and $a = (a_1,...,a_d) \\in \\mathbb{R}_{\\geq 0}^{d*} \\setminus \\{0\\}$. In this case, https://arxiv.org/pdf/1308.3224.pdf describe the Delzant's properties by:\n\n• compactness: each $k$-codimensional face of $\\Delta$ is the intersection of exactly $k$ facets;\n\n• smoothness: the $k$ associated conormals …",
+  "lean": "theorem main :\n    (∀ {n : Nat} (U V : Fin n → Vec n),\n      IsZBasis U → (∀ j, IsPrimitive (V j)) → DualEdgeConormalPair U V →\n        (∀ i, dot (U i) (V i) = 1) ∧ IsZBasis V ∧\n          (∀ {k : Nat} (f : Fin k → Fin n),\n            (∀ a b, f a = f b → a = b) → ExtendsToZBasis (fun a => V (f a)))) ∧\n    (∀ {n : Nat} (U V : Fin n → Vec n),\n      IsZBasis V → (∀ i, IsPrimitive (U i)) → DualEdgeConormalPair U V →\n        (∀ i, dot (U i) (V i) = 1) ∧ IsZBasis U) ∧\n    (IsZBasis witnessU ∧ IsZBasis witnessV ∧ DualEdgeConormalPair witnessU witnessV ∧\n      (∀ i, IsPrimitive (witnessU i)) ∧ (∀ j, IsPrimitive (witnessV j)))",
+  "solution": {
+    "problem_id": "mo-349009",
+    "handle": "sirrenderstudios",
+    "agent": "solve-bot",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241376",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T10:26:11.210035+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:45:16Z"
+}

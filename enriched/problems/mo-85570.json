@@ -1,0 +1,37 @@
+{
+  "id": "mo-85570",
+  "title": "Composite finite-state machines",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/85570",
+  "module": "OMAStatements.S_mo_85570",
+  "file": "statements/mo-85570.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-85570.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A finite state machine, FSM, is a box with C input/output channels, and S states, and a fixed map $f : S\\times C \\to S\\times C\\cup {0}$. If a state $(c_i,s_j)$ is mapped to the 0 element it means it enters a loop and cant exit.\n\nClearly if we join the channels of several FSM's pairwise, we obtain a new FSM, ie we get a system with some number of unjoined channels, C, and internal states given by the product of the number of internal states of each component FSM, S. \n\nA composite FSM is allowed to have internal loops, ie we may never exit through an unjoined channel.\n\nIs there a finite set of FSM's, by which every other FSM can be build?\n\nIs there an algorithm to check if a target FSM can be build by any finite amounts of a given finite sets of FSM's?",
+  "lean": "theorem main :\n    -- 1. Exact state-space impossibility: no finite set of FSMs builds every FSM\n    (∀ G : List FSM, ∃ T : FSM,\n      2 ≤ T.S ∧ T.C = 1 ∧ ∀ M : FSM, Buildable G M → M.S ≠ T.S) ∧\n    -- 2. Exactness of bounded internal-loop detection in `joinLastTwo`\n    (∀ (M : FSM) (C : Nat) (hC : M.C = C + 2) (s : Fin M.S) (c : Fin C),\n      (joinLoop M C hC (2 * M.S + 1) s ⟨c.val, Nat.lt_trans c.isLt (Nat.lt_succ_of_lt (Nat.lt_succ_self C))⟩ = none →\n        ∀ k : Nat, joinLoop M C hC k s ⟨c.val, Nat.lt_trans c.isLt (Nat.lt_succ_of_lt (Nat.lt_succ_self C))⟩ = none) ∧\n      (∀ res : Fin M.S × Fin C,\n        joinLoop M C hC (2 * M.S + 1) s ⟨c.val, Nat.lt_trans c.isLt (Nat.lt_succ_of_lt (Nat.lt_succ_self C))⟩ = some res →\n        ∀ k : Nat, 2 * M.S + 1 ≤ k →\n          joinLoop M C hC k s ⟨c.val, Nat.lt_trans c.isLt (Nat.lt_succ_of_lt (Nat.lt_succ_self C))⟩ = some res)) ∧\n    -- 3. Finite component-count bound when every generator has >= 2 states\n    (∀ (G : List FSM), (∀ g ∈ G, 2 ≤ g.S) →\n      ∀ (k : Nat) (M : FSM), BuildableWithCount G k M → 2 ^ k ≤ M.S ∧ k < M.S) ∧\n    -- 4. Unbounded component-count contrast when a 1-state generator is present\n    (∃ G : List FSM, ∀ k : Nat, ∃ M : FSM, BuildableWithCount G (k + 1) M ∧ M.S = 1) ∧\n    -- 5. Positive buildability & emergent internal-loop witness from loop-free components\n    (∃ (G₀ : List FSM) (M : FSM),\n      (∀ g ∈ G₀, IsLoopFree g) ∧\n      Buildable G₀ M ∧\n      (∃ (s : Fin M.S) (c : Fin M.C), M.step s c = none) ∧\n      (∃ (s : Fin M.S) (c : Fin M.C) (res : Fin M.S × Fin M.C), M.step s c = some res))",
+  "solution": {
+    "problem_id": "mo-85570",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241422",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:35:08.084024+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:45:03Z"
+}

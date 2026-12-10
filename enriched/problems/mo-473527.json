@@ -1,0 +1,36 @@
+{
+  "id": "mo-473527",
+  "title": "Universal property of 2-presheaves and pseudo/lax/colax natural transformations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/473527",
+  "module": "OMAStatements.S_mo_473527",
+  "file": "statements/mo-473527.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-473527.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For each small 2-category $\\mathscr K$, the 2-category $[\\mathscr K^\\circ, \\mathrm{Cat}]$ of 2-functors and 2-natural transformations has a universal property: it is the free cocompletion of $\\mathscr K$ under strict 2-colimits of 2-functors; this follows from $\\mathrm{Cat}$-enriched category theory.\n\nWe may also consider the 2-categories $[\\mathscr K^\\circ, \\mathrm{Cat}]_p$, $[\\mathscr K^\\circ, \\mathrm{Cat}]_l$, $[\\mathscr K^\\circ, \\mathrm{Cat}]_c$ of 2-functors and pseudo/lax/colax natural transformations respectively. Does the Yoneda embedding of $\\mathscr K$ exhibit a universal property for any of these constructions?",
+  "lean": "theorem main :\n    -- (1) Strict 2-Yoneda isomorphism `[K^op, Cat]_s(y X, F) ~= F(X)`:\n    --     strict object-level inverse and modification-level bijection.\n    (∀ (K : StrictTwoCat) (X : K.Obj) (F : TwoPresheaf K),\n      (∀ (x : (F.obj X).Obj),\n        ((yonStrict X F x).comp X).obj (K.id1 X) = (F.map1 (K.id1 X)).obj x) ∧\n      (∀ (α : StrictNatTrans (yonedaObj K X) F) (A : K.Obj) (f : (K.HomCat A X).Obj),\n        ((yonStrict X F ((α.comp X).obj (K.id1 X))).comp A).obj f = (α.comp A).obj f) ∧\n      (∀ (x y : (F.obj X).Obj),\n        Nonempty (StrictMod (yonStrict X F x) (yonStrict X F y) ≃ (F.obj X).Hom x y))) ∧\n    -- (2) Pseudo 2-Yoneda equivalence `[K^op, Cat]_p(y X, F) ~= F(X)`:\n    --     every pseudonatural transformation `α : y X =>_p F` is isomorphic via an\n    --     invertible modification to `yonPseudo X F (α_X(id_X))`.\n    (∀ (K : StrictTwoCat) (X : K.Obj) (F : TwoPresheaf K)\n        (α : PseudoNatTrans (yonedaObj K X) F),\n      Nonempty (PseudoModIso (yonPseudo X F ((α.comp X).obj (K.id1 X))) α)) ∧\n    -- (3) Lax Yoneda left-adjoint-left-inverse (lali): `yonLax X F ⊣ ev_X`.\n    (∀ (K : StrictTwoCat) (X : K.Obj) (F : TwoPresheaf K)\n        (x : (F.obj X).Obj) (α : LaxNatTrans (yonedaObj K X) F),\n      Nonempty (LaxMod (yonLax X F x) α ≃ (F.obj X).Hom x ((α.comp X).obj (K.id1 X)))) ∧\n    -- (4) Colax Yoneda right-adjoint-left-inverse (rali): `ev_X ⊣ yonColax X F`.\n    (∀ (K : StrictTwoCat) (X : K.Obj) (F : TwoPresheaf K)\n        (α : ColaxNatTrans (yonedaObj K X) F) (x : (F.obj X).Obj),\n      Nonempty (ColaxMod α (yonColax X F x) ≃ (F.obj X).Hom ((α.comp X).obj (K.id1 X)) x)) ∧\n    -- (5) Non-degenerate counterexample witness (`walkingTwoCell`):\n    --     (a) `walkingTwoCell` has a genuine non-identity 2-cell `false => true`;\n    --     (b) every pseudo endomorphism of `y(true)` is isomorphic to `id_{y(true)}`;\n    --     (c) there is a lax endomorphism `α` of `y(true)` with NO lax modification `α ==> id`;\n    --     (d) there is a colax endomorphism `β` of `y(true)` with NO colax modification `id ==> β`.\n    ((∃ (f g : (walkingTwoCell.HomCat false true).Obj),\n        f ≠ g ∧ Nonempty ((walkingTwoCell.HomCat false true).Hom f g) ∧\n        IsEmpty ((walkingTwoCell.HomCat false true).Hom g f)) ∧\n     (∀ (α : PseudoNatTrans (yonedaObj walkingTwoCell true) (yonedaObj walkingTwoCell true)),\n        Nonempty (PseudoModIso (strictToPseudo (idStrictNat (yonedaObj walkingTwoCell true))) α)) ∧\n     (∃ (α : LaxNatTrans (yonedaObj walkingTwoCell true) (yonedaObj walkingTwoCell true)),\n        IsEmpty (LaxMod α (strictToLax (idStrictNat (yonedaObj walkingTwoCell true))))) ∧\n     (∃ (β : ColaxNatTrans (yonedaObj walkingTwoCell true) (yonedaObj walkingTwoCell true)),\n        IsEmpty (ColaxMod (strictToColax (idStrictNat (yonedaObj walkingTwoCell true))) β)))",
+  "solution": {
+    "problem_id": "mo-473527",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241370",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T10:26:06.795734+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:45:25Z"
+}

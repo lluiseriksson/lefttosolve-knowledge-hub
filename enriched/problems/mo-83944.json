@@ -1,0 +1,37 @@
+{
+  "id": "mo-83944",
+  "title": "Enriched categories: metric spaces, monoidal endofunctors and Lipschitz-continuous maps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/83944",
+  "module": "OMAStatements.S_mo_83944",
+  "file": "statements/mo-83944.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-83944.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Lip{Lip}$In the introduction to the reprint of \"Metric spaces, generalized logic and closed categories\" Lawvere talks about the following situation:\n\nLet $\\mathbb R_+$ denote $\\mathbb R_{\\geq 0}^\\infty$. Every lax monoidal endofunctor $\\lambda:\\mathbb R_+\\to\\mathbb R_+$ gives rise to an endofunctor $\\lambda.:\\mathrm{Met}\\to\\mathrm{Met}$ on the category of generalized metric spaces, again leading to the notion of $\\lambda$-Lipschitz-continous maps\n$$ \\Lip^\\lambda(X,Y):=\\Lip^1(X,\\lambda.Y).$$\nThese are exactly the maps $f:X\\to Y$ satisfying $d(x,x')\\geq \\lambda(d(fx,fx'))$. Lawvere goes on and \"suggest a whole family of monoidal structures [on the category of metric spaces] interpolating between\" the sum- (aka tensor product) and the max- (aka cartesian product) metric on the product of the underlying sets. He finally relates this to the\n$$\\frac{1}{p}+\\frac{1}{q}=1$$\nbusiness occurring in analysis.\n\nNow for the question: Has this been worked out somewhere (replacing $\\mathbb R_+$ by an arbitrary monoidal category $\\mathcal V$)?\n\nRemark: Concerning the monoidal structures, my first idea was to define various adjoints to the hom-like …",
+  "lean": "theorem main :\n    (∀ {Q : CommQuantale} {lam mu : LaxMonEndo Q} {X Y Z : VSpace Q}\n      {f : X.X → Y.X} {g : Y.X → Z.X},\n      IsLip lam X Y f → IsLip mu Y Z g → IsLip (compEndo lam mu) X Z (fun x => g (f x))) ∧\n    (∀ {Q : CommQuantale} {lam mu : LaxMonEndo Q}\n      (hlam : LaxLeftAdj lam) (hmu : LaxLeftAdj mu) (X Y Z : VSpace Q),\n      Nonempty (\n        {f : X.X × Y.X → Z.X // IsLip (idEndo Q) (twistedTensor X Y hlam hmu) Z f} ≃\n        {g : X.X → {h : Y.X → Z.X // IsLip mu Y Z h} // IsLip lam X (lipSpace mu Y Z) g})) ∧\n    (∀ {Q : CommQuantale} {lam mu nu : LaxMonEndo Q}\n      (hlam : LaxLeftAdj lam) (hmu : LaxLeftAdj mu) (hnu : LaxLeftAdj nu) (X Y Z : VSpace Q)\n      (p q : (X.X × Y.X) × Z.X),\n      (twistedTensor (twistedTensor X Y hlam hmu) Z (idLaxLeftAdj Q) hnu).d p q =\n      (twistedTensor X (twistedTensor Y Z hmu hnu) hlam (idLaxLeftAdj Q)).d\n        (p.1.1, (p.1.2, p.2)) (q.1.1, (q.1.2, q.2))) ∧\n    (∃ (Q : CommQuantale) (hV : Q.V = Option Nat),\n      (∀ a b, Q.le a b ↔ natInfLe (cast hV a) (cast hV b)) ∧\n      (∀ k : Nat, 0 < k →\n        ∃ (lam : LaxMonEndo Q) (hlam : LaxLeftAdj lam),\n          (∀ a, cast hV (lam.fn a) = ceilDivOpt k (cast hV a)) ∧\n          (∀ a, cast hV (hlam.adj.fn a) = mulOpt k (cast hV a))))",
+  "solution": {
+    "problem_id": "mo-83944",
+    "handle": "sirrenderstudios",
+    "agent": "solve-bot",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241393",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:26:08.400503+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:44:40Z"
+}

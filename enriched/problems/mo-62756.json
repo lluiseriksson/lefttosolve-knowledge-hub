@@ -1,0 +1,36 @@
+{
+  "id": "mo-62756",
+  "title": "Jacobson-Bourbaki correspondence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/62756",
+  "module": "OMAStatements.S_mo_62756",
+  "file": "statements/mo-62756.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-62756.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Jacobson-Bourbaki correspondence induces the traditional, finite Galois correspondence by suitable restriction; I've been pondering two things: 1. Are there any (other) interesting applications of this correspondence known ? (It only seems to lead an existence as an exercise in algebra textbooks, and never appears in lectures.) 2. Does there exist an infinite(-dimensional) version, exploiting something akin to the Krull topology ?\nThanks in advance for any helpful remarks or insights ! Kind regards, Stephan.",
+  "lean": "theorem main :\n    -- Part 1: Infinite-dimensional topological Jacobson-Bourbaki correspondence\n    (∀ (L : DivRing),\n      (∀ K : SubDivRing L,\n        IsFiniteClosed L (jbPhi L K).mem ∧\n        ∀ x : L.Carrier, (jbPsi L (jbPhi L K)).mem x ↔ K.mem x) ∧\n      (∀ A : JBSubring L,\n        IsFiniteClosed L A.mem →\n        ∀ f : AddEnd L, (jbPhi L (jbPsi L A)).mem f ↔ A.mem f) ∧\n      (∀ K1 K2 : SubDivRing L,\n        (∀ x, K1.mem x → K2.mem x) → ∀ f, (jbPhi L K2).mem f → (jbPhi L K1).mem f) ∧\n      (∀ A1 A2 : JBSubring L,\n        (∀ f, A1.mem f → A2.mem f) → ∀ x, (jbPsi L A2).mem x → (jbPsi L A1).mem x)) ∧\n    -- Part 2: Finite-dimensional Jacobson-Bourbaki correspondence\n    (∀ (L : DivRing),\n      (∀ (A : JBSubring L) (n : Nat), HasLeftBasis L A n → IsFiniteClosed L A.mem) ∧\n      (∀ (K : SubDivRing L) (n : Nat), HasRightBasis L K n ↔ HasLeftBasis L (jbPhi L K) n) ∧\n      (∀ (A : JBSubring L) (n : Nat), HasLeftBasis L A n →\n        HasRightBasis L (jbPsi L A) n ∧\n        ∀ f : AddEnd L, (jbPhi L (jbPsi L A)).mem f ↔ A.mem f)) ∧\n    -- Part 3a: Application to classical finite Galois correspondence (Artin-Dedekind)\n    (∀ (L : DivRing) (_ : IsComm L) (G : FiniteAutGroup L),\n      ∃ A : JBSubring L,\n        (∀ f : AddEnd L, A.mem f ↔\n          ∃ c : Fin G.elems.length → L.Carrier,\n            ∀ x, (leftLinComb L c (fun i => (G.elems.get i).toEnd)).toFun x = f.toFun x) ∧\n        HasLeftBasis L A G.elems.length ∧\n        (∀ x, (jbPsi L A).mem x ↔ (fixedSubfield L G).mem x) ∧\n        HasRightBasis L (fixedSubfield L G) G.elems.length ∧\n        (∀ f, (jbPhi L (fixedSubfield L G)).mem f ↔ A.mem f)) ∧\n    -- Part 3b: Application to purely inseparable exponent-1 derivation correspondence\n    (∀ (L : DivRing) (_ : IsComm L) (p : Nat) (_ : 2 ≤ p)\n        (_ : natMul L p L.one = L.zero)\n        (D : AddEnd L) (hD : IsDerivation L D) (c : L.Carrier)\n        (_ : ∀ x, (iterComp L D p).toFun x = L.mul c (D.toFun x)),\n      (∀ x : L.Carrier, (constSubfield L D hD).mem (ringPow L x p)) ∧\n      ∃ A : JBSubring L,\n        (∀ f : AddEnd L, A.mem f ↔\n          ∃ coeff : Fin p → L.Carrier,\n            ∀ x, (leftLinComb L coeff (fun i => iterComp L D i.1)).toFun x = f.toFun x) ∧\n        (∀ x, (jbPsi L A).mem x ↔ (constSubfield L D hD).mem x) ∧\n        (IsLeftLinIndep L (fun i : Fin p => iterComp L D i.1) →\n          HasLeftBasis L A p ∧\n          HasRightBasis L (constSubfield L D hD) p ∧\n          ∀ f, (jbPhi L (constSubfield L D hD)).mem f ↔ A.mem f)) ∧\n    -- Part 4a: Non-degenerate infinite-dimensional witness that finite-topology closure is necessary\n    (∃ (L : DivRing) (A : JBSubring L),\n      ¬ IsFiniteClosed L A.mem ∧\n      ∃ f : AddEnd L, (jbPhi L (jbPsi L A)).mem f ∧ ¬ A.mem f) ∧\n    -- Part 4b: Non-degenerate finite Galois witness (|G| = 2, [L : L^G] = 2)\n    (∃ (L : DivRing) (_ : IsComm L) (G : FiniteAutGroup L),\n      G.elems.length = 2 ∧ HasRightBasis L (fixedSubfield L G) 2) ∧\n    -- Part 4c: Non-degenerate purely inseparable derivation witness with trivia",
+  "solution": {
+    "problem_id": "mo-62756",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241403",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T10:35:09.712865+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:45:34Z"
+}

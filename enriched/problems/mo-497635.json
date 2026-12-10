@@ -1,0 +1,36 @@
+{
+  "id": "mo-497635",
+  "title": "On the definition of open embeddings of stratified topological spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/497635",
+  "module": "OMAStatements.S_mo_497635",
+  "file": "statements/mo-497635.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-497635.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking at the paper Local Structures on Stratified Spaces, definition 2.1.11, which defines when a map of stratified topological spaces (i.e., a continuous map from a topological space to a poset with the Alexandroff topology) $f:(p: X\\to P)\\to (q: Y\\to Q)$ is an open embedding. I have the following confusion:\n\nUp to the version 4, the definition was that both the maps $X\\to Y$ and $P\\to Q$ are open embedding. This means that $P$ is an upward closed subset of $Q$ and $X$ is an open subset of $q^{-1}(P)$.\nBut after version 5 they changed the definition: $f$ is an open embedding if $X\\to Y$ is and the restriction to each stratum is an open embedding of topological manifolds. I don't know if this is a typo for topological spaces. If so, this means $X\\subset Y$ is an open subset and the open subset $X\\cap Y_q\\subset Y_q$ is possibly refined into a disjoint open cover (in a compatible way when $q$ varies).\n\nI was going to continue anyway with the older version definition because it seemed more compatible with the next two remarks (shouldn't we also change the definition of open cover if we changed the definition of open embedding?), but then had trouble confirming Remark 2.1.18 …",
+  "lean": "theorem main :\n    (∀ {S T : StratSpace} (f : StratMor S T), IsOpenEmbV4 f → IsOpenEmbV5 f) ∧\n    (∀ {S T : StratSpace} (f : StratMor S T), IsOpenEmbV5 f → IsOpenEmbFH f) ∧\n    (IsOpenEmbV5 morV5NotV4 ∧ ¬ IsOpenEmbV4 morV5NotV4) ∧\n    (IsOpenEmbFH morFHNotV5 ∧ ¬ IsOpenEmbV5 morFHNotV5) ∧\n    (∀ (T : StratSpace) (U : T.X → Prop), T.top.IsOpen U →\n      IsOpenEmbV5 (openRestrictIncl T U) ∧ ∀ q, ∃ x, (openRestrict T U).str x = q) ∧\n    (∀ (T : StratSpace),\n      (∀ (U : T.X → Prop), T.top.IsOpen U → IsOpenEmbV4 (openRestrictIncl T U)) ↔\n        OpenMap T.top (alexandroffTop T.poset) T.str) ∧\n    (¬ ∃ (S : StratSpace) (f : StratMor S stratDisc01),\n      IsOpenEmbV4 f ∧ (∀ p, ∃ x, S.str x = p) ∧ (∀ y, (∃ x, f.mapX x = y) ↔ y = false))",
+  "solution": {
+    "problem_id": "mo-497635",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241436",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:35:07.778202+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:45:08Z"
+}

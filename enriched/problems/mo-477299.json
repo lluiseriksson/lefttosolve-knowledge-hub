@@ -1,0 +1,36 @@
+{
+  "id": "mo-477299",
+  "title": "Geometric morphisms for double categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/477299",
+  "module": "OMAStatements.S_mo_477299",
+  "file": "statements/mo-477299.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-477299.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is such there a notion 'Geometric morphism' for double categories? I have been reading Jean Benabou's lecture notes on fibred categories. He has slides on fibred geometric morphisms for arbitrary categories. I have been searching for a corresponding notion and I could not find it. This is out of curiosity.\n\nLink to slides: Slides",
+  "lean": "theorem main :\n    ((∀ C : DoubleCat, Nonempty (DoubleGeomMorphism C C)) ∧\n     (∀ {C D E : DoubleCat},\n       DoubleGeomMorphism C D → DoubleGeomMorphism D E → Nonempty (DoubleGeomMorphism C E))) ∧\n    ((∀ {C D : Cat}, CatGeomMorphism C D → Nonempty (DoubleGeomMorphism (vertDisc C) (vertDisc D))) ∧\n     (∀ {C D : DoubleCat}, DoubleGeomMorphism C D → Nonempty (CatGeomMorphism (vertCat C) (vertCat D)))) ∧\n    ((∃ (A B : relDoubleCat.Ob) (u v : relDoubleCat.HHom A B), u ≠ v) ∧\n     ∃ (D : DoubleCat), Nonempty (DoubleGeomMorphism relDoubleCat D)) ∧\n    (∃ (L R : DoubleFunctor relDoubleCat relDoubleCat),\n      Nonempty (DoubleAdjunction L R) ∧ ¬ DoublePreservesFinLim L) ∧\n    (∃ (D : DoubleCat) (F : DoubleFunctor relDoubleCat D),\n      PreservesFinLim (vertFunctor F) ∧ ¬ PreservesTabulators F)",
+  "solution": {
+    "problem_id": "mo-477299",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241423",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:35:12.076405+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:45:32Z"
+}

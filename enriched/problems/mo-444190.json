@@ -1,0 +1,37 @@
+{
+  "id": "mo-444190",
+  "title": "Equivalence of two descriptions of differentials of Koszul complex",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/444190",
+  "module": "OMAStatements.S_mo_444190",
+  "file": "statements/mo-444190.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444190.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question comes from learning the paper [BGS96] Koszul duality patterns in representation theory by Beilinson, Ginzburg and Soergel, published in 1996.\n\nLet $A=T_{A_0}A_1/\\langle R\\rangle$ be a quadratic ring with $A_0$ semisimple and $A_1$ finitely generated over $A_0$ as left $A_0$-module, where $R$ is the relations of degree 2. Then in [BGS96], they define the Koszul complex of $A$ as\n\n$$...\\rightarrow A\\otimes_{A_0}{^{\\ast}}(A_{i+1}^{!})\\rightarrow A\\otimes_{A_0}{^{\\ast}}(A^{!}_{i})\\rightarrow...$$\n\nHere comes the question, what is the differential of this complex? The authors give two descriptions of these differential maps, but I am confused why they are equivalent. (Maybe I miss some key point when checking the equivalence.)\n\nThe Frist one is using the idea of \"double dual\" and deduce that an isomorphism of left $A_0$-module\n\n$${^{\\ast}}(A^{!}_{i})\\simeq\\bigcap_{j=0}^{i-2}A_1^{\\otimes_{A_0}j}\\otimes_{A_0}R\\otimes_{A_0}A_1^{\\otimes_{A_0}(i-j-2)}\\subset A_1^{\\otimes_{A_0}i}.$$\n\nAs stated in [BGS96] 2.6, now the differentials can be induced by\n$$A\\otimes_{A_0}A_1^{\\otimes_{A_0}i}\\rightarrow A\\otimes_{A_0}A_1^{\\otimes_{A_0}(i-1)}$$\n$$a\\otimes x_1\\otimes...\\otimes x_i\\mapsto …",
+  "lean": "theorem main :\n    -- (1) Contragredient equivalence & exact intertwining of `diff1` and `diff2`\n    (∀ (K : CommRingData) (A : AlgData K) (n : Nat) (x : Fin n → A.A),\n      (∀ i : Nat, ∃ e : TensorTerm A n i ≃ HomTerm A n i,\n        (∀ T, e T = phiMap A n i T) ∧\n        (∀ a T, e (leftAct A a T) = leftAct A a (e T))) ∧\n      (∀ (i : Nat) (T : TensorTerm A n (i + 1)),\n        phiMap A n i (diff1 A x T) = diff2 A x (phiMap A n (i + 1) T)) ∧\n      (∀ (i : Nat) (a : A.A) (T : TensorTerm A n (i + 1)),\n        diff1 A x (leftAct A a T) = leftAct A a (diff1 A x T)) ∧\n      (∀ (i : Nat) (a : A.A) (f : HomTerm A n (i + 1)),\n        diff2 A x (leftAct A a f) = leftAct A a (diff2 A x f))) ∧\n    -- (2) Exact correspondence of Koszul submodules & closure under both differentials\n    (∀ (K : CommRingData) (A : AlgData K) (n : Nat) (x : Fin n → A.A)\n      (Q_perp : (Fin n → Fin n → K.R) → Prop),\n      (∀ (i : Nat) (T : TensorTerm A n i),\n        InKoszul1 A Q_perp i T ↔ InKoszul2 A Q_perp i (phiMap A n i T)) ∧\n      (∀ (i : Nat) (T : TensorTerm A n (i + 1)),\n        InKoszul1 A Q_perp (i + 1) T → InKoszul1 A Q_perp i (diff1 A x T)) ∧\n      (∀ (i : Nat) (f : HomTerm A n (i + 1)),\n        InKoszul2 A Q_perp (i + 1) f → InKoszul2 A Q_perp i (diff2 A x f))) ∧\n    -- (3) Chain complex property `d² = 0` for both descriptions\n    (∀ (K : CommRingData) (A : AlgData K) (n : Nat) (x : Fin n → A.A)\n      (Q_perp : (Fin n → Fin n → K.R) → Prop),\n      VanishesOnRel A x Q_perp →\n      (∀ (i : Nat) (T : TensorTerm A n (i + 2)),\n        InKoszul1 A Q_perp (i + 2) T →\n        diff1 A x (diff1 A x T) = fun _ => A.zero) ∧\n      (∀ (i : Nat) (f : HomTerm A n (i + 2)),\n        InKoszul2 A Q_perp (i + 2) f →\n        diff2 A x (diff2 A x f) = fun _ => A.zero)) ∧\n    -- (4) & (5) Non-degenerate positive witness + separating counter-witness for naive pairing\n    (∃ (K : CommRingData) (A : AlgData K) (n : Nat) (x : Fin n → A.A)\n      (Q_perp : (Fin n → Fin n → K.R) → Prop) (T : TensorTerm A n 2),\n      VanishesOnRel A x Q_perp ∧\n      InKoszul1 A Q_perp 2 T ∧\n      diff1 A x T ≠ (fun _ => A.zero) ∧\n      diff1 A x (diff1 A x T) = (fun _ => A.zero) ∧\n      phiMap A n 1 (diff1 A x T) = diff2 A x (phiMap A n 2 T) ∧\n      naiveMap A n 1 (diff1 A x T) ≠ diff2 A x (naiveMap A n 2 T))",
+  "solution": {
+    "problem_id": "mo-444190",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241389",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T10:26:10.379684+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:45:20Z"
+}

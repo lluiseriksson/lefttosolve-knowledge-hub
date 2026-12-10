@@ -1,0 +1,36 @@
+{
+  "id": "mo-389326",
+  "title": "Nearby convex set in a nearby space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/389326",
+  "module": "OMAStatements.S_mo_389326",
+  "file": "statements/mo-389326.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-389326.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a convex set in a CAT(0) space $X$. Suppose $X'$ is a CAT(0) space that is very close to $X$.\n\nIs there a convex set $K'\\subset X'$ that is close to $K\\subset X$?\n\nTwo spaces $X$ and $X'$ are $a$-close if there is a homeomorphism $\\iota\\colon X\\to X'$ that changes metric by at most $a$.\nTwo subsets $K\\subset X$ and $K'\\subset X'$ are $b$-close if the Hausdorff distance between $\\iota(K)$ and $K'$ in $X'$ is at most $b$.\n\nComments.\n\n• I suspect that the answer is \"no\".\n\n• I do not know the answer even if $X$ is a ball in $\\mathbb{R}^3$.\n\n• If $X=\\mathbb{R}^3$, then the answer is \"yes\"; it is easy.\n\n• I also do not know the answer if $X$ is a Lobachevsky space.\n\n• The motivation comes from the question about the compactness of convex hull in CAT(0).",
+  "lean": "theorem main :\n    IsClosed (domain 0) ∧ Convex ℝ (domain 0) ∧ Convex ℝ axis ∧ axis ⊆ domain 0 ∧\n      ∀ a : ℝ, 0 < a →\n        ∃ Y : Set ℂ, IsClosed Y ∧ Convex ℝ Y ∧\n          ∃ i : (domain 0 : Type) ≃ₜ (Y : Type),\n            (∀ x y : (domain 0 : Type), |dist (i x) (i y) - dist x y| ≤ a) ∧\n            ∀ C : Set ℂ, C ⊆ Y → Convex ℝ C →\n              Metric.hausdorffEDist\n                ((fun x : (domain 0 : Type) => (i x).val) '' (Subtype.val ⁻¹' axis)) C = ⊤",
+  "solution": {
+    "problem_id": "mo-389326",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241402",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:35:12.575625+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:44:55Z"
+}

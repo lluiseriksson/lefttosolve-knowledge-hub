@@ -1,0 +1,36 @@
+{
+  "id": "mo-360802",
+  "title": "2-categorical constructions preserving/inducing Yoneda structures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/360802",
+  "module": "OMAStatements.S_mo_360802",
+  "file": "statements/mo-360802.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360802.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm curious about how Yoneda structures on a 2-category $\\mathcal{K}$ play with various 2-categorical constructions. For example, if I have a 2-(co)monad on $\\mathcal{K}$, are there any conditions guaranteeing the existence of a Yoneda structure on the 2-category of (co)algebras?",
+  "lean": "theorem main :\n    (∀ (K : Strict2Cat) (Y : YonedaStructure K) (M : Strict2Monad K),\n      AlgebraYonedaLift K Y M →\n      ∃ Y_alg : YonedaStructure (EM2Cat K M),\n        (∀ {A B : AlgObj M} (f : AlgHom1 A B), Y_alg.Adm f ↔ Y.Adm f.mor) ∧\n        (∀ (A : AlgObj M) (hA : Y_alg.Adm (emId1 A)) (hA' : Y.Adm (K.id1 A.carrier)),\n          (Y_alg.P A hA).carrier = Y.P A.carrier hA')) ∧\n    (∀ (K : Strict2Cat) (Y : YonedaStructure K) (W : Strict2Comonad K),\n      CoalgebraYonedaLift K Y W →\n      ∃ Y_coalg : YonedaStructure (CoEM2Cat K W),\n        (∀ {A B : CoalgObj W} (f : CoalgHom1 A B), Y_coalg.Adm f ↔ Y.Adm f.mor) ∧\n        (∀ (A : CoalgObj W) (hA : Y_coalg.Adm (coemId1 A)) (hA' : Y.Adm (K.id1 A.carrier)),\n          (Y_coalg.P A hA).carrier = Y.P A.carrier hA')) ∧\n    (∀ (K₁ K₂ : Strict2Cat),\n      YonedaStructure K₁ → YonedaStructure K₂ → Nonempty (YonedaStructure (prod2Cat K₁ K₂))) ∧\n    (∃ (f g : witness2Cat.Hom1 (false, false) (true, true)),\n        f ≠ g ∧ Nonempty (witness2Cat.Hom2 f g)) ∧\n    (∃ (Y : YonedaStructure witness2Cat),\n      (∀ A : witness2Cat.Obj, Y.Adm (witness2Cat.id1 A)) ∧\n      (∃ (M : Strict2Monad witness2Cat),\n        M.T.onObj (false, false) ≠ (false, false) ∧ Nonempty (AlgebraYonedaLift witness2Cat Y M)) ∧\n      (∃ (W : Strict2Comonad witness2Cat),\n        W.G.onObj (true, true) ≠ (true, true) ∧ Nonempty (CoalgebraYonedaLift witness2Cat Y W))) ∧\n    (¬ ∃ Y : YonedaStructure bad2Cat, Y.Adm (bad2Cat.id1 PUnit.unit))",
+  "solution": {
+    "problem_id": "mo-360802",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241379",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:26:12.917327+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:45:40Z"
+}

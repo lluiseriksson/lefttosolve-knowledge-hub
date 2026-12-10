@@ -1,0 +1,36 @@
+{
+  "id": "mo-394095",
+  "title": "Criterion for the consistency of pure type systems",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/394095",
+  "module": "OMAStatements.S_mo_394095",
+  "file": "statements/mo-394095.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394095.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Pure type systems are characterized in an almost combinatorial way: a set of axioms $\\star_i : \\star_j$, and a set of triples $(\\star_i, \\star_j, \\star_k)$ saying when the dependent product $\\prod_{x : A} B(x)$ can be formed and where it goes -- $\\prod_{x:A}B(x) : \\star_k$ exactly when $A:\\star_i, B:\\star_j$, ignoring context issues.\n\nSo a question arises, so naturally that I was puzzled when I could not find any relevant results: is there some simple criterion to determine when a pure type system is consistent? I don't expect such a criterion to be both sound and complete though, given the logical complexity that lies therein.\n\nIs there any results concerning this question? I'm grateful if you could provide a pointer to them.",
+  "lean": "theorem main :\n    (∀ (S : Type) (t u : Term S),\n      BetaConv t u → ∃ v : Term S, BetaSteps t v ∧ BetaSteps u v) ∧\n    (∀ (spec : PTSSpec) (cls : spec.S → Bool),\n      HasTwoLevelCriterion spec cls →\n      ∀ s : spec.S, cls s = false → IsConsistentAt spec s) ∧\n    (∃ (specF : PTSSpec) (cls : specF.S → Bool) (s : specF.S) (t : Term specF.S),\n      HasTwoLevelCriterion specF cls ∧\n      cls s = false ∧\n      IsConsistentAt specF s ∧\n      HasType specF [] t (.pi (.sort s) (.pi (.var 0) (.var 1)))) ∧\n    (∃ (specTT : PTSSpec) (s : specTT.S),\n      HasType specTT [] (.sort s) (.sort s) ∧\n      ∀ cls : specTT.S → Bool, ¬ HasTwoLevelCriterion specTT cls)",
+  "solution": {
+    "problem_id": "mo-394095",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241384",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T10:26:12.145928+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:45:42Z"
+}
