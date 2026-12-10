@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-10T15:55:27Z",
-  "cycle": 81,
+  "updated_utc": "2026-12-10T16:36:24Z",
+  "cycle": 82,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,116 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2477,
-        "projects": 1854
+        "results": 2480,
+        "projects": 1857
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000046",
+          "title": "Bent-function certificates for Tokareva's derivative conjecture in dimension 8",
+          "arxiv_cats": [
+            "math.CO",
+            "cs.IT"
+          ],
+          "repository": "innov8ion/tokareva-derivative-n8",
+          "trust": "high",
+          "published_at": "2026-12-10T16:13:18Z",
+          "abstract": "Tokareva's derivative conjecture (2016) says that, for even n, every balanced Boolean function on 𝔽₂ⁿ of algebraic degree at most n/2 − 1 with a nonzero period is a derivative g(x) + g(x + a) of a bent function g. It holds for n ≤ 6 and fails for every even n ≥ 10. This Lean 4 de",
+          "theorem_names": [
+            "TokarevaDerivative.repTables_length",
+            "TokarevaDerivative.certificates",
+            "TokarevaDerivative.isBentDerivative_comp_affine",
+            "TokarevaDerivative.exists_lift_of_period",
+            "TokarevaDerivative.tokarevaDerivative_eight_of_classification"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "boolean"
+          ],
+          "matched_repos": [
+            "affine-subspace-even-quadratic",
+            "grid-nogo-combinatorial-certificates-v2",
+            "algebraic-entropy-gauge-cmi-v2",
+            "alphabeta-monadic-continuations-certificates-v2",
+            "blaschke-chebyshev-boolean-bounds",
+            "iterated-sum-product-dimension-v2"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000045",
+          "title": "Gonshor's birthday conjecture",
+          "arxiv_cats": [
+            "math.LO",
+            "math.RA"
+          ],
+          "repository": "gaearon/gonshor-birthday",
+          "trust": "high",
+          "published_at": "2026-12-10T16:03:56Z",
+          "abstract": "A Lean proof that the birthday of the product of two surreal numbers is at most the natural (Hessenberg) product of their birthdays. The proof uses the surreal numbers and birthday defined in CombinatorialGames. The Mathlib-only Challenge gives an equivalent formulation using num",
+          "theorem_names": [
+            "GonshorBirthday.Palomar.birthday_mul_le"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "hall"
+          ],
+          "matched_repos": [
+            "plucker-grassmannian-exterior-square-two-qubit-magic",
+            "alternating-product-free-kernels",
+            "conway-99-graph-spectral-barriers",
+            "erdos-222-two-squares-gap-barriers",
+            "hypercube-two-parity-conjecture",
+            "conway-golay-srg-complement-quantum-antidistinguishability"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 71
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000044",
+          "title": "Weighted edge recoloring and 1-factorization across a cut",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "jtraverso/weighted-edge-recoloring",
+          "trust": "high",
+          "published_at": "2026-12-10T15:44:07Z",
+          "abstract": "Lean formalization of Theorem 9 of the author's preprint \"Weighted edge recoloring and 1-factorization across a cut\" (Preprint 1.0). The comparison selects the hybrid factorization theorem alone. Theorem 9 (factorization_from_weighted_nibble): for every real δ with 0 < δ < 1 ther",
+          "theorem_names": [
+            "WeightedPaper.Repair.factorization_from_weighted_nibble"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "coloring",
+            "colouring",
+            "graph",
+            "hall",
+            "ring",
+            "spectral"
+          ],
+          "matched_repos": [
+            "row-sums-method-not-theorem-v2",
+            "direct-sum-spectral-fanout-memory-v2",
+            "gauge-twisted-quantum-max-cut",
+            "gww-free-functional-inequalities-and-2d-ym-lsi",
+            "grid-nogo-combinatorial-certificates-v2",
+            "conway-99-graph-spectral-barriers"
+          ],
+          "top_repo_score": 13,
+          "priority_score": 110
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-10-000043",
@@ -1360,116 +1466,6 @@
           ],
           "top_repo_score": 16,
           "priority_score": 110
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000010",
-          "title": "Stride-Preserving Flip-Last-Layer map_b Networks and Decimated Even-4k Boolean Medians",
-          "arxiv_cats": [
-            "cs.DS",
-            "math.CO",
-            "cs.CR"
-          ],
-          "repository": "totomanov/sortforge",
-          "trust": "high",
-          "published_at": "2026-12-10T02:54:46Z",
-          "abstract": "Pure core Lean 4 formalization (zero external dependencies, zero sorry) of a stride-preserving oblivious median construction on 4k Boolean wires. Establishes: (1) the Flip-Last-Layer map_b Soundness Theorem (flipLastLayer_mapB_sound), proving that for any k : Nat and prefix pref ",
-          "theorem_names": [
-            "CkksSingerMapB.flipLastLayer_mapB_sound",
-            "CkksSingerMapB.decimated_median_exact",
-            "CkksSingerMapB.flipLastLayer_decimated_median_end_to_end"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "boolean",
-            "graph",
-            "np"
-          ],
-          "matched_repos": [
-            "blaschke-chebyshev-boolean-bounds",
-            "turan-parity-cone",
-            "affine-subspace-even-quadratic",
-            "chebyshev-block-sensitivity-bounds",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-128-one-fortieth"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000009",
-          "title": "Two lower bounds for the tensor rank of 3x2xm matrix multiplication over every field: Yang's bound plus one for m >= 12, and 63m <= 13R",
-          "arxiv_cats": [
-            "cs.CC",
-            "math.AG",
-            "math.RA"
-          ],
-          "repository": "Justus42/matmul-rank-n2m",
-          "trust": "high",
-          "published_at": "2026-12-10T02:38:15Z",
-          "abstract": "For a field K, the tensor rank R_K(<n,l,m>) is the least number r of products in a bilinear algorithm A*B = sum_{t<r} alpha_t(A) beta_t(B) C_t for the product of an n x l and an l x m matrix over K, with linear forms alpha_t, beta_t and fixed matrices C_t. This entry proves in Le",
-          "theorem_names": [
-            "MatMulRank.rank_three_two_yang_plus_one",
-            "MatMulRank.rank_three_two_slope_63_13"
-          ],
-          "domains": [
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "matrix",
-            "tensor"
-          ],
-          "matched_repos": [
-            "iterated-sum-product-dimension-v2",
-            "matmul-3x2xm-rank-barriers",
-            "permanent-determinant-tensor-rank-chasm",
-            "one-amos-three-sites-v2",
-            "d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix",
-            "c89c-ramsey-k6-bilinear-refinement"
-          ],
-          "top_repo_score": 17,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000008",
-          "title": "Proof of Erdős Problem 1183 Part (iii) (Monochromatic Union-Closed Families)",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-10T02:20:58Z",
-          "abstract": "Unconditional Lean 4 proof of Erdos1183.erdos_1183.parts.iii from google-deepmind/formal-conjectures, establishing that for every real c and sufficiently large n, every 2-colouring of the subsets of {1,...,n} contains a monochromatic union-closed family of size greater than n^c, ",
-          "theorem_names": [
-            "Erdos1183.erdos_1183.parts.iii"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "chromatic",
-            "colouring",
-            "erdos",
-            "erdős",
-            "ring"
-          ],
-          "matched_repos": [
-            "erdos-911-size-ramsey-barriers",
-            "erdos-12-divisibility-barriers",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-128-one-fortieth",
-            "erdos-128-sparse-halves",
-            "erdos-lovasz-tihany-4-4-alpha-3-lean4"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
         }
       ]
     },
@@ -3755,6 +3751,31 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "3829fc02f7",
+          "date": "2026-12-10T05:16:13",
+          "message": "feat(WrittenOnTheWallII/GraphConjecture171): add disproved Conjecture 171 and link Palomar entry (#8522)"
+        },
+        {
+          "sha": "715726ec53",
+          "date": "2026-12-10T05:16:00",
+          "message": "feat(Wikipedia/LonelyRunnerConjecture): solved k <= 17 and general-n variants (#8676)"
+        },
+        {
+          "sha": "c8d4e68829",
+          "date": "2026-12-10T05:15:48",
+          "message": "feat(ErdosProblems/1011): record the five-colour threshold for n ≥ 47 (#8463)"
+        },
+        {
+          "sha": "c2c28eba37",
+          "date": "2026-12-10T05:15:46",
+          "message": "feat(ErdosProblems/1052): add Subbarao-Warren classification variant (#9247)"
+        },
+        {
+          "sha": "800b41d39f",
+          "date": "2026-12-10T05:15:39",
+          "message": "feat(WrittenOnTheWallII): add 6 independent domination conjectures (3 open, 422a, 422c and 422d refuted) (#965"
+        },
+        {
           "sha": "d1f0321935",
           "date": "2026-12-10T05:15:38",
           "message": "Paper: Borwein et al. (1996) open problems on Giuga sequences (3, 7, 8 solved; 3-primes, 9 open) (#8428)"
@@ -3768,31 +3789,6 @@
           "sha": "de1f2c0fb2",
           "date": "2026-12-10T05:15:19",
           "message": "Mark Weak Tiling Problem 4.2 as solved (#9686)"
-        },
-        {
-          "sha": "b9b6bd3056",
-          "date": "2026-12-10T05:14:59",
-          "message": "feat(WrittenOnTheWallII): add Conjecture 399b (#8221)"
-        },
-        {
-          "sha": "08ce7e78e5",
-          "date": "2026-12-10T05:14:44",
-          "message": "feat(Wikipedia/Kaplansky): link formal proofs for char-zero direct finiteness and Unit Conjecture disproof (#8"
-        },
-        {
-          "sha": "b31544461f",
-          "date": "2026-12-10T05:14:42",
-          "message": "feat(ErdosProblems/1038): link Palomar proof (PALOMAR-2026-12-05-000054) and add 229/125 lower bound variant ("
-        },
-        {
-          "sha": "f1944caa24",
-          "date": "2026-12-10T05:14:31",
-          "message": "Link registered Lean proofs for two Mahler measure bounds (#8109)"
-        },
-        {
-          "sha": "0f159b4fc9",
-          "date": "2026-12-10T05:13:50",
-          "message": "feat(WrittenOnTheWallII/GraphConjecture61): mark conjecture 61 as solved (#8310)"
         }
       ]
     }

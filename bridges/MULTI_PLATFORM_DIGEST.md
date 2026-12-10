@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #81
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #82
 
-- **Updated (UTC):** `2026-12-10T15:55:27Z`
+- **Updated (UTC):** `2026-12-10T16:36:24Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,245,211` thms / `299,882` defs / `25,735,609` edges | `2026-12-10T13:45:18.225389+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,477` results across `1,854` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,480` results across `1,857` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,9 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-10` | `PALOMAR-2026-12-10-000046` | `high` | `affine-subspace-even-quadratic`, `grid-nogo-combinatorial-certificates-v2`, `algebraic-entropy-gauge-cmi-v2` | Bent-function certificates for Tokareva's derivative conjecture in dimension 8 |
+| `2026-12-10` | `PALOMAR-2026-12-10-000045` | `high` | `plucker-grassmannian-exterior-square-two-qubit-magic`, `alternating-product-free-kernels`, `conway-99-graph-spectral-barriers` | Gonshor's birthday conjecture |
+| `2026-12-10` | `PALOMAR-2026-12-10-000044` | `high` | `row-sums-method-not-theorem-v2`, `direct-sum-spectral-fanout-memory-v2`, `gauge-twisted-quantum-max-cut` | Weighted edge recoloring and 1-factorization across a cut |
 | `2026-12-10` | `PALOMAR-2026-12-10-000043` | `high` | `affine-subspace-even-quadratic`, `iterated-sum-product-dimension-v2`, `hunter-conjecture-continuous-measure-odd-n` | The Full-Block MSRD Conjecture in Dimension Four over Quadratic Extensions |
 | `2026-12-10` | `PALOMAR-2026-12-10-000042` | `high` | `antidistinguishability-asymptotic-law`, `canonical-stiefel-lie-synchronization-dichotomy`, `jsp-000419-random-poly-max` | Random non-crossing plane configurations: A conditioned Galton-Watson tree approach |
 | `2026-12-10` | `PALOMAR-2026-12-10-000041` | `high` | `antidistinguishability-asymptotic-law`, `jsp-000853-set-mappings`, `quantum-mixed-state-grassmannian-antidistinguishability` | Unconditional k-Set Rendezvous Bounds for Synchronizing Automata |
@@ -29,9 +32,6 @@
 | `2026-12-10` | `PALOMAR-2026-12-10-000035` | `high` | `classical-lie-gauge-matching-chasm`, `spatial-z2-gibbs-transfer-bridge-v2`, `special-function-complete-monotonicity-geometry` | Robin's (1984) and Lagarias's (2002) Arithmetic Equivalences to the Riemann Hypothesi |
 | `2026-12-10` | `PALOMAR-2026-12-10-000034` | `high` | `global-ratio-monotonicity-von-mises-v2`, `monotone-ground-state-hardy-lieb-thirring`, `killed-von-mises-bridge-ratio-monotonicity-v2` | Algorithmic mechanism design with investment: investment guarantees (Akbarpour, Komin |
 | `2026-12-10` | `PALOMAR-2026-12-10-000033` | `high` | `one-amos-three-sites-v2`, `cube-octahedron-exact-transference`, `cube-slicing-lq-resilience` | Bounds on Nash equilibria in five-player binary games |
-| `2026-12-10` | `PALOMAR-2026-12-10-000032` | `high` | `five-level-inverse-commutator-cost-v2`, `four-level-inverse-commutator-cost-v2`, `erdos36-fiber-box-sdp-038058` | Counting permutations that need a third separable factor |
-| `2026-12-10` | `PALOMAR-2026-12-10-000031` | `high` | `erdos-222-two-squares-gap-barriers`, `row-sums-method-not-theorem-v2`, `extremal-polynomial-approximation-geometry` | Hayman-Lingham Problem 2.74: no 2p + 2 consecutive zero Taylor coefficients in V_{2p} |
-| `2026-12-10` | `PALOMAR-2026-12-10-000030` | `high` | `blaschke-surgery-half-barrier`, `jsp-000853-set-mappings`, `affine-subspace-coprime-barrier` | An Unconditional Spread-Bounded Gap-Embedding Barrier for Disjointness |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
