@@ -1,0 +1,36 @@
+{
+  "id": "mo-462635",
+  "title": "How to play golf in one dimension?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/462635",
+  "module": "OMAStatements.S_mo_462635",
+  "file": "statements/mo-462635.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462635.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "One-dimensional golf is a function $g$ on $\\mathbb R$ such that\n$g(x)= 1+\\min_\\mu E[g(x+N(\\mu,c\\mu^2))]$ if $|x|>1$ and 0 if $|x|\\le 1.$\n\nHere $N$ is the normal distribution, whose mean $\\mu$ you can choose in each step, but the deviation will depend on it, and on your talent $c$.\n\nWhat is $g$? Is there an explicit formula for it? Roughly how does it behave?\n\nI set the dependence of the deviation as $\\sigma^2=c\\mu^2$, but other models might be more realistic.\n\nAlso note that I assumed the terrain to be flat.\n\nThe problem of course can be similarly defined in $\\mathbb R^2$, in which case choosing the direction is obvious (if the terrain is flat), so the problem would reduce to the one-dimensional case, with a possibly different distribution function.\n\nI wonder if this model is realistic to any extent, and how well it would fit on data from professional golf tournaments.\n\nOne would of course need to use different $c$'s, or even different distributions for different players.\n\nMy question has been inspired by this question by Nate River .",
+  "lean": "theorem main : ∀ (c : ℝ), 0 < c →\n    (∀ x : ℝ, value c x = fullStep c (value c) x ∧\n      value c x ≤ explicitBound c x ∧ explicitBound c x < ∞) ∧\n    (∀ x : ℝ, 1 < |x| → ∃ μ : ℝ, value c x = 1 + strokeCost c (value c) x μ) ∧\n    (∀ w : ℝ → ℝ≥0∞, (∀ x, w x = fullStep c w x) → ∀ x, value c x ≤ w x)",
+  "solution": {
+    "problem_id": "mo-462635",
+    "handle": "seionwon",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44517#proofs/mo-462635.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T03:45:16.849246+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:59:47Z"
+}

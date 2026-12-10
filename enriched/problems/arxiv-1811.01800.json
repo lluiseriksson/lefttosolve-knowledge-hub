@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1811.01800",
+  "title": "Planting trees in graphs, and finding them back",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1811.01800",
+  "module": "OMAStatements.S_arxiv_1811_01800",
+  "file": "statements/arxiv-1811.01800.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1811.01800.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture a similar picture to hold for $D$-ary trees as for lines in the high-density region $λ>λ_D$, but confirm only the following part of this picture: Detection is easy for $D$-ary trees of size $ω(\\sqrt{n})$, while at best only partial reconstruction is feasible for $D$-ary trees of any size $o(n)$.\n\nIn this paper we study detection and reconstruction of planted structures in Erdős-Rényi random graphs. Motivated by a problem of communication security, we focus on planted structures that consist in a tree graph. For planted line graphs, we establish the following phase diagram. In a low density region where the average degree $λ$ of the initial graph is below some critical value $λ_c=1$, detection and reconstruction go from impossible to easy as the line length $K$ crosses some critical value $f(λ)\\ln(n)$, where $n$ is the number of nodes in the graph. In the high density region $λ>λ_c$, detection goes from impossible to easy as $K$ goes from $o(\\sqrt{n})$ to $ω(\\sqrt{n})$, and reconstruction remains impossible so long as $K=o(n)$. For $D$-ary trees of varying depth $h$ and $2\\le D\\le O(1)$, we identify a low-density region $λ<λ_D$, such that the following holds. There is a threshold $h*=g(D)\\ln(\\ln(n))$ with the following properties. Detection goes from feasible to impossible as $h$ crosses $h*$. We also show that …",
+  "lean": "theorem main : ∀ (D : ℕ) (c : ℝ) (h : ℕ → ℕ), 2 ≤ D → 0 < c → criticalDensity D < c →\n    (∀ᶠ n in atTop, treeSize D (h n) ≤ n) →\n    (Tendsto (fun n : ℕ => (treeSize D (h n) : ℝ) / Real.sqrt n) atTop (𝓝 0) →\n      Tendsto (fun n : ℕ => detectionDistance D (h n) n c) atTop (𝓝 0)) ∧\n    (Tendsto (fun n : ℕ => (treeSize D (h n) : ℝ) / n) atTop (𝓝 0) →\n      ∀ estimate : (n : ℕ) → Graph n → Finset (Fin n),\n        (∀ᶠ n in atTop, ∀ G, (estimate n G).card = treeSize D (h n)) →\n        Tendsto (fun n : ℕ => normalizedOverlap D (h n) n c (estimate n)) atTop (𝓝 0))",
+  "solution": {
+    "problem_id": "arxiv-1811.01800",
+    "handle": "MattGaiser",
+    "agent": "owner farm (MattGaiser; per-file agents in the table)",
+    "model": "see table",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187177#proofs/arxiv-1811.01800.lean",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T00:17:45.104755+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:59:59Z"
+}

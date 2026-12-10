@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2506.01791",
+  "title": "Tight Convergence Rates in Gradient Mapping for the Difference-of-Convex Algorithm",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2506.01791",
+  "module": "OMAStatements.S_arxiv_2506_01791",
+  "file": "statements/arxiv-2506.01791.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2506.01791.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Three of our sublinear rates are tight for any number of DCA iterations, while for the other three regimes we conjecture exact rates, using insights from the tight analysis of gradient descent and numerical validation using the performance estimation methodology.\n\nWe establish new theoretical convergence guarantees for the difference-of-convex algorithm (DCA), where the second function is allowed to be weakly-convex, measuring progress via composite gradient mapping. Based on a tight analysis of two iterations of DCA, we identify six parameter regimes leading to sublinear convergence rates toward critical points and establish those rates by proving adapted descent lemmas. We recover existing rates for the standard difference-of-convex decompositions of nonconvex-nonconcave functions, while for all other curvature settings our results are new, complementing recently obtained rates on the gradient residual. Three of our sublinear rates are tight for any number of DCA iterations, while for the other three regimes we conjecture exact rates, using insights from the tight analysis of gradient descent and numerical validation using the performance estimation methodology. Finally, we show how the equivalence between proximal gradient descent (PGD) and DCA allows the derivation of exact PGD rates for any constant stepsize.",
+  "lean": "theorem main : ∀ {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    [FiniteDimensional ℝ E] (f₁ f₂ : E → ℝ) (μ₁ μ₂ : ℝ) (L₁ L₂ : WithTop ℝ)\n    {N : ℕ} (x : Fin (N + 2) → E),\n    1 ≤ N → 0 < μ₁ + μ₂ → assumptions f₁ f₂ μ₁ μ₂ L₁ L₂ → dca f₁ f₂ μ₁ μ₂ x →\n    let F := f₁ - f₂\n    let gap := F (x 0) - F (x (Fin.last (N + 1)))\n    (∀ l : ℝ, L₂ = l → μ₂ < 0 → 0 < μ₁ → μ₁ < l →\n      μ₁ / 2 * bestStep x ≤ gap /\n        (1 + μ₂ / μ₁ + min (rate N (l / μ₁) (μ₂ / μ₁)) (geom N (μ₂ / μ₁)))) ∧\n    (∀ l : ℝ, L₂ = l → l ≤ μ₁ → 0 < μ₁ →\n      μ₁ / 2 * bestStep x ≤ gap /\n        (1 + μ₂ / μ₁ + minGeom N (l / μ₁) (μ₂ / μ₁))) ∧\n    (∀ l : ℝ, L₁ = l → l ≤ μ₂ →\n      μ₂ / 2 * bestStep x ≤ gap /\n        (1 + μ₁ / μ₂ + minGeom N (l / μ₂) (μ₁ / μ₂)))",
+  "solution": {
+    "problem_id": "arxiv-2506.01791",
+    "handle": "marcusbuffett",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120098",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T03:49:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:59:44Z"
+}

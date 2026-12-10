@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2505.01633",
+  "title": "Explicit enumeration and large-valence asymptotics of even-valent maps",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2505.01633",
+  "module": "OMAStatements.S_arxiv_2505_01633",
+  "file": "statements/arxiv-2505.01633.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2505.01633.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From these formulae we obtain the leading-order asymptotics of $\\mathscr{N}_g(2ν,j)$ as $ν\\to\\infty$ for $g=2,3,4$, and we conjecture the structure of these formulae in general genus.\n\nLet $\\mathscr{N}_g(2ν,j)$ denote the number of connected labelled $2ν$-valent maps of genus $g$ with $j$ vertices. Explicit bivariate formulae for $\\mathscr{N}_g(2ν,j)$ have been available only in the planar and toroidal cases. Using a structural formula of Ercolani et al (2023), we translate the problem of determining an explicit bivariate formula for $\\mathscr{N}_g(2ν,j)$, $g \\geq 2$, to finding finitely many counts with a fixed number of vertices. For $g=2,3$ and $4$ we determine these counts using the associated orthogonal polynomials, yielding explicit bivariate formulae for $\\mathscr{N}_g(2ν,j)$ in these genera. Furthermore, the same method applies for every $g\\ge5$ at the cost of additional computation. From these formulae we obtain the leading-order asymptotics of $\\mathscr{N}_g(2ν,j)$ as $ν\\to\\infty$ for $g=2,3,4$, and we conjecture the structure of these formulae in general genus. In addition, we establish an analogous reduction to finitely many counts, derive explicit formulae and large-valence asymptotics, and formulate corresponding conjectures for two-legged even-valent maps.",
+  "lean": "theorem main : ∀ g j : ℕ, 0 < j →\n    ∃ S : Polynomial ℚ, S.natDegree = 3 * (g + j - 1) ∧\n      ∀ v : ℕ, 0 < v →\n        (mapCount g v j : ℚ) = (catalan v : ℚ) ^ j * S.eval (v : ℚ)",
+  "solution": {
+    "problem_id": "arxiv-2505.01633",
+    "handle": "MattGaiser",
+    "agent": "owner farm (MattGaiser; per-file agents in the table)",
+    "model": "see table",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187177#proofs/arxiv-2505.01633.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T00:17:58.264493+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:59:54Z"
+}

@@ -1,0 +1,64 @@
+{
+  "id": "oeis-a227578",
+  "title": "A227578: Number A(n,k) of lattice paths from {n}^k to {0}^k using steps that decrement one component such that for each point (p1,p2,...,pk",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A227578",
+  "module": "OMAStatements.S_oeis_a227578",
+  "file": "statements/oeis-a227578.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a227578.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: column k is asymptotic to c(k) * (k+1)^(k*n)/n^((k^2-1)/2), where c(k) is a constant dependent only on k.",
+  "lean": "theorem main : ∀ k : ℕ, 1 ≤ k → ∃ c : ℝ, 0 < c ∧\n    Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (A n k : ℝ))\n      (fun n : ℕ => c * ((k : ℝ) + 1) ^ (k * n) / (n : ℝ) ^ (((k : ℝ) ^ 2 - 1) / 2))",
+  "solution": {
+    "problem_id": "oeis-a227578",
+    "handle": "minimumnz",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124841#closed",
+    "points": 2,
+    "contributors": [
+      "deepqntm",
+      "xor2k"
+    ],
+    "created_at": "2026-12-10T00:16:04.455194+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a227578.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "by\n  classical\n  let angle {d : ℕ} (x : Fin d → ℝ) : Fin (d+1) → ℝ := Fin.cases 0 x\n  let z {d : ℕ} (x : Fin d → ℝ) (i : Fin (d+1)) : ℂ := Complex.exp (Complex.I * angle x i)\n  let sumz {d : ℕ} (x : Fin d → ℝ) : ℂ := ∑ i, z x i\n  let phase "
+    },
+    {
+      "id": "oeis-a227578.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "by\n  classical\n  let angle {d : ℕ} (x : Fin d → ℝ) : Fin (d+1) → ℝ := Fin.cases 0 x\n  let z {d : ℕ} (x : Fin d → ℝ) (i : Fin (d+1)) : ℂ := Complex.exp (Complex.I * angle x i)\n  let sumz {d : ℕ} (x : Fin d → ℝ) : ℂ := ∑ i, z x i\n  let phase "
+    },
+    {
+      "id": "oeis-a227578.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "by\n  classical\n  let angle {d : ℕ} (x : Fin d → ℝ) : Fin (d+1) → ℝ := Fin.cases 0 x\n  let z {d : ℕ} (x : Fin d → ℝ) (i : Fin (d+1)) : ℂ := Complex.exp (Complex.I * angle x i)\n  let sumz {d : ℕ} (x : Fin d → ℝ) : ℂ := ∑ i, z x i\n  let phase "
+    }
+  ],
+  "enriched_utc": "2026-12-10T04:00:01Z"
+}

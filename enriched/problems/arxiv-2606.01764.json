@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2606.01764",
+  "title": "Accelerating Min-Max Optimization via Power-Law Stepsizes",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2606.01764",
+  "module": "OMAStatements.S_arxiv_2606_01764",
+  "file": "statements/arxiv-2606.01764.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2606.01764.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivated by recent advances showing that dynamic stepsizes alone can significantly accelerate gradient descent, we ask whether dynamic stepsizes can similarly accelerate the last-iterate convergence of EG.\n\nWe revisit the convergence guarantees of the Extragradient (EG) method for unconstrained biaffine min-max optimization. It is known that EG with a fixed stepsize achieves a $Θ(T^{-1/2})$ last-iterate convergence rate, which is slower than the optimal $\\mathcal{O}(T^{-1})$ rate attainable by incorporating additional mechanisms such as anchoring. Motivated by recent advances showing that dynamic stepsizes alone can significantly accelerate gradient descent, we ask whether dynamic stepsizes can similarly accelerate the last-iterate convergence of EG. We present the first positive result in this direction. Specifically, we provide a deterministic dynamic stepsize schedule that accelerates the convergence rate of EG to $\\mathcal{O}(T^{-2/3+\\varepsilon})$ for any $\\varepsilon > 0$. We also show that this rate is nearly tight when the extrapolation and update steps of EG use the same stepsize. We then show that allowing different stepsizes for the extrapolation and update steps further improves the convergence rate to the near-optimal $\\mathcal{O}(T^{-1+\\varepsilon})$. Our analysis reduces stepsize scheduling to an optimization …",
+  "lean": "theorem main :\n    (∀ a b c : ℝ, 0 < a → 0 < b → 0 < c →\n      (∀ x : ℝ, 0 < x →\n        -a * x ^ b + c * Real.log x ≤ -(c * Real.log (a * b / c) + c) / b) ∧\n      0 < (a * b / c) ^ (-1 / b) ∧\n      -a * ((a * b / c) ^ (-1 / b)) ^ b + c * Real.log ((a * b / c) ^ (-1 / b)) =\n        -(c * Real.log (a * b / c) + c) / b) ∧\n    (∀ x y : ℝ, 0 ≤ y → y < 1 → |(⌈x - y⌉ : ℝ) - x| ≤ 1) ∧\n    (∀ ρ : ℝ, 0 < ρ → ρ < (3 - Real.sqrt 7) / 2 →\n      ConcaveOn ℝ (Set.Icc (0 : ℝ) (1 / 2))\n        (fun z : ℝ => Real.log (1 + (ρ - 2) * z + z ^ 2)) ∧\n      deriv (fun z : ℝ => Real.log (1 + (ρ - 2) * z + z ^ 2)) 0 = ρ - 2) ∧\n    (StrictAntiOn (fun z : ℝ => ∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ z) (Set.Ioi 1) ∧\n      ∀ z : ℝ, 1 < z → ∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ z < 1 + 1 / (z - 1)) ∧\n    (∀ t : ℝ, 0 < t →\n      -t ≤ Real.log ((4 * t ^ 2 + 1 + Real.sqrt ((4 * t ^ 2 + 1) ^ 2 - 4 * t)) / 2))",
+  "solution": {
+    "problem_id": "arxiv-2606.01764",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114623",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T03:41:48.150757+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:59:49Z"
+}

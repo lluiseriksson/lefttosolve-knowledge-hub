@@ -1,0 +1,37 @@
+{
+  "id": "mo-223745",
+  "title": "Properties of the solution of the heat equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/223745",
+  "module": "OMAStatements.S_mo_223745",
+  "file": "statements/mo-223745.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-223745.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Note 1: the following question has been post on Math Stackexchange here but receive no respond. So I post it here to get more attention. \n\nNote 2: This is my research problem, but the original problem has more complicated operator other then just $\\Delta$ below. And it works in $BV$ space. But here I give the most simplified version so that to have some ideas...\n\nI am studying the following basic heat equation. (All notations follows Evans book)\n\\begin{align}\nu_t -\\Delta u =0 &\\text{ in }\\mathbb R^2\\times(0,\\infty)\\\\\nu=u_0 &\\text{ on }\\mathbb R^2\\times\\{t=0\\}\n\\end{align}\ni.e., the Cauchy problem. Here we assume $u_0\\in C_c^\\infty(\\mathbb R^2)$ and $u_0$ is non-negative.\n\nLet $u(x,t)$ denote the standard solution so that \n$$\nu(x,t):=\\frac{1}{4\\pi t}\\int_{\\mathbb R^2}e^{-\\frac{|x-y|^2}{4t}}u_0(y)dy \\tag 1\n$$\n\nNow given a function $a(x)\\in C_c^\\infty(\\mathbb R^2)$ so that \n$$\n\\int_{\\mathbb R^2}a(x)\\,dx=0,\\,\\,\\int_{\\mathbb R^2}a(x)u_0(x)\\,dx=C = \\int_{\\mathbb R^2}(a(x))^2dx, \\tag 3\n$$\nwhere $C>0$ is a constant. (Note the above equation does not mean $u_0=a$)\n\nNow I need to study the following equation:\n$$\nf(t):=\\int_{\\mathbb R^2} [u(x,t)-u_0(x)]\\cdot\\partial_t u(x,t)\\,dx - …",
+  "lean": "theorem main :\n    ∃ u0 a : Plane → ℝ,\n      ContDiff ℝ ∞ u0 ∧ HasCompactSupport u0 ∧ (∀ x, 0 ≤ u0 x) ∧\n      ContDiff ℝ ∞ a ∧ HasCompactSupport a ∧\n      (∫ x, a x = 0) ∧ (0 < ∫ x, a x ^ 2) ∧ (∫ x, a x * u0 x = ∫ x, a x ^ 2) ∧\n      ∃ t₁ t₂ : ℝ, 0 < t₁ ∧ t₁ < t₂ ∧\n        (∫ x, a x * heatSol u0 x t₁ < 0) ∧\n        (∫ x, a x * heatSol u0 x t₁ < ∫ x, a x * heatSol u0 x t₂)",
+  "solution": {
+    "problem_id": "mo-223745",
+    "handle": "longvvy",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238033",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:53:15.345198+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:00:05Z"
+}

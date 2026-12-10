@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2510.13650",
+  "title": "Computation of minimal periods for ordinary differential equations",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2510.13650",
+  "module": "OMAStatements.S_arxiv_2510_13650",
+  "file": "statements/arxiv-2510.13650.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2510.13650.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question of how broadly our framework is sharp is discussed, but it remains open.\n\nA framework is presented for lower-bounding periods among periodic solutions to an autonomous dynamical system governed by ordinary differential equations. For a chosen dynamical system, lower bounds can be proved by constructing auxiliary functions that, similarly to Lyapunov functions, satisfy a certain inequality pointwise on state space. Different formulations can give bounds applying either to all periodic solutions or to only periodic solutions with chosen symmetry. In the case of differential equations that are polynomial in the state variables, we present computational methods that use semidefinite programming to construct auxiliary functions. Furthermore, we give an algorithm to rigorously validate the numerically computed bounds via rational arithmetic. To illustrate these methods, computations are carried out for two chaotic systems that each have an infinite number of periodic solutions: the Lorenz system, which is dissipative, and the Hénon-Heiles system, which is Hamiltonian. All computed bounds are validated with rational arithmetic. Separate bounds are computed that apply to all periodic solutions, and to only periodic solutions with certain symmetries. In all cases, our best validated bounds agree with periods of known …",
+  "lean": "theorem main :\n    ∀ {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]\n      [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]\n      (Ω : Set E) (f : E → E) (Φ : FlowOn Ω f),\n    IsCompact Ω → ContDiff ℝ 2 f → WeakApproximation Φ →\n    (∃ x t, IsPeriod Φ x t) →\n    ∀ T : ℝ, 0 < T → (∀ x t, IsPeriod Φ x t → T ≤ t) →\n    ∀ B : ℝ, (2 * Real.pi / T) ^ 2 < B →\n    ∃ (m : ℕ) (V : E → ℝ) (w : E → (Fin m → ℝ))\n      (Q : (E × (Fin m → ℝ)) →L[ℝ] (E × (Fin m → ℝ)) →L[ℝ] ℝ),\n      ContDiff ℝ 1 V ∧ ContDiff ℝ 2 w ∧\n      (∀ x y, Q x y = Q y x) ∧ (∀ x ≠ 0, 0 < Q x x) ∧\n      ∀ x ∈ Ω,\n        let a := along f (observable w)\n        0 ≤ B * Q (a x) (a x) - Q (along f a x) (along f a x) + along f V x",
+  "solution": {
+    "problem_id": "arxiv-2510.13650",
+    "handle": "marcusbuffett",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120828",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T03:49:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:59:46Z"
+}

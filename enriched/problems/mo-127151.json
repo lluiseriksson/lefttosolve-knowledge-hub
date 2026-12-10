@@ -1,0 +1,36 @@
+{
+  "id": "mo-127151",
+  "title": "Simplicial chain complex with ordered simplices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/127151",
+  "module": "OMAStatements.S_mo_127151",
+  "file": "statements/mo-127151.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-127151.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be an abstract simplicial complex. Recall that the usual simplicial chain complex for $X$ is defined as follows. Let $C_k(X)$ be the quotient of the free abelian group on formal symbols $[v_0,\\ldots,v_k]$ where $\\{v_0,\\ldots,v_k\\}$ is a $k$-simplex of $X$ which identifies $[v_0,\\ldots,v_k]$ and $(-1)^{|\\sigma|}[v_{\\sigma(0)},\\ldots,v_{\\sigma(k)}]$ for all permutations $\\sigma$ of $\\{0,\\ldots,k\\}$. The differentials are defined in the usual way.\n\nMy question is what happens when you instead do the following. Let $D_k(X)$ be the free abelian group on formal symbols $[v_0,\\ldots,v_k]_D$ where $\\{v_0,\\ldots,v_k\\}$ is a simplex of $X$ of dimension at most $k$ (so possibly there are repetitions among the $v_i$). We can define a differential on $D_{\\ast}(X)$ in the usual way. \n\nTo summarize : The difference between $D_k(X)$ and $C_k(X)$ are that\n\n• In $D_k(X)$, the ordering matters (not just the orientation); for instance, if $v_0$ and $v_1$ are joined by an edge in $X$, then $[v_0,v_1]_D$ is unrelated to $[v_1,v_0]_D$, while in $C_1(X)$ we would have $[v_0,v_1]=-[v_1,v_0]$.\n\n• In $D_k(X)$, we allow \"degenerate\" simplices that have repetitions in their simplices in our chain …",
+  "lean": "theorem main :\n    ∀ (V : Type) [LinearOrder V] (faces : Set (Finset V)),\n      (∀ s ∈ faces, ∀ t : Finset V, t ⊆ s → t.Nonempty → t ∈ faces) →\n      orderedChains faces 0 = simplicialChains faces 0 ∧\n      (∀ k : ℕ, ∀ z ∈ orderedChains faces (k + 1), bd V k z = 0 →\n        ∃ c ∈ simplicialChains faces (k + 1), ∃ b ∈ orderedChains faces (k + 2),\n          z = c + bd V (k + 1) b) ∧\n      (∀ k : ℕ, ∀ c ∈ simplicialChains faces k, ∀ b ∈ orderedChains faces (k + 1),\n        bd V k b = c → ∃ b' ∈ simplicialChains faces (k + 1), bd V k b' = c)",
+  "solution": {
+    "problem_id": "mo-127151",
+    "handle": "isaiahadams7",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238027",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:53:17.280828+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:00:03Z"
+}

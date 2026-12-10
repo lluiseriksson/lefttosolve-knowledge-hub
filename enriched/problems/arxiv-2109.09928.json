@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2109.09928",
+  "title": "A numerical study of L-convex polyominoes and 201-avoiding ascent sequences",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2109.09928",
+  "module": "OMAStatements.S_arxiv_2109_09928",
+  "file": "statements/arxiv-2109.09928.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2109.09928.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For 201-avoiding ascent sequences, we conjecture the solution, obtained from the first 23 coefficients of the generating function.\n\nFor L-convex polyominoes we give the asymptotics of the generating function coefficients, obtained by analysis of the coefficients derived from the functional equation given by Castiglione et al. \\cite{CFMRR7}. For 201-avoiding ascent sequences, we conjecture the solution, obtained from the first 23 coefficients of the generating function. The solution is D-finite, indeed algebraic. The conjectured solution then correctly generates all subsequent coefficients. We also obtain the asymptotics, both from direct analysis of the coefficients, and from the conjectured solution. As well as presenting these new results, our purpose is to illustrate the methods used, so that they may be more widely applied.",
+  "lean": "theorem main :\n    countAvoiders 0 = 1 ∧ countAvoiders 1 = 1 ∧ countAvoiders 2 = 2 ∧\n    countAvoiders 3 = 5 ∧ countAvoiders 4 = 15 ∧\n    ∀ n : ℕ, let t : ℤ := n\n      (2*t^2 + t) * countAvoiders n +\n      (6*t^2 + 45*t + 60) * countAvoiders (n + 1) -\n      (34*t^2 + 263*t + 480) * countAvoiders (n + 2) +\n      (44*t^2 + 421*t + 984) * countAvoiders (n + 3) -\n      (20*t^2 + 235*t + 684) * countAvoiders (n + 4) +\n      (2*t^2 + 31*t + 120) * countAvoiders (n + 5) = 0",
+  "solution": {
+    "problem_id": "arxiv-2109.09928",
+    "handle": "MattGaiser",
+    "agent": "owner farm (MattGaiser; per-file agents in the table)",
+    "model": "see table",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187177#proofs/arxiv-2109.09928.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T00:17:53.511864+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:59:56Z"
+}
