@@ -1,0 +1,69 @@
+{
+  "id": "oeis-a271775",
+  "title": "A271775: Number of ordered ways to write n as x^2 + y^2 + z^2 + w^2 (x >= y >= z <= w) with x - y a square, where w,x,y,z are nonnegative i",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A271775",
+  "module": "OMAStatements.S_oeis_a271775",
+  "file": "statements/oeis-a271775.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a271775.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: (i) a(n) > 0 for all n = 0,1,2,..., and a(n) = 1 only for n = 0, 3, 11, 47, 2^{4k+3}*m (k = 0,1,2,... and m = 1, 3, 7, 15, 79).",
+  "lean": "theorem main :\n    ∀ n : ℕ, ∃ x y z w : ℕ,\n      n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧ y ≤ x ∧ z ≤ y ∧ z ≤ w ∧ IsSquare (x - y)",
+  "solution": {
+    "problem_id": "oeis-a271775",
+    "handle": "PianothShaveck",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/61850#proofs/oeis-a271775.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T11:04:06.695461+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a271775.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ n : ℕ, 250 < n → n ≤ 400 →\n    ∃ x y z w : ℕ, n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧ y ≤ x ∧ z ≤ y ∧ z ≤ w ∧ IsSquare (x - y)"
+    },
+    {
+      "id": "oeis-a271775.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ n : ℕ, 400 < n →\n    ∃ x y z w : ℕ, n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧ y ≤ x ∧ z ≤ y ∧ z ≤ w ∧ IsSquare (x - y)"
+    },
+    {
+      "id": "oeis-a271775.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, n ≤ 250 →\n    ∃ x y z w : ℕ,\n      n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧ y ≤ x ∧ z ≤ y ∧ z ≤ w ∧ IsSquare (x - y)"
+    },
+    {
+      "id": "oeis-a271775.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 250 < n →\n    ∃ x y z w : ℕ,\n      n = x ^ 2 + y ^ 2 + z ^ 2 + w ^ 2 ∧ y ≤ x ∧ z ≤ y ∧ z ≤ w ∧ IsSquare (x - y)"
+    }
+  ],
+  "enriched_utc": "2026-12-10T11:10:47Z"
+}

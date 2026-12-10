@@ -1,0 +1,37 @@
+{
+  "id": "mo-355463",
+  "title": "Elementary questions about vanishing cycles and emerging cycles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/355463",
+  "module": "OMAStatements.S_mo_355463",
+  "file": "statements/mo-355463.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355463.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X\\to D$ be a proper $C^\\infty$ map with $D$ an open disk about the origin in some Euclidean space. Suppose $0\\in D$ is the only singular value, i.e that over $D^\\times=D\\setminus \\left\\{ 0 \\right\\}$ the map is a submersion. A choice of Riemannian metric on $X$ furnishes a notion of gradient. Flowing along $-\\nabla\\|f\\|^2_2$ furnishes a map $X\\to f^{-1}(0)$ pushing the generic fibers radially inwards into the special fiber (this tacitly requires properness). Precomposition with inclusion of a generic fiber defines the specialization map for any $t\\in B^\\times$ from a generic fiber to the special fiber.$$\\psi_t:f^{-1}(t)\\to f^{-1}(0)$$\n\nQuestion 1. It is geometrically intuitive that specialization maps with respect to different Riemannian metrics are homotopic. Is this true? How to prove it?\n\nRemark. It's been asked here whether the specialization map is surjective. Nobody's answered yet!\n\nAccording to MO and many other sources,\n\n A vanishing cycle is a homology class of the generic fibre that shrinks to zero in the special fibre.\n\n\"Shrinking in the special fiber\" seems to suggest following the specialization map. It seems an elementary interpretation of a vanishing $n$-cycle …",
+  "lean": "theorem main :\n    ∀ [FiniteDimensional ℝ E] [T2Space X] [SecondCountableTopology X]\n      (n : ℕ) (r : ℝ) (_ : 0 < r)\n      (f : X → EuclideanSpace ℝ (Fin n))\n      (hf : ∀ x, f x ∈ Metric.ball 0 r),\n      IsProperMap (fun x ↦ (⟨f x, hf x⟩ : Metric.ball (0 : EuclideanSpace ℝ (Fin n)) r)) →\n      ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ f →\n      (∀ x, f x ≠ 0 →\n        Function.Surjective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) f x)) →\n      ∀ (t : EuclideanSpace ℝ (Fin n)), t ∈ Metric.ball 0 r → t ≠ 0 →\n      ∀ (g₁ g₂ : SmoothMetric (E := E) X),\n        ∃ ψ₁ ψ₂ : C({x : X // f x = t}, {x : X // f x = 0}),\n          IsSpecialization f t g₁ ψ₁ ∧ IsSpecialization f t g₂ ψ₂ ∧\n            ContinuousMap.Homotopic ψ₁ ψ₂",
+  "solution": {
+    "problem_id": "mo-355463",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230773",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T02:59:18.564817+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:10:26Z"
+}

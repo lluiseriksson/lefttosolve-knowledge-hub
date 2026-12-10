@@ -1,0 +1,37 @@
+{
+  "id": "mo-76563",
+  "title": "Question about analytic curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/76563",
+  "module": "OMAStatements.S_mo_76563",
+  "file": "statements/mo-76563.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-76563.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here a question that has me stumped. Maybe someone familiar with algebraic or differential curves can help. Suppose that $\\gamma:[0,1] \\rightarrow \\mathbb{C}$ is an analytic function. Is it true that the range of $\\gamma$ is either homeomorphic to a line segment or contains a subset homeomorphic to $S^1$?",
+  "lean": "theorem main : ∀ γ : ℝ → ℂ, AnalyticOnNhd ℝ γ (Set.Icc 0 1) →\n    (∃ s ∈ Set.Icc (0 : ℝ) 1, ∃ t ∈ Set.Icc (0 : ℝ) 1, γ s ≠ γ t) →\n    Nonempty ((γ '' Set.Icc 0 1 : Set ℂ) ≃ₜ (Set.Icc (0 : ℝ) 1 : Set ℝ)) ∨\n      ∃ S : Set ℂ, S ⊆ γ '' Set.Icc 0 1 ∧ Nonempty (S ≃ₜ Circle)",
+  "solution": {
+    "problem_id": "mo-76563",
+    "handle": "dynamicwebpaige",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241540",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:00:12.134545+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:10:09Z"
+}

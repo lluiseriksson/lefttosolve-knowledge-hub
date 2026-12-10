@@ -1,0 +1,37 @@
+{
+  "id": "mo-500613",
+  "title": "\"Finiteness theorem for Limit cycles\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/500613",
+  "module": "OMAStatements.S_mo_500613",
+  "file": "statements/mo-500613.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-500613.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that every polynomial vector field $\\begin{cases} \\dot{x}=P(x,y)\\\\\\dot{y}=Q(x,y) \\end{cases}$ on $\\mathbb{R}^2$ has finitely many limit cycles.See this famous result by Y. Ilyashenko.Hence the title of the question.\n\nNow we wish to generalize this result to affine manifolds:\nAn affine manifold is a manifold consists of charts whose all change of coordinates are affine transformation of the Euclidean space. So If two manifolds $M,N$ are affine manifolds it is meaningful to talk about a polynomial map $g:M \\to N$. On the other hand for every affine manifold $M$, the tangent bundle $TM$ of $M$ is also an affine manifold. So by a polynomial vector field on an affine manifold we mean a polynomial section $X:M \\to TM$, namely $X$ is a polynomial map in the sense we mentioned above. So Inspired by the finiteness theorem of Ilyashenko Ecalle we ask:\n\nRevision: According to a deleted comment by a participant I add the word \"connected\"\n\nIs it true to say that every polynomial vector field on a connected affine 2 dimensional manifold $M$ has finitely many limit cycle?\n\nNote: Limit cycles are the main object of the second part of the Hilbert 16th problem. The picture of a …",
+  "lean": "theorem main :\n    ∀ (M : Type u) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n      [ConnectedSpace M] [ChartedSpace Plane M],\n      (HasAffineTransitions M →\n        ∀ X : (x : M) → TangentSpace 𝓘(ℝ, Plane) x,\n          (IsPolynomialVectorField X → Set.Finite {C : Set M | IsLimitCycle X C}))",
+  "solution": {
+    "problem_id": "mo-500613",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/204237",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T23:10:18.385738+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:10:30Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-439461",
+  "title": "A strong maximum principle for varifolds of arbitrary codimension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/439461",
+  "module": "OMAStatements.S_mo_439461",
+  "file": "statements/mo-439461.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-439461.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be an $n$-dimensional Riemannian manifold and $N$ a hypersurface in $M$. Let $p \\in N$ and $\\kappa_1 \\leq \\cdots \\leq \\kappa_{n-1}$ be the principal curvatures of $N$ at $p$ with respect to a normal $\\nu$ to $N$ at $p$. For $1\\leq k < n$ it is said that $N$ is $k$-mean convex at $p$ with respect to $\\nu$ if $\\kappa_1 + \\cdots + \\kappa_k \\geq 0$ and strictly $k$-mean convex if $\\kappa_1 + \\cdots + \\kappa_k > 0$.\n\nNow assume that $N$ is two sided and let $\\Sigma$ be a connected $k$-dimensional minimal surface which lies on one side of $N$ and assume that $N$ is everywhere $k$-mean convex with respect to the normal pointing towards the side containing $\\Sigma$. Then the following strong maximum principle is known: Either $\\Sigma \\cap N = \\emptyset$ or $\\Sigma \\subseteq N$. (See Jorge and Tomi.) Does the same strong maximum principle hold for stationary $k$-varifolds with connected support? This is known when $k = n-1$ and in this paper, White shows that a stationary $k$-varifold can not touch $N$ at a point where it is strictly $k$-mean convex (with respect to a normal pointing toward the side on which the varifold lies).",
+  "lean": "theorem main :\n    ∀ V : Varifold, IsLocallyFiniteMeasure V → Stationary V →\n      IsConnected V.fst.support → V.fst.support ⊆ side →\n        Disjoint V.fst.support barrier ∨ V.fst.support ⊆ barrier",
+  "solution": {
+    "problem_id": "mo-439461",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216563",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:52:49.646472+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:10:35Z"
+}

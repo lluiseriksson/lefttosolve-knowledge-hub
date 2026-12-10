@@ -1,0 +1,37 @@
+{
+  "id": "mo-96538",
+  "title": "resampling over Bowen balls",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/96538",
+  "module": "OMAStatements.S_mo_96538",
+  "file": "statements/mo-96538.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-96538.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello MO World\n\nI'm working on a paper involving embedding your favourite measure-preserving transformation into a topological model (think Krieger generator theorem: embedding in a full shift) and have run into a question about entropy and Bowen balls.\n\nSetup: $T$ is a homeomorphism from a compact metric space $X$ to itself.\nDefinition: $B(x,n,\\delta)=\\lbrace y\\colon d(T^ix,T^iy) < \\delta\\text{ for $0\\le i < n$}\\rbrace$ is a\nBowen $(n,\\delta)$-ball around $x$. Let $\\mu$ be an ergodic invariant measure for $T$ and let $A$ be a set of positive measure.\n\nWhat can be said about the functions \n$$\nf_n(x)=\\frac{\\mu(A\\cap B(x,n,\\delta))}{\\mu(B(x,n,\\delta))}\n$$\n as $n\\to\\infty$ for fixed $\\delta$?\n\nNotice that if $X$ is a shift space, then the $B(x,n,\\delta)$ partition the space and the $f_n$ are just conditional expectations with respect to that partition. In that case, $\\int f_n \\ d\\mu(x)$ is equal to $\\mu(A)$ for all $n$. This is the kind of conclusion I'd like to find in the general case.\n\nOne interpretation of the question is that I'm asking: if you pick a point $x$ according to the measure $\\mu$ and then pick a second point $y$ according to the restriction of $\\mu$ to the Bowen ball …",
+  "lean": "theorem main :\n    ∀ (X : Type) [MetricSpace X] [CompactSpace X] [MeasurableSpace X] [BorelSpace X]\n      (T : X ≃ₜ X) (μ : MeasureTheory.Measure X) [MeasureTheory.IsProbabilityMeasure μ],\n      Ergodic (⇑T) μ →\n      ∀ A : Set X, MeasurableSet A → 0 < μ A →\n      ∀ δ : ℝ, 0 < δ →\n        Filter.Tendsto (fun n : ℕ => ∫ x, f (⇑T) μ A δ n x ∂μ) Filter.atTop\n          (nhds (μ A).toReal)",
+  "solution": {
+    "problem_id": "mo-96538",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209661",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T00:42:59.890114+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:10:28Z"
+}

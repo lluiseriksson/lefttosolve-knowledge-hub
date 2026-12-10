@@ -1,0 +1,36 @@
+{
+  "id": "mo-246936",
+  "title": "Generalizing the fundamental theorem of projective geometry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/246936",
+  "module": "OMAStatements.S_mo_246936",
+  "file": "statements/mo-246936.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-246936.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A basic theorem of projective geometry states that any bijection that sends real projective $n$-space to itself and takes projective lines to projective lines is a projective transformation (it is induced from an invertible linear map from $\\mathbb{R}^{n+1}$ to itself). \n\nQuestion. Is a bijection (or a homeomorphism) from an open convex subset of $\\mathbb{R}^n$ to itself that sends line segments to line segments the restriction of a projective transformation?\n\nI think this is true (and must be known) if the open convex subset is the ball (or an ellipsoid).",
+  "lean": "theorem main :\n    (∀ n : ℕ, n ≠ 1 → ∀ (D : Set (Fin n → ℝ)) (f : (Fin n → ℝ) → (Fin n → ℝ)),\n      IsOpen D → Convex ℝ D → Set.BijOn f D D →\n      (∀ x ∈ D, ∀ y ∈ D, ∃ a b : Fin n → ℝ, f '' segment ℝ x y = segment ℝ a b) →\n      ∃ P : (ℝ × (Fin n → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin n → ℝ)),\n        ∀ x ∈ D, ∃ a : ℝ, 0 < a ∧ P (1, x) = a • (1, f x)) ∧\n    (∃ h : (Fin 1 → ℝ) ≃ₜ (Fin 1 → ℝ),\n      h '' Metric.ball 0 1 = Metric.ball 0 1 ∧\n      (∀ x ∈ Metric.ball (0 : Fin 1 → ℝ) 1, ∀ y ∈ Metric.ball (0 : Fin 1 → ℝ) 1,\n        h '' segment ℝ x y = segment ℝ (h x) (h y)) ∧\n      ¬ ∃ P : (ℝ × (Fin 1 → ℝ)) ≃ₗ[ℝ] (ℝ × (Fin 1 → ℝ)),\n        ∀ x ∈ Metric.ball (0 : Fin 1 → ℝ) 1, ∃ a : ℝ, P (1, x) = a • (1, h x))",
+  "solution": {
+    "problem_id": "mo-246936",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241620",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:00:05.287878+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:10:02Z"
+}

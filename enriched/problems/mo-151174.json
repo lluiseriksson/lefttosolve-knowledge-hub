@@ -1,0 +1,37 @@
+{
+  "id": "mo-151174",
+  "title": "Periodic orbits of a spinning ball in a square",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/151174",
+  "module": "OMAStatements.S_mo_151174",
+  "file": "statements/mo-151174.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-151174.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Periodic orbits of a billiard ball bouncing in a square have been well-studied.\nI am seeking similar analysis of what is sometimes called a rough ball, one\nwhose high friction causes it to pick up spin when it hits a wall.\nAssuming no slip at the point of contact, that kinetic energy is conserved (a \"superball\"), and\nthat gravity is not relevant, there is a definite dynamics, dependent upon the\nmoment of inertia of the ball. For example, a solid ball (e.g., a lacrosse ball) has\nmoment $I= \\alpha m r^2$ where $\\alpha=\\frac{2}{5}$ (and $m$ and $r$ are mass and radius).\n\nAs an example, if such a ball is thrown against the bottom side of a square, entering\n(along the red vector) with zero spin at $45^\\circ$, horizontal velocity $1$,\nit exits at about $68^\\circ$, with a clockwise spin\nresulting in a horizontal ball-rim velocity of $\\frac{-10}{7}$.\nI've tried to track above the collision equations, without at all being certain\nthat I am exactly correct. In my calculation, six bounces almost completes a cycle,\nbut not quite.\n\nRegardless of the accuracy of these calculations, my question is whether or not periodic orbits of such rough, elastic balls have been explored. Thanks!\n\n(Added 10 …",
+  "lean": "theorem main :\n    (∀ a : ℝ, 0<a →\n      (∀ s u v, law a s u v ↔ v=impact a s u) ∧\n      (∀ s u, energy a (impact a s u)=energy a u ∧ impact a s (impact a s u)=u) ∧\n      (∀ P Q t, flight a P Q t → ∀ r : ℝ, 0<r → r<t →\n        inside (P.x+r*Q.v.x) (P.y+r*Q.v.y)) ∧\n      (∀ P Q R t u, flight a P Q t → flight a P R u → t=u ∧ Q=R) ∧\n      (∀ P Q : Hit, (step a P Q ∧ step a Q P) ↔\n        onWall P.wall P.x P.y ∧ onWall Q.wall Q.x Q.y ∧ P.wall ≠ Q.wall ∧\n        Q.v=rev P.v ∧ tang P.wall P.v.x P.v.y=a*P.v.spin ∧\n        tang Q.wall P.v.x P.v.y=a*P.v.spin ∧\n        ∃ t : ℝ, 0<t ∧ P.x=Q.x+t*P.v.x ∧ P.y=Q.y+t*P.v.y) ∧\n      (∀ P Q : Hit, step a P Q ∧ step a Q P →\n        (Q.wall=opposite P.wall → P.v.spin=0 ∧ tang P.wall P.v.x P.v.y=0) ∧\n        (Q.wall≠opposite P.wall → |P.v.x|=|P.v.y|)) ∧\n      (∀ z : ℝ, 0<z → z<1 →\n        (step a (adjacentA a z) (adjacentB a z) ∧ step a (adjacentB a z) (adjacentA a z)) ∧\n        (step a (axialA z) (axialB z) ∧ step a (axialB z) (axialA z))) ∧\n      (∀ i : ℕ, flight a (diamond i) (diamond (i+1)) (1/2) ∧ diamond (i+4)=diamond i)) ∧\n    (∀ k : ℕ, k<6 → flight (2/5) (exampleHit k) (exampleHit (k+1)) (exampleTime k)) ∧\n    (∀ h : ℕ → Hit, h 0=exampleHit 0 → (∀ i, i<6 → step (2/5) (h i) (h (i+1))) →\n      (h 6).x=231798/604895 ∧ (h 6).v.spin= -1300/117649 ∧ h 6 ≠ h 0) ∧\n    (∀ k : ℕ, ∀ h : ℕ → Hit, ∀ u : IntVel, (h 0).v=decoded 0 u → (¬7 ∣ contact (h 0).wall u) →\n      (∀ i, i<k → step (2/5) (h i) (h (i+1))) →\n      ∀ i j, i<j → j≤k → (h i).v.spin ≠ (h j).v.spin) ∧\n    (∀ k : ℕ, ∀ h : ℕ → Hit, h 0=exampleHit 0 → (∀ i, i<k → step (2/5) (h i) (h (i+1))) →\n      ∀ i j, i<j → j≤k → (h i).v.spin ≠ (h j).v.spin)",
+  "solution": {
+    "problem_id": "mo-151174",
+    "handle": "dzako",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/28472#proofs/mo-151174.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T06:32:03.863142+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:10:23Z"
+}

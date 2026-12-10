@@ -1,0 +1,36 @@
+{
+  "id": "mo-185143",
+  "title": "Does $\\mathsf{fReR}_0$ prove the existence of the cartesian product of two sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/185143",
+  "module": "OMAStatements.S_mo_185143",
+  "file": "statements/mo-185143.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-185143.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\mathsf{fReR}_0$ is the set-theoretical system whose axioms consist of:\n\n(1) Axiom of extensionality: $\\forall z\\in x\\ (z\\in y)\\wedge\\forall z\\in y\\ (z\\in x)\\rightarrow x=y$\n\n(2) Axiom of empty set: $\\varnothing\\in\\mathrm{V}$\n\n(3) Axiom of pair set: $\\{x,y\\}\\in\\mathrm{V}$\n\n(4) Axiom of union: $\\bigcup x\\in\\mathrm{V}$\n\n(5) Axiom schema of flat restricted replacement: \n\n$\\ \\ \\forall x\\in a\\ \\exists!y\\ (\\phi(x,y)\\wedge y\\subseteq c)\\rightarrow\\{\\ y\\ |\\ \\exists x\\in a\\ (\\phi(x,y)\\wedge y\\subseteq c)\\ \\}\\in\\mathrm{V}\\ \\ ,\\ \\ $where $\\phi(x,y)$ is $\\Delta_0$ .\n\nIt is easy to see that the following axiom schema can be proved in $\\mathsf{fReR}_0$ :\n\n$\\Delta_0$-separation : $x\\cap A\\in\\mathrm{V}\\ \\ ,\\ \\ $where $A$ is $\\Delta_0$ .\n\nGandy [1] and Mathias [2] all assert (without proof) that the following statement can be proved in $\\mathsf{fReR}_0$ :\n\n$a\\times b\\in\\mathrm{V}$\n\nI don't think this assertion is trivial, moreover, I conjecture that it is false. I am based on the following observations:\n\n(i) If we strengthen the axiom schema of flat restricted replacement to the following schema, then the existence of cartesian products follows trivially: \n\n$\\ \\ \\forall x_1\\in a\\ \\forall x_2\\in …",
+  "lean": "theorem main :\n    ∃ (M : Type 1) (m : M → M → Prop),\n      letI := membershipStructure M m\n      (∀ a b, (∀ z, m z a ↔ m z b) → a = b) ∧\n      (∃ e, ∀ z, ¬ m z e) ∧\n      (∀ a b, ∃ p, IsPair m a b p) ∧\n      (∀ a, ∃ u, ∀ z, m z u ↔ ∃ v, m v a ∧ m z v) ∧\n      (∀ (n : ℕ) (φ : membershipLanguage.Formula (Fin (n + 2)))\n        (p : Fin n → M) (a c : M),\n        (∀ x, m x a → ∃! y, φ.Realize (Fin.cons x (Fin.cons y p)) ∧\n          ∀ z, m z y → m z c) →\n        ∃ b, ∀ y, m y b ↔\n          ∃ x, m x a ∧ φ.Realize (Fin.cons x (Fin.cons y p)) ∧\n            ∀ z, m z y → m z c) ∧\n      (∃ a b, ¬ ∃ c, ∀ p, m p c ↔\n        ∃ x y, m x a ∧ m y b ∧ IsOrderedPair m x y p)",
+  "solution": {
+    "problem_id": "mo-185143",
+    "handle": "elisemory",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241567",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:00:11.850498+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:10:11Z"
+}

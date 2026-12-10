@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a341742",
+  "title": "A341742: Nodes read by depth in a binary tree defined as: Root = 1; an even node N has a left child N + 1 if N + 1 is not a prime, and an o",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A341742",
+  "module": "OMAStatements.S_oeis_a341742",
+  "file": "statements/oeis-a341742.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a341742.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If Conjectures 1 and 2 made in A340801 hold, the sequence contains all positive integers and each integer appears once in the sequence.",
+  "lean": "theorem main :\n    (∀ n : ℕ, 1 < n → ∀ i j : ℕ, i ≠ j → (parent^[i]) n ≠ (parent^[j]) n) →\n    (∀ n : ℕ, 0 < n → ∃ d : ℕ, (parent^[d]) n = 1) →\n    (∀ d : ℕ, (level d).Nodup) ∧\n      (∀ n : ℕ, 0 < n → ∃! d : ℕ, n ∈ level d)",
+  "solution": {
+    "problem_id": "oeis-a341742",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241625",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T11:00:09.772582+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:09:59Z"
+}

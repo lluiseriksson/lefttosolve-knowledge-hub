@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a401355",
+  "title": "A401355: Denominators of convergents to log_2(9).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A401355",
+  "module": "OMAStatements.S_oeis_a401355",
+  "file": "statements/oeis-a401355.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a401355.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "These approximations arise in the Diophantine reduction for certain perturbations of exponent words in Collatz cycles, as studied in the linked paper; the paper does not address the Collatz conjecture in its general form.",
+  "lean": "theorem main :\n    Real.logb 2 9 - 3 = Real.logb 2 (9 / 8) ∧\n    (cf9.s = cf98.s ∧ cf9.h = cf98.h + 3) ∧\n    (∀ n : ℕ, cf98.dens n = a n) ∧\n    (∀ n : ℕ, (N n - 3 * a n) / a n = cf98.convs n)",
+  "solution": {
+    "problem_id": "oeis-a401355",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226410",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-09T07:03:52.717046+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:10:22Z"
+}

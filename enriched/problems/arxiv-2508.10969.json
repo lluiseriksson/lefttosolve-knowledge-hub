@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2508.10969",
+  "title": "Promotion digraphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2508.10969",
+  "module": "OMAStatements.S_arxiv_2508_10969",
+  "file": "statements/arxiv-2508.10969.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2508.10969.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We show that an increasing tableau $T$ is not generally determined by its promotion digraphs but conjecture that it is when $T$ is rectangular.\n\nWork of Gaetz, Pechenik, Pfannerer, Striker, and Swanson (2024) introduced promotion permutations for a rectangular standard Young tableau $T$. These promotion permutations encode important features of $T$ and its orbit under Schützenberger's promotion operator. Indeed, the promotion permutations uniquely determine the tableau $T$. We introduce more general promotion digraphs for both standard and increasing tableaux of arbitrary shape. For rectangular standard tableaux, this construction recovers the functional digraphs of the promotion permutations. Among other facts, we show that promotion digraphs uniquely determine $T$ when $T$ is standard of arbitrary shape. We show that an increasing tableau $T$ is not generally determined by its promotion digraphs but conjecture that it is when $T$ is rectangular. We provide evidence for this conjecture, including a complete characterization of the promotion digraphs for two-row rectangular increasing tableaux. We use promotion digraphs for three-row rectangular increasing tableaux to conjecture a connection between their dynamics and the flamingo webs recently introduced by Kim to give a diagrammatic basis of the Specht module $S^{(k^3,1^{n-3k})}$.",
+  "lean": "theorem main : ∀ (q : ℕ) (T U : Tableau q), T.Increasing → U.Increasing →\n    T.promotionDigraphs = U.promotionDigraphs → T = U",
+  "solution": {
+    "problem_id": "arxiv-2508.10969",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241627",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T11:00:14.90132+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:10:03Z"
+}

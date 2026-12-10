@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a189123",
+  "title": "A189123: Positive integers n such that A005245(n-i) + A005245(i) < A005245(n-1) + 1 for some i, 1 < i < n.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 19,
+  "ref": "https://oeis.org/A189123",
+  "module": "OMAStatements.S_oeis_a189123",
+  "file": "statements/oeis-a189123.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a189123.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Counterexamples to the first conjecture of David Wilson on A005245.",
+  "lean": "theorem main : ∀ n i : ℕ, 1 < i → i < n →\n    complexity (n - 1) + 1 ≤ complexity (n - i) + complexity i",
+  "solution": {
+    "problem_id": "oeis-a189123",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241564",
+    "points": 19,
+    "contributors": null,
+    "created_at": "2026-12-10T11:00:10.422754+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:10:50Z"
+}

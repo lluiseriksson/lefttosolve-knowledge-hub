@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2602.08153",
+  "title": "Mock modularity of log Gromov--Witten Invariants: the mirror to $\\mathbb{P}^2$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2602.08153",
+  "module": "OMAStatements.S_arxiv_2602_08153",
+  "file": "statements/arxiv-2602.08153.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2602.08153.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivated by predictions from Vafa-Witten theory, we conjecture that such generating series are mock modular forms.\n\nWe study modularity properties of generating series of logarithmic Gromov-Witten invariants of elliptic fibrations relative to singular fibers. Motivated by predictions from Vafa-Witten theory, we conjecture that such generating series are mock modular forms. We prove this conjecture for a large class of invariants of the rational elliptic surface mirror to $\\mathbb{P}^2$, relative to a cycle of nine rational curves. The proof uses a correspondence between log Gromov-Witten invariants of the mirror and Vafa-Witten invariants of $\\mathbb{P}^2$ established in previous work joint with Bousseau, together with known mock modularity results on the Vafa-Witten side.",
+  "lean": "theorem main : ∀ (r c₁ c₂ : ℤ), contactOrder r c₁ c₂ = (r, r + 3 * c₁)",
+  "solution": {
+    "problem_id": "arxiv-2602.08153",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227524",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-09T10:21:50.176596+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:10:18Z"
+}

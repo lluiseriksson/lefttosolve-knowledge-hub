@@ -1,0 +1,36 @@
+{
+  "id": "mo-181994",
+  "title": "Eigenvalues of this matrix",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/181994",
+  "module": "OMAStatements.S_mo_181994",
+  "file": "statements/mo-181994.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181994.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a linear map that is defined by $$T:\\text{lin}(1,...,x^m) \\rightarrow \\text{lin}(1,...,x^m) \\text{ with}$$ $$x^k \\mapsto 2w(k-m)x^{k+1}+(k^2-k-w^2)x^k-2kwx^{k-1}+(k-k^2)x^{k-2}$$\n\nLet me give a few comments on this:\nApparently the signs of the coefficients of the terms of $x^{k+1}$ and $x^{k-1}$ have always the same sign. If we would neglect the term $(k-k^2)x^{k-2}$, then this would mean that we have a tridiagonal matrix satisfying $2w(k-m) \\cdot (-2kw) \\geq 0,$ which would mean that we would definitely know that this matrix would have a real spectrum. \nSince we also have this term with the either zero or positive coefficient $(k-k^2)$, I would like to know if we can still be sure to find for any $m \\in \\mathbb{N}$ real eigenvalues.\n\nIf anything is unclear about this question, please let me know.",
+  "lean": "theorem main : ∀ (m : ℕ) (w : ℝ) (z : ℂ),\n    z ∈ ((Tmat m w).map Complex.ofReal).charpoly.roots → z.im = 0",
+  "solution": {
+    "problem_id": "mo-181994",
+    "handle": "xor2k",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75807",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T10:59:45.81539+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:09:55Z"
+}

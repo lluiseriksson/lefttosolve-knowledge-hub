@@ -1,0 +1,36 @@
+{
+  "id": "mo-501476",
+  "title": "A calculation of an integral under restricted variations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/501476",
+  "module": "OMAStatements.S_mo_501476",
+  "file": "statements/mo-501476.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-501476.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently I read a paper (https://link.springer.com/article/10.1007/BF02921575)\nand got stuck on a calculation of an integral under restricted variations where the paper does not provide any details.\nSo I would be grateful for any help.\n\nTo be precise, I want to calculate $|D u_{S(E)}(0)|$ in p. 507, that is, the gradient of solutions to the Poisson equation, where $u_{S(E)}$ is the solution to the equation\n\\begin{equation*}\n \\Delta u=\\chi_{S(E)}\n\\end{equation*}\nand additionally satisfies certain decreasing properties. Here $S(E)$ is a cylindrically symmetrized set of a given measurable set $E$ with symmetry axis the $x_1$-axis, and $S(E)=E$:\n\\begin{align*}\n S(E):=\\left\\{x\\in \\mathbb{R}^n: |x|^n<x_1\\left(\\dfrac{\\pi^\\frac{n-1}{2}\\Gamma(\\frac{2n-1}{2n-2})}{n\\Gamma(\\frac{n^2}{2n-2})}\\right)^{\\frac{1}{n}-1} |E|^{1-\\frac{1}{n}},\\quad 0\\leqslant x_1\\leqslant \\left(\\dfrac{\\pi^\\frac{n-1}{2}\\Gamma(\\frac{2n-1}{2n-2})}{n\\Gamma(\\frac{n^2}{2n-2})}\\right)^{-\\frac{1}{n}} |E|^{\\frac{1}{n}}\\right\\}. \n\\end{align*}\nBy noticing the translation- and rotation-invariant of the Poisson equation, the calculation $|D u_{S(E)}|$ can be reduced by calculating the following integral\n\\begin{align*}\n |\\nabla …",
+  "lean": "theorem main : ∀ (n : ℕ), 2 ≤ n → ∀ (m : ℝ), 0 < m →\n    (1 / ((n : ℝ) * ballVolume n)) * (∫ x in symmetrizedSet n m, kernel n x) = value n m ∧\n      volume (symmetrizedSet n m) = ENNReal.ofReal m ∧\n      (n = 2 → value n m = Real.sqrt m / (2 * Real.sqrt Real.pi))",
+  "solution": {
+    "problem_id": "mo-501476",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241595",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T11:00:12.424862+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:10:07Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-368810",
+  "title": "Specialization of rational equivalence of zero cycles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/368810",
+  "module": "OMAStatements.S_mo_368810",
+  "file": "statements/mo-368810.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368810.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f\\colon \\mathcal{X}\\to B$ be a projective morphism of algebraic varieties. Let $X$ be the generic fiber of $f$. Let $Z_1,Z_2$ be effective zero-cycles on $X$, let $\\overline{Z}_1,\\overline{Z}_2$ be their closure in $\\mathcal{X}$. Shrinking $B$, we may assume $\\overline{Z}_i$ has relative dimension zero over $B$.\n\nIf $Z_1,Z_2$ are rationally equivalent, is it true that the fibers $(\\overline{Z}_1)|_b,(\\overline{Z}_2)|_b$ are rationally equivalent in $\\mathcal{X}|_b$ for all $b\\in B$?\n\n(The rational equivalence is given by curves $C_j/k(B)$ mapping to $X$ and rational functions $f_j$ on $C_j$, so that $Z_1-Z_2=i_{j,*}\\mathrm{div}(f_j)$. I think for all $b$ in a Zariski open subset $U\\subset B$ where all $(C_j,f_j)$ can be exended, the classes $(\\overline{Z}_1)|_b,(\\overline{Z}_2)|_b$ are rationally equivalent, but am not sure about the $b\\in B$ in general. Could $U$ be strictly proper?)",
+  "lean": "theorem main :\n    Function.Surjective graphChart ∧ generic x ≠ 0 ∧ node x = 0 ∧\n    graphChart quadRelation = 0 ∧ graphChart linearRelation = 0 ∧\n    (∀ (F : Type) [Field F] [Algebra ℂ F] (b : Base →ₐ[ℂ] F) (u : F),\n      HomogeneousGraph b u 0 → u = 0) ∧\n    (∀ (F : Type) [Field F] [Algebra ℂ F] (b : Base →ₐ[ℂ] F) (hb : b x ≠ 0),\n      (∀ r : F, GraphFiber b r ↔ r = b y / b x) ∧\n      fiberIdeal b = Ideal.span {X - C (b y / b x)} ∧\n      RationallyEquivalent (pointCycle (affinePoint (b y / b x)))\n        (pointCycle (affinePoint 0))) ∧\n    (∀ r : ℂ, GraphFiber node r ↔ r = 1 ∨ r = -1) ∧\n    fiberIdeal node = Ideal.span {(X - C (1 : ℂ)) * (X - C (-1 : ℂ))} ∧\n    ¬ RationallyEquivalent\n      (pointCycle (affinePoint (1 : ℂ)) + pointCycle (affinePoint (-1 : ℂ)))\n      (pointCycle (affinePoint 0))",
+  "solution": {
+    "problem_id": "mo-368810",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213150",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:30:28.951557+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:10:42Z"
+}

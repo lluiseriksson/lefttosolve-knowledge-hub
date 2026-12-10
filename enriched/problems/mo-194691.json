@@ -1,0 +1,36 @@
+{
+  "id": "mo-194691",
+  "title": "Connection between quasifibrations and homotopy cartesian squares",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/194691",
+  "module": "OMAStatements.S_mo_194691",
+  "file": "statements/mo-194691.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-194691.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let me first fix the definitions.\n\nA map $p\\colon E\\rightarrow B$ is called a quasi-fibration, iff the canonical inclusion $p^{-1}(b)\\rightarrow hofib_b(p)$ is a weak equivalence for all for all $b\\in B$.\n\nConsider a commutative square\n$$\n\\begin{array}{ccc}\nY & \\to & E\n\\cr\\downarrow&&\\downarrow\n\\cr\nX& \\to &B\n\\end{array}.\n$$ Replace $E\\rightarrow B$ by a fibration $E'\\rightarrow B$ via the usual construction and pull back the fibration to a fibration over $X$. We then obtain a canonical map from $Y$ to the pullback. I call the diagram homotopy cartesian iff this map is a weak equivalence.\n\nObviously a map $p\\colon E\\rightarrow B$ is a quasi-fibration, iff the square\n$$\n\\begin{array}{ccc}\np^{-1}(\\{b\\}) & \\to & E\n\\cr\\downarrow&&\\downarrow\n\\cr\n\\{b\\}& \\to &B\n\\end{array}\n$$ is homotopy cartesian for all $b\\in B$.\n\nCan one characterize homotopy cartesian squares in terms of quasi-fibrations to obtain a statement of the shape \"The square is cartesian iff a map constructed out of the square is a quasifibration\"?",
+  "lean": "theorem main : ∀ (Y X E B : Type u) [TopologicalSpace Y] [TopologicalSpace X]\n    [TopologicalSpace E] [TopologicalSpace B]\n    (a : C(Y, X)) (e : C(Y, E)) (b : C(X, B)) (p : C(E, B))\n    (h : ∀ y, p (e y) = b (a y)),\n    WeakEquiv (comparison a e b p h) ↔ Quasifibration (height (comparison a e b p h))",
+  "solution": {
+    "problem_id": "mo-194691",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213009",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T00:24:37.172638+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:10:44Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-454175",
+  "title": "Given an embedded disk in $\\mathbb{R}^n$, is there always another disk which intersects it nontrivially in a disk?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/454175",
+  "module": "OMAStatements.S_mo_454175",
+  "file": "statements/mo-454175.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-454175.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We call an open subset $D\\subset X$ of a manifold $X$ an embedded disk, if there exists a homeomorphism $D\\cong \\mathbb{R}^n$.\n\nThe precise formulation of the question in the title is as follows:\n\nLet $X=\\mathbb{R}^n$ and fix a point $p\\in X$. Let $p\\in U\\subsetneq X$ be an embedded disk containing the point. Can one always\nfind another embedded disk $V\\subsetneq X$ which intersects $U$ nontrivially in a disk away from $p$, i.e.:\n\n• $p\\notin V$ and $V\\not\\subseteq U$;\n\n• the intersection $U\\cap V$ is itself an embedded disk.\n\nSome considerations/remarks:\n\n• I would be somewhat happy with a version of this statement using other reasonable notions of \"embedded disk\" $D\\subset X$. For example one could require the existence of a diffeomorphism $D\\cong \\mathrm{R}^n$ (rather than a homemorphism). Even stronger, one could require this diffeomorphism/homeomorphism to be (smoothly) isotopic to the given inclusion $D\\hookrightarrow X=\\mathbb{R}^n$.\n\n• Any manifold $X$ for which the question has a positive answer has to be contractible, because it can be obtained inductively from a disk by attachments along homotopy equivalences of the form $V\\cap U\\hookrightarrow V$. This means that any …",
+  "lean": "theorem main : ∀ (n : ℕ) (p : EuclideanSpace ℝ (Fin n))\n    (U : Set (EuclideanSpace ℝ (Fin n))),\n    IsEmbeddedDisk n U → p ∈ U → U ≠ Set.univ →\n    ∃ V : Set (EuclideanSpace ℝ (Fin n)),\n      IsEmbeddedDisk n V ∧ V ≠ Set.univ ∧ p ∉ V ∧ ¬ (V ⊆ U) ∧\n      IsEmbeddedDisk n (U ∩ V)",
+  "solution": {
+    "problem_id": "mo-454175",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233255",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T07:20:43.284427+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:10:20Z"
+}
