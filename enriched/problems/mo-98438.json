@@ -1,0 +1,37 @@
+{
+  "id": "mo-98438",
+  "title": "Does there exist a curve of degree 11 having 15 triple points?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 38,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/98438",
+  "module": "OMAStatements.S_mo_98438",
+  "file": "statements/mo-98438.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-98438.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does there exist an irreducible curve of degree 11 in the projective plane which would have 15 triple points? \n\nFor information, such a curve would be rational, if it exists, and would be smooth at all other points (compute the genus with the classical formula: $(d-1)(d-2)/2-\\sum a_i(a_i-1)/2=45-3\\cdot 15=0$)",
+  "lean": "theorem main : ∃ F : MvPolynomial (Fin 3) ℂ, F.IsHomogeneous 11 ∧ Irreducible F ∧\n    ∃ P : Fin 15 → (Fin 3 → ℂ), (∀ i, P i ≠ 0) ∧\n      (∀ i j, i ≠ j → ∀ c : ℂ, P i ≠ c • P j) ∧\n      ∀ i a b, eval (P i) (pderiv a (pderiv b F)) = 0",
+  "solution": {
+    "problem_id": "mo-98438",
+    "handle": "mt211211",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246072",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-10T20:59:20.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:04:07Z"
+}

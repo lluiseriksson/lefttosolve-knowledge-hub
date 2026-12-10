@@ -1,0 +1,36 @@
+{
+  "id": "mo-392059",
+  "title": "Reflexive norm-closed subalgebras of $B(X)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/392059",
+  "module": "OMAStatements.S_mo_392059",
+  "file": "statements/mo-392059.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392059.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a reflexive Banach space, and let $B(X)$ denote the set of all bounded linear operators $X\\to X$.\nDoes there exist a norm-closed subalgebra $A\\subseteq B(X)$ with the following properties?\n\n• A is unital.\n\n• A is reflexive as a Banach space.\n\n• Every closed maximal left ideal has infinite codimension.\n\n.\n\nPS: The following are equivalent for $A$\n\n• Every closed maximal left ideal of $A$ has infinite codimension.\n\n• Every primitive ideal of $A$ has infinite codimension.\n\n• Every irreducible representation of $A$ is infinite dimensional.",
+  "lean": "theorem main :\n    ∃ (X : Type) (_ : NormedAddCommGroup X) (_ : NormedSpace ℂ X),\n      Nontrivial X ∧ CompleteSpace X ∧\n        Function.Surjective (NormedSpace.inclusionInDoubleDual ℂ X) ∧\n        ∃ A : Subalgebra ℂ (Operators X),\n          IsClosed (A : Set (Operators X)) ∧\n          Function.Surjective (NormedSpace.inclusionInDoubleDual ℂ A) ∧\n          ∀ L : Submodule ℂ A, IsClosedMaximalLeftIdeal L → ¬ FiniteDimensional ℂ (A ⧸ L)",
+  "solution": {
+    "problem_id": "mo-392059",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/162896",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:59:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:03:58Z"
+}

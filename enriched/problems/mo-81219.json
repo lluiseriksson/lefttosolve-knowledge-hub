@@ -1,0 +1,36 @@
+{
+  "id": "mo-81219",
+  "title": "If $p=0$ and $df=0$, is $f$ a $p$th power?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/81219",
+  "module": "OMAStatements.S_mo_81219",
+  "file": "statements/mo-81219.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-81219.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is a follow-up to When does the relative differential $df=0$ imply that $f$ comes from the base?. There it was asked, for an $A$-algebra $B$, under what conditions does $df=0$ (in the module of relative differentials $\\Omega_{B/A}$) imply that $f$ is ``constant\", i.e. lies in $A$. The answer relied on a characteristic 0 assumption. My question is about rings $A$ in which $p=0$ for a prime $p$.\n\nAssume that $p=0$ in $A$. Let's also assume that $A$ is perfect in the sense that $A^p=A$. I don't want to assume, however, that $A$ is integral or even reduced. Let $B$ be an $A$-algebra. Let $f\\in B$ be such that $df=0$ in $\\Omega_{B/A}$. \n\n Under what conditions on $A$ and $B$ may we deduce that $f\\in B^p$?\n\nNotice that the converse is always true, because $d(f^p)=pf^{p-1}df=0$. Also notice that if $f\\in A$, then of course $df=0$, but by our hypothesis on $A$ we have $f\\in A=A^p\\subset B^p$. \n\nThe conclusion is true, for instance, when $B$ is a polynomial ring over $A$, and also (I think) when $B$ is etale over $A$.",
+  "lean": "theorem main :\n    ∀ (p : ℕ), p.Prime → ∀ (A : Type) [CommRing A], (p : A) = 0 →\n      (∀ a : A, ∃ b : A, b ^ p = a) →\n      ∀ (σ : Type) (f : MvPolynomial σ A),\n        KaehlerDifferential.D A (MvPolynomial σ A) f = 0 →\n        ∃ g : MvPolynomial σ A, f = g ^ p",
+  "solution": {
+    "problem_id": "mo-81219",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246056",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:59:21.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:04:01Z"
+}

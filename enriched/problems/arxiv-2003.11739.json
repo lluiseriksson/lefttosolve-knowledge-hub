@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2003.11739",
+  "title": "Characterization of multilinear multipliers in terms of Sobolev space regularity",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2003.11739",
+  "module": "OMAStatements.S_arxiv_2003_11739",
+  "file": "statements/arxiv-2003.11739.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2003.11739.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The case $r>2$ cannot be handled by known techniques and remains open.\n\nWe provide necessary and sufficient conditions for multilinear multiplier operators with symbols in $L^r$-based product-type Sobolev spaces uniformly over all annuli to be bounded from products of Hardy spaces to a Lebesgue space. We consider the case $1<r\\leq 2$ and we characterize boundedness in terms of inequalities relating the Lebesgue indices (or Hardy indices), the dimension, and the regularity and integrability indices of the Sobolev space. The case $r>2$ cannot be handled by known techniques and remains open. Our result not only extends but also establishes the sharpness of previous results of Miyachi, Nguyen, Tomita, and the first author, who only considered the case $r=2$.",
+  "lean": "theorem main : ∀ (n m : ℕ), 0 < n → 1 < m →\n    ∀ (r : ℝ), 1 < r → r ≤ 2 →\n    ∀ (p : Fin m → ℝ≥0∞), (∀ i, 0 < p i) →\n    let a : Fin m → ℝ := fun i => n * ((p i)⁻¹).toReal\n    let c : ℝ := n * (1 - r⁻¹)\n    {s : Fin m → ℝ | ∀ J : Finset (Fin m), -c ≤ ∑ i ∈ J, (s i - a i)} =\n      convexHull ℝ {s : Fin m → ℝ | ∃ u : Fin m,\n        a u - c ≤ s u ∧ ∀ i, i ≠ u → a i ≤ s i}",
+  "solution": {
+    "problem_id": "arxiv-2003.11739",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244856",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T18:41:20.530422+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:03:36Z"
+}

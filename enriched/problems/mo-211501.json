@@ -1,0 +1,37 @@
+{
+  "id": "mo-211501",
+  "title": "Just-not-nilpotent-by-compact quotient of a locally compact group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/211501",
+  "module": "OMAStatements.S_mo_211501",
+  "file": "statements/mo-211501.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-211501.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known (and not complicated to prove) that for a finitely generated not virtually nilpotent group $G$, we can pass to a quotient $G/N$ of $G$, such that the quotient is just not virtually nilpotent, i.e. it is not virtually nilpotent, but every proper quotient of it is.\n\nDoes a similar argument holds in the broader realm of locally compact groups? that is,\n\nDoes any compactly generated locally compact non nilpotent-by-compact group $G$ have a non nilpotent-by-compact quotient $G/N$ such that any proper quotient of $G/N$ is nilpotent-by-compact?\n\nOne may assume some relaxing conditions, for example that $G$ is a real connected Lie group.",
+  "lean": "theorem main :\n    T2Space ShiftGroup ∧ LocallyCompactSpace ShiftGroup ∧ IsTopologicalGroup ShiftGroup ∧\n    (∃ S : Set ShiftGroup, IsCompact S ∧ Subgroup.closure S = ⊤) ∧\n    ¬ NilpotentByCompact ShiftGroup ∧\n    ∀ (N : Subgroup ShiftGroup) [N.Normal], IsClosed (N : Set ShiftGroup) →\n      ¬ NilpotentByCompact (ShiftGroup ⧸ N) →\n      ∃ (M : Subgroup ShiftGroup) (_ : M.Normal), IsClosed (M : Set ShiftGroup) ∧\n        N < M ∧ ¬ NilpotentByCompact (ShiftGroup ⧸ M)",
+  "solution": {
+    "problem_id": "mo-211501",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244847",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:57:12.988632+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:03:18Z"
+}

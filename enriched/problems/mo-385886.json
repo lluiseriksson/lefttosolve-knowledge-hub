@@ -1,0 +1,36 @@
+{
+  "id": "mo-385886",
+  "title": "Galois descent of a Hopf algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/385886",
+  "module": "OMAStatements.S_mo_385886",
+  "file": "statements/mo-385886.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385886.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a question here on why the classification of commutative Hopf algebras requires the field to be algebraically closed, a brilliant answer is given discussing the notion of Galois descent.\n\nAs I understand (having no algebraic number theory background beyond knowing Galois theory and group cohomology separately), a Hopf algebra over $L$ with $L/k$ an extension of $k$ can be obtained by starting with the Hopf algebra over $k$ and then tensoring up to $L$. However, the subtlety is that there can exist algebras over $k$ such that going up to $L$ gives something isomorphic to $H$ over $L$.\n\nI understand this as analogous to the fact that $M_2(\\mathbb C) = M_2(\\mathbb R) \\otimes_{\\mathbb R} \\mathbb C$ but we also have $M_2(\\mathbb C) \\cong \\mathbb H \\otimes_{\\mathbb R} \\mathbb C$, where $\\mathbb H$ are Hamilton's quaternions.\n\nAs such my questions are:\n\n• Is there a cohomology that classifies for a given $H$ over $L$, all the objects on $k$ that \"tensor up\" to $H$?\n\n• Is there a (gentle) reference that explores these ideas of Galois descent for Hopf algebras?\n\nI should say that my background in terms of category theory (should anyone use this to give an answer) is limited to that of …",
+  "lean": "theorem main :\n    -- Part 1: Existence of base change and general Galois descent classification.\n    (∀ (E : GaloisExt) (n : Nat) (H0 : FreeHopfAlg E.k n),\n      ∃ (HL0 : FreeHopfAlg E.L n),\n        IsBaseChange E.iota H0 HL0 ∧\n        (∀ F : HopfForm E HL0,\n          IsCocycle1 E HL0 (formCocycleMat E F) (formCocycleInv E F)) ∧\n        (∃ (Φ : FormClasses E HL0 -> H1 E HL0)\n           (trivF : HopfForm E HL0)\n           (trivC : Cocycle1 E HL0),\n          trivF.form = H0 ∧\n          trivC.val = trivialCocycleMat E n ∧\n          (∀ (F : HopfForm E HL0)\n             (hc : IsCocycle1 E HL0 (formCocycleMat E F) (formCocycleInv E F)),\n            Φ (Quot.mk _ F) = Quot.mk _ ⟨formCocycleMat E F, formCocycleInv E F, hc⟩) ∧\n          Φ (Quot.mk _ trivF) = Quot.mk _ trivC ∧\n          (∀ x y : FormClasses E HL0, Φ x = Φ y -> x = y) ∧\n          (∀ F : HopfForm E HL0,\n            Nonempty (HopfIso F.form H0) ↔\n            Cohomologous E HL0 (formCocycleMat E F) (trivialCocycleMat E n)) ∧\n          (HasGLDescent E n -> ∀ z : H1 E HL0, ∃ x : FormClasses E HL0, Φ x = z))) ∧\n    -- Part 2: Effective Galois descent from any GL_n-split Hopf 1-cocycle.\n    (∀ (E : GaloisExt) (n : Nat) (H0 : FreeHopfAlg E.k n) (HL0 : FreeHopfAlg E.L n),\n      IsBaseChange E.iota H0 HL0 ->\n      ∀ (c : Cocycle1 E HL0) (P Pinv : Fin n -> Fin n -> E.L.α),\n        IsInvMat E.L P Pinv ->\n        (∀ σ, c.val σ = matMul E.L (actMat E σ Pinv) P) ->\n        ∃ (F : HopfForm E HL0),\n          F.triv.mat = P ∧ F.triv.inv = Pinv ∧ formCocycleMat E F = c.val) ∧\n    -- Part 3: Concrete non-degenerate Galois descent witness over F_9 / F_3\n    -- with a non-split twisted k-Hopf form of F_3[C_3] realizing a non-trivial class in H^1.\n    (∃ (E : GaloisExt) (H0 : FreeHopfAlg E.k 3) (HL0 : FreeHopfAlg E.L 3)\n       (F : HopfForm E HL0) (c : Cocycle1 E HL0),\n      E.k.one ≠ E.k.zero ∧\n      (∃ x : E.L.α, ∀ a : E.k.α, E.iota.toFun a ≠ x) ∧\n      (∃ σ : E.G, ∃ x : E.L.α, E.act σ x ≠ x) ∧\n      IsBaseChange E.iota H0 HL0 ∧\n      formCocycleMat E F = c.val ∧\n      (HopfIso F.form H0 -> False) ∧\n      ¬ Cohomologous E HL0 c.val (trivialCocycleMat E 3))",
+  "solution": {
+    "problem_id": "mo-385886",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244756",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:28:37.400194+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:03:42Z"
+}

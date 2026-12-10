@@ -1,0 +1,36 @@
+{
+  "id": "mo-457929",
+  "title": "What is known about the upper density of torsion elements in finitely generated groups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/457929",
+  "module": "OMAStatements.S_mo_457929",
+  "file": "statements/mo-457929.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-457929.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T\\subset G$ be the set of all torsion elements in a finitely generated infinite group $G$, and let $B_n\\subset G$ be the closed ball of radius $n$ around $1$ w.r.t. to the word metric for some choice of a finite generating set $S$. Consider the upper density\n$$\nt_S(G)=\\limsup_{n\\rightarrow\\infty}\\frac{|B_n\\cap T|}{|B_n|}.\n$$\nIn the following basic cases $t=t_S$ is independent of $S$:\n\n• $t(G)=0$ if $G$ is torsion-free (trivially)\n\n• $t(G)=1$ if $G$ is a finitely generated infinite torsion group (trivially)\n\n• $t(G\\ast H)=0$ whenever $t(G)=0$ and $H$ is finite (slighly less obvious, can be shown using Kurosh's Theorem)\n\nQuestions\n\n• Is $t_S(G)$ always independent of the choice of a generating set $S$?\n\n• Is the $\\limsup$ always a proper limit?\n\n• What is known about the values $t_S\\in[0,1]$ that occur?",
+  "lean": "theorem main : ¬ (∀ (G : Type) [Group G] [Infinite G] (S T : Finset G),\n    Subgroup.closure (S : Set G) = ⊤ →\n    Subgroup.closure (T : Set G) = ⊤ →\n    upperTorsionDensity S = upperTorsionDensity T)",
+  "solution": {
+    "problem_id": "mo-457929",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244869",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:57:09.918356+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:03:24Z"
+}

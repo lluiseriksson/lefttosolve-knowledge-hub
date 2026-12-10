@@ -1,0 +1,37 @@
+{
+  "id": "mo-413598",
+  "title": "Viewing an algebraic subset through hyperplane sections",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/413598",
+  "module": "OMAStatements.S_mo_413598",
+  "file": "statements/mo-413598.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-413598.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $n \\ge 3$ and $X$ is a path-connected subset of $\\Bbb{CP}^n$ under the manifold topology. If for every complex hyperplane $H \\subset \\Bbb{CP}^n$, $H \\cap X$ is a degree $k$ algebraic hypersurface in $H$ (could be singular or reducible), is it true that $X$ itself is a degree $k$ algebraic hypersurface in $\\Bbb{CP}^n$? This question arose when I was constructing an algebra-free definition of quardric surface (where $n=3$ and $k=2$ respectively), and I have no idea how to prove or disprove this.\n\nAppendix: The $n=2$ case can be easily proved to be false as stated in the comment. However the reason might be that a \"hypersurface\" in $\\Bbb{CP}^1$ is just a set of finite points, thus no enough rigidity occurs. I wonder whether things change in higher dimensions.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (_ : 3 ≤ n) (X : Set (ComplexProjectiveSpace n))\n      (_ : @IsPathConnected (ComplexProjectiveSpace n) (projectiveTopology n) X) (k : ℕ),\n      ((∀ (ℓ : (Fin (n + 1) → ℂ) →ₗ[ℂ] ℂ),\n          (ℓ ≠ 0 → IsDegreeHypersurface n k (hyperplaneSection X ℓ))) →\n        IsDegreeHypersurface (n + 1) k X)",
+  "solution": {
+    "problem_id": "mo-413598",
+    "handle": "mrcoven94",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246076",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:59:20.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:04:10Z"
+}

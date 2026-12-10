@@ -1,0 +1,37 @@
+{
+  "id": "mo-271214",
+  "title": "Cardinality of compact doubling metric spaces with fast growing covering numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/271214",
+  "module": "OMAStatements.S_mo_271214",
+  "file": "statements/mo-271214.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-271214.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this question it was established that if the growth of the number of branches of an at-most $k$-branching tree is $\\Omega(k^n)$ (in the Knuth sense), then the tree has continuum many branches.\n\nThis can be interpreted as a statement about closed subsets of $k^\\omega$ interpreted as a metric space with the a certain metric, i.e. the distance between two points is $2^{-n}$ where $n$ is the index of first disagreement. Specifically:\n\n Given a closed set $F\\subseteq k^\\omega$, if $N_\\varepsilon(F)\\in\\Omega \\left(\\varepsilon^{-\\log_2 k}\\right)$ (as $\\varepsilon$ goes to 0), then $F$ has cardinality of the continuum,\n\nwhere $N_\\varepsilon$(A) here is the number of open balls needed to cover $F$. I don't think internal vs. external covering number matters here and any of the covering numbers mentioned in the Wikipedia article ought to work because of the inequalities relating them and the fact that we're requiring that $N_\\varepsilon (F)$ be asymptotic to a power of $\\varepsilon$. There's nothing special about $2$ and typically choosing $k$ would be 'more natural' but I wanted the example to have a non-trivial doubling dimension.\n\nAlternatively you can just consider $F$ as a metric …",
+  "lean": "theorem main : ∀ {X : Type*} [MetricSpace X] [CompactSpace X] (K : ℕ), 0 < K →\n    (∀ (x : X) (r : ℝ), 0 < r →\n      ∃ T : Finset X, T.card ≤ K ∧ Covers (r / 2) (ball x r) T) →\n    (∃ c δ : ℝ, 0 < c ∧ 0 < δ ∧ ∀ ε : ℝ, 0 < ε → ε < δ →\n      ∀ T : Finset X, Covers ε univ T →\n        c * ε ^ (-Real.logb 2 (K : ℝ)) ≤ (T.card : ℝ)) →\n    Cardinal.mk X = if K = 1 then 1 else Cardinal.continuum",
+  "solution": {
+    "problem_id": "mo-271214",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244845",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T18:41:20.241971+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:03:39Z"
+}

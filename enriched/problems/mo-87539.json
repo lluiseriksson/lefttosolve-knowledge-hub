@@ -1,0 +1,36 @@
+{
+  "id": "mo-87539",
+  "title": "A natural mod-n representation of the automorphisms of an elliptic curve",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/87539",
+  "module": "OMAStatements.S_mo_87539",
+  "file": "statements/mo-87539.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-87539.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be an elliptic curve over a field of characteristic $p$, and let $n$ be an integer coprime to $p$. Then $E[n]$, the kernel of multiplication by $n$ on $E$, is (etale-locally) isomorphic to $(\\mathbb{Z}/n)^2$. A level-$n$-structure on $E$ is a specification of such an isomorphism $(\\mathbb{Z}/n)^2\\to E[n]$.\n\nNow $GL_2(\\mathbb{Z}/n)$ acts on the set of level structures by pre-composition, and even more, the set of level-$n$-structures on $E$ is a $GL_2(\\mathbb{Z}/n)$-torsor over the point on the moduli stack of elliptic curves determined by $E$ (I mean here the stacky point $B Aut(E)$).\n\nThe group $G:=Aut(E)$ acts on the set of level structures on $E$ by post-composition. This determines a morphism $\\rho: G \\to GL_2(Z/n)$. Is this morphism explicitly known in general? \n\nI can describe this representation in the specific cases of $p=2$ and $n=3$, or $p=3$ and $n=2$, by writing down explicit equations for the curve and knowing explicitly in terms of those equations what do choices of points of the given order look like. But these are presumably more complicated cases in the sense that the structure of $G$ can be more complicated at $p=2$ or $3$.\n\nHowever, if the characteristic …",
+  "lean": "theorem main :\n    -- Part 1: (Aut(E), GL₂(ℤ/nℤ))-bitorsor, homomorphism, and conjugacy under level-structure change\n    (∀ (n : Nat) (hn : 2 ≤ n) (E : TorsionGroup n) (α₀ α₁ : LevelStruct n hn E),\n      PreCompAction α₀ (levelRatio α₀ α₁) α₁ ∧\n      matMul (levelRatio α₀ α₁) (levelRatio α₁ α₀) = matId n hn ∧\n      matMul (levelRatio α₁ α₀) (levelRatio α₀ α₁) = matId n hn ∧\n      (∀ (M : GL2 n hn) (β : LevelStruct n hn E),\n        PreCompAction α₀ M.mat β → levelRatio α₀ β = M.mat) ∧\n      (∀ (g h : AutGroup E),\n        modNRep α₀ (autId E) = matId n hn ∧\n        modNRep α₀ (autComp g h) = matMul (modNRep α₀ g) (modNRep α₀ h)) ∧\n      (∀ (M : GL2 n hn) (β : LevelStruct n hn E) (g : AutGroup E),\n        PreCompAction α₀ M.mat β →\n        PreCompAction (postComp g α₀) M.mat (postComp g β) ∧\n        modNRep β g = matMul M.inv (matMul (modNRep α₀ g) M.mat))) ∧\n    -- Part 2: Universal inversion [-1] ∈ μ₂ and exact faithfulness dichotomy\n    (∀ (n : Nat) (hn : 2 ≤ n) (E : TorsionGroup n) (α₀ : LevelStruct n hn E),\n      modNRep α₀ (autNeg E) = matNegId n hn ∧\n      IsSL2 hn (modNRep α₀ (autNeg E)) ∧\n      matMul (matNegId n hn) (matNegId n hn) = matId n hn ∧\n      (modNRep α₀ (autNeg E) ≠ matId n hn ↔ 3 ≤ n)) ∧\n    -- Part 3: Explicit tame CM representations μ₄ (j = 1728) and μ₆ (j = 0)\n    (∀ (n : Nat) (hn : 2 ≤ n),\n      modNRep (stdLevel n hn) (autJ4 n hn) = matJ4 n hn ∧\n      IsSL2 hn (matJ4 n hn) ∧\n      matTr (matJ4 n hn) = zZero n hn ∧\n      matPow n hn (matJ4 n hn) 2 = matNegId n hn ∧\n      matPow n hn (matJ4 n hn) 4 = matId n hn ∧\n      ((∀ a b : Fin 4,\n          modNRep (stdLevel n hn) (autPow (autJ4 n hn) a.val) =\n          modNRep (stdLevel n hn) (autPow (autJ4 n hn) b.val) → a = b) ↔ 3 ≤ n) ∧\n      modNRep (stdLevel n hn) (autJ6 n hn) = matJ6 n hn ∧\n      IsSL2 hn (matJ6 n hn) ∧\n      matTr (matJ6 n hn) = zOne n hn ∧\n      matPow n hn (matJ6 n hn) 3 = matNegId n hn ∧\n      matPow n hn (matJ6 n hn) 6 = matId n hn ∧\n      ((∀ a b : Fin 6,\n          modNRep (stdLevel n hn) (autPow (autJ6 n hn) a.val) =\n          modNRep (stdLevel n hn) (autPow (autJ6 n hn) b.val) → a = b) ↔ 3 ≤ n)) ∧\n    -- Part 4: Wild p = 3, n = 2 (Dic₃ of order 12 ↠ GL₂(ℤ/2ℤ) of order 6, kernel {±1})\n    (let ρ₂ : Dic3 → Mat2 2 := fun g => modNRep (stdLevel 2 (by decide)) (dicAut g)\n     (∀ g h : Dic3, ρ₂ (dicMul g h) = matMul (ρ₂ g) (ρ₂ h)) ∧\n     (∀ M : GL2 2 (by decide), ∃ g : Dic3, ρ₂ g = M.mat) ∧\n     (∀ g : Dic3, ρ₂ g = matId 2 (by decide) ↔\n       g = (⟨0, by decide⟩, ⟨0, by decide⟩) ∨ g = (⟨0, by decide⟩, ⟨2, by decide⟩))) ∧\n    -- Part 5: Wild p = 2, n = 3 (BinTet = Q₈ ⋊ ℤ/3ℤ of order 24 ≃* SL₂(ℤ/3ℤ) < GL₂(ℤ/3ℤ))\n    (let ρ₃ : BinTet → Mat2 3 := fun g => modNRep (stdLevel 3 (by decide)) (btAut g)\n     (∀ g h : BinTet, ρ₃ (btMul g h) = matMul (ρ₃ g) (ρ₃ h)) ∧\n     (∀ g : BinTet, IsSL2 (by decide) (ρ₃ g)) ∧\n     (∀ g h : BinTet, ρ₃ g = ρ₃ h → g = h) ∧\n     (∀ M : Mat2 3, IsSL2 (by decide) M → ∃ g : BinTet, ρ₃ g = M) ∧\n     (∃ M : GL2 3 (by decide), ∀ g : BinTet, ρ₃",
+  "solution": {
+    "problem_id": "mo-87539",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244721",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:25:59.783577+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:03:47Z"
+}

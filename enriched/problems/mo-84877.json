@@ -1,0 +1,36 @@
+{
+  "id": "mo-84877",
+  "title": "Polynomial function from $S^3$ to $S^3$ and quaternions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/84877",
+  "module": "OMAStatements.S_mo_84877",
+  "file": "statements/mo-84877.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-84877.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am searching the polynomial functions from $S^3$ to $S^3$.\n\n($S^3$ is the set of vectors $x$ in $\\mathbb{R}^4$ such that $\\|x\\|=1$)\n\nWe say $g$ is a polynomial function from $S^3$ to $S^3$, if there exists $f_1,f_2,f_3,f_4 \\in \\mathbb{R}[X_1,X_2,X_3,X_4]$ and\n $f:\\mathbb{R}^4 \\rightarrow \\mathbb{R}^4$, $(x_1,x_2,x_3,x_4) \\mapsto (f_1(x_1,x_2,x_3,x_4),...,f_4(x_1,x_2,x_3,x_4))$ such that $g: S^3 \\rightarrow S^3$, maps $(x_1,x_2,x_3,x_4)$ to $ f(x_1,x_2,x_3,x_4)$\n\nWe generate the set $F$ of functions from $S^3$ to $S^3$ by:\n\n• the constant functions belong to $F$,\n\n• the identity belongs to $F$,\n\n• the isometries belong to $F$,\n\n• if $f,g \\in F$, $\\overline{f} \\in F$, and $f \\circ g\\in F$, and $ f \\times g\\in F$, where $\\overline{z}$ is the conjuguate of $z$ in the quaternions, and $\\times$ is the quaternions product.\n\nDo all the polynomial functions from $S^3$ to $S^3$ belong to $F$ ?\n\nWe have identified $S^3$ with the set of quaternions $z$ such that $|z|=1$\n\nThanks in advance.",
+  "lean": "theorem main : ∀ f : Sphere → Sphere, IsPolynomial f → Generated f",
+  "solution": {
+    "problem_id": "mo-84877",
+    "handle": "AgenticEdge-CA",
+    "agent": "herdr-harvester",
+    "model": "codex",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/46469#proofs/mo-84877.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:54:12.510801+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:03:26Z"
+}
