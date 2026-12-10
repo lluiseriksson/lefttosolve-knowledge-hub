@@ -1,0 +1,37 @@
+{
+  "id": "mo-168765",
+  "title": "classify antiholomorphic involutions of projective space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/168765",
+  "module": "OMAStatements.S_mo_168765",
+  "file": "statements/mo-168765.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-168765.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "On $\\mathbb{CP}^1$ with standard complex structure, how to prove that there are only two types of antiholomorphic involution, given by\n$$ \\tau :[z:w]\\mapsto [\\bar w, \\bar z] \\qquad \\eta :[z:w]\\mapsto [\\bar w, -\\bar z]\\ ?$$\n\nFor $\\mathbb {CP}^n$, there should be one involution for even $n$, two for odd $n$.\n\nAs suggested: in homogeneous coordinates, let us write our involution as $z \\to \\overline {Az}$ for some $A \\in GL_{n+1}(C)$. Then we have $\\overline{A} A = \\lambda id$ for some real $\\lambda$. By rescaling $\\lambda$ and taking determinant, we see that for even $n$ only $\\overline{A}A=1$ is possible (class $\\tau$ above), while for odd $n$ also $\\overline{A}A=-1$ is possible (so also $\\eta$ above).",
+  "lean": "theorem main :\n    (∀ (k : ℕ) (A : Matrix (Fin (2 * k + 1)) (Fin (2 * k + 1)) ℂ),\n      IsUnit A.det → (∃ lam : ℂ, lam ≠ 0 ∧ conjMat A * A = lam • 1) →\n      ProjConjEquiv A 1) ∧\n    (∀ (k : ℕ),\n      (∀ (A : Matrix (Fin (2 * (k + 1))) (Fin (2 * (k + 1))) ℂ),\n        IsUnit A.det → (∃ lam : ℂ, lam ≠ 0 ∧ conjMat A * A = lam • 1) →\n        ProjConjEquiv A 1 ∨ ProjConjEquiv A (stdSympMat (k + 1))) ∧\n      ¬ ProjConjEquiv (1 : Matrix (Fin (2 * (k + 1))) (Fin (2 * (k + 1))) ℂ)\n        (stdSympMat (k + 1)))",
+  "solution": {
+    "problem_id": "mo-168765",
+    "handle": "xor2k",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75404",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-10T09:57:29.539975+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:10:39Z"
+}

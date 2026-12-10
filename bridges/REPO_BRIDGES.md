@@ -1,9 +1,12 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-10T09:47:15Z` (Cycle #590). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-10T10:16:00Z` (Cycle #592). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (7584 enriched items)
+## Domain: `algebra_complexity_coding_info` (7585 enriched items)
 
+- **`mo-168765`** (`known` / `proof`, 2026-12-10) — classify antiholomorphic involutions of projective space
+  - Repos: `matrix-logdet-means-resolvent-perron`, `odd-approximate-hadamard-lfunc`, `plucker-grassmannian-exterior-square-two-qubit-magic`, `projective-cayley-bacharach-ricci` | Detail: `enriched/problems/mo-168765.json`
+  - Lean: `theorem main :     (∀ (k : ℕ) (A : Matrix (Fin (2 * k + 1)) (Fin (2 * k + 1)) ℂ),       IsUnit A.det → (∃ lam : ℂ, lam ≠ 0 ∧ conjMat A * A = lam • 1) →       ProjConjEquiv A 1) ∧  `
 - **`mo-144844`** (`pending` / `proof`, 2026-12-10) — Quotient of a category by a group
   - Repos: `additive-bases-laplace-fourier`, `coding-discrete-information-geometry`, `jrs-antidistinguishability-all-n`, `lieb-convex-descent-swap-barriers` | Detail: `enriched/problems/mo-144844.json`
   - Lean: `theorem main :     -- (1) Explicit pseudo 2-colimit `C // G` and its universal property     (∀ (G : Grp) (C : Cat) (A : CatAction G C),       ∃ (Q : Cat) (ι : Functor C Q) (j : ∀ (`
@@ -58,9 +61,6 @@ Updated `2026-12-10T09:47:15Z` (Cycle #590). Each entry includes the Lean 4 theo
 - **`mo-377377`** (`pending` / `proof`, 2026-12-10) — Can geometric point counting detect prime powers?
   - Repos: `extremal-polynomial-approximation-geometry`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `complex-polynomial-szego-mahler-geometry`, `quantum-cloning-estimation-geometry` | Detail: `enriched/problems/mo-377377.json`
   - Lean: `theorem main : ∀ n : ℕ, 0 < n → ¬ IsPrimePow n →     ∃ P : Polynomial ℤ, Realizable P ∧ P.eval (n : ℤ) < 0`
-- **`arxiv-2312.06076`** (`pending` / `proof`, 2026-12-10) — On the H-type deviation of step two Carnot groups
-  - Repos: `alternating-product-free-kernels`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `all-r-lorentz-kkt-hamming-turan`, `jrs-antidistinguishability-all-n` | Detail: `enriched/problems/arxiv-2312.06076.json`
-  - Lean: `theorem main : ∀ m k : ℕ, 2 ≤ m → 0 < k →     ∀ J : (Fin k → ℝ) →ₗ[ℝ] Mat m, Function.Injective J →     (∀ x i j, J x i j = -J x j i) →     deviation J ≤ Real.sqrt (((m : ℝ) - 2) /`
 
 ## Domain: `analytic_number_theory_arithmetic` (4393 enriched items)
 
@@ -228,8 +228,11 @@ Updated `2026-12-10T09:47:15Z` (Cycle #590). Each entry includes the Lean 4 theo
   - Lean: `theorem main :     ∀ e : ℕ, ∀ x : Fin (e + 1) → ℕ, ∀ k : ℕ,       (∃ q : Fin (e + 1) → ℕ, q ≤ (fun i => 2 * x i) ∧         Win k (yesState (fun i => 2 * x i) q) ∧ Win k (noState (f`
   - **Open reduction steps remaining (2):** `mo-165093.R1.H1, mo-165093.R1.H2`
 
-## Domain: `spectral_matrix_operator_pde` (4507 enriched items)
+## Domain: `spectral_matrix_operator_pde` (4508 enriched items)
 
+- **`mo-168765`** (`known` / `proof`, 2026-12-10) — classify antiholomorphic involutions of projective space
+  - Repos: `matrix-logdet-means-resolvent-perron`, `odd-approximate-hadamard-lfunc`, `plucker-grassmannian-exterior-square-two-qubit-magic`, `projective-cayley-bacharach-ricci` | Detail: `enriched/problems/mo-168765.json`
+  - Lean: `theorem main :     (∀ (k : ℕ) (A : Matrix (Fin (2 * k + 1)) (Fin (2 * k + 1)) ℂ),       IsUnit A.det → (∃ lam : ℂ, lam ≠ 0 ∧ conjMat A * A = lam • 1) →       ProjConjEquiv A 1) ∧  `
 - **`mo-128471`** (`pending` / `proof`, 2026-12-10) — Mayer-Vietoris on Fibered Products
   - Repos: `differential-spectral-isoperimetric-geometry`, `spin-product-ising-spectral-law-frustration-collapse`, `affine-subspace-f4-spectral-c54`, `heisenberg-su3-ricci-curvature-chasms` | Detail: `enriched/problems/mo-128471.json`
   - Lean: `theorem main :     -- (1) Exactness of the fibered-product Mayer–Vietoris sequence     (∀ (R : CommRingStruct) (U X : Type) (cov : SubmersionCover R U X) (Ω : FormDegree R),       `
@@ -287,9 +290,6 @@ Updated `2026-12-10T09:47:15Z` (Cycle #590). Each entry includes the Lean 4 theo
 - **`mo-410843`** (`pending` / `disproof`, 2026-12-10) — Is a Banach space with a predual of arbitrary order necessarily reflexive?
   - Repos: `noncommutative-trace-operator-mean-geometry`, `qft-second-order-euler-parity-k4-prime5-nonppt-6d`, `ym-d4-wv16-shatters-1twelfth-banach-rgfp-qos-sym-univ`, `all-r-lorentz-kkt-hamming-turan` | Detail: `enriched/problems/mo-410843.json`
   - Lean: `theorem main :     ∀ (𝕜 : Type) [RCLike 𝕜] (X : Type u) [NormedAddCommGroup X] [NormedSpace 𝕜 X]       [CompleteSpace X],       (∀ n : ℕ, 1 ≤ n → HasPredualOfOrder 𝕜 n X) → IsRefle`
-- **`mo-330051`** (`pending` / `proof`, 2026-12-10) — Is every compact smooth Riemannian manifold bilipschitz equivalent to a finite simplicial complex?
-  - Repos: `coding-discrete-information-geometry`, `convex-body-affine-volume-geometry`, `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `exact-blundon-pedoe-brahmagupta-cayley-menger-simplex-geometry` | Detail: `enriched/problems/mo-330051.json`
-  - Lean: `theorem main :     ∀ {n : ℕ} (M : Type*) [EMetricSpace M]       [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold (𝓡 n) ∞ M]       [RiemannianBundle (fun x : M ↦ TangentSpace`
 
 ## Domain: `yang_mills_lattice_qft` (626 enriched items)
 

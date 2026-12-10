@@ -1,8 +1,43 @@
 {
-  "updated_utc": "2026-12-10T09:47:14Z",
-  "cycle": 590,
-  "count": 15441,
+  "updated_utc": "2026-12-10T10:15:58Z",
+  "cycle": 592,
+  "count": 15442,
   "items": [
+    {
+      "problem_id": "mo-168765",
+      "title": "classify antiholomorphic involutions of projective space",
+      "outcome": "known",
+      "polarity": "proof",
+      "created_at": "2026-12-10T09:57:29.539975+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75404",
+      "fields": [
+        "Group Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_168765",
+      "proofFile": "proofs/mo-168765.lean",
+      "lean_preview": "theorem main :\n    (∀ (k : ℕ) (A : Matrix (Fin (2 * k + 1)) (Fin (2 * k + 1)) ℂ),\n      IsUnit A.det → (∃ lam : ℂ, lam ≠ 0 ∧ conjMat A * A = lam • 1) →\n      ProjConjEquiv A 1) ∧\n    (∀ (k : ℕ),\n      (∀ (A : Matrix (Fin (2 * (k + 1))) (Fin (2 * (k + 1))) ℂ),\n        IsUnit A.det → (∃ lam : ℂ, lam ≠",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix"
+      ],
+      "matched_repos": [
+        "matrix-logdet-means-resolvent-perron",
+        "odd-approximate-hadamard-lfunc",
+        "plucker-grassmannian-exterior-square-two-qubit-magic",
+        "projective-cayley-bacharach-ricci",
+        "affine-subspace-even-quadratic",
+        "clifford-odd-spectral-localiser"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 102
+    },
     {
       "problem_id": "wp-cycle-double-cover-conjecture.R1.H2",
       "title": "Step H2 of Cycle double cover conjecture",
