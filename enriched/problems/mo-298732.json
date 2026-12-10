@@ -1,0 +1,37 @@
+{
+  "id": "mo-298732",
+  "title": "Several convex polytopes in a simplex; fix an extreme point for each; how many can be supported by a function monotonic on all line segments?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/298732",
+  "module": "OMAStatements.S_mo_298732",
+  "file": "statements/mo-298732.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-298732.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Sorry the title may be unclear. I do not know how to give it a good title.....\n\nLet $\\Delta$ be a probability simplex of $R^N$; i.e. set of all points $x$ such that $x\\geq0$ and $\\sum_{k=1}^Nx^k\\leq1$. \n\nLet $\\mathcal{F}$ be the set of all continuous functions $f:\\Delta\\rightarrow R$ satisfying the following properties:\n\n(a) $f(x)=f(y)$ implies that $f(x)=f(\\lambda x+(1-\\lambda)y)$ for all $\\lambda\\in(0,1)$.\n\n(b) $f(x)>f(y)$ implies that $f(x)>f(\\lambda x+(1-\\lambda)y)$ for all $\\lambda\\in(0,1)$.\n\n(c)There exists distinct $x,y\\in\\Delta$ such that $f(x)\\neq f(y)$.\n\n(i.e. I want $f$ to have thin and linear level curves. No two level curves intersect in $\\Delta$. Moreover, $f$ is monotone along every line segment in $\\Delta$) \n\nWe are given a collection $S$ of $M$ distinct pairs $(x,A)$, where for each pair $A$ is a convex polytope in $\\Delta$ and $x$ is an extreme point of $A$. Fix an integer $K\\leq M$. \n\nMy question is, what are the necessary and sufficient conditions such that (where $I$ is an indicator function)\n\n$\\max_{f\\in\\mathcal{F}}\\sum_{(x,A)\\in S}I(x\\in\\arg\\max_{x'\\in A}f(x'))=K$ ? \n\nThat is, when is it the case that among those $M$ pairs $(x,A)$, we can have at most $K$ …",
+  "lean": "theorem main :\n    (∀ (N : ℕ) (f : (Fin N → ℝ) → ℝ), InClassF f → ∀ t : ℝ,\n      Convex ℝ {x ∈ probSimplex N | t ≤ f x} ∧ Convex ℝ {x ∈ probSimplex N | f x ≤ t}) ∧\n    (∀ (N : ℕ) (c : Fin N → ℝ) (d : ℝ), (∃ i, c i ≠ 0) →\n      InClassF (fun x : Fin N → ℝ => (∑ i : Fin N, c i * x i) + d)) ∧\n    (∀ (N : ℕ) (f : (Fin N → ℝ) → ℝ), InClassF f →\n      ∀ (A : Set (Fin N → ℝ)), A ⊆ probSimplex N →\n      ∀ x u v : Fin N → ℝ, u ∈ A → v ∈ A →\n      ∀ lam : ℝ, 0 < lam → lam < 1 → x = lam • u + (1 - lam) • v →\n      (∀ y ∈ A, f y ≤ f x) → f u = f x ∧ f v = f x) ∧\n    (∀ (N : ℕ) (x₁ x₂ : Fin N → ℝ), x₁ ∈ probSimplex N → x₂ ∈ probSimplex N → x₁ ≠ x₂ →\n      (¬ ∃ f : (Fin N → ℝ) → ℝ, InClassF f ∧\n        IsStrictMaxOn f (segment ℝ x₁ x₂) x₁ ∧ IsStrictMaxOn f (segment ℝ x₁ x₂) x₂) ∧\n      (∃ f : (Fin N → ℝ) → ℝ, InClassF f ∧ IsStrictMaxOn f (segment ℝ x₁ x₂) x₁))",
+  "solution": {
+    "problem_id": "mo-298732",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239454",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T04:49:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:59:47Z"
+}

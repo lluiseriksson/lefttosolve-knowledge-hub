@@ -1,0 +1,36 @@
+{
+  "id": "mo-153474",
+  "title": "Comparing locally ringed spaces and presheaves on Aff",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/153474",
+  "module": "OMAStatements.S_mo_153474",
+  "file": "statements/mo-153474.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-153474.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Related question: [1] ring-valued points of locally ringed spaces\n\nThere is a natural functor from locally ringed spaces to presheaves on affine schemes:\n$$ \\begin{aligned} F \\colon \\text{LRS} &\\to \\text{Psh}(\\text{Aff}) \\\\\nX &\\mapsto X(\\_) \\end{aligned} $$\n\nAs Martin showed in [1], this functor is not full. He asks whether it is also not faithful.\n\nI want to pose two related questions.\n\n Q1 Is there a non-scheme locally ringed space $X$, such that $X(\\_)$ is representable by a scheme? (In other words, are there an LRS $X$, and a scheme $Y$, such that $X \\not\\cong Y$, but $F(X) \\cong F(Y)$.?)\n\n Q2 Is the functor $F$ essentially surjective? (In other words, are all presheaves $\\mathcal{F}$ in $\\text{Psh}(\\text{Aff})$ “representable” by locally ringed spaces?)\n\nMy gut feeling is that the answer to Q1 is “yes” and the answer to Q2 is “no”. I do not really have a good feeling where to look for an answer (but the Christmas break brought me a severe cold, which might keep me from seeing trivial (counter)examples).",
+  "lean": "theorem main :\n    (∃ (X : LocallyRingedSpace.{u}) (Y : Scheme.{u}),\n      (∀ Z : Scheme.{u}, ¬ Nonempty (X ≅ Scheme.forgetToLocallyRingedSpace.obj Z)) ∧\n      Nonempty (affinePoints.obj X ≅\n        affinePoints.obj (Scheme.forgetToLocallyRingedSpace.obj Y))) ∧\n    ¬ affinePoints.{u}.EssSurj",
+  "solution": {
+    "problem_id": "mo-153474",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239457",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T04:49:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:59:49Z"
+}

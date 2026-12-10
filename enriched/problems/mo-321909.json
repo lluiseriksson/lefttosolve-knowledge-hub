@@ -1,0 +1,36 @@
+{
+  "id": "mo-321909",
+  "title": "Extending monads along dense functors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/321909",
+  "module": "OMAStatements.S_mo_321909",
+  "file": "statements/mo-321909.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321909.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $j: \\mathsf A \\to \\mathsf B$ be a fully faithful and dense functor where $\\mathsf A$ is a small category and $\\mathsf B$ is cocomplete. Let $(T, \\eta, \\mu)$ be a monad over $\\mathsf A$.\n$\\require{AMScd}$\n\\begin{CD}\n \\mathsf A @>T>> \\mathsf A\\\\\n @V j V V @VV j V\\\\\n \\mathsf B @>>\\text{lan}_j(jT)> \\mathsf B\n\\end{CD}\n\n Is it possible to equip $\\text{lan}_j(jT)$ with a monad structure?\n\nProp. 1 When $\\text{lan}_j(jT)$ preserve itself, the answer is yes. Moreover, if the monad $T$ is idempotent, so is $\\text{lan}_j(jT)$.\n\nSketch of Proof. The map $\\text{lan}_j(j \\circ \\_): \\text{End}(\\mathsf A) \\to \\text{End}(\\mathsf B)$ is strong monoidal on the full subcategory spanned by the monad $T$ and $1_{\\mathsf A}$. Indeed $\\text{lan}_j(jT^2) \\cong \\text{lan}_j(jT)^2,$ because $$\\text{lan}_j(jT^2) \\cong \\text{lan}_j(\\text{lan}_j(jT)jT) \\cong \\text{lan}_j(jT) \\circ \\text{lan}_j(jT) = \\text{lan}_j(jT)^2. $$\n\n(Observe that part of the functoriality is due to the fact that $j$ is dense). In particular, it maps monoid object to monoid objects.\n\nCor. 2 When $j$ is the Yoneda embedding, $\\text{lan}_j(jT)$ admits a monad structure.\n\nProof. By the universal property of the presheaf construction, …",
+  "lean": "theorem main :\n    ∃ (A : Type) (catA : SmallCategory A),\n      letI := catA\n      HasColimits (Set (Fin 4)) ∧\n        ∃ (j : A ⥤ Set (Fin 4)) (T : Monad A)\n          (L : Set (Fin 4) ⥤ Set (Fin 4)) (α : T.toFunctor ⋙ j ⟶ j ⋙ L),\n          Nonempty j.FullyFaithful ∧ j.IsDense ∧ L.IsLeftKanExtension α ∧\n            ¬ ∃ S : Monad (Set (Fin 4)), Nonempty (S.toFunctor ≅ L)",
+  "solution": {
+    "problem_id": "mo-321909",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239549",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-10T04:53:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:00:28Z"
+}

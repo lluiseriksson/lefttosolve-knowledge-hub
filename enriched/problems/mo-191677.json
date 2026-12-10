@@ -1,0 +1,36 @@
+{
+  "id": "mo-191677",
+  "title": "Retractions of Yoneda are reflectors, i.e., left adjoints?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/191677",
+  "module": "OMAStatements.S_mo_191677",
+  "file": "statements/mo-191677.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-191677.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background\n\nIt is fairly well known that if a full subcategory $i: C \\hookrightarrow D$ has a left adjoint $F: D \\to C$, then the canonical counit $F i(c) \\to c$ is an isomorphism. (A classical example is the sheafification $a: \\textbf{Set}^{C^{op}} \\to Sh(C, J)$ for a Grothendieck site, left adjoint to the inclusion of sheaves into presheaves.) Thus left adjoints $F$ are \"retractions\" of full inclusions $i$, in the good categorical sense that $F i$ is, not equal necessarily, but naturally isomorphic to the identity functor $1_C$ on $C$, canonically so via the counit. \n\nThis applies in particular to the Yoneda embedding of a locally small category $y_C: C \\to \\textbf{Set}^{C^{op}}$, which is of course a full embedding. Having such a left adjoint is a strong cocompleteness condition on $C$; this notion of was introduced by Street and Walters and is called total cocompleteness. Most of the good categories of structures on sets arising in practice are totally cocomplete, or just total for short; these include categories of algebras of monads on $\\textbf{Set}$, categories that are topological over $\\textbf{Set}$, locally presentable categories, and more. The notion also makes sense in …",
+  "lean": "theorem main :\n    ∃ s : (Typeᵒᵖ ⥤ Type) ⥤ Type,\n      Nonempty ((yoneda : Type ⥤ Typeᵒᵖ ⥤ Type) ⋙ s ≅ 𝟭 Type) ∧\n      ¬ Nonempty (s ⊣ (yoneda : Type ⥤ Typeᵒᵖ ⥤ Type))",
+  "solution": {
+    "problem_id": "mo-191677",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239516",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T04:49:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:00:30Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-216035",
+  "title": "Unibranch partial normalization",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/216035",
+  "module": "OMAStatements.S_mo_216035",
+  "file": "statements/mo-216035.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-216035.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a paper I recently read something about the \"unibranch partial normalization\" of a curve. \n\nSay, $R$ is a local integral domain with maximal ideal $\\mathfrak{m}$ and fraction field $K$. Is it possible to find a minimal ring $R^u$ between $R$ and its normalization $R'$ in $K$ such that all localizations of $R^u$ in the maximal ideals lying above $\\mathfrak{m}$ are unibranch? Clearly, $R'$ itself satisfies all properties except for being minimal with respect to being unibranch \"above\" $\\mathfrak{m}$.\n\nI guess this is not what is considered to be the unibranch partial normalization in the paper above but I would still like to know if this is possible. One point I find interesting is the following: In general, if $R$ is noetherian, the normalization $R'$ is not noetherian. But is perhaps $R^u$ noetherian if $R$ is noetherian?",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] [IsDomain R] [IsLocalRing R],\n      ∃ S : Subalgebra R (FractionRing R),\n        IsUnibranchAbove R S ∧\n        ∀ T : Subalgebra R (FractionRing R), IsUnibranchAbove R T → T ≤ S → T = S",
+  "solution": {
+    "problem_id": "mo-216035",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/25149#proofs/mo-216035.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T10:50:47.406949+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:00:21Z"
+}

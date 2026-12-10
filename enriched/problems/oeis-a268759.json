@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a268759",
+  "title": "A268759: Triangle T(n,k) read by rows: T(n,k) = (1/4)*(1 + k)*(2 + k)*(k - n)*(1 + k - n).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A268759",
+  "module": "OMAStatements.S_oeis_a268759",
+  "file": "statements/oeis-a268759.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a268759.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Notice that a(n) = T(n,k) is always a multiple of the triangular numbers, up to an offset. Conjecture: the triangle tabulating matrix elements <n(n+1)/2+k+1|J1^p|n(n+1)/2+k+p+1> is determined entirely by the coefficients: binomial(n,p) (cf. A094053). Various sequences along the diagonals of matrix J1^p lead to other numbers with geometric interpretations (Cf. A000567, A100165).",
+  "lean": "theorem main : ∀ n k p : ℕ, k ≤ n →\n    outerEntry n k p =\n      (p.factorial : ℝ) / 2 ^ p *\n        Real.sqrt (((k + p).choose p : ℝ) * ((n - k).choose p : ℝ))",
+  "solution": {
+    "problem_id": "oeis-a268759",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237210",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-09T23:00:48.30038+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:00:06Z"
+}

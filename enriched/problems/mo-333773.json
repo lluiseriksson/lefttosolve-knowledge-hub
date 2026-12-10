@@ -1,0 +1,37 @@
+{
+  "id": "mo-333773",
+  "title": "Pointwise stabilizer of an apartment of the Bruhat-Tits building of $\\mathrm{SL}_n(\\mathbb{Q}_p)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/333773",
+  "module": "OMAStatements.S_mo_333773",
+  "file": "statements/mo-333773.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-333773.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Denote by $X$ the Bruhat-Tits building of $\\mathrm{SL}_n(\\mathbb{Q}_p)$. Let $\\Sigma$ be the fundamental apartment of $X$. Let $\\Gamma=\\mathrm{SL}_n(\\mathbb{Z}[\\frac{1}{p}])$.\n\nWe can prove that the pointwise stabilizer $\\Gamma_\\Sigma$ of $\\Sigma$ in $\\Gamma$ is finite. In fact, $\\Gamma_\\Sigma$ is the set of diagonal matrices with entries in $\\mathbb Z_p\\cap \\mathbb{Z}[\\frac{1}{p}]=\\mathbb Z$, where $\\mathbb{Z}_p$ are the $p$-adic integers. Therefore $\\Gamma_\\Sigma$ is isomorphic to $(\\mathbb{Z}/2)^n$. \n\nMy question is. Is the pointwise stabilizer of any apartment of $X$ in $\\Gamma$ finite?\n\nSince $\\Gamma$ acts chamber transitively on $X$, it is enough to prove that the stabilizer of an apartment, containing the fundamental chamber, is finite. In this case $\\Gamma_\\Sigma$ is a subgroup of $\\mathrm{SL}_n(\\mathbb{Z})$ since the stabilizer in $\\Gamma$ of the fundamental chamber is contained in $\\mathrm{SL}_n(\\mathbb{Z})$. Moreover, $\\Gamma_\\Sigma$ is abelian since it is subconjugated to the abelian subgroup of diagonal matrices of $\\mathrm{SL}_n(\\mathbb{Q}_p)$. It is the most I can simplify the problem. I hope I am not too far from the answer.",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (n : ℕ), 2 ≤ n →\n      ∀ (v : Module.Basis (Fin n) ℚ_[p] (Fin n → ℚ_[p])),\n        (apartmentStabilizer p n v).Finite",
+  "solution": {
+    "problem_id": "mo-333773",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19287#proofs/mo-333773.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:18:11.750609+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:00:25Z"
+}

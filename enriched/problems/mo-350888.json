@@ -1,0 +1,36 @@
+{
+  "id": "mo-350888",
+  "title": "Rational functions and power series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/350888",
+  "module": "OMAStatements.S_mo_350888",
+  "file": "statements/mo-350888.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350888.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P(z)/Q(z)$ be a rational function ($\\mathbf{C}$ coefficients) and assume that its Taylor series $\\alpha(z)=\\sum_{n\\geq 0} a_n z^n$ around $z=0$ has radius of convergence $1$. Consider the power series $|\\alpha|(z)=\\sum_{n\\geq 0}|a_n|z^n$, which also has radius of convergence $1$. Is $|\\alpha|(z)$ a rational function?",
+  "lean": "theorem main :\n    ∀ a : ℕ → ℂ,\n      IsRationalPowerSeries a →\n      (FormalMultilinearSeries.ofScalars ℂ a).radius = 1 →\n      IsRationalPowerSeries (fun n => (‖a n‖ : ℂ))",
+  "solution": {
+    "problem_id": "mo-350888",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19291#proofs/mo-350888.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:18:16.538001+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:59:44Z"
+}

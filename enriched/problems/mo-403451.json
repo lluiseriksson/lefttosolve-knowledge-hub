@@ -1,0 +1,36 @@
+{
+  "id": "mo-403451",
+  "title": "Extension of morphism in local fields of positive characterisic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/403451",
+  "module": "OMAStatements.S_mo_403451",
+  "file": "statements/mo-403451.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403451.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider $\\theta:\\mathbb F_q(T)\\mapsto\\mathbb F_q(T)$ defined by $\\theta(Q)=Q(T^q)$. It is a morphism of fields. Let $P$ be an irreducible polynomial of $\\mathbb F_q[T]$. Then, $\\theta$ can be uniquely extended to $\\mathbb F_q(T)_P$ by continuity (denote it $\\theta$ again), where $\\mathbb F_q(T)_P$ is the completion of $\\mathbb F_q(T)$ for the topology induced by the $P$-valuation . It is a morphism of fields yet and for every $x\\in K_P$, one has $\\theta(x)=x^q$.\nMy question: can $\\theta$ be extended continuously to $\\Omega_P$, the topological closure of an algebraic closure $\\overline{K_P}$ of $K_p$ such that $\\theta$ is a morphism of fields in $\\overline{K_P}$ and $\\theta(x)=x^q$ for any element $x\\in\\overline{K_P}$?",
+  "lean": "theorem main : ∀\n    (k : Type*) [Field k] [Fintype k]\n    (P : Polynomial k) (hP : Irreducible P)\n    (K : Type*) [NormedField K] [CompleteSpace K]\n    (j : RatFunc k →+* K) (hdense : DenseRange (fun x : RatFunc k => j x))\n    (hsmall : ‖j (algebraMap (Polynomial k) (RatFunc k) P)‖ < 1)\n    (hunit : ∀ a : Polynomial k, (¬ P ∣ a) →\n      ‖j (algebraMap (Polynomial k) (RatFunc k) a)‖ = 1)\n    (L : Type*) [NormedField L] [Algebra K L] [IsAlgClosure K L]\n    (hext : ∀ x : K, ‖algebraMap K L x‖ = ‖x‖)\n    (θ : K →+* K) (hθ : ∀ x : K, θ x = x ^ Fintype.card k),\n    let ι : L → UniformSpace.Completion L := fun z => (z : UniformSpace.Completion L)\n    ∃ g : UniformSpace.Completion L → UniformSpace.Completion L,\n      Continuous g ∧\n      (∀ x : K, g (ι (algebraMap K L x)) = ι (algebraMap K L (θ x))) ∧\n      ∃ s : L →+* L, (∀ z : L, s z = z ^ Fintype.card k) ∧\n        ∀ z : L, g (ι z) = ι (s z)",
+  "solution": {
+    "problem_id": "mo-403451",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239536",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T04:49:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:59:50Z"
+}

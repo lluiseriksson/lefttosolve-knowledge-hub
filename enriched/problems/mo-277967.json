@@ -1,0 +1,36 @@
+{
+  "id": "mo-277967",
+  "title": "Delaying the first zero of a trigonometric series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/277967",
+  "module": "OMAStatements.S_mo_277967",
+  "file": "statements/mo-277967.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277967.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $a_1,\\ldots,a_n \\in [0,1], \\omega_1,\\ldots,\\omega_n \\in (0,+\\infty)$, and define, for every $t \\ge 0$,\n$$\nf(t) := \\sum_{i = 1}^n a_i \\sin(\\omega_i t).\n$$\nI'm interested in trying to optimize the coefficients of this function so that the first non-trivial zero is as large as possible. I want to know how this \"optimal delay\" for the first zero scales with $n$. More precisely, define the first time $T = T(a_1,\\ldots,a_n, \\omega_1,\\ldots,\\omega_n) > 0$ such that $f(T) = 0$, and\n$$\nZ_n := \\sup T(a_1,\\ldots,a_n, \\omega_1,\\ldots,\\omega_n),\n$$\nwhere the sup ranges over all $a_1,\\ldots,a_n \\in [0,1], \\omega_1,\\ldots,\\omega_n \\in (0,+\\infty)$ with the additional normalization constraint that $a_1 = \\omega_1 = 1$. \n\nQuestion: What is the rough asymptotic behavior of $Z_n$ as $n$ tends to infinity? E.g., can we find an upper bound which is a power of $n$?\n\nThe question can be visualized as concerning the first time when the composition of rotating parts that all start in the horizontal position and move counterclockwise stops being above the horizontal axis. \n\nAn easy lower bound of the form $Z_n \\ge cn$ can be obtained by choosing $a_2,\\ldots,a_n = 1$ and $\\omega_2,\\ldots,\\omega_n \\simeq …",
+  "lean": "theorem main : ∃ C p : ℝ, 0 < C ∧\n    ∀ n : ℕ, ∀ a ω : Fin (n + 1) → ℝ, Normalized a ω →\n      ∃ t : ℝ, 0 < t ∧ t ≤ C * ((n + 1 : ℕ) : ℝ) ^ p ∧ sineSum a ω t = 0",
+  "solution": {
+    "problem_id": "mo-277967",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142596",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T22:54:04.1875+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:00:13Z"
+}

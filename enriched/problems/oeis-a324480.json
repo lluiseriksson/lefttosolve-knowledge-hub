@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a324480",
+  "title": "A324480: Consider the numbers on the x-axis in the spiral shown in A274641; a(n) is the distance from n to the origin, or -1 if n never app",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A324480",
+  "module": "OMAStatements.S_oeis_a324480",
+  "file": "statements/oeis-a324480.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a324480.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is conjectured that every nonnegative number appears on the x-axis exactly once.",
+  "lean": "theorem main : ∀ m : ℕ, ∃! x : ℤ, ∃ k : ℕ, pos k = (x, 0) ∧ val k = m",
+  "solution": {
+    "problem_id": "oeis-a324480",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239535",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T04:49:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:00:32Z"
+}

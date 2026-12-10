@@ -1,0 +1,37 @@
+{
+  "id": "mo-16533",
+  "title": "Slicing the fibres of a meromorphic function with the zero set of a section of an ample line bundle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/16533",
+  "module": "OMAStatements.S_mo_16533",
+  "file": "statements/mo-16533.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-16533.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm going through a proof of a vanishing theorem by Sommese ($H^{p,q}(X,L) = 0$ for $p+q > n+k$ if $L$ is $k$-ample) and have hit the following brick wall:\n\nI've got a complex projective manifold $X$, a meromorphic map $f : X \\to \\mathbb P^n$ and an ample line bundle $L$ over $X$. I want to show that for any big multiple $mL$ there is a global section $\\sigma$ of $mL$ which is not identically zero on any $f^{-1}(y)$ for $y \\in f(X \\setminus (\\text{singularities of f}))$. Basically we're proving this vanishing theorem by induction on $k$ and such a section gives the induction step.\n\nNow, for any fixed $y$ we let $Z$ be the closure of an irreducible component of $f^{-1}(y)$ and find an $N_0$ such that\n\n$$0 \\to H^0(X, \\mathcal I_Z \\otimes mL) \\to H^0(X, mL) \\to H^0(Z, mL|_Z) \\to 0$$\n\nis exact for all $m \\geq N_0$, which gives us what we want. The problem is that this $N_0$ depends on $y$.\n\nSommese says in his book that we get around this by invoking the Hilbert scheme on $\\mathbb P^n$ and a result by Grothendieck. He also gives a reference to an article by Hironaka where this result is proved. Both methods are very general and make heavy use of schemes, which I don't know well enough …",
+  "lean": "theorem main : ∃ N : ℕ, ∀ m : ℕ, N ≤ m → ∃ p : Polynomial ℂ,\n    p.natDegree ≤ m ∧ (∀ z : ℂ, p.eval z ≠ 0) ∧ p.coeff m ≠ 0",
+  "solution": {
+    "problem_id": "mo-16533",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237212",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T23:00:48.848811+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:00:04Z"
+}

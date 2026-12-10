@@ -1,0 +1,53 @@
+{
+  "id": "opg-multicolour-erdos-hajnal-conjecture",
+  "title": "Multicolour Erdős--Hajnal Conjecture",
+  "source": "Open Problem Garden",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 78,
+  "fame": 69,
+  "points": 102,
+  "ref": "https://www.openproblemgarden.org/op/multicolour_erdos_hajnal_conjecture",
+  "module": "OMAStatements.S_opg_multicolour_erdos_hajnal_conjecture",
+  "file": "statements/opg-multicolour-erdos-hajnal-conjecture.lean",
+  "line": 0,
+  "proofFile": "proofs/opg-multicolour-erdos-hajnal-conjecture.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main : ∀ (k m : ℕ) (χ : Sym2 (Fin k) → Fin m), 2 ≤ k → 2 ≤ m →\n    ∃ ε : ℝ, 0 < ε ∧ ∀ (n : ℕ) (col : Sym2 (Fin n) → Fin m),\n      (∃ f : Fin k → Fin n, Function.Injective f ∧\n        ∀ a b : Fin k, a ≠ b → col s(f a, f b) = χ s(a, b)) ∨\n      (∃ S : Finset (Fin n), (n : ℝ) ^ ε ≤ (S.card : ℝ) ∧ (colorsOn col S).card ≤ m - 1)",
+  "solution": {
+    "problem_id": "opg-multicolour-erdos-hajnal-conjecture",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239544",
+    "points": 102,
+    "contributors": null,
+    "created_at": "2026-12-10T04:53:39.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "opg-multicolour-erdos-hajnal-conjecture.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 51,
+      "statement_preview": "(∀ (k m : ℕ) (χ : Sym2 (Fin k) → Fin m), 2 ≤ k → 2 ≤ m →\n    ∃ t : ℕ, 0 < t ∧ ∀ (n : ℕ) (col : Sym2 (Fin n) → Fin m),\n      (∃ f : Fin k → Fin n, Function.Injective f ∧\n        ∀ a b : Fin k, a ≠ b → col s(f a, f b) = χ s(a, b)) ∨\n      (∃ "
+    },
+    {
+      "id": "opg-multicolour-erdos-hajnal-conjecture.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 51,
+      "statement_preview": "∀ (k m : ℕ) (χ : Sym2 (Fin k) → Fin m), 2 ≤ k → 2 ≤ m →\n    ∃ t : ℕ, 0 < t ∧ ∀ (n : ℕ) (col : Sym2 (Fin n) → Fin m),\n      (∃ f : Fin k → Fin n, Function.Injective f ∧\n        ∀ a b : Fin k, a ≠ b → col s(f a, f b) = χ s(a, b)) ∨\n      (∃ S"
+    }
+  ],
+  "enriched_utc": "2026-12-10T04:59:37Z"
+}

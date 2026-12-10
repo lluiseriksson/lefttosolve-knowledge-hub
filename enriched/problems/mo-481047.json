@@ -1,0 +1,36 @@
+{
+  "id": "mo-481047",
+  "title": "Show there is no positive r.v. $U$ such that $\\frac{1}{2} = \\frac{\\mathbb{E}[U^k 1_{U \\ge (k+1)/2 }]}{\\mathbb{E}[U^k]}, \\, \\forall k \\in \\mathbb{N}_0$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/481047",
+  "module": "OMAStatements.S_mo_481047",
+  "file": "statements/mo-481047.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481047.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $U$ be a non-negative random variable such that for all $k \\in \\mathbb{N}_0$\n\\begin{align}\n\\frac{1}{2} = \\frac{\\mathbb{E}[U^k 1_{U \\ge \\frac{k+1}{2} }]}{\\mathbb{E}[U^k]}. \n\\end{align}\nIn the above, we use the convention that $0^0=1$. We also assume that $U$ has all finite moments for the problem to be well-defined.\n\nQuestion Can we show that there exists no random variable $U$ such that the above is true?\n\nMy first attempt was to study the limit:\n\\begin{align}\n\\lim_{k \\to \\infty} \\frac{\\mathbb{E}[U^k 1_{U \\ge \\frac{k+1}{2} }]}{\\mathbb{E}[U^k]},\n\\end{align}\nand show that there is no $U$ such that this limit is equal to $1/2$. However, it turns out that the gamma random variable with parameters $(1,1)$ satisfies this. So one cannot just consider large $k$ values the small $k$ values also have to play a role.\n\nMy second approach was to considered an approach of writing $\\frac{1}{2} \\mathbb{E}[U^k] = \\mathbb{E}[U^k 1_{U \\ge \\frac{k+1}{2} }]$ . I was hoping to transform this equality to a different domain. For example, by using $z$-transform move it to 'frequency' domain. However, that didn't really work due to technical issue with domain of convergence of $z$-transform.\n\nThis is …",
+  "lean": "theorem main :\n    ¬ ∃ (Ω : Type) (_ : MeasurableSpace Ω) (μ : Measure Ω),\n      IsProbabilityMeasure μ ∧\n      ∃ U : Ω → ℝ, Measurable U ∧ (∀ ω, 0 ≤ U ω) ∧\n        (∀ k : ℕ, Integrable (fun ω => U ω ^ k) μ) ∧\n        (∀ k : ℕ,\n          (∫ ω, U ω ^ k * (if ((k : ℝ) + 1) / 2 ≤ U ω then 1 else 0) ∂μ) /\n            (∫ ω, U ω ^ k ∂μ) = 1 / 2)",
+  "solution": {
+    "problem_id": "mo-481047",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237257",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-09T23:00:47.893849+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:00:11Z"
+}

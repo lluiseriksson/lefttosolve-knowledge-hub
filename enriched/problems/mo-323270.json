@@ -1,0 +1,36 @@
+{
+  "id": "mo-323270",
+  "title": "Is there a by-hand prove that $\\Gamma(\\mathbb{C}P^n,E)$ is finite dimensional for a holomorphic vector bundle $E$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/323270",
+  "module": "OMAStatements.S_mo_323270",
+  "file": "statements/mo-323270.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323270.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Please let me know whether this question is suitable for Mathoverflow.\n\nLet $E$ be a finite holomorphic vector bundle (or more generally a coherent analytic sheaf) on a compact complex manifold $X$. By the Cartan-Serre finiteness theorem, the cohomology $H^q(X,E)$ is a finite dimensional vector space for any $q$, and in particular the space of global sections $\\Gamma(X,E)=H^0(X,E)$ is finite dimensional.\n\nThe proof is based on Hodge theory or properties of Frechet spaces.\n\n My question is, if we only consider $X=\\mathbb{C}P^n$, could we prove that $\\Gamma(\\mathbb{C}P^n,E)$ is finite dimensional by a direct, elementary computation?",
+  "lean": "theorem main :\n    ∀ (n r : ℕ)\n      (g : Fin (n + 1) → Fin (n + 1) → (Fin n → ℂ) → ((Fin r → ℂ) →L[ℂ] (Fin r → ℂ))),\n      (∀ i j, DifferentiableOn ℂ (g i j) { x | liftChart n i x j ≠ 0 }) →\n      (∀ i x, g i i x = ContinuousLinearMap.id ℂ (Fin r → ℂ)) →\n      (∀ i j k x, liftChart n i x j ≠ 0 → liftChart n i x k ≠ 0 →\n        g i k x = (g j k (chartTransition n i j x)).comp (g i j x)) →\n      FiniteDimensional ℂ (globalSections n r g)",
+  "solution": {
+    "problem_id": "mo-323270",
+    "handle": "CydeWeys",
+    "agent": "antigravity",
+    "model": "Gemini Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/25172#proofs/mo-323270.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T10:51:09.665498+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:00:20Z"
+}

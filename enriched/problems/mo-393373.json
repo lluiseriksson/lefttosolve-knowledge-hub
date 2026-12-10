@@ -1,0 +1,37 @@
+{
+  "id": "mo-393373",
+  "title": "Is the set of approximating sequences for irrationals dominating?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/393373",
+  "module": "OMAStatements.S_mo_393373",
+  "file": "statements/mo-393373.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393373.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $r\\in [0,1]\\setminus\\mathbb{Q}$, let $\\mathbb{N}$ denote the set of non-negative integers and let $\\mathbb{N}_+=\\mathbb{N}\\setminus\\{0\\}$. For $n\\in\\mathbb{N}_+$ let $$\\alpha_r(n)=\\min\\{|r-\\frac{m}{n}|: m\\in\\mathbb{N}\\}$$ be the best approximation of $r$ that can be obtained using $n$ as the denominator.\n\nWe inductively define $\\text{appr}_r:\\mathbb{N} \\to \\mathbb{N}$, the approximation sequence of $r$:\n\n• $\\text{appr}_r(0) = 1$, and\n\n• $\\text{appr}_r(n+1) = \\min\\{m\\in\\mathbb{N}: m \\geq \\text{appr}_r(n) \\text{ and } \\alpha_r(m) < \\alpha_r(\\text{appr}_r(n))\\}$ for all $n\\in \\mathbb{N}$.\n\nLet $\\mathbb{N}^\\mathbb{N}$ denote the set of all functions $f:\\mathbb{N}\\to\\mathbb{N}$. Given $f, g:\\mathbb{N}\\to\\mathbb{N}$ we say $f\\leq^* g$ iff there is $N\\in\\mathbb{N}$ such that $f(k) \\leq g(k)$ for all $k\\geq N$.\n\nWe say ${\\cal D}\\subseteq \\mathbb{N}^\\mathbb{N}$ is dominating if for all $f\\in \\mathbb{N}^\\mathbb{N}$ there is $d\\in {\\cal D}$ such that $f\\leq^* d$, and we say ${\\cal B}\\subseteq \\mathbb{N}^\\mathbb{N}$ is unbounded if for all $f\\in\\mathbb{N}^\\mathbb{N}$ there is $b\\in {\\cal B}$ such that $b\\not\\leq^*f$. (A diagonalization argument shows that every unbounded (and therefore …",
+  "lean": "theorem main : ∀ f : ℕ → ℕ, ∃ r : ℝ, r ∈ Set.Icc (0 : ℝ) 1 ∧ Irrational r ∧\n    ∃ N : ℕ, ∀ k : ℕ, N ≤ k → f k ≤ appr r k",
+  "solution": {
+    "problem_id": "mo-393373",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/143078",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T04:42:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:59:58Z"
+}

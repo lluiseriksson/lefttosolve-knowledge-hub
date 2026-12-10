@@ -1,0 +1,36 @@
+{
+  "id": "mo-212470",
+  "title": "Are functions whose partial derivatives are simple functions dense in $W^{1,\\infty}$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/212470",
+  "module": "OMAStatements.S_mo_212470",
+  "file": "statements/mo-212470.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-212470.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a 2D domain, are the functions whose partial derivatives are simple functions dense in $W^{1,\\infty}$ ?",
+  "lean": "theorem main : ∀ (u : EuclideanSpace ℝ (Fin 2) → ℝ), ContDiff ℝ 2 u →\n    ∀ (Ω : Set (EuclideanSpace ℝ (Fin 2))), Bornology.IsBounded Ω → ∀ (ε : ℝ), 0 < ε →\n    ∃ v : EuclideanSpace ℝ (Fin 2) → ℝ,\n      (∃ K : NNReal, LipschitzWith K v) ∧\n      (∃ S : Finset (EuclideanSpace ℝ (Fin 2) →L[ℝ] ℝ),\n        ∀ᵐ p : EuclideanSpace ℝ (Fin 2), DifferentiableAt ℝ v p ∧ fderiv ℝ v p ∈ S) ∧\n      (∀ p ∈ Ω, |v p - u p| ≤ ε) ∧\n      (∀ᵐ p : EuclideanSpace ℝ (Fin 2), p ∈ Ω → ‖fderiv ℝ v p - fderiv ℝ u p‖ ≤ ε)",
+  "solution": {
+    "problem_id": "mo-212470",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234619",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T12:38:09.715845+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:00:18Z"
+}

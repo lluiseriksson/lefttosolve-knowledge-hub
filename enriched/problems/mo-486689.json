@@ -1,0 +1,37 @@
+{
+  "id": "mo-486689",
+  "title": "Abelian category containing both vector spaces and profinite vector spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/486689",
+  "module": "OMAStatements.S_mo_486689",
+  "file": "statements/mo-486689.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-486689.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field. Consider the following categories:\n\n• $A$: The category of finite-dimensional $k$-vector spaces.\n\n• $B$: The category of all $k$-vector spaces.\n\n• $C$: The category of profinite $k$-vector spaces.\n\nHere, $A = B \\cap C$, and $A$ is self-dual under the duality functor $\\text{Hom}_k(-, k)$. Furthermore, since every $k$-vector space can be expressed as a union of finite-dimensional $k$-vector spaces, $C$ is equivalent to the category of ind-finite $k$-vector spaces. Therefore, $B$ and $C$ are dual to each other, as noted in the following question:\n\nDuality and compactness for pro vector spaces\n\nQuestion: Does there exist an abelian category $D$ that simultaneously contains both $B$ and $C$ as full subcategories and is self-dual?\n\nHere are two related situations.\n\n• Topological abelian groups (assuming local compactness and Hausdorff conditions):\n\n• $A$: The category of finite abelian groups.\n\n• $B$: The category of compact abelian groups.\n\n• $C$: The category of discrete abelian groups.\n\n• $D$: The category of locally compact abelian groups.\n\nThen Pontryagin duality makes $A$ and $D$ self-dual, and $B$ and $C$ dual to each other.\n\n• Group schemes over a field …",
+  "lean": "theorem main : ∀ (k : Type u) [Field k],\n    ∃ (D : Type (u + 1)) (cat : Category.{u} D),\n      letI := cat\n      Nonempty (Abelian D) ∧ Nonempty (D ≌ Dᵒᵖ) ∧\n        ∃ (iB : ModuleCat.{u} k ⥤ D) (iC : ProfiniteVect k ⥤ D),\n          Nonempty iB.FullyFaithful ∧ Nonempty iC.FullyFaithful ∧\n          Nonempty ((ModuleCat.isFG.{u} k).ι ⋙ iB ≅ finiteToProfinite k ⋙ iC) ∧\n          ∀ X : D, (iB.essImage X ∧ iC.essImage X) ↔\n            ((ModuleCat.isFG.{u} k).ι ⋙ iB).essImage X",
+  "solution": {
+    "problem_id": "mo-486689",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239525",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T04:49:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:59:52Z"
+}

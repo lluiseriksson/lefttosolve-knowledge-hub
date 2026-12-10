@@ -1,0 +1,36 @@
+{
+  "id": "mo-479793",
+  "title": "Quasi-abelian categories and vector spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/479793",
+  "module": "OMAStatements.S_mo_479793",
+  "file": "statements/mo-479793.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-479793.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be an Artinian, Quillen exact, $\\mathbb C$-linear, essentially small category with finite-dimensional $\\operatorname{Hom}$'s.\nDoes $C$ admit an exact, faithful functor to $\\operatorname{Vect}_{\\mathbb C}^\\text{f.d.}$?\n\nIs anything of this sort known for quasi-abelian $C$? For example, for the ones arising in the context of Bridgeland stability?\n\nFor Abelian $C$, the positive answer is well-known.\n\nThis question is closely related to the one I've asked previously.\nHowever, I'd prefer to leave them as the separate ones: this one is short and abstract, — and the another is about some very concrete situation (torsion pair).",
+  "lean": "theorem main :\n    ∀ (C : Type 1) [Category.{0} C] [Preadditive C] [HasZeroObject C]\n      [HasBinaryBiproducts C] [Linear ℂ C] [EssentiallySmall.{0} C]\n      (E : QuillenExactStructure C),\n      (∀ X : C, IsArtinianObject X) →\n      (∀ X Y : C, Module.Finite ℂ (X ⟶ Y)) →\n      ∃ (F : C ⥤ FGModuleCat.{0} ℂ) (_ : F.PreservesZeroMorphisms),\n        F.Faithful ∧ ∀ S ∈ E.conflations, (S.map F).ShortExact",
+  "solution": {
+    "problem_id": "mo-479793",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19310#proofs/mo-479793.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T08:18:46.51659+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:00:23Z"
+}
