@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1907.01667",
+  "title": "Simplicial complexity of surface groups and systolic area",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1907.01667",
+  "module": "OMAStatements.S_arxiv_1907_01667",
+  "file": "statements/arxiv-1907.01667.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1907.01667.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The general stability problem, both for simplicial complexity and for systolic area, remains open.\n\nThe simplicial complexity is an invariant for finitely presentable groups that was recently introduced by Babenko, Balacheff and Bulteau to study systolic area. The simplicial complexity $κ(G)$ was proved to be a good approximation of the systolic area $σ(G)$ for large values of $κ(G)$. In this paper we compute the simplicial complexity of all surface groups (both in the orientable and in the non-orientable case). This settles a problem raised by Babenko, Balacheff and Bulteau. We also prove that $κ(G\\ast \\mathbb{Z})=κ(G)$ for any surface group $G$. This provides the first partial evidence in favor of the conjecture of the stability of the simplicial complexity under free product with free groups. The general stability problem, both for simplicial complexity and for systolic area, remains open.",
+  "lean": "theorem main : ∀ (V : Type*) [DecidableEq V] (K : Finset (Finset V)),\n    IsComplex K →\n    (∀ s ∈ K, s.card ≤ 3) →\n    (∃ s ∈ K, s.card = 3) →\n    (∀ u v : V, {u} ∈ K → {v} ∈ K → Relation.ReflTransGen (fun x y : V => {x, y} ∈ K) u v) →\n    (∀ e ∈ K, e.card = 2 → 2 ≤ (K.filter (fun t => t.card = 3 ∧ e ⊆ t)).card) →\n    chi K ≤ 2 →\n    (rho (chi K) : ℤ) ≤ numSimplices K 0 ∧\n      2 * (numSimplices K 0 : ℤ) - 2 * chi K ≤ numSimplices K 2",
+  "solution": {
+    "problem_id": "arxiv-1907.01667",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112691",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T00:54:35.154877+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:55:19Z"
+}

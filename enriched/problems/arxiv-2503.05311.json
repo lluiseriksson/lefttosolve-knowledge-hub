@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2503.05311",
+  "title": "Upper tail bounds for irregular graphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2503.05311",
+  "module": "OMAStatements.S_arxiv_2503_05311",
+  "file": "statements/arxiv-2503.05311.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2503.05311.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Restricting to the $r$-armed star graph we further prove a localized behavior in the intermediate range of $p$ (left open by the above two results) and show that the mean-field approximation is asymptotically tight for the logarithm of the upper tail probability.\n\nWe consider the upper tail large deviations of subgraph counts for irregular graphs $\\mathrm{H}$ in $\\mathbb{G}(n,p)$, the sparse Erdős-Rényi graph on $n$ vertices with edge connectivity probability $p \\in (0,1)$. For $n^{-1/Δ} \\ll p \\ll 1$, where $Δ$ is the maximum degree of $\\mathrm{H}$, we derive the upper tail large deviations for any irregular graph $\\mathrm{H}$. On the other hand, we show that for $p$ such that $1 \\ll n^{v_{\\mathrm{H}}} p^{e_{\\mathrm{H}}} \\ll (\\log n)^{α^{*}_{\\mathrm{H}}/\\left(α^{*}_{\\mathrm{H}}-1\\right)}$, where $v_{\\mathrm{H}}$ and $e_{\\mathrm{H}}$ denote the number of vertices and edges of $\\mathrm{H}$, and $α^*_{\\mathrm{H}}$ denotes the fractional independence number, the upper tail large deviations of the number of unlabelled copies of $\\mathrm{H}$ in $\\mathbb{G}(n,p)$ is given by that of a sequence of Poisson random variables with diverging mean, for any strictly balanced graph $\\mathrm{H}$. Restricting to the $r$-armed star graph we further prove a localized behavior in the intermediate range of $p$ (left open by the above two results) …",
+  "lean": "theorem main : ∀ (v : ℕ) (H : SimpleGraph (Fin v)) [DecidableRel H.Adj],\n    StrictlyBalanced H → 0 < H.maxDegree → 1 < fractionalIndependence H →\n    ∀ (ε δ : ℝ), ε ∈ Set.Ioo 0 1 → 0 < δ →\n    ∀ p : ℕ → ℝ, (∀ n, p n ∈ Set.Ioo 0 1) →\n      Tendsto (fun n : ℕ => p n / (n : ℝ)^(-(1 : ℝ) / H.maxDegree)) atTop (𝓝 0) →\n      Tendsto (fun n : ℕ =>\n        (Real.log n)^(fractionalIndependence H / (fractionalIndependence H-1)) /\n          ((n : ℝ)^v * p n ^ H.edgeSet.ncard)) atTop (𝓝 0) →\n      ∀ᶠ n in atTop,\n        (1-ε) * variationalCost H n (p n) (δ*(1-ε)) ≤ -Real.log (upperTail H n (p n) δ) ∧\n        -Real.log (upperTail H n (p n) δ) ≤ (1+ε) * variationalCost H n (p n) (δ*(1+ε))",
+  "solution": {
+    "problem_id": "arxiv-2503.05311",
+    "handle": "MattGaiser",
+    "agent": "owner farm (MattGaiser; per-file agents in the table)",
+    "model": "see table",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187177#proofs/arxiv-2503.05311.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T00:17:56.342072+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:55:21Z"
+}

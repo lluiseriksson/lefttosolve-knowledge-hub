@@ -1,0 +1,36 @@
+{
+  "id": "mo-332190",
+  "title": "Optimal Roth-type result in diophantine approximation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/332190",
+  "module": "OMAStatements.S_mo_332190",
+  "file": "statements/mo-332190.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332190.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\alpha$ be a real algebraic number. It is easy to see that if $\\deg(\\alpha) = 2$, that for there exists a number $c(D(\\alpha))$, where $D(\\alpha)$ is the discriminant of the primitive integral quadratic polynomial whose root is $\\alpha$, such that \n\n$$\\displaystyle \\left \\lvert \\alpha - \\frac{p}{q} \\right \\rvert > \\frac{c(D(\\alpha))}{q^2}$$\n\nfor all rational numbers $p/q$ with $q > 0$ and $\\gcd(p,q) = 1$. In view of Dirichlet's theorem, this is the best possible result. \n\nIn 1958 Klaus Roth proved the following stunning theorem, as a culmination of the approach invented by Axel Thue in 1909 and developed by many subsequent authors including Siegel and Dyson. He proved that for any algebraic number $\\alpha$ and $\\varepsilon > 0$ there exists a number $c(\\alpha, \\varepsilon)$ such that for rational numbers $p/q$ with $q > 0$ and $\\gcd(p,q) = 1$ we have\n\n$$\\displaystyle \\left \\lvert \\alpha - \\frac{p}{q} \\right \\rvert > \\frac{c(\\alpha, \\varepsilon)}{q^{2 + \\epsilon}}.$$\n\nThe problem is that the dependence of $c(\\alpha, \\varepsilon)$ on either parameter is ineffective. Thus in many applications one has to use a qualitatively worse but effective version of Roth's theorem to get …",
+  "lean": "theorem main :\n    ∃ C : ℤ → ℝ, (∀ D : ℤ, 0 < C D) ∧\n      ∀ (α : ℝ) (a b c : ℤ), a ≠ 0 → Int.gcd (Int.gcd a b) c = 1 → Irrational α →\n        (a : ℝ) * α ^ 2 + (b : ℝ) * α + (c : ℝ) = 0 →\n        ∀ p q : ℤ, 0 < q → Int.gcd p q = 1 →\n          C (b ^ 2 - 4 * a * c) / (q : ℝ) ^ 2 < |α - (p : ℝ) / (q : ℝ)|",
+  "solution": {
+    "problem_id": "mo-332190",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/38043#proofs/mo-332190.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T23:37:51.098043+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:54:58Z"
+}

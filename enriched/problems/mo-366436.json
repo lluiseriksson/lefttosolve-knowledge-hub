@@ -1,0 +1,36 @@
+{
+  "id": "mo-366436",
+  "title": "Is $\\mathrm{End}-\\{0\\}=\\mathrm{Aut}$ for derivation Lie algebra?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/366436",
+  "module": "OMAStatements.S_mo_366436",
+  "file": "statements/mo-366436.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-366436.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it true that every nonzero endomorphism of Lie $\\mathbb{C}$-algebra $\\mathbb{C}[x_1,\\ldots, x_n]\\partial_{x_1}\\oplus\\ldots\\oplus\\mathbb{C}[x_1,\\ldots, x_n]\\partial_{x_n}$ is an automorphism?\n\nAs I know a positive answer to question implies the Jacobian conjecture for $\\mathbb{A}_n$.\n\nSo is it equivalent or a stronger result than JC?\n\nIdea of proof that (positive answer to Question) $\\Rightarrow$ JC\n\nIf $(F_1,\\ldots, F_n)$ is a set of polynomials with constant nonzero Jacobian, then $\\mathbb{C}[F_1,\\ldots, F_n]\\subseteq\\mathbb{C}[x_1,\\ldots, x_n]$ is subalgebra. It can be shown that the constant Jacobian means that each derivation from $\\mathbb{C}[F_1,\\ldots, F_n]$ can be uniquely continued to a derivation of $\\mathbb{C}[x_1,\\ldots, x_n]$. So we have the inclusion $\\text{Der}(\\mathbb{C}[F_1,\\ldots, F_n])\\to\\text{Der}(\\mathbb{C}[x_1,\\ldots, x_n])$. If the main question has a positive answer, then this inclusion is surjective and there are derivations $D_1,\\ldots, D_n$ of $\\mathbb{C}[x_1,\\ldots, x_n]$ with $D_i|_{\\mathbb{C}[F_1,\\ldots, F_n]}=\\partial_{F_i}$. We know that $F_i$ are slices of $D_i$, so it is enough to check that $D_i$ are locally nilpotent commuting derivations. …",
+  "lean": "theorem main : ∀ (n : ℕ) (φ : W n →ₗ⁅ℂ⁆ W n), φ ≠ 0 → Function.Bijective φ",
+  "solution": {
+    "problem_id": "mo-366436",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239076",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:45:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:54:48Z"
+}

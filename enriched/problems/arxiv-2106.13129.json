@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2106.13129",
+  "title": "Gap sets for the spectra of regular graphs with minimum spectral gap",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2106.13129",
+  "module": "OMAStatements.S_arxiv_2106_13129",
+  "file": "statements/arxiv-2106.13129.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2106.13129.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that these two are indeed maximal gap intervals.\n\nFollowing recent work by Kollár and Sarnak, we study gaps in the spectra of large connected cubic and quartic graphs with minimum spectral gap. We focus on two sequences of graphs, denoted $Δ_n$ and $Γ_n$ which are more `symmetric' compared to the other graphs in these two families, respectively. We prove that $(1,\\sqrt{5}]$ is a gap interval for $Δ_n$, and $[(-1+\\sqrt{17})/2,3]$ is a gap interval for $Γ_n$. We conjecture that these two are indeed maximal gap intervals. As a by-product, we show that the eigenvalues of $Δ_n$ lying in the interval $[-3,-\\sqrt{5}]$ (in particular, its minimum eigenvalue) converge to $(1-\\sqrt{33})/2$ and the eigenvalues of $Γ_n$ lying in the interval $[-4,-(1+\\sqrt{17})/2]$ (and in particular, its minimum eigenvalue) converge to $1-\\sqrt{13}$ as $n$ tends to infinity. The proofs of the above results heavily depend on the following property which can be of independent interest: with few exceptions, all the eigenvalues of connected cubic and quartic graphs with minimum spectral gap are simple.",
+  "lean": "theorem main :\n    Maximal (IsGap delta) (Set.Ioc 1 (Real.sqrt 5)) ∧\n    Maximal (IsGap gamma) (Set.Icc ((-1 + Real.sqrt 17) / 2) 3)",
+  "solution": {
+    "problem_id": "arxiv-2106.13129",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239082",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T02:45:16.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:54:45Z"
+}

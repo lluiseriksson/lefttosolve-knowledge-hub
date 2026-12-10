@@ -1,0 +1,36 @@
+{
+  "id": "mo-42030",
+  "title": "Weak colimits of weak and strict presheaves in groupoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/42030",
+  "module": "OMAStatements.S_mo_42030",
+  "file": "statements/mo-42030.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-42030.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a small category, and for this question, let groupoid mean an (essentially small) groupoid. There are two 2-categories in question: the 2-category of strict presheaves in groupoids and strict transformations and modifications, and the 2-category of weak presheaves in groupoids with lax transformations and modifications. There is an obvious inclusion from the former to the latter which is 2-categorically essentially surjective and faithful, but not full: there are more lax natural transformations than strict ones. Does this functor none-the-less preserve weak colimits? Naively, I would like to argue that in both 2-categories, weak colimits are computed \"pointwise\"- however, this is not rigorous as it does not take into account how the weak colimit presheaf behaves on arrows.\n\nIn my situation, I am given a diagram of stacks, but with each stack represented by a groupoid object in sheaves. I would like to argue that the weak colimit of this diagram of stacks is represented by the weak colimit of this diagram of groupoid objects (using the equivalence between the 2-category of groupoid objects in sheaves and the 2-category of strict presheaves in groupoids). Is this true?",
+  "lean": "theorem main :\n    (∀ (C : SmallCat) (P Q : StrPSh C) (α β : StrNat P Q),\n      inclNat α = inclNat β → α = β) ∧\n    (∀ (C : SmallCat) (P Q : StrPSh C) (α β : StrNat P Q),\n      Function.Bijective (inclMod (α := α) (β := β))) ∧\n    (∃ (P Q : StrPSh walkArrow) (α : PsNat (inclObj P) (inclObj Q)),\n      ∀ (β : StrNat P Q), inclNat β ≠ α) ∧\n    (∀ (J C : SmallCat) (F : StrDiag J C),\n      ∃ (L : StrPSh C) (κ : StrPsCocone F L),\n        IsWeakColimitStr F L κ ∧ IsWeakColimitPs F (inclObj L) (inclCocone κ)) ∧\n    (∀ (J C : SmallCat) (F : StrDiag J C) (W : StrPSh C) (κ : StrPsCocone F W),\n      IsWeakColimitStr F W κ → IsWeakColimitPs F (inclObj W) (inclCocone κ)) ∧\n    (∃ (F : StrDiag walkArrow walkArrow) (L : StrPSh walkArrow)\n      (κ : StrPsCocone F L) (x y : (L.obj false).Obj),\n      IsWeakColimitStr F L κ ∧ IsWeakColimitPs F (inclObj L) (inclCocone κ) ∧\n      x ≠ y ∧ Nonempty ((L.obj false).Mor x y))",
+  "solution": {
+    "problem_id": "mo-42030",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238307",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T01:08:40.044886+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:55:17Z"
+}

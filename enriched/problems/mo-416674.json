@@ -1,0 +1,37 @@
+{
+  "id": "mo-416674",
+  "title": "Is there a non-split algebraic torus (over a finite field) satisfying the following properties?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/416674",
+  "module": "OMAStatements.S_mo_416674",
+  "file": "statements/mo-416674.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-416674.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a non-split algebraic torus $T$ (over a finite field $\\mathbb{F}_{\\!q}$) satisfying the following properties?\n\n• $T$ is not $\\mathbb{F}_{\\!q}$-isomorphic to the direct product of algebraic tori of smaller dimensions;\n\n• The group $T(\\mathbb{F}_{\\!q})$ contains (or even isomorphic to) a large subgroup of the form $(\\mathbb{Z}/n)^m$ for some naturals $n, m > 1$.",
+  "lean": "theorem main :\n    ∃ (k : Type) (_ : Field k) (_ : Finite k) (d : ℕ)\n      (A : Type) (_ : CommRing A) (_ : HopfAlgebra k A),\n      IsAlgebraicTorus k d A ∧\n      IsEmpty (A ≃ₐc[k] AddMonoidAlgebra k (Fin d → ℤ)) ∧\n      (∀ (d₁ d₂ : ℕ) (A₁ A₂ : Type)\n        [CommRing A₁] [HopfAlgebra k A₁]\n        [CommRing A₂] [HopfAlgebra k A₂],\n        0 < d₁ → 0 < d₂ → d₁ < d → d₂ < d →\n        IsAlgebraicTorus k d₁ A₁ → IsAlgebraicTorus k d₂ A₂ →\n        IsEmpty (A ≃ₐc[k] A₁ ⊗[k] A₂)) ∧\n      (∃ (n m : ℕ), 1 < n ∧ 1 < m ∧\n        ∃ φ : (Fin m → Multiplicative (ZMod n)) →* WithConv (A →ₐ[k] k),\n          Function.Injective φ)",
+  "solution": {
+    "problem_id": "mo-416674",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238983",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T02:41:54.185982+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:55:37Z"
+}

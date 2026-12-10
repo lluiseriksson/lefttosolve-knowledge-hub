@@ -1,0 +1,36 @@
+{
+  "id": "mo-512428",
+  "title": "Is the following aperiodic tileset of 18 edge-marked equilateral triangular prototiles minimal?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/512428",
+  "module": "OMAStatements.S_mo_512428",
+  "file": "statements/mo-512428.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512428.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am on a quest to discover the smallest aperiodic set of edge-marked equilateral (freely rotatable) triangles. So far, the smallest I have discovered is the following set which has 18 prototiles. It is derived from and MLD with Jeandel-Rao's 11-prototile Wang Square set.\n\nSplitting the Wang tiles into two yields a 22-prototile set and by pairing the tiles, I was able to reduce the prototile-count to 18.\n\nHere is a picture of my tileset, with edge markings represented as integers (matching integers sum to zero).\n\nThe tilecount may be surprisingly high, but I have tried other approaches, and none do any better.\n\nCan you do better?",
+  "lean": "theorem main : ∃ S : Finset Triangle, S.card < 18 ∧ (∃ f, Valid S f) ∧\n    ∀ f, Valid S f → ∀ u, IsPeriod f u → u = 0",
+  "solution": {
+    "problem_id": "mo-512428",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239067",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:45:16.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:55:32Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-500118",
+  "title": "Beck-Chevalley Cell for framed bicategories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/500118",
+  "module": "OMAStatements.S_mo_500118",
+  "file": "statements/mo-500118.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-500118.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Definition 3.22 of Span Construction, the Beck-Chevalley cell arises from a vertical pullback in a framed bicategory. Consider a strict double functor $F \\colon \\mathbb{E} \\to \\mathbb{B}$ where $\\mathbb{E}$ is a framed bicategory and $\\mathbb{B}$ is a pseudo category in $\\mathbf{PBCat}$ the cateory of categories with pullbacks and pullback-preserving functors.\n\nQ: For $F_1 \\colon E_1 \\to B_1$ a $F$ component on horizontal arrows and cells, can one obtain the same Beck-Chevalley cell (BCC) in $E_1$ from a commutinng cube in $B_1$? such that the $s$ and $t$ give the ordinary Beck-Chevalley condition at $F_0$.\n\nOn the other hand if $F$ is a fibration and $\\mathbb{B}$ is a framed bicategory and there is such a Beck-Chevalley cell (BCC) in $B_1$, how do we lift this cell (BCC) in $E_1$?",
+  "lean": "theorem main :\n    -- (1) Universal characterization of Beck-Chevalley cell in any framed bicategory\n    (∀ (E : FramedBicategory.{u}) (sq : VerticalSquare E.toDoubleCat),\n      IsGlobular (beckChevalleyCell E sq) ∧\n      E.vcompCell (bcCounitCell E sq) (beckChevalleyCell E sq) = bcBoundaryCell E sq ∧\n      ∀ (α : E.Cell (E.hcomp (E.conjoint sq.q).obj (E.companion sq.p).obj)\n                    (E.hcomp (E.companion sq.g).obj (E.conjoint sq.f).obj)),\n        IsGlobular α →\n        E.vcompCell (bcCounitCell E sq) α = bcBoundaryCell E sq →\n        α = beckChevalleyCell E sq) ∧\n    -- (2) Pushed-forward diagram in B_1 via F_1 projecting to F_0 square\n    (∀ (E : FramedBicategory.{u}) (B : DoubleCat.{u})\n      (F : StrictDoubleFunctor E.toDoubleCat B) (sq : VerticalSquare E.toDoubleCat),\n      IsGlobular (F.cmap (beckChevalleyCell E sq)) ∧\n      B.vcompCell (F.cmap (bcCounitCell E sq)) (F.cmap (beckChevalleyCell E sq)) =\n        F.cmap (bcBoundaryCell E sq) ∧\n      B.vcomp (F.vmap sq.f) (F.vmap sq.p) = B.vcomp (F.vmap sq.g) (F.vmap sq.q)) ∧\n    -- (3) Unique recovery in E_1 when F is locally faithful on globular 2-cells\n    (∀ (E : FramedBicategory.{u}) (B : DoubleCat.{u})\n      (F : StrictDoubleFunctor E.toDoubleCat B) (sq : VerticalSquare E.toDoubleCat),\n      IsGlobularFaithful F →\n      ∀ (α : E.Cell (E.hcomp (E.conjoint sq.q).obj (E.companion sq.p).obj)\n                    (E.hcomp (E.companion sq.g).obj (E.conjoint sq.f).obj)),\n        IsGlobular α →\n        F.cmap α = F.cmap (beckChevalleyCell E sq) →\n        α = beckChevalleyCell E sq) ∧\n    -- (4) Strict preservation of Beck-Chevalley cell under framing-preserving strict double functor\n    (∀ (E B : FramedBicategory.{u})\n      (F : StrictDoubleFunctor E.toDoubleCat B.toDoubleCat)\n      (hF : PreservesFraming F) (sq : VerticalSquare E.toDoubleCat),\n      castCell B.toDoubleCat\n        ((F.hmap_hcomp _ _).trans (by rw [hF.conj_obj, hF.comp_obj]; rfl))\n        ((F.hmap_hcomp _ _).trans (by rw [hF.comp_obj, hF.conj_obj]; rfl))\n        (F.cmap (beckChevalleyCell E sq)) =\n        beckChevalleyCell B (mapSquare F sq)) ∧\n    -- (5) Lifting a Beck-Chevalley cell along a globular cell fibration F : E → B\n    (∀ (E B : FramedBicategory.{u})\n      (F : StrictDoubleFunctor E.toDoubleCat B.toDoubleCat)\n      (hF : PreservesFraming F) (hFib : IsGlobularCellFibration F)\n      (sq : VerticalSquare E.toDoubleCat),\n      ∃ (M : E.HHom sq.B sq.A)\n        (hM : F.hmap M = B.hcomp (B.conjoint (F.vmap sq.q)).obj (B.companion (F.vmap sq.p)).obj)\n        (α : E.Cell M (E.hcomp (E.companion sq.g).obj (E.conjoint sq.f).obj)),\n        IsGlobularFibrationCartesian F α ∧\n        castCell B.toDoubleCat hM\n          ((F.hmap_hcomp _ _).trans (by rw [hF.comp_obj, hF.conj_obj]; rfl))\n          (F.cmap α) = beckChevalleyCell B (mapSquare F sq) ∧\n        (∃! (κ : E.Cell (E.hcomp (E.conjoint sq.q).obj (E.companion sq.p).obj) M),\n          IsGlobular κ ∧\n          castCell B.toDoubleCat\n            ((F.hmap_hcomp _ _).trans (by ",
+  "solution": {
+    "problem_id": "mo-500118",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238340",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T01:12:27.829819+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:55:12Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-345308",
+  "title": "Mordell-Weil group of an abelian variety on the perfect closure of a finitely generated field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/345308",
+  "module": "OMAStatements.S_mo_345308",
+  "file": "statements/mo-345308.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345308.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is closely related the question Over which fields does the Mordell-Weil theorem hold?\n\nI consider the following question:\n\n (1) Let $K$ be a finitely generated field extension of $\\mathbb F_p$, $K^\\text{per}$ its perfect closure, and $A$ be an abelian variety over $K$. Is $A(K^{\\text per})$ finitely generated?\n\nI know that the answer is yes if $A$ is a non-isotrivial elliptic curve (this is Theorem 3.3 of this 2010 paper by Ghioca). But because of this very article (and because there is also a 2017 paper by Rössler proving a somewhat similar statement for an abelian variety satisfying some conditions), I am pretty sure that there is no proof of a positive answer in full generality to my question (1) at this time.\n\nSo my real questions are: is the answer to question (1) conjectured to be \"Yes\"? If so, is there a reference which states this conjecture? Or is it a \"folklore conjecture\"? Or on the contrary, is there a known counter-example?",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (E : WeierstrassCurve (ZMod p)) [E.IsElliptic],\n    letI : CharP E.toAffine.FunctionField p :=\n      charP_of_injective_algebraMap (algebraMap (ZMod p) E.toAffine.FunctionField).injective p\n    (⊤ : IntermediateField (ZMod p) E.toAffine.FunctionField).FG ∧\n      ¬ AddGroup.FG (E.map (ZMod.castHom (dvd_refl p)\n          (PerfectClosure E.toAffine.FunctionField p))).toAffine.Point",
+  "solution": {
+    "problem_id": "mo-345308",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237858",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:41:53.375702+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:55:25Z"
+}

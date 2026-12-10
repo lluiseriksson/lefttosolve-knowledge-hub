@@ -1,0 +1,36 @@
+{
+  "id": "mo-179242",
+  "title": "Metric on the set of subsets of the rational primes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/179242",
+  "module": "OMAStatements.S_mo_179242",
+  "file": "statements/mo-179242.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-179242.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Note: this is a revision of an earlier post. It was kindly pointed out that my initial proposed metric was in fact not a metric, so this is a revised version.\n\nI was thinking how to say that two sets of prime numbers are close to each other, and came up with this.\n\nNOTATION\n\n• $\\ \\Delta(A, B)\\ :=\\ (A\\setminus B)\\cup(B\\setminus A)\\ \\ $ is the symmetric difference of sets $A$ and $B$;\n\n• $\\ \\mathbb P := \\{2, 3, \\ldots\\}\\ $ is the set of all rational primes;\n\n• Fix a real number $s > 1$. For any rational prime $p$, define $h_s(p) = \\log((1-p^{-s})^{-1}) = -\\log(1-p^{-s})$;\n\n• For any subset $P \\subset \\mathbb P$, define $h_s(P) = \\sum_{p \\in P} h_s(p)$;\n\n• Finally, for any two subsets $P$ and $Q$ of $\\mathbb P$, define $d_s(P, Q) = h_s(\\Delta(P, Q))$.\n\nFor example, $\\ d_s(S, T)\\ =\\ \\log(\\zeta(s))$ for every partition $S, T$ of $\\mathbb P$.\n\nI claim that $d_s$ is a metric on the set of subsets of rational primes. Clearly, $d_s(P, P) = 0$. Symmetry follows by virtue of the symmetry in the definition of $d_s$. So it remains to prove the triangle inequality, that $d_s(P, R) \\leq d_s(P, Q) + d_s(Q, R)$, for any three subsets $P$, $Q$, and $R$ of $\\mathbb P$.\n\nTo see this, observe that if …",
+  "lean": "theorem main :\n    ∀ s : ℝ, 1 < s →\n      let d : Set ℕ → Set ℕ → ℝ := fun P Q =>\n        ∑' p : ↥(symmDiff P Q), -Real.log (1 - ((p : ℕ) : ℝ) ^ (-s))\n      ∀ P Q R : Set ℕ, (∀ p ∈ P, p.Prime) → (∀ p ∈ Q, p.Prime) → (∀ p ∈ R, p.Prime) →\n        d P P = 0 ∧ d P Q = d Q P ∧ (d P Q = 0 → P = Q) ∧ d P R ≤ d P Q + d Q R",
+  "solution": {
+    "problem_id": "mo-179242",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/38039#proofs/mo-179242.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T23:37:45.984816+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:55:31Z"
+}

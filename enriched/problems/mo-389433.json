@@ -1,0 +1,36 @@
+{
+  "id": "mo-389433",
+  "title": "Semiconcavity estimate for the squared distance on a compact Riemannian manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/389433",
+  "module": "OMAStatements.S_mo_389433",
+  "file": "statements/mo-389433.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-389433.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently reading this paper on the Riemannian structure of the Wasserstein space over a compact Riemannian manifold (my question doesn't concern the Wasserstein metric), specifically Section 4.1, and I have a question about one point in the argument of Theorem 4.2.\n\nLet $(M, \\langle \\, , \\, \\rangle)$ be a compact Riemannian manifold with induced distance function $d$. Then the squared distance $d^2(\\cdot,\\cdot)$ satisfies the following semiconcavity inequality: there is a constant $C > 0$ such that, for any $x \\in M$ and any minimizing, constant speed geodesic $\\gamma(t)$ on $[0,1]$,\n\\begin{equation*}\nd^2(x,\\gamma(t)) \\geq (1-t)d^2(x,\\gamma(0)) + td^2(x,\\gamma(1)) - Ct(1-t)d^2(\\gamma(0),\\gamma(1)) \\, . \n\\end{equation*}\n\nThis is proved in Lemma 3.2 of this paper (the author of the first paper I mentioned cites a later version, wherein it is instead Lemma 3.3) for the more general setting of compact Alexandrov spaces, where it is also shown that the constant $C$ is $\\sqrt{1 + (\\text{diam}\\,M)^2}$. Gigli cites this inequality in his proof of Theorem 4.2 to argue the following:\n\\begin{equation*}\n|v_2|^2 + d^2(\\exp_x(v_1),\\exp_x(v_2)) - C(1-t)|v_1|^2 \\leq …",
+  "lean": "theorem main : ∀ (X : Type u) [MetricSpace X] (C : ℝ),\n    (∀ (x : X) (σ : ℝ → X), IsMinGeodesic σ → ∀ t ∈ Set.Icc (0 : ℝ) 1,\n      dist x (σ t) ^ 2 ≥ (1 - t) * dist x (σ 0) ^ 2 + t * dist x (σ 1) ^ 2\n        - C * t * (1 - t) * dist (σ 0) (σ 1) ^ 2) →\n    ∀ (γ : ℝ → X) (L : ℝ), IsLocalGeodesic γ L →\n    ∀ (x : X), ∀ t ∈ Set.Icc (0 : ℝ) 1,\n      dist x (γ t) ^ 2 ≥ (1 - t) * dist x (γ 0) ^ 2 + t * dist x (γ 1) ^ 2\n        - C * t * (1 - t) * L ^ 2",
+  "solution": {
+    "problem_id": "mo-389433",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237900",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:41:53.697698+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:55:23Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2402.06771",
+  "title": "Roots of Alexander polynomials of random positive 3-braids",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2402.06771",
+  "module": "OMAStatements.S_arxiv_2402_06771",
+  "file": "statements/arxiv-2402.06771.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2402.06771.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the spirit of Deroin and Dujardin, we conjecture that the bifurcation measure gives the limiting measure for such roots, and prove this on a region with positive limiting mass.\n\nMotivated by an observation of Dehornoy, we study the roots of Alexander polynomials of knots and links that are closures of positive 3-strand braids. We give experimental data on random such braids and find that the roots exhibit marked patterns, which we refine into precise conjectures. We then prove several results along those lines, for example that generically at least 69% of the roots are on the unit circle, which appears to be sharp. We also show there is a large root-free region near the origin. We further study the equidistribution properties of such roots by introducing a Lyapunov exponent of the Burau representation of random positive braids, and a corresponding bifurcation measure. In the spirit of Deroin and Dujardin, we conjecture that the bifurcation measure gives the limiting measure for such roots, and prove this on a region with positive limiting mass. We use tools including work of Gambaudo and Ghys on the signature function of links, for which we prove a central limit theorem.",
+  "lean": "theorem main :\n    ∃ (lyapunov : ℂ → ℝ) (ν : Measure ℂ),\n      (∀ z : ℂ, z ≠ 0 → Tendsto (fun n => averageLogNorm n z) atTop (𝓝 (lyapunov z))) ∧\n      IsProbabilityMeasure ν ∧\n      (∃ K : Set ℂ, IsCompact K ∧ ν Kᶜ = 0) ∧\n      (∀ f : ℂ → ℝ, ContDiff ℝ ∞ f → HasCompactSupport f →\n        Integrable (fun z => potential lyapunov z * (Δ f) z) ∧\n        (∫ z, f z ∂ν) =\n          (∫ z, potential lyapunov z * (Δ f) z) / (2 * Real.pi)) ∧\n      ∀ᵐ word ∂fairWord, ∀ f : ℂ →ᵇ ℝ,\n        Tendsto (fun n => rootAverage word n f) atTop (𝓝 (∫ z, f z ∂ν))",
+  "solution": {
+    "problem_id": "arxiv-2402.06771",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239086",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-10T02:45:16.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:54:47Z"
+}

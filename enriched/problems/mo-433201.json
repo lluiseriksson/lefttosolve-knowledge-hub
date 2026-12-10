@@ -1,0 +1,37 @@
+{
+  "id": "mo-433201",
+  "title": "Monge–Ampère equation with polynomials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/433201",
+  "module": "OMAStatements.S_mo_433201",
+  "file": "statements/mo-433201.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-433201.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P$ be a real polynomial of $n$ variables. Does the Monge–Ampère equation\n$$\n\\det D^2 Q=P\n$$\nalways have a (global) real polynomial solution $Q$?\n\nI think this should be something standard, but I am unable to find any reference. The following paper addresses the case when $n=2$, but I am uncertain about higher dimensional cases.\n\nAminov - Polynomial solutions of the Monge–Ampère equation (DOI link).",
+  "lean": "theorem main : ∀ (n : ℕ), 1 ≤ n → ∀ P : MvPolynomial (Fin n) ℝ,\n    ∃ Q : MvPolynomial (Fin n) ℝ, (hessian Q).det = P",
+  "solution": {
+    "problem_id": "mo-433201",
+    "handle": "h1neolzr7f",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182377",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T01:39:52.807525+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:55:08Z"
+}

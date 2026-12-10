@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a087481",
+  "title": "A087481: Number of polynomials of the form x^n +- x^(n-1) +- x^(n-2) +- ... +- 1 irreducible over the integers.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 24,
+  "points": 41,
+  "ref": "https://oeis.org/A087481",
+  "module": "OMAStatements.S_oeis_a087481",
+  "file": "statements/oeis-a087481.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a087481.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For each n, there are 2^n polynomials to consider. All 2^n polynomials are irreducible for n = 1, 2, 4, 10, 12, 18, which is sequence A071642. For those values of n, n+1 is a prime in Artin's primitive root conjecture (A001122).",
+  "lean": "theorem main :\n    (∀ n : ℕ, 0 < n → 2 ∣ count n) ∧\n    (∀ n : ℕ, 0 < n → count n = 2 ^ n → (n + 1).Prime) ∧\n    (∀ p : ℕ, p.Prime → 2 < p → orderOf (2 : ZMod p) = p - 1 →\n      count (p - 1) = 2 ^ (p - 1)) ∧\n    count 1 = 2",
+  "solution": {
+    "problem_id": "oeis-a087481",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239039",
+    "points": 41,
+    "contributors": null,
+    "created_at": "2026-12-10T02:41:49.116784+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:55:42Z"
+}

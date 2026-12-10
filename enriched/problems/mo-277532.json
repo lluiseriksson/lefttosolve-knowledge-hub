@@ -1,0 +1,36 @@
+{
+  "id": "mo-277532",
+  "title": "Geometry of level sets of a convex function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/277532",
+  "module": "OMAStatements.S_mo_277532",
+  "file": "statements/mo-277532.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277532.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "EDIT: Let $\\Omega\\subset \\mathbb{R}^n$ be an open subset. Let $f\\colon \\Omega\\to\\mathbb{R}$ be a function such that for some $\\lambda$ the function $f(x)+\\lambda |x|^2$ is convex. Assume that the graph of $f$ has no supporting hyperplanes with zero gradient (more explicitly, any supporting hyperplane of the function $f(x)+\\lambda |x|^2$ at a point $x$ is not parallel to the supporting functional of the function $\\lambda |x|^2$ at the same point $x$).\n\nQuestion. Is it true that each level set $f^{-1}(c)$ has Hausdorff dimension $n-1$? If yes, is it true that the corresponding Hausdorff measure of it is locally finite?\n\nThe case when $f$ is convex (i.e. $\\lambda =0$) is known to be true since $\\{f\\leq c\\}$ is a convex set, and its boundary is known to have Hausdorff dimension at most $n-1$ of locally finite Hausdorff measure.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (Ω : Set (EuclideanSpace ℝ (Fin (n + 1))))\n      (f : EuclideanSpace ℝ (Fin (n + 1)) → ℝ) (a : ℝ),\n      IsOpen Ω →\n      ConvexOn ℝ Ω (fun x => f x + a * ‖x‖ ^ 2) →\n      (∀ x ∈ Ω, ∃ y ∈ Ω, f y + a * ‖y - x‖ ^ 2 < f x) →\n      ∀ c : ℝ, let L := {x ∈ Ω | f x = c}\n        (L.Nonempty → dimH L = n) ∧\n          (∀ x ∈ Ω, ∃ r > 0, μH[(n : ℝ)] (L ∩ Metric.ball x r) < ⊤)",
+  "solution": {
+    "problem_id": "mo-277532",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238397",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T01:28:55.084813+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:55:10Z"
+}

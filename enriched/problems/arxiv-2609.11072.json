@@ -1,0 +1,53 @@
+{
+  "id": "arxiv-2609.11072",
+  "title": "Rational Approximations for Reciprocals of Multiple Zeta Values and Trivariate Cauchy Numbers",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.11072",
+  "module": "OMAStatements.S_arxiv_2609_11072",
+  "file": "statements/arxiv-2609.11072.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.11072.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the most general setting, we conjecture that these new sequences are all eventually positive, which is supported by strong numerical evidence.\n\nIn this paper, we will study a trivariate extension of the Cauchy numbers of both the first kind (also called Gregory coefficients) and the second kind (also called Nörlund numbers) via the Laurent expansion of the reciprocal of any positive integer power (which is called the order) of multiple polylogarithms. In the case of logarithm, we will show by the WZ method that for each order $\\ell>1$ some Gregory coefficient of order $\\ell$ must vanish, in contrast to the fact that all classical Gregory coefficients are nonzero. We also prove in this higher order logarithm case that the sequence is eventually alternating for each fixed order, a property enjoyed by the classical Gregory coefficients. In the most general setting, we conjecture that these new sequences are all eventually positive, which is supported by strong numerical evidence. Finally, we confirm this conjecture in the special case of polylogarithms and double polylogarithms. As a by product, for each zeta value and double zeta value, we find an infinite family of identities expressing its reciprocal as a sum of a rational number and an improper integral.",
+  "lean": "theorem main :\n    ∀ (k : ℕ) (ks : List ℕ) (j ell : ℕ),\n      0 < k → (∀ e ∈ ks, 0 < e) → 0 < j → 0 < ell →\n      (∃ N : ℕ, ∀ n ≥ N,\n        cauchyCoeff 0 (k :: ks) ell n < 0 ∧ 0 < cauchyCoeff j (k :: ks) ell n) ∧\n      (1 < k → ∃ N : ℕ, ∀ n ≥ N,\n        (Nat.choose (n + j - 1) n : ℝ) / multipleZeta (k :: ks) ^ ell <\n          (cauchyCoeff j (k :: ks) ell n : ℝ))",
+  "solution": {
+    "problem_id": "arxiv-2609.11072",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239052",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T02:41:48.64259+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "arxiv-2609.11072.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ (k : ℕ) (ks : List ℕ) (ell : ℕ), 1 < k → (∀ e ∈ ks, 0 < e) → 0 < ell →\n    ∃ N : ℕ, ∀ n ≥ N, cauchyCoeff 0 (k :: ks) ell n < 0"
+    },
+    {
+      "id": "arxiv-2609.11072.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 30,
+      "statement_preview": "∀ (ks : List ℕ) (ell : ℕ), (∀ e ∈ ks, 0 < e) → 0 < ell →\n    ∃ N : ℕ, ∀ n ≥ N, cauchyCoeff 0 (1 :: ks) ell n < 0\n\n/-! ### Nested sums and polylogarithm coefficients -/"
+    }
+  ],
+  "enriched_utc": "2026-12-10T02:55:05Z"
+}
