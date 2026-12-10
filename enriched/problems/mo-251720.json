@@ -1,0 +1,36 @@
+{
+  "id": "mo-251720",
+  "title": "More refined versions of Brunn–Minkowski inequality and/or Prékopa–Leindler inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/251720",
+  "module": "OMAStatements.S_mo_251720",
+  "file": "statements/mo-251720.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-251720.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Brunn-Minkowski inequality lower bounds the measure of a Minkowski sum by the measures of the summands. Its statement reads as follows:\n\n Let $n$ ≥ 1 and let $μ$ denote the Lebesgue measure on $\\mathbb R^n$.\n Let $A$ and $B$ be two nonempty compact subsets of $R^n$. Then\n\n $$ \\mu (A + B)^{1/n} \\geq \\mu (A)^{1/n} + \\mu (B)^{1/n},$$\n\n where $A + B$ denotes the Minkowski sum:\n\n $$A + B := \\{\\, a + b \\in \\mathbb{R}^{n} \\mid a \\in A,\\ b \\in B\\,\\}.$$\n\nHowever, the inequality loses a lot of strength if one or both of $A$ and $B$ is thin along some direction.\nFor example, in $\\mathbb R^2$, if $A$ is the segment connecting $(0, 0)$ to $(0, 1)$, and $B$ is the segment connecting $(0, 0)$ to $(1, 0)$, then $A + B$ is the square with corners $(0, 0), (0, 1), (1, 1), (1, 0).$\nIn the Brunn-Minkowski inequality, the LHS would be 1 but the RHS would be 0, and the \"slack\" in the inequality is very large.\n\nI'm wondering if we know of any \"refinement\" of Brunn-Minkowski inequality or its integral form the Prekopa-Leindler inequality that would fare better in edge cases like the above, where some of the summands are \"thin.\"\nBoth inequalities are tight as they are usually stated, so I'm expecting we …",
+  "lean": "theorem main : ∀ (A B : Set (ℝ × ℝ)), IsCompact A → IsCompact B → A.Nonempty → B.Nonempty → ∀ u v : ℝ,\n    volume {x : ℝ | (x,u) ∈ A} * volume {y : ℝ | (v,y) ∈ B} ≤ volume (A + B)",
+  "solution": {
+    "problem_id": "mo-251720",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d1",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177543#proofs/mo-251720.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T21:21:22.152397+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:57:07Z"
+}

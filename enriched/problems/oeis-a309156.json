@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a309156",
+  "title": "A309156: Rectangular array by antidiagonals: row c is the solution sequence (a(n)) of the complementary equation a(n) = b(n) + b(2n) + c, f",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A309156",
+  "module": "OMAStatements.S_oeis_a309156",
+  "file": "statements/oeis-a309156.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a309156.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Regarding row 1, it is easy to prove that the solution (a(n)) of a(n) = b(n) + b(2n) + 1 is given by a(n) = 4n+3. Conjecture: this is the only linearly recurrent row.",
+  "lean": "theorem main : Statement",
+  "solution": {
+    "problem_id": "oeis-a309156",
+    "handle": "rleshner",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75454",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-12-10T10:05:46.29781+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:57:32Z"
+}

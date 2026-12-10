@@ -1,0 +1,36 @@
+{
+  "id": "mo-458836",
+  "title": "Is $\\int \\operatorname{sn}^2u\\,\\mathrm du$ really irreducible?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/458836",
+  "module": "OMAStatements.S_mo_458836",
+  "file": "statements/mo-458836.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458836.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\operatorname{sn}$, $\\operatorname{cn}$, $\\operatorname{dn}$ be Jacobian elliptic functions (https://dlmf.nist.gov/22). According to Greenhill,\n\nThe integrals\n$$\\operatorname{sn}^2u,\\operatorname{cn}^2u,\\operatorname{dn}^2u$$\nrequire for their expression new functions called elliptic integrals of the second kind, such as occur for instance in the rectification of the ellipse.\n\nCan we prove that\n$$\\int \\operatorname{sn}^2u\\,\\mathrm du,\\ldots$$\ncannot be expressed as a finite composition of elementary functions, elliptic functions and their inverses? This should be equivalent to proving that\n\n• the Jacobi epsilon (https://dlmf.nist.gov/22.16#ii) cannot be expressed as a finite composition of elementary functions, elliptic functions and their inverses.\n\n• the elliptic integral of the second kind cannot be expressed as a finite composition of elemenetary functions, the elliptic integral of the first kind and its inverse.\n\nIt is interesting to note that the elliptic integral of the first kind can be expressed as a finite composition of elementary functions and the elliptic integral of the second kind, see https://dlmf.nist.gov/19.7#E4.\n\nYou can contrast this with, e.g.,\n$$\\int …",
+  "lean": "theorem main :\n    ∀ (F : FieldCharZero) (m : F.α), m ≠ F.zero → m ≠ F.one →\n      (EllAlg.Eq (EllAlg.add (EllAlg.mul (EllAlg.sn F m) (EllAlg.sn F m))\n                             (EllAlg.mul (EllAlg.cn F m) (EllAlg.cn F m))) (EllAlg.one F m) ∧\n       EllAlg.Eq (EllAlg.add (EllAlg.mul (EllAlg.const F m m) (EllAlg.mul (EllAlg.sn F m) (EllAlg.sn F m)))\n                             (EllAlg.mul (EllAlg.dn F m) (EllAlg.dn F m))) (EllAlg.one F m) ∧\n       EllAlg.Eq (EllAlg.deriv (EllAlg.sn F m)) (EllAlg.mul (EllAlg.cn F m) (EllAlg.dn F m)) ∧\n       EllAlg.Eq (EllAlg.deriv (EllAlg.cn F m)) (EllAlg.neg (EllAlg.mul (EllAlg.sn F m) (EllAlg.dn F m))) ∧\n       EllAlg.Eq (EllAlg.deriv (EllAlg.dn F m))\n                 (EllAlg.neg (EllAlg.mul (EllAlg.const F m m) (EllAlg.mul (EllAlg.sn F m) (EllAlg.cn F m))))) ∧\n      (¬ ∃ (g0 : EllAlg F m) (logs : List (F.α × EllAlg F m × EllAlg F m)),\n          (∀ t ∈ logs, EllAlg.Eq (EllAlg.mul t.2.1 t.2.2) (EllAlg.one F m)) ∧\n          EllAlg.Eq (EllAlg.mul (EllAlg.sn F m) (EllAlg.sn F m))\n                    (EllAlg.add (EllAlg.deriv g0) (EllAlg.logSum logs)))",
+  "solution": {
+    "problem_id": "mo-458836",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241433",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:45:29.559457+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:57:16Z"
+}

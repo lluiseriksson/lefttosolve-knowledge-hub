@@ -1,0 +1,37 @@
+{
+  "id": "mo-267627",
+  "title": "The threshold for a perfect matching in a random subgraph of a regular bipartite graph?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/267627",
+  "module": "OMAStatements.S_mo_267627",
+  "file": "statements/mo-267627.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-267627.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following question seems very natural.\n\nIt is a well known consequence of Hall's Theorem that every regular bipartite graph has a perfect matching. Another classical result states that the threshold for a random balanced bipartite graph on $2n$ vertices, in which we keep each vertex with probability $p$, to contain a perfect matching is $p=\\frac{ln(n)}{n}$.\n\nThe question is, what happens in the intersection of these two cases? \n\nLet $H$ be some $k$-regular balanced bipartite graph on $2n$ vertices, and let $G$ be a random subgraph of $H$ in which we keep each edge with probability $p$, independently of the other edges.\n\nWhat is the threshold for $G$ to contain a perfect matching? It seems natural to conjecture that when $G$ has no isolated vertices, then with high probability $G$ contains a perfect matching. This happens at $p=\\frac{\\ln(n)}{k}$.\n\nWhat I've tried so far is to generalize the proof that the threshold for containing a perfect matching in a random bipartite graph is $p=\\frac{\\ln(n)}{n}$, which is given here:\n\nhttps://math.stackexchange.com/questions/1184042/threshold-for-matchings-in-random-bipartite-graphs\n\nThe idea is to show that with high probability, the …",
+  "lean": "theorem main :\n    ∃ H : (m : ℕ) → Side m → Side m → Prop,\n      (∀ m, (∀ l, Nat.card {r // H m l r} = degree m) ∧\n            (∀ r, Nat.card {l // H m l r} = degree m)) ∧\n      (∀ᶠ m in atTop, 2 * Real.log (Fintype.card (Side m) : ℝ) / (degree m : ℝ) ≤\n        (keepProbability m : ℝ)) ∧\n      Tendsto (fun m ↦ (sampling m).real\n        {ω | noIsolated (retained (H m) ω) ∧ ¬ hasPerfectMatching (retained (H m) ω)})\n        atTop (nhds 1)",
+  "solution": {
+    "problem_id": "mo-267627",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241429",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T10:45:27.721058+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:57:00Z"
+}

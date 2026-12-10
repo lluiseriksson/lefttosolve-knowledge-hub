@@ -1,0 +1,36 @@
+{
+  "id": "mo-291467",
+  "title": "Is there a weak strong regularity lemma?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/291467",
+  "module": "OMAStatements.S_mo_291467",
+  "file": "statements/mo-291467.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291467.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A famous strengthening of Szemerédi's regularity lemma, due to Alon, Fischer, Krivelevich and Szegedy, allows one to partition a graph into a bounded number of pieces in such a way that not only are almost all pairs regular, but the degree of regularity of the pairs is allowed to depend, however you like, on the number of pieces. Unfortunately, the bound for this lemma is very bad indeeed: it is a wowzer function, and that has been shown to be necessary by Conlon and Fox, and independently by Kalyasundaram and Shapira.\n\nWith the usual notion of regularity, one can get a much better bound if instead of partitioning the whole graph, one just wants a single regular pair. Roughly speaking, if you start with a pair that is not regular, you can drop down to a denser subgraph, and you keep doing that until you arrive at a subgraph that is regular. \n\nI would like to know what is known about the situation where you just want a single regular pair $(A,B)$ (the sense in which the statement is weak) but you want the degree of regularity of that pair to depend on the densities of $A$ and $B$ (the sense in which the statement is strong). Is there a reference for this, and what kind of bound can …",
+  "lean": "theorem main :\n    ∀ f : ℝ → ℝ → ℝ,\n      (∀ α β, 0 < α → α ≤ 1 → 0 < β → β ≤ 1 → 0 < f α β ∧ f α β < 1) →\n      (∀ α₁ α₂ β₁ β₂, 0 < α₁ → α₁ ≤ α₂ → α₂ ≤ 1 →\n        0 < β₁ → β₁ ≤ β₂ → β₂ ≤ 1 → f α₁ β₁ ≤ f α₂ β₂) →\n      ∃ δ : ℝ, 0 < δ ∧\n        ∃ N₀ : ℕ, ∀ n : ℕ, N₀ ≤ n →\n          ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n            ∃ A B : Finset (Fin n),\n              δ * (n : ℝ) ≤ (A.card : ℝ) ∧\n              δ * (n : ℝ) ≤ (B.card : ℝ) ∧\n              G.IsUniform (f ((A.card : ℝ) / (n : ℝ)) ((B.card : ℝ) / (n : ℝ))) A B",
+  "solution": {
+    "problem_id": "mo-291467",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241501",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T10:45:22.534579+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:57:21Z"
+}

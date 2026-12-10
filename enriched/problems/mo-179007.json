@@ -1,0 +1,36 @@
+{
+  "id": "mo-179007",
+  "title": "Non-finitely based varieties and pseudovarieties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/179007",
+  "module": "OMAStatements.S_mo_179007",
+  "file": "statements/mo-179007.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-179007.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The variety of semigroups defined by $B=\\Big\\{(x^py^p)^2=(y^px^p)^2:p \\text{ is prime}\\Big\\}$ is non-finitely based (Isbell, 1970). Is the pseudovariety defined by $B$ also non-finitely based?\n\nMore generally, if $B$ is an infinite basis for a non-finitely based variety of semigroups, then is the pseudovariety defined by $B$ non-finitely based?\n\nThank you all in advance.",
+  "lean": "theorem main :\n    (¬ IsFinitelyBased InIsbellPseudovariety) ∧\n    (∀ p : Nat, IsPrime p →\n      ∃ S : FinSemigroup, ¬ SatisfiesIsbellAt S p ∧\n        ∀ q : Nat, IsPrime q → q ≠ p → SatisfiesIsbellAt S q)",
+  "solution": {
+    "problem_id": "mo-179007",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241407",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T10:45:23.195364+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:57:20Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-306297",
+  "title": "When does a number field have $p$-rank greater than $n$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/306297",
+  "module": "OMAStatements.S_mo_306297",
+  "file": "statements/mo-306297.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-306297.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider $F/\\mathbb{Q}$, a number field. Let $S$ be a finite set of primes of $F$ containing the Archimedean primes. Let $n$ be any natural number and $L_n$ be a finite extension of $F$ such that $\\dim_{\\mathbb{Z}/p}(Cl_{S}(L_n)/p)\\geq n$. Can one give a bound on the discriminant of $L_n$ as a function of $n$?\n\nBy an iterative application of the Grunwald-Wang theorem (and Prop 10.10.3 of Neukirch-Schmidt-Wingberg) one can show that there exists a sequence $\\{L_n\\}$ such that each $L_n$ is distinct and in fact a $\\mathbb{Z}/p$ extension. I am looking for a bound on the discriminant though.",
+  "lean": "theorem main :\n    ∀ (L : Type*) [Field L] [NumberField L] (S : Finset ((Ideal (𝓞 L))⁰)),\n      (∀ I ∈ S, (I : Ideal (𝓞 L)).IsPrime) →\n      ∀ (p n D : ℕ), p.Prime →\n        p ^ n ≤ Nat.card (SClass L S ⧸ (powMonoidHom (α := SClass L S) p).range) →\n        classBound D < p ^ n → D < (discr L).natAbs",
+  "solution": {
+    "problem_id": "mo-306297",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241412",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T10:45:26.847994+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:57:18Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-154152",
+  "title": "Does Hasse-Minkowski help to produce nontrivial rational solutions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/154152",
+  "module": "OMAStatements.S_mo_154152",
+  "file": "statements/mo-154152.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-154152.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a quadratic form over $\\mathbb{Q}$, say, a diagonal one in three variables\n$$\nF(X, Y,Z) = a · X^2 + b · Y^2 − c · Z^2\n$$\nwith positive integers $a,b,c$. Then $F(X,Y,Z)=0$ has a non-trivial rational solution by Hasse-Minkowski, if it has a nontrivial $p$-adic solution for the finite set of primes $p$ dividing $2 · a · b · c$. It is easy to formulate congruence conditions on $a, b, c$ such that this is the case, and Hasse-Minkowski guarantees the existence of a nontrivial rational solution. However, does the proof of Hasse-Minkowski help to produce any specific nontrivial rational solution ? I suppose this will not be easy, although by Mordell we know that the problem of finding rational and integer solutions is perfectly effective. \n\nWhat can we say about explicitly finding rational solutions from the local solutions (in this case, or in general) ?\n\nEdit: I found the following remark of B. Mazur here, on page $6$, which makes the question more precise: \"But even in a concrete instance, \nwhere the Hasse-Minkowski Theorem\nguarantees the existence of a rational solution, there remains much yet to ponder\nabout; for the proof of the Hasse-Minkowski Theorem does not produce any …",
+  "lean": "theorem main : ∀ a b c : ℕ, 0 < a → 0 < b → 0 < c →\n    Squarefree a → Squarefree b → Squarefree c →\n    Nat.Coprime a b → Nat.Coprime b c → Nat.Coprime a c →\n    (∃ x y z : ℤ, (x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) ∧ (a : ℤ) * x ^ 2 + b * y ^ 2 = c * z ^ 2) →\n    ∃ x y z : ℤ, (x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) ∧ (a : ℤ) * x ^ 2 + b * y ^ 2 = c * z ^ 2 ∧\n      |x| ≤ 2 * a * b * c ∧ |y| ≤ 2 * a * b * c ∧ |z| ≤ 2 * a * b * c",
+  "solution": {
+    "problem_id": "mo-154152",
+    "handle": "Interne52105110",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/235690",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T15:54:46.706351+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:57:39Z"
+}

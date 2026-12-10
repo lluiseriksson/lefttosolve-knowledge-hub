@@ -1,0 +1,36 @@
+{
+  "id": "mo-508775",
+  "title": "Characterization of spacelike simplices in $1+n$-dimensional Minkowski",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/508775",
+  "module": "OMAStatements.S_mo_508775",
+  "file": "statements/mo-508775.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-508775.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb M^n = \\mathbb R^{1,n-1}$ be $n$-dimensional Minkowski space and $\\eta\\colon \\mathbb M^n \\times \\mathbb M^n \\to \\mathbb R $ the corresponding indefinite inner product.\n\nHow do I see for a given $n$-simplex $\\Delta \\subseteq \\mathbb R^{1,n-1}$ whether it is space like. More precisely, let $x_1, \\dots, x_n \\in \\mathbb R^{1,n-1}$ and let $\\Delta :=\\operatorname{Conv}(\\{x_1,\\dots,x_n\\})$ be the convex hull. How do I know $\\Delta$ is spacelike, i.e., $\\forall x,y \\in \\Delta\\colon \\eta(x-y, x-y) \\geq 0$ (using signature $(-+\\dots+)$).\n\nWhat I am looking for, is an easy way to see whether this is the case given the points $x_1,\\dots, x_n$.\n\nFor $n = 2$ it is sufficient that $\\eta(x_1-x_2, x_1-x_2)\\geq 0$. But for higher dimensions it is not sufficient to show, that the points $\\{x_1,\\dots, x_n\\}$ are pairwise spacelike. E.g., the points\n$$\\begin{pmatrix}\n0\\\\2\\\\0\n\\end{pmatrix},\\begin{pmatrix}\n0\\\\-2\\\\0\n\\end{pmatrix},\n\\begin{pmatrix}\n1\\\\0\\\\0\n\\end{pmatrix}\n\\in \\mathbb R^{1,3}\n$$\nare clearly pairwise spacelike but there convex hull contains a timelike direction.",
+  "lean": "theorem main : ∀ (d m : ℕ) (x : Fin (m + 1) → Fin (d + 1) → ℝ),\n    (∀ u ∈ convexHull ℝ (Set.range x), ∀ v ∈ convexHull ℝ (Set.range x),\n      0 ≤ minkowski (u - v) (u - v)) ↔\n    (edgeGram x).PosSemidef",
+  "solution": {
+    "problem_id": "mo-508775",
+    "handle": "xor2k",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/72603",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T06:11:17.473836+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:57:35Z"
+}

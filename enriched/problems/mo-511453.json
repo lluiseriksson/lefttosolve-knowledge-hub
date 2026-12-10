@@ -1,0 +1,36 @@
+{
+  "id": "mo-511453",
+  "title": "Numerical or exact method for simulating correlated Wright–Fisher (Jacobi) diffusions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/511453",
+  "module": "OMAStatements.S_mo_511453",
+  "file": "statements/mo-511453.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511453.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As the title suggests, I am working on a project that involves simulating several separate one‑dimensional Jacobi (Wright–Fisher) diffusion processes of the form\n$$\nd\\beta_i(t) = \\theta_i (\\mu_i - \\beta_i(t)) dt + \\sigma_i \\sqrt{\\beta_i(t) (\\beta_{i,\\max} - \\beta_i(t)) } dW_i(t),\n$$\nwhere each process lives on $(0, \\beta_{i,max})$ and has its own mean‑reversion parameters $\\theta_i, \\mu_i, \\sigma_i, \\beta_{i,\\max}$. \n\nIn my application, the Wiener drivers $W_i(t)$ are correlated:\n$$\n\\langle dW_i, dW_j\\rangle = ρ_{ij}dt\n$$\nwith user‑chosen correlations $ρ_{ij}$\n\nNow I want to simulate my model, and I couldn't find any existing method in literature that is proven to be convergent, be it exact or approximate, to the best of my knowledge, so far, only uncorrelated processes have a proven exact method, established by Paul A. Jenkins and Dario Spanò (\n\"Exact simulation of the Wright-Fisher diffusion Ann. Appl. Probab. 27, No. 3, 1478-1509 (2017), MR3678477, Zbl 1385.65006).\n\nIf anyone knows the current state of the art approaches on this matter, it would be greatly appreciated, even if there exists no proven method (\"in this case I would preferably also like to know why\"), it would …",
+  "lean": "theorem main :\n    (∀ (d : ℕ) (θ μ βmax σ : Fin d → ℝ) (ρ : Fin d → Fin d → ℝ)\n      (f : State d → ℝ) (y : State d),\n      (∀ i, 0 < βmax i) →\n      (∀ i, ρ i i = 1) →\n      (∀ i, 0 < y i ∧ y i < Real.pi) →\n      ContDiff ℝ 2 f →\n      wfGenerator θ μ βmax σ ρ f (lampertiMap βmax y) =\n        lampertiGenerator θ μ βmax σ ρ (fun z => f (lampertiMap βmax z)) y) ∧\n    (∀ (d : ℕ) (θ μ βmax σ : Fin d → ℝ) (h : ℝ) (r : State d),\n      0 < h →\n      (∀ i, 0 < βmax i) →\n      (∀ i, 0 < fellerLow (θ i) (μ i) (βmax i) (σ i)) →\n      (∀ i, 0 < fellerHigh (θ i) (μ i) (βmax i) (σ i)) →\n      ∃! y : State d,\n        (∀ i, 0 < y i ∧ y i < Real.pi) ∧\n        (∀ i, y i - h * lampertiDrift (θ i) (μ i) (βmax i) (σ i) (y i) = r i)) ∧\n    (∀ (d : ℕ) (θ μ βmax σ : Fin d → ℝ) (h : ℝ) (y z r r' : State d),\n      0 < h →\n      (∀ i, 0 < fellerLow (θ i) (μ i) (βmax i) (σ i)) →\n      (∀ i, 0 < fellerHigh (θ i) (μ i) (βmax i) (σ i)) →\n      (∀ i, 0 < y i ∧ y i < Real.pi) →\n      (∀ i, 0 < z i ∧ z i < Real.pi) →\n      (∀ i, y i - h * lampertiDrift (θ i) (μ i) (βmax i) (σ i) (y i) = r i) →\n      (∀ i, z i - h * lampertiDrift (θ i) (μ i) (βmax i) (σ i) (z i) = r' i) →\n      ∀ i, |y i - z i| ≤ |r i - r' i| /\n        (1 + h * (fellerLow (θ i) (μ i) (βmax i) (σ i) +\n                  fellerHigh (θ i) (μ i) (βmax i) (σ i)) / 2)) ∧\n    (∀ (βmax y z : ℝ), 0 < βmax →\n      (0 < y → y < Real.pi → 0 < lampertiInv βmax y ∧ lampertiInv βmax y < βmax) ∧\n      |lampertiInv βmax y - lampertiInv βmax z| ≤ (βmax / 2) * |y - z|)",
+  "solution": {
+    "problem_id": "mo-511453",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238003",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T23:53:13.459799+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:57:12Z"
+}

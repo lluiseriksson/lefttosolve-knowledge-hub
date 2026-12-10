@@ -1,0 +1,36 @@
+{
+  "id": "mo-200264",
+  "title": "Does a polytope have a self-indexing shelling?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/200264",
+  "module": "OMAStatements.S_mo_200264",
+  "file": "statements/mo-200264.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-200264.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $X$ is a smooth projective toric variety and $P \\subset \\mathbf{R}^n$ is its moment polytope, then a generic linear function on $\\mathbf{R}^n$ induces (1) a Morse function on $X$, and (2) a shelling of the dual polytope $P^*$ (\"line shelling\").\n\nThe critical points of (1) map bijectively to the vertices of $P$, and are ordered by their critical values. They naturally match the top-dimensional faces of $P^*$ that are ordered by (2). The index of the $j$th critical point has an interpretation in terms of the shelling: it is the twice the cardinality of the $j$th \"restriction set.\"\n\n(It is easier to see what is Morse-index-like about this restriction set on $P$ instead of $P^*$. The linear function $f$ divides the set of edges incident with a vertex in $P$ into two: those with $f(e) \\subset (-\\infty,f(v)]$ and those with $f(e) \\subset [f(v),\\infty)$. The $j$th restriction set is naturally identified with the lower set of edges.)\n\nA toric manifold, or any other compact manifold, has a self-indexing Morse function.\n\nCan a simplicial polytope fail to have a \"self-indexing shelling\"? More precisely, a shelling where the restriction sets have cardinalities …",
+  "lean": "theorem main :\n    (∀ P : Simplicial3Polytope,\n      (∃ ord : Equiv.Perm (Fin P.m), IsSelfIndexingShelling P ord) → HasHamCycle P) ∧\n    (∃ P : Simplicial3Polytope,\n      P.n = 11 ∧ P.m = 18 ∧ ¬ ∃ ord : Equiv.Perm (Fin P.m), IsSelfIndexingShelling P ord)",
+  "solution": {
+    "problem_id": "mo-200264",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241428",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T10:45:24.753515+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:57:45Z"
+}

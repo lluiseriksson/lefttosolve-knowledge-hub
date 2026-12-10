@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a107861",
+  "title": "A107861: Number of distinct values taken by the sums of all subsets of the n-th roots of unity.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A107861",
+  "module": "OMAStatements.S_oeis_a107861",
+  "file": "statements/oeis-a107861.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a107861.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Note that a(6)=19, a(12)=19^2 and a(18)=19^3. Similarly, a(10)=211 and a(20)=211^2. For prime n, a(n)=2^n-1. For powers of 2, we have a(2^n)=3^(2^(n-1)). It appears that David W. Wilson's conjectured formula for A103314 may apply to this sequence also. Observe that due to symmetry, n divides a(n)-1.",
+  "lean": "theorem main :\n    (∀ p : ℕ, p.Prime → a p = 2 ^ p - 1) ∧\n    (∀ n : ℕ, 1 ≤ n → a (2 ^ n) = 3 ^ (2 ^ (n - 1))) ∧\n    (∀ n : ℕ, 1 ≤ n → n ∣ a n - 1)",
+  "solution": {
+    "problem_id": "oeis-a107861",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.1-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75475",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-10T10:17:42.80061+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:57:28Z"
+}

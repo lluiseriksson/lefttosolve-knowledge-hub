@@ -1,0 +1,37 @@
+{
+  "id": "mo-187146",
+  "title": "Polytopes with few vertices and few facets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/187146",
+  "module": "OMAStatements.S_mo_187146",
+  "file": "statements/mo-187146.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-187146.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I recently realized that, for fixed $\\alpha$ and $\\beta$, the number of (combinatorial types of) $d$-polytopes with $\\leq d+1+\\alpha$ vertices and $\\leq d+1+\\beta$ facets is bounded by a constant that does not depend on $d$.\n\nI was surprised because I was not aware of this result, which seems quite elementary. Moreover, my proof for it, while simple, is not straightforward. It uses Perles' Skeleton Theorem (see Kalai's paper \"Some Aspects Of The Combinatorial Theory Of Convex Polytopes\" from 1993).\n\nMy questions are:\n\n• Is this already known?\n\n• Does it have an elementary proof?\n\nEdit: I uploaded my proof to the arXiv: http://arxiv.org/abs/1503.04129",
+  "lean": "theorem main :\n    ∀ α β : ℕ, ∃ C : ℕ, ∀ d : ℕ,\n      Finite (CombTypes d α β) ∧ Nat.card (CombTypes d α β) ≤ C",
+  "solution": {
+    "problem_id": "mo-187146",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241515",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T10:45:23.297708+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:57:47Z"
+}

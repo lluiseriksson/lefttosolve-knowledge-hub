@@ -1,0 +1,36 @@
+{
+  "id": "mo-65899",
+  "title": "Can we get fixed points sets of principal isotropy groups of orthogonal representations via iteration of involutions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/65899",
+  "module": "OMAStatements.S_mo_65899",
+  "file": "statements/mo-65899.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-65899.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider an orthogonal representation of a compact Lie group $G$ on an Euclidean space $V$.\n Denote by $H$ a fixed principal isotropy group, which we assume to be non-trivial. \nConsider the fixed point set $V^H$. As a motivation to my question, recall that $V^H$ contains the normal spaces to the principal orbits it meets. The normalizer of $H$ in $G$, $N(H)$, acts on $V^H$. Let $\\bar N = N(H)/H$. The inclusion $V^H\\to V$ induces an isometry between quotient metric spaces $V^H/\\bar N\\to V/G$. There are very many features of the representation $(G,V)$ that can be recovered from the simpler representation $(\\bar N,V^H)$, \nmore than I would like to mention now (e.g. Luna-Richardson theorem). \n\nMy question is whether it is true that there always exists a subgroup \n$L\\subset H$ which is a finitely iterated $\\mathbf Z_2$-extension of the identity \nand gives the same fixed point set, $V^L=V^H$. \n\n(This was an assumption in a result I once proved with G. Thorbergsson to get a sufficient condition for the orbits of a representation to be taut in the sense of Morse theory. \nAt that time, we just thought it easier to check this condition directly in the cases we wanted to use our result.) …",
+  "lean": "theorem main :\n    ∃ (G : Type) (gr : Group G) (top : TopologicalSpace G),\n      letI := gr\n      letI := top\n      ∃ chart : ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 1))) G,\n        letI := chart\n        CompactSpace G ∧ ConnectedSpace G ∧ T2Space G ∧ SecondCountableTopology G ∧\n        IsManifold ((𝓡 3).prod (𝓡 1)) ω G ∧ LieGroup ((𝓡 3).prod (𝓡 1)) ω G ∧\n        ∃ act : MulAction G V,\n          letI := act\n          Continuous (fun p : G × V => p.1 • p.2) ∧\n          (∀ g : G, ∃ e : V ≃ₗᵢ[ℝ] V, ∀ v, e v = g • v) ∧\n          let H := MulAction.stabilizer G (WithLp.toLp 2 (1, 1) : V)\n          H ≠ ⊥ ∧\n          (∃ S : Set V, IsOpen S ∧ Dense S ∧\n            ∀ v ∈ S, ∃ g : G,\n              MulAction.stabilizer G v = H.map (MulAut.conj g).toMonoidHom) ∧\n          ∀ L : Subgroup G, L ≤ H → IsPGroup 2 L →\n            MulAction.fixedPoints L V ≠ MulAction.fixedPoints H V",
+  "solution": {
+    "problem_id": "mo-65899",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241427",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T10:45:26.731924+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:57:02Z"
+}

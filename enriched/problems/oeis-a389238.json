@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a389238",
+  "title": "A389238: Odd numbers k whose symmetric representation of sigma, SRS(k), consists of an odd number, >1, of parts and whose center part is th",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A389238",
+  "module": "OMAStatements.S_oeis_a389238",
+  "file": "statements/oeis-a389238.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a389238.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: The width pattern for any k in this sequence for which SRS(k) consists of three parts is 10101 or 1012101; in addition, these numbers k form sequence A087718(n), n >= 3.",
+  "lean": "theorem main :\n    ∀ k : ℕ, 1 ≤ k → Odd k →\n      (srsPartsList k).length = 3 →\n      (∀ x ∈ srsPartsList k, (srsPartsList k).getD 1 0 ≤ x) →\n      (srsWidthPattern k = [1, 0, 1, 0, 1] ∨ srsWidthPattern k = [1, 0, 1, 2, 1, 0, 1]) ∧\n        (∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ p ≤ q ∧ q < 2 * p ∧ k = p * q)",
+  "solution": {
+    "problem_id": "oeis-a389238",
+    "handle": "xor2k",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75518",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T10:19:17.332861+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:57:26Z"
+}

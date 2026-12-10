@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a392707",
+  "title": "A392707: Numbers whose prime indices have strictly increasing 0-based partial alternating sums.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A392707",
+  "module": "OMAStatements.S_oeis_a392707",
+  "file": "statements/oeis-a392707.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a392707.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: Reversed integer partitions of this type (with strictly increasing 0-based partial alternating sums) are counted by A053251.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → a392707Count n = a053251Count n",
+  "solution": {
+    "problem_id": "oeis-a392707",
+    "handle": "SulkBash",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75587",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T10:29:44.15316+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:57:05Z"
+}

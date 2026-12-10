@@ -1,14 +1,14 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-10T10:46:17Z` (Cycle #594).
+Updated `2026-12-10T10:58:46Z` (Cycle #595).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
-- **`arxiv-2107.05744`** (1 open steps remaining; repos: dense-sidon-projective-barriers, all-r-lorentz-kkt-hamming-turan, erdos-911-size-ramsey-barriers, schoenberg-bures-projective-snowflaking-collapse, algebraic-entropy-gauge-cmi-v2, erdos-723-projective-plane-kernels)
+- **`arxiv-2107.05744`** (1 open steps remaining; repos: dense-sidon-projective-barriers, all-r-lorentz-kkt-hamming-turan, all-r-bollobas-nikiforov-mehler, erdos-911-size-ramsey-barriers, schoenberg-bures-projective-snowflaking-collapse, algebraic-entropy-gauge-cmi-v2)
   - Open step: `arxiv-2107.05744.R3.H1`
-- **`mo-512692`** (1 open steps remaining; repos: extremal-polynomial-approximation-geometry, exact-eigenvalue-localization-spread-polynomial-root-geometry, noncommutative-trace-operator-mean-geometry, genus2-twist-jacobian-barriers, complex-polynomial-szego-mahler-geometry, exact-classical-algebraic-curves-evolutes-pedals-envelopes)
+- **`mo-512692`** (1 open steps remaining; repos: extremal-polynomial-approximation-geometry, exact-eigenvalue-localization-spread-polynomial-root-geometry, noncommutative-trace-operator-mean-geometry, genus2-twist-jacobian-barriers, exact-classical-algebraic-curves-evolutes-pedals-envelopes, quantum-cloning-estimation-geometry)
   - Open step: `mo-512692.R1.H3`
-- **`mo-512924`** (1 open steps remaining; repos: ramanujan-fp-nullity-isogeny, orth-matrix-rep-phase-transition, spectral-graph-extremal-geometry, biased-graph-lorentzian-wall-chasm, d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix, gaussian-elliptic-wick-spectral-turan)
+- **`mo-512924`** (1 open steps remaining; repos: ramanujan-fp-nullity-isogeny, orth-matrix-rep-phase-transition, biased-graph-lorentzian-wall-chasm, d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix, entropic-ricci-complete-graph-potts, gaussian-elliptic-wick-spectral-turan)
   - Open step: `mo-512924.R1.H2`
 - **`Erdos1056.erdos_1056.variants.noll_simmons`** (1 open steps remaining; repos: erdos-1056-factorial-congruences, erdos-107-happy-ending-chirotope-barriers, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-1053-multiperfect-smoothness-barriers, erdos-1159-projective-blocking-caps)
   - Open step: `Erdos1056.erdos_1056.variants.noll_simmons.R1.H2`
@@ -18,57 +18,57 @@ Updated `2026-12-10T10:46:17Z` (Cycle #594).
   - Open step: `Erdos911.erdos_911.R1.H2`
 - **`Erdos1053.erdos_1053`** (1 open steps remaining; repos: erdos-1033-triangle-degree-sum, erdos-1-sum-distinct-n9, erdos-1052-unitary-perfect-obstructions, erdos-1053-multiperfect-smoothness-barriers, erdos-107-happy-ending-chirotope-barriers, jsp-000853-set-mappings)
   - Open step: `Erdos1053.erdos_1053.R1.H2`
-- **`mo-294407`** (1 open steps remaining; repos: coding-discrete-information-geometry, convex-body-affine-volume-geometry, ym-d4-all-lengths-zero-straddling-osrp, affine-subspace-conic-nonsquare, affine-subspace-exact-q8, affine-subspace-factor1-rigidity)
+- **`mo-294407`** (1 open steps remaining; repos: convex-body-affine-volume-geometry, ym-d4-all-lengths-zero-straddling-osrp, affine-subspace-conic-nonsquare, affine-subspace-exact-q8, affine-subspace-factor1-rigidity, affine-subspace-exact-q7)
   - Open step: `mo-294407.R1.H2`
-- **`oeis-a335315`** (1 open steps remaining; repos: erdos-1-sum-distinct-n9, jsp-000853-set-mappings, respaldo-riemann-prime-resolvent, turan-power-sum-c42, erdos-1033-triangle-degree-sum, direct-sum-spectral-fanout-memory-v2)
+- **`oeis-a335315`** (1 open steps remaining; repos: erdos-1-sum-distinct-n9, jsp-000853-set-mappings, turan-power-sum-c42, erdos-1033-triangle-degree-sum, direct-sum-spectral-fanout-memory-v2, iterated-sum-product-dimension-v2)
   - Open step: `oeis-a335315.R1.H2`
 - **`arxiv-2402.02199`** (1 open steps remaining; repos: erdos128-matching-intersection, kneser-xor-power-cliques, eulerian-bipartite-c4-packing, iterated-sum-product-dimension-v2, plucker-grassmannian-exterior-square-two-qubit-magic, erdos-222-two-squares-gap-barriers)
   - Open step: `arxiv-2402.02199.R1.H2`
 - **`Homogeneous.monolithicSpace_exists_nhds_generated_countable`** (1 open steps remaining; repos: ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4, ym-sharp-free-circular-lsi-compact-groups, d4-ym-topological-admissibility, d4-ym-topological-charge-bpst-instanton-and-susceptibility, tuza-general-mad-249-35)
   - Open step: `Homogeneous.monolithicSpace_exists_nhds_generated_countable.R1.H2`
-- **`mse-1855226`** (1 open steps remaining; repos: qft-second-order-euler-parity-k4-prime5-nonppt-6d, all-r-lorentz-kkt-hamming-turan, jrs-antidistinguishability-all-n, lattice-gauge-block-coercivity-v2, ym-d4-all-lengths-zero-straddling-osrp, jsp-000656-list-chromatic-random)
+- **`mse-1855226`** (1 open steps remaining; repos: qft-second-order-euler-parity-k4-prime5-nonppt-6d, all-r-bollobas-nikiforov-mehler, all-r-lorentz-kkt-hamming-turan, jrs-antidistinguishability-all-n, lattice-gauge-block-coercivity-v2, all-h-additive-bases-subordinator)
   - Open step: `mse-1855226.R1.H2`
-- **`wpc-illumination-conjecture`** (1 open steps remaining; repos: convex-body-affine-volume-geometry, coding-discrete-information-geometry, convex-variational-ball-geometry, discrete-integral-hardy-carleman-hilbert-opial-geometry, pde-spectral-energy-cfl-geometry, quantum-k-extendibility-geometry)
+- **`wpc-illumination-conjecture`** (1 open steps remaining; repos: convex-body-affine-volume-geometry, discrete-integral-hardy-carleman-hilbert-opial-geometry, quantum-k-extendibility-geometry, quantum-k-sudakov-fernique-exact-constant, cartan-symmetric-space-synchronization, complex-seidel-congruence-classes)
   - Open step: `wpc-illumination-conjecture.R1.H2`
-- **`oeis-a372409`** (1 open steps remaining; repos: partial-hadamard-quadratic-c23c, ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4, all-r-lorentz-kkt-hamming-turan, d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix, lean-transfer-matrix, matrix-logdet-means-resolvent-perron)
+- **`oeis-a372409`** (1 open steps remaining; repos: jacobi-beta-exact-log-sobolev, partial-hadamard-quadratic-c23c, ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4, all-r-bollobas-nikiforov-mehler, all-r-lorentz-kkt-hamming-turan, d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix)
   - Open step: `oeis-a372409.R1.H1`
-- **`oeis-a202274`** (1 open steps remaining; repos: odd-approximate-hadamard-lfunc, respaldo-riemann-prime-resolvent, affine-subspace-exact-q8, affine-subspace-odd-half-barrier, clifford-odd-spectral-localiser, dwz-fourth-power-surplus-barriers)
+- **`oeis-a202274`** (1 open steps remaining; repos: odd-approximate-hadamard-lfunc, affine-subspace-exact-q8, affine-subspace-odd-half-barrier, clifford-odd-spectral-localiser, dwz-fourth-power-surplus-barriers, hunter-conjecture-continuous-measure-odd-n)
   - Open step: `oeis-a202274.R1.H2`
-- **`oeis-a232463`** (1 open steps remaining; repos: odd-approximate-hadamard-lfunc, respaldo-riemann-prime-resolvent, x0-11-eichler-shimura-barriers, affine-subspace-exact-q7, affine-subspace-exact-q8, affine-subspace-odd-half-barrier)
+- **`oeis-a232463`** (1 open steps remaining; repos: odd-approximate-hadamard-lfunc, x0-11-eichler-shimura-barriers, affine-subspace-exact-q7, affine-subspace-exact-q8, affine-subspace-odd-half-barrier, all-r-bollobas-nikiforov-mehler)
   - Open step: `oeis-a232463.R1.H2`
-- **`oeis-a180493`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, wilson-area-law-cluster-lean-v2, ym-d4-all-lengths-zero-straddling-osrp, exact-2d-su2-wilson-evaluation-v2, lgt-recoverability-wilson-2d-v2, wilson-rg-interface-v2)
+- **`opg-the-crossing-number-of-the-complete-bipartite-graph`** (1 open steps remaining; repos: entropic-ricci-complete-graph-potts, biased-graph-lorentzian-wall-chasm, eulerian-bipartite-c4-packing, graph-operator-snf-duality-v2, psd-graph-positivity-clifford-chasm, conway-99-graph-spectral-barriers)
+  - Open step: `opg-the-crossing-number-of-the-complete-bipartite-graph.R1.H2`
+- **`oeis-a180493`** (1 open steps remaining; repos: all-r-bollobas-nikiforov-mehler, wilson-area-law-cluster-lean-v2, ym-d4-all-lengths-zero-straddling-osrp, exact-2d-su2-wilson-evaluation-v2, lgt-recoverability-wilson-2d-v2, wilson-rg-interface-v2)
   - Open step: `oeis-a180493.R1.H2`
-- **`oeis-a113917`** (1 open steps remaining; repos: jrs-antidistinguishability-all-n, all-r-lorentz-kkt-hamming-turan, tuza-general-mad-249-35, ym-d4-all-lengths-zero-straddling-osrp)
+- **`oeis-a113917`** (1 open steps remaining; repos: jrs-antidistinguishability-all-n, all-h-additive-bases-subordinator, all-r-bollobas-nikiforov-mehler, all-r-lorentz-kkt-hamming-turan, tuza-general-mad-249-35, ym-d4-all-lengths-zero-straddling-osrp)
   - Open step: `oeis-a113917.R1.H2`
-- **`oeis-a399659`** (1 open steps remaining; repos: exact-eigenvalue-localization-spread-polynomial-root-geometry, extremal-polynomial-approximation-geometry, quantum-k-polynomial-confinement, ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4, complex-polynomial-szego-mahler-geometry, erdos-222-two-squares-gap-barriers)
+- **`oeis-a399659`** (1 open steps remaining; repos: exact-eigenvalue-localization-spread-polynomial-root-geometry, extremal-polynomial-approximation-geometry, quantum-k-polynomial-confinement, ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4, erdos-222-two-squares-gap-barriers, polynomial-decomposition-reconfig-certificates-v2)
   - Open step: `oeis-a399659.R1.H1`
-- **`oeis-a375215`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, affine-subspace-exact-q8, erdos-222-two-squares-gap-barriers, x0-11-eichler-shimura-barriers, affine-subspace-exact-q7, all-r-lorentz-kkt-hamming-turan)
-  - Open step: `oeis-a375215.R1.H2`
-- **`oeis-a381616`** (1 open steps remaining; repos: respaldo-riemann-prime-resolvent, ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4)
-  - Open step: `oeis-a381616.R1.H2`
 - **`erdos-222`** (1 open steps remaining; repos: erdos-222-two-squares-gap-barriers, erdos-107-happy-ending-chirotope-barriers, covering-spectral-gap-dichotomy, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-1053-multiperfect-smoothness-barriers)
   - Open step: `erdos-222.R1.H1`
 - **`Erdos12.erdos_12.parts.iii`** (1 open steps remaining; repos: erdos-1-sum-distinct-n9, erdos-107-happy-ending-chirotope-barriers, erdos-12-divisibility-barriers, jsp-000853-set-mappings, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum)
   - Open step: `Erdos12.erdos_12.parts.iii.R1.H2`
 - **`Erdos881.erdos_881`** (1 open steps remaining; repos: erdos-791-additive-2-bases, additive-bases-laplace-fourier, erdos-107-happy-ending-chirotope-barriers, erdos-723-projective-plane-kernels, jsp-000853-set-mappings, erdos-101-four-collinear-barriers)
   - Open step: `Erdos881.erdos_881.R1.H2`
-- **`arxiv-2010.10326`** (1 open steps remaining; repos: spectral-graph-extremal-geometry, hypercube-vertex-q4-q5, hypercube-vertex-turan-q5, biased-graph-lorentzian-wall-chasm, erdos-128-one-fortieth, graph-operator-snf-duality-v2)
-  - Open step: `arxiv-2010.10326.R1.H2`
-- **`opg-the-crossing-number-of-the-complete-bipartite-graph`** (1 open steps remaining; repos: spectral-graph-extremal-geometry, biased-graph-lorentzian-wall-chasm, eulerian-bipartite-c4-packing, graph-operator-snf-duality-v2, psd-graph-positivity-clifford-chasm, conway-99-graph-spectral-barriers)
-  - Open step: `opg-the-crossing-number-of-the-complete-bipartite-graph.R1.H2`
-- **`mo-425944`** (1 open steps remaining; repos: non-tracial-petz-harmonic-rigidity-many-body-ising-collapse, discrete-integral-hardy-carleman-hilbert-opial-geometry, coding-discrete-information-geometry, convex-body-affine-volume-geometry, convex-variational-ball-geometry, erdos-634-congruent-triangle-cuts)
+- **`oeis-a375215`** (1 open steps remaining; repos: affine-subspace-exact-q8, all-r-bollobas-nikiforov-mehler, erdos-222-two-squares-gap-barriers, x0-11-eichler-shimura-barriers, affine-subspace-exact-q7, all-h-additive-bases-subordinator)
+  - Open step: `oeis-a375215.R1.H2`
+- **`mo-425944`** (1 open steps remaining; repos: non-tracial-petz-harmonic-rigidity-many-body-ising-collapse, discrete-integral-hardy-carleman-hilbert-opial-geometry, convex-body-affine-volume-geometry, erdos-634-congruent-triangle-cuts, exact-projective-incidence-triangle-centers-conic-geometry, all-r-lorentz-kkt-hamming-turan)
   - Open step: `mo-425944.R1.H2`
 - **`opg-multicolour-erdos-hajnal-conjecture`** (1 open steps remaining; repos: erdos-107-happy-ending-chirotope-barriers, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-1053-multiperfect-smoothness-barriers, erdos-1056-factorial-congruences, erdos-1159-projective-blocking-caps)
   - Open step: `opg-multicolour-erdos-hajnal-conjecture.R1.H2`
-- **`mse-511808`** (1 open steps remaining; repos: analytic-multiplicative-sieve-diophantine-geometry, alternating-product-free-kernels, extremal-polynomial-approximation-geometry, respaldo-riemann-prime-resolvent, ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4, ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4)
-  - Open step: `mse-511808.R1.H2`
 - **`mo-244828`** (1 open steps remaining; repos: quantum-k-antidistinguishability-phase-transition, complex-antidistinguishability-phase-transition, hypergraph-sre-orbit-phase-transition, orth-matrix-rep-phase-transition, grid-nogo-combinatorial-certificates-v2, jsp-000419-random-poly-max)
   - Open step: `mo-244828.R1.H3`
+- **`mo-259626`** (1 open steps remaining; repos: exact-eigenvalue-localization-spread-polynomial-root-geometry, extremal-polynomial-approximation-geometry, algebraic-entropy-gauge-cmi-v2, lattice-gauge-block-coercivity-v2, polynomial-decomposition-reconfig-certificates-v2, quantum-cloning-estimation-geometry)
+  - Open step: `mo-259626.R1.H1`
+- **`arxiv-2010.10326`** (1 open steps remaining; repos: hypercube-vertex-q4-q5, hypercube-vertex-turan-q5, ym-entropic-ricci-cycles-exact-order, biased-graph-lorentzian-wall-chasm, entropic-ricci-complete-graph-potts, erdos-128-one-fortieth)
+  - Open step: `arxiv-2010.10326.R1.H2`
+- **`oeis-a381616`** (1 open steps remaining; repos: ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4)
+  - Open step: `oeis-a381616.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos107.erdos_107`**: `232` steps solved in last 24h (`480` total solved steps)
-- **`Erdos1052.erdos_1052`**: `137` steps solved in last 24h (`4431` total solved steps)
+- **`Erdos107.erdos_107`**: `224` steps solved in last 24h (`480` total solved steps)
+- **`Erdos1052.erdos_1052`**: `140` steps solved in last 24h (`4433` total solved steps)
 - **`mo-234062`**: `83` steps solved in last 24h (`104` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `43` steps solved in last 24h (`205` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `43` steps solved in last 24h (`379` total solved steps)

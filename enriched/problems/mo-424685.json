@@ -1,0 +1,36 @@
+{
+  "id": "mo-424685",
+  "title": "Faithfulness of parabolic induction",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/424685",
+  "module": "OMAStatements.S_mo_424685",
+  "file": "statements/mo-424685.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424685.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've only recently begun to study the representation theory of $p$-adic groups, so the following question might be quite silly.\n\nLet $F$ be a non-archimedean local field of residue characteristic $p$, $\\mathbb{G}$ a reductive group over $F$ and $G=\\mathbb{G}(F)$ its group of $F$-rational points. When considering the category $\\text{Rep}_R(G)$ of smooth $RG$-modules, I can't quite get a hold of the ubiquitous necessity of requiring $p$ to be invertible in $R$: this seems to be a universal assumption made on $R$ (often I've seen $R=\\mathbb{Z}_\\ell$ or $R=\\mathbb{F}_\\ell$ where $\\ell$ is a prime different to $p$). Recently, I've come across the statement that, whenever $P = U \\rtimes L$ is a parabolic subgroup of $G$, together with a Levi decomposition, the parabolic induction functor $$\nI_P : \\text{Rep}_{\\mathbb{F}_\\ell}(L) \\longrightarrow \\text{Rep}_{\\mathbb{F}_\\ell}(G)\n$$ is faithful so long as $\\ell \\neq p$, and for some reason I get the feeling that this should be a very easy statement to prove which should so-to-speak obviously go wrong if $\\ell = p$, but I've struggled to find either an argument or a counterexample.\n\nTo illustrate my thoughts, I figured if $L = …",
+  "lean": "theorem main : ∀ {G L : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Group L] [TopologicalSpace L] [IsTopologicalGroup L],\n  (∀ U : Set G, IsOpen U → 1 ∈ U → ∃ K : OpenSubgroup G, (K : Set G) ⊆ U) →\n  ∀ (P : Subgroup G) (q : P →* L), Continuous q → ∀ {R V W : Type*} [Field R] [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W]\n  (ρ : Representation R L V) (σ : Representation R L W),\n  (∀ v : V, IsOpen {l : L | ρ l v = v}) → (∀ w : W, IsOpen {l : L | σ l w = w}) →\n  ∀ a b : V →ₗ[R] W, (∀ l v, a (ρ l v) = σ l (a v)) → (∀ l v, b (ρ l v) = σ l (b v)) →\n  (∀ f : G → V, Ind P q ρ f → a ∘ f = b ∘ f) → a = b",
+  "solution": {
+    "problem_id": "mo-424685",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v5-gen4",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176846#proofs/mo-424685.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T17:28:43.450252+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:57:37Z"
+}
