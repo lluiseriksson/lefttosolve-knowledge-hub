@@ -1,0 +1,37 @@
+{
+  "id": "mo-87098",
+  "title": "Does the existence of an asymtpotic density imply the existence of a measure on infinite dimensional (path) space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/87098",
+  "module": "OMAStatements.S_mo_87098",
+  "file": "statements/mo-87098.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-87098.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is related to the following question \nQuestion about a Limit of Gaussian Integrals and how it relates to Path Integration (if at all)?\n\nA couple of authors have observed that composing a random walk an infinite number of times gives an asymptotic time invariant density. The original reference is \"Fractional diffusion equations and processes with randomly varying time\" Enzo Orsingher, Luisa Beghin http://arxiv.org/abs/1102.4729. Roughly speaking I am curious if this notion of iterating a random walk infinitely often and that fact that this iteration converges to some fixed density imply the existence of an infinite dimensional measure.\n\nThe line (3.14) of Orsingher and Beghins paper reads for $t > 0$ and $x \\in \\mathbb{R}$\n$$(*) \\qquad\\lim_{n \\rightarrow \\infty} 2^{n} \\int_{0}^{\\infty} \\ldots \\int_{0}^{\\infty} \\frac{e^{\\frac{-x^2}{2z_1}}}{\\sqrt{2 \\pi z_1}} \\frac{e^{\\frac{-{z_1}^2}{2z_2}}}{\\sqrt{2 \\pi z_2}} \\ldots \\frac{e^{\\frac{-{z_n}^2}{2t}}}{\\sqrt{2 \\pi t}} \\mathrm{d}z_1 \\ldots \\mathrm{d}z_n = e^{-2 |x|} $$\n\nSince (*) is very similar to normalizations carried out in computing the propagator in quantum mechanics or just the formulations of path integrals in general I …",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (X : Ω → ℝ → ℝ),\n      (∀ t > 0, Measurable (fun ω => X ω t)) →\n      (∀ t > 0, μ.map (fun ω => X ω t) = limitingLaw) →\n      ¬ (∀ᵐ ω ∂μ, Continuous (X ω) ∧ HasCompactSupport (X ω))",
+  "solution": {
+    "problem_id": "mo-87098",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217944",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T09:51:22.054055+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:22:03Z"
+}

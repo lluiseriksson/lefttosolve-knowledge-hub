@@ -1,0 +1,36 @@
+{
+  "id": "mo-366975",
+  "title": "On thinking of spacetime as a local Scott domain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/366975",
+  "module": "OMAStatements.S_mo_366975",
+  "file": "statements/mo-366975.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-366975.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An observation of Martin and Panangaden links the study of Lorentzian manifolds and the semantics of programming languages via the theory of Scott domains.\n\nBackground:\n\nRecall that if $M$ is a time-oriented Lorentzian manifold with no closed causal curves, then there are two important partial orders on $M$, and one additional important relation:\n\n• $(M,<)$ is a poset, where $p < q$ if there is a causal path [1] from $p$ to $q$.\n\n• $(M, \\ll)$ is a poset, where $p \\ll q$ if there is a chronological path [1] from $p$ to $q$.\n\n• We say that $p$ is horismotic to $q$, and write $p \\to q$, if $p < q$ but $p \\not \\ll q$ [1].\n\nThese relations, including various ways of defining one in terms of the other, were first studied in the abstract by Kronheimer and Penrose.\n\nThe observation of Martin and Panangaden is that, at least if $M$ is globally hyperbolic, then one way of defining the $\\ll$ relation from the $<$ relation (not studied by Kronheimer and Penrose) is precisely the one suggested by the notation from the perspective of domain theory. That is, we have that\n\n$p \\ll q$ if and only if $p$ is way below $q$ with respect to the $<$ poset structure [2]. Moreover, $(M,<)$ is a continuous …",
+  "lean": "theorem main : ∀ U : Set Minkowski, U ∈ nhds (0 : Minkowski) →\n    ∃ p ∈ U, ∃ q ∈ U, (∃ r ∈ U, causal p r ∧ causal q r) ∧\n      ¬ ∃ j ∈ U, causal p j ∧ causal q j ∧\n        ∀ r ∈ U, causal p r → causal q r → causal j r",
+  "solution": {
+    "problem_id": "mo-366975",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203306",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T22:21:36.037348+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:21:47Z"
+}

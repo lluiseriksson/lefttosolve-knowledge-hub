@@ -1,0 +1,36 @@
+{
+  "id": "mo-222508",
+  "title": "Partial orders on tabloids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/222508",
+  "module": "OMAStatements.S_mo_222508",
+  "file": "statements/mo-222508.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-222508.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n \\in \\mathbb{N}$ and let $\\lambda \\vdash n$, a partition of $n$. By a $\\lambda$-tabloid I mean a row-tabloid of shape $\\lambda$. There is a well-known order on the set of $\\lambda$-tabloids, coming from an order on the set of compositions of $n$. It is a partial order and is also called the dominance order, see here for its definition on partitions. \n\nQuestion: besides the dominance order, are there any other interesting partial orders on the set of tabloids? \n\nThe reason that I am interested in considering other partial orders, is because of the following lemma, which is Lemma 2.5.8. on page 69 of Sagan's book 'The Symmetric Group'. Here, $\\mu$ is a partition of $n$ and $M^{\\mu}$ is the $\\mathbb{C}$-vector space spanned by all $\\mu$-tabloids. We say that a tabloid $\\{t\\}$ appears in a vector $v = \\sum_{T}c_{T}\\{T\\} \\in M^{\\mu}$, if the coefficient $c_{t} \\neq 0$. In the lemma, the dominance order on the set of tabloids is used. However, it remains true for any partial order on tabloids.\n\nLemma: Let $v_{1},...,v_{m}$ be elements of $M^{\\mu}$. Suppose, for each $v_{i}$ there is a tabloid $\\{t_{i}\\}$ appearing in $v_{i}$ such that \n\n• $\\{t_i\\}$ is maximum in $v_i$, and\n\n• the …",
+  "lean": "theorem main : ∀ (n l : ℕ) (μ : Fin l → ℕ), Antitone μ → ∑ r, μ r = n →\n    ∀ (P : PartialOrder (Tab n l μ)) (m : ℕ) (v : Fin m → (Tab n l μ → ℂ)) (t : Fin m → Tab n l μ),\n      (∀ i, v i (t i) ≠ 0) →\n      (∀ i s, v i s ≠ 0 → @LE.le (Tab n l μ) P.toLE s (t i)) →\n      Function.Injective t →\n      LinearIndependent ℂ v",
+  "solution": {
+    "problem_id": "mo-222508",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203182",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T22:11:43.393404+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:21:50Z"
+}

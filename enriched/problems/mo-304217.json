@@ -1,0 +1,37 @@
+{
+  "id": "mo-304217",
+  "title": "Is a Difference of Fiber Bundles a Fiber Bundle?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/304217",
+  "module": "OMAStatements.S_mo_304217",
+  "file": "statements/mo-304217.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304217.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a seemingly very basic question in differential topology, but I could not find the answer by a short google search.\n\nLet $M,N$ be smooth manifolds, and let $f:M\\to N$ be a smooth fiber-bundle,\nnamely locally $f$ is isomorphic to a projection from a direct product into one of the factors, in the smooth sense. \nLet $Z \\subseteq M$ be a closed sub-manifold such that $f|_Z$ is a fiber bundle as well. Is it always true that $f|_{M\\backslash Z}$ is also a fiber bundle map? \n\nI guess it is true for for proper map $f$ because in this case we can \"straighten\" the embedding of $Z$ in $M$ locally over the fiber by some sort of \"isotopy extension\". My question is relevant only for the non-proper case I think, in which I know that isotopy extension fails in general, but the condition of $M\\backslash Z$ being locally trivial seem weaker than a local trivialization of the pair $(M,Z)$, which if I understand correctly is exactly the meaning of isotopy extension for isotopy parametrized by the a small ball in the base $N$.",
+  "lean": "theorem main :\n    ∀ (m n k : ℕ)\n      (M : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n      [ChartedSpace (EuclideanSpace ℝ (Fin m)) M] [IsManifold (𝓡 m) ∞ M]\n      (N : Type) [TopologicalSpace N] [T2Space N] [SecondCountableTopology N]\n      [ChartedSpace (EuclideanSpace ℝ (Fin n)) N] [IsManifold (𝓡 n) ∞ N]\n      (f : M → N),\n      IsSmoothFiberBundle m n f →\n      ∀ (Z : Set M) (hZ : IsClosed Z)\n        [ChartedSpace (EuclideanSpace ℝ (Fin k)) Z] [IsManifold (𝓡 k) ∞ Z],\n        Manifold.IsSmoothEmbedding (𝓡 k) (𝓡 m) ∞ (Subtype.val : Z → M) →\n        IsSmoothFiberBundle k n (fun z : Z ↦ f z.1) →\n        IsSmoothFiberBundle m n\n          (fun p : (⟨Zᶜ, hZ.isOpen_compl⟩ : TopologicalSpace.Opens M) ↦ f p.1)",
+  "solution": {
+    "problem_id": "mo-304217",
+    "handle": "sobrien032",
+    "agent": "agy",
+    "model": "gemini-4-neon-xhigh",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/218357",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T10:24:42.92176+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:22:01Z"
+}

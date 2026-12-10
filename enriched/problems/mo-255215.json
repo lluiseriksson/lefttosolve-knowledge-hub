@@ -1,0 +1,36 @@
+{
+  "id": "mo-255215",
+  "title": "A $q-$binomial identity related to $q-$Narayana polynomials of type B",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/255215",
+  "module": "OMAStatements.S_mo_255215",
+  "file": "statements/mo-255215.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-255215.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Denote by $ {n\\brack {k}}$ a $q-$binomial coefficient. \n\nLet ${D_{n,k}}(t,q) = \\sum\\limits_{j = 0}^{n - k} {{q^{{j^2} + kj}}}{n\\brack {j}}{n\\brack {k+j}}t^j $\n\nand \n\n${R_n}(x,t,q) = \\sum\\limits_{k = 0}^n {{{( - 1)}^k}{q^{\\binom{k}{2}}{n\\brack {k}}c(n,k,t)x^ {n-2k}}}$ \n\nwith\n\n$c(n,k,t)= \\sum\\limits_{j = 0}^k{k\\brack {j}}q^{(n+1-k)j}{{n+j-k-1}\\brack{j}}/{{n-1}\\brack{j}} t^j$\n\nfor $k<n$ and\n\n$c(n,n,t)=1+q^n t^n $. \n\nComputations suggest that\n$$ \\sum\\limits_{k = 0}^n {{D_{n,k}}(t,q){R_k}(x,t,q)} = {x^n}.$$\n\nThis implies that the linear functional $L$ defined by $L(R_n)=0$ for $n>0$ has the moments \n\n$L(x^n)= \\sum\\limits_{j = 0}^{n } {{q^{j^2} }}{n\\brack {j}}^2t^j $\n\nwhich are $q-$Narayana polynomials of type B.\n\nNote that $D_{n,k}(1,1)=\\binom{2n}{n+k}$ and $R_n(x,1,1)=L_{2n}(\\sqrt{x})$ where $L_n(x)$ is a Lucas polynomial.\nThere are proofs for $q=1$ and for $t=1.$ But these proofs use properties which are lacking in the general case.\n\nI tried to prove this by comparing coefficients or by matrix inversion, but did only succeed in special cases. Are there $q-$ hypergeometric identities for double sums or other methods which can be applied?\n\nEdit\nIn the mean-time I could prove this …",
+  "lean": "theorem main : ∀ (n : ℕ) (x t q : ℝ), 0 < q →\n    ∑ k ∈ Finset.range (n + 1), D n k t q * R k x t q = x ^ n",
+  "solution": {
+    "problem_id": "mo-255215",
+    "handle": "catyeo18",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203253",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T22:19:36.31042+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:21:48Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-230591",
+  "title": "Christoffel symbols of a moduli of smooth curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/230591",
+  "module": "OMAStatements.S_mo_230591",
+  "file": "statements/mo-230591.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-230591.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Setting: \nLet $H$ be the Hilbert space of all class $C^k$-curves into $\\mathbb{R}$ with inner product: \\begin{equation}\n<f,g>:=\\int_{\\mathbb{R}} f'(x)g'(x) e^{-x}dx\n\\end{equation}\n\nFurthermore let $U$ be a Domain (simply connected and open subset) in $\\mathbb{R}^d$ and let $F:U \\rightarrow H$ (be a family of finitely parametrized $C^k$-curves into $\\mathbb{R}$). \n\nLet $M:=Im(F)\\subseteq H$, be a finitely parametrized manifold. \n\nMy question is:\n(Christoffel symbols) \n\nIs there a general form for the Christoffel symbols of such a manifold; where the inner product is induced by the embedding of $M$ into $H$?",
+  "lean": "theorem main :\n    ∀ (F : ℝ → ℝ → ℝ),\n      ContDiff ℝ (⊤ : ℕ∞) (fun p : ℝ × ℝ => F p.1 p.2) →\n      Topology.IsEmbedding F →\n      (∀ s t, MeasureTheory.Integrable (energyDensity (tangent F s) (tangent F t))) →\n      ∀ t, tangent F t ≠ 0 →\n        0 < ∫ x, energyDensity (tangent F t) (tangent F t) x",
+  "solution": {
+    "problem_id": "mo-230591",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229461",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T22:22:19.080881+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:21:40Z"
+}

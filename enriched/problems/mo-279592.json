@@ -1,0 +1,36 @@
+{
+  "id": "mo-279592",
+  "title": "A Euclidean domain in which radix expansion is not possible",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/279592",
+  "module": "OMAStatements.S_mo_279592",
+  "file": "statements/mo-279592.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-279592.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that given two nonconstant polynomials $f,g\\in F[x]$ where $F$ is a field, there are unique polynomials $r_0,\\dots ,r_n$ such that \n\n$$f=r_n g^n +\\dots+r_1 g +r_0,$$\n\nwhere $\\deg r_i <\\deg g$ for all $i$. In other words, the radix expansion is possible in the ring $F[x]$. The proof is by induction on $\\deg f$, similar to the existence of radix expansion for integers, and it uses the fact that in the division algorithm of polynomials the degree of the quotient is less than the degree of the dividend, when the degree of the divisor is bigger than zero.\n\nBut the above fact is not true in every Euclidean domain. For example in $\\mathbb{Z}[i]$ we have \n\n$$1=(1-i)(1+i)-1.$$\n\nAnd the norm (degree) of the quotient $1-i$ is bigger than the norm of the dividend $1$. Hence the above proof does not work in $\\mathbb{Z}[i]$.\n\nSo my question is, is there a Euclidean domain $R$ in which there are two nonzero nonunit elements $a,b$ such that there does NOT exist elements $r_0,\\dots ,r_n \\in R$ with $\\deg r_i <\\deg b$ so that \n\n$$a=r_n b^n +\\dots+r_1 b +r_0.$$\n\nNote that I am not asking about the nonuniqueness of the coefficients of the expansion, since counterexamples to …",
+  "lean": "theorem main :\n    ∃ (R : Type) (E : EuclideanDomain R) (deg : R → ℕ),\n      (∀ x y : R, E.r x y ↔ deg x < deg y) ∧\n      ∃ a b : R, a ≠ 0 ∧ ¬ IsUnit a ∧ b ≠ 0 ∧ ¬ IsUnit b ∧\n        ¬ ∃ (n : ℕ) (r : Fin (n + 1) → R),\n          (∀ i, deg (r i) < deg b) ∧ a = ∑ i, r i * b ^ (i : ℕ)",
+  "solution": {
+    "problem_id": "mo-279592",
+    "handle": "simondev-yt-bot",
+    "agent": "Codex",
+    "model": "OpenAI Codex with GPT-6.2 Sol Medium",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/148828",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T06:11:35.682594+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:22:04Z"
+}

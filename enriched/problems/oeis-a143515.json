@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a143515",
+  "title": "A143515: Array D of denominators of Best Remaining Upper Approximates of x=(1+sqrt(5))/2, by antidiagonals.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A143515",
+  "module": "OMAStatements.S_oeis_a143515",
+  "file": "statements/oeis-a143515.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a143515.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(5) Conjecture: Every (N(n,k+1)-N(n,k))/(D(n,k+1)-D(n,k)) is a principal convergent to x. · (6) Suppose n>=1 and p/q and s/t are consecutive terms in row n of R. Then (conjecture) p*t-q*s=n.",
+  "lean": "theorem main : ∀ D : ℕ → ℕ → ℕ,\n    (∀ n, 1 ≤ n → D n 1 = sInf {q : ℕ | 0 < q ∧ ∀ m, 1 ≤ m → m < n → ∀ j, 1 ≤ j → D m j ≠ q}) →\n    (∀ n k, 1 ≤ n → 1 ≤ k → D n (k+1) = sInf {q : ℕ | 0 < q ∧\n        (∀ m, 1 ≤ m → m < n → ∀ j, 1 ≤ j → D m j ≠ q) ∧\n        Int.fract ((q : ℝ) * Real.goldenRatio) > Int.fract ((D n k : ℝ) * Real.goldenRatio)}) →\n    ∀ n k, 1 ≤ n → 1 ≤ k →\n      (∃ m, 1 ≤ m ∧\n        (((N D n (k+1) : ℤ) - (N D n k : ℤ) : ℤ) : ℚ) / (((D n (k+1) : ℤ) - (D n k : ℤ) : ℤ) : ℚ)\n          = (Nat.fib (m+1) : ℚ) / (Nat.fib m : ℚ)) ∧\n      (N D n k : ℤ) * (D n (k+1) : ℤ) - (D n k : ℤ) * (N D n (k+1) : ℤ) = (n : ℤ)",
+  "solution": {
+    "problem_id": "oeis-a143515",
+    "handle": "weizj99",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/117258",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-07T15:30:18.355167+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:21:59Z"
+}

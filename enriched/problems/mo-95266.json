@@ -1,0 +1,36 @@
+{
+  "id": "mo-95266",
+  "title": "properties of $\\beta\\omega\\setminus\\omega$ minus the P-points",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/95266",
+  "module": "OMAStatements.S_mo_95266",
+  "file": "statements/mo-95266.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-95266.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X=\\beta\\omega\\setminus\\omega$ and let $Y=X\\setminus P$ where $P$ is the set of P-points in $X$. Then $P$ is dense in $X$ if we assume CH but $P$ may be empty otherwise (Shelah). In the one case $Y$ is nowhere locally compact and in the other case $Y$ is a compact Hausdorff space. Elsewhere I have asked whether spaces like $Y$ (i.e. compact Hausdorff spaces with their P-points removed) are Baire spaces. Here I would like to ask about other properties of $Y$.\n\nFor example, $Y$ is a completely regular Hausdorff space, come what may. Is $Y$ always normal? Is $Y$ always Lindelof/weakly Lindelof? Is the ring of bounded continuous functions on $Y$ independent of the set theory in which one is working (equivalently, does $X$ always equal $\\beta Y$)?",
+  "lean": "theorem main : LindelofSpace Y ↔ P = ∅",
+  "solution": {
+    "problem_id": "mo-95266",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184207#proofs/mo-95266.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T13:21:06.908103+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:21:52Z"
+}

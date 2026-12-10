@@ -1,0 +1,37 @@
+{
+  "id": "mo-488814",
+  "title": "A function $g : \\{0,1\\}^m \\to \\{0,1\\}^{2m}$ such that the “circular discrepancy” between $g(x_1)$ and $g(x_2)$ is $> 2$ for any $x_1 \\neq x_2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/488814",
+  "module": "OMAStatements.S_mo_488814",
+  "file": "statements/mo-488814.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488814.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this question, the term “word” implies a binary word, i.e. a sequence of bits.\n\nLet $W(x)$ denote the number of non-zero bits in a word $x$.\n\nAssuming that $x$ is an $s$-bit word and $0 \\le k < s$, let $R^k(x)$ denote the result of the left bitwise rotation (i.e. the left circular shift) of $x$ by $k$ bits. For example, if $x = 0100110001110000$, then $s = 16$ and $$\\begin{array}{l}\nR^0(x) = x = {\\text{0100110001110000}},\\\\\nR^1(x) = {\\text{1001100011100000}},\\\\\nR^2(x) = {\\text{0011000111000001}},\\\\\n \\ldots, \\\\\nR^{15}(x) = {\\text{0010011000111000}}.\n\\end{array}$$\n\nLet $x_0 \\oplus x_1$ denote the result of the bitwise “exclusive or” operation for two words of the same length. For example, $$0100110001110000 \\oplus 1010010001000010 = 1110100000110010.$$\n\nAssuming that $a$ and $b$ are two words of the same length $s$, let $f(a, b)$ denote the minimal element (the smallest integer) in the tuple $$\\begin{array}{l}\n(W(a \\oplus b),\\\\\nW(a \\oplus R^1(b)),\\\\\nW(a \\oplus R^2(b)),\\\\\n\\ldots, \\\\\nW(a \\oplus R^{s - 1}(b))).\n\\end{array}$$\n\nI am interested in a generalized (i.e. suitable for an arbitrary integer $m \\geq 8$) efficient injective function $g(x)$ that takes one $m$-bit word $x$ as the …",
+  "lean": "theorem main :\n    ∀ (m : ℕ) (hm : 8 ≤ m),\n      ∃ g : (Fin m → Bool) → (Fin (2 * m) → Bool),\n        Function.Injective g ∧\n        ∀ x₁ x₂ : Fin m → Bool, x₁ ≠ x₂ →\n          2 < circDist (by omega) (g x₁) (g x₂)",
+  "solution": {
+    "problem_id": "mo-488814",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142684",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T06:01:02.236998+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:22:08Z"
+}

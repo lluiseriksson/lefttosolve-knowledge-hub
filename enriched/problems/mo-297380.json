@@ -1,0 +1,37 @@
+{
+  "id": "mo-297380",
+  "title": "Positive probability that two autoregressive sample paths have the same sign",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/297380",
+  "module": "OMAStatements.S_mo_297380",
+  "file": "statements/mo-297380.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-297380.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have two autoregressive processes of order one, that is,\n\\begin{align}\nX_{t+1} &= \\beta X_t + \\varepsilon_{t+1}, \\\\\nY_{t+1} &= \\beta Y_t + \\varepsilon_{t+1},\n\\end{align}\nwhere $0<\\beta<1$ and $X_0,Y_0>0$ given. It can be shown that the differences between these two paths converges to zero at exponential rate, since\n$$\n|X_t-Y_t| = \\beta|X_{t-1}-Y_{t-1}| = \\beta^t|X_0-Y_0|.\n$$\n\n Question: Suppose that $(\\varepsilon_t)_{t\\in\\mathbb{N}}$ is a stationary and ergodic sequence. What other assumptions do I need to guarantee that there is a positive probability that the two sample paths always have the same sign, that is, \n $$\nP(X_t>0 \\Leftrightarrow Y_t>0, \\,\\forall t\\in\\mathbb{N})>0.\n$$\n\nThoughts: In the easier case that $(\\varepsilon_t)_{t\\in\\mathbb{N}}$ is iid I can show that the probability is positive if $\\varepsilon_t$ is absolutely continuous with full support and bounded probability mass function. This follows essentially by\n$$\nP(X_t>0 \\Leftrightarrow Y_t>0, \\,\\forall t\\in\\mathbb{N}) = \\lim_{n\\rightarrow\\infty}P(X_t>0 \\Leftrightarrow Y_t>0, \\,\\forall t\\le n).\n$$\nMoreover if $M$ is the bound on the pmf of $\\varepsilon$, then \n\\begin{align}\n&P(X_t>0 \\Leftrightarrow Y_t>0, …",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [m : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (F : Filtration ℕ m) (ε : ℕ → Ω → ℝ),\n      (∀ n, @Measurable Ω ℝ (F n) _ (ε n)) →\n      Ergodic (fun z : ℕ → ℝ => fun n => z (n + 1))\n        (μ.map (fun ω n => ε n ω)) →\n      (∀ n (s : Set Ω), @MeasurableSet Ω (F n) s → 0 < μ s →\n        0 < μ (s ∩ {ω | 0 ≤ ε (n + 1) ω})) →\n      (∃ C : ℝ, 0 ≤ C ∧ ∀ n (s : Set Ω) (a b : Ω → ℝ) (d : ℝ),\n        @MeasurableSet Ω (F n) s →\n          @Measurable Ω ℝ (F n) _ a → @Measurable Ω ℝ (F n) _ b →\n          (∀ ω, b ω - a ω ≤ d) →\n          μ (s ∩ {ω | a ω < ε (n + 1) ω ∧ ε (n + 1) ω ≤ b ω}) ≤\n            ENNReal.ofReal (C * d) * μ s) →\n      ∀ β x y : ℝ, 0 < β → β < 1 → 0 < x → 0 < y →\n        0 < μ {ω | ∀ n, 0 < path ε β x n ω ↔ 0 < path ε β y n ω}",
+  "solution": {
+    "problem_id": "mo-297380",
+    "handle": "idontlikefruit",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203333",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T22:22:01.629139+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:21:43Z"
+}

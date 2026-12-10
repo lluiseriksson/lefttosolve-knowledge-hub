@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a394791",
+  "title": "A394791: Smallest number k such that the symmetric representation of sigma(k) has 2*n parts and two parts meet at the center of the Dyck pa",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A394791",
+  "module": "OMAStatements.S_oeis_a394791",
+  "file": "statements/oeis-a394791.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a394791.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) is the smallest number k with 2*n 2-dense sublists of divisors of k and 2*A033676(k) + 1 = A033677(k). · Example from the conjecture: for n = 5 we have that a(5) = 8001 because 8001 is the smallest number k with 2*n = 2*5 = 10 2-dense sublists of divisors of k and 2*A033676(k) + 1 = A033677(k) since the central divisors of 8001 are A033676(8001) = 63 and A033677(8001) = 127 and we can see that 2*63 + 1 = 127. The 12 divisors and the 10 2-dense sublists of divisors of 8001 are as follows [with sublists in brackets]: [1], [3], [7, 9], [21], [63], [127], [381], [889, 1143], [2667], [8001].",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → a n = a_dense n",
+  "solution": {
+    "problem_id": "oeis-a394791",
+    "handle": "xor2k",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/72376",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T06:00:09.372754+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:21:33Z"
+}
