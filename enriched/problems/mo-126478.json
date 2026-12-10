@@ -1,0 +1,36 @@
+{
+  "id": "mo-126478",
+  "title": "Time integral of a diffusion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/126478",
+  "module": "OMAStatements.S_mo_126478",
+  "file": "statements/mo-126478.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-126478.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Define $\\bar\\sigma^2_t=\\frac{1}{t}\\int_0^t\\sigma^2(X_s)ds$ where $\\sigma(x)\\geq0$ is a measurable function and $X_t$ a diffusion process defined by\n\\begin{equation}\ndX_t=\\alpha(X_t)dt+\\gamma(X_t)dW_t\\\\\\\\\nX_0=x_0\n\\end{equation}\nand $\\sigma(x_0)>0$. Also assume $\\mathbb{E}\\left[|\\sigma(X_t)-\\sigma(X_0)|\\right]=o(t^\\beta)$ for some $1<\\beta<2$.\n\nMy question is: What kind of conditions ensure $\\displaystyle\\lim_{t\\to0}\\mathbb{E}\\left[\\frac{1}{\\bar\\sigma_t}\\right]<\\infty$, or $\\displaystyle\\lim_{t\\to0}\\mathbb{E}\\left[\\frac{1}{\\bar\\sigma^2_t}\\right]<\\infty$? \n\nDoes it perhaps always hold as $\\bar\\sigma_t$ is a finite variation process? I'm not necessary looking for the minimal conditions, but rather something sufficient (but not trivial).",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (σ : ℝ → ℝ) (X : ℝ → Ω → ℝ) (x0 t : ℝ) (w : ℝ → Ω → ℝ),\n      0 < σ x0 → 0 < t →\n      (∀ x, 0 ≤ σ x) →\n      (∀ ω, X 0 ω = x0) →\n      (∀ ω, IntervalIntegrable (fun s => (σ (X s ω))^2) volume 0 t) →\n      (∀ ω, IntervalIntegrable (fun s => w s ω) volume 0 t) →\n      (∀ ω s, s ∈ Set.Icc (0:ℝ) t → 0 ≤ w s ω) →\n      (∀ ω s, s ∈ Set.Icc (0:ℝ) t →\n        |(σ (X s ω))^2 - (σ x0)^2| ≤ s^2 * w s ω) →\n      Measurable (timeEnergy σ X t) →\n      Integrable (timeWeight w t) P →\n      Integrable (fun ω => t / timeEnergy σ X t ω) P ∧\n        (∫ ω, t / timeEnergy σ X t ω ∂P) ≤\n          2 / (σ x0)^2 + (4*t/(σ x0)^4) * (∫ ω, timeWeight w t ω ∂P)",
+  "solution": {
+    "problem_id": "mo-126478",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243655",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T16:10:29.381041+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:18:23Z"
+}

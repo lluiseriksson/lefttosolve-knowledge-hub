@@ -1,0 +1,36 @@
+{
+  "id": "mo-419631",
+  "title": "Permuting subgroups with the same finite index",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/419631",
+  "module": "OMAStatements.S_mo_419631",
+  "file": "statements/mo-419631.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419631.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that we have a finitely generated residually finite group $G = \\langle g_1,\\ldots,g_r \\rangle$ with polynomial growth. Let $H$ be a subgroup of $G$ with finite index $m$. Let $\\phi$ be an automorphism on $G$.\n\nQuestion: What is the bound for the smallest $n \\in \\mathbb{N} \\setminus \\{0\\}$, such that $\\phi ^n(H) = H$?\n\nMy thought so far: We know that $G$ has at most $(m!)^r$ number of subgroups with index $m$, so $n \\leq (m!)^r$. Are there any known results we can use to improve this bound? Is it possible to show that $n$ is bounded by a polynomial (or even linear function) in $m$, i.e. $ n = \\mathcal{O}_r(m^d)$ for some $d$?\n\nIf $G$ doesn't have polynomial growth, then $n$ might not be bounded by a polynomial function in $m$ because of this example.",
+  "lean": "theorem main : ¬ (∃ C d M : ℕ,\n    ∀ (G : Type) [Group G] [Group.ResiduallyFinite G] (g : Fin 3 → G),\n      Subgroup.closure (Set.range g) = ⊤ → PolynomialGrowth g →\n      ∀ (H : Subgroup G), H.FiniteIndex → M ≤ H.index → ∀ φ : G ≃* G,\n        ∃ n : ℕ, 0 < n ∧ n ≤ C * H.index ^ d ∧ H.map (φ ^ n).toMonoidHom = H)",
+  "solution": {
+    "problem_id": "mo-419631",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243624",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T16:10:30.437382+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:17:52Z"
+}

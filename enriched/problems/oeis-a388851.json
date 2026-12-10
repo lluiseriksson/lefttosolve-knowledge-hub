@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a388851",
+  "title": "A388851: Numbers c such that a! * b! * c! is a perfect square for some 1 <= a < b < c.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 30,
+  "ref": "https://oeis.org/A388851",
+  "module": "OMAStatements.S_oeis_a388851",
+  "file": "statements/oeis-a388851.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a388851.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is numerically convenient to work with A055204(a) c!/b! rather than a! * b! * c!, which is equivalent for the purpose of testing squareness. In all known examples, b is c-1, c-2, or c-3. This is the set F3 studied in [Erdős-Graham 76], except for the number 1. After omitting the square numbers, it is the set D3. Contains any number of the form A055204(a) n^2 for n large enough, since in this case a! (A055204(a) n^2-1)! (A055204(a) n^2)! will be a perfect square. This is conjectured to be the dominant contribution to the set [Erdős-Graham 76], [Erdos problem #374]. Also contains any number of the form vy^2+1 if a! = uv, and x and y are sufficiently large solutions to the Pell-type equation ux^2-vy^2=1, since in this case a! (vy^2-1)! (vy^2+1)! will be a perfect square.",
+  "lean": "theorem main :\n    (∀ a n : ℕ, 0 < a → a + 1 < kernelFactor a * n ^ 2 →\n      contains (kernelFactor a * n ^ 2)) ∧\n    (∀ a u v x y : ℕ, 0 < a → a.factorial = u * v → u * x ^ 2 = v * y ^ 2 + 1 →\n      a + 1 < v * y ^ 2 → contains (v * y ^ 2 + 1))",
+  "solution": {
+    "problem_id": "oeis-a388851",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243654",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-10T16:10:29.720078+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:18:20Z"
+}

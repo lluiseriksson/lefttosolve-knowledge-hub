@@ -1,0 +1,36 @@
+{
+  "id": "mo-432930",
+  "title": "Formulation of $p$-adic Haar measure decomposition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/432930",
+  "module": "OMAStatements.S_mo_432930",
+  "file": "statements/mo-432930.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432930.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\GL{GL}\\DeclareMathOperator\\vol{vol}\\DeclareMathOperator\\diag{diag}$Suppose:\n\n• $F$ is a non-archimedean local field,\n\n• $\\mathcal{O} \\subset F$ its ring of integers,\n\n• $\\pi \\in \\mathcal{O}$ : a uniformizer,\n\n• if $e \\in \\mathbb{Z}^n$, I write $\\pi^e = \\diag(\\pi^{e_1}, \\ldots \\pi^{e_n})$\n\n• $d^{\\times}g$ : Haar measure on $\\GL_n(F)$ normalized s.t. $\\GL_n(\\mathcal{O})$ has volume $1$\n\n• Same for the the Haar measure $du$ on the upper-triangular matrices $U_n(F)$ with $1$'s on the diagonal,\n\n• $B_n \\subset \\GL_n$ : upper-triangular matrices,\n\n• $T_n \\subset \\GL_n$ : torus of diagonal matrices,\n\n• $f$ : an integrable test function in each case.\n\nBy Iwasawa, there is the Decomposition $\\GL_n(F) = B_n(F) \\GL_n(\\mathcal{O})$. Since $\\GL_n$ is unimodular, I know that there is a nice (let's say left-invariant) Haar measure $db$ on $B_n(F)$, such that $d^{\\times}g = db d^{\\times}k$, where $d^{\\times}k$ is the restriction of $d^{\\times}g$ to $\\GL_n(\\mathcal{O})$, so the integration would look like\n$$\n\\int\\limits_{\\GL_n(F)} f(g) d^{\\times}g = \\int\\limits_{B_n(F)} \\hspace{1mm}\\int\\limits_{\\GL_n(\\mathcal{O})} f(bk) d^{\\times}k db \\qquad (\\ast)\n$$\nThis follows from the …",
+  "lean": "theorem main : ∀ (n : ℕ) (F : Type) [NormedField F] [MeasurableSpace (GeneralLinear n F)]\n    [BorelSpace (GeneralLinear n F)] [SecondCountableTopology (GeneralLinear n F)] (O : Subring F) (pi : Fˣ),\n    let U := upper (n:=n) (F:=F)\n    let K := integralGroup (n:=n) O\n    ∀ (dg : Measure (GeneralLinear n F)) (du : Measure U) [dg.IsHaarMeasure] [du.IsHaarMeasure]\n      [du.IsMulRightInvariant] [SFinite dg] [SFinite du],\n    IsOpen (K : Set (GeneralLinear n F)) → IsCompact (K : Set (GeneralLinear n F)) → IsClosed (U : Set (GeneralLinear n F)) →\n    dg K=1 → du (stab U K 1)=1 → (∀ g, ∃! e : Fin n → ℤ, g∈cell U K (diag pi e)) →\n    let delta := fun e => du (stab U K (diag pi e))\n    (∀ f : GeneralLinear n F → ℝ≥0∞, Measurable f →\n      ∫⁻ g, f g ∂dg = ∑' e, (delta e)⁻¹*∫⁻ u : U, ∫⁻ k in (K : Set (GeneralLinear n F)),\n        f (u.val*diag pi e*k) ∂dg ∂du) ∧\n    (∀ (dq : Measure (GeneralLinear n F ⧸ U)), Weil U dg du dq → ∀ h : GeneralLinear n F ⧸ U → ℝ≥0∞, Measurable h →\n      ∫⁻ q, h q ∂dq = ∑' e, (delta e)⁻¹*∫⁻ k in (K : Set (GeneralLinear n F)), h (proj U (diag pi e*k)) ∂dg)",
+  "solution": {
+    "problem_id": "mo-432930",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185671#proofs/mo-432930.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T16:02:59.530575+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:17:48Z"
+}

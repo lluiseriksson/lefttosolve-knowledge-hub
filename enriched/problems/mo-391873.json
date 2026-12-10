@@ -1,0 +1,36 @@
+{
+  "id": "mo-391873",
+  "title": "(Exponential) mixing property for Gauss map — going from cylinders to intervals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/391873",
+  "module": "OMAStatements.S_mo_391873",
+  "file": "statements/mo-391873.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-391873.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm trying to understand the proof of a mixing property of the Gauss map from the paper - 'Some metrical theorems in number theory' and I'm getting confused by the logic in a step.\n\nThe Gauss map $T$, defined in the interval $I$, is given as the fractional part of $\\frac{1}{x}$ where $x\\in(0,1]$.\nIf you use Kuzmin's proof of convergence to the invariant measure $\\frac{1}{\\ln 2}\\frac{1}{1+x}dx$, you get (after deducing it for cylindrical sets)\n\nLemma 3: If $F \\subset I$ is measurable and if $E=(x,y) \\subset I$ is such that $x, y$ are $k$th convergents (associated to some $k$ continued fraction digits), then\n\\begin{equation}\n|E\\cap T^{-(n+k)}F| = |E||F|\\left(1 + O(q^{\\sqrt{n}})\\right)\n\\end{equation}\nwhere $q<1$ and the constant implicit in the big-O notation are independent of the sets and $k$, and where $|\\cdot|$ denotes the invariant measure described above.\n\nFrom this I want to go to\n\nLemma 4: If $F\\subset I$ is measurable and $E=(x,y) \\subset I$ is any interval, then\n\\begin{equation}\n|E \\cap T^{-n}F| = |E||F| + |F|O\\left(q^{\\sqrt{n}} \\right)\n\\end{equation}\nwith the same constant.\n\nProof: Fix $k$ to be the floor of $n/2$. Find continued fraction convergents (of $k$ digits) …",
+  "lean": "theorem main :\n    gauss.real (Ioo (49/100) (51/100)) * gauss.real (Ioo 0 (1/20)) <\n      error 2 (49/100) (51/100) (Ioo 0 (1/20)) ∧\n    ∀ (q C : ℝ) (m₀ : ℕ), 0 < q → q < 1 → 0 ≤ C →\n    (∀ k m : ℕ, 0 < k → m₀ ≤ m → ∀ a ∈ endpoints k, ∀ b ∈ endpoints k,\n      ∀ F ⊆ Icc 0 1, MeasurableSet F →\n        error (m+k) a b F ≤ C * gauss.real (Ioo a b) * gauss.real F * q ^ Real.sqrt m) →\n    ∃ B : ℝ, 0 < B ∧\n      (∀ k m : ℕ, 0 < k → m₀ ≤ m → ∀ a ∈ Icc (0:ℝ) 1, ∀ b ∈ Icc (0:ℝ) 1,\n        ∀ F ⊆ Icc 0 1, MeasurableSet F →\n          error (m+2*k) a b F ≤ B * gauss.real F * (q ^ Real.sqrt m + (1/4:ℝ)^k)) ∧\n      (∃ D : ℝ, 0 < D ∧ ∃ N : ℕ, ∀ n ≥ N, ∀ a ∈ Icc (0:ℝ) 1,\n        ∀ b ∈ Icc (0:ℝ) 1, ∀ F ⊆ Icc 0 1, MeasurableSet F →\n          error n a b F ≤ D * gauss.real F * q ^ Real.sqrt n)",
+  "solution": {
+    "problem_id": "mo-391873",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185671#proofs/mo-391873.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T16:02:21.630213+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:17:58Z"
+}

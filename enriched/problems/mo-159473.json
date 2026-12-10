@@ -1,0 +1,36 @@
+{
+  "id": "mo-159473",
+  "title": "A question about something like \"shelling\" in a PL manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/159473",
+  "module": "OMAStatements.S_mo_159473",
+  "file": "statements/mo-159473.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-159473.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $P$ and $Q$ are compact codimension zero submanifolds of a PL manifold, say that they meet nicely if $P\\cap Q$ is a codimension zero submanifold of both $\\partial P$ and $\\partial Q$. In particular then $P\\cup Q$ is a codimension zero submanifold. \n\nQuestion: Given a triangulation of a compact PL manifold $M$, do there always exist compact codimension zero PL submanifolds $M_1,\\dots ,M_k$ of $M$ such that:\n\n(1) $M=M_1\\cup\\dots\\cup M_k$,\n\n(2) for every $i$, $M_1\\cup\\dots\\cup M_{i-1}$ meets $M_i$ nicely, and\n\n(3) for every $i$, $M_i$ is contained in some simplex of the given triangulation of $M$.\n\n[Note: These submanifolds are not going to be subcomplexes for the given triangulation. They will be subcomplexes for some finer trangulation. But it is required that each $M_i$ is a subset of some original simplex.]\n\n[EDIT: I do have a strategy for trying to prove that this. I am thinking of induction on the dimension of $M$, using the handle structure associated with the second barycentric subdivision. But for the induction it would require proving a stronger statement in the case when $M$ is PL homeomorphic to a disk. Even if this works, I'd still be interested in a reference if …",
+  "lean": "theorem main : ∀ (m n : ℕ) (K : Complex m), IsPLManifold n K →\n    ∃ (L : Complex m) (k : ℕ) (pieces : Fin k → Complex m),\n      IsSubdivision L K ∧\n      (∀ i, pieces i ≤ L) ∧\n      (⋃ i, (pieces i).space) = K.space ∧\n      (∀ i, ∃ P ≤ L,\n        P.space = (⋃ j : {j : Fin k // j < i}, (pieces j.val).space) ∧\n          MeetsNicely n P (pieces i)) ∧\n      ∀ i, ∃ s ∈ K.faces,\n        (pieces i).space ⊆ convexHull ℝ (s : Set (EuclideanCoordinates m))",
+  "solution": {
+    "problem_id": "mo-159473",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243587",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T16:10:32.261542+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:18:35Z"
+}

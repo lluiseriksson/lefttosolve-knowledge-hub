@@ -1,0 +1,37 @@
+{
+  "id": "mo-67673",
+  "title": "# bridges in random connected graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/67673",
+  "module": "OMAStatements.S_mo_67673",
+  "file": "statements/mo-67673.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-67673.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have an Erdos random graph with $n$ vertices and $c n$ edges.\n\nWhat can you say about the probability that the graph is connected? \n\n(More importantly) If it is connected, what is the distribution on the number of bridges? \n\nEDIT: \n\nI am interested in asymptotics as $c$ is fixed but $n \\rightarrow \\infty$. That is, I know that the probability that the graph is connected is exponentially small in $n$, but I don't know what the exponent is. \n\nAs for the number of non-bridges, I would like some result \nlike the number of bridges for a random connected graph \n is $> c' n$ where $c'$ is another constant, with probability approaching $1$.",
+  "lean": "theorem main :\n    (∀ c : ℝ, 0 ≤ c → c < 1 →\n      ∀ᶠ n : ℕ in atTop, connectivityProbability c n = 0) ∧\n    Tendsto (fun n : ℕ => Real.log (connectivityProbability 1 n) / n)\n      atTop (𝓝 (Real.log 2 - 1)) ∧\n    (∀ c : ℝ, 1 < c →\n      ∃ y : ℝ, 0 < y ∧ y < 1 ∧\n        2 * c * y = Real.log ((1 + y) / (1 - y)) ∧\n        Tendsto (fun n : ℕ => Real.log (connectivityProbability c n) / n)\n          atTop (𝓝 (Real.log (connectivityBase c y)))) ∧\n    (∀ c : ℝ, 1 ≤ c →\n      ∃ b : ℝ, 0 < b ∧ Tendsto (bridgeProbability c b) atTop (𝓝 1))",
+  "solution": {
+    "problem_id": "mo-67673",
+    "handle": "dynamicwebpaige",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243557",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T16:10:30.686257+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:17:45Z"
+}

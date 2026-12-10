@@ -1,0 +1,37 @@
+{
+  "id": "mo-204356",
+  "title": "Generalized arithmetic progressions contained in Bohr sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/204356",
+  "module": "OMAStatements.S_mo_204356",
+  "file": "statements/mo-204356.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-204356.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a generalized arithmetic progression of dimension $d$ is, by definition, a set of the form $P = P_1+\\dots+P_d$, where $P_j = \\{lp_j\\ \\mid \\ |l|\\leq l_j\\}\\subset \\mathbb Z$ is an ordinary arithmetic progression.\n\nA Bohr set of rank $d$ is a set of the form $B = \\{n\\in \\mathbb Z\\ \\mid \\ {\\rm dist}(n\\alpha_j, \\mathbb Z)\\leq \\varepsilon_j,\\ j = 1,\\dots, d\\}$, where $\\alpha_j\\in \\mathbb R$ and $\\varepsilon_j>0$.\n\nThe question is the following: given a generalized arithmetic progression $P$ of dimension $d$ is it possible to find a Bohr set $B$ of rank $d-1$ such that $B\\supset P$ and ${\\rm card} (B\\cap [-N,N]) \\leq C\\cdot {\\rm card}(P)$ for some $C>0$ and $N$ such that $P\\subset [-N,N]$?\n\n$C$ may depend on $d$, but not on $P$.",
+  "lean": "theorem main :\n    (∀ C : ℝ, 0 < C →\n      ∃ p q : ℤ, (progression p q).card = 9 ∧ ∀ (α ε : ℝ) (N : ℤ), 0 < ε →\n        progression p q ⊆ truncatedBohr α ε N →\n          C * ((progression p q).card : ℝ) < ((truncatedBohr α ε N).card : ℝ)) ∧\n    (∀ (p q : ℤ), 0 < p → 0 < q → IsCoprime p q → ∀ (L R : ℕ),\n      ∃ (α ε : ℝ) (N : ℤ), 0 < ε ∧\n        boundedProgression p q L R ⊆ truncatedBohr α ε N ∧\n        (truncatedBohr α ε N).card ≤ 3 * (boundedProgression p q L R).card)",
+  "solution": {
+    "problem_id": "mo-204356",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243620",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T16:10:31.619062+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:17:43Z"
+}

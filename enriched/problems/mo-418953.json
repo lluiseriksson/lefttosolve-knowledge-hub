@@ -1,0 +1,37 @@
+{
+  "id": "mo-418953",
+  "title": "Unitary with entries $(i,j)$ only on equidistant lattice points $\\|i-j\\|^2 = c^2 \\in \\mathbb{N}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/418953",
+  "module": "OMAStatements.S_mo_418953",
+  "file": "statements/mo-418953.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418953.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My research needs help in finding examples of unitary matrices $U$ which have entries\n\\begin{align}\nU_{ij} = \\begin{cases} \\alpha_{ij}, \\ \\text{ if } \\|i-j\\|^2 = c^2 \\\\ 0 , \\text{ otherwise} \\end{cases}\n\\end{align}\nwhere $i=(i_1,i_2,i_3),j=(j_1,j_2,j_3) \\in \\mathbb{Z}^3$ are points with integer coordinates in a cube of size $N$ with centroid at origin, $\\alpha_{ij}$ are chosen suitably to make $U$ unitary, and $c$ is a given real number. Moreover, the procedure to generate these $\\alpha_{ij}$'s (for different $c$'s) should be general enough to give a basis for the lie algebra $\\mathfrak{u}(M)$ (Hermitian matrices of the same size as $U$ which is $M\\times M$).\n\nI'd also be okay with $U$ acting on the infinite dimensional lattice (or $c$ being an integer), if this extension somehow helps at all to answer this question. But in any case, even one nontrivial example would be very much appreciated.\n\nI am using the nt.number-theory and linear-algebra tags, but any other potentially relevant tag would be welcome.",
+  "lean": "theorem main : ∃ (r d : ℕ), 0 < r ∧ 0 < d ∧\n    ∃ U : Matrix (Cube r) (Cube r) ℂ, U ∈ Matrix.unitaryGroup (Cube r) ℂ ∧\n      ∀ i j, squaredDistance i j ≠ (d : ℤ) → U i j = 0",
+  "solution": {
+    "problem_id": "mo-418953",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243619",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T16:10:29.75056+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:18:11Z"
+}

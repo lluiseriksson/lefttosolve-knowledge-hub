@@ -1,0 +1,37 @@
+{
+  "id": "mo-71320",
+  "title": "RAM simulating another RAM",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/71320",
+  "module": "OMAStatements.S_mo_71320",
+  "file": "statements/mo-71320.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-71320.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(Cross-posted from cstheory-stackexchange)\n\nThe following fact seems to be used implicitly in cs theory, particularly algorithms. Given a RAM machine $M$ running in time $O(f(n))$, another RAM machine $M′$ can simulate $M$ in time $O(f(n))$. This differs from the case for Turing machines, where $M′$ may require $O(f(n) \\log(f(n))$ time.\n\nI say this is often used implicitly because many papers will simply say something like \"run $M$, but keep track of certain auxiliary information as you do so\". This is really simulating $M$, but for RAM machines the distinction is not so important because running times are not (asymptotically) affected.\n\nIs there a reference for this theorem? I am summarizing the situation correctly?\n\nEDIT:\n\nSome questions were raised about what is meant by simulation. More precisely, that there exists a universal RAM $T$ such that, for any RAM machine $M(x)$ running in time $O(f(|x|))$, there is an encoding $e_M$ such that $T(e_m, x) = M(x)$ and $T(e_m, x)$ runs in time $O(f(|x|))$ as well. (The constant term may be different between $T$ and $M$).",
+  "lean": "theorem main : ∃ (U : Code) (N C : ℕ), (∀ i ≥ N, U i = .halt) ∧\n    ∀ p : List Ins, ∃ e : List ℕ, ∀ x : Mem,\n      let S := run (codeOf p) (initial x)\n      let T := run U (initial (paired e x))\n      ((∃ i, halted (codeOf p) (S i)) ↔ ∃ j, halted U (T j)) ∧\n      ∀ i, halted (codeOf p) (S i) →\n        ∃ j ≤ C*(i+1), halted U (T j) ∧ (T j).acc=(S i).acc ∧\n          ∀ k, (T j).mem (e.length+k) = (S i).mem k",
+  "solution": {
+    "problem_id": "mo-71320",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185671#proofs/mo-71320.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T16:03:09.756088+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:18:41Z"
+}

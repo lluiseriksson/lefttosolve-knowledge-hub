@@ -1,0 +1,37 @@
+{
+  "id": "mo-83276",
+  "title": "Linear relations with small coefficients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/83276",
+  "module": "OMAStatements.S_mo_83276",
+  "file": "statements/mo-83276.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-83276.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "NOTE: Slightly more general question follows my specific one at the top\n\nFor $1 \\leq i,j \\leq n$, let $e_{ij}$ be the vector in $\\mathbb{R}^{n^{2}}$ with a 1 in entry $(n-1)i + j$, and 0's everywhere else. Then let $v[a,b,c,d] = e_{ac} + e_{bd} - e_{ad} - e_{bc}$, for $1 \\leq a < b \\leq n$, $1 \\leq c < d \\leq n$.\n\nMy (slightly fuzzy) question: Pick $M$ distinct vectors of the form $v[a,b,c,d]$ for some valid $a,b,c,d$, say uniformly at random. Call them $v_{1}, \\ldots, v_{m}$ How large does $M$ have to be in to allow you to write\n\n$v[1,2,1,2] = \\sum_{m = 1}^{M} c_{m} v_{m}$\n\nfor $c_{m}$ 'small' (e.g. -10 \\leq c_{m} \\leq 10) with 'high probability'? Of course, if $M \\sim n^{4}$, it will be possible, since $v[1,2,1,2]$ itself eventually shows up. But we get a basis around $M \\sim n^{2} \\log(n)$, and I would like to know if this becomes possible around the time that a basis appears.\n\nMORE GENERALLY: Is there some theory of linear relationships or bases with small coefficients?",
+  "lean": "theorem main : ∀ (n m : ℕ) (r : Rect n),\n    (avoids r).card.choose m ≤ (fails m r).card ∧\n    (m+1)*(fails m r).card ≤ (n^2)*(Fintype.card (Rect n)).choose m",
+  "solution": {
+    "problem_id": "mo-83276",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185671#proofs/mo-83276.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T16:03:14.669409+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:18:26Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-412913",
+  "title": "Nature of function as $x\\rightarrow\\infty$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/412913",
+  "module": "OMAStatements.S_mo_412913",
+  "file": "statements/mo-412913.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-412913.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm studying the limits and applicability of Abel Plana summation for different test functions (class of functions). In doing so this just pops out and couldn't handle the said integral so asked here ( I'm just a student so, please excuse me if anything is trivial):\n\nConsider the following function :\n\n$$F(x)=\\frac{\\sin^2(\\Gamma(x))\\Gamma'(x)}{e^{\\sin^2(\\Gamma(x))}}$$\n\nNow consider the following function :\n\n$$I(x) =-i\\int_0^\\infty\\mathrm dy \\frac{F(x + \\mathrm iy) − F(x −\\mathrm iy)}{\\mathrm e^{2πy}-1}$$\n\nWhat is the nature of the $I(x)$ as $x\\rightarrow\\infty$?\n\n( Is $I(x)\\rightarrow 0$ as $x\\rightarrow\\infty$ true?)\n\n( Is there an analytic way to show this to be true or false?)\n\nSome values I computed :\n\n$x=0.3, I= -0.4596$\n\n$x=0.5, I= 0.3347$\n\n$x=0.7, I= 0.1407$\n\n$x=0.9, I= 0.0706$\n\n$x=1 , I= 0.05211$\n\n$x=1.5, I=0.02101$\n\n$x=2 , I= 0.02518$\n\n$x=3, I=0.06752$\n\nIt seems that We can't do anything beyond $x=3$ numerically.",
+  "lean": "theorem main : Filter.Tendsto correction Filter.atTop (nhds 0)",
+  "solution": {
+    "problem_id": "mo-412913",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185671#proofs/mo-412913.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T16:02:55.702045+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:18:44Z"
+}

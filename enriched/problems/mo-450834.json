@@ -1,0 +1,37 @@
+{
+  "id": "mo-450834",
+  "title": "How to analyze the value of convergence of functions of random matrices?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/450834",
+  "module": "OMAStatements.S_mo_450834",
+  "file": "statements/mo-450834.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450834.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a random i.i.d matrix $\\mathbf{A}_{m\\times n}$ with entries generated from a complex Gaussian distribution with zero mean and unit variance. I am interested in the large dimension analysis of the expression ($m,n\\rightarrow\\infty$ with fixed $m/n$):\n\\begin{align}\n\\label{eq:lll}\n\\mathbf{a}^\\mathrm{H}\\left(\\frac{1}{n}\\mathbf{A}\\mathbf{A}^\\mathrm{H}+\\mathbf{I}_m\\right)^{-1}\\mathbf{a},\n\\end{align}\nwhere $\\mathbf{I}_m$ represents the identity matrix and $\\mathbf{a}$ is one of the columns of $\\mathbf{A}$.\nAccording to the law of large numbers, we know that $\\frac{1}{n}\\mathbf{A}\\mathbf{A}^\\mathrm{H}\\rightarrow\\mathbf{I}_m$. I expect the following result to hold:\n\\begin{align}\n\\left(\\frac{1}{n}\\mathbf{A}\\mathbf{A}^\\mathrm{H}+\\mathbf{I}_m\\right)^{-1}\\rightarrow 0.5\\mathbf{I}_m.\n\\end{align}\nHowever, my Matlab simulation does not verify this. I have the following questions:\n\n1- Can we analytically compute the convergence value of $\\mathbf{a}^\\mathrm{H}\\left(\\frac{1}{n}\\mathbf{A}\\mathbf{A}^\\mathrm{H}+\\mathbf{I}_m\\right)^{-1}\\mathbf{a}$?\n\n2- Are there any sources that provide clear explanations about the convergence of functions of i.i.d matrices?",
+  "lean": "theorem main : (∃ C : ℝ, 0 < C ∧ ∀ (m n : ℕ), 0 < m → 0 < n →\n    ∀ j : Fin n, (∫ g, |lev g j - profile ((m:ℝ)/n)| ∂law m n) ≤\n      C*(Real.sqrt m+1)/n) ∧\n    ∀ (m : ℕ → ℕ) (c : ℝ), 0 < c →\n    Tendsto (fun k => (m k : ℝ)/(k+1)) atTop (𝓝 c) →\n    ∀ j : (k : ℕ) → Fin (k+1),\n    Tendsto (fun k => ∫ g, |lev g (j k)-profile c| ∂law (m k) (k+1)) atTop (𝓝 0) ∧\n    ∀ B : ℝ, Tendsto (fun k => (law (m k) (k+1)).real\n      {g | (k+1:ℝ)*lev g (j k) ≤ B}) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-450834",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185671#proofs/mo-450834.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T16:03:04.317888+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:18:29Z"
+}

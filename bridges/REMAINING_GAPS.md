@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-10T16:07:07Z` (Cycle #617).
+Updated `2026-12-10T16:19:43Z` (Cycle #618).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,16 +67,16 @@ Updated `2026-12-10T16:07:07Z` (Cycle #617).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos107.erdos_107`**: `217` steps solved in last 24h (`549` total solved steps)
-- **`Erdos1052.erdos_1052`**: `189` steps solved in last 24h (`4481` total solved steps)
+- **`Erdos107.erdos_107`**: `225` steps solved in last 24h (`557` total solved steps)
+- **`Erdos1052.erdos_1052`**: `187` steps solved in last 24h (`4481` total solved steps)
 - **`Erdos396.erdos_396`**: `80` steps solved in last 24h (`1103` total solved steps)
-- **`mo-234062`**: `62` steps solved in last 24h (`104` total solved steps)
+- **`mo-234062`**: `61` steps solved in last 24h (`104` total solved steps)
 - **`Erdos101.erdos_101`**: `44` steps solved in last 24h (`1403` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `36` steps solved in last 24h (`379` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `33` steps solved in last 24h (`1047` total solved steps)
-- **`RamseyNumbers.ramsey_number_four_five`**: `33` steps solved in last 24h (`205` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `35` steps solved in last 24h (`1047` total solved steps)
+- **`RamseyNumbers.ramsey_number_four_five`**: `32` steps solved in last 24h (`210` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `28` steps solved in last 24h (`95` total solved steps)
-- **`Erdos19.erdos_19`**: `14` steps solved in last 24h (`70` total solved steps)
+- **`Erdos19.erdos_19`**: `12` steps solved in last 24h (`70` total solved steps)
 - **`oeis-a376118`**: `10` steps solved in last 24h (`23` total solved steps)
 - **`oeis-a263979`**: `9` steps solved in last 24h (`47` total solved steps)
 - **`oeis-a329073`**: `7` steps solved in last 24h (`7` total solved steps)

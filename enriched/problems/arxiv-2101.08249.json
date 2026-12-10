@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2101.08249",
+  "title": "Moderate Deviations in Cycle Count",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2101.08249",
+  "module": "OMAStatements.S_arxiv_2101_08249",
+  "file": "statements/arxiv-2101.08249.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2101.08249.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For triangles, we conjecture that a sharp change between the two regimes occurs for deviations of size $n^{-3/4}$, which we associate with a single large negative eigenvalue of the adjacency matrix becoming responsible for almost all of the cycle deficit.\n\nWe prove moderate deviations bounds for the lower tail of the number of odd cycles in a $\\calG(n, m)$ random graph. We show that the probability of decreasing triangle density by $t^3$, is $\\exp(-Θ(n^2 t^2))$ whenever $n^{-3/4} \\ll t^3 \\ll 1$, while for $k \\ge 5$ we give the same estimate for the probability of decreasing the $k$-cycle density by $t^k$, but for the larger range $n^{-1} \\ll t^k \\ll 1$. When $m \\ge \\frac 12 \\binom n2$, we also find the leading coefficient in the exponent. This complements results of Goldschmidt et al., who showed that for $n^{-3/2} \\ll t^k \\ll n^{-1}$, the probability is $\\exp(-Θ(n^3 t^{2k}))$. That is, deviations of order smaller than $n^{-1}$ behave like small deviations, and deviations of order larger than $n^{-3/4}$ (for triangles) or $n^{-1}$ (for $k$-cycles with $k \\ge 5$) behave like large deviations. For triangles, we conjecture that a sharp change between the two regimes occurs for deviations of size $n^{-3/4}$, which we associate with a single large negative eigenvalue of the adjacency matrix becoming responsible for almost all of the …",
+  "lean": "theorem main : ∀ f : ℝ → ℝ, ConvexOn ℝ Set.univ f → Differentiable ℝ f →\n    Tendsto (fun x : ℝ => f x / x ^ 2) atTop (𝓝 0) →\n    Tendsto (fun x : ℝ => legendre f (deriv f x) / ((x ^ 2 : ℝ) : EReal)) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "arxiv-2101.08249",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243653",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T16:10:33.039728+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:18:01Z"
+}

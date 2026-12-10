@@ -1,0 +1,36 @@
+{
+  "id": "mo-295712",
+  "title": "\"Generic properties\" of open neighborhood boundaries in compact metric spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/295712",
+  "module": "OMAStatements.S_mo_295712",
+  "file": "statements/mo-295712.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-295712.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a compact metric space $X$ with some designated point $a$ and closed set $B$ such that $a\\notin B$. Let $A_0=\\{a\\}$ and $B_0 = B$. We'll play a game where on each player's turn they choose closed sets $A_{n+1}$ and $B_{n+1}$ with the requirements that $A_n\\subseteq A_{n+1}^\\circ$ and $B_n\\subseteq B_{n+1}^\\circ$ and $A_{n+1}\\cap B_{n+1}=\\varnothing$. After $\\omega$ turns, let $A_\\omega=\\bigcup_{n<\\omega}A_n$ and $B_\\omega=\\bigcup_{n<\\omega}B_n$, which are open sets, and let $C=X-(A_\\omega \\cup B_\\omega)$. \n\nThe broad question is: What properties can I force $A_\\omega$, $B_\\omega$, and $C$ to have regardless of what moves you play? For instance: I'm pretty sure that I can force that $A_\\omega$ and $B_\\omega$ are regular open sets and $C$ is both of their boundaries: On turn $n$ I can make it so that the no point in $X-(A_n \\cup B_n)$ has distance more than $2^{-n}$ from $A_n$ and distance no more than $2^{-n}$ from $B_n$, which in the limit ensures that every point in $C$ is a limit point of both $A_\\omega$ and $B_\\omega$ individually. I'm also pretty sure that if the topological dimension (all the common notions are equivalent for separable metric spaces) of $X$ is …",
+  "lean": "theorem main : ∀ (a : Square) (p : Position), a ∉ border → p.A = {a} → border ⊆ p.B →\n    ∃ s : Strategy, ∀ t : Strategy, ∃ D : Set Square,\n      D ⊆ separator s t p ∧ IsClosed D ∧ IsClosed (separator s t p \\ D) ∧ surrounds a D",
+  "solution": {
+    "problem_id": "mo-295712",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185671#proofs/mo-295712.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T16:02:17.290029+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:18:32Z"
+}

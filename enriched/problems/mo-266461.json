@@ -1,0 +1,37 @@
+{
+  "id": "mo-266461",
+  "title": "Convergence of Bessel (Sturm-Liouville) Expansions at the End Points",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/266461",
+  "module": "OMAStatements.S_mo_266461",
+  "file": "statements/mo-266461.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266461.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have asked this question before on MSE but received no answer at all. So I assume that it is proper to ask it here. I am not a mathematician so my language may not be too precise, please correct me wherever it is necessary.\n\nSuppose that a function $f:[0,a]\\to\\Bbb{R}$ is given. We are interested to find its Bessel-Expansion and study the convergence of this expansion specially at the end points $r=0$ and $r=a$.\n\nConsider the following singular Sturm-Liouville systems for zero and first order Bessel functions\n\n\\begin{align}\nA.\\,&\\frac{d}{dr}\\left[r\\frac{dR}{dr}\\right]+\\lambda r R=0 & B.\\,&\\frac{d}{dr}\\left[r\\frac{dR}{dr}\\right]+\\left[\\lambda r + \\frac{1}{r}\\right]R=0\\\\\n&R(0)\\lt\\infty & &R(0)\\lt\\infty\\\\\n&\\frac{dR}{dr}(a)=0 & &R(a)=0\n\\tag{1}\n\\end{align}\n\nI know that the eigen-functions of systems $A$ and $B$ can form a basis for all peice-wise continuous functions with peice-wise continuous derivatives (which I denote by $C^1[0,a]$). Then we can construct the Bessel expansions corresponding to systems $A$ and $B$ as\n\n\\begin{align}\nS(r):=\\sum_{i=1}^{\\infty}C_iR(\\lambda_i,r)\n\\tag{2}\n\\end{align}\n\nI know that $S(r)$ converges to $\\frac{f(r^+)+f(r^-)}{2}$ at the points in the interval …",
+  "lean": "theorem main :\n    -- (1) Complete enumeration of positive zeros of J₁ and spectral properties of Systems A and B\n    (StrictMono besselJ1Zero ∧\n      Set.range besselJ1Zero = besselJ1PosZeros ∧\n      Filter.Tendsto besselJ1Zero Filter.atTop Filter.atTop) ∧\n    (∀ a : ℝ, 0 < a →\n      -- System A: ODE, Neumann BC at a, orthogonality, positive norms\n      (∀ n : ℕ, ∀ r : ℝ,\n        deriv (fun t => t * deriv (besselAEigenfun a n) t) r +\n          (besselAEig a n) ^ 2 * r * besselAEigenfun a n r = 0) ∧\n      (∀ n : ℕ, deriv (besselAEigenfun a n) a = 0) ∧\n      (∀ m n : ℕ, m ≠ n →\n        ∫ r in (0 : ℝ)..a, r * besselAEigenfun a m r * besselAEigenfun a n r = 0) ∧\n      (∀ n : ℕ, 0 < ∫ r in (0 : ℝ)..a, r * (besselAEigenfun a n r) ^ 2) ∧\n      -- System B: ODE on (0, ∞), Dirichlet BCs at 0 and a, orthogonality, positive norms\n      (∀ n : ℕ, ∀ r : ℝ, 0 < r →\n        deriv (fun t => t * deriv (besselBEigenfun a n) t) r +\n          ((besselBEig a n) ^ 2 * r - 1 / r) * besselBEigenfun a n r = 0) ∧\n      (∀ n : ℕ, besselBEigenfun a n 0 = 0 ∧ besselBEigenfun a n a = 0) ∧\n      (∀ m n : ℕ, m ≠ n →\n        ∫ r in (0 : ℝ)..a, r * besselBEigenfun a m r * besselBEigenfun a n r = 0) ∧\n      (∀ n : ℕ, 0 < ∫ r in (0 : ℝ)..a, r * (besselBEigenfun a n r) ^ 2)) ∧\n    -- (2) System B: exact necessary and sufficient endpoint convergence conditions, and I₀ failure\n    (∀ a : ℝ, 0 < a → ∀ f : ℝ → ℝ,\n      (HasSum (besselBTerm a f 0) (f 0) ↔ f 0 = 0) ∧\n      (HasSum (besselBTerm a f a) (f a) ↔ f a = 0)) ∧\n    (∀ a : ℝ, 0 < a →\n      ¬ HasSum (besselBTerm a besselI0 0) (besselI0 0) ∧\n      ¬ HasSum (besselBTerm a besselI0 a) (besselI0 a)) ∧\n    -- (3) System A: sufficient conditions at r = a (C¹) and r = 0 (C²), with no boundary conditions\n    (∀ a : ℝ, 0 < a → ∀ f : ℝ → ℝ, ContDiffOn ℝ 1 f (Set.Icc 0 a) →\n      Summable (fun n => |besselATerm a f a n|) ∧\n      HasSum (besselATerm a f a) (f a)) ∧\n    (∀ a : ℝ, 0 < a → ∀ f : ℝ → ℝ, ContDiffOn ℝ 2 f (Set.Icc 0 a) →\n      Summable (fun n => |besselATerm a f 0 n|) ∧\n      HasSum (besselATerm a f 0) (f 0)) ∧\n    -- (4) Benchmark f = I₀: violates Neumann BC at a, exact coefficients, converges at 0 and a\n    (∀ a : ℝ, 0 < a →\n      deriv besselI0 a = besselI1 a ∧ 0 < besselI1 a ∧\n      besselACoeff a besselI0 0 = 2 * besselI1 a / a ∧\n      (∀ n : ℕ, besselACoeff a besselI0 (n + 1) =\n        2 * a * besselI1 a / (besselJ0 (besselJ1Zero n) * (a ^ 2 + (besselJ1Zero n) ^ 2))) ∧\n      HasSum (besselATerm a besselI0 0) (besselI0 0) ∧\n      HasSum (besselATerm a besselI0 a) (besselI0 a)) ∧\n    -- (5) Sharpness at r = 0: continuity (even with f(0) = f(a) = 0) does not suffice for System A\n    (∀ a : ℝ, 0 < a →\n      ∃ f : ℝ → ℝ, ContinuousOn f (Set.Icc 0 a) ∧ f 0 = 0 ∧ f a = 0 ∧\n        ¬ Summable (besselATerm a f 0)) ∧\n    -- (6) Generalization to Sturm-Liouville, Fourier, and Chebyshev expansions\n    (∀ (p q x₀ : ℝ) (w : ℝ → ℝ) (φ : ℕ → ℝ → ℝ) (f : ℝ → ℝ),\n      (∀ n : ℕ, φ n x₀ = 0) →\n      (HasSum (weightedTerm p q w φ f x₀) (f x₀) ↔ ",
+  "solution": {
+    "problem_id": "mo-266461",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243638",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T16:10:30.05036+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:18:09Z"
+}

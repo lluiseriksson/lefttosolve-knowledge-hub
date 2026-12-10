@@ -1,0 +1,37 @@
+{
+  "id": "mo-219890",
+  "title": "What's the topology on the mapping space $Map_H(G, Y)$ when $G$ is not finite",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/219890",
+  "module": "OMAStatements.S_mo_219890",
+  "file": "statements/mo-219890.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-219890.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When $G$ is a finite group and $H$ a closed subgroup of it, the sets of right cosets $H\\backslash G$ has the discrete topology on it. Let $Y$ be a $H-$space. We have the $G-$homeomorphism \\begin{equation}\\mbox{Map}_H(G,\nY)\\cong \\prod_{H\\backslash G}Y.\\end{equation} Fix a family of\nrepresentatives $\\{b_{\\tau}\\}_{\\tau\\in H\\backslash G}$ of the\nright cosets of $H$ in $G$. For any $g\\in G$, there is a unique\n$b_{\\tau}$ and $h''\\in H$ such that $g=h''b_{\\tau}$. The\nhomeomorphism is defined by $$f\\mapsto (f(b_{\\tau}))_{\\tau\\in\nH\\backslash G}.$$ The left $G-$action on\n$\\prod\\limits_{H\\backslash G}Y$ is defined by\n\\begin{equation}g\\cdot (y_{\\tau})_{\\tau\\in H\\backslash\nG}=(h_{\\tau'}y_{\\tau'})_{\\tau\\in H\\backslash\nG},\\end{equation} where for each $\\tau\\in H\\backslash\nG$, there is a unique $\\tau'\\in H\\backslash G$ and unique\n$h_{\\tau'}\\in H$ s.t. $Hb_{\\tau}g=Hb_{\\tau'}$,\n$b_{\\tau}g=h_{\\tau'}b_{\\tau'}$.\n\nIf $G$ is a compact Lie group, $H$ a closed subgroup of it and $Y$ a $H-$space, we still have the injection \\begin{equation}\\mbox{Map}_H(G,\nY)\\longrightarrow\\prod_{H\\backslash G}Y\\end{equation} by sending a map $f$ to $$\\{f(b_{\\tau})\\}_{\\tau\\in H\\backslash G}.$$ But it may not be surjective …",
+  "lean": "theorem main : ∀ (n : ℕ) (G : Type*) [Group G] [TopologicalSpace G] [T2Space G]\n    [CompactSpace G] [ChartedSpace (EuclideanSpace ℝ (Fin n)) G]\n    [IsManifold (𝓡 n) ∞ G] [LieGroup (𝓡 n) ∞ G]\n    (H : Subgroup G) (_ : IsClosed (H : Set G))\n    (Y : Type*) [TopologicalSpace Y] [MulAction H Y] [ContinuousSMul H Y]\n    (b : Cosets H → G) (_ : ∀ q, coset H (b q) = q),\n    (∀ y : Cosets H → Y,\n      (∃! f : EquivariantMaps H Y, ∀ q, f.val (b q) = y q) ↔\n      ∀ U : Set Y, IsOpen U →\n        IsOpen {g : G | ∃ (q : Cosets H) (h : H), g = h.val * b q ∧ h • y q ∈ U}) ∧\n    (∀ (T : Type*) (l : Filter T) (F : T → EquivariantMaps H Y) (f : EquivariantMaps H Y),\n      Tendsto F l (𝓝 f) ↔ ∀ K : Set G, IsCompact K → ∀ U : Set Y, IsOpen U →\n        (∀ (q : Cosets H) (h : H), h.val * b q ∈ K → h • f.val (b q) ∈ U) →\n        ∀ᶠ t in l, ∀ (q : Cosets H) (h : H), h.val * b q ∈ K → h • (F t).val (b q) ∈ U)",
+  "solution": {
+    "problem_id": "mo-219890",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243668",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T16:10:29.395549+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:18:39Z"
+}
