@@ -1,0 +1,37 @@
+{
+  "id": "mo-416967",
+  "title": "Reasons behind different conventions for symbol of operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/416967",
+  "module": "OMAStatements.S_mo_416967",
+  "file": "statements/mo-416967.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-416967.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've come across two slightly different conventions for the symbol of a differential operator $D$ (let's say on $\\mathbb{R}^n$) and haven't thought much about the motivation behind them until now.\n\nThe first convention is to replace each instance of $\\frac{\\partial}{\\partial x_j}$ by $i\\xi_j$, where $\\xi_j$ is a real variable for each $j=1,\\dotsc,n$.\n\nThe second is to replace $\\frac{\\partial}{\\partial x_j}$ by $\\xi_j$.\n\nSome of the advantages of the first convention seem to be:\n\n• It fits exactly with the way differentiation and multiplication correspond under the Fourier transform;\n\n• Self-adjoint operators have self-adjoint principal symbols;\n\n• Positive operators have positive principal symbols.\n\nOn the other hand, I've sometimes come across the second convention as well. For example it is used in Notes on the Atiyah–Singer Index Theorem by Liviu Nicolaescu; see Example 2.1.6 (p. 49) and Cor 2.1.15 (p. 52). I've also seen other people use this convention as well.\n\nAre there certain advantages to using the second convention also?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (s : Finset (List (Fin n))) (x ξ : Space n),\n    (∀ a : List (Fin n) → Space n → ℝ,\n      Real.exp (-phase ξ x) * differentialOperator s a (fun y => Real.exp (phase ξ y)) x =\n        symbol s a x ξ) ∧\n    (∀ (a : List (Fin n) → Space n → ℂ) (q : ℂ),\n      Complex.exp (-(q * (phase ξ x : ℂ))) *\n          differentialOperator s a (fun y => Complex.exp (q * (phase ξ y : ℂ))) x =\n        symbol s a x (fun j => q * (ξ j : ℂ))) ∧\n    (∀ (a : List (Fin n) → Space n → ℂ) (m : ℕ),\n      symbol (s.filter fun w => w.length = m) a x (fun j => Complex.I * (ξ j : ℂ)) =\n        Complex.I ^ m * symbol (s.filter fun w => w.length = m) a x (fun j => (ξ j : ℂ)))",
+  "solution": {
+    "problem_id": "mo-416967",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237826",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T23:34:20.00819+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:18:45Z"
+}

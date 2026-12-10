@@ -1,0 +1,36 @@
+{
+  "id": "mo-461304",
+  "title": "Are the automorphisms of the power semigroup of a cancellative semigroup cardinality-preserving?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/461304",
+  "module": "OMAStatements.S_mo_461304",
+  "file": "statements/mo-461304.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-461304.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be a semigroup (written multiplicatively) and $f$ be an automorphism of the power semigroup $\\mathcal P(S)$ of $S$, that is, a bijective function on the family of all non-empty subsets of $S$ such that $f(XY) = f(X) f(Y)$ for all non-empty sets $X, Y \\subseteq S$, where $XY := \\{xy : x \\in X, y \\in Y\\}$ and similarly with $f(X) f(Y)$.\n\nTrue or False? If $S$ is cancellative, then $|f(X)| = |X|$ for every non-empty $X \\subseteq S$.\n\nFor a \"True\" answer, cancellativity is kind of necessary here. Indeed, let $S$ be a left zero semigroup with $|S| \\ge 2$ (\"left zero\" means that $xy = x$ for all $x, y \\in S$). If $f$ is any bijection on $\\mathcal P(S)$, then $f(XY) = f(X) f(Y)$ for all $X, Y \\subseteq S$; and since $|S| \\ge 2$, we can certainly define $f$ in such a way that $|f(S)| \\ne |S|$ (pick $x \\in S$ and let $f$ be the transposition of $\\mathcal P(S)$ that swaps $\\{x\\}$ and $S$).",
+  "lean": "theorem main : ∀ (S : Type) [Semigroup S] [IsCancelMul S] (f : NESet S ≃ NESet S),\n    (∀ X Y : NESet S, f (nmul X Y) = nmul (f X) (f Y)) →\n    ∀ X : NESet S, Cardinal.mk ↥((f X).1) = Cardinal.mk ↥(X.1)",
+  "solution": {
+    "problem_id": "mo-461304",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237904",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T23:41:53.806662+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:18:25Z"
+}

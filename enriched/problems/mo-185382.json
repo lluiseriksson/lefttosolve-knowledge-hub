@@ -1,0 +1,37 @@
+{
+  "id": "mo-185382",
+  "title": "Is this inequality true?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "unformalized",
+  "category": "unformalized",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 0,
+  "ref": "https://mathoverflow.net/questions/185382",
+  "module": "",
+  "file": "",
+  "line": 0,
+  "proofFile": "proofs/mo-185382.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega$ be a bounded domain with smooth boundary. Let $$ S=\\{u\\in C^2(\\overline \\Omega): \\frac{\\partial u}{\\partial n}=0 \\text{ on } \\partial\\Omega \\}.$$ Fix $\\Phi\\in S$ with $\\Phi(x)>0$ for all $x\\in\\overline\\Omega$. Can will find $\\delta>0$ such that \n$$f(u)=_{df} \\int_\\Omega u\\frac{\\Delta\\Phi}{\\Phi} + \\Phi \\frac{\\Delta u}{u}\\ge 0$$ \nfor all $u\\in B_\\delta(\\Phi)$, where $B_\\delta(\\Phi)=\\{u\\in S: \\|u-\\Phi\\|_{C^1(\\overline\\Omega)}<\\delta \\}$?\n\nI only know that $f(\\Phi)=0$ and $f(\\Phi+\\epsilon)\\ge 0$ if $\\epsilon$ is small. Can any one prove or find a counterexample or suggest me some possible methods to approach it? Thanks....",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-185382",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131969",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T02:08:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:18:56Z"
+}

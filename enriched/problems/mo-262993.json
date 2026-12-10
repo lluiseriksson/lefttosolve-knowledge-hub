@@ -1,0 +1,36 @@
+{
+  "id": "mo-262993",
+  "title": "Free monoid in the \"rank $\\omega$\" case?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/262993",
+  "module": "OMAStatements.S_mo_262993",
+  "file": "statements/mo-262993.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-262993.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a complete and co-complete monoidal category in which the tensor product commutes to filtered colimit in each variables, and I would like to understand the \"free monoid\" construction in this category.\n\nOne knows, for example by the work of E.Dubuc, that this always exists, but his constructions has some problems in the $\\omega$ case and always require an induction process up to a uncountable regular cardinal, even in the $\\omega$ case.\n\nI was wondering if one can come up with a construction that only require a countable transfinite construction.\n\nThere is this paper of S.Lack which gives a nice answer in the case where the tensor product commutes to reflexive co-equalizer and countable composition. His construction does not seem to be what I'm looking for (in the situation I'm concerned reflexive co-equalizer are not conserved in general and are very messy to compute).\n\nBut in the introduction of his paper (linked above) S.Lack mention that in the case of a tensor product which preserve filtered co-limit one can use a formula of the form:\n\n$I + X \\otimes (I+X \\otimes (I+ X \\otimes (...$\n\nHe does not give much explanation for this, he seem to imply that this comes from the …",
+  "lean": "theorem main : ¬ ∀ (C : Type (u + 1)) [Category.{u} C] [MonoidalCategory C] [HasLimits C]\n    [HasColimits C],\n    (∀ Y : C, PreservesFilteredColimits (tensorLeft Y)) →\n    (∀ Y : C, PreservesFilteredColimits (tensorRight Y)) →\n    ∀ X : C, ∃ (_ : MonObj (geomSeries X)) (ι : X ⟶ geomSeries X),\n      ∀ (M : C) [MonObj M] (f : X ⟶ M), ∃! g : geomSeries X ⟶ M, IsMonHom g ∧ ι ≫ g = f",
+  "solution": {
+    "problem_id": "mo-262993",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237741",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:34:20.016391+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:18:43Z"
+}

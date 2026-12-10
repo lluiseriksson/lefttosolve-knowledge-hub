@@ -1,0 +1,36 @@
+{
+  "id": "mo-219643",
+  "title": "On the Magnus Representation of Free Metabelian Group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/219643",
+  "module": "OMAStatements.S_mo_219643",
+  "file": "statements/mo-219643.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-219643.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F=\\langle x_1,x_2\\rangle$ be a free group of rank $2$ and $\\Phi=F/F''=\\langle \\overline{x}_1, \\overline{x}_2\\rangle$ where $F''$ is second derived subgroup of $F$ (i.e. $F'=[F,F]$ and $F''=[F',F']$). \n\nLet $M=\\mathbb{Z}[s_i,s_i^{-1},t_i,t_i^{-1}]_{i=1,2}$, the polynomial ring in eight (commuting) variables over $\\mathbb{Z}$ with $s_i.s_i^{-1}=t_i.t_i^{-1}=1$. \nBy universal property (definition) of $F$, the map \n\n$$\\rho\\colon x_i\\mapsto \\begin{bmatrix} s_i & t_i\\\\ 0 & 1\\end{bmatrix}$$\nextends to a homomorphism from $F$ to ${\\rm GL}(M)$, and it can be shown that the subgroup $F''$ of $F$ is in the kernel of homomorphism. Thus we get a homomorphism \n$$\\overline{\\rho}\\colon F/F''\\rightarrow {\\rm GL}(M)\\,\\,\\,\\, \\mbox{ i.e. }\\,\\,\\,\\, \\overline{\\rho}\\colon \\Phi\\rightarrow {\\rm GL}(M).$$\nQuestion: Whay $\\overline{\\rho}$ is faithful? (In other words, why $\\ker\\rho$ is exactly $F''$?)\n\n$\\overline{\\rho}$ is called the Magnus representation of the free metabelian group $\\Phi$. In the paper \n\n \"Automorphisms of Free Matabelian Groups\"-Bachmuth, \n\nis was pointed that $\\overline{\\rho}$ is faithful representation of $\\Phi$. But how to prove it? I didn't understand the faithfulness. If this …",
+  "lean": "theorem main : rho.ker = derivedSeries (FreeGroup (Fin 2)) 2",
+  "solution": {
+    "problem_id": "mo-219643",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237736",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T23:34:20.821964+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:18:41Z"
+}

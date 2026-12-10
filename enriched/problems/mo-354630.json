@@ -1,0 +1,36 @@
+{
+  "id": "mo-354630",
+  "title": "Conjugation in finite simple classical groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/354630",
+  "module": "OMAStatements.S_mo_354630",
+  "file": "statements/mo-354630.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354630.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G_n(q)=\\mathrm{(P)SL}_n(q), \\mathrm{(P)SU}_n(q),\\mathrm{(P)Sp}_{2n}(q)$, $\\Omega_{2n+1}(q), (P)\\Omega^\\pm_{2n}(q)$ be a simple classical group. Consider the natural embedding $G_{n-1}(q) \\subset G_n(q)$ if there is such. I would appreciate very much if you have an argument or a counterexample for the following:\n\nClaim: If $x,y\\in G_{n-1}(q)$ such that $x^T=y$ for some $T\\in \\mathrm{Aut}(G_n(q))$, then there exists $t\\in \\mathrm{Aut}(G_{n-1}(q))$ such that $x^t=y$. \n\nP/S: I have modified the question slightly based on Nick's comment.",
+  "lean": "theorem main :\n    Subgroup.center (SL(3, ZMod 5)) = ⊥ ∧ Function.Injective projectiveBlock ∧\n    ∃ x y : SL(3, ZMod 5),\n      (∃ T : MulAut (PSL(4, ZMod 5)), T (projectiveBlock x) = projectiveBlock y) ∧\n      ¬ ∃ t : MulAut (SL(3, ZMod 5)), t x = y",
+  "solution": {
+    "problem_id": "mo-354630",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237750",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T23:34:19.992499+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:18:46Z"
+}

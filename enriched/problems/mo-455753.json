@@ -1,0 +1,36 @@
+{
+  "id": "mo-455753",
+  "title": "A naive question about the stable solution and Morse index of elliptic PDE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/455753",
+  "module": "OMAStatements.S_mo_455753",
+  "file": "statements/mo-455753.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-455753.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For example, for $$\n-\\Delta u=f(u) \\quad \\text { in } \\Omega,\n$$\nwe call a solution is stable if\n$$\nQ_u(\\varphi):=\\int_{\\Omega}|\\nabla \\varphi|^2 d x-\\int_{\\Omega} f^{\\prime}(u) \\varphi^2 d x \\geq 0, \\quad \\forall \\varphi \\in C_c^1(\\Omega) .\n$$\nHere $Q_u(\\varphi)$ is the second variation of its energy functional.\n\nAnd the Morse index is defined by the maximal dimension of space $K_\\varphi$ in which $Q_u(\\varphi) <0$.\n\nI want to ask a naive question about the stable solution. $Q_u(\\varphi) \\ge0$ means local minimum, the Morse index is defined by the maximal dimension of space $K_\\varphi$ in which $Q_u(\\varphi) <0$, if we consider infinite Morse index, it should be possible that $Q_u(\\varphi) <0, \\forall \\varphi \\in C_c^1(\\Omega)$, so a local maximum. Is there something I misunderstood, thank you!\n\nMy thoughts: For the questions that we have proved no stable solution (so no local minimum), maybe we should set $v=-u$ and study the\n$$\n-\\Delta v=-f(-v) \\quad \\text { in } \\Omega\n$$\nagain. I think the method should be the same, so local minimum of $u$ is the local maximum of $v$, local maximum of $u$ is the local minimum of $v$, so no local maximum for $u$?",
+  "lean": "theorem main :\n    ∀ f : ℝ → ℝ, ContDiff ℝ ⊤ f → deriv f 0 = 0 → 0 ≤ deriv (deriv f) 0 → IsLocalMin f 0",
+  "solution": {
+    "problem_id": "mo-455753",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/38418#proofs/mo-455753.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T23:37:27.76336+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:18:40Z"
+}

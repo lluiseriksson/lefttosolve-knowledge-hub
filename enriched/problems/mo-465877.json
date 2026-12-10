@@ -1,0 +1,37 @@
+{
+  "id": "mo-465877",
+  "title": "Infinite dimensional lattice for integers and the Riemann hypothesis?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/465877",
+  "module": "OMAStatements.S_mo_465877",
+  "file": "statements/mo-465877.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-465877.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that for each finite set of primes $p$ we have: $\\log(p)$ are linear independent over the rational numbers.\n\nWe have $\\log(ab) = \\log(a)+\\log(b)$ and $\\log(n) = \\sum_{p \\mid n}v_p(n) \\log(p)$.\n\nWe define $\\psi(n) := \\sum_{p \\mid n}v_p(n) e_p$ where $e_p$ is the $p$-th standard basis vector of the Hilbert space of sequences.\n\nFor $q = a/b \\in \\mathbb{Q}_{>0}$ we define:\n\n$$\\psi(a/b) := \\psi(a/{\\gcd(a,b)})-\\psi(b/{\\gcd(a,b)}).$$\n\nWe have for $n \\in \\mathbb{N}$:\n\n$$|\\psi(n)|^2 = \\sum_{p\\mid n} v_p(n)^2 \\text{ is a natural number.}$$\n\nFurthermore the function\n\n$$K(a,b) = \\left \\langle \\psi(a),\\psi(b)\\right \\rangle = \\sum_{p\\mid\\gcd(a,b)} v_p(a)v_p(b)$$\n\nis a positive definite kernel on the natural numbers.\n\nLet us define the $\\infty$-dimensional lattice $\\Gamma$ as:\n\n$\\Gamma:= {\\psi(q)| q \\in \\mathbb{Q}_{>0}, |\\psi(q)|^2 \\equiv 0 \\mod(2)}$$\n\nand let us also define:\n\n$$\\eta(n) := (-1)^{|\\psi(n)|^2}= \\prod_{p\\mid n}(-1)^{v_p(n)^2}.$$\n\nFor $\\psi(a),\\psi(b) \\in \\Gamma$ we have:\n\n$$|\\psi(ab)|^2 = |\\psi(a)+\\psi(b)|^2 = |\\psi(a)|^2+|\\psi(b)|^2+2K(a,b) \\equiv 0+0+0 \\equiv 0 \\mod(2).$$\n\nTherefore $\\psi(a)+\\psi(b) \\in \\Gamma$ and $\\psi(1) \\in \\Gamma$.\n\nThe lattice shares some …",
+  "lean": "theorem main : ∀ (n : ℕ) (a : Fin n → ℕ), (∀ i, 1 ≤ a i) → ∀ c : Fin n → ℝ,\n    0 ≤ ∑ i, ∑ j, c i * c j * (K (a i) (a j) : ℝ)",
+  "solution": {
+    "problem_id": "mo-465877",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/38014#proofs/mo-465877.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T23:39:10.464048+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:18:31Z"
+}

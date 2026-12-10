@@ -1,0 +1,36 @@
+{
+  "id": "mo-390834",
+  "title": "Question on Iwasawa decomposition of unitary groups over adele ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/390834",
+  "module": "OMAStatements.S_mo_390834",
+  "file": "statements/mo-390834.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-390834.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E/F$ be a quadratic extension of number fields and $V,\\langle,\\rangle$ is a hermition vector space over $E$. Let $\\mathbb{A}$ be the adele ring of $F$.\n\nAssume that there is a hermitian line $e \\in V$ such that $\\langle e,e\\rangle=1$ and let $V'$ be the orthogonal complement of $\\langle e\\rangle$ in $V$.\n\nLet $P_0'$ be a minimal parabolic subgroup of $U(V')$ and $K= \\prod_v K_v$ a ‘good’ maximal compact subgroup of $U(V')$ such that $U(V')=P_0'K$. (Here, the definition of ‘good’ is from Section I.1.4 of the book \"Spectral decomposition and Eisenstein series\" by Waldspurger and Mœglin. That is, for any standard parabolic subgroup $P'$ of $U(V')$, $P'(\\mathbb{A}) \\cap K=(M'(\\mathbb{A}) \\cap K)(U'(\\mathbb{A}) \\cap K))$ and $M'(\\mathbb{A}) \\cap K$ is still a maximal compact subgroup of $M'(\\mathbb{A})$.)\n\nThen I have two questions.\n\n• What does $K(\\mathbb{A})$ look like? I guessed $K_v=U(V')(\\mathfrak{o}_v)$ for non-archimean $v$ and $K_v=U(p,q)$ for some $(p,q)$ such that $p+q=n$, when $v$ is archimedean. But if so, it is independent of the choice of $P_0'$. Is this right?\n\n• If we choose a good maximal compact subgroup $K'(\\mathbb{A})$ of $U(V')$, then can we choose a good …",
+  "lean": "theorem main : ∀ p q : ℕ,\n    KPQ p q ⊆ UPQ p q ∧ IsCompact (KPQ p q) ∧\n    (∀ H : Subgroup (Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ)ˣ,\n      KPQ p q ⊆ Units.val '' (H : Set (Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ)ˣ) →\n      Units.val '' (H : Set (Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ)ˣ) ⊆ UPQ p q →\n      IsCompact (Units.val '' (H : Set (Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ)ˣ)) →\n      Units.val '' (H : Set (Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ)ˣ) = KPQ p q) ∧\n    (1 ≤ p → 1 ≤ q → ¬ IsCompact (UPQ p q))",
+  "solution": {
+    "problem_id": "mo-390834",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237898",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:41:57.209927+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:18:24Z"
+}

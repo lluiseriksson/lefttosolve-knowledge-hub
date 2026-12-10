@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a256414",
+  "title": "A256414: Indices of prime terms in A121217.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A256414",
+  "module": "OMAStatements.S_oeis_a256414",
+  "file": "statements/oeis-a256414.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a256414.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A010051(A121217(a(n))) = 1; conjecture: sequence is strictly increasing.",
+  "lean": "theorem main : ∀ i j : ℕ, 1 ≤ i → 1 ≤ j → (A121217 i).Prime → (A121217 j).Prime →\n    A121217 i < A121217 j → i < j",
+  "solution": {
+    "problem_id": "oeis-a256414",
+    "handle": "KoaOkano",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111113",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T02:01:56.529599+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:18:18Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a245329",
+  "title": "A245329: a(n) = sum_{k=0..n}C(n,k)^3*(-8)^k with C(n,k) = n!/(k!(n-k)!).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A245329",
+  "module": "OMAStatements.S_oeis_a245329",
+  "file": "statements/oeis-a245329.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a245329.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: (i) For any prime p > 3, we have sum{k=0}^{p-1}(-1)^k*a(k) == (p/3) - p^2/12*B{p-2}(1/3) (mod p^3) and sum{k=0}^{p-1}(-1)^k*a(k)*H(k,2) == B{p-2}(1/3) (mod p), where Bm(x) denotes the Bernoulli polynomial of degree m and H(k,2) stands for sum{j=1..k} 1/j^2. Also, sum_{k=1}^{p-1}(-1)^k*a(k)/k == - 3*(2^p-2)/p (mod p) for any prime p.",
+  "lean": "theorem main :\n    (∀ p : ℕ, p.Prime → 3 < p →\n      RatCong p 3 (∑ k ∈ Finset.range p, ((-1) ^ k * a k : ℚ))\n        ((jacobiSym p 3 : ℚ) - (p : ℚ) ^ 2 / 12 * B (p - 2))) ∧\n    (∀ p : ℕ, p.Prime → 3 < p →\n      RatCong p 1 (∑ k ∈ Finset.range p, ((-1) ^ k * a k : ℚ) * H2 k) (B (p - 2))) ∧\n    (∀ p : ℕ, p.Prime →\n      RatCong p 1 (∑ k ∈ Finset.Ico 1 p, ((-1) ^ k * a k : ℚ) / k)\n        (-3 * ((2 : ℚ) ^ p - 2) / p)) ∧\n    (∀ n : ℕ, 1 ≤ n → ∃ m : ℤ, Odd m ∧\n      ∑ k ∈ Finset.range n, (6 * (k : ℤ) + 5) * (-1) ^ k * a k = n * m) ∧\n    (∀ p : ℕ, p.Prime → ∃ m : ℤ,\n      ∑ k ∈ Finset.range p, (6 * (k : ℤ) + 5) * (-1) ^ k * a k - 3 * p = (p : ℤ) ^ 2 * m)",
+  "solution": {
+    "problem_id": "oeis-a245329",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187129#proofs/oeis-a245329.lean",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T02:02:19.639524+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:18:51Z"
+}

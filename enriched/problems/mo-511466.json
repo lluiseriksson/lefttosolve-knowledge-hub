@@ -1,0 +1,36 @@
+{
+  "id": "mo-511466",
+  "title": "Fields of formal-rational functions on formal thickenings of $\\mathbb {P}^1$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/511466",
+  "module": "OMAStatements.S_mo_511466",
+  "file": "statements/mo-511466.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511466.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be an arbitrary field. Consider the rings\n\n$B = k[x][[t]]$ and $A = k[x, x^{-1}][[t]]$.\n\nDefine two automorphisms $\\varphi_1, \\varphi_2$ of $\\operatorname{Spf} A$ by the following formulas.\n\nFor $\\varphi_1$:\n$$\n\\varphi_1^*(t) = tx^{-1},\\qquad \\varphi_1^*(x) = x^{-1}.\n$$\n\nFor $\\varphi_2$:\n$$\n\\varphi_2^*(t) = \\sum_{k\\ge 1} t^{k^3}x^{-k},\\qquad \n\\varphi_2^*(x) = x^{-1} + \\sum_{k\\ge 1} t^{k^2}x^{-k}.\n$$\n\nWe glue two copies of $\\operatorname{Spf} B$ via $\\varphi_j$ and obtain a formal scheme $\\mathfrak{X}_j$ with an ideal of definition $I_j$ such that the reduced scheme of definition corresponding to $I_j$ is $\\mathbb{P}^1_k$ ($j \\in \\{1,2\\}$), and the normal bundle satisfies $\\mathcal N_{\\mathfrak{X}_j} = (I_j/I_j^2)^{\\vee}\\cong \\mathcal O_{\\mathbb{P}^1}(1)$.\n\nThere is a notion of the ring of formal-rational functions $\\mathcal M(\\mathfrak{X})$ for an arbitrary locally Noetherian formal scheme $\\mathfrak{X}$. For our $\\mathfrak{X}_j$, these rings are actually fields.\n\nMy questions are:\n\n• Is it true that $\\mathcal M(\\mathfrak{X}_1) = k(x, t)$?\n\n• Is it true that $\\mathcal M(\\mathfrak{X}_2) = k$?\n\n• Are there any explicit examples of a \"wild\" automorphism $\\varphi_3$ of …",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k],\n      (∃ φ : Overlap k ≃ₐ[k] Overlap k,\n        φ (coordinateX k) = inverseX k ∧\n        φ PowerSeries.X = PowerSeries.X * inverseX k ∧\n        ∀ (f g : Chart k), g ≠ 0 → (Compatible k φ f g ↔ IsRational k f g)) ∧\n      (∃ φ : Overlap k ≃ₐ[k] Overlap k,\n        φ (coordinateX k) = inverseX k + sparseSeries k 2 ∧\n        φ PowerSeries.X = sparseSeries k 3 ∧\n        ∀ (f g : Chart k), g ≠ 0 → (Compatible k φ f g ↔ IsConstant k f g)) ∧\n      (∃ φ : Overlap k ≃ₐ[k] Overlap k, GluesLine k φ ∧\n        ∀ (f g : Chart k), g ≠ 0 → (Compatible k φ f g ↔ IsConstant k f g))",
+  "solution": {
+    "problem_id": "mo-511466",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187129#proofs/mo-511466.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T02:02:18.886902+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:18:53Z"
+}
