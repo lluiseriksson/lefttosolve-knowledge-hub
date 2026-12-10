@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-10T13:10:47Z",
-  "cycle": 77,
+  "updated_utc": "2026-12-10T13:52:32Z",
+  "cycle": 78,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,71 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2471,
-        "projects": 1848
+        "results": 2472,
+        "projects": 1849
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-03-000074",
+          "title": "Uniform coefficient bound (< 85084/100000) for Krzyż's conjecture",
+          "arxiv_cats": [
+            "math.CV"
+          ],
+          "repository": "truth-mines/krzyz-uniform-bound",
+          "trust": "high",
+          "published_at": "2026-12-10T13:25:59Z",
+          "abstract": "A Lean 4 formalization of the uniform all-index upper bound |a_n| < 85084/100000 for the Taylor coefficients of every nonvanishing holomorphic function f on the open unit disk satisfying |f(z)| <= 1 throughout the open unit disk (n >= 1). The proof sharpens version 1 (PALOMAR-202",
+          "theorem_names": [
+            "KrzyzUniformBound.krzyz_uniform_bound_multiband_lt"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "exact-disk-markov-grotzsch-bounds",
+            "all-r-bollobas-nikiforov-mehler",
+            "all-r-lorentz-kkt-hamming-turan",
+            "jrs-antidistinguishability-all-n",
+            "recht-re-degree-6-7-upper-refutation",
+            "recht-re-upper-threshold-m6-bargmann-galois-fourier"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 56
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000038",
+          "title": "Hypergraph container lemmas",
+          "arxiv_cats": [
+            "math.CO",
+            "math.PR"
+          ],
+          "repository": "gdahia/HypergraphContainers",
+          "trust": "high",
+          "published_at": "2026-12-10T13:14:28Z",
+          "abstract": "Lean 4 formalization of the container lemma of \"Containers meets Park–Pham\" by Marcelo Campos and Xinbu Cheng, arXiv:2612.07914, and of its second main theorem. The independent sets of an r-bounded hypergraph are described by fingerprints of size at most a constant times q(log |V",
+          "theorem_names": [
+            "Hypergraph.exists_fingerprints_containers_cover'",
+            "Hypergraph.finsum_prob_indep_le_exp'"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "graph",
+            "hypergraph"
+          ],
+          "matched_repos": [
+            "jsp-000455-induced-ramsey",
+            "jsp-000419-random-poly-max",
+            "jsp-000656-list-chromatic-random",
+            "jsp-000853-set-mappings",
+            "alon-tarsi-short-cycle-cover",
+            "erdos-911-size-ramsey-barriers"
+          ],
+          "top_repo_score": 9,
+          "priority_score": 77
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-10-000037",
@@ -1409,72 +1470,6 @@
           ],
           "top_repo_score": 8,
           "priority_score": 74
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000002",
-          "title": "Proof of Erdős Problem 620 (Erdős–Rogers Function f_{3,4}(n))",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-10T00:39:02Z",
-          "abstract": "Unconditional Lean 4 proof of Erdos620.erdos_620 from google-deepmind/formal-conjectures determining the order of growth of the Erdős–Rogers function f_{3,4}(n) = Theta(sqrt(n log n)) with witness erdos_620.answer n = Real.sqrt (n * Real.log n), combining the K_4-free upper-bound",
-          "theorem_names": [
-            "Erdos620.erdos_620"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "clique",
-            "erdos",
-            "erdős",
-            "graph"
-          ],
-          "matched_repos": [
-            "lovasz-theta-triangle-free-thresholds",
-            "erdos-1033-triangle-degree-sum",
-            "erdos-128-sparse-halves",
-            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
-            "erdos-1-sum-distinct-n9",
-            "erdos-142-ap-free-behrend-barriers"
-          ],
-          "top_repo_score": 13,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000001",
-          "title": "Disproof of Green's Open Problem 85 (Carbery's Rectangle Problem)",
-          "arxiv_cats": [
-            "math.CA",
-            "math.CO"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-10T00:14:46Z",
-          "abstract": "Formal Lean 4 disproof of Green's Open Problem #85 (Carbery's rectangle problem, `Green85.green_85` in google-deepmind/formal-conjectures). The compared Challenge.lean theorem establishes the negated statement `¬ (∃ c > 0, ∀ A, ...)`; internally, Green85/Proof.lean constructs ope",
-          "theorem_names": [
-            "Green85.green_85"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "hall"
-          ],
-          "matched_repos": [
-            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
-            "erdos-lovasz-tihany-4-5-alpha-3-lean4",
-            "green-problem-22-certified-ramsey-v2",
-            "affine-subspace-even-quadratic",
-            "green-problem-37-certified-v2",
-            "hunter-conjecture-continuous-measure-odd-n"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 71
         }
       ]
     },
@@ -3718,6 +3713,16 @@
       "formal_papers_has_yaml": true,
       "formal_papers_commits": [
         {
+          "sha": "7537be1fb5",
+          "date": "2026-12-10T09:32:21",
+          "message": "Internal change."
+        },
+        {
+          "sha": "86a41d1afd",
+          "date": "2026-12-09T21:24:33",
+          "message": "Internal change."
+        },
+        {
           "sha": "4573418837",
           "date": "2026-12-09T21:04:58",
           "message": "ci(pages): drop invalid deploy-pages timeout above 600s cap"
@@ -3746,19 +3751,29 @@
           "sha": "49b5d41e2a",
           "date": "2026-12-09T14:55:22",
           "message": "PaperLib: prove the Murphy-Petridis-Pham-Rudnev-Stevens arbitrary-field 7/3 isosceles bound and discharge murp"
-        },
-        {
-          "sha": "874c70ba2d",
-          "date": "2026-12-09T09:11:42",
-          "message": "feat(github): add formalization request template"
-        },
-        {
-          "sha": "b8c84b7a94",
-          "date": "2026-12-09T13:11:35",
-          "message": "fix(ci): ratchet bisect_collisions in pre_commit.py instead of silently hiding new collisions"
         }
       ],
       "formal_conjectures_commits": [
+        {
+          "sha": "2f8f224d24",
+          "date": "2026-12-10T05:10:51",
+          "message": "feat(OEIS/217785): add conjecture_4 if-direction variant and link Palomar proof (#9235)"
+        },
+        {
+          "sha": "3f71fe2240",
+          "date": "2026-12-10T05:10:51",
+          "message": "feat(ErdosProblems/19): add n ≤ 10 variant (Hindman) (#8499)"
+        },
+        {
+          "sha": "3d3d92a9af",
+          "date": "2026-12-10T05:10:38",
+          "message": "feat(ErdosProblems/561): add BEFRS 1978 star-forest upper bound variant and link Palomar proof (#9232)"
+        },
+        {
+          "sha": "98fc3cdd7c",
+          "date": "2026-12-10T05:10:09",
+          "message": "feat(Arxiv/2604.22375): state Conjecture 1 on visibly pushdown sets in groups (#9245)"
+        },
         {
           "sha": "d6e4f17beb",
           "date": "2026-12-10T05:09:58",
@@ -3778,26 +3793,6 @@
           "sha": "2598ff427d",
           "date": "2026-12-10T05:09:20",
           "message": "feat(GreensOpenProblems/98): mark green_98 disproved and link Palomar proof (#9286)"
-        },
-        {
-          "sha": "6de7b3754e",
-          "date": "2026-12-10T05:08:38",
-          "message": "feat(WrittenOnTheWallII): add Conjecture 213 (#8229)"
-        },
-        {
-          "sha": "d18d8a17df",
-          "date": "2026-12-10T05:08:16",
-          "message": "feat(Paper/LagariasOdlyzko): low-density subset-sum attack fails above density 1/c₀ (#8448)"
-        },
-        {
-          "sha": "62b16f7aab",
-          "date": "2026-12-10T05:08:13",
-          "message": "feat(WrittenOnTheWallII/GraphConjecture154): add disproved Conjecture 154 and link Palomar entry (#8526)"
-        },
-        {
-          "sha": "fc4acdfc6e",
-          "date": "2026-12-10T05:08:05",
-          "message": "Record the large-prime lower bound for Erdős 1180 (#8543)"
         }
       ]
     }
