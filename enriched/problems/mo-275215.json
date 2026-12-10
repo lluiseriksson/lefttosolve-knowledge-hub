@@ -1,0 +1,37 @@
+{
+  "id": "mo-275215",
+  "title": "Can we recover the completion of a local ring $R$ if its associated graded is the coordinate ring of a Veronese variety?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/275215",
+  "module": "OMAStatements.S_mo_275215",
+  "file": "statements/mo-275215.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-275215.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $R$ is a localization of a normal closed point of a variety of dimension $n$ over an algebraically closed field $k$ with maximal ideal $\\mathfrak{m}$. Suppose also that the associated graded $\\operatorname{Gr}_{\\mathfrak{m}} R$ is isomorphic to the degree $d$ Veronese subring $S_d$ of $k[X_1,\\ldots,X_n]$. Is this enough to conclude that the completion of $R$ is isomorphic to the completed local ring of $S_d$ at the origin? Are there counterexamples?",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] [IsAlgClosed k] (n d : ℕ) (_ : 0 < d)\n      (R : Type u) [CommRing R] (_ : IsDomain R) [IsIntegrallyClosed R]\n      [Algebra k R] [EssFiniteType k R] [IsLocalRing R],\n      Function.Surjective (algebraMap k (ResidueField R)) →\n        ringKrullDim R = n →\n          Nonempty (associatedGraded (maximalIdeal R) ≃+* veroneseSubring n d k) →\n            Nonempty\n              (AdicCompletion (maximalIdeal R) R ≃+*\n                AdicCompletion (veroneseOriginIdeal n d k) (veroneseSubring n d k))",
+  "solution": {
+    "problem_id": "mo-275215",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240470",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T07:52:13.958388+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:04:35Z"
+}

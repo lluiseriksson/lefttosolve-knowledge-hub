@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2310.12728",
+  "title": "Towards a classification of simple partial comodules of Hopf algebras",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Associative Rings"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2310.12728",
+  "module": "OMAStatements.S_arxiv_2310_12728",
+  "file": "statements/arxiv-2310.12728.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2310.12728.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that in fact all finite-dimensional simple partial \\(H\\)-comodules arise this way.\n\nMaking the first steps towards a classification of simple partial comodules, we give a general construction for partial comodules of a Hopf algebra \\(H\\) using central idempotents in right coideal subalgebras and show that any \\(1\\)-dimensional partial comodule is of that form. We conjecture that in fact all finite-dimensional simple partial \\(H\\)-comodules arise this way. For \\(H = kG\\) for some finite group \\(G\\), we give conditions for the constructed partial comodule to be simple, and we determine when two of them are isomorphic. If \\(H = kG^*,\\) then our construction recovers the work of M. Dokuchaev and N. Zhukavets. We also study the partial modules and comodules of the non-commutative non-cocommutative Kac-Paljutkin algebra \\(\\mathcal{A}\\).",
+  "lean": "theorem main :\n    ∀ (k : Type) (_ : Field k) (H : Type) (_ : Ring H) (_ : HopfAlgebra k H)\n      (V : Type) (_ : AddCommGroup V) (_ : Module k V) (_ : Module.Finite k V)\n      (ρ : V →ₗ[k] V ⊗[k] H),\n      IsPartialCoaction ρ → IsSimpleCoaction ρ → ComesFromCotensor ρ",
+  "solution": {
+    "problem_id": "arxiv-2310.12728",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240523",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-10T07:57:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:04:39Z"
+}

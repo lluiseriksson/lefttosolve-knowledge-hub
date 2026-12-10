@@ -1,0 +1,37 @@
+{
+  "id": "mo-378752",
+  "title": "Wheel-graph with minimal spoke-weight sum centered at a planar-euclidean point",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/378752",
+  "module": "OMAStatements.S_mo_378752",
+  "file": "statements/mo-378752.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-378752.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Questions:\n\n• Given a set $\\mathcal{P}$ of points in the Euclidean plane, what is the complexity of finding for a given point $p_i$ inside the convex hull $\\mathrm{CH}\\left(\\mathcal{P}\\right)$ the set $\\lbrace q_{ij}\\rbrace\\subseteq\\mathcal{P}\\setminus p_i\\ $ that minimizes $\\sum\\limits_{j}\\left\\|q_{ij}-p_i\\right\\|$ and for which every line through $p_i$ has points from $\\lbrace q_{ij} \\rbrace$ to both sides?\n\n• is the subgraph induced by the edge-set set $\\lbrace\\lbrace p_i, q_{ij}\\rbrace\\rbrace$ connected?\n\nremark: \n$\\bigcup\\limits_i\\bigcup\\limits_j (p_i,q_{ij})$ partitions the convex-combination of $\\mathcal{P}$ into convex polygonal regions whose minimum-weight triangulation together with the edges of the convex hull $\\mathrm{CH}(\\mathcal{P})$ and $\\bigcup\\limits_i\\bigcup\\limits_j (p_i,q_{ij})$ may yield a good approximation of $\\mathcal{P}$'s minimum-weight triangulation.",
+  "lean": "theorem main :\r\n    (∀ (n : ℕ) (pt : Fin n → Point) (c : Fin n) (T : Finset (Fin n)),\r\n      (∀ j ∈ T, (pt j).1 ≠ (pt c).1) →\r\n      (SurroundsAt pt c T ↔ Surrounds (plusRays pt c T) (minusRays pt c T))) ∧\r\n    (∀ (P M : Finset ℝ) (wp wm : ℝ → ℝ),\r\n      (∀ x, 0 ≤ wp x) → (∀ x, 0 ≤ wm x) →\r\n      ∀ (X Y : Finset ℝ), X ⊆ P → Y ⊆ M → Surrounds X Y →\r\n        ∃ A B, Candidate P M wp wm A B ∧ Surrounds A B ∧\r\n          rayCost wp wm A B ≤ rayCost wp wm X Y) ∧\r\n    (∃ (pt : Fin 8 → Point) (S : Fin 8 → Finset (Fin 8)) (cut : Fin 8 → Bool),\r\n      Function.Injective pt ∧\r\n      (∀ c, UniqueOptimum pt c (S c) ∨ (S c = ∅ ∧ ∀ T, ¬SurroundsAt pt c T)) ∧\r\n      (∀ c j, j ∈ S c → cut c = cut j) ∧\r\n      (∃ c j, j ∈ S c ∧ cut c = true) ∧ (∃ c j, j ∈ S c ∧ cut c = false))",
+  "solution": {
+    "problem_id": "mo-378752",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240483",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T07:57:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:04:23Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.36377",
+  "title": "Equipotentials and folds for quasiregular Mandelbrot sets",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.36377",
+  "module": "OMAStatements.S_arxiv_2609_36377",
+  "file": "statements/arxiv-2609.36377.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.36377.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The connectivity of the quasiregular Mandelbrot sets therefore cannot be established along the Douady-Hubbard route, and remains open.\n\nIt is well-known that Douady and Hubbard proved that the Mandelbrot set is connected by constructing a uniformizing holomorphic map for its complement from the Böttcher coordinates. This strategy has a clear analogue in the setting of quasiregular Mandelbrot sets. In this paper, we show that the natural generalization of the Douady-Hubbard uniformizing map is quasiconformal in a neighbourhood of infinity, as well as, in fact, outside a certain neighbourhood of the quasiregular Mandelbrot set. On the other hand, we also show that this uniformizing map can reverse orientation at some parameters, which forces it to have folds and, in particular, prevents it from being injective. This feature cannot happen in the holomorphic setting. The connectivity of the quasiregular Mandelbrot sets therefore cannot be established along the Douady-Hubbard route, and remains open.",
+  "lean": "theorem main :\n    ∀ (K θ : ℝ), 1 < K → θ ∈ Set.Ioc (-Real.pi / 2) (Real.pi / 2) →\n      IsConnected (mandelbrot K θ)",
+  "solution": {
+    "problem_id": "arxiv-2609.36377",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240451",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T07:52:17.889499+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:04:51Z"
+}

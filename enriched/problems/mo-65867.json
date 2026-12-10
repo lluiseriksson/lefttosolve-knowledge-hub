@@ -1,0 +1,37 @@
+{
+  "id": "mo-65867",
+  "title": "Are affine continuous functions on Bauer sub-simplices of the probability measures given by integration over continuous functions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/65867",
+  "module": "OMAStatements.S_mo_65867",
+  "file": "statements/mo-65867.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-65867.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a compact (non-metrizable) Hausdorff space and $\\mathcal{P}(X)$ the set of Radon probability measures with\nweak-$*$ topology (weak topology induced by the continuous functions).\nConsider a compact subset $S\\subseteq \\mathcal{P}(X)$ that is itself a Bauer simplex, i.e. it is convex, the set $\\mathrm{ex}(S)$ of\nextreme points is compact, and the barycenter map (called resultant by Choquet), $r\\colon \\mathcal{P}\\bigl(\\mathrm{ex}(S)\\bigr) \\to S$,\n$r(\\mu)(A) = \\int \\nu(A)\\, \\mu(\\mathrm{d}\\nu)$ is injective (thus a homeomorphism).\n\nIn this situation, every continuous real valued\nfunction on $\\mathrm{ex}(S)$ can be extended to a continuous affine function on $S$.\n\nNow my question is the following:\n\n Can every continuous affine function $F\\colon S\\to \\mathbb{R}$ on a Bauer simplex $S\\subseteq\\mathcal{P}(X)$ be extended \n to a continuous affine function on $\\mathcal{P}(X)$ (and therefore $F(\\mu) = \\int f\\,\\mathrm{d}\\mu$ for some continuous $f\\colon X\\to \\mathbb{R}$)?\n\nI think the following question is equivalent: Can $F$ be extended to a continuous linear function on the vector space spanned by $S$ in the\nspace $\\mathcal{M}(X)$ of signed measures of bounded variation?\n(Then we …",
+  "lean": "theorem main :\n    let P : Set (FiniteMeasure X) :=\n      {μ | IsProbabilityMeasure (μ : Measure X) ∧ (μ : Measure X).Regular}\n    CompactSpace X ∧ T2Space X ∧ ¬ TopologicalSpace.MetrizableSpace X ∧\n    ∃ (S : Set (FiniteMeasure X)) (F : FiniteMeasure X → ℝ),\n      S ⊆ P ∧ IsCompact S ∧ Convex ℝ≥0 S ∧\n      IsCompact (S.extremePoints ℝ≥0) ∧\n      (let E := S.extremePoints ℝ≥0\n       letI : MeasurableSpace E := borel E\n       letI : BorelSpace E := ⟨rfl⟩\n       ∃ r : C(ProbabilityMeasure E, S), Function.Injective r ∧\n         ∀ (ρ : ProbabilityMeasure E) (A : Set X), MeasurableSet A →\n           ((r ρ).1 : Measure X) A = ∫⁻ ν : E, (ν.1 : Measure X) A ∂(ρ : Measure E)) ∧\n      ContinuousOn F S ∧ ConvexOn ℝ≥0 S F ∧ ConcaveOn ℝ≥0 S F ∧\n      ¬ ∃ G : FiniteMeasure X → ℝ,\n        ContinuousOn G P ∧ ConvexOn ℝ≥0 P G ∧ ConcaveOn ℝ≥0 P G ∧ EqOn G F S",
+  "solution": {
+    "problem_id": "mo-65867",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240475",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T07:52:14.245943+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:04:45Z"
+}

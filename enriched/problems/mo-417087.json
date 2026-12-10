@@ -1,0 +1,37 @@
+{
+  "id": "mo-417087",
+  "title": "Algebraic characterisation of the end space of a proper geodesic space in terms of non-continuous functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/417087",
+  "module": "OMAStatements.S_mo_417087",
+  "file": "statements/mo-417087.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-417087.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Bf{B_\\mathrm{f}}\\DeclareMathOperator\\Bc{B_\\mathrm{c}}\\DeclareMathOperator\\Cf{C_\\mathrm{f}}\\DeclareMathOperator\\Cd{C_\\mathrm{d}}\\DeclareMathOperator\\Cc{C_\\mathrm{c}}$Based on a suggestion made to me on Math Stack Exchange , I post the following question on this site, but feel free to indicate me if it is not appropriate to MathOverFlow. Also, I would greatly appreciate if you could tell me whether I have to delete the StackExchange's question or not.\n\nLet $X$ be a rimcompact Tychonoff space, that is, a completely regular Hausdorff space with a base of open sets with compact boundaries. It is well known that $X$ has a maximal compactification with a totally disconnected remainder (see this paper of Jesús M. Domínguez) which is called the Freudenthal compactification of $X$ and is denoted by $\\overline{X}$. Its remainder is denoted by Ends($X$) and it is widely known as the end space of $X$ (see this question of mine for a concrete description of the end space suited for proper geodesic metric spaces).\n\nNow consider the algebras of real-valued bounded continuous functions\n\n\\begin{align*}\n\\Cf(X)&=\\{f: X\\rightarrow \\mathbb{R}\\mbox{ …",
+  "lean": "theorem main : ∀ {X : Type*} [MetricSpace X] [ProperSpace X],\n    (∀ x y : X, ∃ γ : Icc (0 : ℝ) (dist x y) → X,\n      Isometry γ ∧ γ ⟨0, le_rfl, dist_nonneg⟩ = x ∧\n        γ ⟨dist x y, dist_nonneg, le_rfl⟩ = y) →\n    Bf X = Cf X + Bc X ∧\n      Cc X = Bc X ∩ Cd X ∧\n      Cc X = Bc X ∩ Cf X ∧\n      Cc X = Bc X ∩ {f | Continuous f}",
+  "solution": {
+    "problem_id": "mo-417087",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240421",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T07:52:11.740885+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:04:47Z"
+}
