@@ -1,0 +1,37 @@
+{
+  "id": "mo-239529",
+  "title": "Convexity of truncated expectation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/239529",
+  "module": "OMAStatements.S_mo_239529",
+  "file": "statements/mo-239529.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-239529.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k, n$ be two positive integers with $k \\leq n$, and let $P = \\{ (x_1, \\dots, x_n) \\in [0, 1]^n : \\sum_i x_i = k \\}$. \nGiven $x = (x_1, x_2, \\dots, x_n) \\in P$, let $X_i$ be the random variable such that $\\Pr[X_i = 1] = x_i$ and $\\Pr[X_i = 0] = 1 - x_i$. All $X_i$'s are independent, and let $X = X_1 + \\dots + X_n$. Let $f : P \\to \\mathbb{R}$ be defined such that $f(x) = \\mathbb{E}[\\min(X, k)]$.\n\nIs this function convex? Is there anything known about this function?\n\nWe proved that $f(x)$ is minimized when $x = (\\frac{k}{n}, \\dots, \\frac{k}{n})$ for any $k \\leq n$, and numerically verified $f(x)$ is convex for small values of $n$ and $k$.",
+  "lean": "theorem main : ∀ n k : ℕ, 0 < k → k ≤ n →\n    ConvexOn ℝ {x : Fin n → ℝ | (∀ i, x i ∈ Set.Icc 0 1) ∧ ∑ i, x i = k}\n      (truncatedExpectation k)",
+  "solution": {
+    "problem_id": "mo-239529",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241725",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T11:19:44.260599+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:34:30Z"
+}

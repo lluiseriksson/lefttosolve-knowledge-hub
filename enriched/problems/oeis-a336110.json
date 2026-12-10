@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a336110",
+  "title": "A336110: Irregular triangle of Catalan-based numbers, read by rows.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 30,
+  "ref": "https://oeis.org/A336110",
+  "module": "OMAStatements.S_oeis_a336110",
+  "file": "statements/oeis-a336110.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a336110.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectural combinatorial interpretation (verified for 1 <= s <= 8): For 1 <= n <= s, T(s,n) = (-1)^(n-1) times the number of description trees of type (2,2) with s edges and statistic nu = n+1. Here nu is the number of leaves plus the number of internal vertices whose label equals 2 plus the sum of their children's labels. The root always counts. See A000309 for the definition of these trees and the reference to Cori and Schaeffer (2003). The classes nu = 2 and nu = s+1 each contain Catalan(s) trees: respectively chains and plane trees with all internal labels maximal. Consequently, the conjecture implies Sum_{n=1..s} abs(T(s,n)) = A000309(s).",
+  "lean": "theorem main :\n    (∀ s, (forests s).Nodup ∧ ∀ f, f ∈ forests s ↔ f.Legal ∧ f.nodes=s) ∧\n    IsSignedSeries forestSeries ∧\n    ∀ S, IsSignedSeries S → S=forestSeries ∧\n      ∀ s n, 1 ≤ n → n ≤ s →\n        signedEntry S s n = (-1:ℚ)^(n-1)*(treeCount s n:ℚ)",
+  "solution": {
+    "problem_id": "oeis-a336110",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241741",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-10T11:19:38.850842+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:34:24Z"
+}

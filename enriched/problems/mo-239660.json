@@ -1,0 +1,37 @@
+{
+  "id": "mo-239660",
+  "title": "Zero-one law in binomial random graph model $G(n,p)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/239660",
+  "module": "OMAStatements.S_mo_239660",
+  "file": "statements/mo-239660.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-239660.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the binomial random graph model $G(n,p)$ with $0<p<1$. We say that $G(n,p)$ satisfies the Zero-One law if for every first order property $Q$ one has $\\lim\\limits_{n \\rightarrow \\infty} Pr(G(n,p)~ has~ property~ Q) \\in \\{ 0, 1 \\}$. And as it has been proved by Shelah and Spencer in 1988, it doesn't satisfy the Zero-One law if $p(n)$ equals to one of\nthe functions $n^{-1 - \\frac{1}{k}}$, $n^{-1}$, $n^{-1} ln n$ and $n^{- \\alpha}$ for rational $0< \\alpha < 1$.\n\nNow one of the interesting questions which seems common here to ask is that if we take $p(n) = \\sqrt{n^{-1} ln n}$, will zero-one law still not be satisfied? or will satisfy? and why?\n\nThanks!",
+  "lean": "theorem main : ∀ φ : Language.graph.Sentence,\n    Tendsto (sentenceProbability φ) atTop (𝓝 0) ∨\n      Tendsto (sentenceProbability φ) atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-239660",
+    "handle": "dynamicwebpaige",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241679",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:19:44.466376+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:33:46Z"
+}

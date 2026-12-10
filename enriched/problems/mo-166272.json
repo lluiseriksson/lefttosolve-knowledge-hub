@@ -1,0 +1,36 @@
+{
+  "id": "mo-166272",
+  "title": "What are the generalized Gaussian probability laws that are infinitely divisible?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/166272",
+  "module": "OMAStatements.S_mo_166272",
+  "file": "statements/mo-166272.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-166272.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We consider the probability density, often called a generalized Gaussian density, $$p_{\\alpha}(t) \\propto \\exp (- |t|^\\alpha),$$\nwith parameter $0<\\alpha<\\infty$. For $p = 2$, we recognize a Gaussian distribution and for $p = 1$ a Laplace one. These distributions are known to be infinitely divisible. \n\n For which $\\alpha$ is the probability distribution\n $p_{\\alpha}$ infinitely divisible?\n\nPartial answer: The only infinitely divisible distributions that decay faster than\n$\\exp(−O(\\lvert t \\rvert \\log \\lvert t \\rvert))$ are the Gaussians (see the Theorem 7 of this paper). Hence, for $\\alpha>1$ and $\\alpha\\neq 2$, $p_\\alpha$ is not infinitely divisible. I am interested to know what happens in the case $\\alpha <1$?",
+  "lean": "theorem main : forall p : Real, 0 < p ->\n    (infinitelyDivisible (law p) <-> p <= 1 \\/ p = 2)",
+  "solution": {
+    "problem_id": "mo-166272",
+    "handle": "dynamicwebpaige",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241682",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:19:43.004369+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:33:55Z"
+}

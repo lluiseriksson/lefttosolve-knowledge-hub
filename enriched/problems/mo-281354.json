@@ -1,0 +1,36 @@
+{
+  "id": "mo-281354",
+  "title": "Can we get rid of this test function?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/281354",
+  "module": "OMAStatements.S_mo_281354",
+  "file": "statements/mo-281354.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281354.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a real-valued function $f$ defined on a ball $B$ of $\\mathbb{R}^{N}$, $N\\geq2$. I have found a constant $M>0$ such that for all $x\\in B$ and $B(x,R)$ (ball of center $x$ and radius $R>0$) such that its closure $\\overline{B(x,R)}$ is in $B$, we have \n$$|f(x)|\\leq M\\max_{B}|\\Delta\\phi|,$$\nwhere $\\phi$ is a non-negative test function with support in $B(x,R)$ such that $\\phi=1$ on $\\overline{B(x,r)}$ with $0<r<R$, or on any set containing $\\overline{B(x,r)}$ and contained in $B$. Here, $r$ is arbitrary and $ \\phi $ is the function given by Urysohn's lemma. My question is: Can I conclude that $f$ is locally bounded on the ball $B$? It seems to me that since the right side of the above inequality depends on $ \\phi $, the answer is no. Is it possible to get rid of $ \\phi $?",
+  "lean": "theorem main :\n    ∀ (N : ℕ), 2 ≤ N →\n    ∀ (x₀ : EuclideanSpace ℝ (Fin N)) (ρ : ℝ), 0 < ρ →\n    ∀ (f : EuclideanSpace ℝ (Fin N) → ℝ) (M : ℝ), 0 < M →\n      (∀ x ∈ Metric.ball x₀ ρ,\n        ∀ (R r : ℝ), 0 < r → r < R →\n        Metric.closedBall x R ⊆ Metric.ball x₀ ρ →\n        ∀ (φ : EuclideanSpace ℝ (Fin N) → ℝ),\n          ContDiff ℝ (⊤ : ℕ∞) φ →\n          (∀ y, 0 ≤ φ y ∧ φ y ≤ 1) →\n          tsupport φ ⊆ Metric.ball x R →\n          (∀ y ∈ Metric.closedBall x r, φ y = 1) →\n          |f x| ≤ M * sSup ((fun y => |laplacian φ y|) '' Metric.ball x₀ ρ)) →\n      ∀ K ⊆ Metric.ball x₀ ρ, IsCompact K →\n        ∃ C : ℝ, ∀ x ∈ K, |f x| ≤ C",
+  "solution": {
+    "problem_id": "mo-281354",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241770",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T11:27:51.495523+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:34:28Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-339373",
+  "title": "On a paper of Alain Connes entitled 'Around Wilson's Theorem '",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/339373",
+  "module": "OMAStatements.S_mo_339373",
+  "file": "statements/mo-339373.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-339373.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A relatively recent paper Alain Connes - Around Wilson's theorem \nintroduced the function \n$$\nS(n,x ) = \\sum_{i=1}^n \\sin^2\\Bigl(\\frac{(i-1)! x}{i}\\Bigr).\n$$\nIn the same paper, he proved that the integer part of $S(n, \\pi/2)$ represents the prime counting function $\\pi(n)$.\n\nCan we bound the sum $S(n,x)$, or at least get prime number theorem from $S(n, \\pi/2)$?",
+  "lean": "theorem main :\n    ((∀ (n : ℕ) (x : ℝ), 0 ≤ connesSum n x ∧\n        connesSum n x ≤ (n : ℝ) - (if 2 ≤ n then 7 / 16 else 0)) ∧\n      (∃ x : ℝ, ∀ n : ℕ, (n : ℝ) - (2 + Real.pi ^ 2 / 2) ≤ connesSum n x)) ∨\n    Filter.Tendsto\n      (fun n : ℕ => connesSum n (Real.pi / 2) * Real.log (n : ℝ) / (n : ℝ))\n      Filter.atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-339373",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241771",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:27:51.088289+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:33:41Z"
+}

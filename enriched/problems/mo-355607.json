@@ -1,0 +1,36 @@
+{
+  "id": "mo-355607",
+  "title": "When does $\\min_x \\max_yf(x,y) = \\min_y \\max_x f(x,y)$ hold for a real function $f(x,y)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/355607",
+  "module": "OMAStatements.S_mo_355607",
+  "file": "statements/mo-355607.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355607.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f(x,y)$ be a real function of the variables $x,y$ (which can be real vectors). Under what conditions do we have the following equality:\n\n$$\\min_x \\max_yf(x,y) = \\min_y \\max_x f(x,y)$$\n\nFor example, this equality is true if $f(x,y) = xy$ and $x,y$ are real scalars.\n\nNote that this is not the same as Von Neumann's minimax theorem (https://en.wikipedia.org/wiki/Minimax_theorem), because here the role of the variables is exchanged (e.g., $x$ is minimized on the left-hand side, but it is maximized on the right-hand side).\n\nThough I do not know if convexity/concavity of $f(x,y)$ with respect to either arguments plays a role here (like it does for Von Neumann's minimax), I am using the convex-related tags here since that's the context where I've seen related questions. Similarly I am tagging game-theory, though I'm not sure it's directly applicable.\n\nI also expect that the a condition for this equality to be true is that the saddle-points of both sides of the equation be attained at points where the gradient of $f$ vanishes (see my answer below).",
+  "lean": "theorem main :\n    (∀ (X Y : Type) (f : X → Y → ℝ) (r s : ℝ),\n      RowValue f r → RowValue (Function.swap f) s →\n        (r = s ↔ (∃ y, ∀ x, f x y ≤ r) ∧ (∀ y, ∃ x, r ≤ f x y))) ∧\n    (∀ (X Y : Type) (f : X → Y → ℝ) (e : X ≃ Y) (r : ℝ),\n      (∀ x y, f x y = f (e.symm y) (e x)) →\n        RowValue f r → RowValue (Function.swap f) r) ∧\n    (∃ f : ℝ × ℝ → ℝ, ContDiff ℝ ⊤ f ∧\n      RowValue (fun x y => f (x, y)) (-1) ∧\n      RowValue (fun y x => f (x, y)) 1)",
+  "solution": {
+    "problem_id": "mo-355607",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241685",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:19:40.086709+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:34:19Z"
+}

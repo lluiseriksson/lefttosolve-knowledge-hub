@@ -1,0 +1,36 @@
+{
+  "id": "mo-208707",
+  "title": "Hamming weight probability of projections",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/208707",
+  "module": "OMAStatements.S_mo_208707",
+  "file": "statements/mo-208707.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208707.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given $s,t\\in(0,1)$, $c>1$, $n\\in\\Bbb N$, pick $2^{n^t}$ random vectors $\\{v_i\\}_{i=1}^{2^{n^t}}$ such that each $v_i\\in\\{x\\in\\{0,1\\}^{2^n}:|x|_{hamming}={2^{n-n^s}}\\}$.\n\nIf $v_i^\\perp$ is projection of first $2^{n/c}$ coordinates of each $v_i$, then is the probability that there is a vector $v$ in $\\{v_i\\}_{i=1}^{2^{n^t}}$ such that $|v_i^\\perp|_{hamming}<2^{n/cd}$ holds with some real $d>1$ close to $1$ or close to $0$?",
+  "lean": "theorem main : ∀ s t c : ℝ, 0 < s → s < 1 → 0 < t → t < 1 → 1 < c →\n    Tendsto (fun n : ℕ ↦ anyProb (2^n) (weight n s) (block n c) (draws n t)\n      (fun j ↦ ∃ d : ℝ, 1 < d ∧ (j : ℝ) < threshold n c d)) atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-208707",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241724",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T11:19:41.00591+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:34:17Z"
+}

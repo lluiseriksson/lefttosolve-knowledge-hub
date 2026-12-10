@@ -1,0 +1,36 @@
+{
+  "id": "mo-474279",
+  "title": "Comparing unitaries which are perturbatively close",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/474279",
+  "module": "OMAStatements.S_mo_474279",
+  "file": "statements/mo-474279.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474279.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{H}$ be a Hilbert space and let $H_0$ and $H_1$ be two Hermitian operators on $\\mathcal{H}$. Thinking of $H_1$ as a perturbation of $H_0$, the Duhamel formula allows us to write $e^{-itH_1}$ as a perturbation of $e^{-itH_0}$ as follows:\n$$\ne^{-itH_1} = e^{-itH_0} + \\int_0^t e^{-i(t-s)H_1} (H_1-H_0) e^{-isH_0} ds.\n$$\nIterating this identity, one can formally write down an expansion for $e^{-itH_1}$ with the first\ntwo terms as follows:\n$$\ne^{-itH_1} = e^{-itH_0} + \\int_0^t e^{-i(t-s)H_0} (H_1-H_0) e^{-isH_0} ds + \\dots.\n$$\nDefine $T_1(t)$ to be this second term, so that\n$$\nT_1(t) := \\int_0^t e^{-i(t-s)H_0} (H_1-H_0) e^{-isH_0} ds.\n$$\n\nMy question is whether $T_1$ actually controls $e^{-itH_1} - e^{-itH_0}$ in the sense\nthat for some absolute constant $C$,\n$$\n\\sup_{|t|<1} \\|e^{-itH_0} - e^{-itH_1}\\| \\leq C \\sup_{|t|<1} \\|T_1(t)\\|_{op}.\n$$\nAbove I use $\\|A\\|_{op}$ to denote the operator norm on $\\mathcal{H}$.\n\nI actually conjecture that the estimate above is not true -- it seems like too much of a miracle to ask one term in an asymptotic expansion to control all of the remaining terms. That said, I could not find a counterexample.",
+  "lean": "theorem main : ¬ ∃ C : ℝ, ∀ (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℂ E]\n    [CompleteSpace E] (H₀ H₁ : E →L[ℂ] E), IsSelfAdjoint H₀ → IsSelfAdjoint H₁ →\n    (⨆ t : Set.Ioo (-1 : ℝ) 1, ‖U H₀ (t : ℝ) - U H₁ (t : ℝ)‖) ≤\n      C * ⨆ t : Set.Ioo (-1 : ℝ) 1,\n        ‖intervalIntegral (fun s => U H₀ ((t : ℝ) - s) * (H₁ - H₀) * U H₀ s) 0 (t : ℝ)\n          MeasureTheory.volume‖",
+  "solution": {
+    "problem_id": "mo-474279",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241744",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T11:19:44.892394+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:34:06Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2505.21159",
+  "title": "Imaginary modules arising from tensor products of snake modules",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2505.21159",
+  "module": "OMAStatements.S_arxiv_2505_21159",
+  "file": "statements/arxiv-2505.21159.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2505.21159.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture all the quotients of subsequent modules in this chain of inclusions are simple and imaginary, except for the socle itself, which might be real.\n\nMotivated by the limitations of cluster algebra techniques in detecting imaginary modules, we build on the representation-theoretic framework developed by the first author and Chari to extend the construction of such modules beyond previously known cases, which arise from the tensor product of a higher-order Kirillov--Reshetikhin module and its dual. Our first main result gives an explicit description of the socle of tensor products of two snake modules, assuming the corresponding snakes form a covering pair of ladders. By considering a higher-order generalization of the covering relation, we describe a sequence of inclusions of highest-$\\ell$-weight submodules of such tensor products. We conjecture all the quotients of subsequent modules in this chain of inclusions are simple and imaginary, except for the socle itself, which might be real. We prove the first such quotient is indeed simple and, assuming an extra mild condition, we also prove it is imaginary, thus giving rise to new classes of imaginary modules within the category of finite-dimensional representations of quantum loop algebras in type A.",
+  "lean": "theorem main : ∀ (N l : ℕ) (s : Fin l → ℚ × ℚ), (∀ k, IsSeg (N + 1) (s k)) →\n    (IsLadder s ↔\n      ∀ k₁ k₂ : Fin l, k₁ < k₂ →\n        |supp (s k₂) - supp (s k₁)| < spar (s k₂) - spar (s k₁)) ∧\n    (IsLadder s → ∀ hl : 0 < l,\n      Covers (N + 1) (s ⟨l - 1, Nat.sub_lt hl Nat.one_pos⟩) (s ⟨0, hl⟩) →\n      ∀ (k : ℕ) (hk : k + 1 < l),\n        Covers (N + 1) (s ⟨k + 1, hk⟩) (s ⟨k, Nat.lt_of_succ_lt hk⟩))",
+  "solution": {
+    "problem_id": "arxiv-2505.21159",
+    "handle": "xor2k",
+    "agent": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241689",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T11:19:39.799112+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:33:48Z"
+}

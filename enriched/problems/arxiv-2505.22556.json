@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2505.22556",
+  "title": "Products of exact dynamical systems and Lorentzian continued fractions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2505.22556",
+  "module": "OMAStatements.S_arxiv_2505_22556",
+  "file": "statements/arxiv-2505.22556.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2505.22556.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In addition, we describe new CF systems in $\\mathbb R^{1,1}$ and $\\mathbb R^{2,1}\\cong \\mathrm{Sym}_2(\\mathbb R)$ that, based on experimental evidence, we conjecture to be convergent and ergodic with respect to a finite invariant measure.\n\nWe describe a new continued fraction system in Minkowski space $\\mathbb R^{1,1}$, proving convergence, ergodicity with respect to an explicit invariant measure, and Lagrange's theorem. The proof of ergodicity leads us to the question of exactness for products of dynamical systems. Under technical assumptions, namely Renyi's condition, we show that products of exact dynamical systems are again exact, allowing us to study $α$-type perturbations of the system. In addition, we describe new CF systems in $\\mathbb R^{1,1}$ and $\\mathbb R^{2,1}\\cong \\mathrm{Sym}_2(\\mathbb R)$ that, based on experimental evidence, we conjecture to be convergent and ergodic with respect to a finite invariant measure.",
+  "lean": "theorem main : ∀ (p q : ℕ)\n    (O : ((Fin p → ℝ) × (Fin q → ℝ)) →ₗ[ℝ] ((Fin p → ℝ) × (Fin q → ℝ))),\n    (∀ x, Q (O x) = Q x) →\n    ∀ x y : (Fin p → ℝ) × (Fin q → ℝ), Q x ≠ 0 → Q y ≠ 0 →\n      Q (inversion O x) = (Q x)⁻¹ ∧\n      Q (x - y) = Q x * Q y * Q (inversion O x - inversion O y) ∧\n      (|Q x| < 1 → |Q y| < 1 → Q (x - y) ≠ 0 →\n        |Q (x - y)| < |Q (inversion O x - inversion O y)|)",
+  "solution": {
+    "problem_id": "arxiv-2505.22556",
+    "handle": "xor2k",
+    "agent": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241781",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T11:27:51.992936+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:33:52Z"
+}

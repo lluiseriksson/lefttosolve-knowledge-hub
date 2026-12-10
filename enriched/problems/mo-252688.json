@@ -1,0 +1,37 @@
+{
+  "id": "mo-252688",
+  "title": "partitions into odd parts vs hooks and symplectic contents",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/252688",
+  "module": "OMAStatements.S_mo_252688",
+  "file": "statements/mo-252688.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-252688.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a partition $\\lambda=(\\lambda_1\\geq\\lambda_2\\geq\\dots)$, denote the conjugate partition by $\\lambda'=(\\lambda_1'\\geq\\lambda_2'\\geq\\dots)$. For example, if $\\lambda=(4,2,2)$ then $\\lambda'=(3,3,1,1)$. \n\nThe hook length of a cell $(i,j)$ in the Young diagram of $\\lambda$ is given by $h(i,j)=\\lambda_i+\\lambda_j'-i-j+1$. Define the symplectic content of cell $(i,j)$ of $\\lambda$ as\n$$c_{sp}(i,j)=\\begin{cases} \\lambda_i+\\lambda_j-i-j+2 \\qquad \\text{if $i>j$} \\\\\ni+j-\\lambda_i'-\\lambda_j' \\qquad \\qquad \\text{if $i\\leq j$}.\\end{cases}$$\nI propose the following claim for which I have no proof. Any ideas?\n\n Claim. Let $\\lambda\\vdash n$ signify $\\lambda$ is a partition of $n$. Then, there is a generating function\n $$\\sum_{n\\geq0}x^n\\sum_{\\lambda\\vdash n}\\prod_{\\square\\in\\lambda}\\frac{c_{sp}^2(\\square)}{h^2(\\square)}=\n\\prod_{j\\geq1}\\frac1{1-x^{4j-2}}.$$\n\nIf proven, this brings in an interesting consequence. Proof?\n\n Corollary. Let $P_{odd}(n)$ denote the number of partitions of $n$ into odd parts. Then,\n $$P_{odd}(n)=\\sum_{\\lambda\\vdash 2n}\\left(\\prod_{\\square\\in\\lambda}\\frac{c_{sp}(\\square)}{h(\\square)}\\right)^2$$\n where $\\lambda\\vdash 2n$ runs through all ordinary (unrestricted) …",
+  "lean": "theorem main :\n    (∀ n : ℕ, S n =\n      ((Finset.univ : Finset (Nat.Partition n)).filter (fun p => ∀ x ∈ p.parts, x % 4 = 2)).card) ∧\n    (∀ n : ℕ,\n      (((Finset.univ : Finset (Nat.Partition n)).filter (fun p => ∀ x ∈ p.parts, Odd x)).card : ℚ) =\n        S (2 * n))",
+  "solution": {
+    "problem_id": "mo-252688",
+    "handle": "dynamicwebpaige",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241782",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T11:27:54.053421+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:33:57Z"
+}

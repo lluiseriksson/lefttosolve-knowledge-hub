@@ -1,0 +1,37 @@
+{
+  "id": "mo-114290",
+  "title": "Bohr sets, Coin-flip sets and Roth's theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/114290",
+  "module": "OMAStatements.S_mo_114290",
+  "file": "statements/mo-114290.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-114290.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been learning about Roth's theorem, trying to understand how Fourier series and dynamical systems (or even graph theory and binary sequences)are involved in counting arithmetic sequences in sets.\n\n Any integer set of positive upper density has infinitely many arithmetic arithmetic sequences of length 3.\n $$ \\bar{\\delta}(A) = \\limsup_{N \\to \\infty} \\frac{|A \\cap [-N,N]|}{2N+1} $$\n\nThese is a dichotomy between structure and randomness \n\n• Bohr sets $A = \\{ n \\in \\mathbb{Z} : ||\\alpha n - \\theta|| < \\delta/2 \\}$. (Also, nil-Bohr sets).\n\n• \"Coin\" flip sets\n\n• Flip a coin heads with probability $\\delta$, get $\\omega \\in \\{ 0,1\\}^\\mathbb{Z}$.\n\n• $A = \\{ n\\in \\mathbb{Z}: \\omega(n) = head\\}$ is Fourier random almost surely\n\nIn both cases, the density can be found exactly $\\bar{\\delta}(A) = \\delta$.\n\nAfter some logical simplifications, the problem boils down to computing correlations between 3 copies of the set $A$\n\n$$ \\mathbb{E}[1_A 1_A 1_A] = \\sum_{n,r \\in \\mathbb{Z}} 1_A(n)1_A(n+r)1_A(n+2r) $$\n\nThese count arithmetic sequences of all possible lengths and starting points. For Bohr sets and coin-flip sets these terms can be computed exactly.\n\nWhat are the known asymptotics (if any) …",
+  "lean": "theorem main :\n    ∀ r : ℕ, 1 ≤ r → ∃ A : Set ℤ,\n      (∀ m : ℤ, ((Finset.Ico m (m + 3 * r)).filter (· ∈ A)).card = 2 * r) ∧\n      ∀ n : ℤ, ¬ (n ∈ A ∧ n + r ∈ A ∧ n + 2 * r ∈ A)",
+  "solution": {
+    "problem_id": "mo-114290",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241742",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:19:39.029264+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:34:21Z"
+}
