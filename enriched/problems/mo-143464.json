@@ -1,0 +1,37 @@
+{
+  "id": "mo-143464",
+  "title": "Estimating the number of non-negative integer $n$-tuples satisfying two conditions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/143464",
+  "module": "OMAStatements.S_mo_143464",
+  "file": "statements/mo-143464.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-143464.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in computing the number of non-negative integral $n$-tuples $(x_1, \\cdots, x_n)$ satisfying the following two conditions, as a function of the parameters $D,T, w_1, \\cdots, w_n, v_1, \\cdots, v_n$ where $w_1, \\cdots, w_n \\in \\mathbb{N}, \\gcd(w_1, \\cdots, w_n) = 1$ and $v_1, \\cdots, v_n > 0$ say, such that:\n\n$$\\displaystyle w_1 x_1 + \\cdots + w_n x_n = D,$$\nand\n$$\\displaystyle v_1 x_1 + \\cdots + v_n x_n \\leq T.$$\nThe latter condition is stated as an inequality so that we do not have obstructions where $v_1, \\cdots, v_n$ are not rational and so there are no solutions at all.\n\nObviously, if $T$ is sufficiently large relative to $D, v_1, \\cdots, v_n, w_1, \\cdots, w_n$ then the latter condition is vacuous; as every tuple that satisfies the first equality would satisfy the latter inequality. In that case the answer would be\n$$\\displaystyle \\sim \\frac{D^{n-1}}{w_1 \\cdots w_n (n-1)!}.$$\nConversely, if $T$ is sufficiently small relative to the rest of the parameters, then there would be no solutions at all.\n\nI am trying to obtain a precise statement that estimates the count as a function of the parameters above, any help would be appreciated.\n\nIn particular, the following …",
+  "lean": "theorem main :\n  ∀ (d : ℕ) (w : Fin (d + 2) → ℕ) (v : Fin (d + 2) → ℝ),\n    (∀ i, 0 < w i) → (∀ i, 0 < v i) → Finset.univ.gcd w = 1 →\n    (∀ T : ℝ, 0 ≤ T →\n      ∃ D : ℕ, (∀ E : ℕ, count w v E T ≤ count w v D T) ∧\n        (∀ E : ℕ, count w v E T = count w v D T → D ≤ E) ∧\n        ∃ x : Fin (d + 2) → ℕ, Feasible w v D T x ∧ x (Fin.last (d+1)) = 0) ∧\n    ∃ C : ℝ, 0 < C ∧ ∀ T : ℝ, 1 ≤ T →\n      (∀ D : ℕ, |(count w v D T : ℝ) - T^(d+1) * profile w v ((D : ℝ)/T)| ≤ C * T^d) ∧\n      (∀ D : ℕ, (∀ E : ℕ, count w v E T ≤ count w v D T) →\n        sSup (profile w v '' Set.Ici 0) - profile w v ((D : ℝ)/T) ≤ C/T)",
+  "solution": {
+    "problem_id": "mo-143464",
+    "handle": "dynamicwebpaige",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242220",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T12:09:04.003642+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:18:35Z"
+}

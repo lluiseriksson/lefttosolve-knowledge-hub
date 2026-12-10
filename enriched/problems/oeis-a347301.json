@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a347301",
+  "title": "A347301: Let S be a set of n distinct integers in the range -n-3 to n+3, and consider the sums s+t of pairs of distinct elements of S; a(n)",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 21,
+  "points": 30,
+  "ref": "https://oeis.org/A347301",
+  "module": "OMAStatements.S_oeis_a347301",
+  "file": "statements/oeis-a347301.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a347301.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Comments from Eric Snyder, Oct 22 2022: Construction (C1), along with the variable M from S. Wagon's solution linked below, is not unique to each n. For instance, for n = 128, all of M = {9, 11, 13, 15, 17} result in the same value, a(n) = 399. (However, for n = 4^p, M = 1 + 2^p does seem to be unique.) If we consider only the central value of M for each n, M appears to be a stepwise function that \"prefers\" values near powers of 2, or halfway between powers of 2. Conjecture: Construction (C1), with proper values of M, will compute the majority of maximal values for a(n). The exceptions, like 27, 28 above, seem to cluster near (7/8)*2^k, with a run from n = 54 to n = 59, and another from n = 111 to n = 124 (comparing values from (C1) to those provided by T. Scheuerle in A352178). These exceptions seem to arise because including 2^k+1 and/or 2^k+3 in the set allows for connections to -1 an",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n →\n    ∃ s : Finset ℤ, Admissible n s ∧ (∀ x ∈ s, Odd x) ∧\n      ∀ t : Finset ℤ, Admissible n t → score t ≤ score s",
+  "solution": {
+    "problem_id": "oeis-a347301",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242226",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-10T12:08:58.788676+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:18:45Z"
+}

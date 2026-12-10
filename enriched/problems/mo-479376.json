@@ -1,0 +1,36 @@
+{
+  "id": "mo-479376",
+  "title": "Sandwiching ellipses between planar convex bodies",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/479376",
+  "module": "OMAStatements.S_mo_479376",
+  "file": "statements/mo-479376.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-479376.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ and $L$ be planar convex bodies which are not ellipses. Does there exist an affine image $K'$ of $K$ such that\n\n• $K' \\subset L$\n\n• No ellipse $E$ satisfies $K' \\subset E \\subset L$\n\nI am also interested in the variant where $K$ and $L$ are centrally symmetric, and $K'$ is required to be a linear image of $K$.",
+  "lean": "theorem main :\n    (∀ K L : Set Plane, IsConvexBody K → IsConvexBody L → ¬ IsEllipse K → ¬ IsEllipse L →\n      ∃ e : Plane ≃ᵃ[ℝ] Plane, e '' K ⊆ L ∧ HasNoEllipseBetween (e '' K) L) ∧\n    (∀ K L : Set Plane, IsConvexBody K → IsConvexBody L → ¬ IsEllipse K → ¬ IsEllipse L →\n      IsOriginSymmetric K → IsOriginSymmetric L →\n      ∃ e : Plane ≃ₗ[ℝ] Plane, e '' K ⊆ L ∧ HasNoEllipseBetween (e '' K) L)",
+  "solution": {
+    "problem_id": "mo-479376",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242207",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:08:58.533767+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:18:48Z"
+}

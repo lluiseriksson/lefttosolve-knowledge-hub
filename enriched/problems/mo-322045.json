@@ -1,0 +1,37 @@
+{
+  "id": "mo-322045",
+  "title": "Is a vertex- and edge-transitive polytope already a uniform polytope?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/322045",
+  "module": "OMAStatements.S_mo_322045",
+  "file": "statements/mo-322045.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322045.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to consider (convex) polytopes $P=\\mathrm{conv}\\{p_1,...,p_n\\}\\subset\\Bbb R^d$ which are both, vertex- and edge-transitive (or maybe stronger: 1-flag-transitive). \n\n Question: Is every such polytope already a uniform polytope?\n\nI know only a few polytopes with such symmetries, all of them are uniform, probably also Wythoffian. Here are some:\n\n• Regular polytopes,\n\n• Vertex truncations (rectification) of some regular polytopes like the $d$-simplex or the $d$-cube,\n\n• Hypersimplices,\n\n• Exceptional polytopes like the $2_{21}$-polytope or $3_{21}$-polytope,\n\n• Cartesian product of two or more identical copies of one of the above (e.g. duoprisms),\n\n• ...\n\nThe faces of uniform polytopes are uniform again. So far, all I can say about the faces of vertex- and edge-transitive polytopes is, that they are polytopes with all vertices on a sphere and all edges of the same length. While this means that all 2-faces are uniform, it does not immediately follow for the 3-faces (e.g. Pseudorhombicuboctahedron is not uniform but could be a face).\n\nI know that after all, the Wythoffian uniform polytopes are the most well understood. Also, I do not know whethe there is any non-Wythoffian …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (points : Finset (EuclideanSpace ℝ (Fin d))),\n      (points.Nonempty →\n        let P := convexHull ℝ (points : Set (EuclideanSpace ℝ (Fin d)))\n        (VertexTransitive P ∧ EdgeTransitive P → Uniform P))",
+  "solution": {
+    "problem_id": "mo-322045",
+    "handle": "dynamicwebpaige",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242165",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T12:05:10.538604+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:18:54Z"
+}

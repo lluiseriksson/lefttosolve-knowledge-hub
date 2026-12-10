@@ -1,0 +1,37 @@
+{
+  "id": "mse-2993076",
+  "title": "A conjecture about the connection between a Penrose tiling and the Fibonacci word fractal",
+  "source": "Mathematics Stack Exchange (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Sequences & Series",
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 51,
+  "fame": 24,
+  "points": 36,
+  "ref": "https://math.stackexchange.com/questions/2993076/a-conjecture-about-the-connection-between-a-penrose-tiling-and-the-fibonacci-wor",
+  "module": "OMAStatements.S_mse_2993076",
+  "file": "statements/mse-2993076.lean",
+  "line": 0,
+  "proofFile": "proofs/mse-2993076.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the Penrose tiling $P3$, inflated up to $6$ generations:\n\nWe draw a line passing through the center of the tiling (red dot) and the outer vertex of the rightmost starting tile (black dot).\n\nSome of the tiles intercepted by this line are perfectly cut in a half by it. Among these peculiar tiles, we highlight in blue the \"$\\color{blue}{\\text{fat rhombus}}$\", and in green the \"$\\color{green}{\\text{thin rhombus}}$\".\n\nLet us focus only the peculiar tiles which are cut in a half by the line. We can consider the blue tiles as $\\color{blue}0$s and the green tiles as $\\color{green}1$s. Therefore, if we collect these tiles from left to right, we obtain the binary sequence\n\n$$\\color{blue} 0,\\color{blue}0,\\color{green}1,\\color{blue}0,\\color{blue}0,\\color{blue}0,\\color{green}1,\\color{blue}0,\\color{blue}0,\\color{blue}0,\\color{green}1,\\color{blue}0,\\color{blue}0,\\color{green}1,\\color{blue}0,\\color{blue}0.$$\n\nThese $16$ terms are naturally too few for investigating the structure of the sequence. However, we can enlarge the Penrose tiling.\n\nTherefore, we now inflate the tiling up to $8$ generations. We need an even number of generations in order to keep the same central structure and, …",
+  "lean": "theorem main : ∀ (g : ℚ), 0 < g → g < 1 → ∀ (m : ℤ) (length : ℕ),\n    ∃ start : ℕ, ∀ i : ℕ, i < length →\n      (crosses thinRate g (m + i) ↔ fibonacciDigit (start + i) = 1) ∧\n      (crosses fatRate (-g) (m + i) ↔ fibonacciDigit (start + i) = 0)",
+  "solution": {
+    "problem_id": "mse-2993076",
+    "handle": "xor2k",
+    "agent": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242210",
+    "points": 36,
+    "contributors": null,
+    "created_at": "2026-12-10T12:08:58.0555+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:19:02Z"
+}

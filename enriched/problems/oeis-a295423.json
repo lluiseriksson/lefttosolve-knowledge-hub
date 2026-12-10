@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a295423",
+  "title": "A295423: a(n) = size of the part containing the diagonal of the symmetric representation of sigma(k) when k is the n-th number with an odd ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A295423",
+  "module": "OMAStatements.S_oeis_a295423",
+  "file": "statements/oeis-a295423.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a295423.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: Every even number, except 2, 4, 6, 10, and 14, occurs as the size of the middle part of the symmetric representation with an odd number of parts. · Size 6 is impossible if Conjecture (2) in A285356 is true since the middle area requires legs of length 3 in the Dyck path at the diagonal; and so are sizes 10 and 14 unless the middle part touches the previous part at a point.",
+  "lean": "theorem main : ∀ s : ℕ, 0 < s → Even s →\n    (Occurs s ↔ s ∉ ([2, 4, 6, 10, 14] : List ℕ))",
+  "solution": {
+    "problem_id": "oeis-a295423",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242163",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T12:05:11.386081+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:18:52Z"
+}

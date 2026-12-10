@@ -1,0 +1,36 @@
+{
+  "id": "mo-489870",
+  "title": "A constant appearing in Dwork's work on the Bessel equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/489870",
+  "module": "OMAStatements.S_mo_489870",
+  "file": "statements/mo-489870.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489870.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Dwork's paper \"Bessel functions as $p$-adic functions of the argument\", a certain constant $\\gamma$ arises as a matrix entry in his calculations of a Frobenius structure that he constructs on the $p$-adic Bessel equation (Lemma 3.2). To describe it briefly, let $K$ be an algebraically closed field complete under a valuation extending that of $\\mathbb{Q}_p$ and let $\\pi = (-p)^{1/(p-1)}$ be some choice of root of $-p$. Consider the expansion $ \\exp(\\pi(t-t^p))=\\sum_{m=0}^\\infty B_m t^m$. Then\n\n$$ \\gamma = 2\\sum_{m=1}^\\infty (-1)^{m-1} (m-1)! \\frac{B_{mp}}{\\pi^m}.$$\n\nConstants essentially equivalent to $B_m$ arise in the definition of the $p$-adic $\\Gamma$ function (Wikipedia).\n\nQuestion: Is there a precise identity relating Dwork's $\\gamma$ to the $p$-adic $\\Gamma$ function (or perhaps its derivatives)?",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime],\n      Summable (dworkTerm p) ∧\n        Tendsto (fun k : ℕ ↦\n          ((gammaAtBlock p (p ^ k))⁻¹ - (gammaAtBlock p 0)⁻¹) /\n            (p : ℚ_[p]) ^ (k + 1)) atTop\n          (𝓝 (-(∑' m, dworkTerm p m) / (p : ℚ_[p])))",
+  "solution": {
+    "problem_id": "mo-489870",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242187",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:13:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:18:27Z"
+}

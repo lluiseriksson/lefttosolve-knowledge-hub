@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2106.11568",
+  "title": "The relation between alternating sign matrices and descending plane partitions: $n+3$ pairs of equivalent statistics",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2106.11568",
+  "module": "OMAStatements.S_arxiv_2106_11568",
+  "file": "statements/arxiv-2106.11568.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2106.11568.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There is the same number of $n \\times n$ alternating sign matrices (ASMs) as there is of descending plane partitions (DPPs) with parts no greater than $n$, but finding an explicit bijection is an open problem for about $40$ years now.\n\nThere is the same number of $n \\times n$ alternating sign matrices (ASMs) as there is of descending plane partitions (DPPs) with parts no greater than $n$, but finding an explicit bijection is an open problem for about $40$ years now. So far, quadruples of statistics on ASMs and on DPPs that have the same joint distribution have been identified. We introduce extensions of ASMs and of DPPs along with $n+3$ statistics on each extension, and show that the two families of statistics have the same joint distribution. The ASM-DPP equinumerosity is obtained as an easy consequence by considering the $(-1)$-enumerations of these extended objects with respect to one pair of the $n+3$ pairs of statistics. One may speculate that the fact that these extensions might be necessary to have this significance increase in the number of statistics, as well as the involvement of signs when specializing to ASMs and DPPs may hint at the obstacles in finding an explicit bijection between ASMs and DPPs. One important tool for our proof is a multivariate generalization of the operator formula for the number of monotone …",
+  "lean": "theorem main : ∀ {R : Type} [CommRing R] (X : ℕ → R) (a b n : ℕ), 1 ≤ b → b ≤ n →\n    h X a (Finset.Icc 1 n) =\n      ∑ l ∈ Finset.range b,\n        (if l ≤ a then h X (a - l) (Finset.Icc (b - l) n) else 0) *\n          h X l (Finset.Icc 1 (b - l))",
+  "solution": {
+    "problem_id": "arxiv-2106.11568",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242170",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T12:05:13.645035+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:18:50Z"
+}

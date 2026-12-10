@@ -1,0 +1,36 @@
+{
+  "id": "mo-504582",
+  "title": "$x^2 + 71 y^2$ and Weber's Lehrbuch",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/504582",
+  "module": "OMAStatements.S_mo_504582",
+  "file": "statements/mo-504582.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504582.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The primes $ p = u^2 + 71 v^2 $ (other than $71$ itself), up to $12345,$ are precisely the primes $q$ up to that bound for which\n$$ x^7 - 2 x^6 - x^5 + x^4 + x^3 + x^2 - x - 1 \\equiv 0 \\pmod q $$\n\nhas seven distinct roots.\n\nIn Cox, Primes of the Form $x^2 + n y^2$, Theorem 9.2 says that there is a polynomial of degree $h(-4n)$ that does the job. Indeed, class numbers 3 and 4 are dealt with in two papers by K. S. Williams. Oh, Cox refers to Weber.\n\nWell, that's the short version. Is it really true that $x^2 + 71 y^2$ and the septic match up the way I indicate, and does the method for $x^2 + n y^2 $ allow $n$ to have square factors, for instance $n = 125 \\; ? \\; \\; $ Let's see, modern calculations are displayed in the blog of Tito Piezas https://ramanujandaily.blogspot.com/ where the septic is in entry 197 https://ramanujandaily.blogspot.com/2025/06/entry-197.html Some with degree 3 or 5 are in\nhttps://ramanujandaily.blogspot.com/2025/06/entry-194.html\n\nHiramatsu and Saito, in An Introduction to Non-Abelian Class Field Theory, discuss $x^2 + 11 y^2,\\; \\;$ $x^2 + 32 y^2, \\; \\;$ $x^2 + 47 y^2. \\; \\;$",
+  "lean": "theorem main : ∀ q : ℕ, q ≤ 1000 → q.Prime → q ≠ 71 →\n    ((∃ u v : ℕ, q = u ^ 2 + 71 * v ^ 2) ↔ rootCount q = 7)",
+  "solution": {
+    "problem_id": "mo-504582",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242199",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T12:08:56.776879+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:19:04Z"
+}
