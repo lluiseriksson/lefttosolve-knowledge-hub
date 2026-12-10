@@ -1,0 +1,36 @@
+{
+  "id": "mo-247645",
+  "title": "What do cylinder and path objects (and more generally, homotopies) look like in Ch(R)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/247645",
+  "module": "OMAStatements.S_mo_247645",
+  "file": "statements/mo-247645.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247645.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Ch(R)$, the category of $R$-module chain complexes indexed by $\\mathbb{Z}$, be endowed with the usual model structure (i.e., weak equivalences produce homology isomorphisms and fibrations are just the surjections). \n\nRecall that a cylinder object for an object $X$ is a factoring of the fold map $X\\amalg X \\to X$ into a composition\n$$ X=X\\amalg X \\overset{i \\amalg j}\\to X' \\overset{f}\\to X $$\nsuch that $i\\amalg j$ is a cofibration and $f$ is a weak equivalence. Similarly, a path object factors the diagonal map $X\\to X\\times X$ into a weak equivalence and a fibration.\n\nIn a category of nice spaces, a cylinder object is the product space $X\\times I$, whilst the path object is the mapping space $X^I$. \n\nBy analogy with this, I would think that logical choices for a cylinder chain for a chain $M$ would be $M\\otimes R$, where $R$ is the ring $R$ in every degree and has zero maps as the boundaries. Similarly, I'd think some kind of chain of modules of maps would be a correct path chain, but I'm not feeling I can prove the axioms on the maps in and out of it.\n\nMy question: what do these objects look like in $Ch(R)$, given a chain $M$? Is there an intuitive analogy with what they are …",
+  "lean": "theorem main : ∀ (R : Type u) [Ring R] (Q M : Complex R) (q : Q ⟶ M),\n    QuasiIso q → Q.IsKProjective → (∀ n : ℤ, Projective (Q.X n)) →\n    Mono (endpoint q) ∧\n    (∃ e : cokernel (endpoint q) ≅ Q⟦(1 : ℤ)⟧,\n      (cokernel (endpoint q)).IsKProjective ∧\n        ∀ n : ℤ, Projective ((cokernel (endpoint q)).X n)) ∧\n    endpoint q ≫ collapse q = biprod.desc (𝟙 M) (𝟙 M) ∧\n    Epi (collapse q) ∧ QuasiIso (collapse q)",
+  "solution": {
+    "problem_id": "mo-247645",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217488",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T06:20:15.054135+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:39:08Z"
+}

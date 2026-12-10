@@ -1,0 +1,36 @@
+{
+  "id": "mo-453229",
+  "title": "Is the projection of an universally measurable set again universally measurable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/453229",
+  "module": "OMAStatements.S_mo_453229",
+  "file": "statements/mo-453229.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453229.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,\\mathcal{A})$ be a measurable space and $(Y,\\mathcal{B}(Y))$ be a polish space together with the Borel-$\\sigma$-Algebra.\nThere is a Theorem that states: The projection $\\pi_X(B)$ of every measurable set $B \\in \\mathcal{A}\\otimes \\mathcal{B}(Y)$ on $X$ is universally measurable w.r.t. $(X,\\mathcal{A})$.\nBut does there exist a universally measurable set (w.r.t. $(X \\times Y,\\mathcal{A}\\otimes \\mathcal{B}(Y))$) whose projection on $X$ is not universally measurable w.r.t. $X$?",
+  "lean": "theorem main :\n    ∃ (X Y : Type) (mX : MeasurableSpace X) (tY : TopologicalSpace Y),\n      letI : MeasurableSpace X := mX\n      letI : TopologicalSpace Y := tY\n      letI : MeasurableSpace Y := borel Y\n      PolishSpace Y ∧ ∃ s : Set (X × Y),\n        (∀ μ : Measure (X × Y), IsFiniteMeasure μ → NullMeasurableSet s μ) ∧\n        ¬ (∀ ν : Measure X, IsFiniteMeasure ν → NullMeasurableSet (Prod.fst '' s) ν)",
+  "solution": {
+    "problem_id": "mo-453229",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233209",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T07:16:53.049078+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:38:54Z"
+}

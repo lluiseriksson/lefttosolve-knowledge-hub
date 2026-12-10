@@ -1,0 +1,37 @@
+{
+  "id": "mo-288787",
+  "title": "$G_\\delta$-diagonal and productivity of the CCC",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/288787",
+  "module": "OMAStatements.S_mo_288787",
+  "file": "statements/mo-288787.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288787.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a known example of a completely regular c.c.c. space with $G_\\delta$-diagonal which is not productively c.c.c.?\n\nThe non-existence of such a space is consistent (for example, under $MA$ no such space should exist.) This would entail, I'm looking for a consistent example only; unless of course it's a theorem that completely regular c.c.c. spaces with $G_\\delta$-diagonal are productivity c.c.c.\n\nEdit: removed not very well thought out question.",
+  "lean": "theorem main : ∀ (L : Type) [LinearOrder L] [DenselyOrdered L] [Nontrivial L]\n    [NoMinOrder L] [NoMaxOrder L] [TopologicalSpace L] [OrderTopology L],\n    Ccc L → ¬ SeparableSpace L → (L ↪ ℝ) →\n    ∃ (X : Type) (_ : TopologicalSpace X), T2Space X ∧ CompletelyRegularSpace X ∧\n      Ccc X ∧ IsGδ (diagonal X) ∧ ¬ Ccc (X × X)",
+  "solution": {
+    "problem_id": "mo-288787",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233194",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T07:16:51.753041+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:38:57Z"
+}

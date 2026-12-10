@@ -1,0 +1,36 @@
+{
+  "id": "mo-200705",
+  "title": "Rigid fields containing $\\mathbb{C}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/200705",
+  "module": "OMAStatements.S_mo_200705",
+  "file": "statements/mo-200705.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-200705.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Following the question What is the size of the smallest rigid extension field of the complex numbers?, where it was noted that the least cardinality of a rigid field containing $\\mathbb{C}$ is $(2^{\\aleph_0})^+$ I have the following question:\n\nIs the rigid field of that cardinality (I.e. $(2^{\\aleph_0})^+$) containing $\\mathbb{C}$ unique (as a field)?\n\nOr, Is there a canonical one?\n\nPS: By \"rigid field\" I mean a field with non nontrivial field automorphisms; references are provided in the answer to the question I mentioned.\n\nEdit: The constraint on the cardinality mentioned above may not be true. It was stated in the comments that the least cardinality of a rigid field containing $\\mathbb{C}$ is rather $2^\\omega$.",
+  "lean": "theorem main :\n    ∀ (K₁ K₂ : Type) [Field K₁] [Field K₂] [Algebra ℂ K₁] [Algebra ℂ K₂],\n      IsMinCardRigidExt K₁ → IsMinCardRigidExt K₂ → Nonempty (K₁ ≃+* K₂)",
+  "solution": {
+    "problem_id": "mo-200705",
+    "handle": "laurilehtinen",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/60209#proofs/mo-200705.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T06:53:59.392824+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:39:06Z"
+}

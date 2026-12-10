@@ -1,9 +1,16 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-10T05:27:45Z` (Cycle #571). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-10T05:41:39Z` (Cycle #572). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (7353 enriched items)
+## Domain: `algebra_complexity_coding_info` (7362 enriched items)
 
+- **`mo-463008`** (`pending` / `proof`, 2026-12-10) — Are there infinitely many simple integral fusion rings of rank $4$?
+  - Repos: `quantum-hedetniemi-operator-calculus`, `non-tracial-petz-harmonic-rigidity-many-body-ising-collapse`, `direct-sum-spectral-fanout-memory-v2`, `discrete-integral-hardy-carleman-hilbert-opial-geometry` | Detail: `enriched/problems/mo-463008.json`
+  - Lean: `theorem main : simpleIntegralRankFour.Infinite`
+- **`dales-zelazko-conjecture.R1.H1.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-10) — Step H1 of dales-zelazko-conjecture.R1.H1.R1.H2
+  - Repos: none | Detail: `enriched/problems/dales-zelazko-conjecture.R1.H1.R1.H2.R1.H1.json`
+- **`dales-zelazko-conjecture.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-10) — Step H1 of dales-zelazko-conjecture.R1.H1
+  - Repos: none | Detail: `enriched/problems/dales-zelazko-conjecture.R1.H1.R1.H1.json`
 - **`mo-191665`** (`pending` / `disproof`, 2026-12-10) — Bounded functions dense in Sobolev Spaces
   - Repos: `differential-spectral-isoperimetric-geometry`, `functional-operator-fredholm-geometry`, `special-function-complete-monotonicity-geometry`, `noncommutative-trace-operator-mean-geometry` | Detail: `enriched/problems/mo-191665.json`
   - Lean: `theorem main :     ∀ (n : ℕ) (M : Type*) [EMetricSpace M] [SecondCountableTopology M]       [ChartedSpace (Coordinates n) M] [IsManifold (Model n) ∞ M]       [RiemannianBundle (fun`
@@ -55,17 +62,14 @@ Updated `2026-12-10T05:27:45Z` (Cycle #571). Each entry includes the Lean 4 theo
 - **`mo-479817`** (`pending` / `proof`, 2026-12-10) — Methods of finding integer solutions beyond the reach of direct search
   - Repos: `extremal-polynomial-approximation-geometry`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `non-tracial-petz-harmonic-rigidity-many-body-ising-collapse`, `analytic-multiplicative-sieve-diophantine-geometry` | Detail: `enriched/problems/mo-479817.json`
   - Lean: `theorem main :     (∀ (n : ℕ) (h : ℤ) (x : Fin (n+1) → ℤ), quartic n h x = 0 ↔       h = repeatedSquare n ∧ ∀ i, x i = h + repeatedSquare i.val) ∧     (∀ n ≥ 9, (10 : ℤ)^100 ≤ repe`
-- **`opg-gaos-theorem-for-nonabelian-groups.R1.H2`** (`step` / `proof`, 2026-12-10) — Step H2 of Gao's theorem for nonabelian groups
-  - Repos: `nonabelian-fourier-coxeter-ricci`, `nonabelian-su2-ade-ricci-curvature-chasms` | Detail: `enriched/problems/opg-gaos-theorem-for-nonabelian-groups.R1.H2.json`
-- **`mo-81205`** (`pending` / `proof`, 2026-12-10) — Non standard algebraic geometry: shadows of varieties
-  - Repos: `exact-projective-incidence-triangle-centers-conic-geometry`, `non-tracial-petz-harmonic-rigidity-many-body-ising-collapse`, `coding-theory-delsarte-ml-geometry`, `harmonic-uncertainty-frame-geometry` | Detail: `enriched/problems/mo-81205.json`
-  - Lean: `theorem main :     ∀ {H : Type*} [Field H] [LinearOrder H] [IsStrictOrderedRing H] [IsRealClosed H]       (e : ℝ →+*o H) (_ : ¬ Function.Surjective e)       (n : ℕ) (V : Set (Proje`
-- **`mo-426077`** (`pending` / `disproof`, 2026-12-10) — ultrapower(ultrapower)=ultrapower
-  - Repos: `coding-discrete-information-geometry`, `convex-body-affine-volume-geometry`, `convex-variational-ball-geometry`, `discrete-integral-hardy-carleman-hilbert-opial-geometry` | Detail: `enriched/problems/mo-426077.json`
-  - Lean: `theorem main :     ∃ ω : Ultrafilter ℕ, ((ω : Filter ℕ) ≤ Filter.cofinite) ∧       (∀ (M : Type u) [MetricSpace M],         ∃ f : Ultrapower ω (Ultrapower ω M) → Ultrapower ω M,   `
 
-## Domain: `analytic_number_theory_arithmetic` (4224 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (4230 enriched items)
 
+- **`Erdos409.erdos_409.variants.sigma_prime_termination.R1.H2.R1.H1.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-10) — Step H1 of Erdos409.erdos_409.variants.sigma_prime_termination.R1.H2.R1.H1.R1.H2
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-107-happy-ending-chirotope-barriers` | Detail: `enriched/problems/Erdos409.erdos_409.variants.sigma_prime_termination.R1.H2.R1.H1.R1.H2.R1.H1.json`
+- **`mo-463008`** (`pending` / `proof`, 2026-12-10) — Are there infinitely many simple integral fusion rings of rank $4$?
+  - Repos: `quantum-hedetniemi-operator-calculus`, `non-tracial-petz-harmonic-rigidity-many-body-ising-collapse`, `direct-sum-spectral-fanout-memory-v2`, `discrete-integral-hardy-carleman-hilbert-opial-geometry` | Detail: `enriched/problems/mo-463008.json`
+  - Lean: `theorem main : simpleIntegralRankFour.Infinite`
 - **`mo-244375`** (`pending` / `proof`, 2026-12-10) — Galois categories and the connected components functor
   - Repos: `cyclotomic-galois-equiangular-lines`, `lovasz-theta-triangle-free-thresholds`, `recht-re-upper-threshold-m6-bargmann-galois-fourier`, `heilmann-lieb-finite-free-commutators` | Detail: `enriched/problems/mo-244375.json`
   - Lean: `theorem main :     (∀ (C : Type*) [Category C] [HasFiniteLimits C] [HasFiniteColimits C]       (F : C ⥤ FintypeCat) [PreservesFiniteLimits F] [PreservesFiniteColimits F]       [F.R`
@@ -115,13 +119,15 @@ Updated `2026-12-10T05:27:45Z` (Cycle #571). Each entry includes the Lean 4 theo
   - Lean: `theorem main :     {p : ℕ | p.Prime ∧ ∃ x y : ℤ, (p : ℤ) = 4 * x ^ 2 + 3 * x * y + 4 * y ^ 2}.Infinite`
 - **`Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H2.R1.H2.R3.H2.R1.H1`** (`step` / `proof`, 2026-12-10) — Step H1 of Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H2.R1.H2.R3.H2
   - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-107-happy-ending-chirotope-barriers` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H2.R1.H2.R3.H2.R1.H1.json`
-- **`Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H2.R1.H2.R2.H3`** (`step` / `proof`, 2026-12-10) — Step H3 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H2.R1.H2
-  - Repos: `odd-approximate-hadamard-lfunc`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H2.R1.H2.R2.H3.json`
-- **`Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R3.H1.R2.H1.R3.H2`** (`step` / `proof`, 2026-12-10) — Step H2 of Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R3.H1.R2.H1
-  - Repos: `odd-approximate-hadamard-lfunc`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R3.H1.R2.H1.R3.H2.json`
 
-## Domain: `erdos_combinatorics_graphs` (2889 enriched items)
+## Domain: `erdos_combinatorics_graphs` (2892 enriched items)
 
+- **`Erdos409.erdos_409.variants.sigma_prime_termination.R1.H2.R1.H1.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-10) — Step H1 of Erdos409.erdos_409.variants.sigma_prime_termination.R1.H2.R1.H1.R1.H2
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-107-happy-ending-chirotope-barriers` | Detail: `enriched/problems/Erdos409.erdos_409.variants.sigma_prime_termination.R1.H2.R1.H1.R1.H2.R1.H1.json`
+- **`Erdos396.erdos_396.R2.H2.R2.H2.R3.H3.R1.H2.R2.H1`** (`step` / `proof`, 2026-12-10) — Step H1 of Erdos396.erdos_396.R2.H2.R2.H2.R3.H3.R1.H2
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-107-happy-ending-chirotope-barriers` | Detail: `enriched/problems/Erdos396.erdos_396.R2.H2.R2.H2.R3.H3.R1.H2.R2.H1.json`
+- **`Erdos773.erdos_773.R1.H2.R2.H2`** (`step` / `proof`, 2026-12-10) — Step H2 of Erdos773.erdos_773.R1.H2
+  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-107-happy-ending-chirotope-barriers` | Detail: `enriched/problems/Erdos773.erdos_773.R1.H2.R2.H2.json`
 - **`oeis-a103469.R1.H1`** (`step` / `proof`, 2026-12-10) — Step H1 of A103469: Number of polyominoes consisting of 3 regular unit n-gons.
   - Repos: `biased-graph-lorentzian-wall-chasm`, `graph-operator-snf-duality-v2`, `psd-graph-positivity-clifford-chasm`, `spectral-graph-extremal-geometry` | Detail: `enriched/problems/oeis-a103469.R1.H1.json`
 - **`Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H2.R3.H1`** (`step` / `proof`, 2026-12-10) — Step H1 of Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R1.H1.R2.H2.R3.H1.R2.H2.R1.H2
@@ -161,14 +167,8 @@ Updated `2026-12-10T05:27:45Z` (Cycle #571). Each entry includes the Lean 4 theo
   - Lean: `theorem main : ∀ k : ℕ, 0 < k →     (family k).indepNum * (family k).cliqueNum ≤ Fintype.card (V k) ∧       (Fintype.card (V k) : ℝ≥0∞) < theta (family k) * theta (family k)ᶜ`
 - **`Erdos396.erdos_396.R1.H2.R3.H2.R3.H3.R3.H1.R4.H1`** (`step` / `proof`, 2026-12-10) — Step H1 of Erdos396.erdos_396.R1.H2.R3.H2.R3.H3.R3.H1
   - Repos: `erdos-1056-factorial-congruences`, `erdos-1056-factorial-block-products`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers` | Detail: `enriched/problems/Erdos396.erdos_396.R1.H2.R3.H2.R3.H3.R3.H1.R4.H1.json`
-- **`Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H2.R1.H2.R3.H2.R1.H1`** (`step` / `proof`, 2026-12-10) — Step H1 of Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H2.R1.H2.R3.H2
-  - Repos: `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences`, `erdos-107-happy-ending-chirotope-barriers` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H2.R3.H1.R3.H2.R1.H2.R3.H2.R1.H1.json`
-- **`Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H2.R1.H2.R2.H3`** (`step` / `proof`, 2026-12-10) — Step H3 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H2.R1.H2
-  - Repos: `odd-approximate-hadamard-lfunc`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H2.R1.H2.R2.H3.json`
-- **`Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R3.H1.R2.H1.R3.H2`** (`step` / `proof`, 2026-12-10) — Step H2 of Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R3.H1.R2.H1
-  - Repos: `odd-approximate-hadamard-lfunc`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos1052.erdos_1052.R2.H2.R3.H1.R1.H1.R3.H1.R2.H1.R3.H2.json`
 
-## Domain: `general` (2594 enriched items)
+## Domain: `general` (2600 enriched items)
 
 - **`arxiv-2307.00440`** (`pending` / `proof`, 2026-12-10) — Friezes over $\mathbb Z[\sqrt{2}]$
   - Repos: `conditional-maintenance-work-v2`, `conway-golay-srg-complement-quantum-antidistinguishability`, `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `exact-apollonian-descartes-soddy-ptolemy-casey-inversive-geometry` | Detail: `enriched/problems/arxiv-2307.00440.json`
@@ -229,8 +229,11 @@ Updated `2026-12-10T05:27:45Z` (Cycle #571). Each entry includes the Lean 4 theo
   - Repos: `affine-subspace-even-quadratic`, `iterated-sum-product-dimension-v2`, `jsp-000853-set-mappings`, `noncommutative-trace-operator-mean-geometry` | Detail: `enriched/problems/mo-462635.json`
   - Lean: `theorem main : ∀ (c : ℝ), 0 < c →     (∀ x : ℝ, value c x = fullStep c (value c) x ∧       value c x ≤ explicitBound c x ∧ explicitBound c x < ∞) ∧     (∀ x : ℝ, 1 < |x| → ∃ μ : ℝ,`
 
-## Domain: `spectral_matrix_operator_pde` (4370 enriched items)
+## Domain: `spectral_matrix_operator_pde` (4374 enriched items)
 
+- **`mo-463008`** (`pending` / `proof`, 2026-12-10) — Are there infinitely many simple integral fusion rings of rank $4$?
+  - Repos: `quantum-hedetniemi-operator-calculus`, `non-tracial-petz-harmonic-rigidity-many-body-ising-collapse`, `direct-sum-spectral-fanout-memory-v2`, `discrete-integral-hardy-carleman-hilbert-opial-geometry` | Detail: `enriched/problems/mo-463008.json`
+  - Lean: `theorem main : simpleIntegralRankFour.Infinite`
 - **`mo-191665`** (`pending` / `disproof`, 2026-12-10) — Bounded functions dense in Sobolev Spaces
   - Repos: `differential-spectral-isoperimetric-geometry`, `functional-operator-fredholm-geometry`, `special-function-complete-monotonicity-geometry`, `noncommutative-trace-operator-mean-geometry` | Detail: `enriched/problems/mo-191665.json`
   - Lean: `theorem main :     ∀ (n : ℕ) (M : Type*) [EMetricSpace M] [SecondCountableTopology M]       [ChartedSpace (Coordinates n) M] [IsManifold (Model n) ∞ M]       [RiemannianBundle (fun`
@@ -289,9 +292,6 @@ Updated `2026-12-10T05:27:45Z` (Cycle #571). Each entry includes the Lean 4 theo
 - **`arxiv-2507.05417`** (`pending` / `proof`, 2026-12-10) — Invertibility for non-Hermitian and symmetric random band matrices with sublinear bandwidth and discrete entries
   - Repos: `matrix-isoperimetry-block-zeno-v2`, `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `orth-matrix-rep-phase-transition`, `cartan-symmetric-space-synchronization` | Detail: `enriched/problems/arxiv-2507.05417.json`
   - Lean: `theorem main : ∀ α : ℝ, 1 / 2 < α → α < 1 → ∀ β : ℝ, 0 < β →     ∃ c γ : ℝ, 0 < c ∧ 0 < γ ∧ ∃ N : ℕ,       ∀ (n d : ℕ), N ≤ n → (n : ℝ) ^ α ≤ (d : ℝ) →         (d : ℝ) ≤ (n : ℝ) ^ `
-- **`mo-366816`** (`pending` / `proof`, 2026-12-10) — What is the asymptotics of the Fourier transform of $\exp(-x^4)$ for large wave numbers?
-  - Repos: `harmonic-uncertainty-frame-geometry`, `erdos791-fourier-bochner-hbases`, `gauss-pearson-finite-free-svd`, `graph-operator-snf-duality-v2` | Detail: `enriched/problems/mo-366816.json`
-  - Lean: `theorem main :     Tendsto (fun r : ℝ =>       (r * Real.exp (3 / 2 * r ^ 4) : ℝ) * (∫ x : ℝ, kernel (4 * r ^ 3) x) -         (2 * (Complex.exp (Complex.I * ((3 * (Real.sqrt 3 / 2)`
 
 ## Domain: `yang_mills_lattice_qft` (614 enriched items)
 

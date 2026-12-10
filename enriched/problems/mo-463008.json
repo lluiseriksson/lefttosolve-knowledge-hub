@@ -1,0 +1,37 @@
+{
+  "id": "mo-463008",
+  "title": "Are there infinitely many simple integral fusion rings of rank $4$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/463008",
+  "module": "OMAStatements.S_mo_463008",
+  "file": "statements/mo-463008.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463008.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\ch{ch}$$\\DeclareMathOperator\\FPdim{FPdim}$We refer to [EGNO15, Chapter 3] for the notion of fusion ring and basic results. The type of a fusion ring $R$ is the list $(\\FPdim(b_i))$ where $(b_i)$ is its basis, i.e. the ($\\ell^2$) operator norm of the fusion matrices. The $\\FPdim$ of $R$ is $\\sum_i \\FPdim(b_i)^2$, its rank is the cardinal of its basis. It is called integral if $(\\FPdim(b_i))$ are integers. The group ring $\\mathbb{Z}G$ is an integral fusion ring, with basis the finite group $G$. Its $\\FPdim$ and its rank equals $|G|$ (i.e. the pointed case). The character ring $\\ch(G)$ is another integral fusion ring, with basis the set of irreducible characters of $G$. Its $\\FPdim$ equals $|G|$, but its rank equals the class number of $G$. A fusion ring is called simple if it lacks any proper nontrivial fusion subrings. The fusion ring $\\ch(G)$ is simple if and only if the group $G$ is itself simple. This fusion ring $\\ch(G)$ remembers the simple group $G$; however, this is not the case for non-simple groups, such as $D_4$ and $Q_8$. Additionally, there are plenty of simple integral fusion rings that cannot be represented as $\\ch(G)$. Therefore, a …",
+  "lean": "theorem main : simpleIntegralRankFour.Infinite",
+  "solution": {
+    "problem_id": "mo-463008",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239611",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T05:32:10.018084+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:38:48Z"
+}

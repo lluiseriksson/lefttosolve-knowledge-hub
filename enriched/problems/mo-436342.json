@@ -1,0 +1,37 @@
+{
+  "id": "mo-436342",
+  "title": "Given $a>0$, find $b>0$ for which $\\|\\langle x\\rangle^{-b}|\\partial_x|^{1/2}f\\|_{L^2}\\lesssim\\|\\partial_x f\\|_{L^2}+\\|\\langle x\\rangle^{-a}f\\|_{L^2}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/436342",
+  "module": "OMAStatements.S_mo_436342",
+  "file": "statements/mo-436342.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436342.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have asked the same question on MathSE. I was thinking about the following problem.\n\nProblem. Given $\\alpha>0$, find all values of $\\beta\\geq 0$ such that the following estimate is true for all $\\varphi\\in \\mathscr D(\\mathbb R)$:\n$$ \\|\\langle x\\rangle^{-\\beta}\\;|\\partial_x|^{1/2}\\varphi\\|_{L^2 (\\mathbb R)}\\lesssim \\|\\partial_x \\varphi\\|_{L^2 (\\mathbb R)}+\\|\\langle x\\rangle^{-\\alpha}\\;\\varphi\\|_{L^2 (\\mathbb R)}.\\qquad(1) $$\n\nContext and notation. The “half derivative” is defined as a Fourier multiplier\n$$ \\mathscr F(|\\partial_x|^s\\varphi)(\\xi)=|\\xi|^s\\hat\\varphi(\\xi), $$\nwhere $\\mathscr F$ and $\\widehat\\cdot$ denote the Fourier transform, and I define the japanese bracket as $\\langle x\\rangle:=(1+x^2)^{1/2}$.\nOne could consider more general weights of course and different derivation orders. I considered a fractional derivative because it is less immediate to try and prove the estimate from scratch (and also because I actually need to prove one of them).\n\nA few preliminary observations.\n\n• Taking $\\alpha$ larger and larger eventually does not change the right hand side up to equivalent norms. In fact, a function such that $\\partial_x\\varphi\\in L^2$ satisfies\n$$ …",
+  "lean": "theorem main : ∀ a : ℝ, 0 < a → a ≤ 1 → (Admissible a).Nonempty ∧ sInf (Admissible a) = a",
+  "solution": {
+    "problem_id": "mo-436342",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/198002",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T03:55:04.478933+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:39:11Z"
+}

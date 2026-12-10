@@ -1,0 +1,36 @@
+{
+  "id": "mo-319605",
+  "title": "Making explicit the local structure theorem of étale maps in a very simple case",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/319605",
+  "module": "OMAStatements.S_mo_319605",
+  "file": "statements/mo-319605.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-319605.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Making explicit the local structure theorem of étale maps in a very simple case.\n\nFirst I recall the following items from Stacks.\n\nLemma 10.141.2. Any étale ring map is standard smooth. More precisely, if $R \\to S$ is étale, then there exists a presentation \n$S = R[x_1,\\dots,x_n]/(f_1,\\dots,f_n)$\nsuch that the image of $\\det(\\partial f_j/\\partial x_i)$ is invertible in $S$.\n\nGiven a prime $Q$ of S we say that $R \\to S$ is étale at $Q$ if there exists a $g \\in S$, $g \\notin Q$ such that $\\varphi:R \\to S_g$ is étale.\n\nDefinition 10.141.13. Let $R$ be a ring. Let $g, f \\in R[X]$. Assume that $f$ is monic and the derivative $f'$ is invertible in the localization $R[X]_g/(f)$. In this case the ring map $R \\to R[X]_g/(f)$ is said to be standard étale.\n\nMy remarks.\n\n1) A standard étale map is standard smooth in 2 variables: \n$S\\simeq R[x,z]=R[X,Z]/(f(X),Zg(X)-1)$ with Jacobian invertible in $R[x,z]$.\n\n2) What means precisely for a ring map $R \\to S$ to be standard étale? \n\nWe want an $R$-isomorphism $\\varphi:R[X]_g/(f) \\to S=R[x_1,\\dots,x_n]$. \n\nThe image of $\\frac{X}{1} \\mod f$ by $\\varphi$ is some $x=p(x_1,\\dots,x_n)$, \n$p\\in R[X_1,\\dots,X_n]$, $g(x)$ is invertible in $S$, $f(x)=0$ in …",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R] (p : Cubic R), p.a ≠ 0 →\n    IsCoprime p.poly p.poly.derivative →\n    ∀ (A : Type) [CommRing A] (φ : R →+* A),\n    let q := p.map φ\n    (∀ x, q.poly.eval x = 0 →\n      Ideal.span (Set.range (fun i => (chartData q i).g.eval x)) = ⊤) ∧\n    ∀ i, ChartWorks q (chartData q i)",
+  "solution": {
+    "problem_id": "mo-319605",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233130",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T07:20:38.768298+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:38:51Z"
+}

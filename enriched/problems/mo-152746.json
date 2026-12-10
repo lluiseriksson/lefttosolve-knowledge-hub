@@ -1,0 +1,36 @@
+{
+  "id": "mo-152746",
+  "title": "Reversing shortest paths among unit disks",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/152746",
+  "module": "OMAStatements.S_mo_152746",
+  "file": "statements/mo-152746.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-152746.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "[code] \n\nWell, let me remedy that. :-)\n\nLet the plane contain a number of pairwise disjoint open unit-radius disk\nobstacles.\nBecause they are open, their bounding circles can touch tangentially.\nShortest paths between\ntwo points $a$ and $b$ in the complement\nof the disks generally look like this:\n\nNotice that the (red) path from $a$ to $b$ is monotonic\nwith respect to the line containing\n$a$ and $b$—it meets every line orthogonal\nto $ab$ in a single point—and in that sense never \"reverses direction.\"\nHowever, it is possible for a shortest path to reverse direction, e.g.:\n\nHere the red path, which reverses direction slightly near $b$,\nis a bit shorter than the blue path:\n$$\n\\pi + 2 + \\epsilon < \\frac{5}{3}\\pi - \\epsilon\n$$\n$$\n5.14 + \\epsilon < 5.24 - \\epsilon\n$$\nfor sufficiently small $\\epsilon$, e.g., $\\epsilon = 5^\\circ$.\n\nHowever, I am hoping this has a positive answer:\n\n Q1. If the disks form an infinite hexagonal penny packing,\n are all shortest paths\n (between pairs of points in the complement of the packing)\n monotonic with respect the line through the endpoints?\n\nMore generally:\n\n Q2. If the disk centers form a regular lattice of $\\mathbb{R}^2$,\n are all shortest paths …",
+  "lean": "theorem main :\n    ∃ a b : Point, a ≠ b ∧ (∃ f, Shortest a b f) ∧\n      ∀ f, Shortest a b f →\n        ∃ s ∈ interval, ∃ t ∈ interval, s < t ∧\n          projection a b (f t) < projection a b (f s)",
+  "solution": {
+    "problem_id": "mo-152746",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/210333",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T01:05:28.147576+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:39:14Z"
+}

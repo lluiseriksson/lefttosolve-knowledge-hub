@@ -1,0 +1,36 @@
+{
+  "id": "mo-307081",
+  "title": "power series and roots of unity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/307081",
+  "module": "OMAStatements.S_mo_307081",
+  "file": "statements/mo-307081.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-307081.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be an odd prime and $X$ and $Y$ be subsets of $p^{th}$ roots of unity, $|X|=|Y|=n,X\\neq Y.$ Let $f(t)=\\sum_{x\\in X}x^{t}-\\sum_{y\\in Y}y^{t}$. If $f(t)=at^k+o(t^k)$ is the power series expansion of $f$, what are possible values of $k$? Any information about what $k$ can or cannot be depending on $p$ and $n$ will be helpful.",
+  "lean": "theorem main : ∀ (p : ℕ), p.Prime → p ≠ 2 → ∀ (X Y : Finset ℂ),\n    (∀ x ∈ X, x ^ p = 1) → (∀ y ∈ Y, y ^ p = 1) → X.card = Y.card → X ≠ Y →\n    ∃ k : ℕ, 1 ≤ k ∧ k ≤ X.card ∧\n      (∀ j : ℕ, 1 ≤ j → j < k → ∑ x ∈ X, Complex.log x ^ j = ∑ y ∈ Y, Complex.log y ^ j) ∧\n      (∑ x ∈ X, Complex.log x ^ k ≠ ∑ y ∈ Y, Complex.log y ^ k) ∧\n      (fun t : ℝ => (∑ x ∈ X, x ^ (t : ℂ) - ∑ y ∈ Y, y ^ (t : ℂ)) -\n          ((∑ x ∈ X, Complex.log x ^ k - ∑ y ∈ Y, Complex.log y ^ k) / (k.factorial : ℂ))\n            * (t : ℂ) ^ k) =o[nhds 0] (fun t : ℝ => t ^ k)",
+  "solution": {
+    "problem_id": "mo-307081",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228937",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T07:03:51.928354+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:39:01Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-350307",
+  "title": "Factorizing \"compact\" morphisms through \"reflexive\" objects (with respect to a given monad)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/350307",
+  "module": "OMAStatements.S_mo_350307",
+  "file": "statements/mo-350307.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350307.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following question arises from a hope that something true in a particular category might be true for general categorical reasons, coupled with a need to test this by looking for counterexamples.$\\newcommand{\\cC}{{\\mathcal C}}$ I am hoping that if the question is posed in a general setting, removed from the original context, then someone who can look at it with fresh eyes will spot something that I'm not seeing.\n\nLet $\\cC$ be a category which has as all small limits and colimits and let $T$ be a monad on $\\cC$ where the components of the unit, $\\eta_a: a \\to Ta$, are monic for each object $a$. (In the example I have in mind, $\\eta_a$ is actually a regular monomorphism for each $a$.) Furthermore, although it's not needed for (1) and (2) below, let us assume that $T$ preserves and reflects monomorphisms.\n\nCall a morphism $f:a \\to b$ $T$-compact if $T f: Ta \\to Tb$ factors through $\\eta_b : b\\to Tb$ (such a factorization, if it exists, is unique by monicity of $\\eta_b$).Then we have a couple of easy observations:\n\n(1) Naturality of $\\eta$ shows that pre- or post-composing a $T$-compact morphism with an arbitrary morphism in $\\cC$ still results in something which is …",
+  "lean": "theorem main :\n    ∃ (C : Type 1) (category : Category.{0} C),\n      letI := category\n      HasLimits C ∧ HasColimits C ∧\n      ∃ T : CategoryTheory.Monad C,\n        (∀ a : C, Mono (T.η.app a)) ∧\n        T.toFunctor.PreservesMonomorphisms ∧\n        T.toFunctor.ReflectsMonomorphisms ∧\n        ∃ (a b : C) (f : a ⟶ b),\n          (∃ h : T.obj a ⟶ b, h ≫ T.η.app b = T.map f) ∧\n          ¬ ∃ c : C, IsIso (T.η.app c) ∧\n            ∃ (g : a ⟶ c) (k : c ⟶ b), g ≫ k = f",
+  "solution": {
+    "problem_id": "mo-350307",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209686",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T00:43:29.143182+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:39:16Z"
+}

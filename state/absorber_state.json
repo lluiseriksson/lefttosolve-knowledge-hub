@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 571,
-  "last_cycle_utc": "2026-12-10T05:27:46Z",
-  "last_total_solved": 54124,
+  "cycles_run": 572,
+  "last_cycle_utc": "2026-12-10T05:41:39Z",
+  "last_total_solved": 54130,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 18569,
+    "pending": 18570,
     "misstated": 1927,
     "known": 8639,
     "warmup": 82,
-    "step": 21814
+    "step": 21819
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -12165,6 +12165,7 @@
     "Erdos396.erdos_396.R2.H2.R2.H2.R3.H2",
     "Erdos396.erdos_396.R2.H2.R2.H2.R3.H3.R1.H1",
     "Erdos396.erdos_396.R2.H2.R2.H2.R3.H3.R1.H2.R1.H1",
+    "Erdos396.erdos_396.R2.H2.R2.H2.R3.H3.R1.H2.R2.H1",
     "Erdos396.erdos_396.R2.H2.R2.H2.R3.H3.R1.H2.R2.H2",
     "Erdos396.erdos_396.R2.H2.R2.H2.R3.H3.R2.H1",
     "Erdos396.erdos_396.R2.H2.R2.H2.R3.H3.R2.H2",
@@ -12715,6 +12716,7 @@
     "Erdos409.erdos_409.parts.ii.R1.H1",
     "Erdos409.erdos_409.variants.sigma",
     "Erdos409.erdos_409.variants.sigma_prime_termination.R1.H1",
+    "Erdos409.erdos_409.variants.sigma_prime_termination.R1.H2.R1.H1.R1.H2.R1.H1",
     "Erdos409.erdos_409.variants.sigma_prime_termination.R1.H2.R1.H1.R3.H1",
     "Erdos409.erdos_409.variants.sigma_prime_termination.R1.H2.R2.H1.R1.H1",
     "Erdos409.erdos_409.variants.sigma_termination.R1.H1",
@@ -14406,6 +14408,7 @@
     "Erdos772.erdos_772.variants.upper_bound",
     "Erdos773.erdos_773.R1.H1",
     "Erdos773.erdos_773.R1.H2.R1.H1",
+    "Erdos773.erdos_773.R1.H2.R2.H2",
     "Erdos774.erdos_774.R1.H1",
     "Erdos774.erdos_774.R1.H2.R1.H1",
     "Erdos775.erdos_775.variants.gao",
@@ -21623,6 +21626,8 @@
     "burdzy-percolation-dimension-planar-brownian-trace.R1.H1",
     "burdzy-synchronous-coupling-exterior-of-disc",
     "dales-zelazko-conjecture",
+    "dales-zelazko-conjecture.R1.H1.R1.H1",
+    "dales-zelazko-conjecture.R1.H1.R1.H2.R1.H1",
     "dales-zelazko-conjecture.R1.H2.R1.H1",
     "erdos-1011",
     "erdos-1039",
@@ -34946,6 +34951,7 @@
     "mo-462945",
     "mo-462981",
     "mo-462989",
+    "mo-463008",
     "mo-463013",
     "mo-463031",
     "mo-463049",
@@ -54640,21 +54646,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 472,
-      "utc": "2026-12-08T11:04:56Z",
-      "total_solved": 50387,
-      "new_absorbed": 1,
-      "enriched_now": 16,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 16773,
-        "misstated": 1927,
-        "known": 8495,
-        "warmup": 82,
-        "step": 20017
-      }
-    },
-    {
       "cycle": 473,
       "utc": "2026-12-08T11:19:53Z",
       "total_solved": 50398,
@@ -56137,6 +56128,21 @@
         "known": 8639,
         "warmup": 82,
         "step": 21814
+      }
+    },
+    {
+      "cycle": 572,
+      "utc": "2026-12-10T05:41:39Z",
+      "total_solved": 54130,
+      "new_absorbed": 6,
+      "enriched_now": 21,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 18570,
+        "misstated": 1927,
+        "known": 8639,
+        "warmup": 82,
+        "step": 21819
       }
     }
   ]

@@ -1,0 +1,36 @@
+{
+  "id": "mo-449485",
+  "title": "Compositum of field extensions in context of $\\mathbb Z_p$ extension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/449485",
+  "module": "OMAStatements.S_mo_449485",
+  "file": "statements/mo-449485.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449485.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I had asked this question on stackexchange and I think it is better suited for this site.\n\nSuppose I have a $\\Gamma \\simeq \\mathbb Z_p $ extension $F_\\infty /F$ of a number field $F$. Let $F_n$ be the fixed field of $\\Gamma _n \\simeq p^n \\mathbb Z_p$. Denote by $L_n$ the maximal unramified abelian $p$ extension of $F_n$ in which all the primes above $p$ in $F_n$ split completely. Similarly, we may define $L_\\infty$. Let $\\mathcal L _n$ be the maximal abelian extension of $F_n$ contained in $L_\\infty$.\n\nWe know that there exists an $n_0$ such that for $n\\geq n_0$ all primes above $p$ are totally ramified in $F_\\infty /F_n$. I want to prove that\n\n$L_n \\mathcal L_{n_0} = \\mathcal L_n$.\n\nIt is easy to see that $L_n \\mathcal L_{n_0}$ is an abelian extension of $F_n$. I don't know how to show that $L_n\\mathcal L_{n_0} \\subset L_\\infty$ to conclude that $L_n \\mathcal L_{n_0}\\subset \\mathcal L _n$. Also, how do I prove the other side?\n\nEdit\nIs it true that $F_\\infty =L_nF_\\infty$?\n\nThis is part of the proof of Iwasawa showing that $X_\\infty ' \\simeq {A '_\\infty}^\\vee $ and I think what I really need is $F_\\infty =L_nF_\\infty $.\n\nAny reference for the proof will be appreciated.",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (F : Type*) [Field F] [NumberField F]\n    (F_infty : IntermediateField F (AlgebraicClosure F)) [IsGalois F F_infty]\n    (γ : (F_infty ≃ₐ[F] F_infty) ≃ₜ* Multiplicative ℤ_[p])\n    (n₀ : ℕ)\n    (ramification : ∀ n ≥ n₀, TotallyRamifiedAbove p (layer p γ n) F_infty)\n    (n : ℕ), n₀ ≤ n →\n    let Fₙ := IntermediateField.lift (layer p γ n)\n    let Fₙ₀ := IntermediateField.lift (layer p γ n₀)\n    let Lₙ := (splitHilbertField p Fₙ (AlgebraicClosure F)).restrictScalars F\n    let L_infty := (splitHilbertField p F_infty (AlgebraicClosure F)).restrictScalars F\n    Lₙ ⊔ maximalAbelianInside Fₙ₀ L_infty = maximalAbelianInside Fₙ L_infty",
+  "solution": {
+    "problem_id": "mo-449485",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229996",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-08T23:21:25.88723+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:39:18Z"
+}

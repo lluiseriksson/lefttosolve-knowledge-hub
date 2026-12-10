@@ -1,0 +1,36 @@
+{
+  "id": "mo-262941",
+  "title": "Converse on the rectifiability of products of rectifiable sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/262941",
+  "module": "OMAStatements.S_mo_262941",
+  "file": "statements/mo-262941.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-262941.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $1\\leq k\\leq m$ and $1\\leq l\\leq n$ fixed integers, $\\mathscr{H}^k$ the $k$ dimensional Hausdorff measure and $E\\subset \\mathbb{R}^m$. We say that :\n\n(1) $E$ is $k$ rectifiable if there exists $C\\subset \\mathbb{R}^k$ bounded and a Lipschitz function $f:C\\rightarrow\\mathbb{R}^m$ such that $E=f(C)$.\n\n(2) $E$ is countably $k$ rectifiable if $E$ is the countable union of $k$ rectifiable sets.\n\n(3) $E$ is countably $(\\mathscr{H}^k,k)$ rectifiable is there exists a countably $k$ rectifiable subset $K\\subset \\mathbb{R}^n$ such that $\\mathscr{H}^k(E\\setminus K)=0$.\n\n(4) $E$ is $(\\mathscr{H}^k,k)$ rectifiable is $E$ is countably $(\\mathscr{H}^k,k)$ rectifiable and $\\mathscr{H}^k(E)<\\infty$.\n\nTheorem 3.2.23. If $E\\subset \\mathbb{R}^n$ is $k$-rectifiable Borel and $F\\subset \\mathbb{R}^n$ is $(\\mathscr{H}^l,l)$ rectifiable Borel, then $E\\times F$ is $(\\mathscr{H}^{k+l},k+l)$ rectifiable and $\\mathscr{H}^{k+l}\\llcorner(E\\times F)=(\\mathscr{H}^k\\llcorner E)\\times (\\mathscr{H}^l \\llcorner F)$ (where $\\llcorner$ is the restriction of measures).\n\nFurthermore, this is false in general if $k$ rectifiable is replaced by $(\\mathscr{H}^k,k)$ rectifiable.\n\nMy question : does any form of converse …",
+  "lean": "theorem main : ∀ (k m l n : ℕ), 1 ≤ k → k ≤ m → 1 ≤ l → l ≤ n →\n    ∀ E : Set (Coord m), MeasurableSet E → MeasureRect k E →\n      (∀ F : Set (Coord n), MeasurableSet F → MeasureRect l F →\n        MeasureRect (k+l) (E ×ˢ F)) → CountablyRect k E",
+  "solution": {
+    "problem_id": "mo-262941",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233282",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T07:20:40.095096+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:38:50Z"
+}
