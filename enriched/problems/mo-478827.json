@@ -1,0 +1,36 @@
+{
+  "id": "mo-478827",
+  "title": "Probability of sum of i.i.d. random variables being positive",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/478827",
+  "module": "OMAStatements.S_mo_478827",
+  "file": "statements/mo-478827.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478827.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $g,l \\in (0,1), g\\geq l,$ and $p\\in [0,1]$. Let $X(k,1-p)$ be a random variable with binomial distribution with parameters $k$ and $1-p$. Let $Y(k,p)$ be a random variable with binomial distribution with parameters $k$ and $p$. It is given that $X(k,1-p)$ and $Y(k,p)$ are independent. Consider the function given by:\n$$\nf_k(p) =\\mathbb{P}((1+g)X(k,1-p) + lY(k,p) >k).\n$$\n\nCan we say that the function $f_k(p)$ is strictly decreasing in $p$? Even if we can show this for $g=l$ that would be great.\n\nNumerical evidence kind of suggests that the above statement is true. However, I would like to see an analytical proof of this. Any help (with either proving/disproving the above conjecture) would be greatly appreciated.\n\nMY ATTEMPT SO FAR: Let $X_k^p$ and $Y_k^p$ be two independent binomial random variables with parameters $k$ and $p$. For $n\\in\\{0,1,2,\\dots,k\\},$ let $\\overline{m}(n) = \\lceil \\frac{gk+ln}{1+g}\\rceil - 1,$ where $\\lceil \\cdot \\rceil$ is the least integer function.\n\nThe function $f_k(p)$ can be written as follows:\n\\begin{align*}\n f_k(p) &= \\mathbb{P}\\left((1+g)X_k^p - lY_k^p <gk\\right)\\\\\n &= \\sum_{n=0}^k \\mathbb{P}(Y_k^p=n) \\mathbb{P}\\left((1+g)X_k^p <gk +ln \\right)\\\\\n …",
+  "lean": "theorem main :\n    ∀ (k : ℕ), 1 ≤ k → ∀ (g l : ℝ), 0 < g → g < 1 → 0 < l → l < 1 → l ≤ g →\n      StrictAntiOn (f k g l) (Set.Icc 0 1)",
+  "solution": {
+    "problem_id": "mo-478827",
+    "handle": "alireza-karimi",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75963",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:21:10.241829+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:35:51Z"
+}

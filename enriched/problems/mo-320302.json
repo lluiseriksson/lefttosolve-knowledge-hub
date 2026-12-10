@@ -1,0 +1,36 @@
+{
+  "id": "mo-320302",
+  "title": "Similar reduced integral matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 30,
+  "ref": "https://mathoverflow.net/questions/320302",
+  "module": "OMAStatements.S_mo_320302",
+  "file": "statements/mo-320302.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-320302.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $d\\geq 1$ be an integer. I'm not assuming anything here about $d$ (it is not necessarily squarefree, for example), but if necessary I'm willing to reduce to the case where $d$ is squarefree and $-d\\not\\equiv 1 [4]$.\n\nFor all $a,b,c\\in\\mathbb{Z}$ such that $ac-b^2=d,$ set $[a,b,c]_d=\\begin{pmatrix}b & -c \\cr a & -b\\end{pmatrix}\\in M_2(\\mathbb{Z})$.\n\n(Note that the relation $ac-b^2=d$ forces $a\\neq 0$ and $c\\neq 0$.)\n\nLet's say that $[a,b,c]_d$ is reduced if $0<a\\leq c, \\ -\\dfrac{a}{2}<b\\leq \\dfrac{a}{2}$, and $b\\geq 0$ whenever $a=c$.\n\nNote the similarity with the notion of reduced positive binary form à la Gauss (up to a factor $1/2$ which might be easily explained); this is not a coincidence.\n\nQuestion. Without using the theory of binary forms, is it possible to prove that, if $[a,b,c]_d$ and $[a',b,'c']_d$ are reduced and similar over $\\mathbb{Z}$ (that is, conjugate by an element of $GL_2(\\mathbb{Z})$), then $a=a',b=b',c=c'$.\n\n[Let me explain why it should be true. There is a bijection between the set of conjugacy classes of integral matrices with characteristic polynomial $X^2+d$ and the set of equivalences of ideals of $\\mathbb{Z}[\\sqrt{-d}]$, where two ideals $I$ and $J$ …",
+  "lean": "theorem main : ∀ (d : ℤ), 1 ≤ d → ∀ (a b c a' b' c' : ℤ),\n    a * c - b ^ 2 = d → a' * c' - b' ^ 2 = d →\n    Reduced a b c → Reduced a' b' c' →\n    (∃ P : Matrix.GeneralLinearGroup (Fin 2) ℤ,\n      (P : Matrix (Fin 2) (Fin 2) ℤ) * mat a b c * (P⁻¹ : Matrix.GeneralLinearGroup (Fin 2) ℤ)\n        = mat a' b' c') →\n    a = a' ∧ b = b' ∧ c = c'",
+  "solution": {
+    "problem_id": "mo-320302",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76046",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-10T11:33:23.50803+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:35:59Z"
+}

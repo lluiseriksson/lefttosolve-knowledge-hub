@@ -1,0 +1,36 @@
+{
+  "id": "mo-423295",
+  "title": "Anti-Takagi: Given a Hermitian matrix $M$, is there a canonical form under $P \\mapsto PMP^*$ where $PP^T = I$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/423295",
+  "module": "OMAStatements.S_mo_423295",
+  "file": "statements/mo-423295.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423295.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Takagi decomposition provides a canonical form for a complex symmetric matrix $S$ under $U \\mapsto USU^T$ where $UU^* = I$.\n\nQuestion: Is there an anti-Takagi decomposition? I.e. Is there a canonical form for a Hermitian matrix $H$ under $P \\mapsto PHP^*$ where $PP^T = I$?\n\nAnother way of putting it: Given a Hermitian form $H$ and non-degenerate symmetric bilinear form $B$ over a complex vector space $V$, is there a canonical $B$-orthonormal basis for $H$?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (H : Matrix (Fin n) (Fin n) ℂ), H.IsHermitian →\n      ∃ P : Matrix (Fin n) (Fin n) ℂ, P * P.transpose = 1 ∧\n        (P * H * P.conjTranspose).IsDiag",
+  "solution": {
+    "problem_id": "mo-423295",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/76185",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-10T11:44:42.3185+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:35:49Z"
+}

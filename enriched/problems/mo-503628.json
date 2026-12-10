@@ -1,0 +1,37 @@
+{
+  "id": "mo-503628",
+  "title": "Squared distances matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/503628",
+  "module": "OMAStatements.S_mo_503628",
+  "file": "statements/mo-503628.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503628.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $m$ different points $x_1, x_2, ... , x_m$ be chosen arbitrarily in the metric space* $(X,d)$. Using these points, we construct a squared distance matrix $D = (d^2_{ij}) = (d^2(x_i, x_j))$. Are there conditions for the location of the selected points under which the modulus of the largest and smallest eigenvalues grows linearly with the size of the matrix, that is, when new points are added?\n\n*you can impose additional requirements on the space itself.",
+  "lean": "theorem main : ∀ {X : Type*} [MetricSpace X] (k : ℕ) (p : Bool × Fin (k+1) → X),\n    (∀ i j, dist (p i) (p j) = if i = j then 0 else if i.1 = j.1 then 1 else 2) →\n    IsGreatest (eigenvalues p) (5 * (k+1 : ℝ) - 1) ∧\n    IsLeast (eigenvalues p) (-3 * (k+1 : ℝ) - 1)",
+  "solution": {
+    "problem_id": "mo-503628",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75899",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T11:19:03.719569+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:35:52Z"
+}

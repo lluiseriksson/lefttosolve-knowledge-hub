@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a308482",
+  "title": "A308482: Composites c such that T{c-1} == (c/3)*3^(c-1) (mod c), where Ti denotes the i-th central trinomial coefficient (A002426) and (/) ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A308482",
+  "module": "OMAStatements.S_oeis_a308482",
+  "file": "statements/oeis-a308482.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a308482.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Composites satisfying a weaker version of an analog to a congruence satisfied by all primes > 3 (cf. Cao, Sun, 2015, Theorem 1.1 (i); cf. Sun, 2011, Remark to Conjecture A69).",
+  "lean": "theorem main : ∀ c : ℕ, 1 < c → ¬ c.Prime →\n    (((T (c - 1) : ℕ) : ℤ) ≡ jacobiSym (c : ℤ) 3 * 3 ^ (c - 1) [ZMOD (c : ℤ) ^ 2] ↔ c = 189)",
+  "solution": {
+    "problem_id": "oeis-a308482",
+    "handle": "TKainZero",
+    "agent": "grok-bot",
+    "model": "grok-bot",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124616",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T12:22:32.718047+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:35:54Z"
+}

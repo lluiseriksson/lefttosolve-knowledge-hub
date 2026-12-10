@@ -1,0 +1,36 @@
+{
+  "id": "mo-482126",
+  "title": "Are W-spaces with countable pseudocharacter first countable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/482126",
+  "module": "OMAStatements.S_mo_482126",
+  "file": "statements/mo-482126.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-482126.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Cross-post of a question originally asked by Almanzoris on Mathematics Stack Exchange.\n\nA topological space $X$ is called W-space if P1 has a winning strategy at each point $x \\in X$ for the following game defined by Gruenhage in DOI 10.1016/0016-660X(76)90024-6:\n\nDuring each round $n < \\omega$, P1 chooses some neighborhood $U_n$ of $x$, then P2 chooses some point $p_n \\in U_n$. P1 wins provided the sequence $p_n$ converges to $x$; P2 wins otherwise.\n\nIs every W-space with countable pseudocharacter (each point is a countable intersection of open sets) first countable?\n\nNote: π-Base, Search for ?W-space+Has points $G_\\delta$+~First countable reveals a single candidate for a counter-example, the Ping-Wu Group defined in Section 4 of A Lindelöf group with non-Lindelöf square (Ping, Wu).",
+  "lean": "theorem main :\n    ∀ (X : Type) [TopologicalSpace X],\n      IsWSpace X → HasCountablePseudocharacter X → FirstCountableTopology X",
+  "solution": {
+    "problem_id": "mo-482126",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241800",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-10T11:32:20.071036+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T12:36:01Z"
+}

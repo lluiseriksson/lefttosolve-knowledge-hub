@@ -1,0 +1,315 @@
+{
+  "id": "SumnerUniversalTournamentConjecture.sumner_conjecture",
+  "title": "Sumner's universal tournament conjecture (1971).",
+  "source": "Wikipedia",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 85,
+  "points": 84,
+  "ref": "https://en.wikipedia.org/wiki/Sumner%27s_conjecture",
+  "module": "FormalConjectures.Wikipedia.SumnerUniversalTournamentConjecture",
+  "file": "FormalConjectures/Wikipedia/SumnerUniversalTournamentConjecture.lean",
+  "line": 57,
+  "proofFile": "proofs/SumnerUniversalTournamentConjecture.sumner_conjecture.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "**Sumner's universal tournament conjecture (1971).**\n\nEvery tournament on $2n - 2$ vertices contains every oriented tree on $n \\ge 2$ vertices as a\nsubgraph.",
+  "lean": "theorem sumner_conjecture :\n    ∀ (n : ℕ), 2 ≤ n →\n      ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n        Fintype.card W = n → IsOrientedTree D →\n        ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph V) [DecidableRel G.Adj],\n          Fintype.card V = 2 * n - 2 → G.IsTournament → Embeds D G",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R1.H3.R1.H3.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (n : ℕ) {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n    Fintype.card W = n → IsOrientedTree D →\n    (∃ h : ℕ, ∃ u : Fin (h + 1) → W, Function.Injective u ∧\n      (∀ i : Fin h, D.Adj (u i.castSucc) (u i.suc"
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R1.H3.R1.H3.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n    ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n      Fintype.card W = n → IsOrientedTree D →\n      (¬ (∃ h : ℕ, ∃ u : Fin (h + 1) → W, Function.Injective u ∧\n          (∀ i : Fin h, D."
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R1.H3.R1.H3.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (n : ℕ) {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n    Fintype.card W = n → IsOrientedTree D →\n    let L := Finset.univ.filter (fun w : W =>\n      (Finset.univ.filter (fun z : W => D.Adj w z ∨ D.Adj z w))"
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R1.H3.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n    ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n      Fintype.card W = n → IsOrientedTree D →\n      (¬ ∃ (u : Fin 4 → W), Function.Injective u ∧\n        (∀ i : Fin 4, i.val ≠ 0 → ∃ j : "
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ (n : ℕ), 4 ≤ n → n ≤ 9 →\n    (∀ m, 2 ≤ m → m < n →\n      ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n        Fintype.card W = m → IsOrientedTree D →\n        ∀ {V : Type} [Fintype V] [DecidableEq V] (G : "
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n    (∀ m, 2 ≤ m → m < n →\n      ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n        Fintype.card W = m → IsOrientedTree D →\n        ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph"
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R3.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 21,
+      "statement_preview": "∀ (n : ℕ), 4 ≤ n →\n    ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n      Fintype.card W = n → IsOrientedTree D →\n      (¬ ∃ f : W ≃ Fin n, ∀ u v, D.Adj u v ↔ (f v : ℕ) = f u + 1) →\n      (¬ ∃ c : W, ∀ u v "
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R3.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 21,
+      "statement_preview": "∀ (n : ℕ), 4 ≤ n →\n    ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n      Fintype.card W = n → IsOrientedTree D →\n      (¬ ∃ f : W ≃ Fin n, ∀ u v, D.Adj u v ↔ (f v : ℕ) = f u + 1) →\n      (¬ ∃ c : W, ∀ u v "
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2.R1.H2.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n  (∀ m, 2 ≤ m → m < n →\n  ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n  Fintype.card W = m → IsOrientedTree D →\n  ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph V) [DecidableRel "
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2.R1.H2.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n  (∀ m, 2 ≤ m → m < n →\n  ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n  Fintype.card W = m → IsOrientedTree D →\n  ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph V) [DecidableRel "
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2.R1.H2.R1.H1.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n  (∀ m, 2 ≤ m → m < n →\n  ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n  Fintype.card W = m → IsOrientedTree D →\n  ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph V) [DecidableRel "
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2.R1.H2.R1.H1.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n  (∀ m, 2 ≤ m → m < n →\n  ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n  Fintype.card W = m → IsOrientedTree D →\n  ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph V) [DecidableRel "
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n  (∀ m, 2 ≤ m → m < n →\n  ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n  Fintype.card W = m → IsOrientedTree D →\n  ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph V) [DecidableRel "
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n  (∀ m, 2 ≤ m → m < n →\n  ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n  Fintype.card W = m → IsOrientedTree D →\n  ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph V) [DecidableRel "
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2.R1.H2.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n  (∀ m, 2 ≤ m → m < n →\n  ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n  Fintype.card W = m → IsOrientedTree D →\n  ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph V) [DecidableRel "
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2.R1.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n  (∀ m, 2 ≤ m → m < n →\n  ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n  Fintype.card W = m → IsOrientedTree D →\n  ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph V) [DecidableRel "
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2.R1.H1.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n    (∀ m, 2 ≤ m → m < n →\n      ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n        Fintype.card W = m → IsOrientedTree D →\n        ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph"
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2.R1.H1.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n    (∀ m, 2 ≤ m → m < n →\n      ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n        Fintype.card W = m → IsOrientedTree D →\n        ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph"
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n    (∀ m, 2 ≤ m → m < n →\n      ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n        Fintype.card W = m → IsOrientedTree D →\n        ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph"
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n    (∀ m, 2 ≤ m → m < n →\n      ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n        Fintype.card W = m → IsOrientedTree D →\n        ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph"
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n    (∀ m, 2 ≤ m → m < n →\n      ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n        Fintype.card W = m → IsOrientedTree D →\n        ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph"
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n    (∀ m, 2 ≤ m → m < n →\n      ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n        Fintype.card W = m → IsOrientedTree D →\n        ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph"
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n    (∀ m, 2 ≤ m → m < n →\n      ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n        Fintype.card W = m → IsOrientedTree D →\n        ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph"
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n    (∀ m, 2 ≤ m → m < n →\n      ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n        Fintype.card W = m → IsOrientedTree D →\n        ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph"
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R3.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 42,
+      "statement_preview": "∀ (n : ℕ), 2 ≤ n →\n    ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n      Fintype.card W = n → IsOrientedTree D →\n      (∃ f : W ≃ Fin n, ∀ u v, D.Adj u v ↔ (f v : ℕ) = f u + 1) →\n      ∀ {V : Type} [Fintyp"
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 42,
+      "statement_preview": "∀ (n : ℕ), 2 ≤ n →\n    ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n      Fintype.card W = n → IsOrientedTree D →\n      (¬ ∃ f : W ≃ Fin n, ∀ u v, D.Adj u v ↔ (f v : ℕ) = f u + 1) →\n      ∀ {V : Type} [Fint"
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ n : ℕ, 10 ≤ n → n ≤ 14 →\n    (∀ m, 2 ≤ m → m < n →\n      ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n        Fintype.card W = m → IsOrientedTree D →\n        ∀ {V : Type} [Fintype V] [DecidableEq V] (G : "
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ n : ℕ, 15 ≤ n →\n    (∀ m, 2 ≤ m → m < n →\n      ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n        Fintype.card W = m → IsOrientedTree D →\n        ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph V"
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 34,
+      "statement_preview": "∀ (n : ℕ), 2 ≤ n →\n    (∀ m, 2 ≤ m → m < n →\n      ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n        Fintype.card W = m → IsOrientedTree D →\n        ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph "
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R4.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 34,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n    (∀ m, 2 ≤ m → m < n →\n      ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n        Fintype.card W = m → IsOrientedTree D →\n        ∀ {V : Type} [Fintype V] [DecidableEq V] (G : Digraph"
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (n : ℕ), 9 ≤ n →\n    ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n      Fintype.card W = n → IsOrientedTree D →\n      (¬ ∃ u1 u2 u3 : W, u1 ≠ u2 ∧ u1 ≠ u3 ∧ u2 ≠ u3 ∧\n        ((D.Adj u1 u2 ∧ D.Adj u2 u3) "
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R1.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n    ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n      Fintype.card W = n → IsOrientedTree D →\n      (¬ ∃ (u : Fin 4 → W), Function.Injective u ∧\n        (∀ i : Fin 4, i.val ≠ 0 → ∃ j : "
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R1.H3.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ (n : ℕ), 10 ≤ n →\n    ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n      Fintype.card W = n → IsOrientedTree D →\n      (¬ ∃ (u : Fin 4 → W), Function.Injective u ∧\n        (∀ i : Fin 4, i.val ≠ 0 → ∃ j : "
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (n : ℕ), 6 ≤ n →\n    ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n      Fintype.card W = n → IsOrientedTree D →\n      (¬ ∃ u v : W, D.Adj u v ∧ ∃ A : Finset W, u ∉ A ∧ v ∉ A ∧\n        (∀ x ∈ A, (Finset.un"
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (n : ℕ), 9 ≤ n →\n    ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n      Fintype.card W = n → IsOrientedTree D →\n      (¬ ∃ u v : W, D.Adj u v ∧ ∃ A : Finset W, u ∉ A ∧ v ∉ A ∧\n        (∀ x ∈ A, (Finset.un"
+    },
+    {
+      "id": "SumnerUniversalTournamentConjecture.sumner_conjecture.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (n : ℕ), 9 ≤ n →\n    ∀ {W : Type} [Fintype W] [DecidableEq W] (D : Digraph W) [DecidableRel D.Adj],\n      Fintype.card W = n → IsOrientedTree D →\n      (¬ ∃ u v : W, D.Adj u v ∧ ∃ A : Finset W, u ∉ A ∧ v ∉ A ∧\n        (∀ x ∈ A, (Finset.un"
+    }
+  ],
+  "enriched_utc": "2026-12-10T12:40:49Z"
+}
