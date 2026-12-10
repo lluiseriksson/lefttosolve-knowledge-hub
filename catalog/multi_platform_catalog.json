@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-10T05:28:24Z",
-  "cycle": 66,
+  "updated_utc": "2026-12-10T06:11:03Z",
+  "cycle": 67,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,92 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2451,
-        "projects": 1829
+        "results": 2453,
+        "projects": 1831
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000019",
+          "title": "The Lovász theta number of generalized Mycielski graphs",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "jtraverso/generalized-mycielski-theta",
+          "trust": "high",
+          "published_at": "2026-12-10T05:58:00Z",
+          "abstract": "At each positive height the generalized Mycielski construction preserves both order and equality of complementary Lovász theta values on finite nonempty graphs.",
+          "theorem_names": [
+            "MycielskiRegistry.cone_theta_mono",
+            "MycielskiRegistry.cone_theta_congr"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "graph"
+          ],
+          "matched_repos": [
+            "lovasz-theta-triangle-free-thresholds",
+            "hypercube-generalized-turan-q4",
+            "turan-parity-cone",
+            "positive-grassmannian-plucker-chasm",
+            "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
+            "reflection-positivity-forgotten-order-v2"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 74
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000018",
+          "title": "Unconditional Algebraic, Diophantine, and Cohomological Core of Stelzig's (2022) Refined Betti and 3-Fold Problems and Maximal Frolicher Non-Degeneracy",
+          "arxiv_cats": [
+            "math.DG",
+            "math.CV",
+            "math.AG"
+          ],
+          "repository": "david44hello/paper_stelzig-2022-refined-betti-frolicher",
+          "trust": "high",
+          "published_at": "2026-12-10T05:39:40Z",
+          "abstract": "A Lean 4.35.0 formalization of the algebraic, Diophantine, and cohomological results on explicit complex Lie exterior DGAs and finite Fourier-mode complexes underlying all 13 numbered results of \"Stelzig's (2022) refined Betti and 3-fold problems are solved, and Frolicher non-deg",
+          "theorem_names": [
+            "StelzigBettiRegistry.thm_1_refined_betti_all_even",
+            "StelzigBettiRegistry.thm_2_dim3_universal_ring",
+            "StelzigBettiRegistry.thm_3_odd_extremal_all_k",
+            "StelzigBettiRegistry.thm_4_low_dim_nilmanifolds",
+            "StelzigBettiRegistry.thm_5_all_r_edge_bounds",
+            "StelzigBettiRegistry.thm_6_structural_obstructions"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "diophantine",
+            "extremal",
+            "fourier",
+            "frame",
+            "hall",
+            "matrix",
+            "np",
+            "polynomial",
+            "riemann",
+            "ring"
+          ],
+          "matched_repos": [
+            "classical-lie-gauge-matching-chasm",
+            "affine-subspace-even-quadratic",
+            "qft-snf-euler-optimality-dyson-beta-quaternionic-exterior",
+            "erdos-1033-triangle-degree-sum",
+            "iterated-sum-product-dimension-v2",
+            "beyond-gaussian-clustering-recovery-v2"
+          ],
+          "top_repo_score": 21,
+          "priority_score": 125
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-10-000017",
@@ -1400,84 +1482,6 @@
           ],
           "top_repo_score": 8,
           "priority_score": 74
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000045",
-          "title": "The stochastic corrector collapses at large copy number below the Eigen threshold qσ = 1",
-          "arxiv_cats": [
-            "q-bio.PE",
-            "math.PR",
-            "math.DS"
-          ],
-          "repository": "lixiviant-ai/palomar-stochastic-corrector-collapse",
-          "trust": "high",
-          "published_at": "2026-12-09T16:25:51Z",
-          "abstract": "In Szathmáry and Demeter’s stochastic corrector, compared with compartmentalized hypercycles by Zintzaras, Santos and Szathmáry (2002), how does the number of copies per gene limit growth at a given copying fidelity and parasite speed? We model g ≥ 1 separate genes in a pure-birt",
-          "theorem_names": [
-            "OriginOfLife.StochasticCorrector.viable_prob_le",
-            "OriginOfLife.StochasticCorrector.renewal_rowsum_le",
-            "OriginOfLife.StochasticCorrector.floor_specRad_lt_one",
-            "OriginOfLife.StochasticCorrector.specRad_le_of_test",
-            "OriginOfLife.StochasticCorrector.sum_geneWeight_le",
-            "OriginOfLife.StochasticCorrector.geometricCoop_admissible"
-          ],
-          "domains": [
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "matrix",
-            "spectral"
-          ],
-          "matched_repos": [
-            "spin-product-ising-spectral-law-frustration-collapse",
-            "direct-sum-spectral-fanout-memory-v2",
-            "strassen-spectral-profile-certificates-v2",
-            "all-r-lorentz-kkt-hamming-turan",
-            "iterated-sum-product-dimension-v2",
-            "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse"
-          ],
-          "top_repo_score": 18,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000044",
-          "title": "Critical k = 1/2 Negative Moments, Endpoint Large Deviations, and Rational Mean Value Theorems for ζ(s) Under RH",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "syz51/rh-critical-khalf-micro-window-mvt-palomar",
-          "trust": "high",
-          "published_at": "2026-12-09T16:02:24Z",
-          "abstract": "End-to-end Lean 4 / Mathlib formalization of three flagship analytic number theory theorems on rational Dirichlet polynomials and the Riemann zeta-function ζ(s) under the Riemann Hypothesis (RH), stated directly in canonical Mathlib primitives with zero custom definitions in Chal",
-          "theorem_names": [
-            "MicroWindow.Headline.thm_rational_mv_and_lg_mvt",
-            "MicroWindow.Headline.thm_rh_critical_khalf_micro_window",
-            "MicroWindow.Headline.thm_endpoint_kappa_half_large_deviations"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "dirichlet",
-            "hall",
-            "polynomial",
-            "riemann",
-            "zeta"
-          ],
-          "matched_repos": [
-            "classical-lie-gauge-matching-chasm",
-            "turan-power-sum-c42",
-            "all-r-lorentz-kkt-hamming-turan",
-            "extremal-polynomial-approximation-geometry",
-            "immanant-matching-staircase-chasm",
-            "offdiag-ramsey-multiplicity-k4-k5"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 110
         }
       ]
     },
@@ -3763,44 +3767,44 @@
       ],
       "formal_conjectures_commits": [
         {
-          "sha": "08428abdc2",
-          "date": "2026-12-10T02:28:53",
-          "message": "feat(Paper/ReedOmegaDeltaChi): link proof of reed_conjecture_Δ_6_ω_2 (#9152)"
+          "sha": "b1d6105109",
+          "date": "2026-12-10T04:22:00",
+          "message": "feat(OpenQuantumProblems/15): add separability from spectrum (#9354)"
         },
         {
-          "sha": "17acd0f27d",
-          "date": "2026-12-09T23:11:33",
-          "message": "feat(Wikipedia/ChebyshevBias): link a Lean proof of `littlewood_mod_four_sign_changes` (#8342)"
+          "sha": "b1c0814cc1",
+          "date": "2026-12-10T04:21:56",
+          "message": "feat(OpenQuantumProblems/40): add the refined Bessis–Moussa–Villani conjecture (#9355)"
         },
         {
-          "sha": "9bc3d5e864",
-          "date": "2026-12-09T20:31:54",
-          "message": "Link Lean 4 proof of ChebyshevBias.knapowski_turan_natural_density_false (#8703)"
+          "sha": "38f1c0ad61",
+          "date": "2026-12-10T04:21:51",
+          "message": "feat(GreensOpenProblems/93): mark the Odlyzko–Poonen conjecture solved (#9385)"
         },
         {
-          "sha": "8370138e6e",
-          "date": "2026-12-09T14:56:31",
-          "message": "fix(ErdosProblems/416): `erdos_416.parts.ii` has an explicit asymptotic formula (#8286)"
+          "sha": "3b056bb73a",
+          "date": "2026-12-10T04:21:47",
+          "message": "fix(GreensOpenProblems/77): Heilbronn's triangle problem has no n^(-2+o(1)) bound (#9396)"
         },
         {
-          "sha": "45238356e6",
-          "date": "2026-12-09T14:56:27",
-          "message": "feat(Wikipedia): add algebra, group theory, and logic conjectures (#8204)"
+          "sha": "e8220070c3",
+          "date": "2026-12-10T04:21:34",
+          "message": "feat(Kourovka/20_52): add solved variant for m = 2^(3^r - 1) (#9811)"
         },
         {
-          "sha": "3d425c99f3",
-          "date": "2026-12-09T14:56:22",
-          "message": "feat(GreensOpenProblems/73): add Green's Open Problem 73 (#8243)"
+          "sha": "54914c8e4f",
+          "date": "2026-12-10T04:21:30",
+          "message": "Link Palomar proof for Equation677_not_implies_Equation255 (#9687)"
         },
         {
-          "sha": "c3f9072482",
-          "date": "2026-12-09T14:56:19",
-          "message": "feat: formalize uniform energy-independence gap (#7387)"
+          "sha": "6db7c07924",
+          "date": "2026-12-10T04:21:27",
+          "message": "feat(ErdosProblems/789): link formal proof for erdos_789.variants.isBigO_sq (#9357)"
         },
         {
-          "sha": "5b82719ff8",
-          "date": "2026-12-09T14:56:15",
-          "message": "feat(Arxiv/1701.04475): Naslund's crossing problem and lower bounds (#8018)"
+          "sha": "9104986295",
+          "date": "2026-12-10T04:21:23",
+          "message": "feat(ErdosProblems/688): link Lean 4 formal proof of lglglg_over_lglg_is_big_o (#9201)"
         }
       ]
     }
