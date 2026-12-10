@@ -1,0 +1,36 @@
+{
+  "id": "mo-209006",
+  "title": "An equivalence of derived categories by Happel-Reiten-Smalø",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/209006",
+  "module": "OMAStatements.S_mo_209006",
+  "file": "statements/mo-209006.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-209006.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a problem in understanding the proof of a theorem by Happel-Reiten-Smalø. The original reference is this article\nhttp://arxiv.org/abs/0911.4473\n.\n\nI write down the text of the theorem and a lemma which is needed in the proof.\n\n Lemma 3.2.4 Let $k$ be a field and $\\mathcal A$ a $k$-linear abelian category that is Ext-finite. Let $T\\in\\mathcal A$ be a tilting object. Then the functor $-\\otimes_{\\Lambda}T$ induces an isomorphism\n $$\n\\text{Ext}_{\\Lambda}^n(M,N)\\overset{\\sim}{\\longrightarrow}\\text{Ext}_{\\mathcal A}^n(M\\otimes_{\\Lambda}T,N\\otimes_{\\Lambda}T)\n$$\n for all $M$, $N$ in $\\mathcal Y(T)$ and $n\\geq 0$. [$\\mathcal Y(T) = \\{M\\in\\text{mod }\\Lambda\\mid \\text{Tor}_1^{\\Lambda}(M,T) = 0\\}$]\n\n Theorem 3.2.5 (Happel-Reiten-Smalø).\n Let $\\mathcal A$ be a $k$-linear abelian category that is Ext-finite. Let $T$ be a tilting object in $\\mathcal A$ and $\\Lambda=\\text{End}_{\\mathcal A}(T)$. Then the functor\n $$\n-\\otimes_{\\Lambda}^{\\mathbf{L}} T\\colon\\mathbf{D}^b(\\text{mod } \\Lambda) \\to \\mathbf{D}^b(\\mathcal A)\n$$ \n is an equivalence of triangulated categories and its right adjoint $\\mathbf{R}\\text{Hom}_{\\mathcal A}(T,-)$ is a quasi-inverse.\n\n Proof. Set $F_T = …",
+  "lean": "theorem main :\n    -- (1) Algebraic Five Lemma for abelian groups\n    (∀ {A1 A2 A3 A4 A5 B1 B2 B3 B4 B5 : AbGroup}\n      (f1 : AbHom A1 A2) (f2 : AbHom A2 A3) (f3 : AbHom A3 A4) (f4 : AbHom A4 A5)\n      (g1 : AbHom B1 B2) (g2 : AbHom B2 B3) (g3 : AbHom B3 B4) (g4 : AbHom B4 B5)\n      (α1 : AbHom A1 B1) (α2 : AbHom A2 B2) (α3 : AbHom A3 B3) (α4 : AbHom A4 B4) (α5 : AbHom A5 B5),\n      ExactAt f1 f2 → ExactAt f2 f3 → ExactAt f3 f4 →\n      ExactAt g1 g2 → ExactAt g2 g3 → ExactAt g3 g4 →\n      CommSquare f1 α1 α2 g1 → CommSquare f2 α2 α3 g2 →\n      CommSquare f3 α3 α4 g3 → CommSquare f4 α4 α5 g4 →\n      Function.Bijective α1.toFun → Function.Bijective α2.toFun →\n      Function.Bijective α4.toFun → Function.Bijective α5.toFun →\n      Function.Bijective α3.toFun) ∧\n    -- (2) Left and Right Triangle Stability of FullFaithfulPair\n    (∀ {T1 T2 : TriCat} (F : ExactFunctor T1 T2),\n      (∀ {X' X X'' Y}, T1.DistTri X' X X'' →\n        FullFaithfulPair F X' Y → FullFaithfulPair F X'' Y → FullFaithfulPair F X Y) ∧\n      (∀ {X Y' Y Y''}, T1.DistTri Y' Y Y'' →\n        FullFaithfulPair F X Y' → FullFaithfulPair F X Y'' → FullFaithfulPair F X Y)) ∧\n    -- (3) Happel–Reiten–Smalø Four-Stage Induction Theorem\n    (∀ {T1 T2 : TriCat} (S : HRSSetup T1) (F : ExactFunctor T1 T2),\n      (∀ M N, S.YClass M → S.YClass N → FullFaithfulPair F M N) →\n      ∀ X Y : T1.Obj, FullFaithfulPair F X Y) ∧\n    -- (4) Non-degenerate positive witness\n    (∃ (F : ExactFunctor gradedTriCat gradedTriCat),\n      (∃ f : (gradedTriCat.Hom stalkZero stalkZero).Carrier,\n        f ≠ (gradedTriCat.Hom stalkZero stalkZero).zero) ∧\n      FullFaithfulPair F stalkZero stalkZero) ∧\n    -- (5) Non-degenerate counterexample witness (necessity of generation by YClass)\n    (∃ (π : ExactFunctor (prodTriCat gradedTriCat gradedTriCat) gradedTriCat)\n       (Y : (prodTriCat gradedTriCat gradedTriCat).Obj → Prop),\n      Y (stalkZero, zeroObj) ∧\n      (∀ M N, Y M → Y N → FullFaithfulPair π M N) ∧\n      ¬ Function.Bijective (π.mapHom (zeroObj, stalkZero) (zeroObj, stalkZero)).toFun)",
+  "solution": {
+    "problem_id": "mo-209006",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241298",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T10:23:06.886885+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:28:27Z"
+}

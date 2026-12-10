@@ -1,0 +1,36 @@
+{
+  "id": "mo-221720",
+  "title": "Can one take roots of rank-into-rank embeddings infinitely many times?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/221720",
+  "module": "OMAStatements.S_mo_221720",
+  "file": "statements/mo-221720.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-221720.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $\\lambda$ is a cardinal, then let $\\mathcal{E}_{\\lambda}$ be the set of all elementary embeddings from $V_{\\lambda}$ to $V_{\\lambda}$. If $j,k\\in\\mathcal{E}_{\\lambda}$, then define $j*k=\\bigcup_{\\alpha<\\lambda}j(k|_{V_{\\alpha}})$. Then $j*k\\in\\mathcal{E}_{\\lambda}$. Therefore the set $\\mathcal{E}_{\\lambda}$ becomes an algebra with operations $*$ and composition $\\circ$.\n\nIs it possible that there exists a sequence $(j_{n})_{n\\in\\omega}$ in $\\mathcal{E}_{\\lambda}\\setminus\\{\\textrm{Id}_{V_{\\lambda}}\\}$ (here $\\textrm{Id}_{V_{\\lambda}}$ is the identity mapping) along with a sequence $(t_{n})_{n\\in\\omega}$ of term functions in the language with function symbols $*,\\circ$ such that $t_{n}(j_{n+1})*j_{n+1}=j_{n}$ for all $n\\in\\omega$? Is it still possible if we let each $t_{n}$ be the same term or if we let the set $\\{t_{n}|n\\in\\omega\\}$ be finite? \n\nIt seems like it is impossible for there to be such a descending sequence $(j_{n})_{n\\in\\omega}$ since it seems like the large cardinal hypotheses satisfied by $j_{n}$ become weaker and weaker as $n\\rightarrow\\omega$. For instance, if we let $t_{n}$ be the identity term function for all $n$, then $j_{n+1}*j_{n+1}=j_{n}$ for all …",
+  "lean": "theorem main :\n  ((∃ (c : Cardinal.{0}) (j : VSet c.ord ↪ₑ[setLang] VSet c.ord), ∃ x, j x ≠ x) ↔\n    ∃ (c : Cardinal.{0}) (t : ℕ → UnaryTerm), RootChain c.ord t) ∧\n  (∀ (c : Cardinal.{0}) (t : ℕ → UnaryTerm), (Set.range t).Finite → ¬ RootChain c.ord t) ∧\n  (∀ (c : Cardinal.{0}) (t : UnaryTerm), ¬ RootChain c.ord (fun _ => t))",
+  "solution": {
+    "problem_id": "mo-221720",
+    "handle": "nijv",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/155901",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:10:40.22605+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:28:21Z"
+}

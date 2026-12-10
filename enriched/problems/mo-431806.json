@@ -1,0 +1,37 @@
+{
+  "id": "mo-431806",
+  "title": "When is a composition of homeomorphisms topologically transitive provided one of the two is?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/431806",
+  "module": "OMAStatements.S_mo_431806",
+  "file": "statements/mo-431806.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-431806.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $S$ is a (connected) regular surface, possibly with boundary, for instance an annulus. Suppose that both $f$ and $g$ are homeomorphisms whose restriction to $\\partial S$ is the identity. Assume that $f$ is topologically transitive: $$\\exists x\\in S: \\overline{\\mathcal{O}_f(x)}=S.$$ Are there some nice assumptions on $g$ ensuring that $g \\circ f$ is topologically transitive too? What is known about the minimal assumptions?",
+  "lean": "theorem main : ∀ (S : Type*) [TopologicalSpace S]\n    (f g : S ≃ₜ S) (m : ℕ),\n    0 < m → (∃ x, DenseRange fun k : ℤ => (f ^ k) x) →\n    Commute g f → g ^ m = 1 →\n    (∃ x, DenseRange fun k : ℤ => ((f ^ m) ^ k) x) →\n    ∃ x, DenseRange fun k : ℤ => ((g * f) ^ k) x",
+  "solution": {
+    "problem_id": "mo-431806",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241293",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T10:23:01.063672+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:27:58Z"
+}

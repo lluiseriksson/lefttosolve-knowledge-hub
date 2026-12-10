@@ -1,0 +1,37 @@
+{
+  "id": "mo-293725",
+  "title": "spectral sequence for a complex with two filtrations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/293725",
+  "module": "OMAStatements.S_mo_293725",
+  "file": "statements/mo-293725.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293725.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $(C,d)$ is a chain complex: an abelian group with a map $d:C \\to C$ such that $d^2 = 0$ (people like to assume $C$ is graded; if that helps - feel free to do so). A filtration is an ascending chain of $d$-invariant subgroups\n\n$0 = F_0 \\subseteq F_1 \\subseteq \\cdots \\subseteq C$.\n\nIt induces a filtration on the homology of $C$ (a complex with zero differential),\n\n$0= H_0 \\subseteq H_1 \\subseteq \\cdots \\subseteq H(C,d)$.\n\nIn favorable situations, the associated graded group $\\bigoplus (H_{i+1}/H_i)$ can be computed using a spectral sequence, and this gives us information about $H(C,d)$.\n\nSuppose now we have another filtration of the same complex,\n\n$0 = F_0' \\subseteq F_1' \\subseteq \\cdots \\subseteq C$.\n\nWhat assumptions are needed in order to incorporate this information into the spectral sequence, and how does one go about doing this?\n\nA Motivating Example\n\nSuppose you have a short exact sequence of double complexes,\n$0 \\to (C'_{\\bullet,\\bullet},d') \\xrightarrow{f} (C_{\\bullet,\\bullet},d) \\to (C''_{\\bullet,\\bullet},d'') \\to 0$\n\nThe middle complex $C$ is filtered as usual, by $F_i = C_{\\leq i, \\bullet}$ (I'm assuming here the differential $d = d_v + d_h$ decomposes as a sum …",
+  "lean": "theorem main :\n    -- (1) Spectral sequence differential d_r, d_r² = 0, and canonical bijection E_p^{r+1} ≃ H(E_p^r, d_r)\n    (∀ (C : ChainComplex) (F : Filtration C) (r : Nat), 1 ≤ r →\n      (∃ (d_r : ∀ p, PageElem F r p → PageElem F r (p - (r : Int))),\n        (∀ p (x : { x // ZCycle F r p x }),\n          d_r p (Quot.mk _ x) = Quot.mk _ (pageDiffRep F r p x)) ∧\n        (∀ p c, d_r (p - (r : Int)) (d_r p c) = pageZero F r (p - (r : Int) - (r : Int)))) ∧\n      (∀ p, ∃ (ι : PageElem F (r + 1) p → PageHomology F r p),\n        (∀ (y : { y // ZCycle F (r + 1) p y }) (hy : IsPageCycle F r p (Quot.mk _ (zCycleSuccToCurr F r p y))),\n          ι (Quot.mk _ y) = Quot.mk _ ⟨Quot.mk _ (zCycleSuccToCurr F r p y), hy⟩) ∧\n        Function.Bijective ι)) ∧\n    -- (2) Universal compatibility of the second filtration G\n    (∀ (C : ChainComplex) (F G : Filtration C) (r : Nat), 1 ≤ r →\n      (∀ p q (x : { x // ZCycle F r p x }),\n        (G.level q).mem x.1 → DirectFilt F G r (p - (r : Int)) q (Quot.mk _ (pageDiffRep F r p x))) ∧\n      (∀ p q (c : PageElem F (r + 1) p),\n        DirectFilt F G (r + 1) p q c → RecurrentFilt F G r p q c)) ∧\n    -- (3) Deligne strictness criterion: direct and recurrent filtrations coincide\n    (∀ (C : ChainComplex) (F G : Filtration C), IsStrictPair F G →\n      ∀ (r : Nat), 1 ≤ r → ∀ (p q : Int) (c : PageElem F (r + 1) p),\n        DirectFilt F G (r + 1) p q c ↔ RecurrentFilt F G r p q c) ∧\n    -- (4) Non-degenerate positive witness (strict split bifiltered complex)\n    ((∃ x : posComplex.obj.Carrier, posComplex.d.toFun x ≠ posComplex.obj.zero) ∧\n      IsStrictPair posF posG ∧\n      ∃ c : PageElem posF 2 2, c ≠ pageZero posF 2 2 ∧ DirectFilt posF posG 2 2 1 c) ∧\n    -- (5) Non-degenerate counterexample witness (strictness fails => G^dir ⊊ G^rec on E^2)\n    (∃ c : PageElem negF 2 2,\n      c ≠ pageZero negF 2 2 ∧\n      RecurrentFilt negF negG 1 2 1 c ∧\n      ¬ DirectFilt negF negG 2 2 1 c)",
+  "solution": {
+    "problem_id": "mo-293725",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241325",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:23:05.707428+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:27:17Z"
+}

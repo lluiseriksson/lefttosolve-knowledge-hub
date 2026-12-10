@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2410.14962",
+  "title": "Asymptotic theory of $C$-pseudo-cones",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2410.14962",
+  "module": "OMAStatements.S_arxiv_2410_14962",
+  "file": "statements/arxiv-2410.14962.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2410.14962.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Moreover, we pose an open problem regarding $T_Θ(E)$, which we call the asymptotic Brunn-Minkowski inequality for $C$-pseudo-cones.\n\nIn this paper, we study the non-degenerated $C$-pseudo-cones which can be uniquely decomposed into the sum of a $C$-asymptotic set and a $C$-starting point. Combining this with the novel work in \\cite{Schneider-A_weighted_Minkowski_theorem}, we introduce the asymptotic weighted co-volume functional $T_Θ(E)$ of the non-degenerated $C$-pseudo-cone $E$, which is also a generalized function with the singular point $o$ (the origin). Using our convolution formula for $T_Θ(E)$, we establish a decay estimate for $T_Θ(E)$ at infinity and present some interesting results. As applications of this asymptotic theory, we prove a weighted Brunn-Minkowski type inequality and study the solutions to the weighted Minkowski problem for pseudo-cones. Moreover, we pose an open problem regarding $T_Θ(E)$, which we call the asymptotic Brunn-Minkowski inequality for $C$-pseudo-cones.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (C E₁ E₂ : Set (Vec n)) (z₁ z₂ : Vec n) (θ : Vec n → ℝ) (q l : ℝ),\n    PointedCone C → PseudoCone C E₁ → PseudoCone C E₂ →\n    StartsAt C E₁ z₁ → StartsAt C E₂ z₂ → z₁ ≠ 0 → z₂ ≠ 0 →\n    0 ≤ q → q ≠ (n : ℝ) → Weight C q θ → 0 < l → l < 1 →\n    let p := 1 / ((n : ℝ) - q)\n    (covolume C (l • E₁ + (1 - l) • E₂) (l • z₁ + (1 - l) • z₂) θ) ^ p ≤\n      ENNReal.ofReal l * (covolume C E₁ z₁ θ) ^ p +\n        ENNReal.ofReal (1 - l) * (covolume C E₂ z₂ θ) ^ p",
+  "solution": {
+    "problem_id": "arxiv-2410.14962",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241309",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-10T10:23:06.500474+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:27:47Z"
+}

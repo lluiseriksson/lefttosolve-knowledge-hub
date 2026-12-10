@@ -1,0 +1,36 @@
+{
+  "id": "mo-295241",
+  "title": "category with a designated period-2 contravariant functor",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/295241",
+  "module": "OMAStatements.S_mo_295241",
+  "file": "statements/mo-295241.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-295241.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm working with a type of category C that is equipped with a designated period-2 contravariant functor $*\\colon C\\to C$. So: if $x\\colon a\\to b$ is a morphism then so is $x^*\\colon b^*\\to a^*$. And for composable morphisms $(ab)^*=b^*a^*$. And for objects and morphisms $(x^*)^*=x$. Does this have a name? Where is it studied? All I find in online search is dagger categories, which also require $*$ to be the identity on objects. In my application this is an unnatural requirement.\n\nSimilarly, I'm interested in quivers with a designated period-2 antiautomorphism $*$. These generate the kind of category described above in much the same way that a quiver generates a graph category. Anyone come across these? Again, all I find online is mention of dagger graphs, in which it is required that $v^*=v$ for vertices.\n\nIn the privacy of my home I've been calling these $*$-graphs and $*$-categories, but would love to know if they are already named. And where they have come up.",
+  "lean": "theorem main :\n    (∀ (Q : StarQuiver) (C : StarCat),\n      ∃ e : StarCatHom (freeStarCat Q) C ≃ StarQuiverHom Q (forgetStarCat C),\n        ∀ F : StarCatHom (freeStarCat Q) C, e F = restrictStarCatHom Q C F) ∧\n    (∀ (Q : StarQuiver) (C D : StarCat)\n        (G : StarCatHom C D) (F : StarCatHom (freeStarCat Q) C),\n      restrictStarCatHom Q D (compStarCatHom G F) =\n        compStarQuiverHom (forgetStarCatHom G) (restrictStarCatHom Q C F)) ∧\n    (∀ C : Cat,\n      Nonempty ({ S : StarCat // S.toCat = C } ≃ PeriodTwoContraFunctor C)) ∧\n    (∀ Q : StarQuiver, IsDaggerQuiver Q ↔ IsDaggerCat (freeStarCat Q)) ∧\n    (∀ C : StarCat, IsDaggerCat (fixedDaggerCat C)) ∧\n    (∃ (Q₀ : StarQuiver) (a b c : Q₀.V) (e₁ : Q₀.E a b) (e₂ : Q₀.E b c),\n      ¬ IsDaggerQuiver Q₀ ∧\n      ¬ IsDaggerCat (freeStarCat Q₀) ∧\n      a ≠ Q₀.starV a ∧\n      (freeStarCat Q₀).starHom ((freeStarCat Q₀).comp (singlePath Q₀ e₂) (singlePath Q₀ e₁)) =\n        (freeStarCat Q₀).comp ((freeStarCat Q₀).starHom (singlePath Q₀ e₁))\n          ((freeStarCat Q₀).starHom (singlePath Q₀ e₂))) ∧\n    (∃ (Q₁ : StarQuiver) (v : Q₁.V) (e₁ e₂ : Q₁.E v v),\n      IsDaggerQuiver Q₁ ∧\n      IsDaggerCat (freeStarCat Q₁) ∧\n      e₁ ≠ e₂ ∧\n      HEq (Q₁.starE e₁) e₂)",
+  "solution": {
+    "problem_id": "mo-295241",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241280",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T10:18:18.578634+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:28:04Z"
+}

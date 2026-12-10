@@ -1,0 +1,36 @@
+{
+  "id": "mo-340144",
+  "title": "What is the categorical analogue of openness?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/340144",
+  "module": "OMAStatements.S_mo_340144",
+  "file": "statements/mo-340144.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-340144.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us say that a category $\\mathcal C$ has enough of some class $\\mathcal U$ of object if every object in $\\mathcal C$ is a colimit of objects of the class $\\mathcal U$. The pointset topology analogue of enoughness is density: a subset $U$ of a topological space $C$ is dense if every point in $C$ is a limit of points in the $U$.\n\nTwo dense sets may have empty intersection ($\\mathbb Q \\subset \\mathbb R$ and $\\mathbb Q + \\pi \\subset \\mathbb R$, for example), but the intersection of dense open sets is always dense and open.\n\nWhat is the analogue of openness for categories? For example, in $\\mathrm{Vec}$, there are enough 5-dimensional objects, and also enough 6-dimensional objects, but there are not enough objects which are simultaneously 5- and 6-dimensional, and so 5-dimensionality is not \"open\". But I'm pretty sure that in any abelian category, if there are enough projective objects and also enough compact objects, then there are enough objects which are simultaneously compact and projective (right?), and so I expect compactness and projectivity are \"open\" conditions.",
+  "lean": "theorem main :\n    (∀ C : SmallCat, IsColimOpen C (fun _ => True) ∧ IsColimOpen C (fun _ => False)) ∧\n    (∀ (C : SmallCat) (U V : C.Obj → Prop),\n      IsColimOpen C U → IsColimOpen C V → IsColimOpen C (fun x => U x ∧ V x)) ∧\n    (∀ (C : SmallCat) (U V : C.Obj → Prop),\n      IsDense C U → IsDense C V → IsColimOpen C V → IsDense C (fun x => U x ∧ V x)) ∧\n    (∀ (P : SmallPoset) (V : P.Elem → Prop),\n      IsDownwardClosed P V → IsColimOpen (posetCat P) V) ∧\n    (bool3OpenU ≠ bool3OpenV ∧\n      (∃ x, ¬ bool3OpenU x) ∧ (∃ x, ¬ bool3OpenV x) ∧\n      IsDense bool3Cat bool3OpenU ∧ IsColimOpen bool3Cat bool3OpenU ∧\n      IsDense bool3Cat bool3OpenV ∧ IsColimOpen bool3Cat bool3OpenV ∧\n      IsDense bool3Cat (fun x => bool3OpenU x ∧ bool3OpenV x) ∧\n      IsColimOpen bool3Cat (fun x => bool3OpenU x ∧ bool3OpenV x)) ∧\n    (IsDense finSetCat (fun (n : Nat) => n = 5) ∧\n      IsDense finSetCat (fun (n : Nat) => n = 6) ∧\n      ¬ IsDense finSetCat (fun (n : Nat) => n = 5 ∧ n = 6) ∧\n      ¬ IsColimOpen finSetCat (fun (n : Nat) => n = 5) ∧\n      ¬ IsColimOpen finSetCat (fun (n : Nat) => n = 6))",
+  "solution": {
+    "problem_id": "mo-340144",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241320",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T10:23:05.861317+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:28:29Z"
+}

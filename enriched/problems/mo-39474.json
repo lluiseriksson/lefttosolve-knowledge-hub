@@ -1,0 +1,36 @@
+{
+  "id": "mo-39474",
+  "title": "The ring of finite algebras over Z/p^n",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/39474",
+  "module": "OMAStatements.S_mo_39474",
+  "file": "statements/mo-39474.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-39474.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here is a idea concerning the classification of finite rings (commutative, unital). Related question: Classification of finite commutative rings.\n\nEvery finite ring is a direct product of finite algebras over $\\mathbb{Z}/p^n$ for some prime power $p^n$ (Chinese Remainder Theorem). Now fix such a prime power. If $R,S$ are finite algebras over $\\mathbb{Z}/p^n$, then $R \\otimes_{\\mathbb{Z}/p^n} S$ and $R \\times S$ are also finite algebras over $\\mathbb{Z}/p^n$. If $\\mathcal{A}$ is the set of isomorphism classes of finite algebras over $\\mathbb{Z}/p^n$, then $\\mathcal{A}$ becomes a commutative semiring with addition $\\times$, zero element $0$, multiplication $\\otimes$ and identity $\\mathbb{Z}/p^n$. What is known about the associated ring $\\overline{\\mathcal{A}}$? Note that the map $\\mathcal{A} \\to \\overline{\\mathcal{A}}$ is not injective (I don't think that $\\mathcal{A}$ is cancellative), but perhaps this loss of information makes it possible to give a desciription of this ring.\n\nWhat about varying $n$? For every $k \\leq n$ we may regard $\\mathcal{A}_k$ as an ideal of $\\mathcal{A}_n$, and $R \\mapsto R/p^k$ is a projection $\\mathcal{A}_n \\to \\mathcal{A}_k$. Does this help to describe …",
+  "lean": "theorem main : ∀ (p n : ℕ), p.Prime → 0 < n → ∀ (R S T : Type u)\n    [CommRing R] [CommRing S] [CommRing T]\n    [Algebra (ZMod (p ^ n)) R] [Algebra (ZMod (p ^ n)) S] [Algebra (ZMod (p ^ n)) T]\n    [Finite R] [Finite S] [Finite T],\n    ((R × T) ≃ₐ[ZMod (p ^ n)] (S × T)) → Nonempty (R ≃ₐ[ZMod (p ^ n)] S)",
+  "solution": {
+    "problem_id": "mo-39474",
+    "handle": "mattdorman",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241323",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-10T10:23:05.059717+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:27:51Z"
+}

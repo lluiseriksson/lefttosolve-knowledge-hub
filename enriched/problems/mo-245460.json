@@ -1,0 +1,36 @@
+{
+  "id": "mo-245460",
+  "title": "Quasi isomorphism for bicomplexes both defining cyclic cohomology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/245460",
+  "module": "OMAStatements.S_mo_245460",
+  "file": "statements/mo-245460.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-245460.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a complex unital algebra. Consider the cyclic (cohomological) bicomplex $\\mathcal{C}(A)$. This is a bicomplex \nwhere in the $p$-th row one has $C^p(A)$ (the space of all $p+1$-linear forms) and the horizontal \ndifferentials are $1-\\lambda$ and $N$ alternately (here $\\lambda$ \nis the cyclic operator and $N=1+\\lambda+...+\\lambda^n$) and the even columns looks like\n$$C^0(A) \\stackrel{b}{\\longrightarrow} C^{1}(A) \\stackrel{b}{\\longrightarrow} ...$$\nwhile the odd columns have a form \n$$C^0(A) \\stackrel{-b'}{\\longrightarrow} C^{1}(A) \\stackrel{-b'}{\\longrightarrow} ...$$\nLet us also consider the so called $(b,B)$ bicomplex to be denoted $\\mathcal{B}(A)$: the zeroth row is $C^0(A)$ the first is $C^1(A) \\stackrel{B}{\\longrightarrow} C^0(A)$ the second is $C^2(A) \\stackrel{B}{\\longrightarrow} C^1(A) \\stackrel{B}{\\longrightarrow} C^0(A)$ and so on while the zeroth column is \n$$ C^0(A) \\stackrel{b}{\\longrightarrow} C^1(A) \\stackrel{b}{\\longrightarrow} C^2(A) \\stackrel{b}{\\longrightarrow} ...$$\nthe first is\n$$0 \\rightarrow C^0(A) \\stackrel{b}{\\longrightarrow} C^1(A) \\stackrel{b}{\\longrightarrow} C^2(A) \\stackrel{b}{\\longrightarrow} ...$$\nthe second is \n$$ 0 \\rightarrow 0 …",
+  "lean": "theorem main :\n    -- Part 1: Tot C and Tot B are cochain complexes\n    (∀ (D : CyclicCochainData) (n : Nat),\n      (∀ y1 y2, deltaC D n (totCAdd D n y1 y2) = totCAdd D (n + 1) (deltaC D n y1) (deltaC D n y2)) ∧\n      (∀ y, deltaC D (n + 1) (deltaC D n y) = totCZero D (n + 2)) ∧\n      (∀ x1 x2, deltaB D n (totBAdd D n x1 x2) = totBAdd D (n + 1) (deltaB D n x1) (deltaB D n x2)) ∧\n      (∀ x, deltaB D (n + 1) (deltaB D n x) = totBZero D (n + 2))) ∧\n    -- Part 2: I and J are additive chain maps\n    (∀ (D : CyclicCochainData) (n : Nat),\n      (∀ x1 x2, mapI D n (totBAdd D n x1 x2) = totCAdd D n (mapI D n x1) (mapI D n x2)) ∧\n      (∀ x, deltaC D n (mapI D n x) = mapI D (n + 1) (deltaB D n x)) ∧\n      (∀ y1 y2, mapJ D n (totCAdd D n y1 y2) = totBAdd D n (mapJ D n y1) (mapJ D n y2)) ∧\n      (∀ y, deltaB D n (mapJ D n y) = mapJ D (n + 1) (deltaC D n y))) ∧\n    -- Part 3: Exact chain homotopy equivalence in all degrees\n    (∀ (D : CyclicCochainData),\n      (∀ y : TotC D 0,\n        mapI D 0 (mapJ D 0 y) = totCAdd D 0 y (homotopyH D 0 (deltaC D 0 y))) ∧\n      (∀ (n : Nat) (y : TotC D (n + 1)),\n        mapI D (n + 1) (mapJ D (n + 1) y) =\n          totCAdd D (n + 1) y\n            (totCAdd D (n + 1) (deltaC D n (homotopyH D n y))\n              (homotopyH D (n + 1) (deltaC D (n + 1) y)))) ∧\n      (∀ x : TotB D 0,\n        mapJ D 0 (mapI D 0 x) = totBAdd D 0 x (homotopyG D 0 (deltaB D 0 x))) ∧\n      (∀ (n : Nat) (x : TotB D (n + 1)),\n        mapJ D (n + 1) (mapI D (n + 1) x) =\n          totBAdd D (n + 1) x\n            (totBAdd D (n + 1) (deltaB D n (homotopyG D n x))\n              (homotopyG D (n + 1) (deltaB D (n + 1) x))))) ∧\n    -- Part 4 & Part 5: Non-degenerate positive and negative witnesses on C^n(Z) = Z\n    (∃ D : CyclicCochainData,\n      (∀ n, D.C n = intAbGroup) ∧\n      (∃ u : (D.C 1).Carrier, Bop D 0 u ≠ (D.C 0).zero) ∧\n      (∃ w : (D.C 2).Carrier, (D.s 0).toFun ((D.s 1).toFun w) ≠ (D.C 0).zero) ∧\n      (∃ x0 : TotB D 0, x0 ≠ totBZero D 0 ∧ deltaB D 0 x0 = totBZero D 1) ∧\n      (∃ x1 : TotB D 1, deltaC D 1 (mapINaive D 1 x1) ≠ mapINaive D 2 (deltaB D 1 x1)) ∧\n      (∃ y1 : TotC D 1,\n        mapI D 1 (mapJ D 1 y1) ≠\n          totCAdd D 1 y1\n            (totCAdd D 1 (deltaC D 0 (homotopyHAll D 0 y1))\n              (homotopyHAll D 1 (deltaC D 1 y1)))))",
+  "solution": {
+    "problem_id": "mo-245460",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241289",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T10:23:04.835319+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:27:52Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-419650",
+  "title": "Proving that the fundamental group of a finite Galois category is profinite",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/419650",
+  "module": "OMAStatements.S_mo_419650",
+  "file": "statements/mo-419650.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419650.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is sort of a cross-posting of this question of mine over on math.SE.\n\nSuppose that I am given a finite Galois category $(\\mathcal{G}, F)$, i.e. a Galois category in the sense of SGA 1. One of the crucial properties of such a category is that the group of natural automorphisms $Aut(F)$ is profinite, and it seems to me that this ought to be a natural consequence of the fact that the fibre functor $F: \\mathcal{G} \\to FinSets$ is pro-representable by definition (in fact, I think you can show that the pro-object of $\\mathcal{G}$ that represents $F$ is the diagram of isomorphism classes of Galois objects in $\\mathcal{G}$). However, most proofs of this fact that I have seen (for example, in the Stacks Project) seem to not make use of the fact that $F$ is pro-representable.\n\nIs there a good explanation of why pro-representability is not usually made use of in this proof, and what might be a way to crucially make use of pro-representability in a proof of the fact that $Aut(F)$ is profinite ?\n\nThank you!",
+  "lean": "theorem main :\n    (∀ (C : SmallCat) (F : FinSetFunctor C) (G : ProGaloisSystem C F),\n      (∀ σ : NatEnd F, ∃ τ : NatEnd F,\n        (∀ X x, τ.app X (σ.app X x) = x) ∧ (∀ X x, σ.app X (τ.app X x) = x)) ∧\n      ∃ (S : FinGroupInvSys G.I) (iso : AutProfiniteIso F S),\n        (∀ i : G.I.Idx, (S.grp i).card = F.card (G.P i)) ∧\n        ActionFactorsThroughFinite F S iso) ∧\n    (∃ (G : ProGaloisSystem dyadicGaloisCat dyadicFibreFunctor)\n       (S : FinGroupInvSys G.I) (iso : AutProfiniteIso dyadicFibreFunctor S),\n      (∀ n : Nat, ∃ i : G.I.Idx, (S.grp i).card = 2 ^ n) ∧\n      ∃ σ : NatAut dyadicFibreFunctor, σ ≠ NatAut.id dyadicFibreFunctor) ∧\n    (Nonempty (ProRepSystem nonGaloisCat nonGaloisFibre) ∧\n      (∃ σ : NatEnd nonGaloisFibre,\n        ¬ ∃ τ : NatEnd nonGaloisFibre, ∀ X x, σ.app X (τ.app X x) = x) ∧\n      IsEmpty (ProGaloisSystem nonGaloisCat nonGaloisFibre))",
+  "solution": {
+    "problem_id": "mo-419650",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241317",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:18:14.934377+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:27:15Z"
+}

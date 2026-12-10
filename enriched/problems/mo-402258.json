@@ -1,0 +1,36 @@
+{
+  "id": "mo-402258",
+  "title": "Classification of biclosed monoidal structures on the $2$-category of $2$-categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/402258",
+  "module": "OMAStatements.S_mo_402258",
+  "file": "statements/mo-402258.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402258.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This paper proves that the category of small categories and functors between them admits exactly two monoidal biclosed categories: the cartesian tensor product and the funny tensor product.\n\nIs there a similar classification for monoidal biclosed $2$-category structures on the $2$-category of $2$-categories, $2$-functors, and $2$-transformations? In particular, are the Cartesian, funny, and Gray tensor products the unique such monoidal structures?",
+  "lean": "theorem main :\n    (∀ (k : HomFlavor) (C : Strict2Cat),\n      Nonempty (Strict2Functor (Square2Cat k) C ≃ SquareData k C)) ∧\n    (∀ (k : HomFlavor) (C : Strict2Cat),\n      Nonempty (SquareData k C ≃ SquareData (swapFlavor k) C)) ∧\n    (∀ (k₁ k₂ : HomFlavor), Nonempty (BoundarySquareBiMap k₁ k₂) → k₁ = k₂) ∧\n    (∀ (C : Strict2Cat), IsLocallyDiscrete C →\n      Nonempty (SquareData .laxGray C ≃ SquareData .cartesian C) ∧\n      Nonempty (SquareData .oplaxGray C ≃ SquareData .cartesian C) ∧\n      Nonempty (SquareData .pseudoGray C ≃ SquareData .cartesian C)) ∧\n    (¬ IsLocallyDiscrete (Square2Cat .laxGray) ∧\n      ∃ (s : SquareData .laxGray (Square2Cat .laxGray)),\n        IsEmpty (SquareFiller .oplaxGray (Square2Cat .laxGray)\n          ((Square2Cat .laxGray).comp1 s.g s.u) ((Square2Cat .laxGray).comp1 s.v s.f))) ∧\n    (IsLocallyDiscrete (Square2Cat .funny) ∧\n      ∃ (s : SquareData .funny (Square2Cat .funny)),\n        IsEmpty (SquareFiller .cartesian (Square2Cat .funny)\n          ((Square2Cat .funny).comp1 s.g s.u) ((Square2Cat .funny).comp1 s.v s.f)))",
+  "solution": {
+    "problem_id": "mo-402258",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241310",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:18:17.68582+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:28:06Z"
+}

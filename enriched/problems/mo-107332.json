@@ -1,0 +1,37 @@
+{
+  "id": "mo-107332",
+  "title": "Groupoid interpretation of type theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/107332",
+  "module": "OMAStatements.S_mo_107332",
+  "file": "statements/mo-107332.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-107332.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello,\n\nI read the paper on groupoid interpretation of type theory by Hofmann and Streicher and I have a question. According to the authors $Tm([[\\text{Set}\\:[\\Gamma]\\: ]])$ is the same as $\\text{Se}([[\\Gamma]])$ but I don't understand because an element of $Tm([[\\text{Set}\\,[\\Gamma]\\:]])$ is a pseudo-fonctor (from $[[\\Gamma]]$ to GPD) as said page 10 while an element of $\\text{Se}([[\\Gamma]])$ is a true fonctor (from $[[\\Gamma]]$ to Gpd). Have you an idea ?\n\nBest\n\nP.S: I precise that the paper I mention is entitled The Groupoid Interpretation of Type Theory by Martin Hofmann and Thomas Streicher. You can find this article here http://www.mathematik.tu-darmstadt.de/~streicher/\nThanks",
+  "lean": "theorem main :\n    (∀ (Γ : SmallGpd) (P : PseudoGpdFunctor Γ),\n      ∃ F : StrictGpdFunctor Γ, Nonempty (PseudoNatEquiv (ofStrict F) P)) ∧\n    (∀ (Γ : SmallGpd) (F : StrictGpdFunctor Γ), IsStrictlyFunctorial (ofStrict F)) ∧\n    (∃ (Γ : SmallGpd) (P : PseudoGpdFunctor Γ), ¬ IsStrictlyFunctorial P) ∧\n    (∃ (Γ : SmallGpd) (x : Γ.Ob) (f : Γ.Hom x x) (F : StrictGpdFunctor Γ)\n      (a b : (F.obj x).Ob), f ≠ Γ.id x ∧ a ≠ b)",
+  "solution": {
+    "problem_id": "mo-107332",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241279",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T10:18:17.616313+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:28:09Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-21418",
+  "title": "Monoidal closed structure(s) on the category \"bicategories, with strict functors\"?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/21418",
+  "module": "OMAStatements.S_mo_21418",
+  "file": "statements/mo-21418.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-21418.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm working with globular operadic higher categories (with the Batanin/Leinster definitions) and ending up working a lot in the categories $P$-$\\mathrm{Alg}$ of algebras for some globular operad $P$, together with (literal, strict, algebraic) morphisms between them. A familiar case of these is $\\textrm{Bicat}_\\textit{str}$: the category of bicategories and strict functors between them.\n\nIt would be very handy if there were some kind of mapping space constructions in these categories --- that is, some reasonable monoidal closed structures on them. Does anyone know what's been shown, either to exist or not to, either in the general case, or (more likely) for $\\textrm{Bicat}_\\textit{str}$?\n\n(The most obvious specific candidate, of course, is Cartesian closure. However, even $\\textrm{Bicat}_\\textit{str}$ fails to be Cartesian closed: chasing through the Yoneda argument that shows what a Cartesian closure would have to look like if it did exist leads one to a counterexample showing that the product doesn't preserve pushouts. The next best hope would presumably be some sort of Gray tensor product; this is where I've not yet been able to find anything further on the closure question.)",
+  "lean": "theorem main :\n    (¬ IsCartesianClosedBicat ∧\n     ∃ C : Bicat, ∀ E : Bicat, ¬ IsExponential walkArrow C E) ∧\n    (∀ (P : Bicat) (i0 i1 : StrictFunctor walkArrow P),\n      compStrict i0 tgtInc = compStrict i1 srcInc →\n      ¬ IsPushoutCocone\n          (prodMapStrict tgtInc (idStrict walkArrow))\n          (prodMapStrict srcInc (idStrict walkArrow))\n          (prodMapStrict i0 (idStrict walkArrow))\n          (prodMapStrict i1 (idStrict walkArrow))) ∧\n    (∀ C : Bicat, IsStrict2Cat C →\n      ∃ E : Bicat, IsStrict2Cat E ∧ IsStrictExponential walkArrow C E) ∧\n    (∃ C : Bicat, IsStrict2Cat C ∧ ∃ x y : C.Ob, x ≠ y ∧ Nonempty (C.Hom x y))",
+  "solution": {
+    "problem_id": "mo-21418",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241299",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:18:19.640571+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:27:41Z"
+}

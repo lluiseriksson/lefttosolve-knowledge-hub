@@ -1,0 +1,36 @@
+{
+  "id": "mo-434896",
+  "title": "Commuting filtered colimits & finite limits in infinitary theories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/434896",
+  "module": "OMAStatements.S_mo_434896",
+  "file": "statements/mo-434896.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-434896.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Filtered colimits & finite limits commute in categories that are finitary monadic over Set (i.e. algebras of finitary algebraic theories). Results such as Fred Linton's result that if categories of algebras over Set have reflexive coequalisers, then they're cocomplete, suggest that lots of other categories of algebras will also have filtered colimits.\n\nMy question is whether there are any known such categories (monadic over Set) where filtered colimits & finite limits commute, which aren't finitary algebraic. And whether you can classify such theories?",
+  "lean": "theorem main :\n    (IsStronglyConnected SimplexCat ∧\n      IsGenerator (coprodRep SimplexCat) ∧\n      IsRegularProjective (coprodRep SimplexCat) ∧\n      ∀ K : Psh SimplexCat, IsCompact K → ¬ IsGenerator K) ∧\n    (∀ (C : SmallCat) (I : DirectedPoset), FilteredCommutesWithFinLim C I) ∧\n    (∀ C : SmallCat, IsGenerator (coprodRep C) ↔ IsStronglyConnected C) ∧\n    (∃ C : SmallCat, ¬ IsStronglyConnected C ∧ ¬ IsGenerator (coprodRep C)) ∧\n    (∃ (C : SmallCat) (K : Psh C), IsCompact K ∧ IsGenerator K ∧ IsRegularProjective K)",
+  "solution": {
+    "problem_id": "mo-434896",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241319",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:23:07.530746+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:28:23Z"
+}

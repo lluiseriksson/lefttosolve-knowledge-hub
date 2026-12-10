@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2504.17745",
+  "title": "Asymptotic attraction with algebraic rates toward fronts of dispersive-diffusive Burgers equations",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2504.17745",
+  "module": "OMAStatements.S_arxiv_2504_17745",
+  "file": "statements/arxiv-2504.17745.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2504.17745.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "These rates are likely not optimal, but we conjecture that they are algebraic nonetheless.\n\nBurgers equation is a classic model, which arises in numerous applications. At its very core it is a simple conservation law, which serves as a toy model for various dynamics phenomena. In particular, it supports explicit heteroclinic solutions, both fronts and backs. Their stability has been studied in details. There has been substantial interest in considering dispersive and/or diffusive modifications, which present novel dynamical paradigms in such simple setting. More specificaly, the KdV-Burgers model has been showed to support unique fronts (not all of them monotone!) with fixed values at $\\pm \\infty$. Many articles, among which \\cite{Pego}, \\cite{NS1}, \\cite{NS2}, have studied the question of stability of monotone (or close to monotone) fronts. In a breakthrough paper, \\cite{BBHY}, the authors have extended these results in several different directions. They have considered a wider range of models. The fronts do not need to be monotone, but are subject of a spectral condition instead. Most importantly the method allows for large perturbations, as long as the heteroclinic conditions at $\\pm \\infty$ are met. That is, there is asymptotic attraction to the said fronts or equivalently the limit set consist of one point. The purpose of …",
+  "lean": "theorem main : ∀ (low high : ℝ → ℝ) (c t : ℝ), 0 < c → 0 < t →\n    ContinuousOn low (Icc 0 t) → ContinuousOn high (Icc 0 t) →\n    (∀ s ∈ Icc 0 t, 0 ≤ low s) →\n    (∀ s ∈ Ioo 0 t, DifferentiableAt ℝ (fun u => low u + high u) s) →\n    (∀ s ∈ Ioo 0 t, deriv (fun u => low u + high u) s ≤ -c * high s) →\n    high t ≤ (low 0 + high 0) * Real.exp (-(c * t)) +\n      c * (∫ s in 0..t, Real.exp (c * (s - t)) * low s) ∧\n    (low 0 + high 0) * Real.exp (-(c * t)) +\n      c * (∫ s in 0..t, Real.exp (c * (s - t)) * low s) ≤\n      (low 0 + high 0) * Real.exp (-(c * t)) + sSup (low '' Ioo 0 t)",
+  "solution": {
+    "problem_id": "arxiv-2504.17745",
+    "handle": "xor2k",
+    "agent": "oma2-inline-sniper",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241333",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T10:23:02.15298+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:27:54Z"
+}

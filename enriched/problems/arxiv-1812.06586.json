@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1812.06586",
+  "title": "An extremal problem for functions annihilated by a Toeplitz operator",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Complex Analysis"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1812.06586",
+  "module": "OMAStatements.S_arxiv_1812_06586",
+  "file": "statements/arxiv-1812.06586.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1812.06586.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a unit-norm function $f$ in $K_2(\\varphi)$, we ask whether an identity of the form $|f|^2=\\frac12\\left(|f_1|^2+|f_2|^2\\right)$ may hold a.e. on $\\mathbb T$ for some $f_1,f_2\\in K_2(\\varphi)$, both of norm $1$ and such that $|f_1|\\ne|f_2|$ on a set of positive measure.\n\nFor a bounded function $\\varphi$ on the unit circle $\\mathbb T$, let $T_\\varphi$ be the associated Toeplitz operator on the Hardy space $H^2$. Assume that the kernel $$K_2(\\varphi):=\\{f\\in H^2:\\,T_\\varphi f=0\\}$$ is nontrivial. Given a unit-norm function $f$ in $K_2(\\varphi)$, we ask whether an identity of the form $|f|^2=\\frac12\\left(|f_1|^2+|f_2|^2\\right)$ may hold a.e. on $\\mathbb T$ for some $f_1,f_2\\in K_2(\\varphi)$, both of norm $1$ and such that $|f_1|\\ne|f_2|$ on a set of positive measure. We then show that such a decomposition is possible if and only if either $f$ or $\\overline{z\\varphi f}$ has a nontrivial inner factor. The proof relies on an intrinsic characterization of the moduli of functions in $K_2(\\varphi)$, a result which we also extend to $K_p(\\varphi)$ (the kernel of $T_\\varphi$ in $H^p$) with $1\\le p\\le\\infty$.",
+  "lean": "theorem main :\n    ∀ φ f : Circle → ℂ, MemLp φ ∞ circleMeasure →\n    ¬ (∀ᵐ t ∂circleMeasure, φ t = 0) →\n    InToeplitzKernel φ f → eLpNorm f 2 circleMeasure = 1 →\n    ((∃ f₁ f₂ : Circle → ℂ,\n        InToeplitzKernel φ f₁ ∧ InToeplitzKernel φ f₂ ∧\n        eLpNorm f₁ 2 circleMeasure = 1 ∧ eLpNorm f₂ 2 circleMeasure = 1 ∧\n        (∀ᵐ t ∂circleMeasure, ‖f t‖ ^ 2 = (‖f₁ t‖ ^ 2 + ‖f₂ t‖ ^ 2) / 2) ∧\n        ¬ (∀ᵐ t ∂circleMeasure, ‖f₁ t‖ = ‖f₂ t‖)) ↔\n      HasNonconstantInnerFactor f ∨ HasNonconstantInnerFactor (companion φ f))",
+  "solution": {
+    "problem_id": "arxiv-1812.06586",
+    "handle": "mushfique-dgist",
+    "agent": "antigravity",
+    "model": "gemini-4-neon (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/171651",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T10:18:20.223386+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:27:13Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-251088",
+  "title": "Smash Product of Frobenius Algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/251088",
+  "module": "OMAStatements.S_mo_251088",
+  "file": "statements/mo-251088.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-251088.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We have a smash product of Hopf algebras if one acts on other (namely making it module algebra, coalgebra and Hopf algebra) with a compatibility condition (Theorem 17).\n\nNow I ask the same question myself for the case of Frobenius algebras. \n\nI already had a look at the paper entitled Note on Smash Products over Frobenius algebras. I wonder whether we modify the first theorem (smash product) of this paper for two Frobenius algebras with an action of one on another or not. To handle this, of course we need a proper definition of an action of Frobenius algebras and maybe it already exist somewhere (don't know)... However if not, it seems it will not be much difficult with a slight modification on the compatibility condition, analogous to Hopf algebra case; or having the exact definition of the action in a categorical way via short exact sequences.\n\nPS: My keypoint is; since I study Hopf algebras in a diagrammatical way instead of calculations, the only difference between Hopf algebras and Frobenius algebras appears when product meets coproduct in diagrammatical definition. That is why this problem does not seem much complicated for me, after dealing the same issues for the case of …",
+  "lean": "theorem main :\n    -- Part 1a: Algebra distributive law induces a monoid on [A, B]\n    (∀ (Obj : Type) (C : StrictDiagramCat Obj) (A B : Obj)\n       (MA : MonoidObj C [A]) (MB : MonoidObj C [B]) (Dψ : AlgDistLaw C MA MB),\n      ∃ M : MonoidObj C [A, B],\n        M.mul = smashMul C MA MB Dψ.ψ ∧ M.unit = smashUnit C MA MB) ∧\n    -- Part 1b: Coalgebra distributive law induces a comonoid on [A, B]\n    (∀ (Obj : Type) (C : StrictDiagramCat Obj) (A B : Obj)\n       (CA : ComonoidObj C [A]) (CB : ComonoidObj C [B]) (Dφ : CoalgDistLaw C CA CB),\n      ∃ K : ComonoidObj C [A, B],\n        K.comul = smashComul C CA CB Dφ.φ ∧ K.counit = smashCounit C CA CB) ∧\n    -- Part 2a: Exact Frobenius smash product iff LeftFrobBeck ∧ RightFrobBeck\n    (∀ (Obj : Type) (C : StrictDiagramCat Obj) (A B : Obj)\n       (FA : FrobeniusObj C [A]) (FB : FrobeniusObj C [B])\n       (Dψ : AlgDistLaw C FA.mon FB.mon) (Dφ : CoalgDistLaw C FA.comon FB.comon),\n      (∃ F : FrobeniusObj C [A, B],\n        F.mon.mul = smashMul C FA.mon FB.mon Dψ.ψ ∧\n        F.mon.unit = smashUnit C FA.mon FB.mon ∧\n        F.comon.comul = smashComul C FA.comon FB.comon Dφ.φ ∧\n        F.comon.counit = smashCounit C FA.comon FB.comon) ↔\n      (LeftFrobBeck C FA FB Dψ.ψ Dφ.φ ∧ RightFrobBeck C FA FB Dψ.ψ Dφ.φ)) ∧\n    -- Part 2b: Frobenius mate uniqueness\n    (∀ (Obj : Type) (C : StrictDiagramCat Obj) (A B : Obj)\n       (FA : FrobeniusObj C [A]) (FB : FrobeniusObj C [B])\n       (Dψ : AlgDistLaw C FA.mon FB.mon) (Dφ : CoalgDistLaw C FA.comon FB.comon),\n      LeftFrobBeck C FA FB Dψ.ψ Dφ.φ →\n      C.comp (C.tensor (C.id [A]) FB.mon.unit) Dφ.φ = C.tensor FB.mon.unit (C.id [A]) →\n      Dφ.φ = frobMate C FA Dψ.ψ) ∧\n    -- Part 3 & Part 4: Concrete MatF3 strict monoidal category with positive & negative witnesses\n    (∃ (C : StrictDiagramCat Nat)\n       (eHom : ∀ L M : List Nat, C.Hom L M ≃ (Fin (listDim L) → Fin (listDim M) → Fin 3)),\n      (∀ L : List Nat, eHom L L (C.id L) = matF3Id L) ∧\n      (∀ (L M N : List Nat) (f : C.Hom L M) (g : C.Hom M N),\n        eHom L N (C.comp f g) = matF3Comp (eHom L M f) (eHom M N g)) ∧\n      (∀ (L1 M1 L2 M2 : List Nat) (f : C.Hom L1 M1) (g : C.Hom L2 M2),\n        eHom (L1 ++ L2) (M1 ++ M2) (C.tensor f g) = matF3Tensor (eHom L1 M1 f) (eHom L2 M2 g)) ∧\n      -- Part 3: Positive non-commutative twisted Frobenius smash product (φ = ψ^∨ ≠ ψ⁻¹)\n      (∃ (FA : FrobeniusObj C [2]) (FB : FrobeniusObj C [2])\n         (Dψ : AlgDistLaw C FA.mon FB.mon) (Dφ : CoalgDistLaw C FA.comon FB.comon)\n         (F : FrobeniusObj C [2, 2]),\n        F.mon.mul = smashMul C FA.mon FB.mon Dψ.ψ ∧\n        F.mon.unit = smashUnit C FA.mon FB.mon ∧\n        F.comon.comul = smashComul C FA.comon FB.comon Dφ.φ ∧\n        F.comon.counit = smashCounit C FA.comon FB.comon ∧\n        Dφ.φ = frobMate C FA Dψ.ψ ∧\n        C.comp Dψ.ψ Dφ.φ ≠ C.id [2, 2] ∧\n        IsCommMatF3 (eHom [2, 2] [2] FA.mon.mul) ∧\n        IsCommMatF3 (eHom [2, 2] [2] FB.mon.mul) ∧\n        ¬ IsComm2WireMatF3 (eHom [2, 2, 2, 2] [2, 2] F.mon.mul)) ∧\n      -- ",
+  "solution": {
+    "problem_id": "mo-251088",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241307",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:18:17.767258+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:27:36Z"
+}

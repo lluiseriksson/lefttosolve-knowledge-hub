@@ -1,0 +1,37 @@
+{
+  "id": "mo-449688",
+  "title": "Partitions, weights and polynomials with roots on the unit circle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/449688",
+  "module": "OMAStatements.S_mo_449688",
+  "file": "statements/mo-449688.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449688.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us consider the set $[n]=\\{1,\\ldots,n\\}$ and all of its partitions into exactly $m$ blocks, but let us allow each block to be internally ordered. For example, taking $n=6$ and $m=2$, we will distinguish between $\\{(1,2),(3,5,4,6)\\}$ and $\\{(1,2),(5,3,4,6)\\}$, but we will consider $\\{(1,2),(3,5,4,6)\\}$ and $\\{(3,5,4,6),(1,2)\\}$ as the same object.\n\nFor each partition $\\pi$ of $[n]$ into $m$ parts as above, we will define a notion of weight as follows: for each part of $P$ of $\\pi$, consider the number of elements in $P$ that are smaller (as positive integers) than the first element of $P$, this will be denoted by $w(P)$. Then, the weight of $\\pi$ is defined by\n$$w(\\pi) := \\sum_{P\\in \\pi} w(P)$$\n\nFor instance, the weight of $\\pi_1=\\{(1,2),(3,5,4,6)\\}$ is $w(\\pi_1) = 0 + 0 = 0$, the weight of $\\pi_2=\\{(1,2),(5,3,4,6)\\}$ is $w(\\pi_2) = 0 + 2 = 2$, etc.\n\nDenote by $W(\\ell,n,m)$ the number of partitions $P$ of $[n]$ into $m$ parts and having weight $\\ell$.\n\nProblem: Show that for each $n,m$, the polynomial: $$P_{n,m}(x) := \\sum_{\\ell=0}^{n-m} W(\\ell,n,m)\\, x^{\\ell}$$ has all of its complex\nroots lying on the unit circle $|z|=1$.\n\nFor example, if $n=6$ and $m=2$, one may …",
+  "lean": "theorem main : ∀ n m : ℕ, ∀ z ∈ (P n m).roots, ‖z‖ = 1",
+  "solution": {
+    "problem_id": "mo-449688",
+    "handle": "hkvst",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/110900",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:06:40.942125+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:27:42Z"
+}

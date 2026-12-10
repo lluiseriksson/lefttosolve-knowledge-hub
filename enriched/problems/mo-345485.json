@@ -1,0 +1,36 @@
+{
+  "id": "mo-345485",
+  "title": "Generators and colimit-closures in higher categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/345485",
+  "module": "OMAStatements.S_mo_345485",
+  "file": "statements/mo-345485.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345485.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In ordinary categories $\\mathcal{C}$, there are nice conditions under which a generator is also a colimit-generator for $\\mathcal{C}$. In other words, under suitable conditions, if $\\mathcal{C}$ contains a family of objects $X_{\\alpha}$ such that for all $C \\in \\mathcal{C}$ there exists an effective epimorphism $\\coprod X_{\\alpha} \\to C$, then the smallest cocomplete subcategory of $\\mathcal{C}$ containing all the $X_{\\alpha}$'s is $\\mathcal{C}$ itself. (See the notes https://home.sandiego.edu/~shulman/papers/generators.pdf by Mike Shulman)\n\nI'm wondering if something similar holds in higher categories, where \"higher category\" could mean anything from a $2$-category to an $\\infty$-category. Since we have a notion of effective epimorphism in higher categories, we can also say what it means for a collection of objects to generate the category. Under what conditions will these objects generate the category under (iterated) colimits?",
+  "lean": "theorem main :\n    (∀ (C : SmallCat) {E X : C.Obj} (p : C.Hom E X), IsEffectiveEpi C p → IsEpi C p) ∧\n    (∀ (C : SmallCat) {F K E X : C.Obj} (π₁ π₂ : C.Hom K E) (p : C.Hom E X) (q : C.Hom F K),\n      IsCoequalizer C π₁ π₂ p → IsEpi C q →\n      IsCoequalizer C (C.comp π₁ q) (C.comp π₂ q) p) ∧\n    (∀ (C : SmallCat) (G : C.Obj → Prop),\n      HasEffectiveEpiGen C G → IsTwoStepColimGen C G ∧ IsColimGenerator C G) ∧\n    (∀ (B : Strict2Cat) {E X : B.Obj} (p : B.Hom1 E X), IsEffective2Epi B p → Is2Epi B p) ∧\n    (∀ (B : Strict2Cat) {F K E X : B.Obj} (π₁ π₂ : B.Hom1 K E) (p : B.Hom1 E X) (q : B.Hom1 F K),\n      Is2Coequalizer B π₁ π₂ p → Is2Epi B q →\n      Is2Coequalizer B (B.comp1 π₁ q) (B.comp1 π₂ q) p) ∧\n    (∀ (B : Strict2Cat) (G : B.Obj → Prop),\n      HasEffective2EpiGen B G → IsTwoStep2ColimGen B G ∧ Is2ColimGenerator B G) ∧\n    (HasEffectiveEpiGen finSetCat (fun (n : Nat) => n = 1) ∧\n      IsColimGenerator finSetCat (fun (n : Nat) => n = 1)) ∧\n    ((∃ (x : finSetBool2Cat.Obj) (f : finSetBool2Cat.Hom1 x x)\n        (α β : finSetBool2Cat.Hom2 f f), α ≠ β) ∧\n      HasEffective2EpiGen finSetBool2Cat (fun (n : Nat) => n = 1) ∧\n      Is2ColimGenerator finSetBool2Cat (fun (n : Nat) => n = 1)) ∧\n    (HasEpiGen walkingArrowCat (fun (b : Bool) => b = false) ∧\n      ¬ HasEffectiveEpiGen walkingArrowCat (fun (b : Bool) => b = false) ∧\n      ¬ IsColimGenerator walkingArrowCat (fun (b : Bool) => b = false))",
+  "solution": {
+    "problem_id": "mo-345485",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241321",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:23:00.985892+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:28:00Z"
+}

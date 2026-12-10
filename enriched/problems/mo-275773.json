@@ -1,0 +1,36 @@
+{
+  "id": "mo-275773",
+  "title": "Separability of a subring and of a pre-image",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/275773",
+  "module": "OMAStatements.S_mo_275773",
+  "file": "statements/mo-275773.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-275773.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A \\subseteq B \\subseteq C$ be commutative rings.\n\nA known result, which can be found in De Meyer and Ingraham's book, says that separability of $A \\subseteq C$ implies separability of $B \\subseteq C$.\n\n When separability of $A \\subseteq C$ implies separability of $A \\subseteq B$?\n By 'when' I mean what additional condition guarantees that implication.\n\nAnother, somewhat similar, question: Let $A \\subseteq B$, $A \\subseteq C$, $B \\twoheadrightarrow C$ be commutative rings.\n\n When separability of $A \\subseteq C$ implies separability of $A \\subseteq B$?\n\nThank you very much for any help!\n\nEdit: (1) By separable I mean the definition as in the above mentioned book on page 40 (this page is available in the preview), namely: $A \\subseteq B$ is separable if $B$ is a projective $B \\otimes_A B$-module.\nThe definition of separability also appears here.\n(2) There is an answer to a special case of my first question, due to Adjamagbo's transfer theorem. In that special case, 'when'= $B \\subseteq C$ is flat, or 'when'= $B$ is normal.",
+  "lean": "theorem main :\n    -- (1) DeMeyer–Ingraham tower descent: `A → B → C` with `C` separable over `A`\n    --     implies `C` separable over `B`.\n    (∀ {A B C : Type} (rA : CommRingStr A) (rB : CommRingStr B) (rC : CommRingStr C)\n      (ιAB : RingHomStr rA rB) (ιBC : RingHomStr rB rC),\n      IsSeparable rA rC (compHom ιBC ιAB) → IsSeparable rB rC ιBC) ∧\n    -- (2) Question 1 positive sufficient condition (retraction descent): if `B → C`\n    --     admits an `A`-algebra retraction `r : C → B`, then `C` separable over `A`\n    --     implies `B` separable over `A`.\n    (∀ {A B C : Type} (rA : CommRingStr A) (rB : CommRingStr B) (rC : CommRingStr C)\n      (ιAB : RingHomStr rA rB) (ιBC : RingHomStr rB rC) (ret : RingHomStr rC rB),\n      (∀ b : B, ret.toFun (ιBC.toFun b) = b) →\n      IsSeparable rA rC (compHom ιBC ιAB) → IsSeparable rA rB ιAB) ∧\n    -- (3) Question 2 positive results: surjective `A`-algebra homomorphisms preserve\n    --     separability forward, and direct products of separable `A`-algebras lift\n    --     separability back to the pre-image `C × D ↠ C`.\n    ((∀ {A B C : Type} (rA : CommRingStr A) (rB : CommRingStr B) (rC : CommRingStr C)\n      (ιAB : RingHomStr rA rB) (ιAC : RingHomStr rA rC) (π : RingHomStr rB rC),\n      (∀ a : A, π.toFun (ιAB.toFun a) = ιAC.toFun a) →\n      Function.Surjective π.toFun →\n      IsSeparable rA rB ιAB → IsSeparable rA rC ιAC) ∧\n     (∀ {A C D : Type} (rA : CommRingStr A) (rC : CommRingStr C) (rD : CommRingStr D)\n      (ιC : RingHomStr rA rC) (ιD : RingHomStr rA rD),\n      IsSeparable rA rC ιC → IsSeparable rA rD ιD →\n      IsSeparable rA (prodRing rC rD) (diagHom ιC ιD))) ∧\n    -- (4) Question 1 negative witness: `ℤ ↪ B ↪ ℤ × ℤ` where `ℤ × ℤ` is separable\n    --     over `ℤ` (and over `B`), yet `B` is NOT separable over `ℤ`.\n    (Function.Injective intToSubParity.toFun ∧\n     Function.Injective subParityToProd.toFun ∧\n     IsSeparable intRing (prodRing intRing intRing) (compHom subParityToProd intToSubParity) ∧\n     IsSeparable subParityRing (prodRing intRing intRing) subParityToProd ∧\n     ¬ IsSeparable intRing subParityRing intToSubParity) ∧\n    -- (5) Question 2 negative witness: `subParityProj : B ↠ ℤ` is a surjective\n    --     `ℤ`-algebra homomorphism (with section `intToSubParity`) onto the\n    --     separable `ℤ`-algebra `ℤ`, yet the pre-image `B` is NOT separable over `ℤ`.\n    (Function.Surjective subParityProj.toFun ∧\n     (∀ a : Int, subParityProj.toFun (intToSubParity.toFun a) = a) ∧\n     IsSeparable intRing intRing (compHom subParityProj intToSubParity) ∧\n     ¬ IsSeparable intRing subParityRing intToSubParity)",
+  "solution": {
+    "problem_id": "mo-275773",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241291",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:18:15.297408+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:28:17Z"
+}

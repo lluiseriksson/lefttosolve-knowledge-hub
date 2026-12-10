@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2309.13370",
+  "title": "Rayleigh-Taylor Instability in Stratified Compressible Fluids with/without the Interfacial Surface Tension",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2309.13370",
+  "module": "OMAStatements.S_arxiv_2309_13370",
+  "file": "statements/arxiv-2309.13370.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2309.13370.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is a long-standing open problem, however, whether Guo--Tice's conclusion can be rigorously verified by the (original) nonlinear equations.\n\nGuo--Tice formally established in 2011 that the Rayleigh--Taylor instability inevitably occurs within stratified compressible viscous fluids in a slab domain $\\mathbb{R}^2\\times (h_-,h_+)$, irrespecive of the presence of interfacial surface tension, where the instability solutions are non-periodic with respect to both horizontal spacial variables $x_1$ and $x_2$, by applying a so-called ''normal mode'' method and a modified variational method to the linearized (motion) equations. It is a long-standing open problem, however, whether Guo--Tice's conclusion can be rigorously verified by the (original) nonlinear equations. This challenge arises due to the failure of constructing a growing mode solution, which is non-periodic with respect to both horizontal spacial variables, to the linearized equations defined on a slab domain. In the present work, we circumvent the difficulty related to growing mode solutions by developing an alternative approximate scheme. In essence, our approach hinges on constructing the horizontally periodic growing mode solution of the linearized equations to approximate the {\\it nonlinear} Rayleigh--Taylor instability solutions, which do not exhibit horizontal …",
+  "lean": "theorem main : ∀ (M : Matrix (Fin 3) (Fin 3) ℝ), M.det ≠ 0 →\n    M.det • ((M⁻¹)ᵀ *ᵥ (Pi.single 2 1 : Fin 3 → ℝ)) =\n      (fun i => M i 0) ⨯₃ (fun i => M i 1)",
+  "solution": {
+    "problem_id": "arxiv-2309.13370",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241306",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-10T10:18:21.280185+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:28:02Z"
+}

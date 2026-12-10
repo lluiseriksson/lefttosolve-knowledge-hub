@@ -1,0 +1,36 @@
+{
+  "id": "mo-351434",
+  "title": "Fourier Mukai kernel which gives an equivalence only in one direction",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/351434",
+  "module": "OMAStatements.S_mo_351434",
+  "file": "statements/mo-351434.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-351434.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $X$ and $Y$ are two schemes and $F \\in Perf(X \\times Y)$, then we can define a functor from $Perf(X)$ to $Perf(Y)$ as the Fourier Mukai transform $\\Phi^{X \\rightarrow Y} = q_{\\ast}(F \\otimes p^{\\ast}-)$, where $p$ and $q$ are the projections from $X \\times Y$ to $X$ and $Y$ respectively. If $X$ and $Y$ are smooth we can change $Perf(-)$ to $D^b(-)$, while if choose $F$ only to be a complex with quasi coherent cohomologies we change $Perf(-)$ to $D_{qc}(-)$, the unbounded derived category of complexes with quasi coherent cohomologies. Obviously, we could exchange the role of $p$ and $q$ and get a functor from $Y$ to $X$. My question is whether the fact that $\\Phi^{X \\rightarrow Y}$ is an equivalence implies that $\\Phi^{Y \\rightarrow X}$ is an equivalence, and if it doesn’t I would like a counter example.\n\nThe reason why I believe it not might be the case that the implication holds is that there is no apparent relation between the two functors I described above, even though they share the same kernel. However, I was not able to come up with a counterexample.",
+  "lean": "theorem main :\n    (∀ (S : DualizableSpan),\n      Nonempty (Adjunction (leftAdjXY S) (phiXY S.span)) ∧\n      Nonempty (Adjunction (leftAdjYX S) (phiYX S.span)) ∧\n      (IsEquiv (phiXY S.span) ↔ IsEquiv (phiYX S.span))) ∧\n    (∀ {C D : SmallCat} (R : CatFunctor C D) (L₁ L₂ : CatFunctor D C),\n      Adjunction L₁ R → Adjunction L₂ R → Nonempty (NatIso L₁ L₂)) ∧\n    (IsEquiv (phiXY fin2SwapSpan.span) ∧\n      IsEquiv (phiYX fin2SwapSpan.span) ∧\n      (phiXY fin2SwapSpan.span).obj fin2Obj10 ≠ fin2Obj10) ∧\n    (IsEquiv (phiXY asymmetricSpan) ∧ ¬ IsEquiv (phiYX asymmetricSpan))",
+  "solution": {
+    "problem_id": "mo-351434",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241316",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T10:23:02.010503+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:27:21Z"
+}

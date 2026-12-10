@@ -1,0 +1,36 @@
+{
+  "id": "mo-344533",
+  "title": "A notion of fibration on bisimplicial sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/344533",
+  "module": "OMAStatements.S_mo_344533",
+  "file": "statements/mo-344533.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-344533.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "[I am not trained in this stuff, but have an outside research interest, so sorry if this question is standard.]\n\nI am interested in notions of fibrations, or fibrant objects, in bisimplicial sets. In particular, the following version seems fairly natural and useful for my purposes, but I can't figure out if it coincides with any of the other notions.\n\nFor simplicity I'll stick with defining fibrant objects; the generalization to fibrations should be a detail.\n\nDefinition: Let $X$ be a bisimplicial set, thought of as a simplicial object in the category of simplicial sets. So $\\operatorname{Hom}(\\Lambda^n_k, X)$ and $\\operatorname{Hom}(\\Delta^n,X)$ are naturally simplicial sets (the latter by definition, the former using some sort of diagram), and there is a natural morphism of simplicial sets $\\operatorname{Hom}(\\Delta^n,X) \\to \\operatorname{Hom}(\\Lambda^n_k, X)$ by restriction. Say $X$ is fibrant if this morphism is a Kan fibration, for all $n$ and $k$.\n\nI believe this is equivalent to the following symmetric criterion.\n\nProposition: $X$ is fibrant if and only if the following holds. Let $\\Lambda^{n,m}_{k,\\ell}$ be the bisimplicial set obtained by deleting $\\Delta^n_k …",
+  "lean": "theorem main :\n    -- (1a) Pushout-product / bi-horn characterization of bi-fibrancy\n    (∀ X : BiSSet, IsBiFibrant X ↔ HasBiHornRLP X) ∧\n    -- (1b) Symmetry under transposition of simplicial directions\n    (∀ X : BiSSet, IsBiFibrant X ↔ IsBiFibrant (transposeBiSSet X)) ∧\n    -- (2) Reedy fibrant implies bi-fibrant and vertical-levelwise Kan (bi-Reedy ⇒ bi-levelwise Kan)\n    (∀ X : BiSSet, IsReedyFibrant X → IsBiFibrant X ∧ ∀ p : Nat, IsKanComplex (vertSlice X p)) ∧\n    (∀ X : BiSSet, IsReedyFibrant X → IsReedyFibrant (transposeBiSSet X) → IsBiLevelwiseKan X) ∧\n    -- (3a) Positive witness: chaoticBiSimplex is Reedy fibrant, bi-fibrant, and bi-levelwise Kan\n    (IsReedyFibrant chaoticBiSimplex ∧\n     IsBiFibrant chaoticBiSimplex ∧\n     IsBiLevelwiseKan chaoticBiSimplex) ∧\n    -- (3b) Bi-fibrant does NOT imply levelwise Kan (or Reedy fibrant)\n    (IsBiFibrant (horizConst (stdSimplex 1)) ∧\n     ¬ IsBiLevelwiseKan (horizConst (stdSimplex 1)) ∧\n     ¬ IsReedyFibrant (horizConst (stdSimplex 1))) ∧\n    -- (3c) Bi-levelwise Kan does NOT imply bi-fibrant (or Reedy fibrant)\n    (IsBiLevelwiseKan axesUnion ∧\n     ¬ IsBiFibrant axesUnion ∧\n     ¬ IsReedyFibrant axesUnion) ∧\n    -- (3d) Bi-fibrant AND bi-levelwise Kan does NOT imply Reedy fibrant\n    (IsBiFibrant (horizConst chaoticSimplex) ∧\n     IsBiLevelwiseKan (horizConst chaoticSimplex) ∧\n     ¬ IsReedyFibrant (horizConst chaoticSimplex))",
+  "solution": {
+    "problem_id": "mo-344533",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241346",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:23:04.588147+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:28:31Z"
+}

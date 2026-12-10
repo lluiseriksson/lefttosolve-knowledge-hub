@@ -1,0 +1,36 @@
+{
+  "id": "mo-200721",
+  "title": "Goldie's Theorem for Semigroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/200721",
+  "module": "OMAStatements.S_mo_200721",
+  "file": "statements/mo-200721.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-200721.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Goldie's theorem is a theorem in noncommutative ring theory that gives a clear picture of semiprime Noetherian rings (actually a slightly broader class). Let $R$ be a semiprime Noetherian ring. The theorem shows that the set of nonzerodivisors of $R$ can all be inverted, and after you invert them you get a semisimple Artinian ring.\n\nI'm curious to what extent an analogous result holds for semigroups. The only relevant paper I found was a paper from Semigroup Forum, Goldie's Theorem for Semigroups, by Song Guangtian. Despite the title, the result seems to offer room for improvement. The analogue for simple Artinian rings in the theorem is Rees matrix semigroups (with zero), but the result requires a fussy additional condition (condition 3 in Theorem 4.11). Maybe a sharper analogue can be formulated by considering a wider class of semigroups than Rees matrix semigroups?",
+  "lean": "theorem main :\n    -- Part 1: Group inverses & Rees matrix semigroup structure\n    ((∀ (S : Semigroup) (a b c : S.Carrier),\n        IsGroupInv S a b → IsGroupInv S a c → b = c) ∧\n     (∀ (S : Semigroup) (a : S.Carrier),\n        IsGroupElem S a → IsSquareCancellable S a) ∧\n     (∀ (G : Group) (I Λ : Type) (_ : I) (_ : Λ) (P : Λ → I → Option G.Carrier),\n        IsRegularMatrix P →\n        let Q := reesMatrixSemigroup G.toSemigroup I Λ P\n        IsRegular Q.toSemigroup ∧\n        IsZeroSimple Q ∧\n        HasPrimitiveIdempotents Q ∧\n        (∀ (i : I) (g : G.Carrier) (l : Λ),\n          IsGroupElem Q.toSemigroup (some (i, g, l)) ↔ ∃ p : G.Carrier, P l i = some p) ∧\n        (∀ (i : I) (g p : G.Carrier) (l : Λ),\n          P l i = some p →\n          IsGroupInv Q.toSemigroup (some (i, g, l))\n            (some (i, G.mul (G.mul (G.inv p) (G.inv g)) (G.inv p), l))))) ∧\n    -- Part 2: Constructive Ore's Theorem (1×1 Semigroup Goldie Case)\n    (∀ (S : Semigroup) (_ : S.Carrier),\n      IsCancellative S → IsLeftOre S →\n      ∃ (G : Group) (ι : SemigroupHom S G.toSemigroup),\n        (∀ x y : S.Carrier, ι.toFun x = ι.toFun y → x = y) ∧\n        (∀ g : G.Carrier, ∃ a b : S.Carrier, g = G.mul (G.inv (ι.toFun a)) (ι.toFun b))) ∧\n    -- Part 3a: Necessary structure of left orders in regular Rees matrix semigroups (Fountain–Petrich)\n    (∀ (S : Semigroup0) (G : Group) (I Λ : Type) (P : Λ → I → Option G.Carrier)\n        (ι : Semigroup0Hom S (reesMatrixSemigroup G.toSemigroup I Λ P)),\n      IsRegularMatrix P →\n      IsLeftOrder S (reesMatrixSemigroup G.toSemigroup I Λ P) ι →\n      let Q := reesMatrixSemigroup G.toSemigroup I Λ P\n      IsStraightLeftOrder S Q ι ∧\n      IsZeroPrime S ∧\n      (∀ (i : I) (l : Λ), ∃ (s : S.Carrier) (g : G.Carrier), ι.toFun s = some (i, g, l)) ∧\n      (∀ (i : I) (l : Λ) (p : G.Carrier), P l i = some p →\n        ∀ (a b : S.Carrier) (ga gb : G.Carrier),\n          ι.toFun a = some (i, ga, l) → ι.toFun b = some (i, gb, l) →\n          ∃ (u v : S.Carrier) (gu gv : G.Carrier),\n            ι.toFun u = some (i, gu, l) ∧ ι.toFun v = some (i, gv, l) ∧\n            S.mul u a = S.mul v b) ∧\n      (∀ x : S.Carrier, x ≠ S.zero →\n        (S.mul x x ≠ S.zero ↔ IsSquareCancellable S.toSemigroup x))) ∧\n    -- Part 3b: Constructive Rees matrix order lifting theorem\n    (∀ (T : Semigroup) (_ : T.Carrier) (I Λ : Type) (P : Λ → I → Option T.Carrier),\n      IsCancellative T → IsLeftOre T → IsRegularMatrix P →\n      ∃ (G : Group) (ιT : SemigroupHom T G.toSemigroup)\n        (ι : Semigroup0Hom (reesMatrixSemigroup T I Λ P)\n          (reesMatrixSemigroup G.toSemigroup I Λ (fun l i => (P l i).map ιT.toFun))),\n        (∀ x y : T.Carrier, ιT.toFun x = ιT.toFun y → x = y) ∧\n        IsRegularMatrix (fun l i => (P l i).map ιT.toFun) ∧\n        IsStraightLeftOrder (reesMatrixSemigroup T I Λ P)\n          (reesMatrixSemigroup G.toSemigroup I Λ (fun l i => (P l i).map ιT.toFun)) ι) ∧\n    -- Part 4a: Cancellative 0-prime semigroup failing left-Ore, with no left-order into any M⁰(G; I, ",
+  "solution": {
+    "problem_id": "mo-200721",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241297",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T10:18:18.486311+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:27:23Z"
+}

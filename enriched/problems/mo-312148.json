@@ -1,0 +1,37 @@
+{
+  "id": "mo-312148",
+  "title": "What is the category of algebras for the finitely supported measures monad?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/312148",
+  "module": "OMAStatements.S_mo_312148",
+  "file": "statements/mo-312148.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-312148.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this post, I was introduced to the monad of finitely supported measures. \n\n$HX$ is the set of finitely supported measures on $X$, with monad structure defined as for the Giry monad.\n\nI have three questions. This monad, $H$, is presented on Set in the post, but I am wondering if the category of groupoids supports this monad? What is the category of factorizations of this monad on Set and what is the category of factorizations of this monad on the category of groupoids? A factorization of a monad $M$ on category $C$ is a category $D$, and an adjunction $U,V$ between $C$ and $D$ that generates the monad $M$. What is the Eilenberg-Moore category for this monad on the category of groupoids?",
+  "lean": "theorem main :\n    -- (1) Eilenberg-Moore category of H_R on Set is strictly isomorphic to CommSemimod_R\n    (∀ R : CommSemiring.{0},\n      ∃ (H_set : CatMonad.{1, 0}\n          { Obj := Type 0\n            Hom := fun X Y => X → Y\n            id := fun _ x => x\n            comp := fun g f x => g (f x)\n            comp_id_left := fun _ => rfl\n            comp_id_right := fun _ => rfl\n            comp_assoc := fun _ _ _ => rfl }),\n        (∀ X, H_set.T.onObj X = FinSuppMeas R X) ∧\n        (∃ eObj : EMAlgebra H_set ≃ CommSemimodule.{0} R,\n          ∀ A B : EMAlgebra H_set,\n            Nonempty (EMHom A B ≃ SemimodHom (eObj A) (eObj B)))) ∧\n    -- (2) Category of factorizations of any monad M: Kleisli is initial & Eilenberg-Moore is terminal\n    (∀ (C : SmallCat.{max u v, v}) (M : CatMonad C),\n      ∃ (Kl EM : MonadFactorization M),\n        (∀ E : MonadFactorization M,\n          ∃ L : FactorizationMor Kl E,\n            ∀ L' : FactorizationMor Kl E,\n              (∀ X, L.K.onObj X = L'.K.onObj X) ∧\n              (∀ {X Y} (f : Kl.D.Hom (Kl.F.onObj X) (Kl.F.onObj Y)),\n                castHom E.D (L.comm_F_obj X) (L.comm_F_obj Y) (L.K.onHom f) =\n                castHom E.D (L'.comm_F_obj X) (L'.comm_F_obj Y) (L'.K.onHom f))) ∧\n        (∀ E : MonadFactorization M,\n          ∃ K : FactorizationMor E EM,\n            ∀ K' : FactorizationMor E EM,\n              (∀ Y, K.K.onObj Y = K'.K.onObj Y))) ∧\n    -- (3) Groupoids support the lifted finitely supported measures monad via SemimodGpd_R\n    (∀ R : CommSemiring.{0},\n      ∃ (F : SmallGroupoid.{0} → SemimodGpd.{0} R)\n        (etaG : ∀ G, GpdFunctor G (forgetSemimodGpd (F G))),\n        (∀ G, (F G).Ob.Carrier = FinSuppMeas R G.Obj) ∧\n        (∀ (G : SmallGroupoid.{0}) (M : SemimodGpd.{0} R)\n            (Φ : GpdFunctor G (forgetSemimodGpd M)),\n          ∃! Ψ : SemimodGpdHom (F G) M,\n            (∀ x, Ψ.onObj.toFun ((etaG G).onObj x) = Φ.onObj x) ∧\n            (∀ f, Ψ.onMor.toFun ((etaG G).onMor f) = Φ.onMor f))) ∧\n    -- (4) Eilenberg-Moore category of the lifted monad on Gpd is strictly isomorphic to SemimodGpd_R\n    (∀ R : CommSemiring.{0},\n      ∃ (H_gpd : CatMonad.{1, 0}\n          { Obj := SmallGroupoid.{0}\n            Hom := GpdFunctor.{0}\n            id := fun G => ⟨id, id, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ _ _ => rfl⟩\n            comp := fun Ψ Φ =>\n              ⟨fun x => Ψ.onObj (Φ.onObj x),\n               fun f => Ψ.onMor (Φ.onMor f),\n               fun f => by rw [Ψ.map_src, Φ.map_src],\n               fun f => by rw [Ψ.map_tgt, Φ.map_tgt],\n               fun x => by rw [Φ.map_id, Ψ.map_id],\n               fun f => by rw [Φ.map_inv, Ψ.map_inv],\n               fun g f h => by rw [Φ.map_comp, Ψ.map_comp]⟩\n            comp_id_left := fun _ => rfl\n            comp_id_right := fun _ => rfl\n            comp_assoc := fun _ _ _ => rfl }),\n        (∀ G, (H_gpd.T.onObj G).Obj = FinSuppMeas R G.Obj) ∧\n        (∃ eObj : EMAlgebra H_gpd ≃ SemimodGpd.{0} R,\n          ∀ A B : EMAlgebra H_gpd,\n",
+  "solution": {
+    "problem_id": "mo-312148",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241334",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T10:23:03.026715+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:28:33Z"
+}

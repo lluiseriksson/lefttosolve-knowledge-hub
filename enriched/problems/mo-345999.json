@@ -1,0 +1,36 @@
+{
+  "id": "mo-345999",
+  "title": "What is a well-pointed bicategory?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/345999",
+  "module": "OMAStatements.S_mo_345999",
+  "file": "statements/mo-345999.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345999.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was wondering if there was a definition for what it means for a bicategory $B$ with a terminal element $1$ (i.e. for any object $b$, the category $B(b,1)$ is equivalent to the terminal category with one object and one morphism) to be well-pointed?",
+  "lean": "theorem main :\n    -- 1. Whiskering characterization of local faithfulness (Hazratpour Def. 1.5.8)\n    (∀ (B : Bicat.{u, v, w}) (t : Biterminal B),\n      IsLocallyFaithful B t ↔\n        ∀ {x y : B.Obj} {f g : B.Hom x y} (α β : B.TwoCell f g),\n          (∀ p : B.Hom t.term x, B.hcomp2 α (B.id2 p) = B.hcomp2 β (B.id2 p)) → α = β) ∧\n    -- 2. Strong well-pointedness implies local faithfulness, local conservativity, and 1-cell well-pointedness\n    (∀ (B : Bicat.{u, v, w}) (t : Biterminal B),\n      IsStronglyWellPointed B t →\n        IsLocallyFaithful B t ∧ IsLocallyConservative B t ∧ IsOneCellWellPointed B t) ∧\n    -- 3. Exact 1-categorical reduction on locally discrete bicategories\n    (∀ (C : SmallCat.{u, v}) (t : HasTerminal C),\n      IsLocallyFaithful (DiscBicat C) (DiscBiterminal C t) ∧\n      (IsOneCellWellPointed (DiscBicat C) (DiscBiterminal C t) ↔ IsOneCatWellPointed C t) ∧\n      (IsStronglyWellPointed (DiscBicat C) (DiscBiterminal C t) ↔ IsOneCatWellPointed C t)) ∧\n    -- 4. Canonical positive witness: `Cat` is strongly well-pointed (Hazratpour Prop. 1.5.7)\n    (∃ t : Biterminal CatBicat, IsStronglyWellPointed CatBicat t) ∧\n    -- 5. Strict separation witness A: locally faithful & conservative, but neither 1-cell nor strongly well-pointed\n    (∃ (B : Bicat.{0, 0, 0}) (t : Biterminal B),\n      IsLocallyFaithful B t ∧ IsLocallyConservative B t ∧\n      ¬ IsOneCellWellPointed B t ∧ ¬ IsStronglyWellPointed B t) ∧\n    -- 6. Strict separation witness B: fails even local faithfulness\n    (∃ (B : Bicat.{0, 0, 0}) (t : Biterminal B),\n      ¬ IsLocallyFaithful B t ∧ ¬ IsStronglyWellPointed B t)",
+  "solution": {
+    "problem_id": "mo-345999",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241318",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T10:23:07.364576+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:28:25Z"
+}

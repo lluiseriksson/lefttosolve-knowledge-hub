@@ -1,0 +1,36 @@
+{
+  "id": "mo-282187",
+  "title": "Restriction of scalars in fibered linear categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/282187",
+  "module": "OMAStatements.S_mo_282187",
+  "file": "statements/mo-282187.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282187.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a fibered linear category over $(Fields/k)^{op}$. This means that for every field extension $K/k$, we have a $K$-linear category $X(K)$ of objects \"defined over $K$\", whose homomorphisms form finite dimensional vector spaces, and that we may \"extend scalars\", i.e. for every field extension $L/K$ and every object $M\\in X(K)$, we have some $M_L$ satisfying a pullback axiom.\n\nFor example, fix a finite dimensional algebra $A$ over $k$, then $X(K)$ might be the category of finite dimensional representations of $A\\otimes_kK$ and pullback is given by tensor product.\n\nIn all the examples I am interested in, there is this additional property: if an extension $L/K$ is finite and $M\\in X(L)$, I can pushforward $M$ to an object of $X(K)$. \n\nOf course this does not follow from the axioms, consider for example the category of representations of modules of some fixed rank.\n\nIs this condition axiomatized in some way? Or are there any other assumptions on the categories $X(K)$ (e.g. abelian?) that might imply it?",
+  "lean": "theorem main :\n    -- 1. Canonical uniqueness of right pushforward up to natural isomorphism\n    (∀ (B : SmallCat.{u, v}) (X : FiberedCat.{u, v, u', v'} B)\n       {K L : B.Obj} (u : B.Hom K L)\n       (R₁ R₂ : CatFunctor (X.fiber L) (X.fiber K)),\n      Nonempty (Adjunction (X.pullback u) R₁) →\n      Nonempty (Adjunction (X.pullback u) R₂) →\n      Nonempty (NatIso R₁ R₂)) ∧\n    -- 2. Pseudofunctoriality of right pushforward along finite morphisms\n    (∀ (B : SmallCat.{u, v}) (X : FiberedCat.{u, v, u', v'} B) (F : MorphClass B),\n      HasRightPushforward X F →\n      (∀ (K : B.Obj) (R_id : CatFunctor (X.fiber K) (X.fiber K)),\n        Nonempty (Adjunction (X.pullback (B.id K)) R_id) →\n        Nonempty (NatIso R_id (CatFunctor.id (X.fiber K)))) ∧\n      (∀ {K L M : B.Obj} (v : B.Hom L M) (u : B.Hom K L)\n         (R_u : CatFunctor (X.fiber L) (X.fiber K))\n         (R_v : CatFunctor (X.fiber M) (X.fiber L))\n         (R_vu : CatFunctor (X.fiber M) (X.fiber K)),\n        Nonempty (Adjunction (X.pullback u) R_u) →\n        Nonempty (Adjunction (X.pullback v) R_v) →\n        Nonempty (Adjunction (X.pullback (B.comp v u)) R_vu) →\n        Nonempty (NatIso R_vu (CatFunctor.comp R_u R_v)))) ∧\n    -- 3. Any right pushforward automatically preserves zero objects (when C has a zero object) and binary products\n    (∀ (C : SmallCat.{u, v}) (D : SmallCat.{u', v'})\n       (L : CatFunctor C D) (R : CatFunctor D C),\n      Nonempty (Adjunction L R) →\n      (HasZeroObj C → PreservesZeroObj R) ∧ PreservesBinaryProducts R) ∧\n    -- 4. Positive witness: modules over a degree-2 extension admit both right and left pushforward\n    (∃ (B : SmallCat.{0, 0}) (F : MorphClass B) (X : FiberedCat.{0, 0, 1, 0} B),\n      (∃ (K L : B.Obj) (u : B.Hom K L), K ≠ L ∧ F.mem u) ∧\n      (∀ b : B.Obj, HasExactZeroLimits (X.fiber b)) ∧\n      HasRightPushforward X F ∧ HasLeftPushforward X F) ∧\n    -- 5. Counterexample 1 (prompt's fixed-rank modules): fails right pushforward\n    (∃ (B : SmallCat.{0, 0}) (F : MorphClass B) (X : FiberedCat.{0, 0, 0, 0} B),\n      (∃ (K L : B.Obj) (u : B.Hom K L), K ≠ L ∧ F.mem u) ∧\n      ¬ HasRightPushforward X F) ∧\n    -- 6. Counterexample 2: even exact zero-limit / abelian fibers and exact pullbacks do NOT imply pushforward\n    (∃ (B : SmallCat.{0, 0}) (F : MorphClass B) (X : FiberedCat.{0, 0, 1, 0} B),\n      (∃ (K L : B.Obj) (u : B.Hom K L), K ≠ L ∧ F.mem u) ∧\n      (∀ b : B.Obj, HasExactZeroLimits (X.fiber b)) ∧\n      (∀ {K L : B.Obj} (u : B.Hom K L),\n        PreservesZeroObj (X.pullback u) ∧\n        PreservesBinaryProducts (X.pullback u) ∧\n        PreservesKernels (X.pullback u)) ∧\n      ¬ HasRightPushforward X F ∧ ¬ HasLeftPushforward X F)",
+  "solution": {
+    "problem_id": "mo-282187",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241324",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T10:23:05.146054+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T10:27:49Z"
+}
