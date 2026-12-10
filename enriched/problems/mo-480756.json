@@ -1,0 +1,36 @@
+{
+  "id": "mo-480756",
+  "title": "Joyal's Cartesian squares",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/480756",
+  "module": "OMAStatements.S_mo_480756",
+  "file": "statements/mo-480756.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480756.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking at Joyal's definition of cartesian squares Defn 1.1, Is this the same as saying that a commutative square is cartesian iff the induced arrows on the fibers are equivalences?",
+  "lean": "theorem main :\n    (∀ (C : Type u) [Category.{v} C] (A B D E : C)\n      (p : A ⟶ B) (q : A ⟶ D) (f : B ⟶ E) (g : D ⟶ E) (w : CommSq p q f g),\n      IsPullback p q f g ↔ ∀ (T : C) (b : T ⟶ D), Function.Bijective (fiberMap w b)) ∧\n    ∃ w : CommSq refineTopology refineTopology (𝟙 indiscreteBool) (𝟙 indiscreteBool),\n      (∀ (b : TopCat.of PUnit ⟶ indiscreteBool), Function.Bijective (fiberMap w b)) ∧\n      ¬ IsPullback refineTopology refineTopology (𝟙 indiscreteBool) (𝟙 indiscreteBool)",
+  "solution": {
+    "problem_id": "mo-480756",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243079",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:40:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:47:58Z"
+}

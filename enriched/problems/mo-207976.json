@@ -1,0 +1,36 @@
+{
+  "id": "mo-207976",
+  "title": "Contractibility of regular CW sphere minus open star",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/207976",
+  "module": "OMAStatements.S_mo_207976",
+  "file": "statements/mo-207976.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-207976.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be any regular CW decomposition of (a space homeomorphic to) the $n$-sphere, and consider a cell $\\sigma$ of dimension $d \\in \\{0,\\ldots,n\\}$. Let $S'$ be the regular CW complex which remains after the open star of $\\sigma$ is removed (that is, we remove the interior of $\\sigma$ along with interiors of all cells $\\tau$, if any, which contain the closure of $\\sigma$ in their boundary).\n\nI'd like to be able to make the following claim as a small part of a proof I'm writing:\n\n $S'$ is contractible.\n\nIs this true? It certainly seems reasonable, and I could see a straightforward proof in the case where $S$ is a finite triangulation. If $S$ has only finitely many cells to begin with, I could obtain a triangulation by barycentric subdivision and then the desired statement holds. I'd really like to avoid that, but I worry about pathological examples like the Alexander horned sphere, etc.\n\nSo if I can't make the claim above, are there reasonable hypotheses to impose on $S$ (like: only finitely many cells allowed) which will make my desired claim true?\n\nEdit of course there are only finitely many cells, see Mincong Zeng's comment. But do we need anything stronger in case the claim …",
+  "lean": "theorem main :\n    ∀ {X : Type*} [TopologicalSpace X] (n : ℕ) [CWComplex (univ : Set X)],\n    Nonempty (X ≃ₜ ↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)) →\n    IsRegular (C := (univ : Set X)) →\n    ∀ (d : ℕ), d ≤ n → ∀ (σ : cell (univ : Set X) d),\n    ContractibleSpace ↥((openStar d σ)ᶜ)",
+  "solution": {
+    "problem_id": "mo-207976",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243085",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T14:40:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:48:07Z"
+}

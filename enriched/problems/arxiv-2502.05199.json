@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2502.05199",
+  "title": "Advancing Geometry with AI: Multi-agent Generation of Polytopes",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2502.05199",
+  "module": "OMAStatements.S_arxiv_2502_05199",
+  "file": "statements/arxiv-2502.05199.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2502.05199.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Our main focus was the Hirsch Conjecture, which had remained an open problem for over 50 years.\n\nPolytopes are one of the most primitive concepts underlying geometry. Discovery and study of polytopes with complex structures provides a means of advancing scientific knowledge. Construction of polytopes with specific extremal structure is very difficult and time-consuming. Having an automated tool for the generation of such extremal examples is therefore of great value. We present an Artificial Intelligence system capable of generating novel polytopes with very high complexity, whose abilities we demonstrate in three different and challenging scenarios: the Hirsch Conjecture, the k-neighbourly problem and the longest monotone paths problem. For each of these three problems the system was able to generate novel examples, which match or surpass the best previously known bounds. Our main focus was the Hirsch Conjecture, which had remained an open problem for over 50 years. The highly parallel A.I. system presented in this paper was able to generate millions of examples, with many of them surpassing best known previous results and possessing properties not present in the earlier human-constructed examples. For comparison, it took leading human experts over 50 years to handcraft the first example of a polytope exceeding the bound …",
+  "lean": "theorem main :\n    ∀ (d n : ℕ) (P : Set (Point d)),\n      (∃ V : Finset (Point d), V.Nonempty ∧ P = convexHull ℝ (V : Set (Point d))) →\n      affineSpan ℝ P = ⊤ →\n      (Facets P).ncard = n →\n      (vertexGraph P).ediam ≤ (↑(n - d) : ℕ∞)",
+  "solution": {
+    "problem_id": "arxiv-2502.05199",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243029",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T14:31:35.416466+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:47:51Z"
+}

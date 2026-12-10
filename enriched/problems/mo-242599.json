@@ -1,0 +1,36 @@
+{
+  "id": "mo-242599",
+  "title": "Products of strictly singular operators on $L_{p}[0,1]$ or on $C[0,1]$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/242599",
+  "module": "OMAStatements.S_mo_242599",
+  "file": "statements/mo-242599.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-242599.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In 1970, V.D. Milman (Operators of class $C_{0}$ and $C^{*}_{0}$, Teor. Funkc. Funkc. Anal. Ih Priloz. 10(1970),15-26) proved that the product of two strictly singular operators on $L_{p}[0,1](1\\leq p<\\infty)$ or on $C[0,1]$ is compact. But, this fundamental paper is written in Russian and could not be downloaded. Who could give a detailed proof of this result? Thank you!",
+  "lean": "theorem main :\n    ∀ (𝕜 : Type) [RCLike 𝕜],\n      (∀ (p : ℝ≥0∞) [Fact (1 ≤ p)], p < ⊤ →\n        CompactProducts 𝕜 (Lp 𝕜 p (volume.restrict unitInterval))) ∧\n      CompactProducts 𝕜 C(unitInterval, 𝕜)",
+  "solution": {
+    "problem_id": "mo-242599",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243074",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T14:35:51.772269+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:47:28Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a353063",
+  "title": "A353063: Irregular triangle T(n,k) read by rows: Coefficients for the ordinary generating function of A014682^n as sum of partial fractions",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A353063",
+  "module": "OMAStatements.S_oeis_a353063",
+  "file": "statements/oeis-a353063.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a353063.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Collatz conjecture is true if for each k < 2^n-1, |T(n, 2^n-1 + k)| - (|T(n, k)| + 1)/2 reaches a value of <= 2 for some n big enough.",
+  "lean": "theorem main :\n    (∀ m : ℕ, ∃ first second, IsRow m first second) ∧\n    (∀ (m : ℕ) (first second : ℕ → ℤ), IsRow m first second →\n      ∀ k : ℕ, 0 < k → k < 2 ^ m → pairedValue first second k = (orbit m k : ℚ)) ∧\n    ((∀ k : ℕ, 0 < k →\n      ∃ (m : ℕ) (first second : ℕ → ℤ),\n        IsRow m first second ∧ k < 2 ^ m ∧ pairedValue first second k ≤ 2) →\n      ∀ k : ℕ, 0 < k → ∃ m : ℕ, orbit m k = 1)",
+  "solution": {
+    "problem_id": "oeis-a353063",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243156",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T14:44:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:47:41Z"
+}

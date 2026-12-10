@@ -1,0 +1,37 @@
+{
+  "id": "mo-272965",
+  "title": "maximal tensor product commutes with inductive limits",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/272965",
+  "module": "OMAStatements.S_mo_272965",
+  "file": "statements/mo-272965.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272965.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(A_n, \\phi_n)$ be an inductive system of $C^*$ algebras and let $B$ be an arbitary $C^*$ algebra.\n\nI want to prove $(\\varinjlim A_n)\\otimes_{max} B \\cong \\varinjlim (A_n \\otimes_{max} B)$. \n This should be a well known fact (for $C^*$-algebraists), however I can't find a proof in the literature, but there are similar questions:\nSee here (1) When do tensor products of C*-algebras commute with colimits? or here (2) https://math.stackexchange.com/questions/1972645/tensor-product-commutes-with-direct-limits. The proof is nearly the same as in (2), except the proof that $\\lambda$ as in (2) is injective and here injectivity of $\\phi_n$ is not required.\n\nHowever, using the notations as in (2), I need help to verify that $\\lambda$ is injective. Injectivity of $\\lambda$ follows if you can check that $\\ker(\\varphi^n\\otimes_{max} \\mathrm{id}_B)=\\overline{\\bigcup\\limits_{j>i}\\ker(\\varphi_{j,i}\\otimes_{max} \\mathrm{id}_B)}$, and the last claim follwos from $\\ker(\\varphi^n\\otimes_{max} \\mathrm{id}_B)=\\ker(\\varphi^n)\\otimes_{max} B$ (see (1)). However, how to prove $$\\ker(\\varphi^n\\otimes_{max} \\mathrm{id}_B)=\\ker(\\varphi^n)\\otimes_{max} B$$ in this general case, if it's true? It seems that …",
+  "lean": "theorem main : ∀ {A T : ℕ → Type u} {B L U V : Type u}\n    [∀ n, NonUnitalCStarAlgebra (A n)] [∀ n, NonUnitalCStarAlgebra (T n)]\n    [NonUnitalCStarAlgebra B] [NonUnitalCStarAlgebra L]\n    [NonUnitalCStarAlgebra U] [NonUnitalCStarAlgebra V]\n    (φ : ∀ n, A n →⋆ₙₐ[ℂ] A (n + 1)) (ι : ∀ n, A n →⋆ₙₐ[ℂ] L)\n    (hL : IsInductiveLimit φ ι)\n    (stageTensor : ∀ n, MaxTensorProduct (A n) B (T n))\n    (limitTensor : MaxTensorProduct L B U)\n    (ψ : ∀ n, T n →⋆ₙₐ[ℂ] T (n + 1))\n    (hψ : ∀ n a b, ψ n ((stageTensor n).includeTensor (a ⊗ₜ[ℂ] b)) =\n      (stageTensor (n + 1)).includeTensor (φ n a ⊗ₜ[ℂ] b))\n    (κ : ∀ n, T n →⋆ₙₐ[ℂ] V) (hV : IsInductiveLimit ψ κ)\n    (comparison : V →⋆ₙₐ[ℂ] U)\n    (hComparison : ∀ n a b, comparison (κ n ((stageTensor n).includeTensor (a ⊗ₜ[ℂ] b))) =\n      limitTensor.includeTensor (ι n a ⊗ₜ[ℂ] b)),\n    Function.Injective comparison",
+  "solution": {
+    "problem_id": "mo-272965",
+    "handle": "LeGenAI",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243078",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T14:40:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:47:13Z"
+}

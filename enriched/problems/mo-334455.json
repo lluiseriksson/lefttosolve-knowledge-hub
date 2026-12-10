@@ -1,0 +1,36 @@
+{
+  "id": "mo-334455",
+  "title": "Vanishing of Chow groups in high codimension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/334455",
+  "module": "OMAStatements.S_mo_334455",
+  "file": "statements/mo-334455.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334455.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth affine variety of dimension $n>2$ over $\\mathbb{C}$. From the examples I have seen (admittedly very little) it seems to me that these varieties don't have torsion classes a little bit after degree $\\frac{n+1}{2}$, where grading is by codimension.\n\n$\\mathbf{Question}_i$:For $i>\\frac{n+1}{2}$ is is true that $CH^{i}(X)_{torsion}=0$.\n\nNote that the answer is affirmative if $i=n$ since by a theorem of Bloch (see \"Torsion algebraic cycles and a theorem of Roitman\" ) $CH^n(X)[l]$ is isomorphic to $H^{2n-1}_{et}(X,\\mathbb{Q}_l/ \\mathbb{Z}_l[n])$ and etale cohomology groups of affine scheme over $\\mathbb{C}$ (with torsion coefficient) vanishes after degree $n$. \n\nI don't know the answer even in the case $i=n-1$. If someone knows an example where this fails please do tell. If this is hard I would be grateful if one could point me to the right literature where these kind of questions are studied.",
+  "lean": "theorem main : ∀ (R : Type*) [CommRing R] [IsDomain R] [Algebra ℂ R] [Algebra.Smooth ℂ R]\n    (n i : ℕ), ringKrullDim R = n → 2 < n → n + 1 < 2 * i →\n    ∀ (z : ChowGroup R i) (m : ℕ), 0 < m → m • z = 0 → z = 0",
+  "solution": {
+    "problem_id": "mo-334455",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243019",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:31:36.389551+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:47:19Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-279663",
+  "title": "stable (?) model category of simplicial monoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/279663",
+  "module": "OMAStatements.S_mo_279663",
+  "file": "statements/mo-279663.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-279663.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $\\mathcal{C}$ is the category of commutative unitary monoids, one can endow the category of simplicial objects in $\\mathcal{C}$, $s\\mathcal{C}$, with the structure of a cofibrantly generated model category, in which fibrations are those maps inducing fibrations of the underlying simplicial sets (on the other hand, weak equivalences are possibly not precisely those maps inducing weak equivalences on underlying simplicial sets, as commutative monoids are not always Kan fibrant).\n\nIs the homotopy category $\\text{Ho} \\mathcal({C})$ triangulated?\n\nPerhaps it is pre-triangulated, at best, but the suspension functor is not necessarily an equivalence?",
+  "lean": "theorem main : Nonempty (Triangulation Ho.{u})",
+  "solution": {
+    "problem_id": "mo-279663",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242997",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:31:38.395403+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:47:32Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-13538",
+  "title": "Hausdorff measure question",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/13538",
+  "module": "OMAStatements.S_mo_13538",
+  "file": "statements/mo-13538.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-13538.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Say we have some compact metrisable topological space $X$ with a measure $\\mu$ defined on the Borel sets of $X$. Then is there some way to determine whether $\\mu$ is the Hausdorff measure associated to some metric $d$ compatible with the topology of $X$? And if so, is there some process to recover a metric from the measure? I'd imagine that there would have to be some conditions placed on the space $X$, eg. that it's connected, and it might even be necessary to assume that it's some nice space such as a manifold, with a \"gauge\" metric $d_{0}$ relative to whose Hausdorff measure $\\mu$ is absolutely continuous, but I'd like to ask the question in the greatest generality possible, in the hope that there is an answer out there.",
+  "lean": "theorem main :\n    (∀ (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologicalSpace.MetrizableSpace X]\n      [MeasurableSpace X] [BorelSpace X] (μ : MeasureTheory.Measure X)\n      [MeasureTheory.IsFiniteMeasure μ],\n      (∃ s : ℝ, 0 < s ∧ IsCompatibleHausdorffMeasure s μ) ↔\n        (smallInductiveDimension X < ⊤ ∧ MeasureTheory.NullSingletonClass μ)) ∧\n    (∀ (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologicalSpace.MetrizableSpace X]\n      [MeasurableSpace X] [BorelSpace X] (μ : MeasureTheory.Measure X)\n      [MeasureTheory.IsFiniteMeasure μ],\n      (∃ s : ℝ, 0 ≤ s ∧ IsCompatibleHausdorffMeasure s μ) ↔\n        ((smallInductiveDimension X < ⊤ ∧ MeasureTheory.NullSingletonClass μ) ∨\n          μ = MeasureTheory.Measure.count)) ∧\n    (∀ (X : Type u) [t : TopologicalSpace X] [CompactSpace X] [TopologicalSpace.MetrizableSpace X]\n      [Nontrivial X] [MeasurableSpace X] [hb : BorelSpace X]\n      (s : ℝ) (μ : MeasureTheory.Measure X) (m : MetricSpace X)\n      (hm : m.toUniformSpace.toTopologicalSpace = t),\n      0 ≤ s →\n      @MeasureTheory.Measure.hausdorffMeasure X m.toEMetricSpace _ (hm.symm ▸ hb) s = μ →\n      ∃ (m' : MetricSpace X) (hm' : m'.toUniformSpace.toTopologicalSpace = t),\n        (∃ x y : X, @dist X m.toDist x y ≠ @dist X m'.toDist x y) ∧\n        @MeasureTheory.Measure.hausdorffMeasure X m'.toEMetricSpace _ (hm'.symm ▸ hb) s = μ)",
+  "solution": {
+    "problem_id": "mo-13538",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243101",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T14:40:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:48:10Z"
+}

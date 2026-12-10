@@ -1,0 +1,37 @@
+{
+  "id": "mo-225395",
+  "title": "Existence or construction of a sequence of orthogonal matrices with three properties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/225395",
+  "module": "OMAStatements.S_mo_225395",
+  "file": "statements/mo-225395.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-225395.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a problem that I encountered during my research, and I have spent a good amount of time on it without success. So I am reaching out for help ....\nAny pointers or suggestions are appreicated!\n\nThe problem: \nLet $m\\geq8$ be an even integer and $\\varepsilon,\\alpha\\in\\left( 0,1\\right)\n$ be two fixed constants. For each $m$ large enough, construct or an orthogonal matrix $\\mathbf{T}_{m}=\\left( \\gamma_{ij}\\right)\n$ such that\n\n• Each $\\gamma_{ij} \\neq 0$ for $1 \\leq i \\leq j \\leq m$; \n\n• The following inequality holds\n$$\n1 -\\varepsilon \\geq \\min_{\\left[ \\alpha m\\right] +1\\leq i\\leq m}\\sum_{j=\\left[ \\alpha m\\right]\n+1}^{m}\\gamma_{ij}^{2}\\geq\\varepsilon,\n$$\nwhere $\\left[ x\\right] $ denotes the integer part of $x\\in\\mathbb{R}$. \n\n• Put the last $m-[\\alpha m]$ columns (by keeping the order of the column indices) of $\\mathbf{T}_{m}$ into a matrix $\\mathbf{R}$. Then, for the matrix $\\mathbf{R}$ and a constant $\\beta \\in (0,\\alpha)$, pick a submatrix $\\mathbf{G}$ of size $[\\beta m] \\times (m-[\\alpha m])$ from the first $[\\alpha m]$ rows of $\\mathbf{R}$. Also pick a submatrix of $\\mathbf{H}$ of size $[\\beta m] \\times (m-[\\alpha m])$ from the last $m-[\\alpha m]$ rows of $\\mathbf{R}$. …",
+  "lean": "theorem main :\n    ∀ ε α : ℝ, ε ∈ Set.Ioo 0 1 → α ∈ Set.Ioo 0 1 →\n      ∃ N : ℕ, ∀ m : ℕ, N ≤ m → 8 ≤ m → Even m →\n        ∃ T : Matrix (Fin m) (Fin m) ℝ,\n          T.transpose * T = 1 ∧\n          (∀ i j : Fin m, i ≤ j → T i j ≠ 0) ∧\n          (let k := ⌊α * (m : ℝ)⌋₊\n           (∃ i : Fin m, k ≤ i.val ∧ ε ≤ tailNormSq T k i ∧\n              tailNormSq T k i ≤ 1 - ε ∧\n              (∀ r : Fin m, k ≤ r.val → tailNormSq T k i ≤ tailNormSq T k r)) ∧\n            tailRowsDistinct T k α)",
+  "solution": {
+    "problem_id": "mo-225395",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243042",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T14:35:46.938004+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:48:15Z"
+}

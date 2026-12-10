@@ -1,0 +1,37 @@
+{
+  "id": "mo-294369",
+  "title": "Measuring the non-commutativity of the codifferential and pullbacks",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/294369",
+  "module": "OMAStatements.S_mo_294369",
+  "file": "statements/mo-294369.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-294369.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\id}{\\operatorname{Id}}$\n$\\newcommand{\\TM}{\\operatorname{TM}}$\n$\\newcommand{\\Hom}{\\operatorname{Hom}}$\n$\\newcommand{\\M}{\\mathcal{M}}$\n$\\newcommand{\\R}{\\mathbb{R}}$\n$\\newcommand{\\N}{\\mathcal{N}}$\n$\\newcommand{\\tr}{\\operatorname{tr}}$\n$\\newcommand{\\TM}{\\operatorname{T\\M}}$\n$\\newcommand{\\TN}{\\operatorname{T\\N}}$\n$\\newcommand{\\TstarM}{T^*\\M}$\n\nLet $\\M,\\N$ be $d$-dimensional oriented Riemannian manifolds. Let $f:\\M \\to \\N$ be smooth, and let $\\delta=d^*$ be the adjoint of the exterior derivative. \n\nLet $1 \\le k \\le d$. Consider the following two properties $f$ can have:\n\n• $\\delta^{\\N} \\omega=0 \\Rightarrow \\delta^{\\M}(f^*\\omega)=0$ for every $k$-form $ \\omega \\in \\Omega^k(\\N)$.\n\n$\\,\\,\\,\\,$ 2.$\\,\\delta_{\\nabla^{\\Lambda_k(f^*{\\TN})}} (\\bigwedge^k df)=0$.\n\n Question: Does property 1 implies property 2?\n\nHere $df \\in \\Omega^1(\\M,f^*{\\TN})$, and $\\bigwedge^k df\\in \\Omega^k\\big(\\M,\\Lambda_k(f^*{\\TN})\\big)$ is the induced map. $\\delta_{\\nabla^{\\Lambda_k(f^*{\\TN})}} $ is the adjoint of $d_{\\nabla^{\\Lambda_k(f^*{\\TN})}}$. (where $\\nabla^{\\Lambda_k(f^*{\\TN})}$ is the induced connection on $\\Lambda_k(f^*{\\TN})$ by the Levi-Civita connection on $\\N$).\n\nNote that for one-forms ($k=1$), …",
+  "lean": "theorem main :\n    ∀ [T2Space M] [SecondCountableTopology M] [T2Space N] [SecondCountableTopology N]\n    (_orientationM : OrientationForm d M) (_orientationN : OrientationForm d N)\n    (gM : Metric d M) (gN : Metric d N) (f : M → N)\n    (_hf : ContMDiff 𝓘(ℝ, Coordinates d) 𝓘(ℝ, Coordinates d) ∞ f)\n    (_hk : r + 1 ≤ d),\n    (∀ form : Form d (r + 1) N, IsSmoothForm form → IsCoclosed gN form →\n      IsCoclosed gM (pullback f form)) →\n    ExteriorDifferentialIsCoclosed gM gN f r",
+  "solution": {
+    "problem_id": "mo-294369",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243025",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T14:31:37.151631+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:47:36Z"
+}

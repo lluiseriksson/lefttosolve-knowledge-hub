@@ -1,0 +1,36 @@
+{
+  "id": "mo-489897",
+  "title": "Is the sum of saturated subsheaves also saturated?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/489897",
+  "module": "OMAStatements.S_mo_489897",
+  "file": "statements/mo-489897.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489897.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{E}$ be a torsion free coherent sheaf on $\\mathbb{P}_2$. Then sub-sheaves\n$\\mathcal{E}_1$ and $\\mathcal{E}_2$ of $\\mathcal{E}$ are saturated if $\\mathcal{E}/\\mathcal{E}_i$ are torsion free for $i=1,2$. Then is $\\mathcal{E}_1+\\mathcal{E}_2$ also saturated ie $\\frac{\\mathcal{E}}{\\mathcal{E}_1+\\mathcal{E}_2}$ is torsion free? (we take $\\mathcal{E}_i$ to be torsion free themselves for $i=1,2$.)\n\nIn further assumption if we are given $\\mathcal{E}_1\\cap \\mathcal{E}_2 = 0$ then does it play a roll in the saturation of $\\mathcal{E}_1+\\mathcal{E}_2 \\simeq \\mathcal{E}_1 \\oplus \\mathcal{E}_2$?\n\nI came across a similar claim in the following ref pg-39.",
+  "lean": "theorem main :\n    (∀ i : Fin 3, let U := graph (0 : Chart i); let V := graph (sectionCoeff i)\n      Saturated U ∧ Saturated V ∧ U ⊓ V = ⊥) ∧\n    ¬Saturated (graph (0 : Chart 1) ⊔ graph (sectionCoeff 1))",
+  "solution": {
+    "problem_id": "mo-489897",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243088",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:40:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:47:54Z"
+}

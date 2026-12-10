@@ -1,0 +1,36 @@
+{
+  "id": "mo-441037",
+  "title": "Existence of linear stochastic differential equation given solution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/441037",
+  "module": "OMAStatements.S_mo_441037",
+  "file": "statements/mo-441037.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-441037.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Normally if you have a linear SDE given such as\n$dx_t = (A(t)x_t + a(t))dt + \\sigma(t) dW_t$, we want to find $x_t$, more precisely we want to find the mean and variance of $x_t$ at each timestep $t$. When the functions are measurable, continuous, locally bounded and real-valued 1-dimensional, then $x_t$ can be computed. We assume in the following that $x_t$ is (Gaussian) normal distributed.\n\nI want to do the opposite: Given $f$, mean $m(t)$ and a variance $v(t)$ can I compute the diffusion term from it, so that I can write down the SDE that has a solution with given mean and variance ?\n\nMy approach: The variance of a SDE must satisfy:\n$v'(t) = 2A(t)v(t) + \\sigma(t)^2$. So we can compute from this $\\sigma(t)$:\n$\\sigma(t) = \\sqrt{v'(t) - 2A(t)v(t)}$ and I conclude from this that $v'(t) - 2A(t)v(t)>0$, otherwise we cannot take the root?\nThis means that it can happen for a bad choice of the mean (or A(t)) and variance, that I cannot compute the diffusion term from it, is that correct?\nMoreover, why can't I take the complex root $\\sqrt{v'(t) - 2A(t)v(t)}$ if $v'(t) - 2A(t)v(t)$ is negative? Such a $\\sigma(t)$ is discontinuous in the complex plane and obviously not real-valued. But …",
+  "lean": "theorem main :\n    ∀ (A v sigma : ℝ → ℝ),\n      (∀ t : ℝ, 0 < v t) →\n      (∀ t : ℝ, deriv v t = 2 * A t * v t + (sigma t) ^ 2) →\n      ∀ t : ℝ, 0 < deriv v t - 2 * A t * v t",
+  "solution": {
+    "problem_id": "mo-441037",
+    "handle": "Salofe",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243081",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T14:40:36.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:48:01Z"
+}

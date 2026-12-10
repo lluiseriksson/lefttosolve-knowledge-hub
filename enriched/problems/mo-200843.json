@@ -1,0 +1,37 @@
+{
+  "id": "mo-200843",
+  "title": "completion of non-finitely generated ideal",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/200843",
+  "module": "OMAStatements.S_mo_200843",
+  "file": "statements/mo-200843.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-200843.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let consider $A=k[x_{1},x_{2}...]$, the polynomial ring with countably many indeterminates.\n\nThen we can consider the completion $\\hat{A}=\\varprojlim_{r,l}k[x_{1},x_{2},..]/(x_{1}^{r},..x_{l}^{r},x_{l+1},x_{l+2}..)$.\nIn particular, it is shown in\n\nIs $R=k[x_1,\\ldots]\\to k[[x_1,\\ldots]]$ a flat morphism? What about $R\\to\\hat{R}$?\n\nthat $\\hat{A}$ is faithfully flat.\n\nLet $\\mathfrak{m}:=(x_{1},x_{2},...)$ and $\\hat{\\mathfrak{m}}:=ker(\\hat{A}\\rightarrow A/\\mathfrak{m})$.\n\nWhat can we say about $\\hat{\\mathfrak{m}}/\\mathfrak{m}\\hat{A}$, for example is it artinian?",
+  "lean": "theorem main : ∀ (k : Type*) [Field k],\n    let A := MvPowerSeries ℕ k\n    let I := variableIdeal k\n    ¬ IsArtinian (completionQuotient k)\n      ((RingHom.ker (constantCoeff : A →+* k)).map (Ideal.Quotient.mk I))",
+  "solution": {
+    "problem_id": "mo-200843",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243048",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:35:44.024179+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:47:30Z"
+}

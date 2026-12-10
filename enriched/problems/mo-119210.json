@@ -1,0 +1,36 @@
+{
+  "id": "mo-119210",
+  "title": "An Expression for $\\log\\zeta(ns)$ derived from the Limit of the truncated Prime $\\zeta$ Function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/119210",
+  "module": "OMAStatements.S_mo_119210",
+  "file": "statements/mo-119210.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-119210.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I think, here, I found \n$$\nP_x(s)=\\sum_{p < x} \\frac{1}{p^s} =\\sum_{n=1}^{\\infty}\\frac{ \\mu (n)}{n}\n\\sum_{z\\in\\{1,\\rho\\}}(-1)^{1-\\delta_{1z}}\n\\left[\n{\\rm li}(t^{\\frac zn-s})\n\\right]^{x}_2\n \\tag{7}\n$$\n\nwhere $\\rho$ are all the zeros (trivial and non-trivial) of $\\zeta$ function. See the linked question for more detail, corrections are welcome.\nFurther we know, that\n$$\n P(s)=\\sum_{n> 0}\\frac {\\mu(n)}n{\\log\\zeta(ns)} .\n$$\n\nSo my question is \n\n If\n $\\lim_{x\\to \\infty} P_x(s)=P(s) $\n then, by comparing coefficients, is\n $$\n\\log\\zeta(ns)=\\lim_{x\\to \\infty}\n\\sum_{z\\in\\{1,\\rho\\}}(-1)^{1-\\delta_{1z}}\n\\left[\n{\\rm li}(t^{\\frac1n( z-ns)})\n\\right]^{x}_2\n?\n$$\n\nWhat I got so far is:\n\n• Could $ \\displaystyle \\log \\zeta(s) = s \\int_0^\\infty \\frac{\\pi(x)}{x(x^s-1)}\\,dx $ be useful somehow?\n\n• Thanks to robjohn it was possible to see that both coincide at least some special values:\n\nIf $ns=1$ or $ns=\\rho$, one addend in the sum diverges like $\\lim_{x\\to\\infty} \\log\\left(\\frac{\\log(x)}{\\log(2)}\\right)=\\infty$. So we get \n$$\n\\begin{eqnarray}\nns=1: & \\log(\\zeta(1)) &=& +\\infty\\\\\nns=\\rho: & \\log(\\zeta(\\rho)) &=& -\\infty \n\\end{eqnarray}\n$$\n\n• I looked at the series expansion at $s=0$ for ${\\rm …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n → ∀ (s z : ℂ),\n    (z = 1 ∨ riemannZeta z = 0) → (n : ℂ) * s = z →\n    (∀ x : ℝ, 2 ≤ x →\n      signedSummand n s z x = summandSign z * (Real.log (Real.log x / Real.log 2) : ℂ)) ∧\n    Tendsto (fun x : ℝ ↦ (signedSummand n s z x).re) atTop\n      (if z = 1 then atTop else atBot)",
+  "solution": {
+    "problem_id": "mo-119210",
+    "handle": "LeGenAI",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243017",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T14:31:34.725333+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:47:38Z"
+}

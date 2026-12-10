@@ -1,0 +1,36 @@
+{
+  "id": "mo-344745",
+  "title": "Approximation of a Sobolev surface by a smooth surface",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/344745",
+  "module": "OMAStatements.S_mo_344745",
+  "file": "statements/mo-344745.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-344745.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was quite sure that the answer to the following question is known, and was surprised not to find any reference:\n\nLet $M$ be a compact, oriented $2$-dimensional manifold with boundary. Let $f:M\\to R^3$ be a $W^{2,2}$-map such that $Df$ has full rank a.e. Can $f$ be approximated in $W^{2,2}$ by smooth immersions? (As standard, one can endow $M$ with any Riemannian metric to define the Sobolev spaces.)",
+  "lean": "theorem main :\n    ∀ (M : Type*) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n      [ChartedSpace (EuclideanHalfSpace 2) M] [IsManifold (𝓡∂ 2) ∞ M] [CompactSpace M],\n    Oriented (M := M) → ∀ f : M → Space, W22FullRank f →\n    ∃ g : ℕ → M → Space,\n      (∀ n, ContMDiff (𝓡∂ 2) (𝓘(ℝ, Space)) ∞ (g n) ∧\n        ∀ p, Function.Injective (mfderiv (𝓡∂ 2) (𝓘(ℝ, Space)) (g n) p)) ∧\n      ConvergesW22 f g",
+  "solution": {
+    "problem_id": "mo-344745",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243022",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T14:31:37.139365+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:47:17Z"
+}

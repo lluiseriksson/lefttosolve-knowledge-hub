@@ -1,0 +1,37 @@
+{
+  "id": "mo-231953",
+  "title": "Is the formal neighborhood of the diagonal a generalization of the Jet bundle?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/231953",
+  "module": "OMAStatements.S_mo_231953",
+  "file": "statements/mo-231953.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231953.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f: X \\to S$ be a morphism of locally ringed spaces and $\\triangle: X \\to X \\times_S X$ the corresponding diagonal morphism with kernel sheaf $\\mathcal{I} = \\ker \\triangle^{\\flat}$.\n\n Definition: The $k$-th formal neighborhood of the diagonal of the\n morphism $X \\to S$ is the sheaf over $X$ given by the pullback: \n\n $$\\triangle^{*}(\\mathcal{O}_{X \\times_S X} / \\mathcal{I}^{k+1})$$\n\nQuestion (vague): Is this the correct generalization of the jet bundle of a fibre bundle?\n\nSpecial case (Less vague): Let $E \\to X$ be a smooth vector bundle over a smooth manifold. Does the sheaf of sections of the jet bundle $\\mathcal{J}^{k}(E)$ coincide with the sheaf given by the above procedure?",
+  "lean": "theorem main : ∀ (n r k : ℕ) (M : Type*) [TopologicalSpace M] [T2Space M]\n    [SecondCountableTopology M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]\n    [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ M]\n    (E : M → Type*) [∀ x, TopologicalSpace (E x)] [∀ x, AddCommGroup (E x)]\n    [∀ x, Module ℝ (E x)] [TopologicalSpace (TotalSpace (EuclideanSpace ℝ (Fin r)) E)]\n    [FiberBundle (EuclideanSpace ℝ (Fin r)) E] [VectorBundle ℝ (EuclideanSpace ℝ (Fin r)) E]\n    [ContMDiffVectorBundle ∞ (EuclideanSpace ℝ (Fin r)) E 𝓘(ℝ, EuclideanSpace ℝ (Fin n))],\n    let D := EuclideanSpace ℝ (Fin n)\n    let F := EuclideanSpace ℝ (Fin r)\n    let I := 𝓘(ℝ, D)\n    ∃ iso : ∀ U : Opens M, NeighborhoodSections I k U ≃ JetSections D F E k U,\n      (∀ (U V : Opens M) (h : V ≤ U) (s : NeighborhoodSections I k U)\n          (t : NeighborhoodSections I k V),\n        (∀ x : V, s.val ⟨x.val, h x.property⟩ = t.val x) →\n        ∀ x : V, (iso U s).val ⟨x.val, h x.property⟩ = (iso V t).val x) ∧\n      (∀ (U : Opens M) (s t u : NeighborhoodSections I k U),\n        (∀ x : U, u.val x = s.val x + t.val x) →\n        ∀ x : U, (iso U u).val x = (iso U s).val x + (iso U t).val x) ∧\n      (∀ (U : Opens M) (a : M → ℝ) (ha : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ a U)\n          (s t : NeighborhoodSections I k U),\n        (∀ x : U, t.val x = neighborhoodGerm I k ha x.property *\n          s.val x) →\n        ∀ x : U, (iso U t).val x = a x.val • (iso U s).val x)",
+  "solution": {
+    "problem_id": "mo-231953",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243056",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T14:35:46.140081+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:48:17Z"
+}

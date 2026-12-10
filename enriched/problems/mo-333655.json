@@ -1,0 +1,36 @@
+{
+  "id": "mo-333655",
+  "title": "The number of rational semisimple conjugacy class/the Arthur-Selberg trace formula",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/333655",
+  "module": "OMAStatements.S_mo_333655",
+  "file": "statements/mo-333655.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-333655.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was trying to understand a statement in Theorem 1.5 of this where the author seems to imply that if $G$ is a reductive group over $\\mathbb{Q}$ such that $G/Z(G)$ is anisotropic, then for any function $f\\in C^\\infty_c(G(\\mathbb{A}_\\mathbb{Q}))$ the number of conjugacy classes $[\\gamma]\\in G(\\mathbb{Q})/\\sim$ such that $O_\\gamma(f)\\ne 0$ is finite. This led me to suspect that maybe the following is true/was what was meant:\n\nPlease read Edit(2)\n\n Question: Let $G$ be a reductive group over $\\mathbb{Q}$ which is anisotropic. Let $C\\subseteq G(\\mathbb{A}_\\mathbb{Q})$ be a compact subset. Is the set of semi-simple $G(\\mathbb{Q})$-conjugacy classes which intersect $C$ finite?\n\nIf this is not true, can anyone provide insight into what is meant by `that sum is finite'?\n\nAlso, if anyone can clarify what happens when only $G/Z(G)$ is assumed to be anisotropic, that would also be super helpful.\n\nThanks!\n\nEDIT: It was suggested (in a now deleted comment) that there might be a super easy solution that assumes nothing about $G$ (just that it's an algebraic group). The deletion of that comment has me worried. The suggested proof (as far as I understood it) is as follows:\n\nProof: Note that …",
+  "lean": "theorem main : ∀ (n : ℕ) (G : RationalLinearGroup n), G.IsReductive →\n    ∀ C : Set (AdelicPoints G),\n      IsCompact ((QuotientGroup.mk : AdelicPoints G → AdelicPoints G ⧸\n        splitCenterPositive G) '' C) →\n    (ConjClasses.mk '' {g : G.points ℚ | ∃ a ∈ C, isDiagonal g a}).Finite",
+  "solution": {
+    "problem_id": "mo-333655",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242998",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T14:31:35.397756+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:47:23Z"
+}

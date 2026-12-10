@@ -1,0 +1,36 @@
+{
+  "id": "mo-272700",
+  "title": "Is complete intersection a open or closed property in Hilbert schemes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/272700",
+  "module": "OMAStatements.S_mo_272700",
+  "file": "statements/mo-272700.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272700.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix an integer $N$, $X$ a (smooth) complete intersection subvariety in $\\mathbb{P}^N$. Denote by $P$ the Hilbert polynomial of $X$ (as a subvariety in $\\mathbb{P}^N$). Consider the Hilbert scheme $\\mbox{Hilb}_P$, parametrizing all subscheme in $\\mathbb{P}^N$ with Hilbert polynomial $P$. Let $H$ be an irreducible component of $\\mbox{Hilb}_P$ containing the point corresponding to $X$. Then,\n\n1) Do all closed points in $H$ correspond to complete intersection subschemes in $\\mathbb{P}^N$ with Hilbert polynomial $P$?\n\n2) If a general element of $H$ correspond to a complete intersection subscheme in $\\mathbb{P}^N$ with Hilbert polynomial $P$, then is there a positive answer to question $1$?",
+  "lean": "theorem main :\n    ∀ (N : ℕ) (k : Type u) [Field k] [IsAlgClosed k] (P : Polynomial ℚ)\n      (X : HilbertPoint N k P),\n      IsSmooth X → IsCompleteIntersection X →\n      ∀ H ∈ irreducibleComponents (HilbertPoint N k P),\n        X ∈ H → ∀ Y ∈ H, IsCompleteIntersection Y",
+  "solution": {
+    "problem_id": "mo-272700",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity2",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242994",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T14:31:35.647366+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T14:47:21Z"
+}
