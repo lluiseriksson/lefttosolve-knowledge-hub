@@ -1,0 +1,36 @@
+{
+  "id": "mo-108507",
+  "title": "A Kakeya-like problem: must a union of annuli fill the plane?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/108507",
+  "module": "OMAStatements.S_mo_108507",
+  "file": "statements/mo-108507.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-108507.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be a subset of $\\mathbb{R}^2$ with the following property. For all $x \\in \\mathbb{R}^2$ and $\\varepsilon \\gt 0$, there exists a nontrivial interval $[a,b] \\subseteq [1-\\varepsilon,1]$, such that $S$ contains all circles centered at $x$ whose radius is in $[a,b]$. Then my question is:\n\nCan the complement of $S$ have positive Lebesgue measure?\n\nUpdate: Thanks so much to Terry Tao for sketching an answer to the above question! Alas, on further reflection, I realized the condition \"there exists a nontrivial interval $[a,b] \\subseteq [1-\\varepsilon,1]$ such that $S$ contains all circles centered at $x$ whose radius is in $[a,b]$\" was a bit stronger than I intended. What if we only know that, for all $x \\in \\mathbb{R}^2$ and $\\varepsilon \\gt 0$, the set $S$ contains a set of circles, centered at $x$, that has positive Lebesgue measure within the annulus $ \\{ y : | y-x | \\in [1-\\varepsilon,1] \\}$? (But the set of radii could, for example, be a fat Cantor set, which contains no nontrivial intervals?) Or, even weaker, what if we only know (as in my comment below) that for all $x \\in \\mathbb{R}^2$ and $\\varepsilon \\gt 0$, the set $S$ contains a circle centered at $x$ whose radius is …",
+  "lean": "theorem main :\n    ∀ S : Set Plane, NullMeasurableSet Sᶜ volume →\n      (∀ (x : Plane) (ε : ℝ), 0 < ε →\n        ∃ r : ℝ, 0 < r ∧ r ∈ Set.Icc (1 - ε) 1 ∧ Metric.sphere x r ⊆ S) →\n          volume Sᶜ = 0",
+  "solution": {
+    "problem_id": "mo-108507",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239985",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T06:32:36.111065+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:46:31Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-448408",
+  "title": "Are these continued fractions of integrals known?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/448408",
+  "module": "OMAStatements.S_mo_448408",
+  "file": "statements/mo-448408.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-448408.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Simplified repost of Are these continued fractions of integrals known? on MSE \n\nEDIT: The period of the oscillations of $$f(s)=\\dfrac1{1+\\dfrac s{1+\\dfrac{s^2/2!}{1+\\dfrac{s^3/3!}{1+\\cdots}}}}$$ appears to converge to $$\\dfrac4e=1.4715\\cdots$$ as @user42355 commented. Can this be proven?\n\nEmpirically, the argmins are\n\n [code] \nwith consecutive differences (note insufficient precision beyond fourth decimal)\n\n [code] \n\nDefine the continued fraction integral transform $$\\{\\mathcal If(t)\\}(s)=\\dfrac{f(s)}{1+\\dfrac{\\int_0^s f(x)\\,dx}{1+\\dfrac{\\int_0^s\\int_0^u f(x)\\,dx\\,du}{1+\\cdots}}}$$ where $f\\in C^\\infty(\\Bbb R)$. Has this been studied?\n\nElementary properties include $\\{\\mathcal I(0)\\}(s)=0$, $\\{\\mathcal If\\}(0)=f(0)$\nand $1+\\{\\mathcal If\\}(s)=f'(s)/\\{\\mathcal If'\\}(s)$ for all non-constant $f$ such that $f(0)=0$.\n\nWhen $f(t)\\equiv1$, the function $\\{\\mathcal I(1)\\}(s)$, mentioned in A319173 with no further information, has the following graph\n\nZooming out (orange with 140 terms; blue with 100 terms; magenta with 79 terms), we observe excellent convergence, until the plots branch off to either 0 or 1 depending on the parity of the number of terms.\n\nHow do we explain the regular …",
+  "lean": "theorem main :\n    ∃ (M : ℝ) (a : ℕ → ℝ),\n      StrictAnti a ∧\n      Filter.Tendsto a Filter.atTop Filter.atBot ∧\n      (∀ n : ℕ, a n < M) ∧\n      (∀ s : ℝ, s < M → ((HasCFLimit s ∧ IsLocalMin cfValue s) ↔ ∃ n : ℕ, a n = s)) ∧\n      Filter.Tendsto (fun n => a n - a (n + 1)) Filter.atTop (nhds (4 / Real.exp 1))",
+  "solution": {
+    "problem_id": "mo-448408",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240065",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T06:35:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:46:08Z"
+}

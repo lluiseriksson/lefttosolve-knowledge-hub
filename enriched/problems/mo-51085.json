@@ -1,0 +1,37 @@
+{
+  "id": "mo-51085",
+  "title": "Subfields of $\\mathbb{C}$ isomorphic to $\\mathbb{R}$ that have Baire property, without Choice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 39,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/51085",
+  "module": "OMAStatements.S_mo_51085",
+  "file": "statements/mo-51085.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-51085.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While sitting through my complex analysis class, beginning with a very low level introduction, the teacher mentioned the obvious subfield of $\\mathbb{C}$ isomorphic to $\\mathbb{R}$, and I then wondered whether this was unique. When I got back to my computer, I looked on google and came up with this, which indicated that is not. However, the proof given there makes heavy use of Choice, and based on similar things, I am guessing that this cannot be avoided.\n\nDefine DC($\\omega_1$) as:\n\n For all trees $T$, $\\quad$ $T\\:$ has a branch $\\ $ or $\\ $ $T\\:$ has a chain of length $\\omega_1$ $\\quad$.\n\nwhich, if I haven't messed up the simplification, ZF proves is equivalent to the definition given at shelah.logic.at/files/446.ps .\n\nDoes $\\ ZF+DC(\\omega_1)\\ $ prove that there is a unique subfield of $\\mathbb{C}$ which is both isomorphic to $\\mathbb{R}$ and has Baire property?",
+  "lean": "theorem main :\n    ∃! K : Subfield ℂ, Nonempty (K ≃+* ℝ) ∧ BaireMeasurableSet (K : Set ℂ)",
+  "solution": {
+    "problem_id": "mo-51085",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240074",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-10T06:40:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:46:19Z"
+}

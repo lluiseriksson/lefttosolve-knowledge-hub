@@ -1,0 +1,37 @@
+{
+  "id": "mo-10125",
+  "title": "ring-valued points of locally ringed spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/10125",
+  "module": "OMAStatements.S_mo_10125",
+  "file": "statements/mo-10125.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-10125.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "of course, one should expect that the concept of ring-valued points is not well-behaved for locally ringed spaces (LRS). I want to see examples for this.\n\nso consider $LRS \\to Set^{Ring}, X \\mapsto X(-)=Hom(Spec - , X)$. if $A$ is a local ring, whose maximal ideal is principal, and $\\hat{A}$ its completion, and we regard local rings as locally ringed spaces whose underlying set is just one point, then $A \\to \\hat{A}$ induces a bijection $Hom(Spec R,A) \\to Hom(Spec R,\\hat{A})$ (I'll add the proof if you want). this shows that the functor is not full. but how can we see that it is not faithful?\n\nFor example, for local rings $A$, we have\n\n$Hom_{LRS}(Spec R,A)=\\{\\phi \\in Hom_{Ring}(A,R) : \\phi(\\mathfrak{m}_A) \\subseteq rad(R)\\}$.\n\nIf $f,g$ are local homomorphisms inducing the same maps $Hom_{LRS}(Spec -,B) \\to Hom_{LRS}(Spec -,A)$, it seems that they don't have to be identical ...",
+  "lean": "theorem main : ∃ (A B : CommRingCat.{0}) (hA : IsLocalRing A) (hB : IsLocalRing B),\n    letI : IsLocalRing B := hB\n    ∃ (f g : A →+* B), f ≠ g ∧ IsLocalHom f ∧ IsLocalHom g ∧\n      ∀ (R : CommRingCat.{u}) (φ : B →+* R),\n        (∀ a ∈ IsLocalRing.maximalIdeal B, IsNilpotent (φ a)) → φ.comp f = φ.comp g",
+  "solution": {
+    "problem_id": "mo-10125",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240127",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T06:40:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:46:04Z"
+}

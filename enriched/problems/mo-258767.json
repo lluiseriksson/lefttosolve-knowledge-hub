@@ -1,0 +1,37 @@
+{
+  "id": "mo-258767",
+  "title": "Topological degree mod 2 and polynomial degree",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/258767",
+  "module": "OMAStatements.S_mo_258767",
+  "file": "statements/mo-258767.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-258767.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F:(\\mathbb{C}^n,0)\\to (\\mathbb{C}^n,0)$ be a germ of a homeomorphism such that $\\|F(x)\\|=\\|x\\|$, for all $x$ sufficiently small and $g:\\mathbb{C}^n\\to \\mathbb{C}$ a polynomial with $k=$ord$_0 g$. Let $L$ be a complex line (with $0\\in L$) and $H=F(L)$ such that there is $r>0$ satisfying \n$$V(g)\\cap (H \\cup L)\\cap \\{z\\in \\mathbb{C}^n; \\|z\\|\\leq r\\}=\\{0\\}.$$ Let $d$ be the topological degree of the map $h:S_r=\\{z\\in L; \\|z\\|=r\\}\\to \\mathbb{S}^1$, where $h=\\frac{g\\circ F}{|g\\circ F|}|_{S_r}$.\n\nIs it true that $d=k$ (mod 2)?",
+  "lean": "theorem main :\n    ∃ (g : MvPolynomial (Fin 2) ℂ) (F : (ℂ × ℂ) ≃ₜ (ℂ × ℂ))\n      (k : ℕ) (d : ℤ) (h : C(Circle, Circle)),\n      F 0 = 0 ∧ (∀ z, planeNorm (F z) = planeNorm z) ∧\n      (∀ z ∈ F '' line ∪ line, planeNorm z ≤ 1 → (value g z = 0 ↔ z = 0)) ∧\n      (∃ c : ℝ, 0 < c ∧ ∀ z ∈ F '' line ∪ line,\n        c * planeNorm z ^ k ≤ ‖value g z‖) ∧\n      (∀ z : Circle, (h z : ℂ) = value g (F (0, (z : ℂ))) /\n        (‖value g (F (0, (z : ℂ)))‖ : ℂ)) ∧\n      orderAtOrigin g k ∧ circleDegree h d ∧ d % 2 ≠ (k : ℤ) % 2",
+  "solution": {
+    "problem_id": "mo-258767",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239956",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T06:32:35.281835+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:45:55Z"
+}

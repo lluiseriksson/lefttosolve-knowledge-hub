@@ -1,0 +1,36 @@
+{
+  "id": "mo-337332",
+  "title": "Concentration Inequalities for the Exponential of Weighted Bernoulli Sums",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/337332",
+  "module": "OMAStatements.S_mo_337332",
+  "file": "statements/mo-337332.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337332.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want a concentration inequality for the exponential of a weighted sum of independent Bernoulli random variables around its mean, for one of my research works. I was wondering if there is a well known tool in the theory of concentration inequalities that deals with such a case.\n\nTo be precise, suppose that $X_1,\\ldots, X_n$ are iid. Bernoulli with mean $p$, and suppose that $a_1,\\ldots,a_n$ are fixed $\\pm 1$ valued real numbers. Define: $$G_n := \\exp\\left(c_n\\sum_{i=1}^n a_i X_i\\right)~.$$ In the above expression, $c_n$ is some suitable scaling factor. I am looking at concentration inequalities that bound the upper tail probability:\n$$\\mathbb{P}\\left(G_n - \\mathbb{E} G_n > t\\right)$$ for some fixed real number $t$. I tried to apply McDiarmid's bounded difference inequality and the concentration inequality for self-bounding functions, but they are not quite working (I am encountering a kind of circularity in bounding the differences). In some sense, I feel that these inequalities work best when the quantity whose concentration we want to derive, is in the form of a sum, not in the form of the exponential of a sum, as is here. Is there a known way in the literature to deal with …",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (n : ℕ) (X : Fin n → Ω → ℝ) (a : Fin n → ℝ) (p c t : ℝ),\n      0 < n → c ≠ 0 → 0 ≤ t →\n      iIndepFun X μ → (∀ i, Measurable (X i)) →\n      (∀ i, ∀ᵐ ω ∂μ, X i ω = 0 ∨ X i ω = 1) →\n      (∀ i, (∫ ω, X i ω ∂μ) = p) →\n      (∀ i, a i = 1 ∨ a i = -1) →\n      let S := fun ω ↦ ∑ i, (c * a i) * X i ω\n      let G := fun ω ↦ Real.exp (S ω)\n      let m := ∑ i, (c * a i) * p\n      let g := ∫ ω, G ω ∂μ\n      μ.real {ω | t < G ω - g} ≤\n        Real.exp (-(Real.log (g + t) - m)^2 / ((n : ℝ) * c^2 / 2))",
+  "solution": {
+    "problem_id": "mo-337332",
+    "handle": "Solfanbtc",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240099",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T06:40:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:45:56Z"
+}

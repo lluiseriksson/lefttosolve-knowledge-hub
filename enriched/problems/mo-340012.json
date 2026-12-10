@@ -1,0 +1,37 @@
+{
+  "id": "mo-340012",
+  "title": "The Weil restriction of an elliptic curve with respect to $\\mathbb{F}_{p^2}/\\mathbb{F}_{p}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/340012",
+  "module": "OMAStatements.S_mo_340012",
+  "file": "statements/mo-340012.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-340012.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a prime $p > 3$ consider the quadratic finite field extension $\\mathbb{F}_{p^2}/\\mathbb{F}_{p}$. Also, consider the elliptic curves \n$$\nE\\!: y_0^2 = x_0^3 + ax_0 + b,\\qquad\nE^{(1)}\\!: y_1^2 = x_1^3 + a^px_1 + b^p\n$$ over $\\mathbb{F}_{p^2}$. It is well known that there is an $\\mathbb{F}_{p^2}$-isomorphism $\\varphi\\!: E \\!\\times\\! E^{(1)} \\to W$, where $W$ is the Weil restriction of $E$ (or $E^{(1)}$) with respect to $\\mathbb{F}_{p^2}/\\mathbb{F}_{p}$. \n\nAssume that $\\mathbb{F}_{p^2} = \\mathbb{F}_{p}(\\sqrt{\\gamma})$, where $\\gamma$ is a quadratic non-residue in $\\mathbb{F}_{p}$. Besides, let \n$$\na := a_0 + a_1\\sqrt{\\gamma},\\qquad b := b_0 + b_1\\sqrt{\\gamma},\\qquad\nx_0 := u_0 + u_1\\sqrt{\\gamma},\\qquad y_0 := v_0 + v_1\\sqrt{\\gamma},\n$$\nwhere $a_0, a_1, b_0, b_1 \\in \\mathbb{F}_{p}$. Then $W$ obviously has the affine model\n$$\\left\\{\\begin{array} \n\\ v_0^2 + \\gamma v_1^2 = u_0^3 + 3\\gamma u_0u_1^2 + a_0u_0 + a_1\\gamma u_1 + b_0,\\\\\n2v_0v_1 = \\gamma u_1^3 + 3u_0^2u_1 + a_0u_1 + a_1u_0 + b_1\n\\end{array}\\right. \n\\quad\\subset\\quad \\mathbb{A}^4_{(u_0,u_1,v_0,v_1)}\n$$\n\n• How to explicitly find the isomorphism $\\varphi$ for the given affine model? \n\n• If the previous question is very …",
+  "lean": "theorem main : ∀ (K : Type*) [Field K], (2 : K) ≠ 0 → ∀ s a0 a1 b0 b1 : K, s ≠ 0 →\n    (∀ p, fromW s (toW s p) = p) ∧ (∀ q, toW s (fromW s q) = q) ∧\n    (∀ p, OnEE s a0 a1 b0 b1 p ↔ OnW s a0 a1 b0 b1 (toW s p)) ∧\n    (∀ q, OnW s a0 a1 b0 b1 q ↔ OnEE s a0 a1 b0 b1 (fromW s q)) ∧\n    (∀ x0 y0 x1 y1 : K,\n      toW s (x0, -y0, x1, y1) =\n        ((toW s (x0, y0, x1, y1)).1, (toW s (x0, y0, x1, y1)).2.1,\n          -s * (toW s (x0, y0, x1, y1)).2.2.2, -(toW s (x0, y0, x1, y1)).2.2.1 / s)) ∧\n    (∀ x0 y0 x1 y1 : K,\n      toW s (x0, y0, x1, -y1) =\n        ((toW s (x0, y0, x1, y1)).1, (toW s (x0, y0, x1, y1)).2.1,\n          s * (toW s (x0, y0, x1, y1)).2.2.2, (toW s (x0, y0, x1, y1)).2.2.1 / s))",
+  "solution": {
+    "problem_id": "mo-340012",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239957",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T06:32:36.12453+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:45:53Z"
+}

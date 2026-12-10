@@ -1,0 +1,37 @@
+{
+  "id": "mo-230972",
+  "title": "For which fields are the 1-dimensional algebraic groups known?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/230972",
+  "module": "OMAStatements.S_mo_230972",
+  "file": "statements/mo-230972.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-230972.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given an algebraically closed field, or even a perfect one, a connected 1-dimensional algebraic group $G$ over the field $K$ is isomorphic to either $\\mathbf G_a$ or $\\mathbf G_m$.\n\nFor which fields $K$ does this result still holds ?\n\nBy algebraic group over $K$, I mean an affine algebraic group, in the classical sense.",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [NeZero (2 : K)],\n    (∀ d : K, d ≠ 0 → IsSquare d →\n      Nonempty (LaurentPolynomial K ≃ₐ[K] NormOne K d)) ∧\n    (∀ d : K, ¬ IsSquare d →\n      ¬ Nonempty (LaurentPolynomial K ≃ₐ[K] NormOne K d) ∧\n      ¬ Nonempty (Polynomial K ≃ₐ[K] NormOne K d))",
+  "solution": {
+    "problem_id": "mo-230972",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240073",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T06:40:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:45:50Z"
+}

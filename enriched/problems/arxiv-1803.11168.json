@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1803.11168",
+  "title": "Dual graded graphs and Bratteli diagrams of towers of groups",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1803.11168",
+  "module": "OMAStatements.S_arxiv_1803_11168",
+  "file": "statements/arxiv-1803.11168.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1803.11168.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this paper I prove that when $r$ is one or prime, wreath products of a fixed group with the symmetric groups are the only $r$-dual tower of groups, and conjecture that this is the case for general values of $r$.\n\nAn $r$-dual tower of groups is a nested sequence of finite groups, like the symmetric groups, whose Bratteli diagram forms an $r$-dual graded graph. Miller and Reiner introduced a special case of these towers in order to study the Smith forms of the up and down maps in a differential poset. Agarwal and the author have also used these towers to compute critical groups of representations of groups appearing in the tower. In this paper I prove that when $r$ is one or prime, wreath products of a fixed group with the symmetric groups are the only $r$-dual tower of groups, and conjecture that this is the case for general values of $r$. This implies that these wreath products are the only groups for which one can define an analog of the Robinson-Schensted bijection in terms of a growth rule in a dual graded graph.",
+  "lean": "theorem main :\n    ∀ (G : ℕ → Type) [∀ n, Group (G n)] [∀ n, Fintype (G n)]\n      (i : ∀ n, G n →* G (n + 1)) (r : ℕ),\n      Fintype.card (G 0) = 1 → (∀ n, Function.Injective (i n)) →\n      0 < r → IsDualTower i r →\n      (∃ (k : ℕ) (d : Fin k → ℕ)\n          (f : ∀ n, IrreducibleCharacter (G n) ≃ DiagramsAt k n),\n        (∀ j, 0 < d j) ∧\n        ∀ n χ ψ, branching (i n) χ ψ = diagramEdges d (f n χ) (f (n + 1) ψ)) ∧\n      Fintype.card (G 1) = r ∧\n      ∀ n, Nonempty (G n ≃* Wreath (G 1) n)",
+  "solution": {
+    "problem_id": "arxiv-1803.11168",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240108",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T06:40:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:45:58Z"
+}

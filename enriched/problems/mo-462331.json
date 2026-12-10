@@ -1,0 +1,36 @@
+{
+  "id": "mo-462331",
+  "title": "Can any right-continuous martingale be approximated by continuous ones?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/462331",
+  "module": "OMAStatements.S_mo_462331",
+  "file": "statements/mo-462331.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462331.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that any function that is right-continuous with left limits (càdlàg as a French abbreviation) can be approximated by continuous ones (under e.g. Skorokhod topology). Let $M=(M_t:0\\le t\\le T)$ be a càdlàg martingale (with as high integrability as you wish). My questions are as follows :\n\n• Can we construct a sequence of continuous martingales $M^n=(M^n_t:0\\le t\\le T)$ (that can be defined in different probability spaces) such that ${\\rm Law}(M^n)\\to {\\rm Law}(M)$? Here $\\to$ denotes the weak convergence of probability measures with respect to the Skorokhod topology.\n\n• Can we ensure further ${\\rm Law}(M^n_T)={\\rm Law}(M_T)$ for $n$ large enough?",
+  "lean": "theorem main :\n    ∀ (T : ℝ), 0 < T →\n    ∀ (f : Set.Icc (0 : ℝ) T → ℝ)\n      (fs : ℕ → Set.Icc (0 : ℝ) T → ℝ),\n      Cadlag T f → (∀ n, Cadlag T (fs n)) →\n      ∀ (lam : ℕ → (Set.Icc (0 : ℝ) T) ≃ₜ (Set.Icc (0 : ℝ) T)),\n        (∀ n, StrictMono (lam n)) →\n        TendstoUniformly (fun n s => fs n (lam n s)) f Filter.atTop →\n        TendstoUniformly\n          (fun n (s : Set.Icc (0 : ℝ) T) => ((lam n s : Set.Icc (0 : ℝ) T) : ℝ))\n          (fun s => (s : ℝ)) Filter.atTop →\n        ∀ t : Set.Icc (0 : ℝ) T, HasJump T f t →\n          ∃ ts : ℕ → Set.Icc (0 : ℝ) T,\n            Filter.Tendsto ts Filter.atTop (nhds t) ∧\n            ∀ᶠ n : ℕ in Filter.atTop, HasJump T (fs n) (ts n)",
+  "solution": {
+    "problem_id": "mo-462331",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240077",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T06:40:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:45:51Z"
+}

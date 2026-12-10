@@ -1,0 +1,37 @@
+{
+  "id": "mo-267196",
+  "title": "(co)chain homotopy of dg algebras ($A_{\\infty}$ algebras) and other notion of homotopy",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/267196",
+  "module": "OMAStatements.S_mo_267196",
+  "file": "statements/mo-267196.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-267196.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this question I will work over a field of char. $0$. Let $f,g\\: : \\: A\\to B$ be dg algebras morphism between two cochain (commutative) dg algebras $A,B$ (assume positively graded). Let $h$ be a cochain homotopy between f and g, i.e. a linear map $h\\: : \\: A^{*}\\to B^{*-1}$ such that $dh+hd=f-g$. This notion of homotopy seems to be not the correct one for dg algebras (see for example Do chain homotopic maps between dg-algebras induce “same” maps on dg-modules?). Let $\\Lambda(t)$ be the dg algebra of polynomial forms on the interval $[0,1]$. The ''correct'' notion of homotopy between $f$ and $g$ seems to be: $f$ and $g$ are homotopic iff there exist a dg algebra morphism $H\\: : \\: A\\to B\\otimes \\Lambda(t)$ such that\n$$\nH(a,0)=f(a),\\quad H(a,1)=g(a).\n$$\nIt is possible to turn $H$ in a cochain homotopy by define $h:=\\int_{0}^{1}H$ such that: if $f$ and $g$ are homotopic via $H$ they are chain homotopic via $h$. Here my questions:\n\n1) It seems to me that there should be an obstruction to produce an homotopy $H$ from a chain homotopy $h$ (see for example the მამუკაჯიბლაძე's comment in Do chain homotopic maps between dg-algebras induce “same” maps on dg-modules?). Is there a way to …",
+  "lean": "theorem main : ∀ c c' : ℚ,\n    -- `f_c` preserves degrees and commutes with the differentials (`d_B = 0`)\n    ((∀ n : ℤ, ∀ a ∈ gA n, fc c a ∈ gB n) ∧ (∀ a, fc c (dA a) = 0)) ∧\n    -- `f_c` and `f_c'` are chain homotopic: `d_B h + h d_A = f_c - f_c'` with `h` of degree `-1`\n    (∃ h : A →ₗ[ℚ] B, (∀ n : ℤ, ∀ a ∈ gA n, h a ∈ gB (n - 1)) ∧\n      ∀ a, h (dA a) = fc c a - fc c' a) ∧\n    -- but a homotopy `H : A -> B (x) Lambda(t)` from `f_c` to `f_c'` exists only if `c = c'`\n    ((∃ H : A →ₐ[ℚ] PF, (∀ n : ℤ, ∀ a ∈ gA n, H a ∈ gR n) ∧ (∀ a, H (dA a) = dR (H a)) ∧\n        (∀ a, evR 0 (H a) = fc c a) ∧ (∀ a, evR 1 (H a) = fc c' a)) → c = c')",
+  "solution": {
+    "problem_id": "mo-267196",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240072",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T06:40:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:46:18Z"
+}

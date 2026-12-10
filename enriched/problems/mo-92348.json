@@ -1,0 +1,37 @@
+{
+  "id": "mo-92348",
+  "title": "Capelli determinant = Duflo ( determinant)  - was it known ?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/92348",
+  "module": "OMAStatements.S_mo_92348",
+  "file": "statements/mo-92348.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-92348.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Question briefly. Was this fact known: Capelli determinant = Duflo (determinant) ? (This is an equality of the two central elements in universal enveloping of Lie algebra $gl_n$).\n\nI googled a lot and ask some colleagues - seems was not stated explicitly in literature (although proof is simple), am I wrong ?\nSo I wrote this observation as \"seems to be new\" in arXiv:1203.5759 page 12 proposition 1.\n\nMore details.\n\nCapelli determinant is certain element in the center of universal enveloping of $U(gl_n)$ (Wikipedia on Capelli). The Duflo map allows to construct elements in the center of universal enveloping $U(g)$ of any Lie algebra $g$\nfrom the elements in Poisson center of symmetric algebra $S(g)$. \n\nCapelli elements in the centers are down-to-earth, simple-to-work, but somewhat\nad hoc, elements, on the other hand Duflo map gives general and conceptual way to construct such elements, but it is difficult to write down them explicitly in some PBW-basis. The equality between the two elements gives a pleasant conclusion that we have elements which are both easy-to-work and conceptually clear.\n\nConsider $gl_n$ denote by $E_{ij}$ its standard basis - the matrices with zeros everywhere …",
+  "lean": "theorem main :\n    ∀ (K : Type u) [Field K] [CharZero K] (n : ℕ),\n      dufloMap K n (commDet K n) = capelliDet K n",
+  "solution": {
+    "problem_id": "mo-92348",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240087",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T06:40:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:46:21Z"
+}
