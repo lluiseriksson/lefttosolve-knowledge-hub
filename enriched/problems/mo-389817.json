@@ -1,0 +1,37 @@
+{
+  "id": "mo-389817",
+  "title": "On the number of Reed–Muller codewords with no consecutive ones",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/389817",
+  "module": "OMAStatements.S_mo_389817",
+  "file": "statements/mo-389817.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-389817.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\RM{RM}\\DeclareMathOperator\\Eval{Eval}$Consider the polynomial ring $\\mathbb{F}_2[x_1,x_2,\\dotsc,x_m]$ and let $f\\in \\mathbb{F}_2[x_1,x_2,\\dotsc,x_m]$. Let us now fix a Gray ordering over the binary strings in $\\mathbb{F}_2^m$, where a Gray ordering is such that consecutive strings in the ordering differ in exactly one among the $m$ positions. For example, a Gray ordering over binary strings of length $2$ is $00, 01, 11, 10$.\n\nNow, for a binary vector $z = (z_1,z_2,\\dotsc,z_m)\\in \\mathbb{F}_2^m$, we define the vector $\\Eval(f) \\mathrel{:=} (f(z):z\\in \\mathbb{F}_2^m)$, where the order of the strings $z\\in \\mathbb{F}_2^m$ is as per a fixed Gray ordering.\n\nConsider the collection of all such vectors, $\\Eval(f)$, defined using polynomials in $m$ variables, with maximum degree $r$. This collection is precisely the Reed–Muller code $\\RM(m,r)$. It is easy to see that the dimension of $\\RM(m,r)$ is precisely $\\displaystyle\\sum_{i=0}^r {m \\choose i}$, where a basis consists of all monomials in $m$ variables, of degree at most $r$. For example, $\\RM(3,1)$ consists of linear combinations (over $\\mathbb{F}_2$) of the vectors in …",
+  "lean": "theorem main : ∀ (m r : ℕ) (order : Fin (2^m) ≃ Point m), gray order →\n    (((code r order).filter (fun w => ∀ e : Edge m,\n      ¬ (w e.val = 1 ∧ w (rightEnd e) = 1))).card : ℤ) =\n    ∑ edges : Finset (Edge m), (-1 : ℤ)^edges.card *\n      2^(Fintype.card (Monomial m r) - endpointRank r order edges)",
+  "solution": {
+    "problem_id": "mo-389817",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240266",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T06:55:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:58:39Z"
+}

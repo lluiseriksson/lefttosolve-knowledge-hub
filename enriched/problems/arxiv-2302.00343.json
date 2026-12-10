@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2302.00343",
+  "title": "Flag-accurate arrangements",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2302.00343",
+  "module": "OMAStatements.S_arxiv_2302_00343",
+  "file": "statements/arxiv-2302.00343.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2302.00343.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We provide strong evidence for the conjecture that MAT-freeness actually entails flag-accuracy.\n\nIn [MR21], the first two authors introduced the notion of an accurate arrangement, a particular notion of freeness. In this paper, we consider a special subclass, where the property of accuracy stems from a flag of flats in the intersection lattice of the underlying arrangement. Members of this family are called flag-accurate. One relevance of this new notion is that it entails divisional freeness. There are a number of important natural classes which are flag-accurate, the most prominent one among them is the one consisting of Coxeter arrangements. This warrants a systematic study which is put forward in the present paper. More specifically, let $\\mathscr A$ be a free arrangement of rank $\\ell$. Suppose that for every $1\\leq d \\leq \\ell$, the first $d$ exponents of $\\mathscr A$ -- when listed in increasing order -- are realized as the exponents of a free restriction of $\\mathscr A$ to some intersection of reflecting hyperplanes of $\\mathscr A$ of dimension $d$. Following [MR21], we call such an arrangement $\\mathscr A$ with this natural property accurate. If in addition the flats involved can be chosen to form a flag, we call $\\mathscr A$ flag-accurate. We investigate flag-accuracy among reflection arrangements, extended Shi and …",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K], ∀ n (A : Arrangement K n),\n      (∀ H ∈ A, Module.finrank K H + 1 = n) →\n      ∀ m (blocks : Fin m → Arrangement K n), IsMATPartition A blocks →\n        let rank := n - Module.finrank K (intersection A)\n        ∃ flag : Fin rank → Flat K n, Monotone flag ∧\n          ∀ i, (∃ B ⊆ A, intersection B = flag i) ∧\n            Module.finrank K (flag i) - Module.finrank K (intersection A) = i.val + 1 ∧\n            characteristic A (flag i) =\n              ∏ j ∈ Finset.range (i.val + 1),\n                (Polynomial.X - Polynomial.C (matExponent blocks rank j : ℤ))",
+  "solution": {
+    "problem_id": "arxiv-2302.00343",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240265",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-10T06:55:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:59:05Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-462093",
+  "title": "Absolute continuity of $t \\to \\lVert u(t) \\rVert^2_{H}$ and Gelfand triple : are they equivalent?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/462093",
+  "module": "OMAStatements.S_mo_462093",
+  "file": "statements/mo-462093.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462093.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a separable Banach space and $H$ be a separable Hilbert space such that\n\\begin{equation}\nV \\subset H \\subset V'\n\\end{equation}\nand the inclusion maps are continuous with dense images. Here $V'$ is the dual space of $V$.\n\nThen, the notion of Gelfand triple as in Section 7.2 of \"Nonlinear Partial Differential Equations\" (2000) by Tomas Roubicek implies that if $u(t) : [0,1] \\to V$ satisfies\n\\begin{equation}\nu \\in L^p(0,1 ; V) \\text{ while } \\partial_t u \\in L^{q}(0,1; V') \\text{ where } p,q \\in (1,\\infty) \\text{ with } \\frac{1}{p}+\\frac{1}{q}=1\n\\end{equation}\nthen, $t \\to \\lVert u(t) \\rVert_H^2$ is absolutely continuous with\n\\begin{equation}\n\\lVert u(t_2) \\rVert_H^2 - \\lVert u(t_1) \\rVert^2_H = 2\\int_{t_1}^{t_2} \\langle [\\partial_tu](t), u(t) \\rangle_{V' \\times V}dt \\text{ for all } t_1, t_2 \\in [0,1]\n\\end{equation}\n\nNow, I wonder if a \"converse\" of this Gelfand triple also holds true.\n\nThat is. for a given mapping $u(t) : [0,1] \\to V$, assume that $t \\to \\lVert u(t) \\rVert_H^2$ is absolutely continuous and $\\partial_t u$ exists as an element of $L^{q}(0,1; V')$ for some $q \\in (1,\\infty)$. Then,\n\\begin{equation}\n\\text{ Is it necessarily true that } u(t) \\in L^{p}(0,1 ; …",
+  "lean": "theorem main :\n    ∃ (i : E →L[ℝ] E) (j : E →L[ℝ] StrongDual ℝ E) (u : ℝ → E),\n      CompleteSpace E ∧ SeparableSpace E ∧\n      Function.Injective i ∧ DenseRange i ∧\n      Function.Injective j ∧ DenseRange j ∧\n      (∀ (v h : E), j h v = inner ℝ h (i v)) ∧\n      StronglyMeasurable u ∧\n      AbsolutelyContinuousOnInterval (fun t => ‖i (u t)‖ ^ 2) 0 1 ∧\n      ContDiff ℝ 1 (fun t => j (i (u t))) ∧\n      ∀ (p q : ℝ≥0∞), 1 < p → p < ∞ → 1 < q → q < ∞ → p⁻¹ + q⁻¹ = 1 →\n        MemLp (deriv fun t => j (i (u t))) q (volume.restrict (Ioo (0 : ℝ) 1)) ∧\n        ¬ MemLp u p (volume.restrict (Ioo (0 : ℝ) 1))",
+  "solution": {
+    "problem_id": "mo-462093",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240288",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T06:55:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:59:13Z"
+}

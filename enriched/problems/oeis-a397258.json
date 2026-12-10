@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a397258",
+  "title": "A397258: Indices of late birds in Buss's sequence B = A067836: numbers m such that all smaller primes have occurred before B(m).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A397258",
+  "module": "OMAStatements.S_oeis_a397258",
+  "file": "statements/oeis-a397258.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a397258.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "To tackle Buss's conjecture (cf. A067836), it is useful to know what are the smallest primes that have not yet appeared up to a given point. They are given in A397259, and here we list the indices where they appear. · It might seem more natural to consider \"terms\" rather than \"primes\" in the name. Conjecturally (i.e., if B lists all and only primes), the two are equivalent, i.e., this is the list of m such that B(k) >= B(m) for all k > m (and we know that equality is excluded). But if the conjecture isn't true, we can never know whether a smaller composite number might appear somewhere later in B. With the present definition, we know at once and for sure when a term can be listed.",
+  "lean": "theorem main :\n    (∀ p : ℕ, p.Prime ↔ ∃ k : ℕ, 0 < k ∧ B k = p) →\n    ∀ m : ℕ, 0 < m →\n      ((∀ p : ℕ, p.Prime → p < B m → ∃ k : ℕ, 0 < k ∧ k < m ∧ B k = p) ↔\n        ∀ k : ℕ, m < k → B m ≤ B k)",
+  "solution": {
+    "problem_id": "oeis-a397258",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240146",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T06:43:19.232336+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:58:43Z"
+}

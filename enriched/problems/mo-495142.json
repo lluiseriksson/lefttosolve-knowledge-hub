@@ -1,0 +1,36 @@
+{
+  "id": "mo-495142",
+  "title": "Dimensionality of the rational numbers locale",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 38,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/495142",
+  "module": "OMAStatements.S_mo_495142",
+  "file": "statements/mo-495142.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495142.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In topological spaces, a well-known result is that $\\mathbb{Q}^n$ are homeomorphic for all positive integers $n$. This means there are no topological notion of dimensionality for \"rational spaces\". However, the locale $\\mathbb{Q}$ is spatial while $\\mathbb{Q}^2$ is not. So at least there is some difference. However, I'm unable to find any further investigation in the literature.\n\nThe natural question to ask is to classify the locales $\\mathbb Q^n$, and whether there are \"domain invariance\" type theorems for maps between them. Has any work been done in this direction?",
+  "lean": "theorem main :\n    (∀ n : ℕ, ∃ P : Locale.{0}, IsRatPower n P) ∧\n    (∀ m n : ℕ, ∀ P Q : Locale.{0},\n      IsRatPower m P → IsRatPower n Q →\n      (Nonempty (P ≅ Q) ↔ m = n)) ∧\n    (∀ m n : ℕ, ∀ P Q : Locale.{0},\n      IsRatPower m P → IsRatPower n Q →\n      ∀ (u : P) (v : Q), u ≠ ⊥ → v ≠ ⊥ →\n      Nonempty (Locale.of (openSublocale u) ≅ Locale.of (openSublocale v)) → m = n)",
+  "solution": {
+    "problem_id": "mo-495142",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240317",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-10T06:55:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:59:17Z"
+}

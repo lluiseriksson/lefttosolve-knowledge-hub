@@ -1,0 +1,36 @@
+{
+  "id": "mo-304640",
+  "title": "Probability bound involving random, convex sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/304640",
+  "module": "OMAStatements.S_mo_304640",
+  "file": "statements/mo-304640.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304640.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X,Y$ and $Z$ be random vectors in $\\mathbb{R}^d$ defined on $(\\Omega,\\mathcal{H},\\mathsf{P})$ s.t. $Z$ is $\\mathcal{F}$-measurable for some $\\mathcal{F}\\subset\\mathcal{H}$. Define a family of random, convex, closed sets:\n$$\nA_t(\\omega):=\\{x\\in \\mathbb{R}^d:x^{\\top}Z(\\omega)\\le t\\}\n$$\nindexed by $t\\in\\mathbb{R}$. Is there a family of sets $\\mathcal{C}\\subset\\mathcal{B}(\\mathbb{R}^d)$ (independent of $Z$) s.t. for each $t\\in \\mathbb{R}$,\n\\begin{align}\n&|\\mathsf{P}(X\\in A_t\\mid\\mathcal{F})-\\mathsf{P}(Y\\in A_t\\mid \\mathcal{F})| \\\\\n&\\qquad\\le \\operatorname{esssup_{C\\in\\mathcal{C}}}|\\mathsf{P}(X\\in C\\mid\\mathcal{F})-\\mathsf{P}(Y\\in C\\mid \\mathcal{F})| \\quad\\text{a.s.}?\n\\end{align}\n\nIn particular, does the inequality hold for $\\mathcal{C}=\\{x,z\\in\\mathbb{R}^d,t\\in\\mathbb{R}:x^{\\top}z\\le t\\}$?\n\nThe case $d=1$ is relatively simple. Assume, for simplicity, that $Z>0$ a.s. and let $P_X(A,\\cdot)$ be the Markov kernel corresponding to $\\mathsf{P}(X\\in A\\mid \\mathcal{F})$ ($P_Y(A,\\cdot)$ is defined similarly). Then\n\\begin{align}\n&|\\mathsf{P}(X\\in A_t\\mid\\mathcal{F})-\\mathsf{P}(Y\\in A_t\\mid \\mathcal{F})| \\\\\n&\\qquad =|P_X((-\\infty,w])-P_Y((-\\infty,w])| \\quad\\text{a.s.},\n\\end{align}\nwhere …",
+  "lean": "theorem main : ∀ {Ω : Type*} [m₀ : MeasurableSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (F : MeasurableSpace Ω) (hF : F ≤ m₀) (d : ℕ)\n    (X Y Z : Ω → EuclideanSpace ℝ (Fin d))\n    (hX : @Measurable Ω (EuclideanSpace ℝ (Fin d)) m₀ inferInstance X)\n    (hY : @Measurable Ω (EuclideanSpace ℝ (Fin d)) m₀ inferInstance Y)\n    (hZ : @Measurable Ω (EuclideanSpace ℝ (Fin d)) F inferInstance Z),\n    let diff (a b : Set Ω) (ω : Ω) : ℝ≥0∞ :=\n      ENNReal.ofReal\n        |(μ[a.indicator (fun _ => (1 : ℝ)) | F]) ω -\n          (μ[b.indicator (fun _ => (1 : ℝ)) | F]) ω|\n    let D (z : EuclideanSpace ℝ (Fin d)) (s : ℝ) :=\n      diff {ω | ⟪X ω, z⟫_ℝ ≤ s} {ω | ⟪Y ω, z⟫_ℝ ≤ s}\n    let B (ω : Ω) :=\n      ⨆ q : (Fin d → ℚ) × ℚ,\n        D (WithLp.toLp 2 (fun i => (q.1 i : ℝ))) (q.2 : ℝ) ω\n    (∀ z s, D z s ≤ᵐ[μ] B) ∧\n      (∀ g : Ω → ℝ≥0∞, (∀ z s, D z s ≤ᵐ[μ] g) → B ≤ᵐ[μ] g) ∧\n      (∀ t : ℝ, diff {ω | ⟪X ω, Z ω⟫_ℝ ≤ t}\n        {ω | ⟪Y ω, Z ω⟫_ℝ ≤ t} ≤ᵐ[μ] B)",
+  "solution": {
+    "problem_id": "mo-304640",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240302",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T06:55:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:58:56Z"
+}

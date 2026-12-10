@@ -1,0 +1,36 @@
+{
+  "id": "mo-95159",
+  "title": "Pro-affine varieties over a local field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/95159",
+  "module": "OMAStatements.S_mo_95159",
+  "file": "statements/mo-95159.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-95159.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a (perfect) local field, and let $S = \\lim (\\operatorname{Spec} A_i)_{i=0}^\\infty$ be a pro-affine variety over $K$. This means that each $A_i$ is a finite type $K$-algebra and that the affine varieties $\\operatorname{Spec} A_i$ form a projective system. Note that $S$ is an affine $K$-scheme which is not of finite type in general.\n\nI have some elementary questions about such schemes.\n\nQ1.Is $S$ regular if and only if $\\operatorname{Spec} A_i$ is regular for all $i=0,\\ldots$?\n\nQ1*.Is $S$ normal (resp. irreducible or reduced) if and only if $\\operatorname{Spec} A_i$ is normal (resp. irreducible or reduced) for all $i=0,\\ldots$?\n\nQ2. How can I determine the dimension of $S$ from the dimension of $A_i$. (Assume the schemes to be integral for this question.)\n\nUnfortunately, I have little feeling for such pro-affine varieties at the moment.\n\nA last (and bit vague) question:\n\nQ3. Is there a moduli space of smooth connected pro-affine varieties of given dimension?",
+  "lean": "theorem main :\n    ¬ ∀ (K : Type) [Field K] [PerfectField K] [TopologicalSpace K]\n        [IsTopologicalRing K] [ContinuousInv₀ K] [T2Space K] [LocallyCompactSpace K],\n        ¬ DiscreteTopology K →\n        ∀ (A : ℕ ⥤ CommAlgCat.{0} K) (c : Cocone A),\n          (∀ i : ℕ, Algebra.FiniteType K (A.obj i)) → IsColimit c →\n            (IsRegularRing c.pt ↔ ∀ i : ℕ, IsRegularRing (A.obj i))",
+  "solution": {
+    "problem_id": "mo-95159",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240147",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T06:43:20.374963+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:58:47Z"
+}

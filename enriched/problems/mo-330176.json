@@ -1,0 +1,37 @@
+{
+  "id": "mo-330176",
+  "title": "Topological properties of Noetherian affine schemes that do not hold for general Noetherian spectral spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/330176",
+  "module": "OMAStatements.S_mo_330176",
+  "file": "statements/mo-330176.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330176.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I used to think that the only reason why an affine scheme with a Noetherian space can fail to be Noetherian is nilpotents. It turns out that this is not true.\n\nThis leads me to the following question: what are some properties of the underlying space of a Noetherian affine scheme that do not hold for arbitrary Noetherian spectral spaces?\n\nTo clarify, consider an almost complex structure as an additional structure one puts on a smooth manifold. The existence of an almost complex structure implies that the smooth manifold is orientable. Is there something analogous if we think of a sheaf of rings making a spectral space into a Noetherian affine scheme as the additional structure?",
+  "lean": "theorem main :\n    (∀ (A : Type) [CommRing A] [IsNoetherianRing A] (x y z : PrimeSpectrum A),\n      x ⤳ y → y ⤳ z → x ≠ y → y ≠ z →\n        {w : PrimeSpectrum A | x ⤳ w ∧ w ⤳ z ∧ w ≠ x ∧ w ≠ z}.Infinite) ∧\n    (∃ (X : Type) (_ : TopologicalSpace X),\n      Finite X ∧ T0Space X ∧ SpectralSpace X ∧ TopologicalSpace.NoetherianSpace X ∧\n      ∀ (A : Type) [CommRing A] [IsNoetherianRing A], IsEmpty (PrimeSpectrum A ≃ₜ X))",
+  "solution": {
+    "problem_id": "mo-330176",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240303",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T06:55:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:58:21Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-357060",
+  "title": "Surjective morphisms dominated by some fpqc covering",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/357060",
+  "module": "OMAStatements.S_mo_357060",
+  "file": "statements/mo-357060.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-357060.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Now I'm reading Cornell and Silverman's \"Arithmetic Geometry\" and I have trouble with a statement in this book. On page 39 of this book, the author says \"Now $G\\to Q$ is a surjection, consequently it is dominated by a covering in the fpqc topology. We may suppose this is of the form $X\\to G\\to Q$ and $X\\to Q$ is fpqc\". My question is this: To what extent this is true?\n\nI think this is too strong to be true, since if it is true, then we can do some kind of 'surjective descent'. Assume this statement is true, and let $P$ be a class of morphisms of schemes which is stable under base change and fpqc-local. Let $Y\\to Z$ be a surjective morphism of schemes. Then there exist morphisms $X_i\\to Y$ such that $\\left\\{X_i\\to Z\\right\\}$ is a fpqc covering. Let $Z'\\to Z$ be a morphism such that the base change $Y\\times_{Z}Z'\\to Y$ is in $P$. Then since $P$ is stable under base change, $X_i\\times_Z Z'\\to X_i$ are also in $P$. Since $P$ is fpqc-local and $\\left\\{X_i\\to Z\\right\\}$ is a fpqc covering, $Z'\\to Z$ is also in $P$. Hence $P$ is in fact 'surjective-local', i.e. any class of morphism which is closed under base change and fpqc-local is in fact 'surjective-local'. In my narrow point of …",
+  "lean": "theorem main : ∀ (k : Type) [Field k],\n    ∃ f : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of (DualNumber k)),\n      Surjective f ∧\n      ∀ (ι : Type) (X : ι → Scheme.{0}) (g : ∀ i, X i ⟶ Spec (CommRingCat.of k)),\n        (∀ i, Flat (g i ≫ f)) →\n        ¬ (∀ z : Spec (CommRingCat.of (DualNumber k)), ∃ i, ∃ x : X i, (g i ≫ f).base x = z)",
+  "solution": {
+    "problem_id": "mo-357060",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240307",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T06:55:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:58:36Z"
+}

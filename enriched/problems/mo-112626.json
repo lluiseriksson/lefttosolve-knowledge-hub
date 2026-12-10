@@ -1,0 +1,37 @@
+{
+  "id": "mo-112626",
+  "title": "2-Coloring a planar hypergraph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/112626",
+  "module": "OMAStatements.S_mo_112626",
+  "file": "statements/mo-112626.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-112626.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a hypergraph (of rank 3) $H = (V, E)$ (where the rank of $H$ is the maximum cardinality of a hyperedge). $H$ is said to be planar if we can construct a planar graph $G = (V, A)$, and a mapping $f$ from $E$ to the faces of $G$ such that $v \\in E$ iff $v$ is adjacent to $f(E)$ in the drawing. \n\nFurther, a hypergraph is said to be 2-colorable if there is an assignment of the colors R, B to the vertices so that no edge is monochromatic. \n\nIt is known that $2$-coloring a hypergraph of rank 3 is NP-complete. \n\nIs there anything known about the complexity of 2-coloring a planar hypergraph of rank 3 ?",
+  "lean": "theorem main :\n    (∀ (V : Type*) [Fintype V] [DecidableEq V] (E : Finset (Finset V)),\n      (∀ e ∈ E, e.card = 3) → E.card < 4 → IsTwoColorable E) ∧\n    (IsTwoColorable (Finset.powersetCard 3 (Finset.univ : Finset (Fin 4)))) ∧\n    (¬ IsTwoColorable (Finset.powersetCard 3 (Finset.univ : Finset (Fin 5)))) ∧\n    (¬ IsTwoColorable fanoEdges)",
+  "solution": {
+    "problem_id": "mo-112626",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240272",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T06:55:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:58:16Z"
+}

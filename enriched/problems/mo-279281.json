@@ -1,0 +1,37 @@
+{
+  "id": "mo-279281",
+  "title": "Inverting the cumulative probability function to find roots of stochastic function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/279281",
+  "module": "OMAStatements.S_mo_279281",
+  "file": "statements/mo-279281.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-279281.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a function: \n\n$$f[x]=a\\, \\Phi \\left[-x+\\sigma \\sqrt{\\tau}\\right]-\\left(b+c\\, e^{-d \\tau}\\right)\\Phi \\left[-x\\right]$$\n\nwhere $\\Phi$ is the cumulative density function of the standard normal distribution:\n$$\\Phi\\left[z\\right] = \\frac{1}{\\sqrt{2 \\pi}}\\int^{z}_{-\\infty}e^{\\frac{-u^2}{2}} \\, \\mathbb{d}u $$\n\n...how can I find $x$ which which satisifies the conditon $f[x]=0$? \nSuppose that a, b, c, $\\sigma$, t are known quantities.\n\nI am stuck trying to use inverse identities since approximations to inverse functions seem to not hold when inverting a probability function multiplied by a constant.\n\nAlso, although there is an algorithm to find $x$ through recursion:\n\n$$x \\to-\\Phi^{-1}[\\frac{a}{b+c\\, e^{-d \\tau}}\\, {\\Phi\\left[-x+\\sigma \\sqrt{\\tau}\\right]}] \\,\\,\\, \\forall \\,\\,\\, \\tau \\in \\, [t,T]$$\n\nwhere $\\Phi^{-1}$ is the probit function.\n\n...this does not satisfy a closed form requirement.\n\nAcceptable answers may include closed form solutions as well as numerical approximations provided that approximations converge $ \\forall_{\\left|x\\right|\\lt ~5} \\in \\mathbb{R}$. I also appreciate any direction or references.\n\nUpdate:\n\nFollowing Synia's comments, it is apparent that $g'[x] = 0$ …",
+  "lean": "theorem main :\n    ∀ a s : ℝ, 0 < a → s ≠ 0 →\n      (0 < g a s (critical a s) → ∀ x : ℝ, g a s x ≠ 0) ∧\n      (g a s (critical a s) = 0 →\n        ∃ x : ℝ, g a s x = 0 ∧ ∀ y : ℝ, g a s y = 0 → y = x) ∧\n      (g a s (critical a s) < 0 →\n        ∃ x y : ℝ, x ≠ y ∧ g a s x = 0 ∧ g a s y = 0)",
+  "solution": {
+    "problem_id": "mo-279281",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240148",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T06:43:20.177895+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:59:11Z"
+}

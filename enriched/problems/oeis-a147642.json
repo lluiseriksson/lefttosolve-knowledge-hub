@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a147642",
+  "title": "A147642: Numbers C which generate successive records of the merit function of the ABC conjecture admitting only C which are powers of 23.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A147642",
+  "module": "OMAStatements.S_oeis_a147642",
+  "file": "statements/oeis-a147642.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a147642.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a variant of the ABC conjecture (see A120498) we look at triples (A,B,C) restricted to A+B=C, gcd(A,B)=1, and at the merit function L(A,B,C)=log(C)/log(rad(A*B*C)), where rad() is the squarefree kernel A007947, as usual. Watching for records in L() as C runs through the integers generates A147302. In this sequence here, we admit only the C of the form 23^x, see A009967, which avoids some early larger records that would be created by unrestricted C, and leads to a slower increase of the L-values.",
+  "lean": "theorem main :\n    {C : ℕ | (∃ x : ℕ, IsRecord x ∧ C = 23 ^ x) ∧ C ≤ 6436343} =\n      ({23, 529, 12167, 6436343} : Set ℕ)",
+  "solution": {
+    "problem_id": "oeis-a147642",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240334",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-10T06:55:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:59:03Z"
+}

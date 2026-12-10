@@ -1,0 +1,37 @@
+{
+  "id": "mo-343847",
+  "title": "Two conjectural congruences for Franel numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/343847",
+  "module": "OMAStatements.S_mo_343847",
+  "file": "statements/mo-343847.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343847.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that the Franel numbers are given by\n$$f_n:=\\sum_{k=0}^n \\binom{n}{k}^3\\ \\ \\ (n=0,1,\\ldots).$$\n\nQuestion. How to prove my following conjecture?\n\nConjecture. For each odd prime $p$, we have\n$$\\sum_{k=1}^{p-1}\\frac{f_{k-1}}{k8^{k-1}}\\equiv-p^2B_{p-3}\\pmod{p^3}\\tag{1}$$\nand\n$$\\sum_{k=1}^{p-1}\\frac{f_k}{k8^k}\\equiv 3q_p(2)-\\frac 32 p\\,q_p(2)^2+p^2q_p(2)^3\\pmod{p^3},\\tag{2}$$\nwhere $B_{p-3}$ is the $(p-3)$th Bernoulli number and $q_p(2)$ is the Fermat quotient $(2^{p-1}-1)/p$.\n\nRemark. Let $p>3$ be a prime. In my 2013 paper Congruences for Franel numbers [Adv. Appl. Math. 51 (2013), 524-535], I proved that \n$$\\sum_{k=1}^{p-1}\\frac{(-1)^k}kf_k\\equiv0\\pmod{p^2}\\ \\ \\text{and}\\ \\ \\sum_{k=1}^{p-1}\\frac{(-1)^k}{k^2}f_k\\equiv0\\pmod{p}.$$\n By Remark 1.1 of this paper, both $(1)$ and $(2)$ hold modulo $p$.",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → Odd p →\n    (0 ≤ padicValRat p\n        ((∑ k ∈ Finset.Icc 1 (p - 1), (franel (k - 1) : ℚ) / (k * 8 ^ (k - 1))\n          - (-(p : ℚ) ^ 2 * bernoulli (p - 3))) / (p : ℚ) ^ 3)) ∧\n    (0 ≤ padicValRat p\n        ((∑ k ∈ Finset.Icc 1 (p - 1), (franel k : ℚ) / (k * 8 ^ k)\n          - (3 * fermatQuotient p - 3 / 2 * p * fermatQuotient p ^ 2\n              + (p : ℚ) ^ 2 * fermatQuotient p ^ 3)) / (p : ℚ) ^ 3))",
+  "solution": {
+    "problem_id": "mo-343847",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240312",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T06:55:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:59:01Z"
+}

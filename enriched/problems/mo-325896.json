@@ -1,0 +1,37 @@
+{
+  "id": "mo-325896",
+  "title": "What is wrong with this argument that $ \\mathbb{A}^{2}_{k} $ is not cancellative in positive characteristic?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/325896",
+  "module": "OMAStatements.S_mo_325896",
+  "file": "statements/mo-325896.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325896.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question about a result of Abyankar, Heinzer, and Eakin, and a similar result in Russell. One of the results in the first paper is that if $ Y $ is a variety such that $ \\mathbb{A}^{1}_{k} \\times Y \\cong \\mathbb{A}^{2}_{k} $ then $ Y \\cong \\mathbb{A}^{1}_{k} $. I found an argument that suggests that this is not the case and so I was wondering if anyone could help me find what is wrong.\n\nLet $ k $ be an algebraically closed field of characteristic $ p>0 $. Let $ \\mathbb{G}_{a} $ act on $ \\mathbb{A}^{2}_{k} $ as follows:\n\\begin{align*}\n x_{1} & \\mapsto x_{1}+t^{p} \\\\\n x_{2} & \\mapsto x_{2}-t^{p^{2}}+t.\n\\end{align*}\n\nThe first part of this argument is the following claim:\n\nIf $ g(X) $ is the polynomial below:\n\\begin{equation} \n g(X) = x_{1}^{p}+x_{2},\n\\end{equation}\nand $ f_{1}(X),f_{2}(X) $ are the following polynomials:\n\\begin{align}\n f_{1}(X) &= x_{1}-g(X)^{p}, \\\\\n f_{2}(X) &= x_{2}+g(X)^{p^{2}}-g(X),\n\\end{align}\nthen $ \\mathbb{A}^{2}_{k} \\cong \\mathbb{G}_{a} \\times \\operatorname{Spec}(k[f_{1}(X),f_{2}(X)]) $.\n\nHere is the p``r''oof of this claim:\n\nIf $ A $ is the ring $ k[f_{1}(X),f_{2}(X),t] $ then let $ \\Phi $ be the following ring homomorphism from $ A $ to $ …",
+  "lean": "theorem main : ∀ (k : Type) [Field k] (p : ℕ) [Fact p.Prime] [CharP k p],\n    f1 k p ^ p + f2 k p = 0 ∧\n    (∃ e : Polynomial (Polynomial k) ≃ₐ[k] MvPolynomial (Fin 2) k,\n      e (Polynomial.C Polynomial.X) = f1 k p ∧ e Polynomial.X = g k p) ∧\n    RingHom.ker (MvPolynomial.aeval ![f1 k p, f2 k p] :\n        MvPolynomial (Fin 2) k →ₐ[k] MvPolynomial (Fin 2) k) =\n      Ideal.span {(X 0 ^ p + X 1 : MvPolynomial (Fin 2) k)} ∧\n    Nonempty ((MvPolynomial (Fin 2) k ⧸ Ideal.span {(X 0 ^ p + X 1 : MvPolynomial (Fin 2) k)})\n      ≃ₐ[k] Polynomial k)",
+  "solution": {
+    "problem_id": "mo-325896",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240308",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T06:55:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:58:57Z"
+}

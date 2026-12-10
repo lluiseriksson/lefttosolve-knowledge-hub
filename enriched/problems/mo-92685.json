@@ -1,0 +1,37 @@
+{
+  "id": "mo-92685",
+  "title": "Hausdorff distance on algebraic curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/92685",
+  "module": "OMAStatements.S_mo_92685",
+  "file": "statements/mo-92685.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-92685.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Introduction\n\nLet $K$ be a nice closed domain in $\\mathbb{R}^2$, for example the closed unit ball. Recall that the Hausdorff distance on the family $C(K)$ of nonempty compact subsets of $K$ is defined as\n\n$$\nD(A,B) = \\inf\\{ \\delta>0: A\\subset B_\\delta \\text{ and } B\\subset A_\\delta \\},\n$$\n\nwhere $X_\\delta=\\{y:\\text{dist}(y,X)<\\delta \\}$ is the $\\delta$ neighborhood of $X$.\n\nNow consider the restriction of $D$ to the family $A_n$ of nonempty intersections of real algebraic curves of degree at most $n$ with $K$. Intuitively, it seems clear to me that the metric space $(A_n,D)$ should be finite dimensional, in any reasonable sense; for example, it should have finite upper box dimension, and even be doubling (meaning that a ball of radius $2\\delta$ is covered by a uniformly bounded number of balls of radius $\\delta$). However, so far I've failed to find a proof.\n\nQuestion: \n\n Is the space $(A_n,D)$ doubling/of finite box counting dimension? (the latter means that $A_n$ can be covered by $\\delta^{-C}$ $D$-balls of radius $\\delta$ for some $C>0$). If so, what is its box counting dimension? (in other words, what is the best $C$?).\n\nSome remarks:\n\n• An obvious approach is to estimate the …",
+  "lean": "theorem main : ¬ ∃ N : ℕ, ∀ s : Set ℂ, family s → ∀ r : ℝ, 0 < r →\n    ∃ c : Fin N → Set ℂ, (∀ j, family (c j)) ∧ ∀ t : Set ℂ, family t →\n      Metric.hausdorffDist t s ≤ 2*r → ∃ j, Metric.hausdorffDist t (c j) ≤ r",
+  "solution": {
+    "problem_id": "mo-92685",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240201",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T06:47:26.142168+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:58:41Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-351327",
+  "title": "On a specific Fourier series on solenoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/351327",
+  "module": "OMAStatements.S_mo_351327",
+  "file": "statements/mo-351327.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-351327.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In [1], Hewitt and Ritter define a sequence of operators $S_n$ on $\\mathcal{L}_1(\\sum_{a})$, where $\\sum_a$ is a compact abelian group called $a$-adic solenoid. This operators can be realized as convolutions with certain trigonometric polynomials: \n$$\nS_nf(x,t)= \\sum_{\\alpha\\in C_j}\\hat f(\\chi_\\alpha)\\chi_\\alpha(t,x)= f\\ast P_n(x,t), \n$$\nwhere $P_n = \\sum_{\\alpha\\in C_j}\\chi_\\alpha$. My question is: \n\n Is there a $C>0$ such that $\\|P_n\\|_1\\leq C$, for all $n$?\n\nI'd be also interested in knowing if moreover $\\{P_n\\}_n$ form an approximate identity. \n\nMy motivation is to try to obtain Young-type convolution inequalities for these groups. More specifically, if one fixes an invariant and compatible metric on $\\sum_a$, I would like to obtain an inequality of the type\n$$\n\\|f\\ast P_n\\|_{Lip} \\leq C \\|f\\|_{Lip}, \n$$\nfor all $n$ and all Lipschitz function $f$. Here, $\\|g\\|_{Lip}$ denotes the smallest Lipschitz constant for $g$.\n\n[1] Hewitt, Ritter, Fourier series on certain solenoids, Math. Ann., 1981.",
+  "lean": "theorem main : ∀ a c : ℕ → ℕ,\n    (∀ j, 1 < a j) → (∀ j, 0 < c j) →\n    StrictMono (fun j => (c j : ℝ) / radixProduct a j) →\n    Filter.Tendsto (fun j => (c j : ℝ) / radixProduct a j) Filter.atTop Filter.atTop →\n    ∀ C : ℝ, ∃ j, C < ∫ χ, ‖kernel a c j χ‖ ∂(normalizedHaar a)",
+  "solution": {
+    "problem_id": "mo-351327",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240286",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T06:55:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:58:27Z"
+}

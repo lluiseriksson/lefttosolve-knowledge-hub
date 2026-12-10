@@ -1,0 +1,36 @@
+{
+  "id": "mo-186582",
+  "title": "Isometries of hyper-Kähler manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/186582",
+  "module": "OMAStatements.S_mo_186582",
+  "file": "statements/mo-186582.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-186582.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the purposes of this question, a hyper-Kähler manifold will be a complete connected Riemannian manifold $(\\mathcal{M},g)$ whose holonomy representation is isomorphic to the natural representation of the compact symplectic group $Sp_n$.\n\nThere is a $3$-dimensional real representation naturally associated to such a space. This can be given by the action of the isometry group permuting the holonomy subbundles within their common $Sp_nSp_1$-enlargement, or equivalently by rotating the $2$-sphere of parallel complex structures. This is summarized in the exact sequence\n\\begin{equation*}\nTri(\\mathcal{M},g) \\to Isom(\\mathcal{M},g) \\stackrel{\\phi}\\to SO(Im \\mathbb{H})\n\\end{equation*}\nwhere the middle entry is the isometry group and on the left are the isometries that preserve all complex structures (tri-holomorphic). I would like to know about the representation $\\phi$.\n\nA Killing vector field on a compact Ricci-flat space is parallel. Therefore, provided the dimension is larger than one, the isometry group of a locally-irreducible compact Ricci-flat space is discrete. It is furthermore finite by compactness.\n\nThe finite subgroups of $SO_3$ are known to be of various forms: cyclic …",
+  "lean": "theorem main :\n    ∃ (P : Frame)\n      (ρ : alternatingGroup (Fin 5) →* (Matrix (Fin 3) (Fin 3) ℝ)ˣ),\n      Pᵀ * (gram.map Int.cast) * P = (1 : Matrix (Fin 3) (Fin 3) ℝ) ∧\n      (∀ r : Fin 22 → ℤ, dotProduct r (gram *ᵥ r) = -2 →\n        (Pᵀ *ᵥ ((gram.map Int.cast) *ᵥ fun i => (r i : ℝ))) ≠ 0) ∧\n      Function.Injective ρ ∧\n      rotationImage P = Set.range (fun g => (ρ g : Matrix (Fin 3) (Fin 3) ℝ))",
+  "solution": {
+    "problem_id": "mo-186582",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240263",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T06:55:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:59:14Z"
+}

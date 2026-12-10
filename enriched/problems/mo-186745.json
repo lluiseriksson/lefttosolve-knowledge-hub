@@ -1,0 +1,36 @@
+{
+  "id": "mo-186745",
+  "title": "Counting cosets of matrices of determinant > 1 under the action of a congruence subgroup",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/186745",
+  "module": "OMAStatements.S_mo_186745",
+  "file": "statements/mo-186745.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-186745.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I tried asking this on math exchange, but no luck, so thought I'd try here.\n\nLet $M_2(m,\\mathbb{Z}) $ be the $2\\times 2$ matrices with integer entries and determinant $m$. Let $\\Gamma^0(N)$ be the congruence subgroup defined by\n$\\Gamma^0(N)=\\left\\{\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}:ad-bc=1 \\ ,b\\equiv 0 \\pmod{N}\\right\\}$\n\nMy question is: What is the size of $\\Gamma^0(N)\\backslash M_2(m,\\mathbb{Z})$?\n\nA few thoughts: the $N=1$ case is easy: you get $\\sigma_1(m)$, the sum of divisors. This is easy to see both directly, and by using the identification with the Hecke ring. Of course, $\\sigma_1(m)$ are the coefficients of the weight 2 Eisenstein series for $SL_2(\\mathbb{Z})$, and for $N>1$ I expect some linear combination of the coefficients from Eisenstein series for smaller groups, depending on $N$ and $m$. However, all my attempts at calculations get bogged down in mess fairly quickly, and I can't find the result I'm looking for anywhere. Any help, whether you know the answer or a reference where it might be found would be very much appreciated!",
+  "lean": "theorem main : ∀ (m N : ℕ), 0 < m → 0 < N →\n    Nat.card (MulAction.orbitRel.Quotient (gammaUpper N)\n      (FixedDetMatrix (Fin 2) ℤ (m : ℤ))) =\n      (∑ d ∈ m.divisors, d) *\n        ∏ p ∈ N.primeFactors, p ^ (N.factorization p - 1) * (p + 1)",
+  "solution": {
+    "problem_id": "mo-186745",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240304",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T06:55:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T06:58:22Z"
+}
