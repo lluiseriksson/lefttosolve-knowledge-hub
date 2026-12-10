@@ -1,21 +1,21 @@
 {
-  "updated_utc": "2026-12-10T08:06:33Z",
-  "cycle": 70,
+  "updated_utc": "2026-12-10T08:49:32Z",
+  "cycle": 71,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
-      "generated_at": "2026-12-10T04:45:17.948985+00:00",
-      "total_theorems": 1234326,
-      "total_definitions": 296389,
-      "total_edges": 24740242,
+      "generated_at": "2026-12-10T07:45:23.495385+00:00",
+      "total_theorems": 1238017,
+      "total_definitions": 297300,
+      "total_edges": 25048140,
       "environments": [
         {
           "dir": "0df444a",
           "toolchain": "leanprover/lean4:v4.33.1",
-          "theorems": 1197370,
-          "definitions": 289457,
-          "solutions": 1223651,
-          "edges": 24562911
+          "theorems": 1201061,
+          "definitions": 290368,
+          "solutions": 1227753,
+          "edges": 24870809
         },
         {
           "dir": "c5ea003",
@@ -43,10 +43,81 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2458,
-        "projects": 1836
+        "results": 2459,
+        "projects": 1837
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-11-27-000088",
+          "title": "Unconditional lower bound C1a >= 138/100 for Tao's Sidon autocorrelation constant",
+          "arxiv_cats": [
+            "math.CA",
+            "math.CO",
+            "math.NT"
+          ],
+          "repository": "akhtyamovpavel/c1a-lower-bound-lean4",
+          "trust": "high",
+          "published_at": "2026-12-10T08:19:30Z",
+          "abstract": "Unconditional Lean 4 formalization proving the lower bound C1a >= 138/100 = 1.38 for Terence Tao's Optimization Constant 1a (the Sidon-set autocorrelation constant C1a), improving on 1.2748 (Matolcsi-Vinuesa 2010), 1.2802 (Ivanisvili-Xie 2026), 1.292 (Piterbarg-Bajaj-Vincent 2026",
+          "theorem_names": [
+            "Constant1a.c1a_ge_138_div_100"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "fourier",
+            "hall",
+            "kronecker",
+            "psd",
+            "sidon"
+          ],
+          "matched_repos": [
+            "autoconvolution-c1a-moment-duality",
+            "levine-hat-c99-fourier-sdp",
+            "cartier-laurent-residue-certificates-v2",
+            "erdos-128-sparse-halves",
+            "erdos-170-autocorrelation",
+            "grid-nogo-combinatorial-certificates-v2"
+          ],
+          "top_repo_score": 14,
+          "priority_score": 110
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000025",
+          "title": "A counterexample to Viana’s conjecture on physical measures, verified in Lean",
+          "arxiv_cats": [
+            "math.DS",
+            "math.LO"
+          ],
+          "repository": "MColbrook/viana-counterexample-lean",
+          "trust": "high",
+          "published_at": "2026-12-10T07:59:52Z",
+          "abstract": "A verified counterexample to the smooth-map version of Viana's conjecture that almost-everywhere nonzero forward Lyapunov exponents ensure a physical measure. The formalization constructs a smooth degree-ten circle map with forward exponent minus one on an open, completely invari",
+          "theorem_names": [
+            "Viana.paper_theorem"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "ring"
+          ],
+          "matched_repos": [
+            "alternating-product-free-kernels",
+            "d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc",
+            "fei-bellman-lyapunov",
+            "iterated-sum-product-dimension-v2",
+            "recurrence-amos-fh-2d-lgt-v2",
+            "erdos-1033-triangle-degree-sum"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 74
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-10-000024",
@@ -1427,78 +1498,6 @@
             "qft-snf-euler-optimality-dyson-beta-quaternionic-exterior"
           ],
           "top_repo_score": 10,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000053",
-          "title": "Lower Asymptotic Density of Untouchable Numbers (≥ 0.06)",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "ChironTheCentaur/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-09T19:45:45Z",
-          "abstract": "Complete, unconditional, sorry-free Lean 4.35.0 / Mathlib formalization of the Chen–Zhao (2011) lower asymptotic density bound `0.06` for untouchable numbers, matching `UntouchableNumber.chen_zhao_untouchable_lower_density` from `google-deepmind/formal-conjectures` (`FormalConjec",
-          "theorem_names": [
-            "UntouchableNumber.chen_zhao_untouchable_lower_density"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "group",
-            "np",
-            "prime",
-            "ring",
-            "sieve"
-          ],
-          "matched_repos": [
-            "turan-power-sum-c42",
-            "row-sums-method-not-theorem-v2",
-            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
-            "alternating-product-free-kernels",
-            "cartier-laurent-residue-certificates-v2",
-            "classical-lie-gauge-matching-chasm"
-          ],
-          "top_repo_score": 14,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000052",
-          "title": "Carry-Transducer No-Go Theorems for Base-10 Multi-Run Lychrel Templates",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "mathdiscoveries/lychrel-base10-4run",
-          "trust": "high",
-          "published_at": "2026-12-09T19:19:41Z",
-          "abstract": "This Lean 4 + Mathlib package formalizes structural and carry-transducer no-go theorems for 1-parameter k-run periodic Lychrel templates W_0(m) = A_0 d_1^{c_1 m + e_1} A_1 ... A_{k-1} d_k^{c_k m + e_k} A_k (arbitrary finite blocks A_0, ..., A_k before, between, and after the grow",
-          "theorem_names": [
-            "LychrelBase10NoGo.krun_template_all_lychrel",
-            "LychrelBase10NoGo.global_growth_identity_spec",
-            "LychrelBase10NoGo.even_base_band_rigidity_fast",
-            "LychrelBase10NoGo.base10_non_extremal_prop_obstruction",
-            "LychrelBase10NoGo.palindromic_slope_band_rigidity",
-            "LychrelBase10NoGo.base10_symDigitMap_orbits"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "extremal"
-          ],
-          "matched_repos": [
-            "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse",
-            "one-amos-three-sites-v2",
-            "turan-parity-cone",
-            "all-r-lorentz-kkt-hamming-turan",
-            "erdos-128-one-fortieth",
-            "grid-nogo-combinatorial-certificates-v2"
-          ],
-          "top_repo_score": 12,
           "priority_score": 80
         }
       ]
@@ -3785,6 +3784,16 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "1395422585",
+          "date": "2026-12-10T04:59:01",
+          "message": "feat(ErdosProblems/687, 970): record the (log)^(1/8) bounds with a Palomar proof (#9283)"
+        },
+        {
+          "sha": "685c22802e",
+          "date": "2026-12-10T04:55:57",
+          "message": "feat(ErdosProblems/696): link Palomar proof for erdos_696 (#9301)"
+        },
+        {
           "sha": "bd1200d69e",
           "date": "2026-12-10T04:55:23",
           "message": "feat(GreensOpenProblems/84): prove green_84.variants.ultraflat_mod (#8717)"
@@ -3813,16 +3822,6 @@
           "sha": "bff94b9ad7",
           "date": "2026-12-10T04:23:34",
           "message": "feat(ErdosProblems/566): disprove Erdos566.erdos_566 (#8878)"
-        },
-        {
-          "sha": "b99dafc145",
-          "date": "2026-12-10T04:23:30",
-          "message": "feat(OEIS/179524): prove conjecture4 (#8791)"
-        },
-        {
-          "sha": "642056c889",
-          "date": "2026-12-10T04:23:26",
-          "message": "feat(OEIS/179524): prove conjecture5 (#8789)"
         }
       ]
     }
