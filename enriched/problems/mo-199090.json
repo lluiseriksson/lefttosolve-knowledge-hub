@@ -1,0 +1,37 @@
+{
+  "id": "mo-199090",
+  "title": "Asymptotics of the multipartition function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/199090",
+  "module": "OMAStatements.S_mo_199090",
+  "file": "statements/mo-199090.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-199090.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that the multipartition function $p_k(n)$ counts the number of $k$-tuples of partitions $\\lambda^1,\\ldots,\\lambda^k$ of numbers $a_1,\\ldots,a_k$ with $a_1+\\cdots+a_k=n$. It has a generating function:\n$$\\sum_np_k(n)x^n=\\prod_{n\\geq 1}(1-x^n)^{-k}$$\nAsymptotics of $p_k(n)$ are known for $k$ fixed and $n\\to\\infty$, see Theorem 4 in Murty.\n\n Is there a known asymptotic formula for $p_k(n)$ which is uniform in both variables as $k,n\\to\\infty$?\n\nIf this is not known, I would also be interested in partial results (upper/lower bounds).",
+  "lean": "theorem main :\n    (∀ k n : ℕ, 0 < k → 0 < n → ∃! r : ℝ, IsSaddle k n r) ∧\n    (∀ ε : ℝ, 0 < ε → ∃ N : ℕ,\n      ∀ k n : ℕ, N ≤ k → N ≤ n → ∀ r : ℝ, IsSaddle k n r →\n        |normalizedCount k n r - 1| < ε)",
+  "solution": {
+    "problem_id": "mo-199090",
+    "handle": "LeGenAI",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245820",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:21:56.994903+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:39:02Z"
+}

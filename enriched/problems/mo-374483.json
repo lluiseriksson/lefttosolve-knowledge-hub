@@ -1,0 +1,37 @@
+{
+  "id": "mo-374483",
+  "title": "Are continuous harmonic maps between Riemannian manifolds smooth up to the boundary?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/374483",
+  "module": "OMAStatements.S_mo_374483",
+  "file": "statements/mo-374483.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374483.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M,N$ be smooth, connected, compact, oriented, two-dimensional Riemannian manifolds, with $C^k$ boundaries.\n\nLet $f:M \\to N$ be a Lipschitz continuous weakly harmonic map**, and assume that $f(\\partial M) \\subseteq \\partial N$,$f|_{M^\\circ}(M^\\circ) \\subseteq N^\\circ$. ($M^\\circ,N^\\circ$ are the interiors).\n\nThen by known regularity results, $f|_{M^\\circ}:M^\\circ \\to N^\\circ$ is smooth. Now suppose that $f|_{M^\\circ}:\\partial M \\to \\partial N$ is $C^k$.\n\nIs $f:M \\to N \\in C^k$ up to the boundary?\n\n**I use the definition of weak harmonicity which is via the second fundamental form of an isometric embedding $N \\to \\mathbb{R}^D$.\n\nI don't know the answer even when the boundaries are smooth.",
+  "lean": "theorem main :\n    ∀ k : ℕ, 1 ≤ k →\n    ∃ (u : ℂ → ℝ) (K : NNReal),\n      Function.Periodic u ((2 * Real.pi : ℝ) : ℂ) ∧\n      LipschitzOnWith K (angularShear u) closedStrip ∧\n      InnerProductSpace.HarmonicOnNhd (angularShear u) openStrip ∧\n      ContDiff ℝ k (fun x : ℝ => angularShear u ⟨x, 0⟩) ∧\n      ContDiff ℝ k (fun x : ℝ => angularShear u ⟨x, 1⟩) ∧\n      ¬ ContDiffOn ℝ k (angularShear u) closedStrip",
+  "solution": {
+    "problem_id": "mo-374483",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245808",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:21:53.932286+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:38:28Z"
+}

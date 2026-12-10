@@ -1,0 +1,36 @@
+{
+  "id": "mo-226510",
+  "title": "Estimate for the first eigenvalue of the Laplacian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/226510",
+  "module": "OMAStatements.S_mo_226510",
+  "file": "statements/mo-226510.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-226510.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was studying the paper of S. T. Yau - Seminar on Differential Geometry - and there asks if the first eigenvalue is equal to $ n $, if we have a embedded oriented Riemannian manifold and closed dimension $ n $ in the unit sphere Euclidean $ \\mathbb{S}^{n + 1}$. It is well known that Choi-Wang gave an answer, even if partial to this conjecture, showing that the first eigenvalue is $\\lambda \\geq \\frac{n}{2}$.\n\nThus, I wonder if there is a counter example that proves to be false the question of Yau, if we have in place of the embedded, an immersion? I confess I've tried enough to find this possible counter example, if it can be called that, for this conjecture. Muto has shown that it is true for any class of isoparametric hypersurfaces as well as homogeneous hypersurfaces.\n\nAlready, thank you.",
+  "lean": "theorem main : ∃ (F : Fin 3 → ℝ → ℝ) (g : ℝ) (u : ℝ → ℝ) (ev : ℝ),\n    0 < g ∧\n    (∀ i, Function.Periodic (F i) (2 * Real.pi) ∧ ContDiff ℝ ⊤ (F i)) ∧\n    (∀ t, ∑ i, (F i t)^2 = 1) ∧\n    (∀ t, ∑ i, (deriv (F i) t)^2 = g) ∧\n    (∀ i t, deriv (deriv (F i)) t + g * F i t = 0) ∧\n    Function.Periodic u (2 * Real.pi) ∧ ContDiff ℝ ⊤ u ∧\n    (∃ t, u t ≠ 0) ∧ 0 < ev ∧ ev < 1 ∧\n    (∀ t, -(deriv (deriv u) t) / g = ev * u t)",
+  "solution": {
+    "problem_id": "mo-226510",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245714",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:18:23.550872+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:38:20Z"
+}

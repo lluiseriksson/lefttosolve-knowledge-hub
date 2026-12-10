@@ -1,0 +1,36 @@
+{
+  "id": "mo-437862",
+  "title": "Upper bound for the first eigenvalue of the Laplacian on surfaces with boundary",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/437862",
+  "module": "OMAStatements.S_mo_437862",
+  "file": "statements/mo-437862.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-437862.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Sigma$ be a compact smooth surface with boundary. Define\n\n$$\\Lambda(\\Sigma) := \\sup \\{ \\lambda_1(\\Sigma,g) \\operatorname{Area}(\\Sigma,g) : g \\text{ is a smooth Riemannian metric on $\\Sigma$} \\}$$\n\nwhere $\\lambda_1(\\Sigma,g)$ denotes the first eigenvalue of the Laplacian associated to the metric $g$ with Dirichlet ($=0$) boundary condition.\n\nIn another post, we concluded that $\\Lambda(\\Sigma)$ is infinite when $\\Sigma$ is a cylinder. Is it true that this quantity is infinite for every $\\Sigma$? If this is not the case, what are the topological types of surfaces for which this supremum is finite?",
+  "lean": "theorem main : ∀ (M : Type*) [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 2) M]\n    [T2Space M] [SecondCountableTopology M] [CompactSpace M] [ConnectedSpace M]\n    [IsManifold (𝓡∂ 2) ∞ M], ((𝓡∂ 2).boundary M).Nonempty →\n    ∀ bound : ℝ, ∃ g : SmoothMetric M, bound < firstDirichletEigenvalue g * area g",
+  "solution": {
+    "problem_id": "mo-437862",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245781",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:18:22.218844+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:38:06Z"
+}

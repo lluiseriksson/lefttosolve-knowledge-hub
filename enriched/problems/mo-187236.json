@@ -1,0 +1,36 @@
+{
+  "id": "mo-187236",
+  "title": "Weil index computation, p-adic integral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/187236",
+  "module": "OMAStatements.S_mo_187236",
+  "file": "statements/mo-187236.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-187236.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following peculiar p-adic integrals have arisen in my work, and I would be interested if anyone can see how to tackle them.\n\nLet $F$ be a $p$-adic field, $\\mathfrak{o}$ its ring of integers, $\\mathfrak{o}^{\\times}$ the units in $\\mathfrak{o}$, and $\\varpi$ a fixed uniformizer in $F$. Let $\\psi$ be an additive character of $F$, trivial on $\\mathfrak{p}$, but nontrivial on $\\mathfrak{o}$. Let $\\gamma_{\\psi}$ be the Weil index associated to $\\psi$. \n\nIntegral 1) Suppose that $p = 2$. Let $n$ be a non-negative integer. Compute $$\\int_{\\mathfrak{o}^{\\times}} \\gamma_{\\psi}(\\varpi^n z) d^{\\times} z$$\n\nIntegral 2) Suppose that $p \\neq 2$ and let $n$ be a non-negative integer. Compute $$\\int_{\\mathfrak{o}^{\\times}} \\gamma_{\\psi}(\\varpi^n z) \\tau(z) d^{\\times} z,$$ where $\\tau$ is a (possibly trivial) character of $\\mathfrak{o}^{\\times}$ that is trivial on $1 + \\mathfrak{p}$.",
+  "lean": "theorem main : ∀ {K : Type} [Field K] [ValuativeRel K] [TopologicalSpace K]\n    [IsNonarchimedeanLocalField K] [CharZero K] [MeasurableSpace K] [BorelSpace K]\n    [MeasurableSpace 𝒪[K]ˣ] [BorelSpace 𝒪[K]ˣ]\n    (ψ : AddChar K Circle) (μ : Measure K) (ν : Measure 𝒪[K]ˣ)\n    [μ.IsAddHaarMeasure] [ν.IsHaarMeasure] [IsProbabilityMeasure ν]\n    (π : K), (valuation K).IsUniformizer π → Continuous ψ →\n    (∀ x : K, valuation K x < 1 → ψ x = 1) →\n    (∃ x : K, valuation K x ≤ 1 ∧ ψ x ≠ 1) →\n    gaussian ψ μ π (cutoff (K := K)) 1 ≠ 0 ∧\n    (∀ (n : ℕ) (z : 𝒪[K]ˣ) (m : ℕ), cutoff (K := K) + n ≤ m →\n      gaussian ψ μ π m (π ^ n * ((z : 𝒪[K]) : K)) =\n        gaussian ψ μ π (cutoff (K := K) + n) (π ^ n * ((z : 𝒪[K]) : K))) ∧\n    (∀ n : ℕ,\n      (2 : 𝓀[K]) = 0 →\n      (∫ z, normalizedIndex ψ μ π n z ∂ν) =\n        if Even n then 0 else oddValue ψ μ π) ∧\n    (∀ (n : ℕ) (τ : 𝓀[K]ˣ →* Circle),\n      (2 : 𝓀[K]) ≠ 0 →\n      let I : ℂ := ∫ z, normalizedIndex ψ μ π n z *\n        (τ (Units.map (IsLocalRing.residue 𝒪[K]).toMonoidHom z) : ℂ) ∂ν\n      (Odd n → τ = 1 → I = oddValue ψ μ π) ∧\n      (Odd n → τ ≠ 1 → I = 0) ∧\n      (Even n → τ ≠ 1 → (∀ u, τ u ^ 2 = 1) → I = 1) ∧\n      (Even n → (τ = 1 ∨ ∃ u, τ u ^ 2 ≠ 1) → I = 0))",
+  "solution": {
+    "problem_id": "mo-187236",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245772",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:18:23.593973+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:38:16Z"
+}

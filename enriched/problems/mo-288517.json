@@ -1,0 +1,36 @@
+{
+  "id": "mo-288517",
+  "title": "Holomorphic homomorphism of complex reductive groups is algebraic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/288517",
+  "module": "OMAStatements.S_mo_288517",
+  "file": "statements/mo-288517.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288517.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Could you hint (or give a reference) for: A holomorphic group homomorphism between complex reductive algebraic groups is algebraic.\n\nThank you!",
+  "lean": "theorem main :\n    ∀ {r n : ℕ} (G : Subgroup (ComplexGL r)) (H : Subgroup (ComplexGL n))\n      (f : G →* H), IsReductiveAlgebraic G → IsReductiveAlgebraic H →\n      IsHolomorphic f → IsAlgebraic f",
+  "solution": {
+    "problem_id": "mo-288517",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245862",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:27:23.116634+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:38:09Z"
+}

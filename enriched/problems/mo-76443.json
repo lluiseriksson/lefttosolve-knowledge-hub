@@ -1,0 +1,37 @@
+{
+  "id": "mo-76443",
+  "title": "Enriched Categories: Ideals/Submodules and algebraic geometry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 57,
+  "fame": 44,
+  "points": 56,
+  "ref": "https://mathoverflow.net/questions/76443",
+  "module": "OMAStatements.S_mo_76443",
+  "file": "statements/mo-76443.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-76443.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While working through Atiyah/MacDonald for my final exams I realized the following:\n\nThe category(poset) of ideals $I(A)$ of a commutative ring A is a closed symmetric monoidal category if endowed with the product of ideals\n\n$$I\\cdot J:=\\langle\\{ab\\mid a\\in I, b\\in J\\}\\rangle$$\n\nThe internal Hom is given by the ideal quotient; let's denote it $[I, J]:=(J:I)=\\lbrace a\\in A\\mid aI\\subset J\\rbrace$. We have\n\n$$IJ\\subset K \\Leftrightarrow I\\subset [J,K].$$\n\nFurthermore the category(poset) of submodules $U(M)$ of an A-Module $M$ is enriched over the ideal category via\n\n$$[U,V]:=\\lbrace a\\in A\\mid aU\\subset V\\rbrace.$$\n\nWhere does this enrichment come from? More specifically: As in algebraic geometry we are dealing with the set of prime ideals ( wich is more or less the subcategory\n\n$$\\mathrm{Int^{op}}/A\\subset\\mathrm{CRing^{op}}/A$$\n\nof ring-maps $A\\to B$ with $B$ an integral domain), I'd like to see the category of Ideals as some \"flattened\" version of $\\mathrm{CRing^{op}}/A$ by taking the kernel. Or more generally i'd like to see like to see it as a \"flattened\" version of the category of modules (by taking the annihilator?). So:\n\nQuestion: Is it possible to build the enriched …",
+  "lean": "theorem main : ∀ (A : Type*) [CommRing A] (M : Type*) [AddCommGroup M] [Module A M],\n    (∀ I J K : Ideal A, I * J ≤ K ↔ I ≤ K.colon (J : Set A)) ∧\n    (∀ (I : Ideal A) (U V : Submodule A M), I • U ≤ V ↔ I ≤ V.colon (U : Set M)) ∧\n    (∀ U : Submodule A M, (1 : Ideal A) ≤ U.colon (U : Set M)) ∧\n    (∀ U V W : Submodule A M,\n      W.colon (V : Set M) * V.colon (U : Set M) ≤ W.colon (U : Set M)) ∧\n    (∀ U V : Submodule A M,\n      V.colon (U : Set M) = (U.map V.mkQ).annihilator)",
+  "solution": {
+    "problem_id": "mo-76443",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245751",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T20:18:21.314558+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:38:22Z"
+}

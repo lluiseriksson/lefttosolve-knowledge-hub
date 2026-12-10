@@ -1,0 +1,37 @@
+{
+  "id": "mo-450790",
+  "title": "Lifting a semicommutative von Neumann algebra into an algebra of operator-valued functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/450790",
+  "module": "OMAStatements.S_mo_450790",
+  "file": "statements/mo-450790.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-450790.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a complete probability space $\\Omega$ and a von Neumann algebra $\\mathcal M$, it is well-known that the tensor product von Neumann algebra $\\mathrm L^\\infty(\\Omega)\\overline\\otimes\\mathcal M$, as the dual of $\\mathrm L^1(\\Omega,\\mathcal M_*)$, can be identified with the quotient of certain space of functions from $\\Omega$ to $\\mathcal M$ in the following manner :\n\nif we denote by $\\mathscr L_{*}^\\infty(\\Omega,\\mathcal M)$ the complex vector space of all essentially bounded functions $f:\\Omega\\to\\mathcal M$ such that for all $x\\in\\mathcal M_*$, the function $\\omega\\mapsto\\langle f(\\omega),x\\rangle$ from $\\Omega$ to $\\mathbf C$ is measurable, then $\\mathrm L^\\infty(\\Omega)\\overline\\otimes\\mathcal M$ can be identified with\n\n$$\\mathscr L_{*}^\\infty(\\Omega,\\mathcal M)\\Bigg/\\biggl\\{f\\in\\mathscr L_ {*}^\\infty(\\Omega,\\mathcal M)~\\bigg|~\\forall x\\in\\mathcal M_*,~\\underset{\\omega\\in\\Omega}{\\operatorname{ess sup}}|\\langle f(\\omega),x\\rangle|=0\\biggr\\}$$\n\nby quotienting in the linear surjection\n\n$$\\begin{array}{ccc}\\mathscr L_{*}^\\infty(\\Omega,\\mathcal M)&\\longrightarrow&\\mathscr L^1(\\Omega,\\mathcal M_*)^*\\\\ f&\\longmapsto&g\\mapsto\\int_\\Omega\\langle …",
+  "lean": "theorem main :\n    ¬ ∃ lift : OperatorFunctions → OperatorFunctions,\n      (∀ f, admissible f → lift f =ᵐ[probability] f) ∧\n      (∀ f g, admissible f → admissible g →\n        f =ᵐ[probability] g → lift f = lift g) ∧\n      (∀ f g, admissible f → admissible g → lift (f * g) = lift f * lift g) ∧\n      lift 1 = 1",
+  "solution": {
+    "problem_id": "mo-450790",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245864",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T20:27:22.562861+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:38:11Z"
+}

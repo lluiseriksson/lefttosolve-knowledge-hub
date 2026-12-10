@@ -1,0 +1,36 @@
+{
+  "id": "mo-478234",
+  "title": "Galois Cohomology mod 2 of iterated Laurent series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/478234",
+  "module": "OMAStatements.S_mo_478234",
+  "file": "statements/mo-478234.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-478234.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be an algebraically closed field of characteristic different from two.\n\nFor $n\\geq 1$, set $F_n=k((X_1))\\cdots ((X_n))$, and let $F=\\displaystyle\\bigcup_{n\\geq 1}F_n$.\n\nIf $I=\\{i_1,\\ldots,i_m\\}$ is a non empty subset of $\\{1,\\ldots,n\\}$, set $(X_I)=(X_{i_1})\\cup \\cdots \\cup (X_{i_m})\\in H^m(F,\\mu_2)$.\n\nI think I convinced myself that for all $1\\leq j\\leq n$, the elements $(X_I), I\\subset \\{1,\\ldots,n\\}, \\vert I \\vert =j$, form an $\\mathbb{F}_2$-basis of the vector space $H^j(F_n,\\mu_2)$.\n\nQuestion 1. Is is correct ?\n\nQuestion 2. Does a similar result holds true for the vector spaces $H^j(F,\\mu_2)$? More precisely, is the following true:\n\nFor every non empty subset of $\\mathbb{N}^*$, and for all $j\\geq 1$, is true that the elements $(X_I), I\\subset \\mathbb{N}^*, \\vert I \\vert =j$, form an $\\mathbb{F}_2$-basis of the vector space $H^j(F,\\mu_2)$ ?\n\nI think that the answer to question 2 should be proved to be YES if one can justify that for all $j,n\\geq 1$, the maps $H^j(F_n,\\mu_2)\\to H^j(F,\\mu_2)$ are injective.\n\nIs it simply because the absolute Galois group of $F$ is (but is it ,really ?) the inverse limit of the absolute Galois groups of the various $F_n$'s ?\n\nApologies if …",
+  "lean": "theorem main :\n    ∀ (k : Type*) [Field k] [IsAlgClosed k] [NeZero (2 : k)] (n : ℕ),\n      let F := unionField k\n      letI : NeZero (2 : F) :=\n        ⟨by\n          let f := DirectLimit.Ring.of (stage k) (inclusion k) 0\n          change (2 : unionField k) ≠ 0\n          rw [← map_ofNat f 2]\n          exact (map_ne_zero f).2 (NeZero.ne (2 : k))⟩\n      let G := absoluteGalois F\n      ∃ b : Module.Basis {s : Finset ℕ // s.card = n + 1} (ZMod 2) (cohomology G n),\n        ∀ I, (b I).val = (LinearMap.range (differential G n)).mkQ\n          (symbolCochain F (n + 1) (fun i =>\n            variableInUnion k (I.val.orderEmbOfFin I.property i)))",
+  "solution": {
+    "problem_id": "mo-478234",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245818",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:21:53.833932+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:38:13Z"
+}

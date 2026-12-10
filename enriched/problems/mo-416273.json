@@ -1,0 +1,36 @@
+{
+  "id": "mo-416273",
+  "title": "Bezout theorem and real solutions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/416273",
+  "module": "OMAStatements.S_mo_416273",
+  "file": "statements/mo-416273.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-416273.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let suppose we have some polynomial system with a lot of real parameters in coefficients.\nFor some parameters the solution space has finite number of points, for some it has one-dimensional solution curve.\nI am interested particularly in the following question.\n\nWe get bounds $N$ for solutions using Bezout theorem. The number $N$ is not large.\nThen, once we have chosen parameters (when working with the system on practice) we know that it has $N+1$ real solutions.\nDoes it mean that now we have real interval of solutions?\nAccording to Bezout theorem, since the solutions are more than bound, it violates the assumption that solution space is finite-dimensional.\nBut it could be complex curve of solutions and we are interested only in real solutions..\n\nIt would be very nice if someone suggests how this problem could be attacked.\n\nP.S: to be more precise, the system is following:\n$$\n\\begin{cases}\nw^4 v^4 + F_1(w,v) = 0,\\\\\nw^4 v^4 + F_2(w,v) = 0\n\\end{cases}.$$",
+  "lean": "theorem main :\n    ∀ (F₁ F₂ : MvPolynomial (Fin 2) ℝ), F₁.totalDegree = 6 → F₂.totalDegree = 6 →\n    ∀ S : Finset (ℝ × ℝ), (∀ z ∈ S, z ∈ Solutions F₁ F₂) → 64 < S.card →\n      ∃ a b : ℝ, a < b ∧ ∃ γ : ℝ → ℝ × ℝ,\n        ContinuousOn γ (Set.Ioo a b) ∧ Set.InjOn γ (Set.Ioo a b) ∧\n        Set.MapsTo γ (Set.Ioo a b) (Solutions F₁ F₂)",
+  "solution": {
+    "problem_id": "mo-416273",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245875",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:27:21.456851+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:38:36Z"
+}

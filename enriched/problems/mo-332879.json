@@ -1,0 +1,36 @@
+{
+  "id": "mo-332879",
+  "title": "Homotopy type of transversal families of submanifolds through deformation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/332879",
+  "module": "OMAStatements.S_mo_332879",
+  "file": "statements/mo-332879.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332879.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A,B \\subset M$ be two transversal submanifolds of a compact manifold $M$. It seems rather intuitive that if $A$ and $B$ are deformed (say smoothly) in a way that they remain transversal to each other, the homotopy type of the intersection remains unchanged during the deformation. \n\nI would like to know if there is a way to write such a homotopy in the following situations:\n\n• $A = f^{-1}(0)$ is the zero level set of some smooth function $f : M \\to \\mathbb{R}$, and $B = B_s$ is a smooth family of submanifolds such that $A$ and $B_s$ are always transverse. Is it true that the homotopy type of $A \\cap B_s$ is independent of $s$ ?\n\n• $A_s := f_s^{-1}(0)$ is the zero set of a smooth function $f_s : M \\to \\mathbb{R}$, and the family $A_s$ is always transversal to a fixed submanifold $B$. Is it true that the homotopy type of $A_s \\cap B$ is independent of $s$ ?\n\nAny help will be appreciated. Thanks in advance.\n\nI'm editing my question with an idea regarding the two points above. I'll be happy to get feedback on this.\n\n• Let us assume that $B_s = \\rho^{-1}(s)$ is a family of regular level sets of a smooth function $\\rho : M \\to \\mathbb{R}$. Since $F^{-1}(0)$ is assumed to be …",
+  "lean": "theorem main :\n    ∀ [T2Space M] [SecondCountableTopology M] [CompactSpace M] [IsManifold (𝓡 m) ∞ M]\n    [T2Space A] [SecondCountableTopology A] [IsManifold (𝓡 a) ∞ A]\n    [T2Space B] [SecondCountableTopology B] [CompactSpace B] [IsManifold (𝓡 b) ∞ B]\n    (f : M → ℝ) (hf : ContMDiff (𝓡 m) 𝓘(ℝ, ℝ) ∞ f)\n    (i : A → M) (hi : SmoothEmbedding (n := a) (m := m) i) (hA : Set.range i = f ⁻¹' {0})\n    (j : Set.Icc (0 : ℝ) 1 × B → M)\n    (hj : ContMDiff ((𝓡∂ 1).prod (𝓡 b)) (𝓡 m) ∞ j)\n    (hB : ∀ s, SmoothEmbedding (n := b) (m := m) (fun y ↦ j (s, y)))\n    (htrans : ∀ s, Transverse (a := a) (b := b) (m := m) i (fun y ↦ j (s, y))),\n    ∀ s t : Set.Icc (0 : ℝ) 1,\n      Nonempty (ContinuousMap.HomotopyEquiv\n        (Intersection f (fun y ↦ j (s, y))) (Intersection f (fun y ↦ j (t, y))))",
+  "solution": {
+    "problem_id": "mo-332879",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245779",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:18:23.265885+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:39:19Z"
+}

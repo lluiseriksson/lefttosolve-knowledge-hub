@@ -1,0 +1,36 @@
+{
+  "id": "mo-118379",
+  "title": "Does the Riemann hypothesis for liftable varieties over a finite field imply the Riemann hypothesis for all varieties over a finite field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/118379",
+  "module": "OMAStatements.S_mo_118379",
+  "file": "statements/mo-118379.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-118379.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Riemann hypothesis for varieties over a finite field has been proven by Deligne. Still I would like to ask the following question.\n\nA variety $X$ over a finite field $k$ is liftable if there exists a number field $K$ and a variety $\\mathcal X$ over $K$ such that $X$ is the reduction of $\\mathcal X$ (with respect to some model) at some maximal ideal of $O_K$.\n\nSuppose RH holds for liftable varieties (forgetting Deligne proved this). Can we deduce RH for all varieties from this?",
+  "lean": "theorem main :\n    (∀ (k : Type u) [Field k] [Finite k] (X : SchemeOver k),\n      IsVariety X → IsLiftable X → ZetaRH X) →\n    ∀ (k : Type u) [Field k] [Finite k] (X : SchemeOver k), IsVariety X → ZetaRH X",
+  "solution": {
+    "problem_id": "mo-118379",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245817",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:21:51.715448+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:38:31Z"
+}

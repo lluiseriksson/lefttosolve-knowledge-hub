@@ -1,0 +1,36 @@
+{
+  "id": "mo-359145",
+  "title": "Covering number for the unit ball in a reproducing kernel Hilbert space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/359145",
+  "module": "OMAStatements.S_mo_359145",
+  "file": "statements/mo-359145.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-359145.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for a reference for an upper bound on the covering number for the unit ball $\\{ f \\in \\mathcal{H}: ||f||_{\\mathcal{H}} || \\leq 1\\} $, where $\\mathcal{H}$ is a reproducing kernel Hilbert space, the Sobolev space $\\mathcal{W}^{p,2}([0,1])$ in my application. I have found some references such as\n\n• Covering numbers of Gaussian reproducing kernel Hilbert spaces, T. Kuhn, Journal of Complexity,\n\nbut since this is solely for Gaussian kernels, it is not exactly what I need. Therefore I would appreciate all pointers. Thank you in advance.",
+  "lean": "theorem main :\n    ∀ (X H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℝ H]\n      [CompleteSpace H] (eval : X → H →L[ℝ] ℝ),\n      (∀ f g : H, (∀ x, eval x f = eval x g) → f = g) →\n      ¬ FiniteDimensional ℝ H →\n      ∀ ε : ℝ, 0 < ε → ε < 1 →\n      ∀ C : Finset H, ∃ f : H, ‖f‖ ≤ 1 ∧ ∀ c ∈ C, ε < dist f c",
+  "solution": {
+    "problem_id": "mo-359145",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245749",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:18:21.826223+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:38:04Z"
+}

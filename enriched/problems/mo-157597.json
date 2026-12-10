@@ -1,0 +1,36 @@
+{
+  "id": "mo-157597",
+  "title": "Measure of points with small neighborhood in convex bodies",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/157597",
+  "module": "OMAStatements.S_mo_157597",
+  "file": "statements/mo-157597.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-157597.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K \\subseteq \\mathbb{R}^n$ be a \"fat\" convex body, i.e. one that contains a ball of radius 1. I'm interested in the following question about points $y \\in K$: If you take a normally distributed $e \\sim \\mathcal{N}(0,\\sigma^2)^n$ and add $e$ to $y$, what is the probability that $y + e \\in K$? This question can be rephrased to: what is the noncentral gaussian measure \n\\begin{equation}\n\\mu_{y,\\sigma^2}(K) = \\frac{1}{(\\sqrt{2 \\pi \\sigma^2})^n} \\int_K e^{\\frac{\\| x - y \\|^2}{2 \\sigma^2}} \\mathrm{d} \\lambda^n(x)\n\\end{equation}\nof $K$? $\\mu_{y,\\sigma^2}(K)$ can be interpreted as a measure of how much of the neighborhood of $y$ is in $K$. Now, it's easy to see that if $y$ is an extreme point in $K$, then $\\mu_{y,\\sigma^2}(K)$ is negligibly small. Take for instance the cube $[0,1]^n$, if $y$ is one of the corners of $[0,1]^n$, then $\\mu_{y,\\sigma^2}(K) \\leq 2^{-n}$ (regardless of $\\sigma^2$). However, it seems like $\\mu_{y,\\sigma^2}(K)$ can be lower-bounded by some non-neglible term for \"typical\" $y$ if $\\sigma = O(1/n)$. I'm looking for some sort of mass-inequality for $\\mu_{y,\\sigma^2}(K)$, something like\n\\begin{equation}\n\\mu( \\mu_{y,\\sigma^2}(K) < \\gamma ) < …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (σ : ℝ≥0) (_ : 0 < σ) (_ : σ ≤ 1) (γ : ℝ) (_ : 0 < γ) (_ : γ ≤ 1),\n      ∃ K : Set (Ambient d), IsCompact K ∧ Convex ℝ K ∧\n        (∃ c : Ambient d, {x | euclideanSq (x - c) ≤ 1} ⊆ K ∧\n          ∀ x ∈ K, (2 : ℝ) • c - x ∈ K) ∧\n        0 < volume K ∧ volume K < ∞ ∧\n        ENNReal.ofReal ((((σ : ℝ) * γ / 32) ^ 2) / 4) * volume K ≤\n          volume {y ∈ K | localMass σ K y < ENNReal.ofReal γ}",
+  "solution": {
+    "problem_id": "mo-157597",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245783",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:18:21.576962+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:38:48Z"
+}

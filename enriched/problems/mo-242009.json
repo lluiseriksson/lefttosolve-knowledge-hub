@@ -1,0 +1,36 @@
+{
+  "id": "mo-242009",
+  "title": "Blow up and strict transform",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/242009",
+  "module": "OMAStatements.S_mo_242009",
+  "file": "statements/mo-242009.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-242009.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth projective variety over $\\mathbb{C}$. Consider the blow up of $X$ about a closed subvariety $Z$. Let $X'=Bl_Z(X)$. Let $Y$ be a smooth irreducible divisor of $X$ properly containing $Z$. Let $Y'=Bl_Z(Y)$. I have the following doubts.\n\n1) I believe that $Y'$ is the strict transform of $Y$ under the blow up $\\pi:X'\\rightarrow X$. Is that correct?\n\nSo $Y'$ is a divisor in $X'$.\n\n2) What is the relation between $O_X(Y)$ and $O_{X'}(Y')$? I am getting that $\\pi^*O_X(Y)\\otimes O_{X'}(-E)= O_{X'}(Y')$. Here $E$ is the exceptional divisor. Is that right?\n\n3) Is the pushforward of $O_X(-E)$ the ideal sheaf of $Z$?\n\nThanks in advance!",
+  "lean": "theorem main :\n    ∀ {X Y Z B C : Scheme.{0}} (s : X ⟶ Spec (.of ℂ)),\n    IsIntegral X → Smooth s → IsComplexProjective s →\n    ∀ (j : Y ⟶ X), IsClosedImmersion j → IsIntegral Y → Smooth (j ≫ s) →\n    IsEffectiveCartierIdeal j.ker →\n    ∀ (k : Z ⟶ Y), IsClosedImmersion k → IsIntegral Z →\n    Set.range k ⊂ (Set.univ : Set Y) →\n    ∀ (π : B ⟶ X) (p : C ⟶ Y),\n    IsBlowup π (k ≫ j).ker → IsBlowup p k.ker →\n    ∃ i : C ⟶ B, IsClosedImmersion i ∧ i ≫ π = p ≫ j ∧\n      i.ker = strictTransformIdeal π j.ker (k ≫ j).ker",
+  "solution": {
+    "problem_id": "mo-242009",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245780",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:18:23.753135+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:39:14Z"
+}

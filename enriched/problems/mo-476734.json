@@ -1,0 +1,37 @@
+{
+  "id": "mo-476734",
+  "title": "Sharp Sobolev trace inequalities on Riemannian manifolds with boundaries",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/476734",
+  "module": "OMAStatements.S_mo_476734",
+  "file": "statements/mo-476734.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476734.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $n \\geq3$, let $(M,g)$ be smooth $n$-dimensional, compact, Riemannian manifold with a smooth boundary. Then there exists some constant $A=A(M,g)>0$ such that, for all $u \\in H^1(M)$\n\\begin{equation}\n \\Big( \\int_{\\partial M} |u|^q\\,ds_g \\Big)^\\frac{2}{q} \\leq S\\int_M |\\nabla_g u|^2\\,dv_g+A \\int_{\\partial M} u^2 \\,ds_g,\n\\end{equation}\nwhere $dv_g$ denotes the volume form of $(M,g)$ , $ds_g$ denotes induced volume on $\\partial M$ and $\\frac{1}{S} =\\frac{n-2}{2} \\sigma^{\\frac{1}{n-1}}_n$, $\\sigma_n$ denotes the volume of unit sphere in $\\mathbb{R}^n$ and $q=\\frac{2(n-1)}{(n-2)}$. (link at publisher website)\n\nAnother proposition (prop 1.2) from the same above mentioned article says that\nfor all $\\epsilon >0$, there exists some constant $A(\\varepsilon)$ depending on $\\varepsilon, M$ and $g$ such that for all $u \\in H^1(M)$\n\\begin{equation}\n \\Big( \\int_{\\partial M} |u|^q\\,ds_g \\Big)^\\frac{2}{q} \\leq (S+\\varepsilon)\\int_M |\\nabla_g u|^2\\,dv_g+A(\\varepsilon) \\int_{\\partial M} u^2 \\,ds_g.\n\\end{equation}\n\nMy questions are:\n\n• How to find the explicit form of $A$?\n\n• suppose I am taking a three dimensional unit cube. There I consider a spherical solid part in the middle of the cube and …",
+  "lean": "theorem main :\n    ∀ r : ℝ, 0 < r → r < 1 / 2 →\n      ∃ A : ℝ, 0 < A ∧ ∀ u : PoreSobolev r,\n        (∫⁻ x, ENNReal.ofReal (|u.trace x| ^ 4) ∂poreBoundaryArea r) ^ (1 / 2 : ℝ)\n          ≤ ENNReal.ofReal (1 / Real.sqrt Real.pi) *\n              (∫⁻ x, ENNReal.ofReal (‖u.weakGradient x‖ ^ 2) ∂poreVolume r) +\n            ENNReal.ofReal A *\n              (∫⁻ x, ENNReal.ofReal ((u.trace x) ^ 2) ∂poreBoundaryArea r)",
+  "solution": {
+    "problem_id": "mo-476734",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245815",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:27:20.912581+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:38:02Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-355818",
+  "title": "The last step in Ahlfors' and Sario's proof of the triangulability of surfaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/355818",
+  "module": "OMAStatements.S_mo_355818",
+  "file": "statements/mo-355818.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355818.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In their book, Riemann Surfaces, Ahlfors and Sario write, at the bottom of pg. 109 to the top of pg. 110,\n\n \"Consider the sequences $\\{V_n\\}$ and $\\{W_n\\}$ introduced by Lemma 46B. We will show that there exist closed Jordan regions $J_n$,\n such that $V_n \\subset J_n \\subset W_n$, whose boundaries $\\gamma_n$ have only a finite number of common points.\n They will then form a covering of finite character.\"\n\nNo proof is given for the last sentence. How does one prove it? \n\nThe precise content of Lemma 46B and the definition of \"covering of finite character\" will be given below,\nfor convenience here. The essence of the question is then extracted.\n\nEstablishing the property of the cited last sentence constitutes the last step in the proof of triangulability of surfaces.\nThe triangulation of a surface is constructed directly from $\\{J_n\\}$, based on the property in the cited last sentence. See the Remarks below, for further comments on the importance of the property in the cited last sentence.\n\nRegarding the property (in the second cited sentence), \"whose boundaries $\\gamma_n$ have only a finite number of common points\",\nthe authors mean that for all $m$, $n$: $\\gamma_n \\cap \\gamma_m$ …",
+  "lean": "theorem main : ∀ {X : Type*} [TopologicalSpace X] {ι : Type*}\n    (V W J : ι → Set X),\n    (∀ i, V i ⊆ J i) → (∀ i, J i ⊆ W i) →\n    (∀ x, ∃ i, x ∈ V i) → LocallyFinite W →\n    (∀ i, IsCompact (J i)) → (∀ i, IsClosed (J i)) →\n    (∀ i j, i ≠ j → (frontier (J i) ∩ frontier (J j)).Finite) →\n    (∀ x, ∃ i, x ∈ J i) ∧ LocallyFinite J ∧\n    (∀ i, {j | (J j ∩ J i).Nonempty}.Finite) ∧\n    (∀ i, (⋃ j ∈ {j | j ≠ i}, frontier (J i) ∩ frontier (J j)).Finite)",
+  "solution": {
+    "problem_id": "mo-355818",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245756",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T20:18:25.548547+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:39:07Z"
+}

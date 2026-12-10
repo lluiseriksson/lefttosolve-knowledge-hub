@@ -1,0 +1,36 @@
+{
+  "id": "mo-407340",
+  "title": "Nowhere vanishing harmonic 1-forms on 3-manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/407340",
+  "module": "OMAStatements.S_mo_407340",
+  "file": "statements/mo-407340.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-407340.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider $(S^1 \\times \\Sigma^2, g)$, where $g$ is any Riemannian metric on the compact and closed $3$-manifold $S^1 \\times \\Sigma^2$.\n\nQuestion:\nDoes there always exist a nowhere vanishing harmonic $1$-form on $S^1 \\times \\Sigma^2$?\nIf the answer to this question is No, how about the generalisation to $k$-parameter families of metrics?\n\nI am particularly interested in the case of $\\Sigma=S^1 \\times S^1$. This is a crosspost from https://math.stackexchange.com/questions/4262844/nowhere-vanishing-harmonic-1-forms-on-3-manifolds.",
+  "lean": "theorem main :\n    ∀ (S : Type*) [TopologicalSpace S] [T2Space S] [SecondCountableTopology S]\n      [CompactSpace S] [ChartedSpace SurfaceModel S] [IsManifold (𝓡 2) ∞ S],\n      ∀ g : ProductMetric (S := S), ∃ α : OneForm (S := S),\n        IsHarmonic g α ∧ ∀ x, α x ≠ 0",
+  "solution": {
+    "problem_id": "mo-407340",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245816",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:21:57.204537+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T20:38:38Z"
+}
