@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #74
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #75
 
-- **Updated (UTC):** `2026-12-10T10:59:27Z`
+- **Updated (UTC):** `2026-12-10T11:36:02Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -8,8 +8,8 @@
 | Platform | Scale | Snapshot / Freshness | Role for MSI / `pc-main` / `lenovo-ym` |
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
-| **Prove2Me / Formalpedia** | `1,238,017` thms / `297,300` defs / `25,048,140` edges | `2026-12-10T07:45:23.495385+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,464` results across `1,841` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Prove2Me / Formalpedia** | `1,241,570` thms / `298,480` defs / `25,391,171` edges | `2026-12-10T10:47:36.949215+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
+| **Palomar Registry** | `2,467` results across `1,844` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,9 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-10` | `PALOMAR-2026-12-10-000033` | `high` | `one-amos-three-sites-v2`, `cube-octahedron-exact-transference`, `cube-slicing-lq-resilience` | Bounds on Nash equilibria in five-player binary games |
+| `2026-12-10` | `PALOMAR-2026-12-10-000032` | `high` | `five-level-inverse-commutator-cost-v2`, `four-level-inverse-commutator-cost-v2`, `erdos36-fiber-box-sdp-038058` | Counting permutations that need a third separable factor |
+| `2026-12-10` | `PALOMAR-2026-12-10-000031` | `high` | `erdos-222-two-squares-gap-barriers`, `row-sums-method-not-theorem-v2`, `extremal-polynomial-approximation-geometry` | Hayman-Lingham Problem 2.74: no 2p + 2 consecutive zero Taylor coefficients in V_{2p} |
 | `2026-12-10` | `PALOMAR-2026-12-10-000030` | `high` | `blaschke-surgery-half-barrier`, `jsp-000853-set-mappings`, `affine-subspace-coprime-barrier` | An Unconditional Spread-Bounded Gap-Embedding Barrier for Disjointness |
 | `2026-12-10` | `PALOMAR-2026-12-10-000029` | `high` | `erdos-222-two-squares-gap-barriers`, `erdos-lovasz-tihany-4-5-alpha-3-lean4`, `alon-tarsi-short-cycle-cover` | Erdős Problem 373 from the abc conjecture |
 | `2026-12-10` | `PALOMAR-2026-12-10-000028` | `high` | `one-amos-three-sites-v2`, `cartier-laurent-residue-certificates-v2`, `conway-golay-srg-complement-quantum-antidistinguishability` | Integral complements of cyclic ternary Legendre words |
@@ -29,9 +32,6 @@
 | `2026-12-10` | `PALOMAR-2026-11-22-000018` | `high` | `grid-nogo-combinatorial-certificates-v2`, `alon-tarsi-short-cycle-cover`, `biased-graph-lorentzian-wall-chasm` | Universal 81/29 Bound for Tuza's Triangle-Cover Conjecture |
 | `2026-12-10` | `PALOMAR-2026-12-10-000022` | `high` | `jsp-000419-random-poly-max`, `exact-disk-markov-grotzsch-bounds`, `extremal-polynomial-approximation-geometry` | Random stable laminations of the disk |
 | `2026-12-10` | `PALOMAR-2026-12-10-000021` | `high` | `entropic-ricci-complete-graph-potts`, `holroyd-talbot-intersecting-barriers`, `ym-d4-all-lengths-zero-straddling-osrp` | The Holroyd–Talbot star bound for spiders with equal arm lengths |
-| `2026-12-10` | `PALOMAR-2026-12-10-000020` | `high` | `jsp-001003-sums-of-products`, `row-sums-method-not-theorem-v2`, `tuza-general-mad-249-35` | Mean monochromatic cluster size in plane tilings (MO 407222) |
-| `2026-12-10` | `PALOMAR-2026-12-10-000019` | `high` | `lovasz-theta-triangle-free-thresholds`, `ym-entropic-ricci-cycles-exact-order`, `hypercube-generalized-turan-q4` | The Lovász theta number of generalized Mycielski graphs |
-| `2026-12-10` | `PALOMAR-2026-12-10-000018` | `high` | `classical-lie-gauge-matching-chasm`, `affine-subspace-even-quadratic`, `qft-snf-euler-optimality-dyson-beta-quaternionic-exterior` | Unconditional Algebraic, Diophantine, and Cohomological Core of Stelzig's (2022) Refi |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 

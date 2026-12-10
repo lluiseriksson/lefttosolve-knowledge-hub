@@ -1,22 +1,14 @@
 {
-  "updated_utc": "2026-12-10T10:59:27Z",
-  "cycle": 74,
+  "updated_utc": "2026-12-10T11:36:02Z",
+  "cycle": 75,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
-      "generated_at": "2026-12-10T07:45:23.495385+00:00",
-      "total_theorems": 1238017,
-      "total_definitions": 297300,
-      "total_edges": 25048140,
+      "generated_at": "2026-12-10T10:47:36.949215+00:00",
+      "total_theorems": 1241570,
+      "total_definitions": 298480,
+      "total_edges": 25391171,
       "environments": [
-        {
-          "dir": "0df444a",
-          "toolchain": "leanprover/lean4:v4.33.1",
-          "theorems": 1201061,
-          "definitions": 290368,
-          "solutions": 1227753,
-          "edges": 24870809
-        },
         {
           "dir": "c5ea003",
           "toolchain": "leanprover/lean4:v4.30.0",
@@ -24,6 +16,14 @@
           "definitions": 6070,
           "solutions": 17786,
           "edges": 123363
+        },
+        {
+          "dir": "0df444a",
+          "toolchain": "leanprover/lean4:v4.33.1",
+          "theorems": 1204614,
+          "definitions": 291548,
+          "solutions": 1230986,
+          "edges": 25213840
         },
         {
           "dir": "777aaa6",
@@ -43,10 +43,100 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2464,
-        "projects": 1841
+        "results": 2467,
+        "projects": 1844
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000033",
+          "title": "Bounds on Nash equilibria in five-player binary games",
+          "arxiv_cats": [
+            "math.CO",
+            "math.OC"
+          ],
+          "repository": "twinheterodox/game-theory",
+          "trust": "high",
+          "published_at": "2026-12-10T11:23:31Z",
+          "abstract": "A Lean 4 formalization of bounds on Nash equilibria in games with two actions per player. It proves that the maximum for fully regular five-player games lies between 191 and 275, proves a general upper bound for at least five players, and constructs games attaining the sharp coun",
+          "theorem_names": [
+            "NashBounds.Palomar.theorem_one",
+            "NashBounds.Palomar.theorem_two",
+            "NashBounds.Palomar.theorem_three"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "one-amos-three-sites-v2",
+            "cube-octahedron-exact-transference",
+            "cube-slicing-lq-resilience",
+            "erdos-128-one-fortieth",
+            "erdos-222-two-squares-gap-barriers",
+            "five-level-inverse-commutator-cost-v2"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 65
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000032",
+          "title": "Counting permutations that need a third separable factor",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "lykahb/math",
+          "trust": "high",
+          "published_at": "2026-12-10T10:59:56Z",
+          "abstract": "A permutation with at most three increasing runs and eight inverse runs needs three separable factors exactly when it contains the order given by multiplication by 3 modulo 23. With run bounds four and five the pattern is multiplication by 4 modulo 19. The numbers of such permuta",
+          "theorem_names": [
+            "LocalFlips.run_box_counts",
+            "LocalFlips.three_eight_classification",
+            "LocalFlips.four_five_classification"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "five-level-inverse-commutator-cost-v2",
+            "four-level-inverse-commutator-cost-v2",
+            "erdos36-fiber-box-sdp-038058",
+            "higher-order-self-convolution-bh-sets",
+            "mohar-inertia-five-halves-neps",
+            "one-amos-three-sites-v2"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 59
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000031",
+          "title": "Hayman-Lingham Problem 2.74: no 2p + 2 consecutive zero Taylor coefficients in V_{2p}",
+          "arxiv_cats": [
+            "math.CV"
+          ],
+          "repository": "Dominik-O22/open-problems",
+          "trust": "high",
+          "published_at": "2026-12-10T10:53:54Z",
+          "abstract": "Problem 2.74 of Hayman and Lingham, Research Problems in Function Theory, posed by J. Williamson, asks: is it true that the Taylor series of a function f(z) = 1 + a_1 z + ... in U_{2p} that is not a polynomial cannot have 2p + 2 consecutive coefficients equal to zero? For p = 0 (",
+          "theorem_names": [
+            "Hayman274.no_gap"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "polynomial"
+          ],
+          "matched_repos": [
+            "erdos-222-two-squares-gap-barriers",
+            "row-sums-method-not-theorem-v2",
+            "extremal-polynomial-approximation-geometry",
+            "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
+            "covering-spectral-gap-dichotomy",
+            "exact-eigenvalue-localization-spread-polynomial-root-geometry"
+          ],
+          "top_repo_score": 9,
+          "priority_score": 77
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-10-000030",
@@ -1384,112 +1474,6 @@
             "additive-bases-laplace-fourier",
             "conway-golay-srg-complement-quantum-antidistinguishability",
             "erdos-12-divisibility-barriers"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000061",
-          "title": "Disproof of Jaeger's Petersen Coloring Conjecture",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-09T22:44:45Z",
-          "abstract": "Formal Lean 4 disproof of Jaeger's 1988 Petersen coloring conjecture (`PetersenColoringConjecture.petersen_coloring_conjecture` in google-deepmind/formal-conjectures). Constructs an explicit 52-vertex, 78-edge cubic bridgeless graph with 3-fold rotational symmetry, certifies 3-re",
-          "theorem_names": [
-            "PetersenColoringConjecture.petersen_coloring_conjecture"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "coloring",
-            "graph",
-            "ring"
-          ],
-          "matched_repos": [
-            "hypercube-vertex-q3",
-            "hypercube-vertex-turan-q5",
-            "hypercube-w4-single-edge-q5",
-            "biased-graph-lorentzian-wall-chasm",
-            "entropic-ricci-complete-graph-potts",
-            "graph-operator-snf-duality-v2"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 89
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000060",
-          "title": "Disproof of Erdős Problem 664 (Block Design Variant)",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-09T22:23:47Z",
-          "abstract": "Formal Lean 4 disproof of the pairwise-balanced block-design variant of Erdős Problem 664 (`Erdos664.erdos_664.variants.block_design` in google-deepmind/formal-conjectures). Shows that the conjecture already fails at c = 1/4: for every K in N and a sufficiently large prime q, a s",
-          "theorem_names": [
-            "Erdos664.erdos_664.variants.block_design"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "design",
-            "erdos",
-            "erdős",
-            "prime"
-          ],
-          "matched_repos": [
-            "erdos-911-size-ramsey-barriers",
-            "erdos-1056-factorial-block-products",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-101-four-collinear-barriers",
-            "erdos-1033-triangle-degree-sum",
-            "erdos-1053-multiperfect-smoothness-barriers"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000059",
-          "title": "Disproof of Erdős Problem 60 (Supersaturation of 4-Cycles Above ex(n; C_4))",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-09T22:05:10Z",
-          "abstract": "Formal Lean 4 disproof of Erdős Problem 60 (`Erdos60.erdos_60` in google-deepmind/formal-conjectures). Refutes the Erdős–Simonovits conjecture that every sufficiently large n-vertex graph with more than ex(n; C_4) edges contains at least c * sqrt(n) copies of C_4 by analyzing C_4",
-          "theorem_names": [
-            "Erdos60.erdos_60"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "extremal",
-            "graph",
-            "matrix",
-            "trace"
-          ],
-          "matched_repos": [
-            "orth-matrix-rep-phase-transition",
-            "erdos-142-ap-free-behrend-barriers",
-            "biased-graph-lorentzian-wall-chasm",
-            "erdos-1033-triangle-degree-sum",
-            "erdos-128-sparse-halves",
-            "erdos-lovasz-tihany-4-4-alpha-3-lean4"
           ],
           "top_repo_score": 12,
           "priority_score": 95
@@ -3778,6 +3762,16 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "fc4acdfc6e",
+          "date": "2026-12-10T05:08:05",
+          "message": "Record the large-prime lower bound for Erdős 1180 (#8543)"
+        },
+        {
+          "sha": "b4b080b8af",
+          "date": "2026-12-10T05:08:04",
+          "message": "feat(ErdosProblems/1194): add the upper bound $n^3/\\log n$ variant with its Palomar proof (#8682)"
+        },
+        {
           "sha": "85d07e565c",
           "date": "2026-12-10T05:07:27",
           "message": "feat(WrittenOnTheWallII): add 10 2-domination conjectures (8 open, 392b solved, 401a refuted) (#9281)"
@@ -3806,16 +3800,6 @@
           "sha": "8d71f6b2f1",
           "date": "2026-12-10T05:00:24",
           "message": "feat(Arxiv/2606.03696): add k = 4 variant and link Palomar proof (PALOMAR-2026-12-05-000066) (#9304)"
-        },
-        {
-          "sha": "149365cf71",
-          "date": "2026-12-10T05:00:07",
-          "message": "feat(ErdosProblems/699): add solved variant for j^2 < n with Lean proof link (#7637)"
-        },
-        {
-          "sha": "ea7ae65568",
-          "date": "2026-12-10T04:59:27",
-          "message": "feat(ErdosProblems/21): add `f 3 = 6` variant and link Palomar proof (#9820)"
         }
       ]
     }
