@@ -1,0 +1,36 @@
+{
+  "id": "mo-348251",
+  "title": "Any way around Abel's impossibility theorem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/348251",
+  "module": "OMAStatements.S_mo_348251",
+  "file": "statements/mo-348251.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-348251.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Abel's impossibility theorem states that the roots of a general polynomial (of degree 5 or higher) cannot be written using arithmetic operations and radicals. Radicals are solutions of a specific polynomial basis and it's natural to wonder if roots of an arbitrary polynomial can be written in terms of the roots of a different polynomial basis.\n\nLet $p_1, p_2, \\ldots$ be a basis for the space of polynomials, where $p_i$ is of degree $i$. A \"generalized radical\" is a solution to $p_i = \\alpha$ for some $i$ and constant $\\alpha$. For example, when $p_i = x^i$, we get the standard notion of radicals.\n\nIt is then natural to think of another polynomial basis, such as falling factorials or some polynomial basis consisting of orthogonal polynomials. Is there a polynomial basis under which the generalized notion of radicals is powerful enough to express the roots of arbitrary polynomials?\n\nA related problem is whether there is a richer (but nontrivial) set of algebraic numbers than usual radicals that can capture the roots of arbitrary polynomials.\n\nIs there anything in the literature related to these problems?",
+  "lean": "theorem main :\n    (∀ i : ℕ, (Chebyshev.T ℚ (i : ℤ)).natDegree = i) ∧\n    (∀ x : ℂ, aeval x (X ^ 5 - C 4 * X + C 2 : ℚ[X]) = 0 →\n      ¬ GenRadExpressible (fun i : ℕ => Chebyshev.T ℚ (i : ℤ)) x) ∧\n    (∀ a : ℚ, ∀ x : ℂ, aeval x (X ^ 5 - C 4 * X + C 2 : ℚ[X]) = 0 →\n      ¬ GenRadExpressible (fun i : ℕ => dickson 1 a i) x)",
+  "solution": {
+    "problem_id": "mo-348251",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240706",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T08:14:08.75103+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:29:35Z"
+}

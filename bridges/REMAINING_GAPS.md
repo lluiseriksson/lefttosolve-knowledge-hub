@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-10T08:18:44Z` (Cycle #584).
+Updated `2026-12-10T08:32:19Z` (Cycle #585).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -54,6 +54,8 @@ Updated `2026-12-10T08:18:44Z` (Cycle #584).
   - Open step: `Erdos881.erdos_881.R1.H2`
 - **`arxiv-2010.10326`** (1 open steps remaining; repos: spectral-graph-extremal-geometry, hypercube-vertex-q4-q5, hypercube-vertex-turan-q5, biased-graph-lorentzian-wall-chasm, erdos-128-one-fortieth, graph-operator-snf-duality-v2)
   - Open step: `arxiv-2010.10326.R1.H2`
+- **`opg-the-crossing-number-of-the-complete-bipartite-graph`** (1 open steps remaining; repos: spectral-graph-extremal-geometry, biased-graph-lorentzian-wall-chasm, eulerian-bipartite-c4-packing, graph-operator-snf-duality-v2, psd-graph-positivity-clifford-chasm, conway-99-graph-spectral-barriers)
+  - Open step: `opg-the-crossing-number-of-the-complete-bipartite-graph.R1.H2`
 - **`mo-425944`** (1 open steps remaining; repos: non-tracial-petz-harmonic-rigidity-many-body-ising-collapse, discrete-integral-hardy-carleman-hilbert-opial-geometry, coding-discrete-information-geometry, convex-body-affine-volume-geometry, convex-variational-ball-geometry, erdos-634-congruent-triangle-cuts)
   - Open step: `mo-425944.R1.H2`
 - **`opg-multicolour-erdos-hajnal-conjecture`** (1 open steps remaining; repos: erdos-107-happy-ending-chirotope-barriers, erdos-101-four-collinear-barriers, erdos-1033-triangle-degree-sum, erdos-1053-multiperfect-smoothness-barriers, erdos-1056-factorial-congruences, erdos-1159-projective-blocking-caps)
@@ -62,33 +64,32 @@ Updated `2026-12-10T08:18:44Z` (Cycle #584).
   - Open step: `mse-511808.R1.H2`
 - **`mo-244828`** (1 open steps remaining; repos: quantum-k-antidistinguishability-phase-transition, complex-antidistinguishability-phase-transition, hypergraph-sre-orbit-phase-transition, orth-matrix-rep-phase-transition, grid-nogo-combinatorial-certificates-v2, jsp-000419-random-poly-max)
   - Open step: `mo-244828.R1.H3`
-- **`mo-259626`** (1 open steps remaining; repos: exact-eigenvalue-localization-spread-polynomial-root-geometry, extremal-polynomial-approximation-geometry, complex-polynomial-szego-mahler-geometry, convex-variational-ball-geometry, algebraic-entropy-gauge-cmi-v2, coding-discrete-information-geometry)
-  - Open step: `mo-259626.R1.H1`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos107.erdos_107`**: `249` steps solved in last 24h (`466` total solved steps)
-- **`Erdos1052.erdos_1052`**: `120` steps solved in last 24h (`4419` total solved steps)
+- **`Erdos107.erdos_107`**: `254` steps solved in last 24h (`471` total solved steps)
+- **`Erdos1052.erdos_1052`**: `122` steps solved in last 24h (`4419` total solved steps)
 - **`mo-234062`**: `84` steps solved in last 24h (`104` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `44` steps solved in last 24h (`205` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `43` steps solved in last 24h (`379` total solved steps)
 - **`Erdos396.erdos_396`**: `35` steps solved in last 24h (`1075` total solved steps)
 - **`Erdos101.erdos_101`**: `27` steps solved in last 24h (`1394` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `25` steps solved in last 24h (`88` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `17` steps solved in last 24h (`1025` total solved steps)
-- **`Erdos19.erdos_19`**: `13` steps solved in last 24h (`69` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `17` steps solved in last 24h (`1027` total solved steps)
+- **`Erdos19.erdos_19`**: `14` steps solved in last 24h (`70` total solved steps)
 - **`Green14.W_3_15`**: `13` steps solved in last 24h (`129` total solved steps)
+- **`oeis-a376118`**: `12` steps solved in last 24h (`19` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `9` steps solved in last 24h (`201` total solved steps)
-- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `9` steps solved in last 24h (`69` total solved steps)
 - **`oeis-a381616`**: `9` steps solved in last 24h (`15` total solved steps)
+- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `8` steps solved in last 24h (`69` total solved steps)
 - **`oeis-a263979`**: `8` steps solved in last 24h (`47` total solved steps)
 - **`Erdos128.erdos_128`**: `7` steps solved in last 24h (`32` total solved steps)
 - **`Erdos1160.erdos_1160.variants.sum`**: `6` steps solved in last 24h (`200` total solved steps)
 - **`Erdos1135.erdos_1135`**: `6` steps solved in last 24h (`47` total solved steps)
-- **`oeis-a376118`**: `6` steps solved in last 24h (`13` total solved steps)
-- **`SumnerUniversalTournamentConjecture.sumner_conjecture`**: `5` steps solved in last 24h (`13` total solved steps)
+- **`SumnerUniversalTournamentConjecture.sumner_conjecture`**: `5` steps solved in last 24h (`14` total solved steps)
 - **`Erdos1182.erdos_1182.variants.small_values`**: `5` steps solved in last 24h (`21` total solved steps)
 - **`mo-433746`**: `5` steps solved in last 24h (`5` total solved steps)
+- **`Constant14.c14_lower_bound`**: `4` steps solved in last 24h (`6` total solved steps)
 - **`oeis-a113890`**: `4` steps solved in last 24h (`5` total solved steps)
 - **`oeis-a093811`**: `4` steps solved in last 24h (`10` total solved steps)
 - **`Constant14.c14_le_748`**: `4` steps solved in last 24h (`9` total solved steps)
@@ -96,4 +97,3 @@ Updated `2026-12-10T08:18:44Z` (Cycle #584).
 - **`Constant14.c14_upper_bound_improved`**: `4` steps solved in last 24h (`7` total solved steps)
 - **`Constant14.c14_le_20`**: `4` steps solved in last 24h (`7` total solved steps)
 - **`mo-297054`**: `4` steps solved in last 24h (`6` total solved steps)
-- **`oeis-a007374`**: `4` steps solved in last 24h (`7` total solved steps)

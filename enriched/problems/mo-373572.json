@@ -1,0 +1,37 @@
+{
+  "id": "mo-373572",
+  "title": "$1$-parameter analytic functions are almost everywhere Morse",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/373572",
+  "module": "OMAStatements.S_mo_373572",
+  "file": "statements/mo-373572.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373572.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $I = [t_{0}, t_{1}]$ be a closed interval with $t_{0} < t_{1}$ and let $M$ be a compact real analytic $n$-dimensional manifold without boundary. Furthermore, let $f:I \\times M \\rightarrow \\mathbb{R}$ be real analytic, non-constat function such that $f_{t_{0}} = f(t_{0}, \\cdot), f_{t_{1}} = f(t_{1}, \\cdot) : M \\rightarrow \\mathbb{R}$ are morse functions (in the usual morse theory sense, i.e. non-degenerate hessian at all critical points).\n\nQuestion: Is it possible to deduce that for almost all $t \\in I$ the function $ f_{t} = f(t, \\cdot) : M \\rightarrow \\mathbb{R}$ is a morse function?\n\nIs this true? If its not, then one can add one more additional assumption, namely that for all $t \\in I$ the function $ f_{t}$ is non-constant. How about under this additional condition ? Can the Question be true? If this is not true at all, then under what other additional assumptions might this be true. Also, any references are welcome.\n\nThere is the Theorem saying that every smooth function on a closed manifold may be approximated by a morse function. But I do not think that this theorem applies in this case.\n\nBest,\nBene",
+  "lean": "theorem main :\n    ∃ F : ℝ × Circle → ℝ,\n      ContMDiff (𝓘(ℝ, ℝ).prod (𝓡 1)) 𝓘(ℝ, ℝ) ω F ∧\n      (∀ t ∈ Icc (-1 : ℝ) 1, ∃ x y : Circle, F (t, x) ≠ F (t, y)) ∧\n      MorseOnCircle (fun z => F (-1, z)) ∧\n      MorseOnCircle (fun z => F (1, z)) ∧\n      ¬ ∀ᵐ t ∂volume.restrict (Icc (-1 : ℝ) 1),\n        MorseOnCircle (fun z => F (t, z))",
+  "solution": {
+    "problem_id": "mo-373572",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240718",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T08:14:05.568139+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:29:25Z"
+}

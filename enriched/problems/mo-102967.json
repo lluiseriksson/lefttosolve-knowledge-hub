@@ -1,0 +1,36 @@
+{
+  "id": "mo-102967",
+  "title": "Adjunction between Pro and Ind Completions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/102967",
+  "module": "OMAStatements.S_mo_102967",
+  "file": "statements/mo-102967.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-102967.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi,\n\nLet $\\mathcal{C}$ be a small category with finite limits and finite colimits. \n\nThe Ind-completion $Ind(\\mathcal{C})$ is a locally finitely presentable category which is the free cocompletion of $\\mathcal{C}$ under directed colimits. That is, there is a full embedding $I : \\mathcal{C} \\hookrightarrow Ind(\\mathcal{C})$ and for any functor $H : \\mathcal{C} \\to \\mathcal{D}$ where $\\mathcal{D}$ has directed colimits, there is an essentially unique directed colimit preserving extension $H^* : Ind(\\mathcal{C}) \\to \\mathcal{D}$ with $H^* \\circ I = H$.\n\nThe latter uses the fact that $\\mathcal{C}$ has finite colimits. We can also construct the Pro-completion $Pro(\\mathcal{C})$. Since $\\mathcal{C}$ has finite limits it arises as the free completion of $\\mathcal{C}$ under inverse limits and is dual to the locally finitely presentable category $Ind(\\mathcal{C}^{op})$.\n\nThen there is an adjunction $F \\dashv U$ where $U : Pro(\\mathcal{C}) \\to Ind(\\mathcal{C})$ is the unique inverse limit preserving extension of $\\mathcal{C} \\hookrightarrow Ind(\\mathcal{C})$, likewise $F$ uniquely extends $\\mathcal{C} \\hookrightarrow Pro(\\mathcal{C})$. For example if $\\mathcal{C} = \\mathsf{FinSet}$ then …",
+  "lean": "theorem main :\n    ∃ (C : Type) (_ : SmallCategory C), HasFiniteLimits C ∧ HasFiniteColimits C ∧\n      ∀ U : (Ind Cᵒᵖ)ᵒᵖ ⥤ Ind C,\n        Nonempty ((Ind.yoneda (C := Cᵒᵖ)).rightOp ⋙ U ≅ Ind.yoneda (C := C)) →\n        (∀ (J : Type) [SmallCategory J] [IsCofiltered J], PreservesLimitsOfShape J U) →\n        ¬ U.Faithful",
+  "solution": {
+    "problem_id": "mo-102967",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240664",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T08:14:08.599055+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:29:37Z"
+}

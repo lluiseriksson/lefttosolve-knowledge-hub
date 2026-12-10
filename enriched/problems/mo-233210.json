@@ -1,0 +1,36 @@
+{
+  "id": "mo-233210",
+  "title": "Most visited vertex in a random walk with place dependent drift",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/233210",
+  "module": "OMAStatements.S_mo_233210",
+  "file": "statements/mo-233210.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-233210.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following Markov chain on $\\mathbb{Z}$:\n$$\nP(x,x+1)=1-P(x,x-1)=\\frac{1}{2}+e^{-|x|}\\cdot \\mathbf{1}_{\\{x\\neq 0\\}}\n$$\n\nDo there exist constants $c,C>0$ such that \n$$\nc\\cdot P^t(z,z) \\leq P^t(0,0)\\leq C\\cdot P^t(z,z)\n$$\n\nfor all $z\\in\\mathbb{Z}$ and $t\\in\\mathbb{N}$?\n\n$$\n%c\\cdot \\Pr[X_{2t}=z|X_0=z]\\leq \\Pr[X_{2t}=0|X_0=0]\\leq C\\cdot %\\Pr[X_{2t}=z|X_0=z]\n%$$\n$$\n%\\Pr[X_{t+1}=x+1|X_t=x]=1-\\Pr[X_{t+1}=x-1|X_t=x]=\\frac{1}{2}+e^{-|x|}\\cdot %\\mathbf{1}_{\\{x\\neq 0\\}}\n%$$",
+  "lean": "theorem main : ∃ c C : ℝ, 0 < c ∧ 0 < C ∧\n    ∀ (z : ℤ) (t : ℕ), c * Pt t z z ≤ Pt t 0 0 ∧ Pt t 0 0 ≤ C * Pt t z z",
+  "solution": {
+    "problem_id": "mo-233210",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240668",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T08:14:10.040236+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T08:29:22Z"
+}
