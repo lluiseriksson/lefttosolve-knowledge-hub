@@ -1,0 +1,37 @@
+{
+  "id": "mo-139635",
+  "title": "How to transform matrix to this form by unitary transformation?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/139635",
+  "module": "OMAStatements.S_mo_139635",
+  "file": "statements/mo-139635.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-139635.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Without loss of gernerality, we can only consider $n$-dimensional diagonal matrix $M$ whose elements are all nonnegative, i.e.\n$$M=\\operatorname{diag}(m_1,m_2,\\cdots,m_n)\\ (m_i \\geq 0).$$\nThen is there any $U,V\\in U(n)$ such that \n$$UMV=\\sum_{k=0}^{n-1}c_kS^k,$$\nwhere \n$$S=\\left(\n\\begin{array}{cccc}\n 0 & 1 & & \\\\\n & 0 & \\ddots & \\\\\n & & \\ddots & 1 \\\\\n & & & 0 \\\\\n\\end{array}\n\\right),\\ c_i \\in \\mathbb{C}$$\nIt is true for $n=2$, but what about a general $n$?\n\n Note: This problem is arised in quantum theory, where unitary transform can be ignored. So, we want to find some simple representation and we do not know whether the above question is true or false. Any help or suggestion will be appreciated!",
+  "lean": "theorem main : ∀ (n : ℕ) (m : Fin n → ℝ), (∀ i, 0 ≤ m i) →\n    ∃ (U V : Matrix.unitaryGroup (Fin n) ℂ) (c : Fin n → ℂ),\n      (U : Matrix (Fin n) (Fin n) ℂ) * Matrix.diagonal (fun i => (m i : ℂ)) *\n          (V : Matrix (Fin n) (Fin n) ℂ) = ∑ k : Fin n, c k • shift n ^ (k : ℕ)",
+  "solution": {
+    "problem_id": "mo-139635",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237396",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-09T23:19:44.770695+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:03:39Z"
+}

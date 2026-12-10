@@ -1,0 +1,36 @@
+{
+  "id": "mo-506883",
+  "title": "On some folklore: Correct version of \"This is true for all groups except the sporadic Janko group $J_1$\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/506883",
+  "module": "OMAStatements.S_mo_506883",
+  "file": "statements/mo-506883.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506883.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(NB: I am asking here instead of MSE as I think this question requires more research knowledge than on MSE.)\n\nThis is about the covering number $\\operatorname{cn}(G)$ of a group $G$, defined as the minimum $n$ such that $C^n=G$ for all conjugacy classes $C$ in $G$ (and is undefined otherwise).\n\nIt is claimed here (and in its comments) that:\n\nLet $G$ be a nontrivial group. Then it has a nontrivial conjugacy class $C$ and an element $g\\in G$ for which $g$ is not expressible as the product of any two elements of $C$.\n\nThis is true for all groups except the sporadic Janko group $J_1$ of order $175560$.\n\nI suspect this holds for finite groups, with exceptions $J_1$ and ${}^3D_4(q^3)$ for odd $q$, based on:\n\n@Shaun: After some investigation, it seems that the result may be partially folklore! Tracing sources back from the linked Wikipedia article leads me to this paper. The authors manage to show that a counterexample, if it is not $J_1$, must be ${}^3D_4(q^3)$ with $q$ odd, but in order to conclude that groups of this type have covering number greater than $2$, they rely on an apparently unpublished remark of one G. Seitz.\n\nSource: …",
+  "lean": "theorem main :\n    ∀ (p k : ℕ) [Fact p.Prime],\n      p ≠ 2 → 0 < k →\n      ∀ (K : Type) [Field K] [Fintype K] [CharP K p]\n        (hK : Fintype.card K = (p ^ k) ^ 3),\n        let G := TrialityGroup K (p ^ k) hK\n        ∃ a : G, a ≠ 1 ∧\n          (∀ x : G,\n            IsPGroup p (Subgroup.closure ({a, x * a * x⁻¹} : Set G)) ∨\n            ∃ f : Subgroup.closure ({a, x * a * x⁻¹} : Set G) →*\n              Matrix.SpecialLinearGroup (Fin 2) (fixedSubfield K p k),\n              Function.Injective f) ∧\n          (∃ g : G, ∀ y z : G, IsConj a y → IsConj a z → y * z ≠ g)",
+  "solution": {
+    "problem_id": "mo-506883",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237982",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T23:49:42.823842+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:04:07Z"
+}

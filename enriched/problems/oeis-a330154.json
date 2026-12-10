@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a330154",
+  "title": "A330154: Each term is visited according to the rule: move left (resp. right) a(n) places if a(n) is prime (resp. not prime), starting at n ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A330154",
+  "module": "OMAStatements.S_oeis_a330154",
+  "file": "statements/oeis-a330154.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a330154.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectured to be a permutation of the positive integers: see Example for computational results. · It appears that these limits increase roughly linearly, which justifies the conjecture that all numbers will eventually appear and have a predecessor.",
+  "lean": "theorem main :\n    Function.Injective sequence ∧ ∀ value : ℕ, 0 < value → ∃ n, sequence n = value",
+  "solution": {
+    "problem_id": "oeis-a330154",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238381",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T01:12:29.243866+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:03:47Z"
+}

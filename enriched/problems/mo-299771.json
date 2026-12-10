@@ -1,0 +1,36 @@
+{
+  "id": "mo-299771",
+  "title": "Factoring a positive semidefinite matrix into binary matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/299771",
+  "module": "OMAStatements.S_mo_299771",
+  "file": "statements/mo-299771.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-299771.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is motivated by a research problem I recently encountered. Consider two sets of random variables $\\mathbf{X}$ and $\\mathbf{Y}$, where $\\mathbf{Y}$ can be expressed as a linear combination of $\\mathbf{X}$'s and $\\mathbf X$ is a unit Gaussian random vector with iid entries.\n\nIn the example above, $Y_1=X_1+X_2$, $Y_2=X_1+X_3$, and so on. In other words, $\\mathbf Y=A\\mathbf X$ where $A$ is a matrix with binary entries. The $ij$-th entry of $A$ indicates whether $X_i$ is part of $Y_j$. Moreover, we can assume that the graph is sparsely connected so $A$ is sparse.\n\nNow I observe realizations of $\\mathbf Y$'s. The question is, can I figure out the matrix $A$, or equivalently the connection of the bipartite graph?\n\nOne thought I had was to first calculate the empirical covariance $\\hat \\Sigma$, which is close to $\\mathbb E[YY^T]=AA^T$ when the number of samples are large. But from here I have no idea how to proceed. The question seems to boil down to finding a sparse, binary $A$ such that the residual $\\|\\hat \\Sigma-AA^T\\|$ is small. My question is whether this problem can be efficiently solved. If not, are there any approximation or relaxations?",
+  "lean": "theorem main :\n    ∀ (k n : ℕ) (A B : Matrix (Fin k) (Fin n) ℕ),\n      (∀ i j, A i j ≤ 1) → (∀ i j, B i j ≤ 1) →\n        A * A.transpose = B * B.transpose →\n          ∃ σ : Equiv.Perm (Fin n), ∀ i j, B i j = A i (σ j)",
+  "solution": {
+    "problem_id": "mo-299771",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/38042#proofs/mo-299771.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T23:37:48.777351+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:03:06Z"
+}

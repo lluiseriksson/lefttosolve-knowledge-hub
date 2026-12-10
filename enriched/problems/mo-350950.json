@@ -1,0 +1,37 @@
+{
+  "id": "mo-350950",
+  "title": "Index of the Fredholm operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/350950",
+  "module": "OMAStatements.S_mo_350950",
+  "file": "statements/mo-350950.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350950.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have two vector bundles $E_1$, $E_2$ over $M$ and an embedding of the smooth sections $\\lambda : \\Gamma(M, E_1) \\rightarrow \\Gamma(M, E_1 \\oplus E_2)$. I consider a Fredholm differential operator $D_1 : \\Gamma(M, E_1) \\rightarrow \\Gamma(M, E_1)$ which can easily be lifted to the Fredholm differential operator $D_2 : \\Gamma(M, E_1 \\oplus E_2) \\rightarrow \\Gamma(M, E_1 \\oplus E_2)$. What can be said about their indices $\\mathrm{Ind}(D_1)$ and $\\mathrm{Ind}(D_2)$?",
+  "lean": "theorem main :\n    (∀ (K Γ₁ Γ : Type) [Field K] [AddCommGroup Γ₁] [Module K Γ₁] [AddCommGroup Γ] [Module K Γ]\n      (lam : Γ₁ →ₗ[K] Γ) (D₁ : Γ₁ →ₗ[K] Γ₁) (D₂ : Γ →ₗ[K] Γ),\n      Function.Injective lam → D₂ ∘ₗ lam = lam ∘ₗ D₁ →\n      ∃ Dbar : (Γ ⧸ LinearMap.range lam) →ₗ[K] (Γ ⧸ LinearMap.range lam),\n        Dbar ∘ₗ (LinearMap.range lam).mkQ = (LinearMap.range lam).mkQ ∘ₗ D₂ ∧\n        ((IsFredholm D₁ ∧ IsFredholm D₂) ∨ (IsFredholm D₁ ∧ IsFredholm Dbar) ∨\n            (IsFredholm D₂ ∧ IsFredholm Dbar) →\n          IsFredholm D₁ ∧ IsFredholm D₂ ∧ IsFredholm Dbar ∧\n            D₂.index = D₁.index + Dbar.index)) ∧\n    (∀ (K Γ₁ Γ₂ : Type) [Field K] [AddCommGroup Γ₁] [Module K Γ₁] [AddCommGroup Γ₂]\n      [Module K Γ₂] (D₁ : Γ₁ →ₗ[K] Γ₁) (D₂ : Γ₁ × Γ₂ →ₗ[K] Γ₁ × Γ₂),\n      D₂ ∘ₗ LinearMap.inl K Γ₁ Γ₂ = LinearMap.inl K Γ₁ Γ₂ ∘ₗ D₁ →\n      ((IsFredholm D₁ ∧ IsFredholm D₂) ∨\n          (IsFredholm D₁ ∧ IsFredholm (LinearMap.snd K Γ₁ Γ₂ ∘ₗ D₂ ∘ₗ LinearMap.inr K Γ₁ Γ₂)) ∨\n          (IsFredholm D₂ ∧ IsFredholm (LinearMap.snd K Γ₁ Γ₂ ∘ₗ D₂ ∘ₗ LinearMap.inr K Γ₁ Γ₂)) →\n        IsFredholm D₁ ∧ IsFredholm D₂ ∧\n          IsFredholm (LinearMap.snd K Γ₁ Γ₂ ∘ₗ D₂ ∘ₗ LinearMap.inr K Γ₁ Γ₂) ∧\n          D₂.index = D₁.index + (LinearMap.snd K Γ₁ Γ₂ ∘ₗ D₂ ∘ₗ LinearMap.inr K Γ₁ Γ₂).index))",
+  "solution": {
+    "problem_id": "mo-350950",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237950",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:49:36.74535+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:03:15Z"
+}

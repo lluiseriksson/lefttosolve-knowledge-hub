@@ -1,0 +1,37 @@
+{
+  "id": "mo-264014",
+  "title": "Is a quotient of a solvable group always affine?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/264014",
+  "module": "OMAStatements.S_mo_264014",
+  "file": "statements/mo-264014.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264014.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "After several useful comments, I understood that I meant two questions rather than one. Sorry for messing it up, and feel free to answer any of them or vote for closure!\n\n• If $G$ is a connected, solvable affine algebraic group (over $\\mathbb C$) and $H$ is a closed subgroup, is $G/H$ an affine variety? It is th. 4.3, p. 184 of Hochschild's Basic theory of algebraic groups and Lie algebras, thanks to Francois Ziegler's comment.\n\n• If $G$ is a connected, unipotent affine algebraic group and $H$ is a connected closed subgroup, is $G/H$ an affine space? As $G=\\mathbb A^n$ and $H=\\mathbb A^k$ as varieties, intuitively, it is a question whether $\\mathbb A^n / \\mathbb A^k = \\mathbb A^{n-k}$. It is true if $H$ is normal, because $G/H$ is connected, unipotent (consists of unipotent elements), and also affine by Ziegler's comment.\n\nFor a normal $H$, the second question can also be proven directly: the orbits of a unipotent group $H$ on an affine variety $G$ are closed, therefore the affine quotient $\\mathrm{Spec} \\; \\mathbb C[G]^H$ (where, a priori, the ring is not finitely generated) is geometrical and coincides with $G/H$.\n\nOld version of the question:\n\nIf I am not wrong, any flag …",
+  "lean": "theorem main :\n    ∀ (G H : ComplexSchemes) [GrpObj G] [GrpObj H] (i : H ⟶ G) [IsMonHom i],\n    IsAffineVariety G → ConnectedSpace G.left →\n    Group.IsSolvable (ComplexPoint ⟶ G) → IsReduced H.left → IsClosedImmersion i.left →\n    ∃ (Q : ComplexSchemes) (q : G ⟶ Q), IsAffineVariety Q ∧ IsCosetProjection i q",
+  "solution": {
+    "problem_id": "mo-264014",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/34909#proofs/mo-264014.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:39:19.605691+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:03:30Z"
+}

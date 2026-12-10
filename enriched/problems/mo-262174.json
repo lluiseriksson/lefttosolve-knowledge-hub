@@ -1,0 +1,36 @@
+{
+  "id": "mo-262174",
+  "title": "Statistics for Galois groups of polynomials of bounded height",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/262174",
+  "module": "OMAStatements.S_mo_262174",
+  "file": "statements/mo-262174.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-262174.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f(x)=\\sum_{i=0}^ma_ix^i$ be a monic polynomial with integer coefficients, and let $H(f)=\\max_i\\{|a_i|\\}$. Moreover, let $\\text{Gal}(f)$ denote the Galois group of $f$.\n\nNow, for every positive integer $N$, let $A(m,N)=\\{f\\in \\mathbb Z[x]\\colon \\deg f=m, H(f)\\leq N, \\text{Gal}(f)\\simeq S_n\\}$. It is a well-known fact that, for every fixed $m$, one has that\n$$\\lim_{N\\to \\infty}\\frac{|A(m,N)|}{(2N+1)^m}=1,$$\nin fact we even know accurate bounds on the error term.\n\nMy question is: what happens if we fix $N$ and let $m\\to \\infty$? Is it true again that $\\displaystyle \\lim_{m\\to\\infty}\\frac{|A(m,N)|}{(2N+1)^m}=1$? And if the answer is yes, what is it known about the error term?",
+  "lean": "theorem main : ∀ N : ℕ, 0 < N →\n    (∀ m : ℕ, 2 ≤ m → Nat.card (favorable m N) ≤ 2 * N * (2 * N + 1) ^ (m - 1)) ∧\n    ¬ Tendsto (fun m : ℕ => (Nat.card (favorable m N) : ℝ) / (2 * (N : ℝ) + 1) ^ m)\n      atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "mo-262174",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237748",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:34:17.768739+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:03:07Z"
+}

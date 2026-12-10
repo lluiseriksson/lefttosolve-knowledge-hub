@@ -1,0 +1,36 @@
+{
+  "id": "mo-312542",
+  "title": "von Neumann regular ring homomorphisms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/312542",
+  "module": "OMAStatements.S_mo_312542",
+  "file": "statements/mo-312542.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-312542.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us call a ring homomorphism $f\\colon R\\rightarrow S$ von Neuman regular if it has the property that for every left $S$-module $M$, the left $R$-module $f^*M$ is flat.\n\nIn particular, $\\mathrm{id}_R$ is von Neumann regular if and only if every left $R$-module is flat, i. e. $R$ is von Neumann regular in the usual sense.\n\nQuestion: Has this notion been studied? Does anyone know a reference?\n\nThe rings here are associative, unital and not necessarily commutative.",
+  "lean": "theorem main : ∀ (K : Type) [Field K],\n    (∀ (M : Type) [AddCommGroup M] [Module (Polynomial K) M] [Module K M]\n        [IsScalarTower K (Polynomial K) M], Module.Flat K M) ∧\n    ¬ Module.Flat (Polynomial K) (Polynomial K ⧸ Ideal.span {(Polynomial.X : Polynomial K)})",
+  "solution": {
+    "problem_id": "mo-312542",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237588",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:12:36.785863+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:03:24Z"
+}

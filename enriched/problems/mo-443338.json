@@ -1,0 +1,37 @@
+{
+  "id": "mo-443338",
+  "title": "Exterior powers of the Cartan matrix and Dyck paths",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/443338",
+  "module": "OMAStatements.S_mo_443338",
+  "file": "statements/mo-443338.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-443338.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(This question can be formulated purely combinatorially in terms of Dyck paths, which is done in the second part of the question. But I am more interested whether this can be explained by some sort of derived equivalence and maybe a modification of the defintion of $O_A$).\n\nLet $A$ be a finite dimensional $K$-algebra of finite global dimension with Cartan matrix $C$ that is of size $n \\times n$. Let $S(M)$ denote the sum of all entries of a matrix $M$ and $\\bigwedge^i(C)$ the $\\binom{n}{i} \\times \\binom{n}{i}$-matrix acting on $\\bigwedge^i(V)$ when $C: V \\rightarrow V$ for a vector space $V \\cong K^n$.\n\nDefine the invariant $O_A:= \\sum\\limits_{i=1}^{n}{ S(\\bigwedge^i C)}$ and the list $L_A:=[S(\\bigwedge^1 C),....,S(\\bigwedge^n C)]$.\n\nQuestion 1: It seems that for linear quadratic Nakayama algebras with $n$ simples this $O_A$ is an invariant (tested for $n \\leq 9$). Is this true?\n\nHere an example: The Nakayama algebra $A$ with Kupisch series [ 2, 2, 2, 2, 2, 1 ] has $L_A=[ 11, 45, 84, 70, 21, 1 ]$ and the Nakayama algebra $B$ with Kupisch series [ 4, 3, 2, 2, 2, 1 ] has $L_B=[ 12, 50, 89, 65, 15, 1 ]$. Those lists are quite different but have the same sum.\n\nNote that linear …",
+  "lean": "theorem main :\n    ∀ (m : ℕ) (c : Fin (m + 1) → ℕ), IsDyck c → IsBouncing c →\n      (∑ k ∈ Finset.Icc 1 (m + 1), minorSum (cartan c) k) =\n        (Nat.fib (2 * (m + 1) + 1) : ℤ) - 1",
+  "solution": {
+    "problem_id": "mo-443338",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238031",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T23:53:14.338545+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:04:06Z"
+}

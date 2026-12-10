@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a215594",
+  "title": "A215594: Expansion of f(-x, -x^4) / f(x, x^4) in powers of x where f(,) is Ramanujan's two-variable theta function.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 8,
+  "points": 18,
+  "ref": "https://oeis.org/A215594",
+  "module": "OMAStatements.S_oeis_a215594",
+  "file": "statements/oeis-a215594.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a215594.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let A(q) denote the g.f. of this sequence. Let m be a nonzero integer. The simple continued fraction expansions of the real numbers A(1/(2*m)) and A(1/(2*m+1)) may be predictable. For a given positive integer n, the sequence of the n-th partial denominators of the continued fractions are conjecturally polynomial or quasi-polynomial in m for m sufficiently large. An example is given below. Cf. A080054 and A098151.",
+  "lean": "theorem main : Statement",
+  "solution": {
+    "problem_id": "oeis-a215594",
+    "handle": "rleshner",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/114225",
+    "points": 18,
+    "contributors": null,
+    "created_at": "2026-12-10T00:58:55.826222+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:03:57Z"
+}

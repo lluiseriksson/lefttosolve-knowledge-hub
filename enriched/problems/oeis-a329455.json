@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a329455",
+  "title": "A329455: There are exactly three primes in {a(n+i) + a(n+j), 0 <= i < j <= 4} for any n >= 0: lexicographically earliest such sequence of d",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A329455",
+  "module": "OMAStatements.S_oeis_a329455",
+  "file": "statements/oeis-a329455.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a329455.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Concerning the existence of the sequence: If the sequence is to be computed in a greedy manner, this means that for given n, we assume given P(n) := {a(n-1), a(n-2), a(n-3), a(n-4)} and thus S(n) := #{ primes x + y with x, y in P(n), x < y} which may equal 0, 1, 2 or 3. We have to find a(n) such that we have exactly 3 - S(n) primes in a(n) + P(n). It is easy to prove that this is always possible when 3 - S(n) = 0 or 1, and for S(n) = 0 or 1, this is similar to the case of A329452 or A329453. However, the sequence does not need to be computable in a greedy manner. That is, if for given P(n) no a(n) would exist such that a(n) + P(n) contains 3 - S(n) primes, this simply means that the considered value of a(n-1) was incorrect, and the next larger choice has to be made. Given this freedom, well-definedness of this sequence up to infinity is far more probable than, for example, the k-tuple co",
+  "lean": "theorem main : ∃ a : ℕ → ℕ, valid a ∧ ∀ b : ℕ → ℕ, valid b → lexLE a b",
+  "solution": {
+    "problem_id": "oeis-a329455",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238385",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T01:12:28.659171+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:03:11Z"
+}

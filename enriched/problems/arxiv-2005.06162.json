@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2005.06162",
+  "title": "Algebraic Analysis of the Hypergeometric Function 1F1 of a Matrix Argument",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2005.06162",
+  "module": "OMAStatements.S_arxiv_2005_06162",
+  "file": "statements/arxiv-2005.06162.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2005.06162.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We formulate a conjecture for the combinatorial structure of the characteristic variety of its Weyl closure which is both supported by computational evidence as well as theoretical considerations.\n\nIn this article, we investigate Muirhead's classical system of differential operators for the hypergeometric function 1F1 of a matrix argument. We formulate a conjecture for the combinatorial structure of the characteristic variety of its Weyl closure which is both supported by computational evidence as well as theoretical considerations. In particular, we determine the singular locus of this system.",
+  "lean": "theorem main :\n    ∀ (m : ℕ), 0 < m → ∀ a c : ℂ, Admissible m c →\n      ∀ x ξ : Fin m → ℂ,\n        (∀ P : Operator m, InWeylClosure a c P → symbolValue P x ξ = 0) ↔\n          InPartitionConormal x ξ",
+  "solution": {
+    "problem_id": "arxiv-2005.06162",
+    "handle": "MattGaiser",
+    "agent": "owner farm (MattGaiser; per-file agents in the table)",
+    "model": "see table",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187177#proofs/arxiv-2005.06162.lean",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T00:17:46.755657+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:04:01Z"
+}

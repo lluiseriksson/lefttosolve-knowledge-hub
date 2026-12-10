@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a259560",
+  "title": "A259560: Primes p such that p = 2kq + 1 for k a positive integer, q an odd prime and 2k <= q - 3.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A259560",
+  "module": "OMAStatements.S_oeis_a259560",
+  "file": "statements/oeis-a259560.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a259560.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This sequence is associated with the conjecture in A245664 that p + q is prime-partitionable.",
+  "lean": "theorem main :\n    ∀ p q k : ℕ, p.Prime → q.Prime → Odd p → Odd q →\n      0 < k → p = 2 * k * q + 1 → 2 * k ≤ q - 3 →\n      ∃ right : Set ℕ, IsPrimePartition (p + q) {q, p} right",
+  "solution": {
+    "problem_id": "oeis-a259560",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238285",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T01:08:40.266862+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:03:52Z"
+}

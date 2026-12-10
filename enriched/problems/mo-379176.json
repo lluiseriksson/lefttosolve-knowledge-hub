@@ -1,0 +1,36 @@
+{
+  "id": "mo-379176",
+  "title": "Coherence for monoidal 2-categories vs coherence for braided monoidal categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/379176",
+  "module": "OMAStatements.S_mo_379176",
+  "file": "statements/mo-379176.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379176.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Gordon, Power and Street have proven that every monoidal 2-category is equivalent to a Gray monoid. This means that the only coherence 2-isomorphisms we have to be concerned about are the interchangers.\n\nSimilarly, Joyal and Street have proven a coherence theorem for braided monoidal categories. Basically, composites of braiding isomorphisms describe a braid diagram, and if two such braid diagrams are equivalent, then so are the composites of braiding isomorphisms they came from.\n\nOf course, following the periodic table, one wonders whether a generalization of the geometric result of Joyal and Street exists for Gray monoids? Namely, a geometric(ish) way of determining when two parallel composites of interchangers are equal.\n\nMy guess is that this is the case. To elaborate on this a little, I think that instead of having only braids, one has to consider sheets and braids.\n\nHas something like this already been worked out? In my opinion, a good place to start is the graphical calculus of Bruce Bartlett.",
+  "lean": "theorem main :\n    -- (1) Periodic-table delooping of braided strict monoidal categories to one-object Gray monoids\n    (∀ C : BraidedStrictMonoidalCat,\n      ∃ G : OneObjectGrayMonoid,\n        ∃ eObj : G.Obj ≃ PUnit,\n        ∃ eHom : G.Hom (eObj.symm ()) (eObj.symm ()) ≃ C.base.Obj,\n        (∀ X Y : C.base.Obj,\n          eHom (G.comp1 (eHom.symm X) (eHom.symm Y)) = C.base.tensorObj X Y) ∧\n        (eHom (G.id1 (eObj.symm ())) = C.base.unitObj) ∧\n        (∀ X Y : C.base.Obj,\n          Nonempty (G.Hom2 (eHom.symm (C.base.tensorObj X Y)) (eHom.symm (C.base.tensorObj Y X)) ≃\n            C.base.Hom (C.base.tensorObj X Y) (C.base.tensorObj Y X)))) ∧\n    -- (2) Gray-monoid 3-sheet / 3-morphism Yang–Baxter coherence (3 interchangers vs 3 interchangers)\n    (∀ (G : GrayMonoid) {A₁ A₂ B₁ B₂ C₁ C₂ : G.Obj}\n      (f : G.Hom A₁ A₂) (g : G.Hom B₁ B₂) (h : G.Hom C₁ C₂),\n      let p1_step1 :=\n        G.whiskerR1 (G.interchanger f (G.tensorR1 g C₂)) (G.tensorL1 A₁ (G.tensorL1 B₁ h))\n      let p1_step2 :=\n        castHom2 G (G.comp1_assoc _ _ _).symm rfl\n          (G.whiskerL1 (G.tensorL1 A₂ (G.tensorR1 g C₂)) (G.interchanger f (G.tensorL1 B₁ h)))\n      let p1_step3 :=\n        castHom2 G (by rw [G.tensorL1_comp, ← G.comp1_assoc]) (by rw [G.tensorL1_comp, ← G.comp1_assoc])\n          (G.whiskerR1 (G.tensorL2 A₂ (G.interchanger g h)) (G.tensorR1 f (G.tensorObj B₁ C₁)))\n      let p2_step1 :=\n        castHom2 G (by rw [G.tensorL1_comp, G.comp1_assoc]) (by rw [G.tensorL1_comp, G.comp1_assoc])\n          (G.whiskerL1 (G.tensorR1 f (G.tensorObj B₂ C₂)) (G.tensorL2 A₁ (G.interchanger g h)))\n      let p2_step2 :=\n        G.whiskerR1 (G.interchanger f (G.tensorL1 B₂ h)) (G.tensorL1 A₁ (G.tensorR1 g C₁))\n      let p2_step3 :=\n        castHom2 G (G.comp1_assoc _ _ _).symm rfl\n          (G.whiskerL1 (G.tensorL1 A₂ (G.tensorL1 B₂ h)) (G.interchanger f (G.tensorR1 g C₁)))\n      G.vcomp p1_step3 (G.vcomp p1_step2 p1_step1) =\n        G.vcomp p2_step3 (G.vcomp p2_step2 p2_step1)) ∧\n    -- (3) Heterogeneous braided Yang–Baxter (Reidemeister III)\n    (∀ (C : BraidedStrictMonoidalCat) (X Y Z : C.base.Obj),\n      let step1 := C.base.tensorHom (C.base.id X) (C.braiding.braid Y Z)\n      let step2 :=\n        castHom C.base (C.base.tensorObj_assoc X Z Y) (C.base.tensorObj_assoc Z X Y)\n          (C.base.tensorHom (C.braiding.braid X Z) (C.base.id Y))\n      let step3 := C.base.tensorHom (C.base.id Z) (C.braiding.braid X Y)\n      let alt1 :=\n        castHom C.base (C.base.tensorObj_assoc X Y Z) (C.base.tensorObj_assoc Y X Z)\n          (C.base.tensorHom (C.braiding.braid X Y) (C.base.id Z))\n      let alt2 := C.base.tensorHom (C.base.id Y) (C.braiding.braid X Z)\n      let alt3 :=\n        castHom C.base (C.base.tensorObj_assoc Y Z X) (C.base.tensorObj_assoc Z Y X)\n          (C.base.tensorHom (C.braiding.braid Y Z) (C.base.id X))\n      C.base.comp step3 (C.base.comp step2 step1) =\n        C.base.comp alt3 (C.base.comp alt2 alt1)) ∧\n    -- (4) Joyal–Street Artin braid coherence\n    (∀ (C : BraidedSt",
+  "solution": {
+    "problem_id": "mo-379176",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238273",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T01:08:40.938753+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:03:51Z"
+}

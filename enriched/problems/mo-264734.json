@@ -1,0 +1,37 @@
+{
+  "id": "mo-264734",
+  "title": "Bounding the number of identical rows in a Boolean matrix using summary statistics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/264734",
+  "module": "OMAStatements.S_mo_264734",
+  "file": "statements/mo-264734.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264734.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently stuck on the following problem: given a $n \\times d$ Boolean matrix $X = [x_1,\\ldots,x_d]$ where each $x_j =[x_{1,j},\\ldots,x_{n,j}]^\\top \\in \\{0,1\\}^n$, I want to bound the number of identical rows (i.e. rows $i$ where $x_{i,j} = 0$ for all $j$, or $x_{i,j} = 1$ for all $j$) in terms of summary statistics for $X$.\n\nMore formally, I want to bound the size of the set:\n$$\\Gamma(X) := \\left\\{k \\in \\{1,...,n\\} ~|~ x_{i,j} = x_{i,k} ~\\text{for all}~ j,k = 1,\\ldots,d \\right\\},$$\nto a non-trivial interval: $$|\\Gamma(X)| \\in [R^\\min, R^\\max] \\subset[0,n]$$ where $R^\\min$ and $R^\\max$ can be set using the following summary statistics:\n\n• the number of non-zero entries in each column, $s_j := \\sum_{i=1}^{n} x_{i,j}$ \n\n• the distance matrix $D :=[d_{j,k}] \\in \\mathbb{Z}_{+}^{d\\times d}$, where $d_{j,k} := \\sum^{n}_{i=1}|x_{i,j} - x_{i,k}|.$\n\nI can produce non-trivial bounds using the $s_j$ (see below). I am not sure how to use the distance matrix $D$. However, I do know that it is important. As a example, say $d_{j,k} = n$ for some $j,k$ then $x_{i,j} = 1 - x_{i,k}$ for all $i$. In this case, all rows will have an entry that is 0 and an entry that is 1, meaning that $R^{\\max} …",
+  "lean": "theorem main :\n    ∀ (n d : ℕ) (X : Matrix (Fin n) (Fin d) Bool),\n      (∀ a, n ≤ constantRows X + ∑ j, distance X a j) ∧\n      (∀ a b c, 2 * constantRows X + distance X a b + distance X b c +\n        distance X c a ≤ 2 * n) ∧\n      (∀ a b u v, 2 * constantRows X + distance X a b + distance X u v +\n        columnSum X u + columnSum X v ≤ 2 * n + columnSum X a + columnSum X b)",
+  "solution": {
+    "problem_id": "mo-264734",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/131830",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T23:00:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:03:09Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-308040",
+  "title": "gaussian upper bound on spherical heat kernel",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/308040",
+  "module": "OMAStatements.S_mo_308040",
+  "file": "statements/mo-308040.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-308040.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that the heat kernel on n-sphere satisfies $p_t(x,y)\\leq Ct^{-n/2}e^{-d(x,y)^2/5t}$ for all $t\\in (0,T)$. Can something be said about how big C needs to be?",
+  "lean": "theorem main : ∀ (n : ℕ) (T : ℝ), 0 < T →\n    ∀ (μ : MeasureTheory.Measure (RoundSphere n)) [MeasureTheory.IsFiniteMeasure μ],\n    μ.real Set.univ = area n →\n    ∀ (p : ℝ → RoundSphere n → RoundSphere n → ℝ) (C : ℝ), 0 ≤ C →\n    (∀ t ∈ Set.Ioo 0 T, ∀ x, MeasureTheory.Integrable (p t x) μ ∧\n      (∫ y, p t x y ∂μ) = 1) →\n    (∀ t ∈ Set.Ioo 0 T, ∀ x y, p t x y ≤\n      C * t ^ (-(n : ℝ) / 2) *\n        Real.exp (-((Real.arccos ⟪(x : EuclideanSpace ℝ (Fin (n + 1))),\n          (y : EuclideanSpace ℝ (Fin (n + 1)))⟫_ℝ)^2) / (5 * t))) →\n    T ^ ((n : ℝ) / 2) / area n ≤ C",
+  "solution": {
+    "problem_id": "mo-308040",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237823",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:34:19.976834+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:03:20Z"
+}

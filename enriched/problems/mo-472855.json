@@ -1,0 +1,37 @@
+{
+  "id": "mo-472855",
+  "title": "Bent vectors and $\\pm 1$ eigenvectors with respect to non-Sylvester Hadamard matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/472855",
+  "module": "OMAStatements.S_mo_472855",
+  "file": "statements/mo-472855.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-472855.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A Hadamard matrix is an $n\\times n$-matrix $H$ where each entry in $H$ is $\\pm 1$ and where $H/\\sqrt{n}$ is orthogonal. It is well-known that if $H$ is an $n\\times n$-Hadamard matrix, then $n<3$ or $n$ is a multiple of $4$.\n\nWe say that a vector $v$ is a bent vector with respect to the $n\\times n$-Hadamard matrix $H$ if each entry in $v$ and also in $(H/\\sqrt{n})v$ is $\\pm 1$. If $v$ is a bent vector with respect to $H$, then $n$ must be a perfect square.\n\nBent vectors are closely related to $\\pm 1$-eigenvectors. If $v$ is a $\\pm 1$-eigenvector for a Hadamard matrix $H$, then $v$ necessarily corresponds to a real eigenvalue, and this real eigenvalue must be $\\pm\\sqrt{n}$, so since $v=(H/\\sqrt{n})v$, $v$ is also a bent vector. Conversely, if $v$ is a bent vector, then there is a diagonal matrix $D$ with diagonal entries $\\pm 1$ with $v=D(H/\\sqrt{n})v$. In this case, $DH$ is also a Hadamard matrix and $v$ is a $\\pm 1$ eigenvector for $DH$ with eigenvalue $\\sqrt{n}$.\n\nLet $S=\\begin{bmatrix}1 & 1 \\\\ 1 & -1\\end{bmatrix}.$ Then the tensor power $S^{\\otimes n}$ (the tensor power is defined by setting $S^{\\otimes 1}=S,S^{\\otimes(n+1)}=S^{\\otimes s}\\otimes S$) is a $2^n\\times 2^n$-Hadamard …",
+  "lean": "theorem main : ∃ s : ℕ, 0 < s ∧ (∀ t : ℕ, s ^ 2 ≠ 2 ^ t) ∧\n    ∃ (H K : Fin (s ^ 2) → Fin (s ^ 2) → ℤ) (u v : Fin (s ^ 2) → ℤ),\n      Hadamard H ∧ Hadamard K ∧ (∀ i, sign (u i) ∧ sign (v i)) ∧\n      (∀ i, (∑ j, H i j * u j) = (s : ℤ) * v i) ∧\n      (∀ i j, K i j = (u i * v i) * H i j) ∧\n      (∀ i, (∑ j, K i j * u j) = (s : ℤ) * u i)",
+  "solution": {
+    "problem_id": "mo-472855",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120724",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:12:37.888162+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:03:22Z"
+}

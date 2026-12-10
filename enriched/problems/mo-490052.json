@@ -1,0 +1,37 @@
+{
+  "id": "mo-490052",
+  "title": "Difficulty with \"Monochromatic products and sums in the rationals\" by Bowen and Sabok",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/490052",
+  "module": "OMAStatements.S_mo_490052",
+  "file": "statements/mo-490052.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-490052.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm studying \"\"Monochromatic products and sums in the rationals\" by Bowen and Sabok and I'm finding some problems understanding some parts of it. For example, I don't see how to get the sets in the induction part in lemma 3.2. How can I be sure that such sets actually exist?\n\nThe paper I'm talking about is this one: https://arxiv.org/pdf/2210.12290\n\nHere some definition that are used in the lemma:\n\n• A set $T\\subseteq\\mathbb{Q}\\setminus\\{0\\}$ is multiplicatively thick if for any finite $F \\subset \\mathbb{Q}\\setminus\\{0\\}$,there is an $a\\in\\mathbb{Q}\\setminus\\{0\\}$ such that $F*a\\subseteq T$\n\n• Given ∈ N, a subset of Q is additively $IP_$ if it contains a set of the form FS(A) for some finite sequence A of length r consisting of elements of Q",
+  "lean": "theorem main : ∀ (k r N : ℕ) (T : Fin k → Set ℚ), (∀ l, Thick (T l)) →\n    ∃ S : Fin k → ℕ → Set ℚ,\n      (∀ l j, j < N → S l j ⊆ T l ∧ AdditiveIP r (S l j)) ∧\n      ∀ i j, i ≤ j → j < N → ∀ l : ℕ → Fin k,\n        (∏ t ∈ Finset.Icc i j, S (l t) t) ⊆ T (l i)",
+  "solution": {
+    "problem_id": "mo-490052",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237286",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:00:49.100496+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:03:28Z"
+}

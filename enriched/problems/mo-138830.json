@@ -1,0 +1,36 @@
+{
+  "id": "mo-138830",
+  "title": "NH Modified Helmholtz Equation with Robin Boundary Condition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/138830",
+  "module": "OMAStatements.S_mo_138830",
+  "file": "statements/mo-138830.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-138830.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am working on a quite difficult, though seemingly simple, non-homogeneous differential equation in cylindrical coordinates. The main equation is the non homogeneous modified Helmholtz Equation\n\n$\\nabla^{2}\\psi - k^{2}\\psi = \\frac{-1}{D}\\frac{\\delta(r-r')\\delta(\\theta-\\theta')\\delta(z-z')}{r}$\n\nwith Robin boundary condition\n\n$\\psi - \\kappa\\hat{\\Omega}_n\\cdot\\vec{\\nabla}\\psi = 0$\n\non $r=a$, the edge of a virtual infinitely long cylinder of radius $r=a$. $\\hat{\\Omega}_n$ is a vector pointing out of the cylinder.\n\nThe solution $\\psi$ must also satisfy the Sommerfeld Radiation Condition, which says that the solutions can not come from infinity, only go to.\n\nI have tried the Green's function approach in cartesian coordinates, though the Robin boundary condition makes it hard to easily solve. I have also tried it in polar coordinates, but I can't find any reference on how to use Green's function on periodic domains.\n\nThis problem arises from the diffusion approximation in biomedical imaging, and a solution would be of great help in my research.\n\nThanks a lot !",
+  "lean": "theorem main :\n    (∀ (a k D : ℝ) (x₀ : R2) (z₀ : ℝ),\n      0 < a → 0 < k → 0 < D → x₀ ∈ disk a →\n      ∀ (ψ : R2 → ℝ → ℝ),\n        IsRobinCylinderGreen a k D (resonantRobinLength a k) x₀ z₀ ψ →\n        ¬ HasBoundedCrossSectionL1 a ψ) ∧\n    (∀ (k D lam z₀ : ℝ),\n      0 < k → 0 < D → 0 < k ^ 2 + lam →\n      let G := axialGreen k D lam z₀\n      Continuous G ∧\n      (∀ z : ℝ, 0 < G z) ∧\n      Tendsto G atTop (nhds 0) ∧\n      Tendsto G atBot (nhds 0) ∧\n      ∀ η : ℝ → ℝ, ContDiff ℝ 2 η → HasCompactSupport η →\n        Integrable (fun z : ℝ => G z * (deriv (deriv η) z - (k ^ 2 + lam) * η z)) volume ∧\n        ∫ z : ℝ, G z * (deriv (deriv η) z - (k ^ 2 + lam) * η z) = -(1 / D) * η z₀)",
+  "solution": {
+    "problem_id": "mo-138830",
+    "handle": "adammcarter",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238470",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T01:28:51.635494+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:03:45Z"
+}

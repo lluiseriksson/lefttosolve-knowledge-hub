@@ -1,0 +1,36 @@
+{
+  "id": "mo-390619",
+  "title": "Universality in the class of separable Banach algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/390619",
+  "module": "OMAStatements.S_mo_390619",
+  "file": "statements/mo-390619.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-390619.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us consider the class of Banach algebras with homomorphisms that are bounded below but not necessarily isometric.\n\n• Is there a separable Banach algebra that contains isomorphic images of all separable Banach algebras?\n\n• Is there a commutative separable Banach algebra that contains copies of all commutative separable Banach algebras?\n\nThe trick with bounding the distance between commuting projections (of arbitrary norm) from below by 1 does not work in either case.",
+  "lean": "theorem main :\n    ∃ (U : Type)\n      (instRU : NormedRing U) (instAU : NormedAlgebra ℂ U)\n      (instCU : CompleteSpace U) (instSepU : TopologicalSpace.SeparableSpace U),\n      letI := instRU; letI := instAU; letI := instCU; letI := instSepU\n      ∀ (A : Type)\n        [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]\n        [TopologicalSpace.SeparableSpace A],\n        ∃ (φ : A →ₙₐ[ℂ] U) (c : ℝ),\n          Continuous φ ∧ 0 < c ∧ ∀ x : A, c * ‖x‖ ≤ ‖φ x‖",
+  "solution": {
+    "problem_id": "mo-390619",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237334",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T23:04:04.35432+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:03:42Z"
+}

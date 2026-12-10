@@ -1,0 +1,37 @@
+{
+  "id": "mo-45714",
+  "title": "Are there non-reflexive abelian topological groups isomorphic to their second dual?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/45714",
+  "module": "OMAStatements.S_mo_45714",
+  "file": "statements/mo-45714.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-45714.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I posted the following question in a comment at \nAre there non-reflexive vector spaces isomorphic to their bi-dual? and it got one upvote, but it didn't get an answer, so I'll post it as an independent question.\n\nIs there an example of an abelian Hausdorff topological group G such that G and its second dual G^^ are isomorphic as topological groups but the natural map G ---> G^^ is not a topological group isomorphism? The dual group of an abelian Hausdorff topological group is given the compact-open topology, which makes the dual group an abelian topological group, although [edit] a priori it is not clear that G^ separates points in G, so the Hausdorfness of G^^ is part of the conditions that would need to be checked in an example (rather than being automatic).\n\n[edit: Since G^ need not be Hausdorff, maybe I'm even willing to drop that condition. If G is an abelian top. group then G^ with the compact-open topology is an abelian top. group and G^^ is as well. Is there such G isomorphic to G^^ but not by the natural map? If a non-Hausdorff example turns out to be silly then maybe I'll stick the Hausdorff condition back in.]",
+  "lean": "theorem main :\n    ∃ (G : Type) (group : CommGroup G) (topology : TopologicalSpace G),\n      letI : CommGroup G := group\n      letI : TopologicalSpace G := topology\n      IsTopologicalGroup G ∧ T2Space G ∧\n        Nonempty (ContinuousMulEquiv G (PontryaginDual (PontryaginDual G))) ∧\n        ¬ ∃ e : ContinuousMulEquiv G (PontryaginDual (PontryaginDual G)),\n          ∀ (x : G) (χ : PontryaginDual G), e x χ = χ x",
+  "solution": {
+    "problem_id": "mo-45714",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237357",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-09T23:04:07.279226+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:03:41Z"
+}
