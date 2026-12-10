@@ -1,0 +1,36 @@
+{
+  "id": "mo-177223",
+  "title": "Borel class of a set of measures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/177223",
+  "module": "OMAStatements.S_mo_177223",
+  "file": "statements/mo-177223.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-177223.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a compact Hausdorff space and consider $X=Ball(M(K))$, the unit ball of the space of regular Borel measures on $K$. Endow $X$ with the weak-$*$ topology $\\sigma(M(K),C(K))$, regarding $M(K)$ as the dual space of the space $C(K)$ of continuous scalar valued functions. The scalars can be either real or complex. Then $X$ is also a compact Hausdorff space. For a compact subset $F$ of $K$ and $\\varepsilon >0$ consider the set $$B=\\{\\mu\\in X: |\\mu|(F)<\\varepsilon\\},$$ where $|\\mu|$ is the total variation of $\\mu$. Is it obvious that $B$ is a Borel set in $X$? If it is Borel, what is its Borel class? Is there a text reference for this?\n\nThe best I can do is to express $B$ as a countable union of sets of the form $F_i\\cap G_i$ where the $F_i$ are closed sets in $X$ and the $G_i$ are open in $X$.",
+  "lean": "theorem main : ∀ (K 𝕜 : Type) [TopologicalSpace K] [CompactSpace K] [T2Space K] [RCLike 𝕜]\n    (F : Set K), IsCompact F → ∀ ε : ℝ, 0 < ε →\n    @MeasurableSet (Ball K 𝕜) (borel _) {L | openVariation L Set.univ - openVariation L Fᶜ < ε}",
+  "solution": {
+    "problem_id": "mo-177223",
+    "handle": "xor2k",
+    "agent": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242769",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T13:31:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:35:51Z"
+}

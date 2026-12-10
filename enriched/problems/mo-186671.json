@@ -1,0 +1,36 @@
+{
+  "id": "mo-186671",
+  "title": "Constructive Proof to Show that Algebraic Numbers are Algebraically Closed",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/186671",
+  "module": "OMAStatements.S_mo_186671",
+  "file": "statements/mo-186671.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-186671.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "EDIT2: After reading some papers, I think the question can best be rephrased as \"How can the minimal polynomial for a polynomial with algebraic coefficients be calculated. I have seen papers and textbooks that show that algebraic numbers are algrebraically closed, but I haven't seen a constructive proof.\n\n Let $f_n,f_{n-1},...,f_0$ be univariate polynomials with rational\n coefficients. For each $f_i$, assume that we have successfully\n isolated a root $\\lambda_i$ via Sturm's Theorem as the only root\n within the range $[\\lambda_i^-,\\lambda_i^+]$.\n\n Define $g$ as the univariate polynomial:\n\n $$g(x) = \\lambda_nx^n + \\lambda_{n-1}x^{n-1} + ... + \\lambda_0$$\n\n Is it possible to isolate the zeros of $g$? Specifically, is it possible to determine if $g$ has repeated roots?\n\n I asked a somewhat similar question here in which each\n $\\lambda_i$ is represented as an interval whose size can be shrunk\n arbitrarily (but not shrunk to a single point). Alex Degtyarev\n correctly pointed out that the problem cannot be solved if the values\n of $\\lambda_i$ are not known exactly. \n\n However, in this instance, the values are known exactly. \n Unfortunately, I'm missing how the rational coefficients of …",
+  "lean": "theorem main : IsAlgClosed (algebraicClosure ℚ ℂ)",
+  "solution": {
+    "problem_id": "mo-186671",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242700",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T13:22:23.544049+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:35:58Z"
+}

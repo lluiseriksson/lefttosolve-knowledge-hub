@@ -1,0 +1,36 @@
+{
+  "id": "mo-455130",
+  "title": "Contractibility of the pseudo-boundary of the Hilbert cube",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/455130",
+  "module": "OMAStatements.S_mo_455130",
+  "file": "statements/mo-455130.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-455130.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let the separable Hilbert cube $Q=\\prod_{i=1}^{+\\infty}[0,1]$ embed into the real Hilbert space $H=l^2(\\mathbb{Z}^+)$, whose coordinate unit vectors are $\\{ e_i \\}_{i=1}^{+\\infty}$, as the subset $\\left\\{ (x_1,x_2,\\dots) \\middle| 0 \\le x_i \\le \\dfrac{1}{i^2}\\right\\}$, and its pseudo-boundary $B(Q)$ embed as $\\left\\{ (x_1,x_2,\\dots) \\middle| \\exists i \\in \\mathbb{N}, x_i=0 \\vee x_i=\\dfrac{1}{i^2}\\right\\}$. I wonder whether $B(Q)$ is a contractible and locally contractible space.\n\nSince $Q \\backslash B(Q)$ is not open in $Q$, $B(Q)$ is not closed in $Q$. Thus $B(Q)$ can not be compact and is not homeomorphic to $Q$, unlike the case between the Hilbert unit ball and unit sphere. There do exist simple closed curves (and other higher dimensional analogues) in $B(Q)$ that are not contained in any finite dimensional subspace of $H$, e.g. the piecewise linear curve $$0 \\rightarrow e_1 \\rightarrow e_1+\\dfrac{1}{2^2}e_2 \\rightarrow \\cdots \\rightarrow \\sum_{i=1}^{+\\infty}\\dfrac{1}{i^2}e_i \\rightarrow \\sum_{i=2}^{+\\infty}\\dfrac{1}{i^2}e_i \\rightarrow \\sum_{i=3}^{+\\infty}\\dfrac{1}{i^2}e_i \\rightarrow \\cdots \\rightarrow 0$$ which however seems to be null-homotopic since it encloses a \"finite …",
+  "lean": "theorem main : ContractibleSpace pseudoBoundary ∧ LocallyContractibleSpace pseudoBoundary",
+  "solution": {
+    "problem_id": "mo-455130",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242783",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T13:31:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:35:33Z"
+}

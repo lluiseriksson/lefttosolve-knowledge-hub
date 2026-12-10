@@ -1,0 +1,36 @@
+{
+  "id": "mo-417050",
+  "title": "Reduced Voronoi diagram",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/417050",
+  "module": "OMAStatements.S_mo_417050",
+  "file": "statements/mo-417050.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-417050.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently reading Differentiable Surface Triangulation presented at Siggraph Asia 2021.\n\nI think most of the paper is clear to me, though I keep re-reading through to see if I miss details.\n\nThe bit \"Parametrizing triangle existence with respect to $V$\" is what's confusing me, which I quote below for reference, questions are in the stated in bold.\n\nFor any triangle $t_i = (v_j,v_k,v_l)$, we consider the three reduced Voronoi cells $a_{j|i}, a_{k|i}, a_{l|i}$ respectively around the triangle's vertices $v_j,v_k,v_l$, where we define a reduced Voronoi cell created by ignoring the two other vertices of the triangle.\n\nQuestion 1: Just to make sure I understood this definition correctly. If The Voronoi cell around $v_j$ is defined as\n\n$a[j] := \\bigcap_{m \\neq j} H_{j < m}$\nNamely the intersection of all the half spaces around $v_j$.\nIsn't the reduced cell just equivalent to:\n\n$$\na_{j|i} := \\bigcap_{m \\neq j,k,l} H_{j < m} \\text{ ?}\n$$\n\nContinuing ...\n\nThe triangle $t_i$ is part of the triangulation T as long as its circumcenter $c_i$ remains inside the reduced Voronoi cells around its vertices. Similarly $t_i$ is not part of $T$ as long as its circumcenter remains outside its …",
+  "lean": "theorem main : ∀ {d n : ℕ} (v : Fin n → EuclideanSpace ℝ (Fin d))\n    (j k l : Fin n) (hjk : j ≠ k) (hjl : j ≠ l) (hkl : k ≠ l),\n    let H := fun m : Fin n =>\n      {x : EuclideanSpace ℝ (Fin d) | dist x (v j) < dist x (v m)}\n    {x : EuclideanSpace ℝ (Fin d) |\n      ∀ m ∈ (Set.univ \\ ({k, l} : Set (Fin n))), m ≠ j → x ∈ H m} =\n      ⋂ m ∈ {m : Fin n | m ≠ j ∧ m ≠ k ∧ m ≠ l}, H m",
+  "solution": {
+    "problem_id": "mo-417050",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242730",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T13:31:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:35:53Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-320492",
+  "title": "Weighted reverse Poincare inequality over a function class of neural networks",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/320492",
+  "module": "OMAStatements.S_mo_320492",
+  "file": "statements/mo-320492.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-320492.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We consider a probability measure supported on the whole space $\\mathbb{R}^n$, whose density is $p(x)$. We also consider a (one-layer) neural network function class $\\mathcal{C}$, whose elements have the form $$\nf(x)=\\sum_{i=1}^rv_i\\sigma(w_i^{\\top}x).\\tag{neural network}\n$$\nHere $r$ is the number of nodes in the hidden layer, $\\sigma$ is the active function (such as ReLu, sigmoid), $v_i$ and $w_i$ are parameters. Such a class can also be viewed as a discretization of the integral\n$$\ng(x) = \\int_t v(t) \\sigma(w(t)^\\top x) d t,\\tag{continuous version}\n$$\nwhich is common in harmonic analysis. A familiar example is when $\\sigma$ is a trigonometric function and $v(t)$ is a constant, it resembles the Fourier integral, where $w(t)$ is the frequency. \n\nMy question is that, under what conditions on the probability measure $p(x)$ and the structure of function class $\\sigma, r,v_i,w_i $, weighted reverse Poincare inequality holds over $\\mathcal{C}$? That is to say, there exists a constant $K$, such that for any $f,g \\in \\mathcal(C)$, the following inequality holds.\n$$ \\int_{\\mathbb{R}^n}\\|\\nabla f(x)-\\nabla g(x)\\|^2 p(x) dx\\le K\\int_{\\mathbb{R}^n}| f(x)-g(x)|^2 p(x)dx.%\\tag{reverse …",
+  "lean": "theorem main :\n    (∀ (n r : ℕ) (μ : Measure (Input n)) [IsProbabilityMeasure μ]\n        (σ : ℝ → ℝ) (w : Fin r → Input n),\n      let φ := fun i => ridge σ (w i)\n      (∀ i, ∀ᵐ x ∂μ, DifferentiableAt ℝ (φ i) x) →\n      ∀ hφ : ∀ i, MemLp (φ i) 2 μ,\n      (∀ i, MemLp (gradient (φ i)) 2 μ) →\n      LinearIndependent ℝ (fun i => (hφ i).toLp (φ i)) →\n      ∃ K : ℝ, 0 ≤ K ∧ ∀ v z : Fin r → ℝ,\n        (∫ x, ‖gradient (readout φ v) x - gradient (readout φ z) x‖^2 ∂μ) ≤\n          K * ∫ x, (readout φ v x - readout φ z x)^2 ∂μ) ∧\n    (∀ (μ : Measure ℝ) [IsProbabilityMeasure μ] [Measure.IsOpenPosMeasure μ],\n      μ {0} = 0 →\n      Integrable (fun x : ℝ => x^2) μ →\n      ∀ K : ℝ, ScalarBound μ K ↔\n        max (plusMass μ / plusMoment μ) (minusMass μ / minusMoment μ) ≤ K) ∧\n    (∀ K : ℝ, ∃ w : ℝ,\n      K * (∫ x, (Real.sin (w*x))^2 ∂ProbabilityTheory.gaussianReal 0 1) <\n        ∫ x, (deriv (fun y : ℝ => Real.sin (w*y)) x)^2 ∂ProbabilityTheory.gaussianReal 0 1)",
+  "solution": {
+    "problem_id": "mo-320492",
+    "handle": "saphitv",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/157819#proofs/mo-320492.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T13:21:36.867311+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:35:35Z"
+}

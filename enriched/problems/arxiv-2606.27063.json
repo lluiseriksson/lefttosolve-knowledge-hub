@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2606.27063",
+  "title": "Brick infinite algebras admit infinitely many non-$τ$-rigid bricks",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2606.27063",
+  "module": "OMAStatements.S_arxiv_2606_27063",
+  "file": "statements/arxiv-2606.27063.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2606.27063.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Moreover, motivated by some of our arguments, we pose the question whether there exists any algebra that admits an infinite semibrick consisting of Ext-orthogonal rigid bricks.\n\nFor finite dimensional algebras over algebraically closed fields, we settle a question previously known only for certain families of algebras. More specifically, motivated by some foundational interactions between bricks and $τ$-rigid modules, we show that a given algebra is brick infinite if and only if it admits infinitely many bricks which are not $τ$-rigid. This proves the $τ$-analogue of an open conjecture asserting that if (almost) all bricks over an algebra $A$ are rigid, then $A$ should be brick-finite. In retrospect, we strengthen some recent contributions to the study of a series of challenging open problems related to the $2$nd brick-Brauer-Thrall conjecture. Moreover, motivated by some of our arguments, we pose the question whether there exists any algebra that admits an infinite semibrick consisting of Ext-orthogonal rigid bricks. In connection with this, we present an algebra $A$ of rank $n$ that admits a semibrick of cardinality strictly greater than $n$ consisting of Ext-orthogonal rigid bricks.",
+  "lean": "theorem main : ∀ (k : Type u) [Field k] (r : ℕ), 4 ≤ r →\n    (∀ (l : Fin r) (f₁ f₂ f₃ : k →ₗ[k] k), IsHom (X k l) (X k l) f₁ f₂ f₃ →\n      ∃ c : k, f₁ = c • LinearMap.id ∧ f₂ = c • LinearMap.id ∧ f₃ = c • LinearMap.id) ∧\n    (∀ (l m : Fin r), l ≠ m → ∀ (f₁ f₂ f₃ : k →ₗ[k] k), IsHom (X k l) (X k m) f₁ f₂ f₃ →\n      f₁ = 0 ∧ f₂ = 0 ∧ f₃ = 0)",
+  "solution": {
+    "problem_id": "arxiv-2606.27063",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242773",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T13:31:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:35:46Z"
+}

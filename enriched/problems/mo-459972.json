@@ -1,0 +1,37 @@
+{
+  "id": "mo-459972",
+  "title": "Invariant factors and commuting matrices over a discrete valuation ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/459972",
+  "module": "OMAStatements.S_mo_459972",
+  "file": "statements/mo-459972.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459972.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Im{Im}\\DeclareMathOperator\\Ker{Ker}$Let $A$ be a discrete valuation ring with uniformizer $p$. Let $X, Y\\in M_n(A)$ be square matrices such that $XY=YX$, and let $X^T$, $Y^T$ be their transposes. Assume that $$p^dA^n\\subset \\Im X+\\Im Y.$$\n\nDoes this imply that $$p^{f(d)}A^n \\subset \\Im X^T+\\Im Y^T,$$ where $f : \\mathbb{N}\\to \\mathbb{N}$ is a function that does not depend on the matrices $X$ and $Y$, and not even on their size $n$? (It might depend on the dvr $A$, if needed.)\n\nRemark:\n\nTo answer the question of Luc Guyot in the comments, note the following fact. This implies that, under the above assumption, at least the matrix $[X^T, Y^T]$ has rank $n$.\n\nFact: If $X, Y\\in M_n(K)$ are commuting matrices, then $\\Im X+\\Im Y=K^n$ if and only if $\\Ker X\\cap \\Ker Y=0$.\n\nProof of the fact: We may assume that $K$ is algebraically closed. Then, splitting the vector space as the direct sum of the characteristic spaces of $X$ (which are stable by $Y$), we may assume that $X$ has a single eigenvalue. If this eigenvalue is nonzero, then $\\Ker X=0$ and we are done. Otherwise $X$ is nilpotent. Arguing the same way with $Y$, we may assume that both $X$ and $Y$ are nilpotent. …",
+  "lean": "theorem main :\n    ∀ (A : Type) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]\n        (p : A), Irreducible p →\n        ∃ f : ℕ → ℕ, ∀ (d : ℕ) (ι : Type) [Fintype ι] [DecidableEq ι] (X Y : Matrix ι ι A),\n          Commute X Y →\n          (∀ v : ι → A, ∃ a b : ι → A,\n            p ^ d • v = X.mulVec a + Y.mulVec b) →\n          ∀ v : ι → A, ∃ a b : ι → A,\n            p ^ (f d) • v = X.transpose.mulVec a + Y.transpose.mulVec b",
+  "solution": {
+    "problem_id": "mo-459972",
+    "handle": "Salofe",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242712",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T13:31:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:35:41Z"
+}
