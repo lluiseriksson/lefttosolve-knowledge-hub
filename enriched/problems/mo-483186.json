@@ -1,0 +1,36 @@
+{
+  "id": "mo-483186",
+  "title": "Natural transformation and Hochschild cohomology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/483186",
+  "module": "OMAStatements.S_mo_483186",
+  "file": "statements/mo-483186.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483186.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading the lecture note by Căldăraru:https://arxiv.org/pdf/math/0501094, in the last chapter of this note, he said that we should consider dg category instead of the derived category of coherent sheaves to realize the slogan Hochschild cohomology is natural transformation.\n\nHe shows that for ellptic curve $E$, $\\mathbf{HH}^2(E)\\cong H^1(E,T_E)\\cong H^0(E, \\mathrm{O}_E)\\cong\\mathbb{C}$ whreas the natural transformation $\\mathrm{Id}\\to \\mathrm{id[2]}$ is always zero, since for any coherent sheaves $F$ over $E$ the 2nd extension group $\\mathrm{Ext}^2(F, F)=0$ and any object in $D^b_{Coh}(E)$ splits into its cohomology sheaves.\n\nI wonder why the same argument fails to be applied to dg category? I know nothing about dg category but any explanation is welcome.",
+  "lean": "theorem main :\n    -- (1) Căldăraru's derived-category vanishing theorem\n    (∀ (C : ShiftedAddCat) (Heart : C.Obj → Prop),\n      (∀ F, Heart F → ∀ f : C.Hom F (C.shift 2 F), f = C.zero F (C.shift 2 F)) →\n      (∀ X, Nonempty (HeartSplitting C Heart X)) →\n      ∀ (η : NatShift2 C) (X : C.Obj), η.comp X = C.zero X (C.shift 2 X)) ∧\n    -- (2) DG Hochschild complex: D₂ ∘ D₁ = 0, homotopy centrality of ev₀, and ev₀ = 0 when H²(A) = 0\n    ((∀ (A : DGAlg) (φ : CC2 A), isCoboundary2 A φ → isCocycle2 A φ) ∧\n     (∀ (A : DGAlg) (φ : Z2HH A) (p : Int) (a : A.Carrier),\n       A.isDeg p a → A.d a = A.zero →\n       dgaSub A (A.mul a φ.1.c0) (A.mul φ.1.c0 a) = A.d (φ.1.c1 a)) ∧\n     (∀ (A : DGAlg), (∀ x : H2Deg A, x = h2DegZero A) →\n       ∀ c : HH2 A, ev0 A c = h2DegZero A)) ∧\n    -- (3) Explicit dg witnesses: Z[ε]/(ε²) has H² = 0 yet HH² ≠ 0; Z has HH² = 0\n    ((∀ x : H2Deg dualNumDGA, x = h2DegZero dualNumDGA) ∧\n     isCocycle2 dualNumDGA dualNumCocycle2 ∧\n     ¬ isCoboundary2 dualNumDGA dualNumCocycle2 ∧\n     (∀ φ : CC2 intDGA, isCocycle2 intDGA φ → isCoboundary2 intDGA φ)) ∧\n    -- (4) Non-degenerate positive (Ext¹ ≠ 0, Ext² = 0) and negative (Ext² ≠ 0) witnesses for Clause 1\n    ((∃ (C₁ : ShiftedAddCat) (Heart₁ : C₁.Obj → Prop),\n        (∀ F, Heart₁ F → ∀ f : C₁.Hom F (C₁.shift 2 F), f = C₁.zero F (C₁.shift 2 F)) ∧\n        (∀ X, Nonempty (HeartSplitting C₁ Heart₁ X)) ∧\n        (∃ (F : C₁.Obj) (e : C₁.Hom F (C₁.shift 1 F)),\n          Heart₁ F ∧ e ≠ C₁.zero F (C₁.shift 1 F))) ∧\n     (∃ (C₂ : ShiftedAddCat) (Heart₂ : C₂.Obj → Prop),\n        (∀ X, Nonempty (HeartSplitting C₂ Heart₂ X)) ∧\n        (∃ (η : NatShift2 C₂) (X : C₂.Obj), η.comp X ≠ C₂.zero X (C₂.shift 2 X))))",
+  "solution": {
+    "problem_id": "mo-483186",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242449",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T13:04:24.593298+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:21:59Z"
+}

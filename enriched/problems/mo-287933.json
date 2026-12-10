@@ -1,0 +1,37 @@
+{
+  "id": "mo-287933",
+  "title": "Stabbing disks in space, or: Galactic alignment",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/287933",
+  "module": "OMAStatements.S_mo_287933",
+  "file": "statements/mo-287933.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287933.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a collection of $n$ unit-radius disks in $\\mathbb{R}^3$, whose centers are\nrandom within a sphere of radius $R>1$, and which are each oriented randomly.\nI'd like to find a line $L$ that pierces as many disks as possible:\n$L$ \"spears\" the \"hoops,\" the circle boundaries of the disks.\n\nThis question arose thinking about accidental line-of-sight alignment of galaxies.\n\n$n=100$ disks centers within $R=10$ of origin (red). $L$ pierces $5$ disks.\n\n Q1. What is growth rate of the expected largest number of piercings by a line $L$, growth with respect to $n$ as $R$ remains fixed?\n\nI expect it grows more slowly than linearly with $n$.\nUpdate. @YCor shows in a comment that, in fact, it grows at least linearly.\n\nI'd like to find a max-piercing $L$ without using Plücker coordinates\nand intersecting regions on the Grassmannian manifold, which I expect\nto be a non-trivial implementation challenge.\n\n Q2. Is there an \"easy\" way to find a max-piercing $L$, \n even if computationally inefficient?",
+  "lean": "theorem main :\n    ∀ R : ℝ, 1 < R →\n      0 < limitingRate R ∧\n      limitingRate R < 1 ∧\n      Tendsto (fun n : ℕ => expectedMaxPiercings R n / (n : ℝ))\n        atTop (nhds (limitingRate R))",
+  "solution": {
+    "problem_id": "mo-287933",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242513",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T13:07:16.211805+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:21:55Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-449759",
+  "title": "What is the tiling semigroup for an einstein \"hat\" tiling?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/449759",
+  "module": "OMAStatements.S_mo_449759",
+  "file": "statements/mo-449759.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449759.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My undergraduate dissertation was on inverse semigroups and the key text I used for it was Lawson's, \"Inverse Semigroups: The Theory of Partial Symmetries\". In said book, Lawson describes tiling semigroups. Upon hearing about the einstein \"hat\" tile (and \"spectre\"), I began to wonder what the tiling semigroup of \"hat\" is.\n\nWhat follows is some definitions, taken from Lawson's book and paraphrased slightly.\n\nDefinition: Let $\\mathcal{T}$ be a tiling of $\\Bbb R^2$. A finite subset of a tiling (as a union of tiles) is a pattern. Two patterns $P,Q$ are equivalent if there is a translation $\\tau$ of $\\Bbb R^2$ with $\\tau(P)=Q$. (This need not be a symmetry of the tiling.) A doubly pointed pattern is a triple $(p_2,P, p_1)$, where $P$ is a pattern, and $p_1$, the in-tile, and $p_2$, the out-tile, are distinguished tiles from $P$. Define\n\n$$[p_2, P, p_1]=\\{(q_2,Q,q_1)\\mid \\exists \\text{ translation }\\tau, \\tau(P)=Q, \\tau(p_1)=q_1, \\tau(p_2)=q_2\\}$$\n\nto be a doubly pointed pattern class; denote by $S(\\mathcal{T})$ the set of all doubly pointed pattern classes, together with a new symbol, $0$. Given $[p_2, P, p_1], [q_2, Q, q_1]$, suppose there are translations $\\tau_1,\\tau_2$ of $\\Bbb …",
+  "lean": "theorem main :\n    (∀ {Ori : Type} (T : Pos → Ori) (x y z : TilingSG T),\n      sgMul T (sgMul T x y) z = sgMul T x (sgMul T y z) ∧\n      sgMul T none x = none ∧ sgMul T x none = none ∧\n      sgMul T (sgMul T x (sgInv T x)) x = x ∧\n      sgMul T (sgMul T (sgInv T x) x) (sgInv T x) = sgInv T x) ∧\n    (∀ {Ori : Type} (T : Pos → Ori) (e f : TilingSG T),\n      sgMul T e e = e → sgMul T f f = f → sgMul T e f = sgMul T f e) ∧\n    (∀ {Ori : Type} (T : Pos → Ori) (x : TilingSG T),\n      sgMul T x (sgInv T x) = sgMul T (sgInv T x) x → sgMul T x x = x) ∧\n    (∀ {Ori : Type} (T : Pos → Ori),\n      ∃ f : Nat → TilingSG T, ∀ m n, f m = f n → m = n) ∧\n    (∀ {Ori : Type} (T₁ T₂ : Pos → Ori),\n      (∀ c, ValidPat T₁ c ↔ ValidPat T₂ c) →\n      ∀ v c, ValidDPP T₁ v c ↔ ValidDPP T₂ v c) ∧\n    (∀ v : Pos, v ≠ (0, 0) → ∃ g : Pos, hatOriTiling (addP g v) ≠ hatOriTiling g)",
+  "solution": {
+    "problem_id": "mo-449759",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242493",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T13:04:23.889009+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:21:14Z"
+}

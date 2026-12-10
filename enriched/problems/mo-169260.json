@@ -1,0 +1,37 @@
+{
+  "id": "mo-169260",
+  "title": "A strong form of implicit function theorem (what happens when the derivative is degenerate?)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/169260",
+  "module": "OMAStatements.S_mo_169260",
+  "file": "statements/mo-169260.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-169260.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(this can be considered as some ad)\n\nConsider the system of equations $F(x,y)=0$. (Here $x$, $y$ are multi-variables. The equations are over a local ring. e.g. polynomial/analytic/formal/$C^\\infty$ etc.)\nThe classical Implicit Function Theorem starts form the assumption:\n the matrix of partial derivatives, $F'_y(0,0)$, is non-degenerate.\n\nOften this does not hold. For example, the classical version fails to ensure the solution of equations as simple as $xy=0$ or $y^2=0$ (say over $k[[x]]$).\n\nA strengthening is known as Tougeron's Implicit Function Theorem. Tougeron replaces the condition \"$F'_y(0,0)$ is non-degenerate\" by the weaker \"the entries of $F(x,0)$ belong to $I_{max}(F'_y(x,0))^2$\". Here $I_{max}$ is the ideal of the maximal minors, i.e. the zero's fitting ideal.\n\nTougeron's condition is still too restrictive, e.g. it cannot ensure the solvability of $H(x,y)+y_1 x^m_1+y_2x^m_2+p(x)=0$. (Here $H(x,y)$ is at least quadratic in $y$ while $p(x)$ is of Taylor order at least $2m+1$.)\n\nThere have been several strengthenings (i.e. further weakenings of this condition). All of them being sufficient but not necessary.\n\nIn arxiv:1311.0088 we have obtained a necessary and sufficient …",
+  "lean": "theorem main :\n    (∀ (V W : Type) [Group V] [Group W] (L : V →* W) (F : NormalFiltration V) (H : V → W),\n      (IsSeparated F → IsHigherOrder L F H → ∃ y, IsQuasiGoodOBOSolution L F H y) ∧\n      (HasFilteredSection L F → IsHigherOrder L F H → ∃ y, IsGoodOBOSolution L F H y) ∧\n      (H 1 = 1 → IsCompatible L F H → (∃ y, IsGoodOBOSolution L F H y) →\n        IsHigherOrder L F H) ∧\n      (IsFilteredComplete F → IsImageSeparated L F → IsHigherOrder L F H →\n        (∃ y, IsQuasiGoodSolution L F H y) ∧\n        (HasFilteredSection L F → ∃ y, IsGoodSolution L F H y))) ∧\n    (∀ (R : Type) [CommRing R] (m : ℕ)\n      (H : MvPowerSeries (Fin 2 ⊕ Fin 2) R) (p : MvPowerSeries (Fin 2) R),\n      IsAtLeastQuadraticInY H →\n      ((2 * m + 1 : ℕ) : ℕ∞) ≤ p.order →\n      ∃ y : Fin 2 → MvPowerSeries (Fin 2) R,\n        (∀ i : Fin 2, ((m + 1 : ℕ) : ℕ∞) ≤ (y i).order) ∧\n        MvPowerSeries.subst (Sum.elim MvPowerSeries.X y) H +\n          y 0 * (MvPowerSeries.X (0 : Fin 2)) ^ m +\n          y 1 * (MvPowerSeries.X (1 : Fin 2)) ^ m + p = 0) ∧\n    (∀ (R : Type) [CommRing R] [Nontrivial R] (m : ℕ),\n      3 ≤ m →\n      ∃ p : MvPowerSeries (Fin 2) R,\n        ((2 * m + 1 : ℕ) : ℕ∞) ≤ p.order ∧\n        p ∉ (Ideal.span {(MvPowerSeries.X (0 : Fin 2) : MvPowerSeries (Fin 2) R) ^ m,\n          (MvPowerSeries.X (1 : Fin 2)) ^ m}) ^ 2)",
+  "solution": {
+    "problem_id": "mo-169260",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242487",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T13:04:25.490115+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:21:35Z"
+}

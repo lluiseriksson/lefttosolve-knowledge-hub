@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2509.22648",
+  "title": "Schur log-concavity and the quantum Pascal triangle",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2509.22648",
+  "module": "OMAStatements.S_arxiv_2509_22648",
+  "file": "statements/arxiv-2509.22648.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2509.22648.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that a very general class of sequences of Schur functions satisfies this property, and show it for sequences of Schur functions indexed by partitions with growing first part and column.\n\nWe say a sequence $f_0, f_1, f_2, \\ldots$ of symmetric functions is Schur log-concave if $f_n^2 - f_{n-1}f_{n+1}$ is Schur positive for all $n\\ge1$. We conjecture that a very general class of sequences of Schur functions satisfies this property, and show it for sequences of Schur functions indexed by partitions with growing first part and column. Our findings are related to work of Lam, Postnikov and Pylyavskyy on Schur positivity, and of Butler, Sagan, and the second author on $q$-log-concavity.",
+  "lean": "theorem main : ∀ (a : List Int) (b : List Nat), IsPartition b →\n    ∃ L W : Nat, ∀ p : List Nat, IsPartition p → L ≤ p.length → W ≤ p.getLastD 0 →\n      ∀ n i h w : Nat, 0 < n → ∀ g : List Nat, IsPartition g → Fits h w g →\n        let F := fun k => asPartition (grow p b a k)\n        OptionFits h w (F (n-1)) → OptionFits h w (F n) →\n        OptionFits h w (F (n+i)) → OptionFits h w (F (n+i+1)) →\n        coefficient h w (F (n-1)) (F (n+i+1)) g ≤ coefficient h w (F n) (F (n+i)) g",
+  "solution": {
+    "problem_id": "arxiv-2509.22648",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242607",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T13:11:17.179857+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:21:10Z"
+}

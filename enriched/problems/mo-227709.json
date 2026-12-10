@@ -1,0 +1,37 @@
+{
+  "id": "mo-227709",
+  "title": "Are there always large discrete families of normal measures?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/227709",
+  "module": "OMAStatements.S_mo_227709",
+  "file": "statements/mo-227709.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-227709.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\kappa$ be a measurable cardinal. We give the Stone space of all ultrafilters on $\\kappa$ the usual topology, where each $x\\subseteq\\kappa$ determines a basic open $[x]=\\{U;x\\in U\\}$. The subspace $m(\\kappa)$ of all normal measures on $\\kappa$ inherits a topology.\n\nGiven a discrete subspace $A\\subseteq m(\\kappa)$, a discretizing family for $A$ is a family of subsets of $\\kappa$ witnessing that $A$ is discrete, i.e. a family $\\{x_U;U\\in A\\}$ such that each $U$ is the unique element of $A$ with $x_U\\in U$. \n\nI am interested in the sizes of discrete subspaces of $m(\\kappa)$ with nice discretizing families. It is a straightforward exercise that any subset of $m(\\kappa)$ of size at most $\\kappa$ is discrete and, moreover, has an almost disjoint discretizing family (meaning that all pairwise intersections of the elements of the family are bounded in $\\kappa$). By (possibly) passing to a forcing extension we can push this to a (consistencywise) optimal result: a measurable Laver function for $\\kappa$ yields a discrete set of measures of size $2^\\kappa$ (clearly the largest possible) with an almost disjoint discretizing family.\n\nOn the other hand, if the Mitchell rank of $\\kappa$ is …",
+  "lean": "theorem main :\n    ∀ κ : Cardinal.{u}, ℵ₀ < κ →\n      let α := κ.ord.ToType\n      let β := (Order.succ κ).ord.ToType\n      (∀ (e : β ↪ NormalMeasure α) (x : β → Set α), Discretizes e x →\n        ∃ y : β → Set α, Discretizes e y ∧ BoundedIntersections y) ∧\n      (Order.succ κ ≤ #(NormalMeasure α) →\n        ∃ (e : β ↪ NormalMeasure α) (x : β → Set α),\n          Discretizes e x ∧ BoundedIntersections x)",
+  "solution": {
+    "problem_id": "mo-227709",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242466",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T13:04:23.988317+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:21:42Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-195475",
+  "title": "Linear forms with best approximation vectors lying in a subspace",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/195475",
+  "module": "OMAStatements.S_mo_195475",
+  "file": "statements/mo-195475.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-195475.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Setup: For $u \\in \\mathbb{R}^n$, let $\\rho(u)$ be the Euclidean length, $\\sqrt{u_1^2 + \\ldots + u_n^2}$. For $x \\in \\mathbb{R}$ let $\\|x\\| = \\min_{k \\in \\mathbb{Z}} |x - k|$, and for $x \\in \\mathbb{R}^n$ let $\\|x\\| = \\max_{1 \\leq i \\leq n} \\|x_i\\|$.\n\nLet $F\\colon \\mathbb{R}^n \\to \\mathbb{R}$ be a linear map given by $F(u_1, \\ldots, u_n) = m_1u_1 + \\ldots + m_nu_n$. Call $0 \\neq u \\in \\mathbb{Z}^n$ a best approximation vector for $F$ if $\\|F(u)\\| \\leq \\|F(u')\\|$ for all $0 \\neq u' \\in \\mathbb{Z}^n$ such that $\\rho(u') \\leq \\rho(u)$.\n\nClearly, it can happen that all best approximation vectors lie in the hyperplane $H = \\{x \\in \\mathbb{R}^n \\colon x_n = 0\\}$. For example, let $F(u) = \\pi u_n$; then at every $u \\in \\mathbb{Z}^n \\cap H$, $F(u) = 0$, while for $u \\in \\mathbb{Z}^n \\setminus H$, $F(u) \\notin \\mathbb{Z}$.\n\nQuestion: Can all the best approximation vectors lie in $H$ if the vector $\\vec{m} = (m_1, \\ldots, m_n)$ is irrational in the sense that the set $\\{1, m_1, \\ldots, m_n\\}$ is linearly independent over $\\mathbb{Q}$? What if $\\vec{m}$ satisfies the stronger property of being non-singular (which implies irrationality)?\n\n(The vector $\\vec{m}$ is said to be non-singular if …",
+  "lean": "theorem main :\n    ∃ n : ℕ, ∃ m : Fin (n + 1) → ℝ,\n      LinearIndependent ℚ (Fin.cons (1 : ℝ) m) ∧\n      ∀ u : Fin (n + 1) → ℤ, best m u → u (Fin.last n) = 0",
+  "solution": {
+    "problem_id": "mo-195475",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242585",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T13:11:15.083002+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:21:28Z"
+}

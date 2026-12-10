@@ -1,0 +1,36 @@
+{
+  "id": "mo-303291",
+  "title": "Expression for the lattice operations on subspaces in Plucker embedding",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/303291",
+  "module": "OMAStatements.S_mo_303291",
+  "file": "statements/mo-303291.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303291.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $V$ is a finite dimensional $\\mathbb Q$-vector space. To each subspace $S$ of dimension $k$, we can associate the line from the origin of $\\Lambda^k(V)$ through the point $s_1\\wedge \\ldots \\wedge s_k$ where $\\{s_1,\\ldots,s_k\\}$ is an arbitrary basis for $S$. This is essentially representing subspaces via the Plucker embedding.\n\nNow, suppose that I have a pair of elements $\\alpha \\in \\Lambda^k(V)$ and $\\beta\\in \\Lambda^{k'}(V)$ corresponding to some subspaces $S$ and $S'$. These elements are given in the usual coordinates on the exterior algebra relative to some basis for $V$.\n\n Is there a simple way to compute the element of the exterior algebra corresponding to the subspace $S+S'$?\n\nIf $S\\cap S'=0$, then $S+S'$ is represented simply by $\\alpha\\wedge\\beta$, but it's not clear how to do a similar calculation if $S$ and $S'$ intersect non-trivially\n\nWhile there is a reasonably straightforwards way to do this - in particular, given $\\alpha$ and $\\beta$, we can find a basis for each of the $S$ and $S'$ and then, using the exterior algebra, we can relatively easily find a basis for $S+S'$ and then pass back into the exterior algebra. However, this seems rather inelegant, …",
+  "lean": "theorem main :\n    ∀ (n k k' : Nat) (S S' : Subspace n) (α β : Ext n),\n      Represents (k := k) α S →\n      Represents (k := k') β S' →\n      ∃ r : Nat,\n        (∀ m < r, ∀ I : Fin (2 ^ n), popcount n I.val = m →\n          wedge α (contractMask I β) = extZero) ∧\n        (∀ I : Fin (2 ^ n), popcount n I.val = r →\n          wedge α (contractMask I β) = extZero ∨\n          Represents (k := k + k' - r) (wedge α (contractMask I β)) (subspaceAdd S S')) ∧\n        Represents (k := k + k' - r) (pluckerJoin α β) (subspaceAdd S S') ∧\n        Represents (k := r) (pluckerMeet α β) (subspaceInter S S') ∧\n        (r = 0 → pluckerJoin α β = wedge α β)",
+  "solution": {
+    "problem_id": "mo-303291",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242527",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T13:07:17.179202+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:21:30Z"
+}

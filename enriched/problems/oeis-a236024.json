@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a236024",
+  "title": "A236024: Record values in A236022.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A236024",
+  "module": "OMAStatements.S_oeis_a236024",
+  "file": "statements/oeis-a236024.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a236024.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: union of 10 and squares of primes A001248.",
+  "lean": "theorem main :\n    ∀ n : ℕ, IsRecord n ↔ n = 10 ∨ ∃ p : ℕ, p.Prime ∧ n = p ^ 2",
+  "solution": {
+    "problem_id": "oeis-a236024",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242594",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T13:11:13.05283+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:21:51Z"
+}

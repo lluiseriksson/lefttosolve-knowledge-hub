@@ -1,0 +1,36 @@
+{
+  "id": "mo-442876",
+  "title": "Condensed categories vs categories (co)tensored with condensed sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/442876",
+  "module": "OMAStatements.S_mo_442876",
+  "file": "statements/mo-442876.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-442876.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am not sure how to solve set-theoretic issues properly, so let me first ignore them.\n\nThere are two notions, probably closely related:\n\n• Condensed categories, i.e. condensed objects in the category of (large, but I am not sure how to deal with size issues — see Update below) categories. This might be equivalent to internal categories in the category of condensed sets.\n\n• A category tensored and cotensored over the category of condensed sets.\n\nI wonder how these two notions are related precisely, under some goodness assumptions (like presentability)? A priori, they are different: the (equivalence classes of) objects in the first notion form a condensed set, while they form a set in the second notion. One can also consider $\\infty$-categorical analogues, and I do not expect that it is very different from the 1-categorical case, thus I will mainly discuss the 1-categorical case, and assume tacitly that everything works for $\\infty$-categories.\n\nIt seems to me that the second notion is favored — all definitions that I know are out of the second notion. For example, the concept of analytic structures on a condensed ring $R$ is described by a subcategory of the category of …",
+  "lean": "theorem main :\n    (∀ (S : SiteWithPt) (U : S.Obj) (F : PSh S),\n       Nonempty (Equiv (PShHom (yoneda S U) F) (F.val U))) ∧\n    (∀ (S : SiteWithPt) (D : EnrichedTensorCat S) (U : S.Obj) (X Y : D.Obj),\n       Nonempty (Equiv (D.Hom (D.tensor (yoneda S U) X) Y) ((D.eHom X Y).val U)) ∧\n       Nonempty (Equiv (D.Hom X (D.cotensor (yoneda S U) Y)) ((D.eHom X Y).val U)) ∧\n       Nonempty (Equiv (((externalize D).fiber S.pt).Hom X Y) (D.Hom X Y))) ∧\n    (∀ (S : SiteWithPt) (D : EnrichedCat S) (U : S.Obj),\n       IsSurj (condObjRes (externalizeEnriched D) U)) ∧\n    (TwoPtObj.pt ≠ TwoPtObj.pair ∧\n     (∃ X Y : ((externalizeEnriched BoolEnrichedCat).fiber .pt).Obj, X ≠ Y) ∧\n     (∃ f g : ((externalizeEnriched BoolEnrichedCat).fiber .pt).Hom true true, f ≠ g) ∧\n     ¬ IsSurj (condObjRes NonConstCondCat .pair))",
+  "solution": {
+    "problem_id": "mo-442876",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242463",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T13:04:24.173731+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:21:39Z"
+}

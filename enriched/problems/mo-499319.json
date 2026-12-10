@@ -1,0 +1,37 @@
+{
+  "id": "mo-499319",
+  "title": "Nontrivial vertex basis transformation that keeps the value of F and R invariant in modular tensor categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/499319",
+  "module": "OMAStatements.S_mo_499319",
+  "file": "statements/mo-499319.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499319.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm thinking whether there exist non-trivial vertex basis transformations that can keep all the values of F and R symbols invariant. In particular, I am trying to solve the following equations.\n\n$U(a,b;e)_{\\mu\\mu'}U(e,c;d)_{\\nu\\nu'}(F^{abc}_{d})_{(e,\\mu',\\nu'),(f,\\rho',\\sigma')}U^{-1}(b,c;f)_{\\rho'\\rho}U^{-1}(a,f;d)_{\\sigma'\\sigma}=(F^{abc}_{d})_{(e,\\mu,\\nu),(f,\\rho,\\sigma)}$,\n\n$U(b,a;c)_{\\mu\\mu'}(R^{ab}_{c})_{\\mu'\\nu'}U^{-1}(a,b;c)_{\\nu'\\nu}=(R^{ab}_{c})_{\\mu\\nu}$.\n\nHere the matrices $U(a,b;c)$ are the vertex basis transformation matrices, which are unitary. We allow a `gauge' transformation that defines the equivalence class of $U$,\n\n$U(a,b;c)_{\\mu\\nu}\\sim \\frac{\\theta(a)\\theta(b)}{\\theta(c)}U(a,b;c)_{\\mu\\nu}$.\n\nThis is because if we have a solution $U$, then the 'gauge' transformed $\\frac{\\theta(a)\\theta(b)}{\\theta(c)}U$ trivially satisfies the two equations. One can see that the `gauge' transformation is similar to the coboundary transformation in cocycle equations.\n\nNow obviously, we have a trivial solution\n\n$U(a,b;c)_{\\mu\\nu}=\\frac{\\theta(a)\\theta(b)}{\\theta(c)}\\delta_{\\mu\\nu}$.\n\nMy question is, do these equations have other solutions for generic MTC? If not, is there any …",
+  "lean": "theorem main :\n    (∀ (K : CommRingData) (D : FusionFRData K) (U : VertexTrans D),\n      (PreservesF U ∧ PreservesR U →\n        ∀ θ : Gauge K D.L, PreservesF (gaugeAct θ U) ∧ PreservesR (gaugeAct θ U)) ∧\n      (IsTrivialGauge U → PreservesF U ∧ PreservesR U)) ∧\n    (∀ (G : AbGroupData),\n      (∀ g : G.Carrier, ∃ h : G.Carrier, G.add h h = g) →\n      ∀ u : Bool → Bool → G.Carrier, IsSym2CocycleZ2 G u → Is2CoboundaryZ2 G u) ∧\n    (∀ (K : CommRingData) (D : FusionFRData K) (U : VertexTrans D)\n        (a b c : D.L) (μ1 μ2 : Fin (D.N a b c)),\n      U.mat a b c μ1 μ1 ≠ U.mat a b c μ2 μ2 → ¬ IsTrivialGauge U) ∧\n    ((∃ U : VertexTrans z2Mult2Data,\n        U.IsOrthogonal ∧ PreservesF U ∧ PreservesR U ∧ ¬ IsTrivialGauge U) ∧\n     (∃ (G : AbGroupData) (g1 g2 : G.Carrier),\n        g1 ≠ g2 ∧\n        (∀ g : G.Carrier, ∃ h : G.Carrier, G.add h h = g) ∧\n        (∀ u : Bool → Bool → G.Carrier, IsSym2CocycleZ2 G u → Is2CoboundaryZ2 G u)))",
+  "solution": {
+    "problem_id": "mo-499319",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242435",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T13:04:24.315485+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:21:18Z"
+}

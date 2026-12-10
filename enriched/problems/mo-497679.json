@@ -1,0 +1,36 @@
+{
+  "id": "mo-497679",
+  "title": "A distinguished summand of $V \\otimes V^*$ in a rigid abelian tensor category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/497679",
+  "module": "OMAStatements.S_mo_497679",
+  "file": "statements/mo-497679.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-497679.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(See the end for a modification of the original question.)\n\nLet $\\mathcal{C}$ be a rigid abelian $k$-linear tensor catgory, where $k$ is an algebraically closed field. I assume that there is a commutativity constraint, but I do not assume that it is symmetric. (All the categories I am interested in are categories of finite dimensional representations of a Hopf algebra.)\n\nLet $V$ be a simple object of $\\mathcal{C}$ and consider the object $W := V \\otimes V^*$. There is a nonzero map $W \\to \\mathbf{1}$, where $\\mathbf{1}$ denotes the unit for the tensor product, which is unique up to a scalar. Let $W_0$ be the unique indecomposable summand of $W$ through which such a map factors.\n\nIn general there is probably not much one can say about the indecomposable summands of $W$, but I hope that there are some nontrivial statements that can be made about $W_0$ in some generality, e.g., in some nice cases when $\\mathcal{C}$ is not semisimple.\n\nThe first question that I hope has a positive answer for nice $\\mathcal{C}$ is:\n\nIs $W_0$ self-dual?\n\nNow assume that there is a good notion of tilting objects in $\\mathcal{C}$, e.g., $\\mathcal{C}$ could be the category of finite dimensional …",
+  "lean": "theorem main :\n    ∀ (k H : Type) [Field k] [IsAlgClosed k] [Ring H] [HopfAlgebra k H]\n      [Coalgebra.IsCocomm k H] [FiniteDimensional k H]\n      (V W₀ U : Rep k H),\n      V.IsSimple →\n      W₀.IsIndecomposable →\n      ∀ (e : (V.tensor V.dual).V ≃ₗ[k] (W₀.sum U).V),\n        (∀ (h : H) (w : (V.tensor V.dual).V),\n          e ((V.tensor V.dual).ρ h w) = (W₀.sum U).ρ h (e w)) →\n        ∀ (φ : (V.tensor V.dual).V →ₗ[k] (Rep.unit (k := k) (H := H)).V),\n          φ ≠ 0 →\n          Rep.IsHom φ →\n          (∃ ψ : W₀.V →ₗ[k] (Rep.unit (k := k) (H := H)).V,\n            Rep.IsHom ψ ∧ ∀ w, φ w = ψ (e w).1) →\n          W₀.Iso W₀.dual",
+  "solution": {
+    "problem_id": "mo-497679",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242517",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T13:07:11.097386+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:21:16Z"
+}

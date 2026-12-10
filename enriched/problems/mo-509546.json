@@ -1,0 +1,36 @@
+{
+  "id": "mo-509546",
+  "title": "Hyperdoctrinal semantics, topos semantics, and completeness",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/509546",
+  "module": "OMAStatements.S_mo_509546",
+  "file": "statements/mo-509546.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509546.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(I apologize for the length of this question, but I thought the following background would be relevant to include; see below the horizontal rule for the meat of the question).\n\nMy mathematical background is in algebraic logic (lattice-based algebras, modal logic, etc.) and I'm quite comfortable with category theory in general. In particular, I am quite comfortable with the notion of (first-order) hyperdoctrines in that they provide adequate semantics for predicate superintuitionistic logics just as algebraic semantics do for propositional logics (owing to a construction of a 'Lindenbaum-Tarski hyperdoctrine'), in the following concrete sense: Any superintuitionistic logic $L$ is complete with respect to the class of hyperdoctrines on which the axioms of $L$ are valid -- put another way, any non-theorem of $L$ can be falsified on a hyperdoctrine in which the axioms of $L$ are valid (a property that is \"rare\" for other various more concrete notions of semantics).\n\nWhat I am not at all an expert in is topos theory and higher-order logic, though I am familiar with the definitions and basics. In addition, there is some tension in reading the literature on categorical logic with regards …",
+  "lean": "theorem main :\n    (∀ (H : HeytingAlg) (op : H.Carrier → H.Carrier),\n      IsEJPBox H op →\n        ValidatesMHC H op ∧\n        op H.top = H.top ∧\n        (∀ p r : H.Carrier, op (H.inf p r) = H.inf (op p) (op r)) ∧\n        (∀ op' : H.Carrier → H.Carrier,\n          (∀ p q : H.Carrier, H.le (op' p) (H.sup (H.himp q p) q)) →\n          ∀ p : H.Carrier, H.le (op' p) (op p))) ∧\n    (∀ (H : HeytingAlg) (op : H.Carrier → H.Carrier),\n      ValidatesMHC H op → ValidatesSLob H op → ValidatesRKP H) ∧\n    (∀ (H : HeytingAlg) (op : H.Carrier → H.Carrier),\n      IsEJPBox H op →\n        (ValidatesRKP H ↔ ValidatesSLob H op) ∧\n        (ValidatesRKP H ↔ ∃ box : H.Carrier → H.Carrier,\n          ValidatesMHC H box ∧ ValidatesSLob H box)) ∧\n    ((heytingH3.sup .mid (heytingH3.himp .mid .bot) ≠ .top) ∧\n      IsEJPBox heytingH3 h3Box ∧\n      (h3Box .bot ≠ .bot ∧ h3Box .bot ≠ .top) ∧\n      ValidatesRKP heytingH3 ∧\n      ValidatesSLob heytingH3 h3Box) ∧\n    (IsEJPBox alexNatCHA.toHeytingAlg (ejpBox alexNatCHA) ∧\n      ejpBox alexNatCHA alexNatCHA.bot = alexNatCHA.bot ∧\n      ¬ ValidatesRKP alexNatCHA.toHeytingAlg ∧\n      ¬ ∃ box : UpNat → UpNat,\n        ValidatesMHC alexNatCHA.toHeytingAlg box ∧\n        ValidatesSLob alexNatCHA.toHeytingAlg box)",
+  "solution": {
+    "problem_id": "mo-509546",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242469",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T13:04:23.900492+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:22:03Z"
+}

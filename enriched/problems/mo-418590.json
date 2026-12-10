@@ -1,0 +1,37 @@
+{
+  "id": "mo-418590",
+  "title": "Skeletal topological groupoid",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/418590",
+  "module": "OMAStatements.S_mo_418590",
+  "file": "statements/mo-418590.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-418590.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a topological groupoid with the property that any two isomorphic objects are topologically indistinguishable in $\\mathrm{Ob}(G)$. Does that imply that $G$ is equivalent to a skeletal topological groupoid (where equivalence is meant in the sense defined here)?",
+  "lean": "theorem main :\n    ¬ (∀ G : TopGroupoid.{u},\n        (∀ x y : G.Ob.carrier, IsIso G x y → TopIndistinguishable G.Ob x y) →\n        ∃ H : TopGroupoid.{u}, IsSkeletal H ∧ IsEquivalent G H)",
+  "solution": {
+    "problem_id": "mo-418590",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242494",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T13:04:24.484792+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:21:22Z"
+}

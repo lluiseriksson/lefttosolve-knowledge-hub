@@ -1,0 +1,36 @@
+{
+  "id": "mo-445397",
+  "title": "Monoidal structure on simplical model category of chain complexes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/445397",
+  "module": "OMAStatements.S_mo_445397",
+  "file": "statements/mo-445397.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-445397.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For\n\n• $k$ a field (the case I am interested in, but the question makes sense over any dga),\n\n• $\\mathrm{Ch}_\\bullet(k)$ its projective model category of unbounded chain complexes (here),\n\n• $\\mathrm{sCh}_\\bullet(k)$ the Quillen-equivalent simplicial model structure on simplicial objects in $\\mathrm{Ch}_\\bullet(k)$ (here),\n\ni.e the Reedy model structure Bousfield-localized at totalization-equivalences\n\nthere probably is a monoidal enhancement of $\\mathrm{sCh(k)}$ which makes the Quillen equivalence\n\n$$\n \\mathrm{const} \n \\,\\colon\\,\n \\mathrm{Ch}_\\bullet(k)\n \\rightleftarrows\n \\mathrm{sCh}_\\bullet(k)\n \\,\\colon\\,\n \\mathrm{ev}_0\n$$\n\nbe monoidal with respect to the standard monoidal structure on $\\mathrm{Ch}_\\bullet(k)$?\n\nAnd probably that's the Day convolution structure on $\\mathrm{sCh}_\\bullet(k)$?\n\nDid anyone work this out? It seems a tedious check, but maybe there is some shortcut.",
+  "lean": "theorem main :\n    (∀ (I : TerminalIndex) (M : MonoidalModelCat) (X : M.Obj) (Y : SimpObj I M),\n       Nonempty (Equiv (SimpHom (constObj I M X) Y) (M.Hom X (ev0Obj Y)))) ∧\n    (∀ (I : TerminalIndex) (M : MonoidalModelCat),\n       (∀ X Y : M.Obj,\n          constObj I M (M.tensorObj X Y) =\n          levelwiseTensor (constObj I M X) (constObj I M Y)) ∧\n       constObj I M M.unitObj = levelwiseUnit I M ∧\n       (∀ Y Z : SimpObj I M,\n          ev0Obj (levelwiseTensor Y Z) = M.tensorObj (ev0Obj Y) (ev0Obj Z)) ∧\n       ev0Obj (levelwiseUnit I M) = M.unitObj ∧\n       (∀ (Y Z : SimpObj I M) (n : I.Obj),\n          (adjCounit (levelwiseTensor Y Z)).app n =\n          M.tensorHom ((adjCounit Y).app n) ((adjCounit Z).app n)) ∧\n       (∀ n : I.Obj,\n          (adjCounit (levelwiseUnit I M)).app n = M.id M.unitObj)) ∧\n    (∀ (I : TerminalIndex) (M : MonoidalModelCat),\n       (∀ {X Y : M.Obj} (f : M.Hom X Y),\n          IsLevelwiseWE (constHom I M f) ↔ M.IsWE f) ∧\n       (∀ {X Y : SimpObj I M} (φ : SimpHom X Y),\n          IsLevelwiseWE φ → M.IsWE (ev0Hom φ)) ∧\n       (∀ {Y₁ Z₁ Y₂ Z₂ : SimpObj I M} (φ : SimpHom Y₁ Z₁) (ψ : SimpHom Y₂ Z₂),\n          IsLevelwiseWE φ → IsLevelwiseWE ψ → IsLevelwiseWE (levelwiseTensorHom φ ψ))) ∧\n    (((0 : Nat) ≠ (1 : Nat)) ∧\n     (∃ φ ψ : SimpHom (levelwiseUnit DeltaIndex F2MonoidalCat)\n        (levelwiseUnit DeltaIndex F2MonoidalCat), φ ≠ ψ) ∧\n     (∀ F : Nat → Bool, ordinalDayConv ordinalDayUnit F = F) ∧\n     (∀ F : Nat → Bool, ordinalDayConv F ordinalDayUnit = F) ∧\n     constBool true ≠ ordinalDayUnit)",
+  "solution": {
+    "problem_id": "mo-445397",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242450",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T13:04:24.469691+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:21:37Z"
+}

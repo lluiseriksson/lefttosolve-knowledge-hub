@@ -1,0 +1,37 @@
+{
+  "id": "mo-104373",
+  "title": "Extensions of completely positive mappings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/104373",
+  "module": "OMAStatements.S_mo_104373",
+  "file": "statements/mo-104373.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-104373.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to ask the following two questions.\n\nLet $1_{\\mathcal{H}}\\in \\mathcal{A}\\subset\\mathcal{B}\\subset\\overline{\\mathcal{A}}^{SOT}\\subset\\mathbb{B}(\\mathcal{H})$ be a sequence of $C^{\\ast}$-subalgebras and $\\phi:\\mathcal{B}\\to\\mathcal{A}$ a $*$-epimorphism such that $\\phi^2=\\phi$.\n\nQuestion 1. Suppose that $\\mathcal{A}$ is an $AW^*$-algebra and that $\\{x_{\\alpha}\\}\\subset\\mathcal{B}_{sa}$ is a norm-bounded monotone increasing pairwise commuting net with strong limit $x\\in\\overline{\\mathcal{A}}^{SOT}\\setminus\\mathcal{B}$. Since $\\mathcal{A}$ is an $AW^*$-algebra, there exists a least upper bound $y$ for $\\{\\phi(x_{\\alpha})\\}$ in a maximal abelian $C^*$-subalgebra of $\\mathcal{A}$ containing $\\{\\phi(x_{\\alpha})\\}$. Define $\\tilde{\\phi}:\\operatorname{span}(\\mathcal{B}\\cup\\{x\\})\\to\\mathcal{A}$ to be the linear extension of $\\phi$ such that $\\tilde{\\phi}(x)=y$, where $\\operatorname{span}(\\mathcal{B}\\cup\\{x\\})$ is just the linear span (NOT taking products between $x$ and elements of $\\mathcal{B}$). Is $\\tilde{\\phi}$ 2-positive? If not, how about if $\\mathcal{A}$ is a monotone complete $C^*$-algebra?\nQuestion 2. Suppose that $\\mathcal{A}$ is a monotone complete $C^*$-algebra and …",
+  "lean": "theorem main :\n    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)\n      (_ : CompleteSpace H) (K : Type) (A B : StarSubalgebra ℂ (Op H))\n      (hAB : A ≤ B) (φ : B →⋆ₐ[ℂ] A) (u : Finset K → B) (x : Op H),\n      IsClosed (A : Set (Op H)) ∧ IsClosed (B : Set (Op H)) ∧\n      (∀ b ∈ B, sot b ∈ closure (sot '' (A : Set (Op H)))) ∧\n      (∀ a : A, φ (StarSubalgebra.inclusion hAB a) = a) ∧\n      (∀ a b : A, Commute a b) ∧\n      (∀ S : Set A, ∃ p : A, IsStarProjection p ∧\n        ∀ a : A, (∀ b ∈ S, b * a = 0) ↔ p * a = a) ∧\n      (∀ S : Set (Op H), S.Nonempty → S ⊆ (A : Set (Op H)) →\n        (∀ a ∈ S, IsSelfAdjoint a) → DirectedOn (· ≤ ·) S →\n        (∃ z ∈ A, IsSelfAdjoint z ∧ ∀ a ∈ S, a ≤ z) →\n        ∃ y ∈ A, IsSelfAdjoint y ∧ (∀ a ∈ S, a ≤ y) ∧\n          ∀ z ∈ A, IsSelfAdjoint z → (∀ a ∈ S, a ≤ z) → y ≤ z) ∧\n      Monotone (fun s => (u s : Op H)) ∧\n      (∀ s, IsSelfAdjoint (u s : Op H)) ∧\n      (∀ s t, Commute (u s : Op H) (u t : Op H)) ∧\n      (∀ s, ‖(u s : Op H)‖ ≤ 2) ∧\n      Tendsto (fun s => sot (u s : Op H)) atTop (𝓝 (sot x)) ∧\n      sot x ∈ closure (sot '' (A : Set (Op H))) ∧ x ∉ B ∧\n      (∀ s, φ (u s) = 0) ∧\n      ((∀ s, (φ (u s) : Op H) ≤ 0) ∧\n        ∀ a : A, IsSelfAdjoint (a : Op H) →\n          (∀ s, (φ (u s) : Op H) ≤ a) → (0 : Op H) ≤ a) ∧\n      Tendsto (fun s => sot (φ (u s) : Op H)) atTop (𝓝 (sot 0)) ∧\n      (let U := Submodule.span ℂ ((B : Set (Op H)) ∪ {x})\n       ∃ (ψ : U →ₗ[ℂ] A) (v : U),\n         (∀ (b : B) (h : (b : Op H) ∈ U), ψ ⟨b, h⟩ = φ b) ∧\n         (∀ h : x ∈ U, ψ ⟨x, h⟩ = 0) ∧\n         (v : Op H).IsPositive ∧ ¬ (ψ v : Op H).IsPositive)",
+  "solution": {
+    "problem_id": "mo-104373",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242611",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T13:11:17.266646+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:21:26Z"
+}

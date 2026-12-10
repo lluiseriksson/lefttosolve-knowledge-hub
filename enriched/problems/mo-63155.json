@@ -1,0 +1,36 @@
+{
+  "id": "mo-63155",
+  "title": "\"non-Bousfield\" localisations of model categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/63155",
+  "module": "OMAStatements.S_mo_63155",
+  "file": "statements/mo-63155.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-63155.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When can I localise a model category by a set(or class) of morphisms, \nand how do I describe the localised model category ?\n\nBy 'localise' I mean to find a localisation functor $q_S : M \\rightarrow M_S$ \nwith the usual universality property: that is, $q_S(s)$ is a weak equivalence for any $s\\in S$, and any functor $q:M \\rightarrow M'$ with this property factors through $q_S$. Importantly, $M_S$ and $M$ may have different underlying categories and so it is not necessarily a Bousfield localisation. \n\nThe model category (defined here) I am interested in, is very degenerate: its underlying category is a partially ordered set (or class).",
+  "lean": "theorem main :\n    (∀ (M : RelCat) (S : ∀ {X Y}, M.Hom X Y → Prop),\n       (∀ {X Y} (s : M.Hom X Y), S s → (relLoc M S).IsWeq ((relLocFunctor M S).map s)) ∧\n       (∀ (N : RelCat) (q : RelFunctor M N),\n         (∀ {X Y} (s : M.Hom X Y), S s → N.IsWeq (q.map s)) →\n         ∃ qbar : RelFunctor (relLoc M S) N,\n           RelFunctor.comp qbar (relLocFunctor M S) = q ∧\n           ∀ qbar' : RelFunctor (relLoc M S) N,\n             RelFunctor.comp qbar' (relLocFunctor M S) = q → qbar' = qbar)) ∧\n    (∀ (P : PosetCat) (S : P.Obj → P.Obj → Prop),\n       (∀ x y, P.le x y → S x y → (posetLocFun P S).toFun x = (posetLocFun P S).toFun y) ∧\n       (∀ (Q : PosetCat) (q : PosetFun P Q),\n         (∀ x y, P.le x y → S x y → q.toFun x = q.toFun y) →\n         ∃ qbar : PosetFun (posetLoc P S) Q,\n           (∀ x, qbar.toFun ((posetLocFun P S).toFun x) = q.toFun x) ∧\n           (∀ qbar' : PosetFun (posetLoc P S) Q,\n             (∀ x, qbar'.toFun ((posetLocFun P S).toFun x) = q.toFun x) →\n             ∀ a, qbar'.toFun a = qbar.toFun a))) ∧\n    (PosetIs2of3 fin3Poset wBad ∧\n     ¬ HasPosetTrivCofibFibFact fin3Poset wBad ∧\n     ∀ a b : (posetLoc fin3Poset sBad).Obj, a = b) ∧\n    (PosetIs2of3 fin3Poset wGood ∧\n     HasPosetTrivCofibFibFact fin3Poset wGood ∧\n     (posetLocFun fin3Poset sGood).toFun ⟨0, by decide⟩ =\n       (posetLocFun fin3Poset sGood).toFun ⟨1, by decide⟩ ∧\n     (posetLocFun fin3Poset sGood).toFun ⟨0, by decide⟩ ≠\n       (posetLocFun fin3Poset sGood).toFun ⟨2, by decide⟩)",
+  "solution": {
+    "problem_id": "mo-63155",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242465",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T13:04:23.905107+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:21:44Z"
+}

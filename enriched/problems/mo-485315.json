@@ -1,0 +1,36 @@
+{
+  "id": "mo-485315",
+  "title": "When does the disjunction property imply Church's rule?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/485315",
+  "module": "OMAStatements.S_mo_485315",
+  "file": "statements/mo-485315.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-485315.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A theory $T$ has the disjunction property when $(T \\vdash \\phi \\lor \\psi) \\implies ((T \\vdash \\phi) \\lor (T \\vdash \\psi))$. A theory $T$ has Church's rule when $T \\vdash \\forall x \\in \\mathbb N. \\exists y \\in \\mathbb N. \\phi(x,y)$ implies that there is a partial recursive function $f$ such that $T \\vdash \\forall x \\in \\mathbb N. \\exists y \\in \\mathbb N. f(x) = y \\land \\phi(x,y)$. My question is, under what conditions does the disjunction property imply Church's rule?\n\nFrom (Friedman 1975) we get\n\nTheorem 1: Every recursively enumerable extension of HA₀ which obeys the disjunction property also obeys the numerical existence property.\n\n(The basic idea is to prove a statement of the form \"for every proof of this statement, there is a $k \\in \\mathbb N$ which is less than the length of that proof such that $\\phi(k)$\". If this proof is length $n$, then $\\exists k < \\bar n. \\phi(n)$, which is equivalent to $\\bigvee_{k=0}^{n-1} \\phi(\\bar k)$. (The actual statement Friedman used is a bit more complex to cover edge cases.))\n\nUnder the same hypotheses we can get\n\nFrom $T \\vdash \\forall x \\in \\mathbb N. \\exists y \\in \\mathbb N. \\phi(x,y)$ we get a partial recursive function $f$ such that …",
+  "lean": "theorem main :\n    ((∀ (T : ArithTheory) (ψ : T.Form1) (n : Nat),\n        DP T → 1 ≤ n → T.Prov (T.finDisj ψ n) → ∃ k : Nat, k < n ∧ T.Prov (T.subst1 ψ k)) ∧\n      (∀ T : ArithTheory, HasFriedmanBound T → DP T → NEP T)) ∧\n    ((∀ T : ArithTheory, HasUnivInst T → NEP T → WeakCR T) ∧\n      (∀ T : ArithTheory, HasUnivInst T → HasFriedmanBound T → DP T → WeakCR T)) ∧\n    ((∀ T : ArithTheory,\n        HasUnivInst T → HasFriedmanBound T → HasSearchReflection T → DP T → InternalCR T) ∧\n      (∀ T : ArithTheory, HasGraphSoundness T → InternalCR T → WeakCR T)) ∧\n    ((thFull.Prov ToyForm.tt ∧ ¬ thFull.Prov ToyForm.ff ∧\n        HasUnivInst thFull ∧ HasFriedmanBound thFull ∧ HasSearchReflection thFull ∧\n        DP thFull ∧ NEP thFull ∧ WeakCR thFull ∧ InternalCR thFull) ∧\n      (thNoDP.Prov ToyForm.tt ∧ ¬ thNoDP.Prov ToyForm.ff ∧ ¬ DP thNoDP) ∧\n      (thDPNotInternalCR.Prov ToyForm.tt ∧ ¬ thDPNotInternalCR.Prov ToyForm.ff ∧\n        HasUnivInst thDPNotInternalCR ∧ HasFriedmanBound thDPNotInternalCR ∧\n        DP thDPNotInternalCR ∧ NEP thDPNotInternalCR ∧ WeakCR thDPNotInternalCR ∧\n        ¬ InternalCR thDPNotInternalCR))",
+  "solution": {
+    "problem_id": "mo-485315",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242440",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T13:04:23.388498+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:22:05Z"
+}

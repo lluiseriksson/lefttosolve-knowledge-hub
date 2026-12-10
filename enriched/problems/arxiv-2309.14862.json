@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2309.14862",
+  "title": "Embedding dimension gaps in sparse codes",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2309.14862",
+  "module": "OMAStatements.S_arxiv_2309_14862",
+  "file": "statements/arxiv-2309.14862.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2309.14862.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In particular, we conjecture that the open embedding dimension of certain 3-sparse codes derived from Steiner triple systems grows to infinity.\n\nWe study the open and closed embedding dimensions of a convex 3-sparse code $\\mathcal{FP}$, which records the intersection pattern of lines in the Fano plane. We show that the closed embedding dimension of $\\mathcal{FP}$ is three, and the open embedding dimension is between four and six, providing the first example of a 3-sparse code with closed embedding dimension three and differing open and closed embedding dimensions. We also investigate codes whose canonical form is quadratic, i.e. ``degree two\" codes. We show that such codes are realizable by axis-parallel boxes, generalizing a recent result of Zhou on inductively pierced codes. We pose several open questions regarding sparse and low-degree codes. In particular, we conjecture that the open embedding dimension of certain 3-sparse codes derived from Steiner triple systems grows to infinity.",
+  "lean": "theorem main :\n    ∀ d : ℕ, 1 ≤ d →\n      ∃ (n : ℕ) (blocks : Finset (Finset (Fin n))),\n        isSteinerTripleSystem blocks ∧\n          ∀ dim : ℕ, dim < d → ¬ hasOpenRealization blocks dim",
+  "solution": {
+    "problem_id": "arxiv-2309.14862",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242480",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-10T13:04:23.711758+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:21:47Z"
+}

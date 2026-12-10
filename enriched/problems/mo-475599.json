@@ -1,0 +1,37 @@
+{
+  "id": "mo-475599",
+  "title": "Which pseudovarieties have (Eilenberg/Schutzenberger) minimal descriptions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/475599",
+  "module": "OMAStatements.S_mo_475599",
+  "file": "statements/mo-475599.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-475599.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\mathscr{V}$ is a pseudovariety in a countable language $\\Sigma$. Say that a minimal description of $\\mathscr{V}$ (in the sense of Eilenberg/Schutzenberger rather than Reiterman) is a pair $(E,F)$ of sets of $\\Sigma$-equations such that\n\n• $\\mathscr{V}$ is the set of finite $\\Sigma$-algebras which satisfy all equations in $E$ and all-but-finitely-many equations in $F$; and\n\n• if $E'\\subseteq E, F'\\subseteq F$ are such that $(E', F')$ satisfies the previous bulletpoint, then $E'=E$ and $\\vert F\\setminus F'\\vert<\\infty$.\n\nIn a previous question, I asked about the possible number of minimal descriptions up to an appropriate notion of equivalence. Following comments by Benjamin Steinberg, I want to take a step back and ask a coarser question:\n\nWhich pseudovarieties have any minimal descriptions in the first place?\n\nI'm also interested in the same question relativized to a variety $\\mathsf{V}$: given a variety $\\mathsf{V}$ and a pseudovariety $\\mathscr{V}\\subseteq \\mathsf{V}$, say that a $\\mathsf{V}$-minimal description of $\\mathscr{V}$ is a pair $(E,F)$ satisfying the conditions above with \"finite $\\Sigma$-algebras\" replaced by \"finite $\\Sigma$-algebras in $\\mathsf{V}$.\" That …",
+  "lean": "theorem main :\n    -- Part 1: Finite-modification invariance & vacuity of finite F\n    (∀ {M Eq : Type} (sat : M → Eq → Prop) (E F₁ F₂ : Eq → Bool),\n      AlmostSub F₁ F₂ → AlmostSub F₂ F₁ →\n      ClassEq (ModES sat E F₁) (ModES sat E F₂)) ∧\n    (∀ {M Eq : Type} (sat : M → Eq → Prop) (E F : Eq → Bool),\n      IsFinite F → ClassEq (ModES sat E F) (ModES sat E emptySet)) ∧\n    -- Part 2: Finite-F sufficiency & general necessity for minimal ES-descriptions\n    (∀ {M Eq : Type} [DecidableEq Eq] (sat : M → Eq → Prop) (V : M → Prop) (E F : Eq → Bool),\n      IsFinite F →\n      ClassEq (ModES sat E F) V →\n      (∀ e, E e = true → ∃ m, ¬ V m ∧ ∀ x, E x = true → x ≠ e → sat m x) →\n      IsMinimalES sat V E F) ∧\n    (∀ {M Eq : Type} [DecidableEq Eq] (sat : M → Eq → Prop) (V : M → Prop) (E F : Eq → Bool),\n      IsMinimalES sat V E F →\n      (∀ e, E e = true → ¬ ClassEq (ModES sat (eraseSet E e) F) V) ∧\n      (∀ D : Eq → Bool, SubSet D F → IsInfinite D →\n        ¬ ClassEq (ModES sat E (diffSet F D)) V)) ∧\n    -- Part 3: Upward-stable sequence obstruction (Steinberg's criterion)\n    (∀ {M Eq : Type} [DecidableEq Eq] (sat : M → Eq → Prop) (E : Eq → Bool)\n      (seq : Nat → Eq) (idx : Eq → Nat),\n      (∀ n, idx (seq n) = n) →\n      (∀ m n, sat m (seq n) → sat m (seq (n + 1))) →\n      let F : Eq → Bool := fun e => decide (seq (idx e) = e)\n      let Feven : Eq → Bool := fun e => decide (seq (idx e) = e ∧ idx e % 2 = 0)\n      SubSet Feven F ∧\n      IsInfinite (diffSet F Feven) ∧\n      ClassEq (ModES sat E Feven) (ModES sat E F) ∧\n      ¬ IsMinimalES sat (ModES sat E F) E F) ∧\n    -- Part 4: Concrete positive & negative witnesses on FinSemigroup\n    (ModES sgSat eqSetComm emptySet sgZ2 ∧\n     ¬ ModES sgSat eqSetComm emptySet sgL2 ∧\n     IsMinimalES sgSat (ModES sgSat eqSetComm emptySet) eqSetComm emptySet ∧\n     (∀ (S : FinSemigroup) (n : Nat),\n       sgSat S (SemigroupEq.eqGroup n) → sgSat S (SemigroupEq.eqGroup (n + 1))) ∧\n     ModES sgSat emptySet eqSetGroupSeq sgZ2 ∧\n     ¬ ModES sgSat emptySet eqSetGroupSeq sgL2 ∧\n     ¬ IsMinimalES sgSat (ModES sgSat emptySet eqSetGroupSeq) emptySet eqSetGroupSeq)",
+  "solution": {
+    "problem_id": "mo-475599",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242476",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T13:04:23.643537+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:21:50Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a173419",
+  "title": "A173419: Length of shortest computation yielding n using addition, subtraction and multiplication (starting from 1).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 34,
+  "points": 24,
+  "ref": "https://oeis.org/A173419",
+  "module": "OMAStatements.S_oeis_a173419",
+  "file": "statements/oeis-a173419.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a173419.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: if n is prime then a(n) >= a(n-1). The conjecture is true for n < 1800. · The conjecture of Dmitry Kamenetsky above holds for every prime p < 3359, but fails at p = 3359, where a(3359) = 7 < 8 = a(3358); a shortest computation for 3359 = 15^3 - 16 is 1, 2, 4, 16, 15, 225, 3375, 3359. There are exactly four counterexamples below 5000: p = 3359; p = 3623 = 29*125 - 2, with a(3623) = 8 < 9 = a(3622), via 1, 2, 4, 5, 25, 125, 29, 3625, 3623; p = 4909 = 17^3 - 4, with a(4909) = 7 < 8 = a(4908), via 1, 2, 4, 16, 17, 289, 4913, 4909; and p = 4943 = 17*291 - 4, with a(4943) = 8 < 9 = a(4942), via 1, 2, 4, 16, 17, 289, 291, 4947, 4943. In each case the prime lies at short additive distance from a product of cheaply reachable numbers. Verified by exhaustive breadth-first enumeration of all computations of length <= 8 with no bound on intermediate values, extended to length 9 for the ni",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime → ∀ k : ℕ,\n    reachable k (p : ℤ) [1] → reachable k ((p : ℤ) - 1) [1]",
+  "solution": {
+    "problem_id": "oeis-a173419",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242528",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-10T13:07:16.713726+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:21:53Z"
+}

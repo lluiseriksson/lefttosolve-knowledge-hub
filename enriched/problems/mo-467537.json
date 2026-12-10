@@ -1,0 +1,36 @@
+{
+  "id": "mo-467537",
+  "title": "Some specific case of the abc-conjecture related to the Mason-Stothers proof of Serge Lang for polynomials?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/467537",
+  "module": "OMAStatements.S_mo_467537",
+  "file": "statements/mo-467537.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-467537.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I stumbled upon a version of the Mason-Stothers theorem, which can be modified to make a similar statement for natural numbers, which I think I can prove here. It is not the abc-conjecture, but it has similarities to it ( See the \"Edit\" section).\n\nHere are some details relevant for the question:\n\nLet $n$ be a natural number and let $n':=n \\sum_{p|n} \\frac{v_p(n)}{p}$ denote the arithmetic derivative, which according to Wikipedia was introduced by the Spanish mathematician Josè Mingot Shelly in 1911.\n\nIt satisfies the Leibniz Rule:\n\n\\begin{equation}\n(mn)' = m'n + mn'\n\\end{equation}\n\nIt is known that there is an analogy between polynomials and natural numbers. Using this analogy, we define the polynomials, given the natural number $n$:\n\n\\begin{equation}\nf_n(x) = \\prod_{p|n, p \\text{ prime }} \\left ( x+p \\right )^{v_p(n)}\n\\end{equation}\n\nIt has the property, that when putting $x=0$ we get the number $n$ back and the derivatives for $x=0$ coincide:\n\n\\begin{equation}\nf_n(0) = n\n\\end{equation}\n\n\\begin{equation}\nf_n'(x)|_{x=0} = n'\n\\end{equation}\n\nLet $\\operatorname{rad}(n):=\\prod_{p|n}p$ denote the radical of the natural number $n$ and let:\n\n\\begin{equation}\n\\operatorname{rad}(g(x)) := …",
+  "lean": "theorem main : ∀ m n : ℕ, 0 < m → 0 < n → Nat.gcd m n = 1 → W m n ≠ 0 →\n    ‖(polyRad (fPoly m + fPoly n)).eval 0‖ * (|(W m n : ℝ)| / ((m : ℝ) * n)) ≤\n      ((natRad (m + n) : ℝ)) ^ 2 * (natRad (m * n) : ℝ)",
+  "solution": {
+    "problem_id": "mo-467537",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242461",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T13:04:24.408501+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:21:24Z"
+}

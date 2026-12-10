@@ -1,0 +1,37 @@
+{
+  "id": "mo-428421",
+  "title": "Functions of polynomial growth on linear algebraic groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/428421",
+  "module": "OMAStatements.S_mo_428421",
+  "file": "statements/mo-428421.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-428421.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\GL{GL}$Let $G$ be a complex linear algebraic group, i.e. a subgroup in $\\GL_n({\\mathbb C})$, defined by a system of polynomial equations\n$$\np_i(x)=0\n$$\n(here $p_i$ are polynomials on $\\GL_n({\\mathbb C})$, and we can think that they are polynomials on the space $L_n({\\mathbb C})$ of all matrices of dimension $n\\times n$).\n\nThis is a complex Lie group, and we can consider holomorphic functions on it. Let us say that a holomorphic function $f:G\\to{\\mathbb C}$ has polynomial growth, if for some $N\\in{\\mathbb N}$ and $C\\ge 0$\n$$\n|f(x)|\\le C\\cdot \\max\\{\\|x\\|,\\|x^{-1}\\|\\}^N,\\qquad x\\in G,\n$$\nwhere $\\|\\cdot\\|$ is a matrix norm, for example,\n$$\n\\|x\\|=\\sum_{i,j}|x_{i,j}|.\n$$\n\nMy intuition suggests me that\n\namong holomorphic functions on $G$ only polynomials have polynomial growth, i.e. the functions $f:G\\to{\\mathbb C}$ of the form\n$$\nf(x)=\\frac{q(x)}{(\\det x)^k},\\qquad x\\in G,\n$$\nwhere $q:L_n({\\mathbb C})\\to{\\mathbb C}$ is a polynomial, and $k\\in{\\mathbb N}=\\{0,1,2,...\\}$.\n\nIs that true?\n\nI can prove this only in the case when $G=\\GL_n({\\mathbb C})$, and I have to use the Riemann extension theorem for this. Can anybody enlighten me if the same is true for arbitrary …",
+  "lean": "theorem main : ∀ (n : ℕ) (G : Subgroup (GLmat n)), algebraic G →\n    ∀ f : G → ℂ, holomorphic f → polynomialGrowth f →\n      ∃ (q : Poly n) (k : ℕ), ∀ x : G,\n        f x = MvPolynomial.eval (entries x.val) q / (x.val : Mat n).det ^ k",
+  "solution": {
+    "problem_id": "mo-428421",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242553",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T13:07:17.381193+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:21:12Z"
+}

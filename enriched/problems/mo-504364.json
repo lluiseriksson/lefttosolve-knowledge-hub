@@ -1,0 +1,37 @@
+{
+  "id": "mo-504364",
+  "title": "A character isometry in $A_5$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/504364",
+  "module": "OMAStatements.S_mo_504364",
+  "file": "statements/mo-504364.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504364.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background:\n\nLet $G$ be a finite group. Fix a prime $p$. We say that $H\\subseteq G$ is strongly $p$-embedded if:\n\n• $p$ divides $|H|$;\n\n• For every $x\\in G-H$, $p$ does not divide $|H\\cap H^x|$.\n\nSome facts about / properties of strongly $p$-embedded subgroups:\n\n• If $x,y\\in H$ are $p$-singular elements which are conjugate in $G$, then they are already conjugate in $H$.\n\n• For every non-trivial $p$-subgroup $1<P\\subseteq H$, we have $\\mathbf{N}_G(P)\\subseteq H$. (This may be taken as an alternate definition of strongly $p$-embedded subgroups.)\n\n• A strongly $p$-embedded subgroup must contain a Sylow $p$-subgroup.\n\n• If $G$ is a finite group with a cyclic Sylow $p$-subgroup $P$, let $C\\subseteq P$ be the unique subgroup of order $p$. Then $\\mathbf{N}_G(C)$ is strongly $p$-embedded.\n\nMotivation:\n\nLet $H\\subseteq G$ be a Frobenius complement. Let $\\text{cf}(H)$ denote the space of class functions on $H$, equipped with the usual inner product. Let:\n$$\\text{cf}(H)^0=\\{\\theta\\in\\text{cf}(H)\\mid \\theta(1)=0\\}$$\nFor every $\\theta\\in\\text{cf}(H)^0$, we have $(\\theta)^G_H=\\theta$.\n\nThe crux of the proof of Frobenius' theorem (that $H$ has a normal complement in $G$) is constructing a map …",
+  "lean": "theorem main :\n    CharacterTableLaws ∧\n    GreenIsometryExtendsInduction ∧\n    A5_P3_PositiveIsometry ∧\n    A5_P5_SignedPerfectIsometry ∧\n    A5_P5_NoPositiveIsometry",
+  "solution": {
+    "problem_id": "mo-504364",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242464",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T13:04:23.908895+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T13:22:01Z"
+}
