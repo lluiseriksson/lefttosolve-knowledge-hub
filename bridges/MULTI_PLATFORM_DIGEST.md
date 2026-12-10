@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #65
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #66
 
-- **Updated (UTC):** `2026-12-10T04:49:13Z`
+- **Updated (UTC):** `2026-12-10T05:28:24Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -8,8 +8,8 @@
 | Platform | Scale | Snapshot / Freshness | Role for MSI / `pc-main` / `lenovo-ym` |
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
-| **Prove2Me / Formalpedia** | `1,231,569` thms / `296,309` defs / `24,735,010` edges | `2026-12-10T01:45:18.183364+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,449` results across `1,828` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Prove2Me / Formalpedia** | `1,234,326` thms / `296,389` defs / `24,740,242` edges | `2026-12-10T04:45:17.948985+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
+| **Palomar Registry** | `2,451` results across `1,829` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-10` | `PALOMAR-2026-12-10-000017` | `high` | `holroyd-talbot-intersecting-barriers`, `birkhoff-permanental-star-barriers`, `jrs-antidistinguishability-all-n` | The Holroyd–Talbot star bound for uniform spiders of depth five |
+| `2026-12-10` | `PALOMAR-2026-12-10-000016` | `high` | `extremal-polynomial-approximation-geometry`, `quantum-k-polynomial-confinement`, `antidistinguishability-asymptotic-law` | The two-locus Wright–Fisher chain with recombination converges to Durrett's four-hapl |
 | `2026-12-10` | `PALOMAR-2026-12-10-000015` | `high` | `one-amos-three-sites-v2`, `alternating-product-free-kernels`, `classical-lie-gauge-matching-chasm` | Measure-Theoretic Tensor-Product Additivity for Exponentially Decaying Kernels (Runde |
 | `2026-12-10` | `PALOMAR-2026-12-10-000014` | `high` | `lovasz-theta-triangle-free-thresholds`, `reed-triangle-free-haxell-barriers`, `affine-subspace-even-quadratic` | Fractional Chromatic Numbers of Planar and Algebraic Unit-Distance Graphs: Valuation- |
 | `2026-12-10` | `PALOMAR-2026-12-10-000013` | `high` | `erdos-1033-triangle-degree-sum`, `one-amos-three-sites-v2`, `erdos-36-minimum-overlap` | A theorem about a contractible and light edge (Dvořák–Škrekovski) |
@@ -30,8 +32,6 @@
 | `2026-12-10` | `PALOMAR-2026-12-10-000006` | `high` | `erdos-222-two-squares-gap-barriers`, `erdos-1033-triangle-degree-sum`, `erdos-107-happy-ending-chirotope-barriers` | Improved Subexponential Upper Bound for Erdős Problem 1063 |
 | `2026-12-10` | `PALOMAR-2026-12-10-000005` | `high` | `erdos-687-jacobsthal-sieve-barriers`, `erdos-1056-factorial-block-products`, `erdos-1159-projective-blocking-caps` | Disproof of Erdős Problem 394 (Erdős–Hall Conjecture) |
 | `2026-12-10` | `PALOMAR-2026-12-10-000004` | `high` | `ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4` | Proof of OEIS A180017 Conjecture (All Integers Occur Infinitely Often as s_3(n) - s_2 |
-| `2026-12-10` | `PALOMAR-2026-12-10-000003` | `high` | `jrs-antidistinguishability-all-n`, `conway-golay-srg-complement-quantum-antidistinguishability`, `erdos-170-autocorrelation` | Existence of a Periodic Golay Pair of Length 106 |
-| `2026-12-10` | `PALOMAR-2026-12-10-000002` | `high` | `lovasz-theta-triangle-free-thresholds`, `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves` | Proof of Erdős Problem 620 (Erdős–Rogers Function f_{3,4}(n)) |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 

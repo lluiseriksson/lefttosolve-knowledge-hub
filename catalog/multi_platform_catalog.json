@@ -1,14 +1,22 @@
 {
-  "updated_utc": "2026-12-10T04:49:13Z",
-  "cycle": 65,
+  "updated_utc": "2026-12-10T05:28:24Z",
+  "cycle": 66,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
-      "generated_at": "2026-12-10T01:45:18.183364+00:00",
-      "total_theorems": 1231569,
-      "total_definitions": 296309,
-      "total_edges": 24735010,
+      "generated_at": "2026-12-10T04:45:17.948985+00:00",
+      "total_theorems": 1234326,
+      "total_definitions": 296389,
+      "total_edges": 24740242,
       "environments": [
+        {
+          "dir": "0df444a",
+          "toolchain": "leanprover/lean4:v4.33.1",
+          "theorems": 1197370,
+          "definitions": 289457,
+          "solutions": 1223651,
+          "edges": 24562911
+        },
         {
           "dir": "c5ea003",
           "toolchain": "leanprover/lean4:v4.30.0",
@@ -16,14 +24,6 @@
           "definitions": 6070,
           "solutions": 17786,
           "edges": 123363
-        },
-        {
-          "dir": "0df444a",
-          "toolchain": "leanprover/lean4:v4.33.1",
-          "theorems": 1194613,
-          "definitions": 289377,
-          "solutions": 1220895,
-          "edges": 24557679
         },
         {
           "dir": "777aaa6",
@@ -43,10 +43,73 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2449,
-        "projects": 1828
+        "results": 2451,
+        "projects": 1829
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000017",
+          "title": "The Holroyd–Talbot star bound for uniform spiders of depth five",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "thriller1982/holroyd-talbot-depth5",
+          "trust": "high",
+          "published_at": "2026-12-10T05:18:46Z",
+          "abstract": "Let S be a spider with m ≥ 1 arms, each of length five edges. For every integer r with 1 ≤ r ≤ m, including r = m, every pairwise intersecting family of independent r-sets in S has cardinality at most that of the complete star at any fixed leaf at the end of an arm. The complete ",
+          "theorem_names": [
+            "Spider.full_leaf_star_bound"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "holroyd-talbot-intersecting-barriers",
+            "birkhoff-permanental-star-barriers",
+            "jrs-antidistinguishability-all-n",
+            "all-r-lorentz-kkt-hamming-turan",
+            "d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc",
+            "erdos86-c4-full-q4"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 65
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000016",
+          "title": "The two-locus Wright–Fisher chain with recombination converges to Durrett's four-haplotype diffusion",
+          "arxiv_cats": [
+            "math.PR",
+            "q-bio.PE"
+          ],
+          "repository": "cenozoic-works/rhone-theory",
+          "trust": "high",
+          "published_at": "2026-12-10T04:57:45Z",
+          "abstract": "This entry proves the diffusion limit of the neutral two-locus, two-allele Wright–Fisher model with recombination, as stated in Durrett's Theorem 8.6, as weak convergence of laws on path space. The four-haplotype diffusion on the simplex of haplotype frequencies (z_AB, z_Ab, z_aB",
+          "theorem_names": [
+            "Rhone.Diffusion.existsUnique_isDurrettFourGameteProcessLaw",
+            "Rhone.Palomar.DurrettTwoLocusDiffusionLimit.ldWFChain_durrett_pathLaw_converges",
+            "Rhone.Palomar.DurrettTwoLocusDiffusionLimit.wf_diploid_recombination_durrett_path_limit"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "artin",
+            "polynomial"
+          ],
+          "matched_repos": [
+            "extremal-polynomial-approximation-geometry",
+            "quantum-k-polynomial-confinement",
+            "antidistinguishability-asymptotic-law",
+            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+            "stochastic-martingale-markov-geometry",
+            "complex-polynomial-szego-mahler-geometry"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 89
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-10-000015",
@@ -1415,84 +1478,6 @@
           ],
           "top_repo_score": 10,
           "priority_score": 110
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000043",
-          "title": "Packing directed 4-cycles in Eulerian bipartite tournaments and regular tournaments",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "wispiANt/lean-proofs",
-          "trust": "high",
-          "published_at": "2026-12-09T15:41:20Z",
-          "abstract": "Every Eulerian orientation of K_{r,c} has fractional directed-4-cycle packing number exactly rc/4 (an upper bound for every orientation, Eulerian or not), and, for r <= c, at least (rc/4)(1 - sqrt(2r/c)) arc-disjoint directed 4-cycles. Every regular tournament on n vertices has a",
-          "theorem_names": [
-            "FracC4.Bipartite.fractional_c4_eulerian",
-            "FracC4.Bipartite.fractional_c4_eulerian_le",
-            "FracC4.Bipartite.c4_packing_eulerian",
-            "FracC4.Tournament.fractional_c4_regular_tournament"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "bipartite",
-            "euler",
-            "ring"
-          ],
-          "matched_repos": [
-            "eulerian-bipartite-c4-packing",
-            "bessel-ratio-riccati-hierarchy-v3",
-            "alon-tarsi-short-cycle-cover",
-            "recht-re-upper-threshold-m6-bargmann-galois-fourier",
-            "d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix",
-            "erdos-101-four-collinear-barriers"
-          ],
-          "top_repo_score": 21,
-          "priority_score": 110
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000042",
-          "title": "Hooley's Theorem on Artin's Primitive Root Conjecture under ERH",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "ChironTheCentaur/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-09T15:20:39Z",
-          "abstract": "Complete, sorry-free Lean 4.35.0 / Mathlib formalization of all four ERH-conditional density theorems for Artin's conjecture on primitive roots from `google-deepmind/formal-conjectures` (`FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean` @ `18f6ef9d92b92f79bfa97afdd",
-          "theorem_names": [
-            "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.parts.i",
-            "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.parts.ii",
-            "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_not_modeq_one",
-            "ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.variants.part_ii_power_squarefreePart_modeq_one"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "artin",
-            "np",
-            "prime",
-            "riemann",
-            "ring",
-            "zeta"
-          ],
-          "matched_repos": [
-            "free-lsi-circle-sharp-constant",
-            "hunter-conjecture-continuous-measure-odd-n",
-            "all-r-lorentz-kkt-hamming-turan",
-            "alternating-product-free-kernels",
-            "higher-dim-sparse-rulers",
-            "jrs-antidistinguishability-all-n"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 95
         }
       ]
     },
