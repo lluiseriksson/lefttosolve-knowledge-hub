@@ -1,0 +1,37 @@
+{
+  "id": "mo-358064",
+  "title": "Intrinsic numerical methods on Riemannian manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/358064",
+  "module": "OMAStatements.S_mo_358064",
+  "file": "statements/mo-358064.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-358064.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in numerical methods for ordinary differential equations on a Riemannian manifold $M$. The general form of such an equation is $\\dot x(t)=V(x(t)), x(0)=x_0 \\in M$, where $V$ is a vector field in $M$. I have spent many hours checking the literature and I cannot find any intrinsic general method. I have found many good methods for submanifolds of $\\mathbb{R}^n$, e.g. https://www.unige.ch/~hairer/poly-sde-mani.pdf (projected methods, coordinate methods) and many intrinsic methods for specific manifold structures, for instance Lie groups and homogeneous spaces, like https://hal.archives-ouvertes.fr/hal-01328729/document. Recently I found out a reasonable extension of explicit Euler method here https://onlinelibrary.wiley.com/doi/epdf/10.1002/cnm.516, i.e. $x_{k+1}=exp_{x_k}(hV(x_k))$. However there is no analysis for the order of the method, i.e. of its local error.\n\nMy question is whether there are already established general intrinsic Taylor methods on Riemannian manifolds and more specifically an intrinsic Euler scheme like above, with guaranteed rate for the local error. This is equivalent with the existence of Taylor expansions for curves on manifolds.",
+  "lean": "theorem main :\n    (∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]\n      (Γ : E → E →L[ℝ] E →L[ℝ] E) (V : E → E), Continuous Γ → ContDiff ℝ 1 V →\n      ∀ x : E, ∃ δ > 0, ∃ C : ℝ, ∀ y : E, dist y x < δ → ∀ h : ℝ, 0 < h → h ≤ δ →\n        ∀ z₁ z₂ : E, IsExpValue Γ y (h • V y) z₁ → IsFlowValue V y h z₂ →\n          ‖z₁ - z₂‖ ≤ C * h ^ 2) ∧\n    (∀ h : ℝ, 0 < h → ∀ z₁ z₂ : ℝ,\n        IsExpValue (fun _ => (0 : ℝ →L[ℝ] ℝ →L[ℝ] ℝ)) 1 (h • (fun x : ℝ => x) 1) z₁ →\n        IsFlowValue (fun x : ℝ => x) 1 h z₂ → h ^ 2 / 2 ≤ ‖z₁ - z₂‖) ∧\n    (∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]\n      (Γ : E → E →L[ℝ] E →L[ℝ] E) (V : E → E), ContDiff ℝ 1 Γ → ContDiff ℝ 2 V →\n      ∀ x : E, ∃ δ > 0, ∃ C : ℝ, ∀ y : E, dist y x < δ → ∀ h : ℝ, 0 < h → h ≤ δ →\n        ∀ z₁ z₂ : E,\n          IsExpValue Γ y (h • V y + (h ^ 2 / 2) • (fderiv ℝ V y (V y) + Γ y (V y) (V y))) z₁ →\n          IsFlowValue V y h z₂ → ‖z₁ - z₂‖ ≤ C * h ^ 3)",
+  "solution": {
+    "problem_id": "mo-358064",
+    "handle": "AhmAbd",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238726",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:26:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:31:35Z"
+}

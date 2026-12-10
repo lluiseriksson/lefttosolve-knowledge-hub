@@ -1,0 +1,61 @@
+{
+  "id": "oeis-a081391",
+  "title": "A081391: Numbers k such that the central binomial coefficient C(2*k,k) has only one prime divisor whose exponent exceeds one.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A081391",
+  "module": "OMAStatements.S_oeis_a081391",
+  "file": "statements/oeis-a081391.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a081391.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "No more terms through 10^6; conjecture: no terms after 786.",
+  "lean": "theorem main : ∀ k : ℕ, IsTerm k → k ≤ 786",
+  "solution": {
+    "problem_id": "oeis-a081391",
+    "handle": "JinhyeokYun",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124740",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-09T22:48:26.400857+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a081391.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∀ n : ℕ, 2082 ≤ n → ∃ p : ℕ,\n  p.Prime ∧ n ≤ 5*p^2 ∧ p^2 ∣ Nat.choose (2*n) n"
+    },
+    {
+      "id": "oeis-a081391.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∀ e : ℕ, 8192 ≤ e → let n : ℕ := 2^e\n  Real.log (2*n : ℝ) < ∑ d ∈ ((Ioc (Nat.sqrt n) (Nat.sqrt (2*n))).filter fun d => IsPrimePow d ∧ d ≤ 2*(n%d)), ArithmeticFunction.vonMangoldt d"
+    },
+    {
+      "id": "oeis-a081391.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∀ n : ℕ,\n  ((787 ≤ n ∧ n < 2082) ∨ (∃ e : ℕ, 10 ≤ e ∧ e < 8192 ∧ n=2^e)) → ¬IsTerm n"
+    }
+  ],
+  "enriched_utc": "2026-12-10T02:31:21Z"
+}

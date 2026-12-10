@@ -1,0 +1,36 @@
+{
+  "id": "mo-455499",
+  "title": "Lie algebras, root systems and qubits",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/455499",
+  "module": "OMAStatements.S_mo_455499",
+  "file": "statements/mo-455499.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-455499.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This post is about some concepts I am experimenting with. They are related to the Atiyah problem on configurations. They kind of mix Lie algebras and qubits. Given a compact (say semisimple) Lie group $G$ with Lie algebra $\\mathfrak{g}$, we choose a compact torus $T$ of $G$, with Lie algebra $\\mathfrak{t}$. Each root of $\\mathfrak{g}$ with respect to the complexification of $\\mathfrak{t}$ restricts to an element in $\\mathfrak{t}^*$.\n\nConsider $\\mathfrak{t} \\otimes \\mathbb{R}^3 \\setminus \\Delta$, where\n$$ \\Delta = \\{ \\operatorname{ker}(\\alpha \\otimes \\mathbf{1}) ; \\alpha \\in \\Phi \\} $$\nwhere $\\Phi$ is the set of roots of $\\mathfrak{g}$ (with each root restricted to $\\mathfrak{t}$) and $\\mathbf{1}$ denotes the identity on $\\mathbb{R}^3$. Thus each $\\alpha \\otimes \\mathbf{1}$ is a linear map from $\\mathfrak{t} \\otimes \\mathbb{R}^3$ to $\\mathbb{R}^3$.\n\nLet us introduce the notation\n$$ \\mathcal{C} = \\mathfrak{t} \\otimes \\mathbb{R}^3 \\setminus \\Delta. $$\n\nGiven $\\mathbf{x} \\in \\mathcal{C}$ and $\\alpha \\in \\Phi$, note that $(\\alpha \\otimes \\mathbf{1})(\\mathbf{x}) \\in \\mathbf{R}^3 \\setminus \\{\\mathbf{0}\\}$. But $\\mathbf{R}^3$ is isomorphic to the Lie algebra $\\mathfrak{su}(2)$ (or …",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [CharZero K] (L : Type) [LieRing L] [LieAlgebra K L]\n    (V : Type) [AddCommGroup V] [Module K V] [LieRingModule L V] [LieModule K L V]\n    [FiniteDimensional K V] (h e f : L), IsSl2Triple h e f →\n    ∀ (v : V) (μ : K), v ≠ 0 → ⁅e, v⁆ = 0 → ⁅h, v⁆ = μ • v →\n      (∀ x ∈ ({h, e, f} : Set L), ∀ w ∈ fOrbitSpan K L V f v, ⁅x, w⁆ ∈ fOrbitSpan K L V f v) ∧\n      (∀ U : Submodule K V, v ∈ U → (∀ x ∈ ({h, e, f} : Set L), ∀ u ∈ U, ⁅x, u⁆ ∈ U) →\n        fOrbitSpan K L V f v ≤ U) ∧\n      (∀ U : Submodule K V, U ≠ ⊥ → U ≤ fOrbitSpan K L V f v →\n        (∀ x ∈ ({h, e, f} : Set L), ∀ u ∈ U, ⁅x, u⁆ ∈ U) → U = fOrbitSpan K L V f v)",
+  "solution": {
+    "problem_id": "mo-455499",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237312",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:04:07.530859+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:31:11Z"
+}

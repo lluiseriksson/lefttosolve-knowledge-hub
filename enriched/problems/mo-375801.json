@@ -1,0 +1,36 @@
+{
+  "id": "mo-375801",
+  "title": "Curvature universal abelian variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/375801",
+  "module": "OMAStatements.S_mo_375801",
+  "file": "statements/mo-375801.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375801.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading N.Mok's paper \"Aspects of Kähler Geometry on Arithmetic varieties\", I am especially interested in the computation of the curvature for the space $\\mathcal{H}_g \\times \\mathbb{C}^g$, where $ \\mathcal{H}_g$ denotes Siegel's upper half space of $g\\times g$ symmetric complex matrices of positive definite imaginary part.\n\nOne can put a 1-parameter family of Kähler metrics on $\\mathcal{H}_g \\times \\mathbb{C}^g$ defied by\n$$\n\\nu_t = i \\partial \\bar{\\partial} \\left( 2t^2 (\\mathrm{Im}w)^t(\\mathrm{Im}z)^{-1}(\\mathrm{Im}w) +\\log\\det(\\mathrm{Im}z)^{-1} \\right)\n$$\nwhere $(z,w)$ are local holomorphic coordinates in $\\mathcal{H}_g\\times \\mathbb{C}^g$.\nUsing the projection map $\\mathcal{H}_g\\times \\mathbb{C}^g\\to \\mathcal{H}_g$ one can define a splitting of the tangent bundle to $\\mathcal{H}_g\\times \\mathbb{C}^g$ into horizontal plus vertical tangent bundles, which is used to define the metrics $\\nu_t$.\n\nDenoting $T^t$ the curvature tensor of $\\mathcal{H}_g\\times \\mathbb{C}^g$ one can prove that the only non-zero terms are\n\n• $T^t_{h, \\bar{h}, h, \\bar{h}}$\n\n• $ T^t_{h, \\bar{h}, v,\\bar{v}}$\n\n• $T^t_{v, \\bar{v}, v, \\bar{v}}$\n\nwhere $h$ and $v$ represent respectively horizontal and …",
+  "lean": "theorem main : ∀ (g : ℕ) (t : ℝ) (Z : Matrix (Fin g) (Fin g) ℂ) (w v : Fin g → ℂ),\n    Zᵀ = Z → (Z.map Complex.im).PosDef → v ≠ 0 →\n    kmet g t (0, v) (0, v) (Z, w) = t ^ 2 * hv Z v ∧\n    curv g t (0, v) (Z, w) = t ^ 4 * hv Z v ^ 2",
+  "solution": {
+    "problem_id": "mo-375801",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238778",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:26:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:31:27Z"
+}

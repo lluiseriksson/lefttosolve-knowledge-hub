@@ -1,0 +1,37 @@
+{
+  "id": "mo-508012",
+  "title": "Representation of symplectic group built from symplectic subspaces and orthogonal direct sums",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/508012",
+  "module": "OMAStatements.S_mo_508012",
+  "file": "statements/mo-508012.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-508012.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand\\bk{\\mathbf k}\\newcommand\\cS{\\mathcal S}\\newcommand\\Sp{\\text{Sp}}$\nLet $\\bk$ be a field. For $g \\geq 0$, let $V_g$ be a $2g$-dimensional vector space over $\\bk$ equipped with a symplectic pairing $i(-,-)$. In other words, $i(-,-)$ is an alternating bilinear form on $V_g$ that is nondegenerate in the sense that it identifies $V_g$ with its dual. A subspace $W$ of $V_g$ is a symplectic subspace if $i(-,-)$ restricts to a symplectic pairing on $W$.\n\nDefine $\\cS_g$ to be the $\\bk$-vector space given by generators and relations as follows:\n\n• The generators of $S_g$ are formal symbols $[W]$ where $W$ is a nonzero symplectic subspace of $V_g$. We allow $W = V_g$.\n\n• The relations of $S_g$ are as follows. Let $W,W'<V_g$ be nonzero symplectic subspaces that are orthogonal with respect to $i(-,-)$. This implies that $W \\oplus W'$ is a symplectic subspace of $V_g$, and we impose the relation $[W]+[W']=[W \\oplus W']$.\n\nThe symplectic group $\\Sp(2g,\\bk)$ acts on $\\cS_g$ via its action on $V_g$.\n\nQuestion: Is there a nice description of $\\cS_g$ as a representation of $\\Sp(2g,\\bk)$? Does it appear in the literature somewhere (and in particular, does it have a name I can use while …",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n →\n    rel (ZMod 2) n ≤ LinearMap.ker (phiFree (ZMod 2) n) ∧\n    ∃ c : SympSub (ZMod 2) n →₀ ZMod 2,\n      phiFree (ZMod 2) n c = 0 ∧ (Submodule.Quotient.mk c : S (ZMod 2) n) ≠ 0",
+  "solution": {
+    "problem_id": "mo-508012",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237659",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:29:39.308983+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:31:02Z"
+}

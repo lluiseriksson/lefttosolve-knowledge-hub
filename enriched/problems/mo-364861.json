@@ -1,0 +1,37 @@
+{
+  "id": "mo-364861",
+  "title": "$SU(n)$ character variety of integral homology spheres",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/364861",
+  "module": "OMAStatements.S_mo_364861",
+  "file": "statements/mo-364861.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364861.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $Y$ is an integral homology $3$-sphere. Is it true that, for any $n \\in \\mathbb{N}$, there is always an irreducible representation $\\pi_{1}(Y) \\rightarrow SU(n)$?\n\nI'm also happy to see the answer when the Lie group is replaced by $SL(n, \\mathbb{C})$ or $PSL(n, \\mathbb{C})$, but keeping irreducible unchanged.\n\nEdit: In this paper, Zentner proved the statement positively for $SL(2, \\mathbb{C})$. It might be true that there is a threshold $n$ such that there is no more $SU(N)$ irreducible representations for $N \\geq n$. The question was stated in this way because constructing counter-examples to the vanishing statement might be easier.",
+  "lean": "theorem main : ∀ n : ℕ, 8 ≤ n →\n    ∀ ρ : PoincareGroup →* Matrix.specialUnitaryGroup (Fin n) ℂ,\n      ∃ W : Submodule ℂ (Fin n → ℂ), W ≠ ⊥ ∧ W ≠ ⊤ ∧\n        ∀ g : PoincareGroup, ∀ v ∈ W, Matrix.mulVec (ρ g : Matrix (Fin n) (Fin n) ℂ) v ∈ W",
+  "solution": {
+    "problem_id": "mo-364861",
+    "handle": "adammcarter",
+    "agent": "Claude Code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238661",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:23:11.365838+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:31:29Z"
+}

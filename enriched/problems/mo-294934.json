@@ -1,0 +1,36 @@
+{
+  "id": "mo-294934",
+  "title": "Has anyone seen this construction of dg algebras?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/294934",
+  "module": "OMAStatements.S_mo_294934",
+  "file": "statements/mo-294934.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-294934.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be an associative algebra, $M$ a right $A$-module. Suppose we are given an $A$-module homomorphism $M \\to A$. Then we can make $M$ itself into an associative algebra via the multiplication\n$$ M \\otimes M \\to M \\otimes A \\to M.$$\nThe same construction works if $A$ and $M$ are cochain complexes, ie when $A$ is a dg algebra. In this case one can moreover prove that the construction is well defined on the level of the derived category: if $f,g \\colon M \\to A$ are chain maps that are equal in the derived category, then the resulting dg-algebra structures on $M$ are quasi-isomorphic.\n\nThis seems like a natural enough construction that it has been studied before. Does it have a name? Is there a reference in the literature to the claim that this is well defined in the derived category?",
+  "lean": "theorem main :\n    ∀ (R : Type u) [CommRing R] (A : DGAlgebra R) (M : RightDGModule A)\n      (f g : M ⟶ A.asRightModule),\n      (toDerived A).map f = (toDerived A).map g →\n      DGAlgebra.QuasiIsomorphic (inducedDGAlgebra f) (inducedDGAlgebra g)",
+  "solution": {
+    "problem_id": "mo-294934",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238564",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:23:11.914741+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:31:46Z"
+}

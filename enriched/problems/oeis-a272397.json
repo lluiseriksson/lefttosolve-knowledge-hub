@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a272397",
+  "title": "A272397: Number of partitions of n into parts congruent to 1, 3, 6, 8 (mod 9).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A272397",
+  "module": "OMAStatements.S_oeis_a272397",
+  "file": "statements/oeis-a272397.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a272397.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "\"Sum side\" conjecture: also equals number of partitions pi = (pi1, pi2, ...) of n (with pi1 >= pi2 >= ...) such that pi(i)-pi(i+2) >= 3 and, if pi(i) - pi(i+1) <= 1, then pi(i) + pi(i+1) is congruent to 0 (mod 3). · For the conjectured \"sum side\", the a(10)=8 partitions are 10, 9+1, 8+2, 7+3, 7+2+1, 6+4, 6+3+1, and 5+4+1.",
+  "lean": "theorem main : ∀ n : ℕ, sumSide n = a n",
+  "solution": {
+    "problem_id": "oeis-a272397",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238663",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T02:23:11.870863+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:31:48Z"
+}

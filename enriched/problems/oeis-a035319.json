@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a035319",
+  "title": "A035319: Number of rooted maps of genus n with one vertex and one face; the maps are considered on orientable surfaces and contain 2n edges",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 28,
+  "points": 27,
+  "ref": "https://oeis.org/A035319",
+  "module": "OMAStatements.S_oeis_a035319",
+  "file": "statements/oeis-a035319.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a035319.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It appears that this is given by the formula (4n)!/2^{2n}(2n+1)! = (4n-1)!!/(2n+1). (This sequence arose -- conjecturally, but it shouldn't be too hard to make it rigorous -- as the unique nontrivial Betti number of a certain poset associated to the hyperoctahedral group.) - Eric M. Rains (rains(AT)caltech.edu), Jan 24 2006",
+  "lean": "theorem main :\n    ∀ n : ℕ,\n      mapCount n = (4 * n).factorial / (2 ^ (2 * n) * (2 * n + 1).factorial) ∧\n        mapCount n = oddDoubleFact (4 * n - 1) / (2 * n + 1)",
+  "solution": {
+    "problem_id": "oeis-a035319",
+    "handle": "h1neolzr7f",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184754",
+    "points": 27,
+    "contributors": null,
+    "created_at": "2026-12-10T02:19:53.686117+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:31:33Z"
+}

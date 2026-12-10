@@ -1,0 +1,36 @@
+{
+  "id": "mo-200708",
+  "title": "$\\mathbb{Q}$-factoriality of singularities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/200708",
+  "module": "OMAStatements.S_mo_200708",
+  "file": "statements/mo-200708.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-200708.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to understand if a certain variety is $\\mathbb{Q}$-factorial (i.e., if every Weil divisor $D$ has a multiple $mD$ that is Cartier). This property can be deduced by a local picture around the singularities; is there some computational way to find it out just looking at the local ring of the singularity?\n\nThe cases I'm interested in all come from G.I.T. quotients of a representation of the multiplicative group $\\mathbb{G_m}$ by $\\mathbb{G}_m$ itself. For instance, one example is $$L_2\\oplus L_{2}\\oplus L_{-1}\\oplus L_{-3}\\ //\\ \\mathbb{G_m}$$ where of course the action of $t\\in \\mathbb{G}_m$ on the affine line $L_i$ is the multiplication by $t^i$. It is not very hard to produce the coordinate ring in these cases. In the situation above, it is just the weight zero component of the ring $k[x_1,x_2,x_3,x_4]$ where $x_1$ and $x_2$ have weight $2$, $x_3$ has weight $-1$ and $x_4$ has weight $-3$.\n\nThank you all very much!\n\nFrancesco",
+  "lean": "theorem main : ∀ (k : Type) [Field k], ∃ (P : Ideal (invRing k)) (_ : P.IsPrime), P.height = 1 ∧\n    ∀ (𝔪 : Ideal (invRing k)) [𝔪.IsPrime], 𝔪 = RingHom.ker (evalVertex k) →\n    ∀ m : ℕ, 0 < m →\n      ¬ (Ideal.map (algebraMap (invRing k) (Localization.AtPrime 𝔪)) (symbolicPower P m)).IsPrincipal",
+  "solution": {
+    "problem_id": "mo-200708",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238697",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:26:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:31:44Z"
+}

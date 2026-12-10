@@ -1,0 +1,37 @@
+{
+  "id": "mo-278736",
+  "title": "Square lying on moving chord of a simple closed curve",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/278736",
+  "module": "OMAStatements.S_mo_278736",
+  "file": "statements/mo-278736.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-278736.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a simple closed curve $C$ in $\\mathbb{R}^2$. For any points $a$ and $b$ on this curve we associate a point $c_1$ on the left and $c_2$ on the right side to the chord ab, such that $ac_1bc_2$ is a square. Continuously moving (sliding) the chord ab in such a way that it goes to ba (and $a(t)$ never equals $b(t)$, i.e. $\\|a(t)−b(t)\\|>0 ~\\forall t$), the points $c_1$ and $c_2$ will draw the curves $L_1$ and $L_2$. These curves will form a closed curve $L = L_1 \\cup L_2$. My conjecture is that for any such trajectory and for any $C$, $L$ will intersect $C$, i.e. the curve $L$ can never be completely inside or outside $C$. Is it true? \n\nP.S. Curve $C$ can be non smooth.",
+  "lean": "theorem main : ∀ (γ : ℝ → ℂ), Continuous γ → Function.Periodic γ 1 →\n    Set.InjOn γ (Set.Ico 0 1) →\n    ∀ (a b : ℝ → ℂ), ContinuousOn a (Set.Icc 0 1) → ContinuousOn b (Set.Icc 0 1) →\n      (∀ t ∈ Set.Icc (0 : ℝ) 1, a t ∈ Set.range γ ∧ b t ∈ Set.range γ ∧ a t ≠ b t) →\n      a 1 = b 0 → b 1 = a 0 →\n      ∃ t ∈ Set.Icc (0 : ℝ) 1,\n        c₁ (a t) (b t) ∈ Set.range γ ∨ c₂ (a t) (b t) ∈ Set.range γ",
+  "solution": {
+    "problem_id": "mo-278736",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238776",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-10T02:26:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:31:39Z"
+}

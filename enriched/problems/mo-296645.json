@@ -1,0 +1,37 @@
+{
+  "id": "mo-296645",
+  "title": "Relationships between fractional Sobolev space, Bessel spacse and Hajłasz–Sobolev space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/296645",
+  "module": "OMAStatements.S_mo_296645",
+  "file": "statements/mo-296645.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-296645.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that for $\\alpha\\in(0,1)$ and $p>1$,\n\nthe fractional Sobolev space $W^{\\alpha,p}(R^n)$ is defined by\n$$\nW^{\\alpha,p}(R^n):=\\{f\\in L^p(R^n):\\int_{R^n}\\int_{R^n}\\frac{|f(x)-f(y)|^p}{|x-y|^{n+\\alpha p}}dx dy<\\infty\\},\n$$\nand the Bessel space $H^{\\alpha,p}(R^n)$ is defined by\n$$\nH^{\\alpha,p}(R^n):=\\{f\\in L^p(R^n):\\Delta^{\\alpha/2}f\\in L^p(R^n)\\}.\n$$\nThere is also another kind of space known as Hajłasz–Sobolev space which is defined by\n$$\nM^{\\alpha,p}(R^n):=\\{f\\in L^p(R^n):|f(x)-f(y)|\\leq|x-y|^\\alpha[g(x)+g(y)],a.e. x,y\\in R^n, where\\,\\, g\\in L^p(R^n)\\,\\, is\\,\\, nonnegative\\}.\n$$\n\nIs there any relationship between $M^{\\alpha,p}$ with $H^{\\alpha,p}$ or $W^{\\alpha,p}$?\n\nMany thanks for the answer!",
+  "lean": "theorem main : ∀ (n : ℕ) (α β p : ℝ), 0 < n → 0 < β → β < α → α < 1 → 1 < p →\n    ∀ f : EuclideanSpace ℝ (Fin n) → ℝ, InHajlaszSobolev n α p f → InFracSobolev n β p f",
+  "solution": {
+    "problem_id": "mo-296645",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237265",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:00:48.487331+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:31:14Z"
+}

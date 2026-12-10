@@ -1,0 +1,37 @@
+{
+  "id": "mo-331567",
+  "title": "\"Brunnian\" words in solvable groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/331567",
+  "module": "OMAStatements.S_mo_331567",
+  "file": "statements/mo-331567.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-331567.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a group, and call a word $W(x_1,\\dots,x_n)$ in letters $x_i$ and $x_i^{-1}$ \"$G$-Brunnian\" if there exist $g_1,\\dots,g_n\\in G$ with $W(g_1,\\dots,g_n)\\neq1$, but $W(h_1,\\dots,h_n)=1$ as soon as one of the $h_i$ is trivial.\n\nVariant: allow $W$ to also include constants from $G$.\n\nExample: in any non-nilpotent group, the left-normed commutators $L_n=[\\cdots[[x_1,x_2],x_3],\\dots x_n]$. In any non-solvable group, the \"full binary tree\" iterated commutators $T_n=[\\cdots[[x_{000},x_{001}],[x_{010},x_{011}]],\\cdots]$.\n\nNote that $L_n$ has exponential length in its number $n$ of variables, while $T_n$ has quadratic length in its number $2^n$ of variables.\n\nQuestion: Is there a solvable group admitting Brunnian words of polynomial length? I.e. for every $n$ a Brunnian word $W_n$ in $n$ letters and polynomial length in $n$?\n\nI'm willing to compromise by allowing constants from the group in $W_n$ (I'm not aware of any example where it helps); and I'm not even aware of a group with subexponential-length Brunnian words.\n\nThis is somewhat related to Elkasapy, Thom: On the length of the shortest non-trivial element in the derived and the lower central series, but I couldn't make any …",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n → ∀ W : FreeGroup (Fin n), IsBrunnian W →\n    2 ^ (n - 1) ≤ W.toWord.length",
+  "solution": {
+    "problem_id": "mo-331567",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238748",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T02:26:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:31:37Z"
+}

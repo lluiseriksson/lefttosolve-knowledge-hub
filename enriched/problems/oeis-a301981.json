@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a301981",
+  "title": "A301981: Euler transform of A034448.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A301981",
+  "module": "OMAStatements.S_oeis_a301981",
+  "file": "statements/oeis-a301981.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a301981.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) ~ exp((3*Pi*n)^(2/3)/2 - 1/2) * A^6 / (2 * 3^(5/6) * Pi^(1/3) * n^(5/6)), where A is the Glaisher-Kinkelin constant A074962.",
+  "lean": "theorem main :\n    Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ))\n      (fun n : ℕ =>\n        Real.exp ((3 * Real.pi * n) ^ ((2 : ℝ) / 3) / 2 - 1 / 2) * glaisher ^ 6 /\n          (2 * (3 : ℝ) ^ ((5 : ℝ) / 6) * Real.pi ^ ((1 : ℝ) / 3) * (n : ℝ) ^ ((5 : ℝ) / 6)))",
+  "solution": {
+    "problem_id": "oeis-a301981",
+    "handle": "jacklarmer",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125035",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-09T22:53:56.209552+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:31:18Z"
+}

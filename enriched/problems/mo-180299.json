@@ -1,0 +1,36 @@
+{
+  "id": "mo-180299",
+  "title": "More 3-connected cubic graphs with all 2-factors of same cycle type?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/180299",
+  "module": "OMAStatements.S_mo_180299",
+  "file": "statements/mo-180299.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180299.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The setup is as in this question: Let $G$ be a 3-connected cubic graph. If all 2-factors of $G$ are isomorphic (as graphs), i.e. all have the same partition $\\pi$ as cycle type, we'll say that $G$ is of type $\\pi$, or that $\\pi$ is realized by $G$. \nMost constructions in the previous thread are based on the Petersen graph, which is of type $(5,5)$. All those constructions are either of type $(n)$ or of type $(a,b)$ with $a,b$ odd and at least one $\\equiv1\\pmod4$. \n\nSince then, I have managed to realize a partition with more than two parts, namely $(12,5,5)$, by the following construction using two $K_{3,3}$'s.\n\nEach 2-factor must contain exactly two edges of $a,b,c$ and two of $a',b',c'$. But the two $K_{3,3}$-like graphs don't have Hamilton paths between two of the blue incoming edges, so the 2-factor must contain on either side a smaller cycle, thus a $C_5$ (coming from a $C_4$ of the $K_{3,3}$).\n\nNote that this graph is not hypo-Hamiltonian w.r.t. any of the four middle vertices, so those can be replaced by certain other graphs, yielding a bunch of realizable partitions $(k,5,5)$, but also $(k,5,5,...,5)$ by iterating, for certain $k$'s.\n\nSo far so good, but all the non …",
+  "lean": "theorem main : ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (lengths : List ℕ),\n    vertexThreeConnected G ∧ (∀ v, degree G v = 3) ∧ allowed lengths ∧\n    (∃ F ≤ G, ∀ v, degree F v = 2) ∧\n    ∀ F ≤ G, (∀ v, degree F v = 2) → cycleType F lengths",
+  "solution": {
+    "problem_id": "mo-180299",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/123070",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T22:48:26.010514+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:31:23Z"
+}

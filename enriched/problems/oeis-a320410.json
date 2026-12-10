@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a320410",
+  "title": "A320410: Continued fraction of a constant t with partial denominators {a(n), n>=0} such that the continued fraction of 4*t yields partial d",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A320410",
+  "module": "OMAStatements.S_oeis_a320410",
+  "file": "statements/oeis-a320410.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a320410.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: If for a positive integer k, n = 2^(k+2) mod 2^(k+3) then a(n) = 5*24^k else a(n) = 1.",
+  "lean": "theorem main : ∃ t : ℝ,\n    (∀ n, quotientAt (4 * t) n = 6 * quotientAt t n) ∧\n    (∀ k n : ℕ, 0 < k → n % 2 ^ (k + 3) = 2 ^ (k + 2) →\n      quotientAt t n = 5 * 24 ^ k) ∧\n    (∀ n : ℕ, (¬ ∃ k : ℕ, 0 < k ∧ n % 2 ^ (k + 3) = 2 ^ (k + 2)) →\n      quotientAt t n = 1)",
+  "solution": {
+    "problem_id": "oeis-a320410",
+    "handle": "h1neolzr7f",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181159",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T02:19:52.704203+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:31:31Z"
+}

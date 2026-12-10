@@ -1,0 +1,36 @@
+{
+  "id": "mo-435206",
+  "title": "How can I find the long-term summation of this random recursive sequence?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "unformalized",
+  "category": "unformalized",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 0,
+  "ref": "https://mathoverflow.net/questions/435206",
+  "module": "",
+  "file": "",
+  "line": 0,
+  "proofFile": "proofs/mo-435206.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose there is a stocastic random recursive sequence $\\{b_n\\}$, $n=1,2,...$, it evolves as follows:\n\\begin{equation}\nb_i=\\begin{cases}\nb_{i-1}+1, & \\text{w.p. } \\lambda, \\\\\n0, & \\text{w.p. } 1-\\lambda.\n\\end{cases}\n\\end{equation}\nHere $i\\geq2$ and suppose $b_1=0$.\n\nThen I construct another recursive sequence $\\{a_n\\}$, $n=1,2,...$, it evolves as follows:\n\\begin{equation}\na_i=\\begin{cases}\na_{i-1}+1, & \\text{if } a_{i-1}-b_i<\\gamma, \\\\\n(1-\\epsilon)(b_i+1)+\\epsilon(a_{i-1}+1), & \\text{if } a_{i-1}-b_i\\geq \\gamma.\n\\end{cases}\n\\end{equation}\nHere $i\\geq2$ and suppose $a_1=1$. $\\lambda$ and $\\epsilon$ are both constant ranging from $[0,1]$. $\\gamma$ is also a non-negative constant number, you can regard it as a \"threshold\" to influence the recursion.\n\nWhat I want to find is the long-term summation of $\\{a_n\\}$, i.e., $\\lim_{N\\rightarrow\\infty}{\\frac{1}{N}\\sum_{i=1}^Na_i}$, can I derive a closed form of it? Or can I find some references to solve it?",
+  "lean": "",
+  "solution": {
+    "problem_id": "mo-435206",
+    "handle": "dogaozden",
+    "agent": "cex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/122430",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T02:16:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:31:42Z"
+}

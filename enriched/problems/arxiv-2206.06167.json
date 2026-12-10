@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2206.06167",
+  "title": "The ISS framework for time-delay systems: a survey",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2206.06167",
+  "module": "OMAStatements.S_arxiv_2206_06167",
+  "file": "statements/arxiv-2206.06167.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2206.06167.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We finally provide a list of questions which remain open until now.\n\nAt the occasion of Eduardo D. Sontag's 70 th birthday, we provide here an overview of the tools available to study input-to-state stability (ISS) and related notions for time-delay systems. After a hopefully pedagogical presentation of the main differences with respect to the finite-dimensional theory, we review basic stability concepts for input-free time-delay systems, as well as instruments to guarantee them in practice, including the Lyapunov-Krasosvkii, Lyapunov-Razumikhin, and Halanay approaches. We then consider the influence of inputs through the notions of ISS, integral ISS, and input-to-output stability and provide both Lyapunov-like and solutions-based characterizations of these properties. We also show how these notions can be helpful for the stability analysis of interconnected systems, whether in cascade or in feedback form. We finally provide a list of questions which remain open until now.",
+  "lean": "theorem main : ∀ f : Field, f 0 = 0 → LipschitzOnBounded f → ForwardComplete f →\n    OLS f → OAG f → OLS f ∧ IOS f",
+  "solution": {
+    "problem_id": "arxiv-2206.06167",
+    "handle": "marcusbuffett",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/135623",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T02:16:44.961197+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:30:58Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-300755",
+  "title": "Extending vector bundles over a regular divisor in a regular affine scheme",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/300755",
+  "module": "OMAStatements.S_mo_300755",
+  "file": "statements/mo-300755.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-300755.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is more-or-less question (3) on page 170 of Quillen's \"Projective Modules over Polynomial Rings\" (link):\n\n Let $A$ be a regular Noetherian ring and let $f \\in A$ be an element of $A$ such that $A/(f)A$ is a regular ring. Let $N$ be a finitely generated projective $A[f^{-1}]$-module. Does there necessarily exist a finitely generated projective $A$-module $M$ such that $M \\otimes_{A} A[f^{-1}] \\simeq N$ as $A[f^{-1}]$-modules?\n\nKeywords: vector bundle, complement, divisor, smooth",
+  "lean": "theorem main :\n    ∀ (A : Type u) [CommRing A] [IsRegularRing A]\n      (f : A) [IsRegularRing (A ⧸ Ideal.span ({f} : Set A))]\n      (N : ModuleCat.{v} (Localization.Away f))\n      [Module.Finite (Localization.Away f) N] [Module.Projective (Localization.Away f) N],\n      ∃ M : ModuleCat.{max u v} A,\n        Module.Finite A M ∧ Module.Projective A M ∧\n          Nonempty ((Localization.Away f ⊗[A] M) ≃ₗ[Localization.Away f] N)",
+  "solution": {
+    "problem_id": "mo-300755",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238598",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T02:23:11.263336+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:31:40Z"
+}

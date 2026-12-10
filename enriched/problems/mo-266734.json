@@ -1,0 +1,37 @@
+{
+  "id": "mo-266734",
+  "title": "The sum of linear partial differential operators of equal strength",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/266734",
+  "module": "OMAStatements.S_mo_266734",
+  "file": "statements/mo-266734.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266734.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $P$ and $P'$ are linear partial differential operators with constant complex coefficients on $U = \\mathring U \\subseteq \\Bbb R^m$, we say that $P \\sim P'$ if and only if $\\dfrac {\\tilde P} {\\tilde {P '}}$ and $\\dfrac {\\tilde {P '}} {\\tilde P}$ are bounded on $\\Bbb R^m$, where $P = \\sum_\\alpha a_\\alpha D^\\alpha$, $D^\\alpha = (-\\Bbb i)^{|\\alpha|} \\partial _\\alpha$, $\\tilde P = \\sqrt{ \\sum _\\alpha |P^\\alpha|^2 }$ and $P^\\alpha (v) = \\partial ^\\alpha P (v)$ (as usual, $\\alpha$ is a multi-index). We say that $P$ and $P'$ \"are of equal strength\".\n\n If $P \\sim P'$ on $U$ and $Q \\sim Q'$ on $V$, then is it true that $(P+Q) \\sim (P' + Q')$ on $U \\times V$? If this is not true in general, are there (necessary and) sufficient conditions under which it is?\n\nBy $P + Q$ I understand $P \\otimes \\text{id} + \\text{id} \\otimes Q$.\n\nI am investigating the hypoellipticity of an operator and if the above were true, then it would allow me to split my problem into smaller, more tractable blocks.",
+  "lean": "theorem main : ¬ ∀ (m n : ℕ) (P P' : MvPolynomial (Fin m) ℂ) (Q Q' : MvPolynomial (Fin n) ℂ),\n    EqualStrength P P' → EqualStrength Q Q' →\n      EqualStrength (tensorSum P Q) (tensorSum P' Q')",
+  "solution": {
+    "problem_id": "mo-266734",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237762",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:34:19.66921+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:31:00Z"
+}

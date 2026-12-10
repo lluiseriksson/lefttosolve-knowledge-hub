@@ -1,0 +1,37 @@
+{
+  "id": "mo-184205",
+  "title": "Harmonic maps and centers of mass in Riemannian manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/184205",
+  "module": "OMAStatements.S_mo_184205",
+  "file": "statements/mo-184205.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-184205.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a smooth map $f : M \\to N$ between two Riemannian manifolds $(M,g)$ and $(N,h)$. I would like to think of the tension field of $f$ and the harmonicity of $f$ in terms of centers of mass.\n\nI wish to know if the following formula holds for the tension field of $f$ at a point $x\\in M$, for $r>0$:\n$$\\tau(f)_x = C_r \\int_{\\Sigma_r} \\exp_{f(x)}^{-1} \\left(f(y)\\right)\\,d\\sigma(y)$$\nwhere\n\n• $\\Sigma_r$ is the sphere of radius $r$ centered at $x$ in $M$. In other words $\\Sigma_r = \\exp_x(S_r)$ where $S_r$ is the sphere of radius $r$ in $T_xM$.\n\n• $d\\sigma$ is the volume element on $\\Sigma_r$ for the induced metric from $g$. Or maybe instead $d\\sigma$ is the pushforward by $\\exp_x$ of the volume element on $S_r$.\n\n• $C_r$ is some constant depending on $r$, maybe something like $\\dfrac{\\dim M}{r^2 \\mathrm{vol}_{d\\sigma}(\\Sigma_r)}$.\n\nIt's possible that such a formula for the tension field would not be true, but only a good approximation when $r$ is small, I don't know.\n\nAllow me to quickly recall what a center of mass is in a Riemannian manifold $(N,h)$. Let $A$ be a subset of $N$ such that $A$ is contained in some geodesically convex ball and let $\\mu$ be a Borel probability …",
+  "lean": "theorem main : ∀ (m : ℕ), 0 < m → ∀ r : ℝ, 0 < r → ¬ ∃ C : ℝ,\n    ∀ f : EuclideanSpace ℝ (Fin m) → ℝ, ContDiff ℝ ∞ f →\n      Δ f 0 = C * ∫ u : Metric.sphere (0 : EuclideanSpace ℝ (Fin m)) 1,\n        (f (r • (u : EuclideanSpace ℝ (Fin m))) - f 0)\n          ∂((volume : Measure (EuclideanSpace ℝ (Fin m))).toSphere)",
+  "solution": {
+    "problem_id": "mo-184205",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237648",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:19:44.409105+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:31:03Z"
+}

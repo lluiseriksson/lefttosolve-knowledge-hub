@@ -1,0 +1,37 @@
+{
+  "id": "mo-426602",
+  "title": "What are all of the topological (commutative) monoid structures on a closed interval?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/426602",
+  "module": "OMAStatements.S_mo_426602",
+  "file": "statements/mo-426602.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-426602.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a closed real interval $[a,b]$ as a toplogical space. Up to homeomeorphism it doesn't matter, but I like to take $[a,b] = [0,\\infty]$.\n\nQuestion 1: What are all of the topological commutative monoid structures $([0,\\infty],u,\\ast)$ on $[0,\\infty]$?\n\nQuestion 2: What does the space of all topological commutative monoid structures on $[0,\\infty]$ look like?\n\nQuestion 3: What are all of the topological commutative semiring structures on $[0,\\infty]$?\n\nQuestion 4: What does the space of all topological commutative semiring structures on $[0,\\infty]$ look like?\n\nNotes:\n\n• If $([0,\\infty],u,\\ast)$ is topological (commutative) monoid and $\\phi : [0,\\infty] \\to [0,\\infty]$ is a homeomorphism, then $([0,\\infty], \\phi(u),\\phi(\\ast(\\phi^{-1}(-) \\times \\phi^{-1}(-)))$ is likewise a topological (commutative) monoid. So it seems reasonable to answer Questions 1 and 2 up to this sort of topological conjugacy.\n\n• Up to topological conjugacy, we may assume that the unit $u$ is either $0$ or $1$.\n\n• If the unit is $0$, then $\\max$ and $+$ are two topological commutative monoid structures which are not topologically conjugate (since for $a > 0$, $\\max(a,-)$, unlike $a+(-)$, is constant on …",
+  "lean": "theorem main :\n    (∀ (m : ℝ≥0∞ → ℝ≥0∞ → ℝ≥0∞) (u : ℝ≥0∞),\n      Continuous (fun p : ℝ≥0∞ × ℝ≥0∞ => m p.1 p.2) →\n      (∀ a b c, m (m a b) c = m a (m b c)) →\n      (∀ a, m u a = a) → (∀ a, m a u = a) →\n      u = 0 ∨ u = ∞) ∧\n    (∃ m : ℝ≥0∞ → ℝ≥0∞ → ℝ≥0∞,\n      Continuous (fun p : ℝ≥0∞ × ℝ≥0∞ => m p.1 p.2) ∧\n      (∀ a b c, m (m a b) c = m a (m b c)) ∧ (∀ a b, m a b = m b a) ∧\n      (∀ a, m 0 a = a) ∧ m ∞ ∞ = 0 ∧ (∀ a, m 1 a = 1))",
+  "solution": {
+    "problem_id": "mo-426602",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237285",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:00:47.650684+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:31:15Z"
+}

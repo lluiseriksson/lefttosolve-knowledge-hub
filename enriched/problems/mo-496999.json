@@ -1,0 +1,36 @@
+{
+  "id": "mo-496999",
+  "title": "On $q=z+2z^5+15z^9+150z^{13}+\\cdots$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/496999",
+  "module": "OMAStatements.S_mo_496999",
+  "file": "statements/mo-496999.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496999.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be the complete elliptic integral of the first kind:\n\n$$K(k)=\\int_0^1 \\frac{dt}{\\sqrt{(1-t^2)(1-k^2t^2)}}$$\n\nand let $k'=\\sqrt{1-k^2}$. Then the quantity $q=e^{-\\pi K(k')/K(k)}$, also called the elliptic nome, important in the computation of elliptic functions, can be expanded into power series in powers of\n\n$$z=\\frac{1}{2}\\frac{1-\\sqrt{k'}}{1+\\sqrt{k'}}$$\n\nas follows:\n\n$$q=z+2z^5+15z^9+150z^{13}+\\cdots$$\nThis is valid for complex $k$ and this result is a famous one of Weierstrass. It has its own entry on OEIS: https://oeis.org/A002103.\n\nSo let the coefficient of $z^n$, in the expansion of $q$ I gave, be $a_n$. I told myself: If only I could prove that $|a_n|\\le 2^n$ for all $n\\ge 1$: It would then yield an efficient algorithm for computing $q$, as the error term could be bounded by a geometric series! I checked the conjecture for the first $50$ terms of the series.\n\nHowever, the literature is very sparse when it comes to investigating the growth of $a_n$.\n\nQuestion: Can it be proved that $|a_n|\\le 2^n$ for all $n\\ge 1$?\n\nIt is known that the coefficients $a_n$ can be generated as the series coefficients of $f(z)$ at $z=0$, where\n$$f(z)=z\\exp\\left(\\frac{\\sum_{m=1}^\\infty …",
+  "lean": "theorem main :\n    ∀ a : ℕ → ℤ, a 0 = 0 →\n      PowerSeries.subst (PowerSeries.mk a)\n          (PowerSeries.mk fun k : ℕ =>\n            if Nat.sqrt k ^ 2 = k ∧ Odd (Nat.sqrt k) then (1 : ℤ) else 0) =\n        PowerSeries.X *\n          PowerSeries.subst (PowerSeries.mk a)\n            (PowerSeries.mk fun k : ℕ =>\n              if k = 0 then (1 : ℤ)\n              else if 4 ∣ k ∧ Nat.sqrt (k / 4) ^ 2 = k / 4 then 2 else 0) →\n      ∀ n : ℕ, 1 ≤ n → |a n| ≤ 2 ^ n",
+  "solution": {
+    "problem_id": "mo-496999",
+    "handle": "h1neolzr7f",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182586",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T02:19:52.214784+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T02:31:51Z"
+}
