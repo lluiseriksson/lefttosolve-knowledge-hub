@@ -1,0 +1,36 @@
+{
+  "id": "mo-449763",
+  "title": "On the conditions of convergence in the generalized Riemann-Lebesgue lemma",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/449763",
+  "module": "OMAStatements.S_mo_449763",
+  "file": "statements/mo-449763.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449763.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reposting the following question that I asked in the MSE site here.\n\nAs I mentioned there, The following generalizations of the Riemann-Lebesgue lemma are rather well known (Kahane, C. S., Generalizations of the Riemann-Lebesgue and Cantor-Lebesgue lemmas, Czechoslovak Mathematical Journal, Vol 30 (1980), No. 1, 108-117):\n\nTheorem I: Suppose $g\\in L_\\infty([0,\\infty),m)$. A necessary and sufficient condition for\n\\begin{align}\nI(f; g):=\\lim_{\\lambda\\rightarrow\\infty}\\int^\\infty_0 f(t) g(\\lambda t)\\,dt\\tag{0}\\label{zero}\n\\end{align}\nto exists for every $f\\in L_1([0,\\infty),m)$ is that $g$ has the mean value property, i.e.\n\\begin{align}\nI(g)=\\lim_{T\\rightarrow\\infty}\\frac1T\\int^T_0 g(t)\\,dt\\tag{1}\\label{one}\n\\end{align}\nexists. Furthermore, when this is the case,\n\\begin{align}\nI(f; g)=\\Big(\\int^\\infty_0 f(t)\\,dt\\Big) I(g)\\tag{2}\\label{two}\n\\end{align}\n\nThis results extends easily to $L_1(\\mathbb{R},m)$ as follows:\n\nCorollary I: Suppose $g\\in L_\\infty(\\mathbb{R},m)$. A necessary and sufficient condition for\n\\begin{align}\nI(f; g):=\\lim_{\\lambda\\rightarrow\\infty}\\int_\\mathbb{R} f(t) g(\\lambda t)\\,dt\\tag{3}\\label{three}\n\\end{align}\nto exists for every $f\\in L_1(\\mathbb{R},m)$ is …",
+  "lean": "theorem main :\n    ∃ g f : ℝ → ℝ,\n      NullMeasurable g volume ∧ NullMeasurable f volume ∧\n      Function.Periodic g 1 ∧\n      IntegrableOn g (Icc 0 1) volume ∧ ¬ MemLp g ⊤ (volume.restrict (Icc 0 1)) ∧\n      Integrable f volume ∧\n      (∀ lam : ℝ, 0 < lam → Integrable (fun t => f t * g (lam * t)) volume) ∧\n      ((¬ ∃ L : ℝ, Tendsto (halfLineDilationIntegral f g) atTop (𝓝 L)) ∨\n        ∃ L M : ℝ, Tendsto (halfLineDilationIntegral f g) atTop (𝓝 L) ∧\n          Tendsto (runningMean g) atTop (𝓝 M) ∧\n          L ≠ M * ∫ t in Ioi (0 : ℝ), f t)",
+  "solution": {
+    "problem_id": "mo-449763",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/130000",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T04:38:21.636023+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:47:13Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-452828",
+  "title": "differential normal cone",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/452828",
+  "module": "OMAStatements.S_mo_452828",
+  "file": "statements/mo-452828.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452828.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\Spec}{\\operatorname{Spec}}$Let $X$ be a scheme, and $Y$ a closed subscheme; to simplify notation assume $X=\\Spec(A)$\nis affine, so $Y=\\Spec(B)$, $B=A/I$. According to the standard definition, the normal cone to $Y$ in $X$ is $N_Y(X)=\\Spec(\\bar{A})$, where $\\bar{A}=\\bigoplus_n I^n/I^{n+1}$.\n\nA derivation $\\delta$ of $A$ sends $I^n$ to $I^{n-1}$, so it induces a derivation $\\bar{\\delta}$ of $\\bar{A}$ of degree $(-1)$. Let $J\\subset \\bar{A}$ be the largest ideal\nsuch that $J\\subset \\bar{A}_+=\\bigoplus_{n>0} I^n/I^{n+1}$ and $\\bar{\\delta}(J)\\subset J$ for every $\\delta\\in \\operatorname{Der}(A)$ (it is easy to see that $J$ is well defined).\n\nFor example, if $X$ and $Y$ are smooth varieties over a characteristic zero field then $J=0$; but if $A={\\mathbb C}[x]$ and $I=(x^2)$ then $J$ has codimension 3.\n\nThe question is whether this $J$ is something people in commutative algebra or algebraic geometry have considered.",
+  "lean": "theorem main : ∃ J : Ideal Abar, Admissible J ∧ (∀ J' : Ideal Abar, Admissible J' → J' ≤ J) ∧\n    Module.finrank ℂ (Abar ⧸ J) = 3",
+  "solution": {
+    "problem_id": "mo-452828",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237316",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:12:41.420333+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:47:26Z"
+}

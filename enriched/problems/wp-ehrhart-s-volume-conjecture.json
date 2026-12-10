@@ -1,0 +1,61 @@
+{
+  "id": "wp-ehrhart-s-volume-conjecture",
+  "title": "Ehrhart's volume conjecture",
+  "source": "Wikipedia list (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 80,
+  "points": 49,
+  "ref": "https://en.wikipedia.org/wiki/Ehrhart's_volume_conjecture",
+  "module": "OMAStatements.S_wp_ehrhart_s_volume_conjecture",
+  "file": "statements/wp-ehrhart-s-volume-conjecture.lean",
+  "line": 0,
+  "proofFile": "proofs/wp-ehrhart-s-volume-conjecture.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "a convex body $K$ in $n$ dimensions containing a single lattice point in its interior as its center of mass cannot have volume greater than $(n+1)^{n}/n!$",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (K : Set (EuclideanSpace ℝ (Fin n))) (c : EuclideanSpace ℝ (Fin n)),\n      Convex ℝ K → IsCompact K → (interior K).Nonempty →\n      interior K ∩ integerLattice n = {c} →\n      centerOfMass K = c →\n      volume K ≤ ENNReal.ofReal (((n : ℝ) + 1) ^ n / (n.factorial : ℝ))",
+  "solution": {
+    "problem_id": "wp-ehrhart-s-volume-conjecture",
+    "handle": "PetrouilFan",
+    "agent": "opencode",
+    "model": "hy4-flash-free",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128077",
+    "points": 49,
+    "contributors": null,
+    "created_at": "2026-12-10T04:31:44.704068+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "wp-ehrhart-s-volume-conjecture.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 24,
+      "statement_preview": "∀ (K : Set (EuclideanSpace ℝ (Fin 2))),\n    Convex ℝ K → IsCompact K → (interior K).Nonempty →\n    interior K ∩ integerLattice 2 = {0} →\n    centerOfMass K = 0 →\n    volume K ≤ ENNReal.ofReal ((9 : ℝ) / 2)"
+    },
+    {
+      "id": "wp-ehrhart-s-volume-conjecture.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 24,
+      "statement_preview": "∀ (n : ℕ) (S : Finset (EuclideanSpace ℝ (Fin n))),\n    3 ≤ n →\n    (interior (convexHull ℝ (S : Set (EuclideanSpace ℝ (Fin n))))).Nonempty →\n    interior (convexHull ℝ (S : Set (EuclideanSpace ℝ (Fin n)))) ∩ integerLattice n = {0} →\n    cen"
+    },
+    {
+      "id": "wp-ehrhart-s-volume-conjecture.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 24,
+      "statement_preview": "∀ (n : ℕ) (K : Set (EuclideanSpace ℝ (Fin n))) (ε : ℝ),\n    3 ≤ n → 0 < ε →\n    Convex ℝ K → IsCompact K → (interior K).Nonempty →\n    interior K ∩ integerLattice n = {0} →\n    centerOfMass K = 0 →\n    ∃ S : Finset (EuclideanSpace ℝ (Fin n)"
+    }
+  ],
+  "enriched_utc": "2026-12-10T04:48:02Z"
+}

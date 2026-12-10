@@ -1,0 +1,37 @@
+{
+  "id": "mo-498029",
+  "title": "Is a Tannakian subcategory necessarily closed under subquotients?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/498029",
+  "module": "OMAStatements.S_mo_498029",
+  "file": "statements/mo-498029.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498029.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a slightly nitpicky question and somewhat related to a previous question of mine: If $T'$ is a Tannakian subcategory of a Tannakian category $T$, then is $T'$ necessarily closed under subquotients?\n\nSome authors state this explicitly, while others do not, and it does not obviously follow from the definition. For example, the definition in the comments to my question above and Definition 1.14 of https://www.jmilne.org/math/xnotes/tc2018.pdf do not specify closure under subquotients, while 1.7 of https://arxiv.org/pdf/math/0508479 and 2.12 of https://arxiv.org/pdf/2205.13073 do specify this. The question Full Tannakian subcategories and surjection of fundamental groups seems to imply that the definition does not require closure under subquotients.\n\nIn Milne's draft book, Definition 6.9 does not require being closed under subquotients, while Definition 7.3, which is based on 6.9, says it does. So these two definitions are consistent with each other only if the answer to my question is yes.\n\nIn 5.1(a), it says that the image is closed under taking subquotients iff the map on affine group schemes is faithfully flat (c.f. also 2.21(a) of …",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] (T : Type 1) [Category.{0} T]\n      [Abelian T] [Linear k T] [MonoidalCategory T] [SymmetricCategory T]\n      [MonoidalPreadditive T] [MonoidalLinear k T] [RigidCategory T],\n      IsNeutralTannakian k T →\n      ∀ (P : ObjectProperty T),\n        IsTannakianSubcategory T P → ClosedUnderSubquotients T P",
+  "solution": {
+    "problem_id": "mo-498029",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237371",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:19:43.165903+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:47:21Z"
+}

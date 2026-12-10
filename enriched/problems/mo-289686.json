@@ -1,0 +1,36 @@
+{
+  "id": "mo-289686",
+  "title": "Number of permutations in a set in an algorithm",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/289686",
+  "module": "OMAStatements.S_mo_289686",
+  "file": "statements/mo-289686.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289686.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Previously I asked a question about the space usage in an algorithm of mine: Upper bound on the number of permutations in a set during an algorithm. This question does not depend on the previous one, so no need to follow the link to proceed.\n\nIf the input to the algorithm is $n$, it computes the number of commutation classes of reduced words of the longest element of $S_n$.\n\nIn terms of speed the algorithm has been greatly improved, and the space usage has gotten a bit worse. The number of units of space seems to have gotten better, but this is cancelled out by the fact that the unit is inflated by a factor of $n-1$. \n\nIn any case, I estimate that the number of units of space it uses (which corresponds to a set of permutations) is about 1.25 times the number of permutations with $\\lfloor \\frac{n(n-1)}4\\rfloor$ inversions. I'm wondering if someone can verify that for me.\n\nWe have a total ordering $<$ on $S_n$ such that $u<v$ if $u$ has fewer inversions than $v$ or if $u$ and $v$ have the same number of inversions and $u$ comes before $v$ in lexicographical order. The relevant part of the algorithm for my question is as follows, which constructs sets $A_N\\subset S_n$:\n\n• Let …",
+  "lean": "theorem main : Tendsto (fun n : ℕ => (maxSpace n : ℝ)/(middleSize n : ℝ)) atTop (𝓝 (5/4 : ℝ))",
+  "solution": {
+    "problem_id": "mo-289686",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237544",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:12:41.326201+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:47:28Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-232980",
+  "title": "The Fricke involution and expansions at infinity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/232980",
+  "module": "OMAStatements.S_mo_232980",
+  "file": "statements/mo-232980.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-232980.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be prime, and $f$ be a modular form for $\\Gamma_0 (p)$ whose expansion at infinity has coefficients in ${\\mathbb Z}\\left[1/p\\right]$. I'd like a down to earth proof that the same holds true for the image $g$ of $f$ under the Fricke involution. (Or failing that, a reference to a proof that doesn't use too much abstract machinery).",
+  "lean": "theorem main :\n    ∀ (p : ℕ), p.Prime → ∀ (k : ℤ)\n      (f : ModularForm ((CongruenceSubgroup.Gamma0 p).map\n        (Matrix.SpecialLinearGroup.mapGL ℝ)) k),\n      hasIntegralExpansionAwayFrom p f → hasIntegralExpansionAwayFrom p (fricke p k f)",
+  "solution": {
+    "problem_id": "mo-232980",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237598",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:15:28.280893+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:47:22Z"
+}

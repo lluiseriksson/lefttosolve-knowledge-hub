@@ -1,0 +1,37 @@
+{
+  "id": "mo-153842",
+  "title": "Lower-Hölder embeddings of the sphere",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/153842",
+  "module": "OMAStatements.S_mo_153842",
+  "file": "statements/mo-153842.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-153842.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is very simple: \n\nGiven $d\\ge 3$, does there exist $s\\in (0,1)$ and an embedding $f:S^{d-1}\\to \\mathbb{R}^d$ such that \n$$\n|f(x)-f(y)| \\ge |x-y|^s \\quad\\textrm{if } |x-y|<r,\n$$\nfor some $r>0$?\n\nIn other words, I'm looking for some kind of \"snowflaking\" (or \"snowballing\") of the Euclidean sphere. Some comments:\n\n• It is very important for me that the embedding is into $\\mathbb{R}^d$; Assouad's embedding Theorem gives such an embedding into some $\\mathbb{R}^D$ for some large $D=D(d)$.\n\n• For $d=2$, it is easy to see that the answer is affirmative: for example, there exists such an $f$ mapping the circle onto the Von Koch snowflake.\n\n• The closest I've found to an answer is the impressive paper \"Reifenberg flat metric spaces, snowballs, and embeddings\" by G. David and T. Toro (available here behind a paywall). There they prove that for a class of $d-1$-dimensional (in some sense) metric spaces $X$, including hyperplanes in $\\mathbb{R}^d$ and small perturbations of them, there exist some $s<1, C>1, r>0$ and an embedding $f:X\\to\\mathbb{R}^d$ such that\n$$\nC^{-1} d(x,y)^s \\le |f(x)-f(y)| \\le C d(x,y)^s\\quad\\textrm{if } d(x,y)<r.\n$$\nThe sphere $S^{d-1}$ does not meet their …",
+  "lean": "theorem main :\n    ∀ d : ℕ, 3 ≤ d →\n      ∃ (s r : ℝ) (f : Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1 →\n          EuclideanSpace ℝ (Fin d)),\n        0 < s ∧ s < 1 ∧ 0 < r ∧ Topology.IsEmbedding f ∧\n          ∀ x y, dist x y < r → dist x y ^ s ≤ dist (f x) (f y)",
+  "solution": {
+    "problem_id": "mo-153842",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237409",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-09T23:12:35.943188+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:47:29Z"
+}

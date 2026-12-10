@@ -1,0 +1,36 @@
+{
+  "id": "mo-498857",
+  "title": "non-quasitriangular Hopf algebras whose category of modules is lax braided",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/498857",
+  "module": "OMAStatements.S_mo_498857",
+  "file": "statements/mo-498857.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-498857.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A Hopf algebra $H$ is called quasitriangular if it has an invertible $R$-matrix. In this case, the category of left $H$-modules becomes a braided monoidal category. I known that Sweedler’s 4-dimensional Hopf algebra $H_4$ is quasitriangular, and I’ve also read that Taft algebras $H_{2n}$ with $n>2$ are not quasitriangular.\n\nCan anyone point me to an accessible reference for this?\n\nFurthermore, if we relax the condition of quasitriangularity and only require the existence of an $R$-matrix (which may not be invertible), then the category of modules should become lax braided. I was wondering what examples of finite-dimensional Hopf algebras are there whose category is lax braided but not braided. Specifically, could the Taft algebras $H_{2n}$ fall into this class?",
+  "lean": "theorem main : ∀ (R : H ⊗[k] H),\n    (Coalgebra.comul (R := k)).rTensor H R = leg13 k H R * leg23 k H R →\n    TensorProduct.lid k H ((Coalgebra.counit (R := k)).rTensor H R) = 1 → IsUnit R",
+  "solution": {
+    "problem_id": "mo-498857",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237214",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T23:01:01.375579+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:47:42Z"
+}

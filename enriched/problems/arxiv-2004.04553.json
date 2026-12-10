@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2004.04553",
+  "title": "On the optimality of the rock-salt structure among lattices with charge distributions",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 26,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2004.04553",
+  "module": "OMAStatements.S_arxiv_2004_04553",
+  "file": "statements/arxiv-2004.04553.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2004.04553.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The numerics support the conjecture that the rock-salt structure is the global optimum among all lattices and periodic charges, satisfying some natural constraints.\n\nThe goal of this work is to investigate the optimality of the $d$-dimensional rock-salt structure, i.e., the cubic lattice $V^{1/d}\\mathbb{Z}^d$ of volume $V$ with an alternation of charges $\\pm 1$ at lattice points, among periodic distribution of charges and lattice structures. We assume that the charges are interacting through two types of radially symmetric interaction potentials, according to their signs. We first restrict our study to the class of orthorhombic lattices. We prove that, for our energy model, the $d$-dimensional rock-salt structure is always a critical point among periodic structures of fixed density. This holds for a large class of potentials. We then investigate the minimization problem among orthorhombic lattices with an alternation of charges for inverse power laws and Gaussian interaction potentials. High density minimality results and low-density non-optimality results are derived for both types of potentials. Numerically, we investigate several particular cases in dimensions $2$, $3$ and $8$. The numerics support the conjecture that the rock-salt structure is the global optimum among all lattices and periodic charges, satisfying some …",
+  "lean": "theorem main : ∀ d : ℕ, 1 ≤ d → ∃ δ₀ δ₁ : ℝ, 0 < δ₀ ∧ 0 < δ₁ ∧\n    (∀ p q : ℝ, (d : ℝ) / 2 < p → (d : ℝ) / 2 < q → δ₀ < p - q →\n      ∃ s : ℝ, 0 < s ∧ s ^ d = optimalVolume d p q ∧\n        GloballyMinimal (inversePower p) (inversePower q) (s • (1 : BasisMatrix d))\n          2 alternate) ∧\n    (∀ α β : ℝ, 0 < α → α < β → δ₁ < β - α →\n      ∃ s : ℝ, 0 < s ∧\n        GloballyMinimal (gaussian β) (gaussian α) (s • (1 : BasisMatrix d))\n          2 alternate)",
+  "solution": {
+    "problem_id": "arxiv-2004.04553",
+    "handle": "marcusbuffett",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112770",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T04:35:58.419142+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:47:16Z"
+}

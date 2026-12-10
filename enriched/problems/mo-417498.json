@@ -1,0 +1,37 @@
+{
+  "id": "mo-417498",
+  "title": "Effect of duplicated row on singular values and vectors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/417498",
+  "module": "OMAStatements.S_mo_417498",
+  "file": "statements/mo-417498.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-417498.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbf{A}$ be a $n\\times n$ matrix with Singular Value Decomposition (SVD) $\\mathbf{A}=\\mathbf{U}\\mathbf{S}\\mathbf{V}$ and $\\mathbf{a}_1$ be the first row of $\\mathbf{A}$. What can we say about the Singular Values and Vectors of $\\mathbf{B}$ based on the SVD of $\\mathbf{A}$?\n\\begin{align}\n\\mathbf{B}=\\begin{bmatrix}\n\\mathbf{A}\\\\\\mathbf{a}_1\n\\end{bmatrix}.\n\\end{align}",
+  "lean": "theorem main : ∀ {𝕂 : Type} [RCLike 𝕂] (n : ℕ)\n    (A U V : Matrix (Fin (n+1)) (Fin (n+1)) 𝕂) (s : Fin (n+1) → ℝ),\n    (∀ i, 0 ≤ s i) → Uᴴ * U = 1 → Vᴴ * V = 1 → V * Vᴴ = 1 →\n    let D := diagonal (fun i => (s i : 𝕂))\n    A = U * D * Vᴴ →\n    let B := fromRows A (firstRow A)\n    let R := firstRow U * D\n    let Q := fromRows (U * D) R\n    let G := Dᴴ * D + Rᴴ * R\n    (∀ (σ : ℝ) (x : Fin (n+1) → 𝕂),\n      (Bᴴ * B) *ᵥ (V *ᵥ x) = ((σ ^ 2 : ℝ) : 𝕂) • (V *ᵥ x) ↔\n        G *ᵥ x = ((σ ^ 2 : ℝ) : 𝕂) • x) ∧\n    (∀ (σ : ℝ) (x : Fin (n+1) → 𝕂) (y : Fin (n+1) ⊕ Unit → 𝕂),\n      (B *ᵥ (V *ᵥ x) = (σ : 𝕂) • y ∧ Bᴴ *ᵥ y = (σ : 𝕂) • (V *ᵥ x)) ↔\n      (Q *ᵥ x = (σ : 𝕂) • y ∧ Qᴴ *ᵥ y = (σ : 𝕂) • x))",
+  "solution": {
+    "problem_id": "mo-417498",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/181043#proofs/mo-417498.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T23:02:51.764885+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:47:37Z"
+}

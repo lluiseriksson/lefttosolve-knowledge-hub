@@ -1,0 +1,36 @@
+{
+  "id": "mo-289958",
+  "title": "For what (other) families of graphs does the clique-coclique bound hold?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/289958",
+  "module": "OMAStatements.S_mo_289958",
+  "file": "statements/mo-289958.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289958.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a graph $G$, let $\\omega(G)$ and $\\alpha(G)$ denoted the clique and independence numbers of $G$ respectively. For some families of graphs, e.g. vertex transitive graphs, it is known that $\\alpha(G)\\omega(G) \\le |V(G)|$ and this is usually referred to as the \"clique-coclique bound\" ('coclique' is another name for independent set).\n\nIn my answer to this question, I remarked that for all the families that I know of, the clique-coclique bound follows from the stronger fact that $\\vartheta(G)\\vartheta(\\bar{G}) \\le |V(G)|$ holds (in fact you have equality because the other inequality always holds). Here, $\\vartheta$ denotes the Lovasz theta number, and $\\bar{G}$ denotes the complement of $G$. This is indeed stronger due to the famous \"Sandwich Theorem\" stating that $\\omega(G) \\le \\vartheta(\\bar{G}) \\le \\chi(G)$ for all graphs $G$.\n\nHaving said that, I am now curious as to how true it really is. So I have the following question:\n\nIs there any (natural) family of graphs for which it is known that the clique-coclique bound holds but it is not known that $\\vartheta(G)\\vartheta(\\bar{G}) = |V(G)|$ for all $G$ in the family?\n\nI include the word \"natural\" because there are graphs $G$ for …",
+  "lean": "theorem main : ∀ k : ℕ, 0 < k →\n    (family k).indepNum * (family k).cliqueNum ≤ Fintype.card (V k) ∧\n      (Fintype.card (V k) : ℝ≥0∞) < theta (family k) * theta (family k)ᶜ",
+  "solution": {
+    "problem_id": "mo-289958",
+    "handle": "marcusbuffett",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/128143",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T04:38:15.370131+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:47:14Z"
+}

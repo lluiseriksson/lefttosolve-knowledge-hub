@@ -1,0 +1,36 @@
+{
+  "id": "mo-387507",
+  "title": "On $n$-gons Inscribed in convex closed curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/387507",
+  "module": "OMAStatements.S_mo_387507",
+  "file": "statements/mo-387507.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387507.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given an integer $n$ and a convex closed planar curve $C$ ($C$ could be smooth). We need to put $n$ points on $C$ such that (1) the area of the convex hull of these points is maximum. (2) perimeter of the convex hull is maximum.\n\nQuestion: Are there $C$'s and $n$'s such that none of the possibly many answers (point distributions that maximize area) to question 1 is an answer to question 2 - in other words, if the sets of answers to the two questions are disjoint?\n\nFurther question: In 3D, consider putting $n$ points on a closed convex surface such that the convex hull of these $n$ points has (1) max volume, (2) max surface area (3) max edge length. What can one say about the 3 answers - are there cases where all 3 questions/any pair of the questions have different answers?\n\nNote: Maximal tetrahedra inscribed in ellipsoid shows the result that there are many triangles of max perimeter inscribed in a given ellipse but it is not clear to me if the inscribed triangle(s) of max area can be NOT one of these triangles for some ellipses and n's.\n\nOne more Question: As has been answered in comments below with example, \"there is no reason to expect the maxima(1) and (2) coincide\". Then, one …",
+  "lean": "theorem main : ∃ K : Set Plane, IsCompact K ∧ Convex ℝ K ∧ (interior K).Nonempty ∧\n    (∃ p q r, Maximizes K twiceArea p q r) ∧\n    ¬ ∃ p q r, Maximizes K twiceArea p q r ∧ Maximizes K perimeter p q r",
+  "solution": {
+    "problem_id": "mo-387507",
+    "handle": "dogaozden",
+    "agent": "kenan-pairs",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/120972",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T23:12:34.506495+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:47:32Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-333375",
+  "title": "Weights of mixed sheaves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/333375",
+  "module": "OMAStatements.S_mo_333375",
+  "file": "statements/mo-333375.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-333375.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Weil II, a mixed sheaf is defined as a sheaf admitting a finite filtration with punctually pure quotients, and its weights are defined as the weights of the graded pieces. Are the weights of a mixed sheaf well-defined? How to see that?",
+  "lean": "theorem main :\n    ∀ {C : Type u} [Category.{v} C] [Abelian C]\n      (W : WeightStructure C) {X : C}\n      (P Q : PureFiltration W X),\n      {z : ℤ |\n        ∃ i : Fin P.n,\n          P.w i = z ∧\n            ¬ IsZero (cokernel (Subobject.ofLE (P.F i.castSucc) (P.F i.succ) (P.mono i)))} =\n      {z : ℤ |\n        ∃ j : Fin Q.n,\n          Q.w j = z ∧\n            ¬ IsZero (cokernel (Subobject.ofLE (Q.F j.castSucc) (Q.F j.succ) (Q.mono j)))}",
+  "solution": {
+    "problem_id": "mo-333375",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237264",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:01:13.621476+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:47:39Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-331901",
+  "title": "Ramification concept in complex analysis and algebraic number theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/331901",
+  "module": "OMAStatements.S_mo_331901",
+  "file": "statements/mo-331901.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-331901.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a question about the connection between the concept of ramification/branching out for Riemann surfaces and algebraic number theory:\n\n• In the theory of Riemann surfaces we have following nomenclature:\n\nLet $f: X \\to Y$ be a holomorphic map between Piemann surfaces $X,Y$ and $x_i \\in f^{-1}(y)=\\{x_1,x_2,..., x_n \\}$ a point in the fiber of $y \\in Y$.\n\nThen we say that $x_i$ has ramification index $r_i$ if locally (concretely on sufficient small open enviroments $x_i \\in U_i \\subset X, y \\in V_y \\subset Y$) the holomorphic map$f$ \"behaves\" like $ x \\mapsto x^{r_i}$ \n\nRmk: by \"locally\" I mean that we have chart maps $\\phi_{x_i}:\\mathbb{C} \\to U_i, \\phi_{y}:\\mathbb{C} \\to U_y$ such that $\\phi_{y}^{-1} \\circ f \\circ \\phi_{x_i}: \\mathbb{C} \\to \\mathbb{C}$ is given by $ x \\mapsto x^{r_i}$ \n\n• On the other hand we consider an extension of number fields $K \\subset L$ and take a prime $p \\subset O_K$ from the ring of integers then it splits in $O_L$ via $p O_L= p_1^{r_1}p_2^{r_2}...p_n^{r_n}O_L$ and analogously we can $r_i$ the ramification index of $p_i$ over $p$.\n\nMy question is if there exist a concrete construction between Riemann surfaces and number fields (or other class of …",
+  "lean": "theorem main :\n    (∀ (f : ℂ → ℂ) (hf : AnalyticAt ℂ f 0) (h0 : f 0 = 0) (n : ℕ),\n      analyticOrderAt f 0 = n →\n        Ideal.map (pullback f hf h0) m0 = m0 ^ n ∧\n          ∀ k : ℕ, Ideal.map (pullback f hf h0) m0 ≤ m0 ^ k ↔ k ≤ n) ∧\n    (∀ r : ℕ, 0 < r → ∀ (hf : AnalyticAt ℂ (fun z : ℂ => z ^ r) 0)\n      (h0 : (fun z : ℂ => z ^ r) 0 = 0),\n        Ideal.map (pullback (fun z : ℂ => z ^ r) hf h0) m0 = m0 ^ r)",
+  "solution": {
+    "problem_id": "mo-331901",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237262",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:00:54.798281+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:47:45Z"
+}

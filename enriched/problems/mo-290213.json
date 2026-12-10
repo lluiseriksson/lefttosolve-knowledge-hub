@@ -1,0 +1,36 @@
+{
+  "id": "mo-290213",
+  "title": "Affine transformations and geodesics deviation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/290213",
+  "module": "OMAStatements.S_mo_290213",
+  "file": "statements/mo-290213.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-290213.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I recently came upon this condition for a vector field X on M to be affine\n$$[L_{X},\\nabla_{Y}]-\\nabla_{[X,Y]}=0$$ \nOperating this on another vector Z gives me \n${\\nabla}^{2}_{Y,Z}X+R(X,Y)Z=0$\n\nWhere $\\nabla^{2}_{Y,Z}X=\\nabla_Y \\nabla_Z X-\\nabla_{\\nabla_YZ}X$. Now if I choose $Y=Z=T$ some tangent vector to a geodesics in M then I get back the geodesics deviation or Jacobi equation. I know that affine transformations maps geodesics to geodesics hence the deviation vector is also an affine vector field. Is this observation correct?. Further I have seen this affine condition also written as \n$$(L_X\\nabla)_{Y}Z=\\lim_{s\\to 0}{1\\over s}\\left((\\phi^{*}_s\\nabla)_Y Z-\\nabla_Y Z\\right)=0$$\nIf I break this down I get \n$$\\lim_{s\\to 0}\\lim_{t\\to 0}{1\\over s}{1\\over t}\\left((\\phi^{-1}_{*s}{\\bar{\\tau}}^{t}_{0}\\phi_{*s})Z_{x_t}-\\tau^{t}_{0}Z_{x_t}\\right)=0$$\nWhere $t$ is the parameter along the curve whose tangent is $Y$ and similarly $s$ is along $X$. $\\phi_s$ are the flow maps along $X$ and ${\\tau}$ are the parallel transport map. The above condition is equivalent to the following condition\n$${\\bar{\\tau}}^{t}_{0}\\phi_{*s}=\\phi_{*s}\\tau^{t}_{0}$$ i.e, they commute. Further I have noticed that …",
+  "lean": "theorem main : ∀ n : ℕ,\n    (∀ X : V n → V n, IsTorusField X → (IsAffine X ↔ ∃ c : V n, ∀ x, X x = c)) ∧\n    (∀ X : V n → V n, IsTorusField X → IsAffine X → ∀ p v : V n, ∀ t : ℝ,\n      deriv (deriv fun s : ℝ => X (p + s • v)) t = 0) ∧\n    (∀ p v w : V n, v ≠ 0 → w ≠ 0 →\n      (∀ t : ℝ, deriv (fun s : ℝ => p + t • (v + s • w)) 0 = t • w) ∧\n      (∀ t : ℝ, deriv (deriv fun s : ℝ => s • w) t = 0) ∧\n      ¬ ∃ X : V n → V n, IsTorusField X ∧ IsAffine X ∧ ∀ t : ℝ, X (p + t • v) = t • w)",
+  "solution": {
+    "problem_id": "mo-290213",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237263",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:05:53.510854+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:47:34Z"
+}
