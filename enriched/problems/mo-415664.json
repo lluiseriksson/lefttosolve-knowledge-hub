@@ -1,0 +1,37 @@
+{
+  "id": "mo-415664",
+  "title": "Sum of Littlewood-Richardson coefficients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/415664",
+  "module": "OMAStatements.S_mo_415664",
+  "file": "statements/mo-415664.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415664.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(Asked first in MSE)\n\nLet $c_{\\lambda\\mu}^\\nu$ be the usual Littlewood-Richardson coefficients, which appear for example in the expansion of a product of Schur polynomials into Schur polynomials,\n$$ s_\\lambda(x)s_\\mu(x)=\\sum_\\nu c_{\\lambda\\mu}^\\nu s_\\nu(x).$$\n\nMy question is what is known about the sum\n$$ \\sum_\\mu c_{\\lambda\\mu}^\\nu$$\n\nI am specially interested in the case when $\\nu$ and $\\lambda$ have the same Durfee square.",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (lam mu : YoungDiagram),\n      schurPoly n lam * schurPoly n mu =\n        ∑ nu ∈ diagramsOfCard (lam.card + mu.card), lrCoeff lam mu nu • schurPoly n nu) ∧\n    (∀ (lam mu nu : YoungDiagram), lrCoeff lam mu nu ≠ 0 →\n      lam.card + mu.card = nu.card ∧ lam.colLen 0 ≤ nu.colLen 0 ∧ mu.colLen 0 ≤ nu.colLen 0) ∧\n    (∀ (lam nu : YoungDiagram) (N : ℕ),\n      lam.colLen 0 ≤ N → nu.colLen 0 ≤ N →\n      ∑ mu ∈ diagramsOfCard (nu.card - lam.card), lrCoeff lam mu nu =\n        ∑ w : Equiv.Perm (Fin N),\n          (Equiv.Perm.sign w : ℤ) *\n            (symNatMatCount N (fun i : Fin N =>\n              ((nu.rowLen i.1 + (N - 1 - i.1) : ℕ) : ℤ) -\n              ((lam.rowLen (w i).1 + (N - 1 - (w i).1) : ℕ) : ℤ)) : ℤ)) ∧\n    (∀ (lam nu : YoungDiagram),\n      ∃ sigma rho : YoungDiagram,\n        durfeeSquare sigma = durfeeSquare rho ∧\n        (lam ≤ nu → sigma ≤ rho) ∧\n        (∀ mu : YoungDiagram, lrCoeff sigma mu rho = lrCoeff lam mu nu)) ∧\n    (∀ (lam nu : YoungDiagram),\n      lam ≤ nu → durfeeSquare lam = 1 → durfeeSquare nu = 1 →\n      ∑ mu ∈ diagramsOfCard (nu.card - lam.card), lrCoeff lam mu nu =\n        if lam.rowLen 0 < nu.rowLen 0 ∧ lam.colLen 0 < nu.colLen 0 then 2 else 1)",
+  "solution": {
+    "problem_id": "mo-415664",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243339",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T15:11:39.756601+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:23:37Z"
+}

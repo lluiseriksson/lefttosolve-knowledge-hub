@@ -1,19 +1,110 @@
 {
-  "updated_utc": "2026-12-10T15:12:31Z",
-  "cycle": 613,
-  "count": 16046,
+  "updated_utc": "2026-12-10T15:24:09Z",
+  "cycle": 614,
+  "count": 16051,
   "items": [
     {
-      "problem_id": "oeis-a064708.R1.H1.R1.H2.R1.H1",
-      "title": "Step H1 of oeis-a064708.R1.H1.R1.H2",
+      "problem_id": "mo-415664",
+      "title": "Sum of Littlewood-Richardson coefficients",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T15:11:39.756601+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243339",
+      "fields": [
+        "Combinatorics",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_415664",
+      "proofFile": "proofs/mo-415664.lean",
+      "lean_preview": "theorem main :\n    (∀ (n : ℕ) (lam mu : YoungDiagram),\n      schurPoly n lam * schurPoly n mu =\n        ∑ nu ∈ diagramsOfCard (lam.card + mu.card), lrCoeff lam mu nu • schurPoly n nu) ∧\n    (∀ (lam mu nu : YoungDiagram), lrCoeff lam mu nu ≠ 0 →\n      lam.card + mu.card = nu.card ∧ lam.colLen 0 ≤ nu.",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "littlewood",
+        "polynomial",
+        "schur"
+      ],
+      "matched_repos": [
+        "iterated-sum-product-dimension-v2",
+        "schur-multiplier-ricci-hadamard-bezout",
+        "alternating-product-free-kernels",
+        "clifford-schur-weyl-so6-magic-commutators",
+        "direct-sum-spectral-fanout-memory-v2",
+        "dyson-commutator-polya-schur-clifford-magic"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 138
+    },
+    {
+      "problem_id": "oeis-a373613.R1.H2.R1.H1",
+      "title": "Step H1 of oeis-a373613.R1.H2",
       "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-12-10T15:02:43.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243295",
+      "created_at": "2026-12-10T15:11:37.678488+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243360",
       "fields": [],
       "difficulty": null,
-      "module": "OMAReductions.R_oeis_a064708_R1_H1_R1_H2_R1",
-      "proofFile": "proofs/oeis-a064708.R1.H1.R1.H2.R1.H1.lean",
+      "module": "OMAReductions.R_oeis_a373613_R1_H2_R1",
+      "proofFile": "proofs/oeis-a373613.R1.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 10
+    },
+    {
+      "problem_id": "mo-171802",
+      "title": "Denseness of finite rank operators in $\\mathcal{B}(X,Y)$",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T15:07:45.153032+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243335",
+      "fields": [
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_171802",
+      "proofFile": "proofs/mo-171802.lean",
+      "lean_preview": "theorem main :\n    (∀ (𝕜 : Type u) [NontriviallyNormedField 𝕜] [SeparableSpace 𝕜]\n      (X : Type v) (Y : Type w) [NormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X]\n      [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] [CompleteSpace Y],\n      (∀ (A : ℕ → X →L[𝕜] Y) (T : X →L[𝕜] Y),\n        (∀ x, T",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "banach",
+        "group",
+        "operator"
+      ],
+      "matched_repos": [
+        "classical-lie-gauge-matching-chasm",
+        "quantum-hedetniemi-operator-calculus",
+        "ym-high-conc-lsi-lie-groups-nc4",
+        "ym-sharp-free-circular-lsi-compact-groups",
+        "extremal-polynomial-approximation-geometry",
+        "graph-operator-snf-duality-v2"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 117
+    },
+    {
+      "problem_id": "oeis-a229609.R1.H2",
+      "title": "Step H2 of A229609: Array: each row starts with the least prime not in a previous row, and each prime p in a row is followed by the greatest prime < 3",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-10T15:07:43.434117+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243327",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a229609_R1",
+      "proofFile": "proofs/oeis-a229609.R1.H2.lean",
       "lean_preview": "",
       "open_steps_remaining": [],
       "domains": [
@@ -22,16 +113,46 @@
       "matched_keywords": [
         "prime"
       ],
-      "matched_repos": [],
-      "top_repo_score": 0,
-      "priority_score": 25
+      "matched_repos": [
+        "row-sums-method-not-theorem-v2"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 49
+    },
+    {
+      "problem_id": "mo-319132",
+      "title": "About a pattern of hitting times for a simple random walk",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T15:07:40.449997+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111776",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_319132",
+      "proofFile": "proofs/mo-319132.lean",
+      "lean_preview": "theorem main : ∀ N : ℤ, 1 ≤ N → Tendsto (fun T => prob N T) atTop (𝓝 (1 / (2 * N)))",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "direct-sum-spectral-fanout-memory-v2",
+        "iterated-sum-product-dimension-v2",
+        "jsp-000419-random-poly-max",
+        "jsp-000853-set-mappings",
+        "rip-u-omega-zero-davies-v2",
+        "turan-power-sum-c42"
+      ],
+      "top_repo_score": 5,
+      "priority_score": 78
     },
     {
       "problem_id": "oeis-a131262.R1.H2",
       "title": "Step H2 of A131262: a(n) = least index k such that A130654(k) = n.",
       "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-12-10T15:02:43.000Z",
+      "created_at": "2026-12-10T15:02:46.120245+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243289",
       "fields": [],
       "difficulty": null,
@@ -53,7 +174,7 @@
       "title": "Probability of having complete conversion in a box of three different object with interaction rules",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-10T15:02:41.000Z",
+      "created_at": "2026-12-10T15:02:45.587561+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243288",
       "fields": [
         "Probability"
@@ -83,11 +204,34 @@
       "priority_score": 117
     },
     {
+      "problem_id": "oeis-a064708.R1.H1.R1.H2.R1.H1",
+      "title": "Step H1 of oeis-a064708.R1.H1.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-10T15:02:44.762622+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243295",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a064708_R1_H1_R1_H2_R1",
+      "proofFile": "proofs/oeis-a064708.R1.H1.R1.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "prime"
+      ],
+      "matched_repos": [],
+      "top_repo_score": 0,
+      "priority_score": 25
+    },
+    {
       "problem_id": "arxiv-2510.17135.R1.H1",
       "title": "Step H1 of On the second largest eigenvalue of certain graphs in the perfect matching association scheme",
       "outcome": "step",
       "polarity": "proof",
-      "created_at": "2026-12-10T15:02:40.000Z",
+      "created_at": "2026-12-10T15:02:44.701568+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243274",
       "fields": [],
       "difficulty": null,
@@ -115,11 +259,73 @@
       "priority_score": 70
     },
     {
+      "problem_id": "mo-460442",
+      "title": "Can closed forms be resolved to exact ones by a submersion?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T14:59:46.033071+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243239",
+      "fields": [
+        "Differential Geometry"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_460442",
+      "proofFile": "proofs/mo-460442.lean",
+      "lean_preview": "theorem main :\n    ∀ (m p : ℕ) (M : Type u) [TopologicalSpace M] [T2Space M]\n      [SecondCountableTopology M] [ChartedSpace (EuclideanSpace ℝ (Fin m)) M]\n      [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) ∞ M]\n      (form : Form (E := EuclideanSpace ℝ (Fin m)) (M := M) (p + 1)),\n    SmoothForm form →",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "quantum-incompatibility-geometry",
+        "affine-subspace-cubic-universal-quarter-c55",
+        "alon-tarsi-short-cycle-cover",
+        "coadjoint-flag-manifold-synchronization",
+        "convex-body-affine-volume-geometry",
+        "covariant-qec-geometry"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-69164",
+      "title": "PDES - from Vector fields whose inner product with their vector Laplacian equals norm of the vector field",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T14:59:46.026109+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243248",
+      "fields": [
+        "Real Functions",
+        "Operator Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_69164",
+      "proofFile": "proofs/mo-69164.lean",
+      "lean_preview": "theorem main : ∀ (n d : ℕ) (g : Fin n → EuclideanSpace ℝ (Fin d) → ℝ),\n    (∀ i, ContDiff ℝ 2 (g i)) →\n    (∀ i x, g i x ∈ Set.Icc (0 : ℝ) 1) →\n    (∀ x, ∑ i, g i x * lap (g i) x = ∑ i, g i x ^ 2) →\n    ∀ i x, g i x = 0",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "laplacian",
+        "operator"
+      ],
+      "matched_repos": [
+        "lattice-gauge-large-field-suppression-v2",
+        "iterated-sum-product-dimension-v2",
+        "quantum-hedetniemi-operator-calculus",
+        "cube-octahedron-exact-transference",
+        "direct-sum-spectral-fanout-memory-v2",
+        "extremal-polynomial-approximation-geometry"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 108
+    },
+    {
       "problem_id": "mo-356036",
       "title": "Foliated circle bundles whose Euler class is torsion",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-10T14:59:42.000Z",
+      "created_at": "2026-12-10T14:59:46.017106+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243255",
       "fields": [
         "General Topology"
@@ -149,39 +355,11 @@
       "priority_score": 117
     },
     {
-      "problem_id": "mo-460442",
-      "title": "Can closed forms be resolved to exact ones by a submersion?",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-10T14:59:42.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243239",
-      "fields": [
-        "Differential Geometry"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_460442",
-      "proofFile": "proofs/mo-460442.lean",
-      "lean_preview": "theorem main :\n    ∀ (m p : ℕ) (M : Type u) [TopologicalSpace M] [T2Space M]\n      [SecondCountableTopology M] [ChartedSpace (EuclideanSpace ℝ (Fin m)) M]\n      [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) ∞ M]\n      (form : Form (E := EuclideanSpace ℝ (Fin m)) (M := M) (p + 1)),\n    SmoothForm form →",
-      "open_steps_remaining": [],
-      "domains": [],
-      "matched_keywords": [],
-      "matched_repos": [
-        "quantum-incompatibility-geometry",
-        "affine-subspace-cubic-universal-quarter-c55",
-        "alon-tarsi-short-cycle-cover",
-        "coadjoint-flag-manifold-synchronization",
-        "convex-body-affine-volume-geometry",
-        "covariant-qec-geometry"
-      ],
-      "top_repo_score": 6,
-      "priority_score": 81
-    },
-    {
       "problem_id": "mo-492780",
       "title": "Faithful tiling presentation of manifold via certain quotient of braid group",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-10T14:59:41.000Z",
+      "created_at": "2026-12-10T14:59:44.854029+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243242",
       "fields": [
         "Algebraic Geometry",
@@ -213,45 +391,45 @@
       "priority_score": 117
     },
     {
-      "problem_id": "mo-69164",
-      "title": "PDES - from Vector fields whose inner product with their vector Laplacian equals norm of the vector field",
+      "problem_id": "mo-509182",
+      "title": "Definition of a dual pairing of Hopf *-algebras",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-10T14:59:41.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243248",
+      "created_at": "2026-12-10T14:59:43.686155+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243257",
       "fields": [
-        "Real Functions",
-        "Operator Theory"
+        "General Algebra"
       ],
       "difficulty": 55,
-      "module": "OMAStatements.S_mo_69164",
-      "proofFile": "proofs/mo-69164.lean",
-      "lean_preview": "theorem main : ∀ (n d : ℕ) (g : Fin n → EuclideanSpace ℝ (Fin d) → ℝ),\n    (∀ i, ContDiff ℝ 2 (g i)) →\n    (∀ i x, g i x ∈ Set.Icc (0 : ℝ) 1) →\n    (∀ x, ∑ i, g i x * lap (g i) x = ∑ i, g i x ^ 2) →\n    ∀ i x, g i x = 0",
+      "module": "OMAStatements.S_mo_509182",
+      "proofFile": "proofs/mo-509182.lean",
+      "lean_preview": "theorem main : ∀ (A B : Type) [AddCommGroup A] [Module ℂ A] [StarAddMonoid A] [StarModule ℂ A]\n    [Ring B] [HopfAlgebra ℂ B] [StarRing B] [StarModule ℂ B],\n    (∀ b : B, comul (R := ℂ) (star b) = star (comul (R := ℂ) b)) →\n    (∀ b : B, counit (R := ℂ) (star b) = star (counit (R := ℂ) b)) →\n    ∀ (",
       "open_steps_remaining": [],
       "domains": [
-        "spectral_matrix_operator_pde"
+        "algebra_complexity_coding_info"
       ],
       "matched_keywords": [
-        "laplacian",
-        "operator"
+        "group",
+        "monoid",
+        "ring"
       ],
       "matched_repos": [
-        "lattice-gauge-large-field-suppression-v2",
-        "iterated-sum-product-dimension-v2",
-        "quantum-hedetniemi-operator-calculus",
-        "cube-octahedron-exact-transference",
-        "direct-sum-spectral-fanout-memory-v2",
-        "extremal-polynomial-approximation-geometry"
+        "drg-ceiling-breakers-twisted-grassmann-ricci",
+        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+        "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
+        "jrs-antidistinguishability-all-n",
+        "all-h-additive-bases-subordinator",
+        "erdos-128-one-fortieth"
       ],
-      "top_repo_score": 10,
-      "priority_score": 108
+      "top_repo_score": 9,
+      "priority_score": 105
     },
     {
       "problem_id": "mo-352457",
       "title": "Good reduction of finite etale covers of abelian varieties",
       "outcome": "pending",
       "polarity": "disproof",
-      "created_at": "2026-12-10T14:59:40.000Z",
+      "created_at": "2026-12-10T14:59:41.056628+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243241",
       "fields": [
         "Algebraic Geometry"
@@ -282,45 +460,11 @@
       "priority_score": 123
     },
     {
-      "problem_id": "mo-509182",
-      "title": "Definition of a dual pairing of Hopf *-algebras",
-      "outcome": "pending",
-      "polarity": "proof",
-      "created_at": "2026-12-10T14:59:40.000Z",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243257",
-      "fields": [
-        "General Algebra"
-      ],
-      "difficulty": 55,
-      "module": "OMAStatements.S_mo_509182",
-      "proofFile": "proofs/mo-509182.lean",
-      "lean_preview": "theorem main : ∀ (A B : Type) [AddCommGroup A] [Module ℂ A] [StarAddMonoid A] [StarModule ℂ A]\n    [Ring B] [HopfAlgebra ℂ B] [StarRing B] [StarModule ℂ B],\n    (∀ b : B, comul (R := ℂ) (star b) = star (comul (R := ℂ) b)) →\n    (∀ b : B, counit (R := ℂ) (star b) = star (counit (R := ℂ) b)) →\n    ∀ (",
-      "open_steps_remaining": [],
-      "domains": [
-        "algebra_complexity_coding_info"
-      ],
-      "matched_keywords": [
-        "group",
-        "monoid",
-        "ring"
-      ],
-      "matched_repos": [
-        "drg-ceiling-breakers-twisted-grassmann-ricci",
-        "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
-        "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
-        "jrs-antidistinguishability-all-n",
-        "all-h-additive-bases-subordinator",
-        "erdos-128-one-fortieth"
-      ],
-      "top_repo_score": 9,
-      "priority_score": 105
-    },
-    {
       "problem_id": "mo-352985",
       "title": "Is the rectifiability of currents independent of the choice of Riemannian metric?",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-10T14:59:39.000Z",
+      "created_at": "2026-12-10T14:59:40.580549+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243244",
       "fields": [
         "Uncategorised"
@@ -352,7 +496,7 @@
       "title": "Stability by flat base change of certain properties",
       "outcome": "pending",
       "polarity": "proof",
-      "created_at": "2026-12-10T14:59:38.000Z",
+      "created_at": "2026-12-10T14:59:39.23734+00:00",
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243240",
       "fields": [
         "Algebraic Geometry",

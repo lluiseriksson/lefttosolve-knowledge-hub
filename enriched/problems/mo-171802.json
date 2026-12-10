@@ -1,0 +1,36 @@
+{
+  "id": "mo-171802",
+  "title": "Denseness of finite rank operators in $\\mathcal{B}(X,Y)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/171802",
+  "module": "OMAStatements.S_mo_171802",
+  "file": "statements/mo-171802.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-171802.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ and $Y$ be Banach spaces and let $\\mathcal{B}(X,Y)$ be the space of bounded linear operators from $X$ to $Y$. As noted in the answers to a question on\n\nhttps://math.stackexchange.com/questions/535645/weak-operator-topology-and-finite-rank-operators\n\nthe finite rank operators lie dense in $\\mathcal{B}(X,Y)$ with respect to the strong operator topology (SOT-topology). I would like to know under which assumptions on the Banach spaces $X$ and $Y$ one can approximate an arbitrary $T\\in\\mathcal{B}(X,Y)$ in the SOT-topology by a norm-bounded sequence of finite rank operators.\n\nIt seems to me that the proof of denseness of the finite rank operators cited above does not yield approximation by norm-bounded sequences. I can obtain the required approximation under the assumption that $X$ is separable and that either $X$ or $Y$ has the bounded approximation property. However, these assumptions yield a stronger statement, namely that one can approximate a general $T\\in\\mathcal{B}(X,Y)$ by a norm-bounded sequence of finite-rank operators in the topology of uniform convergence on compact subsets of $X$. This clearly implies SOT-convergence, but it might be a strictly stronger statement …",
+  "lean": "theorem main :\n    (∀ (𝕜 : Type u) [NontriviallyNormedField 𝕜] [SeparableSpace 𝕜]\n      (X : Type v) (Y : Type w) [NormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X]\n      [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] [CompleteSpace Y],\n      (∀ (A : ℕ → X →L[𝕜] Y) (T : X →L[𝕜] Y),\n        (∀ x, Tendsto (fun n ↦ A n x) atTop (𝓝 (T x))) ↔\n          (∃ C : ℝ, ∀ n, ‖A n‖ ≤ C) ∧\n            ∀ K : Set X, IsCompact K → TendstoUniformlyOn (fun n x ↦ A n x) T atTop K) ∧\n      (BoundedApproximation 𝕜 Y →\n        ∀ T : X →L[𝕜] Y, Approximable T ↔ IsSeparable (Set.range T))) ∧\n    (∀ (𝕜 : Type u) [NontriviallyNormedField 𝕜] [SeparableSpace 𝕜]\n      (E : Type v) [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E],\n      ((∀ (F : Type v) [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F],\n        ∀ T : E →L[𝕜] F, Approximable T) ↔ SeparableSpace E ∧ BoundedApproximation 𝕜 E) ∧\n      ((∀ (F : Type v) [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F],\n        ∀ T : F →L[𝕜] E, Approximable T) ↔ SeparableSpace E ∧ BoundedApproximation 𝕜 E)) ∧\n    (¬ SeparableSpace (lp (fun _ : ℝ ↦ ℝ) 1) ∧\n      ∀ T : lp (fun _ : ℝ ↦ ℝ) 1 →L[ℝ] lp (fun _ : ℕ ↦ ℝ) 1, Approximable T)",
+  "solution": {
+    "problem_id": "mo-171802",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243335",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T15:07:45.153032+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:23:39Z"
+}
