@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 566,
-  "last_cycle_utc": "2026-12-10T04:25:17Z",
-  "last_total_solved": 54054,
+  "cycles_run": 567,
+  "last_cycle_utc": "2026-12-10T04:36:44Z",
+  "last_total_solved": 54061,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 18537,
+    "pending": 18538,
     "misstated": 1927,
     "known": 8638,
     "warmup": 82,
-    "step": 21777
+    "step": 21783
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -3762,6 +3762,8 @@
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2",
+    "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H1",
+    "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R1.H1.R1.H1",
@@ -5021,6 +5023,7 @@
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R2.H2.R2.H2.R1.H3.R1.H1",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R2.H2.R2.H2.R1.H3.R1.H2",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R2.H2.R2.H2.R1.H3.R1.H3.R1.H3",
+    "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R2.H3.R1.H2.R1.H3",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R2.H4.R1.H2.R1.H2.R3.H2",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R2.H4.R1.H2.R1.H3.R3.H2",
     "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H3.R1.H3.R1.H1.R3.H2.R1.H1.R1.H1.R1.H1",
@@ -53389,6 +53392,7 @@
     "oeis-a392136",
     "oeis-a392155.R1.H1",
     "oeis-a392197",
+    "oeis-a392200",
     "oeis-a392208",
     "oeis-a392211",
     "oeis-a392338",
@@ -53999,6 +54003,7 @@
     "opg-frankls-union-closed-sets-conjecture.R1.H2.R1.H2.R1.H1.R1.H1",
     "opg-frankls-union-closed-sets-conjecture.R1.H2.R1.H2.R1.H2.R1.H1",
     "opg-funcolidal-products-inside-an-inward-reloid",
+    "opg-gaos-theorem-for-nonabelian-groups.R1.H2",
     "opg-general-position-subsets",
     "opg-general-position-subsets.R1.H1",
     "opg-general-position-subsets.R1.H2",
@@ -54568,21 +54573,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R2.H3"
   ],
   "cycle_history": [
-    {
-      "cycle": 467,
-      "utc": "2026-12-08T09:13:53Z",
-      "total_solved": 50352,
-      "new_absorbed": 33,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 16767,
-        "misstated": 1927,
-        "known": 8495,
-        "warmup": 82,
-        "step": 19988
-      }
-    },
     {
       "cycle": 468,
       "utc": "2026-12-08T09:28:40Z",
@@ -56066,6 +56056,21 @@
         "known": 8638,
         "warmup": 82,
         "step": 21777
+      }
+    },
+    {
+      "cycle": 567,
+      "utc": "2026-12-10T04:36:44Z",
+      "total_solved": 54061,
+      "new_absorbed": 5,
+      "enriched_now": 20,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 18538,
+        "misstated": 1927,
+        "known": 8638,
+        "warmup": 82,
+        "step": 21783
       }
     }
   ]

@@ -1,0 +1,36 @@
+{
+  "id": "mo-326228",
+  "title": "Gram-Schmidt map as a Riemannian submersion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/326228",
+  "module": "OMAStatements.S_mo_326228",
+  "file": "statements/mo-326228.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326228.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We equip $\\mathrm{GL}(n,\\mathbb{R})$ and $\\mathrm{O}(n)$ with their left-invariant metrics, whose restrictions to the corresponding neutral elements is the standard inner product $\\mathrm{Trace}(AB^{\\mathrm{tr}})$ of $M_n(\\mathbb{R})$.\n\nLet $f:\\mathrm{GL}(n,\\mathbb{R})\\to \\mathrm{O}(n)$ be the Gram-Schmidt map. This map is uniquely defined via Gram-schmidt process which is applied to the columns of a matrix.\n\n Is $f$ a Riemannian submersion with respect to these Riemannian structures? If the answer is negative, can we change the Riemannian metrics of these spaces (not necessarily invariant under group operations) to have $f$ as a Riemannian submersion?",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n →\n    ¬ IsoOnHorizontal (n := n) gl ∧\n    ∀ h : (Fin n → Fin n → ℝ) → (Fin n → Fin n → ℝ) → (Fin n → Fin n → ℝ) → ℝ,\n      (∀ Q V : Fin n → Fin n → ℝ, (Matrix.of Q).transpose * Matrix.of Q = 1 →\n        (Matrix.of Q).transpose * Matrix.of V + (Matrix.of V).transpose * Matrix.of Q = 0 → V ≠ 0 →\n        0 < h Q V V) →\n      ¬ IsoOnHorizontal h",
+  "solution": {
+    "problem_id": "mo-326228",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237738",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:34:18.346282+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:36:05Z"
+}

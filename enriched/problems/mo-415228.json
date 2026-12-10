@@ -1,0 +1,36 @@
+{
+  "id": "mo-415228",
+  "title": "Set-theoretic hierarchy using the uniqueness quantification",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/415228",
+  "module": "OMAStatements.S_mo_415228",
+  "file": "statements/mo-415228.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415228.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Has an equivalent of the set-theoretic hierarchies (arithmetical, hyperarithmetical, Levy etc.) that uses the uniqueness quantification, $\\exists !$ (and its dual, $\\neg\\exists!\\neg$) been studied somewhere? That is a hierarchy such that $\\exists! x \\, \\phi(x)$ is $\\widetilde\\Sigma_{n+1}$ when $\\phi$ is $\\widetilde\\Pi_n$ and $\\neg\\exists!x \\, \\neg\\phi(x)$ is $\\widetilde\\Pi_{n+1}$ when $\\phi$ is $\\widetilde\\Sigma_{n}$.\n\nThe uniqueness quantification would be defined as $\\exists !x \\varphi(x) := \\exists x \\varphi(x) \\wedge \\forall y (\\varphi(y) \\rightarrow y=x)$. So we can establish, for example in the Levy hierarchy, that $\\widetilde\\Sigma_{n} \\subseteq \\Delta_{n+1}$. From there we obtain that $\\Delta_n \\subseteq\\widetilde\\Sigma_{n+1} \\subseteq \\Delta_{n+2}$ and a few questions arise that are non-trivial to me: Are those inequalities strict? What is a predicate in $\\Delta_{n+2} \\backslash \\widetilde\\Sigma_{n+1}$? In $\\widetilde\\Sigma_{n+1}\\backslash\\Delta_{n}$? etc.\n\nI'm interested in works with any such defined set-theoretic hierarchy or any results that show that this hierarchy is not so interesting, is somehow equivalent to the classical hierarchies etc. I'm also interested in …",
+  "lean": "theorem main :\n    (∀ P : ℕ → Prop, (∃ x, P x) ↔ ∃! x, P x ∧ ∀ y < x, ¬ P y) ∧\n    (∃ φ : Fin 2 → Fin 2 → Prop, (∃! x, ∃! y, φ x y) ∧ ¬ ∃! q : Fin 2 × Fin 2, φ q.1 q.2) ∧\n    (∃ φ : Fin 3 → Fin 3 → Prop, (∃! x, ∃! y, φ x y) ∧ ¬ ∃! y, ∃! x, φ x y)",
+  "solution": {
+    "problem_id": "mo-415228",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/38415#proofs/mo-415228.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T23:37:21.152003+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:35:49Z"
+}

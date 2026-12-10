@@ -1,0 +1,36 @@
+{
+  "id": "mo-118847",
+  "title": "well-posedness of the transport equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/118847",
+  "module": "OMAStatements.S_mo_118847",
+  "file": "statements/mo-118847.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-118847.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked this question before on math exchange but did not have any luck with an answer. I would like to consider a simple example but get a thorough understanding of the theory behind it. I am considering the hyperbolic equation of the form $$w_t+\\frac{x}{T-t}w_x=0, x\\in[0,1]$$ and some continuous initial data $w(x,0)=w_0(x)$. I would like to claim that this is a well posed problem on $[0,T]$. One can analytically solve this equation and obtain the unique solution but I am stuck with \"continuous dependence\" on the initial data. So I did the following. Choose $L^2$ space and use energy methods for an equation of the form $w_t-a(x)w_x=0, \\; y \\in [0,1]$:\n$$\n\\frac{d||w||^2}{dt}=(w_t,w)+(w,w_t)=(a(y)w_x,w)+(w,a(x)w_x)\n$$\n$$\n=(a(x)w_x,w)-(w_x,a(x)w)-(w,a_x(x)w)+a(x)ww|^1_0\n$$\n$$\n\\leq max_{x\\in [0,1]}|a_x(x)|||w||^2+a(x)ww|^1_0\n$$\nThus, the energy estimate boils down to the bound of $a_x$ provided boundary conditions are bounded. In my case $a(x)=-\\frac{x}{T-t}$ and $a_x=\\frac{1}{T-t}$. Thus, I can't show that inequality for any $t$ only for $t\\in [0,T-\\epsilon]$. However, I do know the solution at $t=T$ being $u(x,T)=u_0(0,0)$ and it is constant so the $L^2$ norm is perfectly bounded. …",
+  "lean": "theorem main :\n    ∀ T : ℝ, 0 < T →\n      (∀ (w₀ : ℝ → ℝ) (w : ℝ → ℝ → ℝ), IsClassicalSolution T w₀ w →\n        ∀ t ∈ Set.Ico 0 T, L2sq (fun x => w x t) ≤ T / (T - t) * L2sq w₀) ∧\n      (∀ t ∈ Set.Ico 0 T, ∀ c < T / (T - t), ∃ (w₀ : ℝ → ℝ) (w : ℝ → ℝ → ℝ),\n        IsClassicalSolution T w₀ w ∧ c * L2sq w₀ < L2sq (fun x => w x t)) ∧\n      ¬ ∃ C : ℝ, ∀ (w₀ : ℝ → ℝ) (w : ℝ → ℝ → ℝ), IsClassicalSolution T w₀ w →\n        ∀ t ∈ Set.Icc 0 T, L2sq (fun x => w x t) ≤ C * L2sq w₀",
+  "solution": {
+    "problem_id": "mo-118847",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237653",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:19:46.588372+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:36:06Z"
+}

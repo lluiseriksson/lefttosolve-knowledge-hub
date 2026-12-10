@@ -1,0 +1,36 @@
+{
+  "id": "mo-359147",
+  "title": "Is there a classification of higher-degree generalisations of confocal conic sections?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/359147",
+  "module": "OMAStatements.S_mo_359147",
+  "file": "statements/mo-359147.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-359147.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The 1-parameter families of ellipses and hyperbolas with a given pair of points in the plane as their foci yield “orthogonal double-foliations” of the plane. That is, once the foci are specified, any point in the plane lies on both a unique ellipse and a unique hyperbola, which are orthogonal at the point of intersection. For a given choice of foci, the family is described by a single polynomial equation in three variables:\n\n$$P(x,y,a)=0$$\n\nwhere $a$ is the semi-major axis of the conic. When $a$ is greater than half the distance between the foci, the curve is an ellipse, and when it is less, the curve is a hyperbola.\n\nAlong with the limiting case of families of parabolas with a given focus and axis of symmetry, there do not seem to be any other 1-parameter families of degree-2 curves with all of the same properties:\n\n• They are defined by a single polynomial equation in the coordinates and a single parameter.\n\n• They foliate the plane twice, with the two foliations arising from different domains for the parameter.\n\n• The two kinds of curve are orthogonal at the point of intersection.\n\nBut there must surely be families of curves like this of higher degree.\n\nI’d be grateful for any …",
+  "lean": "theorem main :\n    ∀ n : ℕ, ∃ P : MvPolynomial (Fin 3) ℝ,\n      (∀ p : ℝ × ℝ,\n        (∃! s : ℝ, 0 < s ∧ P.eval ![p.1, p.2, s] = 0) ∧\n        (∃! t : ℝ, t < 0 ∧ P.eval ![p.1, p.2, t] = 0)) ∧\n      (∀ p : ℝ × ℝ, ∀ s t : ℝ, 0 < s → t < 0 →\n        P.eval ![p.1, p.2, s] = 0 → P.eval ![p.1, p.2, t] = 0 →\n        ∃ (f g : ℝ × ℝ → ℝ) (A B C D : ℝ),\n          ContDiff ℝ ⊤ f ∧ ContDiff ℝ ⊤ g ∧\n          (∀ᶠ q in nhds p,\n            (P.eval ![q.1, q.2, s] = 0 ↔ f q = f p) ∧\n            (P.eval ![q.1, q.2, t] = 0 ↔ g q = g p)) ∧\n          HasFDerivAt f (A • ContinuousLinearMap.fst ℝ ℝ ℝ +\n            B • ContinuousLinearMap.snd ℝ ℝ ℝ) p ∧\n          HasFDerivAt g (C • ContinuousLinearMap.fst ℝ ℝ ℝ +\n            D • ContinuousLinearMap.snd ℝ ℝ ℝ) p ∧\n          0 < A^2 + B^2 ∧ 0 < C^2 + D^2 ∧ A*C + B*D = 0) ∧\n      (∀ y x : ℝ, P.eval ![x, y, 1] = 0 ↔ x = -y ^ (n + 3))",
+  "solution": {
+    "problem_id": "mo-359147",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237825",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:34:18.746549+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:35:59Z"
+}

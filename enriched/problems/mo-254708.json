@@ -1,0 +1,36 @@
+{
+  "id": "mo-254708",
+  "title": "Amalagamation of a sequence of closed immersions of schemes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/254708",
+  "module": "OMAStatements.S_mo_254708",
+  "file": "statements/mo-254708.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-254708.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X_n)_{n \\geq 0}$ be a family of schemes. Let $$X_0 \\to X_1 \\to X_2 \\to \\dotsc$$ be a sequence of closed immersions (which therefore gives rise to an ind-scheme). Under which (necessarly and/or sufficient) conditions is there a scheme $S$ and a family of closed immersions $X_n \\to S$ such that\n\n$\\hspace{13em}\\begin{array}{ccc} X_n\\!\\!\\!\\!\\!\\! && \\longrightarrow && \\!\\!\\!\\!\\!\\!\\!\\!X_{n+1} \\\\ & \\searrow && \\swarrow &\\\\ &&S &&\\end{array}$\n\ncommutes? This is not always satisfied (see the comments).",
+  "lean": "theorem main : ∀ (X : ℕ → Scheme.{u}) (f : ∀ n, X n ⟶ X (n + 1)),\n    (∀ n, IsClosedImmersion (f n)) →\n    ((∃ (S : Scheme.{u}) (i : ∀ n, X n ⟶ S), IsAffine S ∧ (∀ n, IsClosedImmersion (i n)) ∧\n        ∀ n, f n ≫ i (n + 1) = i n) ↔\n      ∀ n, IsAffine (X n))",
+  "solution": {
+    "problem_id": "mo-254708",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237744",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:34:20.336936+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:35:53Z"
+}

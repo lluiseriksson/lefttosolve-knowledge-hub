@@ -1,0 +1,37 @@
+{
+  "id": "mo-118260",
+  "title": "Do regular noetherian schemes of dimension one only have finitely many etale covers of bounded degree",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/118260",
+  "module": "OMAStatements.S_mo_118260",
+  "file": "statements/mo-118260.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-118260.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a regular noetherian scheme of dimension one. Let $d$ be an integer.\n\nQuestion. Are there only finitely many finite etale morphisms $Y\\to X$ of degree $d$?\n\nI want to exclude finite etale morphisms obtained from the base field (if there is any), i.e., if $X$ is of finite type over a field $k$, I don't want to consider the finite etale covers $X_K\\to X$ obtained from finite separable field extensions $k\\subset K$.\n\nEven if we exclude these finite etale covers, the answer is negative when $X=\\mathbf{A}^1_{\\mathbf F_p}$. \n\nThen again, the answer is positive if $X$ is\n\n• an open subscheme of Spec $O_K$, with $O_K$ the ring of integers of a number field;\n\n• a (not necesarily compact) algebraic curve over an algebraically closed field of characteristic zero.\n\n• An algebraic curve over a field $k$ of characteristic zero (if we exclude the finite etale covers coming from finite extensions $k\\subset K$).\n\nIn general the answer is negative as shown above. Which condition on $X$ can we impose to obtain a positive answer.\n\nI was thinking about $X$ has to be of characteristic zero. Does this suffice?",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k] [IsAlgClosed k] [CharZero k],\n      IsDiscreteValuationRing (LocalRingAtZero k) ∧\n      (∀ a : k, Algebra.Etale (LocalRingAtZero k) (Cover a) ∧\n        Module.Free (LocalRingAtZero k) (Cover a) ∧\n        Module.finrank (LocalRingAtZero k) (Cover a) = 2) ∧\n      (∀ a b : k, a ≠ b → IsEmpty (Cover a ≃ₐ[LocalRingAtZero k] Cover b))",
+  "solution": {
+    "problem_id": "mo-118260",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237654",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:19:46.441431+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:36:08Z"
+}

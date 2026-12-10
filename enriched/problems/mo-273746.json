@@ -1,0 +1,37 @@
+{
+  "id": "mo-273746",
+  "title": "Exponential contraction for the projection on horospheres",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/273746",
+  "module": "OMAStatements.S_mo_273746",
+  "file": "statements/mo-273746.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-273746.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A few years ago, Roberto Frigerio asked for a reference for a geometric property of horospheres (Reference for the geometry of horospheres), namely exponential decay of the projection onto a horosphere.\n\nMy question is: does a similar exponential decay still holds in a Gromov hyperbolic space ?\n\nThe precise statement would be something like:\nLet X be a $\\delta$-hyperbolic space, $B$ a horoball and $H$ the corresponding horosphere. Assume that nearest point projection on $H$ is well defined and denote by $\\pi$ this projection.\n\nThere exists $\\alpha>0$ such that the following holds.\nAssume that $\\gamma$ is a path in $X\\setminus B$ such that $d(\\gamma(t),H)\\geq k>0$ for some $\\alpha$ and for every $t$.\nThen, $l(\\pi \\circ \\gamma)\\leq e^{-\\alpha k}l(\\gamma)$, where $l$ is the length of a path.\n\nIs there a reference for such a statement or something similar?\n\nEDIT: Maybe the assumption that nearest point projection is too restrictive. A slightly weaker (but more general) statement would be:\n\nWithout assuming nearest point projection is well-defined but with the same notations, there exists $\\alpha>0$ such that the following holds.\nLet $x,y\\in X$ be such that there exists a path $\\gamma$ …",
+  "lean": "theorem main : (¬ ∀ (X : Type) [MetricSpace X], ExpContraction X) ∧\n    (¬ ∀ (X : Type) [MetricSpace X], ExpDivergence X)",
+  "solution": {
+    "problem_id": "mo-273746",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237774",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:34:19.965745+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:35:55Z"
+}

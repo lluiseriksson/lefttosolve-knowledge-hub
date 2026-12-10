@@ -1,0 +1,37 @@
+{
+  "id": "mo-463165",
+  "title": "Group homology of $\\mathrm{GL}_2(\\mathbb{R})$ with real coefficients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/463165",
+  "module": "OMAStatements.S_mo_463165",
+  "file": "statements/mo-463165.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463165.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is known about the group homology of $\\mathrm{GL}_2(\\mathbb{R})$ with real coefficients and what are strategies to compute it (or at least some groups for low degrees)? Here I want to consider the general linear group with the discrete topology.\n\nThere seems to be a lot of research on at first glance more complicated situations (i.e. non-field coefficients and replacing $\\mathbb{R}$ by finite fields or more complicated rings), so I was wondering what was known about this seemingly simpler case.",
+  "lean": "theorem main :\n    commutator (GL (Fin 2) ℝ) = (Matrix.GeneralLinearGroup.det : GL (Fin 2) ℝ →* ℝˣ).ker ∧\n    Nonempty (groupHomology.H1 (Rep.trivial ℝ (GL (Fin 2) ℝ) ℝ) ≃+ TensorProduct ℤ ℝ ℝ)",
+  "solution": {
+    "problem_id": "mo-463165",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237657",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:19:43.805102+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T04:36:11Z"
+}
