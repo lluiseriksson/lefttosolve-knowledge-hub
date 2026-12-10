@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-10T10:16:40Z",
-  "cycle": 73,
+  "updated_utc": "2026-12-10T10:59:27Z",
+  "cycle": 74,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,38 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2463,
-        "projects": 1840
+        "results": 2464,
+        "projects": 1841
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000030",
+          "title": "An Unconditional Spread-Bounded Gap-Embedding Barrier for Disjointness",
+          "arxiv_cats": [
+            "cs.CC",
+            "math.CO"
+          ],
+          "repository": "jquesnelle/post-seth-attention-spread-barrier-lean",
+          "trust": "high",
+          "published_at": "2026-12-10T10:26:43Z",
+          "abstract": "Unconditional lower bound for spread-bounded gap embeddings of Set Disjointness DISJ_{4m} with no Euclidean norm bounds on query/key vectors and no bounds on thresholds. Proves with explicit absolute constant c = 1/160 that every (4m, p, d, Delta, W) spread-bounded gap embedding ",
+          "theorem_names": [
+            "PostSethAttentionSpreadBarrier.spread_bounded_gap_embedding_barrier"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "blaschke-surgery-half-barrier",
+            "jsp-000853-set-mappings",
+            "affine-subspace-coprime-barrier",
+            "affine-subspace-odd-half-barrier",
+            "boyle-handelman-niep-spectral-barriers",
+            "covering-spectral-gap-dichotomy"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 56
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-10-000029",
@@ -112,8 +140,8 @@
             "cartier-laurent-residue-certificates-v2",
             "conway-golay-srg-complement-quantum-antidistinguishability",
             "discrete-integral-hardy-carleman-hilbert-opial-geometry",
-            "respaldo-riemann-prime-resolvent",
-            "affine-subspace-exact-q8"
+            "affine-subspace-exact-q8",
+            "all-r-bollobas-nikiforov-mehler"
           ],
           "top_repo_score": 10,
           "priority_score": 80
@@ -151,11 +179,11 @@
           ],
           "matched_repos": [
             "recht-re-upper-threshold-m6-bargmann-galois-fourier",
+            "rate-inheritance-principle-v2",
             "erdos36-fiber-box-sdp-038058",
             "quantum-k-sudakov-fernique-exact-constant",
             "all-r-lorentz-kkt-hamming-turan",
-            "jrs-antidistinguishability-all-n",
-            "jsp-000853-set-mappings"
+            "jacobi-beta-exact-log-sobolev"
           ],
           "top_repo_score": 12,
           "priority_score": 110
@@ -195,8 +223,8 @@
             "erdos-222-two-squares-gap-barriers",
             "exact-eigenvalue-localization-spread-polynomial-root-geometry",
             "extremal-polynomial-approximation-geometry",
-            "coding-discrete-information-geometry",
-            "d4-ym-balaban-b2-fluctuation-gap-and-scale-matched-glueball-qmc"
+            "d4-ym-balaban-b2-fluctuation-gap-and-scale-matched-glueball-qmc",
+            "global-ratio-monotonicity-von-mises-v2"
           ],
           "top_repo_score": 15,
           "priority_score": 110
@@ -349,10 +377,10 @@
           "matched_repos": [
             "recht-re-upper-threshold-m6-bargmann-galois-fourier",
             "linear-arboricity-forest-barriers",
+            "blaschke-chebyshev-boolean-bounds",
             "erdos-128-one-fortieth",
             "hypercube-w4-single-edge-q5",
-            "all-r-lorentz-kkt-hamming-turan",
-            "erdos-222-two-squares-gap-barriers"
+            "all-r-bollobas-nikiforov-mehler"
           ],
           "top_repo_score": 12,
           "priority_score": 95
@@ -424,12 +452,12 @@
             "spectral"
           ],
           "matched_repos": [
-            "coding-theory-delsarte-ml-geometry",
             "jsp-000419-random-poly-max",
-            "coding-discrete-information-geometry",
+            "exact-disk-markov-grotzsch-bounds",
             "extremal-polynomial-approximation-geometry",
             "iterated-sum-product-dimension-v2",
-            "nonppt-global-closure-sl3-rank2-prime3-quintic-qft-prime11"
+            "nonppt-global-closure-sl3-rank2-prime3-quintic-qft-prime11",
+            "positive-grassmannian-plucker-chasm"
           ],
           "top_repo_score": 8,
           "priority_score": 89
@@ -455,12 +483,12 @@
             "graph"
           ],
           "matched_repos": [
+            "entropic-ricci-complete-graph-potts",
             "holroyd-talbot-intersecting-barriers",
             "ym-d4-all-lengths-zero-straddling-osrp",
             "erdos-36-minimum-overlap",
             "hypercube-edge-khitting-q3-hierarchy",
-            "psd-graph-positivity-clifford-chasm",
-            "spectral-graph-extremal-geometry"
+            "psd-graph-positivity-clifford-chasm"
           ],
           "top_repo_score": 12,
           "priority_score": 80
@@ -520,11 +548,11 @@
           ],
           "matched_repos": [
             "lovasz-theta-triangle-free-thresholds",
+            "ym-entropic-ricci-cycles-exact-order",
             "hypercube-generalized-turan-q4",
             "turan-parity-cone",
-            "positive-grassmannian-plucker-chasm",
-            "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
-            "reflection-positivity-forgotten-order-v2"
+            "higher-order-self-convolution-bh-sets",
+            "positive-grassmannian-plucker-chasm"
           ],
           "top_repo_score": 8,
           "priority_score": 74
@@ -598,10 +626,10 @@
           "matched_repos": [
             "holroyd-talbot-intersecting-barriers",
             "birkhoff-permanental-star-barriers",
+            "entropic-ricci-complete-graph-potts",
             "jrs-antidistinguishability-all-n",
-            "all-r-lorentz-kkt-hamming-turan",
-            "d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc",
-            "erdos86-c4-full-q4"
+            "all-r-bollobas-nikiforov-mehler",
+            "all-r-lorentz-kkt-hamming-turan"
           ],
           "top_repo_score": 12,
           "priority_score": 65
@@ -636,8 +664,8 @@
             "quantum-k-polynomial-confinement",
             "antidistinguishability-asymptotic-law",
             "exact-eigenvalue-localization-spread-polynomial-root-geometry",
-            "stochastic-martingale-markov-geometry",
-            "complex-polynomial-szego-mahler-geometry"
+            "erdos-222-two-squares-gap-barriers",
+            "plucker-grassmannian-exterior-square-two-qubit-magic"
           ],
           "top_repo_score": 8,
           "priority_score": 89
@@ -755,7 +783,7 @@
             "erdos-36-minimum-overlap",
             "grid-nogo-combinatorial-certificates-v2",
             "lovasz-theta-triangle-free-thresholds",
-            "spectral-graph-extremal-geometry"
+            "all-r-lorentz-kkt-hamming-turan"
           ],
           "top_repo_score": 13,
           "priority_score": 80
@@ -870,7 +898,7 @@
             "direct-sum-spectral-fanout-memory-v2",
             "affine-subspace-even-quadratic",
             "hypercube-birkhoff-gap-v3",
-            "erdos-1033-triangle-degree-sum"
+            "entropic-ricci-complete-graph-potts"
           ],
           "top_repo_score": 16,
           "priority_score": 110
@@ -903,12 +931,12 @@
             "np"
           ],
           "matched_repos": [
+            "blaschke-chebyshev-boolean-bounds",
             "turan-parity-cone",
             "affine-subspace-even-quadratic",
+            "chebyshev-block-sensitivity-bounds",
             "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-128-one-fortieth",
-            "erdos-128-sparse-halves",
-            "jsp-000656-list-chromatic-random"
+            "erdos-128-one-fortieth"
           ],
           "top_repo_score": 10,
           "priority_score": 95
@@ -940,11 +968,11 @@
           ],
           "matched_repos": [
             "iterated-sum-product-dimension-v2",
+            "matmul-3x2xm-rank-barriers",
             "permanent-determinant-tensor-rank-chasm",
             "one-amos-three-sites-v2",
             "d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix",
-            "c89c-ramsey-k6-bilinear-refinement",
-            "direct-sum-spectral-fanout-memory-v2"
+            "c89c-ramsey-k6-bilinear-refinement"
           ],
           "top_repo_score": 17,
           "priority_score": 95
@@ -1116,7 +1144,7 @@
             "ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4",
             "ym-d4-all-lengths-zero-straddling-osrp",
             "ym-su2-exact-single-trace-bootstrap",
-            "all-r-lorentz-kkt-hamming-turan"
+            "all-r-bollobas-nikiforov-mehler"
           ],
           "top_repo_score": 9,
           "priority_score": 62
@@ -1148,7 +1176,7 @@
             "erdos-170-autocorrelation",
             "iterated-sum-product-dimension-v2",
             "reed-muller-diagonal-nullity-golay",
-            "turan-power-sum-c42"
+            "all-h-additive-bases-subordinator"
           ],
           "top_repo_score": 8,
           "priority_score": 74
@@ -1387,8 +1415,8 @@
             "hypercube-vertex-q3",
             "hypercube-vertex-turan-q5",
             "hypercube-w4-single-edge-q5",
-            "spectral-graph-extremal-geometry",
             "biased-graph-lorentzian-wall-chasm",
+            "entropic-ricci-complete-graph-potts",
             "graph-operator-snf-duality-v2"
           ],
           "top_repo_score": 8,
@@ -1456,50 +1484,14 @@
             "trace"
           ],
           "matched_repos": [
-            "spectral-graph-extremal-geometry",
             "orth-matrix-rep-phase-transition",
             "erdos-142-ap-free-behrend-barriers",
             "biased-graph-lorentzian-wall-chasm",
             "erdos-1033-triangle-degree-sum",
-            "erdos-128-sparse-halves"
+            "erdos-128-sparse-halves",
+            "erdos-lovasz-tihany-4-4-alpha-3-lean4"
           ],
-          "top_repo_score": 13,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000058",
-          "title": "Proof of Erdős Problem 911 (Size Ramsey Numbers at High Average Degree)",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-09T21:42:27Z",
-          "abstract": "Formal Lean 4 proof of Erdős Problem 911 (`Erdos911.erdos_911` in google-deepmind/formal-conjectures). Proves there exists f(x) with f(x)/x -> infinity and C_0 such that every finite graph G on n > 0 vertices with e(G) >= C*n (C >= C_0) satisfies r_hat(G) > f(C) * e(G), via polyn",
-          "theorem_names": [
-            "Erdos911.erdos_911"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "graph",
-            "polynomial",
-            "ramsey"
-          ],
-          "matched_repos": [
-            "erdos-911-size-ramsey-barriers",
-            "erdos-1033-triangle-degree-sum",
-            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
-            "erdos-lovasz-tihany-4-5-alpha-3-lean4",
-            "erdos-101-four-collinear-barriers",
-            "erdos-1056-factorial-block-products"
-          ],
-          "top_repo_score": 19,
+          "top_repo_score": 12,
           "priority_score": 95
         }
       ]
@@ -3786,6 +3778,21 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "85d07e565c",
+          "date": "2026-12-10T05:07:27",
+          "message": "feat(WrittenOnTheWallII): add 10 2-domination conjectures (8 open, 392b solved, 401a refuted) (#9281)"
+        },
+        {
+          "sha": "7ae8f49b35",
+          "date": "2026-12-10T05:07:22",
+          "message": "feat(WrittenOnTheWallII): add conjectures 137, 190, 298 (open) and 208 (solved) (#9789)"
+        },
+        {
+          "sha": "3228a27528",
+          "date": "2026-12-10T05:06:34",
+          "message": "feat: add Kannan–Lovász–Simonovits inequality for locally Lipschitz tests (#7712)"
+        },
+        {
           "sha": "d83ce1c2a3",
           "date": "2026-12-10T05:04:42",
           "message": "feat(WrittenOnTheWallII): add disproved conjecture 255 with variants (#8344)"
@@ -3809,21 +3816,6 @@
           "sha": "ea7ae65568",
           "date": "2026-12-10T04:59:27",
           "message": "feat(ErdosProblems/21): add `f 3 = 6` variant and link Palomar proof (#9820)"
-        },
-        {
-          "sha": "885a95f998",
-          "date": "2026-12-10T04:59:23",
-          "message": "feat(ErdosProblems/1063): add solved lower bound variants with Lean proof links (#7552)"
-        },
-        {
-          "sha": "1395422585",
-          "date": "2026-12-10T04:59:01",
-          "message": "feat(ErdosProblems/687, 970): record the (log)^(1/8) bounds with a Palomar proof (#9283)"
-        },
-        {
-          "sha": "685c22802e",
-          "date": "2026-12-10T04:55:57",
-          "message": "feat(ErdosProblems/696): link Palomar proof for erdos_696 (#9301)"
         }
       ]
     }
