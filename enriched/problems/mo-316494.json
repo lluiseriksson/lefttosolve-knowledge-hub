@@ -1,0 +1,37 @@
+{
+  "id": "mo-316494",
+  "title": "Diagonal is representable then composition is representable",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/316494",
+  "module": "OMAStatements.S_mo_316494",
+  "file": "statements/mo-316494.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-316494.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{X}$ be a stack over $S$ i.e., a stack over category of schemes over $S$ (which we denote by $Sch/S$) which comes with a functor $\\mathcal{X}\\rightarrow Sch/S$. Consider the diagonal map of stacks $\\mathcal{X}\\rightarrow \\mathcal{X}\\times_{S}\\mathcal{X}$. It is known that, if this diagonal map is representable, then, for any object $X$ of $Sch/S$ i.e., an $S$-scheme, any map of stacks $X\\rightarrow \\mathcal{X}$ is representable. The category of $Sch/S$ is not special here. \n\nLet $\\mathcal{X}$ be a stack over $\\mathcal{Y}$ (which comes with a functor $\\mathcal{X}\\rightarrow \\mathcal{Y}$). Suppose that the diagonal map $\\mathcal{X}\\rightarrow \\mathcal{X}\\times_{\\mathcal{Y}}\\mathcal{X}$ is representable. Then, for any object $Y$ of $\\mathcal{Y}$, any map of stacks $Y\\rightarrow \\mathcal{X}$ is representable. \n\nLet us fix $\\mathcal{Y}$ to be the category of Manifolds, denoted by $\\text{Man}$. Let us go one step higher (or some type of relative notation). Suppose we have two stacks over $\\text{Man}$. Let $\\mathcal{D}\\rightarrow \\text{Man}$ and $\\mathcal{C}\\rightarrow \\text{Man}$ be two stacks. We are also given a map of stacks $F:\\mathcal{D}\\rightarrow \\mathcal{C}$.\n\nI …",
+  "lean": "theorem main :\n    Representable.{t,u,0,0} p ∧\n    IsPullback.{t,0,0,0,0} F F (P := line) ContMDiffMap.id ContMDiffMap.id ∧\n    Representable.{t,u,0,0} (ContMDiffMap.id : Hom line line) ∧\n    ¬ HasPullback.{0,u,0,0,0} (F.comp p) q",
+  "solution": {
+    "problem_id": "mo-316494",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241880",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T11:35:34.885382+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:47:14Z"
+}

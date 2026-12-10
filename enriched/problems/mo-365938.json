@@ -1,0 +1,36 @@
+{
+  "id": "mo-365938",
+  "title": "Is the fiber product of two connected complex varieties over a connected base connected?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/365938",
+  "module": "OMAStatements.S_mo_365938",
+  "file": "statements/mo-365938.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365938.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $X,Y,Z$ are connected varieties over $\\mathbb{C}$, with morphisms $X\\rightarrow Z, Y\\rightarrow Z$, is it true that the fiber product $X\\times _Z Y$ is connected?\n\nThe statement is true for $S=Spec(\\mathbb{C})$, but I can't see it for general $S$.\n\nAny help would be appreciated.",
+  "lean": "theorem main : ¬ ∀ (X Y Z : Scheme.{0}) (sX : X ⟶ Spec (CommRingCat.of ℂ))\n    (sY : Y ⟶ Spec (CommRingCat.of ℂ)) (sZ : Z ⟶ Spec (CommRingCat.of ℂ)),\n    LocallyOfFiniteType sX → QuasiCompact sX → IsSeparated sX → IsIntegral X →\n    ConnectedSpace X →\n    LocallyOfFiniteType sY → QuasiCompact sY → IsSeparated sY → IsIntegral Y →\n    ConnectedSpace Y →\n    LocallyOfFiniteType sZ → QuasiCompact sZ → IsSeparated sZ → IsIntegral Z →\n    ConnectedSpace Z →\n    ∀ (f : X ⟶ Z) (g : Y ⟶ Z), f ≫ sZ = sX → g ≫ sZ = sY → ConnectedSpace (pullback (C := Scheme) f g)",
+  "solution": {
+    "problem_id": "mo-365938",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241878",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T11:35:35.181891+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:47:06Z"
+}

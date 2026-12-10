@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1907.00160",
+  "title": "Decomposable Branching Processes and Viral Marketing",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1907.00160",
+  "module": "OMAStatements.S_arxiv_1907_00160",
+  "file": "statements/arxiv-1907.00160.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1907.00160.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Additionally, we conjecture that the time evolution of the expected number of shares (different from the total progeny in irreducible branching processes) is given by the sum of two exponential curves corresponding to the two different classes.\n\nThe decomposable branching processes are relatively less studied objects, particularly in the continuous time framework. In this paper, we consider various variants of decomposable continuous time branching processes. As usual practice in the theory of decomposable branching processes, we group various types into irreducible classes. These irreducible classes evolve according to the well-studied nondecomposable/ irreducible branching processes. And we investigate the time evolution of the population of various classes when the process is initiated by the other class particle(s). We obtained class-wise extinction probability and the time evolution of the population in the different classes. We then studied another peculiar type of decomposable branching process where any parent at the transition epoch either produces a random number of offspring, or its type gets changed (which may or may not be regarded as new offspring produced depending on the application). Such processes arise in modeling the content propagation of competing contents in online social networks. Here also, we obtain …",
+  "lean": "theorem main : ∀ (m e : ℕ) (p : Process m e) (α : ℝ),\n    0 < α → IsPerronRate p.exclusiveGenerator α →\n    ∀ (y : ℝ → Fin m → ℝ) (z : ℝ → Fin e → ℝ), p.expectedShares y z →\n    ∃ β : ℝ, IsRate p.mixedGenerator β ∧\n      ∃ g h o : Fin m → ℝ, ∀ t ≥ 0, ∀ i,\n        y t i = g i + h i * Real.exp (α * t) + o i * Real.exp (β * t)",
+  "solution": {
+    "problem_id": "arxiv-1907.00160",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241870",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T11:35:35.082204+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:47:10Z"
+}

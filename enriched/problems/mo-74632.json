@@ -1,0 +1,37 @@
+{
+  "id": "mo-74632",
+  "title": "Computing a generating set of the kernel of a module",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/74632",
+  "module": "OMAStatements.S_mo_74632",
+  "file": "statements/mo-74632.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-74632.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Crossposted from math.stackexchange, since I'm not getting any answer and I think the question is suitable here.\n\nGiven a generating set of a $\\mathbb{Z_k}$-module $M \\subseteq {\\mathbb{Z}_k}^n$, is there an (efficient) known algorithm to compute a generating set of {$u \\in {\\mathbb{Z}_k}^n : \\forall v \\in M \\quad v \\cdot u = 0$}? It is quite simple when $k = p^i$ for a prime $p$ (since it becomes a vector space), but I have no clue what to do when $k$ is composite.",
+  "lean": "theorem main : ∀ (k m n : ℕ) (A : Matrix (Fin m) (Fin n) ℤ), 0 < k →\n    let G : Fin m → Fin n → ZMod k := fun i j => A i j\n    let M := span (ZMod k) (Set.range G)\n    let L := LinearMap.ker ((reduceVector k m).comp A.mulVecLin)\n    (∃ r : ℕ, Nonempty (Module.Basis (Fin r) ℤ L)) ∧\n    ∀ (r : ℕ) (b : Module.Basis (Fin r) ℤ L) (u : Fin n → ZMod k),\n      (∀ v ∈ M, ∑ j, v j * u j = 0) ↔\n        u ∈ span (ZMod k) (Set.range fun i => reduceVector k n (b i).val)",
+  "solution": {
+    "problem_id": "mo-74632",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241826",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:32:21.339916+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:47:20Z"
+}

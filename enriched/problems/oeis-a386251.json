@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a386251",
+  "title": "A386251: Consider the graph whose vertices are the points of the n-dimensional cubic lattice with points connected by all integer-length di",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 32,
+  "points": 24,
+  "ref": "https://oeis.org/A386251",
+  "module": "OMAStatements.S_oeis_a386251",
+  "file": "statements/oeis-a386251.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a386251.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is provable that all such walks must be even in total length. It is also provable that 3-segment closed walks are impossible for n < 6, and conjectured that a(n) for all n >= 6 are produced by 3-segment walks.",
+  "lean": "theorem main : ∀ n : ℕ, 6 ≤ n →\n    ∃ w : List (Fin n → ℤ), IsClosedWalk n w ∧ w.length = 3 ∧\n      ∀ w' : List (Fin n → ℤ), IsClosedWalk n w' → totalLen w ≤ totalLen w'",
+  "solution": {
+    "problem_id": "oeis-a386251",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241825",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-10T11:32:21.361841+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:46:52Z"
+}

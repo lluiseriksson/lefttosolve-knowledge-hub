@@ -1,0 +1,37 @@
+{
+  "id": "mo-269533",
+  "title": "Convergence of probability measures with respect to sequentially weak continuous functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/269533",
+  "module": "OMAStatements.S_mo_269533",
+  "file": "statements/mo-269533.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269533.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a separable Banach space $X$. The Borel $\\sigma$-algebra $\\mathcal{B}$ of $X$ is the same when taken with respect to the weak or strong topology. Hence, the space of probability measures over $X$ is the same with respect to the weak or the strong topology.\n\nWhat differs is the topology of this space right? The weak convergence of a sequence of measures $\\mu^n$ to $\\mu$ is given by the convergence of integrals $$\\int_X f(x) \\mu^n(dx) \\to \\int_X f(x) \\mu(dx)$$ for all weak-continuous functions or for all strong-continuous functions.\n\nNow, if $(\\mu^n)$ is a tight family of probability measures on $X$ with respect to the weak topology, then $\\mu^n$ is relatively compact (see this notes by Kallianpur). Hence, there is a weakly convergent subsequence to a probability measure $\\mu$, i.e. for all weak continuous f $${\\int_X f(x) \\mu^{n_k}(dx) \\xrightarrow{k\\to\\infty} \\int_X f(x) \\mu(dx)}\\,.$$\n\nLet $(\\mu^n$) be a sequence of regular measures on $X$. If for any $\\varepsilon > 0$ there is a metrizable compact subset $K_\\varepsilon \\subset X$ such that $$\\inf_{n} \\mu^n(K_\\varepsilon) > 1 - \\varepsilon\\,,$$ then the sequence $(\\mu^n)_n$ admits a weakly convergent subsequence …",
+  "lean": "theorem main :\n    (∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]\n      [SeparableSpace X] [MeasurableSpace (WeakSpace ℝ X)] [BorelSpace (WeakSpace ℝ X)]\n      (μ : ℕ → ProbabilityMeasure (WeakSpace ℝ X)) (ν : ProbabilityMeasure (WeakSpace ℝ X)),\n      MetrizableTight μ → Tendsto μ atTop (𝓝 ν) →\n      ∀ f : WeakSpace ℝ X → ℝ, SeqContinuous f → (∃ C : ℝ, ∀ x, |f x| ≤ C) →\n        Tendsto (fun n => ∫ x, f x ∂(μ n : Measure (WeakSpace ℝ X))) atTop\n          (𝓝 (∫ x, f x ∂(ν : Measure (WeakSpace ℝ X))))) ∧\n    (∃ (μ : ℕ → ProbabilityMeasure ℝ) (ν : ProbabilityMeasure ℝ) (f : ℝ → ℝ),\n      MetrizableTight μ ∧ Tendsto μ atTop (𝓝 ν) ∧ Continuous f ∧\n      (∀ n, Integrable f (μ n : Measure ℝ)) ∧ Integrable f (ν : Measure ℝ) ∧\n      ¬ Tendsto (fun n => ∫ x, f x ∂(μ n : Measure ℝ)) atTop\n          (𝓝 (∫ x, f x ∂(ν : Measure ℝ))))",
+  "solution": {
+    "problem_id": "mo-269533",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241881",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T11:35:34.554216+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:47:16Z"
+}

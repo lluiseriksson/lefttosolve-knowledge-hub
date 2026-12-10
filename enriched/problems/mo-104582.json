@@ -1,0 +1,37 @@
+{
+  "id": "mo-104582",
+  "title": "Is the set of real-valued lower semi-continuous functions measurable in epigraph topology (= topology of Gamma convergence)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/104582",
+  "module": "OMAStatements.S_mo_104582",
+  "file": "statements/mo-104582.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-104582.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let LSC = LSC([0,1]) be the set of non-negative, lower semi-continuous functions on the unit interval which take values in $\\mathbb{R}_+ \\cup \\{\\infty\\}$. We use epigraph topology on LSC, i.e. a sequence of functions converges iff the sequence of epigraphs converges in Fell (or equivalently Kuratowski) topology. This convergence coincides with $\\Gamma$-convergence (i.e. $f_n\\to f$ iff for all $x_n \\to x$ we have $\\liminf f_n(x_n)\\ge f(x)$ and for all $x$ there exists $x_n\\to x$ with $\\lim f_n(x_n) = f(x)$). LSC with this topology is a compact, metrisable space.\n\nNow consider the subspace of bounded functions in LSC. This is clearly a countable union of closed subsets, hence Borel-measurable in LSC. Now my question is:\n\n Is the subset of $\\mathbb{R}_+$-valued functions in LSC Borel-measurable?\n\nEdit: I am asking this, because I naturally came to the space of semi-continuous functions that are not allowed to take on the value $\\infty$, and need a \"nice\" topology on it. Epigraph topology makes the things converge which I want to converge, but being separable, metrisable is just not \"nice\" enough, while being a measurable subset of a compact metric space (= Lusin space) would do. …",
+  "lean": "theorem main :\n    ¬ @MeasurableSet LSC (@borel LSC epiTopology) {f | ∀ x, f.1 x ≠ ⊤}",
+  "solution": {
+    "problem_id": "mo-104582",
+    "handle": "elisemory",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241836",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:32:20.404484+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:46:44Z"
+}

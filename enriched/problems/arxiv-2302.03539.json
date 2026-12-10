@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2302.03539",
+  "title": "Conformal measure rigidity for representations via self-joinings",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2302.03539",
+  "module": "OMAStatements.S_arxiv_2302_03539",
+  "file": "statements/arxiv-2302.03539.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2302.03539.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "More precisely, for a given representation $ρ$ with a boundary map $f$ defined on the limit set $Λ$, we ask whether the extendability of $ρ$ to $G$ can be detected by the property that $f$ pushes forward some $Γ$-conformal measure class $[ν_Γ]$ to a $ρ(Γ)$-conformal measure class $[ν_{ρ(Γ)}]$.\n\nLet $Γ$ be a Zariski dense discrete subgroup of a connected simple real algebraic group $G_1$. We discuss a rigidity problem for discrete faithful representations $ρ:Γ\\to G_2$ and a surprising role played by higher rank conformal measures of the associated self-joining group. Our approach recovers rigidity theorems of Sullivan, Tukia and Yue, as well as applies to Anosov representations, including Hitchin representations. More precisely, for a given representation $ρ$ with a boundary map $f$ defined on the limit set $Λ$, we ask whether the extendability of $ρ$ to $G$ can be detected by the property that $f$ pushes forward some $Γ$-conformal measure class $[ν_Γ]$ to a $ρ(Γ)$-conformal measure class $[ν_{ρ(Γ)}]$. When $Γ$ is of divergence type in a rank one group or when $ρ$ arises from an Anosov representation, we give an affirmative answer by showing that if the self-joining $Γ_ρ=(\\text{id} \\times ρ)(Γ)$ is Zariski dense in $G_1\\times G_2$, then the push-forward measures $(\\text{id}\\times f)_*ν_Γ$ and $(f^{-1}\\times …",
+  "lean": "theorem main : ∀ (ρ : G →* H) (f : X → Y) (hf : Measurable f)\n    (heq : ∀ g : G, ∀ x, f (g • x) = ρ g • f x)\n    (hact : ∀ g : G, Measurable (fun x : X => g • x))\n    (ψ : E →ₗ[ℝ] ℝ) (β : G → X → E), (∀ g, Measurable (weight ψ β g)) →\n    (∀ μ : Measure X, Conformal (fun g x => g • x) (weight ψ β) μ →\n      Conformal (graphAction ρ f heq) (fun g p => weight ψ β g (first p))\n        (μ.map (graphMap f))) ∧\n    (∀ ν : Measure (Graph f),\n      Conformal (graphAction ρ f heq) (fun g p => weight ψ β g (first p)) ν →\n      ∃ μ : Measure X, Conformal (fun g x => g • x) (weight ψ β) μ ∧\n        μ.map (graphMap f) = ν)",
+  "solution": {
+    "problem_id": "arxiv-2302.03539",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241820",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-10T11:32:21.023862+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:47:25Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-78416",
+  "title": "Orbit of rank-one projection under compact group action",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/78416",
+  "module": "OMAStatements.S_mo_78416",
+  "file": "statements/mo-78416.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-78416.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a compact group and let $V$ be a finite-dimensional complex vector space with a Hermitian inner product.\nLet\n$$\\alpha : G \\to U(V)$$\nbe an irreducible unitary representation. Then this gives rise to an action $\\beta$ of $G$ on $\\mathrm{End}_{\\mathbb{C}}(V)$ given by\n$$ \\beta_x(T) = \\alpha_x T \\alpha_x^*. $$\n\nIf $P = P^* = P^2$ is a rank-one projection in $\\mathrm{End}_{\\mathbb{C}}$, then so is $\\beta_x(P)$ for each $x \\in G$, i.e. the whole orbit consists of projections. I would like to find conditions which guarantee that these projections span the entire algebra of endomorphisms of $V$.\n\nQuestion:\n\nIs it known when\n\n$$ \\mathrm{span} \\{ \\beta_x (P) \\mid x \\in G \\} = \\mathrm{End}_{\\mathbb{C}}(V)? $$\n\nSome partial data:\n\n• If $G$ is a compact Lie group and $P$ is the projection onto the span of the highest (or lowest) weight vector, then the condition holds.\n\n• If $G = SU(2)$ and $V$ is the three-dimensional irreducible representation, this can fail for some $P$. For instance, take $P$ to be the projection onto the (one-dimensional) space of vectors of weight $0$.\n\nI am mainly interested in the situation for finite groups and for compact Lie groups, but if there is …",
+  "lean": "theorem main : ∀ (n : ℕ) (G : Type*) [Group G] [TopologicalSpace G]\n    [IsTopologicalGroup G] [CompactSpace G]\n    (ρ : G →* Matrix.unitaryGroup (Fin n) ℂ) (_ : Continuous ρ)\n    (_ : ∀ W : Submodule ℂ (Fin n → ℂ),\n      (∀ g v, v ∈ W → (ρ g : Square n).mulVec v ∈ W) → W = ⊥ ∨ W = ⊤)\n    (P : Square n) (_ : P.conjTranspose = P) (_ : P * P = P) (_ : P.rank = 1),\n    Submodule.span ℂ (Set.range (orbit ρ P)) = ⊤ ↔\n      ∃ g : Fin (n * n) → G,\n        (Matrix.gram ℂ (fun i => coordinates n (orbit ρ P (g i)))).det ≠ 0",
+  "solution": {
+    "problem_id": "mo-78416",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241824",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:32:20.513859+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:46:43Z"
+}

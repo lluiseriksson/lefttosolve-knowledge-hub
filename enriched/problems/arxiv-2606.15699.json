@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2606.15699",
+  "title": "On Locally Dually and Projectively Flat Almost Rational Finsler Metrics",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2606.15699",
+  "module": "OMAStatements.S_arxiv_2606_15699",
+  "file": "statements/arxiv-2606.15699.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2606.15699.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivated by these results and several known rigidity phenomena in special classes of Finsler metrics, we formulate a conjecture concerning the local Minkowskianity of AR-Finsler metrics that are both locally dually flat and locally projectively flat.\n\nIn this paper, we investigate Almost Rational Finsler (AR-Finsler) metrics, a class of Finsler metrics whose fundamental tensor admits a decomposition $g_{ij}(x,y)=η(x,y)a_{ij}(x,y),$ where $η$ is a positive smooth function and $a_{ij}$ is rational in the fiber variables. We derive necessary and sufficient conditions for local dual flatness and local projective flatness of AR-Finsler metrics. Furthermore, we obtain a compatibility relation characterizing AR-Finsler metrics that are simultaneously locally dually flat and locally projectively flat. As an application, we establish a rigidity result for AR-Finsler. Motivated by these results and several known rigidity phenomena in special classes of Finsler metrics, we formulate a conjecture concerning the local Minkowskianity of AR-Finsler metrics that are both locally dually flat and locally projectively flat. Several examples are presented to illustrate the theory.",
+  "lean": "theorem main : ∀ (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V]\n    (n : ℕ), 1 ≤ n → ∀ (c : Coords V n) (U : Set V), IsOpen U →\n    ∀ F : V → V → ℝ, Finsler c U F → AlmostRational c U F →\n      ¬ Riemannian c U F → CoordinateFlat c U F 2 → CoordinateFlat c U F 1 →\n      LocallyMinkowskian U F",
+  "solution": {
+    "problem_id": "arxiv-2606.15699",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241831",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T11:32:20.207062+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:47:38Z"
+}

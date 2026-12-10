@@ -1,0 +1,36 @@
+{
+  "id": "mo-105792",
+  "title": "non-closed weak graph limit of symmetric operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/105792",
+  "module": "OMAStatements.S_mo_105792",
+  "file": "statements/mo-105792.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-105792.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi Everyone,\n\nI was recently reading Reed & Simon's functional analysis textbook (the first volume), and it mentions casually on page 294 that weak graph limits of a sequence of symmetric operators are not necessarily closed. However no example (or a reference to one) is given. I've tried to construct one but nothing simple seems to work. \n\nDoes anyone know of some such example or at least of a reference where one is discussed?\n\nThanks",
+  "lean": "theorem main : ∃ (A : ℕ → H →L[ℂ] H) (B : H →ₗ.[ℂ] H),\n    (∀ n, (A n).toLinearMap.IsSymmetric) ∧ Dense (B.domain : Set H) ∧\n    weakGraph A = (B.graph : Set (H × H)) ∧ ¬ IsClosed (B.graph : Set (H × H))",
+  "solution": {
+    "problem_id": "mo-105792",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241884",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T11:35:35.228523+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:46:32Z"
+}

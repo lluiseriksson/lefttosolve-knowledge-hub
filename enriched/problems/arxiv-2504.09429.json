@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2504.09429",
+  "title": "Galois groups of reductions modulo p of D-finite series",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2504.09429",
+  "module": "OMAStatements.S_arxiv_2504_09429",
+  "file": "statements/arxiv-2504.09429.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2504.09429.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We formulate a conjecture that uniformizes the Galois groups of these reductions across different prime numbers.\n\nThe aim of this paper is to investigate the algebraicity behavior of reductions of $D$-finite power series modulo prime numbers. For many classes of D-finite functions, such as diagonals of multivariate algebraic series or hypergeometric functions, it is known that their reductions modulo prime numbers, when defined, are algebraic. We formulate a conjecture that uniformizes the Galois groups of these reductions across different prime numbers. We then focus on hypergeometric functions, which serves as a test case for our conjecture. Refining the construction of an annihilating polynomial for the reduction of a hypergeometric function modulo a prime number p, we extract information on the respective Galois groups and show that they behave nicely as p varies.",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime →\n    (∀ u v : ℕ, u < p →\n      (2 * (u + p * v)).choose (u + p * v) ≡ (2 * u).choose u * (2 * v).choose v [MOD p]) ∧\n    (∀ u v : ℕ, u < p →\n      (2 * (u + p * v)).choose (u + p * v) ^ 2 ≡\n        (2 * u).choose u ^ 2 * (2 * v).choose v ^ 2 [MOD p]) ∧\n    (∀ n : ℕ, p ≤ 2 * n → n < p → p ∣ (2 * n).choose n) ∧\n    (2 < p → (truncation p).natDegree = (p - 1) / 2)",
+  "solution": {
+    "problem_id": "arxiv-2504.09429",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241888",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T11:35:35.69367+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:46:30Z"
+}

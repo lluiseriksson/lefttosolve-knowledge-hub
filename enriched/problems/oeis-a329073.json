@@ -1,0 +1,123 @@
+{
+  "id": "oeis-a329073",
+  "title": "A329073: a(n) = (1/n)*Sum{k=0..n-1} (40k+13)*(-1)^k*50^(n-1-k)*Tk(4,1)*Tk(1,-1)^2, where Tk(b,c) denotes the coefficient of x^k in the expa",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A329073",
+  "module": "OMAStatements.S_oeis_a329073",
+  "file": "statements/oeis-a329073.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a329073.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture 1: (i) a(n) is a positive integer for each n > 0; also, a(n) is odd if and only if n is a power of two. Moreover, we have the identity Sum{k>=0} ((40k+13)/(-50)^k)*Tk(4,1)*T_k(1,-1)^2 = 55*sqrt(15)/(9*Pi). · Conjecture 2: (i) For any n > 0, the number b(n):=(1/n)*Sum{k=0..n-1} (40k+27)*(-6)^(n-1-k)*Tk(4,1)*T_k(1,-1)^2 is an integer. Moreover, b(n) is odd if and only if n is a power of two.",
+  "lean": "theorem main :\n    -- Conjecture 1 (i)\n    (∀ n : ℕ, 0 < n → ∃ m : ℕ, 0 < m ∧ a n = m) ∧\n    (∀ n : ℕ, 0 < n → ∀ m : ℤ, a n = m → (Odd m ↔ ∃ j : ℕ, n = 2 ^ j)) ∧\n    HasSum (fun k : ℕ => (40 * (k : ℝ) + 13) / (-50 : ℝ) ^ k * (U k : ℝ))\n      (55 * Real.sqrt 15 / (9 * Real.pi)) ∧\n    -- Conjecture 1 (ii)\n    (∀ p : ℕ, p.Prime → 5 < p →\n      CongSq (S1 40 13 (-50) p)\n        ((p : ℚ) / 3 * (12 + 5 * (jacobiSym 3 p : ℚ) + 22 * (jacobiSym p 15 : ℚ))) p ∧\n      (jacobiSym (-5) p = -1 → CongSq (S0 (-50) p) 0 p) ∧\n      (∀ x y : ℤ, (p % 20 = 1 ∨ p % 20 = 9) → (p : ℤ) = x ^ 2 + 5 * y ^ 2 →\n        CongSq (S0 (-50) p) (4 * (x : ℚ) ^ 2 - 2 * p) p) ∧\n      (∀ x y : ℤ, (p % 20 = 3 ∨ p % 20 = 7) → 2 * (p : ℤ) = x ^ 2 + 5 * y ^ 2 →\n        CongSq (S0 (-50) p) (2 * (x : ℚ) ^ 2 - 2 * p) p)) ∧\n    -- Conjecture 2 (i)\n    (∀ n : ℕ, 0 < n → ∃ m : ℤ, b n = m) ∧\n    (∀ n : ℕ, 0 < n → ∀ m : ℤ, b n = m → (Odd m ↔ ∃ j : ℕ, n = 2 ^ j)) ∧\n    -- Conjecture 2 (ii)\n    (∀ p : ℕ, p.Prime → 3 < p →\n      CongSq (S1 40 27 (-6) p)\n        ((p : ℚ) / 9 * (55 * (jacobiSym (-5) p : ℚ) + 198 * (jacobiSym 3 p : ℚ) - 10)) p ∧\n      (jacobiSym (-5) p = -1 → CongSq (S0 (-6) p) 0 p) ∧\n      (∀ x y : ℤ, (p % 20 = 1 ∨ p % 20 = 9) → (p : ℤ) = x ^ 2 + 5 * y ^ 2 →\n        CongSq (S0 (-6) p) ((jacobiSym p 3 : ℚ) * (4 * (x : ℚ) ^ 2 - 2 * p)) p) ∧\n      (∀ x y : ℤ, (p % 20 = 3 ∨ p % 20 = 7) → 2 * (p : ℤ) = x ^ 2 + 5 * y ^ 2 →\n        CongSq (S0 (-6) p) ((jacobiSym p 3 : ℚ) * (2 * p - 2 * (x : ℚ) ^ 2)) p))",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a329073.R1.H1.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n p r : ℕ, p.Prime → 7 ≤ p →\n    ¬ (p : ℤ) ∣ ∑ k ∈ Finset.range p, (-1) ^ k * 50 ^ (p - 1 - k) * U k →\n    p ^ r ∣ n → (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n,\n      (40 * (k : ℤ) + 13) * (-1) ^ k * 50 ^ (n - 1 - k) * U k"
+    },
+    {
+      "id": "oeis-a329073.R1.H1.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n p r : ℕ, p.Prime → 7 ≤ p →\n    (p : ℤ) ∣ ∑ k ∈ Finset.range p, (-1) ^ k * 50 ^ (p - 1 - k) * U k →\n    p ^ r ∣ n → (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n,\n      (40 * (k : ℤ) + 13) * (-1) ^ k * 50 ^ (n - 1 - k) * U k"
+    },
+    {
+      "id": "oeis-a329073.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "HasSum (fun k : ℕ => (20 * (k : ℝ) + 3) *\n    (((4 * k).choose (2 * k) : ℝ) * ((2 * k).choose k : ℝ) ^ 2) / (-1024 : ℝ) ^ k) (8 / Real.pi)"
+    },
+    {
+      "id": "oeis-a329073.R1.H3.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ S : ℝ, HasSum (fun k : ℕ => (20 * (k : ℝ) + 3) *\n      (((4 * k).choose (2 * k) : ℝ) * ((2 * k).choose k : ℝ) ^ 2) / (-1024 : ℝ) ^ k) S →\n    HasSum (fun k : ℕ => (40 * (k : ℝ) + 13) / (-50 : ℝ) ^ k * (U k : ℝ))\n      (55 * Real.sqrt 15 /"
+    },
+    {
+      "id": "oeis-a329073.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ n r : ℕ, 3 ^ r ∣ n → (3 : ℤ) ^ r ∣ ∑ k ∈ Finset.range n,\n    (40 * (k : ℤ) + 13) * (-1) ^ k * 50 ^ (n - 1 - k) * U k"
+    },
+    {
+      "id": "oeis-a329073.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ n p r : ℕ, p.Prime → 7 ≤ p → p ^ r ∣ n → (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n,\n    (40 * (k : ℤ) + 13) * (-1) ^ k * 50 ^ (n - 1 - k) * U k"
+    },
+    {
+      "id": "oeis-a329073.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ n r : ℕ, 5 ^ r ∣ n → (5 : ℤ) ^ r ∣ ∑ k ∈ Finset.range n,\n    (40 * (k : ℤ) + 27) * (-6) ^ (n - 1 - k) * U k"
+    },
+    {
+      "id": "oeis-a329073.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ n p r : ℕ, p.Prime → 7 ≤ p → p ^ r ∣ n → (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n,\n    (40 * (k : ℤ) + 27) * (-6) ^ (n - 1 - k) * U k"
+    },
+    {
+      "id": "oeis-a329073.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ n m : ℕ, 0 < n → Odd m → m ∣ n →\n    (m : ℤ) ∣ ∑ k ∈ Finset.range n, (40 * (k : ℤ) + 13) * (-1) ^ k * 50 ^ (n - 1 - k) * U k"
+    },
+    {
+      "id": "oeis-a329073.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ n m : ℕ, 0 < n → Odd m → m ∣ n →\n    (m : ℤ) ∣ ∑ k ∈ Finset.range n, (40 * (k : ℤ) + 27) * (-6) ^ (n - 1 - k) * U k"
+    },
+    {
+      "id": "oeis-a329073.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "HasSum (fun k : ℕ => (40 * (k : ℝ) + 13) / (-50 : ℝ) ^ k * (U k : ℝ))\n    (55 * Real.sqrt 15 / (9 * Real.pi))"
+    },
+    {
+      "id": "oeis-a329073.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "(∀ p : ℕ, p.Prime → 5 < p →\n      CongSq (S1 40 13 (-50) p)\n        ((p : ℚ) / 3 * (12 + 5 * (jacobiSym 3 p : ℚ) + 22 * (jacobiSym p 15 : ℚ))) p ∧\n      (jacobiSym (-5) p = -1 → CongSq (S0 (-50) p) 0 p) ∧\n      (∀ x y : ℤ, (p % 20 = 1 ∨ p %"
+    }
+  ],
+  "enriched_utc": "2026-12-10T11:50:43Z"
+}

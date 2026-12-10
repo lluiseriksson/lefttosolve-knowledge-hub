@@ -1,0 +1,36 @@
+{
+  "id": "mo-67995",
+  "title": "Is this Fourier integral well-known?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/67995",
+  "module": "OMAStatements.S_mo_67995",
+  "file": "statements/mo-67995.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-67995.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following integral is a special case of one that arises in an economics problem:\n\n$I(u_{1}, u_{2}) := \\displaystyle \\int_{z_{1}=-\\infty}^{\\infty} \\int_{z_{2}=-\\infty}^{\\infty} \\frac{ \\displaystyle e^{iu_{1}z_{1}+iu_{2}z_{2}} \\Gamma(a + iz_{1} + iz_{2})\\Gamma (a-iz_{1}) \\Gamma(a-iz_{2}) }{ \\displaystyle \\lambda - \\left\\{ (a-1+iz_{1}+iz_{2})^{2} + (a-iz_{1})^{2} + (a-iz_{2})^{2} \\right\\} } \\, dz_{1} \\, dz_{2}$\n\n$u_{1}$ and $u_{2}$ are real numbers. $\\lambda$ and $a>0$ are also real numbers, to be thought of as parameters, which obey the condition $\\lambda - \\left\\{ (a-1)^{2} + a^{2} + a^{2} \\right\\} >0$.\n\n Is this integral well known? Does it arise in other contexts? Can it be simplified in any way?\n\nThe one-dimensional analogue of this integral reduces to hypergeometric functions, if that helps.\n\nMy second question is:\n\n What can be said about the qualitative behaviour of the integral, for example in the limit as $u_{1} \\to \\infty$, or in the limit as $u_{1}, u_{2} \\to \\infty$ with $u_{1}-u_{2}=K$, some constant?\n\nI expect more interesting behaviour in the regime in which $\\lambda$ is small, so $\\lambda \\approx (a-1)^{2} + a^{2} + a^{2}$.\n\nEDIT: I would also be interested to be …",
+  "lean": "theorem main :\n    ∀ (a lam : ℝ), 0 < a → (a - 1) ^ 2 + a ^ 2 + a ^ 2 < lam →\n      (∀ u₁ u₂ : ℝ,\n        fourierIntegral a lam u₁ u₂ = (besselConv a lam u₁ u₂ : ℂ) ∧\n        0 < besselConv a lam u₁ u₂) ∧\n      (∀ K : ℝ,\n        Tendsto (fun u : ℝ => -Real.log (fourierIntegral a lam (u + K) u).re / u)\n          atTop (nhds (min a (kappa a lam - 2 / 3)))) ∧\n      (lam < (9 / 2 : ℝ) * a ^ 2 + 1 → ∀ K : ℝ,\n        Tendsto\n          (fun u : ℝ =>\n            Real.sqrt u * Real.exp ((kappa a lam - 2 / 3) * u) *\n              (fourierIntegral a lam (u + K) u).re)\n          atTop\n          (nhds\n            (Real.sqrt (2 * Real.pi ^ 3 / (3 * kappa a lam)) *\n              Real.Gamma (a - kappa a lam + 2 / 3) *\n              Real.Gamma (a + kappa a lam / 2 - 1 / 3) ^ 2 *\n              Real.exp (-(kappa a lam / 2 - 1 / 3) * K)))) ∧\n      (∀ u₂ : ℝ,\n        Tendsto (fun u₁ : ℝ => -Real.log (fourierIntegral a lam u₁ u₂).re / u₁)\n          atTop (nhds (axisDecayRate a lam)))",
+  "solution": {
+    "problem_id": "mo-67995",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241904",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:39:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:46:37Z"
+}

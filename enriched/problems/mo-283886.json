@@ -1,0 +1,37 @@
+{
+  "id": "mo-283886",
+  "title": "New edge coloring problem in graph theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/283886",
+  "module": "OMAStatements.S_mo_283886",
+  "file": "statements/mo-283886.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-283886.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a simple graph. Consider the following edge coloring:\n\n• We are allowed to use repetitive colors on some edges incident to a vertex such that the result does not contain a sequence of length $3$ of one color.\n\n• The maximum different colors used for coloring the edges incident to a vertex is $s< \\Delta(G)$.\n\nQuestion 1: Is Question 2 a known graph theory problem?\n\nQuestion 2: what is the smallest number\nof colors needed to color the edges of $G$ according to (1) and (2)?\n\nUpdate.\n\nRemark: Note that if $s=\\Delta$ and without repetitive color then the problem reduces to usual edge coloring. this is useful for understanding this problem.",
+  "lean": "theorem main :\n    ∀ n G closed s, Simple G → (∃ v, s < degree G v) →\n      ((solve n G closed s = none ↔ ∀ k, ¬ ∃ f, Admissible G closed s k f) ∧\n       (∀ k, solve n G closed s = some k ↔\n         (∃ f, Admissible G closed s k f) ∧\n           ∀ j < k, ¬ ∃ f, Admissible G closed s j f))",
+  "solution": {
+    "problem_id": "mo-283886",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241882",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T11:35:36.662532+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:46:28Z"
+}

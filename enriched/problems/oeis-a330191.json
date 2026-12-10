@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a330191",
+  "title": "A330191: For -d == 0, 1 (mod 4), let E(-d) to be the exponent of the class group of binary quadratic forms with discriminant -d, b(-d) to b",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A330191",
+  "module": "OMAStatements.S_oeis_a330191",
+  "file": "statements/oeis-a330191.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a330191.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For -d == 0, 1 (mod 4), we want to determine the size of b(-d). Let R = Z[sqrt(-d)/2] if -d == 0 (mod 4), R = Z[(1+sqrt(-d))/2)] otherwise, note that R is not necessarily a Dedekind domain. It is conjectured that if Kronecker(-d,p) = 1, then p*R is the product of two distinct prime ideals of R (this is obviously true if -d is a fundamental discriminant). It also seems that if p*R = I*I', then I^(k*e) must be principal, e = E(-d) (again, this is true if -d is fundamental). If these statements are indeed true, let t*O_k = I^(k*e), then t/p is not in R, and the norm of t over R is p^e. Define f(x,y) = x^2 + (d/4)*y^2 if -d == 0 (mod 4), x^2 + x*y + ((d+1)/4)*y^2 otherwise, it is easy to see f(x,y) = p^(k*e) has integral solutions (x,y) such that gcd(x,y) = 1. · Note that 7392 is conjectured to be the largest term in A003171. Therefore, it seems that b(-d) < sqrt(d/4) for all d > 7392.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → n ≤ 24 →\n    a n =\n      [76, 108, 172, 252, 268, 387, 400, 540, 588, 592, 603, 652, 988, 1068,\n        1072, 1332, 1467, 2088, 2608, 2832, 2907, 3712, 4075, 5868][n - 1]!",
+  "solution": {
+    "problem_id": "oeis-a330191",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241875",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T11:35:29.601794+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:46:39Z"
+}

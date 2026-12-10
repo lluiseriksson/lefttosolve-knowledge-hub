@@ -1,0 +1,37 @@
+{
+  "id": "mo-442724",
+  "title": "Critical points of a strictly subharmonic function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/442724",
+  "module": "OMAStatements.S_mo_442724",
+  "file": "statements/mo-442724.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-442724.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a smooth, compact manifold with boundary. Let $u: M \\to \\mathbf{R}$ be a smooth function that has its Riemannian Laplacian equal to a positive constant:\n\\begin{equation}\n\\Delta u = A > 0.\n\\end{equation}\nMoreover,\n\\begin{equation}\n0 < u \\leq 1 \\text{ on $M$} \\quad \\text{and} \\quad u \\equiv 1 \\text{ on $\\partial M$}. \n\\end{equation}\n\nContinuity forces $u$ to attain its infimum somewhere in the interior of $M$.\n\nCan $u$ have any other critical values? Is the critical set $\\lvert \\nabla u \\rvert^{-1}(\\{ 0 \\})$ connected?",
+  "lean": "theorem main :\n    ∃ (M V : Set ℂ) (u : ℂ → ℝ) (A : ℝ),\n      IsCompact M ∧ IsConnected (interior M) ∧ closure (interior M) = M ∧\n      IsOpen V ∧ M = V ∩ {z | u z ≤ 1} ∧\n      frontier M = V ∩ {z | u z = 1} ∧\n      (∀ z ∈ frontier M, fderiv ℝ u z ≠ 0) ∧\n      ContDiff ℝ ∞ u ∧ 0 < A ∧\n      (∀ z ∈ M, 0 < u z ∧ u z ≤ 1) ∧\n      (∀ z ∈ M, Laplacian.laplacian u z = A) ∧\n      (∃ p ∈ M, ∃ q ∈ M, fderiv ℝ u p = 0 ∧ fderiv ℝ u q = 0 ∧\n        IsLeast (u '' M) (u p) ∧ u p < u q) ∧\n      ¬ IsConnected {z ∈ M | fderiv ℝ u z = 0}",
+  "solution": {
+    "problem_id": "mo-442724",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241795",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T11:32:21.334929+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:47:22Z"
+}

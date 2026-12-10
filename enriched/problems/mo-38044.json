@@ -1,0 +1,37 @@
+{
+  "id": "mo-38044",
+  "title": "About generalization of stirling numbers of the second kind",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/38044",
+  "module": "OMAStatements.S_mo_38044",
+  "file": "statements/mo-38044.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-38044.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello,\n\nThe Stirling numbers of the second kind count how many ways can a set of $k$ elements be partitioned into $n$ non-empty classes, with $k=n,n+1,\\dots$. \n\nMy question is: Is there a generalization of these numbers such that the classes are not merely non-empty, but instead occupied to a minimum level with each of the $n$ classes having a minimum of, say, $r$ elements in it? Of course, in this case, $k=rn,rn+1,\\dots$.",
+  "lean": "theorem main : ∃ S : ℕ → ℕ → ℕ → ℕ, ∀ (k n r : ℕ), 0 < r →\n    S k n r = Nat.card (Partition k n r) ∧\n    S k n r = Nat.card (Assignments k n r) / n.factorial",
+  "solution": {
+    "problem_id": "mo-38044",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241873",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T11:35:34.967594+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:47:12Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2510.01696",
+  "title": "Instability of the Sherman-Morrison formula and stabilization by iterative refinement",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2510.01696",
+  "module": "OMAStatements.S_arxiv_2510_01696",
+  "file": "statements/arxiv-2510.01696.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2510.01696.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Although the formula dates back at least to 1944, its numerical stability properties have remained an open question and continue to be a topic of current research. We conjecture that with iterative refinement, the SM formula yields a backward stable solution provided that $κ_2(A), κ_2(A+uv^T)$ are both bounded safely away from $ε_M^{-1}$, where $ε_M$ is the unit roundoff.\n\nOwing to its simplicity and efficiency, the Sherman-Morrison (SM) formula has seen widespread use across various scientific and engineering applications for solving rank-one perturbed linear systems of the form $(A+uv^T)x = b$. Although the formula dates back at least to 1944, its numerical stability properties have remained an open question and continue to be a topic of current research. We analyze the backward stability of the SM, demonstrate its instability in a scenario increasingly common in scientific computing and address an open question posed by Nick Higham on the proportionality of the backward error bound to the condition number of $A$. We then incorporate fixed-precision iterative refinement into the SM framework reusing the previously computed decompositions and prove that, under reasonable assumptions, it achieves backward stability without sacrificing the efficiency of the SM formula. While our theory does not prove the SM formula with …",
+  "lean": "theorem main : ∀ K : ℝ, 1 ≤ K →\n    ∃ (C : ℝ) (d : ℕ), 0 < C ∧ ∀ n : ℕ, 0 < n → ∃ γ : ℝ, 0 < γ ∧ γ < 1 ∧\n    ∀ (p : ℕ) (A : Mat n) (u v b : Vec n) (solve : Vec n → Vec n),\n    0 < p → (∀ i j, fl p (A i j) = A i j) →\n    (∀ i, fl p (u i) = u i ∧ fl p (v i) = v i ∧ fl p (b i) = b i) →\n    IsUnit A.det → IsUnit (updated A u v).det →\n    unitRoundoff p * max (spectralCond A) (spectralCond (updated A u v)) ≤ γ →\n    (∀ r : Vec n, (∀ i, fl p (r i) = r i) →\n      (∀ i, fl p (solve r i) = solve r i) ∧ backward (K * unitRoundoff p) A (solve r) r) →\n    beta p v (solve u) ≠ 0 ∧ ∃ k : ℕ, backward (C * (n + 1 : ℝ)^d * unitRoundoff p)\n      (updated A u v) (iterateSM p A u v b solve k) b",
+  "solution": {
+    "problem_id": "arxiv-2510.01696",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241898",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T11:39:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:47:00Z"
+}

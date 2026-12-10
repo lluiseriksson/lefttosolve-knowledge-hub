@@ -1,0 +1,37 @@
+{
+  "id": "mo-18566",
+  "title": "Schwartz kernel theorem for A-linear operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/18566",
+  "module": "OMAStatements.S_mo_18566",
+  "file": "statements/mo-18566.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-18566.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X,Y \\subset \\mathbb{R}^n$ be open subsets. Denote by $C^\\infty(X)$ the smooth functions on $X$, let $\\mathcal{E}'(Y)$ be its dual space considered as a space of distributions. Let $L(C^\\infty(X), \\mathcal{E}'(Y))$ be the continuous linear operators. This space itself is equipped with the topology of bounded convergence (see for example Operator topology). \n\nAn instance of the Schwartz kernel theorem states that\n\n$L(C^\\infty(X), \\mathcal{E}'(Y)) \\simeq \\mathcal{E}'(X \\times Y)$,\n\nwhich morally says that I can write every continuous linear operator $T \\colon C^\\infty(X) \\to \\mathcal{E}'(Y)$ as an integral operator with a distributional kernel $k(y,x) \\in \\mathcal{E}'(X \\times Y)$ as\n\n$\n(Tu)(y) = \\int k(y,x)u(x) dx\n$\n\n(where the integral denotes the pairing of functions with distributions).\n\nNow let $E$ and $F$ be Hilbert $A$-modules for a $C^*$-algebra $A$. I can still consider smooth functions with values in the Banach space $E$. Also $F$-valued distributions still make sense. They can be defined by\n\n$\\mathcal{E'}(Y,F) = L(Y,F) = \\mathcal{E}'(Y) \\hat{\\otimes} F$,\n\nwhere the tensor product is the completion of the projective tensor product (well, since $\\mathcal{E}'(Y)$ is …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (X Y : TopologicalSpace.Opens (Fin n → ℝ))\n      (A E F : Type)\n      [NonUnitalCStarAlgebra A] [PartialOrder A] [StarOrderedRing A]\n      [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E] [SMul A E] [CStarModule A E]\n      [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F] [SMul A F] [CStarModule A F],\n    ∃ (P_X : SmoothFun X E → CompactDist X E → A)\n      (P_Y : SmoothFun Y F → CompactDist Y F → A)\n      (hPX : IsCanonicalPairing A X E P_X)\n      (hPY : IsCanonicalPairing A Y F P_Y),\n      ∃ Φ : ↥(adjointableOpSubmodule A X Y E F P_X P_Y hPX hPY) ≃L[ℂ]\n            CompactDist (prodOpens X Y) (adjointableHom A E F),\n        ∀ (K : CompactDist (prodOpens X Y) (adjointableHom A E F))\n          (φ : SmoothFun X ℂ) (ψ : SmoothFun Y ℂ) (e : E),\n          ((Φ.symm K).1 (pureTensor X φ e)) ψ = (K (tensorProd φ ψ)).1 e",
+  "solution": {
+    "problem_id": "mo-18566",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241920",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T11:39:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:46:48Z"
+}

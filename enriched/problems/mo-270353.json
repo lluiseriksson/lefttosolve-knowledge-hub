@@ -1,0 +1,36 @@
+{
+  "id": "mo-270353",
+  "title": "complemented $\\ell_p$ subspaces in $\\ell_p$ sums of spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/270353",
+  "module": "OMAStatements.S_mo_270353",
+  "file": "statements/mo-270353.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-270353.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Note: By \"subspace\" I always mean an infinite-dimensional closed subspace.\n\nNotation.\n\nLet us write\n$$\\oplus_p\\ell_q^n:=\\left(\\bigoplus_{n=1}^\\infty\\ell_q^n\\right)_{\\ell_p}\\;\\;\\;\\text{ and }\\;\\;\\;\\oplus_0\\ell_q^n:=\\left(\\bigoplus_{n=1}^\\infty\\ell_q^n\\right)_{c_0}.$$\nIf $X$ is a Banach space, we will also write\n$$\\ell_p(X)=\\left\\{(x_n)_{n=1}^\\infty\\in X^\\mathbb{N}:\\sum_{n=1}^\\infty\\|x_n\\|_X^p<\\infty\\right\\},$$\nendowed with the norm\n$$\\|(x_n)_{n=1}^\\infty\\|_{\\ell_p(X)}:=\\left(\\sum_{n=1}^\\infty\\|x_n\\|_X^p\\right)^{1/p}.$$\nWe define $c_0(X)$ similarly.\n\nQuestion 1a. Let $1\\leq p<\\infty$ and $1\\leq q\\leq\\infty$. Does every subspace of $\\oplus_p\\ell_q^n$ admit a complemented subspace isomorphic to $\\ell_p$? More precisely, if $Y$ is a susbpace of $\\oplus_p\\ell_q^n$, does there exist a subspace $Z$ of $Y$ which is isomorphic to $\\ell_p$ and complemented in $\\oplus_p\\ell_q^n$?\n\nQuestion 1b. Does every subspace of $\\oplus_0\\ell_q^n$ admit a complemented subspace isomorphic to $c_0$?\n\nQuestion 2a. Let $1\\leq p\\neq q<\\infty$. Does every subspace of $\\ell_p(\\ell_q)$ admit a complemented subspace isomorphic to either $\\ell_p$ or $\\ell_q$?\n\nQuestion 2b. Does every subspace of $\\ell_p(c_0)$ admit …",
+  "lean": "theorem main :\n    ∀ (p q : ℝ≥0∞) [Fact (1 ≤ p)] [Fact (1 ≤ q)], p ≠ ⊤ →\n      ∀ Y : Submodule ℝ (Sum p q), IsClosed (Y : Set (Sum p q)) → ¬ FiniteDimensional ℝ Y →\n        ∃ Z : Submodule ℝ (Sum p q), Z ≤ Y ∧\n          Nonempty (lp (fun _ : ℕ => ℝ) p ≃L[ℝ] Z) ∧\n          ∃ P : Sum p q →L[ℝ] Sum p q, (∀ x, P x ∈ Z) ∧ ∀ z ∈ Z, P z = z",
+  "solution": {
+    "problem_id": "mo-270353",
+    "handle": "dynamicwebpaige",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241805",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:32:21.899709+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:47:18Z"
+}

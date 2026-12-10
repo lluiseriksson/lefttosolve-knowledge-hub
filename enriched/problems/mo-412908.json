@@ -1,0 +1,37 @@
+{
+  "id": "mo-412908",
+  "title": "What is the minimum nonzero rank in a random subspace of matrices?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/412908",
+  "module": "OMAStatements.S_mo_412908",
+  "file": "statements/mo-412908.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-412908.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix positive integers $m$, $n$, and $k\\leq mn$, and draw a $k$-dimensional subspace $S\\leq\\mathbb{R}^{m\\times n}$ uniformly from the Grassmannian.\n\nWhat is known about the random variable\n$R(m,n,k):=\\min\\{\\operatorname{rank}(A):0\\neq A\\in S\\}$?\n\nSome observations:\n\n• $R(m,n,mn)=1$.\n\n• $R(m,n,1)=\\min\\{m,n\\}$ a.s.\n\n• $R(n,n,2)\\leq n-1$ whenever $n\\geq3$ is odd. This is a fun puzzle for linear algebra students.\n\n• As Will Sawin points out, if $r\\in\\{1,\\dotsc,\\min\\{m,n\\}\\}$ satisfies $(m-r)(n-r)>k$, then $R>r$ a.s. This is a consequence of the parametric transversality theorem.\n\n• Following Will Sawin's comment, one may show that the probability that $R(2,2,2)=1$ equals the probability that the product of two $2\\times 2$ matrices with iid $N(0,1)$ entries has real eigenvalues, which was computed to be $\\frac{\\pi}{4}$ by Lakshminarayan in On the number of real eigenvalues of products of random matrices and an application to quantum entanglement.\n\n(Note: I changed $r\\mapsto k$ to avoid confusion between subspace dimension and matrix rank.)",
+  "lean": "theorem main :\n    (∀ n : ℕ, (∃ A B : Matrix (Fin n) (Fin n) ℝ, AllInvertible A B) ↔ Even n) ∧\n    (∀ n : ℕ, Even n →\n      0 < volume {p : Fin 2 → Fin n → Fin n → ℝ |\n        AllInvertible (Matrix.of (p 0)) (Matrix.of (p 1))}) ∧\n    ∀ n : ℕ, 1 ≤ n →\n      0 < volume {p : Fin 2 → Fin n → Fin n → ℝ |\n        ¬ AllInvertible (Matrix.of (p 0)) (Matrix.of (p 1))}",
+  "solution": {
+    "problem_id": "mo-412908",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241812",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T11:32:20.943481+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:47:27Z"
+}

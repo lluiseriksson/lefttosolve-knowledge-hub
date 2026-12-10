@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2203.12077",
+  "title": "Counting Invariant Curves: a theory of Gopakumar-Vafa invariants for Calabi-Yau threefolds with an involution",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2203.12077",
+  "module": "OMAStatements.S_arxiv_2203_12077",
+  "file": "statements/arxiv-2203.12077.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2203.12077.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We give two definitions of $n_{g,h}(β) $ which we conjecture to be equivalent: one in terms of a version of Pandharipande-Thomas theory and one in terms of a version of Maulik-Toda theory.\n\nWe develop a theory of Gopakumar-Vafa (GV) invariants for a Calabi-Yau threefold (CY3) $X$ which is equipped with an involution $\\imath$ preserving the holomorphic volume form. We define integers $n_{g,h}(β) $ which give a virtual count of the number of genus $g$ curves $C$ on $X$, in the class $β\\in H_{2}(X)$, which are invariant under $\\imath$, and whose quotient $C/\\imath$ has genus $h$. We give two definitions of $n_{g,h}(β) $ which we conjecture to be equivalent: one in terms of a version of Pandharipande-Thomas theory and one in terms of a version of Maulik-Toda theory. We compute our invariants and give evidence for our conjecture in several cases. In particular, we compute our invariants when $X=S\\times \\mathbb{C}$ where $S$ is an Abelian surface with $\\imath (a)=-a$ or a $K3$ surface with a symplectic involution (a Nikulin $K3$ surface). For these cases, we give formulas for our invariants in terms of Jacobi modular forms. For the Abelian surface case, the specialization of our invariants $n_{g,h}(β) $ to $h=0$ recovers the count of hyperelliptic curves on an Abelian surface first computed by Bryan-Oberdieck-Pandharipande-Yin.",
+  "lean": "theorem main : ∀ {R : Type*} [CommSemiring R] (θ₀ θ₁ : R),\n    thetaOfTranslate (fun _ ↦ false) θ₀ θ₁ = θ₀ ^ 16 + 30 * θ₀ ^ 8 * θ₁ ^ 8 + θ₁ ^ 16 ∧\n    thetaOfTranslate plane₁ θ₀ θ₁ + thetaOfTranslate (fun p ↦ plane₁ p ^^ plane₂ p) θ₀ θ₁ =\n      4 * θ₀ ^ 4 * θ₁ ^ 12 + 16 * θ₀ ^ 6 * θ₁ ^ 10 + 24 * θ₀ ^ 8 * θ₁ ^ 8 +\n        16 * θ₀ ^ 10 * θ₁ ^ 6 + 4 * θ₀ ^ 12 * θ₁ ^ 4",
+  "solution": {
+    "problem_id": "arxiv-2203.12077",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241821",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T11:32:20.26007+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T11:47:33Z"
+}
