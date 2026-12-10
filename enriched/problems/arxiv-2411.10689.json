@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2411.10689",
+  "title": "Merges of Smooth Classes and Their Properties",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2411.10689",
+  "module": "OMAStatements.S_arxiv_2411_10689",
+  "file": "statements/arxiv-2411.10689.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2411.10689.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given two Fraïssé-like classes with generic limits, we ask whether we can merge the two classes into one class with a generic limit.\n\nGiven two Fraïssé-like classes with generic limits, we ask whether we can merge the two classes into one class with a generic limit. We study the properties of these merges and their generics, as well as their connections to structural Ramsey theory and the Hrushovski property (EPPA).",
+  "lean": "theorem main : ∀ (L K : Lang), Countable (Σ a, L a) → Countable (Σ a, K a) →\n    ∀ (C : Rules L) (D : Rules K), Smooth C → Smooth D →\n    HasGeneric C.mem (Strong C) → HasGeneric D.mem (Strong D) →\n    HasGeneric (fun A : Obj (SumLang L K) => C.mem (left A) ∧ D.mem (right A))\n      (fun A B f => Strong C (left A) (left B) f ∧ Strong D (right A) (right B) f)",
+  "solution": {
+    "problem_id": "arxiv-2411.10689",
+    "handle": "max-otc",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/112789",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-10T01:39:52.641867+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:31:31Z"
+}

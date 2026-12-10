@@ -1,0 +1,36 @@
+{
+  "id": "mo-452400",
+  "title": "Ball games: How to allocate $N$ balls into $M$ boxes so as to maximize the expected number of taken balls",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/452400",
+  "module": "OMAStatements.S_mo_452400",
+  "file": "statements/mo-452400.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452400.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following ball games, which looks like very intuitive and simple but I have tried for a long time.\n\nAssuming we have $M$ identical boxes and $N$ identical balls, we distribute these $N$ balls among the $M$ boxes in some way. Then we start removing balls (without replacement) according to the following rules:\nFirst, we observe which boxes contain balls. From those boxes, we randomly select one box with equal probability and remove a ball from it (each ball within the same box has an equal probability of being selected).\nWe stop removing balls when only one box remains with balls.\n\nQuestion: How should we distribute these $N$ balls among the $M$ boxes initially in order to maximize the expected number of balls we remove?\n\nThe intuition is that average distribution is the optimal, and I have not found the counterexample.\n\nWhat I have tried: We can formulate this problem as MDP. Let $X = (x_1,x_2,\\ldots,x_M)\\in \\mathbb N^M,$ where $x_i$ denotes the number of balls contained by the $i-$th box, $\\mathbf e_i = (0,\\ldots,0,1,0,\\ldots,0)\\in \\mathbb R^M $, where the $i-$th element is $1$, and $\\mathcal{T}$ denotes the number of balls we totally remove. Next, we observe that …",
+  "lean": "theorem main :\n    ∀ M N : ℕ, 2 ≤ M → M ≤ N → ∀ x b : Fin M → ℕ, ∑ i, x i = N → ∑ i, b i = N → Balanced b →\n      expRemoved x ≤ expRemoved b",
+  "solution": {
+    "problem_id": "mo-452400",
+    "handle": "Alegonca",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238449",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T01:31:58.634796+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:31:40Z"
+}

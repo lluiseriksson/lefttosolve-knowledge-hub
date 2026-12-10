@@ -1,0 +1,37 @@
+{
+  "id": "mo-431918",
+  "title": "Bounds on the expectation of a product of zonal spherical harmonics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/431918",
+  "module": "OMAStatements.S_mo_431918",
+  "file": "statements/mo-431918.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-431918.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us consider a $d-1$ dimensional sphere $S^{d-1}$, and for a point $a \\in S^{d-1}$ let $Z_{a,k} : S^{d-1} \\to \\mathbb{R}$ be the zonal spherical harmonic of degree $k$ in the direction $a$, with normalization $\\mathbb{E}_{X \\sim S^{d-1}} Z_{a,k}^2(X) = 1$ (where the expectation is chosen over $X$ uniformly distributed over a sphere). Now, let $a_1, a_2, \\ldots a_s \\in S^{d-1}$ for $s \\ll d$ be a collection of vectors such that for $i\\not=j$ we have $|\\langle a_i, a_j \\rangle| \\leq \\delta$. Let us assume moreover that $\\frac{1}{\\sqrt{d}} \\leq \\delta$.\n\nI am wondering if\n$$\n \\mathbb{E}_{X \\sim S^{d-1}} \\prod_{i\\leq s} Z_{a_i, k_i}(X) \\leq (s \\delta)^{\\Omega(K)} \\qquad \\qquad (1)\n$$\nfor $K = \\sum k_i$.\n\nAre those kind of inequalities likely to be true or have been considered before?\n\nA bit of context\n\nAn analogous limiting statement, where $d\\to \\infty$, is relatively easy to prove and variants of it seem to be well-known to experts in the literature (for example, similar calculation appears in [1], but I do not know the canonical reference for this exact statement). Here, the entire problem reduces to the Hermite polynomials --- i.e. if $H_k : \\mathbb{R} \\to \\mathbb{R}$ are …",
+  "lean": "theorem main :\n    ∃ c : ℝ, 0 < c ∧\n      ∀ (s : ℕ) (k : Fin s → ℕ), 0 < s →\n        ∃ C : ℝ, 0 < C ∧ ∀ (d : ℕ) (δ : ℝ), 2 ≤ d →\n          (Real.sqrt d)⁻¹ ≤ δ → (s : ℝ) * δ ≤ 1 / 2 →\n          ∀ (a : Fin s → Sphere d) (Z : Fin s → Sphere d → ℝ),\n            (∀ i j, i ≠ j → |⟪(a i : Space d), (a j : Space d)⟫| ≤ δ) →\n            (∀ i, IsZonal (a i) (k i) (Z i)) →\n            |∫ x, ∏ i, Z i x ∂(sphereProbability d)| ≤\n              C * ((s : ℝ) * δ) ^ (c * ∑ i, (k i : ℝ))",
+  "solution": {
+    "problem_id": "mo-431918",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238486",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T01:39:52.714804+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:31:29Z"
+}

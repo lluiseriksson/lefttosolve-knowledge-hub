@@ -1,0 +1,37 @@
+{
+  "id": "mo-293120",
+  "title": "Recovering the Zariski topology from the Zariski topology over an extension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/293120",
+  "module": "OMAStatements.S_mo_293120",
+  "file": "statements/mo-293120.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293120.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $A$ is a $k$-algebra, with $k$ a field, and let $\\ell$ be a field extension of $k$. Is there an easy way to see/recover $\\mathrm{Spec}(A)$ in/from $\\mathrm{Spec}(A \\otimes_k \\ell)$, using the action of $\\mathrm{Aut}(\\ell/k)$ ? Important special case: $\\ell$ is an algebraic closure of $k$. \n\nTo illustrate my question, let $\\ell$ be an algebraic closure of $k$. Then a maximal ideal $\\frak{m}$ of $A$ corresponds to an $\\mathrm{Aut}(\\ell/k)$-orbit of maximal ideals in $A \\otimes_k \\ell$ (the maximal ideals in $A \\otimes_k \\ell$ ''over $\\frak{m}$''). Is such a thing true for the other prime ideals (and for any field extension $\\ell$, not ''just'' algebraic closures) ? Is there a similar way (so using the $\\mathrm{Aut}(\\ell/k)$-action as above) to describe the closed sets of $\\mathrm{Spec}(A)$ ?",
+  "lean": "theorem main :\n    (∀ {k K A : Type*} [Field k] [Field K] [CommRing A] [Algebra k K] [Algebra k A],\n      Topology.IsQuotientMap (PrimeSpectrum.comap (algebraMap A (A ⊗[k] K)))) ∧\n    (∀ {k K A : Type*} [Field k] [Field K] [CommRing A] [Algebra k K] [Algebra k A]\n      [Normal k K] (p q : PrimeSpectrum (A ⊗[k] K)),\n      PrimeSpectrum.comap (algebraMap A (A ⊗[k] K)) p =\n        PrimeSpectrum.comap (algebraMap A (A ⊗[k] K)) q →\n      ∃ e : K ≃ₐ[k] K, PrimeSpectrum.comap\n        (Algebra.TensorProduct.congr (AlgEquiv.refl : A ≃ₐ[k] A) e).toRingHom p = q) ∧\n    (let K := RatFunc ℚ\n     let f : ℚ[X] →+* K[X] := Polynomial.mapRingHom (algebraMap ℚ K)\n     ∃ p q : PrimeSpectrum K[X], p.asIdeal = ⊥ ∧ q.asIdeal ≠ ⊥ ∧\n       PrimeSpectrum.comap f p = PrimeSpectrum.comap f q ∧\n       ∀ e : K[X] ≃+* K[X], PrimeSpectrum.comap e.toRingHom p ≠ q)",
+  "solution": {
+    "problem_id": "mo-293120",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187339#proofs/mo-293120.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T01:37:35.20521+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:31:35Z"
+}

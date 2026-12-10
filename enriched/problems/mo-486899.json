@@ -1,0 +1,37 @@
+{
+  "id": "mo-486899",
+  "title": "Internal logic of Markov categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/486899",
+  "module": "OMAStatements.S_mo_486899",
+  "file": "statements/mo-486899.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-486899.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there any literature so far on the internal logic of Markov Categories? I am thinking of Kleisli of Distribution monad. I want to see a semantics for well defined logic in terms of morphisms, tensor, commutative triangles etc.\n\nNote:\nIt has been pointed out that I am probably asking about the syntax of this internal logic. I would like to see that: the syntax. What does an inference look like in syntax?",
+  "lean": "theorem main :\n    -- (1) Soundness of the Markov internal logic in every Markov category\n    (∀ {Obj : Type} {Hom : Obj → Obj → Type}\n       {unitObj : Obj} {tensorObj : Obj → Obj → Obj}\n       (C : MarkovCat Obj Hom unitObj tensorObj)\n       (S : Sig) (I : Interp S C)\n       {Γ : Ctx S.Base} {A : Ty S.Base} {t₁ t₂ : Term S Γ A},\n       MarkovEquiv t₁ t₂ → denoteTerm I t₁ = denoteTerm I t₂) ∧\n    -- (2) Exact characterization of deterministic terms via let-duplication\n    (∀ {Obj : Type} {Hom : Obj → Obj → Type}\n       {unitObj : Obj} {tensorObj : Obj → Obj → Obj}\n       (C : MarkovCat Obj Hom unitObj tensorObj)\n       (S : Sig) (I : Interp S C)\n       {Γ : Ctx S.Base} {A : Ty S.Base} (t : Term S Γ A),\n       IsDet C (denoteTerm I t) ↔\n       denoteTerm I (.letIn t (.pair (.var .here) (.var .here))) =\n       denoteTerm I (.pair t t)) ∧\n    -- (3)-(4) Canonical Kleisli Markov category FinStoch and concrete witnesses\n    (∃ (FS : MarkovCat FinObj FinKernel .unit .prod),\n      (∀ {A B C : FinObj} (g : FinKernel B C) (f : FinKernel A B),\n        (FS.comp g f).prob = kernelCompFn g f) ∧\n      (∀ {A₁ A₂ B₁ B₂ : FinObj} (f₁ : FinKernel A₁ B₁) (f₂ : FinKernel A₂ B₂),\n        (FS.tensorHom f₁ f₂).prob = kernelTensorFn f₁ f₂) ∧\n      -- (4a) Positive syntactic inferences (Fubini swap & discardability)\n      MarkovEquiv\n        (.letIn (coinTerm (Γ := []))\n          (.letIn (wkTerm (coinTerm (Γ := [])))\n            (.pair (.var (.there .here)) (.var .here))))\n        (.letIn (coinTerm (Γ := []))\n          (.letIn (wkTerm (coinTerm (Γ := [])))\n            (.pair (.var .here) (.var (.there .here))))) ∧\n      MarkovEquiv\n        (.letIn (coinTerm (Γ := [.base .bit])) (wkTerm (.var .here)))\n        (.var .here) ∧\n      -- (4b) Negative witness 1: let-duplication ≠ independent pairing for fair coin\n      denoteTerm (bitInterp FS) corrCoinPair ≠ denoteTerm (bitInterp FS) indepCoinPair ∧\n      ¬ IsDet FS (denoteTerm (bitInterp FS) (coinTerm (Γ := []))) ∧\n      -- (4c) Negative witness 2: Markov pair-eta holds under let, Cartesian pair-eta fails\n      MarkovEquiv\n        (.letIn corrCoinPair (.pair (.fst (.var .here)) (.snd (.var .here))))\n        corrCoinPair ∧\n      denoteTerm (bitInterp FS) (.pair (.fst corrCoinPair) (.snd corrCoinPair)) ≠\n        denoteTerm (bitInterp FS) corrCoinPair ∧\n      -- (4d) Positive deterministic witness: negation commutes with let-duplication\n      IsDet FS (denoteTerm (bitInterp FS) (.op .notOp (.var (.here (Γ := []))))) ∧\n      denoteTerm (bitInterp FS)\n        (.letIn (.op .notOp (.var (.here (Γ := []))))\n          (.pair (.var .here) (.var .here))) =\n      denoteTerm (bitInterp FS)\n        (.pair (.op .notOp (.var (.here (Γ := []))))\n               (.op .notOp (.var (.here (Γ := []))))))",
+  "solution": {
+    "problem_id": "mo-486899",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238361",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T01:12:28.290159+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:31:51Z"
+}

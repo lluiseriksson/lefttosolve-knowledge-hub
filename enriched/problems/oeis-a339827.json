@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a339827",
+  "title": "A339827: a(n) = least k such that the first n-block in A339824 occurs in A339825 beginning at the k-th term.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A339827",
+  "module": "OMAStatements.S_oeis_a339827",
+  "file": "statements/oeis-a339827.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a339827.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The sequence begins with one 3, two 4's, six 8's, six 12's, ... Conjecture: the sequence includes infinitely many distinct numbers, in which case, every finite block in A339824 occurs infinitely many times in A339825.",
+  "lean": "theorem main :\n    hasRecurrentBlocksAndUnboundedFirstPositions evenWord oddWord ∧\n      hasRecurrentBlocksAndUnboundedFirstPositions oddWord evenWord",
+  "solution": {
+    "problem_id": "oeis-a339827",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238443",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T01:32:00.301766+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:31:38Z"
+}

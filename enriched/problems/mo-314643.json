@@ -1,0 +1,36 @@
+{
+  "id": "mo-314643",
+  "title": "Is there an expansion of $(\\mathbb{N},+,<)$ by a pairing function that is still NIP?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/314643",
+  "module": "OMAStatements.S_mo_314643",
+  "file": "statements/mo-314643.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314643.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was told once that there is a theory consisting of just a pairing function that is stable, although I cannot find a reference for it. This motivated my question, which is essentially the title, although really a simpler question should be asked first:\n\n Is there an expansion of $(\\mathbb{N},<)$ by a pairing function that is still nice in the sense of neo-stability?\n\nObviously it can't still be o-minimal or dp-minimal, but in principle it could be NIP. Assuming a positive answer to that question it's natural to ask how much more structure is compatible with 'niceness,' hence the question in the title:\n\n Is there an expansion of $(\\mathbb{N},+,<)$ by a pairing function that is still NIP?\n\nI'm primarily interested in the theory of the expansion being NIP, rather than the weaker notion of the structure itself being NIP, as introduced by Khanaki and Pillay, although I would be interested in that if the harder question has a negative answer.\n\nEDIT: I recently learned a relevant result of Cegielski and\nRichard from this paper, the structure $(\\mathbb{N},<,c)$, where $c$ denotes the standard Cantor pairing function $c(x,y)=\\frac{1}{2}(x+y)(x+y+1)+x$, defines addition and multiplication, …",
+  "lean": "theorem main : ∃ pair : (ℕ × ℕ) ≃ ℕ, HasNIP pair",
+  "solution": {
+    "problem_id": "mo-314643",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238428",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T01:31:57.330706+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:31:43Z"
+}

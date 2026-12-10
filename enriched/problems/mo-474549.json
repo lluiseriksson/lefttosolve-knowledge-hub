@@ -1,0 +1,36 @@
+{
+  "id": "mo-474549",
+  "title": "Adjoint to \"strict twocategory of strict twofunctors\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/474549",
+  "module": "OMAStatements.S_mo_474549",
+  "file": "statements/mo-474549.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474549.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let C be the category of strict twofunctors, featuring the addition of a Grothendieck universe. Strict twocategories are categories enriched over the category of categories.\n\nC has an internal hom whose objects (0-cells) are strict twofunctors. This terminology is a little confusing, since $[T_1,T_2]$ has as 1-cells what you might call strict two-natural transformations, but also 2-cells (and equations if you decide to use a presentation instead). This internal hom produces a strict two category.\n\nThe category of strict two categories with strict twofunctors as maps ought to have an adjoint just like the category of abelian groups does (abelian groups are internal groups in internal groups), and similarly for the category strict twogroupoids.\n\nTo construct the tensor product of abelian groups, one starts with a free abelian group on a large class of generators and considers pushout. In this case, I would like to consider a free strict-two category and pushout in an analogous way.",
+  "lean": "theorem main :\n    -- 1. Left adjoint (- × A) ⊣ [A, -] in strict 2-categories + enriched 2-isomorphism\n    (∀ (A B : Strict2Cat.{u}),\n      ∃ (H : Strict2Cat.{u}) (ih : IsInternalHom2Cat A B H),\n        (∃ (adj : ∀ C : Strict2Cat.{u},\n            Strict2Functor (Prod2Cat C A) B ≃ Strict2Functor C H),\n          (∀ (C : Strict2Cat.{u}) (F : Strict2Functor (Prod2Cat C A) B) (c : C.Obj) (a : A.Obj),\n            (ih.e0 ((adj C F).obj c)).obj a = F.obj (c, a)) ∧\n          (∀ {C' C : Strict2Cat.{u}} (G : Strict2Functor C' C)\n            (F : Strict2Functor (Prod2Cat C A) B) (c' : C'.Obj) (a : A.Obj),\n            (ih.e0 ((adj C' (F.comp (Prod2Cat.mapLeft G))).obj c')).obj a =\n              (ih.e0 (((adj C F).comp G).obj c')).obj a)) ∧\n        (∀ (C : Strict2Cat.{u}) (HCA : Strict2Cat.{u}) (HCH : Strict2Cat.{u}),\n          IsInternalHom2Cat (Prod2Cat C A) B HCA →\n          IsInternalHom2Cat C H HCH →\n          Nonempty (Strict2CatIso HCA HCH))) ∧\n    -- 2. Universal property via strictly bilinear 2-functors (interchange quotient / pushout)\n    (∀ (C A B : Strict2Cat.{u}),\n      ∃ (e : Strict2Functor (Prod2Cat C A) B ≃ Bilinear2Functor C A B),\n        ∀ (F : Strict2Functor (Prod2Cat C A) B) (c : C.Obj) (a : A.Obj),\n          (e F).obj c a = F.obj (c, a)) ∧\n    -- 3. Closure and adjunction for strict 2-groupoids\n    (∀ (A B : Strict2Gpd.{u}),\n      ∃ (H : Strict2Gpd.{u}) (ih : IsInternalHom2Cat A.to2Cat B.to2Cat H.to2Cat),\n        ∀ C : Strict2Gpd.{u},\n          ∃ (adj : Strict2Functor (Prod2Gpd C A).to2Cat B.to2Cat ≃ Strict2Functor C.to2Cat H.to2Cat),\n            ∀ (F : Strict2Functor (Prod2Gpd C A).to2Cat B.to2Cat) (c : C.to2Cat.Obj) (a : A.to2Cat.Obj),\n              (ih.e0 ((adj F).obj c)).obj a = F.obj (c, a)) ∧\n    -- 4. Non-degenerate positive witnesses (Walking2Cell, Bool2Gpd) and negative witness (NonCommSquare2Cat)\n    ((∃ (H : Strict2Cat.{0}), Nonempty (IsInternalHom2Cat Walking2Cell Walking2Cell H) ∧\n        (∃ x y : H.Obj, x ≠ y) ∧\n        (∃ (x y : H.Obj) (p q : H.Hom x y), p ≠ q ∧ Nonempty (H.Cell p q))) ∧\n     (∃ (H : Strict2Gpd.{0}), Nonempty (IsInternalHom2Cat Bool2Gpd.to2Cat Bool2Gpd.to2Cat H.to2Cat) ∧\n        (∃ (x : H.to2Cat.Obj) (p : H.to2Cat.Hom x x), p ≠ H.to2Cat.id1 x) ∧\n        (∃ (x : H.to2Cat.Obj) (p : H.to2Cat.Hom x x) (ξ : H.to2Cat.Cell p p), ξ ≠ H.to2Cat.id2 p)) ∧\n     (∃ (left : WalkingArrow.Obj → Strict2Functor WalkingArrow NonCommSquare2Cat)\n        (right : WalkingArrow.Obj → Strict2Functor WalkingArrow NonCommSquare2Cat),\n        (∀ c a : WalkingArrow.Obj, (left a).obj c = (right c).obj a) ∧\n        ¬ ∃ (F : Strict2Functor (Prod2Cat WalkingArrow WalkingArrow) NonCommSquare2Cat),\n            (∀ c a : WalkingArrow.Obj, F.obj (c, a) = (left a).obj c) ∧\n            (∀ (a c c' : WalkingArrow.Obj) (f : WalkingArrow.Hom c c'),\n              HEq (F.map1 (X := (c, a)) (Y := (c', a)) (f, WalkingArrow.id1 a)) ((left a).map1 f)) ∧\n            (∀ (c a a' : WalkingArrow.Obj) (u : WalkingArrow.Hom a a'),\n              HEq (F.map1 (X := (",
+  "solution": {
+    "problem_id": "mo-474549",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238356",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T01:12:29.423849+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:31:49Z"
+}

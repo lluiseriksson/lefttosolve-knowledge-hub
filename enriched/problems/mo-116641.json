@@ -1,0 +1,36 @@
+{
+  "id": "mo-116641",
+  "title": "tiling a rectangle with squares: how unique are the minimal solutions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/116641",
+  "module": "OMAStatements.S_mo_116641",
+  "file": "statements/mo-116641.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-116641.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a follow-up of my recent thread about tiling a $m\\times n$ rectangle with squares:\n\nI'm wondering to what extent a minimal tiling is essentially unique, that is, up to reflections of the whole rectangle or of (tiled) rectangles contained in it. I guess this definition is tantamount to saying that the collection of the square sides is unique.\n\nFirst, let me suggest a more suitable definition of reducibility than in the other thread:\n\nWe'll call a rectangle (or a minimal tiling of it) reducible if it can be split into two (tiled) rectangles.\n\nBy playing around a bit with irreducible tilings, I have the impression that there are always some of the squares that form a smaller rectangle, but that apart from reflections inside of those smaller rectangle(s), such a tiling is unique.\n\nAre all irreducible tilings essentially unique?\n\nDo all minimal tilings contain a (tiled) rectangle?\n\nThe smallest irreducible rectangles are\n\n$(13,11)\\quad (17,16)\\quad (19,16)\\quad (19,17)\\quad (19,18)\\quad (20,17)\\quad (21,19)\\quad (25,23)\\quad $ $ (26,22)\\quad (27,23)\\quad (27,25)\\quad (28,27)\\quad (29,25)\\quad (29,27)\\quad (31,23)\\quad (31,25)\\quad $ $ (31,26)\\quad (31,27)\\quad (31,28)\\quad …",
+  "lean": "theorem main :\n    ∃ (m n : ℕ) (T U : Finset Square),\n      0 < m ∧ 0 < n ∧ Minimal m n T ∧ Minimal m n U ∧\n        Irreducible m n T ∧ Irreducible m n U ∧\n        T.val.map Square.side ≠ U.val.map Square.side",
+  "solution": {
+    "problem_id": "mo-116641",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238506",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T01:39:51.958834+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T03:31:34Z"
+}

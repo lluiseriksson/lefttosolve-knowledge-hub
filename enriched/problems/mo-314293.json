@@ -1,0 +1,54 @@
+{
+  "id": "mo-314293",
+  "title": "Legendre's three-square theorem and squared norm of integer matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/314293",
+  "module": "OMAStatements.S_mo_314293",
+  "file": "statements/mo-314293.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314293.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{N}$ be the set of non-negative integers. Let $E_n$ be the set of integers which are the sum of $n$ squares. Let $F_n$ be the set of integers of the form $\\Vert A \\Vert^2$ with $A \\in M_n(\\mathbb{N})$ and $\\Vert A \\Vert$ the operator norm. Recall that $\\Vert A \\Vert^2$ is the largest eigenvalue of $A^*A$. \n\nIf $A = uv^*$ with $u,v \\in \\mathbb{N}^n$ then $A^*A = v u^*uv^*$, so that $\\Vert A \\Vert^2 = \\Vert u \\Vert^2\\Vert v \\Vert^2$ and $E_nE_n \\subseteq F_n$. \n\nThis answer and Lagrange's four square theorem imply that $E_n = F_n$ $\\forall n \\neq 3$, whereas $E_3 \\subsetneq F_3$ because, by Legendre's three-square theorem, $E_3 = \\mathbb{N} \\setminus \\{ 4^a(8b+7) \\ | \\ a,b \\in \\mathbb{N} \\} \\subsetneq E_3E_3$.\n\nThe investigation below shows that $F_3$ contains every non-negative integer less than $3 \\cdot 10^6$.\n\n Question: Does the form $\\Vert A \\Vert^2$ cover every non-negative integer for $A \\in M_3(\\mathbb{N})$?\n\nRemark: It is proved here for $A \\in M_3(\\mathbb{Z})$.\n\nInvestigation \n\nObserve that $L:= \\mathbb{N} \\setminus E_3E_3$ is the set of positive integers $8a-1$ whose prime factors are of the form $8b \\pm 1$. The first elements of $L$ are $7, 23, 31, 47, 71, …",
+  "lean": "theorem main :\n    ∀ m : ℕ, ∃ A : Matrix (Fin 3) (Fin 3) ℕ, IsGreatest (sqNormValues A) (m : ℝ)",
+  "solution": {
+    "problem_id": "mo-314293",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238401",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T01:28:51.151945+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-314293.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ m : ℕ, (¬ ∃ a b : ℕ, m = 4 ^ a * (8 * b + 7)) →\n    ∃ x y z : ℕ, x ^ 2 + y ^ 2 + z ^ 2 = m"
+    },
+    {
+      "id": "mo-314293.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ m : ℕ, 2543 < m → m % 8 = 7 → (∀ d : ℕ, d ∣ m → d % 8 = 1 ∨ d % 8 = 7) →\n    ∃ x y z : ℕ, (x + y) ^ 2 + (y + z) ^ 2 + (z + x) ^ 2 = 2 * m"
+    }
+  ],
+  "enriched_utc": "2026-12-10T03:31:44Z"
+}
