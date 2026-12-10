@@ -1,0 +1,36 @@
+{
+  "id": "mo-38035",
+  "title": "A question about the smash product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/38035",
+  "module": "OMAStatements.S_mo_38035",
+  "file": "statements/mo-38035.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-38035.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be an algebraically closed field and $H$ a finite dimensional semisimple-cosemisimple Hopf $K$-algebra, and let $A$ be a finite dimensional $H$-module algebra and $H^{\\ast}= Hom_{K}(H, K)$. \n\nIs $A$ a direct summand of $A \\# H \\# H^\\ast$ as $A$-bimodules?",
+  "lean": "theorem main : ∀ (K H A : Type) [Field K] [IsAlgClosed K]\n    [Ring H] [HopfAlgebra K H] [FiniteDimensional K H] [IsSemisimpleRing H]\n    [IsSemisimpleRing (WithConv (Module.Dual K H))]\n    [Ring A] [Algebra K A] [FiniteDimensional K A]\n    (ρ : H →ₐ[K] Module.End K A), IsModuleAlgebra ρ →\n    ∃ (ι : A →ₗ[K] DoubleSmash K H A) (p : DoubleSmash K H A →ₗ[K] A),\n      (∀ a, p (ι a) = a) ∧\n      (∀ a b, ι (a * b) = leftAction a (ι b)) ∧\n      (∀ a b, ι (b * a) = rightAction ρ a (ι b)) ∧\n      (∀ a x, p (leftAction a x) = a * p x) ∧\n      (∀ a x, p (rightAction ρ a x) = p x * a)",
+  "solution": {
+    "problem_id": "mo-38035",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233565",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T07:50:54.107343+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:11:39Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-453529",
+  "title": "Do all nuclear Frechet spaces have Schauder basis?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/453529",
+  "module": "OMAStatements.S_mo_453529",
+  "file": "statements/mo-453529.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453529.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When I read an article recently, I see this statement as a conjecture.\n\nSo I want to ask, do all nuclear Frechet space have Schauder basis?\n\nIs this still open? Or has been solved? I’ll appreciate any comments or references you give. Thanks a lot.",
+  "lean": "theorem main :\n    ∀ (𝕜 : Type) [RCLike 𝕜] (X : ℕ → Type)\n      [∀ n, NormedAddCommGroup (X n)] [∀ n, NormedSpace 𝕜 (X n)] [∀ n, CompleteSpace (X n)]\n      (T : ∀ n, X (n + 1) →L[𝕜] X n),\n      (∀ n, NuclearMap (T n)) → HasSchauderBasis 𝕜 (ProjectiveLimit T)",
+  "solution": {
+    "problem_id": "mo-453529",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233410",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T07:35:04.203315+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:11:56Z"
+}

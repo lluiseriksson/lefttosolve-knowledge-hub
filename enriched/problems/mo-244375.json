@@ -1,0 +1,37 @@
+{
+  "id": "mo-244375",
+  "title": "Galois categories and the connected components functor",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/244375",
+  "module": "OMAStatements.S_mo_244375",
+  "file": "statements/mo-244375.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244375.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In stacks 0BMQ, a Galois category is defined to be a functor $F:\\mathsf C\\longrightarrow \\mathsf{FinSet}$ such that $\\mathsf C$ is finitely bicomplete, every object of $\\mathsf C$ is a finite coproduct of connected objects, and $F$ is exact and conservative.\n\nIn a finitely extensive category $\\mathsf C$, finite coproduct decompositions are unique up to isomorphism if they exist, so if a Galois category were finitely extensive, there would be a functorial assignment of connected components, i.e a functorial connected component decomposition $\\pi_0:\\mathsf C\\longrightarrow \\mathsf{FinSet}$. The existence of such a functor is equivalent to saying $\\mathsf C\\simeq \\mathsf{FinFam}(\\mathsf A)$ where the latter is the free finite coproduct completion of the subcategory of connected objects of $\\mathsf C$. Whenever it exists, $\\pi_0$ is a fibration.\n\nAre Galois categories extensive? Is the functor $F$ just the a connected components functor (fibration)? How does this follow from the axioms?",
+  "lean": "theorem main :\n    (∀ (C : Type*) [Category C] [HasFiniteLimits C] [HasFiniteColimits C]\n      (F : C ⥤ FintypeCat) [PreservesFiniteLimits F] [PreservesFiniteColimits F]\n      [F.ReflectsIsomorphisms], HasConnectedDecompositions C → FinitaryExtensive C) ∧\n    (∃ (C : Type 1) (_ : Category.{0} C) (_ : HasFiniteLimits C) (_ : HasFiniteColimits C)\n      (F : C ⥤ FintypeCat.{0}) (_ : PreservesFiniteLimits F) (_ : PreservesFiniteColimits F)\n      (_ : F.ReflectsIsomorphisms) (X : C),\n      HasConnectedDecompositions C ∧ IsConnected X ∧ 1 < Nat.card (F.obj X))",
+  "solution": {
+    "problem_id": "mo-244375",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226864",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T05:05:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:11:23Z"
+}

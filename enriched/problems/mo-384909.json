@@ -1,0 +1,37 @@
+{
+  "id": "mo-384909",
+  "title": "Showing the positivity of the determinant of $\\mathfrak{sp}(n)$ without making use of diagonalization",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/384909",
+  "module": "OMAStatements.S_mo_384909",
+  "file": "statements/mo-384909.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-384909.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{sp}(n)$ be the lie algebra of compact symplectic group $\\mathrm{SP}(n)$, regarded as a compact form of $\\mathfrak{sp}(2n,\\mathbb{C})$, so we can talk about its (complex) determinant.\n\nLet $M\\in \\mathfrak{sp}(n)$, then $M$ has purely imaginary eigenvalues $(ix_1,ix_2,\\dots,ix_n,-ix_1,-ix_2,\\dots,-ix_n)$, so\n$$\\det(M)=(x_1x_2\\cdots x_n)^2\\geq 0.$$\n\nMy question is\n\nIs there a coordinate independent way to show that every element of $\\mathfrak{sp}(n)$ has nonnegative determinant?\n\nI would want an argument without using eigenvalues, nor anything that cannot be expressed as a function of the matrix entries.\n\n• I will like to know if there is some geometric arguments.\n\nI also want to understand the algebra behind. For $n=2$, I have tried expanding $\\det(M)$, but I cannot find a way to express it as a sum of non-negative terms.\n\nA useful way to show the positivity of an algebraic expression is to write it as a sum of terms, and each term is either a norm square, or can be shown to be non-negative by a direct application of the Cauchy-Schwarz inequality. For example, we know $\\mathrm{tr}(A^4)\\geq 0$ because $\\mathrm{tr}(A^4)=||A^2||^2$.\n\nOf course we have …",
+  "lean": "theorem main : ∀ (n : ℕ) (M : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ),\n    Mᴴ = -M → Mᵀ * J n + J n * M = 0 →\n    ∃ r : ℝ, 0 ≤ r ∧ M.det = (r : ℂ)",
+  "solution": {
+    "problem_id": "mo-384909",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233551",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T07:46:57.1142+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:11:43Z"
+}

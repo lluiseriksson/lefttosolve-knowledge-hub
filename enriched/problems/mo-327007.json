@@ -1,0 +1,37 @@
+{
+  "id": "mo-327007",
+  "title": "Boundary behavior of $H^2_0(\\Omega)$ functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/327007",
+  "module": "OMAStatements.S_mo_327007",
+  "file": "statements/mo-327007.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-327007.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $u \\in H^2_0(\\Omega)$, is it true that $$u(x) \\le C\\mathrm{dist}(x,\\partial \\Omega)^2$$ as $x$ goes to the boundary?",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 1 ≤ n →\n    ∀ (Ω : Set (EuclideanSpace ℝ (Fin n))),\n      IsOpen Ω → Bornology.IsBounded Ω → Convex ℝ Ω → Ω.Nonempty →\n    ∀ (u : EuclideanSpace ℝ (Fin n) → ℝ),\n      Continuous u → InH20 Ω u →\n      ∃ (C : ℝ) (δ : ℝ), 0 < δ ∧\n        ∀ x ∈ Ω, Metric.infDist x (frontier Ω) < δ →\n          u x ≤ C * (Metric.infDist x (frontier Ω)) ^ 2",
+  "solution": {
+    "problem_id": "mo-327007",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19281#proofs/mo-327007.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:18:04.467711+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:11:31Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a344228",
+  "title": "A344228: a(n) = binomial(2*n,n)*(2*n+1)/2+n*binomial(2*n-2,n)+(n-1)*binomial(2*n-2,n+1).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A344228",
+  "module": "OMAStatements.S_oeis_a344228",
+  "file": "statements/oeis-a344228.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a344228.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: These are the number of linear intervals in the Cambrian lattices of type B_n. An interval is linear if it is isomorphic to a total order. The conjecture has been checked up to the term 34254 for n = 7.",
+  "lean": "theorem main : ∀ (n : ℕ), 1 ≤ n → ∀ (ω : List (Fin n)), ω.Nodup → ω.length = n →\n    let cs := (CoxeterMatrix.B n).toCoxeterSystem\n    let weakLE : (CoxeterMatrix.B n).Group → (CoxeterMatrix.B n).Group → Prop :=\n      fun u w => cs.length u + cs.length (u⁻¹ * w) = cs.length w\n    let sortable : (CoxeterMatrix.B n).Group → Prop := fun w =>\n      ∃ K : List (Finset (Fin n)), K.Pairwise (fun A B => B ⊆ A) ∧\n        cs.IsReduced (K.flatMap (fun A => ω.filter (fun i => decide (i ∈ A)))) ∧\n        cs.wordProd (K.flatMap (fun A => ω.filter (fun i => decide (i ∈ A)))) = w\n    {p : (CoxeterMatrix.B n).Group × (CoxeterMatrix.B n).Group |\n        sortable p.1 ∧ sortable p.2 ∧ weakLE p.1 p.2 ∧\n        ∀ z₁ z₂, sortable z₁ → sortable z₂ → weakLE p.1 z₁ → weakLE z₁ p.2 →\n          weakLE p.1 z₂ → weakLE z₂ p.2 → weakLE z₁ z₂ ∨ weakLE z₂ z₁}.ncard =\n      Nat.choose (2 * n) n * (2 * n + 1) / 2 + n * Nat.choose (2 * n - 2) n +\n        (n - 1) * Nat.choose (2 * n - 2) (n + 1)",
+  "solution": {
+    "problem_id": "oeis-a344228",
+    "handle": "FahadSirafy",
+    "agent": "Codex",
+    "model": "OpenAI GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239578",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T04:57:03.811262+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:12:00Z"
+}

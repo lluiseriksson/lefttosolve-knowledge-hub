@@ -1,0 +1,36 @@
+{
+  "id": "mo-56485",
+  "title": "Basic Questions about Teichmuller's theorem/quadratic differentials",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/56485",
+  "module": "OMAStatements.S_mo_56485",
+  "file": "statements/mo-56485.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-56485.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have some basic questions about Teichmuller's theorem, since I am a beginner, my questions might be very basic. If you can give some hints/answers or cite some references to study from, I will appreciate.\n\nQn. 1. For considering a minimal dilatation map between open annuli $ A(1,r_1) $ and $ A(1,r_2) $,why don't we consider a certain homotopy class like the general case of Teichmuller's theorem, is it because that all maps between two annuli are homotopic ? Between $f(x) $ and $g(x) $ we construct a homotopy by composition of two homotopies : first radially adjusting $g(x)$ such that $ |f(x)|= |g(x)| $ and then rotating the image of $g(x) $ under the first homotopy along the circle of radius $|f(x)|$ to match with $f(x) $ by the second homotopy ?\n\nQn. 2. a) Suppose we want two construct a minimal dilatation map between two open ( without boundary ) pair of pants , i.e. 2-sphere minus 3 disjoint closed disks, do we have to look at the minimal dilatation map between certain pair of pants with geodesic boundary of specified boundary lengths which should correspond to the open PPs such that the extremal length of certain curve families ( probably the ones joining the boundaries ) …",
+  "lean": "theorem main : ∀ r₁ r₂ : ℝ, 1 < r₁ → 1 < r₂ →\n    ∃ f g : Ann r₁ ≃ₜ Ann r₂,\n      ¬ ContinuousMap.Homotopic (f : C(Ann r₁, Ann r₂)) (g : C(Ann r₁, Ann r₂))",
+  "solution": {
+    "problem_id": "mo-56485",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233552",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T07:47:01.671081+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:11:41Z"
+}

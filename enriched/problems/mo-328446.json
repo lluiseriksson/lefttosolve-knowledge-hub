@@ -1,0 +1,36 @@
+{
+  "id": "mo-328446",
+  "title": "Is there a semisimple Hopf algebra Grothendieck equivalent to a strictly weak one?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/328446",
+  "module": "OMAStatements.S_mo_328446",
+  "file": "statements/mo-328446.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-328446.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By Corollary 2.22 in On fusion categories (by Pavel Etingof, Dmitri Nikshych and Viktor Ostrik) any fusion category is equivalent to the category of finite dimensional representations of a semisimple weak Hopf algebra. \n\nTwo fusion categories are called Grothendieck equivalent if their Grothendieck rings are equivalent.\nTwo semisimple weak Hopf algebras are Grothendieck equivalent if their fusion categories are so. \n\nQuestion: Is there a semisimple Hopf algebra Grothendieck equivalent to a strictly weak one?\n\n(we are specifically interested in the finite dimensional complex case) \n\nIOW: Does the fusion ring distinguish the non-weak and the strictly weak cases?\n\nNote that there is a sufficient condition for a fusion ring to be in the strictly weak case: it is the existence of a basic element with a non-integer Perron-Frobenius dimension. So the non-existence of such non-integer Perron-Frobenius dimension is a necessary condition for the non-weak case.",
+  "lean": "theorem main :\n    ∃ (H : Type) (_ : Ring H) (_ : HopfAlgebra ℂ H) (_ : Module.Finite ℂ H) (_ : IsSemisimpleRing H)\n      (W : Type) (_ : Ring W) (_ : Algebra ℂ W) (_ : Coalgebra ℂ W) (_ : WeakHopfAlgebra ℂ W)\n      (_ : Module.Finite ℂ W) (_ : IsSemisimpleRing W),\n      IsFusionWeakHopf H ∧\n      IsFusionWeakHopf W ∧\n      Coalgebra.comul (R := ℂ) (1 : W) ≠ (1 : W) ⊗ₜ[ℂ] (1 : W) ∧\n      IsGrothendieckEquiv H W ∧\n      ∀ (H' : Type) [Ring H'] [HopfAlgebra ℂ H'] [Module.Finite ℂ H'],\n        ¬ MonoidallyEquivalent W H'",
+  "solution": {
+    "problem_id": "mo-328446",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/19283#proofs/mo-328446.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:18:07.342211+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:11:29Z"
+}

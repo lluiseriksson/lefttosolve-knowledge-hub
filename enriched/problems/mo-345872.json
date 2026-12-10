@@ -1,0 +1,36 @@
+{
+  "id": "mo-345872",
+  "title": "Justification for uniqueness of solutions to dispersive PDE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/345872",
+  "module": "OMAStatements.S_mo_345872",
+  "file": "statements/mo-345872.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345872.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the sake of concreteness, we consider the linear Schrödinger equation\n$$\n\\partial_t u = i\\Delta u, \\ \\ \\ \\ u(0, x) = u_0(x).\n$$\nThe solution is typically obtained by taking the Fourier transform of both sides, giving $\\widehat{\\partial_t u}(t, \\xi) = -i|\\xi|^2 \\hat{u}(t, \\xi)$. \n\nThe next step is where I have questions. Assuming that everything is nice enough (for instance, in Tao's book, he assumes $u_0$ is Schwartz), a dominated convergence argument gives $\\widehat{\\partial_t u}(t, \\xi) = \\partial_t \\hat{u}(t, \\xi)$, and then we get an ODE that solves to \n$$\n\\hat{u}(t, \\xi) =e^{-i|\\xi|^2}\\hat{u}_0(\\xi) \\implies u(t, x) = e^{it\\Delta}u_0(x).\n$$\nThis is then referred to as \"the solution to the Schrödinger equation, with initial data $u_0$.\" \n\nMy question: How do we know that there are no other solutions, that may not satisfy the right decay/smoothness criteria to justify pulling the Fourier transform into the time derivative of $u$? I agree that there are no other solutions $u$ that are \"nice enough\" to justify this. But how do we rule out the existence of solutions $u$ such that $\\partial_t \\hat{u} \\neq \\widehat{\\partial_t u}$? For instance, I don't understand how just …",
+  "lean": "theorem main : ∀ (n : ℕ) (_ : 0 < n) (f : SchwartzMap (E n) ℂ)\n    (u v : ℝ → E n → ℂ), Solves u f → Solves v f → ∀ t, 0 ≤ t → u t = v t",
+  "solution": {
+    "problem_id": "mo-345872",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233562",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T07:50:55.622095+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:11:38Z"
+}

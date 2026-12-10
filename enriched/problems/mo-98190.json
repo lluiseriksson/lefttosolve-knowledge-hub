@@ -1,0 +1,36 @@
+{
+  "id": "mo-98190",
+  "title": "What is the multiplicity of a Cartier divisor at a point？",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/98190",
+  "module": "OMAStatements.S_mo_98190",
+  "file": "statements/mo-98190.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-98190.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the proof of nonvanishing theorem, people used this concept, but I cant see its definiton.\n\nThe usual definition can be found in books which only deal with two dimensional case. I never see a definition on higher dimension. It seems that there are at least three descriptions concerned with multiplicity. \n\nLet $D$ be an effective Cartier divisor on a variety $X$, let $P\\in D$. Pick a local equation $f$ of $D$.\n\n(1) Indeicating by Hartshorne exercise V.3.4, one can define the mulitiplicity of the Noetherian local ring $\\mathscr{O}_{X,P}/f$ by Hilbert-Samuel polynomial.\n\n(2) One can define $\\operatorname{mult}_P D:=\\operatorname{ord}_P(f)=\\max\\{n\\in\\mathbb{N};\\ f\\in \\mathfrak{m}^n\\}$.\n\n(3) Set $\\operatorname{mult}_PD=\\min\\{C.D;\\ C \\mbox{ is a curve through P}\\}$.\n\nDoes these three description coincides? Where can I find a detailed treatment of basic notions like these? Thank you!",
+  "lean": "theorem main :\n    (∀ (k : Type) [Field k] (n : ℕ), 1 ≤ n → ∀ (f : MvPolynomial (Fin n) k) (d : ℕ),\n      f ∈ (Ideal.span (Set.range (MvPolynomial.X : Fin n → MvPolynomial (Fin n) k))) ^ d →\n      f ∉ (Ideal.span (Set.range (MvPolynomial.X : Fin n → MvPolynomial (Fin n) k))) ^ (d + 1) →\n      (∀ N : ℕ, d ≤ N →\n        Module.finrank k (MvPolynomial (Fin n) k ⧸\n          (Ideal.span {f} ⊔\n            (Ideal.span (Set.range (MvPolynomial.X : Fin n → MvPolynomial (Fin n) k))) ^ N)) =\n          (N + n - 1).choose n - (N - d + n - 1).choose n) ∧\n      Tendsto (fun N : ℕ => ((n - 1).factorial : ℝ) *\n          (Module.finrank k (MvPolynomial (Fin n) k ⧸\n            (Ideal.span {f} ⊔\n              (Ideal.span (Set.range (MvPolynomial.X : Fin n → MvPolynomial (Fin n) k))) ^ N)) : ℝ)\n          / (N : ℝ) ^ (n - 1)) atTop (𝓝 (d : ℝ))) ∧\n    (∀ (k : Type) [Field k],\n      (MvPolynomial.X 0 : MvPolynomial (Fin 2) k) ∈\n        Ideal.span {(MvPolynomial.X 1 ^ 2 - MvPolynomial.X 0 ^ 3 : MvPolynomial (Fin 2) k)} ⊔\n          (Ideal.span (Set.range (MvPolynomial.X : Fin 2 → MvPolynomial (Fin 2) k))) ^ 1 ∧\n      (MvPolynomial.X 0 : MvPolynomial (Fin 2) k) ∉\n        Ideal.span {(MvPolynomial.X 1 ^ 2 - MvPolynomial.X 0 ^ 3 : MvPolynomial (Fin 2) k)} ⊔\n          (Ideal.span (Set.range (MvPolynomial.X : Fin 2 → MvPolynomial (Fin 2) k))) ^ 2 ∧\n      ∀ N : ℕ, 2 ≤ N →\n        Module.finrank k (MvPolynomial (Fin 2) k ⧸\n          (Ideal.span {(MvPolynomial.X 1 ^ 2 - MvPolynomial.X 0 ^ 3 : MvPolynomial (Fin 2) k),\n              (MvPolynomial.X 0 : MvPolynomial (Fin 2) k)} ⊔\n            (Ideal.span (Set.range (MvPolynomial.X : Fin 2 → MvPolynomial (Fin 2) k))) ^ N)) = 2)",
+  "solution": {
+    "problem_id": "mo-98190",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233458",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T07:35:05.086543+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:11:53Z"
+}

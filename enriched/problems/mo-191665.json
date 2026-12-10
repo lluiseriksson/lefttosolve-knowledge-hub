@@ -1,0 +1,37 @@
+{
+  "id": "mo-191665",
+  "title": "Bounded functions dense in Sobolev Spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/191665",
+  "module": "OMAStatements.S_mo_191665",
+  "file": "statements/mo-191665.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-191665.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a complete Riemannian manifold. Is it always true that the subspace $C^2_b(M)\\cap W^{2,p}(M)$ is dense in $W^{2, p}(M)$, where $C^2_b(M)$ denotes the space of functions that are uniformly bounded together with their first two derivatives. Or do we need assumptions on the curvature of $M$?\n\nIf the curvature is bounded, then it is (somewhat) well-known that $C^\\infty_c(M)$ is dense in $W^{2, p}(M)$, hence in particular the space $C^2_b(M)\\cap W^{2,p}(M)$. But what if we drop this assumption?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (M : Type*) [EMetricSpace M] [SecondCountableTopology M]\n      [ChartedSpace (Coordinates n) M] [IsManifold (Model n) ∞ M]\n      [RiemannianBundle (fun x : M ↦ TangentSpace (Model n) x)]\n      [IsContMDiffRiemannianBundle (Model n) ∞ (Coordinates n)\n        (fun x : M ↦ TangentSpace (Model n) x)]\n      [IsRiemannianManifold (Model n) M] [CompleteSpace M]\n      [MeasurableSpace M] [BorelSpace M]\n      (μ : Measure M) (_ : IsRiemannianVolume (n := n) μ)\n      (p : ℝ≥0∞) (_ : 1 ≤ p) (_ : p < ⊤),\n    ∀ J : Jet n M, InSobolev p μ J →\n      ∀ ε : ℝ≥0, 0 < ε → ∃ K : Jet n M, IsBoundedC2 K ∧ InSobolev p μ K ∧\n        sobolevDistance p μ J K < (ε : ℝ≥0∞)",
+  "solution": {
+    "problem_id": "mo-191665",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239606",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T05:04:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:11:24Z"
+}

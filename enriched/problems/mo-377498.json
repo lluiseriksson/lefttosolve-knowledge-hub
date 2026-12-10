@@ -1,0 +1,37 @@
+{
+  "id": "mo-377498",
+  "title": "Malliavin derivative of stopped Brownian motion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/377498",
+  "module": "OMAStatements.S_mo_377498",
+  "file": "statements/mo-377498.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377498.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Cross-posted from: \"https://math.stackexchange.com/questions/3917971/malliavin-derivative-of-stopped-brownian-motion\"\n\nI have a small question concerning the Malliavin derivatives. It could be rather simple, but I am unsure.\n\nLet $B_t$ stand for the standard Brownian motion in $\\mathbb{R}^d$. Denote\n$$T = \\inf\\{t| \\|B_t\\| = 1\\}.$$\nThat is, $T$ is the first exit time from the unit ball.\n\nI am interested in calculating the Malliavin derivative $DB_T$.\nThe immediate suspect is $DB_T = 1_{[0,T]}$.\nI could not prove it though and I suspect it is not 100% correct.\n\nIs the functional $B_T$ even Malliavin differentiable? If so, how to obtain the derivative?",
+  "lean": "theorem main : ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω), IsProbabilityMeasure P ∧\n    ∃ (d : ℕ) (B : WienerPair P d) (T : ℝ → Ω → ℝ), 0 < d ∧\n    (∀ a, Stopping B.F (T a)) ∧ (∀ a, Integrable (T a) P) ∧\n    (∀ a, ∀ᵐ ω ∂P, IsLeast {t | 0 ≤ t ∧ ‖rot B.W B.Z a t ω‖ = 1} (T a ω)) ∧\n    ∀ j : Fin d, WienerD12 P (fun a ω => rot B.W B.Z a (T a ω) ω j)",
+  "solution": {
+    "problem_id": "mo-377498",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233544",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T07:41:18.772901+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:11:46Z"
+}

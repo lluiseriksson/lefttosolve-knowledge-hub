@@ -1,0 +1,36 @@
+{
+  "id": "mo-410700",
+  "title": "Derivative of dual isogeny is pullback on $H^1$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/410700",
+  "module": "OMAStatements.S_mo_410700",
+  "file": "statements/mo-410700.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-410700.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Apologies if this is not quite at the level of MathOverflow, but I have already asked at MSE and received no answer after two+ weeks and a bounty.\n\nLet $X$ and $Y$ be elliptic curves (over an algebraically closed field, but no assumptions on the characteristic) with Jacobians $J_X$ and $J_Y$ respectively. Suppose $f:X\\to Y$ is an isogeny, with dual isogeny $\\widehat{f}:J_Y\\to J_X$. How can I show that the map on tangent spaces $d\\widehat{f}:T_0J_Y\\to T_0J_X$ is $f^*:H^1(Y,\\mathcal{O}_Y)\\to H^1(X,\\mathcal{O}_X)$? I already know that the tangent space to the identity of $J_X$ is $H^1(X,\\mathcal{O}_X)$ via considering maps $\\operatorname{Spec} k[\\varepsilon]/\\varepsilon^2\\to J_X$ and using the universal property of the Jacobian variety, but I'm a little stumped on how to rigorously show the statement about the map.\n\nBackground: I'm trying to connect the two characterizations of the Hasse invariant of an elliptic curve in terms of the action of the Frobenius on $H^1$ and the separability of the dual of the Frobenius. Knowing this statement would finish the problem by the link between separability and the map on tangent spaces.",
+  "lean": "theorem main :\n    ∀ {k : Type u} [Field k] [IsAlgClosed k]\n    {X Y : Over (FieldBase k)} [GrpObj X] [GrpObj Y]\n    [IsProper X.hom] [IsProper Y.hom] [GeometricallyIntegral X.hom] [GeometricallyIntegral Y.hom]\n    [SmoothOfRelativeDimension 1 X.hom] [SmoothOfRelativeDimension 1 Y.hom]\n    (f : X ⟶ Y) [IsMonHom f] [Surjective f.left]\n    (JX : Jacobian X) (JY : Jacobian Y) (dual : JY.obj ⟶ JX.obj) [IsMonHom dual]\n    (_hdual : IsDualIsogeny f JX JY dual),\n    JX.tangentCoordinates ∘ differential dual =\n      (pullbackOnStructureH1 f.left) ∘ JY.tangentCoordinates",
+  "solution": {
+    "problem_id": "mo-410700",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233417",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T07:35:04.34848+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:11:55Z"
+}

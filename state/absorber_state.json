@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 569,
-  "last_cycle_utc": "2026-12-10T05:00:56Z",
-  "last_total_solved": 54105,
+  "cycles_run": 570,
+  "last_cycle_utc": "2026-12-10T05:12:33Z",
+  "last_total_solved": 54118,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 18559,
+    "pending": 18569,
     "misstated": 1927,
     "known": 8639,
     "warmup": 82,
-    "step": 21805
+    "step": 21808
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -8214,6 +8214,7 @@
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1",
+    "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4.R1.H1",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
     "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H1",
@@ -10941,6 +10942,7 @@
     "Erdos234.erdos_234.R1.H1",
     "Erdos236.erdos_236.R1.H1",
     "Erdos236.erdos_236.R2.H1",
+    "Erdos236.erdos_236.R3.H1",
     "Erdos238.erdos_238.R1.H2.R1.H1",
     "Erdos238.erdos_238.R2.H1",
     "Erdos238.erdos_238.variants.small_c1",
@@ -20269,6 +20271,7 @@
     "arxiv-2306.17816",
     "arxiv-2307.00087",
     "arxiv-2307.00416",
+    "arxiv-2307.00440",
     "arxiv-2307.00545",
     "arxiv-2307.01356",
     "arxiv-2307.01561",
@@ -20721,6 +20724,7 @@
     "arxiv-2412.12530",
     "arxiv-2412.13430",
     "arxiv-2412.15179",
+    "arxiv-2412.16340",
     "arxiv-2412.16883",
     "arxiv-2412.16903",
     "arxiv-2412.17320",
@@ -21613,6 +21617,7 @@
     "burdzy-brownian-trace-arcs-finite-intersection.R1.H3",
     "burdzy-percolation-dimension-planar-brownian-trace.R1.H1",
     "burdzy-synchronous-coupling-exterior-of-disc",
+    "dales-zelazko-conjecture",
     "dales-zelazko-conjecture.R1.H2.R1.H1",
     "erdos-1011",
     "erdos-1039",
@@ -24068,6 +24073,7 @@
     "mo-191547",
     "mo-191551",
     "mo-191594",
+    "mo-191665",
     "mo-191668",
     "mo-191677",
     "mo-191704",
@@ -24800,6 +24806,7 @@
     "mo-215296",
     "mo-215301",
     "mo-215343",
+    "mo-215359",
     "mo-215361",
     "mo-215363",
     "mo-215368",
@@ -25946,6 +25953,7 @@
     "mo-24431",
     "mo-244317",
     "mo-244369",
+    "mo-244375",
     "mo-24440",
     "mo-244442",
     "mo-244449",
@@ -28721,6 +28729,7 @@
     "mo-314655",
     "mo-314661",
     "mo-314696",
+    "mo-314703",
     "mo-314742",
     "mo-314767",
     "mo-314793",
@@ -33340,6 +33349,7 @@
     "mo-425806",
     "mo-425892",
     "mo-425925",
+    "mo-425944.R1.H1",
     "mo-425993",
     "mo-425996",
     "mo-426033",
@@ -34175,6 +34185,7 @@
     "mo-445258",
     "mo-44528",
     "mo-445285",
+    "mo-445289",
     "mo-445297",
     "mo-445306",
     "mo-445333",
@@ -50879,6 +50890,7 @@
     "oeis-a330904",
     "oeis-a330910",
     "oeis-a330995.R1.H1",
+    "oeis-a330996",
     "oeis-a330996.R1.H3",
     "oeis-a331012",
     "oeis-a331021",
@@ -51451,6 +51463,7 @@
     "oeis-a344198",
     "oeis-a344199",
     "oeis-a344200",
+    "oeis-a344228",
     "oeis-a344275",
     "oeis-a344338.R1.H1",
     "oeis-a344409",
@@ -54621,21 +54634,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 470,
-      "utc": "2026-12-08T10:38:09Z",
-      "total_solved": 50390,
-      "new_absorbed": 0,
-      "enriched_now": 15,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 16772,
-        "misstated": 1927,
-        "known": 8495,
-        "warmup": 82,
-        "step": 20021
-      }
-    },
-    {
       "cycle": 471,
       "utc": "2026-12-08T10:51:35Z",
       "total_solved": 50390,
@@ -56118,6 +56116,21 @@
         "known": 8639,
         "warmup": 82,
         "step": 21805
+      }
+    },
+    {
+      "cycle": 570,
+      "utc": "2026-12-10T05:12:33Z",
+      "total_solved": 54118,
+      "new_absorbed": 13,
+      "enriched_now": 28,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 18569,
+        "misstated": 1927,
+        "known": 8639,
+        "warmup": 82,
+        "step": 21808
       }
     }
   ]

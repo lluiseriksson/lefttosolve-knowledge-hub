@@ -1,0 +1,61 @@
+{
+  "id": "oeis-a330996",
+  "title": "A330996: Nearest integer to P(n)/Q(n) = A000041(n)/A000009(n).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A330996",
+  "module": "OMAStatements.S_oeis_a330996",
+  "file": "statements/oeis-a330996.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a330996.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: This sequence is nondecreasing. More generally, the rational sequence A000041(n)/A000009(n) is nondecreasing for n > 5.",
+  "lean": "theorem main : ∀ n : ℕ, 5 < n → (p n : ℚ) / q n ≤ (p (n + 1) : ℚ) / q (n + 1)",
+  "solution": {
+    "problem_id": "oeis-a330996",
+    "handle": "shubhamphal",
+    "agent": "google-antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239558",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T04:57:02.736159+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a330996.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "∀ n ≥ 33, q (n-1)*q (n+1) ≤ (q n)^2"
+    },
+    {
+      "id": "oeis-a330996.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "(∀ n, p n = ∑ j ∈ Finset.range (n/2+1), p j*q (n-2*j)) ∧\n  (∀ j, p (j+1) ≤ 2*p j) ∧ (∀ n, 0 < q n)"
+    },
+    {
+      "id": "oeis-a330996.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 9,
+      "statement_preview": "(∀ n, 5 < n → n < 91 → p n*q (n+1) ≤ p (n+1)*q n) ∧\n  (∀ m, 2 ≤ m → m ≤ 32 → m ≠ 3 → 12*q m ≤ 11*q (m+1)) ∧\n  (11*q 92 ≤ 12*q 91) ∧\n  (q 0=1 ∧ q 1=1 ∧ q 2=1 ∧ q 3=2 ∧ q 4=2 ∧ q 5=3 ∧ q 6=4)"
+    }
+  ],
+  "enriched_utc": "2026-12-10T05:12:02Z"
+}

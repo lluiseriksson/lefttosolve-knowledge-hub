@@ -1,0 +1,36 @@
+{
+  "id": "mo-315483",
+  "title": "About Extension group in Category $\\mathcal{O}^\\mathfrak{p}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/315483",
+  "module": "OMAStatements.S_mo_315483",
+  "file": "statements/mo-315483.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-315483.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M_I(\\lambda)$ be the generalized Verma module with highest weight $\\lambda$, $L(\\lambda)$ be the simple highest weight module with highest weight $\\lambda$.\n\nSuppose $\\mu\\le \\lambda\\le \\nu$, does this implies $\\text{Ext}_{\\mathcal{O}^\\mathfrak{p}}(M_I(\\mu),L(\\lambda))$ is a subspace of $\\text{Ext}_{\\mathcal{O}^\\mathfrak{p}}(M_I(\\mu),L(\\nu))$?",
+  "lean": "theorem main :\n    ∀ (g : Type) [LieRing g] [LieAlgebra ℂ g] [FiniteDimensional ℂ g]\n      [LieAlgebra.IsKilling ℂ g]\n      (H : LieSubalgebra ℂ g) [H.IsCartanSubalgebra] [LieModule.IsTriangularizable ℂ H g]\n      (b : (LieAlgebra.IsKilling.rootSystem H).Base)\n      (I : Finset H.root), I ⊆ b.support →\n    ∀ (μ lam ν : Module.Dual ℂ H),\n      WeightLe g H b μ lam → WeightLe g H b lam ν →\n    ∀ (M L_lam L_ν : CategoryO g H b I),\n      IsGeneralizedVerma g H b I M μ →\n      IsSimpleHighestWeight g H b I L_lam lam →\n      IsSimpleHighestWeight g H b I L_ν ν →\n      ∃ f : CategoryTheory.Abelian.Ext M L_lam 1 →ₗ[ℂ]\n            CategoryTheory.Abelian.Ext M L_ν 1,\n        Function.Injective f",
+  "solution": {
+    "problem_id": "mo-315483",
+    "handle": "Andyi955",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/19278#proofs/mo-315483.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T08:18:01.914971+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:11:32Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2412.16340",
+  "title": "Extending Adams' theorem from singly generated to periodic cohomology",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2412.16340",
+  "module": "OMAStatements.S_arxiv_2412_16340",
+  "file": "statements/arxiv-2412.16340.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2412.16340.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here we advertise a conjecture that would extend Adams' result and prove it in a special case.\n\nIn 1960, J.F. Adams introduced secondary cohomology operations that are defined on cohomology elements on which sufficiently many Steenrod algebra elements vanish. This led to his theorem on singly generated cohomology rings, which in turn led to his celebrated resolution of the Hopf invariant one problem. Here we advertise a conjecture that would extend Adams' result and prove it in a special case.",
+  "lean": "theorem main : ∀ {R : Type*} [CommRing R] (A : ℕ → AddSubgroup R)\n    [SetLike.GradedMul A] {k : ℕ} (x : A k), Periodic x →\n    (∀ i, 0 < i → i < k → ∀ y : A i, ¬ Periodic y) →\n    ∀ {i j : ℕ} (y : A i) (z : A j), 0 < i → i < k →\n    ¬ ((i + j = k ∧ (y : R) * z = x) ∨ (i + j = k + k ∧ (y : R) * z = (x : R) ^ 2))",
+  "solution": {
+    "problem_id": "arxiv-2412.16340",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239560",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-10T04:57:02.405285+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:12:04Z"
+}

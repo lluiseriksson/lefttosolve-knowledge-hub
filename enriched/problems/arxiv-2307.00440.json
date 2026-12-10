@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2307.00440",
+  "title": "Friezes over $\\mathbb Z[\\sqrt{2}]$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2307.00440",
+  "module": "OMAStatements.S_arxiv_2307_00440",
+  "file": "statements/arxiv-2307.00440.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2307.00440.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We identify a family of dissections that give rise to unitary friezes and conjecture that this gives a complete classification of dissections which admit a unitary frieze.\n\nA frieze on a polygon is a map from the diagonals of the polygon to an integral domain which respects the Ptolemy relation. Conway and Coxeter previously studied positive friezes over $\\mathbb{Z}$ and showed that they are in bijection with triangulations of a polygon. We extend their work by studying friezes over $\\mathbb Z[\\sqrt{2}]$ and their relationships to dissections of polygons. We largely focus on the characterization of unitary friezes that arise from dissecting a polygon into triangles and quadrilaterals. We identify a family of dissections that give rise to unitary friezes and conjecture that this gives a complete classification of dissections which admit a unitary frieze.",
+  "lean": "theorem main : ∀ (N m : ℕ) (f : ℕ → ℕ → ℝ), 2 * m + 3 ≤ N → IsFrieze N f →\n    (∀ i, 1 ≤ i → i ≤ m + 1 → f i (N - i) = 1) →\n    (∀ i, 1 ≤ i → i ≤ m → f i (N - 1 - i) = Real.sqrt 2 ∧ f (i + 1) (N - i) = Real.sqrt 2) →\n    ∀ n, n ≤ m →\n      f 1 (1 + n) = (sd n).1 ∧ f 1 (N - 1 - n) = (sd n).2 ∧\n      f (N - 1) (N - 1 - n) = (sd n).1 ∧ f (N - 1) (1 + n) = (sd n).2 ∧\n      (sd n).1 + (sd n).2 = (1 + Real.sqrt 2) ^ n ∧\n      f 0 (1 + n) = (1 + Real.sqrt 2) ^ n ∧ f 0 (N - 1 - n) = (1 + Real.sqrt 2) ^ n",
+  "solution": {
+    "problem_id": "arxiv-2307.00440",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239561",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-10T04:57:05.066814+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T05:11:58Z"
+}
