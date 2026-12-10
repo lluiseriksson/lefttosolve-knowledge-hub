@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-10T20:27:33Z",
-  "cycle": 89,
+  "updated_utc": "2026-12-10T21:06:08Z",
+  "cycle": 90,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,82 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2489,
-        "projects": 1859
+        "results": 2491,
+        "projects": 1860
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000057",
+          "title": "At most four mutually unbiased bases in quaternionic dimension three",
+          "arxiv_cats": [
+            "math.RA",
+            "quant-ph"
+          ],
+          "repository": "macgregor-sudo/quaternionic-mub-bound",
+          "trust": "high",
+          "published_at": "2026-12-10T20:39:19Z",
+          "abstract": "Two orthonormal bases of the right quaternionic Hilbert space of dimension three are mutually unbiased if the squared norm of every cross-basis inner product is one third. Every pairwise mutually unbiased set of orthonormal bases is finite and has at most four members. The standa",
+          "theorem_names": [
+            "QuaternionicMUB.DimensionThree.maximum_four"
+          ],
+          "domains": [
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "fourier",
+            "hilbert"
+          ],
+          "matched_repos": [
+            "iterated-sum-product-dimension-v2",
+            "additive-bases-laplace-fourier",
+            "one-amos-three-sites-v2",
+            "erdos791-fourier-bochner-hbases",
+            "partial-hadamard-quadratic-c23c",
+            "reed-muller-diagonal-nullity-golay"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000056",
+          "title": "Deterministic limit of trait-substitution chains: the canonical equation of adaptive dynamics",
+          "arxiv_cats": [
+            "q-bio.PE",
+            "math.PR",
+            "math.DS"
+          ],
+          "repository": "cenozoic-works/rhone-theory",
+          "trust": "high",
+          "published_at": "2026-12-10T20:27:47Z",
+          "abstract": "This entry formalizes a deterministic limit theorem for trait-substitution chains on the trait interval [0, 1] in the style of the canonical equation of adaptive dynamics. On the lattice k/(m + 1), nearest-neighbour chains with right and left jump probabilities pR and pL are resc",
+          "theorem_names": [
+            "Rhone.Palomar.AdaptiveDynamicsCanonicalEquation.nnChain_pathLaw_tendsto_ode",
+            "Rhone.Palomar.AdaptiveDynamicsCanonicalEquation.ecoChain_pathLaw_tendsto_canonicalODE",
+            "Rhone.Palomar.AdaptiveDynamicsCanonicalEquation.ecoChain_mutation_profile_canonicalODE",
+            "Rhone.Diffusion.AdaptiveDynamics.abs_moranFixProb_sub_posPart_le",
+            "Rhone.Palomar.AdaptiveDynamicsCanonicalEquation.moranTraitChain_pathLaw_tendsto_canonicalODE",
+            "Rhone.Palomar.AdaptiveDynamicsCanonicalEquation.moranTraitChain_mutation_profile_canonicalODE"
+          ],
+          "domains": [
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "lipschitz"
+          ],
+          "matched_repos": [
+            "lattice-gauge-large-field-suppression-v2",
+            "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
+            "quantum-max-d-cut-breaking-two-thirds",
+            "unit-equilateral-density-c100-lean-c60",
+            "plucker-grassmannian-exterior-square-two-qubit-magic",
+            "affine-subspace-even-quadratic"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 80
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-10-000055",
@@ -1411,69 +1483,6 @@
           ],
           "top_repo_score": 8,
           "priority_score": 89
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000021",
-          "title": "The Holroyd–Talbot star bound for spiders with equal arm lengths",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "thriller1982/holroyd-talbot-uniform-spiders",
-          "trust": "high",
-          "published_at": "2026-12-10T06:32:11Z",
-          "abstract": "Let S be a spider with m ≥ 1 arms of the same positive edge length, and let μ(S) be the minimum cardinality of an inclusion-maximal independent set in S. For every integer r with 1 ≤ r ≤ ⌊μ(S)/2⌋, every pairwise intersecting family of independent r-sets in S has cardinality at mo",
-          "theorem_names": [
-            "Uniform.graph_holroydTalbot"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "graph"
-          ],
-          "matched_repos": [
-            "entropic-ricci-complete-graph-potts",
-            "holroyd-talbot-intersecting-barriers",
-            "ym-d4-all-lengths-zero-straddling-osrp",
-            "hypercube-edge-khitting-q3-hierarchy",
-            "all-r-bollobas-nikiforov-mehler",
-            "all-r-lorentz-kkt-hamming-turan"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000020",
-          "title": "Mean monochromatic cluster size in plane tilings (MO 407222)",
-          "arxiv_cats": [
-            "math.CO",
-            "math.PR"
-          ],
-          "repository": "xunmenghuanyujian/mo407222-palomar",
-          "trust": "high",
-          "published_at": "2026-12-10T06:17:13Z",
-          "abstract": "Formal solution of MathOverflow question 407222. Colours are drawn independently and uniformly, and one samples either a cluster uniformly or a cell uniformly. The development proves the exact finite inclusion-exclusion identity for every finite patch, the infinite fixed-tile mea",
-          "theorem_names": [
-            "OMA.S_mo_407222.main"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "chromatic"
-          ],
-          "matched_repos": [
-            "jsp-001003-sums-of-products",
-            "row-sums-method-not-theorem-v2",
-            "tuza-general-mad-249-35",
-            "entropic-ricci-johnson-triangle-square",
-            "erdos-911-size-ramsey-barriers",
-            "hypercube-edge-c6-q4"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 74
         }
       ]
     },
@@ -3759,6 +3768,11 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "257e56652a",
+          "date": "2026-12-10T20:38:01",
+          "message": "feat(GreensOpenProblems/87): link Lean proof of `exists_tendsto` (#8800)"
+        },
+        {
           "sha": "e45e048441",
           "date": "2026-12-10T16:40:22",
           "message": "feat(Paper/RiemannHypothesisEquivalents): link Lean proofs of five RH criteria (#8459)"
@@ -3792,11 +3806,6 @@
           "sha": "47bcc3e8fd",
           "date": "2026-12-10T14:49:59",
           "message": "chore(ErdosProblems/1219): link the Palomar entry for `erdos_1219` (#9637)"
-        },
-        {
-          "sha": "9949f4e450",
-          "date": "2026-12-10T14:49:54",
-          "message": "chore(ErdosProblems/1007): link the Palomar entries for the dimension four and five variants (#9636)"
         }
       ]
     }

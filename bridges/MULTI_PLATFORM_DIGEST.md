@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #89
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #90
 
-- **Updated (UTC):** `2026-12-10T20:27:33Z`
+- **Updated (UTC):** `2026-12-10T21:06:08Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,251,759` thms / `301,758` defs / `26,260,280` edges | `2026-12-10T19:45:19.166829+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,489` results across `1,859` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,491` results across `1,860` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-10` | `PALOMAR-2026-12-10-000057` | `high` | `iterated-sum-product-dimension-v2`, `additive-bases-laplace-fourier`, `one-amos-three-sites-v2` | At most four mutually unbiased bases in quaternionic dimension three |
+| `2026-12-10` | `PALOMAR-2026-12-10-000056` | `high` | `lattice-gauge-large-field-suppression-v2`, `qft-second-order-euler-parity-k4-prime5-nonppt-6d`, `quantum-max-d-cut-breaking-two-thirds` | Deterministic limit of trait-substitution chains: the canonical equation of adaptive  |
 | `2026-12-10` | `PALOMAR-2026-12-10-000055` | `high` | `permanent-determinant-tensor-rank-chasm`, `polynomial-decomposition-reconfig-certificates-v2`, `quantum-k-polynomial-confinement` | Lean 4 Formalization of the Descent-Counting Polynomial Identity, Zero-Set Expansion, |
 | `2026-12-10` | `PALOMAR-2026-12-10-000054` | `high` | `lovasz-theta-triangle-free-thresholds`, `ym-sharp-free-circular-lsi-compact-groups`, `entropic-ricci-complete-graph-potts` | Robust positive semidefinite completion: compatible reserves and attained duality |
 | `2026-12-10` | `PALOMAR-2026-12-06-000002` | `high` | `jsp-000753-measurable-differences`, `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `autoconvolution-c1a-moment-duality` | walsh-integral |
@@ -30,8 +32,6 @@
 | `2026-12-10` | `PALOMAR-2026-12-10-000046` | `high` | `affine-subspace-even-quadratic`, `grid-nogo-combinatorial-certificates-v2`, `bent-laplacian-ramsey-k8` | Bent-function certificates for Tokareva's derivative conjecture in dimension 8 |
 | `2026-12-10` | `PALOMAR-2026-12-10-000045` | `high` | `plucker-grassmannian-exterior-square-two-qubit-magic`, `alternating-product-free-kernels`, `conway-99-graph-spectral-barriers` | Gonshor's birthday conjecture |
 | `2026-12-10` | `PALOMAR-2026-12-10-000044` | `high` | `quantum-max-d-cut-breaking-two-thirds`, `all-cut-bosonic-ppt-balls-radical-law`, `quantum-max-d-cut-hook` | Weighted edge recoloring and 1-factorization across a cut |
-| `2026-12-10` | `PALOMAR-2026-12-10-000043` | `high` | `affine-subspace-even-quadratic`, `iterated-sum-product-dimension-v2`, `hunter-conjecture-continuous-measure-odd-n` | The Full-Block MSRD Conjecture in Dimension Four over Quadratic Extensions |
-| `2026-12-10` | `PALOMAR-2026-12-10-000042` | `high` | `antidistinguishability-asymptotic-law`, `canonical-stiefel-lie-synchronization-dichotomy`, `jsp-000419-random-poly-max` | Random non-crossing plane configurations: A conditioned Galton-Watson tree approach |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
