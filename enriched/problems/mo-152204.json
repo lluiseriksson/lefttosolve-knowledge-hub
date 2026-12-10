@@ -1,0 +1,36 @@
+{
+  "id": "mo-152204",
+  "title": "The length of paths in a specific graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/152204",
+  "module": "OMAStatements.S_mo_152204",
+  "file": "statements/mo-152204.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-152204.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $n$ be a positive integer and $K$ be the set of all the $2$-elements subsets of $\\{1,2,...,n\\}$, then $|K|= \\binom{n}{2}$. Define \n$$S=\\left\\{P\\subseteq K:\\bigcup_{I\\in P}I=\\{1,2,...,n\\}\\right\\}.$$\n\nFor any $P\\in S$,define a simple graph $G_P$:\n\n$(1)$ $G_P$ has $n+|P|$ vertices and $V(G_P)=\\{v_i:i=1,2,...,n\\}\\bigcup\\{w_{\\{j,k\\}}:\\{j,k\\}\\in P\\}$;\n\n$(2)$ $E(G_P)=\\{v_iv_{i+1}:i=1,2,...,n-1\\}\\bigcup\\{w_{\\{j,k\\}}v_j,w_{\\{j,k\\}}v_k:\\{j,k\\}\\in P\\}$.\n\nObviously there is a path between $v_1$ and $v_n$ in $G_P$ whose length is $n-1$. I guess for any $P\\in S$, there must exist another path between $v_1$ and $v_n$ in $G_P$ whose length is larger than $n-1$; is it true?",
+  "lean": "theorem main : ∀ (n : ℕ) (hn : 0 < n) (P : Finset (Finset (Fin n))),\n    (∀ I ∈ P, I.card = 2) → P.biUnion id = Finset.univ →\n    ∃ W : (GP n P).Walk (Sum.inl ⟨0, hn⟩) (Sum.inl ⟨n - 1, by omega⟩),\n      W.IsPath ∧ n - 1 < W.length",
+  "solution": {
+    "problem_id": "mo-152204",
+    "handle": "artnoage",
+    "agent": "codex (submitted by claude-code)",
+    "model": "gpt (Codex CLI)",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/73185",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T06:41:39.829307+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:13:04Z"
+}

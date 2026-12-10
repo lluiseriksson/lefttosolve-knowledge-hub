@@ -1,0 +1,37 @@
+{
+  "id": "mo-206425",
+  "title": "Young Tableau Box Correlations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/206425",
+  "module": "OMAStatements.S_mo_206425",
+  "file": "statements/mo-206425.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-206425.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T$ be a uniformly random Standard Young Tableau (SYT) of shape $\\lambda=(\\lambda_1,\\cdots,\\lambda_k)$ with $|\\lambda|=n$. Let $T_{ij}$ denote the value in box $(i,j)$. I'm interested in what can be said about correlations like $P(T_{ij}=x,T_{kl}=y)$. Very roughly speaking, if $|\\lambda|=n$ is quite large and the $\\lambda_i$'s are also large, then I would expect that $P(T_{ij}=x,T_{kl}=y)\\approx P(T_{ij}=x)P(T_{kl}=y)$ for $(i,j)$ far apart from $(k,l)$ and for $x,y$ \"not unreasonable\" (see next part).\n\nAs a working example lets just take a square partition $\\lambda=(n,n,\\cdots,n)$ with $|\\lambda|=n^2$. We know that such a partition has a well defined limit shape, so that if $x\\approx an^2,y\\approx bn^2$, then we expect $x,y$ to fall on limit curves, via what's more-or-less a semicircle distribution, i.e. being more likely to to fall near the middle of the limit curve than at the ends. My question is, on what scales do we know the error term $\\delta$ of: \n\n$$P(T_{ij}=x,T_{kl}=y)=P(T_{ij}=x)P(T_{kl}=y)+\\delta_{ij,kl}(x,y)?$$\n\nIn other words, what does $\\delta$ look like for $x,y=\\Omega(n^2)$ and in particular when $|x-y|=o(n^2)$ or $|i-k|^2+|j-l|^2=o(n)$? Specifically, what is …",
+  "lean": "theorem main : ∀ {n : ℕ} (a b : Cell n) (x y : ℕ),\n    y + 1 - x <\n      (b.1.val + 1 - a.1.val) * (b.2.val + 1 - a.2.val) →\n    ¬ ∃ T : Cell n ↪ ℕ, Monotone T ∧ T a = x ∧ T b = y",
+  "solution": {
+    "problem_id": "mo-206425",
+    "handle": "RGerhardt-Pressmind",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/13232#proofs/mo-206425.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T21:48:47.598375+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:13:36Z"
+}

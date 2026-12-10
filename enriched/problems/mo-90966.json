@@ -1,0 +1,36 @@
+{
+  "id": "mo-90966",
+  "title": "Proving that the boundary of domain does not contain line segments",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/90966",
+  "module": "OMAStatements.S_mo_90966",
+  "file": "statements/mo-90966.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-90966.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $D \\subset \\mathbb{R}^n$ be a bounded domain. If $\\partial D$ is a real-analytic sub-manifold, it is not very difficult to show that $\\partial D$ does not contain any line segments. Now, assume that $\\partial D$ is a finite disjoint union of (connected) real-analytic sub-manifolds of $\\mathbb{R}^n$ such that there is precisely one sub-manifold of dimension $n-1$, say $B$. Is it true that $B$ does not contain any line segments?",
+  "lean": "theorem main :\n    ∃ D : Set (ℂ × ℝ),\n      IsOpen D ∧ IsConnected D ∧ Bornology.IsBounded D ∧\n      Manifold.IsSmoothEmbedding ((𝓡 1).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℂ × ℝ) ω surface ∧\n      IsConnected (range surface) ∧\n      Disjoint (range surface) ({(0, -1), (0, 1)} : Set (ℂ × ℝ)) ∧\n      frontier D = range surface ∪ ({(0, -1), (0, 1)} : Set (ℂ × ℝ)) ∧\n      ((0, -(1 / 2)) : ℂ × ℝ) ≠ ((0, 1 / 2) : ℂ × ℝ) ∧\n      segment ℝ ((0, -(1 / 2)) : ℂ × ℝ) ((0, 1 / 2) : ℂ × ℝ) ⊆ range surface",
+  "solution": {
+    "problem_id": "mo-90966",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240290",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T06:58:30.65296+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:13:40Z"
+}

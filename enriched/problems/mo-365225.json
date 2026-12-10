@@ -1,0 +1,36 @@
+{
+  "id": "mo-365225",
+  "title": "Integrate Radon-Nikodým derivatives against Lebesgue measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/365225",
+  "module": "OMAStatements.S_mo_365225",
+  "file": "statements/mo-365225.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365225.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am struggling for quite some time, because of a problem involving Radon-Nikodým derivatives. I will try to describe the main features and perhaps somebody has an idea how to solve it.\n\nI consider two sequences of measures on some compact set of $\\mathbb{R}^2$: $\\Xi_n$ and $\\Lambda_n$ which are absolutely continuous in the sense $\\Xi_n \\ll \\Lambda_n \\ll \\mathrm{Leb}$. I know that $\\Lambda_n$ converges to some measure $\\Lambda$ which is not absolutely continuous wrt. to Lebesgue measure anymore. (I suspect that it has a non-zero absolutely continuous part, but I am not quite sure how to prove this.) Furthermore, $\\Xi_n$ also converges to some measure $\\Xi$ satisfying $\\Xi \\ll \\Lambda$.\n\nThe weird thing is that I need to integrate $\\dfrac{d\\Xi}{d\\Lambda}$ against Lebsegue measure. In the prelimit case, there is no problem, because $\\Xi_n$ and $\\Lambda_n$ both have densities $\\xi_n > 0$ and $\\lambda_n > 0$ with respect to $\\mathrm{Leb}$, so that simply\n$$\n\\dfrac{d\\Xi_n}{d\\Lambda_n} = \\dfrac{\\xi_n}{\\lambda_n} \\quad \\mathrm{Leb}-\\text{a.e.}\\quad\\text{(because $\\lambda_n > 0$)}\n$$\nFinally, $0\\leq \\dfrac{\\xi_n}{\\lambda_n}\\leq 1$ so that the measure given by $d\\kappa_n(x) := …",
+  "lean": "theorem main :\n    ¬ ∀ (K : Set (ℝ × ℝ))\n        (ξ lam : ℕ → ℝ × ℝ → ENNReal)\n        (Ξ Λ κ : Measure (ℝ × ℝ)),\n      IsCompact K →\n      let μ : Measure (ℝ × ℝ) := volume.restrict K\n      (∀ n, Measurable (ξ n)) →\n      (∀ n, Measurable (lam n)) →\n      (∀ n x, x ∈ K → 0 < ξ n x ∧ ξ n x ≤ lam n x ∧ lam n x < ⊤) →\n      IsFiniteMeasure Ξ →\n      IsFiniteMeasure Λ →\n      IsFiniteMeasure κ →\n      Ξ Kᶜ = 0 →\n      Λ Kᶜ = 0 →\n      κ Kᶜ = 0 →\n      WeaklyConverges (fun n => μ.withDensity (ξ n)) Ξ →\n      WeaklyConverges (fun n => μ.withDensity (lam n)) Λ →\n      WeaklyConverges (fun n => μ.withDensity (fun x => ξ n x / lam n x)) κ →\n      ¬ (Λ ≪ μ) →\n      μ ≪ Λ →\n      Ξ ≪ Λ →\n      κ = μ.withDensity (Ξ.rnDeriv Λ)",
+  "solution": {
+    "problem_id": "mo-365225",
+    "handle": "pankajarm",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/140315",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-06T22:32:20.130004+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:13:28Z"
+}

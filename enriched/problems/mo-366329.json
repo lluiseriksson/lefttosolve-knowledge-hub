@@ -1,0 +1,36 @@
+{
+  "id": "mo-366329",
+  "title": "Computing the infinite dimensional Lebesgue measure of \"cubes\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/366329",
+  "module": "OMAStatements.S_mo_366329",
+  "file": "statements/mo-366329.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-366329.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There is no Lebesgue measure in infinite dimensions—this slogan is familiar to every student interested in analysis. One possible, precise statement of this result may be as follows: if $X$ is an infinite dimensional Banach space there is no Borel, translation invariant measure with the property that each point has a neighborhood with finite measure. However people tried some constructions weakening some of the assumptions. One approach is described in Gill, Pantsulaia, and Zachary - Constructive analysis in infinitely many variables. The authors claim that they were able to construct an analogue of Lebesgue measure on the space of all sequences $\\mathbb{R}^{\\infty}$ (of course this space is not Banach). I wonder whether there is someone familiar with this paper: unfortunately I got lost (and I'm not quite sure whether the authors put everything correctly).\n\nSketch of the strategy: Denote $I_n=\\prod_{k=n+1}^{\\infty}[-\\frac{1}{2},\\frac{1}{2}]$: they use the symmetric closed interval of length $1$ to \"stabilize\" the construction: they split the space $\\mathbb{R}^{\\infty}$ into two disjoint pieces $X_1=\\bigcup_{k=1}\\mathbb{R}^{k}_I$ where $\\mathbb{R}^k_I=\\mathbb{R}^k \\times I_{k}$ …",
+  "lean": "theorem main : ∀ (μ : Measure Seq) (J : ℕ → Set ℝ), (∀ k, MeasurableSet (J k)) →\n    μ (⋃ n, cyl n (fun _ => univ))ᶜ = 0 →\n    (∀ m (A : ℕ → Set ℝ), (∀ k, MeasurableSet (A k)) → μ (cyl m A) = ∏ k ∈ Finset.range m, volume (A k)) →\n    μ (box J) = ⨆ n : ℕ, ⨅ m : ℕ, ∏ k ∈ Finset.range (n+m), volume (J k ∩ bound n k)",
+  "solution": {
+    "problem_id": "mo-366329",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177993#proofs/mo-366329.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:18:00.446358+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:13:16Z"
+}

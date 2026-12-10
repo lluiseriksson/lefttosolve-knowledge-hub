@@ -1,0 +1,37 @@
+{
+  "id": "mo-216314",
+  "title": "Does the $D$-property have universal objects?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/216314",
+  "module": "OMAStatements.S_mo_216314",
+  "file": "statements/mo-216314.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-216314.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A space $(X,\\tau)$ is called a $D$-space if whenever one is given a neighborhood $N(x)$ of $x$ for each $x\\in X$, there is a closed discrete subset $D\\subseteq X$ such that $\\{N(x): x\\in D\\}$ covers $X$.\n\nGiven any space $X$, is there a $D$-space $X_D$ and a continuous map $\\varepsilon_D: X\\to X_D$ such that for every continuous map $f: X\\to Z$ from $X$ to a $D$-space $Z$ there is a unique continuous map $f_D: X_D \\to Z$ such that $f =f_D \\circ \\varepsilon_D$?",
+  "lean": "theorem main :\n    let X := ↥(Iio (Ordinal.omega (1 : Ordinal.{u})))\n    (¬ ∃ (Y : Type v) (tY : TopologicalSpace Y),\n      letI := tY\n      ∃ e : C(X, Y), IsDSpace Y ∧\n        ∀ (Z : Type) (tZ : TopologicalSpace Z),\n          letI := tZ\n          IsDSpace Z → ∀ f : C(X, Z), ∃! g : C(Y, Z), g.comp e = f) ∧\n    (¬ ∃ (Y : Type v) (tY : TopologicalSpace Y),\n      letI := tY\n      ∃ e : C(X, Y), T1Space Y ∧ IsDSpace Y ∧\n        ∀ (Z : Type (max (u + 1) v)) (tZ : TopologicalSpace Z),\n          letI := tZ\n          T1Space Z → IsDSpace Z → ∀ f : C(X, Z), ∃! g : C(Y, Z), g.comp e = f)",
+  "solution": {
+    "problem_id": "mo-216314",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240275",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T06:58:30.969012+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:13:14Z"
+}

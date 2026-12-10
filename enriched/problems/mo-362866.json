@@ -1,0 +1,36 @@
+{
+  "id": "mo-362866",
+  "title": "On variations of a claim due to Kaneko in terms of Lehmer means",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/362866",
+  "module": "OMAStatements.S_mo_362866",
+  "file": "statements/mo-362866.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362866.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This post is cross posted from Mathematics Stack Exchange, due that there was a mistake from my part (see the excellent partial answer and my thread of edits of my question on MSE) this post on MathOverflow is slightly different of On variations of a claim due to Kaneko in terms of Lehmer means asked 30 days ago (May 13) as the question with identificator 3672588 of Mathematics Stack Exchange.\n\nFor a tuple of positive real numbers $\\mathbb{x}=(x_1,x_2,\\ldots,x_n)$ we denote its corresponding Lehmer mean as $L_q(\\mathbb{x})$, where $-1\\lt q\\lt 0$, I know the definition of these means from the corresponding Wikipedia with title Lehmer mean..\n\nAlso we denote the sum of divisors function as $\\sigma(n)=\\sum_{1\\leq d\\mid n}d$ for integers $n\\geq 1$.\n\nThe idea of the post was to combine this definition of Lehmer mean with an equivalent formulation of the Riemann hypothesis, I refer the last paragraph of [1] (Kaneko's claim for a suitable choice of the integer $n_0$ from which the inequality in Kaneko's claim is true $\\forall n\\geq n_0$).\n\nFrom here, my belief that there should be an integer $n_0>1$ such that $\\forall n\\geq n_0$ the following inequality holds …",
+  "lean": "theorem main :\n    ∀ q : ℝ, -1 < q → q < 0 →\n      ∃ n₀ : ℕ, 1 < n₀ ∧ ∀ n ≥ n₀,\n        (∑ d ∈ n.divisors, (d : ℝ)) <\n          Real.exp (n / lehmer q n) * Real.log (n / lehmer q n)",
+  "solution": {
+    "problem_id": "mo-362866",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/207797",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:24:41.343884+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:13:20Z"
+}

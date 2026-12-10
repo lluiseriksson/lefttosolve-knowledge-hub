@@ -1,0 +1,37 @@
+{
+  "id": "mo-369607",
+  "title": "The conformal map from interior of ellipse to interior of the unit disk (property check)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/369607",
+  "module": "OMAStatements.S_mo_369607",
+  "file": "statements/mo-369607.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369607.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Based on example 5 (page 546) and example 7 (page 550) of the book \"Applied and computational complex analysis. Volume 3, Wiley, 1986\" written by Peter Henrici, if $a,b>0$ satisfies $a^2-b^2 = 1$ and we define $\\rho>1$ through $\\rho+\\rho^{-1} = 2a$ (or through $\\rho - \\rho^{-1} = 2b$), the conformal map sending the interior of the ellipse $R:=\\{(x,y)\\in \\mathbb{R}^2 \\mid \\frac{x^2}{a^2}+\\frac{y^2}{b^2} \\leq 1\\}$, which in polar coordinates reads $$R = \\left\\{(\\theta,r) \\mid r \\leq \\frac{ab}{\\sqrt{a^2\\sin^2\\theta + b^2\\cos^2\\theta}}:=r(\\theta)\\right\\},$$ to the interior of the unit circle is given by\n\\begin{equation}\\label{E2D}\nh(z) = \\frac{4}{h'(0)}\\sum_{m=0}^\\infty \\frac{(-1)^mT_{2m+1}(z)}{\\rho^{4m+2}-\\rho^{-4m-2}},\\quad z\\in R,\n\\end{equation}\nwhere $(T_n)_{n\\geq 0}$ are the Chebyshev polynomials of the first kind and $$h'(0) = \\left(4\\sum_{m=0}^\\infty \\frac{2m+1}{\\rho^{4m+2}-\\rho^{-4m-2}}\\right)^{\\frac 12}.$$ But I get stuck when trying to check this is indeed the correct conformal map. Specifically, I do not know how to show $$|h(z)| < 1 \\quad \\text{for $z = re^{i\\theta} \\in R$}.$$ Also, another key question that is of my interest concerns the boundary behavior of $h$: what is …",
+  "lean": "theorem main :\n    ∀ a b : ℝ, 0 < a → 0 < b → a ^ 2 - b ^ 2 = 1 →\n      ∀ ρ : ℝ, 1 < ρ → ρ + ρ ⁻¹ = 2 * a →\n        ∀ z ∈ Ellipse a b, ‖h ρ z‖ < 1",
+  "solution": {
+    "problem_id": "mo-369607",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212808",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-06T23:33:05.550085+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:13:24Z"
+}

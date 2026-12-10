@@ -1,0 +1,36 @@
+{
+  "id": "mo-143589",
+  "title": "Inequality between incomplete beta and gamma functions; or when is binomial distribution function above/below its limiting Poisson",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/143589",
+  "module": "OMAStatements.S_mo_143589",
+  "file": "statements/mo-143589.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-143589.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Please note: this question was posted first (September 4) in math.stackeschange.com and then (September 16) in stats.stackeschange.com. It got no answers in neither of those sites.\n\nLet the regularized incomplete beta and gamma functions be defined as usual:\n\\begin{equation}\nI_p(z,w) = \\frac a {B(z,w)} \\int_0^p t^{z-1} (1-t)^{w-1} \\,\\mathrm dt,\n\\end{equation}\n\\begin{equation}\n\\gamma(r,t) = \\frac 1 {\\Gamma(r)} \\int_0^t s^{r-1} e^{-s} \\,\\mathrm ds.\n\\end{equation}\n\nLet $r \\in \\mathbb N$, and consider $a, b > 0$. As is well known, $I_p(r,a/p-b) \\rightarrow \\gamma(r,a)$ as $p \\rightarrow 0$.\n\nI have been able to prove that the difference between the incomplete beta function and its limit,\n\\begin{equation}\nI_p(r,a/p-b) - \\gamma(r,a),\n\\end{equation}\nis positive for all $p \\in (0,1)$ if $a$ is sufficiently larger than $r$, and negative if $a$ is sufficiently smaller than $r$. For example, if you have access to Matlab you can check that (note that Matlab's gammainc uses reverse order for its arguments)\n\n [code] \n\nis positive, whereas\n\n [code] \n\nis negative.\n\nI'd like to know the widest range of values of $a$ for which that difference is assured to be positive/negative.\n\nSo, my question is: …",
+  "lean": "theorem main :\n    (∀ (r : ℕ) (a b : ℝ), 0 < r → 0 < a → 0 < b →\n      let Q := tailPoly r a b\n      let C := criticalPoints Q a b\n      let D := Ioo 0 (min 1 (a / b))\n      let E := fun p : ℝ => (1 - p) ^ (a / p - b) * Q.eval p\n      let L := Real.exp (-a) * Q.eval 0\n      C.Finite ∧\n        ((∀ p ∈ D, 0 < integralDifference r a b p) ↔ b < a ∧ ∀ p ∈ C, E p < L) ∧\n        ((∀ p ∈ D, integralDifference r a b p < 0) ↔ a ≤ b ∧ ∀ p ∈ C, L < E p)) ∧\n    (∀ (r : ℕ) (a d : ℝ), 0 < a →\n      let B := fun n p => binomialCDF n r p\n      let F := poissonCDF a r\n      let left := fun n : ℕ => a / ((n : ℝ) + d)\n      let right := fun n : ℕ =>\n        if (n : ℝ) + d - 1 ≤ a then 1 else a / ((n : ℝ) + d - 1)\n      ((∀ n ≥ r, ∀ p ∈ Ioo (0 : ℝ) 1, ⌈a / p - d⌉ = (n : ℤ) → B n p < F) ↔\n        ∀ n ≥ r, a < (n : ℝ) + d → B n (left n) < F) ∧\n      ((∀ n ≥ r, ∀ p ∈ Ioo (0 : ℝ) 1, ⌈a / p - d⌉ = (n : ℤ) → F < B n p) ↔\n        ∀ n ≥ r, a < (n : ℝ) + d → F ≤ B n (right n)))",
+  "solution": {
+    "problem_id": "mo-143589",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "b2-overnightopusagentic-claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/212448",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T22:32:22.834855+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:13:26Z"
+}

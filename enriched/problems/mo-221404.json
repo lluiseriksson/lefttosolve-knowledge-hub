@@ -1,0 +1,36 @@
+{
+  "id": "mo-221404",
+  "title": "Compact embedding of ${\\rm L}^1_{loc}$ space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/221404",
+  "module": "OMAStatements.S_mo_221404",
+  "file": "statements/mo-221404.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-221404.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was reading one preprint and stumbled upon a part in the proof where one particular embedding was used. Namely:\n\n Let $\\Omega\\subset{\\bf R}^2$ be open and bounded and let $p\\in\\langle\n1,2\\rangle$. Then ${\\rm L}^1_{loc}(\\Omega)$ is compactly embedded into\n ${\\rm W}^{-1,p}_{loc}(\\Omega)$.\n\nSince I never saw ${\\rm L}^1_{loc}$ being embedded into anything \"useful\", I have decided to check it. My only, and so far unsuccessful, attempt was to use a version of Schauder's theorem for locally convex topological vector spaces (it can be found, for example, in Grothendieck's book \"Topological Vector Spaces\"), but since ${\\rm L}^1_{loc}$ and ${\\rm L}^\\infty_c$ are not reflexive, it got me nowhere.\n\nDoes anyone have any idea why this embedding would be valid?\n\nPreprint with the claim: click here (one sentence before formula (2.23))",
+  "lean": "theorem main :\n    ∀ (Ω : Set Plane) (hΩ : IsOpen Ω) (hbounded : Bornology.IsBounded Ω)\n    (p q : ℝ) (hp : 1 < p) (hp₂ : p < 2) (hpq : p.HolderConjugate q)\n    (B : Set (Plane → ℝ))\n    (hB : ∀ f ∈ B, ∀ K ⊆ Ω, IsCompact K → IntegrableOn f K volume)\n    (hM : ∀ K ⊆ Ω, IsCompact K → ∃ M : ℝ, ∀ f ∈ B, (∫ x in K, ‖f x‖) ≤ M),\n    ∃ F : B → (∀ U : Subdomain Ω, TestClosure U q →ᵇ ℝ),\n      (∀ (f : B) (U : Subdomain Ω) (φ : Test U.val q),\n          F f U (testPoint U φ) = ∫ x in Region U, f.val x * φ.val x) ∧\n        IsCompact (closure (range F))",
+  "solution": {
+    "problem_id": "mo-221404",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213004",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T00:24:38.761055+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:13:21Z"
+}

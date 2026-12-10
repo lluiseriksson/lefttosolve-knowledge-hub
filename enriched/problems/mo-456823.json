@@ -1,0 +1,37 @@
+{
+  "id": "mo-456823",
+  "title": "Compact objects in persistence modules and interval decomposition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/456823",
+  "module": "OMAStatements.S_mo_456823",
+  "file": "statements/mo-456823.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-456823.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand\\Mod{\\mathrm{Mod}}\\DeclareMathOperator\\Fun{Fun}$If $k$ is a field, a persistent $k$-module is a functor $\\mathbb{R}\\to \\Mod_k$ where $\\mathbb{R}$ is a poset under the natural ordering of $\\mathbb{R}$. A persistent $k$-module $X$ is said to be of finite type when each $X_t$ is finite dimensional and there exist a finite sequence $t_1 < \\cdots < t_n$ such that the maps $X_s \\to X_t$ are isomorphisms whenever $t_i \\leq s < t < t_{i+1}$ or $s\\geq t_n$ or $t<t_1$. A persistent $k$-module $X$ of finite type admits an ‘interval decomposition’, ie. a decomposition as a direct sum $$\nX\\cong\\bigoplus_{i} I(s_i, t_i)\n$$\nof interval modules, where for $s<t$ the interval module $I(s,t)$ consists of the ground field $k$ in the interval $[s,t]$ and zero otherwise, the structure maps being either identities or zero.\n\nI have two questions about these objects:\n\n• It is clear that the persistent $k$-modules of finite type are compact objects in the category $\\Fun(\\mathbb{R}, \\Mod_k)$ of persistent modules. Are they all the compact objects in this category?\n\n• What is an example of a persistent $k$-module that does not admit an interval decomposition?\n\nAny answer to these questions, even …",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k],\n      ¬ ∃ (ι : Type) (J : ι → Set ℝ) (hJ : ∀ i, Set.OrdConnected (J i)),\n        Nonempty (webbModule k ≅ directSumIntervals k J hJ)",
+  "solution": {
+    "problem_id": "mo-456823",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/208870",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-06T22:20:41.688872+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:13:32Z"
+}

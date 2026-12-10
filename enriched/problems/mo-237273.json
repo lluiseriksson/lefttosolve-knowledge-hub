@@ -1,0 +1,36 @@
+{
+  "id": "mo-237273",
+  "title": "Zeroes of global sections killed by differential operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/237273",
+  "module": "OMAStatements.S_mo_237273",
+  "file": "statements/mo-237273.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-237273.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked this question some two weeks ago on StackExchange, but received no feedback of any sort ...\n\nLet $X$ be a compact connected Riemann surface and let $\\Phi:M\\rightarrow N$ be an elliptic differential operator where $M$ and $N$ are two complex line bundles on $X$.\n\nLet $f$ be a $C^\\infty$-global section of $M$ (meaning that locally on $X^{\\rm an}$, the analytic variety associated to $X$, $f$ is given by some $C^\\infty$-function) such that $\\Phi(f)=0$.\n\nAssuming that $f$ has isolated zeroes, the set \n$$\nZ(f)=\\{x\\in X\\mid f(x)=0\\}\n$$\nis finite, by compactness. Is there a uniform way to estimate the size of the set $Z(f)$?\n\nWhat I mean is an inequality\n$$\n\\mid Z(f)\\mid\\leq C(X,\\Phi)\n$$\nwhere the constant $C(X,\\Phi)$ depends, loosely speaking, only on $X$ and $\\Phi$ but not on $f$.\n\nNote 1. Since $f$ is homotopically equivalent to the $0$-section of $M$, the degree of the divisor $Z(f)$ is fixed and depends only on the topology, but in the degree some zeroes appear with a negative sign ($f$ is not holomorphic in general)\n\nNote 2. This would be a (vast) generalization of the fact that a non-zero global holomorphic function on $X$ is constant (i.e. $Z(f)=\\emptyset$)",
+  "lean": "theorem main :\n    ∃ c : ℝ × ℝ → ℂ, ContDiff ℝ ∞ c ∧ DoublyPeriodic c ∧\n      ∀ n : ℕ, ∃ f : ℝ × ℝ → ℂ,\n        ContDiff ℝ ∞ f ∧ DoublyPeriodic f ∧ (∀ p, torusOperator c f p = 0) ∧\n        (∀ p, f p = 0 →\n          ∃ U : Set (ℝ × ℝ), IsOpen U ∧ p ∈ U ∧ (∀ q ∈ U, f q = 0 → q = p)) ∧\n        ∃ z : Fin n → ℝ × ℝ, Function.Injective z ∧\n          ∀ i, (z i).1 ∈ Ico 0 (2 * Real.pi) ∧ (z i).2 ∈ Ico 0 (2 * Real.pi) ∧ f (z i) = 0",
+  "solution": {
+    "problem_id": "mo-237273",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240284",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T06:58:31.250828+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:13:03Z"
+}

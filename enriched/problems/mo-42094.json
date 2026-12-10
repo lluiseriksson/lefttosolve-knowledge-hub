@@ -1,0 +1,37 @@
+{
+  "id": "mo-42094",
+  "title": "Semi-norms for Schwartz-Bruhat space over Q_p",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/42094",
+  "module": "OMAStatements.S_mo_42094",
+  "file": "statements/mo-42094.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-42094.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm an analyst beginning to do some work over the p-adics, in particular work with spaces of functions from $\\mathbb{Q}_p$ to $\\mathbb{C}$. The Schwartz-Bruhat space in this case is given by the space of locally constant functions with compact support. I was wondering if anyone knew of some canonical family of seminorms that people use in this space to define the topology.",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime],\n      (∀ a : Stage p, FiniteDimensional ℂ (stage a)) ∧\n      Directed (· ≤ ·) (stage (p := p)) ∧\n      (∀ f : testFunctions ℚ_[p], ∃ a : Stage p, f ∈ stage a) ∧\n      admissible (usualTopology p) ∧\n      Function.Surjective (assemble p) ∧\n        ∃ q : (CompactOpen p → ℝ≥0) → Seminorm ℂ (testFunctions ℚ_[p]),\n          (∀ w f, q w f = weighted w f) ∧\n          (∀ s : Seminorm ℂ (testFunctions ℚ_[p]), ∃ w, s ≤ q w) ∧\n          (⨅ w, seminormTopology (q w)) = usualTopology p",
+  "solution": {
+    "problem_id": "mo-42094",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/213234",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T01:02:34.421516+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:13:18Z"
+}

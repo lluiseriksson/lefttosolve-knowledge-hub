@@ -1,0 +1,36 @@
+{
+  "id": "mo-425238",
+  "title": "Generalization of the geometric series representation of the Kronecker delta for arbitrary lattices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/425238",
+  "module": "OMAStatements.S_mo_425238",
+  "file": "statements/mo-425238.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-425238.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In On construction of holomorphic cusp forms of half integral weight by Shintani, in the last equation of page 96, an identity for the Kronecker delta for elements of $L^*/L$ is defined. Here, $L$ is an integral lattice and $L^*$ is its dual.\n\nThe identity can be written as follows:\n\\begin{equation} \n \\lvert\\det Q\\rvert^{-1}\\sum_{h''\\in L^*/L }e^{2\\pi i Q(h-h',h'')}\n =\\delta_{h,h'}\\;,\n\\end{equation}\nwhere $Q$ is a quadratic form defined on $L$.\n\nI understand that this is a generalization of the geometric series representation of the Kronecker delta. How does one prove this identity?",
+  "lean": "theorem main :\n    ∀ {G : Type*} [AddCommGroup G] [Fintype G] [DecidableEq G]\n      (Q : G → G → ℚ) (detQ : ℝ),\n      (∀ x y z : G, Q (x + y) z = Q x z + Q y z) →\n      (∀ x y z : G, Q x (y + z) = Q x y + Q x z) →\n      (∀ x : G, x ≠ 0 → ∃ y : G, pairingExp Q x y ≠ 1) →\n      |detQ| = (Fintype.card G : ℝ) →\n      ∀ h h' : G,\n        (Complex.ofReal (|detQ|))⁻¹ *\n            ∑ h'' : G, pairingExp Q (h - h') h'' =\n          if h = h' then 1 else 0",
+  "solution": {
+    "problem_id": "mo-425238",
+    "handle": "caa1982",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/73092",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-10T06:31:36.125641+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T07:13:09Z"
+}
