@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-10T03:34:21Z",
-  "cycle": 63,
+  "updated_utc": "2026-12-10T04:13:34Z",
+  "cycle": 64,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,116 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2444,
-        "projects": 1824
+        "results": 2447,
+        "projects": 1826
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000013",
+          "title": "A theorem about a contractible and light edge (Dvořák–Škrekovski)",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "jtraverso/dvorak-skrekovski-light-contractible-edge",
+          "trust": "high",
+          "published_at": "2026-12-10T04:01:36Z",
+          "abstract": "A Lean 4 / Mathlib formalization of Z. Dvořák and R. Škrekovski, A theorem about a contractible and light edge (SIAM J. Discrete Math. 2006), for finite simple graphs with the combinatorial planarity (genus-zero rotation systems) of the registered entries Kuratowski's theorem and",
+          "theorem_names": [
+            "DvorakSkrekovskiTheorem.dvorak_skrekovski",
+            "DvorakSkrekovskiTheorem.light_edge_avoiding_face",
+            "DvorakSkrekovskiTheorem.splitConstructible"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "graph"
+          ],
+          "matched_repos": [
+            "erdos-1033-triangle-degree-sum",
+            "one-amos-three-sites-v2",
+            "erdos-36-minimum-overlap",
+            "grid-nogo-combinatorial-certificates-v2",
+            "lovasz-theta-triangle-free-thresholds",
+            "spectral-graph-extremal-geometry"
+          ],
+          "top_repo_score": 13,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000012",
+          "title": "An 86-Part Borsuk Partition in Eight Dimensions",
+          "arxiv_cats": [
+            "math.MG",
+            "math.CO"
+          ],
+          "repository": "truth-mines/borsuk-eight-dimensional-cover-lean",
+          "trust": "high",
+          "published_at": "2026-12-10T03:50:35Z",
+          "abstract": "Standalone Lean 4.35.0 formalization over Mathlib proving that every bounded subset of Euclidean eight-space of positive diameter D is the disjoint union of 86 (possibly empty) sets, each of squared diameter at most (599677/600000) D^2, and hence of diameter strictly less than D.",
+          "theorem_names": [
+            "BorsukEightDimensionalCover.borsuk_partition",
+            "BorsukEightDimensionalCover.borsuk_partition_diam_lt"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "coloring",
+            "kei",
+            "ring"
+          ],
+          "matched_repos": [
+            "exact-reverse-cauchy-schwarz-kantorovich-kms-stolarsky-geometry",
+            "jsp-000935-euclidean-partition",
+            "c89c-ramsey-k6-bilinear-refinement",
+            "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
+            "recht-re-upper-threshold-m6-bargmann-galois-fourier",
+            "signed-graph-snf-blockcut-v2"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000011",
+          "title": "Presentations of the absolute Galois groups of finite extensions K of Q_2 with K(sqrt(-1))/K ramified",
+          "arxiv_cats": [
+            "math.NT",
+            "math.GR"
+          ],
+          "repository": "roed-math/gq2-lean",
+          "trust": "high",
+          "published_at": "2026-12-10T03:33:00Z",
+          "abstract": "Explicit profinite presentations of the absolute Galois groups of dyadic local fields, proved in Lean 4 on top of Mathlib and Tau Ceti. Let K be a finite extension of Q_2 of degree n such that K(sqrt(-1))/K is ramified, and let q be the cardinality of the residue field of K. Then",
+          "theorem_names": [
+            "GQ2.Dyadic.exists_gammaR_equiv_galK"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "euler",
+            "galois",
+            "group",
+            "hall"
+          ],
+          "matched_repos": [
+            "recht-re-upper-threshold-m6-bargmann-galois-fourier",
+            "autoconvolution-c1a-moment-duality",
+            "cartier-laurent-residue-certificates-v2",
+            "commutator-euler-dyson-trichotomy",
+            "cyclotomic-galois-equiangular-lines",
+            "exact-quadrature-peano-ostrowski-gruss-euler-maclaurin-geometry"
+          ],
+          "top_repo_score": 9,
+          "priority_score": 107
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-11-28-000083",
@@ -1375,128 +1481,6 @@
             "gauss-pearson-finite-free-svd"
           ],
           "top_repo_score": 10,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000040",
-          "title": "Exact minimum diameter and infinite multiplicity for Erdős Problem #103 at n = 11",
-          "arxiv_cats": [
-            "math.MG",
-            "math.CO"
-          ],
-          "repository": "rathmango/erdos-103",
-          "trust": "high",
-          "published_at": "2026-12-09T14:01:30Z",
-          "abstract": "This Lean 4 formalization establishes two unconditional results at n = 11 for Erdős Problem #103 (whether the number h(n) of pairwise noncongruent unit-separated n-point planar diameter minimizers, modulo planar isometries including reflections, satisfies h(n) -> infinity): the e",
-          "theorem_names": [
-            "N11Gate2.erdos103_minDiam_11",
-            "N11Gate2.erdos103_h_11"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "extremal",
-            "frame",
-            "hall",
-            "monotone",
-            "ring"
-          ],
-          "matched_repos": [
-            "erdos-36-minimum-overlap",
-            "ramsey-multiplicity-k7",
-            "ym-continuum-architecture-v2",
-            "erdos-132-distance-multiplicity-barriers",
-            "grid-nogo-combinatorial-certificates-v2",
-            "all-r-lorentz-kkt-hamming-turan"
-          ],
-          "top_repo_score": 13,
-          "priority_score": 110
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000039",
-          "title": "The lower bound r(4,t) = Ω(t³/log⁴ t) of Mattheus and Verstraëte",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "jtraverso/mattheus-verstraete-r4t",
-          "trust": "high",
-          "published_at": "2026-12-09T13:41:46Z",
-          "abstract": "A Lean 4 / Mathlib proof of the lower bound in Mattheus–Verstraëte, The asymptotics of r(4,t) (Ann. of Math. 2024): for every t ≥ 2^64 and every n ≤ t³/(2^50 log⁴ t) there is a graph on n vertices with no K₄ and no independent set of size t (r4t_explicit, and the Ω-form r4t_lower",
-          "theorem_names": [
-            "MattheusVerstraete.r4t_lower_bound",
-            "MattheusVerstraete.r4t_explicit",
-            "MattheusVerstraete.theorem3",
-            "MattheusVerstraete.hermitian_no_onan"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic",
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "bernoulli",
-            "bipartite",
-            "clique",
-            "colouring",
-            "graph",
-            "prime",
-            "ring",
-            "trace"
-          ],
-          "matched_repos": [
-            "affine-subspace-exact-large-q",
-            "affine-subspace-exact-q8",
-            "affine-subspace-exact-q7",
-            "affine-subspace-factor1-rigidity",
-            "alternating-product-free-kernels",
-            "affine-subspace-conic-nonsquare"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 125
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000038",
-          "title": "Complete Finite-Rack Dichotomy and Negative Resolution of Andruskiewitsch's (2023) Trivial-Cocycle Nichols Algebra Problem",
-          "arxiv_cats": [
-            "math.QA",
-            "math.RA",
-            "math.GR"
-          ],
-          "repository": "david44hello/paper_andruskiewitsch-2023-trivial-cocycle-nichols-algebra",
-          "trust": "high",
-          "published_at": "2026-12-09T13:19:23Z",
-          "abstract": "A complete, 100% unconditional Lean 4.35.0 formalization of \"Andruskiewitsch's (2023) trivial-cocycle Nichols algebra problem has a negative answer\" (Dave Goel, v1.12, 18 pp.), with zero custom Lean axioms, zero external literature hypotheses, zero structural envelopes, zero nati",
-          "theorem_names": [
-            "Nichols072Registry.thm_1_1_dichotomy",
-            "Nichols072Registry.cor_1_2_question_25",
-            "Nichols072Registry.thm_4_2_quandle_recursion"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "hall",
-            "rack"
-          ],
-          "matched_repos": [
-            "erdos-1033-triangle-degree-sum",
-            "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
-            "number-theory-explicit-envelopes",
-            "linear-arboricity-forest-barriers",
-            "recht-re-degree-4-5-resolution",
-            "hadamard-kronecker-rayleigh-equiangular-lines"
-          ],
-          "top_repo_score": 15,
           "priority_score": 95
         }
       ]
