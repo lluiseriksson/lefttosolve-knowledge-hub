@@ -1,0 +1,37 @@
+{
+  "id": "mo-173139",
+  "title": "Transalate of a Richardson Variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/173139",
+  "module": "OMAStatements.S_mo_173139",
+  "file": "statements/mo-173139.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-173139.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $v \\leq w$ are Weyl group elements, the intersection of a Schubert variety $X^w$ and the opposite Schubert variety $X_v$ is called a Richardson variety. It is denoted by $X_v^w$. It is well know that for any two Richardson varieties $X_v^w$ and $X_s^t$, $X_v^w \\subseteq X_s^t$ if and only if $s \\leq v \\leq w \\leq t$. I would like to know the answers of the following two questions:\n\n• Is $\\sigma X_v^w$ a Richardson variety for $\\sigma$ an element of the Weyl group ?\n\n• If $\\sigma X_v^w \\subseteq X_s^t$, then what are all the necessary relations on $v,w,s$ and $t$ apart from the obvious ones $v \\leq w$ and $s \\leq t$ ?",
+  "lean": "theorem main :\n    ∀ (σ v w : Equiv.Perm (Fin 3)), bruhatLE v w →\n      ∃ s t, bruhatLE s t ∧ translate σ '' richardson v w = richardson s t",
+  "solution": {
+    "problem_id": "mo-173139",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246109",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T21:09:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:17:29Z"
+}

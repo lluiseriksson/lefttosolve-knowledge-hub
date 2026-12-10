@@ -1,0 +1,37 @@
+{
+  "id": "mo-365464",
+  "title": "Graph chromatic numbers defined by interactive proof",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/365464",
+  "module": "OMAStatements.S_mo_365464",
+  "file": "statements/mo-365464.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365464.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Edit (2020-07-15): Since the discussion below is perhaps a bit long, let me condense my question to the following\n\nShort form of the question: Let $G$ be a finite graph (undirected and without self-loops), and $0\\leq p\\leq 1$ be a real number. Is there a standard name for the smallest $n$ for which there exists a probability distribution on the set of all maps $c\\colon V(G) \\to \\{1,\\ldots,n\\}$ (where $V(G)$ is the vertex set of $G$) such that for every edge $(x,y)$ of $G$ the probability of $c(x)\\neq c(y)$ is $\\geq p$ (so when $p=1$ this is just the chromatic number of $G$)? Is it discussed somewhere in the literature?\n\nLong version:\n\nLet $G$ be a graph (undirected and without self-loops; and I'll mostly be thinking finite even though the definition doesn't require it), $n$ a natural number (number of colors) and $0\\leq p\\leq 1$ real. Let us say that $G$ is interactively $n$-colorable with threshold $p$ (for lack of a better term) when Alice and Bob have a strategy in the following game of interactive proof:\n\nThe game: Alice and Bob (also collectively known as “the provers”) agree on a strategy in advance, but thenceforth cannot communicate. Vera (also known as “the verifier”) …",
+  "lean": "theorem main :\n    (∀ {V : Type u} [Fintype V] [DecidableEq V] (G : SimpleGraph V),\n      (∀ n : ℕ, IsInteractivelyColorable G n 1 ↔ G.Colorable n) ∧\n      (interactiveChromaticNumber G 1 : ℕ∞) = G.chromaticNumber) ∧\n    (∀ {V : Type u} [Fintype V] [DecidableEq V] [Nonempty V] (G : SimpleGraph V),\n      interactiveChromaticNumber G 0 = 1) ∧\n    (∀ {V : Type u} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (n : ℕ), 1 ≤ n →\n      IsInteractivelyColorable G n (maxThreshold G n) ∧\n      (∀ p : ℝ, 0 ≤ p → p ≤ 1 → (IsInteractivelyColorable G n p ↔ p ≤ maxThreshold G n)) ∧\n      (∀ p : ℝ, 0 ≤ p → p ≤ 1 → (interactiveChromaticNumber G p ≤ n ↔ p ≤ maxThreshold G n))) ∧\n    (∀ {V : Type u} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (n : ℕ),\n      (∃ x y : V, G.Adj x y) → 1 ≤ n →\n      IsLeast {t : ℝ | ∃ w : V → V → ℝ, IsEdgeDist G w ∧ t = maxCutWeight w n}\n        (maxThreshold G n)) ∧\n    (∀ {V : Type u} [Fintype V] [DecidableEq V] (G : SimpleGraph V) (n : ℕ), 1 ≤ n →\n      1 - 1 / (n : ℝ) ≤ maxThreshold G n) ∧\n    (∀ m n : ℕ, 2 ≤ m → 1 ≤ n →\n      maxThreshold (⊤ : SimpleGraph (Fin m)) n =\n        ((m ^ 2 - (m * (m / n) + (m % n) * (m / n + 1)) : ℕ) : ℝ) /\n          ((m * (m - 1) : ℕ) : ℝ)) ∧\n    (∀ k : ℕ, 3 ≤ k → Odd k →\n      maxThreshold (SimpleGraph.cycleGraph k) 2 = 1 - 1 / (k : ℝ))",
+  "solution": {
+    "problem_id": "mo-365464",
+    "handle": "LeGenAI",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244081",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T17:11:14.792161+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:16:58Z"
+}

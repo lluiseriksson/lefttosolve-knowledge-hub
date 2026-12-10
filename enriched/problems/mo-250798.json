@@ -1,0 +1,36 @@
+{
+  "id": "mo-250798",
+  "title": "Difference between Sobolev norm and L2 norm for regularization?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/250798",
+  "module": "OMAStatements.S_mo_250798",
+  "file": "statements/mo-250798.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-250798.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested to find a inverse solution of the problem defined below, which means I want to find $\\tilde{y}$. \n\n$M_{\\delta}^{\\alpha}[\\tilde{y}]=\\|A\\tilde{y}-\\tilde{b}\\|_{L_2}^2 + \\alpha\\|\\tilde{y}\\|_{L_2}^2, \\\\\ny_{\\alpha}=argminM_{\\delta}^{\\alpha}[\\tilde{y}],$\n\nwhere $M_{\\delta}^{\\alpha}[\\tilde{y}]$ is a smoothing functional, $\\alpha$ is a regularization parameter and $y_{\\alpha}$ is a regularized solution that provides a global minimum of the functional $M$.\n\nMy question is: Instead of ${L_2}$ norm in the second term ($\\alpha\\|\\tilde{y}\\|_{L_2}^2$) if I apply Sobolev norm as defined in the wikipedia link https://en.wikipedia.org/wiki/Sobolev_space what kind of different solution we expect to obtain. I mean how different the estimate $y_{\\alpha}$ would for the two different norms? What kind of functions I could expect to obtain under this two different norm regularization? I am looking for some intuitive answer to analyse what type of regularization would be appropriate for my research work. I am dealing with signal added with Gaussian noise. The convolution matrix $A$ is known and its column are narrow band complex sinusoid. In addition I am expecting a sparse solution so I …",
+  "lean": "theorem main : ∀ (E F G H : Type) [AddCommGroup E] [Module ℝ E]\n    [NormedAddCommGroup F] [InnerProductSpace ℝ F]\n    [NormedAddCommGroup G] [InnerProductSpace ℝ G]\n    [NormedAddCommGroup H] [NormedSpace ℝ H]\n    (A : E →ₗ[ℝ] F) (J : E →ₗ[ℝ] G) (D : E →ₗ[ℝ] H) (b : F) (α : ℝ) (x y : E),\n    0 < α →\n    (∀ z, l2Loss A J b α x ≤ l2Loss A J b α z) →\n    (∀ z, l2Loss A J b α y + α * ‖D y‖ ^ 2 ≤ l2Loss A J b α z + α * ‖D z‖ ^ 2) →\n    ‖D y‖ ≤ ‖D x‖ ∧\n    ‖A (x - y)‖ ^ 2 + α * ‖J (x - y)‖ ^ 2 ≤\n      2 * α * (‖D x‖ ^ 2 - ‖D y‖ ^ 2)",
+  "solution": {
+    "problem_id": "mo-250798",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244291",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T17:35:27.706767+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:16:52Z"
+}

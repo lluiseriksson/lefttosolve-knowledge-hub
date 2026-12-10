@@ -1,0 +1,36 @@
+{
+  "id": "mo-221602",
+  "title": "Error term for a Fourier integral",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/221602",
+  "module": "OMAStatements.S_mo_221602",
+  "file": "statements/mo-221602.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-221602.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There is a well-known theorem that states that for $f$ continuous and $f,\\hat f$ integrable,\n$$f(0)=\\frac{1}{\\pi}\\lim_{T\\to\\infty}\\int_{-\\infty}^\\infty f(x)\\frac{\\sin(Tx)}{x}dx.$$\nSo it should be that\n$$\\frac{1}{\\pi}\\int_{-\\infty}^\\infty f(x)\\frac{\\sin(Tx)}{x}dx=f(0)+\\text{(Error term)}.$$\nAre there known explicit formulas for estimating this error term? Answers with added assumptions (e.g, smooth, even, etc.) are welcome.",
+  "lean": "theorem main : ∀ (f : ℝ → ℂ), Continuous f → Integrable f → Integrable (𝓕 f) →\n    ∀ (T : ℝ), 0 ≤ T →\n      ‖f 0 - (1 / (Real.pi : ℂ)) *\n          (∫ x : ℝ, f x * ((Real.sin (T * x) / x : ℝ) : ℂ))‖ ≤\n        ∫ w in (band T)ᶜ, ‖𝓕 f w‖",
+  "solution": {
+    "problem_id": "mo-221602",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244006",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T17:03:12.090938+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:17:17Z"
+}

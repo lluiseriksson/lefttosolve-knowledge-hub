@@ -1,0 +1,37 @@
+{
+  "id": "mo-464110",
+  "title": "Is there a closed-form solution for $\\max_D \\operatorname{Tr}(ADBD)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/464110",
+  "module": "OMAStatements.S_mo_464110",
+  "file": "statements/mo-464110.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-464110.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a closed-form solution for\n\n$$\\max_D \\operatorname{Tr}(ADBD)$$\n\nwhere $D$ is a $N\\times N$ diagonal matrix with $m<N$ number of $1$'s and the rest are $0$'s, and $A$ and $B$ are real positive semi-definite matrices. $m$ is given. I am not interested in obtaining $\\arg \\max$, but only $\\max$.",
+  "lean": "theorem main : ∀ (n m : ℕ), m < n → ∀ (A B : Matrix (Fin n) (Fin n) ℝ),\n    A.PosSemidef → B.PosSemidef → ∀ (initial : Finset (Fin n)), initial.card = m →\n    IsGreatest {r : ℝ | ∃ s : Finset (Fin n), s.card = m ∧\n      r = trace (A * selector s * B * selector s)} (value m A B initial)",
+  "solution": {
+    "problem_id": "mo-464110",
+    "handle": "Salofe",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244088",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T17:11:08.912217+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:17:00Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-90076",
+  "title": "Second homology group of free nilpotent p-group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/90076",
+  "module": "OMAStatements.S_mo_90076",
+  "file": "statements/mo-90076.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-90076.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F_n$ be a free group on $n$ generators. Fix a prime $p$. Let $\\gamma_k^p(F_n)$ be the mod $p$ lower central series, i.e. the inductively defined series\n$$\\gamma_0^p(F_n) = F_n \\quad \\text{and} \\quad \\gamma_{k+1}^p(F_n) = (\\gamma_{k}^p(F_n))^p [F_n,\\gamma_k^p(F_n)].$$\nObserve that the quotients $\\gamma_{k}^p(F_n) / \\gamma_{k+1}^p(F_n)$ are abelian $p$-groups. Moreover, the quotients $N_n^p := F_n / \\gamma_{k}^p(F_n)$ are $p$-groups of nilpotency class $k$. They are universal with this property -- if $G$ is a $p$-group of nilpotency class $k$ and $g_1,\\ldots,g_n \\in G$, then there is a unique homomorphism $N_n^p \\rightarrow G$ taking the generators of $N_n^p$ to the $g_i$.\n\nQuestion : What are $H_2(N^p_n;\\mathbb{Z})$ and $H_2(N^p_n;\\mathbb{F}_p)$?",
+  "lean": "theorem main :\n    ∀ (p n k : ℕ), Nat.Prime p → 1 ≤ k →\n      Nonempty (groupHomology (Rep.trivial ℤ (freeNilpotentPGroup p n k) ℤ) 2 ≃+\n        (Fin (∑ m ∈ Finset.Icc 2 (k + 1), wittRank n m) → ZMod p)) ∧\n      Nonempty (groupHomology (Rep.trivial (ZMod p) (freeNilpotentPGroup p n k) (ZMod p)) 2\n        ≃ₗ[ZMod p] (Fin (∑ m ∈ Finset.Icc 1 (k + 1), wittRank n m) → ZMod p))",
+  "solution": {
+    "problem_id": "mo-90076",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244684",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T18:22:29.214752+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:16:39Z"
+}

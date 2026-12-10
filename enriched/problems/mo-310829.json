@@ -1,0 +1,37 @@
+{
+  "id": "mo-310829",
+  "title": "Diagonal operator and infinite wedge space formalism",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/310829",
+  "module": "OMAStatements.S_mo_310829",
+  "file": "statements/mo-310829.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-310829.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\bigwedge^{\\infty /2}V$ denote semiinfinte wedge space. The followin article section 2 gives a good description about the space and the operator on it. \nhttps://arxiv.org/pdf/math/0207233.pdf\n\nUsing the notation from the article $v_{\\lambda}$ form the basis of $\\bigwedge^{\\infty /2}V$. With respect to this basis there is a inner product defined \n\n$$ \\langle v_{\\lambda},v_{\\lambda'}\\rangle =\\delta_{\\lambda,\\lambda'} .$$\n\nFor an operator $M$ on $\\bigwedge^{\\infty /2}V\\rightarrow \\bigwedge^{\\infty /2}V$, the expectation is defined as \n\n$$ \\langle M v_{\\phi},v_{\\phi}\\rangle .$$ where $v_{\\phi}$ is the vaccum vector defined as $v_{\\phi}:=-1/2\\wedge -3/2\\wedge -5/2\\ldots$\n\nWith respect to this basis, we say an operator $D$ is diagonal if \n$$ Dv_{\\lambda}=c_{\\lambda}v_{\\lambda}$$ where $c_{\\lambda}$ is a scalar. \n\nLets define the following fundamental operator on the wedge space \n\n$E_{k,k}v_{S}=v_{S},\\ if k>0,k\\in S$ or $E_{k,k}v_{S}=v_{S},\\ if k,0,k\\notin S$ or 0 otherwise. \n\nFew examples of operator given in the notes are Charge operator, Engergy operator etc. \n\nThe following diagonal operator noted by $F$ and defined as \n\n$$F v_{\\lambda}=\\frac{C_{2,1,1\\ldots,1}}{dim …",
+  "lean": "theorem main :\n    -- Part 1: Finite support invariance, charge/energy laws, and general Frobenius-Maya formula\n    ((∀ (w : Int → Int) (lam : Partition) (lo : Int) (count : Nat),\n        lo ≤ -(lam.parts.length : Int) →\n        (lam.headBound : Int) ≤ lo + (count : Int) →\n        sumRange lo count (fun m => w m * eDiag m lam) = linearDiagOp w lam) ∧\n     (∀ lam : Partition,\n        linearDiagOp wCharge lam = 0 ∧\n        linearDiagOp wEnergy2 lam = 2 * (lam.size : Int)) ∧\n     (∀ (g Δ : Int → Int),\n        (∀ m : Int, Δ m - Δ (m - 1) = g m) →\n        ∀ lam : Partition, contentSum g lam = linearDiagOp Δ lam) ∧\n     (∀ lam : Partition,\n        f2Op lam = linearDiagOp wFrob lam ∧\n        s2Op lam = linearDiagOp wSq lam)) ∧\n    -- Part 2: Sharp linear obstruction for F_{(2,2)} at fixed size 8 and across sizes 2 and 4\n    ((∃ lam1 lam2 lam3 lam4 : Partition,\n        lam1.size = 8 ∧ lam2.size = 8 ∧ lam3.size = 8 ∧ lam4.size = 8 ∧\n        lam1 ≠ lam2 ∧ lam1 ≠ lam3 ∧ lam1 ≠ lam4 ∧\n        lam2 ≠ lam3 ∧ lam2 ≠ lam4 ∧ lam3 ≠ lam4 ∧\n        (∀ m : Int, eDiag m lam1 + eDiag m lam2 = eDiag m lam3 + eDiag m lam4) ∧\n        f22Op lam1 + f22Op lam2 ≠ f22Op lam3 + f22Op lam4) ∧\n     (∀ (w : Int → Int) (c0 : Int),\n        ¬ (∀ lam : Partition, lam.size = 8 → linearDiagOp w lam + c0 = f22Op lam) ∧\n        ¬ (∀ lam : Partition, lam.size = 8 → linearDiagOp w lam + c0 = 2 * f22Op lam)) ∧\n     (∃ mu1 mu2 mu3 : Partition,\n        mu1.size = 2 ∧ mu2.size = 2 ∧ mu3.size = 4 ∧\n        mu1 ≠ mu2 ∧\n        (∀ m : Int, eDiag m mu3 = eDiag m mu1 + eDiag m mu2) ∧\n        f22Op mu1 = 0 ∧ f22Op mu2 = 0 ∧ f22Op mu3 = 3)) ∧\n    -- Part 3: Exact quadratic identities and membership in the E_{k,k} operator algebra\n    ((∀ lam : Partition,\n        2 * f3Op lam = 2 * s2Op lam - (lam.size : Int) * ((lam.size : Int) - 1) ∧\n        2 * f22Op lam =\n          f2Op lam * f2Op lam - 3 * s2Op lam + (lam.size : Int) * ((lam.size : Int) - 1) ∧\n        f2Op lam * f2Op lam =\n          (lam.size : Int) * ((lam.size : Int) - 1) / 2 + 3 * f3Op lam + 2 * f22Op lam) ∧\n     InDiagAlgebra (fun lam => 2 * f3Op lam) ∧\n     InDiagAlgebra (fun lam => 2 * f22Op lam) ∧\n     (∀ r : Nat, ∃ w : Int → Int,\n        (∀ lam : Partition, contentSum (fun c => intPow c r) lam = linearDiagOp w lam) ∧\n        InDiagAlgebra (fun lam => contentSum (fun c => intPow c r) lam))) ∧\n    -- Part 4: Exact verification on all 5 partitions of S_4 and regular-representation trace\n    (∃ p1 p2 p3 p4 p5 : Partition,\n        p1.size = 4 ∧ p2.size = 4 ∧ p3.size = 4 ∧ p4.size = 4 ∧ p5.size = 4 ∧\n        p1 ≠ p2 ∧ p1 ≠ p3 ∧ p1 ≠ p4 ∧ p1 ≠ p5 ∧\n        p2 ≠ p3 ∧ p2 ≠ p4 ∧ p2 ≠ p5 ∧\n        p3 ≠ p4 ∧ p3 ≠ p5 ∧ p4 ≠ p5 ∧\n        f2Op p1 = 6 ∧ f2Op p2 = 2 ∧ f2Op p3 = 0 ∧ f2Op p4 = -2 ∧ f2Op p5 = -6 ∧\n        f3Op p1 = 8 ∧ f3Op p2 = 0 ∧ f3Op p3 = -4 ∧ f3Op p4 = 0 ∧ f3Op p5 = 8 ∧\n        f22Op p1 = 3 ∧ f22Op p2 = -1 ∧ f22Op p3 = 3 ∧ f22Op p4 = -1 ∧ f22Op p5 = 3 ∧\n        1 * f22Op p1 + 9 * f22Op p2 + 4 * f22Op p3 + 9 * f22Op p4 + 1 * f22Op p5 = 0",
+  "solution": {
+    "problem_id": "mo-310829",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244673",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T18:22:30.74049+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:16:36Z"
+}

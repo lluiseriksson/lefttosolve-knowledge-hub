@@ -1,0 +1,37 @@
+{
+  "id": "mo-198808",
+  "title": "How do you categorify the cycle index series?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/198808",
+  "module": "OMAStatements.S_mo_198808",
+  "file": "statements/mo-198808.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-198808.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a combinatorial species. The exponential generating series of $F$ is defined to be\n$$ \\sum_{n \\geq 0} \\frac{ \\lvert F_n \\lvert x^n}{n!} $$\nIt was observed by Baez and Dolan in their paper \"From finite sets to Feymann diagrams\" that the exponential generating series can be categorified to a 1-groupoid \n$$ \\sum_{n \\geq 0} F_n \\times X^n // S_n $$\nYou recover the exponential generating series by taking groupoid cardinality and setting $ x = \\lvert X \\lvert $. The cycle index series is another important series attached to a combinatorial species. It is defined by\n$$ Z_F(x_1,x_2,\\dots) = \\sum_{n \\geq 0} \\frac{1}{n!} \\sum_{\\sigma \\in S_n} \\lvert {\\rm Fix}(F[\\sigma])\\lvert x_1^{\\sigma_1} x_2^{\\sigma_2} \\dots $$\n\n Question: Is it possible to construct an $n$-groupoid whose groupoid cardinality is $Z_F(x_1,x_2,\\dots)$?\n\nBy $n$-groupoid, I mean a homotopy $n$-type?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (F : Type*) [Fintype F] [MulAction (Permutation n) F]\n      (colors : ℕ → ℕ),\n      ∃ (finite : Finite (Objects n F colors))\n        (action : MulAction (Permutation n) (Objects n F colors)),\n        letI := finite\n        letI := action\n        (∀ (τ : Permutation n) (u : Objects n F colors),\n          (τ • u).1 = τ * u.1 * τ⁻¹ ∧\n          (τ • u).2.val.1 = τ • u.2.val.1 ∧\n          ∀ i : Fin n, (τ • u).2.val.2 (τ i) = u.2.val.2 i) ∧\n        groupoidCardinality (Permutation n) (Objects n F colors) =\n          cycleContribution n F colors",
+  "solution": {
+    "problem_id": "mo-198808",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246060",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T21:09:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:17:20Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1909.11247",
+  "title": "DAHAs and skein theory",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1909.11247",
+  "module": "OMAStatements.S_arxiv_1909_11247",
+  "file": "statements/arxiv-1909.11247.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1909.11247.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We use this to provide evidence of a relationship we conjecture between the classical skein algebra of the punctured torus and the elliptic Hall algebra of Burban and Schiffmann.\n\nWe give a skein-theoretic realization of the $\\mathfrak{gl}_n$ double affine Hecke algebra of Cherednik using braids and tangles in the punctured torus. We use this to provide evidence of a relationship we conjecture between the classical skein algebra of the punctured torus and the elliptic Hall algebra of Burban and Schiffmann.",
+  "lean": "theorem main : ∀ {R : Type*} [Ring R] (σ x y c : R)\n    (hcentral : ∀ z : R, Commute c z) (hquad : σ * σ = 1 + c * σ)\n    (hadj : y = σ * x * σ) (hxy : Commute x y),\n    Commute σ (x + y) ∧ Commute σ (x * y)",
+  "solution": {
+    "problem_id": "arxiv-1909.11247",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243998",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T17:03:12.322264+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:17:11Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-369751",
+  "title": "Boolean ring of unitary divisors / Structure of unitary divisors?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/369751",
+  "module": "OMAStatements.S_mo_369751",
+  "file": "statements/mo-369751.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369751.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I hope this question is appropriate for MO:\n\nLet $n$ be a natural number, $U_n := \\{ d | d \\text{ divides } n, \\gcd(d,n/d)=1\\}$ be the set of unitary divisors.\n\nWe can make $U_n$ to a boolean ring:\n\n$$a \\oplus b := \\frac{ab}{\\gcd(a,b)^2} = \\frac{\\operatorname{lcm}(a,b)}{\\gcd(a,b)}$$\nand\n$$a \\otimes b := \\gcd(a,b)$$\n\nLet $\\Pi(n) := \\{ p | p \\text{ is prime}, p| n\\}$ be the set of prime divisors of $n$.\nWe can define a topology on this set where the open sets are\n\n$$ \\{ \\Pi(d) | d \\text{ divides } n \\}$$\n\nthen\n$$\\Pi(\\operatorname{rad}(ab)) = \\Pi(a) \\cup \\Pi(b)$$\nand\n$$\\Pi(\\gcd(a,b)) = \\Pi(a) \\cap \\Pi(b)$$\n\nwhere $\\operatorname{rad}(x) = \\prod_{p|x}p$ is the radical of $x$.\n\nTo each open set $U$ we define a number\n\n$$\\operatorname{rad}(U):= \\prod_{p \\in U}p$$\n\nThe open sets build also a boolean ring with:\n\n$$U \\oplus V := U \\Delta V$$\nwhere $\\Delta$ denotes the symmetric difference, and\n$$U \\otimes V := U \\cap V$$\n\nThen $\\operatorname{rad}$ is a isomorphism of boolean rings:\n\n$$\\operatorname{rad}(U \\oplus V) = \\operatorname{rad}(U) \\oplus \\operatorname{rad}(V)$$\n$$\\operatorname{rad}(U \\otimes V) = \\operatorname{rad}(U) \\otimes \\operatorname{rad}(V)$$\nAlso …",
+  "lean": "theorem main : ∀ (n : ℕ) (U V : Finset ℕ), U ⊆ n.primeFactors → V ⊆ n.primeFactors →\n    (∏ p ∈ symmDiff U V, p) =\n      (∏ p ∈ U, p) * (∏ p ∈ V, p) / Nat.gcd (∏ p ∈ U, p) (∏ p ∈ V, p) ^ 2 ∧\n    (∏ p ∈ U ∩ V, p) = Nat.gcd (∏ p ∈ U, p) (∏ p ∈ V, p)",
+  "solution": {
+    "problem_id": "mo-369751",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244071",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T17:07:48.56184+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:17:05Z"
+}

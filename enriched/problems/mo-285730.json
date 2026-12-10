@@ -1,0 +1,36 @@
+{
+  "id": "mo-285730",
+  "title": "How does the relative Drinfeld center interact with the relative Deligne tensor product?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/285730",
+  "module": "OMAStatements.S_mo_285730",
+  "file": "statements/mo-285730.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-285730.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{C}$ be a fusion category, and $\\mathcal{M}, \\mathcal{N}$ semisimple $(\\mathcal{C}, \\mathcal{C})$-bimodule categories. The left $\\mathcal{C}$-action is denoted as $- \\triangleright - \\colon \\mathcal{C} \\boxtimes \\mathcal{M} \\to \\mathcal{M}$, analogously the right action.\n\n• A relative half-braiding on an object $M \\in \\operatorname{ob} \\mathcal{M}$ is an natural isomorphism $\\gamma_C \\colon C \\triangleright M \\to M \\triangleleft C$, satisfying the hexagon equation.\n\n• The category of objects in $\\mathcal{M}$ equipped with relative half-braidings, and compatible morphisms, is called the relative center, denoted as $\\mathcal{Z}_{\\mathcal{C}}(\\mathcal{M})$. It is a $\\mathcal{Z}(\\mathcal{C})$-bimodule category, where $\\mathcal{Z}(\\mathcal{C}) = \\mathcal{Z}_\\mathcal{C}(\\mathcal{C})$ is the conventional Drinfeld center.\n\n• A balanced functor $F\\colon \\mathcal{M}_1 \\boxtimes \\mathcal{M}_2 \\to \\mathcal{N}$ is a functor equipped with a natural isomorphism $\\beta_{M_1,C,M_2}\\colon F(M_1 \\triangleleft C \\boxtimes M_2) \\to F(M_1 \\boxtimes C \\triangleright M_2)$ satisfying certain axioms.\n\n• The relative Deligne product, denoted $\\mathcal{M}_1 \\boxtimes_\\mathcal{C} \\mathcal{M}_2$, …",
+  "lean": "theorem main :\n    (∀ (CS : SmallCat) (C : StrictMonOn CS),\n      ∃ (ZC : StrictMonOn (relCenterCat (regBimod C)))\n        (mkZM : ∀ {MS : SmallCat} (M : BimodOn C MS), BimodOn ZC (relCenterCat M)),\n        (ZC.unit.obj = C.unit ∧\n         (∀ X Y, (ZC.tensorObj X Y).obj = C.tensorObj X.obj Y.obj) ∧\n         (∀ {X1 Y1 X2 Y2} (f : (relCenterCat (regBimod C)).Hom X1 Y1)\n            (g : (relCenterCat (regBimod C)).Hom X2 Y2),\n            HEq (ZC.tensorHom f g).mor (C.tensorHom f.mor g.mor))) ∧\n        (∀ {MS : SmallCat} (M : BimodOn C MS) (X : RelCenterObj (regBimod C)) (m : RelCenterObj M),\n          ((mkZM M).actL X m).obj = M.actL X.obj m.obj ∧\n          ((mkZM M).actR m X).obj = M.actR m.obj X.obj) ∧\n        (∀ {M1S M2S NS : SmallCat} (M1 : BimodOn C M1S) (M2 : BimodOn C M2S) (N : BimodOn C NS)\n           (F : BalancedBimodFunctor M1 M2 N),\n          ∃ FZ : BalancedBimodFunctor (mkZM M1) (mkZM M2) (mkZM N),\n            (∀ x1 x2, (FZ.functor.obj (x1, x2)).obj = F.functor.obj (x1.obj, x2.obj)) ∧\n            (∀ {x1 y1 x2 y2} (f1 : (relCenterCat M1).Hom x1 y1) (f2 : (relCenterCat M2).Hom x2 y2),\n              HEq (FZ.functor.map ((f1, f2) : (prodCat (relCenterCat M1) (relCenterCat M2)).Hom (x1, x2) (y1, y2))).mor (F.functor.map ((f1.mor, f2.mor) : (prodCat M1S M2S).Hom (x1.obj, x2.obj) (y1.obj, y2.obj)))) ∧\n            (∀ x1 X x2, HEq (FZ.bal x1 X x2).hom.mor (F.bal x1.obj X.obj x2.obj).hom) ∧\n            (∀ {DS : SmallCat} (D : BimodOn ZC DS)\n               (BZ : BalancedBimodFunctor (mkZM M1) (mkZM M2) D),\n              IsRelDeligneProd BZ →\n              ∃ G : Functor DS (relCenterCat N),\n                functorComp BZ.functor G = FZ.functor ∧\n                ∀ G' : Functor DS (relCenterCat N),\n                  functorComp BZ.functor G' = FZ.functor → G' = G))) ∧\n    ((∃ _ : RelHalfBraiding (regBimod discS3) S3.e, True) ∧\n      (¬ ∃ _ : RelHalfBraiding (regBimod discS3) S3.s, True) ∧\n      ¬ HasBalancingIso (regBimod discS3) (regBimod discS3) s3RevMulFunctor ∧\n      (∃ _ : RelHalfBraiding (regBimod discZ2) false, True) ∧\n      (∃ _ : RelHalfBraiding (regBimod discZ2) true, True))",
+  "solution": {
+    "problem_id": "mo-285730",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244700",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:22:27.957189+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:16:42Z"
+}

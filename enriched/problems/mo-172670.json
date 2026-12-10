@@ -1,0 +1,37 @@
+{
+  "id": "mo-172670",
+  "title": "If questions are formalized as ideals of a boolean algebra, what kind of algebra of questions appears from Stone representation theorem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/172670",
+  "module": "OMAStatements.S_mo_172670",
+  "file": "statements/mo-172670.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-172670.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Affirmative propositions make up a Boolean algebra, and Boolean algebras became part of classical algebra for over one century ago - in this sense they are \"simple\". But I did not encounter in literature a same simple formalization of interrogative affirmations, that is questions, as a universal algebra. There is a pretty large domain of research, erotetic logic, but I did not encounter a simple \"algebra of questions\", same simple as Boolean algebra. This sounds strange to me due to the argument below. \n\nIn one of his publications in computer science, Donald Knuth treated questions as ideals of a Boolean algebra - a treatment which sounds very natural. Namely, he treated a question $Q$ as the set of all answers to it, and such answers make up an ideal. Really, for any two propositions $X$ and $Y$ the following two conditions are satisfied: (a) if $X$ implies $Y$, and $Y$ replies to question $Q$, then it is natural to consider $X$ also an anwer to $Q$. (b) if both $X$ and $Y$ reply to $Q$, then also $ X\\lor Y$ reply to $Q$.\nThis leads to the idea that questions make up a special universal algebra correlated with a boolean algebra and Stone theorem must play a role in defining this …",
+  "lean": "theorem main : ∀ (B : Type*) [BooleanAlgebra B],\n    (∀ (I : Ideal B) (S : Set (Ideal B)), I ⊓ sSup S = ⨆ J ∈ S, I ⊓ J) ∧\n    Nonempty (B ≃o {I : Ideal B // ∃ J : Ideal B, IsCompl I J})",
+  "solution": {
+    "problem_id": "mo-172670",
+    "handle": "Salofe",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244066",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T17:07:50.80232+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:17:03Z"
+}

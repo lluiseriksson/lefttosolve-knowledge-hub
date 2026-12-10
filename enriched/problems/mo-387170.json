@@ -1,0 +1,36 @@
+{
+  "id": "mo-387170",
+  "title": "Spectral theorem for unbounded operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/387170",
+  "module": "OMAStatements.S_mo_387170",
+  "file": "statements/mo-387170.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387170.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Part of the Spectral theorem for unbounded operators states that if $A$ is a self adjoint unbounded operator and $B$ is a bounded operator such that $BA$ is contained in $AB$, then $B$ commutes with all of the spectral projections of $A$. However, every proof I have seen of this seems to depend on the particular construction of the spectral resolution of $A$.\n\nMy question is: can the above statement formally be derived merely from the existence of the spectral resolution of $A$? I note that this is the case when $A$ is bounded.",
+  "lean": "theorem main :\n    ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n      (A : H →ₗ.[ℂ] H) (E : Set ℝ → (H →L[ℂ] H)) (B : H →L[ℂ] H),\n      IsSelfAdjoint A →\n      IsSpectralResolution E A →\n      (∀ x : A.domain, ∃ hx : B (x : H) ∈ A.domain, B (A x) = A ⟨B (x : H), hx⟩) →\n      ∀ S : Set ℝ, MeasurableSet S → B * E S = E S * B",
+  "solution": {
+    "problem_id": "mo-387170",
+    "handle": "elisemory",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244439",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:06:32.040086+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:16:47Z"
+}

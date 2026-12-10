@@ -1,0 +1,36 @@
+{
+  "id": "mo-485951",
+  "title": "Does this notion of \"differential\" entropy exist?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/485951",
+  "module": "OMAStatements.S_mo_485951",
+  "file": "statements/mo-485951.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-485951.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Leinster's Entropy and Diversity it's shown that the Shannon Entropy $H$ of finite random variables is characterized up to a constant factor by the so-called chain rule (and continuous dependence on the distribtions):\n\nIf the (finite) random variable $Y$ is a function of the (finite) random variable $X$, so $Y=f(X)$, then\n$$H(X) = H(Y) + \\sum_{y\\in V_Y}H(X|_{Y=y})P(Y=y) \\quad (\\text{chain rule for discrete RV})$$\nHere $V_Y$ denotes the set of possible values of $Y$ and $X|_{Y=y}$ denotes the conditioning of $X$ to $Y=y$.\n\nThis chain rule can be adapted to continuous random variables by replacing $\\sum_{y\\in V_Y}$ with $\\int_{y\\in V_Y}$ and $P(Y=y)$ with $\\operatorname{p}_Y(y)dy$, where $\\operatorname{p}_Y$ is the probability density function of $Y$.\n\nIf the continuous random variable $Y$ is a function of the continuous random variable $X$, so $Y=f(X)$, then\n$$H(X) = H(Y) + \\int_{y\\in V_Y}H(X|_{Y=y})\\operatorname{p}_Y(y)dy \\quad (\\text{chain rule for continuous RV})$$\n\nSuch a \"differential\" entropy, if it exists, would inherit some properties from the Shannon entropy, like invariance under reparametrization (if $Y$ is an invertible function of $X$, then $H(Y)=H(X)$), so it …",
+  "lean": "theorem main : ∀ (μ : Measure ℝ) [IsProbabilityMeasure μ] [NullSingletonClass μ],\n    ∃ e : Ioo (0 : ℝ) 1 → ℝ,\n      MeasurableEmbedding e ∧\n      Measure.map e (volume.comap (Subtype.val : Ioo (0 : ℝ) 1 → ℝ)) = μ",
+  "solution": {
+    "problem_id": "mo-485951",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244329",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T17:50:53.242205+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:16:49Z"
+}
