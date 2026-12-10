@@ -1,9 +1,14 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-10T15:24:10Z` (Cycle #614). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-10T15:37:31Z` (Cycle #615). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (7853 enriched items)
+## Domain: `algebra_complexity_coding_info` (7855 enriched items)
 
+- **`oeis-a329478.R1.H2.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-10) — Step H1 of oeis-a329478.R1.H2.R1.H2
+  - Repos: `qft-snf-euler-optimality-dyson-beta-quaternionic-exterior` | Detail: `enriched/problems/oeis-a329478.R1.H2.R1.H2.R1.H1.json`
+- **`mo-490031`** (`pending` / `disproof`, 2026-12-10) — Number of generators of an ideal with embedded prime
+  - Repos: `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `qft-second-order-euler-parity-k4-prime5-nonppt-6d`, `algebraic-entropy-gauge-cmi-v2`, `exact-eigenvalue-localization-spread-polynomial-root-geometry` | Detail: `enriched/problems/mo-490031.json`
+  - Lean: `theorem main : ∀ (d : ℕ) (I : Ideal (MvPowerSeries (Fin d) ℂ)),     I.radical.IsPrime →     I.radical ≠ IsLocalRing.maximalIdeal (MvPowerSeries (Fin d) ℂ) →     (∀ Q : Ideal (MvPow`
 - **`mo-415664`** (`pending` / `proof`, 2026-12-10) — Sum of Littlewood-Richardson coefficients
   - Repos: `iterated-sum-product-dimension-v2`, `schur-multiplier-ricci-hadamard-bezout`, `alternating-product-free-kernels`, `clifford-schur-weyl-so6-magic-commutators` | Detail: `enriched/problems/mo-415664.json`
   - Lean: `theorem main :     (∀ (n : ℕ) (lam mu : YoungDiagram),       schurPoly n lam * schurPoly n mu =         ∑ nu ∈ diagramsOfCard (lam.card + mu.card), lrCoeff lam mu nu • schurPoly n `
@@ -58,15 +63,14 @@ Updated `2026-12-10T15:24:10Z` (Cycle #614). Each entry includes the Lean 4 theo
 - **`mo-401976`** (`pending` / `proof`, 2026-12-10) — Rational mapping from affine space to projective space
   - Repos: `affine-subspace-exact-large-q`, `convex-body-affine-volume-geometry`, `exact-projective-incidence-triangle-centers-conic-geometry`, `dense-sidon-projective-barriers` | Detail: `enriched/problems/mo-401976.json`
   - Lean: `theorem main : ∀ n m : ℕ, ∃ (U : Set (CP (n + 2))) (f : CP (n + 2) → CP (m + 1)),     IsZariskiOpen U ∧ U.Nonempty ∧ IsRegularOn U f ∧     ¬ ∃ g : CP (n + 2) → CP (m + 1), Continuo`
-- **`mo-361417`** (`pending` / `proof`, 2026-12-10) — Sections of non-reduced schemes
-  - Repos: `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `extremal-polynomial-approximation-geometry`, `convex-body-affine-volume-geometry`, `affine-subspace-quotient-l1-proj-jbs-c56` | Detail: `enriched/problems/mo-361417.json`
-  - Lean: `theorem main : ∃ (R : Type) (_ : CommRing R) (_ : Algebra ℂ R),     Algebra.FiniteType ℂ R ∧ ∃ _ : (nilradical R).IsPrime,     IsReduced (Localization.AtPrime (nilradical R)) ∧    `
-- **`mo-337777`** (`pending` / `proof`, 2026-12-10) — Non-cyclic Galois groups over the field of formal Laurent series in positive characteristic
-  - Repos: `cartier-laurent-residue-certificates-v2`, `condorcet-padic-laurent-xu-v2`, `cyclotomic-galois-equiangular-lines`, `exact-eigenvalue-localization-spread-polynomial-root-geometry` | Detail: `enriched/problems/mo-337777.json`
-  - Lean: `theorem main :     ∀ (Base : Type) [Field Base] [IsAlgClosed Base] (p : ℕ) [Fact p.Prime] [CharP Base p],       (F Base p).Separable ∧         ∃ P : Ideal (B Base p), P.IsPrime ∧  `
 
-## Domain: `analytic_number_theory_arithmetic` (4561 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (4563 enriched items)
 
+- **`oeis-a329478.R1.H2.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-10) — Step H1 of oeis-a329478.R1.H2.R1.H2
+  - Repos: `qft-snf-euler-optimality-dyson-beta-quaternionic-exterior` | Detail: `enriched/problems/oeis-a329478.R1.H2.R1.H2.R1.H1.json`
+- **`mo-490031`** (`pending` / `disproof`, 2026-12-10) — Number of generators of an ideal with embedded prime
+  - Repos: `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `qft-second-order-euler-parity-k4-prime5-nonppt-6d`, `algebraic-entropy-gauge-cmi-v2`, `exact-eigenvalue-localization-spread-polynomial-root-geometry` | Detail: `enriched/problems/mo-490031.json`
+  - Lean: `theorem main : ∀ (d : ℕ) (I : Ideal (MvPowerSeries (Fin d) ℂ)),     I.radical.IsPrime →     I.radical ≠ IsLocalRing.maximalIdeal (MvPowerSeries (Fin d) ℂ) →     (∀ Q : Ideal (MvPow`
 - **`mo-415664`** (`pending` / `proof`, 2026-12-10) — Sum of Littlewood-Richardson coefficients
   - Repos: `iterated-sum-product-dimension-v2`, `schur-multiplier-ricci-hadamard-bezout`, `alternating-product-free-kernels`, `clifford-schur-weyl-so6-magic-commutators` | Detail: `enriched/problems/mo-415664.json`
   - Lean: `theorem main :     (∀ (n : ℕ) (lam mu : YoungDiagram),       schurPoly n lam * schurPoly n mu =         ∑ nu ∈ diagramsOfCard (lam.card + mu.card), lrCoeff lam mu nu • schurPoly n `
@@ -117,12 +121,6 @@ Updated `2026-12-10T15:24:10Z` (Cycle #614). Each entry includes the Lean 4 theo
 - **`mo-124243`** (`pending` / `proof`, 2026-12-10) — Are these empirical discoveries about the Serre Swinnerton-Dyer ring of prime level modular power series actual theorems?
   - Repos: `affine-subspace-even-quadratic`, `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `dwz-fourth-power-surplus-barriers`, `erdos791-fourier-bochner-hbases` | Detail: `enriched/problems/mo-124243.json`
   - Lean: `theorem main :     ∀ (p ℓ : ℕ) (hp : p.Prime), ℓ.Prime → p ≠ ℓ →       ∀ g ∈ modularPowerSeries p ℓ, IsIntegral (discriminantAlgebra p ℓ hp.ne_zero) g`
-- **`mo-248196`** (`pending` / `disproof`, 2026-12-10) — Is $E[p]$ always irreducible for an elliptic curve $E$ with supersingular reduction at an odd prime $p$ $?$
-  - Repos: `cubical-hodge-snf-torsion-v2`, `odd-approximate-hadamard-lfunc`, `algebraic-entropy-gauge-cmi-v2`, `gaussian-elliptic-wick-spectral-turan` | Detail: `enriched/problems/mo-248196.json`
-  - Lean: `theorem main :     ∀ (F : Type*) [Field F] [NumberField F] (E : WeierstrassCurve F) [E.IsElliptic]       (p : ℕ) (v : HeightOneSpectrum (NumberField.RingOfIntegers F)),       p.Pri`
-- **`mo-261680`** (`pending` / `proof`, 2026-12-10) — Galois cohomology of cyclotomic extension
-  - Repos: `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `cyclotomic-galois-equiangular-lines`, `special-function-complete-monotonicity-geometry`, `cartier-laurent-residue-certificates-v2` | Detail: `enriched/problems/mo-261680.json`
-  - Lean: `theorem main : ∀ (p : ℕ) [Fact p.Prime]     (R : Type*) (K : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]     [IsAdicComplete (IsLocalRing.maximalIdeal R) R]     [C`
 
 ## Domain: `erdos_combinatorics_graphs` (3167 enriched items)
 

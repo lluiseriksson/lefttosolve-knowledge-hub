@@ -1,0 +1,37 @@
+{
+  "id": "mo-490031",
+  "title": "Number of generators of an ideal with embedded prime",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/490031",
+  "module": "OMAStatements.S_mo_490031",
+  "file": "statements/mo-490031.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-490031.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A = \\mathbf{C}[\\![t_1, \\dots, t_d]\\!]$ for some $d$, let $\\mathfrak{m}$ be the maximal ideal of $A$, and let $I$ be an ideal of $A$ such that $\\mathrm{Spec}(A/I) - \\{\\mathfrak{m}\\}$ is an integral scheme and $\\mathfrak{m}$ is an associated prime of $I$. (In particular, $\\sqrt{I}$ is prime but $I$ is not prime.) Does this put any restrictions on the minimal number of generators of $I$? Specifically, does this imply $\\dim_{\\mathbf{C}} I/\\mathfrak{m}I \\geq d$?\n\nIt would be great if the answer to the second question were yes, but I suspect it is no. For example, if one weakens the assumption on $\\mathrm{Spec}(A/I) - \\{\\mathfrak{m}\\}$ to irreducibility (rather than integrality), then several counterexamples appear in the answers to this question. If one instead weakens integrality to reducedness, then an example is given in the answer to this question. These examples are not surprising in light of a theorem of Bruns cited in Hailong Dao's answer to the first-linked question which shows that any second syzygy module of an ideal is the second syzygy module of a 3-generated ideal. It is not clear to me whether this theorem implies an answer to my question, though.\n\nI welcome any …",
+  "lean": "theorem main : ∀ (d : ℕ) (I : Ideal (MvPowerSeries (Fin d) ℂ)),\n    I.radical.IsPrime →\n    I.radical ≠ IsLocalRing.maximalIdeal (MvPowerSeries (Fin d) ℂ) →\n    (∀ Q : Ideal (MvPowerSeries (Fin d) ℂ), Q.IsPrime → I ≤ Q →\n      Q ≠ IsLocalRing.maximalIdeal (MvPowerSeries (Fin d) ℂ) →\n      ∀ x ∈ I.radical, ∃ s ∉ Q, s * x ∈ I) →\n    IsLocalRing.maximalIdeal (MvPowerSeries (Fin d) ℂ) ∈\n      associatedPrimes (MvPowerSeries (Fin d) ℂ) (MvPowerSeries (Fin d) ℂ ⧸ I) →\n    d ≤ I.spanFinrank",
+  "solution": {
+    "problem_id": "mo-490031",
+    "handle": "xor2k",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188219#proofs/mo-490031.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T15:22:37.125715+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:34:45Z"
+}

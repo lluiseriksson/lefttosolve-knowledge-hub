@@ -1,8 +1,71 @@
 {
-  "updated_utc": "2026-12-10T15:24:09Z",
-  "cycle": 614,
-  "count": 16051,
+  "updated_utc": "2026-12-10T15:37:30Z",
+  "cycle": 615,
+  "count": 16053,
   "items": [
+    {
+      "problem_id": "oeis-a329478.R1.H2.R1.H2.R1.H1",
+      "title": "Step H1 of oeis-a329478.R1.H2.R1.H2",
+      "outcome": "step",
+      "polarity": "proof",
+      "created_at": "2026-12-10T15:24:05.686556+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243409",
+      "fields": [],
+      "difficulty": null,
+      "module": "OMAReductions.R_oeis_a329478_R1_H2_R1_H2_R1",
+      "proofFile": "proofs/oeis-a329478.R1.H2.R1.H2.R1.H1.lean",
+      "lean_preview": "",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "qft-snf-euler-optimality-dyson-beta-quaternionic-exterior"
+      ],
+      "top_repo_score": 8,
+      "priority_score": 64
+    },
+    {
+      "problem_id": "mo-490031",
+      "title": "Number of generators of an ideal with embedded prime",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-10T15:22:37.125715+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188219#proofs/mo-490031.lean",
+      "fields": [
+        "Algebraic Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_490031",
+      "proofFile": "proofs/mo-490031.lean",
+      "lean_preview": "theorem main : ∀ (d : ℕ) (I : Ideal (MvPowerSeries (Fin d) ℂ)),\n    I.radical.IsPrime →\n    I.radical ≠ IsLocalRing.maximalIdeal (MvPowerSeries (Fin d) ℂ) →\n    (∀ Q : Ideal (MvPowerSeries (Fin d) ℂ), Q.IsPrime → I ≤ Q →\n      Q ≠ IsLocalRing.maximalIdeal (MvPowerSeries (Fin d) ℂ) →\n      ∀ x ∈ I.ra",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "prime",
+        "ring"
+      ],
+      "matched_repos": [
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
+        "algebraic-entropy-gauge-cmi-v2",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "exact-quadrature-peano-ostrowski-gruss-euler-maclaurin-geometry",
+        "extremal-polynomial-approximation-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 123
+    },
     {
       "problem_id": "mo-415664",
       "title": "Sum of Littlewood-Richardson coefficients",
