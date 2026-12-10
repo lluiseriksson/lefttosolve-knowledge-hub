@@ -1,0 +1,62 @@
+{
+  "id": "mo-397934",
+  "title": "Extension of normal vector field to a domain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/397934",
+  "module": "OMAStatements.S_mo_397934",
+  "file": "statements/mo-397934.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-397934.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega \\subset \\mathbb R^3$ be a bounded regular simply connected domain contained in a ball $S$. Assume also that $\\Omega$ is simply connected by surfaces (i.e. every regular closed surface contained in $\\Omega$ can be continuously deformed shrinking it to a point).\n\nIs it possible to define a $C^\\infty(\\overline{S \\setminus \\Omega})$ field of unit vectors that extends the external normal vectors to $\\partial \\Omega$ to the entire domain $\\overline{S\\setminus \\Omega}$ ending, on the boundary $\\partial S$ in the external normal vectors to $\\partial S$?\n\nAlso, can we prove this under simpler/weaker assumptions too?",
+  "lean": "theorem main : ∀ R d, assumptions R d → ∃ V:E→E, ContDiffOn ℝ (⊤ : ℕ∞) V (shell R d) ∧\n  (∀ x ∈ shell R d, ‖V x‖=1) ∧ (∀ x, d x=0 → V x = unit (gradient d x)) ∧\n  (∀ x, ‖x‖=R → V x = unit x)",
+  "solution": {
+    "problem_id": "mo-397934",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "sol62",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243829",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T16:25:12.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-397934.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ R d, assumptions R d → ∃ W:E→E,\n  ContDiffOn ℝ (⊤ : ℕ∞) W (shell R d) ∧ (∀ x ∈ shell R d, W x ≠ 0) ∧\n  (∀ x, d x=0 → ∃ c:ℝ, 0<c ∧ W x = c • gradient d x) ∧\n  (∀ x, ‖x‖=R → ∃ c:ℝ, 0<c ∧ W x = c • x)"
+    },
+    {
+      "id": "mo-397934.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (s:Set E) (W:E→E), ContDiffOn ℝ (⊤ : ℕ∞) W s → (∀ x∈s,W x≠0) →\n  ContDiffOn ℝ (⊤ : ℕ∞) (fun x => unit (W x)) s ∧ (∀ x∈s, ‖unit (W x)‖=1)"
+    },
+    {
+      "id": "mo-397934.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (c:ℝ) (v:E), 0<c → unit (c • v) = unit v"
+    }
+  ],
+  "enriched_utc": "2026-12-10T16:30:27Z"
+}

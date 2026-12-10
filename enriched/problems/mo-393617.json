@@ -1,0 +1,37 @@
+{
+  "id": "mo-393617",
+  "title": "Arrangement of points, lines, and planes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/393617",
+  "module": "OMAStatements.S_mo_393617",
+  "file": "statements/mo-393617.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393617.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it possible to construct a finite nontrivial arrangement of points, lines, and planes in 3-dimensional Euclidean space with the following properties?\n\n• every line is incident with four points and four planes\n\n• for every point incident to a plane (of which there is at least one), exactly four lines are both incident to that plane and that point",
+  "lean": "theorem main :\n    ∃ (points : Finset Point) (lines planes : Finset Flat),\n      (∀ line ∈ lines, Module.finrank ℝ line.direction = 1) ∧\n      (∀ plane ∈ planes, Module.finrank ℝ plane.direction = 2) ∧\n      (∃ p ∈ points, ∃ plane ∈ planes, p ∈ plane) ∧\n      (∀ line ∈ lines,\n        {p | p ∈ points ∧ p ∈ line}.ncard = 4 ∧\n        {plane | plane ∈ planes ∧ line ≤ plane}.ncard = 4) ∧\n      (∀ p ∈ points, ∀ plane ∈ planes, p ∈ plane →\n        {line | line ∈ lines ∧ p ∈ line ∧ line ≤ plane}.ncard = 4)",
+  "solution": {
+    "problem_id": "mo-393617",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243701",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T16:18:03.255377+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:30:30Z"
+}

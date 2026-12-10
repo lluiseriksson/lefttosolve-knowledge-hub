@@ -1,0 +1,37 @@
+{
+  "id": "mo-337798",
+  "title": "Cyclic shift acting on finite Grassmannian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/337798",
+  "module": "OMAStatements.S_mo_337798",
+  "file": "statements/mo-337798.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337798.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The (twisted) cyclic shift $(v_1,v_2,\\ldots,v_n) \\mapsto (v_2,v_3,\\ldots,v_n,(-1)^{k-1}v_1)$ acting on the Grassmannian $\\mathrm{Gr}(\\mathbb{C};k,n)$ of $k$-planes in $\\mathbb{C}^n$ is an important symmetry with applications to combinatorics, geometry, representation theory, et cetera, especially in the context of total positivity. See for instance this nice paper of Karp which contains some survey of applications of the cyclic shift: https://arxiv.org/abs/1805.06004.\n\nQuestion: is the orbit structure of the cyclic shift acting on the finite Grassmannian $\\mathrm{Gr}(\\mathbb{F}_q;k,n)$ understood? E.g., is there a cyclic sieving phenomenon here (see https://arxiv.org/abs/1008.0790 for a survey on the CSP)?\n\nThe prototypical cyclic sieving result about $k$-subsets of $\\{1,2,\\ldots,n\\}$ under rotation would be a ``$\\mathbb{F}_1$'' version of whatever this is.",
+  "lean": "theorem main :\n    -- (1) Order divides n and exact fixed-point count for every finite field, n ≥ 1, k ≤ n, r ≥ 0\n    (∀ (F : Type) [Field F] [Fintype F] (n k : ℕ) (hn : 0 < n) (_hk : k ≤ n) (twisted : Bool),\n      let σ := cyclicShiftOnGr F k hn (shiftSign F k twisted)\n      let isNeg := twisted && decide (Even k ∧ ringChar F ≠ 2)\n      σ ^ n = 1 ∧\n      (∀ r : ℕ,\n        (fixedPoints (σ ^ r)).card =\n          (fixedPointPoly (Fintype.card F) (ringChar F) n (Nat.gcd r n) isNeg).coeff k) ∧\n      -- (2) Exact orbit structure by Möbius inversion\n      (∀ ℓ : ℕ, ¬ ℓ ∣ n → (orbitsOfSize σ n ℓ).card = 0) ∧\n      (∀ ℓ : ℕ, ℓ ∣ n →\n        ((ℓ * (orbitsOfSize σ n ℓ).card : ℕ) : ℤ) =\n          ∑ d ∈ ℓ.divisors,\n            ArithmeticFunction.moebius (ℓ / d) *\n              ((fixedPointPoly (Fintype.card F) (ringChar F) n d isNeg).coeff k : ℤ)) ∧\n      -- (3) Fixed-field cyclic sieving phenomenon (positive)\n      (∃! f : Polynomial ℕ,\n        (∀ j : ℕ, n ≤ j → f.coeff j = 0) ∧\n        ∀ (ζ : ℂ), IsPrimitiveRoot ζ n → ∀ r : ℕ,\n          (f.map (algebraMap ℕ ℂ)).eval (ζ ^ r) = ((fixedPoints (σ ^ r)).card : ℂ))) ∧\n    -- (4) No universal bivariate CSP polynomial in (q, t) (negative)\n    (∀ (n k : ℕ) (hn : 2 ≤ n) (_hk1 : 1 ≤ k) (_hk2 : k < n) (twisted : Bool)\n      (ζ : ℂ) (_hζ : IsPrimitiveRoot ζ n),\n      (¬ ∃ P : Polynomial (Polynomial ℂ),\n        ∀ (F : Type) [Field F] [Fintype F] (r : ℕ),\n          evalBivarC P (Fintype.card F : ℂ) (ζ ^ r) =\n            ((fixedPoints (cyclicShiftOnGr F k (Nat.lt_of_lt_of_le Nat.zero_lt_two hn)\n              (shiftSign F k twisted) ^ r)).card : ℂ)) ∧\n      (¬ ∃ P : Polynomial (Polynomial ℤ),\n        ∀ (F : Type) [Field F] [Fintype F],\n          (2 * n ∣ Fintype.card F - 1) →\n          ∀ r : ℕ,\n            evalBivarZ P (Fintype.card F : ℂ) (ζ ^ r) =\n              ((fixedPoints (cyclicShiftOnGr F k (Nat.lt_of_lt_of_le Nat.zero_lt_two hn)\n                (shiftSign F k twisted) ^ r)).card : ℂ)))",
+  "solution": {
+    "problem_id": "mo-337798",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243679",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T16:18:02.786154+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:30:25Z"
+}

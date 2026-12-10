@@ -1,0 +1,36 @@
+{
+  "id": "mo-499930",
+  "title": "Approximation of Lipschitz Domains",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/499930",
+  "module": "OMAStatements.S_mo_499930",
+  "file": "statements/mo-499930.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499930.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega\\subseteq \\mathbb{R}^n$ be an open set. We say that $\\Omega$ is a Lipschitz domain if for each boundary point $p\\in \\partial\\Omega$ there exists an open set $U_p\\subseteq\\mathbb{R}^n$ containing $p$, a radius $r_p>0$, a height $h_p>0$, a Lipschitz function\n$$ \\phi_p: B_{n-1}(0,r_p) \\to (-h_p,h_p) $$\nand an affine isometry $A_p$ of $\\mathbb{R}^n$ such that\n$$ A_p(U_p\\cap \\Omega) = \\{ (x,t)\\in B_{n-1}(0,r_p)\\times(-h_p,h_p) : t >\\phi_p(x) \\}. $$\n( As a result, we have\n$$ A_p(U_p \\cap \\partial \\Omega ) = \\{ (x,t)\\in B_{n-1}(0,r_p)\\times(-h_p,h_p) : t =\\phi_p(x) \\} $$\nwhich says that ``near $p$, the boundary $\\partial \\Omega$ looks like the graph of a Lipschitz function.'' )\n\nI am mostly interested in bounded Lipschitz domains, in which case we can use compactness to cover the boundary by finitely many open sets $U_1,\\ldots,U_N$ such that each $U_j\\cap\\partial \\Omega$ is (affinely isometric to) the graph of a Lipschitz function $\\phi_j$.\n\nIn the 80's, Gregory Verchota proved the following result about approximating a bounded Lipschitz domains from the interior/exterior by smooth ones.\n\nThe proof is not easy to read. I am a less than average student, but I have tried to read …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (D : Set (Rn (d + 1))),\n      IsLipschitzDomain D →\n      Bornology.IsBounded D →\n      -- (i) Regular family of cones via a smooth transverse vector field `h`\n      (∃ (h : Rn (d + 1) → Rn (d + 1)) (c δ : ℝ),\n        ContDiff ℝ (⊤ : ℕ∞) h ∧ 0 < c ∧ 0 < δ ∧\n        ∀ Q ∈ frontier D, c ≤ ‖h Q‖ ∧\n          ∀ s ∈ Set.Ioo 0 δ, ∀ w : Rn (d + 1), ‖w‖ < c * s →\n            Q + s • h Q + w ∈ D ∧ Q - s • h Q + w ∉ closure D) ∧\n      -- (ii)–(v) Smooth inner approximating domains `Ω_j`, homeomorphisms `Λ_j`,\n      -- coordinate cylinder cover, surface measure weights `ω_j`, and outward normals\n      ∃ (Ω : ℕ → Set (Rn (d + 1)))\n        (Λ : ∀ j, frontier D ≃ₜ frontier (Ω j)),\n        -- (ii) Smoothness, inner containment, and uniform convergence `sup |Q - Λ_j(Q)| → 0`\n        (∀ j, IsSmoothDomain (Ω j) ∧ Bornology.IsBounded (Ω j) ∧ closure (Ω j) ⊆ D) ∧\n        (∀ ε > 0, ∃ J : ℕ, ∀ j ≥ J, ∀ Q : frontier D,\n          ‖(Q : Rn (d + 1)) - (Λ j Q : Rn (d + 1))‖ < ε) ∧\n        -- (iii) Finite covering by coordinate cylinders `(Z_k, φ_k)` and shrunk cylinders `Z_k^*`\n        (∃ (N : ℕ) (Z Zstar : Fin N → CoordCylinder d)\n            (φ : Fin N → Rn d → ℝ) (φApprox : Fin N → ℕ → Rn d → ℝ),\n          frontier D ⊆ ⋃ k : Fin N, (Zstar k).set ∧\n          ∀ k : Fin N,\n            (Zstar k).A = (Z k).A ∧\n            (Zstar k).r < (Z k).r ∧\n            (Zstar k).h < (Z k).h ∧\n            IsLipschitzChart D (Z k) (φ k) ∧\n            (∀ j : ℕ, IsSmoothChart (Ω j) (Zstar k) (φApprox k j)) ∧\n            (∀ ε > 0, ∃ J : ℕ, ∀ j ≥ J, ∀ x ∈ Metric.ball 0 (Zstar k).r,\n              |φApprox k j x - φ k x| < ε) ∧\n            (∀ j : ℕ, ∀ x ∈ Metric.ball 0 (Zstar k).r,\n              ENNReal.ofReal ‖fderiv ℝ (φApprox k j) x‖ ≤\n                eLpNorm (fun y => fderiv ℝ (φ k) y) ⊤\n                  (volume.restrict (Metric.ball 0 (Z k).r))) ∧\n            (∀ᵐ x ∂(volume.restrict (Metric.ball 0 (Zstar k).r)),\n              Tendsto (fun j => fderiv ℝ (φApprox k j) x) atTop (𝓝 (fderiv ℝ (φ k) x))) ∧\n            (∀ q : ℝ, 1 ≤ q →\n              Tendsto (fun j => ∫ x in Metric.ball 0 (Zstar k).r,\n                ‖fderiv ℝ (φApprox k j) x - fderiv ℝ (φ k) x‖ ^ q) atTop (𝓝 0))) ∧\n        -- (iv) Surface measure Jacobians `ω_j`\n        (∃ (m M : ℝ) (ω : ℕ → Rn (d + 1) → ℝ),\n          0 < m ∧ m ≤ M ∧\n          (∀ j, ∀ Q ∈ frontier D, m ≤ ω j Q ∧ ω j Q ≤ M) ∧\n          (∀ j, ∀ E ⊆ frontier D, MeasurableSet E →\n            ∫⁻ Q in E, ENNReal.ofReal (ω j Q) ∂(μHE[d]) =\n              (μHE[d]) ((liftHomeo (Λ j)) '' E)) ∧\n          (∀ᵐ Q ∂((μHE[d]).restrict (frontier D)),\n            Tendsto (fun j => ω j Q) atTop (𝓝 1)) ∧\n          (∀ q : ℝ, 1 ≤ q →\n            Tendsto (fun j => ∫ Q in frontier D, |ω j Q - 1| ^ q ∂(μHE[d]))\n              atTop (𝓝 0))) ∧\n        -- (v) Outward unit normal vectors `N` and `N_j`\n        (∃ (normD : Rn (d + 1) → Rn (d + 1)) (normΩ : ℕ → Rn (d + 1) → Rn (d + 1)),\n          (∀ᵐ Q ∂((μHE[d]).restrict (frontier D)), IsUnitOutwardNormal D Q (normD",
+  "solution": {
+    "problem_id": "mo-499930",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243735",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T16:25:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:30:18Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-384591",
+  "title": "extensions of the Nekrasov-Okounkov formula",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/384591",
+  "module": "OMAStatements.S_mo_384591",
+  "file": "statements/mo-384591.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-384591.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This post is related to the issues addressed in\n\nA q,t-extension of Plancherel Measure thru Yang-Mills Theory ?\n\nhowever the generalization/interpolation which John Mangual asks for looks different from the one proposed here.\n\nIn what follows $\\lambda$ will be an integer partition (of size $|\\lambda| = n$),\nthe notation $b \\in \\lambda$ will indicate that $b$ is a cell or box in the Young diagram of $\\lambda$, and $\\mathrm{h}(b)$ will denote the\nhook length of the hook determined by $b$ in $\\lambda$'s Young diagram.\nFurthermore $\\dim(\\lambda)$ will denote the number of saturated chains\n$\\lambda^{(0)} \\subset \\cdots \\subset \\lambda^{(n)}$ in the Young lattice $\\Bbb{Y}$ beginning at the empty partition $\\lambda^{(0)} = \\emptyset$ and\nending at $\\lambda^{(n)} = \\lambda$. Equivalently $\\dim(\\lambda)$ is the dimension of the corresponding irreducible representation $V_\\lambda$ of the symmetric group $S_n$.\n\nThe Nekrasov-Okounkov formula is the following $t$-deformation of the classical identity for the partition function, namely:\n\n\\begin{equation}\n\\begin{array}{ll}\n\\displaystyle \n\\sum_{\\lambda \\in \\Bbb{Y}} z^{|\\lambda|} \\,\\prod_{b \\in \\lambda} \\,\n\\Big(1 - {t \\over {\\mathrm{h}^2(b})} …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 1 ≤ n →\n      ((plancherelExpectation n).map (algebraMap ℚ ℝ)).Splits",
+  "solution": {
+    "problem_id": "mo-384591",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243730",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T16:25:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:30:35Z"
+}

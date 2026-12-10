@@ -1,0 +1,37 @@
+{
+  "id": "mo-182052",
+  "title": "What is the minimal girth of a two-generator cayley graph for Alt(n) in which the girth relator is not a proper power?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/182052",
+  "module": "OMAStatements.S_mo_182052",
+  "file": "statements/mo-182052.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-182052.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "First, a definition: a girth relator for a Cayley graph is a word that you get by reading the edge labels along a shortest loop. The girth relator is not usually unique, though it is often unique up to cyclic conjugating. Now the question: what is the smallest girth that a Cayley graph of the alternating group Alt(n) can have, given that no girth relator is a proper power? Without the restriction on the girth relator, the answer is 2, since you can always take one of the generators to be of order 2. If there are more than two generators, two of them may commute, giving a girth relator of length 4, the commutator, which is not a proper power. However, in the two-generator case, with the restriction on the girth relator, it is not clear that there is a universal upper bound, the answer might depend on n. None the less, I suspect the answer is 6. Any relator on two generators with length less than 6 either implies solvability of the group, or implies that one of the generators has small order. The relator aabABB (where capitals are inverses) is the smallest candidate for being a girth relator for all large Alt(n) without being a power.",
+  "lean": "theorem main :\n    ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n      IsLeast {k : ℕ | ∃ g : Fin 2 → alternatingGroup (Fin n), Admissible g ∧ girth g = k} 6",
+  "solution": {
+    "problem_id": "mo-182052",
+    "handle": "elisemory",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243718",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T16:18:03.11043+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:30:22Z"
+}

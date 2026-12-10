@@ -1,0 +1,139 @@
+{
+  "id": "OeisA34693.exists_k",
+  "title": "Smallest number $k$ such that $kn + 1$ is prime — exists k",
+  "source": "OEIS",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 52,
+  "fame": 42,
+  "points": 44,
+  "ref": "https://oeis.org/A34693",
+  "module": "FormalConjectures.OEIS.«34693»",
+  "file": "FormalConjectures/OEIS/34693.lean",
+  "line": 61,
+  "proofFile": "proofs/OeisA34693.exists_k.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: for every $n > 1$ there exists a number $k < n$ such that $nk + 1$ is a prime.",
+  "lean": "theorem exists_k {n : ℕ} (hn : 1 < n) : ∃ k < n, (n * k + 1).Prime",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "OeisA34693.exists_k.R1.H2.R2.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ m : ℕ, 2000 < m → m ≤ 4000 → m % 2 = 1 → ∃ j : ℕ, 2 * j < m ∧ (2 * m * j + 1).Prime"
+    },
+    {
+      "id": "OeisA34693.exists_k.R1.H2.R2.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ m : ℕ, 4000 < m → m ≤ 6000 → m % 2 = 1 → ∃ j : ℕ, 2 * j < m ∧ (2 * m * j + 1).Prime"
+    },
+    {
+      "id": "OeisA34693.exists_k.R1.H2.R2.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ m : ℕ, 6000 < m → m ≤ 8000 → m % 2 = 1 → ∃ j : ℕ, 2 * j < m ∧ (2 * m * j + 1).Prime"
+    },
+    {
+      "id": "OeisA34693.exists_k.R1.H2.R2.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ m : ℕ, 8000 < m → m % 2 = 1 → ∃ j : ℕ, 2 * j < m ∧ (2 * m * j + 1).Prime"
+    },
+    {
+      "id": "OeisA34693.exists_k.R1.H2.R2.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ m : ℕ, 500 < m → m ≤ 1500 → ∃ k < 4 * m, (4 * m * k + 1).Prime"
+    },
+    {
+      "id": "OeisA34693.exists_k.R1.H2.R2.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ m : ℕ, 1500 < m → m ≤ 2500 → ∃ k < 4 * m, (4 * m * k + 1).Prime"
+    },
+    {
+      "id": "OeisA34693.exists_k.R1.H2.R2.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ m : ℕ, 2500 < m → m ≤ 3500 → ∃ k < 4 * m, (4 * m * k + 1).Prime"
+    },
+    {
+      "id": "OeisA34693.exists_k.R1.H2.R2.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ m : ℕ, 3500 < m → ∃ k < 4 * m, (4 * m * k + 1).Prime"
+    },
+    {
+      "id": "OeisA34693.exists_k.R1.H2.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ m : ℕ, 2000 < m → m % 2 = 1 →\n    ∃ j : ℕ, 2 * j < m ∧ (2 * m * j + 1).Prime"
+    },
+    {
+      "id": "OeisA34693.exists_k.R1.H2.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ m : ℕ, 500 < m →\n    ∃ k < 4 * m, (4 * m * k + 1).Prime\n\nprivate def primeByTrialDivision (p : ℕ) : Bool :=\n  decide (2 ≤ p) && (List.range (p.sqrt - 1)).all (fun d => decide (p % (d + 2) ≠ 0))\n\nprivate theorem prime_of_trialDivision (p :"
+    },
+    {
+      "id": "OeisA34693.exists_k.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ n : ℕ, 840 < n →\n  n.sqrt < ((Finset.Ico 1 n).filter fun k => IsPrimePow (n*k+1)).card"
+    },
+    {
+      "id": "OeisA34693.exists_k.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 22,
+      "statement_preview": "∀ n : ℕ, 840 < n → ¬ n.Prime →\n  ((Finset.Ico 2 n).filter (fun p => p.Prime ∧\n    (p^4 < n^2 ∨ p^2 ≡ 1 [MOD n] ∨ (p^3 < n^2 ∧ p^3 ≡ 1 [MOD n])))).card ≤ n.sqrt"
+    },
+    {
+      "id": "OeisA34693.exists_k.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 28,
+      "statement_preview": "∀ n : ℕ, 1 < n → n ≤ 2000 → ∃ k < n, (n * k + 1).Prime"
+    },
+    {
+      "id": "OeisA34693.exists_k.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 28,
+      "statement_preview": "∀ n : ℕ, 2000 < n → ∃ k < n, (n * k + 1).Prime"
+    }
+  ],
+  "enriched_utc": "2026-12-10T16:35:32Z"
+}

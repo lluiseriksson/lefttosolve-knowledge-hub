@@ -1,0 +1,36 @@
+{
+  "id": "mo-320124",
+  "title": "Numbers that can be written as a sum of three cubes in exactly one way (a^3 + b^3 + c^3)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 33,
+  "ref": "https://mathoverflow.net/questions/320124",
+  "module": "OMAStatements.S_mo_320124",
+  "file": "statements/mo-320124.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-320124.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Based on online info, it seems that most of these numbers have many solutions. Are there any that have only 1 known solution or only a few solutions?",
+  "lean": "theorem main : ∃ n : ℕ, 0 < n ∧ (reps n).ncard = 1",
+  "solution": {
+    "problem_id": "mo-320124",
+    "handle": "marcusbuffett",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/80275",
+    "points": 33,
+    "contributors": null,
+    "created_at": "2026-12-10T16:14:43.309261+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:30:32Z"
+}
