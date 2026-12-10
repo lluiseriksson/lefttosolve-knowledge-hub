@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #60
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #61
 
-- **Updated (UTC):** `2026-12-10T01:42:44Z`
+- **Updated (UTC):** `2026-12-10T02:20:28Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -8,17 +8,58 @@
 | Platform | Scale | Snapshot / Freshness | Role for MSI / `pc-main` / `lenovo-ym` |
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
-| **Prove2Me / Formalpedia** | `0` thms / `0` defs / `0` edges | `daily` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`0` OR missions) |
-| **Palomar Registry** | `0` results across `0` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
-| **Erdős Problems** | `0` problems (`0` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
+| **Prove2Me / Formalpedia** | `1,231,569` thms / `296,309` defs / `24,735,010` edges | `2026-12-10T01:45:18.183364+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
+| **Palomar Registry** | `2,441` results across `1,824` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
 ## Recent Palomar Verified Research Papers
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-10` | `PALOMAR-2026-12-10-000007` | `high` | `erdos-1-sum-distinct-n9`, `erdos-1033-triangle-degree-sum`, `erdos-107-happy-ending-chirotope-barriers` | Erdős Problem 160 (Improved Upper Bound) |
+| `2026-12-10` | `PALOMAR-2026-12-10-000006` | `high` | `erdos-222-two-squares-gap-barriers`, `erdos-1033-triangle-degree-sum`, `erdos-107-happy-ending-chirotope-barriers` | Improved Subexponential Upper Bound for Erdős Problem 1063 |
+| `2026-12-10` | `PALOMAR-2026-12-10-000005` | `high` | `erdos-687-jacobsthal-sieve-barriers`, `erdos-1056-factorial-block-products`, `erdos-1159-projective-blocking-caps` | Disproof of Erdős Problem 394 (Erdős–Hall Conjecture) |
+| `2026-12-10` | `PALOMAR-2026-12-10-000004` | `high` | `ym-d4-direct-7p7e6-os2p28e11-seesaw-su14dk-c02591-oa4z2l-mc`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4` | Proof of OEIS A180017 Conjecture (All Integers Occur Infinitely Often as s_3(n) - s_2 |
+| `2026-12-10` | `PALOMAR-2026-12-10-000003` | `high` | `jrs-antidistinguishability-all-n`, `conway-golay-srg-complement-quantum-antidistinguishability`, `erdos-170-autocorrelation` | Existence of a Periodic Golay Pair of Length 106 |
+| `2026-12-10` | `PALOMAR-2026-12-10-000002` | `high` | `lovasz-theta-triangle-free-thresholds`, `erdos-1033-triangle-degree-sum`, `erdos-128-sparse-halves` | Proof of Erdős Problem 620 (Erdős–Rogers Function f_{3,4}(n)) |
+| `2026-12-10` | `PALOMAR-2026-12-10-000001` | `high` | `erdos-lovasz-tihany-4-4-alpha-3-lean4`, `erdos-lovasz-tihany-4-5-alpha-3-lean4`, `green-problem-22-certified-ramsey-v2` | Disproof of Green's Open Problem 85 (Carbery's Rectangle Problem) |
+| `2026-12-09` | `PALOMAR-2026-12-09-000065` | `high` | `clifford-odd-spectral-localiser`, `extremal-polynomial-approximation-geometry`, `d4-ym-global-coset-gap-sos-and-l6-isotropy` | Proof of Green's Open Problem 55 (Diagonal Gowers-Type Inverse Theorem) |
+| `2026-12-09` | `PALOMAR-2026-12-09-000064` | `high` | `erdos-911-size-ramsey-barriers`, `jsp-000455-induced-ramsey`, `jsp-000853-set-mappings` | Affirmative Resolution of Owings's Sumset Conjecture (Erdos Problem 1199) |
+| `2026-12-09` | `PALOMAR-2026-12-09-000063` | `high` | `erdos-36-minimum-overlap`, `erdos-101-four-collinear-barriers`, `erdos-1033-triangle-degree-sum` | Almost-Everywhere Pointwise Lower Bound for Lebesgue Functions (Erdos Problem 1132 Pa |
+| `2026-12-09` | `PALOMAR-2026-12-09-000062` | `high` | `erdos-222-two-squares-gap-barriers`, `erdos-791-additive-2-bases`, `erdos-687-jacobsthal-sieve-barriers` | Disproof of the O(log N) Additive Complement Bound for Primes (Erdos Problem 32 Varia |
+| `2026-12-09` | `PALOMAR-2026-12-09-000061` | `high` | `hypercube-vertex-q3`, `hypercube-vertex-turan-q5`, `hypercube-w4-single-edge-q5` | Disproof of Jaeger's Petersen Coloring Conjecture |
+| `2026-12-09` | `PALOMAR-2026-12-09-000060` | `high` | `erdos-911-size-ramsey-barriers`, `erdos-1056-factorial-block-products`, `erdos-107-happy-ending-chirotope-barriers` | Disproof of Erdős Problem 664 (Block Design Variant) |
+| `2026-12-09` | `PALOMAR-2026-12-09-000059` | `high` | `spectral-graph-extremal-geometry`, `orth-matrix-rep-phase-transition`, `erdos-142-ap-free-behrend-barriers` | Disproof of Erdős Problem 60 (Supersaturation of 4-Cycles Above ex(n; C_4)) |
+| `2026-12-09` | `PALOMAR-2026-12-09-000058` | `high` | `erdos-911-size-ramsey-barriers`, `erdos-1033-triangle-degree-sum`, `erdos-lovasz-tihany-4-4-alpha-3-lean4` | Proof of Erdős Problem 911 (Size Ramsey Numbers at High Average Degree) |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
 | Env | Status | Theorem | Matched Repos | Title / Source |
 |---|---|---|---|---|
+| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.summable_norm_` | `respaldo-riemann-prime-resolvent`, `erdos791-fourier-bochner-hbases`, `jsp-000661-local-independence` | Absolute summability of paired Fourier prime-local errors |
+| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.norm_pairedFou` | `respaldo-riemann-prime-resolvent`, `jsp-000661-local-independence`, `analytic-multiplicative-sieve-diophantine-geometry` | Prime-square comparison of arithmetic and zeta local factors |
+| `777aaa6` | `Open` | `mme_dwz_fourth_value_surplus_witness` | `recht-re-degree-6-7-upper-refutation`, `lean-transfer-matrix`, `orth-matrix-rep-phase-transition` | DWZ fourth-power surplus certificate witness |
+| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.tendsto_integr` | `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `erdos791-fourier-bochner-hbases`, `nonabelian-fourier-coxeter-ricci` | An integrable function has vanishing mass outside growing Fourier boxe |
+| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.sum_bernoulliA` | `autoconvolution-c1a-moment-duality`, `iterated-sum-product-dimension-v2`, `turan-power-sum-c42` | The Bernoulli moment of selected coordinates |
+| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.selectedCFZCan` | `respaldo-riemann-prime-resolvent`, `analytic-multiplicative-sieve-diophantine-geometry`, `erdos-687-jacobsthal-sieve-barriers` | Small-prime arithmetic ratios invert the universal zeta factor |
+| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.pairedFourierP` | `alternating-product-free-kernels`, `commutator-euler-dyson-trichotomy`, `erdos791-fourier-bochner-hbases` | The paired Fourier local factors have an explicit Euler product |
+| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.norm_pairedFou` | `erdos791-fourier-bochner-hbases`, `nonabelian-fourier-coxeter-ricci`, `recht-re-upper-threshold-m6-bargmann-galois-fourier` | Power decay of a paired prime Fourier coefficient |
+| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.norm_pairedFou` | `respaldo-riemann-prime-resolvent`, `sharp-costs-semigroups-forgotten-order-v2`, `turan-power-sum-c42` | Prime-power decay of the paired first-order model |
+| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.norm_normalize` | `erdos36-fiber-box-sdp-038058`, `erdos791-fourier-bochner-hbases`, `nonabelian-fourier-coxeter-ricci` | A small-prime zeta correction bound in a Fourier box |
+| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.multipliable_s` | `beyond-gaussian-clustering-recovery-v2`, `analytic-multiplicative-sieve-diophantine-geometry`, `erdos-687-jacobsthal-sieve-barriers` | Convergence of the canonical CFZ ratios beyond the small primes |
+| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.eventually_uni` | `all-r-lorentz-kkt-hamming-turan`, `erdos791-fourier-bochner-hbases`, `jrs-antidistinguishability-all-n` | Uniform finite Fourier correction for all selected CFZ families |
+| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.eventually_uni` | `erdos791-fourier-bochner-hbases`, `nonabelian-fourier-coxeter-ricci`, `recht-re-upper-threshold-m6-bargmann-galois-fourier` | Uniform finite Fourier correction at a fixed primorial cutoff |
+| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.cutCorrelation` | `gauge-twisted-quantum-max-cut`, `iterated-sum-product-dimension-v2`, `turan-power-sum-c42` | Exact Bernoulli expansion of a cut correlation |
+| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.SmoothSieveCut` | `commutator-euler-dyson-trichotomy`, `exact-quadrature-peano-ostrowski-gruss-euler-maclaurin-geometry`, `qft-snf-euler-optimality-dyson-beta-quaternionic-exterior` | Integrability of the finite unrestricted Euler integrand |
+| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.SmoothSieveCut` | `erdos791-fourier-bochner-hbases`, `nonabelian-fourier-coxeter-ricci`, `recht-re-upper-threshold-m6-bargmann-galois-fourier` | Integrability of the derivative-weighted Fourier transform |
+| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.SmoothSieveCut` | `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `erdos791-fourier-bochner-hbases`, `nonabelian-fourier-coxeter-ricci` | The one-pair Fourier integral equals the cutoff normalizer |
+| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.SmoothSieveCut` | `erdos791-fourier-bochner-hbases`, `jsp-001003-sums-of-products`, `nonabelian-fourier-coxeter-ricci` | Regrouping Fourier products with the zeta singular factor |
+
+## DeepMind `formal-papers` Recent Activity
+
+- `2026-12-09T21:04:58` (`4573418837`): ci(pages): drop invalid deploy-pages timeout above 600s cap
+- `2026-12-09T19:22:33` (`b7acf701b4`): docs: add Citing section to README.md and CITATION.cff
+- `2026-12-09T17:29:22` (`367d5ee435`): website: link period repos to main & bump pages timeout
+- `2026-12-09T15:37:06` (`bf097988e0`): scripts: add period_ci.py helper and unit tests for period repository CI
+- `2026-12-09T14:43:22` (`2f7ec71040`): Fix verified citations in active PaperLib JSONL
