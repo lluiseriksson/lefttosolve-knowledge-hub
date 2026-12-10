@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-10T12:25:19Z",
-  "cycle": 76,
+  "updated_utc": "2026-12-10T13:10:47Z",
+  "cycle": 77,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,110 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2468,
-        "projects": 1845
+        "results": 2471,
+        "projects": 1848
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000037",
+          "title": "Analytic Equivalences to the Riemann Hypothesis: Distinct-Zero Li, L² Beurling–Nyman, and Weil Positivity Criteria",
+          "arxiv_cats": [
+            "math.NT",
+            "math.FA"
+          ],
+          "repository": "ChironTheCentaur/rh-lab-rh-criteria",
+          "trust": "high",
+          "published_at": "2026-12-10T12:54:52Z",
+          "abstract": "Complete unconditional Lean 4 / Mathlib formalization of three classical analytic equivalences to the Riemann Hypothesis matching google-deepmind/formal-conjectures verbatim (FormalConjectures/Paper/RiemannHypothesisEquivalents.lean, commit 9097e2f90e66d2f6244209cb1c07f7120d17ec5",
+          "theorem_names": [
+            "RiemannHypothesis.li_criterion",
+            "RiemannHypothesis.beurling_nyman_criterion",
+            "RiemannHypothesis.weil_positivity_criterion"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "prime",
+            "riemann"
+          ],
+          "matched_repos": [
+            "classical-lie-gauge-matching-chasm",
+            "additive-bases-laplace-fourier",
+            "localized-weil-positivity-v2",
+            "erdos-1-sum-distinct-n9",
+            "recht-re-upper-threshold-m6-bargmann-galois-fourier",
+            "one-amos-three-sites-v2"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000036",
+          "title": "Erdos Problem 806: Erdos-Newman Basis Lower Bound",
+          "arxiv_cats": [
+            "math.NT",
+            "math.CO"
+          ],
+          "repository": "znhjsnb/palomar-erdos-806",
+          "trust": "high",
+          "published_at": "2026-12-10T12:33:22Z",
+          "abstract": "Lean 4 formalization of the Erdos-Newman lower bound toward Erdos Problem 806: for all sufficiently large n, there exists A in {1,...,n} of size Theta(n^(1/2)) such that any B with A subset B + B satisfies |B| >> (log log n / log n) * n^(1/2).",
+          "theorem_names": [
+            "Erdos806.erdos_806.variants.erdos_newman"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos"
+          ],
+          "matched_repos": [
+            "erdos-911-size-ramsey-barriers",
+            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
+            "all-r-bollobas-nikiforov-mehler",
+            "erdos-1033-triangle-degree-sum",
+            "erdos-1056-factorial-congruences",
+            "erdos-107-happy-ending-chirotope-barriers"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-10-000035",
+          "title": "Robin's (1984) and Lagarias's (2002) Arithmetic Equivalences to the Riemann Hypothesis",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "ChironTheCentaur/rh-lab-robin-lagarias",
+          "trust": "high",
+          "published_at": "2026-12-10T12:11:46Z",
+          "abstract": "Complete unconditional Lean 4 / Mathlib formalization of the two classical sum-of-divisors equivalences to the Riemann Hypothesis matching google-deepmind/formal-conjectures verbatim (FormalConjectures/Paper/RiemannHypothesisEquivalents.lean, commit 9097e2f90e66d2f6244209cb1c07f7",
+          "theorem_names": [
+            "RiemannHypothesis.robin_criterion",
+            "RiemannHypothesis.lagarias_criterion"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "prime",
+            "riemann"
+          ],
+          "matched_repos": [
+            "classical-lie-gauge-matching-chasm",
+            "spatial-z2-gibbs-transfer-bridge-v2",
+            "special-function-complete-monotonicity-geometry",
+            "erdos-222-two-squares-gap-barriers",
+            "erdos128-matching-intersection",
+            "exact-classical-algebraic-curves-evolutes-pedals-envelopes"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 80
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-10-000034",
@@ -1375,113 +1475,6 @@
           ],
           "top_repo_score": 7,
           "priority_score": 71
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000065",
-          "title": "Proof of Green's Open Problem 55 (Diagonal Gowers-Type Inverse Theorem)",
-          "arxiv_cats": [
-            "math.CO",
-            "math.NT"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-09T23:57:15Z",
-          "abstract": "Formal Lean 4 proof of Ben Green's Open Problem #55 (`Green55.green_55` in google-deepmind/formal-conjectures), the diagonal-direction inverse theorem for the averaged box norm on F_p^n x F_p^n for odd prime p. Formalizes Nevil Wrigley's proof (hexagon:2611.00905v1) via finite av",
-          "theorem_names": [
-            "Green55.green_55"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic",
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "gowers",
-            "matrix",
-            "prime",
-            "spectral"
-          ],
-          "matched_repos": [
-            "clifford-odd-spectral-localiser",
-            "extremal-polynomial-approximation-geometry",
-            "d4-ym-global-coset-gap-sos-and-l6-isotropy",
-            "gowers-u3-uniformity-quantum-stabilizer-magic",
-            "affine-subspace-f4-spectral-c54",
-            "erdos36-fiber-box-sdp-038058"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 110
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000064",
-          "title": "Affirmative Resolution of Owings's Sumset Conjecture (Erdos Problem 1199)",
-          "arxiv_cats": [
-            "math.CO",
-            "math.DS",
-            "math.NT"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-09T23:43:38Z",
-          "abstract": "Formal Lean 4 proof of Erdos Problem 1199 (`Erdos1199.erdos_1199` in google-deepmind/formal-conjectures), also known as Owings's Sumset Conjecture: in every 2-colouring of the natural numbers, there exists an infinite set A whose pointwise sumset A + A is monochromatic. Clean-roo",
-          "theorem_names": [
-            "Erdos1199.erdos_1199"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "chromatic",
-            "colouring",
-            "erdos",
-            "group",
-            "ramsey",
-            "ring"
-          ],
-          "matched_repos": [
-            "erdos-911-size-ramsey-barriers",
-            "jsp-000455-induced-ramsey",
-            "jsp-000853-set-mappings",
-            "erdos-1056-factorial-congruences",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-128-one-fortieth"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-09-000063",
-          "title": "Almost-Everywhere Pointwise Lower Bound for Lebesgue Functions (Erdos Problem 1132 Part ii)",
-          "arxiv_cats": [
-            "math.CA"
-          ],
-          "repository": "miraleung/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-09T23:23:33Z",
-          "abstract": "Formal Lean 4 proof of Erdos Problem 1132 Part (ii) (`Erdos1132.erdos_1132.parts.ii` in google-deepmind/formal-conjectures): for every injective sequence of interpolation nodes in [-1, 1], limsup_{n -> infty} L_n(t) / log n >= 2 / pi holds for Lebesgue-almost every t in (-1, 1). ",
-          "theorem_names": [
-            "Erdos1132.erdos_1132.parts.ii"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos"
-          ],
-          "matched_repos": [
-            "erdos-36-minimum-overlap",
-            "erdos-101-four-collinear-barriers",
-            "erdos-1033-triangle-degree-sum",
-            "erdos-1056-factorial-congruences",
-            "erdos-107-happy-ending-chirotope-barriers",
-            "erdos-1159-projective-blocking-caps"
-          ],
-          "top_repo_score": 14,
-          "priority_score": 80
         }
       ]
     },
@@ -3767,6 +3760,26 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "d6e4f17beb",
+          "date": "2026-12-10T05:09:58",
+          "message": "feat(WrittenOnTheWallII/GraphConjecture133): add 4 solved variants and link Palomar proof (#9230)"
+        },
+        {
+          "sha": "c0976527b9",
+          "date": "2026-12-10T05:09:51",
+          "message": "feat(ErdosProblems/740): mark erdos_740 disproved and link Palomar proof (#9536)"
+        },
+        {
+          "sha": "7b32478813",
+          "date": "2026-12-10T05:09:24",
+          "message": "feat(ErdosProblems/725): record answer and link Palomar proof (#9404)"
+        },
+        {
+          "sha": "2598ff427d",
+          "date": "2026-12-10T05:09:20",
+          "message": "feat(GreensOpenProblems/98): mark green_98 disproved and link Palomar proof (#9286)"
+        },
+        {
           "sha": "6de7b3754e",
           "date": "2026-12-10T05:08:38",
           "message": "feat(WrittenOnTheWallII): add Conjecture 213 (#8229)"
@@ -3785,26 +3798,6 @@
           "sha": "fc4acdfc6e",
           "date": "2026-12-10T05:08:05",
           "message": "Record the large-prime lower bound for Erdős 1180 (#8543)"
-        },
-        {
-          "sha": "b4b080b8af",
-          "date": "2026-12-10T05:08:04",
-          "message": "feat(ErdosProblems/1194): add the upper bound $n^3/\\log n$ variant with its Palomar proof (#8682)"
-        },
-        {
-          "sha": "85d07e565c",
-          "date": "2026-12-10T05:07:27",
-          "message": "feat(WrittenOnTheWallII): add 10 2-domination conjectures (8 open, 392b solved, 401a refuted) (#9281)"
-        },
-        {
-          "sha": "7ae8f49b35",
-          "date": "2026-12-10T05:07:22",
-          "message": "feat(WrittenOnTheWallII): add conjectures 137, 190, 298 (open) and 208 (solved) (#9789)"
-        },
-        {
-          "sha": "3228a27528",
-          "date": "2026-12-10T05:06:34",
-          "message": "feat: add Kannan–Lovász–Simonovits inequality for locally Lipschitz tests (#7712)"
         }
       ]
     }

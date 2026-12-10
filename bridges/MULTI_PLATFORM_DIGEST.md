@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #76
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #77
 
-- **Updated (UTC):** `2026-12-10T12:25:19Z`
+- **Updated (UTC):** `2026-12-10T13:10:47Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,241,570` thms / `298,480` defs / `25,391,171` edges | `2026-12-10T10:47:36.949215+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,468` results across `1,845` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,471` results across `1,848` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,9 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-10` | `PALOMAR-2026-12-10-000037` | `high` | `classical-lie-gauge-matching-chasm`, `additive-bases-laplace-fourier`, `localized-weil-positivity-v2` | Analytic Equivalences to the Riemann Hypothesis: Distinct-Zero Li, L² Beurling–Nyman, |
+| `2026-12-10` | `PALOMAR-2026-12-10-000036` | `high` | `erdos-911-size-ramsey-barriers`, `erdos-lovasz-tihany-4-4-alpha-3-lean4`, `all-r-bollobas-nikiforov-mehler` | Erdos Problem 806: Erdos-Newman Basis Lower Bound |
+| `2026-12-10` | `PALOMAR-2026-12-10-000035` | `high` | `classical-lie-gauge-matching-chasm`, `spatial-z2-gibbs-transfer-bridge-v2`, `special-function-complete-monotonicity-geometry` | Robin's (1984) and Lagarias's (2002) Arithmetic Equivalences to the Riemann Hypothesi |
 | `2026-12-10` | `PALOMAR-2026-12-10-000034` | `high` | `global-ratio-monotonicity-von-mises-v2`, `monotone-ground-state-hardy-lieb-thirring`, `killed-von-mises-bridge-ratio-monotonicity-v2` | Algorithmic mechanism design with investment: investment guarantees (Akbarpour, Komin |
 | `2026-12-10` | `PALOMAR-2026-12-10-000033` | `high` | `one-amos-three-sites-v2`, `cube-octahedron-exact-transference`, `cube-slicing-lq-resilience` | Bounds on Nash equilibria in five-player binary games |
 | `2026-12-10` | `PALOMAR-2026-12-10-000032` | `high` | `five-level-inverse-commutator-cost-v2`, `four-level-inverse-commutator-cost-v2`, `erdos36-fiber-box-sdp-038058` | Counting permutations that need a third separable factor |
@@ -29,9 +32,6 @@
 | `2026-12-10` | `PALOMAR-2026-11-27-000088` | `high` | `autoconvolution-c1a-moment-duality`, `levine-hat-c99-fourier-sdp`, `cartier-laurent-residue-certificates-v2` | Unconditional lower bound C1a >= 138/100 for Tao's Sidon autocorrelation constant |
 | `2026-12-10` | `PALOMAR-2026-12-10-000025` | `high` | `alternating-product-free-kernels`, `d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc`, `fei-bellman-lyapunov` | A counterexample to Viana’s conjecture on physical measures, verified in Lean |
 | `2026-12-10` | `PALOMAR-2026-12-10-000024` | `high` | `affine-subspace-even-quadratic`, `iterated-sum-product-dimension-v2`, `green-problem-22-certified-ramsey-v2` | The Felsner-Fishburn-Trotter (1999) conjecture is true: not all 4-dimensional posets  |
-| `2026-12-10` | `PALOMAR-2026-12-10-000023` | `high` | `recht-re-upper-threshold-m6-bargmann-galois-fourier`, `linear-arboricity-forest-barriers`, `blaschke-chebyshev-boolean-bounds` | Exact Boolean Head Complexity of Pure Single-Layer Multihead Attention (UHA and AHA) |
-| `2026-12-10` | `PALOMAR-2026-11-22-000018` | `high` | `grid-nogo-combinatorial-certificates-v2`, `alon-tarsi-short-cycle-cover`, `biased-graph-lorentzian-wall-chasm` | Universal 81/29 Bound for Tuza's Triangle-Cover Conjecture |
-| `2026-12-10` | `PALOMAR-2026-12-10-000022` | `high` | `jsp-000419-random-poly-max`, `exact-disk-markov-grotzsch-bounds`, `extremal-polynomial-approximation-geometry` | Random stable laminations of the disk |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
