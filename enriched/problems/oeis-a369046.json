@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a369046",
+  "title": "A369046: Lexicographically earliest infinite sequence such that a(i) = a(j) => A003415(i) = A003415(j) and A069359(i) = A069359(j), for all",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A369046",
+  "module": "OMAStatements.S_oeis_a369046",
+  "file": "statements/oeis-a369046.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a369046.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A369050(i) = A369050(j) => a(i) = a(j), [Conjectured]",
+  "lean": "theorem main : ∀ i j : ℕ, 1 ≤ i → 1 ≤ j → f i = f j →\n    deriv i = deriv j ∧ g i = g j",
+  "solution": {
+    "problem_id": "oeis-a369046",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/79767",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T15:43:12.672991+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T16:06:00Z"
+}
