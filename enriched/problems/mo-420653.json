@@ -1,0 +1,36 @@
+{
+  "id": "mo-420653",
+  "title": "Is the product of unipotent radicals of opposite Borels a closed immersion?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/420653",
+  "module": "OMAStatements.S_mo_420653",
+  "file": "statements/mo-420653.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420653.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a reductive group over a scheme $S$ and let $B \\subset G$ and $B' \\subset G$ be opposite Borel subgroups with their unipotent radicals $U \\subset B \\subset G$ and $U' \\subset B' \\subset G$. Thanks to the theory of the big open cell $U' \\times T \\times U$, the multiplication map $U \\times U' \\rightarrow G$ is an immersion (as one checks étale locally on $S$ to make $G$ split). Is this multiplication map actually a closed immersion?\n\nI have checked some references (SGA3, Bruhat-Tits, Conrad, etc) but couldn't find this, perhaps I missed it. I would appreciate a detailed explanation or, especially, a counterexample.",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R] (n : ℕ) (S : Type) [CommRing S]\n    [Algebra (MvPolynomial (Fin n × Fin n) R) S]\n    [IsLocalization.Away\n      (Matrix.det (Matrix.of fun i j : Fin n => (X (i, j) : MvPolynomial (Fin n × Fin n) R))) S],\n    (∃ φ : S →+* MvPolynomial (Idx n) R,\n      (∀ r : R, φ (algebraMap (MvPolynomial (Fin n × Fin n) R) S (C r)) = C r) ∧\n      ∀ i j, φ (algebraMap (MvPolynomial (Fin n × Fin n) R) S (X (i, j))) =\n        (uMat R n * vMat R n) i j) ∧\n    ∀ φ : S →+* MvPolynomial (Idx n) R,\n      (∀ r : R, φ (algebraMap (MvPolynomial (Fin n × Fin n) R) S (C r)) = C r) →\n      (∀ i j, φ (algebraMap (MvPolynomial (Fin n × Fin n) R) S (X (i, j))) =\n        (uMat R n * vMat R n) i j) →\n      Function.Surjective φ ∧\n      AlgebraicGeometry.IsClosedImmersion\n        (AlgebraicGeometry.Spec.map (CommRingCat.ofHom φ))",
+  "solution": {
+    "problem_id": "mo-420653",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243247",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:54:41.270269+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:11:57Z"
+}

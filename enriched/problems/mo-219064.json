@@ -1,0 +1,36 @@
+{
+  "id": "mo-219064",
+  "title": "Choosing a group action to do GIT of hypersurfaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/219064",
+  "module": "OMAStatements.S_mo_219064",
+  "file": "statements/mo-219064.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-219064.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When studying GIT stability of hypersurfaces $d$ of $\\mathbb P^n$ we look at the Hilbert Scheme $H=\\mathbb P^N$ parametrizing homogeneous polynomials $f_d(x_0,\\ldots,x_n)$ of degree $d$. There is normally a group $G$ acting on $\\mathbb P^n$ which induces an action on $H$.\n\nThe GIT compactification is then $H^{ss}//G$ where we have restricted to semistable surfaces.\n\nA natural option for $G$ would be to take $G=\\mathrm{Aut}(\\mathbb P^n)=PGL(n+1)$ so that we identify two hypersurfaces if they are related by an automorphism of $\\mathbb P^n$. However in a few sources I have consulted this is never the case. Indeed, they always use either\n\n• $G=GL(n+1)$ (e.g. Mukai's \"An Introduction to Invariants and Moduli\" in the study of cubic surfaces)\n\n• $G=SL(n+1)$ (e.g. Alcock's \"The Moduli Space of Cubic Threefolds\")\n\nQ1: Why is $PGL(n+1)$ never used?\n\nI understand that any group used must include $SL(n+1)$ in order to apply Hilbert-Mumford's numerical criterion. So my second question is:\n\nQ2: How to decide if choosing GL or SL? Doesn't using SL imply that we are considering two isomorphic hypersurfaces to be different when taking quotient?\n\nQ3 I understand (see comments) that $SL$ gives a …",
+  "lean": "theorem main : ∀ (k : Type) [Field k] [IsAlgClosed k] [CharZero k] (n d : ℕ),\n    (∀ f g : MvPolynomial (Fin (n + 1)) k, f.IsHomogeneous d → g.IsHomogeneous d →\n      ((∃ A : Matrix (Fin (n + 1)) (Fin (n + 1)) k, IsUnit A.det ∧\n          ∃ c : k, c ≠ 0 ∧ act A f = c • g) ↔\n        (∃ A : Matrix (Fin (n + 1)) (Fin (n + 1)) k, A.det = 1 ∧\n          ∃ c : k, c ≠ 0 ∧ act A f = c • g))) ∧\n    ((n + 1) ∣ d ↔\n      ∀ A : Matrix (Fin (n + 1)) (Fin (n + 1)) k, A.det = 1 → (∃ z : k, A = z • 1) →\n        ∀ f : MvPolynomial (Fin (n + 1)) k, f.IsHomogeneous d → act A f = f)",
+  "solution": {
+    "problem_id": "mo-219064",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243249",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:54:40.304181+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:11:33Z"
+}

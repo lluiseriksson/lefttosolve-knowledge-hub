@@ -1,0 +1,36 @@
+{
+  "id": "mo-460442",
+  "title": "Can closed forms be resolved to exact ones by a submersion?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/460442",
+  "module": "OMAStatements.S_mo_460442",
+  "file": "statements/mo-460442.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-460442.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's say that a smooth manifold $M$ is $k$-coverable if there exists a surjective smooth submersion $N \\to M$ such that $H^k(N, \\mathbb{R}) = 0$.\n\nFor example, every manifold is $1$-coverable by the universal cover.\n\nWhat about $k = 2, 3, ...$? (I'm not assuming compactness of either $M$ or $N$.)\n\nMore generally, if $\\omega$ is a closed $k$-form on $M$, is there a surjective submersion $f : N \\to M$ (possibily depending on $\\omega$) such that $f^*\\omega$ is exact?",
+  "lean": "theorem main :\n    ∀ (m p : ℕ) (M : Type u) [TopologicalSpace M] [T2Space M]\n      [SecondCountableTopology M] [ChartedSpace (EuclideanSpace ℝ (Fin m)) M]\n      [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) ∞ M]\n      (form : Form (E := EuclideanSpace ℝ (Fin m)) (M := M) (p + 1)),\n    SmoothForm form → (∀ x, exteriorDerivative form x = 0) →\n    ∃ (n : ℕ) (N : Type u) (_ : TopologicalSpace N) (_ : T2Space N)\n      (_ : SecondCountableTopology N) (_ : ChartedSpace (EuclideanSpace ℝ (Fin n)) N)\n      (_ : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) ∞ N)\n      (f : N → M),\n      Function.Surjective f ∧\n      IsSubmersion 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) ∞ f ∧\n      ∃ η : Form (E := EuclideanSpace ℝ (Fin n)) (M := N) p,\n        SmoothForm η ∧ pullback f form = exteriorDerivative η",
+  "solution": {
+    "problem_id": "mo-460442",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243239",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:59:42.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:11:39Z"
+}

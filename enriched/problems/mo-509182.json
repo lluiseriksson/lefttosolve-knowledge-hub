@@ -1,0 +1,36 @@
+{
+  "id": "mo-509182",
+  "title": "Definition of a dual pairing of Hopf *-algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/509182",
+  "module": "OMAStatements.S_mo_509182",
+  "file": "statements/mo-509182.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509182.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A,B$ be Hopf *-algebras. A dual pairing of $A$ and $B$ is a bilinear form $\\langle\\cdot,\\cdot\\rangle$ on $A\\times B$, such that (among other things)\n$$\n\\langle a^*,b \\rangle = \\overline{\\langle a,S(b)^* \\rangle},\n$$\nwhere $S$ is the antipode of $B$. I am wondering what is the motivation for the precise form of this condition. In particular, could we impose instead\n$$\n\\langle a^*,b \\rangle = \\overline{\\langle a,S(b^*) \\rangle}\\,?\n$$\n\nNote that for all $b$, we have $S(b^*)=S^2(S(b)^*)$, so the second condition can be seen as corresponding to a different bilinear pairing, where the second entry is twisted by $S^2$. However, as far as I can see, it doesn't mean that given a pairing satisfying the first condition, there is another pairing satisfying the second condition.\n\nIn the case when $A$ is the Hopf algebra of functions on a finite group $G$, and $B$ is the group algebra $\\mathbb{C}G$, the two conditions coincide, since $S^2 = 1$. Is there a reason to use the former condition rather than the second one when $S^2\\neq 1$?",
+  "lean": "theorem main : ∀ (A B : Type) [AddCommGroup A] [Module ℂ A] [StarAddMonoid A] [StarModule ℂ A]\n    [Ring B] [HopfAlgebra ℂ B] [StarRing B] [StarModule ℂ B],\n    (∀ b : B, comul (R := ℂ) (star b) = star (comul (R := ℂ) b)) →\n    (∀ b : B, counit (R := ℂ) (star b) = star (counit (R := ℂ) b)) →\n    ∀ (φ : A →ₗ[ℂ] B →ₗ[ℂ] ℂ),\n    (∀ (a : A) (b : B), φ (star a) b = star (φ a (star (antipode ℂ b)))) →\n    (∀ b : B, (∀ a : A, φ a b = 0) → b = 0) →\n    ((∀ (a : A) (b : B), φ (star a) b = star (φ a (antipode ℂ (star b)))) ↔\n      ∀ b : B, antipode ℂ (antipode ℂ b) = b)",
+  "solution": {
+    "problem_id": "mo-509182",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243257",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:59:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:11:42Z"
+}

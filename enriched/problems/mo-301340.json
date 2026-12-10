@@ -1,0 +1,36 @@
+{
+  "id": "mo-301340",
+  "title": "Probability of having complete conversion in a box of three different object with interaction rules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/301340",
+  "module": "OMAStatements.S_mo_301340",
+  "file": "statements/mo-301340.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-301340.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Say there a 3 types of Objects A,B,C which randomly interact in pairs to form new objects following the below rules:\n$$A + B = AB$$\n$$B + C = BC$$\n$$C + A = CA$$\n$$AB + C = ABC$$\n$$BC + A = ABC$$\n$$CA + B = ABC$$\nSay you start with $n_0$ number of A, B and C each. What is the probability that at the end there are only $n_0$ number of ABC left. All interactions are commutative and irreversible.\n\nClarification:\nFor eg, say a system starts with 2 A's , 2 B's and 2 C's. \n$$[A,A,B,B,C,C]$$ Randomly choose 2 elements say 1 A and 1 B and they interact to give AB. Now the system is $$[AB,A,B,C,C]$$Randomly choose 2 again say C and C but they don't combine on interaction. So the system remains identical. $$[AB,A,B,C,C]$$ Again randomly choose 2 elements say 1 A and 1 C and they interact to give CA. So the system is now $$[AB,CA,B,C]$$ and so on till the system has no other combining elements like: \n$$[AB,CA,B,C]\\implies[AB,CA,BC]$$ $$OR$$ $$[AB,CA,B,C]\\implies[ABC,CA,B]\\implies[ABC,ABC]$$\n\nSo in a System with these rules, what is the probability that when I start with $n_0$ number of A, B and C each ie. $$[A...n_0\\ times,B...n_0\\ times,C...n_0\\ times]$$ the final state will be …",
+  "lean": "theorem main : ∀ n : ℕ,\n    Tendsto (fun t => afterDraws n t (initial n)) atTop (𝓝 (conversionProbability n : ℝ)) ∧\n    conversionProbability n = reactionSum n (2 * n) (initial n)",
+  "solution": {
+    "problem_id": "mo-301340",
+    "handle": "Salofe",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243288",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T15:02:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:11:37Z"
+}

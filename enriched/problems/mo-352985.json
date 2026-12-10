@@ -1,0 +1,36 @@
+{
+  "id": "mo-352985",
+  "title": "Is the rectifiability of currents independent of the choice of Riemannian metric?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/352985",
+  "module": "OMAStatements.S_mo_352985",
+  "file": "statements/mo-352985.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352985.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I apologize if this is a trivial question – GMT is not my area of expertise but I'm working my way through a proof that makes extensive use of GMT and I haven't been able to find an answer to my question in the usual books.\n\nSuppose $(M^n, g)$ is a Riemannian manifold, for $j ≥ 0$ denote by $ℋ^j$ the induced $j$-dimensional Hausdorff measure. Let $T ∈ D_j(M)$ denote an (integer-multiplicity) rectifiable $j$-current in $(M, g)$, that is, for all compactly supported $j$-forms $ω ∈ D^j(M)$:\n\n$$\n T(ω) = ∫_A ⟨ ω, \\vec{T} ⟩ \\, θ \\,dℋ^j \\;\\;,\n$$\n\nwhere $A ⊂ M$ is a $j$-rectifiable set (i.e. up to an $ℋ^j$-nullset it is contained in a countable union of $j$-dimensional submanifolds of $M$), $\\vec{T}: M → Λ^j(TM)$ is an $ℋ^j$-measurable section (a simple $j$-vector made of orthonormal vectors that orient the approximate tangent space $T_x A$ of $A$ at a.e. $x$) and $θ: A → ℕ$ is locally $ℋ^j$-integrable. (I'm following Leon Simon's definition here.)\n\nSuppose I picked a different Riemannian metric $g'$ on $M$. Is $T$ then still a rectifiable current w.r.t. $(M, g')$ and the induced Hausdorff measure $ℋ'^j$? Heuristically speaking, when the metric changes, both $\\vec{T}$ and $dℋ^j$ change …",
+  "lean": "theorem main : ∀ (n j : ℕ) (M : Type*) [TopologicalSpace M] [ChartedSpace (Space n) M]\n    [IsManifold (Model n) ∞ M] [SecondCountableTopology M] [T2Space M]\n    [MeasurableSpace M] [BorelSpace M] (g g' : Metric n M) (T : Current n j M),\n    IsRectifiable g T → IsRectifiable g' T",
+  "solution": {
+    "problem_id": "mo-352985",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243244",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T14:59:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:11:43Z"
+}

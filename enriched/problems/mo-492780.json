@@ -1,0 +1,37 @@
+{
+  "id": "mo-492780",
+  "title": "Faithful tiling presentation of manifold via certain quotient of braid group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/492780",
+  "module": "OMAStatements.S_mo_492780",
+  "file": "statements/mo-492780.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492780.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I apologize in advance if the terminology in the title is non-standard; this problem I'm working has evolved into something very much outside of my area of expertise. The precedent for this problem is that the stringy Kähler moduli space over the minimal resolution of the $\\mathbb{C}^2/\\mathbb{Z}_2$ singularity can be roughly pictured as the following: 1\n\nwhere one tiles the inner diamond / fundamental domain using the generators $\\{ \\operatorname{Tw}_0, \\operatorname{Tw}_{-1} \\}$. However, the automorphisms $\\{ \\operatorname{Tw}_0, \\operatorname{Tw}_{-1} \\}$ respect the braid group relations $\\operatorname{Tw}_{-1} \\operatorname{Tw}_0 \\operatorname{Tw}_{-1} = \\operatorname{Tw}_{0} \\operatorname{Tw}_{-1} \\operatorname{Tw}_{0}$ as well as the identity $\\operatorname{Tw}_{-1} \\operatorname{Tw}_{0} = \\operatorname{id}$, thus identifying the following chambers:\n\nIt turns out this problem can be assuaged by introducing another generator $\\operatorname{Tw}_1$ subject to the relations $\\operatorname{id} = \\operatorname{Tw}_{-1} \\operatorname{Tw}_0 = \\operatorname{Tw}_0 \\operatorname{Tw}_{1} = \\operatorname{Tw}_{1} \\operatorname{Tw}_{-1}$; the stringy Kähler moduli can then be correctly …",
+  "lean": "theorem main :\n    Nat.card G = 24 ∧\n    (PresentedGroup.of 2 * PresentedGroup.of 1 * PresentedGroup.of 1 * PresentedGroup.of 2 *\n        (PresentedGroup.of 2 * PresentedGroup.of 0) : G) = 1",
+  "solution": {
+    "problem_id": "mo-492780",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243242",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:59:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:11:32Z"
+}

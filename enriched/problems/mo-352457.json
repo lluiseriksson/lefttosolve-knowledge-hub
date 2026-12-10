@@ -1,0 +1,36 @@
+{
+  "id": "mo-352457",
+  "title": "Good reduction of finite etale covers of abelian varieties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/352457",
+  "module": "OMAStatements.S_mo_352457",
+  "file": "statements/mo-352457.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352457.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a dvr (whose residue characteristic is zero if it helps) with fraction field $K$.\nLet $A$ be an abelian variety over $K$ with good reduction over $R$. Let $X\\to A$ be a finite etale morphism with $X$ geometrically connected over $K$. \n\n Does $X$ have good reduction over $R$? (That is, does $X$ have a smooth proper model over $R$?)\n\nBy Lang-Neron, there is finite field extension $L/K$ such that $X$ is an abelian variety over $K$. In this case $X\\to A$ is an isogeny and it follows from Neron-Ogg-Shafarevich that $X$ has good reduction as well over $R$. Thus, $X$ has potential good reduction over $R$, i.e., there is a finite extension $L/K$ such that $X_{R_L}$ has a smooth proper model over $R_L$, where $R_L$ is the integral closure of $R$ in $L$.\n\nI fear that my answer has a negative answer, but I can't think of an explicit example. Can one find an elliptic curve $E$ over $\\mathbb{Q}$ with good reduction at a prime $p$, an $E$-torsor $T$ with bad reduction at this prime $p$, and a finite etale cover $T\\to E$. But I do not see how.",
+  "lean": "theorem main :\n    ∀ (R K : Type u) [CommRing R] [IsDomain R] [Field K] [Algebra R K]\n      [IsFractionRing R K],\n      IsDiscreteValuationRing R →\n      ∀ (A : CommGrp (Over (Spec (CommRingCat.of K)))),\n        IsAbelianScheme A → AbelianGoodReduction (R := R) A →\n        ∀ (X : Over (Spec (CommRingCat.of K))) (f : X ⟶ A.X),\n          IsFinite f.left → Etale f.left → GeometricallyConnected X.hom →\n          GoodReduction (R := R) X",
+  "solution": {
+    "problem_id": "mo-352457",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243241",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T14:59:41.056628+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:11:59Z"
+}

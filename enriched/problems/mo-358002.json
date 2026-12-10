@@ -1,0 +1,37 @@
+{
+  "id": "mo-358002",
+  "title": "Wave equation for smooth Schwartz kernels",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/358002",
+  "module": "OMAStatements.S_mo_358002",
+  "file": "statements/mo-358002.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-358002.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M,g)$ be a closed Riemannian manifold, $D$ an essentially self-adjoint differential operator on $L^2(M)$. Then the operator group $\\{e^{itD}\\}_{t\\in\\mathbb{R}}$ formed via functional calculus solves the following wave equation:\n\n$$\\frac{du}{dt}=iDu.$$\n\nIn other words, for any $f\\in C^\\infty(M)$ we have \n$$\\frac{d}{dt}e^{itD}f=iD(e^{itD}f).$$\nFrom this it follows that for any finite-rank Schwartz kernel $\\sum_i f_i\\otimes g_i,$ where $f_i,g_i\\in C^\\infty(M)$, the analogous equation also holds:\n\n$$\\sum_i\\frac{d}{dt}e^{itD}f_i\\otimes g_i,=\\sum_i iDe^{itD}f_i\\otimes g_i.$$\n\nThis equation make sense both as a pointwise equality of functions on $M\\times M$ and as a statement in the bounded operators $\\mathcal{B}(L^2(M))$.\n\nNow let $k(x,y)$ be a smooth Schwartz kernel on $M\\times M$, and let $T_k$ be the corresponding bounded operator. Let $e^{itD}k$ and $De^{itD}k$ denote the (smooth) Schwartz kernels of the respective operators $e^{itD}T_k$ and $De^{itD}T_k=e^{itD}DT_k$.\n\nQuestion: Does the equation\n$$\\frac{d}{dt}(e^{itD}k)(x,y)=iDe^{itD}k(x,y)$$\nhold pointwise for all $x,y\\in M$?\n\nThoughts: I have a feeling this is true, just because both sides of the equation seem to make …",
+  "lean": "theorem main : ∀ {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M]\n    [ChartedSpace (Coordinates n) M] [IsManifold (Model n) ∞ M] [CompactSpace M]\n    [MeasurableSpace M] [BorelSpace M]\n    (g : Metric n M) (μ : Measure M) [IsFiniteMeasure μ] (hμ : IsRiemannianVolume g μ)\n    (D : SmoothFunction n M → SmoothFunction n M) (hD : IsDifferentialOperator D)\n    (A : Hilbert μ →ₗ.[ℂ] Hilbert μ) (hA : IsSelfAdjoint A)\n    (hclosure : (A.graph : Set (Hilbert μ × Hilbert μ)) =\n      closure (Set.range (fun f : SmoothFunction n M => (smoothToL2 μ f, smoothToL2 μ (D f)))))\n    (U : ℝ → Hilbert μ ≃ₗᵢ[ℂ] Hilbert μ) (hU : IsEvolution A U)\n    (T : SmoothKernel n M → (Hilbert μ →L[ℂ] Hilbert μ))\n    (hT : ∀ k, HasKernel μ (T k) k),\n    ∀ k : SmoothKernel n M, ∃ K L : ℝ → SmoothKernel n M,\n      (∀ t, HasKernel μ (fun f => U t (T k f)) (K t)) ∧\n      (∀ t, ∃ S : Hilbert μ →L[ℂ] Hilbert μ,\n        HasKernel μ S (L t) ∧ ∀ f, (U t (T k f), S f) ∈ A.graph) ∧\n      ∀ (t : ℝ) (x y : M),\n        HasDerivAt (fun s : ℝ => K s (x, y)) (Complex.I * L t (x, y)) t",
+  "solution": {
+    "problem_id": "mo-358002",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243246",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:54:43.0141+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:11:50Z"
+}

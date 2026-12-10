@@ -1,0 +1,37 @@
+{
+  "id": "mo-69164",
+  "title": "PDES - from Vector fields whose inner product with their vector Laplacian equals norm of the vector field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/69164",
+  "module": "OMAStatements.S_mo_69164",
+  "file": "statements/mo-69164.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-69164.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $g(x_{1},........,x_{n}) = \\sum_{i=1}^{n}g_{i}(x_{1},\\cdots,x_{n})e_{i}$ be a function in $\\mathbb{C}^n$ ($e_{i}$ are the standard bases).\n\nLet $\\nabla^{2}$ be the vector Laplacian. Let $<\\cdot,\\cdot>$ be inner product between two vectors.\n\n Consider the PDE $<{g},{\\nabla^2(g)}> = <{g},{g}>$.\n\n $(A)$ What is such a class of equation formally called in the literature (it seems to be inner product of a field with its vector Laplacian)?\n\n $(B)$ What are the solutions to the above pde?\n\n $(C)$ What are the solutions of $g$ if $g_{i}(x_{1},\\cdots,x_{n}) \\in [0,1]$ $\\forall i$?\n\n $(D)$ What are the solutions for the special case $g_{i}(x_{1},\\cdots,x_{n}) = g_{i}(x_{i})$?\n\n $(E)$ What happens if I replace $\\mathbb{C}^{n}$ by:\n\n $(1)$ a torus $\\mathbb{C}^{n}/L$ where $L$ is a lattice\n\n $(2)$ a sphere centered at $(\\frac{1}{2}, \\frac{1}{2}, \\cdots,\\frac{1}{2})$ and radius $\\frac{\\sqrt{n}}{2}$.\n\n $(3)$ a cube given by the $0-1$ combinations of the standard bases $e_{i}$ (or its closest smooth approximation) enclosing the above sphere.\n\n $(F)$ Does anything interesting happen as limit $n\\rightarrow\\infty$.\n\nI feel this is a standard pde. However, since I am not in the math field, I do …",
+  "lean": "theorem main : ∀ (n d : ℕ) (g : Fin n → EuclideanSpace ℝ (Fin d) → ℝ),\n    (∀ i, ContDiff ℝ 2 (g i)) →\n    (∀ i x, g i x ∈ Set.Icc (0 : ℝ) 1) →\n    (∀ x, ∑ i, g i x * lap (g i) x = ∑ i, g i x ^ 2) →\n    ∀ i x, g i x = 0",
+  "solution": {
+    "problem_id": "mo-69164",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243248",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T14:59:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T15:11:30Z"
+}
