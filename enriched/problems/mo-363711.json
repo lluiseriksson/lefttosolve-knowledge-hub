@@ -1,0 +1,37 @@
+{
+  "id": "mo-363711",
+  "title": "Itō formula for the solution of a SPDE in the distributional sense",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/363711",
+  "module": "OMAStatements.S_mo_363711",
+  "file": "statements/mo-363711.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363711.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let\n\n• $d\\in\\mathbb N$\n\n• $\\Lambda\\subseteq\\mathbb R^d$ be open\n\n• $(\\Omega,\\mathcal A,\\operatorname P)$ be a probability space\n\n• $(Y_t)_{t\\ge0}$ be an $L^2(\\Lambda)$-valued process on $(\\Omega,\\mathcal A,\\operatorname P)$\n\n• $k\\in\\mathbb N$\n\n• $(W_t)_{t\\ge0}$ be an $\\mathbb R^k$-valued Wiener process on $(\\Omega,\\mathcal A,\\operatorname P)$ with covariance operator $\\operatorname{id}_{\\mathbb R^k}$\n\n• $Q$ be a linear operator from $\\mathbb R^k$ to $L^2(\\Lambda)$\n\nLet $(X_t)_{t\\ge0}$ be an $L^2(\\Lambda)$-valued process on $(\\Omega,\\mathcal A,\\operatorname P)$ with $$\\langle X_t,\\varphi\\rangle_{L^2(\\Lambda)}=\\langle X_0,\\varphi\\rangle_{L^2(\\Lambda)}+\\int_0^t\\langle Y_s,\\varphi\\rangle_{L^2(\\Lambda)}\\:{\\rm d}s+\\langle QW_t,\\varphi\\rangle_{L^2(\\Lambda)}\\tag1$$ for all $t\\ge0$ almost surely for all $\\varphi\\in C_c^\\infty(\\Lambda)$.\n\nNow let $f\\in C^2(\\Lambda)$. Are we able to deduce an Itō formula for the process $f(X)$? At least for the choice $f(x):=\\left\\|x\\right\\|_{L^2(\\Lambda)}^2$ for $x\\in L^2(\\Lambda)$?\n\nNote that the ordinary Itō formula can be stated in the following way: If $U,H$ are separable $\\mathbb R$-Hilbert spaces, $(\\mathcal F_t)_{t\\ge0}$ is a complete …",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [mΩ : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (d k : ℕ) (Λ : TopologicalSpace.Opens (Euclidean d))\n      (X Y : ℝ≥0 → Ω → SpatialL2 Λ),\n      (∀ t, Measurable[mΩ, borel (SpatialL2 Λ)] (X t)) →\n      (∀ t, Measurable[mΩ, borel (SpatialL2 Λ)] (Y t)) →\n      ∀ W : ℝ≥0 → Ω → Euclidean k, IsStandardWiener P W →\n      ∀ Q : Euclidean k →ₗ[ℝ] SpatialL2 Λ,\n      (∀ t : ℝ≥0, ∀ᵐ ω ∂P, ∀ φ : TestFunction Λ ℝ ⊤,\n        IntegrableOn (fun s => inner ℝ (Y s ω) (testVector φ)) (Set.Ioc 0 t) timeMeasure ∧\n        inner ℝ (X t ω) (testVector φ) =\n          inner ℝ (X 0 ω) (testVector φ) +\n          (∫ s in Set.Ioc 0 t, inner ℝ (Y s ω) (testVector φ) ∂timeMeasure) +\n          inner ℝ (Q (W t ω)) (testVector φ)) →\n      ∃ J : ℝ≥0 → Ω → ℝ,\n        HasItoIntegral P W\n          (fun s ω => WithLp.toLp 2\n            (fun i : Fin k => inner ℝ (X s ω) (Q (EuclideanSpace.single i 1)))) J ∧\n        ∀ t : ℝ≥0, ∀ᵐ ω ∂P,\n          IntegrableOn (fun s => inner ℝ (X s ω) (Y s ω)) (Set.Ioc 0 t) timeMeasure ∧\n          ‖X t ω‖ ^ 2 =\n            ‖X 0 ω‖ ^ 2 +\n            2 * (∫ s in Set.Ioc 0 t, inner ℝ (X s ω) (Y s ω) ∂timeMeasure) +\n            (t : ℝ) * (∑ i : Fin k, ‖Q (EuclideanSpace.single i 1)‖ ^ 2) +\n            2 * J t ω",
+  "solution": {
+    "problem_id": "mo-363711",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246274",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T21:29:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:42:29Z"
+}

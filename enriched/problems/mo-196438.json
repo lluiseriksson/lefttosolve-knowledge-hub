@@ -1,0 +1,36 @@
+{
+  "id": "mo-196438",
+  "title": "Rate of Convergence of Compound Poisson Laws to Infinitely Divisible Laws",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/196438",
+  "module": "OMAStatements.S_mo_196438",
+  "file": "statements/mo-196438.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-196438.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that every infinitely divisible random variable is the limit in law of a sequence of compound Poisson random variables (see for instance Theorem 1.2.18 of Lévy Processes and Stochastic Calculus).\n\nThis can be shown as follows. Let $X$ be a infinitely divisible random variable with characteristic function $\\Phi_X(t) = \\mathbb{E}[\\mathrm{e}^{\\mathrm{i} t X}]$. Since $X$ is infinitely divisible, $\\Phi^{1/n}$ is a valid characteristic function. Hence, for every $n \\in \\mathbb{N}$, we can define $X_n$ the compound Poisson random variable* with characteristic function $\\exp\\left(n\\left(\\Phi_X^{1/n}(t)-1 \\right)\\right)$. Moreover, we have $\\Phi_{X_n}(t) \\rightarrow \\Phi_X(t)$ for all $t\\in\\mathbb{R}$, therefore $X_n \\rightarrow X$ in law.\n\n*Reminder: a compound Poisson random variable has a characteristic function of the form $\\exp\\left(\\lambda\\left(\\Phi(t)-1\\right)\\right)$ where $\\Phi$ is a characteristic function itself and $\\lambda >0$.\n\n Can we quantify the rate at which the convergence of $X_n$ to $X$\n holds?\n\nI am thinking, for instance, of something in the spirit of the Berry-Esseen theorem, bounding $\\sup_x \\lvert F_n(x) - F(x) \\rvert $ with $F$ (resp. $F_n$) the cdf …",
+  "lean": "theorem main :\n    (∀ (μ ν : Measure ℝ) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]\n      (n : ℕ), 0 < n → convolutionPower ν n = μ →\n      Integrable (fun x : ℝ => x ^ 2) μ →\n      (∃ γ : Measure (ℝ × ℝ), IsProbabilityMeasure γ ∧\n        γ.map Prod.fst = μ ∧ γ.map Prod.snd = compoundPoisson n ν ∧\n        Integrable (fun z : ℝ × ℝ => (z.1 - z.2) ^ 2) γ ∧\n        (∫ z, (z.1 - z.2) ^ 2 ∂γ) ≤ quadraticError μ n) ∧\n      ∀ L : ℝ, 0 ≤ L →\n        (∀ x y : ℝ, |cdf μ x - cdf μ y| ≤ L * |x - y|) →\n        ∀ x h : ℝ, 0 < h →\n          |cdf (compoundPoisson n ν) x - cdf μ x| ≤ L * h + quadraticError μ n / h ^ 2) ∧\n    Tendsto (fun n : ℕ =>\n      |cdf (compoundPoisson n (Measure.dirac ((n : ℝ)⁻¹))) 1 -\n        cdf (Measure.dirac (1 : ℝ)) 1|) atTop (𝓝 (1 / 2 : ℝ))",
+  "solution": {
+    "problem_id": "mo-196438",
+    "handle": "LeGenAI",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246206",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T21:25:48.264464+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:42:19Z"
+}

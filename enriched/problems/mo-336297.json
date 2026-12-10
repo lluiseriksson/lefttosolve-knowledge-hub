@@ -1,0 +1,36 @@
+{
+  "id": "mo-336297",
+  "title": "Exact sequence in example in Grothendieck's Tohoku paper resulting from the Cech-to-derived-functor spectral sequence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/336297",
+  "module": "OMAStatements.S_mo_336297",
+  "file": "statements/mo-336297.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-336297.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Grothendieck gives in his Tohoku paper in example 3.8.3 an example for that $\\check{\\mathrm{H}}^{2}(X,\\mathcal{F}) \\neq \\mathrm{H}^{2}(X,\\mathcal{F})$. \nIn the beginning he states that there exisits an exact sequence\n\n $0 \\longrightarrow \\check{\\mathrm{H}}^{2}(X,\\mathcal{F}) \\longrightarrow \\mathrm{H}^{2}(X,\\mathcal{F}) \\longrightarrow \\check{\\mathrm{H}}^{1}(X, \\mathcal{H}^{1}(\\mathcal{F})) \\longrightarrow 0$ \n\nwhich results from the Cech-to-derived functor spectral sequence $\\check{\\mathrm{H}}^{p}(X, \\mathcal{H}^{q}(\\mathcal{F})) \\Rightarrow \\mathrm{H}^{p+q}(X,\\mathcal{F})$.\n\nMy question ist: Does this short exact sequence exist for an arbitrary topological space $X$ and a sheaf of abelian groups on $X$ or just in his concrete example? In the example there is $X = \\mathbb{A}_{\\mathbb{C}}^{2}$, $Y = Y_{1} \\cup Y_{2}$ the union of two irreducible closed subsets $Y_{1}, Y_{2}$ and $\\mathcal{F} = \\mathbb{Z}_{X \\backslash Y} = j_{*}(\\mathbb{Z}_{X}|_{X \\backslash Y})$ where $j: X \\backslash Y \\hookrightarrow X$ denotes the open inclusion.\n\nI have shown that in the general setting there exists an exact sequence $0 \\longrightarrow \\check{\\mathrm{H}}^{2}(X,\\mathcal{F}) \\longrightarrow …",
+  "lean": "theorem main : ∀ (X : Type u) [TopologicalSpace X]\n    (F : CategoryTheory.Sheaf (Opens.grothendieckTopology X) AddCommGrpCat.{u}),\n    ∃ (i : cechCohomology F.obj 2 ⟶ sheafCohomology F 2)\n      (p : sheafCohomology F 2 ⟶\n        cechCohomology (CategoryTheory.Sheaf.cohomologyPresheaf F 1) 1),\n      (∀ x y, i x = y ↔ CechComparisonGraph F x y) ∧\n        (∀ y z, p y = z ↔ CechEdgeGraph F y z) ∧\n        Function.Injective i ∧ Function.Surjective p ∧\n        (∀ y, p y = 0 ↔ ∃ x, i x = y)",
+  "solution": {
+    "problem_id": "mo-336297",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246251",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T21:29:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:41:45Z"
+}

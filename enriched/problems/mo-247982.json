@@ -1,0 +1,36 @@
+{
+  "id": "mo-247982",
+  "title": "small factors of $p^k + 1$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/247982",
+  "module": "OMAStatements.S_mo_247982",
+  "file": "statements/mo-247982.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247982.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am a beginner in number theory and interested to know about what is the minimum value of $k$ such that $p^k+1$ has a small factor, by small I mean of $O(poly(log p))$. I don't know how to start about solving this problem. Any hint or references in the form of books or papers or theorems will be highly welcomed.\n\nThanks.",
+  "lean": "theorem main : ∀ p : ℕ, p.Prime →\n  let k₀ : ℕ := if p = 2 then 3 else 1\n  IsLeast {k : ℕ | 0 < k ∧ ∃ d : ℕ, 1 < d ∧ d < p ^ k + 1 ∧ d ∣ p ^ k + 1} k₀ ∧\n    ∃ d : ℕ, 1 < d ∧ d ≤ 3 ∧ d < p ^ k₀ + 1 ∧ d ∣ p ^ k₀ + 1",
+  "solution": {
+    "problem_id": "mo-247982",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246245",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T21:29:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:42:32Z"
+}

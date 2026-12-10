@@ -1,0 +1,36 @@
+{
+  "id": "mo-321346",
+  "title": "Maximal split tori in quasisplit groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/321346",
+  "module": "OMAStatements.S_mo_321346",
+  "file": "statements/mo-321346.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321346.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a number field. Let $G$ be a quasisplit (but not split) semisimple group over $k$. Let $S$ be a maximal $k$-split torus in $G$. Let $T$ be the centralizer $Z_G(S)$ of $S$; it is a maximal torus in $G$. Does $S$ remain a maximal split torus over nonarchimedean completions $k_v$?\n\nIt is certainly not true if $G$ is not necessarily quasisplit, for example if $G$ is an inner form of a split group, like $G=SL_n(D)$.\n\n(This may be obvious but I also don't know much about the splitting behavior of outer forms of split groups.)",
+  "lean": "theorem main : ∀ (k : Type u) [Field k] [NumberField k]\n    (v : NumberField.FinitePlace k) (n : ℕ),\n    let prime := NumberField.FinitePlace.maximalIdeal v\n    let localField := IsDedekindDomain.HeightOneSpectrum.adicCompletion k prime\n    let Ω := AlgebraicClosure localField\n    let localEmbedding := algebraMap localField Ω\n    let globalEmbedding := localEmbedding.comp (NumberField.FinitePlace.embedding prime)\n    ∀ G S : Subgroup (InvertibleMatrix n Ω),\n      DefinedOver globalEmbedding G →\n      Semisimple G →\n      QuasiSplit globalEmbedding G →\n      ¬ Split globalEmbedding G →\n      MaximalSubgroupWith (SplitTorus globalEmbedding) G S →\n      MaximalSubgroupWith (SplitTorus localEmbedding) G S",
+  "solution": {
+    "problem_id": "mo-321346",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246242",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T21:25:48.404886+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:41:54Z"
+}

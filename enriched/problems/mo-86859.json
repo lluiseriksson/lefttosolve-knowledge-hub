@@ -1,0 +1,37 @@
+{
+  "id": "mo-86859",
+  "title": "Graph Coloring - searching for some interesting problems",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/86859",
+  "module": "OMAStatements.S_mo_86859",
+  "file": "statements/mo-86859.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-86859.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi,\nI'm a high school student and writing a paper about graph coloring. Can you tell me something about some interesting problems in graph theory connected with graph coloring? Such as full triangle coloring or 2COL problem? i will be pleased. :)\n\nSorry for my bad english, \nJohn",
+  "lean": "theorem main : ∀ {V : Type u} (G : SimpleGraph V),\n    G.Colorable 2 ↔ ∀ (v : V) (p : G.Walk v v), Even p.length",
+  "solution": {
+    "problem_id": "mo-86859",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246228",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T21:25:49.226909+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:41:42Z"
+}

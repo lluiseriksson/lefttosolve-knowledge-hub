@@ -1,0 +1,37 @@
+{
+  "id": "mo-378045",
+  "title": "Detecting nonorientability",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/378045",
+  "module": "OMAStatements.S_mo_378045",
+  "file": "statements/mo-378045.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-378045.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $M^m$ is an $m$-dimensional, compact, connected manifold without boundary, $m\\geq 2$, not necessarily orientable. $\\newcommand{\\bR}{\\mathbb{R}}$ $\\newcommand{\\bZ}{\\mathbb{Z}}$\n\nTo a smooth map\n$$ F: M\\to\\bR^m,\\;\\;F(p) =\\big(\\; f_1(p),\\dotsc , f_m(p)\\;\\big) $$\nwe associate the top degree form\n$$\n\\omega_F=df_1\\wedge \\cdots\\wedge df_m= F^* (du^1\\wedge \\cdots \\wedge du^m),\n$$\nwhere $u^1,\\dotsc, u^m$ are the canonical Euclidean coordinates on $\\bR^m$.\n\nFor generic $F$, the zero locus of $\\omega_F$ is a hypersurface $W_F$ in $M$ and the homology class $[W_F]\\in H_{m-1}(M,\\bZ/2)$ is the Poincare dual of the Stieffel-Whitney class $w_1(TM)\\in H^1(M,\\bZ/2)$.\n\nThe noncompact manifold $M_F=M\\setminus W_F$ is oriented by the top degree form $\\omega_F$.\n\nIf $M$ where orientable, then an orientation $or_M$ on $M$ induces an orientation on $M_F$ and\n$$\n\\int_{(M_F,or_M)}\\omega_F=\\int_{(M,or_M)} \\omega_F =\\int_{(M,or_M)}d(f_1df_2\\wedge\\cdots\\wedge df_m)= 0.\n$$\nSuppose that $M$ is nonorientable. Is it true that for any orientation $or$ on $M_F$ we have\n$$\n\\int_{(M_F,or)} \\omega_F \\neq 0?\n$$\nComment. In the initial form the question was ill posed as indicated by Robert Bryant and I …",
+  "lean": "theorem main :\n    (¬ ∃ a : (ℝ × ℝ) → ℝ, Continuous a ∧ (∀ p, a p ≠ 0) ∧\n      (∀ p, a (twist p) = -a p) ∧ (∀ p, a (translate p) = a p)) ∧\n    ∃ (F : (ℝ × ℝ) → (ℝ × ℝ)) (sign : (ℝ × ℝ) → ℝ),\n      ContDiff ℝ ⊤ F ∧ (∀ p, F (twist p) = F p) ∧ (∀ p, F (translate p) = F p) ∧\n      (∃ p, jac F p ≠ 0) ∧\n      (∀ p, jac F p = 0 → fderiv ℝ (jac F) p ≠ 0) ∧\n      (∀ p, sign (twist p) = sign p) ∧ (∀ p, sign (translate p) = sign p) ∧\n      (∀ p, jac F p ≠ 0 → (sign p = 1 ∨ sign p = -1) ∧\n        ∀ᶠ q in 𝓝 p, sign q = sign p) ∧\n      (∀ x, IntervalIntegrable (fun y => sign (x, y) * |jac F (x, y)|)\n        volume 0 (2 * Real.pi)) ∧\n      IntervalIntegrable (fun x => ∫ y in (0 : ℝ)..2 * Real.pi,\n        sign (x, y) * |jac F (x, y)|) volume 0 (2 * Real.pi) ∧\n      (∫ x in (0 : ℝ)..2 * Real.pi, ∫ y in (0 : ℝ)..2 * Real.pi,\n        sign (x, y) * |jac F (x, y)|) = 0",
+  "solution": {
+    "problem_id": "mo-378045",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246215",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T21:25:47.36992+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:42:43Z"
+}

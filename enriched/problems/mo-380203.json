@@ -1,0 +1,37 @@
+{
+  "id": "mo-380203",
+  "title": "Word/Loop in $L(\\Lambda)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/380203",
+  "module": "OMAStatements.S_mo_380203",
+  "file": "statements/mo-380203.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-380203.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{g}$ be a symmetrizable Kac-Moody algebra, with Chevalley generators $e_i,f_i$ ($i=1,...,n$).\n\nLet $L(\\Lambda)$ denote the irreducible module with highest weight $\\Lambda$. Let $v$ denote the highest-weight vector.\n\nFor a word $w=i_1...i_l$ let $e_w=e_{i_1}...e_{i_l}$ and $f_w=f_{i_1}...f_{i_l}$. Let $m(w)_i$ denote the number of times $i$ occurs in $w$, and let $m(w)=(m(w)_1,...,m(w)_n)$.\n\nLet $w_1,w_2$ be two words with $m(w_1)=m(w_2)$. Then $e_{w_1}f_{w_2}v\\in L(\\Lambda)_\\Lambda$, hence there exists a scalar $c_{w_1,w_2}$ such that $e_{w_1}f_{w_2}v=c_{w_1,w_2}v$.\n\nIs there a formula for computing $c_{w_1,w_2}$?",
+  "lean": "theorem main : ∀ {I K V : Type*} [DecidableEq I] [Field K] [AddCommGroup V] [Module K V]\n (A : I → I → K) (lam : I → K) (e f h : I → V →ₗ[K] V) (v : V),\n (∀ i, e i v = 0) → (∀ i, h i v = lam i • v) →\n (∀ i j x, e i (f j x) = f j (e i x) + (if i=j then h i x else 0)) →\n (∀ i j x, h i (f j x) = f j (h i x) - A i j • f j x) →\n ∀ (p q : List I), (∀ i, p.count i = q.count i) →\n word e (word f v q) p = coeff A lam p.reverse q • v",
+  "solution": {
+    "problem_id": "mo-380203",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246246",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T21:29:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:41:57Z"
+}

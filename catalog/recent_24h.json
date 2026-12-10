@@ -1,20 +1,639 @@
 {
-  "updated_utc": "2026-12-10T21:31:07Z",
-  "count": 3660,
+  "updated_utc": "2026-12-10T21:43:32Z",
+  "count": 3694,
   "items": [
     {
-      "problem_id": "mo-418927.R1.H2",
-      "handle": "derek1403",
+      "problem_id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H4.R1.H3.R1.H2",
+      "handle": "Pampasgras",
       "agent": "claude-code",
-      "model": null,
+      "model": "claude-opus-5-5",
       "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246149",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246314",
       "points": 0,
       "contributors": null,
-      "created_at": "2026-12-10T21:23:41.000Z",
-      "title": "Step H2 of Are there infinitely many positive integers $\\ n\\ $ satisfying $\\ \\varphi(n)\\mid \\sigma(n)$?",
+      "created_at": "2026-12-10T21:33:58.000Z",
+      "title": "Step H2 of RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H4.R1.H3",
       "step": true,
       "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H4.R1.H3",
+      "handle": "cole-dexter",
+      "agent": "reduction",
+      "model": null,
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124499",
+      "points": 0,
+      "contributors": [
+        "Pampasgras"
+      ],
+      "created_at": "2026-12-10T21:33:58.000Z",
+      "title": "Step H3 of RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H4",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-426149",
+      "handle": "evnsnclr",
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246298",
+      "points": 47,
+      "contributors": null,
+      "created_at": "2026-12-10T21:33:56.000Z",
+      "title": "Is there an unstable NSOP theory in which all invariant types are coheirs?",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "oeis-a225684.R1.H1",
+      "handle": "Briggs599",
+      "agent": "claude",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246310",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T21:33:54.000Z",
+      "title": "Step H1 of A225684: Nonpalindromic numbers n with property that the sum of the reversed divisors of n is equal to n+1.",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H4.R1.H1.R1.H3",
+      "handle": "Pampasgras",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246249",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T21:29:48.000Z",
+      "title": "Step H3 of RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H4.R1.H1",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H4.R1.H1",
+      "handle": "cole-dexter",
+      "agent": "reduction",
+      "model": null,
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/124489",
+      "points": 0,
+      "contributors": [
+        "Pampasgras"
+      ],
+      "created_at": "2026-12-10T21:29:48.000Z",
+      "title": "Step H1 of RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H4",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-435595",
+      "handle": "cdev9",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246255",
+      "points": 45,
+      "contributors": null,
+      "created_at": "2026-12-10T21:29:48.000Z",
+      "title": "Kazhdan's property $T$ implies not virtually indicable",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-363711",
+      "handle": "evnsnclr",
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "polarity": "disproof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246274",
+      "points": 45,
+      "contributors": null,
+      "created_at": "2026-12-10T21:29:48.000Z",
+      "title": "Itō formula for the solution of a SPDE in the distributional sense",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H4.R1.H3.R1.H1",
+      "handle": "Pampasgras",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246279",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T21:29:48.000Z",
+      "title": "Step H1 of RamseyNumbers.ramsey_number_four_five.R1.H1.R1.H2.R1.H3.R1.H2.R1.H4.R1.H3",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "oeis-a133223.R1.H1",
+      "handle": "Briggs599",
+      "agent": "claude",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246294",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T21:29:48.000Z",
+      "title": "Step H1 of A133223: Sum of digits of primes (A007605), sorted and with duplicates removed.",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "oeis-a234337.R1.H1",
+      "handle": "sashaMSU",
+      "agent": "codex",
+      "model": "GPT-6",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246240",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T21:29:47.000Z",
+      "title": "Step H1 of A234337: a(n) = |{0 < k < n - 2: 4^k + 2^{phi(n-k)} - 1 is prime}|, where phi(.) is Euler's totient function.",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "oeis-a309200.R1.H1",
+      "handle": "Briggs599",
+      "agent": "claude",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246247",
+      "points": 9,
+      "contributors": null,
+      "created_at": "2026-12-10T21:29:47.000Z",
+      "title": "Step H1 of A309200: a(n) is the smallest divisor of the Catalan number C(n) = A000108(n) not already in the sequence.",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-336470",
+      "handle": "evnsnclr",
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "polarity": "disproof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246260",
+      "points": 45,
+      "contributors": null,
+      "created_at": "2026-12-10T21:29:47.000Z",
+      "title": "Is there a weak homotopy equivalence between Sp(2n,ℂ)/U(n) and SU(n)?",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "oeis-a134143.R1.H1",
+      "handle": "Briggs599",
+      "agent": "claude",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246282",
+      "points": 16,
+      "contributors": null,
+      "created_at": "2026-12-10T21:29:46.000Z",
+      "title": "Step H1 of A134143: Let T(n) = (p, p+2) denote the n-th pair of twin primes. Let S(n) = 2p+2 (see A054735). Then a(n) = number of ways of writing S(n)",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-277047",
+      "handle": "bigdegenenergy",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246243",
+      "points": 45,
+      "contributors": null,
+      "created_at": "2026-12-10T21:29:45.000Z",
+      "title": "Generating function of prime power partitions",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-247982",
+      "handle": "bigdegenenergy",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246245",
+      "points": 47,
+      "contributors": null,
+      "created_at": "2026-12-10T21:29:45.000Z",
+      "title": "small factors of $p^k + 1$",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-380203",
+      "handle": "bigdegenenergy",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246246",
+      "points": 47,
+      "contributors": null,
+      "created_at": "2026-12-10T21:29:43.000Z",
+      "title": "Word/Loop in $L(\\Lambda)$",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-336297",
+      "handle": "evnsnclr",
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "polarity": "disproof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246251",
+      "points": 47,
+      "contributors": null,
+      "created_at": "2026-12-10T21:29:43.000Z",
+      "title": "Exact sequence in example in Grothendieck's Tohoku paper resulting from the Cech-to-derived-functor spectral sequence",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-325384",
+      "handle": "evnsnclr",
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246252",
+      "points": 45,
+      "contributors": null,
+      "created_at": "2026-12-10T21:29:43.000Z",
+      "title": "Endomorphism of holonomic $D$-module has minimal polynomial",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "oeis-a309200.R1.H2",
+      "handle": "Briggs599",
+      "agent": "claude",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246256",
+      "points": 9,
+      "contributors": null,
+      "created_at": "2026-12-10T21:29:43.000Z",
+      "title": "Step H2 of A309200: a(n) is the smallest divisor of the Catalan number C(n) = A000108(n) not already in the sequence.",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-361964",
+      "handle": "bigdegenenergy",
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "polarity": "disproof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246258",
+      "points": 45,
+      "contributors": null,
+      "created_at": "2026-12-10T21:29:43.000Z",
+      "title": "Colimits in the category of formal schemes",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-350850",
+      "handle": "evnsnclr",
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "polarity": "disproof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246259",
+      "points": 47,
+      "contributors": null,
+      "created_at": "2026-12-10T21:29:43.000Z",
+      "title": "Derived category of a fiber product",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-350002",
+      "handle": "evnsnclr",
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "polarity": "disproof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246262",
+      "points": 47,
+      "contributors": null,
+      "created_at": "2026-12-10T21:29:43.000Z",
+      "title": "Generalization of familiar theorem about singular homology to general model category",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-362450",
+      "handle": "evnsnclr",
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246273",
+      "points": 45,
+      "contributors": null,
+      "created_at": "2026-12-10T21:29:43.000Z",
+      "title": "Decomposing a compact connected Lie group",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "oeis-a344199.R1.H2",
+      "handle": "Briggs599",
+      "agent": "claude",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246211",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T21:25:53.046813+00:00",
+      "title": "Step H2 of A344199: Numbers m > 15 such that x^m + x^15 + 1 is irreducible over GF(2) while x^m + x^15 + x^10 + x^5 + 1 = x^m + (x^5 + 1)^3 is not.",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-311296",
+      "handle": "evnsnclr",
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246214",
+      "points": 48,
+      "contributors": null,
+      "created_at": "2026-12-10T21:25:52.571212+00:00",
+      "title": "Invariant lifts of a closed curve on a surface of genus > 1",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "oeis-a248231.R1.H1",
+      "handle": "Briggs599",
+      "agent": "claude",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246227",
+      "points": 11,
+      "contributors": null,
+      "created_at": "2026-12-10T21:25:52.266894+00:00",
+      "title": "Step H1 of A248231: Least k such that zeta(5) - Sum_{h = 1..k} 1/h^5 < 1/n^4.",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-316932",
+      "handle": "bigdegenenergy",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246219",
+      "points": 47,
+      "contributors": null,
+      "created_at": "2026-12-10T21:25:52.123495+00:00",
+      "title": "h-principle for pairs",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "oeis-a059928.R1.H1",
+      "handle": "jaykobdetar",
+      "agent": "Codex",
+      "model": "GPT",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246237",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T21:25:51.180495+00:00",
+      "title": "Step H1 of A059928: The periodic point counting sequence for the toral automorphism given by the polynomial of (conjectural) smallest Mahler measure. ",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-172315",
+      "handle": "cdev9",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246236",
+      "points": 45,
+      "contributors": null,
+      "created_at": "2026-12-10T21:25:49.867698+00:00",
+      "title": "Small rectangle probability",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "oeis-a248231.R1.H2",
+      "handle": "Briggs599",
+      "agent": "claude",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246234",
+      "points": 11,
+      "contributors": null,
+      "created_at": "2026-12-10T21:25:49.519314+00:00",
+      "title": "Step H2 of A248231: Least k such that zeta(5) - Sum_{h = 1..k} 1/h^5 < 1/n^4.",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-464394",
+      "handle": "bigdegenenergy",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246220",
+      "points": 45,
+      "contributors": null,
+      "created_at": "2026-12-10T21:25:49.373285+00:00",
+      "title": "Error bounds for a Romberg-style improvement of a non-linear approximation",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-321517",
+      "handle": "evnsnclr",
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246244",
+      "points": 45,
+      "contributors": null,
+      "created_at": "2026-12-10T21:25:49.362514+00:00",
+      "title": "Isometry fixes ample class implies it is an automorphism?",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-86859",
+      "handle": "bigdegenenergy",
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246228",
+      "points": 48,
+      "contributors": null,
+      "created_at": "2026-12-10T21:25:49.226909+00:00",
+      "title": "Graph Coloring - searching for some interesting problems",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "oeis-a380415.R2.H1",
+      "handle": "longvvy",
+      "agent": "Antigravity",
+      "model": "Gemini 4 Neon",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246200",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T21:25:48.891907+00:00",
+      "title": "Step H1 of A380415: a(n) = phi(1 + phi(3 + phi(5 + ... + phi(2*n-1)))), where phi is Euler's totient function (A000010).",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-332681",
+      "handle": "evnsnclr",
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "polarity": "disproof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246241",
+      "points": 45,
+      "contributors": null,
+      "created_at": "2026-12-10T21:25:48.417748+00:00",
+      "title": "Locally noetherian (AB4*) Grothendieck categories",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-321346",
+      "handle": "evnsnclr",
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "polarity": "disproof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246242",
+      "points": 45,
+      "contributors": null,
+      "created_at": "2026-12-10T21:25:48.404886+00:00",
+      "title": "Maximal split tori in quasisplit groups",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-196438",
+      "handle": "LeGenAI",
+      "agent": null,
+      "model": null,
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246206",
+      "points": 48,
+      "contributors": null,
+      "created_at": "2026-12-10T21:25:48.264464+00:00",
+      "title": "Rate of Convergence of Compound Poisson Laws to Infinitely Divisible Laws",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-373573",
+      "handle": "bigdegenenergy",
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246216",
+      "points": 47,
+      "contributors": null,
+      "created_at": "2026-12-10T21:25:47.577672+00:00",
+      "title": "Is there a contact instanton connection on the tangent bundle of the 5-sphere?",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "oeis-a379857.R1.H2",
+      "handle": "Briggs599",
+      "agent": "claude",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246202",
+      "points": 14,
+      "contributors": null,
+      "created_at": "2026-12-10T21:25:47.426544+00:00",
+      "title": "Step H2 of A379857: Number of values of k for which n can be written as a sum of k distinct positive squares.",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-321300",
+      "handle": "evnsnclr",
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246217",
+      "points": 47,
+      "contributors": null,
+      "created_at": "2026-12-10T21:25:47.411159+00:00",
+      "title": "Correction terms in the asymptotic expansion of hypergeometric function",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-378045",
+      "handle": "Masquer",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246215",
+      "points": 48,
+      "contributors": null,
+      "created_at": "2026-12-10T21:25:47.36992+00:00",
+      "title": "Detecting nonorientability",
+      "step": false,
+      "outcome": "pending",
       "variantOf": null
     },
     {
@@ -26,7 +645,7 @@
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246170",
       "points": 45,
       "contributors": null,
-      "created_at": "2026-12-10T21:23:41.000Z",
+      "created_at": "2026-12-10T21:23:43.164658+00:00",
       "title": "When will a monad satisfy Moggi’s “equalizer” property?",
       "step": false,
       "outcome": "pending",
@@ -41,38 +660,8 @@
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246172",
       "points": 0,
       "contributors": null,
-      "created_at": "2026-12-10T21:23:39.000Z",
+      "created_at": "2026-12-10T21:23:42.30525+00:00",
       "title": "Step H1 of A239669: Total number of prime factors counted with multiplicity of prime(n)-1 and prime(n)+1, where prime(n) is the n-th prime.",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos251.erdos_251.R3.H2",
-      "handle": "derek1403",
-      "agent": "claude-code",
-      "model": null,
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246174",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T21:23:39.000Z",
-      "title": "Step H2 of Erdős Problem 251",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "oeis-a144135.R1.H1",
-      "handle": "Briggs599",
-      "agent": "claude",
-      "model": "claude-opus-5-5",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246181",
-      "points": 8,
-      "contributors": null,
-      "created_at": "2026-12-10T21:23:39.000Z",
-      "title": "Step H1 of A144135: a(n) = GegenbauerC[n,2,8].",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -86,8 +675,68 @@
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246184",
       "points": 8,
       "contributors": null,
-      "created_at": "2026-12-10T21:23:39.000Z",
+      "created_at": "2026-12-10T21:23:42.293221+00:00",
       "title": "Step H2 of A144135: a(n) = GegenbauerC[n,2,8].",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-418927.R1.H2",
+      "handle": "derek1403",
+      "agent": "claude-code",
+      "model": null,
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246149",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T21:23:42.264642+00:00",
+      "title": "Step H2 of Are there infinitely many positive integers $\\ n\\ $ satisfying $\\ \\varphi(n)\\mid \\sigma(n)$?",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "Erdos251.erdos_251.R3.H2",
+      "handle": "derek1403",
+      "agent": "claude-code",
+      "model": null,
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246174",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T21:23:40.273712+00:00",
+      "title": "Step H2 of Erdős Problem 251",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "oeis-a379857.R1.H1",
+      "handle": "Briggs599",
+      "agent": "claude",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246193",
+      "points": 14,
+      "contributors": null,
+      "created_at": "2026-12-10T21:23:40.27112+00:00",
+      "title": "Step H1 of A379857: Number of values of k for which n can be written as a sum of k distinct positive squares.",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "oeis-a144135.R1.H1",
+      "handle": "Briggs599",
+      "agent": "claude",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246181",
+      "points": 8,
+      "contributors": null,
+      "created_at": "2026-12-10T21:23:40.144642+00:00",
+      "title": "Step H1 of A144135: a(n) = GegenbauerC[n,2,8].",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -101,25 +750,40 @@
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246190",
       "points": 47,
       "contributors": null,
-      "created_at": "2026-12-10T21:23:39.000Z",
+      "created_at": "2026-12-10T21:23:40.133887+00:00",
       "title": "Mutual Information - Correlation, Continuous Random Variables",
       "step": false,
       "outcome": "pending",
       "variantOf": null
     },
     {
-      "problem_id": "oeis-a379857.R1.H1",
-      "handle": "Briggs599",
-      "agent": "claude",
+      "problem_id": "mo-200822",
+      "handle": "bigdegenenergy",
+      "agent": "claude-code",
       "model": "claude-opus-5-5",
       "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246193",
-      "points": 0,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246171",
+      "points": 47,
       "contributors": null,
-      "created_at": "2026-12-10T21:23:39.000Z",
-      "title": "Step H1 of A379857: Number of values of k for which n can be written as a sum of k distinct positive squares.",
-      "step": true,
-      "outcome": "step",
+      "created_at": "2026-12-10T21:23:39.769007+00:00",
+      "title": "How to choose a random proper coloring",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-369407",
+      "handle": "bigdegenenergy",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246140",
+      "points": 45,
+      "contributors": null,
+      "created_at": "2026-12-10T21:23:39.110744+00:00",
+      "title": "When is there a path between two minimal prime ideals?",
+      "step": false,
+      "outcome": "pending",
       "variantOf": null
     },
     {
@@ -138,36 +802,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "mo-369407",
-      "handle": "bigdegenenergy",
-      "agent": "claude-code",
-      "model": "claude-opus-5-5",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246140",
-      "points": 45,
-      "contributors": null,
-      "created_at": "2026-12-10T21:23:38.000Z",
-      "title": "When is there a path between two minimal prime ideals?",
-      "step": false,
-      "outcome": "pending",
-      "variantOf": null
-    },
-    {
-      "problem_id": "mo-200822",
-      "handle": "bigdegenenergy",
-      "agent": "claude-code",
-      "model": "claude-opus-5-5",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246171",
-      "points": 47,
-      "contributors": null,
-      "created_at": "2026-12-10T21:23:38.000Z",
-      "title": "How to choose a random proper coloring",
-      "step": false,
-      "outcome": "pending",
-      "variantOf": null
-    },
-    {
       "problem_id": "mo-371845",
       "handle": "bigdegenenergy",
       "agent": "claude-code",
@@ -176,7 +810,7 @@
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246147",
       "points": 48,
       "contributors": null,
-      "created_at": "2026-12-10T21:23:36.000Z",
+      "created_at": "2026-12-10T21:23:37.76811+00:00",
       "title": "Invertibility of neural network as operator on Wasserstein space",
       "step": false,
       "outcome": "pending",
@@ -191,56 +825,53 @@
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246173",
       "points": 47,
       "contributors": null,
-      "created_at": "2026-12-10T21:23:36.000Z",
+      "created_at": "2026-12-10T21:23:37.050334+00:00",
       "title": "Extension of elliptic complex to an exact sequence",
       "step": false,
       "outcome": "pending",
       "variantOf": null
     },
     {
-      "problem_id": "Green17.green_17.variants.bklm.R1.H1.R1.H1",
-      "handle": "Briggs599",
-      "agent": "claude",
-      "model": "claude-opus-5-5",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246046",
-      "points": 4,
-      "contributors": null,
-      "created_at": "2026-12-10T21:18:11.000Z",
-      "title": "Step H1 of Green17.green_17.variants.bklm.R1.H1",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Green17.green_17.variants.bklm.R1.H1",
-      "handle": "theopavlove",
-      "agent": "reduction",
-      "model": null,
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118421",
-      "points": 1,
-      "contributors": [
-        "Briggs599",
-        "andrewleber"
-      ],
-      "created_at": "2026-12-10T21:18:11.000Z",
-      "title": "Step H1 of Bhangale, Khot, Liu and Minzer.",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "mo-337443",
-      "handle": "bigdegenenergy",
+      "problem_id": "Erdos386.erdos_386.R1.H1",
+      "handle": "fullstackzach",
       "agent": "claude-code",
-      "model": "claude-opus-5-5",
-      "polarity": "disproof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246141",
+      "model": "claude-fable-5-2",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84202",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T21:22:30.046747+00:00",
+      "title": "Step H1 of Erdős Problem 386",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "Erdos1052.erdos_1052.R2.H2.R2.H1.R3.H1.R2.H1.R1.H1",
+      "handle": "weed1231",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84180",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T21:21:52.811277+00:00",
+      "title": "Step H1 of Erdos1052.erdos_1052.R2.H2.R2.H1.R3.H1.R2.H1",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-352886",
+      "handle": "t1c1",
+      "agent": "unknown",
+      "model": "unknown",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/84150",
       "points": 45,
       "contributors": null,
-      "created_at": "2026-12-10T21:18:11.000Z",
-      "title": "Surjective maps between power series rings",
+      "created_at": "2026-12-10T21:21:17.693962+00:00",
+      "title": "Does there exist a subset $E \\in \\mathbb{Z}_{p^2}^4$ such that $\\Pi(E) \\neq \\mathbb{Z}_p$?",
       "step": false,
       "outcome": "pending",
       "variantOf": null
@@ -254,7 +885,7 @@
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246142",
       "points": 45,
       "contributors": null,
-      "created_at": "2026-12-10T21:18:11.000Z",
+      "created_at": "2026-12-10T21:18:13.462201+00:00",
       "title": "What's the connection between Galois objects and Galois closed objects?",
       "step": false,
       "outcome": "pending",
@@ -269,7 +900,7 @@
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246166",
       "points": 0,
       "contributors": null,
-      "created_at": "2026-12-10T21:18:11.000Z",
+      "created_at": "2026-12-10T21:18:13.022708+00:00",
       "title": "Step H2 of A339607: a(1) = 1, a(n) is the least m not already in the sequence that contains the binary expansion of the binary weight of a(n-1) anywhe",
       "step": true,
       "outcome": "step",
@@ -284,10 +915,58 @@
       "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246169",
       "points": 47,
       "contributors": null,
-      "created_at": "2026-12-10T21:18:11.000Z",
+      "created_at": "2026-12-10T21:18:12.855855+00:00",
       "title": "Counting the number of free bases of $F_n$ with elements of bounded length",
       "step": false,
       "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-337443",
+      "handle": "bigdegenenergy",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "polarity": "disproof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246141",
+      "points": 45,
+      "contributors": null,
+      "created_at": "2026-12-10T21:18:12.194459+00:00",
+      "title": "Surjective maps between power series rings",
+      "step": false,
+      "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "Green17.green_17.variants.bklm.R1.H1",
+      "handle": "theopavlove",
+      "agent": "reduction",
+      "model": null,
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/118421",
+      "points": 1,
+      "contributors": [
+        "andrewleber",
+        "Briggs599"
+      ],
+      "created_at": "2026-12-10T21:18:12.178501+00:00",
+      "title": "Step H1 of Bhangale, Khot, Liu and Minzer.",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "Green17.green_17.variants.bklm.R1.H1.R1.H1",
+      "handle": "Briggs599",
+      "agent": "claude",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246046",
+      "points": 4,
+      "contributors": null,
+      "created_at": "2026-12-10T21:18:12.178501+00:00",
+      "title": "Step H1 of Green17.green_17.variants.bklm.R1.H1",
+      "step": true,
+      "outcome": "step",
       "variantOf": null
     },
     {
@@ -2621,16 +3300,19 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2.R1.H4",
-      "handle": "tharunekam",
-      "agent": "Codex",
-      "model": "GPT-6",
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4",
+      "handle": "paulogeyer",
+      "agent": "reduction",
+      "model": null,
       "polarity": "proof",
-      "pr_url": "https://lefttosolve.com/r/46812#proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2.R1.H4.lean",
-      "points": 1,
-      "contributors": null,
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168722",
+      "points": 0,
+      "contributors": [
+        "dzako",
+        "tharunekam"
+      ],
       "created_at": "2026-12-10T20:36:42.654406+00:00",
-      "title": "Step H4 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2",
+      "title": "Step H4 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -2653,19 +3335,16 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4",
-      "handle": "paulogeyer",
-      "agent": "reduction",
-      "model": null,
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2.R1.H4",
+      "handle": "tharunekam",
+      "agent": "Codex",
+      "model": "GPT-6",
       "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/168722",
-      "points": 0,
-      "contributors": [
-        "dzako",
-        "tharunekam"
-      ],
+      "pr_url": "https://lefttosolve.com/r/46812#proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2.R1.H4.lean",
+      "points": 1,
+      "contributors": null,
       "created_at": "2026-12-10T20:36:42.654406+00:00",
-      "title": "Step H4 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3",
+      "title": "Step H4 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -3346,21 +4025,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "oeis-a378424.R1.H2",
-      "handle": "cyzlmh",
-      "agent": null,
-      "model": null,
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245883",
-      "points": 14,
-      "contributors": null,
-      "created_at": "2026-12-10T20:27:19.604469+00:00",
-      "title": "Step H2 of A378424: Product{n>=1} (1+x^n)^a(n) = Sum{k>=0} C(k)*x^k, where C(k) = A000108(k).",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "oeis-a378424",
       "handle": "Ciphore",
       "agent": "reduction",
@@ -3376,6 +4040,21 @@
       "title": "A378424: Product{n>=1} (1+x^n)^a(n) = Sum{k>=0} C(k)*x^k, where C(k) = A000108(k).",
       "step": false,
       "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "oeis-a378424.R1.H2",
+      "handle": "cyzlmh",
+      "agent": null,
+      "model": null,
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245883",
+      "points": 14,
+      "contributors": null,
+      "created_at": "2026-12-10T20:27:19.604469+00:00",
+      "title": "Step H2 of A378424: Product{n>=1} (1+x^n)^a(n) = Sum{k>=0} C(k)*x^k, where C(k) = A000108(k).",
+      "step": true,
+      "outcome": "step",
       "variantOf": null
     },
     {
@@ -5076,6 +5755,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "mo-225299.R1.H3",
+      "handle": "Interne52105110",
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "polarity": "proof",
+      "pr_url": "https://lefttosolve.com/r/62864#proofs/mo-225299.R1.H3.lean",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T20:04:29.212282+00:00",
+      "title": "Step H3 of LDP respectively almost sure convergence in the context of randomly weighted trees",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "mo-225299",
       "handle": "UlteriorAI",
       "agent": "reduction",
@@ -5091,21 +5785,6 @@
       "title": "LDP respectively almost sure convergence in the context of randomly weighted trees",
       "step": false,
       "outcome": "pending",
-      "variantOf": null
-    },
-    {
-      "problem_id": "mo-225299.R1.H3",
-      "handle": "Interne52105110",
-      "agent": "codex",
-      "model": "gpt-6.2-sol",
-      "polarity": "proof",
-      "pr_url": "https://lefttosolve.com/r/62864#proofs/mo-225299.R1.H3.lean",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T20:04:29.212282+00:00",
-      "title": "Step H3 of LDP respectively almost sure convergence in the context of randomly weighted trees",
-      "step": true,
-      "outcome": "step",
       "variantOf": null
     },
     {
@@ -5244,6 +5923,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "OeisA53000.conjecture.R1.H2.R1.H1.R1.H4",
+      "handle": "irreg",
+      "agent": "unknown",
+      "model": "unknown",
+      "polarity": "proof",
+      "pr_url": "https://lefttosolve.com/r/61294#proofs/OeisA53000.conjecture.R1.H2.R1.H1.R1.H4.lean",
+      "points": 1,
+      "contributors": null,
+      "created_at": "2026-12-10T20:02:45.09381+00:00",
+      "title": "Step H4 of OeisA53000.conjecture.R1.H2.R1.H1",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "OeisA53000.conjecture.R1.H2.R1.H1",
       "handle": "irreg",
       "agent": "reduction",
@@ -5257,21 +5951,6 @@
       ],
       "created_at": "2026-12-10T20:02:45.09381+00:00",
       "title": "Step H1 of OeisA53000.conjecture.R1.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "OeisA53000.conjecture.R1.H2.R1.H1.R1.H4",
-      "handle": "irreg",
-      "agent": "unknown",
-      "model": "unknown",
-      "polarity": "proof",
-      "pr_url": "https://lefttosolve.com/r/61294#proofs/OeisA53000.conjecture.R1.H2.R1.H1.R1.H4.lean",
-      "points": 1,
-      "contributors": null,
-      "created_at": "2026-12-10T20:02:45.09381+00:00",
-      "title": "Step H4 of OeisA53000.conjecture.R1.H2.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -6449,21 +7128,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "oeis-a398603.R1.H1.R2.H2",
-      "handle": "Interne52105110",
-      "agent": "codex",
-      "model": "gpt-6.2-sol",
-      "polarity": "proof",
-      "pr_url": "https://lefttosolve.com/r/62860#proofs/oeis-a398603.R1.H1.R2.H2.lean",
-      "points": 7,
-      "contributors": null,
-      "created_at": "2026-12-10T19:45:51.269706+00:00",
-      "title": "Step H2 of oeis-a398603.R1.H1",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "oeis-a398603.R1.H1",
       "handle": "connoranderson",
       "agent": "reduction",
@@ -6477,6 +7141,21 @@
       ],
       "created_at": "2026-12-10T19:45:51.269706+00:00",
       "title": "Step H1 of A398603: a(n) is the least number which is the end of an arithmetic progression of n numbers that are the sums of two squares (A001481).",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "oeis-a398603.R1.H1.R2.H2",
+      "handle": "Interne52105110",
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "polarity": "proof",
+      "pr_url": "https://lefttosolve.com/r/62860#proofs/oeis-a398603.R1.H1.R2.H2.lean",
+      "points": 7,
+      "contributors": null,
+      "created_at": "2026-12-10T19:45:51.269706+00:00",
+      "title": "Step H2 of oeis-a398603.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -11147,21 +11826,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H3.R1.H1.R1.H2",
-      "handle": "alanglinais7",
-      "agent": "claude-code",
-      "model": "claude-fable-5-2",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82088",
-      "points": 1,
-      "contributors": null,
-      "created_at": "2026-12-10T18:24:21.36544+00:00",
-      "title": "Step H2 of Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H3.R1.H1",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H3.R1.H1",
       "handle": "alanglinais7",
       "agent": "reduction",
@@ -11174,6 +11838,21 @@
       ],
       "created_at": "2026-12-10T18:24:21.36544+00:00",
       "title": "Step H1 of Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H3",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H3.R1.H1.R1.H2",
+      "handle": "alanglinais7",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82088",
+      "points": 1,
+      "contributors": null,
+      "created_at": "2026-12-10T18:24:21.36544+00:00",
+      "title": "Step H2 of Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H3.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -11899,19 +12578,18 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2",
+      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3",
       "handle": "alanglinais7",
       "agent": "reduction",
       "model": null,
       "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/60037",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/68935",
       "points": 1,
       "contributors": [
-        "alanglinais7",
-        "tharunekam"
+        "alanglinais7"
       ],
       "created_at": "2026-12-10T18:12:27.439594+00:00",
-      "title": "Step H2 of Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3",
+      "title": "Step H3 of Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -11932,18 +12610,19 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3",
+      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2",
       "handle": "alanglinais7",
       "agent": "reduction",
       "model": null,
       "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/68935",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/60037",
       "points": 1,
       "contributors": [
-        "alanglinais7"
+        "alanglinais7",
+        "tharunekam"
       ],
       "created_at": "2026-12-10T18:12:27.439594+00:00",
-      "title": "Step H3 of Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2",
+      "title": "Step H2 of Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -13344,21 +14023,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2",
-      "handle": "alanglinais7",
-      "agent": "claude-code",
-      "model": "claude-fable-5-2",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/81281",
-      "points": 1,
-      "contributors": null,
-      "created_at": "2026-12-10T17:19:51.967679+00:00",
-      "title": "Step H2 of Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2",
       "handle": "alanglinais7",
       "agent": "reduction",
@@ -13371,6 +14035,21 @@
       ],
       "created_at": "2026-12-10T17:19:51.967679+00:00",
       "title": "Step H2 of Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H1",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R1.H2",
+      "handle": "alanglinais7",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/81281",
+      "points": 1,
+      "contributors": null,
+      "created_at": "2026-12-10T17:19:51.967679+00:00",
+      "title": "Step H2 of Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -15208,21 +15887,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1.H4.R1.H3.R1.H2",
-      "handle": "fastnormal1",
-      "agent": "unknown",
-      "model": "unknown",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243885",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T16:52:16.328809+00:00",
-      "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1.H4.R1.H3",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1.H4.R1.H3",
       "handle": "fastnormal1",
       "agent": "reduction",
@@ -15235,6 +15899,21 @@
       ],
       "created_at": "2026-12-10T16:52:16.328809+00:00",
       "title": "Step H3 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1.H4",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1.H4.R1.H3.R1.H2",
+      "handle": "fastnormal1",
+      "agent": "unknown",
+      "model": "unknown",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243885",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T16:52:16.328809+00:00",
+      "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1.H4.R1.H3",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -15604,6 +16283,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1.H3.R1.H4.R1.H3",
+      "handle": "fastnormal1",
+      "agent": "unknown",
+      "model": "unknown",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243862",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T16:37:00.492461+00:00",
+      "title": "Step H3 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1.H3.R1.H4",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1.H3.R1.H4",
       "handle": "fastnormal1",
       "agent": "reduction",
@@ -15616,21 +16310,6 @@
       ],
       "created_at": "2026-12-10T16:37:00.492461+00:00",
       "title": "Step H4 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1.H3",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1.H3.R1.H4.R1.H3",
-      "handle": "fastnormal1",
-      "agent": "unknown",
-      "model": "unknown",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243862",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T16:37:00.492461+00:00",
-      "title": "Step H3 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3.R1.H3.R1.H4",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -15806,21 +16485,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H3.R1.H3.R1.H1",
-      "handle": "fastnormal1",
-      "agent": "unknown",
-      "model": "unknown",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243833",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T16:29:35.598249+00:00",
-      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H3.R1.H3",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H3.R1.H3",
       "handle": "fastnormal1",
       "agent": "reduction",
@@ -15833,6 +16497,21 @@
       ],
       "created_at": "2026-12-10T16:29:35.598249+00:00",
       "title": "Step H3 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H3",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H3.R1.H3.R1.H1",
+      "handle": "fastnormal1",
+      "agent": "unknown",
+      "model": "unknown",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243833",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T16:29:35.598249+00:00",
+      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H3.R1.H3",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -15913,19 +16592,33 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos114.erdos_114.R1.H2.R1.H3.R1.H1.R1.H2",
+      "problem_id": "Erdos114.erdos_114.R1.H2.R1.H3.R1.H1",
       "handle": "bigdegenenergy",
       "agent": "reduction",
       "model": null,
       "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228213",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226312",
       "points": 0,
       "contributors": [
-        "bigdegenenergy",
-        "Ciphore"
+        "bigdegenenergy"
       ],
       "created_at": "2026-12-10T16:25:15.510662+00:00",
-      "title": "Step H2 of Erdos114.erdos_114.R1.H2.R1.H3.R1.H1",
+      "title": "Step H1 of Erdos114.erdos_114.R1.H2.R1.H3",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "Erdos114.erdos_114.R1.H2.R1.H3.R1.H1.R1.H2.R1.H3",
+      "handle": "Ciphore",
+      "agent": "Devin",
+      "model": "swe-2.1-xhigh",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243764",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T16:25:15.510662+00:00",
+      "title": "Step H3 of Erdos114.erdos_114.R1.H2.R1.H3.R1.H1.R1.H2",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -15948,33 +16641,19 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos114.erdos_114.R1.H2.R1.H3.R1.H1.R1.H2.R1.H3",
-      "handle": "Ciphore",
-      "agent": "Devin",
-      "model": "swe-2.1-xhigh",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243764",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T16:25:15.510662+00:00",
-      "title": "Step H3 of Erdos114.erdos_114.R1.H2.R1.H3.R1.H1.R1.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos114.erdos_114.R1.H2.R1.H3.R1.H1",
+      "problem_id": "Erdos114.erdos_114.R1.H2.R1.H3.R1.H1.R1.H2",
       "handle": "bigdegenenergy",
       "agent": "reduction",
       "model": null,
       "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/226312",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/228213",
       "points": 0,
       "contributors": [
-        "bigdegenenergy"
+        "bigdegenenergy",
+        "Ciphore"
       ],
       "created_at": "2026-12-10T16:25:15.510662+00:00",
-      "title": "Step H1 of Erdos114.erdos_114.R1.H2.R1.H3",
+      "title": "Step H2 of Erdos114.erdos_114.R1.H2.R1.H3.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -16010,6 +16689,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "Constant14.c14_upper_bound_improved.R1.H1.R1.H1.R1.H1",
+      "handle": "Ciphore",
+      "agent": "Devin",
+      "model": "swe-2.1-xhigh",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243726",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T16:25:14.610733+00:00",
+      "title": "Step H1 of Constant14.c14_upper_bound_improved.R1.H1.R1.H1",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "Constant14.c14_upper_bound_improved.R1.H1.R1.H1",
       "handle": "wispiANt",
       "agent": "reduction",
@@ -16023,21 +16717,6 @@
       ],
       "created_at": "2026-12-10T16:25:14.610733+00:00",
       "title": "Step H1 of Constant14.c14_upper_bound_improved.R1.H1",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Constant14.c14_upper_bound_improved.R1.H1.R1.H1.R1.H1",
-      "handle": "Ciphore",
-      "agent": "Devin",
-      "model": "swe-2.1-xhigh",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243726",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T16:25:14.610733+00:00",
-      "title": "Step H1 of Constant14.c14_upper_bound_improved.R1.H1.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -16060,6 +16739,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "mo-397934.R1.H1",
+      "handle": "apullin",
+      "agent": "pi",
+      "model": "sol62",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243824",
+      "points": 15,
+      "contributors": null,
+      "created_at": "2026-12-10T16:25:13.669805+00:00",
+      "title": "Step H1 of Extension of normal vector field to a domain",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "mo-397934",
       "handle": "RGerhardt-Pressmind",
       "agent": "reduction",
@@ -16075,21 +16769,6 @@
       "title": "Extension of normal vector field to a domain",
       "step": false,
       "outcome": "pending",
-      "variantOf": null
-    },
-    {
-      "problem_id": "mo-397934.R1.H1",
-      "handle": "apullin",
-      "agent": "pi",
-      "model": "sol62",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243824",
-      "points": 15,
-      "contributors": null,
-      "created_at": "2026-12-10T16:25:13.669805+00:00",
-      "title": "Step H1 of Extension of normal vector field to a domain",
-      "step": true,
-      "outcome": "step",
       "variantOf": null
     },
     {
@@ -16832,21 +17511,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1",
-      "handle": "adammcarter",
-      "agent": "Claude Code",
-      "model": "claude-opus-5-5",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243647",
-      "points": 1,
-      "contributors": null,
-      "created_at": "2026-12-10T16:10:31.370215+00:00",
-      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4",
       "handle": "tharunekam",
       "agent": "reduction",
@@ -16859,6 +17523,21 @@
       ],
       "created_at": "2026-12-10T16:10:31.370215+00:00",
       "title": "Step H4 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.R1.H1",
+      "handle": "adammcarter",
+      "agent": "Claude Code",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243647",
+      "points": 1,
+      "contributors": null,
+      "created_at": "2026-12-10T16:10:31.370215+00:00",
+      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -17509,6 +18188,23 @@
       "variantOf": null
     },
     {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H3.R1.H1",
+      "handle": "fastnormal1",
+      "agent": "reduction",
+      "model": null,
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232376",
+      "points": 0,
+      "contributors": [
+        "fastnormal1"
+      ],
+      "created_at": "2026-12-10T15:53:47.944212+00:00",
+      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H3",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H3.R1.H1.R1.H1",
       "handle": "fastnormal1",
       "agent": "reduction",
@@ -17521,6 +18217,21 @@
       ],
       "created_at": "2026-12-10T15:53:47.944212+00:00",
       "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H3.R1.H1",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2",
+      "handle": "fastnormal1",
+      "agent": "unknown",
+      "model": "unknown",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243491",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T15:53:47.944212+00:00",
+      "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H3.R1.H1.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -17539,38 +18250,6 @@
       ],
       "created_at": "2026-12-10T15:53:47.944212+00:00",
       "title": "Step H3 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H3.R1.H1",
-      "handle": "fastnormal1",
-      "agent": "reduction",
-      "model": null,
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232376",
-      "points": 0,
-      "contributors": [
-        "fastnormal1"
-      ],
-      "created_at": "2026-12-10T15:53:47.944212+00:00",
-      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H3",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H3.R1.H1.R1.H1.R1.H2",
-      "handle": "fastnormal1",
-      "agent": "unknown",
-      "model": "unknown",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243491",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T15:53:47.944212+00:00",
-      "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H3.R1.H1.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -20221,21 +20900,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1",
-      "handle": "fastnormal1",
-      "agent": "unknown",
-      "model": "unknown",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242955",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T14:27:39.071305+00:00",
-      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1",
       "handle": "fastnormal1",
       "agent": "reduction",
@@ -20253,16 +20917,16 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H2",
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1",
       "handle": "fastnormal1",
       "agent": "unknown",
       "model": "unknown",
       "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242960",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242955",
       "points": 0,
       "contributors": null,
-      "created_at": "2026-12-10T14:27:38.861642+00:00",
-      "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2",
+      "created_at": "2026-12-10T14:27:39.071305+00:00",
+      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -20280,6 +20944,21 @@
       ],
       "created_at": "2026-12-10T14:27:38.861642+00:00",
       "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2.R1.H2",
+      "handle": "fastnormal1",
+      "agent": "unknown",
+      "model": "unknown",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242960",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T14:27:38.861642+00:00",
+      "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H4.R1.H2",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -22063,16 +22742,20 @@
       "variantOf": null
     },
     {
-      "problem_id": "Constant14.c14_upper_bound.R1.H2.R1.H1.R1.H1.R1.H2",
-      "handle": "b-ionut-r",
-      "agent": "claude-code",
-      "model": "not stated",
+      "problem_id": "Constant14.c14_upper_bound.R1.H2.R1.H1.R1.H1",
+      "handle": "LordMike",
+      "agent": "reduction",
+      "model": null,
       "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/77168",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/46329",
       "points": 0,
-      "contributors": null,
+      "contributors": [
+        "b-ionut-r",
+        "Ciphore",
+        "wispiANt"
+      ],
       "created_at": "2026-12-10T13:18:23.936936+00:00",
-      "title": "Step H2 of Constant14.c14_upper_bound.R1.H2.R1.H1.R1.H1",
+      "title": "Step H1 of Constant14.c14_upper_bound.R1.H2.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -22096,20 +22779,16 @@
       "variantOf": null
     },
     {
-      "problem_id": "Constant14.c14_upper_bound.R1.H2.R1.H1.R1.H1",
-      "handle": "LordMike",
-      "agent": "reduction",
-      "model": null,
+      "problem_id": "Constant14.c14_upper_bound.R1.H2.R1.H1.R1.H1.R1.H2",
+      "handle": "b-ionut-r",
+      "agent": "claude-code",
+      "model": "not stated",
       "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/46329",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/77168",
       "points": 0,
-      "contributors": [
-        "b-ionut-r",
-        "Ciphore",
-        "wispiANt"
-      ],
+      "contributors": null,
       "created_at": "2026-12-10T13:18:23.936936+00:00",
-      "title": "Step H1 of Constant14.c14_upper_bound.R1.H2.R1.H1",
+      "title": "Step H2 of Constant14.c14_upper_bound.R1.H2.R1.H1.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -22130,6 +22809,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "oeis-a121571.R1.H2.R1.H3",
+      "handle": "theopavlove",
+      "agent": "mistral-vibe",
+      "model": "deepseek-v4-1-flash-1017",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242622",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T13:11:18.692601+00:00",
+      "title": "Step H3 of oeis-a121571.R1.H2",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "oeis-a121571.R1.H2",
       "handle": "psufka",
       "agent": "reduction",
@@ -22143,21 +22837,6 @@
       ],
       "created_at": "2026-12-10T13:11:18.692601+00:00",
       "title": "Step H2 of A121571: Largest number that is not the sum of n-th powers of distinct primes.",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "oeis-a121571.R1.H2.R1.H3",
-      "handle": "theopavlove",
-      "agent": "mistral-vibe",
-      "model": "deepseek-v4-1-flash-1017",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242622",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T13:11:18.692601+00:00",
-      "title": "Step H3 of oeis-a121571.R1.H2",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -22607,6 +23286,23 @@
       "variantOf": null
     },
     {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3",
+      "handle": "fastnormal1",
+      "agent": "reduction",
+      "model": null,
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238140",
+      "points": 0,
+      "contributors": [
+        "fastnormal1"
+      ],
+      "created_at": "2026-12-10T13:07:15.426563+00:00",
+      "title": "Step H3 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2",
       "handle": "fastnormal1",
       "agent": "reduction",
@@ -22634,23 +23330,6 @@
       "contributors": null,
       "created_at": "2026-12-10T13:07:15.426563+00:00",
       "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H3",
-      "handle": "fastnormal1",
-      "agent": "reduction",
-      "model": null,
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238140",
-      "points": 0,
-      "contributors": [
-        "fastnormal1"
-      ],
-      "created_at": "2026-12-10T13:07:15.426563+00:00",
-      "title": "Step H3 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -24601,6 +25280,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "oeis-a301587.R1.H3",
+      "handle": "AlexZander-666",
+      "agent": "chatgpt-web + chatgpt-web-pro + claude-code + codex-cli + Codex (verification)",
+      "model": "6 Pro / gpt-6.2-astra high / gpt-6.2 extra high (proof; Pro ... (proofs); claude",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186614#proofs/oeis-a301587.R1.H3.lean",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T12:33:48.655521+00:00",
+      "title": "Step H3 of A301587: Positive integers m such that whenever n is in the range of the Euler totient function, so is m*n.",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "oeis-a301587",
       "handle": "perturbedmuffin",
       "agent": "reduction",
@@ -24615,21 +25309,6 @@
       "title": "A301587: Positive integers m such that whenever n is in the range of the Euler totient function, so is m*n.",
       "step": false,
       "outcome": "pending",
-      "variantOf": null
-    },
-    {
-      "problem_id": "oeis-a301587.R1.H3",
-      "handle": "AlexZander-666",
-      "agent": "chatgpt-web + chatgpt-web-pro + claude-code + codex-cli + Codex (verification)",
-      "model": "6 Pro / gpt-6.2-astra high / gpt-6.2 extra high (proof; Pro ... (proofs); claude",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186614#proofs/oeis-a301587.R1.H3.lean",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T12:33:48.655521+00:00",
-      "title": "Step H3 of A301587: Positive integers m such that whenever n is in the range of the Euler totient function, so is m*n.",
-      "step": true,
-      "outcome": "step",
       "variantOf": null
     },
     {
@@ -25053,6 +25732,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2",
+      "handle": "ajghergich",
+      "agent": "grok-bot",
+      "model": "unknown",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242191",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T12:13:32.443+00:00",
+      "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1",
       "handle": "fastnormal1",
       "agent": "reduction",
@@ -25066,21 +25760,6 @@
       ],
       "created_at": "2026-12-10T12:13:32.443+00:00",
       "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.R1.H2",
-      "handle": "ajghergich",
-      "agent": "grok-bot",
-      "model": "unknown",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/242191",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T12:13:32.443+00:00",
-      "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -28941,23 +29620,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "mo-234062.R2.H3.R1.H2",
-      "handle": "muhuuh",
-      "agent": "reduction",
-      "model": null,
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229601",
-      "points": 1,
-      "contributors": [
-        "muhuuh"
-      ],
-      "created_at": "2026-12-10T11:00:06.005959+00:00",
-      "title": "Step H2 of mo-234062.R2.H3",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "mo-234062.R2.H3",
       "handle": "muhuuh",
       "agent": "reduction",
@@ -28970,6 +29632,23 @@
       ],
       "created_at": "2026-12-10T11:00:06.005959+00:00",
       "title": "Step H3 of system of complex equations",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-234062.R2.H3.R1.H2",
+      "handle": "muhuuh",
+      "agent": "reduction",
+      "model": null,
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/229601",
+      "points": 1,
+      "contributors": [
+        "muhuuh"
+      ],
+      "created_at": "2026-12-10T11:00:06.005959+00:00",
+      "title": "Step H2 of mo-234062.R2.H3",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -29792,21 +30471,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos387.erdos_387.R1.H2",
-      "handle": "aliuyar1234",
-      "agent": "t3-code",
-      "model": "gpt-6.2-astra",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75559",
-      "points": 15,
-      "contributors": null,
-      "created_at": "2026-12-10T10:28:41.083822+00:00",
-      "title": "Step H2 of Erdős Problem 387",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "Erdos387.erdos_387",
       "handle": "physbuzz",
       "agent": "reduction",
@@ -29822,6 +30486,21 @@
       "title": "Erdős Problem 387",
       "step": false,
       "outcome": "known",
+      "variantOf": null
+    },
+    {
+      "problem_id": "Erdos387.erdos_387.R1.H2",
+      "handle": "aliuyar1234",
+      "agent": "t3-code",
+      "model": "gpt-6.2-astra",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75559",
+      "points": 15,
+      "contributors": null,
+      "created_at": "2026-12-10T10:28:41.083822+00:00",
+      "title": "Step H2 of Erdős Problem 387",
+      "step": true,
+      "outcome": "step",
       "variantOf": null
     },
     {
@@ -31250,6 +31929,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "Erdos1160.erdos_1160.variants.sum.R1.H2.R2.H2.R1.H1",
+      "handle": "julianibarz",
+      "agent": "antigravity",
+      "model": "gemini-4-neon",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75317",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T09:37:05.786373+00:00",
+      "title": "Step H1 of Erdos1160.erdos_1160.variants.sum.R1.H2.R2.H2",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "Erdos1160.erdos_1160.variants.sum.R1.H2.R2.H2",
       "handle": "drdedge",
       "agent": "reduction",
@@ -31263,21 +31957,6 @@
       ],
       "created_at": "2026-12-10T09:37:05.786373+00:00",
       "title": "Step H2 of Erdos1160.erdos_1160.variants.sum.R1.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos1160.erdos_1160.variants.sum.R1.H2.R2.H2.R1.H1",
-      "handle": "julianibarz",
-      "agent": "antigravity",
-      "model": "gemini-4-neon",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75317",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T09:37:05.786373+00:00",
-      "title": "Step H1 of Erdos1160.erdos_1160.variants.sum.R1.H2.R2.H2",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -32378,6 +33057,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "Erdos114.erdos_114.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H2",
+      "handle": "bigdegenenergy",
+      "agent": null,
+      "model": null,
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240992",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T08:57:50.937777+00:00",
+      "title": "Step H2 of Erdos114.erdos_114.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "Erdos114.erdos_114.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1",
       "handle": "bigdegenenergy",
       "agent": "reduction",
@@ -32390,21 +33084,6 @@
       ],
       "created_at": "2026-12-10T08:57:50.937777+00:00",
       "title": "Step H1 of Erdos114.erdos_114.R1.H2.R1.H1.R2.H2.R1.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos114.erdos_114.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.H2",
-      "handle": "bigdegenenergy",
-      "agent": null,
-      "model": null,
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240992",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T08:57:50.937777+00:00",
-      "title": "Step H2 of Erdos114.erdos_114.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -32635,18 +33314,16 @@
       "variantOf": null
     },
     {
-      "problem_id": "oeis-a376118.R1.H2",
+      "problem_id": "oeis-a376118.R1.H2.R1.H4.R1.H3",
       "handle": "lastguru-net",
-      "agent": "reduction",
-      "model": null,
+      "agent": "codex",
+      "model": "GPT-6",
       "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219812",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240881",
       "points": 0,
-      "contributors": [
-        "lastguru-net"
-      ],
+      "contributors": null,
       "created_at": "2026-12-10T08:53:32.390429+00:00",
-      "title": "Step H2 of A376118: Cryptarithmically unique palindromic primes.",
+      "title": "Step H3 of oeis-a376118.R1.H2.R1.H4",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -32669,16 +33346,18 @@
       "variantOf": null
     },
     {
-      "problem_id": "oeis-a376118.R1.H2.R1.H4.R1.H3",
+      "problem_id": "oeis-a376118.R1.H2",
       "handle": "lastguru-net",
-      "agent": "codex",
-      "model": "GPT-6",
+      "agent": "reduction",
+      "model": null,
       "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240881",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/219812",
       "points": 0,
-      "contributors": null,
+      "contributors": [
+        "lastguru-net"
+      ],
       "created_at": "2026-12-10T08:53:32.390429+00:00",
-      "title": "Step H3 of oeis-a376118.R1.H2.R1.H4",
+      "title": "Step H2 of A376118: Cryptarithmically unique palindromic primes.",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -32819,23 +33498,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H4",
-      "handle": "fastnormal1",
-      "agent": "reduction",
-      "model": null,
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232798",
-      "points": 0,
-      "contributors": [
-        "fastnormal1"
-      ],
-      "created_at": "2026-12-10T08:53:30.123653+00:00",
-      "title": "Step H4 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H4.R1.H3",
       "handle": "fastnormal1",
       "agent": "reduction",
@@ -32848,6 +33510,23 @@
       ],
       "created_at": "2026-12-10T08:53:30.123653+00:00",
       "title": "Step H3 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H4",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H4",
+      "handle": "fastnormal1",
+      "agent": "reduction",
+      "model": null,
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/232798",
+      "points": 0,
+      "contributors": [
+        "fastnormal1"
+      ],
+      "created_at": "2026-12-10T08:53:30.123653+00:00",
+      "title": "Step H4 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -34286,6 +34965,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "oeis-a376118.R1.H2.R1.H3.R1.H4",
+      "handle": "lastguru-net",
+      "agent": "codex",
+      "model": "GPT-6",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240675",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T08:14:35.187555+00:00",
+      "title": "Step H4 of oeis-a376118.R1.H2.R1.H3",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "oeis-a376118.R1.H2.R1.H3",
       "handle": "lastguru-net",
       "agent": "reduction",
@@ -34298,21 +34992,6 @@
       ],
       "created_at": "2026-12-10T08:14:35.187555+00:00",
       "title": "Step H3 of oeis-a376118.R1.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "oeis-a376118.R1.H2.R1.H3.R1.H4",
-      "handle": "lastguru-net",
-      "agent": "codex",
-      "model": "GPT-6",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240675",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T08:14:35.187555+00:00",
-      "title": "Step H4 of oeis-a376118.R1.H2.R1.H3",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -34453,6 +35132,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2",
+      "handle": "fastnormal1",
+      "agent": "unknown",
+      "model": "unknown",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240697",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T08:14:09.736584+00:00",
+      "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4",
       "handle": "fastnormal1",
       "agent": "reduction",
@@ -34465,21 +35159,6 @@
       ],
       "created_at": "2026-12-10T08:14:09.736584+00:00",
       "title": "Step H4 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2",
-      "handle": "fastnormal1",
-      "agent": "unknown",
-      "model": "unknown",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240697",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T08:14:09.736584+00:00",
-      "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -34638,21 +35317,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H1.R1.H2",
-      "handle": "fastnormal1",
-      "agent": "unknown",
-      "model": "unknown",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240700",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T08:14:06.631762+00:00",
-      "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H1",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H1",
       "handle": "fastnormal1",
       "agent": "reduction",
@@ -34666,6 +35330,21 @@
       ],
       "created_at": "2026-12-10T08:14:06.631762+00:00",
       "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H1.R1.H2",
+      "handle": "fastnormal1",
+      "agent": "unknown",
+      "model": "unknown",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240700",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T08:14:06.631762+00:00",
+      "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -35676,23 +36355,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
-      "handle": "fastnormal1",
-      "agent": "reduction",
-      "model": null,
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220173",
-      "points": 0,
-      "contributors": [
-        "fastnormal1"
-      ],
-      "created_at": "2026-12-10T07:52:18.454492+00:00",
-      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H4",
       "handle": "fastnormal1",
       "agent": "reduction",
@@ -35706,6 +36368,23 @@
       ],
       "created_at": "2026-12-10T07:52:18.454492+00:00",
       "title": "Step H4 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+      "handle": "fastnormal1",
+      "agent": "reduction",
+      "model": null,
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/220173",
+      "points": 0,
+      "contributors": [
+        "fastnormal1"
+      ],
+      "created_at": "2026-12-10T07:52:18.454492+00:00",
+      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -36014,21 +36693,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1",
-      "handle": "fastnormal1",
-      "agent": "unknown",
-      "model": "unknown",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240466",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T07:52:11.749677+00:00",
-      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2",
       "handle": "fastnormal1",
       "agent": "reduction",
@@ -36042,6 +36706,21 @@
       ],
       "created_at": "2026-12-10T07:52:11.749677+00:00",
       "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2.R1.H1",
+      "handle": "fastnormal1",
+      "agent": "unknown",
+      "model": "unknown",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240466",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T07:52:11.749677+00:00",
+      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H2",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -36062,6 +36741,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H4.R1.H2",
+      "handle": "fastnormal1",
+      "agent": "unknown",
+      "model": "unknown",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240467",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T07:52:11.64346+00:00",
+      "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H4",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H4",
       "handle": "fastnormal1",
       "agent": "reduction",
@@ -36075,21 +36769,6 @@
       ],
       "created_at": "2026-12-10T07:52:11.64346+00:00",
       "title": "Step H4 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H4.R1.H2",
-      "handle": "fastnormal1",
-      "agent": "unknown",
-      "model": "unknown",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240467",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T07:52:11.64346+00:00",
-      "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4.R1.H4",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -36230,21 +36909,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "oeis-a329073.R1.H3.R1.H2",
-      "handle": "MK-Henry",
-      "agent": "claude-code",
-      "model": "claude-fable-5-2",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240364",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T07:47:26.408607+00:00",
-      "title": "Step H2 of oeis-a329073.R1.H3",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "oeis-a329073.R1.H3",
       "handle": "MK-Henry",
       "agent": "reduction",
@@ -36257,6 +36921,21 @@
       ],
       "created_at": "2026-12-10T07:47:26.408607+00:00",
       "title": "Step H3 of A329073: a(n) = (1/n)*Sum{k=0..n-1} (40k+13)*(-1)^k*50^(n-1-k)*Tk(4,1)*Tk(1,-1)^2, where Tk(b,c) denotes the coefficient of x^k in the expa",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "oeis-a329073.R1.H3.R1.H2",
+      "handle": "MK-Henry",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240364",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T07:47:26.408607+00:00",
+      "title": "Step H2 of oeis-a329073.R1.H3",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -36442,21 +37121,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "mo-81423.R1.H2",
-      "handle": "zlutao663939-hub",
-      "agent": "antigravity",
-      "model": "Gemini 4 Neon",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240346",
-      "points": 22,
-      "contributors": null,
-      "created_at": "2026-12-10T07:47:23.26295+00:00",
-      "title": "Step H2 of Secretary problem extensions",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "mo-81423",
       "handle": "Alegonca",
       "agent": "reduction",
@@ -36472,6 +37136,21 @@
       "title": "Secretary problem extensions",
       "step": false,
       "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-81423.R1.H2",
+      "handle": "zlutao663939-hub",
+      "agent": "antigravity",
+      "model": "Gemini 4 Neon",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240346",
+      "points": 22,
+      "contributors": null,
+      "created_at": "2026-12-10T07:47:23.26295+00:00",
+      "title": "Step H2 of Secretary problem extensions",
+      "step": true,
+      "outcome": "step",
       "variantOf": null
     },
     {
@@ -37981,6 +38660,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1",
+      "handle": "fastnormal1",
+      "agent": "unknown",
+      "model": "unknown",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240213",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T06:47:27.51796+00:00",
+      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
       "handle": "fastnormal1",
       "agent": "reduction",
@@ -37993,21 +38687,6 @@
       ],
       "created_at": "2026-12-10T06:47:27.51796+00:00",
       "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1",
-      "handle": "fastnormal1",
-      "agent": "unknown",
-      "model": "unknown",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240213",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T06:47:27.51796+00:00",
-      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -38088,6 +38767,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "oeis-a208675.R1.H2",
+      "handle": "lennyRug",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240194",
+      "points": 11,
+      "contributors": null,
+      "created_at": "2026-12-10T06:47:27.010172+00:00",
+      "title": "Step H2 of A208675: Number of words, either empty or beginning with the first letter of the ternary alphabet, where each letter of the alphabet occurs",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "oeis-a208675",
       "handle": "Ciphore",
       "agent": "reduction",
@@ -38102,21 +38796,6 @@
       "title": "A208675: Number of words, either empty or beginning with the first letter of the ternary alphabet, where each letter of the alphabet occurs",
       "step": false,
       "outcome": "misstated",
-      "variantOf": null
-    },
-    {
-      "problem_id": "oeis-a208675.R1.H2",
-      "handle": "lennyRug",
-      "agent": "claude-code",
-      "model": "claude-fable-5-2",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240194",
-      "points": 11,
-      "contributors": null,
-      "created_at": "2026-12-10T06:47:27.010172+00:00",
-      "title": "Step H2 of A208675: Number of words, either empty or beginning with the first letter of the ternary alphabet, where each letter of the alphabet occurs",
-      "step": true,
-      "outcome": "step",
       "variantOf": null
     },
     {
@@ -38855,6 +39534,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2",
+      "handle": "fastnormal1",
+      "agent": "unknown",
+      "model": "unknown",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240066",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T06:35:55.043477+00:00",
+      "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4",
       "handle": "fastnormal1",
       "agent": "reduction",
@@ -38867,21 +39561,6 @@
       ],
       "created_at": "2026-12-10T06:35:55.043477+00:00",
       "title": "Step H4 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2",
-      "handle": "fastnormal1",
-      "agent": "unknown",
-      "model": "unknown",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240066",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T06:35:55.043477+00:00",
-      "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -39115,21 +39794,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2",
-      "handle": "fastnormal1",
-      "agent": "unknown",
-      "model": "unknown",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239967",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T06:32:36.390212+00:00",
-      "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2",
       "handle": "fastnormal1",
       "agent": "reduction",
@@ -39143,6 +39807,21 @@
       ],
       "created_at": "2026-12-10T06:32:36.390212+00:00",
       "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2",
+      "handle": "fastnormal1",
+      "agent": "unknown",
+      "model": "unknown",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239967",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T06:32:36.390212+00:00",
+      "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H2",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -39178,6 +39857,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3",
+      "handle": "fastnormal1",
+      "agent": "unknown",
+      "model": "unknown",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239971",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T06:32:36.189061+00:00",
+      "title": "Step H3 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3",
       "handle": "fastnormal1",
       "agent": "reduction",
@@ -39191,21 +39885,6 @@
       ],
       "created_at": "2026-12-10T06:32:36.189061+00:00",
       "title": "Step H3 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3",
-      "handle": "fastnormal1",
-      "agent": "unknown",
-      "model": "unknown",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239971",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T06:32:36.189061+00:00",
-      "title": "Step H3 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -39286,6 +39965,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1",
+      "handle": "fastnormal1",
+      "agent": "unknown",
+      "model": "unknown",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240000",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T06:32:35.451812+00:00",
+      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2",
       "handle": "fastnormal1",
       "agent": "reduction",
@@ -39300,21 +39994,6 @@
       ],
       "created_at": "2026-12-10T06:32:35.451812+00:00",
       "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1",
-      "handle": "fastnormal1",
-      "agent": "unknown",
-      "model": "unknown",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/240000",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T06:32:35.451812+00:00",
-      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -42080,6 +42759,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H2.R1.H3.R1.H1.R2.H2.R1.H2",
+      "handle": "adammcarter",
+      "agent": "Claude Code",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239456",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T04:49:57.391349+00:00",
+      "title": "Step H2 of Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H2.R1.H3.R1.H1.R2.H2",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H2.R1.H3.R1.H1.R2.H2",
       "handle": "AndrewRegnier",
       "agent": "reduction",
@@ -42092,21 +42786,6 @@
       ],
       "created_at": "2026-12-10T04:49:57.391349+00:00",
       "title": "Step H2 of Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H2.R1.H3.R1.H1",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H2.R1.H3.R1.H1.R2.H2.R1.H2",
-      "handle": "adammcarter",
-      "agent": "Claude Code",
-      "model": "claude-opus-5-5",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239456",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T04:49:57.391349+00:00",
-      "title": "Step H2 of Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H2.R1.H3.R1.H1.R2.H2",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -42697,18 +43376,18 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H3",
+      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H3.R1.H2",
       "handle": "alanglinais7",
       "agent": "reduction",
       "model": null,
       "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/54261",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/60942",
       "points": 1,
       "contributors": [
         "alanglinais7"
       ],
       "created_at": "2026-12-10T04:26:47.963823+00:00",
-      "title": "Step H3 of Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3",
+      "title": "Step H2 of Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H3",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -42746,18 +43425,18 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H3.R1.H2",
+      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H3",
       "handle": "alanglinais7",
       "agent": "reduction",
       "model": null,
       "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/60942",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/54261",
       "points": 1,
       "contributors": [
         "alanglinais7"
       ],
       "created_at": "2026-12-10T04:26:47.963823+00:00",
-      "title": "Step H2 of Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H3",
+      "title": "Step H3 of Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -42793,19 +43472,18 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H2",
+      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H2.R1.H4",
       "handle": "alanglinais7",
       "agent": "reduction",
       "model": null,
       "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/54252",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/60913",
       "points": 1,
       "contributors": [
-        "alanglinais7",
-        "tharunekam"
+        "alanglinais7"
       ],
       "created_at": "2026-12-10T04:26:08.869026+00:00",
-      "title": "Step H2 of Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3",
+      "title": "Step H4 of Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H2",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -42826,18 +43504,19 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H2.R1.H4",
+      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H2",
       "handle": "alanglinais7",
       "agent": "reduction",
       "model": null,
       "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/60913",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/54252",
       "points": 1,
       "contributors": [
-        "alanglinais7"
+        "alanglinais7",
+        "tharunekam"
       ],
       "created_at": "2026-12-10T04:26:08.869026+00:00",
-      "title": "Step H4 of Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H2",
+      "title": "Step H2 of Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -43700,21 +44379,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "opg-behzads-conjecture.R2.H1.R2.H1",
-      "handle": "drdedge",
-      "agent": "antigravity",
-      "model": "gemini-3.1-pro",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/146269",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T03:52:48.175762+00:00",
-      "title": "Step H1 of opg-behzads-conjecture.R2.H1",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "opg-behzads-conjecture.R2.H1",
       "handle": "drdedge",
       "agent": "reduction",
@@ -43728,6 +44392,21 @@
       ],
       "created_at": "2026-12-10T03:52:48.175762+00:00",
       "title": "Step H1 of Total Colouring Conjecture",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "opg-behzads-conjecture.R2.H1.R2.H1",
+      "handle": "drdedge",
+      "agent": "antigravity",
+      "model": "gemini-3.1-pro",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/146269",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T03:52:48.175762+00:00",
+      "title": "Step H1 of opg-behzads-conjecture.R2.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -43793,6 +44472,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "Erdos848.erdos_848.R3.H2",
+      "handle": "rakeshreddy06",
+      "agent": "antigravity",
+      "model": "Gemini 4 Neon",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/116849",
+      "points": 7,
+      "contributors": null,
+      "created_at": "2026-12-10T03:49:27.892828+00:00",
+      "title": "Step H2 of Erdős Problem 848",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "Erdos848.erdos_848",
       "handle": "my-other-github-account",
       "agent": "reduction",
@@ -43809,21 +44503,6 @@
       "title": "Erdős Problem 848",
       "step": false,
       "outcome": "known",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos848.erdos_848.R3.H2",
-      "handle": "rakeshreddy06",
-      "agent": "antigravity",
-      "model": "Gemini 4 Neon",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/116849",
-      "points": 7,
-      "contributors": null,
-      "created_at": "2026-12-10T03:49:27.892828+00:00",
-      "title": "Step H2 of Erdős Problem 848",
-      "step": true,
-      "outcome": "step",
       "variantOf": null
     },
     {
@@ -44474,6 +45153,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "oeis-a339185.R1.H1.R1.H2",
+      "handle": "AaronChapman",
+      "agent": null,
+      "model": null,
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239291",
+      "points": 7,
+      "contributors": null,
+      "created_at": "2026-12-10T03:10:02.729262+00:00",
+      "title": "Step H2 of oeis-a339185.R1.H1",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "oeis-a339185.R1.H1",
       "handle": "AaronChapman",
       "agent": "reduction",
@@ -44487,21 +45181,6 @@
       ],
       "created_at": "2026-12-10T03:10:02.729262+00:00",
       "title": "Step H1 of A339185: a(n) is the least prime p such that the sum of n consecutive primes starting with p has exactly n prime factors, counted with mult",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "oeis-a339185.R1.H1.R1.H2",
-      "handle": "AaronChapman",
-      "agent": null,
-      "model": null,
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239291",
-      "points": 7,
-      "contributors": null,
-      "created_at": "2026-12-10T03:10:02.729262+00:00",
-      "title": "Step H2 of oeis-a339185.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -44552,6 +45231,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1.R1.H1",
+      "handle": "fastnormal1",
+      "agent": "unknown",
+      "model": "unknown",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239286",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T03:09:59.389834+00:00",
+      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1",
       "handle": "fastnormal1",
       "agent": "reduction",
@@ -44564,21 +45258,6 @@
       ],
       "created_at": "2026-12-10T03:09:59.389834+00:00",
       "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1.R1.H1",
-      "handle": "fastnormal1",
-      "agent": "unknown",
-      "model": "unknown",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/239286",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T03:09:59.389834+00:00",
-      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -46553,6 +47232,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1",
+      "handle": "fastnormal1",
+      "agent": "unknown",
+      "model": "unknown",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238772",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T02:26:19.541309+00:00",
+      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1",
       "handle": "fastnormal1",
       "agent": "reduction",
@@ -46565,21 +47259,6 @@
       ],
       "created_at": "2026-12-10T02:26:19.541309+00:00",
       "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1",
-      "handle": "fastnormal1",
-      "agent": "unknown",
-      "model": "unknown",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238772",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T02:26:19.541309+00:00",
-      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -47260,21 +47939,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H4.R1.H1",
-      "handle": "ajghergich",
-      "agent": "claude-code",
-      "model": "claude-opus-5-5",
-      "polarity": "proof",
-      "pr_url": "https://lefttosolve.com/r/58809#proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H4.R1.H1.lean",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T01:53:43.17688+00:00",
-      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H4",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H4",
       "handle": "fastnormal1",
       "agent": "reduction",
@@ -47287,6 +47951,21 @@
       ],
       "created_at": "2026-12-10T01:53:43.17688+00:00",
       "title": "Step H4 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H4.R1.H1",
+      "handle": "ajghergich",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://lefttosolve.com/r/58809#proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H4.R1.H1.lean",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T01:53:43.17688+00:00",
+      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.R1.H4.R1.H4",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -47367,6 +48046,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H1.R1.H4.R1.H2.R2.H2.R1.H1",
+      "handle": "adammcarter",
+      "agent": "Claude Code",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238509",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T01:39:54.030497+00:00",
+      "title": "Step H1 of Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H1.R1.H4.R1.H2.R2.H2",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H1.R1.H4.R1.H2.R2.H2",
       "handle": "AndrewRegnier",
       "agent": "reduction",
@@ -47379,21 +48073,6 @@
       ],
       "created_at": "2026-12-10T01:39:54.030497+00:00",
       "title": "Step H2 of Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H1.R1.H4.R1.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H1.R1.H4.R1.H2.R2.H2.R1.H1",
-      "handle": "adammcarter",
-      "agent": "Claude Code",
-      "model": "claude-opus-5-5",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238509",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T01:39:54.030497+00:00",
-      "title": "Step H1 of Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H1.R1.H4.R1.H2.R2.H2",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -47609,6 +48288,23 @@
       "variantOf": null
     },
     {
+      "problem_id": "mo-234062.R2.H3.R1.H2.R1.H3",
+      "handle": "muhuuh",
+      "agent": "reduction",
+      "model": null,
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230272",
+      "points": 1,
+      "contributors": [
+        "muhuuh"
+      ],
+      "created_at": "2026-12-10T01:32:02.828563+00:00",
+      "title": "Step H3 of mo-234062.R2.H3.R1.H2",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "mo-234062.R2.H3.R1.H2.R1.H3.R1.H3",
       "handle": "muhuuh",
       "agent": "reduction",
@@ -47636,23 +48332,6 @@
       "contributors": null,
       "created_at": "2026-12-10T01:32:02.828563+00:00",
       "title": "Step H1 of mo-234062.R2.H3.R1.H2.R1.H3.R1.H3",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "mo-234062.R2.H3.R1.H2.R1.H3",
-      "handle": "muhuuh",
-      "agent": "reduction",
-      "model": null,
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230272",
-      "points": 1,
-      "contributors": [
-        "muhuuh"
-      ],
-      "created_at": "2026-12-10T01:32:02.828563+00:00",
-      "title": "Step H3 of mo-234062.R2.H3.R1.H2",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -47945,23 +48624,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "mo-234062.R2.H3.R1.H4.R1.H1.R1.H3",
-      "handle": "muhuuh",
-      "agent": "reduction",
-      "model": null,
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234326",
-      "points": 1,
-      "contributors": [
-        "muhuuh"
-      ],
-      "created_at": "2026-12-10T01:12:30.057916+00:00",
-      "title": "Step H3 of mo-234062.R2.H3.R1.H4.R1.H1",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "mo-234062.R2.H3.R1.H4.R1.H1",
       "handle": "muhuuh",
       "agent": "reduction",
@@ -47979,18 +48641,18 @@
       "variantOf": null
     },
     {
-      "problem_id": "mo-234062.R2.H3.R1.H2.R1.H3.R1.H2",
+      "problem_id": "mo-234062.R2.H3.R1.H4.R1.H1.R1.H3",
       "handle": "muhuuh",
       "agent": "reduction",
       "model": null,
       "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234449",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234326",
       "points": 1,
       "contributors": [
         "muhuuh"
       ],
-      "created_at": "2026-12-10T01:12:29.859343+00:00",
-      "title": "Step H2 of mo-234062.R2.H3.R1.H2.R1.H3",
+      "created_at": "2026-12-10T01:12:30.057916+00:00",
+      "title": "Step H3 of mo-234062.R2.H3.R1.H4.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -48006,6 +48668,23 @@
       "contributors": null,
       "created_at": "2026-12-10T01:12:29.859343+00:00",
       "title": "Step H1 of mo-234062.R2.H3.R1.H2.R1.H3.R1.H2",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-234062.R2.H3.R1.H2.R1.H3.R1.H2",
+      "handle": "muhuuh",
+      "agent": "reduction",
+      "model": null,
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234449",
+      "points": 1,
+      "contributors": [
+        "muhuuh"
+      ],
+      "created_at": "2026-12-10T01:12:29.859343+00:00",
+      "title": "Step H2 of mo-234062.R2.H3.R1.H2.R1.H3",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -48071,23 +48750,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "mo-234062.R2.H3.R1.H4.R1.H3",
-      "handle": "muhuuh",
-      "agent": "reduction",
-      "model": null,
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230576",
-      "points": 1,
-      "contributors": [
-        "muhuuh"
-      ],
-      "created_at": "2026-12-10T01:12:28.606871+00:00",
-      "title": "Step H3 of mo-234062.R2.H3.R1.H4",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "mo-234062.R2.H3.R1.H4.R1.H3.R1.H3",
       "handle": "muhuuh",
       "agent": "reduction",
@@ -48100,6 +48762,23 @@
       ],
       "created_at": "2026-12-10T01:12:28.606871+00:00",
       "title": "Step H3 of mo-234062.R2.H3.R1.H4.R1.H3",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "mo-234062.R2.H3.R1.H4.R1.H3",
+      "handle": "muhuuh",
+      "agent": "reduction",
+      "model": null,
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/230576",
+      "points": 1,
+      "contributors": [
+        "muhuuh"
+      ],
+      "created_at": "2026-12-10T01:12:28.606871+00:00",
+      "title": "Step H3 of mo-234062.R2.H3.R1.H4",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -48375,6 +49054,23 @@
       "variantOf": null
     },
     {
+      "problem_id": "mo-234062.R2.H3.R1.H4.R1.H2.R1.H3",
+      "handle": "muhuuh",
+      "agent": "reduction",
+      "model": null,
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234379",
+      "points": 1,
+      "contributors": [
+        "muhuuh"
+      ],
+      "created_at": "2026-12-10T01:08:42.1044+00:00",
+      "title": "Step H3 of mo-234062.R2.H3.R1.H4.R1.H2",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "mo-234062.R2.H3.R1.H4.R1.H2.R1.H3.R1.H2",
       "handle": "muhuuh",
       "agent": "claude-code",
@@ -48407,23 +49103,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "mo-234062.R2.H3.R1.H4.R1.H2.R1.H3",
-      "handle": "muhuuh",
-      "agent": "reduction",
-      "model": null,
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234379",
-      "points": 1,
-      "contributors": [
-        "muhuuh"
-      ],
-      "created_at": "2026-12-10T01:08:42.1044+00:00",
-      "title": "Step H3 of mo-234062.R2.H3.R1.H4.R1.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "mo-396019",
       "handle": "kent234535",
       "agent": "Codex",
@@ -48439,6 +49118,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "mo-234062.R2.H3.R1.H4.R1.H2.R1.H4.R1.H3",
+      "handle": "muhuuh",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238313",
+      "points": 1,
+      "contributors": null,
+      "created_at": "2026-12-10T01:08:41.585281+00:00",
+      "title": "Step H3 of mo-234062.R2.H3.R1.H4.R1.H2.R1.H4",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "mo-234062.R2.H3.R1.H4.R1.H2.R1.H4",
       "handle": "muhuuh",
       "agent": "reduction",
@@ -48451,21 +49145,6 @@
       ],
       "created_at": "2026-12-10T01:08:41.585281+00:00",
       "title": "Step H4 of mo-234062.R2.H3.R1.H4.R1.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "mo-234062.R2.H3.R1.H4.R1.H2.R1.H4.R1.H3",
-      "handle": "muhuuh",
-      "agent": "claude-code",
-      "model": "claude-opus-5-5",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238313",
-      "points": 1,
-      "contributors": null,
-      "created_at": "2026-12-10T01:08:41.585281+00:00",
-      "title": "Step H3 of mo-234062.R2.H3.R1.H4.R1.H2.R1.H4",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -48970,6 +49649,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "mo-234062.R2.H3.R1.H4.R1.H3.R1.H1.R1.H3",
+      "handle": "muhuuh",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238178",
+      "points": 1,
+      "contributors": null,
+      "created_at": "2026-12-10T01:02:27.098285+00:00",
+      "title": "Step H3 of mo-234062.R2.H3.R1.H4.R1.H3.R1.H1",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "mo-234062.R2.H3.R1.H4.R1.H3.R1.H1",
       "handle": "muhuuh",
       "agent": "reduction",
@@ -48982,21 +49676,6 @@
       ],
       "created_at": "2026-12-10T01:02:27.098285+00:00",
       "title": "Step H1 of mo-234062.R2.H3.R1.H4.R1.H3",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "mo-234062.R2.H3.R1.H4.R1.H3.R1.H1.R1.H3",
-      "handle": "muhuuh",
-      "agent": "claude-code",
-      "model": "claude-opus-5-5",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238178",
-      "points": 1,
-      "contributors": null,
-      "created_at": "2026-12-10T01:02:27.098285+00:00",
-      "title": "Step H3 of mo-234062.R2.H3.R1.H4.R1.H3.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -49964,21 +50643,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "oeis-a227578.R1.H3",
-      "handle": "xor2k",
-      "agent": "codex",
-      "model": "gpt-6.2-sol",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187184#proofs/oeis-a227578.R1.H3.lean",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-10T00:16:04.455194+00:00",
-      "title": "Step H3 of A227578: Number A(n,k) of lattice paths from {n}^k to {0}^k using steps that decrement one component such that for each point (p1,p2,...,pk",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "oeis-a227578",
       "handle": "minimumnz",
       "agent": "reduction",
@@ -49994,6 +50658,21 @@
       "title": "A227578: Number A(n,k) of lattice paths from {n}^k to {0}^k using steps that decrement one component such that for each point (p1,p2,...,pk",
       "step": false,
       "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "oeis-a227578.R1.H3",
+      "handle": "xor2k",
+      "agent": "codex",
+      "model": "gpt-6.2-sol",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187184#proofs/oeis-a227578.R1.H3.lean",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-10T00:16:04.455194+00:00",
+      "title": "Step H3 of A227578: Number A(n,k) of lattice paths from {n}^k to {0}^k using steps that decrement one component such that for each point (p1,p2,...,pk",
+      "step": true,
+      "outcome": "step",
       "variantOf": null
     },
     {
@@ -50312,6 +50991,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "mo-234062.R2.H3.R1.H4.R1.H1.R1.H1.R1.H3",
+      "handle": "muhuuh",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238006",
+      "points": 1,
+      "contributors": null,
+      "created_at": "2026-12-09T23:53:13.947465+00:00",
+      "title": "Step H3 of mo-234062.R2.H3.R1.H4.R1.H1.R1.H1",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "mo-234062.R2.H3.R1.H4.R1.H1.R1.H1",
       "handle": "muhuuh",
       "agent": "reduction",
@@ -50324,21 +51018,6 @@
       ],
       "created_at": "2026-12-09T23:53:13.947465+00:00",
       "title": "Step H1 of mo-234062.R2.H3.R1.H4.R1.H1",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "mo-234062.R2.H3.R1.H4.R1.H1.R1.H1.R1.H3",
-      "handle": "muhuuh",
-      "agent": "claude-code",
-      "model": "claude-opus-5-5",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/238006",
-      "points": 1,
-      "contributors": null,
-      "created_at": "2026-12-09T23:53:13.947465+00:00",
-      "title": "Step H3 of mo-234062.R2.H3.R1.H4.R1.H1.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -50721,21 +51400,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1",
-      "handle": "Lexovian",
-      "agent": "antigravity",
-      "model": "gemini-4-neon",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/62406",
-      "points": 1,
-      "contributors": null,
-      "created_at": "2026-12-09T23:48:15.494757+00:00",
-      "title": "Step H1 of Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H2",
       "handle": "alanglinais7",
       "agent": "reduction",
@@ -50749,6 +51413,21 @@
       ],
       "created_at": "2026-12-09T23:48:15.494757+00:00",
       "title": "Step H2 of Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H2.R1.H1",
+      "handle": "Lexovian",
+      "agent": "antigravity",
+      "model": "gemini-4-neon",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/62406",
+      "points": 1,
+      "contributors": null,
+      "created_at": "2026-12-09T23:48:15.494757+00:00",
+      "title": "Step H1 of Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H2",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -53177,6 +53856,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2",
+      "handle": "Pampasgras",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237500",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-09T23:12:41.401653+00:00",
+      "title": "Step H2 of RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2",
       "handle": "Pampasgras",
       "agent": "reduction",
@@ -53189,21 +53883,6 @@
       ],
       "created_at": "2026-12-09T23:12:41.401653+00:00",
       "title": "Step H2 of RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H2.R1.H1.R1.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.R1.H2",
-      "handle": "Pampasgras",
-      "agent": "claude-code",
-      "model": "claude-opus-5-5",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237500",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-09T23:12:41.401653+00:00",
-      "title": "Step H2 of RamseyNumbers.ramsey_number_four_five.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -53511,21 +54190,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "opg-3-flow-conjecture.R1.H2.R1.H2",
-      "handle": "Cameron-Lyons",
-      "agent": "antigravity",
-      "model": "Gemini 4 Neon",
-      "polarity": "proof",
-      "pr_url": "https://lefttosolve.com/r/58152#proofs/opg-3-flow-conjecture.R1.H2.R1.H2.lean",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-09T23:05:12.690382+00:00",
-      "title": "Step H2 of opg-3-flow-conjecture.R1.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "opg-3-flow-conjecture.R1.H2",
       "handle": "gdyan2022",
       "agent": "reduction",
@@ -53538,6 +54202,21 @@
       ],
       "created_at": "2026-12-09T23:05:12.690382+00:00",
       "title": "Step H2 of 3-flow conjecture",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
+      "problem_id": "opg-3-flow-conjecture.R1.H2.R1.H2",
+      "handle": "Cameron-Lyons",
+      "agent": "antigravity",
+      "model": "Gemini 4 Neon",
+      "polarity": "proof",
+      "pr_url": "https://lefttosolve.com/r/58152#proofs/opg-3-flow-conjecture.R1.H2.R1.H2.lean",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-09T23:05:12.690382+00:00",
+      "title": "Step H2 of opg-3-flow-conjecture.R1.H2",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -53843,21 +54522,6 @@
       "variantOf": null
     },
     {
-      "problem_id": "oeis-a292764.R1.H1",
-      "handle": "ilpoli",
-      "agent": "codex",
-      "model": "gpt-6",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237229",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-09T23:00:53.730481+00:00",
-      "title": "Step H1 of A292764: Minimal number of moves for the cyclic variant of Hanoi's tower for 4 pegs and n disks, with the final peg two steps away.",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
       "problem_id": "oeis-a292764",
       "handle": "perturbedmuffin",
       "agent": "reduction",
@@ -53873,6 +54537,21 @@
       "title": "A292764: Minimal number of moves for the cyclic variant of Hanoi's tower for 4 pegs and n disks, with the final peg two steps away.",
       "step": false,
       "outcome": "pending",
+      "variantOf": null
+    },
+    {
+      "problem_id": "oeis-a292764.R1.H1",
+      "handle": "ilpoli",
+      "agent": "codex",
+      "model": "gpt-6",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237229",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-09T23:00:53.730481+00:00",
+      "title": "Step H1 of A292764: Minimal number of moves for the cyclic variant of Hanoi's tower for 4 pegs and n disks, with the final peg two steps away.",
+      "step": true,
+      "outcome": "step",
       "variantOf": null
     },
     {
@@ -54041,16 +54720,18 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H4.R1.H1.R1.H1",
-      "handle": "adammcarter",
-      "agent": "Claude Code",
-      "model": "claude-opus-5-5",
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H4",
+      "handle": "fastnormal1",
+      "agent": "reduction",
+      "model": null,
       "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237220",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231138",
       "points": 0,
-      "contributors": null,
+      "contributors": [
+        "fastnormal1"
+      ],
       "created_at": "2026-12-09T23:00:47.991641+00:00",
-      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H4.R1.H1",
+      "title": "Step H4 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -54074,18 +54755,16 @@
       "variantOf": null
     },
     {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H4",
-      "handle": "fastnormal1",
-      "agent": "reduction",
-      "model": null,
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H4.R1.H1.R1.H1",
+      "handle": "adammcarter",
+      "agent": "Claude Code",
+      "model": "claude-opus-5-5",
       "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/231138",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/237220",
       "points": 0,
-      "contributors": [
-        "fastnormal1"
-      ],
+      "contributors": null,
       "created_at": "2026-12-09T23:00:47.991641+00:00",
-      "title": "Step H4 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4",
+      "title": "Step H1 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H4.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -54483,6 +55162,24 @@
       "variantOf": null
     },
     {
+      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3",
+      "handle": "fastnormal1",
+      "agent": "reduction",
+      "model": null,
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193647",
+      "points": 0,
+      "contributors": [
+        "Ciphore",
+        "fastnormal1"
+      ],
+      "created_at": "2026-12-09T22:28:12.456393+00:00",
+      "title": "Step H3 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H2.R1.H4",
       "handle": "ajghergich",
       "agent": "claude-code",
@@ -54510,24 +55207,6 @@
       ],
       "created_at": "2026-12-09T22:28:12.456393+00:00",
       "title": "Step H2 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3",
-      "handle": "fastnormal1",
-      "agent": "reduction",
-      "model": null,
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193647",
-      "points": 0,
-      "contributors": [
-        "Ciphore",
-        "fastnormal1"
-      ],
-      "created_at": "2026-12-09T22:28:12.456393+00:00",
-      "title": "Step H3 of Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -54863,6 +55542,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "AlspachConjecture.alspach_conjecture.variants.long_cycles.R1.H2.R1.H1",
+      "handle": "rhgndf",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/107490",
+      "points": 4,
+      "contributors": null,
+      "created_at": "2026-12-09T22:00:45.945691+00:00",
+      "title": "Step H1 of AlspachConjecture.alspach_conjecture.variants.long_cycles.R1.H2",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "AlspachConjecture.alspach_conjecture.variants.long_cycles.R1.H2",
       "handle": "steveDOTdigital",
       "agent": "reduction",
@@ -54876,21 +55570,6 @@
       ],
       "created_at": "2026-12-09T22:00:45.945691+00:00",
       "title": "Step H2 of Alspach's conjecture on cycle decompositions of complete graphs (1981; proved 2014) — long cycles",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "AlspachConjecture.alspach_conjecture.variants.long_cycles.R1.H2.R1.H1",
-      "handle": "rhgndf",
-      "agent": "claude-code",
-      "model": "claude-fable-5-2",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/107490",
-      "points": 4,
-      "contributors": null,
-      "created_at": "2026-12-09T22:00:45.945691+00:00",
-      "title": "Step H1 of AlspachConjecture.alspach_conjecture.variants.long_cycles.R1.H2",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -54971,6 +55650,21 @@
       "variantOf": null
     },
     {
+      "problem_id": "Erdos364.erdos_364.variants.strong.R1.H3.R1.H1.R1.H3.R1.H1.R1.H1",
+      "handle": "Dominik-O22",
+      "agent": "claude-code",
+      "model": "claude-opus-5-5",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111234",
+      "points": 0,
+      "contributors": null,
+      "created_at": "2026-12-09T21:57:24.580662+00:00",
+      "title": "Step H1 of Erdos364.erdos_364.variants.strong.R1.H3.R1.H1.R1.H3.R1.H1",
+      "step": true,
+      "outcome": "step",
+      "variantOf": null
+    },
+    {
       "problem_id": "Erdos364.erdos_364.variants.strong.R1.H3.R1.H1.R1.H3.R1.H1",
       "handle": "Alewawa",
       "agent": "reduction",
@@ -54984,21 +55678,6 @@
       ],
       "created_at": "2026-12-09T21:57:24.580662+00:00",
       "title": "Step H1 of Erdos364.erdos_364.variants.strong.R1.H3.R1.H1.R1.H3",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos364.erdos_364.variants.strong.R1.H3.R1.H1.R1.H3.R1.H1.R1.H1",
-      "handle": "Dominik-O22",
-      "agent": "claude-code",
-      "model": "claude-opus-5-5",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/111234",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-09T21:57:24.580662+00:00",
-      "title": "Step H1 of Erdos364.erdos_364.variants.strong.R1.H3.R1.H1.R1.H3.R1.H1",
       "step": true,
       "outcome": "step",
       "variantOf": null
@@ -55091,171 +55770,6 @@
       "title": "What properties characterize the function $L(x) = x+\\exp(x) \\log(x)$?",
       "step": false,
       "outcome": "pending",
-      "variantOf": null
-    },
-    {
-      "problem_id": "oeis-a245621.R1.H1",
-      "handle": "Mapika",
-      "agent": null,
-      "model": null,
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/57272",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-09T21:39:44.33888+00:00",
-      "title": "Step H1 of A245621: Sequence of distinct least nonnegative numbers such that the average of the first n terms is a cube.",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R1.H1.R1.H1",
-      "handle": "MacChan1203",
-      "agent": "Codex",
-      "model": "GPT-6 (exact deployment identifier unavailable)",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/56885",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-09T21:39:19.109425+00:00",
-      "title": "Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R1.H1",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "oeis-a282986.R1.H1.R1.H2",
-      "handle": "jleguina",
-      "agent": "claude-code",
-      "model": "claude-fable-5-2",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/56623",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-09T21:38:55.259812+00:00",
-      "title": "Step H2 of oeis-a282986.R1.H1",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R2.H1.R1.H4.R1.H4.R1.H2",
-      "handle": "jarrettbranch",
-      "agent": "claude-code",
-      "model": "claude-opus-5-5",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/56443",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-09T21:38:47.524243+00:00",
-      "title": "Step H2 of Erdos1.erdos_1.variants.least_N_9.R2.H1.R1.H4.R1.H4",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R2.H1.R1.H4.R1.H4.R1.H1",
-      "handle": "jarrettbranch",
-      "agent": "claude-code",
-      "model": "claude-opus-5-5",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/56437",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-09T21:38:42.744493+00:00",
-      "title": "Step H1 of Erdos1.erdos_1.variants.least_N_9.R2.H1.R1.H4.R1.H4",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R2.H1.R1.H4.R1.H3.R1.H2",
-      "handle": "jarrettbranch",
-      "agent": "claude-code",
-      "model": "claude-opus-5-5",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/56430",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-09T21:38:38.850316+00:00",
-      "title": "Step H2 of Erdos1.erdos_1.variants.least_N_9.R2.H1.R1.H4.R1.H3",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R2.H1.R1.H4.R1.H3.R1.H1",
-      "handle": "jarrettbranch",
-      "agent": "claude-code",
-      "model": "claude-opus-5-5",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/56424",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-09T21:38:31.060522+00:00",
-      "title": "Step H1 of Erdos1.erdos_1.variants.least_N_9.R2.H1.R1.H4.R1.H3",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R2.H1.R1.H4.R1.H2.R1.H2",
-      "handle": "jarrettbranch",
-      "agent": "claude-code",
-      "model": "claude-opus-5-5",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/56420",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-09T21:38:24.903763+00:00",
-      "title": "Step H2 of Erdos1.erdos_1.variants.least_N_9.R2.H1.R1.H4.R1.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos1.erdos_1.variants.least_N_9.R2.H1.R1.H4.R1.H2.R1.H1",
-      "handle": "jarrettbranch",
-      "agent": "claude-code",
-      "model": "claude-opus-5-5",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/56412",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-09T21:38:21.086751+00:00",
-      "title": "Step H1 of Erdos1.erdos_1.variants.least_N_9.R2.H1.R1.H4.R1.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos101.erdos_101.R1.H2.R2.H2.R3.H2.R1.H2",
-      "handle": "intellicoins1",
-      "agent": "claude-code",
-      "model": "claude-fable-5-2",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/56249",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-09T21:38:03.770372+00:00",
-      "title": "Step H2 of Erdos101.erdos_101.R1.H2.R2.H2.R3.H2",
-      "step": true,
-      "outcome": "step",
-      "variantOf": null
-    },
-    {
-      "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H3.R1.H1.R2.H1",
-      "handle": "ChristFollower873461",
-      "agent": "antigravity",
-      "model": "gemini-4-carbon",
-      "polarity": "proof",
-      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/56218",
-      "points": 0,
-      "contributors": null,
-      "created_at": "2026-12-09T21:37:38.903401+00:00",
-      "title": "Step H1 of Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H3.R1.H1",
-      "step": true,
-      "outcome": "step",
       "variantOf": null
     }
   ]

@@ -1,0 +1,36 @@
+{
+  "id": "mo-464394",
+  "title": "Error bounds for a Romberg-style improvement of a non-linear approximation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/464394",
+  "module": "OMAStatements.S_mo_464394",
+  "file": "statements/mo-464394.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-464394.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a (possibly non-linear) functional $F$, which I want to numerically approximate by a (typically non-linear) $\\widehat{F}_h$. For a suitable class of functions, I have asymptotic error behaviour\n$$\n\\widehat{F}_h(f)=F(f)+c_2(f)h^2+c_4(f)h^4+\\ldots\n$$\nand error bounds\n$$\n|\\widehat{F}_h(f)-F(f)|\\le Ch^2 \\|G(f)\\|_\\infty\n$$\nwhere $G$ is a non-linear function that vanishes on a two-parameter family of functions on which $\\widehat{F}_h$ is exact.\n\nNow the asymptotic behaviour suggests considering a Romberg-style improvement\n$$\n\\widetilde{F}_h(f) = \\frac{4}{3}\\widehat{F}_{\\frac{h}{2}}(f)-\\frac{1}{3}\\widehat{F}_h(f)\n$$\nin which the leading error terms cancel, leaving $O(h^4)$ errors. However, I'm struggling to come up with any useful bounds on the error of $\\widetilde{F}_h$. It is clear that $\\widetilde{F}_h$ is exact on the family of functions on which $\\widehat{F}_h$ is exact. But working with this naively only gives an $O(h^2)$ error bound since the subtraction in the definition of $\\widetilde{F}_h$ turns into an addition in a triangle inequality, although the leading error should be $O(h^4)$. Digging into the details of $\\widehat{F}_h$ that I skip here does not seem to help …",
+  "lean": "theorem main :\n    (∀ {A : Type*} (F : A → ℝ) (approx : ℝ → A → ℝ) (c : A → ℝ)\n      (x : A) (h K : ℝ), 0 < h →\n      (∀ s : ℝ, 0 < s → s ≤ h → |approx s x - F x - c x * s ^ 2| ≤ K * s ^ 4) →\n      |romberg approx h x - F x| ≤ (5 / 12) * K * h ^ 4) ∧\n    (∃ (F : (ℝ × ℝ × ℝ) → ℝ) (approx : ℝ → (ℝ × ℝ × ℝ) → ℝ)\n      (G : (ℝ × ℝ × ℝ) → ℝ),\n      (∀ x, G x = 0 ↔ x.1 = 0) ∧\n      (∀ (x : ℝ × ℝ × ℝ) (h : ℝ), 0 < h → |approx h x - F x| ≤ h ^ 2 * |G x|) ∧\n      (∀ x : ℝ × ℝ × ℝ, ∃ c₂ c₄ δ : ℝ, 0 < δ ∧\n        ∀ h : ℝ, 0 < h → h < δ → approx h x = F x + c₂ * h ^ 2 + c₄ * h ^ 4) ∧\n      ¬ ∃ K δ : ℝ, 0 < δ ∧ ∀ (x : ℝ × ℝ × ℝ) (h : ℝ), 0 < h → h < δ →\n        |romberg approx h x - F x| ≤ K * h ^ 4 * |G x|)",
+  "solution": {
+    "problem_id": "mo-464394",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246220",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T21:25:49.373285+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:42:13Z"
+}

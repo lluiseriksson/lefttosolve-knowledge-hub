@@ -1,0 +1,36 @@
+{
+  "id": "mo-311296",
+  "title": "Invariant lifts of a closed curve on a surface of genus > 1",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/311296",
+  "module": "OMAStatements.S_mo_311296",
+  "file": "statements/mo-311296.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311296.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am learning some things about surfaces of genus greater than $1$, and I am trying to answer this question :\n\nLet $S$ be a compact and orientable surface of genus $g \\geq 2$, and $c$ a closed curve on $S$. Let $\\widehat{S}$ denote the universal covering space of $S$. Given a deck transformation $\\widehat{f}: \\widehat{S} \\rightarrow \\widehat{S}$, is it true that there exists only a finite number of lifts $\\widehat{c}$ of $c$ to $\\widehat{S}$ that are $\\widehat{f}-$invariant ?\n\n(by \"lift\", I mean the image of a map $\\widehat{c} : \\mathbb{R} \\rightarrow \\widehat{S}$ that lifts the application $c : \\mathbb{R}/\\mathbb{Z} \\rightarrow S$ defining the closed curve $c$).\n\nI hope this is clear ! Thank you for any help :)",
+  "lean": "theorem main :\n    ∀ (g : ℕ), 2 ≤ g →\n    ∀ (S : Type*) [TopologicalSpace S], Nonempty (S ≃ₜ GenusSurface g) →\n    ∀ (X : Type*) [TopologicalSpace X] [SimplyConnectedSpace X]\n      (p : X → S), IsCoveringMap p → Function.Surjective p →\n    ∀ (c : C(AddCircle (1 : ℝ), S)) (f : X ≃ₜ X),\n      (∀ x : X, p (f x) = p x) → f ≠ Homeomorph.refl X →\n    {A : Set X | (∃ lift : C(ℝ, X),\n      (∀ t : ℝ, p (lift t) = c (t : AddCircle (1 : ℝ))) ∧ Set.range lift = A) ∧\n      f '' A = A}.Finite",
+  "solution": {
+    "problem_id": "mo-311296",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246214",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T21:25:52.571212+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:42:08Z"
+}

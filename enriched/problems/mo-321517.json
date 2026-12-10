@@ -1,0 +1,36 @@
+{
+  "id": "mo-321517",
+  "title": "Isometry fixes ample class implies it is an automorphism?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/321517",
+  "module": "OMAStatements.S_mo_321517",
+  "file": "statements/mo-321517.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321517.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is related to lemma 5.12 in [\"Normal Subgroups in the Cremona Group\"]. Let $h$ be a birational transformation of a projective surface $X$ and $[D']\\in N^1(X)$ be an ample class. We define $[D]=[D']/\\sqrt{[D']\\cdot[D']}$ so that $[D] \\in \\mathbb{H}_{\\overline{\\mathcal{Z}}}$ where $\\mathbb{H}_{\\overline{\\mathcal{Z}}}$ is the hyperboloid of one sheet derived from the (completed) Picard Manin space $\\overline{\\mathcal{Z}}(X)$ of $X$. \n\nIn the last line of the proof, the author stated that the induced isometry $h_\\ast$ by $h$ on $\\overline{\\mathcal{Z}}(X)$ fixes the ample class $[D]$, and since $[D]$ is ample then $h$ is an automorphism of $X$. \n\nMy question how does $h_\\ast$ fixing an ample class $[D]$ allow us to deduce that $h$ must be an automorphism on $X$? Any insight or resources proving the result will be greatly appreciated.",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] [IsAlgClosed k]\n    {X : Scheme.{u}} [AlgebraicGeometry.IsIntegral X]\n    (s : X ⟶ Spec (.of k)) [Smooth s] (hdim : topologicalKrullDim X = 2)\n    {n : ℕ} (i : X ⟶ ProjectiveSpace k n) [IsClosedImmersion i]\n    (hi : i ≫ projectiveBase k n = s)\n    {Y : Scheme.{u}} [AlgebraicGeometry.IsIntegral Y]\n    (p q : Y ⟶ X) (hbase : p ≫ s = q ≫ s)\n    (hp : BirationalMorphism p) (hq : BirationalMorphism q)\n    (hgraph : IsClosedImmersion (pullback.lift p q hbase))\n    (hfix : ∀ (C : Scheme.{u}) [AlgebraicGeometry.IsIntegral C] (c : C ⟶ Y),\n      IsClosedImmersion c → topologicalKrullDim C = 1 →\n      ∃ d, HasHyperplaneDegree (c ≫ p ≫ s) (c ≫ p ≫ i) d ∧\n        HasHyperplaneDegree (c ≫ p ≫ s) (c ≫ q ≫ i) d),\n    ∃ e : X ≅ X, e.hom ≫ s = s ∧ p ≫ e.hom = q",
+  "solution": {
+    "problem_id": "mo-321517",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246244",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T21:25:49.362514+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:42:40Z"
+}

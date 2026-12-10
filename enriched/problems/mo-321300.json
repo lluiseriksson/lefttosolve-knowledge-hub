@@ -1,0 +1,36 @@
+{
+  "id": "mo-321300",
+  "title": "Correction terms in the asymptotic expansion of hypergeometric function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/321300",
+  "module": "OMAStatements.S_mo_321300",
+  "file": "statements/mo-321300.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321300.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in obtaining the asymptotic expansion of $r(\\rho)$ (which is the inverse of $\\rho$ below),\n\n$$\\rho=\\frac{2b}{1-q}\\left(1-\\left(\\frac br\\right)^{1-q}\\right)^{1/2}\\left(_2F_1\\left(\\frac{1}{2},1-\\frac{1}{q-1},\\frac{3}{2},1-\\left(\\frac br\\right)^{1-q}\\right)\\right)$$\n\nwhere $b$ is just some positive constant, while $-\\infty<q<1$.\n\nBasically I want to series expand $\\rho$ for large $r$ (i.e. as $r\\to \\infty$) and then invert the series to obtain $r(\\rho)$. I have tried some readily available asymptotic expansion of ${}_2F_1$.\n\nBasically I got,\n\n$$\\rho\\sim r\\sqrt{1-(b/r)^{1-q}}$$\n\nas the leading term in the expansion. I am not that sure what to pick as the next two correction terms from the link given the allowed values $-\\infty<q<1$. Is there a detailed easy way of finding the next two correction terms in the expansion, given the allowed values of $q$? Thank you.",
+  "lean": "theorem main : ∀ b q : ℝ, 0 < b → q < 1 →\n    (q < 0 → q ≠ -1 →\n      (fun r : ℝ => rho b q r - (r + constantTerm b q + firstPowerTerm b q r))\n        =O[atTop] (fun r : ℝ => r ^ (2 * q - 1))) ∧\n    (q = -1 →\n      (fun r : ℝ => rho b q r - (r + firstPowerTerm b q r - (b ^ 4 / 8) * r ^ (-3 : ℝ)))\n        =o[atTop] (fun r : ℝ => r ^ (-3 : ℝ))) ∧\n    (q = 0 →\n      (fun r : ℝ => rho b q r - (r + b / 2 * Real.log (r / b) + constantTerm b q))\n        =o[atTop] (fun _ : ℝ => (1 : ℝ))) ∧\n    (0 < q → q < 1 / 2 → q ≠ 1 / 3 →\n      (fun r : ℝ => rho b q r - (r + firstPowerTerm b q r + constantTerm b q))\n        =o[atTop] (fun _ : ℝ => (1 : ℝ))) ∧\n    (q = 1 / 3 →\n      (fun r : ℝ => rho b q r -\n        (r + firstPowerTerm b q r - (9 * b ^ (4 / 3 : ℝ) / 8) * r ^ (-1 / 3 : ℝ)))\n        =o[atTop] (fun r : ℝ => r ^ (-1 / 3 : ℝ))) ∧\n    (q = 1 / 2 →\n      (fun r : ℝ => rho b q r - (r + firstPowerTerm b q r + (3 * b / 8) * Real.log (r / b)))\n        =o[atTop] (fun r : ℝ => Real.log (r / b))) ∧\n    (1 / 2 < q →\n      (fun r : ℝ => rho b q r -\n        (r + firstPowerTerm b q r + (3 * b ^ (2 * (1 - q)) / (8 * (2 * q - 1))) *\n          r ^ (2 * q - 1)))\n        =o[atTop] (fun r : ℝ => r ^ (2 * q - 1)))",
+  "solution": {
+    "problem_id": "mo-321300",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246217",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T21:25:47.411159+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:42:24Z"
+}

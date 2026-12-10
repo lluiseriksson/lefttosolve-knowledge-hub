@@ -1,0 +1,36 @@
+{
+  "id": "mo-325384",
+  "title": "Endomorphism of holonomic $D$-module has minimal polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/325384",
+  "module": "OMAStatements.S_mo_325384",
+  "file": "statements/mo-325384.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325384.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a holonomic $D_n$ module, where $D_n=\\mathbb{C}[x_1,\\partial_1,\\dots,x_n,\\partial_n]$, so we work in affine space. What is the easiest way to prove that any endomorphism of $M$ has a minimal polynomial? By easy I mean some method that does not use the Riemann-Hilbert correspondence\\whitney stratifications and such. Preferably it would be a purely algebraic proof. Can this somehow be deduced from the existence of Bernstein-sato polynomials?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (M : Type u),\n      ∀ [AddCommGroup M] [Module (WeylAlgebra n) M] [Module ℂ M]\n        [IsScalarTower ℂ (WeylAlgebra n) M],\n        Holonomic n M → ∀ f : M →ₗ[WeylAlgebra n] M,\n          IsIntegral ℂ (f.restrictScalars ℂ)",
+  "solution": {
+    "problem_id": "mo-325384",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246252",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T21:29:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:41:48Z"
+}

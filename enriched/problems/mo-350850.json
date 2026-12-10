@@ -1,0 +1,36 @@
+{
+  "id": "mo-350850",
+  "title": "Derived category of a fiber product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/350850",
+  "module": "OMAStatements.S_mo_350850",
+  "file": "statements/mo-350850.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350850.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X = Y \\times_Z W$, where $X,Y,Z,W$ are Noetherian schemes, and consider the pullback diagram associated to $X, Y, Z, W$. We have a diagram\n$$\n\\require{AMScd}\n\\begin{CD}\nD(Z) @>>> D(Y)\\\\\n@VVV @VVV\\\\\nD(W) @>>> D(X)\n\\end{CD},\n$$\nwhere $D(-)$ means either the bounded derived category of coherent sheaves, or the unbounded category of quasi coherent sheaves, and the maps are given by pullback of modules.\nI was wondering whether this diagram is a push out diagram. I don’t expect this to be true in the world of standard algebraic geometry, i.e. if this holds I would expect one has to take the derived fiber product and consider the categories as $\\infty$ or DG categories. However, not having much knowledge of derived algebraic geometry, I don’t know whether this result holds.",
+  "lean": "theorem main :\n    ∀ (X Y W Z : Scheme.{u}) [IsNoetherian X] [IsNoetherian Y]\n      [IsNoetherian W] [IsNoetherian Z] (p : X ⟶ Y) (q : X ⟶ W) (f : Y ⟶ Z) (g : W ⟶ Z)\n      (h : IsPullback p q f g),\n    ∃ (P : DerivedPullback p) (Q : DerivedPullback q)\n      (F : DerivedPullback f) (G : DerivedPullback g)\n      (e : F.functor ⋙ P.functor ≅ G.functor ⋙ Q.functor),\n      whiskerLeft DerivedCategory.Q e.hom ≫ Q.compComparison G =\n        P.compComparison F ≫ whiskerRight (pullbackSquareOnComplexes h.w).hom DerivedCategory.Q ∧\n      ∀ (T : Type (u + 1)) [Category.{u + 1} T],\n        (restrictCocone (restrictSquare P Q F G e) T).IsEquivalence",
+  "solution": {
+    "problem_id": "mo-350850",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246259",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T21:29:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:42:02Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-172315",
+  "title": "Small rectangle probability",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/172315",
+  "module": "OMAStatements.S_mo_172315",
+  "file": "statements/mo-172315.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-172315.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H$ be a Hilbert space and $\\mu$ be a centered Gaussian measure on it. Also, let the eigenpair corresponding to $\\mu$ be $(i^{-\\alpha} , e_i)$ with $\\alpha > 1$. Assume we have a ball of radius k around 0. Let a \"rectangle\" inside this ball be defined as \n $\\prod_i [-r_ie_i, r_ie_i]$ such that $\\sum_i r_i^2 \\leq k^2$. How do we estimate (a bound by below) the maximum measure such a rectangle can take?\nIn my attempts, it came down to minimising $\\sum_i \\frac{i^{-\\alpha/2}e^{-i^{\\alpha} r_i^2/2}}{r_i}$ given $\\sum_i r_i^2 \\leq k^2$.\nHow do we proceed from here? Any other method or reference would be appreciated.",
+  "lean": "theorem main : ∀ (α : ℝ) (hα : 1<α) (μ : Measure Coordinates) [IsProbabilityMeasure μ],\n    GaussianCoordinates α μ →\n    ∃ C c k₀ : ℝ, 0<C ∧ 0<c ∧ 0<k₀ ∧ ∀ k : ℝ, 0<k → k≤k₀ →\n      Real.exp (-C * k^(-(2/(α-1)))) ≤ best μ k ∧\n      best μ k ≤ Real.exp (-c * k^(-(2/(α-1)))) * μ.real (ball k)",
+  "solution": {
+    "problem_id": "mo-172315",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246236",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T21:25:49.867698+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:42:38Z"
+}

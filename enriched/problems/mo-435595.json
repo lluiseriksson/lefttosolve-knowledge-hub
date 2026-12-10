@@ -1,0 +1,37 @@
+{
+  "id": "mo-435595",
+  "title": "Kazhdan's property $T$ implies not virtually indicable",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/435595",
+  "module": "OMAStatements.S_mo_435595",
+  "file": "statements/mo-435595.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-435595.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've read in many places that every compactly generated group $G$ satisfying Kazdhan's property (T) is not virtually indicable (there is no subgroup $H\\leq G$ of finite index which surjects onto $\\mathbb{Z}$). However, it is claimed as an obvious fact and I can't find a proof of this fact.\n\nAny help or references will be highly appreciated.",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G],\n    CompactlyGenerated G → HasPropertyT G →\n    ¬ ∃ (H : Subgroup G) (_ : H.FiniteIndex), IsClosed (H : Set G) ∧\n      ∃ φ : H → ℤ, (∀ a b : H, φ (a * b) = φ a + φ b) ∧ Continuous φ ∧ Function.Surjective φ",
+  "solution": {
+    "problem_id": "mo-435595",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246255",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T21:29:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:42:27Z"
+}

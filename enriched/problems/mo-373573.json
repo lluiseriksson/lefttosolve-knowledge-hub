@@ -1,0 +1,36 @@
+{
+  "id": "mo-373573",
+  "title": "Is there a contact instanton connection on the tangent bundle of the 5-sphere?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/373573",
+  "module": "OMAStatements.S_mo_373573",
+  "file": "statements/mo-373573.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373573.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A well-known example of a contact manifold is $S^5$, arising from it being a circle bundle over $\\mathbb{CP^2}$. This is somewhat related to the reduction of the structure group from $SO(5)$ to $SU(2)$, but all we need to know is that there is a 1-form $\\eta$ on $S^5$, the contact form (which is, secretly, a connection for the circle bundle). Clearly $S^5$ cannot have a self-dual Yang–Mills connection, but it can possibly admit something more general, namely a connection $A$ satisfying the (anti-)self-dual contact instanton equation\n$$\n\\ast_g F_A = (-)\\eta \\wedge F_A \\qquad (1)\n$$\ndepending on a choice of metric $g$. Given an ordinary instanton on $\\mathbb{CP}^2$ we get by pullback an instanton on $S^5$, but since $SU(2)$-bundles on $\\mathbb{CP}^2$ trivialise after pulling up to $S^5$, these are instantons on the trivial bundle. The tangent bundle of $S^5$ is nontrivial, since it is given by the clutching construction using the nontrivial class in $\\pi_4(SU(2)) = \\pi_4(S^3) = \\mathbb{Z}/2$. It is not clear at all if there are connections on $TS^5$ that satisfy $(1)$ for any $g$, or for that matter, any combination of $g$ and $\\eta$ (I guess we should ask for a contact metric …",
+  "lean": "theorem main :\n    ∃ A : Vec → Vec → Mat,\n      ContDiff ℝ ∞ (Function.uncurry A) ∧\n      (∀ z v w : Vec, A z (v + w) = A z v + A z w) ∧\n      (∀ (z v : Vec) (r : ℝ), A z (r • v) = r • A z v) ∧\n      (∀ z v : Vec, hermitian z z = 1 → (hermitian z v).re = 0 →\n        (A z v)ᴴ = - A z v ∧ A z v *ᵥ z = -v) ∧\n      (∀ U : Mat, Uᴴ * U = 1 →\n        let z := frameColumn U 0\n        let u := frameColumn U 1\n        let v := frameColumn U 2\n        let r := Complex.I • z\n        let u' := Complex.I • u\n        let v' := Complex.I • v\n        let F := curvature A z\n        F r u = 0 ∧ F r u' = 0 ∧ F r v = 0 ∧ F r v' = 0 ∧\n        F u u' + F v v' = 0 ∧ F u v = F u' v' ∧ F u v' + F u' v = 0)",
+  "solution": {
+    "problem_id": "mo-373573",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246216",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T21:25:47.577672+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-10T21:42:22Z"
+}
