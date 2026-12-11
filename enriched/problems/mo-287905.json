@@ -1,0 +1,37 @@
+{
+  "id": "mo-287905",
+  "title": "The boundary integral of a harmonic function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/287905",
+  "module": "OMAStatements.S_mo_287905",
+  "file": "statements/mo-287905.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287905.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega\\subset\\mathbb{R}^{n}$ be a bounded\ndomain with smooth boundary and $f$ be a harmonic function on $\\Omega.$\nIt is known that \n$$\n\\limsup_{\\varepsilon\\rightarrow0^{+}}\\intop_{\\partial\\Omega_{\\varepsilon}}\\left|f\\left(s\\right)\\right|^{2}dS=\\limsup_{r\\rightarrow1^{-}}\\left(1-r\\right)\\intop_{\\Omega}\\left|f\\left(x\\right)\\right|^{2}d_{\\Omega}^{-r}\\left(x\\right)dV.\n$$\nHere $\\partial\\Omega_{\\varepsilon}=\\left\\{ x\\in\\Omega:d_{\\Omega}\\left(x\\right)=\\varepsilon\\right\\} ,$\nand $d_{\\Omega}$ is the distance-to-boundary function. If these are finite then we definite the quantity as the boundary integral of $f$. In practice,\nit is more convenient to change the function $d_{\\Omega}$ to some\nfunction $\\rho$ such that $\\rho\\approx d_{\\Omega}$ near $\\partial\\Omega.$ \n\nLet $f$ be harmonic in $\\Omega.$ Assume that for each $r<1,$ there\nare a function $\\rho_{r}:\\Omega\\rightarrow\\mathbb{R}$ and $\\varepsilon_{r}>0$\nsuch that $d_{\\Omega}\\left(x\\right)\\leq\\rho_{r}\\left(x\\right)\\leq2d_{\\Omega}\\left(x\\right),$\nfor any $x\\in\\left\\{ x\\in\\Omega:d_{\\Omega}\\left(x\\right)<\\varepsilon_{r}\\right\\} .$\nAssume further that …",
+  "lean": "theorem main :\n    ∀ M : ℝ, ∃ (f : ℝ → ℝ) (L : ℝ),\n      HarmonicOnNhd f (Ioo 0 1) ∧ M < L ∧\n      Tendsto (fun ε => ∫ x in innerBoundary ε, |f x| ^ 2 ∂hausdorffMeasure 0)\n        (𝓝[>] 0) (𝓝 L) ∧\n      ∀ r : ℝ, 0 < r → r < 1 → ∃ (ρ : ℝ → ℝ) (ε : ℝ),\n        Measurable ρ ∧ 0 < ε ∧\n        (∀ x ∈ Ioo 0 1, 0 < ρ x) ∧\n        (∀ x ∈ Ioo 0 1, boundaryDistance x < ε →\n          boundaryDistance x ≤ ρ x ∧ ρ x ≤ 2 * boundaryDistance x) ∧\n        (1 - r) * (∫ x in Ioo (0 : ℝ) 1, |f x| ^ 2 * ρ x ^ (-r)) < 1",
+  "solution": {
+    "problem_id": "mo-287905",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254770",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T18:47:37.412946+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:14:42Z"
+}

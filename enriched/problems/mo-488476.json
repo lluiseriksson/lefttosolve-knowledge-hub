@@ -1,0 +1,37 @@
+{
+  "id": "mo-488476",
+  "title": "Finding actions that leave parabolic PDEs invariant",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/488476",
+  "module": "OMAStatements.S_mo_488476",
+  "file": "statements/mo-488476.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488476.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Lately I have been interested in finding one-parameter families that leave some parabolic equations invariant. For example, in the case of the heat equation, we have two examples, namely,\n\n$ u_{\\rho}(x,t) = u(\\rho x, \\rho^2 t) $\n\nand\n\n$ \\tilde{u}(x,t) = \\rho \\cdot u(\\rho x, \\rho^2 t) $,\n\nfor $ u $ being a classical solution of\n\n$ \\partial_t u - \\Delta u = 0 $.\n\nFor more general equations, this can be useful, for instance, to localize solutions in Hölder spaces and to describe the precise exponent $ \\gamma $ of the space $ C^{k,\\gamma} $.\n\nTo this end, one considers\n\n$ v(x,t) = \\frac{u(\\rho x, \\rho^{\\theta} t)}{\\rho^{\\gamma}} $,\n\nwhere $ u $ is some kind of (weak) solution of a parabolic equation and $\\theta$ depends on parameters of the equation, for example, for heat equation $\\theta=2$, for the parabolic $p$ laplacian $\\tilde{\\theta}=2\\gamma+(1-\\gamma)p$. In other words, this corresponds to studying the composition of a solution with the action of $ \\mathbb{R}_{+} $ via usual multiplication on the infinite cylinder $ \\mathbb{R}^{n} \\times \\mathbb{R} $,\n\n$ (\\lambda, (x,t)) \\in \\mathbb{R}_{+} \\times \\mathbb{R}^{n} \\times \\mathbb{R} \\to (\\lambda x, \\lambda^{\\theta} t) \\in …",
+  "lean": "theorem main : ∀ {n : ℕ}, 0 < n →\n    (∀ (ψ : Phase n → Phase n), ContDiff ℝ 2 ψ →\n      ∀ (u : Phase n → ℝ), ContDiff ℝ 2 u → ∀ (c : ℝ) (z v w : Phase n),\n      D (fun p => c * u (ψ p)) z v = c * D u (ψ z) (D ψ z v) ∧\n      D₂ (fun p => c * u (ψ p)) z v w =\n        c * (D₂ u (ψ z) (D ψ z v) (D ψ z w) + D u (ψ z) (D₂ ψ z v w))) ∧\n    (∀ (ψ : Phase n → Phase n), ContDiff ℝ 2 ψ → ∀ c : ℝ, c ≠ 0 →\n      ((∀ (u : Phase n → ℝ), ContDiff ℝ 2 u → (∀ z, heat u z = 0) →\n        ∀ z, heat (fun p => c * u (ψ p)) z = 0) ↔ HeatCoordinates ψ)) ∧\n    ∀ (ψ : Phase n ≃ₜ Phase n), ContDiff ℝ ∞ ψ → ContDiff ℝ ∞ ψ.symm →\n      ∀ c : ℝ, c ≠ 0 →\n      ((∀ u : Phase n → ℝ, WeakCaloric u → WeakCaloric (fun p => c * u (ψ p))) ↔\n        HeatCoordinates ψ)",
+  "solution": {
+    "problem_id": "mo-488476",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/209513",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T19:00:26.452802+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:14:46Z"
+}

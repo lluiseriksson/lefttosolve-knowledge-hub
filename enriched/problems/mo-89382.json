@@ -1,0 +1,36 @@
+{
+  "id": "mo-89382",
+  "title": "spaces of projections",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/89382",
+  "module": "OMAStatements.S_mo_89382",
+  "file": "statements/mo-89382.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-89382.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{K}$ be the compact operators on a separable infinite dimensional Hilbert space. Denote by $\\mathcal{P}(\\mathbb{K})$ the space of projections in $\\mathbb{K}$. If I am not terribly wrong here, this space has the homotopy type of $\\coprod_{n \\in \\mathbb{N}} BU(n)$. \n\nBut $\\mathcal{P}(\\mathbb{K})$ is also the space of objects in a topological groupoid $\\mathcal{G}$ with morphism space given by $\\{(p,q,u) \\in \\mathcal{P}(\\mathbb{K}) \\times \\mathcal{P}(\\mathbb{K}) \\times U(H)\\ |\\ upu^* = q \\}$, i.e. I add as morphisms all the unitaries connecting the different projections via conjugation. I can now take the classifying space of this groupoid. If I am not mistaken, $\\mathcal{G}$ is Morita equivalent to the groupoid that has just one projection per dimension and as morphisms the unitaries commuting with this projection. This way, we get that $B\\mathcal{G}$ should also have the homotopy type of $\\coprod_{n \\in \\mathbb{N}} BU(n)$. \n\nThere is another (stupid) groupoid $\\mathcal{G}'$, which has $\\mathcal{P}(\\mathbb{K})$ as objects and only identities as morphisms. Its classifying space just repoduces $\\mathcal{P}(\\mathbb{K})$. My question about this construction is:\n\n Is the map …",
+  "lean": "theorem main :\n    ∀ [TopologicalSpace.SeparableSpace H], ¬ FiniteDimensional ℂ H →\n      ∃ e : ContinuousMap.HomotopyEquiv (Projection H) (ClassifyingSpace H),\n        e.toFun = inclusion H",
+  "solution": {
+    "problem_id": "mo-89382",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254817",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T19:07:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:15:02Z"
+}

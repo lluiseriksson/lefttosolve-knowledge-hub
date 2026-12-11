@@ -1,0 +1,36 @@
+{
+  "id": "mo-466015",
+  "title": "Shafarevich conjecture for Abelian varieties over global function fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/466015",
+  "module": "OMAStatements.S_mo_466015",
+  "file": "statements/mo-466015.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466015.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be a finite set of places of a global function field $K$. Are there finitely many Abelian varieties over $K$ with good reduction outside $S$? What if we exclude isotrivial families?",
+  "lean": "theorem main :\n    ∀ (F K : Type u) [Field F] [Finite F] [Field K] [Algebra (RatFunc F) K]\n      [FunctionField F K] (g : ℕ) (S : Finset (Place K)),\n      ∃ (n : ℕ) (representatives : Fin n → Varieties g S),\n        ∀ A : Varieties g S, ∃ i : Fin n, Nonempty ((representatives i).val ≅ A.val)",
+  "solution": {
+    "problem_id": "mo-466015",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254730",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T19:00:20.833846+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:14:52Z"
+}

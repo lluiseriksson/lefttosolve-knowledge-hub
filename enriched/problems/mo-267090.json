@@ -1,0 +1,36 @@
+{
+  "id": "mo-267090",
+  "title": "a p-group with special property on one maximal abelian subgroup",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/267090",
+  "module": "OMAStatements.S_mo_267090",
+  "file": "statements/mo-267090.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-267090.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in the nonabelian finite $p$-group $G$ with the following property: \n\n$G$ has a maximal abelian subgroup $A$ and there exists an $x\\in G\\setminus A$ such that\n$x$ normalize $A$ but $x$ does not commute with any noncentral element of $A$.\n\n$p$-groups with maximal class have this property since they have maximal abelian subgroup of order $p^2$. Any reference or comment or maybe partial characterization will be useful for me.",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Finite G] (p : ℕ) [Fact p.Prime], IsPGroup p G →\n      ∀ A : Subgroup G, A ≠ ⊤ → centralizer (A : Set G) = A →\n        Nat.Prime (Nat.card (A ⧸ (center G).subgroupOf A)) →\n        (∃ x : G, x ∈ normalizer A ∧ x ∉ A) ∧\n        ∀ x : G, x ∉ A → ∀ a : G, a ∈ A →\n          (Commute a x ↔ a ∈ center G)",
+  "solution": {
+    "problem_id": "mo-267090",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254711",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T19:00:29.019702+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:14:38Z"
+}

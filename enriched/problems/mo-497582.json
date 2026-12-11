@@ -1,0 +1,36 @@
+{
+  "id": "mo-497582",
+  "title": "First eigen-(one)form",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/497582",
+  "module": "OMAStatements.S_mo_497582",
+  "file": "statements/mo-497582.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-497582.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is about first eigenforms (one-forms, in particular) of the Hodge Laplacian on simply connected compact manifolds. (Or more properly, compact manifolds with vanishing first de Rham cohomology.)\n\nIf our manifold is the round sphere $S^n$, then the first eigenvalue (for one-forms) is $n$, and the eigenforms are simply $\\iota^*(dx^j)$, where $\\iota$ is the inclusion map into $\\mathbb{R}^{n + 1}$ and $x^j$ are the coordinates on the latter space.\n\nThese forms happen to be exact, so that the Hodge Laplacian, in particular, reduces to $dd^*$ when acting on them. My question is: is such behavior generic for first eigenforms of (simply connected) manifolds? Is there any reason to hope that first eigenforms are closed (or, equivalently in this setting, exact)?\n\n(I add the hypothesis simply connected, because if there is a nontrivial first de Rham cohomology class, then by the Hodge Theorem, of course, first eigenforms are harmonic, and these are certainly closed, though not exact. It would still be interesting to know more about first positive eigenforms in that case.)\n\nI assume no such thing holds, but not with such confidence that I don't want to ask!",
+  "lean": "theorem main :\n  ∀ (n : ℕ) (M : Type*) [TopologicalSpace M] [T2Space M]\n    [SecondCountableTopology M] [CompactSpace M] [ChartedSpace (Coordinates n) M]\n    [IsManifold 𝓘(ℝ, Coordinates n) ∞ M] (g : Metric n M)\n    (h : FirstDeRhamVanishes n M) (eigenvalue : ℝ) (α : OneForm n M)\n    (hα : Eigenform g eigenvalue α)\n    (hLeast : IsLeast {μ : ℝ | ∃ β : OneForm n M, Eigenform g μ β} eigenvalue),\n    Closed α",
+  "solution": {
+    "problem_id": "mo-497582",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254729",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T19:00:25.020147+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:14:50Z"
+}

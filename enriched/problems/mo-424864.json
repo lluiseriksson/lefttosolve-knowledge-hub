@@ -1,0 +1,36 @@
+{
+  "id": "mo-424864",
+  "title": "Maximal generalized symmetric groups and the tensor product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/424864",
+  "module": "OMAStatements.S_mo_424864",
+  "file": "statements/mo-424864.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424864.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S(m,n)$ be the generalized symmetric group which is a wreath product of the cyclic group of order $m$, denoted here by $\\mathbb{Z}_m$, and the symmetric group $S_n$. A standard unitary representation of $S(m,n)$ is given by the semi-direct product of the $n\\times n$ permutation matrices and $n \\times n$ diagonal matrices with $m$-th roots of unity entries. (These matrices are sometimes called generalized permutation matrices. They are also monomial matrices.)\n\nFor finite integers $m\\ge 1$ and $n > 1$ all such unitary matrices form a finite subgroup of $U(n)$ of size $n! m^n$. I'll denote this group of unitary matrices as $M(m,n)$. I'll say that $M(m,n)$ is maximal if the addition of any $U \\in U(n)$ where $U$ is not a monomial matrix necessarily generates an infinite order group.\n\nMy question is the following:\n\nLet $M(m,n_1)$ and $M(m,n_2)$ be maximal. Does this imply that $M(m,n_1 n_2)$ is a maximal?\n\nIntuition for why this might be (but probably isn't) true. Since $M(m,n_1)\\otimes M(m,n_2) \\subset M(m,n_1 n_2)$, any non-monomial $U \\in U(n_1 n_2)$ that can be added to $M(m,n_1 n_2)$ must not have $U=\\Pi_L U_1 \\otimes U_2 \\Pi_R$ for any $U_1 \\in U(n_1), U_2 \\in U(n_2)$ and …",
+  "lean": "theorem main : ∀ m n : ℕ, 1 ≤ m → 1 < n →\n    ∃ H : Subgroup (Matrix.unitaryGroup (Fin n) ℂ),\n      (∀ U : Matrix.unitaryGroup (Fin n) ℂ,\n        U ∈ H ↔ (U : Matrix (Fin n) (Fin n) ℂ) ∈ M m n) ∧\n      (∀ U ∈ M m n, U ∈ Matrix.unitaryGroup (Fin n) ℂ) ∧\n      Nat.card H = n.factorial * m ^ n",
+  "solution": {
+    "problem_id": "mo-424864",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254732",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T19:03:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:14:35Z"
+}

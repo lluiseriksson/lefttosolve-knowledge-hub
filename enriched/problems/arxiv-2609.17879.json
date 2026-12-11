@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.17879",
+  "title": "Entropy and Translation Length in the Ray Graph",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.17879",
+  "module": "OMAStatements.S_arxiv_2609_17879",
+  "file": "statements/arxiv-2609.17879.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.17879.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that the $C^\\infty$ hypothesis on $f$ can be removed.\n\nLet $Γ$ be the mapping class group of the plane minus a Cantor set, acting on the ray graph $\\mathcal{R}$, and for $γ\\in Γ$ let $τ(γ)$ denote the translation length of $γ$ on $\\mathcal{R}$. We prove that $τ(γ) \\le h(f)/\\log(2)$ for every $C^\\infty$ diffeomorphism $f$ of $S^2$ representing $γ$, where $h$ denotes topological entropy. The proof falls into two parts: a combinatorial argument bounding distance between two rays in $\\mathcal{R}$ by the logarithm of the geometric intersection number; and a geometric argument that promotes geometric control (coarse length of iterates of a fixed ray) to combinatorial control (geometric intersection number). We conjecture that the $C^\\infty$ hypothesis on $f$ can be removed.",
+  "lean": "theorem main :\n    ∀ {S : Type*} [MetricSpace S] [CompactSpace S]\n      [ChartedSpace (EuclideanHalfSpace 2) S]\n      (f : S ≃ₜ S) (α : ArcDomain ↪ S),\n    Continuous α → ∀ ε : ℝ, 0 < ε →\n      ExpGrowth.expGrowthSup\n        (fun n : ℕ => epsilonLength ((f : S → S)^[n] ∘ α) ε) ≤\n          Dynamics.coverEntropy (f : S → S) Set.univ",
+  "solution": {
+    "problem_id": "arxiv-2609.17879",
+    "handle": "n1stal",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/179128#proofs/arxiv-2609.17879.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-11T18:48:22.76328+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:14:30Z"
+}
