@@ -1,0 +1,37 @@
+{
+  "id": "mo-49500",
+  "title": "Dynamical systems, minimal sets and the Axiom of Choice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/49500",
+  "module": "OMAStatements.S_mo_49500",
+  "file": "statements/mo-49500.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-49500.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Perhaps the most important application of the Axiom of Choice within the theory of dynamical systems (meaning here, compact Hausdorff spaces with a self-map) yields, within every dynamical system, the existence of at least one non-empty minimal set (meaning a closed, invariant subset itself containing no proper closed, invariant subset). Since every point in a minimal set is almost periodic, this gives the existence of almost periodic points in every dynamical system.\n\nCan anyone tell me please, how much of AC one gets back, over ZF, by taking the existence of minimal sets in dynamical systems as an axiom?\n\nAre there interesting classes uncountable compact Hausdorff spaces where one has the existence of minimal sets already from ZF?",
+  "lean": "theorem main :\n    -- Part 1 (ZF existence on second-countable compact spaces, no AC / Zorn):\n    (∀ (X : Type) (T : TopSpace X) (f : X → X),\n      Nonempty X → IsCompact T → IsSecondCountable T → Continuous T T f →\n      ∃ M : X → Prop, IsMinimal T f M) ∧\n    -- Part 2 (Birkhoff equivalence between minimal sets and almost periodic points):\n    (∀ (X : Type) (T : TopSpace X) (f : X → X),\n      IsCompact T → Continuous T T f →\n      (∀ M : X → Prop, IsMinimal T f M → ∀ x, M x → IsAlmostPeriodic T f x) ∧\n      (IsHausdorff T → ∀ x : X, IsAlmostPeriodic T f x → IsMinimal T f (OrbitClosure T f x))) ∧\n    -- Part 3 (Universal minimal system reduction, Krautzberger / Stone-Cech beta N):\n    (∀ (U : Type) (TU : TopSpace U) (σ : U → U) (u₀ : U),\n      IsCompact TU → Continuous TU TU σ →\n      (∀ (X : Type) (TX : TopSpace X) (f : X → X) (x₀ : X),\n        IsCompact TX → IsHausdorff TX → Continuous TX TX f →\n        ∃ φ : U → X, Continuous TU TX φ ∧ φ u₀ = x₀ ∧ ∀ u, φ (σ u) = f (φ u)) →\n      (∃ M : U → Prop, IsMinimal TU σ M) →\n      ∀ (X : Type) (TX : TopSpace X) (f : X → X),\n        Nonempty X → IsCompact TX → IsHausdorff TX → Continuous TX TX f →\n        ∃ M : X → Prop, IsMinimal TX f M) ∧\n    -- Part 4 (Concrete uncountable compact Hausdorff class + positive/negative witnesses):\n    ((¬ ∃ g : Nat → CantorPt, ∀ x : CantorPt, ∃ n, g n = x) ∧\n      IsCompact cantorTop ∧ IsHausdorff cantorTop ∧ IsSecondCountable cantorTop ∧\n      Continuous cantorTop cantorTop dyadicOdometer ∧\n      (∀ x : CantorPt, ∀ k : Nat, 0 < k → iter dyadicOdometer k x ≠ x) ∧\n      IsMinimal cantorTop dyadicOdometer (fun _ => True) ∧\n      (IsHausdorff discreteNatTop ∧ IsSecondCountable discreteNatTop ∧\n        Continuous discreteNatTop discreteNatTop Nat.succ ∧\n        ¬ ∃ M : Nat → Prop, IsMinimal discreteNatTop Nat.succ M))",
+  "solution": {
+    "problem_id": "mo-49500",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249033",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-11T03:00:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:15:13Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-48604",
+  "title": "Direct limit of schemes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/48604",
+  "module": "OMAStatements.S_mo_48604",
+  "file": "statements/mo-48604.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-48604.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a ring (say finitely generated algebra over an algebraically closed field). Then, does $\\varinjlim \\mathrm{Spec} A[t]/(t^m)$ exist (in the category of schemes)? And if it does, then is it equal to $\\mathrm{Spec} A[[t]]$?\n\nEdit based on comment below: The result holds easily when $A=k$ is a field. Then, $\\mathrm{Spec} k[t]/(t^n)$ only has one point and hence, for any scheme $X$ such that we have a family of morphisms $\\mathrm{Spec} k[t]/(t^n) \\to X$, we can assume that $X$ is affine and the result follows from the equivalence of the category $Ring^{op}$ and the category of affine schemes.",
+  "lean": "theorem main :\n    (∀ {A B : Type} (RA : RingData A) (RB : RingData B),\n      IsRing RA →\n      (∀ (m : Nat) (f g : Nat → A),\n        trunc RA m (fpsAdd RA f g) = trunc RA m (fpsAdd RA (trunc RA m f) (trunc RA m g)) ∧\n        trunc RA m (fpsMul RA f g) = trunc RA m (fpsMul RA (trunc RA m f) (trunc RA m g))) ∧\n      (∀ (phi : Nat → B → (Nat → A)),\n        (∀ m b, trunc RA m (phi m b) = phi m b) →\n        (∀ m b, trunc RA m (phi (m + 1) b) = phi m b) →\n        (∀ m, phi m RB.one = trunc RA m (fpsOne RA)) →\n        (∀ m x y, phi m (RB.add x y) = trunc RA m (fpsAdd RA (phi m x) (phi m y))) →\n        (∀ m x y, phi m (RB.mul x y) = trunc RA m (fpsMul RA (phi m x) (phi m y))) →\n        ∃ Phi : B → (Nat → A),\n          (Phi RB.one = fpsOne RA ∧\n           (∀ x y, Phi (RB.add x y) = fpsAdd RA (Phi x) (Phi y)) ∧\n           (∀ x y, Phi (RB.mul x y) = fpsMul RA (Phi x) (Phi y)) ∧\n           (∀ m b, trunc RA m (Phi b) = phi m b)) ∧\n          (∀ Psi : B → (Nat → A), (∀ m b, trunc RA m (Psi b) = phi m b) → Psi = Phi))) ∧\n    (∀ {A : Type} (RA : RingData A),\n      IsRing RA →\n      (∀ f : Nat → A, f 0 = RA.one → fpsMul RA (fpsInvUnit RA f) f = fpsOne RA) ∧\n      (∀ m : Nat, trunc RA m (fpsPow RA (fpsT RA) m) = fun _ => RA.zero)) ∧\n    (fpsMul intRing geomSeries oneMinusT = fpsOne intRing ∧\n      ∀ p : Nat → Int, (∃ d : Nat, ∀ n : Nat, d ≤ n → p n = 0) →\n        fpsMul intRing p oneMinusT ≠ fpsOne intRing)",
+  "solution": {
+    "problem_id": "mo-48604",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249029",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T03:00:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:15:10Z"
+}

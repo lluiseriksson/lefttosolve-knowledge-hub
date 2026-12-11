@@ -1,0 +1,37 @@
+{
+  "id": "mo-514150",
+  "title": "Modules determined by their top and socle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/514150",
+  "module": "OMAStatements.S_mo_514150",
+  "file": "statements/mo-514150.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-514150.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a finite dimensional algebra and consider (left) modules over $A$. We say that a finite dimensional module $X$ is i-rigid if $\\mathrm{Ext}_A^1 (X,X) = 0$ and every morphism from the syzyzgy to the cosyzygy $\\Omega X \\to \\Omega^- X$ that factors through an injective module (equivalently it factors through a projective module) is a zero morphism. One can show that i-rigid modules are uniquely determined by $(\\mathrm{soc}\\,X, \\mathrm{top}\\,X)$. In particular, the number of non-isomorphic indecomposable summands of an i-rigid module is bounded by $2n$ where $n$ is the number of simples. For example, every projective module and every injective module is i-rigid.\n\nDo the defining properties of i-rigid modules arise naturally in certain situations? More generally, is there a conceptual interpretation of i-rigid modules?",
+  "lean": "theorem main :\n    -- Part 1: Equivalence of factorization through injectives, projectives, and `P -> I`\n    (∀ (C : ModCat) (X : C.Obj) (pc : ProjCover C X) (ih : InjHull C X)\n       (α : C.Hom pc.syz ih.cosyz),\n       (FactorsThroughInj C α ↔ FactorsThroughProj C α) ∧\n       (FactorsThroughInj C α ↔ ∃ ψ : C.Hom pc.P ih.I, α = C.comp ih.q (C.comp ψ pc.ι))) ∧\n    -- Part 2: Conceptual characterization of i-rigidity via infinitesimal orbit openness\n    (∀ (C : ModCat) (X : C.Obj) (pc : ProjCover C X) (ih : InjHull C X),\n       IsIRigid C X pc ih ↔ OrbitDiffSurj C X pc ih) ∧\n    -- Part 3: Every projective module and every injective module is i-rigid\n    (∀ (C : ModCat) (Z : C.Obj), IsZeroObj C Z →\n       (∀ (X : C.Obj), IsProj C X → ∀ (ih : InjHull C X),\n          ∃ pc : ProjCover C X, pc.syz = Z ∧ pc.P = X ∧ IsIRigid C X pc ih) ∧\n       (∀ (X : C.Obj), IsInj C X → ∀ (pc : ProjCover C X),\n          ∃ ih : InjHull C X, ih.I = X ∧ ih.cosyz = Z ∧ IsIRigid C X pc ih)) ∧\n    -- Part 4: Concrete non-projective, non-injective i-rigid witness `S_2` on `A_3`\n    (∃ (pc : ProjCover repA3Cat repS2) (ih : InjHull repA3Cat repS2),\n       pc.syz = repS3 ∧ pc.P = repP2 ∧ ih.I = repI2 ∧ ih.cosyz = repS1 ∧\n       ¬ IsProj repA3Cat repS2 ∧ ¬ IsInj repA3Cat repS2 ∧ IsIRigid repA3Cat repS2 pc ih) ∧\n    -- Part 5: Rigid (`Ext^1 = 0`) yet NOT i-rigid negative witness `S_1 (+) S_3` on `A_3`\n    (∃ (pc : ProjCover repA3Cat repS1S3) (ih : InjHull repA3Cat repS1S3),\n       pc.syz = repP2 ∧ pc.P = repP1S3 ∧ ih.I = repS1P1 ∧ ih.cosyz = repI2 ∧\n       Ext1Zero repA3Cat repS1S3 pc repS1S3 ∧ ¬ IsIRigid repA3Cat repS1S3 pc ih) ∧\n    -- Part 6: Necessity of i-rigidity for `(top, soc)` uniqueness: `P_1 (+) S_2` vs `P_2 (+) I_2`\n    (∃ (pcY : ProjCover repA3Cat repP1S2) (ihY : InjHull repA3Cat repP1S2)\n       (pcZ : ProjCover repA3Cat repP2I2) (ihZ : InjHull repA3Cat repP2I2),\n       pcY.P = repP1P2 ∧ pcZ.P = repP1P2 ∧ ihY.I = repP1I2 ∧ ihZ.I = repP1I2 ∧\n       IsIRigid repA3Cat repP1S2 pcY ihY ∧ ¬ IsIRigid repA3Cat repP2I2 pcZ ihZ ∧\n       (∀ (f : repA3Cat.Hom repP1S2 repP2I2) (g : repA3Cat.Hom repP2I2 repP1S2),\n          repA3Cat.comp g f ≠ repA3Cat.id repP1S2))",
+  "solution": {
+    "problem_id": "mo-514150",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249040",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T03:00:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:15:30Z"
+}

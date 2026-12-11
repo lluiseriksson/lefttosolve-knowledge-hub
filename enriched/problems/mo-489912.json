@@ -1,0 +1,37 @@
+{
+  "id": "mo-489912",
+  "title": "On the derivations of the algebra of differential operators",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/489912",
+  "module": "OMAStatements.S_mo_489912",
+  "file": "statements/mo-489912.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489912.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth affine variety over a field of characteristic zero $K$, and let $\\mathcal{D}_X(X)$ be the algebra of differential operators on $X$. It is a classical result that the Hochschild cohomology of $\\mathcal{D}_X(X)$ is isomorphic to the de Rham cohomology of $X$. That is, there is a quasi-isomorphism: $\\operatorname{HH}^{\\bullet}(\\mathcal{D}_X(X))\\simeq \\operatorname{H}_{\\operatorname{dR}}^{\\bullet}(X)$. However, this isomorphism arises from computations involving homological algebra and, as far as I know, there is no explicit morphism of complexes between the de Rham complex of $X$ and the Hochschild complex of $\\mathcal{D}_X(X)$ witnessing this quasi-isomorphism. Although this topic was already discussed in This MO Question, I am interested in a much more restricted version. Namely:\nIs there an explicit map $c:\\Omega_{X/K}^{1,cl}(X)\\rightarrow \\operatorname{Der}_K(\\mathcal{D}_X(X))$ sending a closed $1$-form on $X$ to a derivation of $\\mathcal{D}_X(X)$ such that $c$ induces an isomorphism $\\operatorname{H}_{\\operatorname{dR}}^{1}(X)\\rightarrow \\operatorname{HH}^{1}(\\mathcal{D}_X(X))$?",
+  "lean": "theorem main :\n    (∃ K : CharZeroCommRing, K.one ≠ K.zero) ∧\n    (∀ (K : CharZeroCommRing) (n : Nat) (A : SmoothEtaleAlg K n),\n      Nonempty (DiffOpAlg A)) ∧\n    (∀ (K : CharZeroCommRing) (n : Nat) (A : SmoothEtaleAlg K n) (D : DiffOpAlg A),\n      ∃ c : Closed1Form A → KDer D.alg,\n        (∀ ω f, (c ω).fn (D.embed f) = D.alg.zero) ∧\n        (∀ ω i, (c ω).fn (D.partialOp i) = D.embed (ω.val i)) ∧\n        (∀ ω₁ ω₂ ω₃ : Closed1Form A,\n          (∀ i, ω₃.val i = A.alg.add (ω₁.val i) (ω₂.val i)) →\n          ∀ Q, (c ω₃).fn Q = D.alg.add ((c ω₁).fn Q) ((c ω₂).fn Q)) ∧\n        (∀ (k : K.Carrier) (ω₁ ω₂ : Closed1Form A),\n          (∀ i, ω₂.val i = A.alg.smul k (ω₁.val i)) →\n          ∀ Q, (c ω₂).fn Q = D.alg.smul k ((c ω₁).fn Q)) ∧\n        (∀ (ω : Fin n → A.alg.Carrier) (δ : KDer D.alg),\n          (∀ f, δ.fn (D.embed f) = D.alg.zero) →\n          (∀ i, δ.fn (D.partialOp i) = D.embed (ω i)) →\n          ∃ hcl : IsClosed1Form A ω, ∀ Q, δ.fn Q = (c ⟨ω, hcl⟩).fn Q) ∧\n        (∀ Q : D.alg.Carrier,\n          (∀ f : A.alg.Carrier, D.alg.comm Q (D.embed f) = D.alg.zero) →\n          ∃ f : A.alg.Carrier, Q = D.embed f) ∧\n        (∀ f : A.alg.Carrier, ∀ Q : D.alg.Carrier,\n          (c ⟨fun i => (A.der i).fn f, fun i j => A.der_comm i j f⟩).fn Q =\n            D.alg.comm (D.alg.neg (D.embed f)) Q) ∧\n        (∀ ω : Closed1Form A, IsInnerDer D.alg (c ω) ↔ IsExact1Form A ω.val) ∧\n        (∀ δ : KDer D.alg, ∃ (ω : Closed1Form A) (P : D.alg.Carrier),\n          ∀ Q, δ.fn Q = D.alg.add ((c ω).fn Q) (D.alg.comm P Q)) ∧\n        (∃ e : Equiv (HdR1 A) (HH1 D.alg),\n          ∀ ω : Closed1Form A, e (Quot.mk (HdR1Rel A) ω) = Quot.mk (HH1Rel D.alg) (c ω))) ∧\n    (∀ (K : CharZeroCommRing), K.one ≠ K.zero →\n      (∃ A : SmoothEtaleAlg K 1,\n        (∃ ω : Closed1Form A, ¬ IsExact1Form A ω.val) ∧\n        (∀ (D : DiffOpAlg A) (c : Closed1Form A → KDer D.alg),\n          (∀ ω f, (c ω).fn (D.embed f) = D.alg.zero) →\n          (∀ ω i, (c ω).fn (D.partialOp i) = D.embed (ω.val i)) →\n          ∃ ω : Closed1Form A, ¬ IsInnerDer D.alg (c ω))) ∧\n      (∃ A : SmoothEtaleAlg K 1,\n        (∀ ω : Closed1Form A, IsExact1Form A ω.val) ∧\n        (∀ (D : DiffOpAlg A) (δ : KDer D.alg), IsInnerDer D.alg δ)) ∧\n      (∃ A : SmoothEtaleAlg K 2,\n        ∃ ω : Fin 2 → A.alg.Carrier,\n          ¬ IsClosed1Form A ω ∧\n          ∀ (D : DiffOpAlg A) (δ : KDer D.alg),\n            (∀ f, δ.fn (D.embed f) = D.alg.zero) →\n            (∀ i, δ.fn (D.partialOp i) = D.embed (ω i)) → False))",
+  "solution": {
+    "problem_id": "mo-489912",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249030",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T03:00:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:15:27Z"
+}

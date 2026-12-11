@@ -1,0 +1,37 @@
+{
+  "id": "mo-275856",
+  "title": "$\\operatorname{Ext}^2(O,\\omega)$ as a higher extension on $\\mathbb{P}^1 \\times \\mathbb{P}^1$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/275856",
+  "module": "OMAStatements.S_mo_275856",
+  "file": "statements/mo-275856.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-275856.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X = \\mathbb{P}^1 \\times \\mathbb{P}^1$ over a field $k$ and consider $Ext^2(\\mathcal{O}_X,\\omega_X)\\cong H^2(\\omega_X) = H^2(\\mathcal{O}_X(-2,-2)) = k$\n\nLet $C = \\mathbb{P}^1$.\nBy Kunneth $H^2(\\mathcal{O}_X(-2,-2))\\cong H^1(\\mathcal{O}_C(-2))\\otimes H^1(\\mathcal{O}_C(-2))$\n\nI want to represent elements in these groups as extensions, i.e. exact sequence of sheaves upto a certain equivalence.\n\nFor example the nontrivial extension in $H^1(\\mathcal{O}_C(-2))\\cong Ext^1(\\mathcal{O}_C,\\mathcal{O}_C(-2))$ corresponds to $0\\to \\mathcal{O}(-2)\\to \\mathcal{O}(-1)^{\\oplus 2} \\to \\mathcal{O}\\to 0$\n\nSo the Kunneth isomorphism \n\n$Ext^2(\\mathcal{O}_X,\\omega_X) \\cong Ext^1(\\mathcal{O}_C,\\mathcal{O}_C(-2)) \\otimes Ext^1(\\mathcal{O}_C,\\mathcal{O}_C(-2))$\n\nsuggests to me that one way to represent elements in the $Ext^2$ group is to pull back to two non trivial extensions to $X$ and stick them together. The issue is that there are two different ways to do this leading to \n\n$\\mathcal{O}_X(-2,-2) \\to \\mathcal{O}_X(-2,-1)^{\\oplus 2} \\to \\mathcal{O}_X(-1,0)^{\\oplus 2}\\to \\mathcal{O}_X$\n\nor \n\n$\\mathcal{O}_X(-2,-2) \\to \\mathcal{O}_X(-1,-2)^{\\oplus 2} \\to \\mathcal{O}_X(0,-1)^{\\oplus 2}\\to …",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K],\n      ∃ (E1 E2 E1neg Emid : TwoExt (lineBundle (K := K) (-2) (-2)) (lineBundle 0 0)),\n        -- (A) `E1` is the Koszul splice `O(-2,-2) -> O(-2,-1)^2 -> O(-1,0)^2 -> O(0,0)`\n        (E1.M = directSum (lineBundle (-2) (-1)) (lineBundle (-2) (-1))) ∧\n        (E1.N = directSum (lineBundle (-1) 0) (lineBundle (-1) 0)) ∧\n        (∀ (hM : E1.M = directSum (lineBundle (-2) (-1)) (lineBundle (-2) (-1)))\n           (hN : E1.N = directSum (lineBundle (-1) 0) (lineBundle (-1) 0)),\n          (∀ U a,\n            let p := hM ▸ E1.alpha.app U a\n            (p.1.1.coeff, p.2.1.coeff) = koszulYInCoeff a.1.coeff) ∧\n          (∀ U (m : (directSum (lineBundle (K := K) (-2) (-1)) (lineBundle (-2) (-1))).sec U),\n            let q := hN ▸ E1.beta.app U (hM.symm ▸ m)\n            (q.1.1.coeff, q.2.1.coeff) =\n              koszulXInCoeff (koszulYOutCoeff m.1.1.coeff m.2.1.coeff)) ∧\n          (∀ U (n : (directSum (lineBundle (K := K) (-1) 0) (lineBundle (-1) 0)).sec U),\n            (E1.gamma.app U (hN.symm ▸ n)).1.coeff =\n              koszulXOutCoeff n.1.1.coeff n.2.1.coeff)) ∧\n        -- (B) `E2` is the opposite Koszul splice `O(-2,-2) -> O(-1,-2)^2 -> O(0,-1)^2 -> O(0,0)`\n        (E2.M = directSum (lineBundle (-1) (-2)) (lineBundle (-1) (-2))) ∧\n        (E2.N = directSum (lineBundle 0 (-1)) (lineBundle 0 (-1))) ∧\n        (∀ (hM : E2.M = directSum (lineBundle (-1) (-2)) (lineBundle (-1) (-2)))\n           (hN : E2.N = directSum (lineBundle 0 (-1)) (lineBundle 0 (-1))),\n          (∀ U a,\n            let p := hM ▸ E2.alpha.app U a\n            (p.1.1.coeff, p.2.1.coeff) = koszulXInCoeff a.1.coeff) ∧\n          (∀ U (m : (directSum (lineBundle (K := K) (-1) (-2)) (lineBundle (-1) (-2))).sec U),\n            let q := hN ▸ E2.beta.app U (hM.symm ▸ m)\n            (q.1.1.coeff, q.2.1.coeff) =\n              koszulYInCoeff (koszulXOutCoeff m.1.1.coeff m.2.1.coeff)) ∧\n          (∀ U (n : (directSum (lineBundle (K := K) 0 (-1)) (lineBundle 0 (-1))).sec U),\n            (E2.gamma.app U (hN.symm ▸ n)).1.coeff =\n              koszulYOutCoeff n.1.1.coeff n.2.1.coeff)) ∧\n        -- (C) No nonzero sheaf homs between middle terms, and no direct morphisms `E1 -> E2` or `E2 -> E1`\n        (∀ φ : SheafHom (lineBundle (K := K) (-2) (-1)) (lineBundle (-1) (-2)),\n          ∀ U x, φ.app U x = (lineBundle (-1) (-2)).zero U) ∧\n        (∀ φ : SheafHom (lineBundle (K := K) (-1) (-2)) (lineBundle (-2) (-1)),\n          ∀ U x, φ.app U x = (lineBundle (-2) (-1)).zero U) ∧\n        (¬ Nonempty (TwoExtHom E1 E2) ∧ ¬ Nonempty (TwoExtHom E2 E1)) ∧\n        -- (D) Explicit middle 2-extension `Emid` witnessing `[E2] = -[E1]` via a 2-step zig-zag\n        IsNegTwoExt E1 E1neg ∧\n        (Emid.M = directSum\n          (directSum (lineBundle (-1) (-2)) (lineBundle (-1) (-2)))\n          (directSum (lineBundle (-2) (-1)) (lineBundle (-2) (-1)))) ∧\n        (Emid.N = directSum\n          (directSum (lineBundle (-1) (-1)) (lineBundle (-1) (-1)))\n          (directSum (lineBundle (-1) (",
+  "solution": {
+    "problem_id": "mo-275856",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252602",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T10:01:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:14:43Z"
+}

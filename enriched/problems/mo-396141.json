@@ -1,0 +1,36 @@
+{
+  "id": "mo-396141",
+  "title": "Distinguished triangle and hypercohomology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/396141",
+  "module": "OMAStatements.S_mo_396141",
+  "file": "statements/mo-396141.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396141.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth geometrically integral variety over a number field $k$, we have an exact sequence of complexes of $\\mathrm{Gal}(\\bar{k}/k)$-modules\n$$0 \\rightarrow [\\bar{k}^* \\rightarrow 0] \\rightarrow [\\bar{k}(X)^* \\rightarrow \\mathrm{Div}(\\bar{X})] \\rightarrow [\\bar{k}(X)^*/\\bar{k}^* \\rightarrow \\mathrm{Div}(\\bar{X})] \\rightarrow 0.$$\n\nAs usual, the complexes in the middle (called 1-motives) are placed in degrees $-1$ and $0$. Taking hypercohomology groups, Lemma 2.1 of Local-global principles for 1-motives by Harari and Szamuely gives us the isomorphism $$\\mathbf{H}^1(k,[\\bar{k}(X)^* \\rightarrow \\mathrm{Div}(\\bar{X})]) \\cong \\mathrm{Br}_1(X),$$\nthis is the algebraic Brauer group of $X$. I have two questions regarding its proof:\n\n(1) It says that we have a distinguished triangle\n$$\\bar{k}(X)^* \\rightarrow \\mathrm{Div}(\\bar{X}) \\rightarrow [\\bar{k}(X)^* \\rightarrow \\mathrm{Div}(\\bar{X})] \\rightarrow \\bar{k}(X)^*[1],$$\nbut how do we check which exact triangle is this isomorphic to? This triangle itself is clearly not exact.\n\n(2) The result seem to follow directly from the fact that the permutation module $\\mathrm{Div}(\\bar{X})$ has trivial $H^1$ (Galois cohomology), but I …",
+  "lean": "theorem main :\n    -- (1) Distinguished triangle of a 1-motive [A --d--> B]\n    (∀ (G : GrpData) (A B : GMod G) (d : GModHom A B),\n      IsShortExactCpx (oneMotiveInl d) (oneMotiveProj d) ∧\n      ∃ e : CpxIso (mappingCone (deg0Map d)) (oneMotiveCpx d),\n        CpxHom.eqv (CpxHom.comp e.hom (coneInl (deg0Map d))) (oneMotiveInl d) ∧\n        CpxHom.eqv (CpxHom.comp (oneMotiveProj d) e.hom) (coneProj (deg0Map d))) ∧\n    -- (2) Hypercohomology exact sequence and Harari-Szamuely isomorphism\n    (∀ (G : GrpData) (A B : GMod G) (d : GModHom A B),\n      (∀ x y : HyperH1 d,\n        hyperProj d (HyperH1.add x y) = H2.add (hyperProj d x) (hyperProj d y)) ∧\n      (∀ x : HyperH1 d,\n        hyperProj d x = H2.zero G A ↔ ∃ b : H1 G B, hyperInl d b = x) ∧\n      (∀ c : H2 G A,\n        H2.map d c = H2.zero G B ↔ ∃ x : HyperH1 d, hyperProj d x = c) ∧\n      ((∀ z : Z1 G B, IsB1 G B z) →\n        (∀ x₁ x₂ : HyperH1 d, hyperProj d x₁ = hyperProj d x₂ → x₁ = x₂) ∧\n        (∀ c : H2 G A, H2.map d c = H2.zero G B → ∃ x : HyperH1 d, hyperProj d x = c))) ∧\n    -- (3) Shapiro's lemma, torsion vanishing H¹(H, ℤ) = 0, and permutation-module corollary\n    ((∀ (G : GrpData) (H : Subgrp G) (N : GMod H.toGrp) (x₁ x₂ : H1 G (coindMod H N)),\n        shapiroH1 H N x₁ = shapiroH1 H N x₂ → x₁ = x₂) ∧\n     (∀ (G : GrpData) (H : Subgrp G),\n        IsTorsion H.toGrp →\n        (∀ z : Z1 H.toGrp (intTrivMod H.toGrp), IsB1 H.toGrp (intTrivMod H.toGrp) z) ∧\n        (∀ z : Z1 G (coindMod H (intTrivMod H.toGrp)),\n          IsB1 G (coindMod H (intTrivMod H.toGrp)) z)) ∧\n     (∀ (G : GrpData) (I : Type) (H : I → Subgrp G)\n        (_ : ∀ i, IsTorsion (H i).toGrp)\n        (A : GMod G) (d : GModHom A (permProdMod H)),\n        (∀ x₁ x₂ : HyperH1 d, hyperProj d x₁ = hyperProj d x₂ → x₁ = x₂) ∧\n        (∀ c : H2 G A, H2.map d c = H2.zero G (permProdMod H) →\n          ∃ x : HyperH1 d, hyperProj d x = c))) ∧\n    -- (4) Non-degenerate positive and negative witnesses\n    ((∃ y : z2RegPerm.Carrier, ∀ x : (intTrivMod z2Grp).Carrier, z2DiagMap.toFun x ≠ y) ∧\n     (∃ x : HyperH1 z2DiagMap,\n        x ≠ HyperH1.zero z2DiagMap ∧\n        hyperProj z2DiagMap x ≠ H2.zero z2Grp (intTrivMod z2Grp) ∧\n        H2.map z2DiagMap (hyperProj z2DiagMap x) = H2.zero z2Grp z2RegPerm) ∧\n     (∃ x : HyperH1 (GModHom.zero (zeroMod z2Grp) z2SignMod),\n        x ≠ HyperH1.zero (GModHom.zero (zeroMod z2Grp) z2SignMod) ∧\n        hyperProj (GModHom.zero (zeroMod z2Grp) z2SignMod) x =\n          hyperProj (GModHom.zero (zeroMod z2Grp) z2SignMod)\n            (HyperH1.zero (GModHom.zero (zeroMod z2Grp) z2SignMod))))",
+  "solution": {
+    "problem_id": "mo-396141",
+    "handle": "isaiahadams7",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249048",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T03:00:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:15:22Z"
+}

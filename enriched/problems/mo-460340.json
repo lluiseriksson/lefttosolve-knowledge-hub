@@ -1,0 +1,36 @@
+{
+  "id": "mo-460340",
+  "title": "Generalized wreath products of commutative algebras with Hopf algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/460340",
+  "module": "OMAStatements.S_mo_460340",
+  "file": "statements/mo-460340.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-460340.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix $k$ a commutative ring (or, if more convenient, assume it’s a field or even an algebraically closed field of characteristic 0, which is the case I’m mainly interested in). Let $A$ be a unital commutative $k$-algebra, $\\alpha: G \\curvearrowright X$ be an action of a group on a set. Then we may consider the tensor product $A^{\\otimes X}$ of copies of $A$ with labels from $X$ (as $A$ is unital, this possibly infinite tensor product makes sense). Then $G$ acts on $A^{\\otimes X}$ by permuting copies of $A$ via $\\alpha$, whence we may form a crossed product $A^{\\otimes X} \\rtimes G$, known as the generalized wreath product. We observe the following facts:\n\n• $A^{\\otimes X}$ is the representing object of the functor $\\mathcal{AbAlg} \\ni B \\mapsto \\mathcal{AbAlg}(A, B^X) \\in \\mathcal{Set}$ where $\\mathcal{AbAlg}$ is the category of unital commutative $k$-algebras and $B^X$ is the Cartesian product of copies of $B$ labeled with elements of $X$.\n\n• Under this interpretation, it is easy to see that, if a group (more generally a monoid) $G$ acts on $X$, then it induces an action on $A^{\\otimes X}$ via Yoneda lemma.\n\n• $\\mathcal{Set}$ embeds as a full subcategory of $\\mathcal{CoAlg}$, the …",
+  "lean": "theorem main :\n    (∀ (k A C : Type u) [CommRing k] [CommRing A] [Algebra k A]\n        [AddCommGroup C] [Module k C] [Coalgebra k C] [Coalgebra.IsCocomm k C],\n        ∃ (R : Type u) (_ : CommRing R) (_ : Algebra k R)\n          (η : A →ₐ[k] WithConv (C →ₗ[k] R)), RepresentsComm η) ∧\n    (∀ (k A C R H : Type u) [CommRing k] [CommRing A] [Algebra k A]\n        [AddCommGroup C] [Module k C] [Coalgebra k C] [Coalgebra.IsCocomm k C]\n        [CommRing R] [Algebra k R] (η : A →ₐ[k] WithConv (C →ₗ[k] R)),\n        RepresentsComm η →\n        ∀ [Ring H] [Bialgebra k H] [Coalgebra.IsCocomm k H]\n          (MC : LeftModuleCoalgebra k H C),\n          ∃! M : LeftModuleAlgebra k H R,\n            (∀ h a c, M.act h ((η a).ofConv c) = (η a).ofConv (MC.act h c)) ∧\n            IsAssocUnitalSmash M) ∧\n    (∀ (k : Type u) [CommRing k] [Nontrivial k],\n        ∃ (H C A : Type u) (_ : Ring H) (_ : Bialgebra k H)\n          (_ : AddCommGroup C) (_ : Module k C) (_ : Coalgebra k C) (_ : Coalgebra.IsCocomm k C)\n          (MC : LeftModuleCoalgebra k H C)\n          (_ : CommRing A) (_ : Algebra k A),\n          ∀ (R : Type u) [CommRing R] [Algebra k R] (η : A →ₐ[k] WithConv (C →ₗ[k] R)),\n            RepresentsComm η →\n            ¬ ∃ M : LeftModuleAlgebra k H R,\n                ∀ h a c, M.act h ((η a).ofConv c) = (η a).ofConv (MC.act h c)) ∧\n    (∀ (k A C : Type u) [CommRing k] [Ring A] [Algebra k A]\n        [AddCommGroup C] [Module k C] [Coalgebra k C],\n        (∃ (R : Type u) (_ : Ring R) (_ : Algebra k R)\n          (η : A →ₐ[k] WithConv (C →ₗ[k] R)), RepresentsAlg η) ∧\n        (∀ (R H : Type u) [Ring R] [Algebra k R] (η : A →ₐ[k] WithConv (C →ₗ[k] R)),\n          RepresentsAlg η →\n          ∀ [Ring H] [Bialgebra k H] (MC : LeftModuleCoalgebra k H C),\n            ∃! M : LeftModuleAlgebra k H R,\n              (∀ h a c, M.act h ((η a).ofConv c) = (η a).ofConv (MC.act h c)) ∧\n              IsAssocUnitalSmash M))",
+  "solution": {
+    "problem_id": "mo-460340",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252612",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T10:01:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:14:55Z"
+}

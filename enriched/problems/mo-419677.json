@@ -1,0 +1,36 @@
+{
+  "id": "mo-419677",
+  "title": "Homotopy fixed points vs coalgebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/419677",
+  "module": "OMAStatements.S_mo_419677",
+  "file": "statements/mo-419677.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419677.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Referring to the last part of this answer https://mathoverflow.net/a/225403/170683, I would like to understand how in the case of a Galois cover $f\\colon X\\to Y=X/G$ with Galois group $G$ (I guess that means $\\operatorname{Aut}_Y(X)=G$), we have a canonical equivalence $\\operatorname{Sh}(X/G)\\simeq \\operatorname{Sh}(X)^{hG}$ between the category of sheaves on $X/G$ and the category of homotopy fixed points $\\operatorname{Sh}(X)^{hG}$, which for me (and also for the user who gave the answer above) is defined in various equivalent ways, such as the category having objects pairs $(A,\\sigma)$ for $A$ in $\\operatorname{Sh}(X)$ and $\\sigma=\\{\\sigma_g\\colon A\\to g^*A\\}_{g\\in G}$ a family of isomorphism satisfying the cocycle condition $\\sigma_{gh}=h^*\\sigma_g\\sigma_h$, and morphisms the obvious equivariant ones.\n\nNow, the reasoning in the answer seems to be that using the descent for the morphism $f$ we are able to establish an equivalence (via the comonadicity of the adjunction $f^*\\dashv f_*$) of the categories $\\operatorname{Sh}(X/G)\\simeq f^*f_*$-$\\operatorname{coalg}_{\\operatorname{Sh}(X)}$, and that I know. But now how explicitly we find the homotopy fixed point structure starting …",
+  "lean": "theorem main :\n    (∀ {C D : Cat} {G : GroupData} {adj : Adjunction C D} {act : GAction C G}\n        (gd : GaloisDeckData adj act) (X : Coalg adj),\n      C.comp (act.actOne X.obj).hom (coalgToCocycle gd X G.one) = C.id X.obj ∧\n      (∀ g h : G.Carrier,\n        C.comp (act.actMul g h X.obj).hom (coalgToCocycle gd X (G.mul g h)) =\n        C.comp ((act.act h).map (coalgToCocycle gd X g)) (coalgToCocycle gd X h)) ∧\n      (∀ g : G.Carrier,\n        C.comp (nikioInv gd X g) (coalgToCocycle gd X g) = C.id X.obj ∧\n        C.comp (coalgToCocycle gd X g) (nikioInv gd X g) = C.id ((act.act g).obj X.obj))) ∧\n    (∀ {C D : Cat} {G : GroupData} {adj : Adjunction C D} {act : GAction C G}\n        (bc : GaloisBaseChangeData adj act),\n      ∃ eObj : Coalg adj ≃ HFP act,\n        (∀ X : Coalg adj, (eObj X).obj = X.obj ∧\n          ∀ g : G.Carrier, HEq ((eObj X).cocycle g) (coalgToCocycle bc.deck X g)) ∧\n        (∀ Y : HFP act, (eObj.symm Y).obj = Y.obj ∧\n          HEq (eObj.symm Y).coact (bc.tuple Y.cocycle)) ∧\n        (∀ X₁ X₂ : Coalg adj,\n          ∃ eHom : CoalgHom X₁ X₂ ≃ HFPHom (eObj X₁) (eObj X₂),\n            ∀ f : CoalgHom X₁ X₂, HEq (eHom f).hom f.hom)) ∧\n    ((∃ bc : GaloisBaseChangeData covAdj covGAction, bc.deck = covDeckData) ∧\n      (∃ D : Coalg covAdj → (Unit → Type),\n        (∀ B : Unit → Type, Nonempty (Iso (discSh Unit) (D (comparisonCoalg covAdj B)) B)) ∧\n        (∀ X : Coalg covAdj, Nonempty (CoalgIso (comparisonCoalg covAdj (D X)) X))) ∧\n      ((¬ HEq (covTwistedHFP.cocycle true) ((discSh Bool).id covTwistedHFP.obj)) ∧\n        ∃ X : Coalg covAdj, X.obj = covTwistedHFP.obj ∧\n          ∀ g : Bool, HEq (coalgToCocycle covDeckData X g) (covTwistedHFP.cocycle g))) ∧\n    ((¬ ∃ bc : GaloisBaseChangeData ramAdj ramGAction, bc.deck = ramDeckData) ∧\n      (∀ (X : Coalg ramAdj) (H : HFP ramGAction),\n        H.obj = X.obj →\n        (∀ g : Bool, HEq (H.cocycle g) (coalgToCocycle ramDeckData X g)) →\n        ¬ Nonempty (HFPIso H ramTwistedHFP)))",
+  "solution": {
+    "problem_id": "mo-419677",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252684",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T10:06:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:15:44Z"
+}

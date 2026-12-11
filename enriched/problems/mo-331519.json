@@ -1,0 +1,36 @@
+{
+  "id": "mo-331519",
+  "title": "Turn a coalgebra to an algebra by passing to right adjoint",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/331519",
+  "module": "OMAStatements.S_mo_331519",
+  "file": "statements/mo-331519.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-331519.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have a coalgebra $\\mathcal{C}$ in the $\\infty$-category of presentable stable $\\infty$-categories (with continuous functors). If the structure functors for $\\mathcal{C}$ all have continuous right adjoints, then passing to right adjoints I get an algebra structure on $\\mathcal{C}$. However, in the general situation, I only have a full stable subcategory $\\mathcal{D}$ of $\\mathcal{C}$ such that the right adjoints preserve $\\mathcal{D}$, i.e. they induce $\\mathcal{D}\\otimes \\mathcal{D}\\rightarrow\\mathcal{D}$, and restricting to $\\mathcal{D}$ they are continuous. Note that $\\mathcal{D}$ is not necessarily a sub-coalgebra of $\\mathcal{C}$.\n\nIs there a clean way to show that in the above situation, $\\mathcal{D}$ naturally induces an algebra structure? All I can say is that all the homotopical data needed are contained in the coalgebra structure of $\\mathcal{C}$, but this seems not so clean.",
+  "lean": "theorem main :\n    (∀ (K : MonoidalTwoCat)\n      (IsContinuous : ∀ {A B : K.Obj}, K.Hom A B → Prop)\n      (C D : K.Obj)\n      (coalg : PseudoCoalgebra K C)\n      (m : K.Hom (K.tensObj C C) C)\n      (u : K.Hom K.tensUnit C)\n      (_adjΔ : Adjunction K coalg.Δ m)\n      (_adjε : Adjunction K coalg.ε u)\n      (ι : K.Hom D C)\n      (_ff : FullyFaithfulData K ι)\n      (mD : K.Hom (K.tensObj D D) D)\n      (uD : K.Hom K.tensUnit D)\n      (pm : TwoIso K (K.comp1 ι mD) (K.comp1 m (K.tensHom ι ι)))\n      (pu : TwoIso K (K.comp1 ι uD) u),\n      ∃ (algC : PseudoAlgebra K C) (algD : PseudoAlgebra K D),\n        algC.m = m ∧ algC.u = u ∧\n        algD.m = mD ∧ algD.u = uD ∧\n        (∃ (hCm : algC.m = m) (hCu : algC.u = u)\n           (hDm : algD.m = mD) (hDu : algD.u = uD),\n          IsStrongAlgMorphism K algD algC ι (hDm ▸ hCm ▸ pm) (hDu ▸ hCu ▸ pu)) ∧\n        (∀ (algD' : PseudoAlgebra K D)\n           (hCm : algC.m = m) (hCu : algC.u = u)\n           (hDm : algD.m = mD) (hDu : algD.u = uD)\n           (hDm' : algD'.m = mD) (hDu' : algD'.u = uD),\n          IsStrongAlgMorphism K algD' algC ι (hDm' ▸ hCm ▸ pm) (hDu' ▸ hCu ▸ pu) →\n          (hDm ▸ algD.assoc.hom : K.TwoHom _ _) = (hDm' ▸ algD'.assoc.hom) ∧\n          (hDm ▸ hDu ▸ algD.unitL.hom : K.TwoHom _ _) = (hDm' ▸ hDu' ▸ algD'.unitL.hom) ∧\n          (hDm ▸ hDu ▸ algD.unitR.hom : K.TwoHom _ _) = (hDm' ▸ hDu' ▸ algD'.unitR.hom)) ∧\n        ((IsContinuous mD ∧ IsContinuous uD) →\n          IsContinuous algD.m ∧ IsContinuous algD.u)) ∧\n    (∃ (K : MonoidalTwoCat)\n      (IsContinuous : ∀ {A B : K.Obj}, K.Hom A B → Prop)\n      (C D : K.Obj)\n      (coalg : PseudoCoalgebra K C)\n      (m : K.Hom (K.tensObj C C) C)\n      (u : K.Hom K.tensUnit C)\n      (_adjΔ : Adjunction K coalg.Δ m)\n      (_adjε : Adjunction K coalg.ε u)\n      (ι : K.Hom D C)\n      (_ff : FullyFaithfulData K ι)\n      (mD : K.Hom (K.tensObj D D) D)\n      (uD : K.Hom K.tensUnit D)\n      (_pm : TwoIso K (K.comp1 ι mD) (K.comp1 m (K.tensHom ι ι)))\n      (_pu : TwoIso K (K.comp1 ι uD) u),\n      ¬ IsContinuous m ∧\n      ¬ IsSubCoalgebra K coalg ι ∧\n      IsContinuous mD ∧\n      IsContinuous uD)",
+  "solution": {
+    "problem_id": "mo-331519",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252614",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T10:01:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:14:57Z"
+}

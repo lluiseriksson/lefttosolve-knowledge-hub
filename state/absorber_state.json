@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 652,
-  "last_cycle_utc": "2026-12-11T10:04:10Z",
-  "last_total_solved": 58438,
+  "cycles_run": 653,
+  "last_cycle_utc": "2026-12-11T10:16:25Z",
+  "last_total_solved": 58451,
   "last_by_outcome": {
     "open": 3093,
-    "pending": 20827,
+    "pending": 20835,
     "misstated": 1927,
     "known": 8654,
     "warmup": 82,
-    "step": 23855
+    "step": 23860
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -578,6 +578,7 @@
     "BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H2.R2.H3",
     "BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H3.R1.H1.R1.H1",
     "BealConjecture.beal_conjecture.R2.H3.R1.H2.R1.H4",
+    "BealConjecture.beal_conjecture.R2.H3.R1.H2.R2.H1.R1.H2",
     "BealConjecture.beal_conjecture.R2.H3.R1.H3.R1.H1.R1.H1",
     "BealConjecture.beal_conjecture.R2.H3.R1.H3.R1.H4",
     "BealConjecture.beal_conjecture.R3.H1.R1.H1",
@@ -5991,6 +5992,9 @@
     "Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R2.H2",
     "Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R2.H3",
     "Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H1.R3.H1",
+    "Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R2.H1",
+    "Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R2.H2",
+    "Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R2.H3",
     "Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R3.H1",
     "Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R3.H2",
     "Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R3.H3",
@@ -25877,6 +25881,7 @@
     "mo-199925",
     "mo-199981",
     "mo-199986",
+    "mo-200042",
     "mo-200132",
     "mo-200141",
     "mo-200149",
@@ -29057,6 +29062,7 @@
     "mo-275803",
     "mo-275808",
     "mo-275818",
+    "mo-275856",
     "mo-275858",
     "mo-275874",
     "mo-275900",
@@ -30620,6 +30626,7 @@
     "mo-310304",
     "mo-310443",
     "mo-310471",
+    "mo-310493",
     "mo-310532",
     "mo-310557",
     "mo-310570",
@@ -30963,6 +30970,7 @@
     "mo-317062",
     "mo-317134",
     "mo-317137",
+    "mo-317153",
     "mo-317189",
     "mo-317210",
     "mo-317221",
@@ -31235,6 +31243,7 @@
     "mo-323797",
     "mo-323878",
     "mo-323880",
+    "mo-323887",
     "mo-323897",
     "mo-323927",
     "mo-323928",
@@ -31568,6 +31577,7 @@
     "mo-3315",
     "mo-331509",
     "mo-331510",
+    "mo-331519",
     "mo-331522",
     "mo-331531",
     "mo-331548",
@@ -35754,6 +35764,7 @@
     "mo-419667",
     "mo-419671",
     "mo-419675",
+    "mo-419677",
     "mo-419680",
     "mo-419683",
     "mo-419698",
@@ -37683,6 +37694,7 @@
     "mo-460281",
     "mo-460310",
     "mo-460312",
+    "mo-460340",
     "mo-460424",
     "mo-460433",
     "mo-460442",
@@ -58347,6 +58359,7 @@
     "opg-non-edges-vs-feedback-edge-sets-in-digraphs.R3.H2",
     "opg-non-edges-vs-feedback-edge-sets-in-digraphs.R3.H3",
     "opg-number-of-cliques-in-minor-closed-classes",
+    "opg-obstacle-number-of-planar-graphs.R1.H1",
     "opg-odd-cycle-transversal-in-triangle-free-graphs.R1.H1",
     "opg-odd-cycle-transversal-in-triangle-free-graphs.R2.H1",
     "opg-odd-cycle-transversal-in-triangle-free-graphs.R3.H1",
@@ -58895,21 +58908,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R2.H3"
   ],
   "cycle_history": [
-    {
-      "cycle": 553,
-      "utc": "2026-12-09T22:37:30Z",
-      "total_solved": 53336,
-      "new_absorbed": 7,
-      "enriched_now": 22,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 18136,
-        "misstated": 1927,
-        "known": 8635,
-        "warmup": 82,
-        "step": 21463
-      }
-    },
     {
       "cycle": 554,
       "utc": "2026-12-09T22:49:43Z",
@@ -60393,6 +60391,21 @@
         "known": 8654,
         "warmup": 82,
         "step": 23855
+      }
+    },
+    {
+      "cycle": 653,
+      "utc": "2026-12-11T10:16:25Z",
+      "total_solved": 58451,
+      "new_absorbed": 13,
+      "enriched_now": 28,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 20835,
+        "misstated": 1927,
+        "known": 8654,
+        "warmup": 82,
+        "step": 23860
       }
     }
   ]

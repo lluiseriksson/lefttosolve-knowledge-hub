@@ -1,0 +1,37 @@
+{
+  "id": "mo-323887",
+  "title": "Generalization of a theorem of Øystein Ore in group theory: the infinite case",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/323887",
+  "module": "OMAStatements.S_mo_323887",
+  "file": "statements/mo-323887.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323887.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This post is the infinite version of this one, and is motivated by an exchange with Carmela Musella and Maria De Falco. We are interested in relative versions of the following Ore's theorem and corollary. For a reference, see Section 1.2 in Schmidt's book Subgroup lattices of groups. \n\nTheorem: A group $G$ is locally cyclic iff its subgroup lattice $L(G)$ is distributive. \n\nCorollary: A group $G$ is cyclic iff $L(G)$ is distributive and satisfies one of the following properties: \n\n• maximal condition, \n\n• for any subgroup $K \\neq 1$, the interval $[K,G]$ is finite,\n\n• for any subgroup $K \\neq 1$, the index $|G:K|$ is finite,\n\n• for any $K,K' \\in L(G)$, $|G:K| = |G:K'|$ $\\Leftrightarrow$ $K=K'$.\n\nLet $G$ be a group and $H$ a subgroup.\n\nDefinitions: the group $G$ is called $H$-cyclic if there is $g \\in G$ such that $\\langle H,g \\rangle = G$.\n\nIt is called locally $H$-cyclic if for any finite subset $S \\subset G$, the subgroup $\\langle H \\cup S \\rangle$ is $H$-cyclic. \n\nRemark: the group $G$ is $H$-cyclic iff the hypergroup $G/H$ is singly generated, as $\\langle H,g \\rangle = \\langle Hg \\rangle$.\n\nAssume that the interval $[H,G] \\subseteq L(G)$ is distributive.\n\nQuestion 1: Is $G$ …",
+  "lean": "theorem main : ∀ (G : Type) [Group G] (H : Subgroup G),\n    (∀ A B C : Subgroup G, H ≤ A → H ≤ B → H ≤ C → A ⊓ (B ⊔ C) = A ⊓ B ⊔ A ⊓ C) →\n    (∀ K : Subgroup G, H < K → K.FiniteIndex) →\n    ∃ g : G, H ⊔ Subgroup.zpowers g = ⊤",
+  "solution": {
+    "problem_id": "mo-323887",
+    "handle": "s66lem",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177772#proofs/mo-323887.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T10:02:50.053465+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:14:46Z"
+}

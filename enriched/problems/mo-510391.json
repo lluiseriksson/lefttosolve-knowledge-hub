@@ -1,0 +1,37 @@
+{
+  "id": "mo-510391",
+  "title": "Optimal subway network (toy model)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/510391",
+  "module": "OMAStatements.S_mo_510391",
+  "file": "statements/mo-510391.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-510391.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Imagine that you are designing a subway network -- a connected network consisting of one or more straight or non-straight Lines -- with the constraint that the total length is a given $L$.\n\nSuppose the objective is to choose the network that minimizes the expected distance from\na random, standard bivariate Normal, starting point to the closest point on the network. What is the optimal network?\n\nEarlier simulations and heuristics (see arXiv:1902.08786 The optimal geometry of transportation networks) suggest the following CONJECTURES about (approximate) optimal networks.\n\n• For very small $L$: a single short Line of length $L$ centered at the origin.\n\n• $L$ in [1,3]: an arc of a non-centered circle.\n\n• $L$ in [6,9]: an $S$ shape with a straight line backbone.\n\n• For very large $L$: a spiral curve, with the distance between successive rings being density-dependent.\n\n• For each $L$, the optimal network is a single Line rather than multiple Lines, such as a tree.\n\nWith help from AI it would now be much easier to repeat and extend the simulation study.\n\nProblem: How much of this can be proved rigorously?\n\nAny references to similar work?",
+  "lean": "theorem main :\n    ∃ L₀ : ℝ, 0 < L₀ ∧ ∀ L : ℝ, 0 < L → L < L₀ →\n      ∀ N : Set Plane, IsCompact N → IsConnected N →\n        Measure.hausdorffMeasure 1 N ≤ ENNReal.ofReal L →\n          cost (centeredSegment L) ≤ cost N",
+  "solution": {
+    "problem_id": "mo-510391",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249162",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T03:08:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:15:03Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-463592",
+  "title": "Cohomology of equivariant toric vector bundles using Klyachko's filtration",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/463592",
+  "module": "OMAStatements.S_mo_463592",
+  "file": "statements/mo-463592.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463592.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand Klyachko's following description of the cohomology groups of locally free (hopefully more generally of reflexive) sheaves on toric varieties.\n\nWhereas detailed literature regarding the constructiob of Klychko's filtration is available (e.g. Perling) I was not able to find references discussing the part on cohomology. I have the following questions:\n\n• Is anyone aware of references that discuss and prove the part on cohomology?\n\n• Does theorem 3.1 also work for reflexive sheaves?\n\n• Consider $X=\\mathbb{P}^n$ and the cotagnet bundle $\\Omega_{\\mathbb{P}^n}$. For this case, we know that the filtrations are given by\n\nIn particular, consider $n=2$ and the complete fan with rays $\\rho_0 =(1,0), \\rho_1 = (0,1), \\rho_2 =(-1,-1)$ with the maximal cones $\\sigma_0 =Cone(\\rho_0,\\rho_1), \\sigma_1 =Cone(\\rho_1,\\rho_2), \\sigma_2 =Cone(\\rho_2,\\rho_0)$. How do we compute the space $E_{\\sigma}(\\chi)$ and the complex $C^{*}(E,\\chi)$ for a given cone $\\sigma$ and a given character $\\chi$?",
+  "lean": "theorem main :\n    (∀ (F : Fin 3 → Int → Vec2 → Prop),\n      IsDecreasingSubgroupFilt (0, 0) add2 (fun x => (-x.1, -x.2)) F →\n      ∀ (chi : Vec2) (c : Vec2 × Vec2 × Vec2),\n        inC0 F chi c →\n        inC1 F chi (d0 sub2 c) ∧ d1 add2 (d0 sub2 c) = (0, 0)) ∧\n    (IsDecreasingSubgroupFilt (0, 0) add2 (fun x => (-x.1, -x.2)) omegaFilt ∧\n      (∀ (k : Fin 3) (v : Vec2), coneSpace omegaFilt k (0, 0) v → v = (0, 0)) ∧\n      (∀ w : Vec2, ∃ y : Vec2 × Vec2 × Vec2, inC1 omegaFilt (0, 0) y ∧ d1 add2 y = w) ∧\n      (∀ t : Int, inC1 omegaFilt (0, 0) (omegaH1Gen t) ∧ d1 add2 (omegaH1Gen t) = (0, 0)) ∧\n      (∀ y : Vec2 × Vec2 × Vec2,\n        inC1 omegaFilt (0, 0) y → d1 add2 y = (0, 0) → ∃ t : Int, y = omegaH1Gen t) ∧\n      (∀ t1 t2 : Int, omegaH1Gen t1 = omegaH1Gen t2 → t1 = t2) ∧\n      (¬ ∃ c : Vec2 × Vec2 × Vec2, inC0 omegaFilt (0, 0) c ∧ d0 sub2 c = omegaH1Gen 1) ∧\n      (∀ chi : Vec2, chi ≠ (0, 0) →\n        (∀ c : Vec2 × Vec2 × Vec2,\n          inC0 omegaFilt chi c → d0 sub2 c = ((0, 0), (0, 0), (0, 0)) →\n          c = ((0, 0), (0, 0), (0, 0))) ∧\n        (∀ y : Vec2 × Vec2 × Vec2,\n          inC1 omegaFilt chi y → d1 add2 y = (0, 0) →\n          ∃ c : Vec2 × Vec2 × Vec2, inC0 omegaFilt chi c ∧ d0 sub2 c = y) ∧\n        (∀ w : Vec2, ∃ y : Vec2 × Vec2 × Vec2, inC1 omegaFilt chi y ∧ d1 add2 y = w))) ∧\n    (IsDecreasingSubgroupFilt (0 : Int) (· + ·) (- ·) structFilt ∧\n      inC0 structFilt (0, 0) (1, 1, 1) ∧\n      d0 (· - ·) (1, 1, 1) = (0, 0, 0) ∧\n      (∀ y : Int × Int × Int,\n        inC1 structFilt (0, 0) y → d1 (· + ·) y = 0 →\n        ∃ c : Int × Int × Int, inC0 structFilt (0, 0) c ∧ d0 (· - ·) c = y) ∧\n      (∀ w : Int, ∃ y : Int × Int × Int, inC1 structFilt (0, 0) y ∧ d1 (· + ·) y = w) ∧\n      IsDecreasingSubgroupFilt (0 : Int) (· + ·) (- ·) canonFilt ∧\n      (∀ c : Int × Int × Int, inC0 canonFilt (0, 0) c → c = (0, 0, 0)) ∧\n      (∀ y : Int × Int × Int, inC1 canonFilt (0, 0) y → y = (0, 0, 0)) ∧\n      (¬ ∃ y : Int × Int × Int, inC1 canonFilt (0, 0) y ∧ d1 (· + ·) y = 1))",
+  "solution": {
+    "problem_id": "mo-463592",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249069",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T03:00:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:15:25Z"
+}

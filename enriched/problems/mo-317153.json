@@ -1,0 +1,37 @@
+{
+  "id": "mo-317153",
+  "title": "Do we have criteria of strict localization of a Grothendieck category?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/317153",
+  "module": "OMAStatements.S_mo_317153",
+  "file": "statements/mo-317153.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-317153.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{C}$ be an abelian category and $\\mathcal{S}$ be a full subcategory of $\\mathcal{C}$. We call $\\mathcal{S}$ a Serre subcategory of $\\mathcal{C}$ if $\\mathcal{S}$ is closed under forming subobjects, quotients, and extensions. For a Serre subcategory $\\mathcal{S}$ we could form the quotien category $\\mathcal{C}/\\mathcal{S}$ and have the quotient functor $p: \\mathcal{C}\\to \\mathcal{C}/\\mathcal{S}$, which is obviously exact.\n\nWe call $\\mathcal{S}$ a localizing Serre subcategory of $\\mathcal{C}$ if the quotient functor $p: \\mathcal{C}\\to \\mathcal{C}/\\mathcal{S}$ has a right adjoint: $s: \\mathcal{C}/\\mathcal{S}\\to \\mathcal{C}$. In this case we could prove that $ps$ is isomorphic to the identity functor. In particular $s: \\mathcal{C}/\\mathcal{S}\\to \\mathcal{C}$ is an embedding hence $\\mathcal{C}/\\mathcal{S}$ is equivalent to a full subcategory $\\mathcal{L}$ of $\\mathcal{C}$. Actually $\\mathcal{L}$ is the right orthogonal complement of $\\mathcal{S}$. \n\nSimilarly we call a full subcategory $\\mathcal{L}$ of an abelian category $\\mathcal{C}$ a strict localization if the inclusion functor $i: \\mathcal{L}\\to \\mathcal{C}$ has an exact left adjoint $a: \\mathcal{C}\\to \\mathcal{L}$. …",
+  "lean": "theorem main :\n    ∀ (C : Type u) [Category.{v} C] [Abelian C]\n      (L : ObjectProperty C) [L.IsClosedUnderIsomorphisms]\n      (a : C ⥤ L.FullSubcategory) (adj : a ⊣ L.ι),\n      let S := ReflectorKernel L a\n      ((∀ {X Y : C} (f : X ⟶ Y), PreservesLimit (parallelPair f 0) (a ⋙ L.ι)) ↔\n        (IsSerreSubcategory S ∧\n          (∀ X : C, S (kernel (adj.unit.app X))) ∧\n          (∀ Y : C, L Y ↔ IsSClosed S Y))) ∧\n      ((∀ {X Y : C} (f : X ⟶ Y), PreservesLimit (parallelPair f 0) (a ⋙ L.ι)) ↔\n        ((∀ {A B : C} (f : A ⟶ B), Mono f → S B → S A) ∧\n          (∀ X : C, S (kernel (adj.unit.app X))) ∧\n          (∀ Y : C, L Y → ∀ {E X : C} (u : Y ⟶ E) (p : E ⟶ X),\n            Mono u → Epi p → IsKernelOf u p → S X → Nonempty (SplitMono u)))) ∧\n      ((∀ {X Y : C} (f : X ⟶ Y), PreservesLimit (parallelPair f 0) (a ⋙ L.ι)) →\n        ∀ Y : C, L Y ↔\n          ∀ {A B : C} (f : A ⟶ B), S (kernel f) → S (cokernel f) →\n            Function.Bijective (fun g : B ⟶ Y => f ≫ g))",
+  "solution": {
+    "problem_id": "mo-317153",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252611",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T10:01:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:14:52Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-500733",
+  "title": "A linear algebra characterisation of the global dimension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/500733",
+  "module": "OMAStatements.S_mo_500733",
+  "file": "statements/mo-500733.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-500733.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A=KQ/I$ be a finite dimensional quiver algebra with admissible ideal $I$ and connected $Q$ and assume that $A$ has finite global dimension. Let $C$ denote the Cartan matrix of $A$, which has columns equal to the dimension vectors of the indecomposable projective $A$-modules.\n\nWhen $A$ is a linear Nakayama algebra, then the projective dimension of the $i$-th simple module is given by the unique (since $C$ is invertible) number $n$ such that the $i$-th standard basis vector is a non-trivial linear combination of $n$ of the columns of $C$.\nThe global dimension is then the maximum of the projective dimensions of the simple modules. Thus it can be calculated directly via linear algebra from the Cartan matrix.\n\nQuestion: For which other classes of algebras of finite global dimension does such a (or a more general) linear algebra characterisation of the global dimension work?",
+  "lean": "theorem main :\n    -- Part 1: General Euler-Cartan formula and two positive linear-algebra characterisations\n    (∀ (K : FieldData) (m : Nat) (A : BasicAlg K m) (Cinv : Fin m -> Fin m -> Int),\n      IsIntMatInv m (cartan A) Cinv ->\n      ∀ (i : Fin m) (d : Nat) (R : MinProjRes A i d),\n        -- (1a) Euler-Cartan identity\n        (∀ j : Fin m,\n          Cinv j i = zSum (d + 1) (fun r =>\n            altSign r.val * Int.ofNat (projMult (R.rk r) (R.idx r) j))) ∧\n        -- (1b) Class I: thin-disjoint resolutions satisfy pd(S_i) = colSupport(C^{-1}, i) - 1\n        (IsThinDisjoint R ->\n          (∀ j : Fin m, Cinv j i = -1 ∨ Cinv j i = 0 ∨ Cinv j i = 1) ∧\n          d + 1 = colSupport m Cinv i) ∧\n        -- (1c) Class II: linearly-resolved graded algebras satisfy\n        --      pd(S_i) = max { w(j) - w(i) | (C^{-1})_{j,i} != 0 }\n        (∀ w : Fin m -> Nat, IsLinearlyResolved w R ->\n          (∀ j : Fin m, Cinv j i ≠ 0 -> w i ≤ w j ∧ w j - w i ≤ d) ∧\n          (∃ j : Fin m, Cinv j i ≠ 0 ∧ w j - w i = d))) ∧\n    -- Part 2: Complete linear Nakayama algebra theorem\n    (∀ (K : FieldData) (m : Nat) (hm : 0 < m) (ks : KupischSeries m),\n      ∃ (A : BasicAlg K m) (Cinv : Fin m -> Fin m -> Int) (g : Nat),\n        IsConnected A ∧\n        cartan A = nakayamaCartan ks ∧\n        IsIntMatInv m (cartan A) Cinv ∧\n        (∀ i : Fin m, ∃ R : MinProjRes A i (colSupport m Cinv i - 1), IsThinDisjoint R) ∧\n        HasGlobalDim A g ∧\n        (∀ i : Fin m, colSupport m Cinv i - 1 ≤ g) ∧\n        (∃ i : Fin m, colSupport m Cinv i - 1 = g)) ∧\n    -- Part 3: Impossibility of any Cartan-matrix-only formula on all connected finite-gldim algebras\n    (∀ (K : FieldData),\n      ∃ (A1 A2 : BasicAlg K 3) (Cinv : Fin 3 -> Fin 3 -> Int),\n        IsConnected A1 ∧ IsConnected A2 ∧\n        cartan A1 = cartan A2 ∧\n        IsIntMatInv 3 (cartan A1) Cinv ∧\n        HasGlobalDim A1 1 ∧\n        HasGlobalDim A2 2 ∧\n        (¬ HasGlobalDim A2 0 ∧ ¬ HasGlobalDim A2 1) ∧\n        (¬ ∃ f : (Fin 3 -> Fin 3 -> Int) -> Nat,\n          ∀ (A : BasicAlg K 3) (g : Nat),\n            IsConnected A -> HasGlobalDim A g -> f (cartan A) = g)) ∧\n    -- Part 4: Strict separation (fork quiver: Class I fails, Class II succeeds) and\n    --         non-trivial Nakayama witness (K A_4 / rad^2 with gldim = 3)\n    (∀ (K : FieldData),\n      (∃ (A : BasicAlg K 3) (Cinv : Fin 3 -> Fin 3 -> Int) (w : Fin 3 -> Nat),\n        IsConnected A ∧\n        IsIntMatInv 3 (cartan A) Cinv ∧\n        HasGlobalDim A 1 ∧\n        (∃ R : MinProjRes A ⟨0, Nat.zero_lt_succ 2⟩ 1, IsLinearlyResolved w R) ∧\n        colSupport 3 Cinv ⟨0, Nat.zero_lt_succ 2⟩ - 1 = 2 ∧\n        (∀ j : Fin 3, Cinv j ⟨0, Nat.zero_lt_succ 2⟩ ≠ 0 -> w j - w ⟨0, Nat.zero_lt_succ 2⟩ ≤ 1) ∧\n        (∃ j : Fin 3, Cinv j ⟨0, Nat.zero_lt_succ 2⟩ ≠ 0 ∧ w j - w ⟨0, Nat.zero_lt_succ 2⟩ = 1)) ∧\n      (∃ (ks : KupischSeries 4) (A : BasicAlg K 4) (Cinv : Fin 4 -> Fin 4 -> Int),\n        IsConnected A ∧\n        cartan A = nakayamaCartan ks ∧\n        IsIntMatInv 4 (cartan A) Cinv ∧\n      ",
+  "solution": {
+    "problem_id": "mo-500733",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249038",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T03:00:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:15:15Z"
+}

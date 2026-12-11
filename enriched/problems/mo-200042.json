@@ -1,0 +1,37 @@
+{
+  "id": "mo-200042",
+  "title": "Recollement of multiple $t$-structures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/200042",
+  "module": "OMAStatements.S_mo_200042",
+  "file": "statements/mo-200042.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-200042.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a recollement\n$$\n\\mathbf{D}^0 \\underset{\\underset{i_R}\\leftarrow}{\\overset{\\overset{i_L}\\leftarrow}\\to} \\mathbf{D} \\underset{\\underset{q_R}\\leftarrow}{\\overset{\\overset{q_L}\\leftarrow}\\to} \\mathbf{D}^1\n$$\nthe machinery exposed in BBD's Faisceaux Pervers (Astérisque 100), and in a more modern language in\n\n Banagl, Markus. Topological invariants of stratified spaces. Springer Science & Business Media, 2007.\n\nprovides one with a $t$-structure on $\\mathbf D$ obtained by \"gluing par recollement\" a $t$-structure $(\\mathcal{D}_\\ge^0, \\mathcal{D}_<^0)$ on $\\mathbf D^0$ and a $t$-structure $(\\mathcal{D}_\\ge^1, \\mathcal{D}_<^1)$ on $\\mathbf D^1$.\n\nEdit: Apparently this construction deserves a more detailed explanation. When you have a t-structure $\\mathcal{D}^i_{\\ge}$ (identified with its left aisle) on $\\mathbf{D}^i$ you can define the gluing \n$$\n(\\mathcal{D}^0_\\ge\\wr\\mathcal{D}_\\ge^1, \\mathcal{D}^0_<\\wr\\mathcal{D}_<^1)\n$$\nexploiting the functors $(i_L\\dashv i\\dashv i_R), (q_L\\dashv q\\dashv q_R)$: define\n$$\\begin{gather}\n\\{ X\\in\\mathbf{D}\\mid qX\\in \\mathcal{D}_\\ge^1, \\; i_L X \\in\\mathcal{D}_\\ge^0\\}\\\\\n\\{ Y\\in\\mathbf{D}\\mid qY \\in\\mathcal{D}_<^1,\\; i_R Y \\in\\mathcal{D}_<^0 …",
+  "lean": "theorem main :\n    (∀ {D0 D D1 : TriangulatedCat.{u}} (r : Recollement D0 D D1)\n        (t0 : TStructure D0) (t1 : TStructure D1),\n      ∃ t : TStructure D,\n        (∀ X, t.aisleL X ↔ gluedL r t0 t1 X) ∧\n        (∀ Y, t.aisleR Y ↔ gluedR r t0 t1 Y)) ∧\n    (∀ {D0 D1 D2 D01 D12 D : TriangulatedCat.{u}}\n        (c3 : Compatible3Recollement D0 D1 D2 D01 D12 D)\n        (t0 : TStructure D0) (t1 : TStructure D1) (t2 : TStructure D2),\n      ∃ (t01 : TStructure D01) (t12 : TStructure D12) (tL tR : TStructure D),\n        (∀ X, t01.aisleL X ↔ gluedL c3.r01 t0 t1 X) ∧\n        (∀ Y, t01.aisleR Y ↔ gluedR c3.r01 t0 t1 Y) ∧\n        (∀ X, t12.aisleL X ↔ gluedL c3.r12 t1 t2 X) ∧\n        (∀ Y, t12.aisleR Y ↔ gluedR c3.r12 t1 t2 Y) ∧\n        (∀ X, tL.aisleL X ↔ gluedL c3.r01_2 t01 t2 X) ∧\n        (∀ Y, tL.aisleR Y ↔ gluedR c3.r01_2 t01 t2 Y) ∧\n        (∀ X, tR.aisleL X ↔ gluedL c3.r0_12 t0 t12 X) ∧\n        (∀ Y, tR.aisleR Y ↔ gluedR c3.r0_12 t0 t12 Y) ∧\n        (∀ X, tL.aisleL X ↔ tR.aisleL X) ∧\n        (∀ Y, tL.aisleR Y ↔ tR.aisleR Y) ∧\n        (∀ X, tL.aisleL X ↔\n          t0.aisleL (c3.r0_12.iL.obj X) ∧\n          t1.aisleL (c3.r12.iL.obj (c3.r0_12.q.obj X)) ∧\n          t2.aisleL (c3.r01_2.q.obj X)) ∧\n        (∀ Y, tL.aisleR Y ↔\n          t0.aisleR (c3.r0_12.iR.obj Y) ∧\n          t1.aisleR (c3.r12.iR.obj (c3.r0_12.q.obj Y)) ∧\n          t2.aisleR (c3.r01_2.q.obj Y))) ∧\n    (∀ (n : Nat) {D : TriangulatedCat.{u}} (ir : IteratedRecollement.{u} n D)\n        (ts : ∀ k : Fin (n + 1), TStructure (ir.stratum k)),\n      ∃ t : TStructure D,\n        (∀ X, t.aisleL X ↔ ∀ k : Fin (n + 1), (ts k).aisleL ((ir.projL k).obj X)) ∧\n        (∀ Y, t.aisleR Y ↔ ∀ k : Fin (n + 1), (ts k).aisleR ((ir.projR k).obj Y))) ∧\n    (∃ (K : TriangulatedCat.{1}) (P01 P12 P : TriangulatedCat.{1}),\n      K.Obj = CochainComplex ∧\n      (∃ X : K.Obj, K.id X ≠ K.zero X X) ∧\n      Nonempty (Compatible3Recollement K K K P01 P12 P))",
+  "solution": {
+    "problem_id": "mo-200042",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252606",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T10:01:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:15:47Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-90731",
+  "title": "Commutator Baker-Campbell-Hausdorff formula",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/90731",
+  "module": "OMAStatements.S_mo_90731",
+  "file": "statements/mo-90731.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-90731.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the Baker-Campbell-Hausdorff formula $\\Phi(X,Y)\\in\\mathbb{Q}\\langle\\!\\langle X,Y\\rangle\\!\\rangle$ in non-commutative variables. Define $X*Y:=\\Phi(X,Y)$ and $[X,Y]=(-X)*(-Y)*X*Y$, and then (as usual) define for any vector\n\n$\\mathbf{e}=(e_1,\\ldots,e_r)\\in\\mathbb{N}^r$ the repeated commutator\n\n$$[X,Y]_{\\mathbf{e}}:=[X,\\underbrace{Y,\\ldots,Y}_{e_1},\\underbrace{X,\\ldots,X}_{e_2},\\ldots]$$\n (here $[X_1,\\ldots,X_r]$ is defined as $[[X_1,\\ldots,X_{r-1}],X_r]$).\n\nI think that there is an analogous of the BCH formula which $XY-YX$ in terms of the commutators $[X,Y]_\\mathbf{e}$. That is, if for $\\mathbf{e}=(e_1,\\ldots,e_r)$ we define $\\langle\\mathbf{e}\\rangle=e_1+\\ldots+e_r$ then there exist rational numbers $t_\\mathbf{e}$ for all $\\mathbf{e}\\in\\mathbb{N}^r$ and for all $r$ such that if we put $v_n(X,Y)=\\sum_{<\\mathbf{e}>=n}t_\\mathbf{e}[X,Y]_\\mathbf{e}$\nthen\n\n$$XY-YX=\\sum_{n\\in\\mathbb{N}}v_n(X,Y)$$.\n\nI would appreciate any reference about this.",
+  "lean": "theorem main :\n    ∃ t : List Nat → Rat,\n      (∀ n : Nat, (posComps n).Nodup ∧\n        (∀ e : List Nat, e ∈ posComps n ↔ (e ≠ [] ∧ compWeight e = n ∧ ∀ k ∈ e, 1 ≤ k)) ∧\n        (∀ e ∈ posComps n, HasOrderGe (n + 1) (repeatedComm e))) ∧\n      (∀ n : Nat, HasOrderGe (n + 1) (vTerm t n)) ∧\n      lieBracket varX varY = formalSum (vTerm t) ∧\n      t [1] = 1 ∧\n      t [2] = -(1 / 2 : Rat) ∧\n      t [1, 1] = -(1 / 2 : Rat) ∧\n      lieBracket varX varY ≠ grpComm varX varY ∧\n      bch varX varY ≠ fpsAdd varX varY",
+  "solution": {
+    "problem_id": "mo-90731",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249043",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T03:00:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:15:18Z"
+}

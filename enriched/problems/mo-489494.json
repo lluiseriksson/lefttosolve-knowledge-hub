@@ -1,0 +1,37 @@
+{
+  "id": "mo-489494",
+  "title": "Third duality for distributive lattices?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/489494",
+  "module": "OMAStatements.S_mo_489494",
+  "file": "statements/mo-489494.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489494.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are two versions of duality for distributive lattices. The Stone duality assigns to a distributive lattice the set of its prime filters with the spectral space topology. The Priestley duality assigns to it the same set with the partial order induced by the prime filter inclusion and with the patch topology, namely Hausdorffization of the spectral topology which is compact and zero-dimensional.\n\nThese two duals both recover the distributive lattice: for the Stone dual one takes the lattice of compact open sets, for the Priestley duality that of clopen upper sets. They are also can be recovered from each other: the Priestley order coincides with the specialization order of the spectral topology, and the patch topology is strengthening of the spectral topology obtained by declaring compact open sets of the spectral topology both open and closed in the patch topology. Conversely, the spectral topology is the intersection of the patch topology with the Alexandroff topology of the Priestley partial order, i. e. open sets of the spectral topology are precisely those open sets of the patch topology which are also upper sets with respect to the Priestley partial order.\n\nI am …",
+  "lean": "theorem main :\n    (∀ (L : Type) [DistribLattice L] [BoundedOrder L] (D : Set (PrimeFilter L)),\n      D.Nonempty → DirectedOn (· ≥ ·) D → ∃ P : PrimeFilter L, IsGLB D P) ∧\n    (∀ (L : Type) [DistribLattice L] [BoundedOrder L] (D : Set (PrimeFilter L)),\n      D.Nonempty → DirectedOn (· ≤ ·) D → ∃ P : PrimeFilter L, IsLUB D P) ∧\n    (∀ (L : Type) [DistribLattice L] [BoundedOrder L],\n      @CompactSpace (PrimeFilter L) (patchTopology L) ∧\n      @T2Space (PrimeFilter L) (patchTopology L) ∧\n      (∃ e : L ≃o {U : Set (PrimeFilter L) //\n        @IsCompact (PrimeFilter L) (spectralTopology L) U ∧ (spectralTopology L).IsOpen U},\n        ∀ a : L, (e a).1 = basicOpen a) ∧\n      (∃ e : L ≃o {U : Set (PrimeFilter L) //\n        @IsClopen (PrimeFilter L) (patchTopology L) U ∧ IsUpperSet U},\n        ∀ a : L, (e a).1 = basicOpen a)) ∧\n    (∀ (L : Type) [DistribLattice L] [BoundedOrder L] (U : Set (PrimeFilter L)),\n      ((spectralTopology L).IsOpen U ↔\n        (patchTopology L).IsOpen U ∧ (alexandroffTopology L).IsOpen U) ∧\n      ((spectralTopology L).IsOpen U ↔\n        (patchTopology L).IsOpen U ∧ (scottTopology L).IsOpen U)) ∧\n    (∀ (L : Type) [DistribLattice L] [BoundedOrder L],\n      (∀ a : L, basicOpen a ∈ patchCoScottFamily L) ∧\n      (∀ U V, U ∈ patchCoScottFamily L → V ∈ patchCoScottFamily L →\n        U ∩ V ∈ patchCoScottFamily L ∧ U ∪ V ∈ patchCoScottFamily L) ∧\n      TopologicalSpace.generateFrom (patchCoScottFamily L) = spectralTopology L) ∧\n    (∃ (S : Set (Set (PrimeFilter (WithTop ℕ)))),\n      (∀ U ∈ S, U ∈ patchCoScottFamily (WithTop ℕ)) ∧\n      ⋃₀ S ∉ patchCoScottFamily (WithTop ℕ))",
+  "solution": {
+    "problem_id": "mo-489494",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249027",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T02:57:32.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:15:39Z"
+}
