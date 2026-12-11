@@ -1,0 +1,37 @@
+{
+  "id": "mo-446791",
+  "title": "Trapezoid-free subsets of the plane obtained by deleting lines",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/446791",
+  "module": "OMAStatements.S_mo_446791",
+  "file": "statements/mo-446791.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-446791.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A,B,C \\subseteq \\mathbb{Z}_n$. Suppose that for any $a' \\in A, b' \\in B, c' \\in C$,\n\n\\begin{align*}\n|(A+b') \\cap (B+a') \\cap -C| &\\le 1,\\\\\n|(A+c') \\cap -B \\cap (C+a')| &\\le 1,\\\\\n|-\\hspace{-0.15cm}A \\cap (B+c') \\cap (C+b')| &\\le 1.\n\\end{align*}\nIn other words, for any fixed $a', b'$, the system of equations $a'+b+c=a+b'+c=0$ has at most one solution, and the symmetric conditions hold for fixed $a',c'$ and $b',c'$.\n\nQuestion 1: Subject to these constraints, how many solutions to $a+b+c=0$ can there be, with $a \\in A, b \\in B, c \\in C$?\n\nThe answer is at least $n$, obtained for instance by $A=\\{0\\},B=C=\\mathbb{Z}_n$. By an averaging argument and Cauchy–Schwartz, the answer is at most $n^{3/2}$. I think that with the arithmetic regularity lemma, I can improve this to $o(n^{3/2})$. But I am wondering if the much better upper bound of $O(n)$, or even $n$, actually holds. I've checked with my computer that for $n \\le 13$, the lower bound of $n$ is best possible.\n\nQuestion 1 is essentially equivalent to the following. Let $T_n$ be a triangular array of $n(n+1)/2$ points in the plane. Let $L$ be a collection of lines parallel to the sides of the array such that for every four points …",
+  "lean": "theorem main : ∃ K : ℝ, ∀ n : ℕ, 1 ≤ n → ∀ A B C : Finset (ZMod n),\n    Admissible n A B C → (numSolutions n A B C : ℝ) ≤ K * n",
+  "solution": {
+    "problem_id": "mo-446791",
+    "handle": "dynamicwebpaige",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251412",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T07:19:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:33:57Z"
+}

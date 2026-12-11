@@ -1,0 +1,37 @@
+{
+  "id": "mo-358006",
+  "title": "What is the closed form of this integral?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/358006",
+  "module": "OMAStatements.S_mo_358006",
+  "file": "statements/mo-358006.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-358006.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the Chebyshev first function $\\psi(y):=\\sum_{p^j \\leq y} \\log p$, where $p$ is a prime. Define $$F(s, k) = s\\int_{1}^{\\infty} \\psi(x + x^k)x^{-s-1} \\mathrm{d}x$$ for $ \\Re(s) >$ max $(1, k)$. For $k=0$, $F(s, k)$ seems to be the negative of the log derivative of the Riemann zeta function plus some entire function. What about for general real $k$ ?",
+  "lean": "theorem main :\n    (∀ (k : ℝ) (s : ℂ), max 1 k < s.re →\n      ∃ a : ℕ → ℝ,\n        (∀ n, 1 ≤ a n) ∧\n        (∀ n : ℕ, 2 ≤ n → a n + (a n)^k = n ∧\n          ∀ x : ℝ, 1 < x → ((n : ℝ) ≤ x + x^k ↔ a n ≤ x)) ∧\n        Summable (fun n : ℕ => (ArithmeticFunction.vonMangoldt n : ℂ) * (a n : ℂ)^(-s)) ∧\n        F s k = ∑' n : ℕ, (ArithmeticFunction.vonMangoldt n : ℂ) * (a n : ℂ)^(-s)) ∧\n    (∀ (k : ℝ) (s : ℂ), 0 < k → max 1 k < s.re →\n      F s k = F (s / k) k⁻¹) ∧\n    (∀ s : ℂ, 1 < s.re →\n      F s 1 = -(2 : ℂ)^s * zetaLogDeriv s ∧\n      Summable (fun m : ℕ => binomialWeight s m * zetaLogDeriv (s + m)) ∧\n      F s 0 = -(∑' m : ℕ, binomialWeight s m * zetaLogDeriv (s + m)))",
+  "solution": {
+    "problem_id": "mo-358006",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251579",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T07:29:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:34:02Z"
+}

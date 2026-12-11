@@ -1,0 +1,36 @@
+{
+  "id": "mo-236657",
+  "title": "Regularity for a bipartite graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/236657",
+  "module": "OMAStatements.S_mo_236657",
+  "file": "statements/mo-236657.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236657.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a bipartite graph with $2^n$ left vertices and $2^n$ right vertices such that:\n\n1) degree of every vertex is not greater then $2^t$\n\n2) number of all edges is greater than $2^{n +t - O(\\log n)}$. \n\nIs it true that for every $d >0$ there is a subgraph $G_1 \\subseteq G$ such that: \n\n1) Every vertex that belongs to $G$ with degree at least $2^{t- d\\log n}$ belongs also to $G_1$.\n\n2) For every $s<t$ there are at most $2^{n-s + h\\log n}$ vertices in $G_1$ that have degree at most $2^{t-s}$? Here $h = h(d)$.",
+  "lean": "theorem main : ∀ (d : ℝ), 0 < d →\n    ∃ h : ℝ, ∀ (n : ℕ), 2 ≤ n → ∀ (t : ℝ) (G : SimpleGraph (Vertices n)),\n      (∀ i j : Fin (2 ^ n),\n        ¬ G.Adj (Sum.inl i) (Sum.inl j) ∧ ¬ G.Adj (Sum.inr i) (Sum.inr j)) →\n      (∀ v, (G.degree v : ℝ) ≤ (2 : ℝ) ^ t) →\n      ∃ G₁ : G.Subgraph,\n        (∀ v, (2 : ℝ) ^ t / (n : ℝ) ^ d ≤ (G.degree v : ℝ) → v ∈ G₁.verts) ∧\n        ∀ s : ℝ, s < t →\n          ((Finset.univ.filter fun v : Vertices n =>\n            v ∈ G₁.verts ∧ (G₁.degree v : ℝ) ≤ (2 : ℝ) ^ (t - s)).card : ℝ) ≤\n              (2 : ℝ) ^ ((n : ℝ) - s) * (n : ℝ) ^ h",
+  "solution": {
+    "problem_id": "mo-236657",
+    "handle": "amtamaddon",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251487",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T07:23:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:33:31Z"
+}

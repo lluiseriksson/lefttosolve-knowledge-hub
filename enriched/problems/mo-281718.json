@@ -1,0 +1,37 @@
+{
+  "id": "mo-281718",
+  "title": "Alternative description of $K$-theory of locally compact spaces using sequences of bundles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/281718",
+  "module": "OMAStatements.S_mo_281718",
+  "file": "statements/mo-281718.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281718.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this paper Aityah, Bott and Shapiro give an alternative definition of (relative) $K$-theory groups $K(X,Y)$ using sequences of bundles (this group is denoted by $L_n(X,Y)$ where $n$ is the length of such sequence). This treatment deal with compact pairs, i.e. it gives an alternative description of $K(X,Y)$ where $X$ is compact and $Y \\subset X$ is closed. In locally compact setting, when $Y=\\emptyset$, the $K$-theory group $K(X)$ is defined as $\\tilde{K}(X^+)$ (reduced K-theory of one point compactification of $X$). In the book \"Spin Geometry\" by Lawson and Michelsohn one can find the appropriate definition of $L_n(X)$ when $X$ is only locally compact compact: this is formed using sequence of bundles which are exact out of some compact set. \n\n Is it true that if $X$ is only locally compact then $K(X)$ and $L_n(X)$ are isomorphic? If so, do the standard \"difference element\" construction (explained in the above paper for compact pairs) do the job?",
+  "lean": "theorem main : ∀ (X : Type u) [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]\n    (m : ℕ), ∃ e : lClasses X m ≃ reducedK (OnePoint.infty : OnePoint X),\n      ∀ a b c, lAdd a b c ↔ e a + e b = e c",
+  "solution": {
+    "problem_id": "mo-281718",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251504",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T07:25:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:34:07Z"
+}

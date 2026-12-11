@@ -1,0 +1,37 @@
+{
+  "id": "mo-504074",
+  "title": "Many degree $d$ nilpotent elements of quotients of polynomial rings and non-vanishing product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/504074",
+  "module": "OMAStatements.S_mo_504074",
+  "file": "statements/mo-504074.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504074.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Generalization of this question.\n\nLet $n$ be positive integer and $f_1(x_1,...,x_k), \\dots, f_m(x_1,...x_k)$\npolynomials with integer coefficients.\n\nLet $K=\\mathbb{Z}/n\\mathbb{Z}[x_1,...,x_k]/\\langle f_1(x_1,...,x_k)...f_m(x_1,...x_k) \\rangle$\n\nWe are interested in many degree $d$ nilpotent elements of $K$ with\nnon-vanishing product: $a_i^d=0$ and $\\prod a_i \\ne 0$.\n\nMore formally, let $S$ be the set of degree $d$ nilpotent elements of $K$:\n\n$$ S=\\{g : g \\in K, g^d=0\\}. $$\n\nWe are trying to find large subset of $S'$ of $S$ such that\n$\\prod S' \\ne 0$.\n\nQ1 How large $|S'|$ can be in terms of $k,d$?\n\nQ2 One trivial bound is to take $f_i=x_i^d$, can we get something better than $(d-1) (k+1)$?\n\nSome observations:\n\nIf $n$ has many prime factors, $K$ has many zero divisors\nand polynomial $F(x_1)$ may have many roots which potentially\nmay be used to equate coefficients in polynomials identities,\ne.g. if $b_j$ is square root of $1$ modulo $n$, then $(b_j x_i)^2-1$\nhas many solutions.",
+  "lean": "theorem main :\n    ∃ (n k d m : ℕ) (f : Fin m → MvPolynomial (Fin k) ℤ)\n      (S' : Finset (PolyQuot n k m f)),\n      1 ≤ n ∧ 1 ≤ k ∧ 2 ≤ d ∧ 1 ≤ m ∧\n      (∀ g ∈ S', g ^ d = 0) ∧\n      S'.prod id ≠ 0 ∧\n      d * (k + 1) < S'.card + (k + 1)",
+  "solution": {
+    "problem_id": "mo-504074",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251289",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T07:12:20.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:33:22Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-315180",
+  "title": "Algebras for the codensity monad",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/315180",
+  "module": "OMAStatements.S_mo_315180",
+  "file": "statements/mo-315180.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-315180.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a functor $j : A \\to B$, when this extension exists we call $T_j = Ran_jj$ the codensity monad of $j$.\n\nI was wondering if there's a general rule to guess the shape of $Alg(T_j)$ given $j$.",
+  "lean": "theorem main :\n    -- (1) Canonical codensity monad + Dubuc–Leinster terminal universal property\n    (∀ {A B : SmallCat} {j : CatFunctor A B} (R : CodensityKan j),\n      ∃ (M : SmallMonad B) (K : MonadLift j M) (hT : M.T = R.T),\n        (∀ a, B.comp (R.counit.app a)\n          (castHom rfl (congrArg (fun G => G.obj (j.obj a)) hT) (M.eta.app (j.obj a))) =\n          B.id (j.obj a)) ∧\n        (∀ (S : SmallMonad B) (L : MonadLift j S),\n          ∃! (φ : MonadMorphism S M),\n            CatFunctor.comp (restrictAlg φ) K.lift = L.lift)) ∧\n    -- (2) Adjunction rule: F ⊣ j implies Ran_j j exists and equals the adjunction monad j ∘ F\n    (∀ {A B : SmallCat} {F : CatFunctor B A} {j : CatFunctor A B}\n       (adj : SmallAdjunction F j),\n      ∃ (R : CodensityKan j) (hT : R.T = CatFunctor.comp j F),\n        (∀ a, castHom (congrArg (fun G => G.obj (j.obj a)) hT) rfl (R.counit.app a) =\n          j.map (adj.counit.app a)) ∧\n        (∀ (M : SmallMonad B) (hMT : M.T = CatFunctor.comp j F),\n          (∀ a, B.comp (j.map (adj.counit.app a))\n            (castHom rfl (congrArg (fun G => G.obj (j.obj a)) hMT) (M.eta.app (j.obj a))) =\n            B.id (j.obj a)) →\n          (∀ a, B.comp (j.map (adj.counit.app a))\n            (castHom (congrArg (fun G => G.obj (G.obj (j.obj a))) hMT)\n              (congrArg (fun G => G.obj (j.obj a)) hMT) (M.mu.app (j.obj a))) =\n            B.comp (j.map (adj.counit.app a)) (j.map (F.map (j.map (adj.counit.app a))))) →\n          M = adjMonad adj)) ∧\n    -- (3) Density rule: IsDense j implies Alg(T_j) ≅ B\n    (∀ {A B : SmallCat} {j : CatFunctor A B},\n      IsDense j →\n      ∃ (R : CodensityKan j) (M : SmallMonad B),\n        R.T = CatFunctor.id B ∧ M.T = CatFunctor.id B ∧\n        Nonempty (CatIso (emAlgCat M) B)) ∧\n    -- (4) Pointwise Type witness: Cont Bool = Ran_j j for j(() ) = Bool, strictly non-identity\n    ((∀ (F : TypeFunctor),\n        Nonempty (TypeNat F (contFunctor Bool) ≃ (F.obj Bool → Bool))) ∧\n      (∃ Φ : (contFunctor Bool).obj Bool, ∀ b : Bool, (fun k => k b) ≠ Φ)) ∧\n    -- (5) Positive witness: trueInclFunctor : 1 ↪ 2 has non-identity T_j and Alg(T_j) ≅ 1\n    (∃ (R : CodensityKan trueInclFunctor) (M : SmallMonad arrowCat),\n      M.T = R.T ∧ M.T ≠ CatFunctor.id arrowCat ∧\n      Nonempty (CatIso (emAlgCat M) unitCat)) ∧\n    -- (6) Negative witness: collapseFunctor : 2 → 1 is dense, Alg(T_j) ≅ 1, and Alg(T_j) ≇ 2\n    (IsDense collapseFunctor ∧\n      ∃ (M : SmallMonad unitCat),\n        M.T = CatFunctor.id unitCat ∧\n        Nonempty (CatIso (emAlgCat M) unitCat) ∧\n        IsEmpty (CatIso (emAlgCat M) arrowCat))",
+  "solution": {
+    "problem_id": "mo-315180",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251474",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T07:23:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:35:00Z"
+}

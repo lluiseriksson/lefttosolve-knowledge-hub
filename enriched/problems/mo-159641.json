@@ -1,0 +1,36 @@
+{
+  "id": "mo-159641",
+  "title": "What are all the stationary and pointwise independent random processes?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/159641",
+  "module": "OMAStatements.S_mo_159641",
+  "file": "statements/mo-159641.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-159641.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the 60's, I. Gel'fand introduced the concept of generalized stochastic processes (Ch. III, Vol. 4 of his work on Generalized functions). For a generalized stochastic process $\\Phi$, he defines the concepts of stationarity ($\\Phi(\\varphi)$ and $\\Phi(\\varphi(\\cdot - t_0))$ have the same law) and of independence at every point (the random variable $\\Phi(\\varphi_1)$ and $\\Phi(\\varphi_2)$ are independent if $\\varphi_1$ and $\\varphi_2$ have disjoint supports). \n\nGel'fand especially introduces the complete class of Lévy white noises as generalized stochastic processes with characteristic functional of the form\n$$L(\\varphi) =\\exp\\left( \\int f(\\varphi(t)) \\mathrm{d}t \\right),$$\nwith $f$ a function that has a L\\'evy-Khintchine representation.\n\nObviously, white noises are not the only stationary and independent at every point processes (ex: the weak derivative of a white noise). I am interested by a characterization of stationary and independent at every point processes. Especially, Gel'fand conjectured the following result.\n\nConjecture: \nIf a generalized stochastic process $\\Phi$ is stationary and independent at every point, then the characteristic function $L$ of $\\Phi$ has the …",
+  "lean": "theorem main : ∀ L : Test → ℂ, L 0 = 1 → Continuous L → PositiveDefinite L →\n    Stationary L → IndependentValues L →\n    ∃ (n : ℕ) (f : (Fin (n + 1) → ℝ) → ℂ), Continuous f ∧ f 0 = 0 ∧\n      ∀ φ : Test, L φ = Complex.exp (∫ x : ℝ, f (jet n φ x))",
+  "solution": {
+    "problem_id": "mo-159641",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251550",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T07:29:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:34:00Z"
+}

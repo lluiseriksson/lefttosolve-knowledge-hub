@@ -1,0 +1,36 @@
+{
+  "id": "mo-204074",
+  "title": "Permutation-invariant matrix representation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/204074",
+  "module": "OMAStatements.S_mo_204074",
+  "file": "statements/mo-204074.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-204074.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question guide says that Mathoverflow is for research level mathematics. While I do not perform research in mathematics (I study quantum chemistry), I believe this question is research-level since I cannot find an answer to it using my small knowledge of group theory to search Google Scholar. If my question is too simplistic, let me know and I'll move it elsewhere.\n\nConsider a collection of sets $\\{A_i\\}$, where each $A_i$ contains $n$ vectors $\\{x_1, x_2, \\ldots, x_n\\}_i$ and each $x_j \\in \\mathbb{R}^d$. I want to represent each set as a normal form that removes all rotational and permutational degrees of freedom. I would also prefer each normal form to be complete (contains no redundant information), but that's not strictly necessary.\n\nMy own attempt at this is not going too well. I start with an overcomplete representation of $A_i$ that enforces rotational invariance, namely the Gramian matrix $G_i = A_i^{T}A_i$. I then take the Cholesky decomposition $G_i = L_i L_i^{T}$, and since each $L_i$ is a matrix with $nd - \\frac{1}{2}d(d-1)$ non-zero elements (assuming the vectors in $A_i$ are linearly independent), this specifies a complete representation of $A_i$ minus the …",
+  "lean": "theorem main : ∀ (n d : ℕ) (proper : Bool),\n    ∃ N : Config n d → Config n d,\n      (∀ A, Equivalent proper A (N A)) ∧\n      (∀ A B, Equivalent proper A B → ¬ Earlier B (N A)) ∧\n      (∀ A B, N A = N B ↔ Equivalent proper A B) ∧\n      (∀ A, N (N A) = N A)",
+  "solution": {
+    "problem_id": "mo-204074",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251439",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T07:22:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:33:35Z"
+}

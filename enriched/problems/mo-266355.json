@@ -1,0 +1,37 @@
+{
+  "id": "mo-266355",
+  "title": "Existence of a certain derived functor",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/266355",
+  "module": "OMAStatements.S_mo_266355",
+  "file": "statements/mo-266355.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266355.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a sequel to this question.\n\nLet $k$ be a field, let $A$ be the $k$-algebra $k[\\varepsilon]$ with $\\varepsilon^2=0$, and consider the following three abelian categories:\n\n$\\bullet\\ \\text M(A)$ is the category of $A$-modules, \n\n$\\bullet\\ \\text{FD}(A)$ is the category of finite dimensional $A$-modules, \n\n$\\bullet\\ \\text M(k)$ is the category of $k$-vector spaces.\n\nLet $\\text K(A), \\text K(\\text{FD}(A)), \\text K(k), \\text D(A), \\text D(\\text{FD}(A)), \\text D(k)$ be the corresponding homotopy and derived categories. \n\nDenote again by $k$ the $A$-module $A/A\\varepsilon$ and define the functors\n$$\n\\begin{matrix}\n\\text M(A)&\\overset{\\widetilde F}{\\to}&\\text M(k)\\\\ \n\\iota\\uparrow&&||\\\\ \n\\text{FD}(A)&\\underset{F}{\\to}&\\text M(k)\n\\end{matrix}\n$$\nas follows: \n\n$\\bullet\\ \\widetilde F:=\\text{Hom}_A(k,\\hskip1em)$, \n\n$\\bullet\\ \\iota$ is the inclusion, \n\n$\\bullet\\ F$ is the restriction of $\\widetilde F$ to $\\text{FD}(A)$.\n\nDefine $F':\\text D(\\text{FD}(A))\\to\\text D(k)$ by \n$$\nF'(X):=\\operatorname*{colim}_{X\\to Y}\\ \\text K(F)(Y),\n$$ \nwhere $X\\to Y$ runs over all the quasi-isomorphisms out of $X$ in $\\text K(\\text{FD}(A))$. (The colimit exists because $\\text D(\\text{FD}(A))$ is essentially …",
+  "lean": "theorem main :\n    ∀ X : FiniteHomotopy k, ∃ c : Cocone (derivedValueDiagram k X),\n      Nonempty (IsColimit c) ∧\n        ∀ (E : Type (u + 2)) [Category.{u + 1} E]\n          (G : DerivedCategory (VectorSpaces k) ⥤ E),\n          Nonempty (IsColimit (G.mapCocone c))",
+  "solution": {
+    "problem_id": "mo-266355",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251505",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T07:25:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:34:55Z"
+}

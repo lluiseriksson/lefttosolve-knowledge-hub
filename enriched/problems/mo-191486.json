@@ -1,0 +1,37 @@
+{
+  "id": "mo-191486",
+  "title": "limiting distribution of the random walk from irrational rotation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/191486",
+  "module": "OMAStatements.S_mo_191486",
+  "file": "statements/mo-191486.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-191486.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivation: \nIf I recall correctly, the simple symmetric random walk from i.i.d binary steps converges in distribution to the Wiener measure (if scaled with $a_n = \\sqrt{n}$). What I am wondering is if something like that can be true for the simplest opposite example I can think of: walks constructed from irrational rotation.\n\nLet $\\alpha$ be an irrational number and $T_\\alpha: S^1 \\to S^1$ be the rotation by $\\alpha$, i.e., the transformation $T_\\alpha$ is defined by $$z = e^{2\\pi i \\cdot \\theta} \\implies T_\\alpha(z) = e^{2\\pi i \\cdot (\\theta + \\alpha)}$$.\n\nLet $f: S^1 \\to \\{1,-1\\}$ be the measurable function defined by assigning +1 to the first half $\\{\\exp(2\\pi i \\cdot \\theta): \\theta \\in [0, \\frac12]\\}$ and -1 to the remaining half. We consider $\\alpha$ to be a fixed parameter. The triple $(S^1, T_\\alpha, f)$ defines a binary-valued stationary process:\n\n$$z \\in S^1 \\mapsto (f(z), f(T(z)), f(T^2(z)) \\dots) \\in \\{+1,-1\\}^{\\mathbb N}$$\n\nwhere the ambient probability space for the process in our construction is $S^1$ equipped with the uniform probability distribution on it (its Haar measure).\n\nConsider the random walk constructed from partial sums of this stationary process, that …",
+  "lean": "theorem main :\n    ∀ (α : ℝ), Irrational α → ∀ (a : ℕ → ℝ),\n    (∀ N, 0 < a N) → Tendsto a atTop atTop →\n    ∃ B : ℕ → UnitAddCircle → Path,\n      ∃ hB : ∀ N, Measurable (B N),\n        (∀ N z t, B N z t = ordinate α z ((N : ℝ) * (t : ℝ)) / a N) ∧\n        ∀ μ : ProbabilityMeasure Path,\n          Tendsto\n            (fun N ↦ ProbabilityMeasure.map (⟨volume, inferInstance⟩ : ProbabilityMeasure UnitAddCircle)\n              (hB N).aemeasurable)\n            atTop (𝓝 μ) →\n          (μ : Measure Path) = Measure.dirac (0 : Path)",
+  "solution": {
+    "problem_id": "mo-191486",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251430",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-11T07:19:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:34:17Z"
+}

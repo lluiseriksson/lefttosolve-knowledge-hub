@@ -1,0 +1,37 @@
+{
+  "id": "mo-57617",
+  "title": "average Riemannian distance between Identiity and a random point in SO(n) or SU(n)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/57617",
+  "module": "OMAStatements.S_mo_57617",
+  "file": "statements/mo-57617.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-57617.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I can compute the even moments of the Riemannian distance $d(Id, U)$ between the identity element and a uniformly chosen point on say $SU(n)$. But the odd moments elude me. Basically one needs to evaluate the following integral:\n\n$$\\displaystyle Z_n^{-1} \\int_{[-\\pi,\\pi]^n} (\\sum_i f(\\theta_i)^2)^{k/2} \\prod_{j < k} |e^{i \\theta_j} - e^{i \\theta_k}|^2 d \\theta $$.\n\nwhere $f(\\theta) = |\\theta|$ for $\\theta \\in [-\\pi,\\pi]$. But how does one rid of the square root? Alternatively one expresses $(\\sum_i \\theta_i^2)^k$ in terms of an infinite sum of power sum polynomials $p_j$, and then use results from Diaconis and Shahshahani on random matrices to show that the expectation of $p_j p_k$ satisfy an orthogonality relation. This is how I computed the even moments. But for odd ones one still needs to deal with square roots. Thanks in advance.",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (t : ℝ),\n      unitaryMean n (fun θ => Real.exp (-t * squaredDistance θ)) = toeplitzLaplace n t) ∧\n    (∀ n m : ℕ, IntegrableOn (oddMomentIntegrand n m) (Set.Ioi 0) ∧\n      unitaryMean n (fun θ => (Real.sqrt (squaredDistance θ)) ^ (2 * m + 1)) =\n        (∫ t in Set.Ioi (0 : ℝ), oddMomentIntegrand n m t) / (2 * Real.sqrt Real.pi)) ∧\n    (specialUnitaryTwoMoment 1 = Real.pi / Real.sqrt 2) ∧\n    (∀ k : ℕ, specialOrthogonalTwoMoment k = (Real.sqrt 2 * Real.pi) ^ k / (k + 1 : ℝ))",
+  "solution": {
+    "problem_id": "mo-57617",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251272",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T07:12:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:33:20Z"
+}

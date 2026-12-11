@@ -1,0 +1,36 @@
+{
+  "id": "mo-156072",
+  "title": "The theory of two finite linear orders",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/156072",
+  "module": "OMAStatements.S_mo_156072",
+  "file": "statements/mo-156072.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-156072.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My colleague Matthias Baaz is looking for a reference for the following question (or possibly theorem): \n\nLet T be the \"theory of pairs of finite linear orders\". That is, consider all finite structures $(X, R, S)$ where $R$ and $S$ are linear orders on $X$. Let T be the set of all first order formulas (in the language $=, R, S$) which are valid in all those (finite) models. \n\nClearly T is $\\Pi^0_1$. Is T undecidable (or even $\\Pi^0_1$-complete, as in Trakhtenbrot's theorem)? This should be well known.",
+  "lean": "theorem main : ¬ ComputablePred theory",
+  "solution": {
+    "problem_id": "mo-156072",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251338",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T07:15:16.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:34:26Z"
+}

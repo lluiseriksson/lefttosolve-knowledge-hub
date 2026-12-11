@@ -1,0 +1,36 @@
+{
+  "id": "mo-267228",
+  "title": "Extending morphisms in an $A_{\\infty}$ category to natural transformations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/267228",
+  "module": "OMAStatements.S_mo_267228",
+  "file": "statements/mo-267228.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-267228.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we are given a small (enriched) category $C$, and for $a,b \\in C$ an isomorphism $m:a \\to b$. It is always possible to find a functor $F: C \\to C$, with $F(a)=b$ and a natural transformation $N$ of the identity functor to $F$ so that $N_a=m$. This is a nice simple exercise.\n\nCan this always be done when $C$ is an $A_{\\infty}$-category?\n\nThe intuition behind this is the following. Given a path $m$ from $a$ to $b$ in say a CW complex $X$, we can always find a homotopy $H: X \\times [0,1] \\to X$ of the identity map so that $H|_{\\{a\\} \\times [0,1]} = m$. \n\nThe question can be generalized to ask when there is a \"homotopy extension property\" for $A_{\\infty}$ subcategories.\n\nEdit: For the first question the answer is affirmative by an abstract non-sense argument. Take the $A_{\\infty}$ Yoneda embedding $Y$ of C into Ch-dg the category of chain complexes. Then find the functor $F$ and the natural transformation $N$ for $Y(m)$ inside Y(C) which is a dg-category. Then just pull-back both by Y. However it maybe nice to find a more direct argument.",
+  "lean": "theorem main :\n    ∀ (R : Type u) [CommRing R] (C : AInfinityCategory R)\n      (U : Units C) (a b : C.Obj) (m : C.hom a b (-1)),\n      IsCohomologyIso U m →\n        ∃ (F : AInfinityEndofunctor C) (N : NaturalTransformation C F),\n          F.PreservesUnits U ∧\n            ∃ h : F.obj a = b, (h ▸ N.map (Word.nil a) : C.hom a b (-1)) = m",
+  "solution": {
+    "problem_id": "mo-267228",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251499",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T07:25:42.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:34:52Z"
+}

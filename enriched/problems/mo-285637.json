@@ -1,0 +1,37 @@
+{
+  "id": "mo-285637",
+  "title": "Is the Eguchi-Hanson metric a metric on $\\mathbb{R}\\times S^3$ or tangent bundle of $S^2$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/285637",
+  "module": "OMAStatements.S_mo_285637",
+  "file": "statements/mo-285637.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-285637.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the paper \"Asymptotically flat self-dual solutions to euclidean gravity\" by T.Eguchi and A.J. Hanson, the author constructed a Ricci flat metric on $\\mathbb{R}\\times S^3$. Let \n$$\n\\sigma_x=\\frac12(-\\cos \\psi d\\theta-\\sin \\theta \\sin \\psi d\\phi),\n$$\n$$\n\\sigma_y=\\frac12(\\sin \\psi d\\theta-\\sin \\theta\\cos \\psi d\\phi),\n$$\n$$\n\\sigma_z=\\frac12(-d\\psi-\\cos \\theta d\\phi).\n$$\nThey obey the structure equations of the exterior algebra,\n$$\nd\\sigma_x=2\\sigma_y \\Lambda \\sigma_z, \\quad etc.\n$$\nHere $\\theta, \\psi$ and $\\phi$ are Euler angles on $S^3$ with ranges $0\\leqslant \\theta \\leqslant \\pi, 0\\leqslant \\phi \\leqslant 2\\pi, 0\\leqslant \\psi \\leqslant 4\\pi$. Let me list one of the two types of metrics having axial symmetry in this paper:\n$$\nds^2=f^2(r)dr^2+r^2(\\sigma_x^2+\\sigma_y^2)+r^2 g^2(r)\\sigma_z^2,\n$$\nwhere \n$$\ng(r)=f^{-1}(r)=[1-(\\frac{a}{r})^4]^{\\frac12},\n$$\n$a$ is an integration constant. \n\nThe sectional curvature are one of $\\pm \\frac{2a^4}{r^6}, \\pm \\frac{4a^4}{r^6}$. The curvatures are regular everywhere for $r\\geqslant a$. Although the metrics have an apparent singularity at $r=a$, it can be eliminated by a change of variable. \n\nQuestion 1: I find in some other references, …",
+  "lean": "theorem main :\n    ∀ a : ℝ, 0 < a →\n    polar a '' eulerDomain a = {p ∈ tangentBundle | p.2 ≠ 0} ∧\n    ∃ G : Ambient → BilinearForm,\n      ContDiff ℝ ∞ G ∧\n      (∀ p ∈ tangentBundle, ∀ u ∈ tangentSpace p, ∀ v ∈ tangentSpace p,\n        G p u v = G p v u) ∧\n      (∀ p ∈ tangentBundle, ∀ w ∈ tangentSpace p, w ≠ 0 → 0 < G p w w) ∧\n      (∀ q ∈ eulerDomain a, ∀ w : Euler,\n        let d := fderiv ℝ (polar a) q w\n        G (polar a q) d d = eulerEnergy a q w)",
+  "solution": {
+    "problem_id": "mo-285637",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251572",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T07:29:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:34:49Z"
+}

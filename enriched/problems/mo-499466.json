@@ -1,0 +1,37 @@
+{
+  "id": "mo-499466",
+  "title": "Reflexive graphs as presheaves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/499466",
+  "module": "OMAStatements.S_mo_499466",
+  "file": "statements/mo-499466.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499466.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Setup\n\nI understand from the literature that we may view directed multigraphs, with loops allowed, as presheaves of the category\n\n.\n\nSuch a presheaf consists of two sets (the vertex and edge sets of a directed multigraph) and two functions between them (assigning to each edge a source vertex and a target vertex).\n\nNow I would like to find a category, such that the presheaves of that category are exactly reflexive directed multigraphs, with loops allowed.\n\nI understand that the desired category looks like\n\nwith a relation between the morphisms.\n\nConfusion\n\nNow depending on where I look, this relation is either $s \\circ \\epsilon = t \\circ \\epsilon = 1_E$ or $\\epsilon \\circ s = \\epsilon \\circ t = 1_V$.\n\nI believe that the latter relation is the one which gives the correct construction, but from my reading of various sources, some give the former relation. Which one is it, and where does the confusion lie? I have tried to be careful in my reading about whether or not the author(s) are describing the opposite category.\n\nExamples in which the former relation is given\n\n• A Guided Tour in the Topos of Graphs says and then mentions the extra morphism and condition required for …",
+  "lean": "theorem main :\n    (sourceArrow ≫ loopArrow =\n      𝟙 (op WalkingReflexivePair.zero)) ∧\n    (targetArrow ≫ loopArrow =\n      𝟙 (op WalkingReflexivePair.zero)) ∧\n    ∀ G : GraphData.{u},\n      (∃ F : Shapeᵒᵖ ⥤ Type u, read F = G) ↔\n        ∀ v : G.vertices, G.source (G.loop v) = v ∧ G.target (G.loop v) = v",
+  "solution": {
+    "problem_id": "mo-499466",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251305",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T07:15:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:34:33Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-375541",
+  "title": "Surreal numbers and the Collatz iteration as a game?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/375541",
+  "module": "OMAStatements.S_mo_375541",
+  "file": "statements/mo-375541.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-375541.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us define a game based on the Collatz function $C(n) = n/2$ if $n$ is even, otherwise $=3n+1$.\n\nEach number $n$ represents a game played by left $L$ and right $R$:\n\n$$n = \\{L_n | R_n \\}$$\n\nThe rules of the game are:\n\nIf $n$ is even, the left player can play the game:\n\n$$n = \\{n/2 | \\emptyset \\}$$\n\nIf $n \\neq 1$ is odd, the right player can play the game:\n\n$$n = \\{\\emptyset| 3n+1 \\}$$\n\nIf $n=1$, the game is over as no player can make a move:\n\n$$n = \\{\\emptyset| \\emptyset \\}$$\n\nAssuming the Collatz conjecture, this game starting with an arbitrary number $n$, has always an end.\n\nSo these games define surreal numbers and we could add and multiply, negate those games, which I think would be fun.\n\nQ: How do I find the numeric value of these surreal numbers? Is there an algorithm to do this?\n\nExample:\n\n [code] \nsorted by value:\n\n [code] \nExample Sage-Math-Script.\n\nEdit:\nA slightly more interesting example game with numerical values occur, if we use $T(n) = (3n+1)/2$ if $n$ is odd, $n/2$ otherwise instead.\n\nHere are some examples, but I do not see any pattern, where $v(n)$ denotes the numerical value of $n$:\n\n$n,v(n)$\n\n [code]",
+  "lean": "theorem main :\n    (∀ g h, conwayLE g h ↔ value g ≤ value h) ∧\n    (∀ z, value (canonical z) = z) ∧\n    (∀ accelerated k n, (step accelerated)^[k] n = 1 →\n      PlaysToOne accelerated n (build accelerated k n))",
+  "solution": {
+    "problem_id": "mo-375541",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251286",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T07:12:19.515599+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:34:35Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-160648",
+  "title": "Nonlinear Markov process",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/160648",
+  "module": "OMAStatements.S_mo_160648",
+  "file": "statements/mo-160648.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-160648.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following nonlinear $\\mathbb{R}$-valued stochastic recursive sequence:\n\n$ X_{n+1} = F(X_n) + W_{n+1}, \\quad (W_n)_{n\\ge1} \\stackrel{ \\scriptsize \\mathrm{i.i.d.} }{ \\sim } \\phi. $\n\nHow can we find explicitly the stationary distribution of $X_n$? Or at least some moments of it?\n\nEdited: In my case $ F = X_n - \\Phi(\\alpha X_n) $ (where $\\alpha$ is a constant and $\\Phi$ is CDF of the standard normal distribution) and $W_n$ has Bernoulli distribution with success probability $p$.",
+  "lean": "theorem main :\n    ∀ (Ω : Type*) [MeasurableSpace Ω] (μ : Measure Ω)\n      (α : ℝ) (p : unitInterval) (X : Ω → ℝ) (W : Ω → Bool),\n      Integrable X μ →\n      Integrable (fun ω => normalCDF (α * X ω)) μ →\n      Integrable (fun ω => if W ω then (1 : ℝ) else 0) μ →\n      Measurable X → Measurable W →\n      Measurable (fun ω => X ω - normalCDF (α * X ω) +\n        if W ω then (1 : ℝ) else 0) →\n      Measure.map (fun ω => X ω - normalCDF (α * X ω) +\n        if W ω then (1 : ℝ) else 0) μ = Measure.map X μ →\n      Measure.map W μ = bernoulliMeasure true false p →\n      (∫ ω, normalCDF (α * X ω) ∂μ) = (p : ℝ)",
+  "solution": {
+    "problem_id": "mo-160648",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251297",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T07:12:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:34:41Z"
+}

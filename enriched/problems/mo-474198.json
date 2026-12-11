@@ -1,0 +1,36 @@
+{
+  "id": "mo-474198",
+  "title": "How much a general a theory of matrices equivalence under group actions we have?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/474198",
+  "module": "OMAStatements.S_mo_474198",
+  "file": "statements/mo-474198.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-474198.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ be a field and let $M_{m,n}\\,(F)$ be the $F$-linear space of $m \\times n$ matrices over $F$. Let $G$ be a group acting on $M_{m,n}\\,(F)$.\n\nMy question is: Do we have some theory about the orbits of the action of $G$ on $M_{m,n}\\,(F)$ ? Especially, I am interested in invariants and canonical representatives for the orbits.\n\nFor sure, an entirely general theory seems out of reach, but the fact that several special cases have been studied and completely understood makes me think that some researcher might had tried to develop a general theory. Also, it seems something close to linear representation theory.\n\nHere some of the special cases:\n\n• $G = \\operatorname{GL}_m(F) \\times \\operatorname{GL}_n(F)$ acting as $(P,Q)\\star A := P^{-1}AQ$ for each $(P, Q) \\in G$ and $A \\in M_{m,n}\\,(F)$. The orbits are consists of the matrices of the same rank (matrix equivalence) and we can fix a canonical representative for each orbit.\n\n• For $m=n$. We have $G = \\operatorname{GL}_m(F)$ acting as $P \\star A := P^{-1}AP$ for each $P \\in G$ and $A \\in M_{m,n}\\,(F)$. The orbits are consists of the matrices representing the same linear map under two (possibly) different bases (matrix …",
+  "lean": "theorem main : ∀ (F : Type) [Field F] (m n : ℕ) (A B : Matrix (Fin m) (Fin n) F),\n    (∃ (P : Matrix.GeneralLinearGroup (Fin m) F) (Q : Matrix.GeneralLinearGroup (Fin n) F),\n      B = (↑P⁻¹ : Matrix (Fin m) (Fin m) F) * A * (↑Q : Matrix (Fin n) (Fin n) F)) ↔\n    A.rank = B.rank",
+  "solution": {
+    "problem_id": "mo-474198",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251360",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T07:15:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:33:54Z"
+}

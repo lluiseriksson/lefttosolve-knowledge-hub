@@ -1,0 +1,37 @@
+{
+  "id": "mo-281083",
+  "title": "Is this double integral of Fourier series always real?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/281083",
+  "module": "OMAStatements.S_mo_281083",
+  "file": "statements/mo-281083.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281083.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider $f(x)$ a function from $\\mathbb{R^+}$ to $\\mathbb{C}$ such that $f(x) \\sim_0 x$ and $\\int_{0}^{\\infty} f(x) dx=\\int_{0}^{\\infty} x^2 f(x) dx=0$\n\nCan we demonstrate that following integral is real?\n\n$$I=\\int_{0}^{1} \\int_{0}^{\\infty} \\sum_{n=1}^{\\infty} n^2 x^2f(nx) e^{2 i \\pi n y} \\sum_{k=1}^{\\infty} \\overline{f(kx) e^{2 i \\pi k y}} dx dy$$\n\nIf we could interchange integrals we would then integrate by parts on $y$ and obtain the result:\n\n$$ I=\\overline{I}=\\int_{0}^{\\infty} \\int_{0}^{1} \\sum_{n=1}^{\\infty} f(nx) e^{2 i \\pi n y} \\sum_{k=1}^{\\infty} \\overline{k^2 x^2 f(kx) e^{2 i \\pi k y}} dx dy$$\n\nBut this interchange seems not valid as:\n\n$$\\int_{0}^{1} \\sum_{n=1}^{\\infty} f(nx) e^{2 i \\pi n y} \\sum_{k=1}^{\\infty} \\overline{k^2 x^2 f(kx) e^{2 i \\pi k y}} dy = \\sum_{n=1}^{\\infty} n^2 x^2 f(nx) \\overline{ f(nx) }$$\n\nAbove function has a limit of the form $\\frac{C}{x}$ near zero, so the integral on $x$ will not converge (Poisson summation formula provides this limit).\n\nNote: $I$ is well-defined as $\\sum_{n=1}^{\\infty} f(nx) e^{2 i \\pi n y} $ and $\\sum_{n=1}^{\\infty} n^2 x^2 f(nx) e^{2 i \\pi n y}$ do not have any singularity for $x$ near zero (this can be shown using Poisson …",
+  "lean": "theorem main :\n    ∀ f : ℝ → ℂ, Tendsto (fun x : ℝ => f x / (x : ℂ)) (𝓝[>] 0) (𝓝 1) →\n      HasOrdinaryIntegral f (Ioi 0) (𝓝[>] 0) atTop 0 →\n      HasOrdinaryIntegral (fun x : ℝ => (x : ℂ) ^ 2 * f x) (Ioi 0) (𝓝[>] 0) atTop 0 →\n      ∃ (J : ℝ → ℂ) (I : ℝ),\n        (∀ᵐ y ∂volume.restrict (Ioo (0 : ℝ) 1),\n          (∀ᵐ x ∂volume.restrict (Ioi (0 : ℝ)),\n            Summable (weightedTerm f x y) (SummationFilter.conditional ℕ) ∧\n              Summable (fun n => conj (fourierTerm f x y n)) (SummationFilter.conditional ℕ)) ∧\n          HasOrdinaryIntegral (fun x => integrand f x y) (Ioi 0) (𝓝[>] 0) atTop (J y)) ∧\n        HasOrdinaryIntegral J (Ioo 0 1) (𝓝[>] 0) (𝓝[<] 1) (I : ℂ)",
+  "solution": {
+    "problem_id": "mo-281083",
+    "handle": "KamiueYuika",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180200#proofs/mo-281083.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T07:12:08.350271+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:33:46Z"
+}

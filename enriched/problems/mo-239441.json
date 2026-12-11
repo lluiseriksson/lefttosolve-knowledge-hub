@@ -1,0 +1,36 @@
+{
+  "id": "mo-239441",
+  "title": "Can a toric surface be an elliptic surface?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/239441",
+  "module": "OMAStatements.S_mo_239441",
+  "file": "statements/mo-239441.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-239441.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that a rational elliptic surface is a blow-up of $\\mathbb{P}^2$ at 9 points. More precisely it is obtained as the blow-up of the base locus of a pencil of cubic curves in $\\mathbb{P}^2$. The question is, whether or not we can choose such a pencil (at least the base locus should be in the torus fixed points).",
+  "lean": "theorem main :\n    ∃ (K : Type u) (_ : Field K) (_ : IsAlgClosed K), HasToricEllipticPencil K",
+  "solution": {
+    "problem_id": "mo-239441",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251452",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T07:23:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:33:28Z"
+}

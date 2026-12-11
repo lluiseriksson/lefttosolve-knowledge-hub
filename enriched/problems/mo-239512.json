@@ -1,0 +1,36 @@
+{
+  "id": "mo-239512",
+  "title": "Are the unwound thin realization and fat realization homotopy equivalent?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/239512",
+  "module": "OMAStatements.S_mo_239512",
+  "file": "statements/mo-239512.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-239512.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a question about a theorem (proposition 2) in the article--On the homotopy type of classifying spaces\n\nRecall some definitions first: \n\nGiven a category $\\mathcal{C}$ internal in $\\operatorname{Top}$, the unwound thin realization is defined by \n\n$$\\vert N_{\\cdot}\\mathcal{C}_{\\mathbb{N}}\\vert,$$ \n\nwhere $\\mathcal{C}_{\\mathbb{N}}$ is the subcategory of the product category $\\mathcal{C}\\times \\mathbb{N}$ obtained by deleting all the morphisms $(f,i\\leq i)$ with $f$ not an identity (this is defined, I think, first by Segal) and $N_{\\cdot}$ stands for the nerve construction.\n\nThis is equivalent to the fat realization $\\vert\\vert-\\vert\\vert$ of the following product simplicial space\n$$N_{\\cdot}\\mathcal{C}\\times S_{\\cdot}$$\nwhere $S_{\\cdot}$ is the semi-simplicial set\n\n$$\\triangle_{in}\\rightarrow \\mathbb{N}$$\n\nsending $[k]$ to $Hom([k],\\mathbb{N})$, the set of all injective increasing maps.\n\nNow it is proved in On the homotopy type of classifying spaces (proposition 2)\n by tom Dieck that the canonical projection\n\n$$\\pi:\\vert\\vert N_{\\cdot}\\mathcal{C}\\times S_{\\cdot}\\vert\\vert\\rightarrow \\vert\\vert N_{\\cdot}\\mathcal{C}\\vert\\vert$$ \n\nis a homotopy equivalence. Actually his …",
+  "lean": "theorem main : ∀ D : TopologicalCategory,\n    Nonempty (ContinuousMap.HomotopyEquiv\n      (FatRealization (UnwoundNerve D) (unwoundRestrict D))\n      (FatRealization (Nerve D) (fun φ => nerveRestrict D φ.toOrderHom)))",
+  "solution": {
+    "problem_id": "mo-239512",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251476",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T07:23:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:34:58Z"
+}

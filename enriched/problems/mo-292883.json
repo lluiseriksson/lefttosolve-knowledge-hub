@@ -1,0 +1,36 @@
+{
+  "id": "mo-292883",
+  "title": "Godbillon's proof of strong excision in de Rham cohomology with compact support",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/292883",
+  "module": "OMAStatements.S_mo_292883",
+  "file": "statements/mo-292883.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292883.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Godbillon's book \"Topologie Algébrique\", chapter \"de Rham cohomology with compact support\", he states thm 3.1:\n\n Let $M$ be a smooth manifold, $N$ a closed (as subset) submanifold, the injections $i : M\\setminus N \\to M$ and $j : (M,\\emptyset) \\to (M,N)$, then the homomorphism $i_* : H_c(M\\setminus N) \\to H_c(M)$ (which is extension by $0$ of a form with compact support on $M\\setminus N$) factors through\n $H_c(M\\setminus N) \\xrightarrow{i'_*} H_c(M,N) \\xrightarrow{j^*} H_c(M)$, i.e. $i_* = j^* \\circ i'_*$.\n\n Thm 3.1: $H_c(M\\setminus N) \\xrightarrow{i'_*} H_c(M,N)$ is an isomorphism.\n\nHis proof uses a version (not the usual one) of the \"Tubular Neighborough theorem\" : $M$ and $N$ as before, there exists a closed submanifold $T$ of $M$ having the same dimension, such as 1) $N \\subset \\mathring{T}$, 2) there is a proper smooth retraction $r : T \\to N$, 3) with the injection $k : N \\to T$, $k \\circ r$ is smoothly and properly homotopic to $Id_T$.\nSo here $k^* : H_c(T) \\to H_c(N)$ is an isomorphism.\n\nThen for the surjectivity of $i'_*$ he goes : let $\\alpha \\in Z_c(M,N)$. $\\alpha$ being null on $N$ there is a form $\\beta \\in \\Omega_c(T)$ such that $\\alpha = d\\,\\beta$ (me : because …",
+  "lean": "theorem main :\n    (∀ (T N : CochainComplex) (kMap : CochainMap T N) (rMap : CochainMap N T)\n        (H : RetractHomotopy T N kMap rMap),\n        IsStrongHomotopy H →\n        (∀ ω : RelCocycle T N kMap 0, ω.val = (T.obj 0).zero) ∧\n        (∀ (k : Nat) (ω : RelCocycle T N kMap (k + 1)),\n          (T.d k).toFun ((H.L k).toFun ω.val) = ω.val ∧\n          (kMap.f k).toFun ((H.L k).toFun ω.val) = (N.obj k).zero)) ∧\n    (∀ (S : ExcisionSystem) (k : Nat),\n        Function.Bijective (inducedExcisionMap S k)) ∧\n    (∃ (S : ExcisionSystem) (η : Cocycle S.U 1) (α : RelCocycle S.M S.N S.ρ 1),\n        inducedExcisionMap S 1 (Quot.mk (Cohomologous S.U 1) η) ≠\n          zeroRelClass S.M S.N S.ρ 1 ∧\n        ∀ ξ : (S.U.obj 1).carrier, (S.iMap.f 1).toFun ξ ≠ α.val) ∧\n    (∃ (T N : CochainComplex) (kMap : CochainMap T N) (rMap : CochainMap N T)\n        (H : RetractHomotopy T N kMap rMap) (ω : RelCocycle T N kMap 2),\n        (T.d 1).toFun ((H.L 1).toFun ω.val) = ω.val ∧\n        (kMap.f 1).toFun ((H.L 1).toFun ω.val) ≠ (N.obj 1).zero ∧\n        ¬ IsStrongHomotopy H)",
+  "solution": {
+    "problem_id": "mo-292883",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251331",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T07:15:16.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:34:22Z"
+}

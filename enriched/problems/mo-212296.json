@@ -1,0 +1,36 @@
+{
+  "id": "mo-212296",
+  "title": "A question on the behavior of intersections of certain block design",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/212296",
+  "module": "OMAStatements.S_mo_212296",
+  "file": "statements/mo-212296.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-212296.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $[d]$ be a universe and $S_1, \\dots, S_m$ be an $(\\ell, a)$-design over $[d]$ which means that: \n\n• $\\forall i \\in [m], S_i \\subseteq [d], |S_i|=\\ell$.\n\n• $\\forall i \\neq j \\in [m]$, $|S_i \\cap S_j| \\le a$.\n\nFor example, it is known that such designs exist for $a = \\log m$, $\\ell = C\\log m$ and $d = O(C^2\\log m)$. I am interested (in general) in such kind of settings of parameters: where you can generate a large number ($m$ in total) of small sets (each of size $O(\\log m)$) over a small universe ($O(\\log m)$ items in total), and with a small pairwise intersection ($\\log m$).\n\nMy question concerns with the behavior of intersections. Specifically, fix any $S_t$ in the system to consider. Consider the sets before it, $S_1,\\dots,S_{t-1}$. Start with $S_1$ and find the maximal $i$ such that $|\\left(\\bigcup_{j=1}^i S_j\\right) \\cap S_t| \\le a$. Let $S_1,\\dots,S_i$ be the first chunk you find. Then you repeat this process starting at $S_{i+1}$ (find the second chunk). Let the total number of chunks you identify this way be $k$ (so $k$ is in general a function of $t$ and the set system).\n\nNow, do we know anything about upper bounding $k$? (over all choices of $t$, say). The intuition …",
+  "lean": "theorem main :\n    ∀ b : ℕ, ∃ D : Finset (Finset (Point (b+1))),\n  ∃ good bad : List (Finset (Point (b+1))),\n    Fintype.card (Point (b+1)) = 2*(b+1)+1 ∧ D.card = 2^(b+1) ∧\n    good.Nodup ∧ bad.Nodup ∧ good.toFinset = D ∧ bad.toFinset = D ∧\n    (∀ T ∈ D, T.card = b+2) ∧\n    (∀ T ∈ D, ∀ S ∈ D, S ≠ T → (S ∩ T).card ≤ b+1) ∧\n    (∀ T ∈ D, ∃ P R, good = P ++ T :: R ∧ (greedy T (b+1) P).length ≤ b+1) ∧\n    (∀ t : Fin bad.length, t.val ≤ 2*(greedy bad[t.val] (b+1) (bad.take t.val)).length) ∧\n    bad.length^2 ≤ 4*(∑ t : Fin bad.length, (greedy bad[t.val] (b+1) (bad.take t.val)).length)",
+  "solution": {
+    "problem_id": "mo-212296",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251359",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T07:19:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:33:51Z"
+}
