@@ -1,0 +1,36 @@
+{
+  "id": "mo-361175",
+  "title": "Generalized tensor-train decomposition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/361175",
+  "module": "OMAStatements.S_mo_361175",
+  "file": "statements/mo-361175.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-361175.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $U\\in\\bigotimes_{k=1}^p\\mathbb R^{n_k}$ and $U^{(k)}\\in\\mathbb R^{r_{k-1}}\\otimes\\mathbb R^{n_k}\\otimes\\mathbb R^{r_k}$ with$^1$ $$U_{i_1,\\:\\ldots\\:,i_p}=\\sum_{j_0=1}^{r_0}\\cdots\\sum_{j_p=1}^{r_p}U^{(1)}_{j_0i_1j_1}\\cdots U^{(p)}_{j_{p-1}i_pj_p}\\tag1,$$ then $(1)$ is called a tensor-train decomposition of $U$. $(1)$ has to be understood with respect to the isomorphisms $\\bigotimes_{k=1}^p\\mathbb R^{n_k}\\cong\\mathbb R^{n_1\\times\\cdots\\times n_p}$ and $\\mathbb R^{r_{k-1}}\\otimes\\mathbb R^{n_k}\\otimes\\mathbb R^{r_k}\\cong\\mathbb R^{r_{k-1}\\times n_k\\times r_k}$.\n\n Is there a generalization of this decomposition type to general $\\mathbb R$-vector spaces (or Banach/Hilbert spaces) $E_i,F_j$? Something like $U\\in\\bigotimes_{k=1}^p E_k$, $U^{(k)}\\in F_{k-1}\\times E_k\\times F_k$, $$U=\\iota\\bigotimes_{k=1}^pU^{(k)}\\tag2,$$ where some identification/transformation $\\iota$ is applied to the right-hand side?\n\n I'm quite sure that it should be possible to write $(1)$ in the form of $(2)$ using a suitable tensor contraction$^2$. I'm strongly interested in a way to express $(1)$ without the identification with matrices.\n\nEDIT 1: Clearly, we have the canonical isomorphisms, …",
+  "lean": "theorem main : ∀ (A : V) (t : List Site), ∃ C, contracts A t C",
+  "solution": {
+    "problem_id": "mo-361175",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256673",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T23:31:45.508779+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:40:51Z"
+}

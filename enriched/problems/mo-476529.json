@@ -1,0 +1,37 @@
+{
+  "id": "mo-476529",
+  "title": "Distribution class closed under convolution counterexample?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/476529",
+  "module": "OMAStatements.S_mo_476529",
+  "file": "statements/mo-476529.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-476529.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Define the class of probability density functions $\\mathcal{C}$: $\\,p \\in \\mathcal{C}$ iff $p(x)=p(|x|)$, and $\\log p(\\!\\sqrt{x})$ is convex on $[0,\\infty)$.\n\nConjecture: if $p,q \\in \\mathcal{C}$, then $p * q \\in \\mathcal{C}$ (where $*$ denotes convolution).\n\nThis would be similar to the closure of the class of log concave densities (P$\\mathrm{\\acute{o}}$lya frequency functions $\\mathrm{PF}_2$) under convolution, but applying to heavy-tailed densities.\n\nSums of Gaussian random variables are Gaussian, and sums of Gaussian Scale Mixtures (GSMs) are GSMs, specifically, it is easily shown that,\n$$\n\\xi\\hspace{1pt} Z_1 + \\gamma\\hspace{1pt} Z_2 \\overset{d}{=} (\\xi^2+\\gamma^2)^{\\frac{1}{2}} Z\n$$\nwhere $Z,Z_1,Z_2$ are standard Normal, and $\\xi,\\gamma$ are non-negative random variables, all independent. So the class of GSMs, denoted $\\mathcal{G}_S$, is closed under convolution.\n\nGaussian Scale Mixtures, by the Bernstein-Widder Theorem, have densities $p(x)$ such that $p(\\!\\sqrt{x})$ is completely monotonic, and thus $\\log p(\\!\\sqrt{x})$ is convex on $(0,\\infty)$. So $\\mathcal{G}_S \\subset \\mathcal{C}$.\n\nAlso, using the defining limit of the exponential function, GSMs are the limit as $n\\to …",
+  "lean": "theorem main :\n    ∀ p q : ℝ → ℝ, InClass p → InClass q →\n      InClass (fun x => ∫ y, p y * q (x - y))",
+  "solution": {
+    "problem_id": "mo-476529",
+    "handle": "dynamicwebpaige",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256665",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T23:28:12.609273+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:41:00Z"
+}

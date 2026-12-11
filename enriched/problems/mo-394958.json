@@ -1,0 +1,36 @@
+{
+  "id": "mo-394958",
+  "title": "Action of splittings on group cohomology of semidirect product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/394958",
+  "module": "OMAStatements.S_mo_394958",
+  "file": "statements/mo-394958.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394958.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let\n$$1 \\to A \\to A \\rtimes G \\to G \\to 1$$\nbe a semidirect product of groups, and let $K$ be a $G$-module. The quotient $q: A \\rtimes G \\to G$ makes $K$ into a $A \\rtimes G$-module also.\nFor every splitting $\\psi: G \\to A \\rtimes G$, we have a map\n$$\\psi^\\ast: H^*(A \\rtimes G, K) \\to H^*(G,K).$$\nSuch splittings are a torsor over $H^1(G,A)$.\n\nQuestion: Given $\\phi \\in H^1(G,A)$, is there an expression for $$(\\phi\\cdot \\psi)^* -\\psi^*: H^*(A \\rtimes G, K) \\to H^*(G,K)$$ in terms of $\\phi$?\n\nAn answer when $A$ is abelian, $K$ has trivial $G$-action, and only considering $H^2(-,K)$ (that is, group extensions) would suffice for the application I have in mind.",
+  "lean": "theorem main : ∀ {G E X : Type*} [Group G] [Group E] [Group X]\n    (q : E →* G) (s : G →* E), (∀ g, q (s g) = g) →\n    (∀ a b : q.ker, a*b=b*a) →\n    ∀ (a : G → q.ker), (∀ g h, (a (g*h) : E) = a g * s g * a h * (s g)⁻¹) →\n    ∀ (p : X →* E), Function.Surjective p → (∀ k : p.ker, ∀ x : X, (k:X)*x=x*k) →\n    ∀ (u v t : G → X), (∀ g, p (u g) = s g) → (∀ g, p (v g) = a g) →\n    (∀ g, p (t g) = a g * s g) →\n    ∃ b : G → p.ker, ∀ g h,\n      fac t g h * (fac u g h)⁻¹ =\n      (fac (fun i => (b i : X)) g h) * (v g * (u g * v h * (u g)⁻¹) * (v (g*h))⁻¹)",
+  "solution": {
+    "problem_id": "mo-394958",
+    "handle": "eltociear",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256643",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T23:28:17.221769+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:40:48Z"
+}

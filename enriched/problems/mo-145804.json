@@ -1,0 +1,36 @@
+{
+  "id": "mo-145804",
+  "title": "Implications of divergence of $1/\\zeta(s) $ at 1/2",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/145804",
+  "module": "OMAStatements.S_mo_145804",
+  "file": "statements/mo-145804.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-145804.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$1/\\zeta(s)=\\sum_{n>0}\\frac{\\mu(n)}{n^s}$ where $\\mu$ is the Moebius function. \n\nThis series is known to converge for $s\\ge 1$ and diverge for $s\\le 1/2$.\nIts convergence is unknown if $1/2< s< 1$ (convergence in this interval is essentially the Riemann hypothesis). Convergence at 1 is equivalent to prime number theorem.\n\nDoes divergence at 1/2 have similiar implications?",
+  "lean": "theorem main : ∀ s : ℂ, 1 < s.re →\n    LSeries (fun n => (ArithmeticFunction.moebius n : ℂ)) s = 1 / riemannZeta s",
+  "solution": {
+    "problem_id": "mo-145804",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256685",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T23:31:39.315151+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:40:56Z"
+}
