@@ -1,0 +1,36 @@
+{
+  "id": "mo-258002",
+  "title": "Minimal diameter of a class in a number field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/258002",
+  "module": "OMAStatements.S_mo_258002",
+  "file": "statements/mo-258002.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-258002.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{K}$ be a number field of degree $n$, let $A = \\mathcal{O}(\\mathbb{K})$ be the ring of integers and consider the Minkowski embedding\n$\\mathbb{K} \\rightarrow \\mathbb{R}^n$ given by $x \\mapsto (\\sigma_i(x))$, with $\\sigma_i$ the various embeddings of $\\mathbb{K}$.\n\nFor a full lattice $L \\subset \\mathbb{R}^n$, we define the orthonormality defect by $o(L) = \\frac{\\delta(L)}{2 \\det(L)^{1/n}}$, where $\\delta(L)$ is the diameter of the fundamental paralellepiped of the lattice. \n\nTo an ideal $\\mathfrak{a} \\subset A$ we associate the lattice $L_{\\mathfrak{a}} \\subset A$ consisting of the images of algebraic integers of $\\mathfrak{a}$ in $\\mathbb{R}^n$. To an ideal class $\\mathfrak{K}$ we associate the radius $\\rho(\\mathfrak{K}) := \\inf_{\\mathfrak{a} \\in \\mathfrak{K}} ( o(L_{\\mathfrak{a}} ))$. The radius is thus the smallest orthonomrality defect of a lattice in the ideal. What useful upper bounds can one find for $ \\rho(\\mathfrak{K}) $?",
+  "lean": "theorem main :\n    (∀ (n : ℕ), 0 < n →\n      let e := EuclideanSpace.basisFun (Fin n) ℝ\n      (∀ b : Module.Basis (Fin n) ℝ (EuclideanSpace ℝ (Fin n)),\n        Real.sqrt n / 2 ≤ basisDefect e b) ∧\n      (∀ (b : Module.Basis (Fin n) ℝ (EuclideanSpace ℝ (Fin n))) (c : ℝ) (hc : 0 < c),\n        basisDefect e (b.unitsSMul (fun _ => Units.mk0 c hc.ne')) = basisDefect e b) ∧\n      basisDefect e e.toBasis = Real.sqrt n / 2) ∧\n    (∀ b : Module.Basis (Fin 2) ℝ (EuclideanSpace ℝ (Fin 2)),\n      let e := EuclideanSpace.basisFun (Fin 2) ℝ\n      let L : Submodule ℤ (EuclideanSpace ℝ (Fin 2)) := Submodule.span ℤ (Set.range b)\n      let Δ : ℝ := |e.toBasis.det b|\n      (∃ b' : Module.Basis (Fin 2) ℝ (EuclideanSpace ℝ (Fin 2)),\n        Submodule.span ℤ (Set.range b') = L ∧\n        (∀ x ∈ L, x ≠ 0 → ‖b' 0‖ ≤ ‖x‖) ∧\n        basisDefect e b' ≤ Real.sqrt Δ / ‖b' 0‖) ∧\n      (∀ m : ℝ, 0 < m → (∀ x ∈ L, x ≠ 0 → m ≤ ‖x‖) →\n        latticeDefect e L ≤ Real.sqrt Δ / m)) ∧\n    (∀ (K : Type) [Field K] [NumberField K],\n      let n : ℕ := Module.finrank ℚ K\n      (∀ (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) (x : K),\n        x ∈ (I : Set K) → x ≠ 0 →\n        Real.sqrt n / (|(NumberField.discr K : ℝ)| ^ ((1 : ℝ) / (2 * n))) *\n          (ZLattice.covolume (NumberField.mixedEmbedding.idealLattice K I)) ^ ((1 : ℝ) / n) ≤\n          ‖(NumberField.mixedEmbedding.euclidean.toMixed K).symm\n            (NumberField.mixedEmbedding K x)‖) ∧\n      (∀ C : ClassGroup (𝓞 K), Real.sqrt n / 2 ≤ idealClassRadius K C)) ∧\n    (∀ (K : Type) [Field K] [NumberField K],\n      Module.finrank ℚ K = 2 →\n      ∀ C : ClassGroup (𝓞 K),\n        Real.sqrt 2 / 2 ≤ idealClassRadius K C ∧\n        idealClassRadius K C ≤ |(NumberField.discr K : ℝ)| ^ ((1 : ℝ) / 4) / Real.sqrt 2)",
+  "solution": {
+    "problem_id": "mo-258002",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249786",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:18:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:44:58Z"
+}

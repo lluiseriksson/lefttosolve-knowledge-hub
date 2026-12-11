@@ -1,0 +1,37 @@
+{
+  "id": "mo-131869",
+  "title": "global sections of structure sheaf on the toric Calabi-Yau",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/131869",
+  "module": "OMAStatements.S_mo_131869",
+  "file": "statements/mo-131869.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-131869.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let P be a lattice polytope and lying in $ N \\times {1} \\subset N \\times \\mathbb{R}$. Let $\\sigma$ be the cone over this polytope and $X_\\sigma$ be the corresponding toric variety, which is an affine,Gorenstein, toric variety. \n\nIs there a simple algorithm for computing the ring of global sections of the structure sheaf on X_{\\sigma}? I would like the presentation in terms of generators and relations if possible. If this is not possible in general, I would be happy if this is possible under some nice, fairly general situation. Thank you for your help. \n\nI suppose a different version of this question is: Are there computer programs which are freely available and which can make these computations quickly?",
+  "lean": "theorem main :\n    (∀ (k : Type) [CommRing k] (d m : ℕ) (P : LatticePolytope d)\n        (H : Fin m → dualConeSubmonoid P),\n      (∀ i : Fin m,\n        toricPresentationHom k H (MvPolynomial.X i) = AddMonoidAlgebra.single (H i) (1 : k)) ∧\n      RingHom.ker (toricPresentationHom k H) = toricIdeal k H ∧\n      (IsGeneratingSet H →\n        Function.Surjective (toricPresentationHom k H) ∧\n        Nonempty (MvPolynomial (Fin m) k ⧸ toricIdeal k H ≃+*\n          AddMonoidAlgebra k (dualConeSubmonoid P)))) ∧\n    (IsHilbertBasis conifoldPolytope conifoldHilbert ∧\n      ∀ (k : Type) [CommRing k],\n        toricIdeal k conifoldHilbert =\n          Ideal.span ({MvPolynomial.X 0 * MvPolynomial.X 2 -\n            MvPolynomial.X 1 * MvPolynomial.X 3} : Set (MvPolynomial (Fin 4) k)) ∧\n        Nonempty (MvPolynomial (Fin 4) k ⧸\n          Ideal.span ({MvPolynomial.X 0 * MvPolynomial.X 2 -\n            MvPolynomial.X 1 * MvPolynomial.X 3} : Set (MvPolynomial (Fin 4) k)) ≃+*\n          AddMonoidAlgebra k (dualConeSubmonoid conifoldPolytope)))",
+  "solution": {
+    "problem_id": "mo-131869",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249769",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T05:18:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:44:44Z"
+}

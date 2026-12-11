@@ -1,0 +1,37 @@
+{
+  "id": "mo-171438",
+  "title": "Regarding the definition of S-flows over a category (given a monoid S)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/171438",
+  "module": "OMAStatements.S_mo_171438",
+  "file": "statements/mo-171438.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-171438.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(This question was originally directed to Simone Virili, referring to the answer https://mathoverflow.net/a/103840/2926, but could also be addressed to the greater community.) \n\nI was wondering if you have any references for the definition you gave in this post: Is there a categorical treatment of dynamical systems?\n\nI'm looking for a standard categorical treatment of discrete dynamical systems. I know you can give an abstract definition in terms of actions and groupoids but I like yours because it somehow preserves the 'feeling' of a DDS and I need that.\n\nThanks.",
+  "lean": "theorem main :\n    (∀ (M : MonoidStruct) (C : SmallCat),\n      (∀ X : MonoidFlow M C, functorToFlow (flowToFunctor X) = X) ∧\n      (∀ F : CatFunctor (deloopingCat M) C, flowToFunctor (functorToFlow F) = F) ∧\n      (∀ (X : MonoidFlow M C),\n        flowHomToNatTrans (FlowHom.id X) = NatTrans.id (flowToFunctor X)) ∧\n      (∀ {X Y Z : MonoidFlow M C} (φ : FlowHom X Y) (ψ : FlowHom Y Z),\n        flowHomToNatTrans (FlowHom.comp φ ψ) =\n        NatTrans.vcomp (flowHomToNatTrans φ) (flowHomToNatTrans ψ)) ∧\n      (∀ {X Y : MonoidFlow M C} (φ : FlowHom X Y),\n        natTransToFlowHom (flowHomToNatTrans φ) = φ) ∧\n      (∀ {F G : CatFunctor (deloopingCat M) C} (α : NatTrans F G),\n        HEq (flowHomToNatTrans (natTransToFlowHom α)) α)) ∧\n    (∀ (A : Type) (step : A → A),\n      (iterFlow A step).act (1 : Nat) = step ∧\n      ∀ (X : MonoidFlow natAddMonoid setCat),\n        X.obj = A → HEq (X.act (1 : Nat)) step → X = iterFlow A step) ∧\n    ((∃ φ : FlowHom boolNotFlow boolNotFlow, φ.hom = not) ∧\n     (¬ ∃ φ : FlowHom boolNotFlow boolNotFlow, φ.hom = fun _ => false))",
+  "solution": {
+    "problem_id": "mo-171438",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249783",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T05:18:39.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:44:47Z"
+}

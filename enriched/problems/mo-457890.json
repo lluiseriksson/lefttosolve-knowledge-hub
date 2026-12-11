@@ -1,0 +1,37 @@
+{
+  "id": "mo-457890",
+  "title": "A variation of necklace splitting",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/457890",
+  "module": "OMAStatements.S_mo_457890",
+  "file": "statements/mo-457890.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-457890.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Our problem is the following:\n\nLet $n$ and $k$ be integers.\nWe are given two (unclasped) necklaces, each with $n$ colored stones: a top necklace which has $k$ colors and a bottom necklace which has 2 colors (black and white) each appearing $n/2$ times.\nSay that a color of the top necklace is balanced with respect to the bottom necklace if, when we match the stones from the top with those on the bottom in pairs in order (i.e. the first stones are paired up, the second stones are paired up, etc.), the stones of that color are matched with as many black stones as white (assume that the number of stones of each of the $k$ colors is even).\nWe then say that the top necklace is balanced with respect to the bottom necklace if each of its colors is balanced.\nOur goal is to find the minimum number $c = c(n,k)$ such that given any pattern of colors in the top and bottom necklaces, we can cut the top necklace with at most $c$ cuts and permute the cut pieces into a new necklace that is balanced with respect to the bottom necklace.\n\nThis problem is a variation of the necklace splitting problem of Alon, Goldberg, and West.\nWe have conjectured that, like necklace splitting, our problem can be …",
+  "lean": "theorem main :\n    ∀ n k : ℕ, 0 < n → 0 < k →\n      ∃ perm : Equiv.Perm (Fin (k + 1)),\n        ∀ (top : List (Fin k)) (bottom : List Bool),\n          top.length = n → bottom.length = n →\n          (∀ c : Fin k, 0 < top.count c ∧ Even (top.count c)) →\n          bottom.count true = bottom.count false →\n          ∃ pieces : Fin (k + 1) → List (Fin k),\n            (List.ofFn pieces).flatten = top ∧\n            balanced ((List.ofFn (pieces ∘ perm)).flatten) bottom",
+  "solution": {
+    "problem_id": "mo-457890",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/159099",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T09:25:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:45:18Z"
+}

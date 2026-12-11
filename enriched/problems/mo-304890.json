@@ -1,0 +1,36 @@
+{
+  "id": "mo-304890",
+  "title": "Smoothness of ramification divisor",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/304890",
+  "module": "OMAStatements.S_mo_304890",
+  "file": "statements/mo-304890.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304890.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:X \\to Y$ be a finite morphism of smooth projective surfaces over a field $k$ of characteristic $0$. Is the branch divisor $B \\subset Y$ a smooth curve?\n\nThe answer is negative if $\\mathrm{cha}(k) = 2$. Consider the del Pezzo surface of degree $2$ given by\n$$X: \\quad w^2 + xyw = f(x,y,z) \\subset \\mathbb{P}(1,1,1,2),$$\nwhere $f$ is homogeneous of degree $4$. Then the projection $(x,y,z,w) \\mapsto (x,y,z)$ is a separable double cover branched over the reducible plane curve $xy = 0 \\subset \\mathbb{P}^2$ when $\\mathrm{cha}(k) = 2$. In particular it is singular curve, even though $X$ is smooth over $k$ when $f$ is general.",
+  "lean": "theorem main :\n    (∀ (k : Type*) [Field k] [CharZero k],\n      -- (1) Global projective squaring cover ℙ²_k → ℙ²_k\n      ((∀ x : Fin 3 → k, sqProjMap x = 0 → x = 0) ∧\n       (∀ (c : k) (x : Fin 3 → k),\n          sqProjMap (fun i => c * x i) = fun i => c ^ 2 * sqProjMap x i) ∧\n       Function.Injective (sqCoverHom (k := k)) ∧\n       @Module.Finite (MvPolynomial (Fin 2) k) (MvPolynomial (Fin 2) k) _ _\n         (sqCoverHom (k := k)).toRingHom.toAlgebra.toModule ∧\n       (jacobianMatrix (sqAffineMap (k := k))).det =\n         4 * MvPolynomial.X 0 * MvPolynomial.X 1 ∧\n       (∀ p : Fin 2 → k,\n          MvPolynomial.eval p (jacobianMatrix (sqAffineMap (k := k))).det = 0 ↔\n            MvPolynomial.eval (fun i => MvPolynomial.eval p (sqAffineMap i))\n              (sqBranchPoly (k := k)) = 0) ∧\n       isSingularCurveAt (sqBranchPoly (k := k)) (fun _ => 0) ∧\n       (hessianMatrix (sqBranchPoly (k := k))).det = -1) ∧\n      -- (2) Irreducible cuspidal S₃-quotient / Vieta morphism 𝔸²_k → 𝔸²_k\n      ((∀ (x : Fin 3 → k), x 0 + x 1 + x 2 = 0 → ∀ σ : Equiv.Perm (Fin 3),\n          (fun i => MvPolynomial.eval ![x (σ 0), x (σ 1)] (vietaAffineMap i)) =\n          (fun i => MvPolynomial.eval ![x 0, x 1] (vietaAffineMap i))) ∧\n       Function.Injective (vietaCoverHom (k := k)) ∧\n       @Module.Finite (MvPolynomial (Fin 2) k) (MvPolynomial (Fin 2) k) _ _\n         (vietaCoverHom (k := k)).toRingHom.toAlgebra.toModule ∧\n       (jacobianMatrix (vietaAffineMap (k := k))).det =\n         (2 * MvPolynomial.X 0 + MvPolynomial.X 1) *\n         (MvPolynomial.X 0 + 2 * MvPolynomial.X 1) *\n         (MvPolynomial.X 0 - MvPolynomial.X 1) ∧\n       ((jacobianMatrix (vietaAffineMap (k := k))).det) ^ 2 =\n         -(vietaCoverHom (cuspBranchPoly (k := k))) ∧\n       Irreducible (cuspBranchPoly (k := k)) ∧\n       isSingularCurveAt (cuspBranchPoly (k := k)) (fun _ => 0) ∧\n       MvPolynomial.eval (fun _ => 0) (hessianMatrix (cuspBranchPoly (k := k))).det = 0) ∧\n      -- (3a) Characteristic-0 double cover smoothness equivalence\n      (∀ (g : MvPolynomial (Fin 2) k) (a b : k),\n        isSmoothSurfaceAt (doubleCoverPoly g) ![a, b, 0] ↔ isSmoothCurveAt g ![a, b])) ∧\n    -- (3b) Characteristic-2 del Pezzo contrast\n    (isSmoothSurfaceAt delPezzoChar2Poly ![0, 0, 1] ∧\n      isSingularCurveAt (sqBranchPoly (k := ZMod 2)) (fun _ => 0))",
+  "solution": {
+    "problem_id": "mo-304890",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249807",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T05:22:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:44:34Z"
+}

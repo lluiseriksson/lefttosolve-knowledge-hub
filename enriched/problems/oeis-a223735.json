@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a223735",
+  "title": "A223735: Positive numbers that are not representable as a primitive sum of three nonzero squares.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 8,
+  "points": 24,
+  "ref": "https://oeis.org/A223735",
+  "module": "OMAStatements.S_oeis_a223735",
+  "file": "statements/oeis-a223735.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a223735.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectured g.f.: (2*x^61 -x^60 +2*x^59 -x^58 -2*x^57 +x^43 +3*x^42 -3*x^41 +x^40 -2*x^39 +2*x^32 -x^31 +2*x^30 -x^29 -2*x^28 +x^23 +3*x^22 -3*x^21 +x^20 -2*x^19 +x^18 +2*x^16 -3*x^14 +x^12 +3*x^11 -x^10 +x^6 -x^5 +x^4 +2*x^2 +x +1)*x / (x^4 -x^3 -x +1).",
+  "lean": "theorem main :\n    (PowerSeries.mk fun n => if n = 0 then (0 : ℚ) else (a n : ℚ)) * (X ^ 4 - X ^ 3 - X + 1) =\n      X * (2 * X ^ 61 - X ^ 60 + 2 * X ^ 59 - X ^ 58 - 2 * X ^ 57 + X ^ 43 + 3 * X ^ 42\n        - 3 * X ^ 41 + X ^ 40 - 2 * X ^ 39 + 2 * X ^ 32 - X ^ 31 + 2 * X ^ 30 - X ^ 29\n        - 2 * X ^ 28 + X ^ 23 + 3 * X ^ 22 - 3 * X ^ 21 + X ^ 20 - 2 * X ^ 19 + X ^ 18\n        + 2 * X ^ 16 - 3 * X ^ 14 + X ^ 12 + 3 * X ^ 11 - X ^ 10 + X ^ 6 - X ^ 5 + X ^ 4\n        + 2 * X ^ 2 + X + 1)",
+  "solution": {
+    "problem_id": "oeis-a223735",
+    "handle": "ceejcake",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183030",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-11T09:35:44.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a223735.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ m : ℕ, (m % 8 = 3 ∨ m % 8 = 6) → ¬OMA.S_oeis_a223735.P m"
+    },
+    {
+      "id": "oeis-a223735.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ m : ℕ, 130 < m → (m % 8 = 1 ∨ m % 8 = 2 ∨ m % 8 = 5) → ¬OMA.S_oeis_a223735.P m"
+    }
+  ],
+  "enriched_utc": "2026-12-11T09:44:06Z"
+}

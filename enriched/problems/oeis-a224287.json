@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a224287",
+  "title": "A224287: Number of multiplicity free permutations in S_n, i.e., permutations whose Stanley symmetric function is multiplicity free.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A224287",
+  "module": "OMAStatements.S_oeis_a224287",
+  "file": "statements/oeis-a224287.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a224287.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This family is conjectured to be characterized by a finite set of patterns up to S_11.",
+  "lean": "theorem main : ∀ (n : ℕ) (w : Equiv.Perm (Fin n)),\n    MultiplicityFree w ↔\n      ∀ (k : ℕ), k ≤ 11 → ∀ v : Equiv.Perm (Fin k),\n        ContainsPattern w v → MultiplicityFree v",
+  "solution": {
+    "problem_id": "oeis-a224287",
+    "handle": "coracle-us",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186861",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-11T09:39:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:43:52Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-240083",
+  "title": "Multiplication in universal enveloping algebra in terms of PBW isomorphism",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/240083",
+  "module": "OMAStatements.S_mo_240083",
+  "file": "statements/mo-240083.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-240083.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak g$ be a Lie algebra. Consider the multiplication map $m:\\mathfrak g\\otimes U(\\mathfrak g)\\to U(\\mathfrak g)$ and $i:S(\\mathfrak g)\\to U(\\mathfrak g)$ -- Poincare-Birkhoff-Witt isomorphism. Is there an explicit formula for $$i^{-1}\\circ m\\circ id\\otimes i:\\mathfrak{g}\\otimes S(\\mathfrak g)\\to S(\\mathfrak g)$$ in terms of, say, multiplication in $S(\\mathfrak g)$ and its $\\mathfrak g$-module structure?",
+  "lean": "theorem main :\n    (∀ (R L : Type) [CommRing R] [Algebra ℚ R] [LieRing L] [LieAlgebra R L],\n      ∃! sym : SymmetricAlgebra R L →ₗ[R] UniversalEnvelopingAlgebra R L,\n        (∀ {n : ℕ} (y : Fin n → L),\n          sym (∏ i : Fin n, SymmetricAlgebra.ι R L (y i)) = symProduct y) ∧\n        sym 1 = 1 ∧\n        (∀ x : L, sym (SymmetricAlgebra.ι R L x) = UniversalEnvelopingAlgebra.ι R x) ∧\n        (∀ (x : L) {n : ℕ} (y : Fin n → L),\n          UniversalEnvelopingAlgebra.ι R x * sym (∏ i : Fin n, SymmetricAlgebra.ι R L (y i)) =\n            sym (bernoulliStarMonomial x y)) ∧\n        (∀ (x y : L) (n : ℕ),\n          UniversalEnvelopingAlgebra.ι R x * sym (SymmetricAlgebra.ι R L y ^ n) =\n            sym (∑ k ∈ Finset.range (n + 1),\n              algebraMap ℚ R ((n.choose k : ℚ) * bernoulli k) •\n                (SymmetricAlgebra.ι R L (iterAd (List.replicate k y) x) *\n                  SymmetricAlgebra.ι R L y ^ (n - k)))) ∧\n        (∀ (ePBW : SymmetricAlgebra R L ≃ₗ[R] UniversalEnvelopingAlgebra R L),\n          ePBW.toLinearMap = sym →\n          ∀ (x : L) {n : ℕ} (y : Fin n → L),\n            ePBW.symm (UniversalEnvelopingAlgebra.ι R x *\n                ePBW (∏ i : Fin n, SymmetricAlgebra.ι R L (y i))) =\n              bernoulliStarMonomial x y) ∧\n        (∀ (x : L) {n : ℕ} (y : Fin n → L),\n          UniversalEnvelopingAlgebra.ι R x * sym (∏ i : Fin n, SymmetricAlgebra.ι R L (y i)) -\n            sym (∏ i : Fin n, SymmetricAlgebra.ι R L (y i)) * UniversalEnvelopingAlgebra.ι R x =\n              sym (∑ j : Fin n,\n                SymmetricAlgebra.ι R L ⁅x, y j⁆ *\n                  ∏ i ∈ Finset.univ.erase j, SymmetricAlgebra.ι R L (y i)))) ∧\n    (∃ (L : Type) (_ : LieRing L) (_ : LieAlgebra ℚ L)\n        (ePBW : SymmetricAlgebra ℚ L ≃ₗ[ℚ] UniversalEnvelopingAlgebra ℚ L)\n        (x y : L),\n      (∀ {n : ℕ} (z : Fin n → L),\n        ePBW (∏ i : Fin n, SymmetricAlgebra.ι ℚ L (z i)) = symProduct z) ∧\n      ⁅y, ⁅y, x⁆⁆ ≠ 0 ∧\n      ((1 / 6 : ℚ) • SymmetricAlgebra.ι ℚ L ⁅y, ⁅y, x⁆⁆) ≠ 0 ∧\n      ePBW.symm (UniversalEnvelopingAlgebra.ι ℚ x * ePBW (SymmetricAlgebra.ι ℚ L y ^ 2)) =\n        SymmetricAlgebra.ι ℚ L x * SymmetricAlgebra.ι ℚ L y ^ 2 +\n          SymmetricAlgebra.ι ℚ L ⁅x, y⁆ * SymmetricAlgebra.ι ℚ L y +\n          (1 / 6 : ℚ) • SymmetricAlgebra.ι ℚ L ⁅y, ⁅y, x⁆⁆)",
+  "solution": {
+    "problem_id": "mo-240083",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249781",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T05:18:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:44:55Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-120814",
+  "title": "Geodesics in polyhedral graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/120814",
+  "module": "OMAStatements.S_mo_120814",
+  "file": "statements/mo-120814.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-120814.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $e = \\lbrace u,v\\rbrace$, $e' = \\lbrace v,u'\\rbrace$ be edges of an undirected graph $G$ and $ee'$ be the path from $u$ through $v$ to $u'$. The following defintions make sense for every graph and thus are purely combinatorial:\n\nDefinition 1: $ee'$ is a pre-geodesic when it is the unique shortest path between $u$ and $u'$\n\nDefinition 2: A pre-geodesic $ee'$ is a geodesic when there is no other edge $f$ through $v$ such that $ef$ or $e'f$ is a pre-geodesic.\n\nThe first condition is motivated by the fact that geodesics in differential geometry are locally shortest paths and as such locally unique. It prevents the graph\n\nfrom having geodesics.\n\nThe second condition reflects the fact, that geodesics usually do not “split”. It prevents the graph\n\nfrom having geodesics.\n\nBut now, let's restrict to polyhedral graphs. I wonder if it's true for polyhedral graphs that only a small number of patterns of geodesics going through a given vertex $v$ are possible:\n\n• Which patterns?\n\n• How to prove this?\n\nHave a look at this gallery of vertices $v$ (grey, drawn with all their neighbours) with degree at most 6 and at most three geodesics (red, blue, green) passing through them (all the other …",
+  "lean": "theorem main :\n    (∃ (n : ℕ) (G : SimpleGraph (Fin n)) (v a b : Fin n),\n      Polyhedral G ∧ (G.neighborSet v).ncard = 7 ∧ Geodesic G a v b) ∧\n    (∀ (n : ℕ) (G : SimpleGraph (Fin n)) (v : Fin n), Polyhedral G → ¬ FourThrough G v)",
+  "solution": {
+    "problem_id": "mo-120814",
+    "handle": "shalunov",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170525",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T09:32:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:44:16Z"
+}

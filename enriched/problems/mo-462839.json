@@ -1,0 +1,36 @@
+{
+  "id": "mo-462839",
+  "title": "The Hausdorff measure of intersection of annulus and conformal curve",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/462839",
+  "module": "OMAStatements.S_mo_462839",
+  "file": "statements/mo-462839.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462839.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently I came across a problem in my research. Let $g:[0,1]\\to\\mathbb{C}$ be a restriction of a conformal map that is defined in a simply connected domain $\\Omega\\subseteq\\mathbb{C}$ that include $[0,1]\\times\\{0\\}$. Let $\\Gamma:=g([0,1])$. I believe that the following statement is true and want to prove it: there exists $C>0$ and $\\delta>0$ such that for any $z\\in\\Gamma$, $r>0$ and $\\rho>0$, we have\n$$\\mathcal{H}^1(\\Gamma\\cap(B(z,r+\\rho)\\backslash B(z,r-\\rho)))\\leq C\\rho^{\\delta},$$\nwhere $\\mathcal{H}^1$ denote the one-dimensional Hausdorff measure. What I have already known is the fact that there is $N\\in\\mathbb{N}$ such that $\\#(\\Gamma\\cap \\partial B(z,r))\\leq N$ for any $z\\in\\Gamma$ and $r>0$. This fact can be proved by identity theorem from basic complex analysis and a compactness argument. Using this fact, I believe that $\\Gamma\\cap (B(z,r+\\rho)\\backslash B(z,r-\\rho))$ is just a union of at most $N$ intervals in the curve $\\Gamma$ whenever $z\\in\\Gamma$, $r>0$ and $\\rho$ is sufficiently small. So if we want to know the $\\mathcal{H}^1$-measure of the intersection, the key point may be to estimate the length of these intervals. But I don't know how to do this.\n\nCan anyone give …",
+  "lean": "theorem main : ∀ (Ω : Set ℂ) (g : ℂ → ℂ), IsOpen Ω → SimplyConnectedSpace Ω →\n    (∀ t ∈ Icc (0:ℝ) 1, (t:ℂ) ∈ Ω) → DifferentiableOn ℂ g Ω →\n    (∀ w ∈ Ω, deriv g w ≠ 0) →\n    let Γ := (fun t : ℝ => g (t:ℂ)) '' Icc 0 1\n    ∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧ ∀ z ∈ Γ, ∀ r ρ : ℝ, 0 < r → 0 < ρ →\n      Measure.hausdorffMeasure 1 (Γ ∩ (Metric.ball z (r+ρ) \\ Metric.ball z (r-ρ))) ≤\n        ENNReal.ofReal (C * ρ^δ)",
+  "solution": {
+    "problem_id": "mo-462839",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/174845",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T09:32:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:44:14Z"
+}

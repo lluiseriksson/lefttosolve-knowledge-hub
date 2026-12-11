@@ -1,0 +1,36 @@
+{
+  "id": "mo-263365",
+  "title": "Drinfeld quotient of 'finite' dg-categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/263365",
+  "module": "OMAStatements.S_mo_263365",
+  "file": "statements/mo-263365.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-263365.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have been reading Gonçalo Tabuada's paper Higher K-theory via universal invariants in a seminar and the following question arose.\n\nAt one point in his construction (specifically $\\S$10) he looks at the set of full dg-inclusions $\\mathcal G\\hookrightarrow\\mathcal H$ where $\\mathcal H$ is a strict finite $I$-cell, where $I$ is the usual (I suppose) set of generating cofibrations of the category dgcat of small dg-categories where we take Morita equivalences as the weak equivalences. The interest is in the Drinfeld quotient $\\mathcal H\\,/\\,\\mathcal G$.\n\nThe main question I have is the following: is this quotient still (weakly/Morita equivalent to) a strict finite $I$-cell? I'm not sure this is required for Tabuada's argument to hold, but it would be nice to know if we can take the quotient in the 'finite' part of dgcat.",
+  "lean": "theorem main :\n    (∀ (R : CommRingData) (H : RawDgCat R) (chain : FiniteICellChain H)\n        (inG : H.Obj → Bool),\n      ∃ (Q : RawDgCat R) (incl : DgFunctor H Q)\n        (eps : ∀ (x : H.Obj), inG x = true → Q.Hom (incl.val.obj x) (incl.val.obj x)),\n        IsDgCat Q ∧\n        (∃ chainQ : FiniteICellChain Q,\n          chainQ.objCount = chain.objCount ∧\n          chainQ.cellCount = chain.cellCount + chain.countSelected inG) ∧\n        IsDrinfeldQuotient H Q incl inG eps ∧\n        (∀ (x : H.Obj), inG x = true → ∀ (y : Q.Obj) (k : Int),\n          (∀ u : Q.Hom (incl.val.obj x) y,\n            Q.IsHomog k u → Q.d u = Q.zero (incl.val.obj x) y →\n            ∃ v : Q.Hom (incl.val.obj x) y, Q.IsHomog (k - 1) v ∧ Q.d v = u) ∧\n          (∀ u : Q.Hom y (incl.val.obj x),\n            Q.IsHomog k u → Q.d u = Q.zero y (incl.val.obj x) →\n            ∃ v : Q.Hom y (incl.val.obj x), Q.IsHomog (k - 1) v ∧ Q.d v = u))) ∧\n    (∃ (H : RawDgCat intRing) (_ : FiniteICellChain H)\n        (x₀ x₁ : H.Obj) (g : H.Hom x₀ x₁) (inG : H.Obj → Bool),\n      x₀ ≠ x₁ ∧\n      H.IsHomog 0 g ∧ H.d g = H.zero x₀ x₁ ∧ g ≠ H.zero x₀ x₁ ∧\n      inG x₀ = true ∧ inG x₁ = false ∧\n      ∀ (Q : RawDgCat intRing) (incl : DgFunctor H Q)\n        (eps : ∀ (x : H.Obj), inG x = true → Q.Hom (incl.val.obj x) (incl.val.obj x)),\n        IsDgCat Q → IsDrinfeldQuotient H Q incl inG eps →\n        (∃ e : Q.Hom (incl.val.obj x₀) (incl.val.obj x₀),\n          Q.IsHomog (-1) e ∧ Q.d e = Q.id (incl.val.obj x₀)) ∧\n        (¬ ∃ e : Q.Hom (incl.val.obj x₁) (incl.val.obj x₁),\n          Q.IsHomog (-1) e ∧ Q.d e = Q.id (incl.val.obj x₁))) ∧\n    (IsDgCat natDiscreteRawDgCat ∧\n      ∀ (H : RawDgCat intRing), FiniteICellChain H →\n        ∀ (F : DgFunctor H natDiscreteRawDgCat),\n          ∃ n : Nat, ∀ x : H.Obj, F.val.obj x ≠ n)",
+  "solution": {
+    "problem_id": "mo-263365",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249800",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:22:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:44:30Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-188293",
+  "title": "Lie bialgebras cohomology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/188293",
+  "module": "OMAStatements.S_mo_188293",
+  "file": "statements/mo-188293.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-188293.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am wondering if there exist a universal construction of (co)-chain complex associated to a given algebra to study deformations as Hochschild homology for associative algebras, or Chevalley-Eilenberg cohomology for Lie algebras. \nI am interested in Lie bialgebras and their deformations. In particular, is it possible to use operads to construct a chain complex (as in simplicial homology)?",
+  "lean": "theorem main :\n    (∀ (V : Type) [LieRing V] [LieAlgebra ℚ V]\n        (δ : V →ₗ[ℚ] V ⊗[ℚ] V), IsLieBialgebra δ →\n        ∀ f : V →ₗ[ℚ] V,\n          (∀ x : V, dCE11 f x x = 0) ∧\n          (∀ x : V, tensorSwap (dCoCE11 δ f x) = -dCoCE11 δ f x) ∧\n          (∀ x y z : V, dCE21 (dCE11 f) x y z = 0) ∧\n          (∀ x y : V, dCoCE21 δ (dCE11 f) x y + dCE12 (dCoCE11 δ f) x y = 0) ∧\n          (dCoCE12 δ (dCoCE11 δ f) = 0) ∧\n          IsDef2Cocycle δ (dCE11 f) (dCoCE11 δ f)) ∧\n    (∀ (V : Type) [LieRing V] [LieAlgebra ℚ V]\n        (δ : V →ₗ[ℚ] V ⊗[ℚ] V), IsLieBialgebra δ →\n        (∀ (μ₁ : V →ₗ[ℚ] V →ₗ[ℚ] V) (δ₁ : V →ₗ[ℚ] V ⊗[ℚ] V),\n          IsFirstOrderDeformation δ μ₁ δ₁ ↔ IsDef2Cocycle δ μ₁ δ₁) ∧\n        (∀ (μ₁ μ₁' : V →ₗ[ℚ] V →ₗ[ℚ] V) (δ₁ δ₁' : V →ₗ[ℚ] V ⊗[ℚ] V),\n          AreGaugeEquivalent δ μ₁ μ₁' δ₁ δ₁' ↔\n            IsDef2Coboundary δ (μ₁' - μ₁) (δ₁' - δ₁))) ∧\n    (∀ (V : Type) [LieRing V] [LieAlgebra ℚ V]\n        (δ : V →ₗ[ℚ] V ⊗[ℚ] V), IsLieBialgebra δ →\n        ∀ (μ₁ μ₂ : V →ₗ[ℚ] V →ₗ[ℚ] V) (δ₁ δ₂ : V →ₗ[ℚ] V ⊗[ℚ] V),\n          IsSecondOrderDeformation δ μ₁ μ₂ δ₁ δ₂ ↔\n            IsDef2Cocycle δ μ₁ δ₁ ∧\n            (∀ x : V, μ₂ x x = 0) ∧\n            (∀ x : V, tensorSwap (δ₂ x) = -δ₂ x) ∧\n            (∀ x y z : V, dCE21 μ₂ x y z = -obs31 μ₁ x y z) ∧\n            (∀ x y : V, dCoCE21 δ μ₂ x y + dCE12 δ₂ x y = -obs22 μ₁ δ₁ x y) ∧\n            (dCoCE12 δ δ₂ = -obs13 δ₁)) ∧\n    (IsLieBialgebra borelDelta ∧\n      IsDef2Cocycle borelDelta 0 borelDelta ∧\n      ¬IsDef2Coboundary borelDelta 0 borelDelta ∧\n      (∀ x y z : Borel2, obs31 (0 : Borel2 →ₗ[ℚ] Borel2 →ₗ[ℚ] Borel2) x y z = 0) ∧\n      (∀ x y : Borel2, obs22 (0 : Borel2 →ₗ[ℚ] Borel2 →ₗ[ℚ] Borel2) borelDelta x y = 0) ∧\n      (obs13 borelDelta = 0) ∧\n      (∀ t : ℚ, IsLieBialgebra (t • borelDelta)) ∧\n      (∀ (μ₁ : Borel2 →ₗ[ℚ] Borel2 →ₗ[ℚ] Borel2) (δ₁ : Borel2 →ₗ[ℚ] Borel2 ⊗[ℚ] Borel2),\n        IsDef2Cocycle borelDelta μ₁ δ₁ →\n        ∃ (c : ℚ) (f : Borel2 →ₗ[ℚ] Borel2),\n          μ₁ = dCE11 f ∧ δ₁ = c • borelDelta + dCoCE11 borelDelta f))",
+  "solution": {
+    "problem_id": "mo-188293",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249765",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:18:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:45:04Z"
+}

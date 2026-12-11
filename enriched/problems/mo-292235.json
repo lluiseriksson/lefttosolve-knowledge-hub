@@ -1,0 +1,36 @@
+{
+  "id": "mo-292235",
+  "title": "The elementary theory of finite commutative rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/292235",
+  "module": "OMAStatements.S_mo_292235",
+  "file": "statements/mo-292235.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292235.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have wondered the decidability of elementary theory of finite commutative rings. Since we know that the elementary theory of finite fields is decidable shown by J.Ax (The Elementary Theory of Finite Fields,1968) but I cannot found the results of finite commutative rings. \n\nThe most related article is Elementary theory of a finitely generated commutative ring \n shown by G.A.Noskov which says that the elementary theory of a finitely generated commutative ring is undecidable. However, this paper is about a single finitely generated commutative ring rather than a class of finite commutative rings. \n\n So is the elementary theory of finite commutative rings decidable or undecidable? \n\nAny comments or answers are welcomed. Thank you!",
+  "lean": "theorem main :\n    ¬ ComputablePred (fun n : ℕ => ∃ φ ∈ finCommRingTheory, encodeRingFormula φ = n)",
+  "solution": {
+    "problem_id": "mo-292235",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249811",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:22:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:44:37Z"
+}

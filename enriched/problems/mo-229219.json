@@ -1,0 +1,36 @@
+{
+  "id": "mo-229219",
+  "title": "Groups with abelian automorphism group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/229219",
+  "module": "OMAStatements.S_mo_229219",
+  "file": "statements/mo-229219.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-229219.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a paper, the authors Jonah-Konvisser say \n\n Until recently (~1975), there were no published examples of non-abelian groups with abelian automorphism groups. Heinken and Liebeck have methods for constructing such $p$-groups;.....\n\nWhen I saw the paper of Heinken and Liebeck, I saw that much of their work involves construction of following object: given a group $K$ with $|K|\\geq 5$, construct a $p$-group $G$ of class $2$ and exponent $p^2$ such that $\\mathrm{Aut}(G)/\\mathrm{Aut}_\\mathrm{c}(G)$ is isomorphic to $K$. [Here $\\mathrm{Aut}_\\mathrm{c}(G)$ is the set of those automorphisms of $G$ which are identity on $G/Z(G)$.]\n\nSo, I didn't find the place in which they construct groups with abelian automorphism group; this confused me with quoted statement from paper of Jonah-Konvisser.\n\nQuestion: Can one indicate me where, Heinken and Liebeck do construction of non-abelian $p$-groups with abelian automorphism group?",
+  "lean": "theorem main :\n    (∀ (G : Type*) [Group G], (centralAut G).Normal) ∧\n    (∀ (G : Type*) [Group G], Subgroup.center G ≤ commutator G →\n      (∀ α ∈ centralAut G, ∀ z ∈ Subgroup.center G, α z = z) ∧\n      (∀ α ∈ centralAut G, ∀ β ∈ centralAut G, α * β = β * α) ∧\n      (centralAut G = ⊤ → ∀ α β : MulAut G, α * β = β * α)) ∧\n    (∀ (G : Type*) [Group G], (∀ α β : MulAut G, α * β = β * α) →\n      commutator G ≤ Subgroup.center G) ∧\n    ((∃ x y : Witness64, x * y ≠ y * x) ∧\n     commutator Witness64 ≤ Subgroup.center Witness64 ∧\n     (∀ x : Witness64, x ^ 8 = 1) ∧\n     centralAut Witness64 = ⊤ ∧\n     (∀ α β : MulAut Witness64, α * β = β * α) ∧\n     (∃ α : MulAut Witness64, α ≠ 1))",
+  "solution": {
+    "problem_id": "mo-229219",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249776",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:18:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:44:51Z"
+}

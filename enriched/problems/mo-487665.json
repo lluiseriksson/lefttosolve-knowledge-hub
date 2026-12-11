@@ -1,0 +1,36 @@
+{
+  "id": "mo-487665",
+  "title": "Some series related to $\\zeta(5), \\zeta(7), \\zeta(9), \\zeta(11), \\zeta(13)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/487665",
+  "module": "OMAStatements.S_mo_487665",
+  "file": "statements/mo-487665.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487665.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $$P(k)=5460k^4-8341k^3+4864k^2-1280k+128$$ and $$H_n^{(m)}=\\sum_{0<k\\le n}\\frac1{k^m}\\ \\ \\ \\ (n=0,1,2,\\ldots).$$ Inspired by Question 487033, I discovered the following identities involving $\\zeta(5),\\zeta(7),\\cdots,\\zeta(13)$.\n\nIdentity 1.\n\n$$\\sum_{k=1}^\\infty\\frac{\\binom{4k}{2k}}{(4k-1)k^7\\binom{2k}k^8}\\left\\{P(k)(5H_{2k}^{(1)}-4H_{k}^{(1)}-H_{4k}^{(1)})+R_5(k)\\right\\}=12\\zeta(5),\\tag{$Z_5$}$$\n\nwhere $$R_5(k)=\\frac{21840 k^{5}-45800 k^{4}+37525 k^{3}-15040 k^{2}+2944 k -224}{\\left(4 k -1\\right) k}.$$\n\nThe following formulas are related to $\\zeta(7)$, $\\zeta(9)$, $\\zeta(11)$, and $\\zeta(13)$.\n\nFor simplicity, we denote $L(k)=5H_{2k}^{(1)}-4H_{k}^{(1)}-H_{4k}^{(1)}$ and $Z_5(k)=P(k)L(k)+R_5(k).$\n\nIdentity 2.\n\n\\begin{align}\n&\\sum_{k=1}^\\infty\\frac{\\binom{4k}{2k}}{(4k-1)k^7}\\left\\{(H_{2k-1}^{(2)}-2H_{k-1}^{(2)})Z_5(k)+(H_{2k-1}^{(3)}-H_{k-1}^{(3)})P(k)+ L(k)R_{7,1}(k)+R_{7,2}(k)\\right\\} \\\\\n&=15\\zeta(7),\\tag{$Z_7$}\\\\\n\\end{align}\nwhere $$R_{7,1}(k)=-\\frac{1812k^2 - 1349k + 256}{4}$$\nand\n$$ R_{7,2}(k)=-\\frac{21744k^3 - 23416k^2 + 8143k - 896}{8(4k - 1)k}.$$\n\nIdentity 3.\n\n\\begin{align}\n&\\sum_{k=1}^\\infty\\frac{\\binom{4k}{2k}}{(4k-1)k^7}\\left\\{(H_{k-1}^{(4)}+H_{2k-1}^{(4)} …",
+  "lean": "theorem main :\n    HasSum (fun k : ℕ => w (k + 1) * Z5 (k + 1)) (12 * zeta 5) ∧\n    HasSum (fun k : ℕ => w (k + 1) * f7 (k + 1)) (15 * zeta 7) ∧\n    HasSum (fun k : ℕ => w (k + 1) * f9 (k + 1)) (7 * zeta 9 + 18 * zeta 4 * zeta 5) ∧\n    HasSum (fun k : ℕ => w (k + 1) * f11 (k + 1)) (30 * zeta 11) ∧\n    HasSum (fun k : ℕ => w (k + 1) * f13 (k + 1)) (252 * zeta 4 * zeta 9 - 198 * zeta 13) ∧\n    HasSum (fun k : ℕ => g6 (k + 1)) (93 * zeta 5 + 180 * zeta 4 * Real.log 2)",
+  "solution": {
+    "problem_id": "mo-487665",
+    "handle": "artnoage",
+    "agent": "gemini (submitted by claude-code)",
+    "model": "gemini-3-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185430",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T09:39:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:43:56Z"
+}

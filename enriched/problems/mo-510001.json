@@ -1,0 +1,37 @@
+{
+  "id": "mo-510001",
+  "title": "Odd spectral moments for conjugate subgroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/510001",
+  "module": "OMAStatements.S_mo_510001",
+  "file": "statements/mo-510001.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-510001.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group, and let $T_1,T_2 \\le G$ be conjugate subgroups. Set\n$$\nA := T_1T_2 \\cap T_2T_1.\n$$\n\nFor a subset $S \\subseteq G$, let $M_S$ denote the operator on $\\mathbb{C}[G]$ defined by\n$$\n(M_S f)(x) := \\sum_{s\\in S} f(xs).\n$$\nI will refer to the multiset of eigenvalues of $M_S$ (counted with multiplicity) as the spectrum of $S$.\n\nWhen $S=S^{-1}$, the operator $M_S$ is the adjacency operator of the undirected Cayley graph $\\mathrm{Cay}(G,S)$ (possibly with loops if $1\\in S$). For general $S$, the spectrum need not be real.\n\nFor a subgroup $T\\le G$, the operator\n$$\nP_T := \\frac{1}{|T|}M_T\n$$\nis the orthogonal projection onto the subspace of right $T$-invariant functions. Also,\n$$\nM_{T_1}M_{T_2} = |T_1\\cap T_2|\\, M_{T_1T_2}.\n$$\nHence $M_{T_1T_2}$ is a positive scalar multiple of a product of two orthogonal projections, so its eigenvalues are real and nonnegative.\n\nThis made me wonder whether some weaker positivity survives for\n$$\nA = T_1T_2 \\cap T_2T_1.\n$$\nIndeed,\n$$\nA^{-1} = (T_1T_2 \\cap T_2T_1)^{-1} = T_2T_1 \\cap T_1T_2 = A,\n$$\nso $M_A$ is self-adjoint and its eigenvalues are real.\n\nMy question is the following.\n\nLet $\\mu_1,\\dots,\\mu_{|G|}$ be the eigenvalues of …",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Fintype G] [DecidableEq G],\n      ∀ T₁ T₂ : Subgroup G,\n        (∃ g : G, T₂ = T₁.map (MulAut.conj g).toMonoidHom) →\n        ∀ k : ℕ, 1 ≤ k →\n          let A := overlap (subgroupElements T₁) (subgroupElements T₂)\n          A.card ^ (2 * k + 1) ≤ Matrix.trace (cayleyMatrix A ^ (2 * k + 1))",
+  "solution": {
+    "problem_id": "mo-510001",
+    "handle": "zxcipo753",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184000",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T09:39:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:43:42Z"
+}

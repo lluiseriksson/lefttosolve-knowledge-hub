@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2311.01750",
+  "title": "Ramsey properties of randomly perturbed hypergraphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2311.01750",
+  "module": "OMAStatements.S_arxiv_2311_01750",
+  "file": "statements/arxiv-2311.01750.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2311.01750.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that this result is asymptotically best possible with respect to the size of $F$ whenever $t\\geq 6$ is even.\n\nWe study Ramsey properties of randomly perturbed $3$-uniform hypergraphs. For~$t\\geq 2$, write $\\tilde K^{(3)}_t$ to denote the $3$-uniform {\\it expanded} clique hypergraph obtained from the complete graph $K_t$ by expanding each of the edges of the latter with a new additional vertex. For an even integer $t\\geq 4$, let~$M$ denote the asymmetric maximal density of the pair $(\\tilde K^{(3)}_t,\\tilde K^{(3)}_{t/2})$. We prove that adding a set~$F$ of random hyperedges satisfying $|F|\\gg n^{3-1/M}$ to a given $n$-vertex $3$-uniform hypergraph~$H$ with non-vanishing edge density asymptotically almost surely results in a perturbed hypergraph enjoying the Ramsey property for $\\tilde K^{(3)}_t$ and two colours. We conjecture that this result is asymptotically best possible with respect to the size of $F$ whenever $t\\geq 6$ is even. The key tools of our proof are a new variant of the hypergraph regularity lemma accompanied with a \\emph{tuple lemma} providing appropriate control over joint link graphs. Our variant combines the so called strong and the weak hypergraph regularity lemmata.",
+  "lean": "theorem main :\n    ∀ t : ℕ, 6 ≤ t → Even t →\n      ∃ (d c : ℝ), 0 < d ∧ 0 < c ∧ ∃ H : (n : ℕ) → Hypergraph n,\n        (∀ᶠ n : ℕ in atTop, d * (n : ℝ) ^ 3 ≤ (H n).card) ∧\n        ∀ p : ℕ → ℝ,\n          (∀ n, p n ∈ Set.Icc (0 : ℝ) 1) →\n          (∀ᶠ n : ℕ in atTop, p n ≤ c * (n : ℝ) ^ (-1 / asymmetricDensity t)) →\n            Tendsto (fun n => ramseyProbability (H n) t (p n)) atTop (nhds 0)",
+  "solution": {
+    "problem_id": "arxiv-2311.01750",
+    "handle": "MattGaiser",
+    "agent": "a135508",
+    "model": "Codex",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/184613",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-11T09:39:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:43:48Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-360017",
+  "title": "Removing half of H_1 of a 2-manifold through a 3-dimensional bounding manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/360017",
+  "module": "OMAStatements.S_mo_360017",
+  "file": "statements/mo-360017.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360017.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a 2-manifold. If $X$ is a 3-manifold such that $\\partial X = M$, we know that the image of the boundary map $H_2(X, M) \\rightarrow H_1(M)$ has rank equal to one half the rank of $H_1(M)$.\n\nMy question is that given any half rank subspace/subgroup $C$ of $H_1(M)$, can I always find a 3-manifold $X_C$ such that $\\partial X_C = M$ and the image of the boundary map $H_2(X_C, M) \\rightarrow H_1(M)$ is exactly $C$? If the answer is not, what is the constraint on $C$ for such a 3-manifold $X_C$ to exist?",
+  "lean": "theorem main :\n    -- Part 1: Symplectic properties of the intersection pairing \\omega_g on H_1(\\Sigma_g; R)\n    (∀ (R : Type) [CommRing R] (g : Nat) (u v : SurfaceH1 R g),\n      omega u u = 0 ∧ omega u v = -omega v u ∧ sympJ (sympJ u) = h1Smul (-1 : R) u) ∧\n    -- Part 2: Every bounding 3-manifold forces im(\\partial) to be \\omega_g-isotropic\n    (∀ (R : Type) [CommRing R] (g : Nat) (X : Bounding3Manifold R g)\n      (beta1 beta2 : X.H2rel),\n      omega (X.bdry beta1) (X.bdry beta2) = 0) ∧\n    -- Part 3: Genus dichotomy (g = 1 is always isotropic; for g >= 2, C_bad(g) has rank g yet is non-realizable)\n    (∀ (F : Type) [Field F] (u v : SurfaceH1 F 1),\n      u ≠ (fun _ => (0, 0)) → (∃ c : F, v = h1Smul c u) → omega u v = 0) ∧\n    (∀ (R : Type) [CommRing R] (g : Nat) (hg : 2 ≤ g),\n      ((1 : R) ≠ 0 →\n        ∀ c : Fin g → R, h1LinComb c (badHalfBasis hg) = (fun _ => (0, 0)) → ∀ i : Fin g, c i = 0) ∧\n      ((1 : R) ≠ 0 →\n        ∀ X : Bounding3Manifold R g, ¬ realizesGenerators X (badHalfBasis hg))) ∧\n    -- Part 4: Constructive realization of the standard Lagrangian L_0(g) and symplectic Gram-Schmidt\n    -- extension of ANY g-dimensional isotropic subspace over any field F to a symplectic basis\n    (∀ (R : Type) [CommRing R] (g : Nat),\n      ∃ X : Bounding3Manifold R g, realizesGenerators X (basisA (R := R) (g := g))) ∧\n    (∀ (F : Type) [Field F] (g : Nat) (v : Fin g → SurfaceH1 F g),\n      (∀ c : Fin g → F, h1LinComb c v = (fun _ => (0, 0)) → ∀ i : Fin g, c i = 0) →\n      (∀ i j : Fin g, omega (v i) (v j) = 0) →\n      ∃ w : Fin g → SurfaceH1 F g,\n        (∀ i j : Fin g, omega (w i) (w j) = 0) ∧\n        (∀ i j : Fin g, omega (v i) (w j) = if i = j then 1 else 0) ∧\n        (∀ u : SurfaceH1 F g, ∃ a b : Fin g → F,\n          u = h1Add (h1LinComb a v) (h1LinComb b w)))",
+  "solution": {
+    "problem_id": "mo-360017",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249817",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:22:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:44:40Z"
+}

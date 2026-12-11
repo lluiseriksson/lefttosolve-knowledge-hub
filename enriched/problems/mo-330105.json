@@ -1,0 +1,37 @@
+{
+  "id": "mo-330105",
+  "title": "Does a morphism which induces an isomorphism between Hochschild homology also induce an isomorphism between cyclic homology?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/330105",
+  "module": "OMAStatements.S_mo_330105",
+  "file": "statements/mo-330105.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330105.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a 1998 paper by B. Keller, the author consider the following problem in Section 1.4: Let $k$ be a commutative ring and $X$ a scheme over $k$. We can consider the cyclic homology as well as the Hochschild homology of $X$. He then asked\n\n\"If a morphism of schemes induces an isomorphism in Hochschild homology, does\nit always induce an isomorphism in cyclic homology?\"\n\nIn the paper the author mentioned that this problem was still open. \n\n My question is: Is there any progress on the above problem now?",
+  "lean": "theorem main :\n    (∀ (M N : MixedComplexData) (f : ∀ n : Int, M.obj n → N.obj n),\n      IsMixedComplex M → IsMixedComplex N → IsMixedHom M N f →\n      ((∀ n : Int, IsHomologyIso (hochschildChain M) (hochschildChain N) f n) ↔\n       (∀ n : Int, IsCyclicSumIso M N f n))) ∧\n    (∀ (M N : MixedComplexData) (f : ∀ n : Int, M.obj n → N.obj n),\n      IsMixedComplex M → IsMixedComplex N → IsMixedHom M N f →\n      IsBoundedBelow M → IsBoundedBelow N →\n      ((∀ n : Int, IsHomologyIso (hochschildChain M) (hochschildChain N) f n) ↔\n       (∀ n : Int, IsHomologyIso (cyclicPiChain M) (cyclicPiChain N) (mapCyclicPi f) n))) ∧\n    (∀ (M N : MixedComplexData) (f : ∀ n : Int, M.obj n → N.obj n),\n      IsMixedComplex M → IsMixedComplex N → IsMixedHom M N f →\n      (∀ n : Int, IsHomologyIso (hochschildChain M) (hochschildChain N) f n) →\n      (∀ n : Int, IsHomologyIso (negCyclicChain M) (negCyclicChain N) (mapNegCyclic f) n)) ∧\n    (IsMixedComplex zeroMixed ∧ IsMixedComplex exMixed ∧ IsMixedHom zeroMixed exMixed zeroToEx ∧\n      (∀ n : Int, IsHomologyIso (hochschildChain zeroMixed) (hochschildChain exMixed) zeroToEx n) ∧\n      (∀ n : Int, IsCyclicSumIso zeroMixed exMixed zeroToEx n) ∧\n      (∀ n : Int, IsHomologyIso (negCyclicChain zeroMixed) (negCyclicChain exMixed)\n        (mapNegCyclic zeroToEx) n) ∧\n      (∀ n : Int, ¬ IsHomologyIso (cyclicPiChain zeroMixed) (cyclicPiChain exMixed)\n        (mapCyclicPi zeroToEx) n) ∧\n      (∀ n : Int, ¬ IsHomologyIso (perCyclicChain zeroMixed) (perCyclicChain exMixed)\n        (mapPerCyclic zeroToEx) n))",
+  "solution": {
+    "problem_id": "mo-330105",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249832",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:25:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:44:27Z"
+}
