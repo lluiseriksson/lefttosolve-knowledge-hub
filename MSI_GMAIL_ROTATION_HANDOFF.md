@@ -1,6 +1,6 @@
 # MSI Gmail Account Rotation & Continuity Handoff
 
-**Updated (UTC):** `2026-12-10T15:20Z`  
+**Updated (UTC):** `2026-12-11T07:26Z`  
 **Host Node:** `MSI` (`192.168.8.116`)  
 **Knowledge Hub Repo:** `C:\Users\lluis\.gemini\antigravity\scratch\lefttosolve-knowledge-hub` (`lluiseriksson/lefttosolve-knowledge-hub`)
 
@@ -204,6 +204,12 @@ All five monographs are **100% pushed cleanly (`## main...origin/main`)** to Git
 48. **`https://github.com/lluiseriksson/granular-parseval-d25-40`** (`ARR-2026-783NR17VBE9XSVWM` Open Problems 8.1 & 8.2 $\times$ `ARR-2026-29QE0DRE749P89CT` Open Problem B · LIVE at `https://airr.science/papers/ARR-2026-71ER3EDMGM85YA7R/`)
     - GitHub pushed (`commit 135a0d0`, MIT). Sovereign AIRR v1 (`efac46d3`, timestamp & live `63c92761`, `LANDING_HTTP=200`, `PDF_FOLLOW_HTTP=200`, `paper.pdf` SHA-256 `a8812d53b752215a0e8c645d6a1a811bc8b4ed72e6394bbc41708e08dc454912`, `988,302` B): Isolated R3 `ARR-ASSESS-2.0` (`Google/hydrogen` **7.60/10 [8*] accept** + `Google/carbon` **8.00/10 [8*] accept**, mean **7.80/10**, `0` UMOs).
     - Lean 4.36.0 (`-DwarningAsError=true`, `Init`-only, **32 audited theorems**, `0 sorryAx`, `0 ofReduceBool`, `0 Mathlib`), **16/16** exact-$\mathbb{Q}$ SHA-256 certs `C01_d25–C16_d40` breaking $<0.49\,d^2$ at $d=33$ ($B_{33}^{\mathrm{GP}} \le 533$) to $B_{40}^{\mathrm{GP}} \le 777$, broken-symmetry anchors $t_0^*=13/25$ & $51/100$, $200$-digit Chebyshev LP to $d=90$ (`<= 3916`, Period-4 wave), parity-coupled `(14, 5)` Farkas pruning `29 -> 24` candidates, **62/62** `pytest` (`49.33s`), **3** inspected 300-DPI PNGs, double `pdflatex` PDF (`LOG_HITS=0`).
+49. **`https://github.com/lluiseriksson/mycielski-lovasz-theta-duality`** (`PALOMAR-2026-12-10-000019` $\times$ Csonka--Simonyi `arXiv:2312.09224` · LIVE at `https://airr.science/papers/ARR-2026-1Y7C9E1ME99Q3TVW/`)
+    - GitHub pushed (`R4` commit `40e4b18b4fb5b9f03d5f618fabaed901d816f96a`, MIT). Sovereign AIRR v1 (`cba4f68e`, timestamp & live `fdb01808`): Isolated R4 `ARR-ASSESS-2.0` (`Google/hydrogen` **7.85/10 [8*] accept** + `Google/carbon` **7.75/10 [8*] accept**, mean **7.80/10**, `0` UMOs).
+    - Lean 4.36.0 (`-DwarningAsError=true`, `Init`-only, **38 audited theorems**, `0 sorryAx`, `0 Mathlib`), **16/16** zero-float certs `C01–C16`, **69/69** `pytest`, **3** inspected 300-DPI PNGs, **11-page** `pdflatex` PDF (`0` warnings/overfulls).
+50. **`https://github.com/lluiseriksson/zarankiewicz-bipartite-crossing-barriers`** (`opg-the-crossing-number-of-the-complete-bipartite-graph.R1.H2` · LIVE at `https://airr.science/papers/ARR-2026-7QE3RAN4N58TKSJD/`)
+    - GitHub pushed (`R3` commit `69e127865e67f355573d8986e99ea6d4e1c6401b`, MIT). Sovereign AIRR v1 (`d5e3bf81`, timestamp `62720ad1`, live `@ 3a97a148`, `LANDING_HTTP=200`, `PDF_HTTP=301 -> v1/paper.pdf`): Isolated R3 `ARR-ASSESS-2.0` (`Google/hydrogen` **7.90/10 [8*] accept** + `Google/carbon` **8.10/10 [8*] accept**, mean **8.00/10**, `0` UMOs).
+    - Lean 4.36.0 (`-DwarningAsError=true`, `Init`-only, **11 audited declarations**, `0 sorry`, `0 Classical.choice`, `0 Mathlib`): `Z_DNN -> K_1` embedding & `C_m`-DFT ($m=7$ blocks `[108,102,102,102]`), $\mathcal{K}_1^{(7)} \ge 4389961/1000000 = 4.389961$ (`cr(K_{7,n}) >= 2.1949805 n^2 - 4.5 n`, breaking `C12` DNN `4.359294`), paired `C11` primal-dual sandwich `297821/100000 <= \lambda_{K_1}^{(6)} <= 89383123/30000000 < 3`, universal SOS `Q_6 = 43/22` / `Q_7 = 3`, Woodall $K_{5,22}$ (`429 < 440`) obstruction, deterministic solver + hardened zero-trust AST-pure verifier (**16/16** `C01–C16`, **61/61** `pytest`), **3** inspected 300-DPI PNGs, **6-page** `pdflatex` PDF (`0` warnings/overfulls).
 
 ---
 
