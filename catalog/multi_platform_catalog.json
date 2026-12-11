@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T12:29:57Z",
-  "cycle": 116,
+  "updated_utc": "2026-12-11T13:05:06Z",
+  "cycle": 117,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,82 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2529,
-        "projects": 1890
+        "results": 2531,
+        "projects": 1891
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000036",
+          "title": "Evelyn–Linfoot Ω(x^(1/4)) Lower Bound for the Squarefree Counting Error (Erdős Problem #969)",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "ChironTheCentaur/rh-lab-evelyn-linfoot",
+          "trust": "high",
+          "published_at": "2026-12-11T12:48:57Z",
+          "abstract": "Complete Lean 4 / Mathlib formalization of the Evelyn–Linfoot (1931) / Moser–MacLeod theorem that the error term E(x) = Q(x) - (6/π²) x in the squarefree counting function satisfies E(x) ≠ o(x^(1/4)) (Erdos969.erdos_969.variants.evelyn_linfoot in google-deepmind/formal-conjecture",
+          "theorem_names": [
+            "Erdos969.erdos_969.variants.evelyn_linfoot"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős",
+            "hardy"
+          ],
+          "matched_repos": [
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-170-autocorrelation",
+            "erdos-1056-factorial-congruences",
+            "erdos-128-one-fortieth",
+            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
+            "erdos-lovasz-tihany-4-5-alpha-3-lean4"
+          ],
+          "top_repo_score": 9,
+          "priority_score": 92
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000035",
+          "title": "Felsenstein's effective size for age-structured diploid populations as an exact large-population limit",
+          "arxiv_cats": [
+            "q-bio.PE",
+            "math.PR"
+          ],
+          "repository": "cenozoic-works/rhone-theory",
+          "trust": "high",
+          "published_at": "2026-12-11T12:37:22Z",
+          "abstract": "This entry formalizes Felsenstein's (1971) formula for the inbreeding effective number of a diploid population with overlapping generations and a constant life table, as a limit theorem for a finite Markov chain. Two gene lineages are traced back year by year through age classes ",
+          "theorem_names": [
+            "Rhone.MarkovChain.DiploidAgePhases.age_stationary_tail_normalized",
+            "Rhone.MarkovChain.DiploidAgePhases.felsenstein_coefficient",
+            "Rhone.MarkovChain.DiploidAgePhases.generation_effective_limit_of_gcd_one",
+            "Rhone.Palomar.DiploidAgeEffectiveSize.diploid_annual_identity",
+            "Rhone.MarkovChain.DiploidAgePhases.weightedIdentity_inbreedingEffective",
+            "Rhone.MarkovChain.DiploidAgePhases.felsenstein_generation_inbreeding_effective_limit"
+          ],
+          "domains": [
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "eigenvalue",
+            "trace"
+          ],
+          "matched_repos": [
+            "geometric-markov-modulo-fixed-points-v2",
+            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+            "complex-seidel-congruence-classes",
+            "komlos-weighted-epigraph-lift",
+            "lieb-convex-descent-swap-barriers",
+            "orth-matrix-rep-phase-transition"
+          ],
+          "top_repo_score": 15,
+          "priority_score": 80
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000034",
@@ -1486,77 +1558,6 @@
           ],
           "top_repo_score": 13,
           "priority_score": 125
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000060",
-          "title": "Kourovka problem 20.66 has a negative answer: the N-critical graph of AGL(3,2) and three pairwise factorisations",
-          "arxiv_cats": [
-            "math.GR"
-          ],
-          "repository": "arielbenavi/kourovka-20-66",
-          "trust": "high",
-          "published_at": "2026-12-10T22:19:21Z",
-          "abstract": "Problem 20.66 of the Kourovka Notebook (V. I. Murashka, A. F. Vasil'ev) asks: if a finite group G satisfies G = AB = AC = BC for subgroups A, B, C, is the N-critical graph of G the union of the N-critical graphs of A, B and C? Here (p, q) is an edge of the N-critical graph if the",
-          "theorem_names": [
-            "Kourovka2066.kourovka_20_66"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "graph",
-            "group"
-          ],
-          "matched_repos": [
-            "biased-graph-lorentzian-wall-chasm",
-            "entropic-ricci-complete-graph-potts",
-            "graph-operator-snf-duality-v2",
-            "hypercube-edge-khitting-q3-hierarchy",
-            "hypercube-edge-punctured-q3",
-            "hypercube-edge-q3"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 86
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000059",
-          "title": "Written on the Wall II, Conjectures 444, 446, 448a and 449: upper bounds on the 2-independence number",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "johnny-emp/WOWII",
-          "trust": "high",
-          "published_at": "2026-12-10T22:04:44Z",
-          "abstract": "Lean 4 / Mathlib proofs of Conjectures 446, 448a and 449 of DeLaViña's \"Written on the Wall II\" (conjectures of Graffiti.pc), and a counterexample to Conjecture 444, all listed as open since January 2012. Here α₂(G) is the 2-independence number: the largest vertex set whose induc",
-          "theorem_names": [
-            "WOWII.conjecture446",
-            "WOWII.conjecture446_of_two_le",
-            "WOWII.conjecture448a",
-            "WOWII.conjecture448a_general",
-            "WOWII.conjecture449",
-            "WOWII.conjecture449_general"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "graph",
-            "ring"
-          ],
-          "matched_repos": [
-            "biased-graph-lorentzian-wall-chasm",
-            "one-amos-three-sites-v2",
-            "hypercube-single-vertex-conj95-disproof",
-            "recht-re-degree-6-7-upper-refutation",
-            "graph-operator-snf-duality-v2",
-            "jrs-antidistinguishability-all-n"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
         }
       ]
     },
