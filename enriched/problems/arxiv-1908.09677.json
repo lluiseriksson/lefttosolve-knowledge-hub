@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1908.09677",
+  "title": "An analytic version of the Langlands correspondence for complex curves",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1908.09677",
+  "module": "OMAStatements.S_arxiv_1908_09677",
+  "file": "statements/arxiv-1908.09677.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1908.09677.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture the existence of a canonical self-adjoint extension of the symmetric part of this algebra acting on an appropriate Hilbert space and link its spectrum with the set of opers for the Langlands dual group of G satisfying a certain reality condition, as predicted earlier by Teschner.\n\nThe Langlands correspondence for complex curves is traditionally formulated in terms of sheaves rather than functions. Recently, Langlands asked whether it is possible to construct a function-theoretic version. In this paper we use the algebra of commuting global differential operators (quantum Hitchin Hamiltonians and their complex conjugates) on the moduli space of G-bundles of a complex algebraic curve to formulate a function-theoretic correspondence. We conjecture the existence of a canonical self-adjoint extension of the symmetric part of this algebra acting on an appropriate Hilbert space and link its spectrum with the set of opers for the Langlands dual group of G satisfying a certain reality condition, as predicted earlier by Teschner. We prove this conjecture for G=GL(1) and in the simplest non-abelian case.",
+  "lean": "theorem main : ∀ (L : PeriodPair) (a : Fin 4 → ℂ),\n    twist (-a) = -2 - twist a ∧\n    ∀ (f : ℂ → ℂ) (u : ℂ), (∀ p, u - halfPeriod L p ∉ L.lattice) →\n      algebraicAdjoint (fun _ => 0) (potential L a) f u = darboux L (-a) f u",
+  "solution": {
+    "problem_id": "arxiv-1908.09677",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245019",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T19:04:16.005269+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:39:38Z"
+}

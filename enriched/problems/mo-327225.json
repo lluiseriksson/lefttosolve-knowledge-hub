@@ -1,0 +1,36 @@
+{
+  "id": "mo-327225",
+  "title": "Proper morphism with smooth projective fibers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/327225",
+  "module": "OMAStatements.S_mo_327225",
+  "file": "statements/mo-327225.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-327225.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$, $Y$ be irreducible Noetherian schemes. Let $f:X\\rightarrow Y$ be a proper morphism. Assume that for any $y\\in Y$, the base change $X\\times \\mathrm{Spec}\\,k(y)\\rightarrow \\mathrm{Spec}\\, k(y)$ is a smooth projective morphism. Is $f$ projective?\n\nEDIT (in response to abx): assume moreover that $Y$ is reduced and geometrically unibranch.",
+  "lean": "theorem main :\n    ∀ (X Y : Scheme.{u}) [IrreducibleSpace X] [IrreducibleSpace Y]\n      [IsNoetherian X] [IsNoetherian Y] [IsReduced Y],\n      GeometricallyUnibranch Y → ∀ (f : X ⟶ Y) [IsProper f],\n      (∀ y : Y, Smooth (f.fiberToSpecResidueField y) ∧\n        ProjectiveMorphism (f.fiberToSpecResidueField y)) →\n      ProjectiveMorphism f",
+  "solution": {
+    "problem_id": "mo-327225",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253125",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T13:26:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:39:06Z"
+}

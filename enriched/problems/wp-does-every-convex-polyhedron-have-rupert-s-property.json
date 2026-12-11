@@ -1,0 +1,36 @@
+{
+  "id": "wp-does-every-convex-polyhedron-have-rupert-s-property",
+  "title": "Does every convex polyhedron have Rupert's property?",
+  "source": "Wikipedia list (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 60,
+  "fame": 80,
+  "points": 57,
+  "ref": "https://en.wikipedia.org/wiki/Prince_Rupert's_cube#Generalizations",
+  "module": "OMAStatements.S_wp_does_every_convex_polyhedron_have_rupert_s_property",
+  "file": "statements/wp-does-every-convex-polyhedron-have-rupert-s-property.lean",
+  "line": 0,
+  "proofFile": "proofs/wp-does-every-convex-polyhedron-have-rupert-s-property.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main : ∀ S : Finset (Fin 3 → ℝ),\n    (interior (convexHull ℝ (S : Set (Fin 3 → ℝ)))).Nonempty →\n    IsRupert (convexHull ℝ (S : Set (Fin 3 → ℝ)))",
+  "solution": {
+    "problem_id": "wp-does-every-convex-polyhedron-have-rupert-s-property",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167218",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-11T13:33:20.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:39:52Z"
+}

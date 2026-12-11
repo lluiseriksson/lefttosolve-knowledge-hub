@@ -1,0 +1,36 @@
+{
+  "id": "mo-191347",
+  "title": "center of centralizer in finite group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/191347",
+  "module": "OMAStatements.S_mo_191347",
+  "file": "statements/mo-191347.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-191347.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My general question: Is there any reference for the center of centralizer in finte group. In particular for the element $x\\in G$ such that $Z(C_G(x))=\\langle x\\rangle$.\n\nMy motivation: Espacially when $G$ is almost simple ($F^*(G)$ is simple) and $x$ has prime order is iteresting for me.",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (x : Equiv.Perm (Fin n)),\n      centralizerCenter x = Subgroup.zpowers x ↔\n        fixedCount x ≠ 2 ∧ (x.cycleType.toFinset : Set ℕ).Pairwise Nat.Coprime) ∧\n    (∀ (n p : ℕ) (x : alternatingGroup (Fin n)), Nat.Prime p → orderOf x = p →\n      let m := x.val.cycleType.card\n      let f := fixedCount x.val\n      centralizerCenter x = Subgroup.zpowers x ↔\n        ¬ (m = 2 ∧ f ≤ 1) ∧ ¬ (p ≠ 2 ∧ m = 1 ∧ f = 3))",
+  "solution": {
+    "problem_id": "mo-191347",
+    "handle": "elisemory",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245100",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T19:04:15.461113+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:39:44Z"
+}

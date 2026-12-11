@@ -1,0 +1,37 @@
+{
+  "id": "mo-466233",
+  "title": "When a compact subset of a TVS can be continuously projected on a closed linear subspace?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/466233",
+  "module": "OMAStatements.S_mo_466233",
+  "file": "statements/mo-466233.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466233.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $V$ be a (Hausdorff) topological vector space, $W\\subset V$ a closed linear subspace, $X\\subset V $ a compact.\n\n(Q):\nWhen there is a continuous map $P:X\\to W$ such that $P(x)=x$ for every $x\\in X\\cap W$?\n\nIn general there is none (see below); to have a positive answer I'd like as mild conditions on $W$ as possible, while $X$, as a topological space, should possibly be any Hausdorff compact space, with no other assumptions.\n\nMotivation: this is related to a previous question: for a Hausdorff compact space $X$, say that a closed subset $A$ of $X$ is nice (at least, to me) iff there exists an extension operator $E:C(A)\\to C(X)$, that is a (bounded, linear) right inverse to the restriction operator $R:C(X)\\to C(A)$ $-$maybe \"the pair $(X,A)$ has the Dugundji Extension Property\" sounds better. Since $x\\mapsto \\delta_x$ embeds $X$ as subspace of $C(X)^*$ with its $w^*$ topology, the composition $P:X\\subset C(X)^*\\xrightarrow{E^*}C(A)^*$ is an instance of the situation in (Q), for $P(\\delta_x)=\\delta_x$ for all $x\\in A$. In other words, any extension operator has the form $Ef(x)=\\mu_x(f)$ for a Baire measure $\\mu_x$ continuously depending on $x\\in X$ w.r.to the $w^*$ topology of …",
+  "lean": "theorem main : ∀ {V ι : Type*} [TopologicalSpace V] [T2Space V] [AddCommGroup V] [Module ℝ V] [IsTopologicalAddGroup V] [ContinuousSMul ℝ V]\n  (W : Submodule ℝ V) (X : Set V), IsClosed (W : Set V) → IsCompact X →\n    (W ≃ₜ (ι → ℝ)) → ∃ P : C(X, W), ∀ x : X, ∀ hx : (x : V) ∈ W, P x = ⟨x, hx⟩",
+  "solution": {
+    "problem_id": "mo-466233",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245032",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T19:04:13.71888+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:39:46Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a328718",
+  "title": "A328718: Square array T(n,k), n>=0, k>=0, read by antidiagonals, where T(n,k) is the constant term in the expansion of (1 + x1 + x2 + ... +",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A328718",
+  "module": "OMAStatements.S_oeis_a328718",
+  "file": "statements/oeis-a328718.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a328718.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: Row r is asymptotic to (2*r+1)^(n + r/2) / (2^r * (Pi*n)^(r/2)).",
+  "lean": "theorem main : ∀ r : ℕ, 1 ≤ r →\n    Asymptotics.IsEquivalent Filter.atTop\n      (fun n : ℕ => (T r n : ℝ))\n      (fun n : ℕ =>\n        (2 * (r : ℝ) + 1) ^ ((n : ℝ) + (r : ℝ) / 2) /\n          ((2 : ℝ) ^ r * (Real.pi * (n : ℝ)) ^ ((r : ℝ) / 2)))",
+  "solution": {
+    "problem_id": "oeis-a328718",
+    "handle": "nijv",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82523",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T19:08:39.805763+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:39:11Z"
+}

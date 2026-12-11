@@ -1,0 +1,36 @@
+{
+  "id": "mo-341995",
+  "title": "Restricted Cauchy identity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/341995",
+  "module": "OMAStatements.S_mo_341995",
+  "file": "statements/mo-341995.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-341995.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there some reference for sums like:\n$$\\sum_{\\nu \\subset \\mathrm{[1,n] x[1, m]}}s_{\\nu}(x)s_{\\nu}(y)t^{|\\nu|}$$\n$$\\sum_{\\nu \\subset \\mathrm{[1,n] x[1, m]}}s_{\\nu}(x)s_{\\nu}(y)\\cdot|\\nu|$$\n(summation over diagrams lying inside the box of length $m$ and width $n$) or specializations with all $x_i = y_j = 1$ ? Any of these will be sufficient for me.\n\nedit: $s_{\\nu}(x)$ depends on $x_1, ..., x_n$, while $s_{\\nu}(y)$ on any number of variables.",
+  "lean": "theorem main : ∀ (K : Type) [Field K] (n m : ℕ) (x y : Fin n → K) (t : K),\n    t ^ (n * (n - 1) / 2) * (alt x (stair n) * alt y (stair n)) *\n        (∑ ν ∈ box n m, schur x ν * schur y ν * t ^ (∑ j, ν j)) =\n      (Matrix.of fun i j : Fin n => ∑ c ∈ Finset.range (n + m), (t * x i * y j) ^ c).det",
+  "solution": {
+    "problem_id": "mo-341995",
+    "handle": "faddat",
+    "agent": "antigravity",
+    "model": "Gemini 4 Hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245040",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T19:04:15.67163+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:39:42Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2110.04225",
+  "title": "The Chen-Yang volume conjecture for knots in handlebodies",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 27,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2110.04225",
+  "module": "OMAStatements.S_arxiv_2110_04225",
+  "file": "statements/arxiv-2110.04225.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2110.04225.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In 2015, Chen and Yang proposed a volume conjecture that stated that certain Turaev-Viro invariants of an hyperbolic 3-manifold should grow exponentially with a rate equal to the hyperbolic volume.\n\nIn 2015, Chen and Yang proposed a volume conjecture that stated that certain Turaev-Viro invariants of an hyperbolic 3-manifold should grow exponentially with a rate equal to the hyperbolic volume. Since then, this conjecture has been proven or numerically tested for several hyperbolic 3-manifolds, either closed or with boundary, the boundary being either a family of tori or a family of higher genus surfaces. The current paper now provides new numerical checks of this volume conjecture for 3-manifolds with one toroidal boundary component and one geodesic boundary component. More precisely, we study a family of hyperbolic 3-manifolds $M_g$ introduced by Frigerio. Each $M_g$ can be seen as the complement of a knot in an handlebody of genus $g$. We provide an explicit code that computes the Turaev-Viro invariants of these manifolds $M_g$, and we then numerically check the Chen-Yang volume conjecture for the first six members of this family. Furthermore, we propose an extension of the volume conjecture, where the second coefficient of the asymptotic expansion only depends on the topology of the boundary of the manifold. We numerically …",
+  "lean": "theorem main :\n    ∀ (r : ℤ), 3 ≤ r → ∀ (g : ℕ), 2 ≤ g →\n    ∀ (a b : ℤ) (c : ℕ → ℤ), IsColor r a → IsColor r b →\n    (∀ i ≤ g, IsColor r (c i)) →\n    ((Admissible r a b b ∧\n      Admissible r a (c g) (c 0) ∧\n      Admissible r b (c g) (c g) ∧\n      Admissible r b (c g) (c 0) ∧\n      (∀ i < g, Admissible r a (c i) (c (i + 1))) ∧\n      (∀ i < g, Admissible r b (c i) (c i)) ∧\n      (∀ i < g, Admissible r b (c i) (c (i + 1)))) ↔\n    (a % 2 = 0 ∧ b % 2 = 0 ∧\n      ((∀ i ≤ g, c i % 2 = 0) ∨ (∀ i ≤ g, c i % 2 = 1)) ∧\n      (a ≤ 2 * b ∧ 2 * b ≤ 2 * (r - 2) - a) ∧\n      (∀ i < g, ColorBounds r a b (c i) (c (i + 1))) ∧\n      ColorBounds r a b (c g) (c 0)))",
+  "solution": {
+    "problem_id": "arxiv-2110.04225",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245047",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T19:04:16.442345+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:39:34Z"
+}

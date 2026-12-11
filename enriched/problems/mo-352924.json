@@ -1,0 +1,36 @@
+{
+  "id": "mo-352924",
+  "title": "Log canonical centers of toric (and toroidal) varieties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/352924",
+  "module": "OMAStatements.S_mo_352924",
+  "file": "statements/mo-352924.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352924.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Q1: Let $(X,B)$ be a toric variety. There exists a toric resolution of singularities $f:(Y,E) \\to (X,B)$. Here is my question:\n\nIs any lc center of $(X,B)$ an irreducible component of an intersection locus of some certain components of $B$?\n\nQ2: Consider a toroidal variety $(X,B)$ (for definition, see [AK] [Kawamata])\nhttps://arxiv.org/pdf/alg-geom/9707012.pdf \n\nand https://arxiv.org/pdf/1008.1489.pdf\n\nif $(X,B)$ is quasi-smooth (i.e.each cone $\\sigma_x$ is simplicial, or each local toric model has only abelian quotient singularities.), then $X$ is $\\mathbb{Q}$-factorial klt. Here is my question:\n\n(1) according to [AK, pg.5], $(X,B)$ has a stratification by intersections of components of $B$. Does it imply all lc centers are strata of this structure?\n\n(2) since each component of $B$ is required to be normal, how far is \"quasi-smooth\" from \"dlt\"?",
+  "lean": "theorem main : ∀ (n : ℕ) (fan : ToricFan n) (σ : Cone n),\n    IsLogCanonicalCenter fan σ →\n    ∃ divisors : Finset (Cone n), divisors.Nonempty ∧\n      (∀ ρ ∈ divisors, IsBoundaryDivisor fan ρ) ∧\n      IsIntersectionComponent fan divisors σ",
+  "solution": {
+    "problem_id": "mo-352924",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253194",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T13:26:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:39:08Z"
+}

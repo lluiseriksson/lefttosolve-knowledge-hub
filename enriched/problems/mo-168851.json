@@ -1,0 +1,36 @@
+{
+  "id": "mo-168851",
+  "title": "Hook Content Formula: Has anyone seen this proof?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/168851",
+  "module": "OMAStatements.S_mo_168851",
+  "file": "statements/mo-168851.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-168851.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Below is the outline of a proof idea I have for the Hook Content Formula. I'm wondering whether anyone is aware of whether this technique has been used before, and if so, if they could give me a reference. It seems like it should have been done somewhere already, judging by its simplicity, but I'm having trouble finding it. Moreover, has anyone seen identity** appear somewhere else?\n\nThe Hook Content Formula gives the number of SSYT on a Young diagram of shape $\\lambda$ with entries between $1$ and $N$. The idea of the proof is to use induction on $N$. To do this, we introduce a function: $C(N,n_0,\\ldots,n_d)$, defined on $(d+2)$--tuples of integers, which returns the number of SSYT of shape $(n_0,\\ldots,n_d)'$ using integers from $1$ to $N$ if $n_0\\geq \\cdots\\geq n_d$, and returns $0$ otherwise. It is clear from the definition of $C$ that if each $n_i\\geq 1$:\n\\begin{eqnarray*}\nC(N,n_0,\\ldots,n_d)=\\sum_{(j_0,\\ldots,j_d): j_i\\in \\{0,1\\}} C(N-1,n_0-j_0,\\ldots,n_d-j_d). \n\\end{eqnarray*}\n\nWe claim that if $n_0-0\\geq n_1-1 \\geq \\cdots\\geq n_d-d$, then the function:\n\n\\begin{eqnarray}\nF(N,n_0,\\ldots,n_d)=\\prod_{i=0}^d\\frac{(N+i)!}{(N+i-n_i)!}\\times \\frac{V(m_0,\\ldots,m_d)}{m_0!\\cdots …",
+  "lean": "theorem main : ∀ (R : Type) [CommRing R] (n : ℕ) (X t : R) (x : Fin (n + 1) → R),\n    (∏ i : Fin (n + 1), (X - (i.val : R) * t)) * V x =\n      ∑ b : Fin (n + 1) → Bool,\n        (∏ i : Fin (n + 1), (if b i then x i else X - x i)) *\n          V (fun i => if b i then x i - t else x i)",
+  "solution": {
+    "problem_id": "mo-168851",
+    "handle": "Salofe",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245014",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T19:07:58.198844+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:39:24Z"
+}
