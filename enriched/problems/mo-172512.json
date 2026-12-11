@@ -1,0 +1,36 @@
+{
+  "id": "mo-172512",
+  "title": "the annihilator of cokernel in a particular case",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/172512",
+  "module": "OMAStatements.S_mo_172512",
+  "file": "statements/mo-172512.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-172512.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A\\in Mat(m,n;R)$ for $m\\le n$ and $R$ a local ring. Consider the $mn\\times(m^2+n^2)$ matrix $A\\otimes 1_{nn}\\oplus 1_{mm}\\otimes A^T$, here $1_{mm}$, $1_{nn}$ are identity matrices. I'd like to know as much as possible about the annihilator of cokernel for this matrix.\n\nOne can write this matrix explicitly: $\\begin{pmatrix} A&0_{mn}&\\cdots&0_{mn}\\\\0_{mn}&A&\\cdots&0_{mn}\\\\\\cdots&\\cdots&&\\cdots\\\\0_{mn}&\\cdots&0_{mn}&A\\end{pmatrix}\\oplus\\begin{pmatrix} a_{11}1_{mm}&a_{21}1_{mm}&\\cdots&a_{m1}1_{mm}\\\\a_{12}1_{mm}&\\cdots&\\cdots&a_{m2}1_{mm}\\\\\\cdots&\\cdots&&\\cdots\\\\a_{1n}1_{mm}&\\cdots&&a_{mn}1_{mm}\\end{pmatrix}$.\n\nHere $0_{mn}$ is the block of zeros, $1_{mm}$ is the identity matrix. By $\\oplus$ one means the juxtaposition of the $mn\\times m^2$ block and the $mn\\times n^2$ block.\n\nAs is seen from the explicit form: $ann.coker(A\\otimes 1_{nn}\\oplus 1_{mm}\\otimes A^T)\\supseteq ann.coker(A)$. In the simplest case, $m=1$, one actually has the equality. I guess for $m>1$ the two ideals are close, but not equal.\n\nHow to understand/bound/(compute??) $ann.coker(A\\otimes 1_{nn}\\oplus 1_{mm}\\otimes A^T)$? \n\nThere are lots of tricks for computing the determinants of tricky matrices (and hence …",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R] [IsLocalRing R] (m n : ℕ), m ≤ n →\n      ∀ A : Matrix (Fin m) (Fin n) R,\n      let U := Fin m → R\n      let V := Fin n → R\n      let f := A.mulVecLin\n      let g := A.transpose.mulVecLin\n      let B := (f.rTensor V).coprod (g.lTensor U)\n      let M := U ⧸ range f\n      let N := V ⧸ range g\n      let Q := (U ⊗[R] V) ⧸ range B\n      Module.annihilator R Q = Module.annihilator R (M ⊗[R] N) ∧\n      Module.annihilator R M ⊔ Module.annihilator R N ≤ Module.annihilator R Q ∧\n      ((∃ q : N →ₗ[R] R, Function.Surjective q) →\n        Module.annihilator R Q = Module.annihilator R M)",
+  "solution": {
+    "problem_id": "mo-172512",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253587",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T14:53:11.836749+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:16:10Z"
+}

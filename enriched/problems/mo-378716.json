@@ -1,0 +1,36 @@
+{
+  "id": "mo-378716",
+  "title": "A contradiction caused by the Kähler identity and the formal adjoint relation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/378716",
+  "module": "OMAStatements.S_mo_378716",
+  "file": "statements/mo-378716.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-378716.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I found a contradiction in the Principle of Algebraic Geometry by G&H, section 1.2. I have post this on MSE but it didn't get enough attention. I couldn't sleep or eat or do anything else due to this contradiction. Orz.\n\nAssume $\\eta$ is a harmonic form, $L$ is multiplying by Kähler and $\\Lambda$ its adjoint. Then we have\n$$(L\\Lambda \\eta , \\eta) = (\\Lambda \\eta , \\Lambda \\eta) \\ge 0.$$\nBut as in the Principles of Algebraic Geometry by Griffiths and Harris, p. 154, in the proof of the Kodaira Vanishing, we have\n$$\n(L \\Lambda \\eta , \\eta) = i/2\\pi (\\Theta \\Lambda \\eta , \\eta) = i/2\\pi (D' \\bar{\\partial} \\Lambda \\eta ,\\eta)\n$$\nsince $\\Theta = D'D'' + D''D'$, $\\bar{\\partial} = D''$, $(\\bar{\\partial} x , \\eta) = (x, \\bar{\\partial}^* \\eta)$ and $\\bar{\\partial}^*\\eta = 0$ since $\\eta$ is a harmonic form. By the famous identity $[ \\Lambda , \\bar{\\partial}] = -iD'^*$ we have\n$$\n\\begin{split}\ni/2\\pi (D' \\bar{\\partial} \\Lambda \\eta ,\\eta) & = i/2\\pi (D' (\\Lambda \\bar{\\partial}+iD'^*) \\eta ,\\eta) \\\\\n& = -1/2\\pi (D'D'^* \\eta ,\\eta) \\\\\n& =- 1/2\\pi (D'^* \\eta , D'^* \\eta) \\le 0.\n\\end{split}\n$$\n\nWe get two inequality of different directions. It would implies $\\Lambda \\eta = 0$. What's wrong here?",
+  "lean": "theorem main :\n    ∀ (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℂ E]\n      (L Λ d dStar D DStar : E →ₗ[ℂ] E) (η : E),\n    (∀ x y, ⟪x, L y⟫_ℂ = ⟪Λ x, y⟫_ℂ) →\n    (∀ x y, ⟪x, d y⟫_ℂ = ⟪dStar x, y⟫_ℂ) →\n    (∀ x y, ⟪x, D y⟫_ℂ = ⟪DStar x, y⟫_ℂ) →\n    (∀ x, d (L x) = L (d x)) →\n    (∀ x, Λ (d x) - d (Λ x) = -Complex.I • DStar x) →\n    d η = 0 → dStar η = 0 →\n    L (Λ η) = (Complex.I / (2 * (Real.pi : ℂ))) • (D (d (Λ η)) + d (D (Λ η))) →\n    Λ η = 0 ∧ DStar η = 0 ∧\n      d (dStar (L η)) + dStar (d (L η)) = Complex.I • (D (d η) + d (D η))",
+  "solution": {
+    "problem_id": "mo-378716",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253577",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T14:53:11.577792+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:15:17Z"
+}

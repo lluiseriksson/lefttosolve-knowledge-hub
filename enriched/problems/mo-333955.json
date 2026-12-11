@@ -1,0 +1,36 @@
+{
+  "id": "mo-333955",
+  "title": "Is every Grothendieck category with a generator a category of sheaves?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/333955",
+  "module": "OMAStatements.S_mo_333955",
+  "file": "statements/mo-333955.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-333955.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Gabriel-Popescu theorem tells us that every Grothendieck category with a generator is a left exact localization of a module category. I'm interested in a slightly different way of \"representing\" such categories:\n\nQuestion: Let $\\mathcal C$ be a Grothendieck category with a generator.\n\n• Does there exist a Grothendieck topos $\\mathcal X$ such that $\\mathcal C \\simeq Ab(\\mathcal X)$ is equivalent to the category of abelian group objects in $\\mathcal X$?\n\n• Slightly less naively, does there exist a ringed Grothendieck topos $(\\mathcal X, \\mathcal O_{\\mathcal X})$ such that $\\mathcal C \\simeq \\mathcal O_{\\mathcal X}\\textrm{-}Mod$ is equivalent to the category of $\\mathcal O_\\mathcal X$-modules?\n\n• Same as (2), but with $(\\mathcal X, \\mathcal O_{\\mathcal X})$ being locally ringed?",
+  "lean": "theorem main : ∀ (n : ℕ), 2 ≤ n → ∀ (C : Type) [SmallCategory C] (J : GrothendieckTopology C),\n    IsEmpty (Sheaf J AddCommGrpCat.{0} ≌ ModuleCat.{0} (ZMod n))",
+  "solution": {
+    "problem_id": "mo-333955",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234803",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T12:54:54.783427+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:15:42Z"
+}

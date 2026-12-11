@@ -1,0 +1,37 @@
+{
+  "id": "mo-304096",
+  "title": "Pascal theorem for three dimensions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/304096",
+  "module": "OMAStatements.S_mo_304096",
+  "file": "statements/mo-304096.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304096.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A year ago I found the Pascal theorem for three dimentions as follows:\n\nLet $(C_1)$, $(C_2)$ be two conics on the same Ellipsoid, (or Hyperboloid, or Paraboloid). Let $A_1$, $A_2$, $A_3$, $A_4$, $A_5$, $A_6$ be six arbitrary points lie on $(C_1)$; $B_1$ be arbitrary point on $(C_2)$. Plane $A_iB_iA_{i+1}$ meets $(C_2)$ again at $B_{i+1}$ for $i=1, 2, \\cdots, 6$. Then $B_7=B_1$. Let $P_i$ is the plane through $A_i, A_{i+1}, B_i, B_{i+1}$ for $i=1, 2, \\cdots, 6$. Then $P_1$ meets $P_4$, $P_2$ meets $P_5$, $P_3$ meets $P_6$ at three lines on the same plane. \n\n My question: How can prove this result and can generalization to higher dimensions?\n\nSee also:\n\n• A chain of six circles associated with a conic\n\n• Can generalization of a generalization Pascal theorem, Pappus theorem to Higher Dimensions?",
+  "lean": "theorem main : ∀ (A B C k l m n : ℝ) (A₂ A₃ A₄ A₅ A₆ B₂ B₃ B₄ B₅ B₆ B₇ : Four)\n    (P₁ P₂ P₃ P₄ P₅ P₆ : Four)\n    (smA : smoothSection A B C k l) (smB : smoothSection A B C m n)\n    (as : ∀ p ∈ [A₂,A₃,A₄,A₅,A₆], conic false A B C k l p)\n    (bs : ∀ p ∈ [B₂,B₃,B₄,B₅,B₆,B₇], conic true A B C m n p)\n    (av : ¬samePoint A₃ ⟨0,0,1,0⟩) (axz : ¬samePoint A₂ A₆)\n    (different : ¬samePoint ⟨0,0,0,1⟩ B₂ ∧ ¬samePoint B₂ B₃ ∧ ¬samePoint B₃ B₄ ∧\n      ¬samePoint B₄ B₅ ∧ ¬samePoint B₅ B₆ ∧ ¬samePoint B₆ B₇)\n    (distinctPlanes : ∃ X, onPlane P₁ X ∧ ¬ onPlane P₄ X)\n    (e₁ : step P₁ ⟨0,0,1,0⟩ A₂ ⟨0,0,0,1⟩ B₂)\n    (e₂ : step P₂ A₂ A₃ B₂ B₃) (e₃ : step P₃ A₃ A₄ B₃ B₄)\n    (e₄ : step P₄ A₄ A₅ B₄ B₅) (e₅ : step P₅ A₅ A₆ B₅ B₆)\n    (e₆ : step P₆ A₆ ⟨0,0,1,0⟩ B₆ B₇),\n    samePoint B₇ ⟨0,0,0,1⟩ ∧ ∃ H, proper H ∧ oppositeLines H P₁ P₂ P₃ P₄ P₅ P₆",
+  "solution": {
+    "problem_id": "mo-304096",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253629",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T14:56:20.1971+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:15:08Z"
+}

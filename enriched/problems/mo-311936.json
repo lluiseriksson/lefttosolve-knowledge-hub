@@ -1,0 +1,37 @@
+{
+  "id": "mo-311936",
+  "title": "Analytic Aspects of Rational Maps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/311936",
+  "module": "OMAStatements.S_mo_311936",
+  "file": "statements/mo-311936.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-311936.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like some help finding references for a analytic treatment of rational maps between compact complex manifolds (that is holomorphic maps defined away from a codimension at least 2 subvariety). In particular maps $f:X^m \\dashrightarrow \\mathbb{P}^n \\quad$. \n\nA specific question which may be obvious but whose answer eludes me is the following. Suppose that $\\omega$ is a K\\\"ahler form on $X^m$ and $\\omega_{\\text{FS}}$ is the Fubini-Study form on $\\mathbb{P}^n$, then when is $$\\int_X f^* \\omega_{\\text{FS}} \\wedge \\omega =\\int_{X \\setminus V} f^* \\omega_{\\text{FS}} \\wedge \\omega < \\infty?$$\n\nI think this should be true if $f \\in W_{loc}^{1,2}(X,\\mathbb{P}^n)$ since in this case $$\\omega^{m-1} \\wedge f^* \\omega_{\\text{FS}} = c(n,m) |\\nabla f|^2 \\omega^m,$$ holds almost everywhere. But I do not know whether one can expect such regularity of rational maps in general.",
+  "lean": "theorem main :\n    ∀ [T2Space X] [SecondCountableTopology X] [CompactSpace X]\n      [IsManifold 𝓘(ℂ, Coordinates m) (∞ : ℕ∞ω) X] [MeasurableSpace X] [BorelSpace X]\n      (hm : 0 < m) (V : Set X) (hV : IsAnalyticOfCodimTwo (m := m) V)\n      (f : X → ProjectiveSpace n) (hf : IsHolomorphicOff (m := m) V f)\n      (G : X → Coordinates m → Matrix (Fin m) (Fin m) ℂ) (hG : IsKahlerMetric G)\n      (μ : Measure X) (hμ : IsKahlerVolume G μ),\n      (∫⁻ x, mixedDensity V f hf G x ∂μ) =\n        (∫⁻ x in Vᶜ, mixedDensity V f hf G x ∂μ) ∧\n      (∫⁻ x in Vᶜ, mixedDensity V f hf G x ∂μ) < ⊤",
+  "solution": {
+    "problem_id": "mo-311936",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253700",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T15:01:12.58242+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:15:58Z"
+}

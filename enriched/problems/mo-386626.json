@@ -1,0 +1,36 @@
+{
+  "id": "mo-386626",
+  "title": "Probability of quadratic real solutions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/386626",
+  "module": "OMAStatements.S_mo_386626",
+  "file": "statements/mo-386626.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386626.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Solving geometric equations that sometimes lead to complex solutions made me\nwonder how commonly this occurs.\n\nI have two quadratic polynomial equations in $x$ and $y$,\n$$a\\, x^2 + b\\, x y + c\\, y^2 + d\\, x + e\\, y + f = 0 \\;$$\n$$a' x^2 + b' x y + c' y^2 + d' x + e' y + f' = 0 \\;$$\nwhere $a,b,c,d,e,f,a',b',c',d',e',f'$ are each uniformly random within $[-1,1]$.\n\nQ. What is the probability that the pair of equations has at least one real solution?\n\nTypically there are four $(x,y)$ solutions, with an even number of real solutions.\nSimulations show that the probability is about $0.679$ (in $10^5$ trials),\nbut I would appreciate learning how to formally calculate this probability.",
+  "lean": "theorem main :\n    let μ : Measure Coefficients := volume.restrict cube\n    μ {c | ∃ z : ℝ × ℝ, ∀ i, value (c i) z = 0} / volume cube =\n      (⨆ r : ℕ, ⨅ n : ℕ, ⨆ k : ℕ, μ (test r n k)) / volume cube",
+  "solution": {
+    "problem_id": "mo-386626",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253644",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T14:56:22.287335+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:15:03Z"
+}

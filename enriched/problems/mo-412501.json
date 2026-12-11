@@ -1,0 +1,36 @@
+{
+  "id": "mo-412501",
+  "title": "Splitting of induced module",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/412501",
+  "module": "OMAStatements.S_mo_412501",
+  "file": "statements/mo-412501.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-412501.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a unipotent complex algebraic group and $K\\subseteq G$ a closed subgroup.\n\nLet $V$ be a finite-dimensional $K$-module, and consider the induced module $\\operatorname{Ind}_{K}^{G}V$, the $G$-module which is given by the sections of the $G$-equivariant vector bundle on $G/K$ corresponding to $V$.\n\nThen we have a natural $K$-module surjection $ev:\\operatorname{Ind}_{K}^{G}V\\to V$. My question is: does the map $ev$ always have a $K$-module splitting?",
+  "lean": "theorem main :\n    Function.Surjective evaluate ∧\n    (∀ a b s, evaluate (sectionAction a b s) = fiberAction a b (evaluate s)) ∧\n    ¬ ∃ f : (ℂ × ℂ) → Polynomial ℂ × Polynomial ℂ,\n      Function.RightInverse f evaluate ∧\n      (∀ a b v, f (fiberAction a b v) = sectionAction a b (f v))",
+  "solution": {
+    "problem_id": "mo-412501",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253608",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T14:56:16.030425+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:15:15Z"
+}

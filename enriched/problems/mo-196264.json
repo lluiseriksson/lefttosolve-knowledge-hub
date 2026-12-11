@@ -1,0 +1,37 @@
+{
+  "id": "mo-196264",
+  "title": "Constant group scheme and torsors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/196264",
+  "module": "OMAStatements.S_mo_196264",
+  "file": "statements/mo-196264.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-196264.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a scheme and $G$ a (commutative) constant group scheme. Consider a $G$-torsor $Y$ for $X$, by which I mean that there is a canonical isomorphism: \n\n$$g_Y \\colon Y \\times_X Y \\cong Y \\times_X G$$\n\nTwo $G$-torsors $Y$ and $Y'$ are isomorphic to each other if and only if there is an isomorphism $Y \\cong Y'$ which is compatible with $g_Y$ and $g_{Y'}$ keeping G identity.\n\nI heard that there is a one-to-one correspondence between isomorphism classes of $G$-torsors and $\\mathrm{Hom}(\\pi_1(X), G)$. \n\nI tried to see this by associating $\\rho_Y \\colon \\pi_1(X) \\to G$ to the given $G$-torsor $Y$. Assuming that $Y$ is an etale Galois covering of $X$, I suppose that I can have a correspondence \n\n$$g_Y(y,y) = (y, \\theta)$$ \n\nwith $\\theta \\in G$. I choose an element $\\sigma \\in \\pi_1(X)$ and let it act on $y$ getting \n\n$$g_Y(\\sigma(y), \\sigma(y)) = (\\sigma(y), \\lambda)$$\n\nwith $\\lambda \\in G$ and I will define $\\rho_Y \\colon \\pi_1(X) \\to G$ by \n\n$$\\rho_Y(\\sigma) \\colon\\!= \\theta^{-1}\\lambda$$\n\nQuestion: With this definition of $\\rho_Y$, is it easy to see that $\\rho_Y(\\sigma)$ is well-defined in the sense that it does $not$ depend on the chosen element $y$?\n\nThen if so, is it easy …",
+  "lean": "theorem main : ∀ {G : Type u} [CommGroup G] {T : Type v} [MulAction G T]\n    {Γ : Type w} [Group Γ] [MulAction Γ T] [SMulCommClass Γ G T]\n    (hT : ∀ y z : T, ∃! g : G, g • y = z),\n    (∀ y : T, ∀ σ : Γ,\n      (coordinate hT y y)⁻¹ * coordinate hT (σ • y) (σ • y) = 1) ∧\n    (∀ y z : T, ∀ σ : Γ, coordinate hT y (σ • y) = coordinate hT z (σ • z)) ∧\n    (∀ y : T, ∃ ρ : Γ →* G, ∀ σ : Γ, ρ σ = coordinate hT y (σ • y))",
+  "solution": {
+    "problem_id": "mo-196264",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253609",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T14:56:15.990261+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:14:54Z"
+}

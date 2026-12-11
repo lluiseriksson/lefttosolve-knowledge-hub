@@ -1,0 +1,37 @@
+{
+  "id": "mo-289317",
+  "title": "How can we show that a $Q$-Wiener process on a Hilbert space $U$ takes values in $Q^{1/2}U$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/289317",
+  "module": "OMAStatements.S_mo_289317",
+  "file": "statements/mo-289317.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289317.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let\n\n• $(\\Omega,\\mathcal A,\\operatorname P)$ be a complete probability space\n\n• $(\\mathcal F_t)_{t\\ge0}$ be a complete and right-continuous filtration on $(\\Omega,\\mathcal A)$\n\n• $U$ be an infinite-dimensional separable $\\mathbb R$-Hilbert space\n\n• $Q$ be a nonnegative and self-adjoint nuclear operator on $U$\n\n• $U_0:=Q^{1/2}U$ be equipped with $$\\langle u_0,v_0\\rangle_{U_0}:=\\langle Q^{-1/2}u_0,Q^{-1/2}v_0\\rangle_U\\;\\;\\;\\text{for }u_0,v_0\\in U_0\\;,$$ where $Q^{-1/2}$ denotes the pseudo inverse of $Q$\n\n• $W$ be a $Q$-Wiener process on $(\\Omega,\\mathcal A,\\operatorname P)$ with respect to $\\mathcal F$\n\nLet $(e_n)_{n\\in\\mathbb N}$ be an orthonormal basis of $U$ and $$I:=\\mathbb N\\cap[0,\\operatorname{rank}Q]\\;.$$ Assume\n\n• $(e_n)_{n\\in I}$ is an orthonormal basis of $(\\ker Q)^\\perp$ with $$Qe_n=\\lambda_ne_n\\;\\;\\;\\text{for all }n\\in I\\tag1$$ for some nonincreasing $(\\lambda_n)_{n\\in\\mathbb N}\\subseteq[0,\\infty)$ with $$\\lambda_n>0\\Leftrightarrow n\\in I\\;\\;\\;\\text{for all }n\\in\\mathbb N\\tag2$$\n\n• $(e_n)_{n\\in\\mathbb N\\setminus I}$ is an orthonormal basis of $\\ker Q$\n\nNote that $$Q^{1/2}e_n=\\sqrt{\\lambda_n}e_n\\;\\;\\;\\text{for all }n\\in\\mathbb N\\tag3$$ and that …",
+  "lean": "theorem main :\n  ∀ {U Ω : Type} [NormedAddCommGroup U] [InnerProductSpace ℝ U] [CompleteSpace U]\n    [MeasurableSpace U] [BorelSpace U] [MeasurableSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (e : HilbertBasis ℕ ℝ U) (eigenvalue : ℕ → ℝ≥0) (_ : Summable eigenvalue)\n    (S : U →L[ℝ] U) (_ : ∀ x i, e.repr (S x) i = Real.sqrt (eigenvalue i) * e.repr x i)\n    (W : ℝ≥0 → Ω → U), IsDiagonalWiener μ e eigenvalue W →\n    ((∀ᵐ ω ∂μ, ∀ t, W t ω ∈ range S) ↔ {i | 0 < eigenvalue i}.Finite) ∧\n    ({i | 0 < eigenvalue i}.Infinite → ∀ t > 0, ∀ᵐ ω ∂μ, W t ω ∉ range S)",
+  "solution": {
+    "problem_id": "mo-289317",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253702",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T15:01:12.372901+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:14:51Z"
+}

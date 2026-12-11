@@ -1,0 +1,36 @@
+{
+  "id": "mo-236664",
+  "title": "A Hartogs-type criterion for flatness",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/236664",
+  "module": "OMAStatements.S_mo_236664",
+  "file": "statements/mo-236664.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236664.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $U$ be a smooth affine connected variety over $\\mathbb C$ and let $V\\subset U$ be an open whose complement is of codimension at least two. \n\nNow, let $Y$ be a smooth quasi-affine connected variety with trivial class group $\\mathrm{Cl}(Y) =0$ and let $V\\to Y$ be a smooth surjective morphism. This induces a natural morphism $U\\to $ Spec $\\mathcal O(Y)$. \n\nIs the morphism $U\\to $ Spec $\\mathcal O(Y)$ flat? (The answer is positive if $\\dim Y <2$.)\n\nIf not, what if $Y$ is assumed to be affine? What if we assume $\\mathcal O(Y)$ to be a UFD?\n\nI expect the answer to be negative, but I can't think of an easy example.",
+  "lean": "theorem main :\n    (C : ℂ →+* SourceRing).Smooth ∧\n    (C : ℂ →+* TargetRing).Smooth ∧\n    ConnectedSpace (PrimeSpectrum SourceRing) ∧\n    ConnectedSpace (PrimeSpectrum TargetRing) ∧\n    UniqueFactorizationMonoid TargetRing ∧\n    (∀ p : Ideal TargetRing, p.IsPrime → p.height = 1 → p.IsPrincipal) ∧\n    (∀ p : PrimeSpectrum SourceRing, p ∉ openPart → (2 : ℕ∞) ≤ p.asIdeal.height) ∧\n    (chart false).Smooth ∧ (chart true).Smooth ∧\n    Function.Surjective (fun p : openPart => PrimeSpectrum.comap pullback p.1) ∧\n    ¬ pullback.Flat",
+  "solution": {
+    "problem_id": "mo-236664",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/241883",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T11:35:35.324054+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:15:24Z"
+}

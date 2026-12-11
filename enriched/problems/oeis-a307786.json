@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a307786",
+  "title": "A307786: Number of valid hook configurations of 312-avoiding permutations of [n].",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A307786",
+  "module": "OMAStatements.S_oeis_a307786",
+  "file": "statements/oeis-a307786.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a307786.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: This sequence is the binomial transform of A151347.",
+  "lean": "theorem main : ∀ n : ℕ,\n    vhc312Count (n + 1) =\n      ∑ k ∈ Finset.range (n + 1), Nat.choose n k * a151347 k ∧\n    motzkinPairCount n =\n      ∑ k ∈ Finset.range (n + 1), Nat.choose n k * a151347 k",
+  "solution": {
+    "problem_id": "oeis-a307786",
+    "handle": "gitcommit90",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/75379",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-10T09:56:56.496658+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:15:29Z"
+}

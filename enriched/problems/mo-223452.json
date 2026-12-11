@@ -1,0 +1,37 @@
+{
+  "id": "mo-223452",
+  "title": "Proving Richardson's theorem for constants",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/223452",
+  "module": "OMAStatements.S_mo_223452",
+  "file": "statements/mo-223452.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-223452.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(I asked this a little over 3 months ago on math.SE, and when I initially re-asked here, no one had responded there. $\\:$ After I re-asked here, Eric Towers responded there, since I had forgotten to give a link to here. $\\:$ However, his response uses a construction whose expressions are not constants.)\n\nRichardson's theorem is given in this wikipedia article. $\\:$ In this answer, Eric Towers states that\n\n • An algebraic expression is decidable. This is also the Tarski-Seidenberg theorem.\n\n • Algebraic expressions plus $\\exp$ are decidable if Schanuel's conjecture holds.\n\n Otherwise, this is unknown. See Tarski's exponential function problem.\n\n • Throw in sine and determining whether the constant expression vanishes is undecidable. (This can be linked to the undecidability of models of the integers (a la\n\n Godel's Incompleteness Theorems) via the zeroes of $\\sin (\\pi k)$ for any integer $k$.\n\n See Hilbert's Tenth Problem and Matiyasevich's Theorem.)\n\n Sine isn't critical; any (real-)periodic function would do.\n ​\n\n.\n\nHow can the last bullet point of that quote be proven?",
+  "lean": "theorem main : ∀ (α : Type) (S : Set (α → ℕ)), Dioph S →\n    ∃ (β : Type) (E : Expr (α ⊕ β)), ∀ v : α → ℕ,\n      v ∈ S ↔ ∃ x : β → ℝ, E.eval (Sum.elim (fun a => (v a : ℝ)) x) = 0",
+  "solution": {
+    "problem_id": "mo-223452",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/227414",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T13:58:29.49729+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:15:39Z"
+}

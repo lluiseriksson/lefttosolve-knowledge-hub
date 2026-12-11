@@ -1,0 +1,36 @@
+{
+  "id": "mo-57165",
+  "title": "hypersurfaces of Euclidean space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/57165",
+  "module": "OMAStatements.S_mo_57165",
+  "file": "statements/mo-57165.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-57165.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It seems that the tangent bundle of a hypersurface of Euclidean space is the bundle induced from the tangent bundle of the unit sphere under Gauss mapping. Is this true? \n\nThe reason I think this is that tangent space at a point on the surface can be parallel translated to the tangent space on the sphere at the unit normal translated to the origin.\n\nIf this is true then there is an induced Levi-Cevita connection on the hypersurface under the Gauss mapping. What are the conditions under which this induced connection is the same as the connection that the hypersurface inherits from the embedding?",
+  "lean": "theorem main : ∀ (n : ℕ) (U : Set (EuclideanSpace ℝ (Fin n)))\n    (X ν : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin (n + 1))),\n    IsOpen U → ContDiffOn ℝ 2 X U →\n    (∀ p ∈ U, Function.Injective (fderiv ℝ X p)) →\n    (∀ p ∈ U, ‖ν p‖ = 1 ∧ ∀ v, ⟪ν p, fderiv ℝ X p v⟫ = 0) →\n    ∀ p ∈ U,\n      LinearMap.range (fderiv ℝ X p : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin (n + 1))) =\n        (ℝ ∙ ν p)ᗮ ∧\n      ∀ i j : Fin n, gaussConn ν (pd X j) i p = ∑ k, christoffel X k i j p • pd X k p",
+  "solution": {
+    "problem_id": "mo-57165",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/233956",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-09T10:03:58.951375+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:15:50Z"
+}

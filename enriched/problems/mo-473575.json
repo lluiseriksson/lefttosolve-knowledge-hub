@@ -1,0 +1,37 @@
+{
+  "id": "mo-473575",
+  "title": "Does the Poincaré lemma (Dolbeault–Grothendieck lemma) still hold on singular complex space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/473575",
+  "module": "OMAStatements.S_mo_473575",
+  "file": "statements/mo-473575.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-473575.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a complex manifold, then we have the Poincaré lemma (or say, Dolbeault-Grothendieck lemma) (locally) on $X$, whose formulation is as follows:\n\n( $\\bar{\\partial}$-Poincaré lemma) If $\\alpha \\in \\mathcal{A}^{p, q}(B)$ is $\\bar{\\partial}$-closed and $q>0$, then there exists $\\beta \\in \\mathcal{A}^{p, q-1}(B)$ with $\\alpha=\\bar\\partial \\beta$ ($B$ is the unit polydisc in $\\mathbb{C}^n$).\n\n( $\\partial\\bar{\\partial}$-Poincaré lemma) Let $B \\subset \\mathbb{C}^n$ be a polydisc and let $\\alpha \\in \\mathcal{A}^{p, q}(B)$ be a $d$-closed form with $p, q \\geq 1$. Show that there exists a form $\\gamma \\in \\mathcal{A}^{p-1, q-1}(B)$ such that $\\partial \\bar{\\partial} \\gamma=\\alpha$.\n\n$d$-Poincaré lemma is similarly as the two above.\n\nQuestion: When $X$ is a complex analytic space, can we still have the similar Poincaré lemma locally on $X$?\n\nClues: In the past, I think one can easily get the Poincaré lemma on a complex analytic space, since we can always do the things in local model which is analytic subset of domain in $\\mathbb{C}^n$. But I find a paper—Andersson, Samuelsson, A Dolbeault–Grothendieck lemma on complex spaces via Koppelman formulas (which is published on Inventiones …",
+  "lean": "theorem main :\n    ∀ (n m : ℕ) (x : Coordinates n) (f : Fin m → Coordinates n → ℂ),\n      (∀ j, AnalyticAt ℂ (f j) x ∧ f j x = 0) →\n      ∀ (p q : ℕ), 0 < q → ∀ α : FormCoefficients n,\n        SmoothNear x α → HasBidegree p q α → InDifferentialIdeal x f (dbar α) →\n        ∃ β : FormCoefficients n, SmoothNear x β ∧ HasBidegree p (q - 1) β ∧\n          InDifferentialIdeal x f (α - dbar β)",
+  "solution": {
+    "problem_id": "mo-473575",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/35638#proofs/mo-473575.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T23:40:28.986311+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:15:36Z"
+}

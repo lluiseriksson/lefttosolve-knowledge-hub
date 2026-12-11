@@ -1,0 +1,37 @@
+{
+  "id": "mo-312804",
+  "title": "How to define 0-sphere in a category with zero object?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/312804",
+  "module": "OMAStatements.S_mo_312804",
+  "file": "statements/mo-312804.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-312804.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The 0-sphere $S^0$ is the coproduct of two points,\n$$S^0 \\simeq \\ast \\sqcup \\ast$$\n\nHow to define 0-sphere in a category with zero object?\n\nLet $\\mathcal{C}$ be a category. A cylinder, $\\mathbf{I}$, on $\\mathcal{C}$ is a functor (cylinder functor)\n\n$$I:\\mathcal{C} \\longrightarrow \\mathcal{C}$$\n\ntogether with three natural transformations\n\n$$e^{0}: 1_{\\mathcal{C}} \\Longrightarrow I , e^{1}: 1_{\\mathcal{C}} \\Longrightarrow I, \\sigma: I \\Longrightarrow 1_{\\mathcal{C,}}$$\n\nsuch that $\\sigma e^{0}= \\sigma e^{1}= 1,$ with $1: 1_{\\mathcal{C}} \\Longrightarrow 1_{\\mathcal{C}}.$\n\nDefinition 1. Let $\\mathcal{C}$ be a category with a terminal object other than the initial one. The 0-sphere $S^0$ is the pushout in $\\mathcal{C}:$\n\n$\\require{AMScd}$\n\\begin{CD}\n \\emptyset @>>>\\ast \\\\\n @V V V @VV V\\\\\n \\ast @>> > S^0 :=\\ast \\sqcup \\ast\n\\end{CD}\n\nDefinition 2. Let $\\mathcal{C}$ be a category with a terminal object other than the initial one.\n\n1. The cone $C^0(X)$ is the pushout in $\\mathcal{C}:$\n\n$\\require{AMScd}$\n\\begin{CD}\n X @>>^{e^{0}_X}> I(X) \\\\\n @V V V @VV^{\\pi_{0}} V\\\\\n \\ast @>> > C^0(X):=\\ast \\underset{X}{\\sqcup} I(X)\n\\end{CD}\n\n2. The cone $C^1(X)$ is the pushout in …",
+  "lean": "theorem main : ∀ {C : Type*} [Category C] [HasTerminal C] [HasBinaryCoproducts C],\n    IsZero (Under.mk (𝟙 (⊤_ C))) ∧\n    ∃ e : ∀ X : Under (⊤_ C), (pointedSphere ⟶ X) ≃ ((⊤_ C) ⟶ X.right),\n      ∀ {X Y : Under (⊤_ C)} (f : X ⟶ Y) (u : pointedSphere ⟶ X),\n        e Y (u ≫ f) = e X u ≫ f.right",
+  "solution": {
+    "problem_id": "mo-312804",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253605",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T14:56:16.051879+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:15:13Z"
+}
