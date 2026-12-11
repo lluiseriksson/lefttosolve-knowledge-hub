@@ -1,0 +1,36 @@
+{
+  "id": "mo-463096",
+  "title": "Is there a geometric or calculus-based reason why the following system of equations should have only one solution?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/463096",
+  "module": "OMAStatements.S_mo_463096",
+  "file": "statements/mo-463096.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463096.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $x_1,x_2,x_3,x_4>0$. Consider the following cyclic system of equations:\n\n$$ 2 + x_2 + x_3 + x_4 + x_2 x_3 x_4 - 2 \\left( \\frac{x_2}{ \\sqrt{x_1 x_2}} + \\frac{x_3}{ \\sqrt{x_1 x_3}} + \\frac{x_4}{ \\sqrt{x_1 x_4}} \\right)=0,$$\n\n$$ 2 + x_1 + x_3 + x_4 + x_1 x_3 x_4 -2 \\left( \\frac{x_1}{ \\sqrt{x_1 x_2}} + \\frac{x_3}{ \\sqrt{x_2 x_3}} + \\frac{x_4}{ \\sqrt{x_2 x_4}} \\right)=0,$$\n\n$$ 2 + x_1 + x_2 + x_4 + x_1 x_2 x_4 -2 \\left( \\frac{x_1}{ \\sqrt{x_1 x_3}} + \\frac{x_2}{ \\sqrt{x_2 x_3}} + \\frac{x_4}{ \\sqrt{x_3 x_4}} \\right)=0,$$\n\n$$ 2 + x_1 + x_2 + x_3 + x_1 x_2 x_3 -2 \\left( \\frac{x_1}{ \\sqrt{x_1 x_4}} + \\frac{x_2}{ \\sqrt{x_2 x_4}} + \\frac{x_3}{ \\sqrt{x_3 x_4}} \\right)=0.$$\n\nIt is long, but easy, to check that this has only one solution, namely $x_1=\\dots=x_4=1$.\n\nHowever, I am not looking for the solution. I am looking for a geometric or calculus-based explanation as to why such a system of equations should have only one solution.\n\nSo far, I have the following: every equation has a positive derivative with respect to at least one variable. Hence, if we start at a $0$, we cannot reach another zero by simply moving along any of the coordinate lines. This of course doesn't cover the infinite …",
+  "lean": "theorem main : ∀ x₁ x₂ x₃ x₄ : ℝ, 0 < x₁ → 0 < x₂ → 0 < x₃ → 0 < x₄ →\n    ((2 + x₂ + x₃ + x₄ + x₂ * x₃ * x₄ - 2 * (x₂ / Real.sqrt (x₁ * x₂) +\n        x₃ / Real.sqrt (x₁ * x₃) + x₄ / Real.sqrt (x₁ * x₄)) = 0 ∧\n      2 + x₁ + x₃ + x₄ + x₁ * x₃ * x₄ - 2 * (x₁ / Real.sqrt (x₁ * x₂) +\n        x₃ / Real.sqrt (x₂ * x₃) + x₄ / Real.sqrt (x₂ * x₄)) = 0 ∧\n      2 + x₁ + x₂ + x₄ + x₁ * x₂ * x₄ - 2 * (x₁ / Real.sqrt (x₁ * x₃) +\n        x₂ / Real.sqrt (x₂ * x₃) + x₄ / Real.sqrt (x₃ * x₄)) = 0 ∧\n      2 + x₁ + x₂ + x₃ + x₁ * x₂ * x₃ - 2 * (x₁ / Real.sqrt (x₁ * x₄) +\n        x₂ / Real.sqrt (x₂ * x₄) + x₃ / Real.sqrt (x₃ * x₄)) = 0) ↔\n      (x₁ = 1 ∧ x₂ = 1 ∧ x₃ = 1 ∧ x₄ = 1))",
+  "solution": {
+    "problem_id": "mo-463096",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245422",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T19:53:56.665533+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:16:06Z"
+}

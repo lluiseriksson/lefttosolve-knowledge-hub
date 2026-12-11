@@ -1,0 +1,36 @@
+{
+  "id": "mo-263547",
+  "title": "Deformation space and Kodaira-Spencer map of cyclic Galois coverings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/263547",
+  "module": "OMAStatements.S_mo_263547",
+  "file": "statements/mo-263547.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-263547.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question concerns a statement from the paper by Ben Moonen \"Special subvarieties arising from families of cyclic covers of the projective line. Documenta Math. 15 (2010)\", Lemma 5.5. ii). \n\nMore precisely, Let $C\\to T$ be a family of cyclic covers of $\\mathbb{P}^{1}_{\\mathbb{C}}$. Here $T$ can be takec to be the big diagonal in $(\\mathbb{A}^{1})^N$, i.e., $T=\\{(t_1,\\cdots, t_N)|t_i\\neq t_j \\text{ for } i\\neq j \\}$.\n\nTake a $t\\in T(k)$, We want to show the following: \n\nConsider the equivariant Kodaira-Spencer map $\\rho^G: T_t\\to H^1(C,\\Theta_{C/T})^G$ (where $G=\\mu_m$ is the cyclic group of the covering). Show that $\\rho^G$ is surjective, in other words show that the equivariant deformation is complete in the sense that if $C_t$ is a fiber of $C\\to T$, then we must show that a G-equivariant deformation $D$ of $C_t$ comes actually from the family $C\\to T$ by pull-back. The author then says that this is obvious because $D/\\mu_m\\cong \\mathbb{P}^{1}_{k[\\epsilon]}$. I don't quite understand why this isomorphism alone proves the surjectivity. \n\nMy argument is as follows:\n\nThere is an isomorphism $Def(C_t,G)\\cong Def(\\mathbb{P}^{1},B)$ between G-equivariant deformations of $C_t$ and …",
+  "lean": "theorem main :\n    ∀ (m N : ℕ) (hm : 2 ≤ m) (hN : 4 ≤ N) (a : Fin N → ℕ)\n    (ha : ∀ i, 0 < a i ∧ ¬ m ∣ a i) (hcoprime : Nat.Coprime m (Finset.univ.gcd a))\n    (hsum : m ∣ ∑ i, a i) (t : Fin N → ℂ) (ht : Function.Injective t)\n    (x y : L) (hx : Transcendental ℂ x)\n    (hgen : IntermediateField.adjoin ℂ ({x, y} : Set L) = ⊤)\n    (hy : y ^ m = ∏ i, (x - algebraMap ℂ L (t i)) ^ a i)\n    (ζ : ℂ) (hζ : IsPrimitiveRoot ζ m) (σ : L ≃ₐ[ℂ] L)\n    (hσx : σ x = x) (hσy : σ y = algebraMap ℂ L ζ * y)\n    (d : Derivation ℂ L L) (hd : InvariantRegularDerivation σ (overlapChart x t) d),\n    ∃ (v : Fin N → ℂ) (dFamily dAffine dUnbranched : Derivation ℂ L L),\n      InvariantRegularDerivation σ (overlapChart x t) dFamily ∧\n      dFamily x = branchVelocity x t v ∧\n      InvariantRegularDerivation σ (affineChart x) dAffine ∧\n      InvariantRegularDerivation σ (unbranchedChart x t) dUnbranched ∧\n      d = dFamily + dAffine + dUnbranched",
+  "solution": {
+    "problem_id": "mo-263547",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253104",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T13:11:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:15:22Z"
+}

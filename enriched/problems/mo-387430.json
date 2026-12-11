@@ -1,0 +1,37 @@
+{
+  "id": "mo-387430",
+  "title": "Random walks on the Poincaré disk",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/387430",
+  "module": "OMAStatements.S_mo_387430",
+  "file": "statements/mo-387430.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387430.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be the group of isometries of the Poincaré disk. Let $\\mu$ be a probability measure on $G$, and consider $g_1,..,g_n$ i.i.d. random variables on $G$ distributed according to $\\mu$. For $z\\in \\mathbb{C}, |z|<1$, I would like to understand what can be said about the sequence\n\n$$ z_n = g_n...g_1 (z),\\quad z\\in \\mathbb{C}, |z|<1. $$\n\nIn particular, I wish to get an understanding of:\n\n-when does $d(0,z_n)$ goes to infinity\n\n-when it does, what is the behavior of $z_n$ as it gets closer to the boundary (does it converges?)\n\nI feel that it is a standard question but I couldn't find yet a result which corresponds precisely to this setting. Could anyone help? Thank you.",
+  "lean": "theorem main :\n    (∀ (b : Bool) (z w : ℂ), ‖z‖ < 1 → ‖w‖ < 1 →\n      ‖step b z‖ < 1 ∧ ‖step b w‖ < 1 ∧ distance (step b z) (step b w) = distance z w) ∧\n    (∀ (w : ℕ → Bool) (n : ℕ),\n      1 - ‖leftWalk w n‖ ^ 2 ≤ (3 / 4 : ℝ) ^ n) ∧\n    (∀ w : ℕ → Bool, Tendsto (fun n => distance 0 (leftWalk w n)) atTop atTop) ∧\n    (∀ (μ : Measure (ℕ → Bool)) [IsProbabilityMeasure μ], Fair μ →\n      ∀ᵐ w ∂μ, ¬ ∃ a : ℂ, Tendsto (leftWalk w) atTop (𝓝 a)) ∧\n    (∀ w : ℕ → Bool, ∃ a : ℂ, ‖a‖ = 1 ∧\n      Tendsto (fun n => rightWalk w n 0) atTop (𝓝 a))",
+  "solution": {
+    "problem_id": "mo-387430",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245518",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:01:48.558901+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:15:34Z"
+}

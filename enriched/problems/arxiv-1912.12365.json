@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1912.12365",
+  "title": "Extension of positive definite functions and Connes' embedding conjecture",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1912.12365",
+  "module": "OMAStatements.S_arxiv_1912_12365",
+  "file": "statements/arxiv-1912.12365.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1912.12365.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this paper we formulate a conjecture which is a strengthening of an extension theorem of Bakonyi and Timotin for positive definite functions on the free group on two generators.\n\nIn this paper we formulate a conjecture which is a strengthening of an extension theorem of Bakonyi and Timotin for positive definite functions on the free group on two generators. We prove that this conjecture implies Connes' embedding conjecture.",
+  "lean": "theorem main :\n    ∀ (r d n : ℕ) (ω : ℝ), 0 < ω →\n      ∀ C : Fin n → Kernel d,\n      (∀ i, LocalStrict r (C i)) →\n      ∃ C' : Fin n → Kernel d,\n        (∀ i, GlobalStrict (C' i) ∧ ∀ g : F, g.norm ≤ r → C' i g = C i g) ∧\n        ∀ i j, SameRelativeEnergy r (C i) (C j) (C' i) (C' j)",
+  "solution": {
+    "problem_id": "arxiv-1912.12365",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245457",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T19:53:59.034835+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:16:03Z"
+}

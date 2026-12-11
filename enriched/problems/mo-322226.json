@@ -1,0 +1,36 @@
+{
+  "id": "mo-322226",
+  "title": "non-self-intersecting geodesics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/322226",
+  "module": "OMAStatements.S_mo_322226",
+  "file": "statements/mo-322226.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-322226.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $(M,g)$ is a smooth compact orientable Riemannian manifold of dimension $d \\geq 3$ with a smooth boundary $\\partial M$ and let $\\gamma$ be a maximal geodesic in $M$ starting from a point $p \\in \\partial M$ in direction $v \\in S\\partial M$ and exiting the manifold at $q \\in \\partial M$. Can we always find $\\tilde{v}$ arbitrarily close to $v$ such that the geodesic starting at point $p$ and direction $\\tilde{v}$ is non-self-intersecting?\n\nThanks,\n\nEdit. I think this is not true as stated, take a sphere and a point at the pole... but surely this must be true generically? Maybe use transversality theorem?",
+  "lean": "theorem main :\n    ∀ (d : ℕ) [NeZero d] (M : Type*) [TopologicalSpace M]\n      [ChartedSpace (EuclideanHalfSpace d) M] [IsManifold (𝓡∂ d) ∞ M]\n      [T2Space M] [SecondCountableTopology M] [CompactSpace M],\n    3 ≤ d → IsOrientable (d := d) (M := M) →\n    ∀ (g : Metric (d := d) (M := M)) (p q : M),\n    p ∈ (𝓡∂ d).boundary M → q ∈ (𝓡∂ d).boundary M →\n    ∀ (v : TangentSpace (𝓡∂ d) p), g.inner p v v = 1 →\n    ∀ (T : ℝ) (γ : ℝ → M), IsMaximalGeodesicFrom g p v T γ → γ T = q →\n    ∀ ε : ℝ, 0 < ε →\n      ∃ (w : TangentSpace (𝓡∂ d) p) (U : WithTop ℝ) (η : ℝ → M),\n        g.inner p w w = 1 ∧ g.inner p (w - v) (w - v) < ε ^ 2 ∧\n        IsMaximalGeodesicFrom g p w U η ∧ InjOn η (timeInterval U)",
+  "solution": {
+    "problem_id": "mo-322226",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253103",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T13:11:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:15:24Z"
+}

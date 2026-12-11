@@ -1,0 +1,37 @@
+{
+  "id": "mo-454973",
+  "title": "Counting permutations of $X^2$ that induce 4 quasigroup operations up to isotopy",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/454973",
+  "module": "OMAStatements.S_mo_454973",
+  "file": "statements/mo-454973.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-454973.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a finite set. Recall that a binary operation $\\ast$ on $X$ is said to be a quasigroup operation if there are binary operations $/,\\backslash$ where $(x/y)\\ast y=(x\\ast y)/y=x$ and $x\\ast(x\\backslash y)=x\\backslash(x\\ast y)=y$.\n\nLet $T:X^2\\rightarrow X^2$ be a bijection. Let $\\ast_{l,+},\\ast_{l,-},\\ast_{r,+},\\ast_{r,-}$ be the binary operations where $T(x,y)=(x\\ast_{l,+}y,x\\ast_{r,+}y),T^{-1}(x,y)=(x\\ast_{l,-}y,x\\ast_{r,-}y)$ whenever $x,y\\in X$. Then we say that $T$ is a well-mixing if each of the operations $\\ast_{l,+},\\ast_{l,-},\\ast_{r,+},\\ast_{r,-}$ is a quasigroup operation.\n\nWe say that two well-mixing algebras $S:X^2\\rightarrow X^2,T:X^2\\rightarrow X^2$ are isotopic if there exists permutations $f_1,\\dots,f_4:X\\rightarrow X$ along with a $\\sigma,\\tau:X^2\\rightarrow X^2$ where $S=\\tau\\circ(f_1\\times f_2)\\circ T\\circ(f_3\\times f_4)\\circ\\sigma$ and where $\\sigma,\\tau\\in\\{1_{X^2},\\text{SW}_X\\}$ where $\\text{SW}_X(x,y)=(y,x)$ for all $x,y$.\n\nLet $t_n$ denote the number of well-mixing algebras $(X,T)$ up to isotopy where $|X|=n$. I would like to know the exact values of $t_n$ for small $n$. The number of quasigroups up to isotopy has been calculated for $n\\leq 11$.\n\nI …",
+  "lean": "theorem main :\n    (∀ n ≤ 1, ∃ T : Equiv.Perm (Square n),\n      WellMixing T ∧ ∀ S, WellMixing S → Isotopic T S) ∧\n    (∀ T : Equiv.Perm (Square 2), ¬ WellMixing T) ∧\n    (∃ T : Equiv.Perm (Square 3),\n      WellMixing T ∧ ∀ S, WellMixing S → Isotopic T S)",
+  "solution": {
+    "problem_id": "mo-454973",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245467",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T19:57:28.550643+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:16:00Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1804.01480",
+  "title": "Affine Gaudin models and hypergeometric functions on affine opers",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Quantum Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1804.01480",
+  "module": "OMAStatements.S_arxiv_1804_01480",
+  "file": "statements/arxiv-1804.01480.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1804.01480.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that quantum Gaudin models in affine types admit families of local higher Hamiltonians, labelled by the (countably infinite set of) exponents, whose eigenvalues are given by functions on a space of meromorphic opers associated with the Langlands dual Lie algebra. That result prompts the further conjecture that the Hamiltonians themselves are naturally expressed as such integrals.\n\nWe conjecture that quantum Gaudin models in affine types admit families of local higher Hamiltonians, labelled by the (countably infinite set of) exponents, whose eigenvalues are given by functions on a space of meromorphic opers associated with the Langlands dual Lie algebra. This is in direct analogy with the situation in finite types. However, in stark contrast to finite types, we prove that in affine types such functions take the form of hypergeometric integrals, over cycles of a twisted homology defined by the levels of the modules at the marked points. That result prompts the further conjecture that the Hamiltonians themselves are naturally expressed as such integrals. We go on to describe the space of meromorphic affine opers on an arbitrary Riemann surface. We prove that it fibres over the space of meromorphic connections on the canonical line bundle $Ω$. Each fibre is isomorphic to the direct product of the space of sections of …",
+  "lean": "theorem main : ∀ {R : Type*} [Ring R] (d : R → R)\n    (leibniz : ∀ a b, d (a * b) = d a * b + a * d b) (g h : Rˣ),\n    d ((g * h : Rˣ) : R) * ↑((g * h)⁻¹) =\n      (g : R) * (d (h : R) * ↑(h⁻¹)) * ↑(g⁻¹) + d (g : R) * ↑(g⁻¹)",
+  "solution": {
+    "problem_id": "arxiv-1804.01480",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245541",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T20:04:15.13953+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:15:29Z"
+}

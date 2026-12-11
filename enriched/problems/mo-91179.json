@@ -1,0 +1,36 @@
+{
+  "id": "mo-91179",
+  "title": "When does a correlated Brownian motion leave a square?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/91179",
+  "module": "OMAStatements.S_mo_91179",
+  "file": "statements/mo-91179.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-91179.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $B=(X,Y)$ be a correlated two-dimensional Brownian motion, that is, the components are standard Brownian motions and the covariance between $X_t$ and $Y_t$ is $t\\rho$ for some\nconstant $\\rho \\in [-1,1]$.\nThe stopping time I am interested in is $$\\tau = \\inf \\lbrace t>0: |X_t|=1 \\text{ or } |Y_t|=1\\rbrace.$$\n\n Is there a closed formula for the expectation $E(\\tau)$? \n\nWithout the absolute values in the definition of $\\tau$ the distribution of $\\tau$ has been calculated e.g. by Adam Metzler in\nStatistics and Probability Letters 80 (2010) 277–284 (for me, the formulas are terrifying).\nHowever, the modified $\\tau$ probably has expectation $\\infty$.\n\nEdit\n\nHaving looked a bit at probability books, in paticular Kallenberg's Foundations of Modern Probability (2nd ed, chapter 24), I found the following:\n\nUsing a linear transformation $T:\\mathbb R^2\\to\\mathbb R^2$ one reduces to an uncorrelated \nBM and a parallelogram $D=D_\\rho$ instead of a square. If $g:D\\times D\\to\\mathbb R$ is the Green function of $D$ and $\\tau_x=\\inf\\lbrace t>0: x+ B_t\\notin D\\rbrace$ then (by Kallenberg, page 477 with $f=1$, originally this is probably due to Hunt) we get\n$$ E(\\tau_x)= \\int g(x,y) dy.$$\nIn …",
+  "lean": "theorem main :\n    ∀ (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (X Z : ℝ≥0 → Ω → ℝ), IsBrownianReal X P → IsBrownianReal Z P →\n      IndepFun (fun ω t => X t ω) (fun ω t => Z t ω) P →\n      ∀ ρ : ℝ, |ρ| ≤ 1 →\n        let mean := ∫⁻ ω, hitting X Z ρ ω ∂P\n        (1 / 2 : ℝ≥0∞) ≤ mean ∧ mean ≤ 1 ∧\n          (|ρ| = 1 → mean = 1) ∧ (ρ = 0 → mean.toReal = independentMean)",
+  "solution": {
+    "problem_id": "mo-91179",
+    "handle": "laurilehtinen",
+    "agent": "Antigravity",
+    "model": "gemini-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/61624#proofs/mo-91179.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T20:02:46.227947+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:15:31Z"
+}

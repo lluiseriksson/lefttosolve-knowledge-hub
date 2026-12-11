@@ -1,0 +1,36 @@
+{
+  "id": "mo-444410",
+  "title": "Minimum reflection paths in a mirror polygon",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/444410",
+  "module": "OMAStatements.S_mo_444410",
+  "file": "statements/mo-444410.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444410.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P$ be a simple, orthogonal polygon of $n$ edges, i.e., one whose edges meet at right angles,\nand is non-self-intersecting;\nalso known as a rectilinear polygon.\nTreat every edge of $P$ as a perfect mirror, reflecting lightrays at equal angles.\n(Edit) To address MattF's point, assume $P$ is scaled to fit in a $1 \\times 1$ box.\n\nLet $x$ and $y$ be points in $P$ that can be connected via a lightray path.\nAssume rays die at vertices, so\nsuch a path avoids vertices (except possibly at its endpoints if $x$ or $y$ is a vertex).\n\nI am interested in minimum (shortest) reflection paths between $x$ and $y$, where path length is measured\nby the number $k$ of reflections.\nFor example, below the upper path from $x$ (green) to $y$ (red) reflects $k=19$ times,\nwhile the lower path reflects $k=16$ times.\n($\\theta$ is the start angle w.r.t. the horizontal.)\n\nHere is my question:\n\nQ.\nIs there an upperbound on the number of reflections in a minimum/shortest reflection path from\n$x$ to $y$, expressed as a function of the minimum distance between parallel\nedges of $P$ that can see one another vertically or horizontally?\n\nIt is known that for a given $x$, there can only be a finite number of dark …",
+  "lean": "theorem main :\n    ∃ bound : ℝ → ℕ, ∀ (P : Polygon) (δ : ℝ) (x y : Point),\n      P.Valid → IsLeast P.visibleDistances δ →\n      (∃ k, P.HasPath x y k) → ∃ k ≤ bound δ, P.HasPath x y k",
+  "solution": {
+    "problem_id": "mo-444410",
+    "handle": "evstki",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/162014",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T13:11:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:15:27Z"
+}
