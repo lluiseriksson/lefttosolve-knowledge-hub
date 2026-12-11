@@ -1,0 +1,37 @@
+{
+  "id": "mo-273037",
+  "title": "The (minimum) rank of a relation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 30,
+  "ref": "https://mathoverflow.net/questions/273037",
+  "module": "OMAStatements.S_mo_273037",
+  "file": "statements/mo-273037.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-273037.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator{\\rk}{rk}$\n\nFor an integer $n\\ge 1$, let $\\mathcal R_n$ denote the set of all reflexive binary relations on $[n]$. I define the rank of a relation $R\\in\\mathcal R_n$ to be the smallest possible rank of a square, real matrix of order $n$, supported on $R$ and having its diagonal elements non-zero; that is, the smallest possible rank of a matrix $(a_{ij})_{1\\le i,j\\le n}$ with $a_{ii}\\ne 0$ and $a_{ij}=0$ whenever $(i,j)\\notin R$. \n\nThus, for example, \n\n• The complete relation $[n]^2$ (and only it) has rank $1$.\n\n• Any acyclic relation, including the identity relation, has rank $n$ (one can always extend an acyclic relation to a linear order relation, corresponding to triangular matrices after an appropriate permutation of the rows / columns). Moreover, it is not difficult to see that acyclic relations are the only relations of rank $n$.\n\n• The rank of an equivalence relation is equal to the number of induced equivalence classes.\n\nDenoting the rank of a relation $R\\in\\mathcal R_n$ by $\\rk(R)$,\n\n Is it possible to classify the relations $R\\in\\mathcal R_n$ which are critical in the sense that $\\rk(R')>\\rk(R)$ for any proper (reflexive) sub-relation $R'\\subset R$? …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (R S : Fin n → Fin n → Prop), Critical R → ProperSub S R → Critical S",
+  "solution": {
+    "problem_id": "mo-273037",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/81624",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-10T17:48:31.054458+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:53:00Z"
+}

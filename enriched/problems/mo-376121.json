@@ -1,0 +1,36 @@
+{
+  "id": "mo-376121",
+  "title": "linear programming with $n$ choose $r$ variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/376121",
+  "module": "OMAStatements.S_mo_376121",
+  "file": "statements/mo-376121.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376121.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given parameters $r < n$, define $m = {n \\choose r}$ and let $A$ be the $n\\times m$ matrix whose columns are all the vectors with $r$ $1$'s and $n-r$ $0$'s. Let $b$ be a positive $n$-vector. Is there a simple solution to the linear program:\n$$ \\max \\sum_i x_i$$\nsubject to\n$$ Ax \\le b$$\nand\n$$ x\\ge 0\\,?$$",
+  "lean": "theorem main :\n    ∀ n r : ℕ, r < n → ∀ b : Fin n → ℝ, (∀ i, 0 < b i) →\n      (r = 0 → ¬ BddAbove (ObjectiveValues r b)) ∧\n      (0 < r → ∃ t : ℝ,\n        IsLeast (range (fun S : {S : Finset (Fin n) // S.card < r} => CutBound r b S.val)) t ∧\n        IsGreatest (ObjectiveValues r b) t)",
+  "solution": {
+    "problem_id": "mo-376121",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with gpt-6.2-sol subagents",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82304",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-10T18:36:20.368482+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:52:52Z"
+}

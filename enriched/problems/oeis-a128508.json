@@ -1,0 +1,56 @@
+{
+  "id": "oeis-a128508",
+  "title": "A128508: Number of partitions p of n such that max(p) - min(p) = 3.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 21,
+  "ref": "https://oeis.org/A128508",
+  "module": "OMAStatements.S_oeis_a128508",
+  "file": "statements/oeis-a128508.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a128508.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture. a(1)=0 and, for n>1, a(n+1)=a(n)+d(n), where d(n) is defined as follows: d=0,0,0,1,0 for n=1,...,5 and, for n>5, d(n)=d(n-2)+1 if n=6k or n=6k+4, d(n)=d(n-2) if n=6k+1 or n=6k+3, d(n)=d(n-2)+2Floor[n/6] if n=6k+2 and d(n)=d(n-5) if n=6k+5.",
+  "lean": "theorem main : a 1 = 0 ∧ ∀ n : ℕ, 1 < n → a (n + 1) = a n + d n",
+  "solution": {
+    "problem_id": "oeis-a128508",
+    "handle": "Ciphore",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/109378#closed",
+    "points": 2,
+    "contributors": [
+      "Briggs599",
+      "StarExplorerWorldDestroyer"
+    ],
+    "created_at": "2026-12-10T23:08:03.775997+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a128508.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "a 1 = 0"
+    },
+    {
+      "id": "oeis-a128508.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 10,
+      "statement_preview": "∀ n : ℕ, 1 < n → a (n + 1) = a n + d n"
+    }
+  ],
+  "enriched_utc": "2026-12-11T15:52:36Z"
+}
