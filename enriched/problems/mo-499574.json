@@ -1,0 +1,37 @@
+{
+  "id": "mo-499574",
+  "title": "$\\ell^2$-Betti numbers of HNN-extensions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/499574",
+  "module": "OMAStatements.S_mo_499574",
+  "file": "statements/mo-499574.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499574.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider an HNN-extension $G=H\\ast_A$. To compute the $\\ell^2$-Betti numbers of $G$ in terms of $H$ and $A$ one natural approach is to consider the Mayer-Vietoris long exact sequence:\n$$\\cdots\\rightarrow H_n^{(2)}(A)\\rightarrow H_n^{(2)}(H)\\rightarrow H_n^{(2)}(G)\\rightarrow H_{n-1}^{(2)}(A)\\rightarrow\\cdots$$\n\nHence, if $\\beta_i^{(2)}(A)=0$ for every $i\\geq0$ we have $\\beta_i^{(2)}(G)=\\beta_i^{(2)}(H)$ for every $i\\geq0$. But what about the case where $A$ has some non-triviall $\\ell^2$-Betti numbers? I am particularly interested in the case where $A=F_2$. In this case, using the Mayer-Vietoris sequence, is easy to check that:\n$$\\beta_n^{(2)}(G)=\\begin{cases} \n 0 & \\mathrm{ if }~n=0 \\\\\n \\beta_1^{(2)}(H)-\\dim_{\\mathcal{D}(F_2)}\\overline{(\\mathrm{Im}(\\iota_\\ast-j_\\ast))} &\\mathrm{ if }~n=1 \\\\\n \\beta_2^{(2)}(H)+\\dim_{\\mathcal{D}(F_2)}(\\mathrm{Ker}(\\iota_\\ast-j_\\ast)) & \\mathrm{ if}~n=2 \\\\\n\\beta_n^{(2)}(H) &\\mathrm{if}~n\\geq 3\n \\end{cases}$$\nwhere $\\iota_\\ast-j_\\ast: H_1^{(2)}(F_2)\\rightarrow H_n^{(2)}(H)$ is the map form the Mayer-Vietoris sequence, induced from the defining maps of the HNN-extension. Since $\\dim_{\\mathcal{D}(F_2)} H_1^{(2)}(F_2)=1$ it follows that …",
+  "lean": "theorem main :\n    ∀ (u v : HNNGroup → ℂ), EdgeCycle u v →\n      mayerVietorisMap u v = (0, 0, 0)",
+  "solution": {
+    "problem_id": "mo-499574",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256033",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T22:12:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:18:37Z"
+}

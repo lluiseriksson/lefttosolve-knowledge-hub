@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a329478.R1.H3.R1.H2.R1.H2",
+  "title": null,
+  "source": null,
+  "kind": "step",
+  "category": null,
+  "fields": [],
+  "tags": [],
+  "difficulty": null,
+  "fame": null,
+  "points": 1,
+  "ref": null,
+  "module": "OMAReductions.R_oeis_a329478_R1_H3_R1_H2_R1",
+  "file": null,
+  "line": null,
+  "proofFile": "proofs/oeis-a329478.R1.H3.R1.H2.R1.H2.lean",
+  "parent": "oeis-a329478.R1.H3.R1.H2",
+  "reduction": "oeis-a329478.R1.H3.R1.H2.R1",
+  "statement": "∀ (O : Type) [CommRing O] [IsDomain O] [CharZero O]\n    (p : ℕ) [Fact p.Prime] (hp : 13 ≤ p)\n    (hloc : ∀ x : O, IsUnit x ∨ (p : O) ∣ x) (hnu : ¬ IsUnit (p : O))\n    (hsep : ∀ x : O, x ≠ 0 → ∃ n : ℕ, ¬ (p : O) ^ (n + 1) ∣ x)\n    (k : O) (hk : k ^ 8 + k ^ 7 + 7 * k ^ 6 - 7 * k ^ 5 + 7 * k ^ 3 + 7 * k ^ 2 - k + 1 = 0)\n    (t10 : O) (ht10 : 10 * t10 = 1)\n    (z : O) (hz : z = t10 ^ 3 * (875 - 1000 * k + 4625 * k ^ 2 + 3250 * k ^ 3 - 6750 * k ^ 4 +\n      4125 * k ^ 5 + 250 * k ^ 6 + 625 * k ^ 7))\n    (t b2 b4 b6 : O) (ht : t = -z) (hb2 : b2 = t ^ 2 - 6 * t + 1) (hb4 : b4 = -(t * (1 - t)))\n    (hb6 : b6 = t ^ 2)\n    (kp : O) (hkp : 10 * kp = 9 - 17 * k - 24 * k ^ 2 - 10 * k ^ 3 + 20 * k ^ 4 - 13 * k ^ 5 - k ^ 6 - 2 * k ^ 7)\n    (zp : O) (hzp : zp = t10 ^ 3 * (875 - 1000 * kp + 4625 * kp ^ 2 + 3250 * kp ^ 3 - 6750 * kp ^ 4 +\n      4125 * kp ^ 5 + 250 * kp ^ 6 + 625 * kp ^ 7))\n    (tp b2p b4p b6p : O) (htp : tp = -zp) (hb2p : b2p = tp ^ 2 - 6 * tp + 1) (hb4p : b4p = -(tp * (1 - tp)))\n    (hb6p : b6p = tp ^ 2)\n    (l1 l2 : O) (hl1 : 4 * l1 = 3 - 13 * k - 8 * k ^ 2 - 34 * k ^ 3 + 48 * k ^ 4 - 27 * k ^ 5 - k ^ 6 - 4 * k ^ 7)\n    (hl2 : 10 * l2 = 3 - 53 * k + 74 * k ^ 2 - 20 * k ^ 3 - 20 * k ^ 4 + 9 * k ^ 5 + k ^ 6 + 2 * k ^ 7)\n    (m0 n0 : ℤ) (hmn : 2 * m0 ^ 2 + m0 * n0 + 2 * n0 ^ 2 = (p : ℤ))\n    (la lb : O) (hla : la = (m0 : O) * l1 + (n0 : O) * l2) (hll : la * lb = p) (hlb : IsUnit lb),\n    ∃ A B : Polynomial O, (A.natDegree ≤ p ∧ IsUnit (A.coeff p) ∧ (∀ i, 0 < i → i < p → (p : O) ∣ A.coeff i) ∧ B.natDegree ≤ p - 1 ∧ IsUnit (B.coeff 0) ∧ (∀ i, 0 < i → (p : O) ∣ B.coeff i)) ∧ (derivative A * B - A * derivative B) ^ 2 * (4 * X ^ 3 + C b2 * X ^ 2 + C (2 * b4) * X + C b6) = C (la ^ 2) * (4 * A ^ 3 * B + C b2p * A ^ 2 * B ^ 2 + C (2 * b4p) * A * B ^ 3 + C b6p * B ^ 4) ∧\n      (((m0 - n0) % 5 = 1 ∨ (m0 - n0) % 5 = 4) → A.coeff 0 = 0 ∧ A.eval t = tp * B.eval t) ∧\n      (((m0 - n0) % 5 = 2 ∨ (m0 - n0) % 5 = 3) → A.coeff 0 = tp * B.coeff 0 ∧ A.eval t = 0)",
+  "lean": "",
+  "solution": {
+    "problem_id": "oeis-a329478.R1.H3.R1.H2.R1.H2",
+    "handle": "MK-Henry",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249529#closed",
+    "points": 0,
+    "contributors": [
+      "MK-Henry"
+    ],
+    "created_at": "2026-12-11T22:12:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:19:00Z"
+}
