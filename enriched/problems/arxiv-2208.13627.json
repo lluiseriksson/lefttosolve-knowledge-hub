@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2208.13627",
+  "title": "On Planar Shadowing Curves to Closed Escaping Curves",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2208.13627",
+  "module": "OMAStatements.S_arxiv_2208_13627",
+  "file": "statements/arxiv-2208.13627.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2208.13627.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Finally, we conjecture that the critical shadowing distance and turning shadowing distance are coincident for typical escaping curves.\n\nWe introduce a new dynamical system model called the shadowing problem, where a shadower chases after an escaper by always staring at and keeping the distance from him. When the escaper runs along a planar closed curve, we associate to the reduced shadowing equations the rotation number, and show that it depends only on the geometry of the escaping curve. Two notions called the critical shadowing distance and turning shadowing distance are introduced to characterize different dynamical behaviors. We show that a planar closed escaping curve could have shadowing curves of different types including periodic, subharmonic and ergodic ones, depending on the shadowing distance. Singularities of cusp type are found when the shadowing distance is large. Shadowing curves to an escaping circle are examined in details analytically and numerically. Finally, we conjecture that the critical shadowing distance and turning shadowing distance are coincident for typical escaping curves.",
+  "lean": "theorem main : ∀ r ρ : ℝ → ℝ, ContDiff ℝ ∞ r →\n    Function.Periodic r (2 * Real.pi) → (∀ t, 0 < r t) →\n    StrictConvex ℝ (radialRegion r) → IsShadowRotation r ρ →\n    critical ρ = turning ρ",
+  "solution": {
+    "problem_id": "arxiv-2208.13627",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243944",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-10T16:55:36.297202+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:52:31Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a078527",
+  "title": "A078527: Number of maximally 2-constrained walks on square lattice trapped after n steps.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A078527",
+  "module": "OMAStatements.S_oeis_a078527",
+  "file": "statements/oeis-a078527.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a078527.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a 2D self-avoiding walk there may be steps, where the number of free target positions is less than 3. A step is called k-constrained, if only k<3 neighbors were not visited before. Self-trapping occurs at step n (the next step would have k=0). A maximally 2-constrained n-step walk contains n-floor((4*n+1)^(1/2))-2 steps with k=2 (conjectured). The first step is chosen fixed (0,0)->(1,0), all other steps have k=3. This sequence counts those walks among all possible self-trapping n-step walks A077482(n).",
+  "lean": "theorem main : ∀ n : ℕ, 7 ≤ n →\n    IsGreatest {m : ℕ | ∃ walk, Admissible n walk ∧ constrained n walk = m}\n      (n - Nat.sqrt (4 * n + 1) - 2)",
+  "solution": {
+    "problem_id": "oeis-a078527",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244015",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-10T17:07:49.644236+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:52:09Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1810.03178",
+  "title": "Maltsev conditions for general congruence meet-semidistributive algebras",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1810.03178",
+  "module": "OMAStatements.S_arxiv_1810_03178",
+  "file": "statements/arxiv-1810.03178.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1810.03178.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Meet semidistributive varieties are in a sense the last of the most important classes in universal algebra for which it is unknown whether it can be characterized by a strong Maltsev condition.\n\nMeet semidistributive varieties are in a sense the last of the most important classes in universal algebra for which it is unknown whether it can be characterized by a strong Maltsev condition. We present a new, relatively simple Maltsev condition characterizing the meet-semidistributive varieties, and provide a candidate for a strong Maltsev condition.",
+  "lean": "theorem main : ∀ (n : ℕ) (x y : Fin n → ℚ), (∀ i, x i ≤ y i) →\n    (∀ i, sorted x i ≤ sorted y i) ∧\n    (Finset.univ.filter (fun i => x i < y i)).card ≤\n      (Finset.univ.filter (fun i => sorted x i < sorted y i)).card ∧\n    (5 ≤ n → tA x ≤ tA y ∧\n      (3 ≤ (Finset.univ.filter (fun i => x i < y i)).card → tA x < tA y))",
+  "solution": {
+    "problem_id": "arxiv-1810.03178",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243930",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T16:43:58.473203+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:52:40Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-294677",
+  "title": "Left-invariant Riemannian metric on $\\text{SL}_3(\\mathbb{R})$ under right-translation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/294677",
+  "module": "OMAStatements.S_mo_294677",
+  "file": "statements/mo-294677.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-294677.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given any left-invariant distance $\\text{d}$ on $\\text{SL}_3(\\mathbb{R})$ (meaning $\\text{d}(a,b) = \\text{d}(ca,cb)$ for all $a,b,c \\in \\text{SL}_3(\\mathbb{R})$) which is induced by a left-invariant Riemannian metric, can one say something explicit about how this distance behaves under right translation?\n\nFor example, when I have an element $x \\in \\text{SL}_3 (\\mathbb{R})$ with $\\text{d}(x,e) < \\varepsilon$,\n\n• can one give an upper bound for $\\text{d}(xy,y)$, where $y \\in \\text{SL}_3(\\mathbb{R})$ is arbitrary? \n\n• is there a constant $C>0$ such that $\\text{d}(xy,y) < C \\varepsilon$?",
+  "lean": "theorem main : ∀ d : SL3 → SL3 → ℝ,\n    Continuous (fun x => d x 1) →\n    (∀ x y, 0 ≤ d x y) →\n    (∀ x y, d x y = 0 ↔ x = y) →\n    (∀ x y a, d (a * x) (a * y) = d x y) →\n    ∃ c : ℝ, 0 < c ∧ ∀ ε : ℝ, 0 < ε →\n      ∃ x y : SL3, d x 1 < ε ∧ d (x * y) y = c",
+  "solution": {
+    "problem_id": "mo-294677",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244003",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T17:03:11.784068+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:52:21Z"
+}

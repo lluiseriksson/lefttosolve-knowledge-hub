@@ -1,0 +1,37 @@
+{
+  "id": "mo-372406",
+  "title": "For a fiber bundle $f:M\\to S^1$, is there a point whose horizontal lift is a circle?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/372406",
+  "module": "OMAStatements.S_mo_372406",
+  "file": "statements/mo-372406.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372406.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f: M\\to S^1$ be a Riemannian submersion, and also a fiber bundle. $M$ may be non-compact, possibly with boundary. For $x\\in S^1$, consider the fiber $f^{-1}(x)\\subset M$. Is there a point $p\\in f^{-1}(x)$, such that the horizontal lift of $S^1$ beginning at p also end at p? If $M$ is the Möbius band, there exist such points.",
+  "lean": "theorem main : ∃ f : Circle → Circle,\n    IsCoveringMap f ∧\n    (∀ a b : ℝ, |a - b| ≤ 1 / 4 →\n      dist (f (a : Circle)) (f (b : Circle)) =\n        2 * dist (a : Circle) (b : Circle)) ∧\n    ∀ (x : Circle) (γ : unitInterval → Circle), Continuous γ →\n      (∀ t, f (γ t) = x + ((t : ℝ) : Circle)) → γ 0 ≠ γ 1",
+  "solution": {
+    "problem_id": "mo-372406",
+    "handle": "Salofe",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244065",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T17:07:51.079928+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:52:08Z"
+}

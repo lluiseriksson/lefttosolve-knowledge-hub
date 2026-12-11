@@ -1,0 +1,85 @@
+{
+  "id": "mse-3925067",
+  "title": "Is there a group $G$ for which $\\mathrm{Aut}(G) \\simeq (\\mathbb{R},+)$?",
+  "source": "Mathematics Stack Exchange (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 53,
+  "fame": 32,
+  "points": 44,
+  "ref": "https://math.stackexchange.com/questions/3925067/is-there-a-group-g-for-which-mathrmautg-simeq-mathbbr",
+  "module": "OMAStatements.S_mse_3925067",
+  "file": "statements/mse-3925067.lean",
+  "line": 0,
+  "proofFile": "proofs/mse-3925067.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know the classic theorem that $(\\mathbb{Q},+)$ cannot be expressed as an automorphism group, i.e. there is no group $G$ such that $\\mathrm{Aut}(G)\\simeq (\\mathbb{Q},+)$.\n\nTheorem A. If $L$ is a locally cyclic group with no element of order $2$, then $L$ cannot be expressed as an automorphism group.\n\nBut how about $(\\mathbb{R},+)$?\n\nI think the answer might be no, and the proof proceeds by showing that if $\\mathrm{Aut}(G) \\simeq \\mathbb{R}$, then some subgroup or quotient $H$ of $G$ will satisfy $\\mathrm{Aut}(G) \\simeq \\mathbb{Q}$, which contradicts Theorem A.\n\nSo how can we construct this $H$? Assuming the axiom of choice, we can say $\\mathbb{R} = \\mathbb{Q}\\oplus B$ for some additive subgroup $B$ of $\\mathbb{R}$ (just by picking a $\\mathbb{Q}$-basis for $\\mathbb{R}$). Now I'm tempted to do some Galois-type thing, where you use a \"fixed\" subgroup $$H=\\mathrm{Fix}(B)=\\{g\\in G : b(g) = g \\text{ for all } b\\in B \\},$$ and then try to say something about $\\mathrm{Aut}(H)$ or $\\mathrm{Aut}(G/H)$ (where, for the latter, maybe we take the normal closure of $H$). But I can't complete this line of reasoning. It seems key that $\\mathrm{Aut}(G)$ splits as a direct sum --- that seems …",
+  "lean": "theorem main : ¬ ∃ (G : Type) (_ : Group G), AutIsReal G",
+  "solution": {
+    "problem_id": "mse-3925067",
+    "handle": "saicharansreedhara2",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5, qwen-3.8-flash-next",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244001",
+    "points": 44,
+    "contributors": null,
+    "created_at": "2026-12-10T17:03:14.27174+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mse-3925067.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (G : Type) [Group G] (p : ℕ), p.Prime →\n  (∃ t : G, orderOf t = p) → Function.Surjective (fun x : Abelianization G => x ^ p) →\n  ¬ OMA.S_mse_3925067.AutIsReal G"
+    },
+    {
+      "id": "mse-3925067.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (K : Type) [Group K], (∀ x : K, IsOfFinOrder x → x = 1) →\n  Function.Surjective (fun x : Abelianization K => x ^ 2) → ¬ OMA.S_mse_3925067.AutIsReal K"
+    },
+    {
+      "id": "mse-3925067.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (G : Type) [Group G], ¬ (∀ a b : G, a * b = b * a) →\n    (∀ a b c : G, a * b * a⁻¹ * b⁻¹ * c = c * (a * b * a⁻¹ * b⁻¹)) →\n    (∀ g : G, ∀ n : ℕ, 0 < n → (∀ c : G, g ^ n * c = c * g ^ n) → ∀ c : G, g * c = c * g) →\n    (∀ g : G, ∀ n : ℕ, 0"
+    },
+    {
+      "id": "mse-3925067.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ (G : Type) [Group G], ¬ (∀ a b : G, a * b = b * a) →\n    (∀ a b c : G, a * b * a⁻¹ * b⁻¹ * c = c * (a * b * a⁻¹ * b⁻¹)) →\n    (∀ g : G, ∀ n : ℕ, 0 < n → (∀ c : G, g ^ n * c = c * g ^ n) → ∀ c : G, g * c = c * g) →\n    (∀ g : G, ∀ n : ℕ, 0"
+    },
+    {
+      "id": "mse-3925067.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 29,
+      "statement_preview": "∀ (G : Type) [Group G], ¬ (∀ a b : G, a * b = b * a) →\n    (∀ a b c : G, a * b * a⁻¹ * b⁻¹ * c = c * (a * b * a⁻¹ * b⁻¹)) →\n    (∀ g : G, ∀ n : ℕ, 0 < n → (∀ c : G, g ^ n * c = c * g ^ n) → ∀ c : G, g * c = c * g) →\n    (∀ g : G, ∀ n : ℕ, 0"
+    },
+    {
+      "id": "mse-3925067.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 29,
+      "statement_preview": "∀ (G : Type) [Group G], ¬ (∀ a b : G, a * b = b * a) →\n    (∀ a b c : G, a * b * a⁻¹ * b⁻¹ * c = c * (a * b * a⁻¹ * b⁻¹)) →\n    (∀ g : G, ∀ n : ℕ, 0 < n → (∀ c : G, g ^ n * c = c * g ^ n) → ∀ c : G, g * c = c * g) →\n    (∃ g : G, g ≠ 1 ∧ ∃ "
+    }
+  ],
+  "enriched_utc": "2026-12-11T14:52:16Z"
+}

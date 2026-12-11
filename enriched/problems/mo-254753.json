@@ -1,0 +1,37 @@
+{
+  "id": "mo-254753",
+  "title": "expected number of edges for fixed min cut",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/254753",
+  "module": "OMAStatements.S_mo_254753",
+  "file": "statements/mo-254753.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-254753.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is known that a graph $G=(V,E)$ with $n$ nodes and min cut $k$, must have at least $\\frac{1}{2}nk$ edges. \n\nAre there any tighter bounds or expectations I can place on $|E|$ if I assume that $G$ follows a particular random graph model? Or if it is bipartite?",
+  "lean": "theorem main : ∀ (n : ℕ) (_ : 2 ≤ n) (H : Graph n) (k : ℕ),\n    (∀ j, countAt H k j = (((levelGraphs H k).filter fun G => G.card = j).card : ℤ)) ∧\n    (∀ p : ℝ, 0 ≤ p → p ≤ 1 → 0 < ∑ G ∈ levelGraphs H k, weight H G p →\n      (∑ G ∈ levelGraphs H k, (G.card : ℝ) * weight H G p) /\n        (∑ G ∈ levelGraphs H k, weight H G p) =\n      (∑ j ∈ range (H.card+1), (j : ℝ) * massAt H k j p) /\n        (∑ j ∈ range (H.card+1), massAt H k j p))",
+  "solution": {
+    "problem_id": "mo-254753",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243878",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T16:52:15.8748+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:52:35Z"
+}

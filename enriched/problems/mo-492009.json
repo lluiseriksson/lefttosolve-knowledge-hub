@@ -1,0 +1,36 @@
+{
+  "id": "mo-492009",
+  "title": "What's the proof of inconsistency of this almost naive infinite construction schema?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/492009",
+  "module": "OMAStatements.S_mo_492009",
+  "file": "statements/mo-492009.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492009.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Define: $x= \\mathcal P^n(\\emptyset) \\iff \\\\\\exists x_0, \\cdots, \\exists x_n: \\\\x_0= \\emptyset\\land \\cdots x_{i+1}=\\mathcal P(x_i) \n\\cdots \\land x=x_n$\n\nWhere $\\mathcal P(x)=\\{y\\mid y \\subseteq x\\}$\n\nPure Finite Construction: For $n=0,1,2,\\ldots$, for any formula $\\phi$ that doesn't use \"$s$\": $$ \\exists x \\exists s: x=\\mathcal P^n(\\emptyset) \\land s=\\{y \\in x : \\phi\\}$$\n\nInfinite Construction: Let $\\varphi$ be a formula in which only \"$y$\" occurs free, and never bound; and $\\psi$ is a formula having at least two free variables, then:\n\n$$ \\neg \\psi(a,a) \\land \\\\ \\psi(a,b) \\land \\psi(b,c) \\to \\psi(a,c) \\\\\\land \\forall a \\varphi(a) \\exists b: \\varphi(b) \\land \\psi(a,b) \\\\\\to \\exists x \\forall y \\, (y \\in x \\leftrightarrow \\varphi(y) \\land y \\neq x)$$\n\nMy guess is that \"Extensionality+ Pure Finite Construction + Infinite Construction\" is inconsistent? But, what's the proof of that?",
+  "lean": "theorem main : ¬ Inconsistent",
+  "solution": {
+    "problem_id": "mo-492009",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/165250",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T14:41:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:52:42Z"
+}

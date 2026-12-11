@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2605.07538",
+  "title": "Nonlinear stability threshold for 3D compressible Couette flow",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2605.07538",
+  "module": "OMAStatements.S_arxiv_2605_07538",
+  "file": "statements/arxiv-2605.07538.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2605.07538.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While stability thresholds are well understood in two dimensions for both compressible and incompressible flows, and in three dimensions for incompressible flows, the three-dimensional compressible case remains open due to additional structural features, strong mode interactions, and wave coupling.\n\nWe establish the nonlinear stability threshold $O(ν^{3/2})$ for the three-dimensional Couette flow governed by the compressible Navier--Stokes equations. While stability thresholds are well understood in two dimensions for both compressible and incompressible flows, and in three dimensions for incompressible flows, the three-dimensional compressible case remains open due to additional structural features, strong mode interactions, and wave coupling. The proof is based on a refined frequency-space approach. For zero modes, we improve upon two-dimensional methods by clearly separating and precisely estimating the main contributions from diffusion waves, acoustic waves, and the lift-up mechanism, leading to a systematic way to handle their nonlinear coupling. For the non-zero modes, we introduce new multiplier estimates and a decomposition based on the structure of the compressible system, which allows us to track the interaction between dissipation and acoustic effects.",
+  "lean": "theorem main : ∀ (t : ℝ) (k k' : ℤ) (η η' : ℝ) (l l' : ℤ),\n    0 < symbol t k η l → k' ≠ 0 →\n    let a := Real.sqrt (symbol t k η l)\n    let b := Real.sqrt (symbol t k' η' l')\n    let d := Real.sqrt (symbol t (k - k') (η - η') (l - l'))\n    |a⁻¹ - b⁻¹| ≤ d * a⁻¹ * b⁻¹ ∧\n      |a - b| ≤ d ∧\n      |rate t k η l - rate t k' η' l'| ≤ 8 * d * |(k' : ℝ)|⁻¹",
+  "solution": {
+    "problem_id": "arxiv-2605.07538",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243968",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T16:55:37.30899+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:52:28Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-368289",
+  "title": "Is $A$ is small on bounded functions, is there a large subdomain on which $A$ is small?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/368289",
+  "module": "OMAStatements.S_mo_368289",
+  "file": "statements/mo-368289.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368289.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a symmetric linear operator of norm $\\leq 1$ on the space of functions $f:S\\to \\mathbb{R}$, where $S$ is a set with $N$ elements. Define the inner product $\\langle \\cdot,\\cdot\\rangle$ by letting $\\{x\\}$ have measure $1/N$ for each $x\\in S$.\n\nAssume that, for every function $f$ such that $|f|_2=1$ and $|f|_\\infty\\leq K$, we have $|\\langle f,A f\\rangle|\\leq \\alpha$.\n\nDoes it follow that there must be a $Y\\subset S$ of measure $O(1/K)$ (say) such that, for $X = S\\setminus Y$ and any $f:S\\to \\mathbb{R}$ with $|f|_2=1$, $$|\\langle f|_X, A(f|_X)\\rangle|\\leq 10 \\alpha,$$ say?",
+  "lean": "theorem main :\n    ∃ C > (0 : ℝ), ∃ K₀ > (0 : ℝ), ∀ K : ℝ, K₀ ≤ K →\n      ∀ n : ℕ, 0 < n →\n        ∀ (A : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ)) (α : ℝ),\n          (∀ f g, avgInner (A f) g = avgInner f (A g)) →\n          (∀ f, avgInner (A f) (A f) ≤ avgInner f f) →\n          (∀ f, avgInner f f = 1 → (∀ i, |f i| ≤ K) →\n            |avgInner f (A f)| ≤ α) →\n          ∃ Y : Finset (Fin n),\n            (Y.card : ℝ) / (n : ℝ) ≤ C / K ∧\n            ∀ f : Fin n → ℝ, avgInner f f = 1 →\n              let g : Fin n → ℝ := fun i => if i ∈ Y then 0 else f i\n              |avgInner g (A g)| ≤ 10 * α",
+  "solution": {
+    "problem_id": "mo-368289",
+    "handle": "Aryan-Poonacha",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243921",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T16:43:58.716052+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:52:38Z"
+}
