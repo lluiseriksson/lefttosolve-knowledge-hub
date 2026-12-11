@@ -1,21 +1,21 @@
 {
-  "updated_utc": "2026-12-11T05:11:47Z",
-  "cycle": 105,
+  "updated_utc": "2026-12-11T05:52:04Z",
+  "cycle": 106,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
-      "generated_at": "2026-12-10T22:45:38.766758+00:00",
-      "total_theorems": 1254586,
-      "total_definitions": 303038,
-      "total_edges": 26502655,
+      "generated_at": "2026-12-11T05:04:02.058681+00:00",
+      "total_theorems": 1260860,
+      "total_definitions": 303559,
+      "total_edges": 26542443,
       "environments": [
         {
           "dir": "0df444a",
           "toolchain": "leanprover/lean4:v4.33.1",
-          "theorems": 1217630,
-          "definitions": 296106,
-          "solutions": 1243327,
-          "edges": 26325324
+          "theorems": 1223904,
+          "definitions": 296627,
+          "solutions": 1250336,
+          "edges": 26365112
         },
         {
           "dir": "c5ea003",
@@ -43,10 +43,123 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2508,
-        "projects": 1875
+        "results": 2510,
+        "projects": 1876
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000015",
+          "title": "Convex geometry of empty and underfilled windows in an ideal Fermi gas",
+          "arxiv_cats": [
+            "math.PR",
+            "math.MG"
+          ],
+          "repository": "VanGogh7777/c181-lean",
+          "trust": "high",
+          "published_at": "2026-12-11T05:32:41Z",
+          "abstract": "This formalization gives fixed-body hard-hole rates and strict depletion comparisons for an ideal Fermi gas. With ordered determinantal count laws and almost-everywhere measurable counts, the selected confinement-profile theorem proves profile existence and convergence, convergen",
+          "theorem_names": [
+            "C181Broader.fixed_body_hard_hole_and_strict_shape",
+            "C181Broader.eq16_actual_original_theorem2_with_limits",
+            "C181Broader.eq14_canonical_profile_unique_for_any_caps",
+            "C181Broader.cor3_actual_pressure_and_depletion_dual",
+            "C181Broader.eq21_actual_native_pressure_bm",
+            "C181Broader.eq21_actual_native_spatial_pressure_bm"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "ideal"
+          ],
+          "matched_repos": [
+            "convex-body-affine-volume-geometry",
+            "exact-bosonic-ppt-ball-sld-cartesian-frobenius",
+            "quantum-thermomajorization-geometry",
+            "extremal-polynomial-approximation-geometry",
+            "quantum-coherence-resource-geometry",
+            "strassen-spectral-profile-certificates-v2"
+          ],
+          "top_repo_score": 16,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000014",
+          "title": "Fixed-window weak-nonlinearity limits of a thermal network coordinate",
+          "arxiv_cats": [
+            "math.PR",
+            "math.ST",
+            "math.CO"
+          ],
+          "repository": "VanGogh7777/c173-lean",
+          "trust": "high",
+          "published_at": "2026-12-11T05:26:06Z",
+          "abstract": "For Gibbs-started quartic diffusions observed by their unweighted scalar sum, bounded-treewidth homomorphism agreement gives a common normalized finite likelihood approximation and a fixed-window Hellinger upper bound. The explicit Rook and Shrikhande pair has a positive fourth-c",
+          "theorem_names": [
+            "C173.Hierarchy.native_regular_hierarchy_theorem4_joint",
+            "C173.RookPath.actual_rook_shrikhande_theorem5",
+            "C173.StaticEq30.actual_static_density_eq30",
+            "C173.StaticEq30.actual_static_hellinger_profile_limit",
+            "C173.StaticEq30.actual_static_unit_profile",
+            "C173.StaticEq30.actual_static_unit_hellinger_eq30"
+          ],
+          "domains": [
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "hilbert"
+          ],
+          "matched_repos": [
+            "all-cut-bosonic-ppt-balls-radical-law",
+            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+            "dwz-fourth-power-surplus-barriers",
+            "turan-power-sum-c42",
+            "unit-equilateral-density-c100-lean-c60",
+            "all-r-lorentz-kkt-hamming-turan"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-05-000044",
+          "title": "Algebraic Independence of Carlitz Factorial Series and the Carlitz Period",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "atodorov284/carlitz-independence",
+          "trust": "high",
+          "published_at": "2026-12-11T05:15:49Z",
+          "abstract": "Two of the most familiar transcendental numbers are e and π, whose transcendence was established by Hermite in 1873 and Lindemann in 1882. Despite these classical results, it remains unknown whether e + π or eπ is transcendental, although at least one of them must be. A more gene",
+          "theorem_names": [
+            "Carlitz.theorem_1_1_general",
+            "Carlitz.theorem_1_2",
+            "Carlitz.trdeg_period_exp",
+            "Carlitz.algebraicIndependent_expOne_fundamentalPeriod",
+            "Carlitz.algebraicIndependent_expOne_H",
+            "Carlitz.trdeg_period_hyperderivatives"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "polynomial",
+            "prime"
+          ],
+          "matched_repos": [
+            "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
+            "extremal-polynomial-approximation-geometry",
+            "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
+            "quantum-k-polynomial-confinement",
+            "all-r-bollobas-nikiforov-mehler",
+            "immanant-hermite-wronskian-calogero"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000013",
@@ -1413,108 +1526,6 @@
             "quantum-mixed-state-grassmannian-antidistinguishability",
             "dobrushin-ising-quasilocal-state-v2",
             "entropic-ricci-complete-graph-potts"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 56
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000040",
-          "title": "The Spectral Wegner Conjecture up to Spectral Radius 3/sqrt(2)",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "jquesnelle/spectral-wegner-3-over-sqrt2-lean",
-          "trust": "high",
-          "published_at": "2026-12-10T14:04:36Z",
-          "abstract": "Proves Conjecture 6.2 (the Spectral Wegner Conjecture) of Abiad, Coutinho, Kumar, Juliano, and Tait unconditionally for every integer k >= 1 and real 1 <= r <= 3/sqrt(2): the spectral-radius-bounded distance-k chromatic and clique numbers satisfy chi_lambda(k, r) = omega_lambda(k",
-          "theorem_names": [
-            "SpectralWegner3Sqrt2.spectral_wegner_3_over_sqrt2"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "chromatic",
-            "clique",
-            "spectral"
-          ],
-          "matched_repos": [
-            "qudit-bohnenblust-hille-chromatic-tightness",
-            "boyle-handelman-niep-spectral-barriers",
-            "chromatic-ceilings-detailed-balance-chiral-rectification",
-            "clifford-odd-spectral-localiser",
-            "covering-spectral-gap-dichotomy",
-            "decoupled-z2-uniform-spectral-modulus-v2"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 89
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000039",
-          "title": "Finite Tolerant Radon Upper Bounds and Refutation of the Generalized McMullen Formula",
-          "arxiv_cats": [
-            "math.CO",
-            "math.MG",
-            "cs.CG"
-          ],
-          "repository": "truth-mines/tolerant-radon-bounds",
-          "trust": "high",
-          "published_at": "2026-12-10T13:59:02Z",
-          "abstract": "Standalone Lean 4.35.0 formalization over Mathlib proving universal finite counting upper bounds for tolerant Radon partitions in Euclidean space and universal finite lower bounds for k-neighborly reorientations of uniform oriented matroids, together with explicit kernel-checked ",
-          "theorem_names": [
-            "TolerantRadon.exists_tolerant_radon_partition",
-            "TolerantRadon.tolerantRadonThreshold_le",
-            "TolerantRadon.tolerant_radon_117",
-            "TolerantRadon.tolerantRadonThreshold_15_3_le",
-            "TolerantRadon.tolerantRadonThreshold_38_2_le",
-            "TolerantRadon.tolerantRadonThreshold_1000_2_le"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "hall",
-            "matroid",
-            "ring"
-          ],
-          "matched_repos": [
-            "all-r-lorentz-kkt-hamming-turan",
-            "one-amos-three-sites-v2",
-            "recht-re-upper-threshold-m6-bargmann-galois-fourier",
-            "jsp-000935-euclidean-partition",
-            "iterated-sum-product-dimension-v2",
-            "exact-threshold-ball-szarek"
-          ],
-          "top_repo_score": 14,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-03-000074",
-          "title": "Uniform coefficient bound (< 85084/100000) for Krzyż's conjecture",
-          "arxiv_cats": [
-            "math.CV"
-          ],
-          "repository": "truth-mines/krzyz-uniform-bound",
-          "trust": "high",
-          "published_at": "2026-12-10T13:25:59Z",
-          "abstract": "A Lean 4 formalization of the uniform all-index upper bound |a_n| < 85084/100000 for the Taylor coefficients of every nonvanishing holomorphic function f on the open unit disk satisfying |f(z)| <= 1 throughout the open unit disk (n >= 1). The proof sharpens version 1 (PALOMAR-202",
-          "theorem_names": [
-            "KrzyzUniformBound.krzyz_uniform_bound_multiband_lt"
-          ],
-          "domains": [],
-          "matched_keywords": [],
-          "matched_repos": [
-            "exact-disk-markov-grotzsch-bounds",
-            "all-r-bollobas-nikiforov-mehler",
-            "all-r-lorentz-kkt-hamming-turan",
-            "jrs-antidistinguishability-all-n",
-            "recht-re-degree-6-7-upper-refutation",
-            "recht-re-upper-threshold-m6-bargmann-galois-fourier"
           ],
           "top_repo_score": 7,
           "priority_score": 56
