@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #115
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #116
 
-- **Updated (UTC):** `2026-12-11T11:53:28Z`
+- **Updated (UTC):** `2026-12-11T12:29:57Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,266,221` thms / `305,030` defs / `26,828,329` edges | `2026-12-11T10:45:20.439629+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,527` results across `1,889` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,529` results across `1,890` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-11` | `PALOMAR-2026-12-11-000034` | `high` | `exact-classical-algebraic-curves-evolutes-pedals-envelopes`, `gns-reflection-quotient-v2`, `universal-commutator-closure-ricci` | Genus-2 Fibonacci PSL_4(F_p) Quotients, Low-Genus Classification, and Boundary-Homolo |
+| `2026-12-11` | `PALOMAR-2026-12-11-000033` | `high` | `jsp-000656-list-chromatic-random`, `d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc`, `erdos36-minimum-overlap-038052` | What the expected site frequency spectrum reveals about selection: identifiability of |
 | `2026-12-11` | `PALOMAR-2026-12-11-000032` | `high` | `alon-tarsi-short-cycle-cover`, `cube-octahedron-exact-transference`, `dense-sidon-projective-barriers` | Unconditional Mills' Theorem and Existence of Mills' Constant |
 | `2026-12-11` | `PALOMAR-2026-12-11-000031` | `high` | `ym-entropic-ricci-cycles-exact-order`, `eulerian-bipartite-c4-packing`, `biased-graph-lorentzian-wall-chasm` | Edge-disjoint Hamilton cycles in near-bipartite graphs (Csaba–Kühn–Lo–Osthus–Treglown |
 | `2026-12-11` | `PALOMAR-2026-12-11-000030` | `high` | `erdos-911-size-ramsey-barriers`, `erdos-222-two-squares-gap-barriers`, `erdos-128-one-fortieth` | Erdos Problem 750: Independent Sets in Graphs of Infinite Chromatic Number |
@@ -30,8 +32,6 @@
 | `2026-12-11` | `PALOMAR-2026-12-11-000022` | `high` | `iterated-sum-product-dimension-v2`, `all-r-bollobas-nikiforov-mehler`, `komlos-weighted-epigraph-lift` | Poisson bounds for marked matchings and the optimal retained mass |
 | `2026-12-11` | `PALOMAR-2026-12-11-000021` | `high` | `affine-subspace-even-quadratic`, `turan-parity-cone`, `special-function-complete-monotonicity-geometry` | StaircaseTwoCore: Exact Littlewood 2-Core Reachability of Parity-Split Young Diagrams |
 | `2026-12-11` | `PALOMAR-2026-12-11-000020` | `high` | `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `one-amos-three-sites-v2`, `recht-re-degree-6-7-upper-refutation` | Abel's Theorem on the Polynomial Pell Equation and the Genus-g Theta Addition Lemma f |
-| `2026-12-11` | `PALOMAR-2026-12-11-000019` | `high` | `classical-lie-gauge-matching-chasm`, `exact-classical-algebraic-curves-evolutes-pedals-envelopes`, `exact-eigenvalue-localization-spread-polynomial-root-geometry` | Resolution of the Blekherman-Lindberg-Shu Conjecture on Hook-Shaped Symmetric Hyperbo |
-| `2026-12-11` | `PALOMAR-2026-12-11-000018` | `high` | `exact-classical-algebraic-curves-evolutes-pedals-envelopes`, `all-cut-bosonic-ppt-balls-radical-law`, `linear-arboricity-forest-barriers` | Uniform Chow-Chart Cutout Degree Bound for Symmetric Powers of Projective Varieties |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 

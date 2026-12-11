@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T11:53:28Z",
-  "cycle": 115,
+  "updated_utc": "2026-12-11T12:29:57Z",
+  "cycle": 116,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,90 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2527,
-        "projects": 1889
+        "results": 2529,
+        "projects": 1890
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000034",
+          "title": "Genus-2 Fibonacci PSL_4(F_p) Quotients, Low-Genus Classification, and Boundary-Homology Obstructions for the Handlebody Group",
+          "arxiv_cats": [
+            "math.GT",
+            "math.GR"
+          ],
+          "repository": "david44hello/paper_handlebody-group-smallest-finite-quotient",
+          "trust": "high",
+          "published_at": "2026-12-11T12:13:48Z",
+          "abstract": "A Lean 4.35.0 formalization of \"The smallest non-abelian finite quotient of the handlebody group is PSL_g(2)\" (Dave Goel, v1.00), with zero custom Lean axioms, zero native_decide, and zero proof holes in lean/Handlebody081/ or lean/RegistrySolution.lean. The standalone Mathlib-on",
+          "theorem_names": [
+            "Handlebody081Registry.thm_1_5_genus2_fibonacci_psl4",
+            "Handlebody081Registry.thm_1_2_low_genus_minimal_quotients",
+            "Handlebody081Registry.thm_1_4_siegel_and_outf2"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "group",
+            "hall",
+            "prime",
+            "siegel",
+            "zeta"
+          ],
+          "matched_repos": [
+            "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
+            "gns-reflection-quotient-v2",
+            "universal-commutator-closure-ricci",
+            "wigner-renyi-duality-hermite-mana-householder-magic",
+            "all-r-lorentz-kkt-hamming-turan",
+            "birkhoff-coupling-obstruction-v2"
+          ],
+          "top_repo_score": 18,
+          "priority_score": 110
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000033",
+          "title": "What the expected site frequency spectrum reveals about selection: identifiability of atomic fitness-effect distributions, a two-point resolution floor, an exac",
+          "arxiv_cats": [
+            "q-bio.PE",
+            "math.ST",
+            "math.PR"
+          ],
+          "repository": "cenozoic-works/rhone-theory",
+          "trust": "high",
+          "published_at": "2026-12-11T11:52:26Z",
+          "abstract": "This entry formalizes results on what the expected site frequency spectrum (SFS) of a sample of size n reveals about natural selection in the Poisson random field model of Sawyer and Hartl. A site with scaled genic selection coefficient a contributes to frequency class i (1 ≤ i ≤",
+          "theorem_names": [
+            "Rhone.Statistics.EValues.dfe_moment_match_chisq_le",
+            "Rhone.Statistics.EValues.unconditional_dfe_resolution_floor",
+            "Rhone.Statistics.DistributionOfFitnessEffects.dfe_nonidentifiable_known_theta",
+            "Rhone.Statistics.DistributionOfFitnessEffects.dfe_nonidentifiable_unknown_theta",
+            "Rhone.Statistics.DistributionOfFitnessEffects.truncExp_moments_unique_of_atoms",
+            "Rhone.Statistics.DistributionOfFitnessEffects.atomic_dfe_sfs_identified_at_2k"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "graph",
+            "rack"
+          ],
+          "matched_repos": [
+            "jsp-000656-list-chromatic-random",
+            "d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc",
+            "erdos36-minimum-overlap-038052",
+            "hypercube-statistics-q5",
+            "jsp-000493-determined-lines",
+            "plucker-grassmannian-exterior-square-two-qubit-magic"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000032",
@@ -1474,77 +1554,6 @@
             "recht-re-degree-6-7-upper-refutation",
             "graph-operator-snf-duality-v2",
             "jrs-antidistinguishability-all-n"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000058",
-          "title": "Deterministic L_N[1/2] Integer Factoring for Almost All Composites under GRH",
-          "arxiv_cats": [
-            "math.NT",
-            "cs.CC"
-          ],
-          "repository": "jquesnelle/deterministic-factoring-l12-almost-all-lean",
-          "trust": "high",
-          "published_at": "2026-12-10T20:58:31Z",
-          "abstract": "Formally proves AlmostAllDetFactorL12.main_theorem under the two Dirichlet GRH predicates in Challenge.lean — DirichletLNonvanishingRightOfHalf (nonvanishing of Dirichlet L-functions for Re(s) > 1/2) and DirichletLZerosOnLine (critical-strip zeros lie on Re(s) = 1/2), where the p",
-          "theorem_names": [
-            "AlmostAllDetFactorL12.main_theorem"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "dirichlet",
-            "hall",
-            "l-function",
-            "ring"
-          ],
-          "matched_repos": [
-            "ym-high-conc-lsi-lie-groups-nc4",
-            "all-r-bollobas-nikiforov-mehler",
-            "ising-strip-os-gap-v2",
-            "jrs-antidistinguishability-all-n",
-            "all-r-lorentz-kkt-hamming-turan",
-            "classical-lie-gauge-matching-chasm"
-          ],
-          "top_repo_score": 9,
-          "priority_score": 107
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000057",
-          "title": "At most four mutually unbiased bases in quaternionic dimension three",
-          "arxiv_cats": [
-            "math.RA",
-            "quant-ph"
-          ],
-          "repository": "macgregor-sudo/quaternionic-mub-bound",
-          "trust": "high",
-          "published_at": "2026-12-10T20:39:19Z",
-          "abstract": "Two orthonormal bases of the right quaternionic Hilbert space of dimension three are mutually unbiased if the squared norm of every cross-basis inner product is one third. Every pairwise mutually unbiased set of orthonormal bases is finite and has at most four members. The standa",
-          "theorem_names": [
-            "QuaternionicMUB.DimensionThree.maximum_four"
-          ],
-          "domains": [
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "fourier",
-            "hilbert"
-          ],
-          "matched_repos": [
-            "iterated-sum-product-dimension-v2",
-            "additive-bases-laplace-fourier",
-            "one-amos-three-sites-v2",
-            "erdos791-fourier-bochner-hbases",
-            "partial-hadamard-quadratic-c23c",
-            "reed-muller-diagonal-nullity-golay"
           ],
           "top_repo_score": 12,
           "priority_score": 95
