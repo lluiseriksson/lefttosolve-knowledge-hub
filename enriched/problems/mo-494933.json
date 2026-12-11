@@ -1,0 +1,37 @@
+{
+  "id": "mo-494933",
+  "title": "Generating totally balanced hypergraphs on $n$ vertices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/494933",
+  "module": "OMAStatements.S_mo_494933",
+  "file": "statements/mo-494933.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-494933.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H=(V,E)$ be an hypergraph, where $V$ is the vertices set and $E$ is the hyperedge set. A special cycle of $H$ is a sequence\n$\n(v_1, e_1, v_2, e_2, \\ldots, v_{k}, e_{k})\n$,\nwith $k \\geq 3$, where $v_i \\in V$, $e_i \\in E$ for all $i\\in\\{1,\\dots,k\\}$ and such that\n$$v_i \\in e_j \\quad \\text{if and only if} \\quad j = i,\\, j = i - 1, \\text{ or } (i, j) = (1, k).\n$$\n\nDefinition. $H$ is a totally balanced hypergraph if it contains no special cycles.\n\nMy question. Is there any ready-to-use code (in SageMath, Macaulay2 or another system) to generate all totally balanced hypergraphs on $n$ vertices, having as output the list of hyperedges, and ideally also some visual representation?\n\nFor more on totally balanced hypergraphs refer to\n\nLehel, Jenö, A characterization of totally balanced hypergraphs, Discrete Math. 57, 59-65 (1985). ZBL0579.05041.\n\nBerge, Claude, Graphs and hypergraphs. Translated by Edward Minieka. 2nd rev. ed, North-Holland Mathematical Library. Vol. 6. Amsterdam - Oxford: North- Holland Publishing Company; New York:American Elsevier Publishing Company, Inc. XIV, 528 p. Dfl. 80.00; $29.50 (1976). ZBL0311.05101.",
+  "lean": "theorem main : ∃ generate : ℕ → Bool → List ℕ, Computable₂ generate ∧\n    ∀ n emptyOK, (generate n emptyOK).Nodup ∧\n      ∀ H, H ∈ generate n emptyOK ↔\n        H < 2^(2^n) ∧ (emptyOK = true ∨ H.testBit 0 = false) ∧ ¬SpecialCycle n H",
+  "solution": {
+    "problem_id": "mo-494933",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244913",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T18:41:19.881926+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:04:38Z"
+}

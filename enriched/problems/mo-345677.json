@@ -1,0 +1,36 @@
+{
+  "id": "mo-345677",
+  "title": "Quasi-isomorphism and homotopy equivalence between diagram of chain complex",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/345677",
+  "module": "OMAStatements.S_mo_345677",
+  "file": "statements/mo-345677.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345677.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given two diagram of chain complex $C_*,D_*$(with field coefficient) and a map $f$ between them, assume there are filtration $F_1^*,F_2^*$ on this two diagram and $f$ respect filtration. Let $Gr(C_*),Gr(D_*)$ be the associated graded module of each filtration, it's easy to see they are also diagram of chain compex and $f$ induce a map between them, denoted by $Gr(f)$. If $Gr(f)$ is homotopy equivalence of two diagram, can we say $f$ is also a homotopy equivalence ? \n\n(It's easy to see that $f$ is quasi-isomorphism on every position of diagram by spectral sequence, and is also a homotopy equivalence on every position because we use field coefficient, this do not imply homotopy equivalence of diagram. But I think $Gr(f)$ be homotopy equivalence of diagram is a more strong condition, so may be $f$ is also a homotopy equivalence?)",
+  "lean": "theorem main : ∃ (S T : ShortComplex Three) (u : S ⟶ T),\n    Nonempty S.Splitting ∧ Nonempty T.Splitting ∧\n    Contracts u.τ₁ ∧ Contracts u.τ₃ ∧ ¬ Contracts u.τ₂",
+  "solution": {
+    "problem_id": "mo-345677",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244878",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T18:41:24.102863+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:04:15Z"
+}

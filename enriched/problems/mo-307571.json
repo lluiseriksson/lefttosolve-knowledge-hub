@@ -1,0 +1,36 @@
+{
+  "id": "mo-307571",
+  "title": "Can there be a segment of regular cardinals with the tree property capped by an almost-strongly-compact?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/307571",
+  "module": "OMAStatements.S_mo_307571",
+  "file": "statements/mo-307571.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-307571.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a cardinal $\\kappa$ is $(\\lambda,\\infty)$-almost-strongly-compact if every $\\kappa$-complete filter can be refined to a $\\lambda$-complete ultrafilter. A cardinal $\\mu$ has the tree property if every $\\mu$-sized tree with $\\mu$-small levels has a branch of length $\\mu$. (If in addition $\\mu$ is inaccessible then $\\mu$ is weakly compact.)\n\nQuestion: Can the following constellation occur?\n\n• $\\mu$ -- weakly inaccessible with the tree property\n\n• $\\kappa$ -- a $(\\mu^+,\\infty)$-strongly-compact cardinal\n\n• every regular $\\nu \\in [\\mu, \\kappa)$ -- has the tree property.\n\nI suspect this would be too good to be true. But I don't know much -- for all I know, maybe almost strong compactness implies inaccessibility, in which case of course the answer is no. But I'm having trouble tracking down even that information.\n\nIf $\\kappa$ can be taken to be $(\\mu,\\infty)$-strongly-compact, that might be good enough for what I need. Also it should suffice for only the successor cardinals in $(\\mu,\\kappa)$ to have the tree property.\n\nI apologize for the repeated changes to the question.",
+  "lean": "theorem main :\n    ∃ μ κ : Cardinal.{u}, WeaklyInaccessible μ ∧ HasTreeProperty μ ∧\n      AlmostStronglyCompact (Order.succ μ) κ ∧\n      ∀ ν : Cardinal.{u}, ν.IsRegular → μ ≤ ν → ν < κ → HasTreeProperty ν",
+  "solution": {
+    "problem_id": "mo-307571",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253276",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T13:50:31.388293+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:03:55Z"
+}

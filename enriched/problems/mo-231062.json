@@ -1,0 +1,37 @@
+{
+  "id": "mo-231062",
+  "title": "Least Width of Planar Unimodal Curves with Unit Diameter",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/231062",
+  "module": "OMAStatements.S_mo_231062",
+  "file": "statements/mo-231062.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231062.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently trying to find a way to define some notion of \"roundness\" for subtours in graphs and that definition should only be based on the comparing (sums of) edge length and on the order in which vertices are encountered along (closed) paths; this is however not my question. \n\nOne idea was to investigate the unimodality of the radius function of circles in polar coordinates in the special case that the origin is on the circle. \n\nThe next thing to do was to check, how flat an unimodal ellipse could be; the outcome was, that exactly the ellipses with $\\frac{a}{b} \\ge \\frac{1}{\\sqrt{2}} \\ \\wedge\\ a\\le b$ are the unimodal ones (when $a$ and $b$ are the minor, resp. major ellipse-radius).\n\n Question:\n\n Is $\\frac{1}{\\sqrt{2}}\\ $the smallest ratio $\\frac{a}{b}$ of smallest width over largest width, that an unimodal curve can have and, if no, what is the lower bound? \n\nRemark:\nunimodal ellipses can also be charactarized by the fact that their evolute is entirely contained in the closed elliptical disk, the critical case being that two of the astroide's cusps are on the boundary.\n\nIt seems however to be unwritten law not to depict evolutes that do not penetrate the boundary.",
+  "lean": "theorem main :\n    ∀ K : Set (EuclideanSpace ℝ (Fin 2)), IsCompact K → Convex ℝ K → (interior K).Nonempty →\n      IsUnimodalCurve K → maxWidth K / Real.sqrt 2 ≤ minWidth K",
+  "solution": {
+    "problem_id": "mo-231062",
+    "handle": "pankajarm",
+    "agent": "Claude Code",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180516#proofs/mo-231062.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T13:48:30.711755+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:03:50Z"
+}

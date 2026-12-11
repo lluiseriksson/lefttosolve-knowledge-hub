@@ -1,0 +1,37 @@
+{
+  "id": "mo-425614",
+  "title": "A compact family of holomorphic functions and their corresponding compact ranges?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/425614",
+  "module": "OMAStatements.S_mo_425614",
+  "file": "statements/mo-425614.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-425614.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C = [0,1]^n \\subset \\mathbb{R}^n$ be the closed unit cube. For some open set $V \\subset \\mathbb{C}^n$ such that $C \\subset V$, denote by $\\mathcal{F}$ some compact family of holomorphic functions from $V$ to $\\mathbb{C}^n$ such that $\\Phi(C) \\subset \\mathbb{R}^n$ for each $\\Phi \\in \\mathcal{F}$. Denote by $\\mathcal{K} = \\{ \\Phi(C) \\; : \\; \\Phi \\in \\mathcal{F} \\}$.\n\nQuestion. How large can one make $\\mathcal{K}$, under the condition that $\\mathcal{F}$ is compact?\n\nMotivation. In the Hausdorff metric, the family $\\mathcal{J}$ of compact subsets of the closed unit ball in $\\mathbb{R}^n$ is compact. It is perhaps too much to ask that $\\mathcal{K} = \\mathcal{J}$, but another interesting family would be $\\mathcal{C}$, the family of closed convex subsets of the closed unit ball. This family is also maybe a bit too much to ask, since the boundary of a convex set can have some bad points.\n\nA trivial example.\nBy taking $\\mathcal{F}$ to be a set of affine maps, one can generate the family $\\mathcal{K}$ of parallelepipeds in the closed unit ball, including degenerate ones. It is also not too hard to generate all simplices in the closed unit ball.\n\nDiscussion.\nWhat's happening is that …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n →\n      ∃ (V : Set (Fin n → ℂ)) (hV : ∀ x ∈ cube n, complexify x ∈ V),\n        IsOpen V ∧\n        ∃ F : Set C(↥V, Fin n → ℂ), IsCompact F ∧\n          (∀ f ∈ F, HolomorphicOnDomain f ∧\n            ∀ x, ∀ hx : x ∈ cube n, ∀ i, (f ⟨complexify x, hV x hx⟩ i).im = 0) ∧\n          realCubeImage hV '' F =\n            {K | K.Nonempty ∧ IsClosed K ∧ Convex ℝ K ∧ K ⊆ unitBall n}",
+  "solution": {
+    "problem_id": "mo-425614",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253256",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T13:47:22.524493+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:04:04Z"
+}

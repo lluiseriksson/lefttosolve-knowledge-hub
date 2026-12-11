@@ -1,0 +1,36 @@
+{
+  "id": "mo-335997",
+  "title": "Morphisms of smooth varieties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/335997",
+  "module": "OMAStatements.S_mo_335997",
+  "file": "statements/mo-335997.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-335997.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:X\\rightarrow Y$ be a surjective morphism of varieties (integral separated schemes of finite type over an algebraically closed field) such that $Y$ is smooth projective and all the fibers are connected smooth projective. Is $X$ necessarily a smooth variety? If $f$ were flat, smoothness of $X$ would be automatic but we consider non-flat morphisms as well.",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] [IsAlgClosed k] {X Y : Scheme.{u}}\n      (pX : X ⟶ Spec (CommRingCat.of k)) (pY : Y ⟶ Spec (CommRingCat.of k))\n      (f : X ⟶ Y),\n      IsVarietyOver pX → IsVarietyOver pY → f ≫ pY = pX → Surjective f →\n      Smooth pY → ProjectiveOverField pY →\n      (∀ y : Y, ConnectedSpace (f.fiber y) ∧\n        Smooth (f.fiberToSpecResidueField y) ∧\n        ProjectiveOverField (f.fiberToSpecResidueField y)) →\n      Smooth pX",
+  "solution": {
+    "problem_id": "mo-335997",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253279",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T13:50:35.029826+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:04:50Z"
+}

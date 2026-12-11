@@ -1,0 +1,37 @@
+{
+  "id": "mo-146112",
+  "title": "Disobedience of some complete r.e. set to some additive cost function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/146112",
+  "module": "OMAStatements.S_mo_146112",
+  "file": "statements/mo-146112.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-146112.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "An additive cost function is defined as $c: \\omega\\times \\omega \\to \\mathbb{Q}_2$ such that it is recursive, monotonic (i.e. $c(x+1,y)\\leq c(x,y)\\leq c(x,y+1)$ and $c(x,y)=0$ whenever $x\\geq y$, the intuition is: the bigger the interval, the larger the cost) and for any $x,y,z, c(x,y)+c(y,z)=c(x,z)$. Another way to look at it is each additive cost function is associated with some left-c.e real $\\beta=lim_s c(0,s)$ and $\\forall x\\leq t \\ \\ c(x,t)=\\beta_t-\\beta_s$. A $\\Delta_2^0$ $A$ is said to abey a cost function if\n\n There exists a recursive approximation $A_s$ such that $\\Sigma_{\\mbox{x is the least such that $A_{t-1}(x)\\neq A_t$}} c(x,t) <\\infty$\n\nIn Andre Nies' paper (Calculus of Cost function)http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.154.2541&rep=rep1&type=pdf, the following equivalence is established:\n\n (i) A is K-trivial. (ii) A obeys each additive cost function. (iii) A\n obeys $c_\\Omega$ for the enumeration $\\Omega_s=dom\\mathbb{U}_s$. Where $\\mathbb{U}$ is the universal prefix-free Turing machine.\n\nIt could be further observed that if we further require the $\\Delta_2^0$ set to be recursively enumerable, then the equivalence proof does not need to use golden …",
+  "lean": "theorem main :\n    ∀ (A : Set ℕ), TuringComplete A →\n      ∀ (stages : ℕ → List ℕ), IsEnumeration stages A →\n        ∀ bound : ℚ, ∃ n : ℕ,\n          bound < ∑ s ∈ Finset.range n, stageCost universalDomainAt stages s",
+  "solution": {
+    "problem_id": "mo-146112",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244791",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:31:35.243695+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:04:44Z"
+}

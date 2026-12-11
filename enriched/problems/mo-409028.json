@@ -1,0 +1,36 @@
+{
+  "id": "mo-409028",
+  "title": "Trigonometry and plane geometry",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/409028",
+  "module": "OMAStatements.S_mo_409028",
+  "file": "statements/mo-409028.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409028.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This will be a variation on the theme of this question, or maybe a rephrasing of it with a somewhat readjusted emphasis.\n\nIn this posting I introduced the function\n\\begin{align}\n& f_3(\\theta_1,\\theta_2,\\theta_3,\\ldots) \\\\[8pt]\n= {} & \\sum_{\\text{odd } n\\,\\ge\\,3} (-1)^{(n-3)/2} (n-1) \\sum_{|A|\\,=\\,n} \\prod_{i\\,\\in\\,A} \\sin\\theta_i\\sum_{i\\,\\notin\\,A} \\cos\\theta_i \\tag{$f_3$}\n\\end{align}\nand the conditional trigonometric identity\n$$\n\\text{If } \\sum_i\\theta_i=\\text{half-circle then } f_3(\\theta_1,\\theta_2,\\theta_3,\\ldots) = \\frac 1 2 \\sum_i \\sin(2\\theta_i). \\tag{area}\n$$\n(In $(f_3),$ each term has finitely many sine factors and cofinitely many cosine factors – a bit of terminological synchronicity.)\n\nIn a polygon inscribed in a circle, at one of the vertices, let $\\theta_1$ be the angle between the tangent line to the circle and the adjacent side, and $\\theta_2$ the angle between that side and the next diagonal, and $\\theta_3$ the angle between that diagonal and the next, and continue that way until you get the angle between the next side and the opposite tangent ray. At the next vertex the whole sequence $\\theta_1,\\theta_2,\\theta_3,\\ldots$ will get cyclically shifted by one place. If …",
+  "lean": "theorem main : ∀ (N : ℕ) (θ : Fin N → ℝ), ∑ i, θ i = Real.pi →\n    f3 θ = (1 / 2) * ∑ i, Real.sin (2 * θ i) ∧ f2 θ = ∑ i, Real.sin (θ i) ^ 2",
+  "solution": {
+    "problem_id": "mo-409028",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244938",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T18:41:20.426369+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:04:31Z"
+}

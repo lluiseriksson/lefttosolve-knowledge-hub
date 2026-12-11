@@ -1,0 +1,36 @@
+{
+  "id": "mo-184665",
+  "title": "Fibrations of the injective model structure on G-simplicial sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/184665",
+  "module": "OMAStatements.S_mo_184665",
+  "file": "statements/mo-184665.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-184665.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a discrete group. Consider the category of $G$-simplicial sets endowed with the injective model structure, i.e. cofibrations are the injective maps and weak equivalences are the maps which are equivalences when seen as maps of simplicial sets.\n\nMy question is: what are the fibrations of this model category ? (aside from \"the maps satisfying the right lifting property...\") \n\nThis question of what are the fibrations of the injective model structure have already been asked several time on this forum and elsewhere, but it apparently never receive an answer in the more general case. I think this specific case is easier.\n\nIndeed, I've been able to check that the trivial fibrations are exactly the maps $f$ such that for each subgroup $H \\subset G$ the map $f$ restricted to a map between $H$-invariants is a trivial kan fibration.\n\nIt is hence natural to think that fibrations might be defined by the same property: for each $H$ the restriction of $f$ as a map between the $H$-invariants is a kan fibration.\n\nIt is indeed true that fibrations do satisfy this property, but as pointed out by Charles Rezk in the comments, this is not a sufficient condition.",
+  "lean": "theorem main :\n    -- (1) Characterization of generating injective trivial fibrations & necessity for all trivial fibrations\n    (∀ (G : DiscGroup) (X Y : GSSet G) (f : GSSetHom X Y),\n      ((∀ (H : DiscSubgroup G) (n : Nat), GSSetRLP (orbitProdMap H (boundaryIncl n)) f) ↔\n        (∀ H : DiscSubgroup G, IsTrivKanFib (fixedMap H f))) ∧\n      (IsInjTrivFib f → ∀ H : DiscSubgroup G, IsTrivKanFib (fixedMap H f))) ∧\n    -- (2) Necessity of H-fixed-point Kan fibrations for injective fibrations\n    (∀ (G : DiscGroup) (X Y : GSSet G) (f : GSSetHom X Y),\n      IsInjFib f → ∀ H : DiscSubgroup G, IsKanFib (fixedMap H f)) ∧\n    -- (3) Strict insufficiency (Charles Rezk obstruction): Kan on all H-fixed points, not an injective fibration\n    (∃ (G : DiscGroup) (X : GSSet G) (f : GSSetHom X (terminalGSSet G)),\n      (∀ H : DiscSubgroup G, IsKanFib (fixedMap H f)) ∧\n      ¬ IsInjFib f) ∧\n    -- (4) Non-trivial positive witness: genuine injective fibration, not a trivial fibration, non-trivial G-action\n    (∃ (G : DiscGroup) (X : GSSet G) (f : GSSetHom X (terminalGSSet G)),\n      IsInjFib f ∧\n      ¬ IsInjTrivFib f ∧\n      (∃ (g : G.Carrier) (x : X.toSSet.obj 0), X.act 0 g x ≠ x))",
+  "solution": {
+    "problem_id": "mo-184665",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244807",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:41:24.107438+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:04:13Z"
+}

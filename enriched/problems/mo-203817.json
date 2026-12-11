@@ -1,0 +1,36 @@
+{
+  "id": "mo-203817",
+  "title": "Comparing right and left quasi-representable bimodules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/203817",
+  "module": "OMAStatements.S_mo_203817",
+  "file": "statements/mo-203817.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-203817.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal V$ be your favourite (closed, symmetric) monoidal model category. To fix ideas, set $\\mathcal V = \\mathrm{Ch}(k)$, the category of chain complexes over a fixed commutative ring. Given a $\\mathcal V$-category $\\mathcal C$, a right $\\mathcal C$-module is a $\\mathcal V$-functor $\\mathcal C^{op} \\to \\mathcal V$. A left $\\mathcal C$-module is, a $\\mathcal V$-functor $\\mathcal C \\to \\mathcal V$. The category of (left or right) $\\mathcal C$-modules has a natural induced model structure, with weak equivalences given by objectwise weak equivalences: a morphism $\\varphi : F \\to G$ of $\\mathcal V$-modules is a weak equivalence if $\\varphi_C : F(C) \\to G(C)$ is a weak equivalence in $\\mathcal V$ for all $C$. We denote by $\\mathcal C\\text{-Mod}$ the category of left modules, and by $\\text{Mod-}\\mathcal C$ the category of right modules.\n\nA bimodule $T: \\mathcal C \\leadsto \\mathcal D$ is simply a $\\mathcal V$-bifunctor\n\\begin{equation}\nT: \\mathcal D^{op} \\otimes \\mathcal C \\to \\mathcal V.\n\\end{equation}\nI say that $T$ is right quasi-representable if for any $C \\in \\mathcal C$ there exists $F(C) \\in \\mathcal D$ such that \n\\begin{equation}\nT(-,C) \\cong \\mathcal …",
+  "lean": "theorem main :\n    -- (1) Classical Set-profunctor left-to-right representability & functoriality of G\n    (∀ (C D : SmallCat) (T : Profunctor C D) (R : LeftRepData T),\n      (∀ (d : D.Obj), ∃ (inv : ∀ c : C.Obj, C.Hom c (R.repObj d) → (dualProfunctor T).val c d),\n        (∀ (c : C.Obj) (eta : (dualProfunctor T).val c d), inv c (dualProfEval R c d eta) = eta) ∧\n        (∀ (c : C.Obj) (f : C.Hom c (R.repObj d)), dualProfEval R c d (inv c f) = f) ∧\n        (∀ {c1 c2 : C.Obj} (v : C.Hom c1 c2) (eta : (dualProfunctor T).val c2 d),\n          dualProfEval R c1 d ((dualProfunctor T).lmap v eta) = C.comp (dualProfEval R c2 d eta) v)) ∧\n      (∃ (G : CatFunctor D C) (hobj : ∀ d : D.Obj, G.obj d = R.repObj d),\n        ∀ {d1 d2 : D.Obj} (u : D.Hom d1 d2) (c : C.Obj) (x : T.val d2 c),\n          R.toHom d1 c (T.lmap u x) =\n          C.comp (R.toHom d2 c x) (hobj d2 ▸ hobj d1 ▸ G.map u))) ∧\n    -- (2) Enriched Ch(Z) case: homotopy left quasi-representable => dual is homotopy right quasi-representable\n    (∀ (C D : LinearCat) (T : ChBimod C D) (d : D.Obj) (gd : C.Obj),\n      Nonempty (LeftChModHtpyEquiv (T.leftMod d) (repLeftChMod C gd)) →\n      Nonempty (RightChModHtpyEquiv (dualRightMod T d) (repRightChMod C gd))) ∧\n    -- (3a) Positive witness: non-strictly-representable homotopy left quasi-representable bimodule\n    (∃ (C D : LinearCat) (T : ChBimod C D) (c0 : C.Obj) (d0 : D.Obj),\n      Nonempty (LeftChModHtpyEquiv (T.leftMod d0) (repLeftChMod C c0)) ∧\n      Nonempty (RightChModHtpyEquiv (dualRightMod T d0) (repRightChMod C c0)) ∧\n      (∃ x : (((T.leftMod d0).obj c0).deg 1).Carrier,\n        x ≠ (((T.leftMod d0).obj c0).deg 1).zero)) ∧\n    -- (3b) Negative witness: quasi-isomorphic non-cofibrant T whose naive dual has non-zero 2-torsion in H^0\n    (∃ (C D : LinearCat) (T : ChBimod C D) (c0 : C.Obj) (d0 : D.Obj)\n      (iota : ChainMap ((repLeftChMod C c0).obj c0) ((T.leftMod d0).obj c0)),\n      IsQuasiIso iota ∧\n      (∃ z : (((dualRightMod T d0).obj c0).deg 0).Carrier,\n        IsCocycle ((dualRightMod T d0).obj c0) 0 z ∧\n        ¬ IsCoboundary ((dualRightMod T d0).obj c0) 0 z ∧\n        IsCoboundary ((dualRightMod T d0).obj c0) 0\n          ((((dualRightMod T d0).obj c0).deg 0).add z z)))",
+  "solution": {
+    "problem_id": "mo-203817",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244808",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T18:41:24.060767+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:04:18Z"
+}

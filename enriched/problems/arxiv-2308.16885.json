@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2308.16885",
+  "title": "Chromatic number of spacetime",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2308.16885",
+  "module": "OMAStatements.S_arxiv_2308_16885",
+  "file": "statements/arxiv-2308.16885.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2308.16885.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The density version in $\\mathbb{Z}^2$ remains open.\n\nWe observe that an old theorem of Graham implies that for any positive integer $s$, there exists some positive integer $T(s)$ such that every $s$-colouring of $\\mathbb{Z}^2$ contains a monochromatic pair of points $(x,y),(x',y')$ with $(x-x')^2 - (y-y')^2 = (T(s))^2$. By scaling, this implies that every finite colouring of $\\mathbb{Q}^2$ contains a monochromatic pair of points $(x,y),(x',y')$ with $(x-x')^2 - (y-y')^2 = 1$, which answers in a strong sense a problem of Kosheleva and Kreinovich on a pseudo-Euclidean analogue of the Hadwiger-Nelson problem. The proof of Graham's theorem relies on repeated applications of van der Waerden's theorem, and so the resulting function $T(s)$ grows extremely quickly. We give an alternative proof in the weaker setting of having a second spacial dimension that results in a significantly improved bound. To be more precise, we prove that for every positive integer $s$ with $r\\equiv 2 \\pmod{4}$, every $s$-colouring of $\\mathbb{Z}^3$ contains a monochromatic pair of points $(x,y,z),(x',y',z')$ such that $(x-x')^2 + (y-y')^2 - (z-z')^2 = (5^{(s-2)/4}(8\\cdot 5^{(s-2)/2})!)^2$. In fact, we prove a stronger density version. The density version in $\\mathbb{Z}^2$ remains open.",
+  "lean": "theorem main : ∀ ε : ℝ, 0 < ε → ∃ d : ℕ, 0 < d ∧\n    ∀ A : Set (ℤ × ℤ), ε < upperDensity A →\n      ∃ p ∈ A, ∃ q ∈ A, (p.1 - q.1)^2 - (p.2 - q.2)^2 = (d : ℤ)^2",
+  "solution": {
+    "problem_id": "arxiv-2308.16885",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "sol62",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253301",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-11T13:53:26.681878+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:03:42Z"
+}

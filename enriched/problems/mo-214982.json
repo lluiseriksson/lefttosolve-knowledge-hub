@@ -1,0 +1,36 @@
+{
+  "id": "mo-214982",
+  "title": "Centers of Noetherian Algebras and K-theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/214982",
+  "module": "OMAStatements.S_mo_214982",
+  "file": "statements/mo-214982.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-214982.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'll start off a little vauge: Let $E$ be a noncommutative ring which is finitely generated over its noetherian center $Z$. Denote by $\\textbf{mod}\\hspace{.1 cm} E$ the category of finitely generated left $E$-modules and similarly for $\\textbf{mod}\\hspace{.1 cm} Z$. We have a functor $F: \\textbf{mod}\\hspace{.1 cm} Z\\rightarrow \\textbf{mod}\\hspace{.1 cm} E$ which takes $M$ to $E\\otimes_Z M$, hence an induced map on (Quillen) $K_1$-groups $K_1(F): K_1(\\textbf{mod}\\hspace{.1 cm} Z)\\rightarrow K_1(\\textbf{mod}\\hspace{.1 cm} E)$. \n\nI'm interested in situations in which this map splits. In particular, I'm interested when $E$ is a nice endomorphism ring and $Z$ is the normalization of a Cohen-Macaulay local ring of finite type (this certainly occurs: See Proposition 2.15 of http://arxiv.org/pdf/1401.3000.pdf). Results in positive dimension appreciated! \n\nEdit: Since $E$ is finitely generated over $Z$, we also have a map induced by restriction of scalars $K_1(\\textbf{mod}\\hspace{.1 cm} E)\\rightarrow K_1(\\textbf{mod}\\hspace{.1 cm} Z)$. Information pertaining to this map would be of interest as well.",
+  "lean": "theorem main :\n    -- (1) Projection formula U_* o F_* = (r + 1)-th power of stabilization on K_1\n    (∀ (Z : CommARing) (A : ZAlgebra Z) (r : Nat) (B : FreeZAlgBasis A (r + 1)),\n      ∃ U : K1 1 A.E → K1 (r + 1) Z.toARing,\n        (∀ x y : K1 1 A.E, U (k1Mul x y) = k1Mul (U x) (U y)) ∧\n        (∀ (e : GL 1 A.E), ∃ (M : GL (r + 1) Z.toARing),\n          M.mat = regRepMat B (e.mat ⟨0, Nat.lt_succ_self 0⟩ ⟨0, Nat.lt_succ_self 0⟩) ∧\n          U (k1Mk e) = k1Mk M) ∧\n        (∀ u : GL 1 Z.toARing,\n          U (k1Ext A 1 (k1Mk u)) = k1Pow (k1Mk (elemDiag0 r u)) (r + 1))) ∧\n    -- (2) Integral splitting for augmented Z-algebras\n    (∀ (Z : CommARing) (A : ZAlgebra Z) (eps : ARingHom A.E Z.toARing),\n      (∀ z : Z.Carrier, eps.toFun (A.algMap.toFun z) = z) →\n      ∀ (n : Nat) (x : K1 n Z.toARing),\n        k1Map n eps (k1Ext A n x) = x) ∧\n    -- (3) Positive witness: noncommutative Int-algebra M_3(Int) where F_* splits integrally\n    (∃ (A : ZAlgebra intCommRing),\n      (∃ a b : A.E.Carrier, A.E.mul a b ≠ A.E.mul b a) ∧\n      (∃ x y : K1 1 intCommRing.toARing, x ≠ y) ∧\n      (∃ s : K1 1 A.E → K1 1 intCommRing.toARing,\n        (∀ u v : K1 1 A.E, s (k1Mul u v) = k1Mul (s u) (s v)) ∧\n        (∀ x : K1 1 intCommRing.toARing, s (k1Ext A 1 x) = x))) ∧\n    -- (4) Negative witness: noncommutative rank-4 free Int-algebra M_2(Int) where F_* cannot split\n    (∃ (A : ZAlgebra intCommRing) (_ : FreeZAlgBasis A 4),\n      (∃ a b : A.E.Carrier, A.E.mul a b ≠ A.E.mul b a) ∧\n      (∃ x y : K1 1 intCommRing.toARing, x ≠ y ∧ k1Ext A 1 x = k1Ext A 1 y) ∧\n      (¬ ∃ s : K1 1 A.E → K1 1 intCommRing.toARing,\n        ∀ x : K1 1 intCommRing.toARing, s (k1Ext A 1 x) = x))",
+  "solution": {
+    "problem_id": "mo-214982",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244810",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:41:23.438371+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:04:25Z"
+}

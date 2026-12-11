@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1806.09209",
+  "title": "Definability in the substructure ordering of finite directed graphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1806.09209",
+  "module": "OMAStatements.S_arxiv_1806_09209",
+  "file": "statements/arxiv-1806.09209.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1806.09209.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Even though we conjecture that the automorphism group is isomorphic to $(\\mathbb{Z}_2^4 \\times S_4)\\rtimes_α \\mathbb{Z}_2$, with a particular $α$ in the semidirect product, we only prove it is finite.\n\nWe deal with first-order definability in the substructure ordering $(\\mathcal{D}; \\sqsubseteq)$ of finite directed graphs. In two papers, the author has already investigated the first-order language of the embeddability ordering $( \\mathcal{D}; \\leq)$. The latter has turned out to be quite strong, e.g., it has been shown that, modulo edge-reversing (on the whole graphs), it can express the full second-order language of directed graphs. Now we show that, with finitely many directed graphs added as constants, the first order language of $( \\mathcal{D}; \\sqsubseteq)$ can express that of $( \\mathcal{D}; \\leq)$. The limits of the expressive power of such languages are intimately related to the automorphism groups of the orderings. Previously, analogue investigations have found the concerning automorphism groups to be quite trivial, e.g., the automorphism group of $( \\mathcal{D}; \\leq)$ is isomorphic to $\\mathbb{Z}_2$. Here, unprecedentedly, this is not the case. Even though we conjecture that the automorphism group is isomorphic to $(\\mathbb{Z}_2^4 \\times S_4)\\rtimes_α \\mathbb{Z}_2$, with a particular $α$ in the semidirect product, we only prove it is finite.",
+  "lean": "theorem main : Nonempty ((SubLE ≃r SubLE) ≃* (N ⋊[alpha] Multiplicative (ZMod 2)))",
+  "solution": {
+    "problem_id": "arxiv-1806.09209",
+    "handle": "MattGaiser",
+    "agent": "u3",
+    "model": "gpt-6.1-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188459",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-11T13:47:27.649523+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:03:47Z"
+}

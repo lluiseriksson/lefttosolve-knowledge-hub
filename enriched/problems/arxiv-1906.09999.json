@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1906.09999",
+  "title": "Convergent numerical approximation of the stochastic total variation flow",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 25,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1906.09999",
+  "module": "OMAStatements.S_arxiv_1906_09999",
+  "file": "statements/arxiv-1906.09999.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1906.09999.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For $d\\geq 1$ the validity of the estimate in Lemma 4.4 is still open but the convergence of the numerical approximation can be shown by a different approach, see [5].\n\nWe study the stochastic total variation flow (STVF) equation with linear multiplicative noise. By considering a limit of a sequence of regularized stochastic gradient flows with respect to a regularization parameter $\\varepsilon$ we obtain the existence of a unique variational solution of the STVF equation which satisfies a stochastic variational inequality. We propose an energy preserving fully discrete finite element approximation for the regularized gradient flow equation and show that the numerical solution converges to the solution of the unregularized STVF equation. We perform numerical experiments to demonstrate the practicability of the proposed numerical approximation. This paper contains a mistake: in the proof of Lemma 4.4 the last inequality is not valid. Meanwhile, this mistake has been fixed in [6] for a slightly modified numerical approximation in spatial dimension $d=1$. For $d\\geq 1$ the validity of the estimate in Lemma 4.4 is still open but the convergence of the numerical approximation can be shown by a different approach, see [5].",
+  "lean": "theorem main : ∀ (V : Type) [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n    (d n m : ℕ), 1 ≤ d → Module.finrank ℝ V = d →\n    ∀ T : Mesh V d n m, T.Conforming →\n    ∀ (v z : Fin n → ℝ) (g h : Fin m → V) (ε : ℝ), 0 < ε →\n      T.ZeroBoundary v → T.ZeroBoundary z →\n      T.HasGradients v g → T.HasGradients z h →\n      (∀ (w : Fin n → ℝ) (k : Fin m → V),\n        T.ZeroBoundary w → T.HasGradients w k → T.mass z w = T.stiffness g k) →\n      0 ≤ T.pairing ε g h",
+  "solution": {
+    "problem_id": "arxiv-1906.09999",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244887",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T18:41:19.852538+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:04:41Z"
+}

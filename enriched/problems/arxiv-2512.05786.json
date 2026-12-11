@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2512.05786",
+  "title": "Analytic conjugation between planar reversible and Hamiltonian systems",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2512.05786",
+  "module": "OMAStatements.S_arxiv_2512_05786",
+  "file": "statements/arxiv-2512.05786.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2512.05786.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We further discuss the problem of \\emph{global} equivalence, which in general remains open, even in the planar case.\n\nIn this work we study the local structure of analytic planar vector fields that are reversible with respect to the linear involution $R(u,v)=(u,-v)$. We show that every analytic reversible vector field with a nondegenerate equilibrium is locally analytically conjugate to a Hamiltonian system. More precisely, we prove that, in a neighbourhood of the origin, the system is analytically equivalent to a Hamiltonian vector field whose Hamiltonian assumes the classical normal form associated with the type of the equilibrium: $H(x,y)=F(x^{2}+y^{2})$ in the elliptic case and $H(x,y)=-F(x^{2}-y^{2})$ in the hyperbolic case, where $F$ is real-analytic and completely determined by the dynamics. We also show that the conjugacy can be chosen equivariant, that is, commuting with the reversing involution. We further discuss the problem of \\emph{global} equivalence, which in general remains open, even in the planar case. In dimensions greater than $2$ the situation becomes even more delicate: the equivalence between reversible and Hamiltonian systems is known only at the \\emph{formal} level, and the existence of an analytic conjugacy, even locally, is still a widely open problem.",
+  "lean": "theorem main : ∀ (U : Set ℂ) (X : ℂ → ℂ), IsOpen U → (0 : ℂ) ∈ U →\n    (∀ z ∈ U, star z ∈ U) → AnalyticOnNhd ℝ X U →\n    X 0 = 0 → Function.Bijective (fderiv ℝ X 0) →\n    (∀ z ∈ U, X (star z) = -star (X z)) → GloballyHamiltonian U X",
+  "solution": {
+    "problem_id": "arxiv-2512.05786",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244922",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T18:41:24.256204+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:04:11Z"
+}

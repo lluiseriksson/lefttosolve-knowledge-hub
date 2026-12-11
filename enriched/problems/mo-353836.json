@@ -1,0 +1,37 @@
+{
+  "id": "mo-353836",
+  "title": "A struggle with jets and Grothendieck vs Ehresmann connections",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/353836",
+  "module": "OMAStatements.S_mo_353836",
+  "file": "statements/mo-353836.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-353836.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X\\to Y$ be a $C^\\infty$ submersion. Consider the following two sheaves.\n\n• The sheaf on $Y$ comprised of jets of sections of $X\\to Y$.\n\n• The sheaf on $X$ given by the quotient of $\\Delta_{X/Y}^{-1}C^\\infty_{X\\times_YX}$ by the second power of the ideal of $C^\\infty$ maps about the diagonal vanishing on the diagonal.\n\nConsider the following three definitions of a connection on the submersion $X\\to Y$.\n\n• Let $J^1_{X/Y}\\to Y$ be the bundle of 1-jets of sections of $X\\to Y$. Retaining the constant term of a Taylor expansion gives a bundle map $J^1_{X/Y}\\to X$ over $Y$. A connection on $X\\to Y$ is a section of this bundle map.\n\n• Write $\\Delta^{(1)}_{Y}$ for the locally ringed space structure on the underlying topological space of $Y$ with structure sheaf given by the above quotient of $\\Delta_{Y}^{-1}C^\\infty_{Y\\times Y}$. It comes with two canonical locally ringed space projections $p_1,p_2:\\Delta_{Y}^{(1)}\\rightrightarrows Y$. A Grothendieck connection on $X\\to Y$ is an isomorphism between the pullbacks (in the category of locally ringed spaces) of $X\\to Y$ along $p_1,p_2$ which restricts to the identity on the diagonal.\n\n• An Ehresmann connection on $f:X\\to Y$ is a section …",
+  "lean": "theorem main :\n    ∀\n    [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]\n    [T2Space X] [T2Space Y] [SecondCountableTopology X] [SecondCountableTopology Y]\n    (g : X → Y) (hg : IsSubmersion (𝓘(ℝ, E)) (𝓘(ℝ, F)) ∞ g),\n    let p : SmoothMap E F X Y := ⟨g, hg.contMDiff⟩\n    ∃ correspondence : EhresmannConnection p ≃ GrothendieckConnection p,\n      ∀ (H : EhresmannConnection p) (U : Opens X) (s : JetSections p U)\n        (x : U) (v : TangentSpace (𝓘(ℝ, F)) (p x.val)),\n        linear p ((correspondence H).transport U s) x v =\n          linear p s x v + scalarDerivative p s x (H.lift x.val v)",
+  "solution": {
+    "problem_id": "mo-353836",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253224",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T13:47:20.832328+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:04:06Z"
+}

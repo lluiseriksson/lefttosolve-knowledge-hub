@@ -1,0 +1,37 @@
+{
+  "id": "mo-374643",
+  "title": "Is there a connection between the sequence of a finite number of Stieltjes constants and the integer partitions number?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/374643",
+  "module": "OMAStatements.S_mo_374643",
+  "file": "statements/mo-374643.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374643.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Lehmer 1988 and Keiper 1992 made major progress on evaluating the series:\n\n$$\\sigma_r = \\sum_{k=1}^{\\infty} \\left( \\frac{1}{\\rho_k^r} + \\frac{1}{(1-\\rho_k)^r}\\right) \\quad r \\in \\mathbb{N}$$\n\nwhere $\\rho_k$ is the $k$-th non-trivial zero of the Riemann $\\zeta$-function.\n\nThe function can be expressed in terms of Stieltjes-constants $\\gamma_x$:\n\n$\\sigma_1= 1 - \\frac12\\ln(4\\pi) + \\frac{\\gamma}{2}$\n\n$\\sigma_2= 1 - \\,\\frac34\\zeta(2) \\,\\,\\,\\,+ \\gamma^2+\\frac{2}{1}\\gamma^0\\gamma_1$\n\n$\\sigma_3= 1 - \\,\\frac78\\zeta(3) \\,\\,\\,\\,+ \\gamma^3+\\frac{3}{1}\\gamma^1\\gamma_1+ \\frac32\\gamma^0\\gamma_2 $\n\n$\\sigma_4= 1 - \\frac{15}{16}\\zeta(4) \\,\\,\\,+ \\gamma^4+\\frac{4}{1}\\gamma^2\\gamma_1+\\frac{4}{2}\\gamma^1\\gamma_2+\\frac46\\gamma^0\\gamma_3 \\qquad\\qquad\\ \\ + \\frac{4}{2}\\gamma^0\\gamma_1^2$\n\n$\\sigma_5= 1 - \\frac{31}{32}\\zeta(5) \\,\\,\\,+ \\gamma^5+ \\frac{5}{1}\\gamma^3\\gamma_1+\\frac{5}{2}\\gamma^2\\gamma_2+\\frac{5}{6}\\gamma^1\\gamma_3+\\frac{5}{24}\\gamma^0\\gamma_4 \\,\\,+ \\frac{5}{1}\\gamma^1\\gamma_1^2+\\frac{5}{2}\\gamma^0\\gamma_1\\gamma_2$\n\n$...$\n\n$\\displaystyle\\sigma_r=1-\\left(1-\\frac{1}{2^r} \\right …",
+  "lean": "theorem main : ∀ r : ℕ,\n    (stieltjesPolynomial r).support.card = Fintype.card (Nat.Partition r)",
+  "solution": {
+    "problem_id": "mo-374643",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244900",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:41:20.321211+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:04:33Z"
+}
