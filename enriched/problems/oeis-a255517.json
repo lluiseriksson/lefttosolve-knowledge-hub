@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a255517",
+  "title": "A255517: Number A(n,k) of rooted identity trees with n nodes and k-colored non-root nodes; square array A(n,k), n>=0, k>=0, read by antidia",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A255517",
+  "module": "OMAStatements.S_oeis_a255517",
+  "file": "statements/oeis-a255517.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a255517.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Vaclav Kotesovec, Feb 24 2015: k Limit n->infinity A(n,k)^(1/n) 1 2.517540352632003890795354598463447277335981266803... = A246169 2 5.249032491228170579164952216184309265343086337648... = A246312 3 7.969494030514425004826375511986491746399264355846... 4 10.688492754969652458452048798468242930479212456958... 5 13.407087472537747579787047072702638639945914705837... 6 16.125529360448558670505097146631763969697822205298... 7 18.843901825822305757579605844910623225182677164912... 8 21.562238702430237066018783115405680041128676137631... 9 24.280555694806692616578932533497629224907619468796... 10 26.998860838916733933849490675388336975888308433826... 100 271.64425688361559470587959030374804709717287744789... Conjecture: For big k the limit asymptotically approaches k*exp(1).",
+  "lean": "theorem main :\n    ∃ d : ℕ → ℝ,\n      (∀ k : ℕ, 0 < k → Filter.Tendsto\n        (fun n : ℕ => (A n k : ℝ) ^ (1 / (n : ℝ))) Filter.atTop (nhds (d k))) ∧\n      Filter.Tendsto (fun k : ℕ => d k / ((k : ℝ) * Real.exp 1))\n        Filter.atTop (nhds 1)",
+  "solution": {
+    "problem_id": "oeis-a255517",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252130",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-11T08:44:44.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:52:38Z"
+}

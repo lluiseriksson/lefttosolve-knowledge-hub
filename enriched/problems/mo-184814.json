@@ -1,0 +1,36 @@
+{
+  "id": "mo-184814",
+  "title": "A possible generalization of the Borsuk Ulam theorem via action of symmetric groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/184814",
+  "module": "OMAStatements.S_mo_184814",
+  "file": "statements/mo-184814.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-184814.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The symmetric group $S_{m}$ is equiped with the counting Har measure $\\mu$ and the obvious sgn character. Assume that $S_{m}$ acts on $S^{n}$, $n\\geq m-1$ and $f:S^{n}\\to \\mathbb{R}^{n}$ is a continuous map.\n\n Is it true to say that there exist $x_{0}\\in S^{n}$ such that\n $$ \\int_{S_{m}} sgn(g)f(g.x_{0})d\\mu=0 $$\n In the other word: Is there a point $x_{0}\\in S^{n}$ such that\n $$ \\sum_{g\\in A_{n}} f(g.x_{0})= \\sum_{g\\notin A_{n}} f(g.x_{0}) $$\n where $A_{n}$ is the group of even permutations?\n\nNote 1: In this question the action is arbitrary but continuous, so we dont consider a particular action.\n\nMotivations: The answer is affirmative in each of the following cases:\n\n1.$m=2$ (The original Borsuk Ulam theorem or its involutive version)\n\n2.If we replace the statement \"$f:S^{n}\\to \\mathbb{R}^{n}$\" with \"$f:S^{n}\\to R^{2}$\".\n\n3.Every action with singularity, for example the obvious action of $S_{m}$ on $S^{m-1}.$\n\nNote 2: A natural question related to this post could be \"To what extent, the action of permutation groups on spheres is classified\"? Of course there is a non singular action of $S_{m}$ on $S^{m-1}$ with $sgn(g)g.x$ where $g.x$ is the obvious action.",
+  "lean": "theorem main : ∀ (m n : ℕ), 2 ≤ m → m - 1 ≤ n →\n    ∀ (ρ : Equiv.Perm (Fin m) →* (Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 ≃ₜ\n        Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1))\n      (f : Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 → EuclideanSpace ℝ (Fin n)),\n      Continuous f →\n      ∃ x₀, ∑ g : Equiv.Perm (Fin m), (Equiv.Perm.sign g : ℤ) • f (ρ g x₀) = 0",
+  "solution": {
+    "problem_id": "mo-184814",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252121",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T08:41:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:51:44Z"
+}

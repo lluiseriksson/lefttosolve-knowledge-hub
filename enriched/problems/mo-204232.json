@@ -1,0 +1,36 @@
+{
+  "id": "mo-204232",
+  "title": "Do copairings provide dualities in derived categories?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/204232",
+  "module": "OMAStatements.S_mo_204232",
+  "file": "statements/mo-204232.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-204232.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Here is an elementary fact about vector spaces. Let $V,W$ be vector spaces over a field $\\mathbb K$ and let $c : \\mathbb K \\to V \\otimes W$ be an element of the tensor product. Then $c$ determines maps\n$$ c^\\sharp : V^* \\to W, \\quad (\\alpha : V \\to \\mathbb K) \\mapsto (\\alpha \\otimes \\mathrm{id}_W)\\circ c, \\\\ c^\\flat: W^* \\to V, \\quad (\\beta : W \\to \\mathbb K) \\mapsto (\\mathrm{id}_V \\otimes \\beta)\\circ c.$$\nThe elementary fact is that the images of these maps $\\mathrm{im}(c^\\sharp) \\subseteq W$ and $\\mathrm{im}(c^\\flat)\\subseteq V$ are in duality. By this I mean that $c$ factors through $\\mathrm{im}(c^\\flat) \\otimes \\mathrm{im}(c^\\sharp)$ and is the copairing of a duality: there is also a pairing $\\mathrm{im}(c^\\sharp) \\otimes \\mathrm{im}(c^\\flat) \\to \\mathbb K$, so that in particular $\\mathrm{im}(c^\\flat) \\cong \\mathrm{im}(c^\\sharp)^*$ and $\\mathrm{im}(c^\\sharp) \\cong \\mathrm{im}(c^\\flat)^*$.\n\nMy question is whether anything like this holds in the $(\\infty,1)$-category of chain complexes, or more generally in (well enough behaved) stable $\\infty$-categories. A naive translation leads immediately to problems, since normally \"image\" is defined as, perhaps, \"cokernel of kernel\" or …",
+  "lean": "theorem main : ∀ (K V W : Type) [Field K] [AddCommGroup V] [Module K V]\n    [AddCommGroup W] [Module K W] (c : V ⊗[K] W),\n    ∃ (c' : LinearMap.range (flat c) ⊗[K] LinearMap.range (sharp c))\n      (ε : LinearMap.range (sharp c) →ₗ[K] LinearMap.range (flat c) →ₗ[K] K),\n      TensorProduct.map (LinearMap.range (flat c)).subtype\n          (LinearMap.range (sharp c)).subtype c' = c ∧\n      (∀ a, TensorProduct.rid K _ (TensorProduct.map LinearMap.id (ε.flip a) c') = a) ∧\n      (∀ b, TensorProduct.lid K _ (TensorProduct.map (ε b) LinearMap.id c') = b) ∧\n      Function.Bijective ε ∧ Function.Bijective ε.flip",
+  "solution": {
+    "problem_id": "mo-204232",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252148",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T08:44:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:52:40Z"
+}

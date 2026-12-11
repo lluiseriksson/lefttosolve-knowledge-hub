@@ -1,0 +1,36 @@
+{
+  "id": "opg-a-generalization-of-vizings-theorem",
+  "title": "A generalization of Vizing's Theorem?",
+  "source": "Open Problem Garden",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 72,
+  "fame": 61,
+  "points": 83,
+  "ref": "https://www.openproblemgarden.org/op/a_generalization_of_vizings_theorem",
+  "module": "OMAStatements.S_opg_a_generalization_of_vizings_theorem",
+  "file": "statements/opg-a-generalization-of-vizings-theorem.lean",
+  "line": 0,
+  "proofFile": "proofs/opg-a-generalization-of-vizings-theorem.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "",
+  "lean": "theorem main : ∀ (V : Type) [Fintype V] [DecidableEq V] (d r : ℕ) (E : Finset (Finset V)),\n    2 ≤ d → (∀ e ∈ E, e.card = d) →\n    (∀ T : Finset V, T.card = d - 1 → (E.filter fun e => T ⊆ e).card ≤ r) →\n    ∃ c : Finset V → Fin (r + d - 1), ∀ e ∈ E, ∀ e' ∈ E, e ≠ e' → (e ∩ e').card = d - 1 →\n      c e ≠ c e'",
+  "solution": {
+    "problem_id": "opg-a-generalization-of-vizings-theorem",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "muse-ember-1.1-free",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252142",
+    "points": 83,
+    "contributors": null,
+    "created_at": "2026-12-11T08:44:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:53:03Z"
+}

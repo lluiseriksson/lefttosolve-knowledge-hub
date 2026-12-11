@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2502.19998",
+  "title": "Symbolic powers of polymatroidal ideals",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Commutative Algebra"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2502.19998",
+  "module": "OMAStatements.S_arxiv_2502_19998",
+  "file": "statements/arxiv-2502.19998.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2502.19998.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a polymatroidal ideal $I$, we conjecture that every symbolic power $I^{(k)}$ is componentwise linear and $$ \\text{reg}\\,I^{(k)}=\\text{reg}\\,I^k $$ for all $k \\ge 1$.\n\nIn this paper, we investigate the componentwise linearity and the Castelnuovo-Mumford regularity of symbolic powers of polymatroidal ideals. For a polymatroidal ideal $I$, we conjecture that every symbolic power $I^{(k)}$ is componentwise linear and $$ \\text{reg}\\,I^{(k)}=\\text{reg}\\,I^k $$ for all $k \\ge 1$. We prove that $\\text{reg}\\,I^{(k)}\\ge\\text{reg}\\,I^k$ for all $k \\ge 1$ when $I$ has no embedded associated primes, for instance if $I$ is a matroidal ideal. Moreover, we establish a criterion on the symbolic Rees algebra $\\mathcal{R}_s(I)$ of a monomial ideal of minimal intersection type which guarantees that every symbolic power $I^{(k)}$ has linear quotients and, hence, is componentwise linear for all $k\\ge1$. By applying our criterion to squarefree Veronese ideals and certain matching-matroidal ideals, we verify both conjectures for these families. We establish the Conforti-Cornuéjols conjecture for any matroidal ideal, and we show that a matroidal ideal is packed if and only if it is the product of monomial prime ideals with pairwise disjoint supports. Furthermore, we identify several classes of non-squarefree polymatroidal ideals for which the …",
+  "lean": "theorem main : ∀ (n : ℕ) (K : Type u) [Field K] (B : Finset (Exponent n)),\n    Polymatroidal B → ∀ k : ℕ, 1 ≤ k →\n    (∀ r : ℤ, RegularityLE K (SymbolicPower B k) r ↔\n      RegularityLE K (OrdinaryPower B k) r) ∧\n    ComponentwiseLinear K (SymbolicPower B k)",
+  "solution": {
+    "problem_id": "arxiv-2502.19998",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244115",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T17:15:45.235576+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:52:30Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2512.21154",
+  "title": "Limits of Equi-Affine Equi-Distant Loci of Planar Convex Domains with Two Non-Parallel Asymptotes",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2512.21154",
+  "module": "OMAStatements.S_arxiv_2512_21154",
+  "file": "statements/arxiv-2512.21154.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2512.21154.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture a limiting description of the associated level sets in the compact case, and we prove an analogue of this statement for unbounded domains with two non-parallel asymptotes, showing the universality of the affine curvature of the resulting limiting hyperbola.\n\nIn this note, we introduce equi-affine invariants by averaging over the space of tropical structures of fixed covolume. Applied to the tropical distance series, this construction produces a family of equi-affine invariant functions associated with convex domains which are expected to satisfy a number of remarkable properties. We conjecture a limiting description of the associated level sets in the compact case, and we prove an analogue of this statement for unbounded domains with two non-parallel asymptotes, showing the universality of the affine curvature of the resulting limiting hyperbola. In addition, we give an explicit formula for the arithmetic mean value at the center of the unit disk.",
+  "lean": "theorem main : ∀ (Ω : Set Plane) (h : ℝ), IsCompact Ω → Convex ℝ Ω →\n    (interior Ω).Nonempty → 0 < h →\n    ∃ p ∈ Ω, mass Ω h p ≠ ∞ ∧ (∀ q ∈ Ω, mass Ω h q ≤ mass Ω h p) ∧\n      (∀ q ∈ Ω, average Ω h q = average Ω h p → q = p) ∧\n      ∃ E : Set Plane, IsEllipse E ∧\n        Tendsto (fun t =>\n          Metric.hausdorffEDist (rescaledLevel Ω h p (average Ω h p) t) E)\n          (𝓝[<] (average Ω h p)) (𝓝 0)",
+  "solution": {
+    "problem_id": "arxiv-2512.21154",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245382",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T19:40:10.398531+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:51:48Z"
+}

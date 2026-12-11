@@ -1,0 +1,36 @@
+{
+  "id": "mo-145386",
+  "title": "Quasi-isometry of giant components in Erdos-Renyi graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/145386",
+  "module": "OMAStatements.S_mo_145386",
+  "file": "statements/mo-145386.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-145386.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Take two independent random graphs $G_1, G_2$ in the $G(n,p)$ model for $p = \\frac{c}{n}$, $c > 1$ (the question probably makes sense also for $c=1$). Each of them will have a unique giant component, say $C_1$ and $C_2$. Are those giant components quasi-isometric with high probability (with a quasi-isometry constant independent of $n$)?\n\nBy quasi-isometry I mean that there exists a map $f: C_1 \\to C_2$ (and a similar map in the other direction) such that for all pairs of points $x,y \\in C_1$:\n$$\\frac{1}{C}d_{C_1}(x,y) - L\\leq d_{C_2}(f(x), f(y)) \\leq C d_{C_1}(x,y) + L$$\n\nwhere $d_{C_i}$ is the shortest path metric induced on $C_i$ and $C,L$ are constants independent of $n$.",
+  "lean": "theorem main : ∀ c : ℝ, (1 < c →\n    ∃ C L : ℝ, 1 ≤ C ∧ 0 ≤ L ∧\n      Filter.Tendsto (giantComparisonProbability c C L) Filter.atTop (nhds 1))",
+  "solution": {
+    "problem_id": "mo-145386",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252145",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T08:44:43.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:51:35Z"
+}

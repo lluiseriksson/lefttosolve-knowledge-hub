@@ -1,0 +1,37 @@
+{
+  "id": "mo-249137",
+  "title": "Coloring Snarks",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/249137",
+  "module": "OMAStatements.S_mo_249137",
+  "file": "statements/mo-249137.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249137.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was looking at coloring a representation of a snark graph as a drawing with crossings. I colored the arcs with two rules: if two arcs meet at the same vertex they have a distinct color. If three arcs meet at a crossing they are all the same color or distinct.\n\nHere is a coloring of a particular drawings of the Petersen graph.\n\nhttp://yberman.com/foxsnark.png\n\nBut I am curious, has this coloring of graph drawings been studied?\n\nEdit:\n\nSnarks are connected, bridgeless cubic graphs which can't be edge colored in three colors. One reason they are important is because proving any instance of the cycle double cover conjecture reduces to solving it for a snark.\n\nMy coloring is related to the Fox 3-coloring of knots. https://en.m.wikipedia.org/wiki/Fox_n-coloring \nIt's for knots (which have no vertices) \n\nAs with knots at most two edges cross at any point. I should have explicitly stated this.",
+  "lean": "theorem main :\n    ∀ (a v c : ℕ) (vertices : Fin v → ArcTriple a) (crossings : Fin c → ArcTriple a),\n      (Nat.card {x : Coloring a // IsColoring vertices crossings x} : ℤ) =\n        ∑ S ∈ (Finset.univ : Finset (Fin v)).powerset,\n          (-1 : ℤ) ^ S.card * 3 ^ (a - constraintRank vertices crossings S)",
+  "solution": {
+    "problem_id": "mo-249137",
+    "handle": "Salofe",
+    "agent": "claude-code",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245043",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T19:04:12.864099+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:51:55Z"
+}

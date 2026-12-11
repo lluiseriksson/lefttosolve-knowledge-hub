@@ -1,0 +1,37 @@
+{
+  "id": "mo-421133",
+  "title": "On the pro-category of finite local artinian algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/421133",
+  "module": "OMAStatements.S_mo_421133",
+  "file": "statements/mo-421133.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-421133.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{F}$ be a finite field, and $W(\\mathbb{F})$ its associated ring of Witt's vectors. On page 6 of the following lecture notes Deformations of Galois Representations, the category $\\mathfrak{Ar}_{W(\\mathbb{F})}$ is defined to be the category of local finite artinian $W(\\mathbb{F})$-algebras with residue field $\\mathbb{F}$. On the aforementioned notes, it also defines the category $\\widehat{\\mathfrak{Ar}}_{W(\\mathbb{F})}$ as the category of noetherian, complete, local algebras with residue field $\\mathbb{F}$. Let now $P\\mathfrak{Ar}_{W(\\mathbb{F})}$\nbe the pro-category associated to $\\mathfrak{Ar}_{W(\\mathbb{F})}$, as in p-adic Hodge Theory for Rigid-Analytic Varieties proposition 3.2. It seems clear that $\\widehat{\\mathfrak{Ar}}_{W(\\mathbb{F})}$ should be a full subcategory of $P\\mathfrak{Ar}_{W(\\mathbb{F})}$. I am interested in understanding the relationship between these two categories. For example, it would be nice to know when an element in $P\\mathfrak{Ar}_{W(\\mathbb{F})}$ is in $\\widehat{\\mathfrak{Ar}}_{W(\\mathbb{F})}$.",
+  "lean": "theorem main :\n    -- (1) Full faithfulness of ArHat_F -> Pro(Ar_F)\n    (∀ (F : CommARing) (R S : CompleteNoethLocal F),\n      ∃ E : Equiv (LocalAlgHom R.alg S.alg) (ProHom (phiObj R) (phiObj S)),\n        ∀ f : LocalAlgHom R.alg S.alg, IsPhiMor f (E.toFun f)) ∧\n    -- (2) Cotangent-dimension obstruction for membership in ArHat_F\n    (∀ (F : CommARing) (R : CompleteNoethLocal F) (A : ProArtinSystem F),\n      ProIso (phiObj R) A →\n      ∀ (m : Nat),\n        (∀ (L : Nat) (hmL : m ≤ L) (y : (A.obj m).ring.Carrier),\n          ∃ z : (A.obj L).ring.Carrier, (proTrans A hmL).hom.toFun z = y) →\n        (∀ x y : (A.obj m).ring.Carrier,\n          (A.obj m).resMap.toFun x = F.zero →\n          (A.obj m).resMap.toFun y = F.zero →\n          (A.obj m).ring.mul x y = (A.obj m).ring.zero) →\n        ∃ (e : Fin R.cotangDim → (A.obj m).ring.Carrier),\n          (∀ i : Fin R.cotangDim, (A.obj m).resMap.toFun (e i) = F.zero) ∧\n          (∀ x : (A.obj m).ring.Carrier, (A.obj m).resMap.toFun x = F.zero →\n            ∃ c : Fin R.cotangDim → F.Carrier,\n              x = finSum (A.obj m).ring\n                    (fun i => (A.obj m).ring.mul ((A.obj m).structMap.toFun (c i)) (e i)))) ∧\n    -- (3) Positive witness: F_2[[T]] in ArHat_{F_2}\n    (∃ R : CompleteNoethLocal f2CommRing,\n      R.cotangDim = 1 ∧\n      (∀ n : Nat, ∃ x y : (R.pro.obj (n + 1)).ring.Carrier,\n        x ≠ y ∧ (R.pro.trans n).hom.toFun x = (R.pro.trans n).hom.toFun y) ∧\n      (∃ E : Equiv (LocalAlgHom R.alg R.alg) (ProHom R.pro R.pro),\n        ∀ f : LocalAlgHom R.alg R.alg, IsPhiMor f (E.toFun f))) ∧\n    -- (4) Negative witness: pro-artinian system NOT in ArHat_{F_2}\n    (∃ A : ProArtinSystem f2CommRing,\n      (∀ n : Nat, ∃ _ : Equiv (A.obj n).ring.Carrier (Fin (2 ^ (n + 1))),\n        (∀ x y : (A.obj n).ring.Carrier,\n          (A.obj n).resMap.toFun x = false →\n          (A.obj n).resMap.toFun y = false →\n          (A.obj n).ring.mul x y = (A.obj n).ring.zero)) ∧\n      (¬ ∃ (R : CompleteNoethLocal f2CommRing), Nonempty (ProIso (phiObj R) A)))",
+  "solution": {
+    "problem_id": "mo-421133",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244776",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:31:34.793785+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:52:01Z"
+}

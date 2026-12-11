@@ -1,0 +1,36 @@
+{
+  "id": "mo-239929",
+  "title": "Universal Property of Fontaine's Period Ring $B_{dR}^+$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/239929",
+  "module": "OMAStatements.S_mo_239929",
+  "file": "statements/mo-239929.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-239929.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the introduction to his Asterisque Expose \"Le Corps des Periodes p-Adiques\", \nFontaine announces a characterization of $B_{dR}^+$ by some universal property. Unfortunatly, \nat least for $B_{dR}^+$ itself, this universal property is never spelled out. \n\nLet $K$ denote a finite extension of $\\mathbb{Q}_p$, $\\mathbb{C}_K$ the completion of its algebraic closure and $\\mathcal{O}_K$, $\\mathcal{O}_{\\mathbb{C}_K}$ the corresponding rings of integers. In section 1.1 Fontaine defines universal objects for various categories: \npro-infinitesimal $\\mathcal O_K$-thickenings, pro-infinitesial formal $p$-adic thickenings, \nand infinitesimal thickenings of both kinds up to some order $m \\in \\mathbb{N}$. In sections \n1.2 and 1.3 he explains the construction of the pro-infinitesimal formal $p$-adic \n$\\mathcal O_K$-thickening of $\\mathcal O_{\\mathbb{C}_K}$ and of the corresponding infinitesimal \nthickening of order $\\leq m$, which he denotes by $A_{inf}$ and $A_{inf}^m$, respectively. \nLet $A_{inf,K} = A_{inf}[1/p]$ and $A^{m}_{inf,K} = A_{inf}^m[1/p]$, and let \n$\\theta_K : A_{inf,K} \\rightarrow \\mathbb{C}_K$ denote the map obtained by extending\nthe structure map $\\theta : A_{inf} \\rightarrow …",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime]\n      (K : IntermediateField ℚ_[p] ℂ_[p]) [Module.Finite ℚ_[p] K]\n      (D : Type) [CommRing D] [Algebra (integers p K) D]\n      (θ : D →ₐ[integers p K] ℂ_[p]), Function.Surjective θ →\n      let π := TrivSqZeroExt.fstHom (integers p K) ℂ_[p] ℂ_[p]\n      Function.Surjective π ∧ (RingHom.ker π.toRingHom) ^ 2 = ⊥ ∧\n      ∃ f g : D →ₐ[integers p K] DualNumber ℂ_[p], f ≠ g ∧ π.comp f = θ ∧ π.comp g = θ",
+  "solution": {
+    "problem_id": "mo-239929",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245148",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T19:08:06.371292+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:51:51Z"
+}

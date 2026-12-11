@@ -1,0 +1,36 @@
+{
+  "id": "mo-279033",
+  "title": "If $H$ is an atomic, unit-cancellative monoid such that the set of atoms of $H$ is finite up to associates, then $H$ is BF",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/279033",
+  "module": "OMAStatements.S_mo_279033",
+  "file": "statements/mo-279033.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-279033.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In a previous version of this post, $H$ was an atomic commutative monoid such that the quotient $H/H^\\times$ is finitely generated, and I was asking if such conditions were enough for $H$ to be BF. But the answer to that question is obviously no (as argued in the comments below). So I'm now posing an essentially different question.\n\nLet $H$ be a multiplicatively written monoid with identity $1_H$, and denote by $\\mathcal A(H)$ the set of atoms (or irreducible elements) of $H$, where $a \\in H$ is called an atom if $a \\notin H^\\times$ (the group of units of $H)$ and $a$ doesn't split into the product of two non-units.\n\nFor every $x \\in H \\setminus \\{1_H\\}$, we write $\\mathsf L_H(x)$ for the set of all $k \\in \\mathbf N^+$ for which there exist $a_1, \\ldots, a_k \\in \\mathcal A(H)$ such that $x = a_1 \\cdots a_k$. In addition, we take $\\mathsf L_H(1_H) := \\{0\\} \\subseteq \\mathbf N$.\n\nWe say that $H$ is atomic (respectively, BF) if $\\mathsf L_H(x)$ is non-empty (respectively, finite and non-empty) for every $x \\in H \\setminus H^\\times$, and with these definitions in place, here comes my question:\n\n Q. Assume that $H$ is atomic and unit-cancellative (i.e., $xy = x$ or $yx = x$, for some …",
+  "lean": "theorem main :\n    ∃ H : MonoidStruct,\n      IsAtomic H ∧\n      IsUnitCancellative H ∧\n      AtomsFiniteUpToAssociates H ∧\n      ¬ IsBF H",
+  "solution": {
+    "problem_id": "mo-279033",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244676",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T18:22:29.673229+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:52:14Z"
+}

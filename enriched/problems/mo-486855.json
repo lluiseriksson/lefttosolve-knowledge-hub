@@ -1,0 +1,37 @@
+{
+  "id": "mo-486855",
+  "title": "Dual of a coalgebra in the setting of a ring spectrum",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/486855",
+  "module": "OMAStatements.S_mo_486855",
+  "file": "statements/mo-486855.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-486855.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading Clarke's, Crossley's and Whitehouse's paper Algebras of operations in K-theory. In the proof of Thm 2.2, they say that a coalgebra admits an action of its dual. From this question, I know that the dual of a coalgebra is indeed an algebra.\n\nNow\nin a ring omega spectrum $E$ inducing a cohomology theory, is the multiplication $E^*(-)\\otimes E^*(-)\\to E^*(-)$, induced by composition of maps, dual to the comultiplication $E^*(-)\\to E^*(-\\wedge E)\\cong E^*(-)\\otimes E^*(-)$ induced by the map $\\mathrm S^0\\to E$? And if so, does one need strong duality for this?\n\nIf $E$ satisfies strong duality, you can uniquely determine a class $\\alpha\\in E^*(E)$ by the Kronecker pairing $\\langle\\alpha,-\\rangle$. By pointwise multiplication, it is possible to define another multiplication there. In the special case of periodic or connective k-theory, I wonder if those multiplications agree. But in order to clarify this, I need to understand if there are any dualities.\n\nNote: I know that the comultiplication does only exist if $E_*(E)$ is flat over $E^*$. (Either as a left module or as a right module, it does not matter.)",
+  "lean": "theorem main :\n    -- (1) Dual of a coalgebra is an associative unital algebra under convolution\n    (∀ (R : CommRingData) (n : Nat) (C : FinCoalgebra R n) (α β γ : Fin n → R.Carrier),\n      C.conv (C.conv α β) γ = C.conv α (C.conv β γ) ∧\n      C.conv C.convUnit α = α ∧\n      C.conv α C.convUnit = α)\n    ∧\n    -- (2) Canonical commuting left & right unital actions of C^* on C, recovering the pairing\n    (∀ (R : CommRingData) (n : Nat) (C : FinCoalgebra R n) (α β x : Fin n → R.Carrier),\n      C.leftAct (C.conv α β) x = C.leftAct α (C.leftAct β x) ∧\n      C.leftAct C.convUnit x = x ∧\n      C.rightAct x (C.conv α β) = C.rightAct (C.rightAct x α) β ∧\n      C.rightAct x C.convUnit = x ∧\n      C.rightAct (C.leftAct α x) β = C.leftAct α (C.rightAct x β) ∧\n      C.evalCounit (C.leftAct α x) = pairing R α x ∧\n      C.evalCounit (C.rightAct x α) = pairing R α x)\n    ∧\n    -- (3) Strong duality: if κ is injective, the dual multiplication is unique;\n    --     if κ is bijective (Equiv), A is isomorphic as a unital algebra to (C^*, *, ε)\n    (∀ (R : CommRingData) (n : Nat) (C : FinCoalgebra R n)\n      (A : AssocUnitalAlg) (D : KroneckerDuality A C),\n      Function.Injective D.κ →\n      ∀ (mul' : A.Carrier → A.Carrier → A.Carrier),\n        (∀ a b k, D.κ (mul' a b) k = C.conv (D.κ a) (D.κ b) k) →\n        ∀ a b, mul' a b = A.mul a b)\n    ∧\n    (∀ (R : CommRingData) (n : Nat) (C : FinCoalgebra R n)\n      (A : AssocUnitalAlg) (e : Equiv A.Carrier (Fin n → R.Carrier)),\n      (∀ a b k, e (A.mul a b) k = C.conv (e a) (e b) k) →\n      (∀ k, e A.one k = C.convUnit k) →\n      ∀ α β, e.symm (C.conv α β) = A.mul (e.symm α) (e.symm β) ∧\n        e.symm C.convUnit = A.one)\n    ∧\n    -- (4) Exact criterion: convolution agrees with basis-pointwise multiplication (and units)\n    --     iff every basis element is group-like\n    (∀ (R : CommRingData) (n : Nat) (C : FinCoalgebra R n),\n      ((∀ α β, C.conv α β = pwMul R α β) ∧ C.convUnit = pwOne R n) ↔\n      ((∀ k i j, C.comul k i j = if i = k ∧ j = k then R.one else R.zero) ∧\n        (∀ k, C.counit k = R.one)))\n    ∧\n    -- (5) Positive witness: groupLikeCoalg satisfies conv = pwMul and convUnit = pwOne\n    ((∀ α β, groupLikeCoalg.conv α β = pwMul intRing α β) ∧\n      groupLikeCoalg.convUnit = pwOne intRing 2)\n    ∧\n    -- (6) Negative witness 1: without strong duality (non-injective Kronecker pairing),\n    --     two distinct associative unital multiplications share the exact same duality\n    (∃ A₁ A₂ : AssocUnitalAlg,\n      ∃ e : A₁.Carrier = A₂.Carrier,\n      ∃ D₁ : KroneckerDuality A₁ trivialRank1Coalg,\n      ∃ D₂ : KroneckerDuality A₂ trivialRank1Coalg,\n        (∀ a : A₁.Carrier, D₁.κ a = D₂.κ (e ▸ a)) ∧\n        (∃ a b : A₁.Carrier, (e ▸ A₁.mul a b) ≠ A₂.mul (e ▸ a) (e ▸ b)))\n    ∧\n    -- (7) Negative witness 2: dualNumCoalg satisfies strong duality, yet convolution\n    --     and pointwise multiplication disagree\n    (∃ α : Fin 2 → intRing.Carrier,\n      dualNumCoalg.conv α α ≠ pwMul intRing α α)\n    ∧\n    -- (8) Negative w",
+  "solution": {
+    "problem_id": "mo-486855",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244714",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T18:26:01.787886+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:52:07Z"
+}

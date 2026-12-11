@@ -1,0 +1,37 @@
+{
+  "id": "aist-erdos-squares-in-a-square",
+  "title": "Erdős's squares-in-a-square problem: is f(k²+1) = k?",
+  "source": "AI Science Tracker (Marcello Pichini)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 80,
+  "fame": 52,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2511.02864",
+  "module": "OMAStatements.S_aist_erdos_squares_in_a_square",
+  "file": "statements/aist-erdos-squares-in-a-square.lean",
+  "line": 0,
+  "proofFile": "proofs/aist-erdos-squares-in-a-square.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let f(n) be the maximum total side length of n squares with pairwise disjoint interiors contained in the unit square (the squares may be tilted). Clearly f(k²) = k and f(k² + 1) ≥ k. Erdős asked whether f(k² + 1) = k for every k ≥ 1 (Erdős Problem #106); this is known for k = 1 (Erdős) and k = 2 (Newman). Praton (arXiv:math/0504341) showed that it is equivalent to the conjecture of Erdős–Soifer and Campbell–Staton that f(k² + 2c + 1) = k + c/k for all −k < c < k.",
+  "lean": "theorem main : ∀ k : ℕ, 1 ≤ k → f (k ^ 2 + 1) = (k : ℝ)",
+  "solution": {
+    "problem_id": "aist-erdos-squares-in-a-square",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/81851",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T17:59:52.2282+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:52:24Z"
+}

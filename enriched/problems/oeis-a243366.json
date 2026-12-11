@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a243366",
+  "title": "A243366: Number T(n,k) of Dyck paths of semilength n having exactly k (possibly overlapping) occurrences of the consecutive steps UDUUDU (w",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Geometry"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A243366",
+  "module": "OMAStatements.S_oeis_a243366",
+  "file": "statements/oeis-a243366.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a243366.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: Generally, column k is asymptotic to c(k) * d^n * n^(k-3/2), where d = 3.8821590268628506747194368909643384... is the root of the equation d^8 - 2*d^7 - 10*d^6 + 12*d^5 - 5*d^4 - 2*d^3 - 5*d^2 - 8*d - 3 = 0, and c(k) are specific constants (independent on n).",
+  "lean": "theorem main : ∃ d : ℝ, 3.88 < d ∧ d < 3.89 ∧\n    d^8 - 2*d^7 - 10*d^6 + 12*d^5 - 5*d^4 - 2*d^3 - 5*d^2 - 8*d - 3 = 0 ∧\n    ∀ k : ℕ, ∃ c : ℝ, 0 < c ∧\n      Tendsto (fun n : ℕ => (T n k : ℝ) / (c * d^n * (n : ℝ)^((k : ℝ) - 3/2)))\n        atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "oeis-a243366",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252103",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-11T08:35:48.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:53:06Z"
+}

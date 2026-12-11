@@ -1,0 +1,36 @@
+{
+  "id": "mo-486041",
+  "title": "Continuity of Law of stopping times with respect to the starting point of Brownian motion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/486041",
+  "module": "OMAStatements.S_mo_486041",
+  "file": "statements/mo-486041.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-486041.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $W = C(\\mathbb{R}; \\mathbb{R})$ equipped with the topology of locally uniform convergence. We use $W$ as a canonical Wiener space and equip it with a family of probability measures $(\\mathbb{P}_x)_{x \\in \\mathbb{R}}$ such that the stochastic process given by $[0, \\infty) \\times W \\ni (t, B) \\mapsto B_t \\in \\mathbb{R}$ is a Brownian motion starting in $x$ with respect to $\\mathbb{P}_x$. Let $\\mathcal{F}_t = \\sigma(B_s: s \\leq t)$ be the natural filtration.\n\nLet $T, R > 0$ and consider only initial points $x \\in (-R, R)$. Consider $D = [0, T) \\times (-R, R)$ and let $\\tau_D = \\inf\\{t \\geq 0: |B_t| = R\\} \\land T$ be the first exit time of $D$. Let $u \\in \\mathcal{C}(\\partial D \\setminus \\{0\\} \\times [-R, R])$. My question is whether\n$$\nx \\mapsto \\mathbb{E}_x\\left[ u(\\tau_D, B_{\\tau_D}) \\right]\n$$\nis continuous. One may rephrase this as\n$$\nx \\mapsto \\mathrm{Law}\\left( \\tau_{D - x}, B_{\\tau_{D - x}} + x \\right)\n$$\nbeing continuous with respect to the weak topology. I couldn't find references and haven't had any success trying it myself, even though it doesn't seem like an unnatural question at all. Thanks for the help!\n\nMore broadly, I am interested in techniques or references …",
+  "lean": "theorem main :\n    (∀ (p : ℝ → ℝ) (hp : Continuous p) (T R x : ℝ)\n    (hT : 0 ≤ T) (cross : strictCrossing p T R x),\n      ContinuousAt (stoppedTime p T R) x ∧ ContinuousAt (stoppedPair p T R) x) ∧\n    (∀ (Ω : Type*) [MeasurableSpace Ω] (μ : Measure Ω) [IsFiniteMeasure μ]\n    (path : Ω → ℝ → ℝ) (T R x : ℝ) (hT : 0 ≤ T)\n    (regular : ∀ᵐ ω ∂μ, Continuous (path ω) ∧ strictCrossing (path ω) T R x)\n    (test : ℝ × ℝ → ℝ) (hc : Continuous test) (B : ℝ)\n    (bound : ∀ z, ‖test z‖ ≤ B)\n    (meas : ∀ y, Measurable fun ω => stoppedPair (path ω) T R y),\n      ContinuousAt (fun y => ∫ ω, test (stoppedPair (path ω) T R y) ∂μ) x) ∧\n    (∀ (d u t : ℝ) (ht : 0 < t),\n      t*Real.exp (u^2/(2*t))*hitShape d t = weightedShape d u t) ∧\n    (∀ (d T : ℝ) (hT : 0 < T),\n      IntegrableOn (weightedShape d d) (Ioo (0:ℝ) T)) ∧\n    (∀ (d u T : ℝ) (hd : 0 < d) (hu : d < u) (hT : 0 < T),\n      ¬ IntegrableOn (weightedShape d u) (Ioo (0:ℝ) T)) ∧\n    (∀ (d D : ℝ) (hd : 0 < d) (hD : d < D),\n      ∃ δ > 0, ∀ t, 0 < t → t ≤ δ → hitShape D t ≤ hitShape d t/2)",
+  "solution": {
+    "problem_id": "mo-486041",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177452#proofs/mo-486041.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T18:26:53.058224+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:52:04Z"
+}

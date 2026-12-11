@@ -1,0 +1,36 @@
+{
+  "id": "mo-387119",
+  "title": "An analytic function, asymptotically expandable in a Dirichlet series, is the sum of this series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/387119",
+  "module": "OMAStatements.S_mo_387119",
+  "file": "statements/mo-387119.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-387119.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let there be a function $F(s)$ that is analytic in some half-plane $\\sigma>\\sigma_0$ (where $s=\\sigma + it $). Let the function $F(s)$ have an asymptotic expansion of the form $F(s)\\sim\\sum\\limits_{n = 1}^\\infty\\frac{a (n)} {n ^ s} $, valid for $\\sigma\\to + \\infty $. It seems to me that I have proved that under such conditions the function $ F (s) $ in some half-plane $ \\sigma> \\sigma_1 $ can be represented by the converging Dirichlet series $ F (s) = \\sum \\limits_{n = 1} ^ \\infty \\frac {a (n)} {n ^ s} $. Is this a known result? If so, is there a generalization of it to the general Dirichlet series $ \\sum \\limits_ {n = 1} ^ \\infty a_n e ^ {- \\lambda_n s} $? As far as I know, without the conditions on $\\{ \\lambda_n \\}$, the statement is not true.\nI would be grateful for the literary links.\n\nI'm sorry for my english.",
+  "lean": "theorem main : ∃ F : ℂ → ℂ, Differentiable ℂ F ∧\n  (∀ t : ℝ, ∀ n : ℕ, Tendsto (fun x : ℝ =>\n    ‖F ((x : ℂ) + (t : ℂ) * I)‖ * (n : ℝ) ^ x) atTop (𝓝 0)) ∧\n  (∀ σ : ℝ, ∃ z : ℂ, σ < z.re ∧ F z ≠ 0)",
+  "solution": {
+    "problem_id": "mo-387119",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244975",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T18:57:11.063943+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:51:58Z"
+}
