@@ -1,0 +1,36 @@
+{
+  "id": "mo-132443",
+  "title": "Tools for \"infinite-dimensional linear programming\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/132443",
+  "module": "OMAStatements.S_mo_132443",
+  "file": "statements/mo-132443.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-132443.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was wondering, whether you could point me to some tools with which I could tackle the following \"infinite-dimensional linear programming\" problem:\n\nNotation:\n\n$a=1,2,\\ldots, A$, $x\\in\\Omega:=\\left\\{x\\in\\mathbb R^n|\\sum_{i=1}^nx_i=1, x_i\\geq 0, \\forall i\\right\\}$\n\n$r_a:\\Omega\\rightarrow [r_-,r_+]\\subset\\mathbb R$, $p_a:\\Omega\\times\\Omega\\rightarrow \\mathbb R^+, \\int_\\Omega dy\\ p_a(x,y)=1,\\forall x,a$\n\n$\\pi_a:\\Omega\\rightarrow \\mathbb R^+$\n\nThe Problem:\n\nGiven $r=(r_1,\\ldots,r_A)$ and $p=(p_1,\\ldots,p_A)$.\n\nLet $\\pi=(\\pi_1,\\ldots,\\pi_A)$ and define\n\n$\\Pi(r,p)=\\left\\{\\pi|\\int_\\Omega dx\\sum_a\\pi_a(x)=1 \\land\\int_\\Omega dx\\sum_a\\left(\\pi_a(y)- p_a(x,y)\\pi_a(x)\\right)=0,\\forall y \\right\\}.$\n\nFind $\\pi^*$ such that\n\n$\\pi^*=\\arg\\max_{\\pi\\in\\Pi(r,p)}\\int_\\Omega dx\\sum_a r_a(x)\\pi_a(x)$",
+  "lean": "theorem main :\n    (∀ (S A : Type) [Fintype S] [Fintype A]\n      (P : S → A → S → ℝ) (m : S → A → ℝ) (v : ℝ),\n      (∀ x a, (∑ y, P x a y) = 1) → mass m = 1 →\n      (∀ y, v*(∑ a, m y a) = incoming P m y) → v = 1) ∧\n    (∀ (S A : Type) [Fintype S] [Fintype A] (P : S → A → S → ℝ)\n      (m r : S → A → ℝ) (h : S → ℝ), occupation P m →\n      reward m r = reward m (residual P r h) ∧\n      (∀ lo hi : ℝ,\n        (∀ x a, 0 < m x a → lo ≤ residual P r h x a) →\n        (∀ x a, 0 < m x a → residual P r h x a ≤ hi) →\n        lo ≤ reward m r ∧ reward m r ≤ hi)) ∧\n    (∀ (S A : Type) [Fintype S] [Fintype A] [Nonempty A]\n      (P : S → A → S → ℝ) (r : S → A → ℝ) (ν : S → ℝ) (ε l u : ℝ)\n      (h g : S → ℝ), (∀ x a, (∑ y, P x a y) = 1) → (∑ y, ν y) = 1 →\n      (∀ x a y, ε*ν y ≤ P x a y) → (∀ y, l ≤ h y-g y ∧ h y-g y ≤ u) →\n      ∀ x x', (bellman P r h x-bellman P r g x) -\n        (bellman P r h x'-bellman P r g x') ≤ (1-ε)*(u-l)) ∧\n    (∀ (S : Type) [Fintype S] (p q h : S → ℝ) (l u : ℝ),\n      (∑ y, p y) = (∑ y, q y) → (∀ y, l ≤ h y ∧ h y ≤ u) →\n      |(∑ y, p y*h y)-(∑ y, q y*h y)| ≤ tv p q*(u-l)) ∧\n    (∀ (S A C : Type) [Fintype S] [Fintype A] [Fintype C] [DecidableEq C]\n      (tag : S → C) (P : S → A → S → ℝ) (Q : C → A → C → ℝ)\n      (m r : S → A → ℝ) (s : C → A → ℝ) (h : C → ℝ) (l u lo hi δr δp : ℝ),\n      occupation P m → (∀ x a, (∑ y, P x a y) = 1) → (∀ i a, (∑ j, Q i a j) = 1) →\n      l ≤ u → (∀ j, l ≤ h j ∧ h j ≤ u) →\n      (∀ x a, |r x a-s (tag x) a| ≤ δr) →\n      (∀ x a, tv (aggregate tag (P x a)) (Q (tag x) a) ≤ δp) →\n      (∀ x a, 0 < m x a → lo ≤ residual Q s h (tag x) a) →\n      (∀ x a, 0 < m x a → residual Q s h (tag x) a ≤ hi) →\n      lo-(δr+δp*(u-l)) ≤ reward m r ∧ reward m r ≤ hi+(δr+δp*(u-l)))",
+  "solution": {
+    "problem_id": "mo-132443",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178640#proofs/mo-132443.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T11:26:41.729296+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:39:08Z"
+}

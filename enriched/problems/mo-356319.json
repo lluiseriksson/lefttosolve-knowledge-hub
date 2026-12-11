@@ -1,0 +1,36 @@
+{
+  "id": "mo-356319",
+  "title": "Pros and cons of using integer programming alone or combined integer and global optimization?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/356319",
+  "module": "OMAStatements.S_mo_356319",
+  "file": "statements/mo-356319.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-356319.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "First, I am not sure if this is the right question to ask in this forum. But I have been looking for answers for a long time and I have been also asking my university's \"engineering\" professors but I don't seem to get a mathematical answer. \n\nI am trying solve a complex optimization problem involving network and short path optimization and at the same time solve for non-linear pressure, flows and diameter. I can apply one of the following methods: \n\n• The first method is to use a Mixed Integer Linear Programming method\n(MILP) only and linearize the pressure, flows and diameter using\npiece-wise linear approximation. The linearization is done since the\nMILP only takes linear equations and look for an optimal solution.\n\n• The second method is to use a combined local optimization and global\noptimization method. The local optimization would use MILP first to\nfind solution to sub-problems where continuous optimization would be\ncostly to use (e.g. allocation of production ). Then, I would use a\nglobal optimization method using derivative-free genetic algorithm\nto perturb the system (e.g. the network path) and\nfind a better global solution. Every time the system is perturbed,\nthe local …",
+  "lean": "theorem main :\n    (∀ κ l u x : ℝ, 0 ≤ κ → l ≤ x → x ≤ u →\n      midTangent κ l u x ≤ headLoss κ x ∧\n      headLoss κ x ≤ chord κ l u x ∧\n      chord κ l u x - midTangent κ l u x = κ * (u - l) ^ 2 / 4) ∧\n    (∀ κ l u x y : ℝ, 0 ≤ κ → l ≤ x → x ≤ u →\n      midTangent κ l u x ≤ y → y ≤ chord κ l u x →\n      |y - headLoss κ x| ≤ κ * (u - l) ^ 2 / 4) ∧\n    (∀ (X : Type) (C R : Set X), C ⊆ R →\n      ∀ f fR : X → ℝ, (∀ x ∈ C, fR x ≤ f x) →\n      ∀ L : ℝ, (∀ x ∈ R, L ≤ fR x) → ∀ xh ∈ C,\n        L ≤ f xh ∧ ∀ x ∈ C, L ≤ f x ∧ f xh - f x ≤ f xh - L) ∧\n    (∀ (X : Type) (C : Set X) (f app : X → ℝ) (δ : ℝ),\n      (∀ x ∈ C, |app x - f x| ≤ δ) → ∀ y ∈ C, (∀ x ∈ C, app y ≤ app x) →\n      ∀ x ∈ C, f y - f x ≤ 2 * δ) ∧\n    (∀ ε : ℝ, 0 < ε → ∃ d : ℝ, 0 < d ∧ d ^ 2 < ε ∧\n      (∃ x : ℝ, x = d ∧ headLoss 1 x = d ^ 2) ∧\n      ¬ ∃ x : ℝ, x = d ∧ chord 1 0 (2 * d) x = d ^ 2) ∧\n    (∀ (X : Type) [MetricSpace X] (D : Set X), IsCompact D →\n      ∀ paths : ℕ → X, (∀ n, paths n ∈ D) →\n      ∀ res f : X → ℝ, Continuous res → Continuous f →\n      ∀ ε : ℕ → ℝ, Tendsto ε atTop (𝓝 0) →\n      (∀ n, |res (paths n)| ≤ ε n) →\n      ∀ v : ℝ, (∀ n, f (paths n) ≤ v) →\n      ∃ z ∈ D, res z = 0 ∧ f z ≤ v)",
+  "solution": {
+    "problem_id": "mo-356319",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178766#proofs/mo-356319.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T11:27:21.193882+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:39:03Z"
+}

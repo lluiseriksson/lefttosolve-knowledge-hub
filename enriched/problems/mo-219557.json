@@ -1,0 +1,36 @@
+{
+  "id": "mo-219557",
+  "title": "Isometric domain of a unital completely positive map with respect to $L_p$-norms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/219557",
+  "module": "OMAStatements.S_mo_219557",
+  "file": "statements/mo-219557.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-219557.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question can be formulated for general ($\\sigma$-finite) von Neumann algebras, but for me it is enough to consider matrix algebras.\n\nSo let $M$ be a matrix algebra and $\\rho$ a faithful state (density operator) on $M$. For $1\\le p<\\infty$, we define the $L_p$-norm on $M$ with respect to $\\rho$ as\n$$\n\\|a\\|_{p,\\rho}^p=Tr(\\rho^{1/2p}a\\rho^{1/2p})^p.\n$$\n Let us also introduce the inner product $\\langle a,b\\rangle_\\rho=Tr a^*\\rho^{1/2}b\\rho^{1/2}$, for $a,b\\in M$, then $L_p$ and $L_q$ are dual with respect to $\\langle\\cdot,\\cdot\\rangle_\\rho$ for $1/p+1/q=1$. \n\nLet $N$ be another matrix algebra and $\\phi:N\\to M$ be a unital completely positive (ucp) map, such that the state $\\rho_0=\\phi^*(\\rho)$, given by\n$$\nTr (\\rho_0 a)=Tr (\\rho\\phi(a)), \\ a\\in N\n$$ \nis faithful. Then $\\phi$ is a contraction with respect to the $L_p$-norms,\n$$\n\\|\\phi(a)\\|_{p,\\rho}\\le \\|a\\|_{p,\\phi^*(\\rho)},\\ a\\in N.\n$$ \nI am interested in a characterization of the set of elements where equality is attained in the above inequality. Namely, let $1<p<\\infty$ and let\n$$\n\\mathcal I_p:=\\{a\\in N, \\|\\phi(a)\\|_{p,\\rho}= \\|a\\|_{p,\\phi^*(\\rho)}\\}\n$$\n\nFor $p=2$, this set can be determined easily. In this case, $M$ with the …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (T S : Square n →ₗ[ℂ] Square n),\n      IsTraceSchwarz T → IsTraceSchwarz S →\n      (∀ A B, Matrix.trace ((T A)ᴴ * B) = Matrix.trace (Aᴴ * S B)) →\n      ∀ A, fourthMoment (T A) = fourthMoment A ↔ S (T A) = A",
+  "solution": {
+    "problem_id": "mo-219557",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178766#proofs/mo-219557.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T11:27:19.069871+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:39:59Z"
+}

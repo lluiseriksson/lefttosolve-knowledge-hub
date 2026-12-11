@@ -1,0 +1,36 @@
+{
+  "id": "mo-267829",
+  "title": "Multilinear maps that preserve unitarity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/267829",
+  "module": "OMAStatements.S_mo_267829",
+  "file": "statements/mo-267829.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-267829.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M_1, M_2, M_3$ be spaces of square complex matrices, respectively acting on finite-dimensional Hilbert spaces $V_1, V_2$, and $V_3 = V_1 \\otimes V_2$. Consider bilinear maps \n\n$$\\phi: M_1 \\times M_2 \\to M_3$$\n\nwith the property that if $U_1 \\in M_1, U_2 \\in M_2$ are unitary, then $\\phi(U_1, U_2)$ is also unitary. Then Marcus' Theorem from the theory of linear preserver problems implies that the following two decompositions (up to transposes) hold simultaneously\n\n$$\\phi(U_1, U_2) = f(U_2) (U_1\\otimes I_2) g(U_2) $$\n$$\\phi(U_1, U_2) = h(U_1) (I_1 \\otimes U_2) q(U_1), $$\n\nfor some (not necessarily linear) functions $f, g : M_2 \\to M_3$ and $h, q: M_1 \\to M_3$ that send unitaries to unitaries. \n\nMy interest in this question is inspired by my research in quantum information theory. Has such a problem been studied before in mathematics? Is anything known about the characterization of the functions $f, g, h, q$ that allow $\\phi$ to preserve unitarity? Or are there perhaps methods that are well-suited to the study of this problem?\n\nThere exists \"non-trivial\" solutions to this problem: for example the so-called quantum switch (https://doi.org/10.1103/PhysRevA.88.022318). Let $V_1$ and …",
+  "lean": "theorem main :\n    ∃ Φ : Qubit →ₗ[ℂ] Qubit →ₗ[ℂ] TwoQubits,\n      (∀ U V : Qubit, U ∈ unitaryGroup (Fin 2) ℂ → V ∈ unitaryGroup (Fin 2) ℂ →\n        Φ U V ∈ unitaryGroup (Fin 2 × Fin 2) ℂ) ∧\n      ¬ ∃ L R : TwoQubits,\n        L ∈ unitaryGroup (Fin 2 × Fin 2) ℂ ∧ R ∈ unitaryGroup (Fin 2 × Fin 2) ℂ ∧\n        ∀ U : Qubit, U ∈ unitaryGroup (Fin 2) ℂ →\n          Φ U 1 = L * onFirst U * R ∨ Φ U 1 = L * onFirst Uᵀ * R",
+  "solution": {
+    "problem_id": "mo-267829",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/176856#proofs/mo-267829.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T11:22:10.65773+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:40:07Z"
+}

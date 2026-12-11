@@ -1,0 +1,36 @@
+{
+  "id": "mo-345245",
+  "title": "Bounding $1/\\zeta(s)$ given RH",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/345245",
+  "module": "OMAStatements.S_mo_345245",
+  "file": "statements/mo-345245.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345245.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T\\geq 0$. Assume RH(T+100), that is, assume that all non-trivial zeros $\\rho$ of the Riemann zeta function with $|\\Im(\\rho)|\\leq T+100$ satisfy $\\Re(\\rho)=1/2$. Can we then give a good upper bound on $|1/\\zeta(s)|$ (that is, a good lower bound on $|\\zeta(s)|$) for $s=\\sigma+it$, $|t|\\leq T$, $\\sigma=3/4$ or $\\sigma=1$, say? \n\n(There are well-known analogous bounds on $\\zeta'(s)/\\zeta(s)$.)",
+  "lean": "theorem main :\n    ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧\n      ∀ T : ℝ, 0 ≤ T → RiemannHypothesisUpTo (T + 100) →\n        ∀ σ t : ℝ, (σ = 3 / 4 ∨ σ = 1) → |t| ≤ T →\n          ‖inverseZeta ((σ : ℂ) + (t : ℂ) * Complex.I)‖ ≤\n            C * (|t| + 3) ^ ε",
+  "solution": {
+    "problem_id": "mo-345245",
+    "handle": "elisemory",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247759",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-11T00:04:40.986952+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:39:45Z"
+}

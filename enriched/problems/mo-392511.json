@@ -1,0 +1,36 @@
+{
+  "id": "mo-392511",
+  "title": "do cohomologically Kähler classes extend to Kähler classes?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/392511",
+  "module": "OMAStatements.S_mo_392511",
+  "file": "statements/mo-392511.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392511.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f: X \\to S$ be a proper morphism from a complex manifold to a small disc which is smooth away from $Y = f^{-1}(0)$, an snc divisor. A class $\\omega \\in H^2(Y)$ is called cohomologically Kähler if restricts to a Kähler class on every irreducible component of $Y$. The fact that $X$ retracts onto $Y$ (Clemens) implies that there is a map $H^2(Y) \\to H^2(X_t)$ for any $t \\neq 0$ sufficiently close to 0 (pull back under retraction then restrict to $X_t$).\n\nMy question is: if $\\omega \\in H^2(Y)$ is cohomologically Kähler, is its image in $H^2(X_t)$ Kähler?\n\nProposition 1.41 of Kollár-Mori confirms a similar fact in projective situation: if $D$ is a divisor on $X$ such that $D \\cap Y$ is ample, then $D \\cap X_t$ is ample for $t$ in sufficiently small neighbourhood of 0.",
+  "lean": "theorem main : ∀ P : ℂ → Frame,\n    (∀ x : V, DifferentiableOn ℂ (fun t => P t x) (Metric.ball 0 1)) →\n    ∀ w : Form, (∀ x, w x x = 0) → KahlerAt (P 0) w →\n    ∃ r : ℝ, 0 < r ∧ ∀ t : ℂ, 0 < ‖t‖ → ‖t‖ < r → ‖t‖ < 1 → KahlerAt (P t) w",
+  "solution": {
+    "problem_id": "mo-392511",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247869",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T00:04:38.851792+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:39:48Z"
+}

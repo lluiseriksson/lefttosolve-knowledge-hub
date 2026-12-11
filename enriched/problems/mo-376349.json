@@ -1,0 +1,37 @@
+{
+  "id": "mo-376349",
+  "title": "How to solve a QCQP where constraints are balls?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/376349",
+  "module": "OMAStatements.S_mo_376349",
+  "file": "statements/mo-376349.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376349.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to solve the following optimization problem in variables $\\theta_1, \\theta_2, \\dots, \\theta_K$\n\n\\begin{equation}\n \\begin{aligned}\n & \\underset{\\theta}{\\text{minimize}}\n & & \\sum_{k=1}^{K} \\|g_k - \\theta_k\\|_2^2 \\\\\n & \\text{subject to}\n & & \\| \\theta_m - \\theta_l \\|_2^2 \\leq \\| x_m - x_l \\|_2^2 , \\quad 1 \\leq m < l \\leq K,\n \\end{aligned}\n\\end{equation}\n\nwhere $x_i$ and $g_i$ are constants and $\\| \\cdot \\|_2$ denotes the Euclidean norm.\n\nIs there any closed-form for arbitrary $K$? Or an appropriate first-order iterative method which yields an approximate solution?",
+  "lean": "theorem main :\n    (∀ (V : Type) [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n      (R : ℝ) (a b : V), 0 ≤ R →\n      let c := correction R a b\n      let p := a-c\n      let q := b+c\n      ‖p-q‖ ≤ R ∧ ∀ x y : V, ‖x-y‖ ≤ R →\n        ‖p-a‖^2+‖q-b‖^2+‖x-p‖^2+‖y-q‖^2 ≤ ‖x-a‖^2+‖y-b‖^2) ∧\n    (∀ (I E V : Type) [DecidableEq I] [Fintype I] [Fintype E]\n      [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n      (l r : E → I) (R : E → ℝ) (g : I → V) (p : E → V) (z : I → V),\n      (loss g z-lowerBound l r R g p = loss (dualPoint l r g p) z +\n        (∑ e, (R e*‖p e‖-⟪p e,z (l e)-z (r e)⟫_ℝ))) ∧\n      (feasible l r R z → lowerBound l r R g p + loss (dualPoint l r g p) z ≤ loss g z)) ∧\n    (∀ (I E V : Type) [DecidableEq I] [DecidableEq E] [Fintype E]\n      [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n      (l r : E → I) (R : E → ℝ) (g : I → V) (p : E → V) (e : E), l e ≠ r e →\n      let z := dualPoint l r g p\n      let yₗ := z (l e)+p e\n      let yᵣ := z (r e)-p e\n      let c := correction (R e) yₗ yᵣ\n      let z' := dualPoint l r g (Function.update p e c)\n      z' (l e) = yₗ-c ∧ z' (r e) = yᵣ+c ∧\n      (∀ i, i ≠ l e → i ≠ r e → z' i = z i)) ∧\n    (∀ (I E V : Type) [Fintype I] [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n      (l r : E → I) (R : E → ℝ) (c : V) (rho err : ℝ) (z : I → V),\n      0 < rho → 0 ≤ err → (∀ e, rho ≤ R e) →\n      (∀ e, ‖z (l e)-z (r e)‖ ≤ R e+err) →\n      feasible l r R (shrink c rho err z) ∧\n      loss z (shrink c rho err z) = (err/(rho+err))^2*loss (fun _ => c) z)",
+  "solution": {
+    "problem_id": "mo-376349",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178390#proofs/mo-376349.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T11:25:32.309695+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:39:10Z"
+}

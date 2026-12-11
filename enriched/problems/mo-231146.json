@@ -1,0 +1,37 @@
+{
+  "id": "mo-231146",
+  "title": "existence of a special conformal mapping",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/231146",
+  "module": "OMAStatements.S_mo_231146",
+  "file": "statements/mo-231146.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231146.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Sorry I don't know how to give an appropriate title. \n\nIn the complex plane, suppose there is a graph $x+if(x)$ separating the plane into two unbounded components, where $f(x)$ is smooth and bounded, with all derivatives bounded. $f(x)$ could oscillate at $\\infty$. Let $\\Omega$ denote the region under the graph.\n\nBy Riemann mapping theorem, there is a Riemann mapping $\\Phi: \\Omega\\rightarrow \\mathbb{P}_-$, where $\\mathbb{P}_-$ is the lower half plane. \n\nMy question is, is it possible to find a Riemann mapping $\\Phi$ such that $\\Phi$ grows almost like the identity, in the sense that $\\Phi(z)-z$ is bounded?",
+  "lean": "theorem main : ∀ f : ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) f → (∀ n : ℕ, ∃ B : ℝ, ∀ x, |iteratedDeriv n f x| ≤ B) →\n    ∃ (φ ψ : ℂ → ℂ), DifferentiableOn ℂ φ (below f) ∧ DifferentiableOn ℂ ψ lower ∧\n      Set.MapsTo φ (below f) lower ∧ Set.MapsTo ψ lower (below f) ∧\n      Set.LeftInvOn ψ φ (below f) ∧ Set.LeftInvOn φ ψ lower ∧\n      ∃ C : ℝ, ∀ z ∈ below f, ‖φ z - z‖ ≤ C",
+  "solution": {
+    "problem_id": "mo-231146",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185749#proofs/mo-231146.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T00:15:09.102126+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:39:24Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-205906",
+  "title": "expectation involving normal pdf and Rayleigh distribution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/205906",
+  "module": "OMAStatements.S_mo_205906",
+  "file": "statements/mo-205906.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-205906.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I need to calculate following definite integral\n\n\\begin{equation*}\n \\frac{1}{2\\pi }\\int_0^\\infty \\frac{x^2 e^{-x^2/\\sigma^2 } }{\\sigma} \\frac{e^{-\\frac{\\lambda}{{ax^2+b}}}}{\\sqrt{ax^2+b}} ~~dx.\n\\end{equation*}\n\nIt is actually finding the expected value of xϕ(λ/√(ax^2+b)) , where ϕ(.) is pdf of a standard normal distribution and x is a random variable with Rayleigh distribution with parameter σ.",
+  "lean": "theorem main : ∀ (a b σ l : ℝ), 0 ≤ a → 0 < b → 0 < σ →\n    (HasSum (fun n : ℕ ↦ (1 / (2 * Real.pi)) * ((-l) ^ n / (n.factorial : ℝ) * moment a b σ n))\n      ((1 / (2 * Real.pi)) *\n        (∫ x in Ioi (0 : ℝ), kernel a b σ x * Real.exp (-l / (a * x ^ 2 + b))))) ∧\n    (0 < a → ∀ n : ℕ,\n      let c := b / a\n      moment a b σ n = c * Real.sqrt c / (2 * σ * Real.sqrt b * b ^ n) *\n        tricomiKernelIntegral (c / σ ^ 2) n)",
+  "solution": {
+    "problem_id": "mo-205906",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247966",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T00:15:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:39:22Z"
+}

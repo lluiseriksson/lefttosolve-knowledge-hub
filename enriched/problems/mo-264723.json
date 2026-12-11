@@ -1,0 +1,37 @@
+{
+  "id": "mo-264723",
+  "title": "Projective and Quasiprojective quotients",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/264723",
+  "module": "OMAStatements.S_mo_264723",
+  "file": "statements/mo-264723.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-264723.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group acting on a projective variety $X$. Then $G$ also acts on $X-X^G$, where $X^G$ is the fixed locus. The GIT quotient varieties $X/G$ and $(X-X^G)/G$ are projective and quasi-projective varieties respectively with respect to a suitable linearization. How are these two varieties related? Is it possible to construct $(X-X^G)/G$ from $X/G$? I guess $X/G$ can be constructed from $(X-X^G)/G$ by blowing up over some points but I am not sure.",
+  "lean": "theorem main : ∀ {G : Type} [Group G] [Finite G] {X Y F : Scheme}\n    (a : G →* Aut X) (q : X ⟶ Y) (i : F ⟶ X) [IsClosedImmersion i],\n    (∀ (T : Scheme) (f : T ⟶ X), (∃ u : T ⟶ F, u ≫ i = f) ↔\n        ∀ g : G, f ≫ (a g).hom = f) →\n    QuotientOver a q ⊤ → ∃ V : Y.Opens,\n      (V : Set Y) = (q '' Set.range i)ᶜ ∧\n      q ⁻¹' (V : Set Y) = (Set.range i)ᶜ ∧ QuotientOver a q V",
+  "solution": {
+    "problem_id": "mo-264723",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185911#proofs/mo-264723.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T00:17:08.13805+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:39:16Z"
+}

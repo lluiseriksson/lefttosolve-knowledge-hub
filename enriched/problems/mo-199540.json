@@ -1,0 +1,37 @@
+{
+  "id": "mo-199540",
+  "title": "Do the Birkhoff averages of a measurable stationary homogeneous Markov process in continuous time \"converge to the right limit\"?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/199540",
+  "module": "OMAStatements.S_mo_199540",
+  "file": "statements/mo-199540.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-199540.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "[I've decided to rewrite the question, to make the essential point clearer.]\n\nLet $\\,\\mathbb{R}^{[0,\\infty)}:=\\{(x_t)_{t \\geq 0} : x_t \\in \\mathbb{R} \\ \\, \\forall t\\}$. We say that a set $Y \\subset \\mathbb{R}^{[0,\\infty)}$ is shift-invariant if for all $(x_t)_{t \\geq 0} \\in Y$ and $\\tau \\geq 0$, we have that $(x_{\\tau+t})_{t \\geq 0} \\in Y$.\n\nWe say that a shift-invariant set $Y \\subset \\mathbb{R}^{[0,\\infty)}$ is nice if the map\n\n$\\begin{align}\nY \\times [0,\\infty) \\, &\\to \\, \\mathbb{R} \\\\\n( (x_t)_{t \\geq 0} \\, , \\, \\tau ) \\, &\\mapsto \\, x_\\tau\n\\end{align}$\n\nis jointly measurable (where $Y$ is equipped with the induced $\\sigma$-algebra from $\\mathcal{B}(\\mathbb{R})^{\\otimes [0,\\infty)}$). [This is equivalent to saying that for any measurable space $(\\Omega,\\mathcal{F})$ and any function $f:[0,\\infty) \\times \\Omega \\to \\mathbb{R}$, if the map $\\omega \\mapsto f(t,\\omega)$ is measurable for each $t$ and $(f(t,\\omega))_{t \\geq 0} \\in Y$ for each $\\omega$, then $f$ is jointly measurable. Thus, for example, it is well-known that the set of right-continuous paths in $\\mathbb{R}$ is nice.]\n\nWe have the following fact:\n\nTheorem. Let $\\,P:[0,\\infty) \\times \\mathbb{R} \\times …",
+  "lean": "theorem main :\n    (∀ (Ω : Type*) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (d : ℝ × Ω → ℝ), Measurable d → ∀ M : ℝ, 0 ≤ M → (∀ p, |d p| ≤ M) →\n      ∀ c : ℝ → ℝ, Measurable c → ∀ B : ℝ, 0 ≤ B → (∀ t, |c t| ≤ B) →\n      (∀ s t : ℝ, 0 ≤ s → 0 ≤ t → (∫ ω, d (s, ω) * d (t, ω) ∂μ) = c |s - t|) →\n      ∀ T : ℝ, 0 ≤ T →\n      (∫ ω, occupation T (fun t => d (t, ω)) ^ 2 ∂μ) =\n        2 * occupation T (fun t => occupation t c)) ∧\n    (∀ (Ω : Type*) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (d : ℝ × Ω → ℝ), Measurable d → ∀ M : ℝ, 0 ≤ M → (∀ p, |d p| ≤ M) →\n      ∀ c : ℝ → ℝ, Measurable c → ∀ B : ℝ, 0 ≤ B → (∀ t, |c t| ≤ B) →\n      (∀ s t : ℝ, 0 ≤ s → 0 ≤ t → (∫ ω, d (s, ω) * d (t, ω) ∂μ) = c |s - t|) →\n      Tendsto (fun T => occupation T c / T) atTop (𝓝 0) →\n      Tendsto (fun T : ℝ => ∫ ω, (occupation T (fun s => d (s, ω)) / T) ^ 2 ∂μ)\n          atTop (𝓝 0) ∧\n        (∀ u : Ω → ℝ, Measurable u →\n          (∀ᵐ ω ∂μ, Tendsto (fun T : ℝ => occupation T (fun s => d (s, ω)) / T) atTop (𝓝 (u ω))) →\n          ∀ᵐ ω ∂μ, u ω = 0)) ∧\n    (∀ (Ω : Type*) [base : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (F : ℝ → MeasurableSpace Ω), Monotone F → (∀ t, F t ≤ base) →\n      ∀ f p : ℝ × Ω → ℝ, Measurable f → Measurable p →\n      ∀ M : ℝ, 0 ≤ M → (∀ z, |f z| ≤ M) → (∀ z, |p z| ≤ M) →\n      ∀ h : ℝ, 0 ≤ h →\n      (∀ t, @Measurable Ω ℝ (F (t + h)) _ (fun ω => laggedIncrement h f p (t, ω))) →\n      (∀ t, μ[fun ω => laggedIncrement h f p (t, ω) | F t] =ᵐ[μ] 0) →\n      (∀ T : ℝ, 0 < T →\n        (∫ ω, (occupation T (fun s => f (s, ω) - p (s, ω)) / T) ^ 2 ∂μ) ≤\n          16 * h * M ^ 2 / T + 8 * h ^ 2 * M ^ 2 / T ^ 2) ∧\n      Tendsto (fun T : ℝ => ∫ ω, (occupation T (fun s => f (s, ω) - p (s, ω)) / T) ^ 2 ∂μ)\n        atTop (𝓝 0)) ∧\n    (∀ (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n      (I : Type*) (P : I → H →L[ℝ] H), (∀ i x, ‖P i x‖ ≤ ‖x‖) →\n      (∀ x, (∀ i, P i x = x) → x = 0) → ∀ G : Set H, Dense G →\n      ∀ (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] (A : ℕ → H →L[ℝ] E),\n      (∀ n x, ‖A n x‖ ≤ ‖x‖) →\n      (∀ i g, g ∈ G → Tendsto (fun n => A n (g - P i g)) atTop (𝓝 0)) →\n      ∀ x : H, Tendsto (fun n => A n x) atTop (𝓝 0))",
+  "solution": {
+    "problem_id": "mo-199540",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178766#proofs/mo-199540.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T11:27:16.742879+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:38:47Z"
+}

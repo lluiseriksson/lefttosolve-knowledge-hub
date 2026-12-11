@@ -1,0 +1,37 @@
+{
+  "id": "mo-190603",
+  "title": "Torsors and twists of algebraic groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/190603",
+  "module": "OMAStatements.S_mo_190603",
+  "file": "statements/mo-190603.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-190603.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G/S$ be an affine group scheme. Then the automorphism group of every $G$-torsor over $S$ is a twist of $G$, but it this functor isn't essentially surjective in general (It may be not full nor faithful as well). Does there exists a good criterion which determines twists of $G$ that are the automorphism group of a $G$-torsor over $S$? I'm also interested in explicit special cases if there is no general solution. \n\nAs I think, (at least in the case $S= \\mathrm{Spec}(k)$) by the theory of Tannakian categories, the category of fiber functors$/S$ of the tensor category of finite representations of $G$ is equivalent to the category of $G$-torsors. On the other hand every neutral Tannakian category is isomorphic to the category of finite representations of the automorphism group of it's fiber functor. So by these facts one can conclude that two affine group schemes have isomorphic tensor categories of representations if one is the automorphism group of a torsor over the other. This is the reason why I'm interested in the above problem. Please let me know if there are flaws in these arguments. Thanks!",
+  "lean": "theorem main :\n    ∀ {C : Type} [Category C] (J : GrothendieckTopology C)\n      (G : Cᵒᵖ ⥤ GrpCat) (P : Cᵒᵖ ⥤ Type)\n      (act : ∀ Y : C, P.obj (Opposite.op Y) → G.obj (Opposite.op Y) → P.obj (Opposite.op Y)),\n    (∀ Y (g h : G.obj (Opposite.op Y)), g * h = h * g) →\n    (∀ Y p, act Y p 1 = p) →\n    (∀ Y p g h, act Y (act Y p g) h = act Y p (g * h)) →\n    (∀ Y Z (r : Z ⟶ Y) p g, P.map r.op (act Y p g) =\n      act Z (P.map r.op p) (G.map r.op g)) →\n    (∀ Y (p q : P.obj (Opposite.op Y)), ∃! g, act Y p g = q) →\n    (∀ Y : C, ∃ S : Sieve Y, S ∈ J Y ∧\n      ∀ (Z : C) (r : Z ⟶ Y), S r → Nonempty (P.obj (Opposite.op Z))) →\n    (∀ (Y : C) (S : Sieve Y), S ∈ J Y →\n      ∀ a : ∀ (Z : C) (r : Z ⟶ Y) (hr : S r), G.obj (Opposite.op Z),\n      (∀ (Z W : C) (r : Z ⟶ Y) (t : W ⟶ Z) (hr : S r) (ht : S (t ≫ r)),\n        G.map t.op (a Z r hr) = a W (t ≫ r) ht) →\n      ∃! g : G.obj (Opposite.op Y), ∀ (Z : C) (r : Z ⟶ Y) (hr : S r),\n        G.map r.op g = a Z r hr) →\n    (∀ (Y : C) (S : Sieve Y), S ∈ J Y →\n      ∀ p q : P.obj (Opposite.op Y),\n      (∀ (Z : C) (r : Z ⟶ Y), S r → P.map r.op p = P.map r.op q) → p = q) →\n    ∃ e : ∀ X : C, G.obj (Opposite.op X) ≃ EquivariantPerm P G X act,\n      ∀ (X Y : C) (r : Y ⟶ X) (Z : C) (f : Z ⟶ Y)\n        (g h : G.obj (Opposite.op X)) (p : P.obj (Opposite.op Z)),\n      (e X g).val Z (f ≫ r) p = act Z p (G.map (f ≫ r).op g) ∧\n      (e X g).val Z (f ≫ r) p = (e Y (G.map r.op g)).val Z f p ∧\n      (e X (g * h)).val Z (f ≫ r) p =\n        (e X g).val Z (f ≫ r) ((e X h).val Z (f ≫ r) p)",
+  "solution": {
+    "problem_id": "mo-190603",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252863",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T11:34:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:38:44Z"
+}

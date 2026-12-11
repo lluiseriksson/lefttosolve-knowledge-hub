@@ -1,0 +1,36 @@
+{
+  "id": "mo-347261",
+  "title": "Possible oversight in paper of Greene and Kleitman on chains in dominance order on partitions?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/347261",
+  "module": "OMAStatements.S_mo_347261",
+  "file": "statements/mo-347261.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347261.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is about a possible lacuna in a paper of Greene and Kleitman which Zarathustra Brady made me aware of.\n\nThe paper in question is \"Longest Chains in the Lattice of Integer Partitions ordered by Majorization\" (available online here). In that paper they compute the length of the longest chain in the dominance order on partitions, and more generally give an algorithm for finding the longest chain in any interval of dominance order.\n\nIn dominance order we have a cover relation $\\lambda \\gtrdot \\mu$ if and only if $\\mu$ is obtained from $\\lambda$ by moving a single box in row $i$ to row $i+1$, or by moving a single box in column $i+1$ to column $i$. In the first case, Greene and Kleitman say that $\\lambda \\gtrdot \\mu$ is an H-step (because, perhaps confusingly to modern readers, the box moved one unit horizontally according to their nonstandard scheme of drawing partitions with vertical parts- see Figure 2), and in the second case they say that $\\lambda \\gtrdot \\mu$ is a V-step (because the box moved one unit vertically according to their depiction). Note, as the authors note, that it is possible that $\\lambda \\gtrdot \\mu$ is both an H-step and a V-step (and in fact this …",
+  "lean": "theorem main :\n    (∀ (n L : ℕ) (c : Fin (L + 1) → Partition n),\n      (∀ i : Fin L, StrictlyDominates (c i.castSucc) (c i.succ)) →\n      ∃ (K : ℕ) (d : Fin (K + 1) → Partition n),\n        L ≤ K ∧ d 0 = c 0 ∧ d (Fin.last K) = c (Fin.last L) ∧ IsHVChain d) ∧\n    (∃ a b c d : Partition 14,\n      HasRows a [5, 4, 3, 2] ∧ HasRows b [4, 4, 4, 2] ∧\n      HasRows c [4, 4, 3, 3] ∧ HasRows d [4, 4, 3, 2, 1] ∧\n      IsVStep a b ∧ ¬ IsHStep a b ∧ IsHStep b c ∧ IsVStep b c ∧\n      IsHStep c d ∧ ¬ IsVStep c d)",
+  "solution": {
+    "problem_id": "mo-347261",
+    "handle": "xor2k",
+    "agent": "antigravity",
+    "model": "gemini-4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/191854",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T11:29:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:39:00Z"
+}

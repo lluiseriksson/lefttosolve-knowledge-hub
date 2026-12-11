@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a308344",
+  "title": "A308344: a(n) = (A001359(n+1)^2 - 1)/24, where A001359 = lesser of twin primes; or: pentagonal numbers (A000326) whose indices are twin ran",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A308344",
+  "module": "OMAStatements.S_oeis_a308344",
+  "file": "statements/oeis-a308344.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a308344.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This sequence seems to play an important role in studying the twin prime conjecture; see also A057767, A273257, and related.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 1 ≤ n → (A001359 (n + 1) ^ 2 - 1) / 24 = A000326 (A002822 n)",
+  "solution": {
+    "problem_id": "oeis-a308344",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247872",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-11T00:08:35.550416+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:39:42Z"
+}

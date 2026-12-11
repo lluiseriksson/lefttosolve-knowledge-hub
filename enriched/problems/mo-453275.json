@@ -1,0 +1,36 @@
+{
+  "id": "mo-453275",
+  "title": "Estimating means of multiple Gaussians",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/453275",
+  "module": "OMAStatements.S_mo_453275",
+  "file": "statements/mo-453275.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453275.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's say we have two Gaussian distributions $\\mathcal{N}(\\mu_1, \\sigma^2I_d)$ and $\\mathcal{N}(\\mu_2, \\sigma^2I_d)$. We are trying to get estimators $\\hat \\mu_1, \\hat \\mu_2$ to minimize the following quantity, $$\\mathbb{E}_{\\hat \\mu_1, \\hat \\mu_2}\\left [\\frac{\\|\\mu_1 - \\hat \\mu_1\\|_2^2 + \\|\\mu_2 - \\hat \\mu_2\\|_2^2}{2}\\right],$$\ni.e., the average $L_2$ distance to the actual means. If our estimators are unbiased, this is also the average variance of our estimators. Now assume we have $N$ samples from both distributions, i.e., total $2N$ samples. I am trying to understand the lowest we can get this error using these samples. For instance if I knew that $\\mu_1\\approx \\mu_2$, I would perhaps use all the $2N$ samples and estimate $\\frac{\\mu_1 + \\mu_2}{2}$. On the other hand, if I knew that the means are very far apart, the best thing to do (at least for unbiased estimators) is to use the respective MLE estimates for $\\mu_1$ and $\\mu_2$. I am wondering if there is a general answer to this question, which depends on the following quantity, $$\\zeta_\\star^2 := \\left\\|\\frac{\\mu_1 - \\mu_2}{2}\\right\\|_2^2,$$, i.e., a theorem of alternative of sorts. More generally, when there are more than …",
+  "lean": "theorem main : ∀ (M N d : ℕ), 1 ≤ M → 1 ≤ N → ∀ (σ : ℝ) (μ : Fin M → Fin d → ℝ)\n    (Ω : Type) [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (X : Fin M → Fin N → Fin d → Ω → ℝ),\n    (∀ j : Fin d, iIndepFun (fun t : Fin M × Fin N => X t.1 t.2 j) P) →\n    (∀ m i j, MemLp (X m i j) 2 P) →\n    (∀ m i j, ∫ ω, X m i j ω ∂P = μ m j) →\n    (∀ m i j, variance (X m i j) P = σ ^ 2) →\n    (∀ w : ℝ, amse P μ X w =\n      noiseVar d N σ * (1 - 2 * poolFrac M * w + poolFrac M * w ^ 2) + w ^ 2 * zetaSq μ) ∧\n    (∀ w : ℝ, amse P μ X (optWeight N σ μ) ≤ amse P μ X w) ∧\n    amse P μ X (optWeight N σ μ) =\n      noiseVar d N σ - (poolFrac M * noiseVar d N σ) ^ 2 /\n        (poolFrac M * noiseVar d N σ + zetaSq μ)",
+  "solution": {
+    "problem_id": "mo-453275",
+    "handle": "Alegonca",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177012#proofs/mo-453275.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T11:22:40.236222+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:40:04Z"
+}

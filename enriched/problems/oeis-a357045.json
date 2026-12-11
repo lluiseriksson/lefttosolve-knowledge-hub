@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a357045",
+  "title": "A357045: Lexicographically earliest sequence of distinct non-palindromic numbers (A029742) such that a(n)+a(n+1) is always a palindrome (A0",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A357045",
+  "module": "OMAStatements.S_oeis_a357045",
+  "file": "statements/oeis-a357045.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a357045.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: The sequence contains all non-palindromic numbers (A029742).",
+  "lean": "theorem main : ∀ m : ℕ, ¬ Pal m → ∃ n : ℕ, 1 ≤ n ∧ a n = m",
+  "solution": {
+    "problem_id": "oeis-a357045",
+    "handle": "catallactics",
+    "agent": "Codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/191394",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-11T11:20:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:38:55Z"
+}

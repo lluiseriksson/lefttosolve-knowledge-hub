@@ -1,0 +1,36 @@
+{
+  "id": "mo-279167",
+  "title": "Some Cramér-Lundberg asymptotics analogue for this simpler compound Poisson process?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/279167",
+  "module": "OMAStatements.S_mo_279167",
+  "file": "statements/mo-279167.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-279167.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us define the compound Poisson process $$Y_{N_t}=a+\\sum_{n=1}^{N_t}X_n$$ where $X_n \\sim f(x)$ such that $\\langle X_n \\rangle > 0$ $\\forall n$ and $N_t$ is an independent Poisson random variable of parameter $\\lambda t$. I want to study the survival probability above $0$ at infinite time $\\mathbb{P}(Y_{N_t}\\geq0, \\; \\forall t\\;|\\;a)=S(a)$.\nThis turns out to be very similar to the Cramér-Lundberg model for ruin / collective risk theory:\n$$\\tilde{Y}_{N_t}=a+ct-\\sum_{n=1}^{N_t}\\tilde{X}_n \\quad \\text{where } \\langle \\tilde{X}_n \\rangle > 0$$\nfor which we know some asymptotic estimations (cf. intro here) of the ruin probability (complementary to the survival).\nI wonder if we could define $$X_n=cT_n-\\tilde{X}_n \\quad \\text{where } T_n \\sim \\lambda e^{-\\lambda t}\\; t>0$$ to use the result of the Cramér-Lundberg model for the random walk (which looks different because $T_n$ is certainly not independent of $N_t$).\n\nThis question is a reformulation of some aspects of these related questions: 1 and 2 where we have set a renewal equation for $S(a)$. I find in this paper a quite different renewal equation for the risk model (p. 67) which suggests that the solution is different, of course. …",
+  "lean": "theorem main :\n    (∀ (T : Type*) (N : T → ℕ), Function.Surjective N → ∀ reserve : ℕ → ℝ,\n      (∃ t : T, reserve (N t) < 0) ↔ ∃ k : ℕ, reserve k < 0) ∧\n    (∀ (A : Type*) [Fintype A] (p x : A → ℝ), (∀ i, 0 ≤ p i) →\n      (∑ i, p i = 1) → 0 < ∑ i, p i * x i → (∃ i, 0 < p i ∧ x i < 0) →\n      ∃! γ : ℝ, 0 < γ ∧ ∑ i, tiltedWeight p x γ i = 1) ∧\n    (∀ (A : Type*) [Fintype A] (p x : A → ℝ) (γ : ℝ) (H : ℝ → ℝ) (n : ℕ) (a : ℝ),\n      stoppedReward p x H n a =\n        Real.exp (-γ * a) *\n          stoppedReward (tiltedWeight p x γ) x (fun d => Real.exp (-γ * d) * H d) n a) ∧\n    (∀ (A : Type*) [Fintype A] (p x : A → ℝ), (∀ i, 0 ≤ p i) →\n      (∑ i, p i = 1) → ∀ γ : ℝ, 0 < γ → (∑ i, tiltedWeight p x γ i = 1) →\n      (∃ i, 0 < p i ∧ x i ≠ 0) →\n      exponentialMoment (tiltedWeight p x γ) x (γ / 2) < 1 ∧\n        ∀ (n : ℕ) (a : ℝ),\n          1 - ruinBy (tiltedWeight p x γ) x n a ≤\n            Real.exp ((γ / 2) * a) * exponentialMoment (tiltedWeight p x γ) x (γ / 2) ^ n) ∧\n    (∀ (A : Type*) [Fintype A] (p x : A → ℝ), (∀ i, 0 ≤ p i) →\n      ∀ γ : ℝ, 0 ≤ γ → (∑ i, tiltedWeight p x γ i = 1) →\n      ∀ B : ℝ, 0 ≤ B → (∀ i, -B ≤ x i) → ∀ a : ℝ, 0 ≤ a →\n      ruinProbability p x a =\n        Real.exp (-γ * a) *\n          (⨆ n : ℕ, stoppedReward (tiltedWeight p x γ) x (fun d => Real.exp (-γ * d)) n a)) ∧\n    (∀ (A : Type*) [Fintype A] (p x : A → ℝ), (∀ i, 0 ≤ p i) →\n      (∑ i, p i = 1) → ∀ γ : ℝ, 0 < γ → (∑ i, tiltedWeight p x γ i = 1) →\n      (∃ i, 0 < p i ∧ x i ≠ 0) → ∀ B : ℝ, 0 ≤ B → (∀ i, -B ≤ x i) →\n      (∀ a : ℝ, 0 ≤ a →\n        Real.exp (-γ * (a + B)) ≤ ruinProbability p x a ∧\n          ruinProbability p x a ≤ Real.exp (-γ * a)) ∧\n      Tendsto (fun a : ℝ => Real.log (ruinProbability p x a) / a) atTop (𝓝 (-γ))) ∧\n    (∀ (A : Type*) [Fintype A] (p : A → ℝ), (∀ i, 0 ≤ p i) → (∑ i, p i = 1) →\n      ∀ x : A → ℤ, (∀ i, -1 ≤ x i) → ∀ γ : ℝ, 0 < γ →\n      (∑ i, tiltedWeight p (fun j => (x j : ℝ)) γ i = 1) →\n      (∃ i, 0 < p i ∧ x i ≠ 0) → ∀ a : ℤ, 0 ≤ a →\n      ruinProbability p (fun i => (x i : ℝ)) (a : ℝ) = Real.exp (-γ * ((a : ℝ) + 1)))",
+  "solution": {
+    "problem_id": "mo-279167",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178390#proofs/mo-279167.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T11:25:29.520174+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:40:02Z"
+}

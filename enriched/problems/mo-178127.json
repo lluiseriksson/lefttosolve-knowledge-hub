@@ -1,0 +1,36 @@
+{
+  "id": "mo-178127",
+  "title": "Newtonian potential for continuous $f$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/178127",
+  "module": "OMAStatements.S_mo_178127",
+  "file": "statements/mo-178127.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-178127.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $f(x)$ is a continuous compactly supported function in $ R^N$ where $N \\ge 3$. \n\nConsider the Newtonian potential of $f$ (at least I think this is what it is called)\n\n$$ v(x)=\\int_{R^N} \\frac{C_N}{|x-y|^{N-2}} f(y) dy$$ where $C_N$ is appropriate positive constant. \n\nMy question is that (at least formally) we have $ -\\Delta v(x) = f(x)$ in $ R^N$. \n\nMy question is there a way to see the equation is satisfied for all $x$.\n\nI know if $ f$ is slightly better than continuous then I think one can do this. \n\nI realize that we can't expect $ v \\in C^2$.\n\nthanks\nCraig",
+  "lean": "theorem main :\n    ∀ (N : ℕ), 3 ≤ N →\n      ∀ (f : EuclideanSpace ℝ (Fin N) → ℝ), Continuous f → HasCompactSupport f →\n        ∀ x : EuclideanSpace ℝ (Fin N),\n          let v := newtonianPotential f\n          Filter.Tendsto\n            (fun r : ℝ => 2 * (N : ℝ) * (v x - sphericalMean v x r) / r ^ 2)\n            (nhdsWithin 0 (Set.Ioi 0)) (nhds (f x))",
+  "solution": {
+    "problem_id": "mo-178127",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185737#proofs/mo-178127.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T00:14:08.211848+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:39:36Z"
+}
