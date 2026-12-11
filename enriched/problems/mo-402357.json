@@ -1,0 +1,36 @@
+{
+  "id": "mo-402357",
+  "title": "Recovering basic information about perfect numbers from a Dirichlet series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/402357",
+  "module": "OMAStatements.S_mo_402357",
+  "file": "statements/mo-402357.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402357.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following question is inspired mostly by this question, answer and the comment by Wojowu there\n\nA naive approach to understanding odd perfect numbers is to make a Dirichlet series where the $n$th odd terms is zero if and only if $n$ is an odd perfect number, namely $$A(s)= \\zeta(s)\\zeta(s-1) -2 \\zeta(s-1).$$\n\nOne might hope that one could then use analysis to get some sort of non-trivial statement about when a term can be zero.\n\nOne could then look at something like\n$$\\lim_{T \\rightarrow \\infty} \\frac{1}{2T} \\int_{-T}^{T} A(s+it)x^{s+it} dt . (1) $$\n\nAs long as s is sufficiently large (and in fact , we may take $s>2$), when $x>0$, the limit in (1) is equal to $\\sigma(n)-2n$ exactly when $x=n$ and and 0 otherwise. However, there's no content in this statement involving the series $A(s)$ other than that that the Dirichlet series converges if $s>2$. But one might hope that this framework or something like it could get non-trivial statements about when the above integral can be zero with odd $n$.\n\nThe most naive thing to start off with here would be to see if one can recover very basic properties of perfect numbers in this analytic context. Here are three statements which are very …",
+  "lean": "theorem main :\n    (∀ p k : ℕ, p.Prime → ¬ Nat.Perfect (p ^ k)) ∧\n    (∀ n : ℕ, Nat.Perfect n → ¬ n ≡ 3 [MOD 4]) ∧\n    (∀ n : ℕ, Nat.Perfect n → ¬ n ≡ 2 [MOD 3])",
+  "solution": {
+    "problem_id": "mo-402357",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254954",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T19:19:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:26:42Z"
+}

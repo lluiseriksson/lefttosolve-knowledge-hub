@@ -1,0 +1,347 @@
+{
+  "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover",
+  "title": "Conjecture 4 (Alon-Tarsi, 1985), simple-graph specialization.",
+  "source": "arXiv papers",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 59,
+  "fame": 50,
+  "points": 83,
+  "ref": "https://arxiv.org/abs/2607.06396",
+  "module": "FormalConjectures.Arxiv.«2607.06396».AlonTarsi",
+  "file": "FormalConjectures/Arxiv/2607.06396/AlonTarsi.lean",
+  "line": 89,
+  "proofFile": "proofs/Arxiv.2607.06396.alon_tarsi_short_cycle_cover.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "**Conjecture 4 (Alon-Tarsi, 1985), simple-graph specialization.** Every bridgeless simple graph\nhas a list of cycles covering\nevery edge, with $\\sum_{C} |E(C)| \\leq \\frac{7}{5}|E(G)|$.",
+  "lean": "theorem alon_tarsi_short_cycle_cover :\n    ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n      [DecidableRel G.Adj], G.IsBridgeless →\n      ∃ C : Multiset (Cycle G), IsCycleCover G C ∧\n        (totalLength C : ℚ) ≤ 7 / 5 * #G.edgeFinset",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2.R1.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let P := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ∃ a, ∃ p : G.Walk a a, p.IsCycle ∧ p.toSubgraph.verts ⊆ S\n  let C := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ({e : Sym2 V | ∃ a b, e=s(a,b) ∧ a∈S ∧ b∉S ∧ G.Adj a b"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2.R1.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let P := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ∃ a, ∃ p : G.Walk a a, p.IsCycle ∧ p.toSubgraph.verts ⊆ S\n  let C := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ({e : Sym2 V | ∃ a b, e=s(a,b) ∧ a∈S ∧ b∉S ∧ G.Adj a b"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2.R1.H4.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let P := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ∃ a, ∃ p : G.Walk a a, p.IsCycle ∧ p.toSubgraph.verts ⊆ S\n  let C := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ({e : Sym2 V | ∃ a b, e=s(a,b) ∧ a∈S ∧ b∉S ∧ G.Adj a b"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2.R1.H4.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let P := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ∃ a, ∃ p : G.Walk a a, p.IsCycle ∧ p.toSubgraph.verts ⊆ S\n  let C := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ({e : Sym2 V | ∃ a b, e=s(a,b) ∧ a∈S ∧ b∉S ∧ G.Adj a b"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2.R1.H4.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let P := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ∃ a, ∃ p : G.Walk a a, p.IsCycle ∧ p.toSubgraph.verts ⊆ S\n  let C := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ({e : Sym2 V | ∃ a b, e=s(a,b) ∧ a∈S ∧ b∉S ∧ G.Adj a b"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let P := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ∃ a, ∃ p : G.Walk a a, p.IsCycle ∧ p.toSubgraph.verts ⊆ S\n  let C := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ({e : Sym2 V | ∃ a b, e=s(a,b) ∧ a∈S ∧ b∉S ∧ G.Adj a b"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let P := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ∃ a, ∃ p : G.Walk a a, p.IsCycle ∧ p.toSubgraph.verts ⊆ S\n  let C := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ({e : Sym2 V | ∃ a b, e=s(a,b) ∧ a∈S ∧ b∉S ∧ G.Adj a b"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2.R1.H3.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let P := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ∃ a, ∃ p : G.Walk a a, p.IsCycle ∧ p.toSubgraph.verts ⊆ S\n  let C := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ({e : Sym2 V | ∃ a b, e=s(a,b) ∧ a∈S ∧ b∉S ∧ G.Adj a b"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2.R1.H3.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let P := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ∃ a, ∃ p : G.Walk a a, p.IsCycle ∧ p.toSubgraph.verts ⊆ S\n  let C := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ({e : Sym2 V | ∃ a b, e=s(a,b) ∧ a∈S ∧ b∉S ∧ G.Adj a b"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.IsBridgeless → (∀ v,G.degree v=3) → G.edgeFinset.card<30 → Nonempty V → G.CliqueFree 3 →\n    (¬ ∃ S T : Finset (Sym2 V), S ⊆ G.edgeFinset ∧ T ⊆ G.edgeF"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let P := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ∃ a, ∃ p : G.Walk a a, p.IsCycle ∧ p.toSubgraph.verts ⊆ S\n  let C := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ({e : Sym2 V | ∃ a b, e=s(a,b) ∧ a∈S ∧ b∉S ∧ G.Adj a b"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let P := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ∃ a, ∃ p : G.Walk a a, p.IsCycle ∧ p.toSubgraph.verts ⊆ S\n  let C := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ({e : Sym2 V | ∃ a b, e=s(a,b) ∧ a∈S ∧ b∉S ∧ G.Adj a b"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let P := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ∃ a, ∃ p : G.Walk a a, p.IsCycle ∧ p.toSubgraph.verts ⊆ S\n  let C := fun (V : Type) (G : SimpleGraph V) (S : Set V) =>\n    ({e : Sym2 V | ∃ a b, e=s(a,b) ∧ a∈S ∧ b∉S ∧ G.Adj a b"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R2.H2.R1.H1.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.IsBridgeless →\n    ∃ A : Finset (Sym2 V), A ⊆ G.edgeFinset ∧\n      (∀ v, Even (A.filter (v ∈ ·)).card) ∧\n      2 * G.edgeFinset.card ≤ 3 * A.card ∧\n   "
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R2.H2.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (V E : Type) [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E]\n    (ends : E → Sym2 V), (∀ e, ¬ (ends e).IsDiag) →\n    (∀ U : Finset V, let n := (Finset.univ.filter (fun e => crosses U (ends e))).card\n      n ≠ 1 ∧ n ≠ 3) →\n    ∃ D₁"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 6 ≤ n → n ≤ 10 → Even n →\n ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    G.Connected → (∀ v, G.degree v = 3) → G.CliqueFree 3 →\n    (∃ c : Sym2 (Fin n) → Fin 3, ∀ v, Set.InjOn c ↑(G.incidenceFinset v)) ∨\n    (∃ f : Fin 10 ↪"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, n = 12 →\n ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    G.Connected → (∀ v, G.degree v = 3) → G.CliqueFree 3 →\n    (∃ c : Sym2 (Fin n) → Fin 3, ∀ v, Set.InjOn c ↑(G.incidenceFinset v))"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, n = 14 →\n ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    G.Connected → (∀ v, G.degree v = 3) → G.CliqueFree 3 →\n    (∃ c : Sym2 (Fin n) → Fin 3, ∀ v, Set.InjOn c ↑(G.incidenceFinset v)) ∨\n    (∃ L : Set (Fin n),\n      (∃ a, "
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, n = 16 →\n ∀ (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    G.Connected → (∀ v, G.degree v = 3) → G.CliqueFree 3 →\n    (∃ c : Sym2 (Fin n) → Fin 3, ∀ v, Set.InjOn c ↑(G.incidenceFinset v)) ∨\n    (∃ L : Set (Fin n),\n      (∃ a, "
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.IsBridgeless → (∀ v, G.degree v = 3) → G.edgeFinset.card < 30 →\n    Nonempty V → G.Connected → G.CliqueFree 3 →\n    (∀ L, ContainsCycle G L → ContainsC"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.IsBridgeless → (∀ v, G.degree v = 3) → G.edgeFinset.card < 30 →\n    Nonempty V → G.Connected → G.CliqueFree 3 →\n    (∀ L, ContainsCycle G L → ContainsC"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R2.H2.R1.H1.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.IsBridgeless →\n    (∃ (x : V) (S : Set V) (u v : V),\n      u ≠ x ∧ v ≠ x ∧ u ∈ G.support ∧ v ∈ G.support ∧ u ∈ S ∧ v ∉ S ∧\n      ∀ a b, a ≠ x → b ≠ x →"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R2.H2.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.IsBridgeless → ∃ C : Multiset (Cycle G), IsCycleCover G C ∧\n      3 * totalLength C ≤ 5 * G.edgeFinset.card"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R2.H2.R1.H1.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.IsBridgeless → G.edgeFinset.Nonempty →\n    (∃ side : V → Bool, ∀ u v, G.Adj u v → side u ≠ side v) →\n    6 * G.support.ncard < 5 * G.edgeFinset.card + "
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R2.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.IsBridgeless → G.edgeFinset.Nonempty →\n    (∃ side : V → Bool, ∀ u v, G.Adj u v → side u ≠ side v) →\n      ∃ C : Multiset (Cycle G),\n        (∀ v, G.de"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R2.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 13,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (B : SimpleGraph (V ⊕ ↥G.edgeFinset)),\n    (∀ x y, B.Adj x y ↔ match x, y with\n      | .inl v, .inr e | .inr e, .inl v => v ∈ (e : Sym2 V)\n      | _, _ =>"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let N := fun (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n    ∃ rows : List (Finset (Sym2 V)),\n    (∀ S ∈ rows, S ⊆ G.edgeFinset ∧ ∀ v, Even (S.filter (v ∈ ·)).card) ∧\n    (∀ e ∈ G.edgeFinset, ∃ S ∈ row"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let N := fun (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n    ∃ rows : List (Finset (Sym2 V)),\n    (∀ S ∈ rows, S ⊆ G.edgeFinset ∧ ∀ v, Even (S.filter (v ∈ ·)).card) ∧\n    (∀ e ∈ G.edgeFinset, ∃ S ∈ row"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let N := fun (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n    ∃ rows : List (Finset (Sym2 V)),\n    (∀ S ∈ rows, S ⊆ G.edgeFinset ∧ ∀ v, Even (S.filter (v ∈ ·)).card) ∧\n    (∀ e ∈ G.edgeFinset, ∃ S ∈ row"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "let N := fun (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] =>\n    ∃ rows : List (Finset (Sym2 V)),\n    (∀ S ∈ rows, S ⊆ G.edgeFinset ∧ ∀ v, Even (S.filter (v ∈ ·)).card) ∧\n    (∀ e ∈ G.edgeFinset, ∃ S ∈ row"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.IsBridgeless → (∀ v, G.degree v = 3) → #G.edgeFinset < 30 →\n    (¬ ∃ S T : Finset (Sym2 V), S ⊆ G.edgeFinset ∧ T ⊆ G.edgeFinset ∧ S ∪ T = G.edgeFinset "
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.IsBridgeless → (∀ v, G.degree v = 3) → ∀ p q : V, G.Adj p q →\n      ∃ J : Finset (Sym2 V), J ⊆ G.edgeFinset ∧ s(p, q) ∈ J ∧ ∀ v, (J.filter (v ∈ ·)).car"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.IsBridgeless → (∃ v, Odd (G.degree v)) → (∀ v, G.degree v ≤ 3) → (∀ v, G.degree v ≠ 2) →\n    (¬ ∃ S T : Finset (Sym2 V), S ⊆ G.edgeFinset ∧ T ⊆ G.edgeF"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.IsBridgeless → (∃ v, Odd (G.degree v)) → (∀ v, G.degree v ≤ 3) → (∀ v, G.degree v ≠ 2) → (∀ v, G.degree v ≠ 0) →\n    (¬ ∃ S T : Finset (Sym2 V), S ⊆ G."
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.IsBridgeless → (∃ v, Odd (G.degree v)) → (∀ v, G.degree v ≤ 3) → (∃ v w, v ≠ w ∧ G.degree v = 2 ∧ G.degree w = 2) →\n    (¬ ∃ S T : Finset (Sym2 V), S ⊆"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 2,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.IsBridgeless → (∃ v, Odd (G.degree v)) → (∀ v, G.degree v ≤ 3) → (∃ v w, v ≠ w ∧ G.degree v = 2 ∧ G.degree w = 2) →\n    (¬ ∃ S T : Finset (Sym2 V), S ⊆"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 27,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n    [DecidableRel G.Adj], G.IsBridgeless →\n    (∀ S : Finset V,\n      let size := (G.edgeFinset.filter fun e => ∃ u ∈ S, ∃ v, v ∉ S ∧ e = s(u, v)).card\n      Odd size → 5 ≤ size) "
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 27,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n    [DecidableRel G.Adj], G.IsBridgeless → G.edgeFinset.Nonempty →\n    ∃ C : Multiset (Cycle G), IsCycleCover G C ∧\n      totalLength C + 1 ≤ #G.edgeFinset + (Finset.univ.filter f"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 27,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V)\n    [DecidableRel G.Adj], G.IsBridgeless →\n    (¬ ∃ A B : SimpleGraph V,\n      A ≤ G ∧ B ≤ G ∧ A.IsBridgeless ∧ B.IsBridgeless ∧\n      A.edgeFinset.Nonempty ∧ B.edgeFinset.Nonempt"
+    },
+    {
+      "id": "Arxiv.2607.06396.alon_tarsi_short_cycle_cover.R1.H2.R1.H1.R1.H1.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 4,
+      "statement_preview": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.IsBridgeless → (∃ v, Odd (G.degree v)) → (∀ v, G.degree v ≤ 3) → (∀ v, G.degree v ≠ 2) →\n    (¬ ∃ S T : Finset (Sym2 V), S ⊆ G.edgeFinset ∧ T ⊆ G.edgeF"
+    }
+  ],
+  "enriched_utc": "2026-12-11T19:31:10Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-412430",
+  "title": "Stinespring's theorem: can we choose the dilation to be an isometry?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/412430",
+  "module": "OMAStatements.S_mo_412430",
+  "file": "statements/mo-412430.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-412430.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a $C^*$-algebra and $\\varphi: A \\to B(H)$ be a completely positive contractive map. Stinespring's theorem says that there exists a $*$-representation $\\pi: A \\to B(H')$ and a bounded operator $V \\in B(H,H')$ such that\n$$\\varphi(a) = V^*\\pi(a)V$$\nfor all $a \\in A$. Moreover, if $\\varphi$ is unital, then $\\pi$ can be chosen to be unital, in which case we see that $V^*V = 1$, i.e. $V$ is an isometry.\n\nAssume $A$ to be non-unital. We obtain a unital completely positive map\n$$\\widetilde{\\varphi}: \\widetilde{A}\\to B(H): a + \\lambda 1 \\mapsto \\varphi(a)+ \\lambda \\operatorname{id}_H$$ (see '$C^*$-algebras and finite-dimensional approximations' by Brown-Ozawa, section 2.1)\nso we can apply the unital case and obtain a unital $*$-representation $\\kappa: \\widetilde{A} \\to B(H')$ and an isometry $V$ such that\n$$\\varphi(a)+ \\lambda \\operatorname{id}_H = V^* \\kappa(a+ \\lambda 1) V$$\nfor all $a \\in A$ and all $\\lambda \\in \\mathbb{C}$. However, taking $\\lambda = 0$ yields\n$$\\varphi(a) = V^* \\kappa(a)V$$\nfor all $a \\in A$ so we can always choose $V$ to be an isometry in the Stinespring decomposition if $A$ is non-unital (and $\\varphi$ is c.c.p).\n\nIs this correct? If not, where did I go …",
+  "lean": "theorem main :\n    ∀ (A H K : Type) [NonUnitalCStarAlgebra A]\n      [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]\n      [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K]\n      (φ : A →L[ℂ] (H →L[ℂ] H))\n      (κ : Unitization ℂ A →⋆ₐ[ℂ] (K →L[ℂ] K)) (V : H →L[ℂ] K),\n      (∀ (a : A) (z : ℂ),\n        V.adjoint ∘L κ (Unitization.inl z + Unitization.inr a) ∘L V =\n          φ a + z • (1 : H →L[ℂ] H)) →\n      ∃ π : A →⋆ₙₐ[ℂ] (K →L[ℂ] K),\n        Isometry V ∧ ∀ a, V.adjoint ∘L π a ∘L V = φ a",
+  "solution": {
+    "problem_id": "mo-412430",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254818",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T19:11:06.616551+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:27:02Z"
+}

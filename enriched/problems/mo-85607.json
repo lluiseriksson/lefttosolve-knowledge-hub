@@ -1,0 +1,36 @@
+{
+  "id": "mo-85607",
+  "title": "Order of inertia group on Lang",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/85607",
+  "module": "OMAStatements.S_mo_85607",
+  "file": "statements/mo-85607.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-85607.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a Dedeking ring with field of fraction $K$, $L$ be a Galois extension of $K$, $B$ the integral clousure of $A$ in $L$, $\\mathfrak p$ a prime ideal of $A$ and $\\mathfrak P$ a prime ideal of $B$ lying above $\\mathfrak p$, $\\bar B=B/\\mathfrak P$ and $\\bar A=A/\\mathfrak p$ the residue fields.\nLet $G_{\\mathfrak P}$ the decomposition group at $\\mathfrak P$, $\\phi:\\sigma\\to\\bar\\sigma$ the group homomorphism of $G_{\\mathfrak P}$ onto the Galois group of $\\bar B/\\bar A$ (recall that $\\bar B/\\bar A$ is normal).\nThe kernel of this homomorphism is the inertia group $T_{\\mathfrak P}$.\n\nThe following argument shows that the order of $T_{\\mathfrak P}$ is $e[\\bar B:\\bar A]_i$ where $e$ is the ramification index of $\\mathfrak P|\\mathfrak p$ and $[\\bar B:\\bar A]_i$ is the inseparability degree.\nSince $\\phi$ is onto we have $(G_{\\mathfrak P}:T_{\\mathfrak P})=[\\bar B:\\bar A]_s$ where $[\\bar B:\\bar A]_s$ denote the separability degree.\nThus $(T_{\\mathfrak P}:1)=(G_{\\mathfrak P}:1)/[\\bar B:\\bar A]_s$.\nOn the other hand the order of $G_{\\mathfrak P}$ equals $ef$ where $f$ is the residue class field degree $[\\bar B:\\bar A]=f$ (see Lang Algebraic number theory Corollary 3 of Prop. 21 page 26). …",
+  "lean": "theorem main : ∀ (A K L B : Type) [CommRing A] [IsDedekindDomain A] [Field K] [Field L]\n    [CommRing B] [IsDomain B] [Algebra A K] [IsFractionRing A K]\n    [Algebra K L] [Algebra A L] [IsScalarTower A K L] [FiniteDimensional K L] [IsGalois K L]\n    [Algebra A B] [Algebra B L] [IsScalarTower A B L] [IsIntegralClosure B A L]\n    (p : Ideal A) (P : Ideal B) [p.IsMaximal] [P.IsMaximal] [P.LiesOver p],\n    letI := Ideal.Quotient.field p\n    letI := Ideal.Quotient.field P\n    letI := IsIntegralClosure.MulSemiringAction A K L B\n    Nat.card (P.inertia (L ≃ₐ[K] L)) =\n      P.ramificationIdx A * Field.finInsepDegree (A ⧸ p) (B ⧸ P) ∧\n    (Nat.card (P.inertia (L ≃ₐ[K] L)) = P.ramificationIdx A ↔\n      Algebra.IsSeparable (A ⧸ p) (B ⧸ P))",
+  "solution": {
+    "problem_id": "mo-85607",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254914",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T19:15:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:26:44Z"
+}

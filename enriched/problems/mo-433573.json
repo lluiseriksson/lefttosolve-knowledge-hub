@@ -1,0 +1,36 @@
+{
+  "id": "mo-433573",
+  "title": "Is $\\mathbb{Z}_{\\mathrm{tr}}(X)$ a cdh sheaf?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/433573",
+  "module": "OMAStatements.S_mo_433573",
+  "file": "statements/mo-433573.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-433573.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $X\\in \\mathrm{Sm}/k$. Is the sheaf with transfers $\\mathbb{Z}_{\\mathrm{tr}}(X)$ a cdh sheaf? Its sections are finite correspondences.",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] (X : Scheme.{u}) (s : X ⟶ Spec (CommRingCat.of k)),\n      IsSeparatedFiniteType s → Smooth s → IsCdhSheafOfFiniteCorrespondences s",
+  "solution": {
+    "problem_id": "mo-433573",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254858",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T19:11:03.232606+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:27:11Z"
+}

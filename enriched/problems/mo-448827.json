@@ -1,0 +1,36 @@
+{
+  "id": "mo-448827",
+  "title": "Bialynicki-Birula decomposition for $\\mathbb{G}_m$-actions on projective schemes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/448827",
+  "module": "OMAStatements.S_mo_448827",
+  "file": "statements/mo-448827.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-448827.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The classical BB-decomposition works for non-singular projective varieties. Here I want to consider projective schemes, in particular when the scheme is not reduced.\n\nLet $\\Bbbk=\\mathbb{C}$. Let $X$ be a projective $\\Bbbk$-scheme. Let $\\mathbb{G}_m$ act on $X$. Consider the following functor\n$$F:(\\mathit{Sch}/X)^{opp}\\to \\mathit{Sets},\\quad (T\\to X)\\mapsto \\Big\\{\\mathbb{A}^1\\times_\\Bbbk T\\to X:\\begin{matrix}\\textrm{the morphism is }\\mathbb{G}_m\\textrm{-equivariant}\\\\\\{1\\}\\times T\\to X\\textrm{ is the structure morphism}\\end{matrix}\\Big\\}$$\nwhere $\\mathbb{G}_m\\curvearrowright\\mathbb{A}^1\\times T$ is the scalar multiplication $\\mathbb{G}_m\\curvearrowright\\mathbb{A}^1$ and the trivial $\\mathbb{G}_m\\curvearrowright T$.\n\nThe question is the following.\n\nIs there a stratification of locally closed subschemes $\\coprod X_i\\to X$ representing the functor $F$?\n\nIf the answer is affirmative, I hope the following can also be touched:\n\n• Is there an open stratum $X_0\\subseteq X$? How can we construct it?\n\n• If $X_0$ exists, is there a natural closed subscheme structure on $X\\setminus X_0$? Can we write down the sheaf of ideals or can we describe its functor of points (as a closed subfunctor of …",
+  "lean": "theorem main :\n    ∀ (X : ComplexScheme), Projective X → ∀ (act : ModObj Gm X),\n    ∃ (I : Type) (Y : I → ComplexScheme) (i : ∀ j, Y j ⟶ X),\n      (∀ j, IsImmersion (i j).left) ∧\n      (∀ x : X.left, ∃! j, x ∈ Set.range ((i j).left)) ∧\n      RepresentsExtensions act (Sigma.desc i)",
+  "solution": {
+    "problem_id": "mo-448827",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254895",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T19:11:05.104061+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:26:53Z"
+}

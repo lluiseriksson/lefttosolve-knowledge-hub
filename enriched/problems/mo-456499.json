@@ -1,0 +1,36 @@
+{
+  "id": "mo-456499",
+  "title": "Is the GIT quotient of a finite map of varieties again a finite map?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/456499",
+  "module": "OMAStatements.S_mo_456499",
+  "file": "statements/mo-456499.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-456499.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be an algebraically closed field of characteristic $0$, let $X/K$ and $Y/K$ be quasi-projective varieties, and let $f:X\\to Y$ be a morphism. Let $G/K$ be a reductive group that acts stably on $X$ and $Y$, i.e., every point of of $X$ and $Y$ is in the $G$-stable loci in the sense of GIT. Assume further that the action of $G$ commutes with the map $f$. We then get an induced map on the GIT quotient varieties\n$$\n\\overline{f} : X//G \\longrightarrow Y//G.\n$$\n(More precisely, $X$ and $Y$ come with line bundles $\\mathcal{L}_X$ and $\\mathcal{L}_Y$ that are used to linearize the $G$-actions when forming the quotients, and we'll assume that $f$ respects those linearizations, too.)\n\nQuestion 1: If $f:X\\to Y$ is a finite map, is it always true that the induced map $\\overline{f} : X//G \\to Y//G$ is a finite map?\n\nQuestion 2: If not, what additional conditions on $X$, $Y$, $f$ and/or the action of $G$ would ensure that $\\overline{f} : X//G \\to Y//G$ is finite?\n\nIf the answer to Question 1 is in the affirmative, a reference would be much appreciated; or failing that, a proof sketch.",
+  "lean": "theorem main :\n    ∀ (K : Type u) [Field K] [IsAlgClosed K] [CharZero K]\n      (G X Y QX QY : OverField K) [GrpObj G] [ModObj G X] [ModObj G Y],\n      IsLinearlyReductive G →\n      IsQuasiProjectiveVariety X → IsQuasiProjectiveVariety Y →\n      IsQuasiProjectiveVariety QX → IsQuasiProjectiveVariety QY →\n      ∀ (qX : X ⟶ QX) (qY : Y ⟶ QY),\n        IsAllStableQuotient (G := G) qX → IsAllStableQuotient (G := G) qY →\n        ∀ (f : X ⟶ Y) (fbar : QX ⟶ QY),\n          IsModHom G f → IsFinite f.left → qX ≫ fbar = f ≫ qY → IsFinite fbar.left",
+  "solution": {
+    "problem_id": "mo-456499",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254859",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T19:11:04.77843+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:27:06Z"
+}

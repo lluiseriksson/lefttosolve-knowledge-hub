@@ -1,0 +1,36 @@
+{
+  "id": "mo-442432",
+  "title": "Characterization of contact vector fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/442432",
+  "module": "OMAStatements.S_mo_442432",
+  "file": "statements/mo-442432.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-442432.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H$ be a subbundle of the tangent bundle $TM$ of a smooth manifold $M$.\nA vector field $K$ on $M$ is contact if its flow $\\Phi_K^t$ preserves $H$.\n\nI found in many references the following characterization:\n\nA vector field $K$ is contact if and only if $[K,V]\\in \\Gamma(H)$ for all $V\\in\\Gamma(H)$.\n\nI use the notation $\\Gamma(H)$ to denote the smooth sections of $H$.\nQuestion: what is the proof? I am okay with one direction, namely that a contact vector field satisfies the above condition.\nThe other direction is not clear: Suppose $K$ is a vector field such that $[K,V]\\in \\Gamma(H)$ for all $V\\in\\Gamma(H)$: why is it contact?\n\nA first attempt brought me to the following:\nLet $V\\in\\Gamma(H)$ and let's prove that the push forward\n\n$$\nc(t) := (\\Phi_K^{-t})_*V\\in\\Gamma(H)\n$$\n\nfor all $t$ (assuming $K$ is complete; the \"-t\" is for beauty).\nThe derivation in $t$ gives:\n\n$$\nc'(t) \n= \\frac{d}{dh}|_{h=0} (\\Phi_K^{-t-h})_*V \n= (\\Phi_K^{-t})_* ( \\frac{d}{dh}|_{h=0} (\\Phi_K^{-h})_*V) \n= (\\Phi_K^{-t})_* ( [K,V] ) .\n$$\n\nSo, if $t=0$, then $c'(0)\\in \\Gamma(H)$.\nBut, what happens when $t$ is not zero?\n\nNotes:\n\n• the above computation gives in fact $c'(t) = [K,c(t)]$, if it is useful.\n\n• in the …",
+  "lean": "theorem main :\n    ∀ [FiniteDimensional ℝ E] [T2Space M] [SecondCountableTopology M]\n      (H : (x : M) → Submodule ℝ (TangentSpace 𝓘(ℝ, E) x)),\n    IsSmoothTangentSubbundle H →\n    ∀ K : (x : M) → TangentSpace 𝓘(ℝ, E) x,\n    ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E)).tangent ∞\n      (fun x : M => (⟨x, K x⟩ : TangentBundle 𝓘(ℝ, E) M)) →\n    (∀ V : (x : M) → TangentSpace 𝓘(ℝ, E) x,\n      IsSmoothSection H V → IsSmoothSection H (VectorField.mlieBracket 𝓘(ℝ, E) K V)) →\n    ∀ (J : Set ℝ) (U : Set M) (φ : ℝ × M → M), IsFlowOn K J U φ →\n      ∀ t ∈ J, ∀ x ∈ U,\n        (H x).map (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (fun y => φ (t, y)) x).toLinearMap =\n          H (φ (t, x))",
+  "solution": {
+    "problem_id": "mo-442432",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254875",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T19:11:06.036065+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:27:04Z"
+}
