@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #133
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #134
 
-- **Updated (UTC):** `2026-12-11T22:41:41Z`
+- **Updated (UTC):** `2026-12-11T23:18:14Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -8,8 +8,8 @@
 | Platform | Scale | Snapshot / Freshness | Role for MSI / `pc-main` / `lenovo-ym` |
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
-| **Prove2Me / Formalpedia** | `1,275,242` thms / `306,690` defs / `27,175,507` edges | `2026-12-11T19:45:20.906020+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,559` results across `1,914` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Prove2Me / Formalpedia** | `1,278,181` thms / `306,765` defs / `27,181,619` edges | `2026-12-11T22:45:21.557796+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
+| **Palomar Registry** | `2,560` results across `1,915` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,7 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-11` | `PALOMAR-2026-12-11-000065` | `high` | `convex-body-affine-volume-geometry`, `erdos-222-two-squares-gap-barriers`, `affine-subspace-coprime-barrier` | A sharp shape-dependent Jones bound for opaque barriers |
 | `2026-12-11` | `PALOMAR-2026-12-11-000064` | `high` | `erdos-222-two-squares-gap-barriers`, `recht-re-upper-threshold-m6-bargmann-galois-fourier`, `geometric-markov-modulo-fixed-points-v2` | Sums of two powerful numbers: r(n) << n^(7/18 + epsilon) (towards Erdős Problem 943) |
 | `2026-12-11` | `PALOMAR-2026-12-11-000063` | `high` | `boyle-handelman-niep-spectral-barriers`, `polynomial-decomposition-reconfig-certificates-v2`, `decoupled-z2-uniform-spectral-modulus-v2` | The Boyle-Handelman (1993) generalized spectral conjecture holds over subfields for r |
 | `2026-12-11` | `PALOMAR-2026-12-11-000062` | `high` | `erdos-396-kummer-carry-divisibility`, `erdos-lovasz-tihany-4-5-alpha-3-lean4`, `erdos36-minimum-overlap-038052` | A Certified Upper Bound of 0.380855628331949470 for Erdős's Minimum Overlap Problem ( |
@@ -31,7 +32,6 @@
 | `2026-12-11` | `PALOMAR-2026-12-11-000054` | `high` | `erdos-107-happy-ending-chirotope-barriers`, `erdos-lovasz-tihany-4-4-alpha-3-lean4`, `erdos-101-four-collinear-barriers` | Asymptotics of Powerful Numbers: Erdős–Szekeres, Bateman–Grosswald, and RH Error Impr |
 | `2026-12-11` | `PALOMAR-2026-12-11-000053` | `high` | `autoconvolution-c1a-moment-duality`, `quantum-max-d-cut-hook`, `quantum-max-d-cut-breaking-two-thirds` | Minimax Selective-Oversight Games for Correlated Binary Judge Panels: Exact Saddle-Po |
 | `2026-12-11` | `PALOMAR-2026-12-11-000052` | `high` | `affine-subspace-f4-spectral-c54`, `hadamard-kronecker-rayleigh-equiangular-lines`, `grassmannian-spherical-4designs-exterior-non-hadamard` | WengerHalvers: Bipartite Halver Characterization, Hourglass Separation, Power-of-2 Pr |
-| `2026-12-11` | `PALOMAR-2026-12-11-000051` | `high` | `erdos-107-happy-ending-chirotope-barriers`, `erdos-723-projective-plane-kernels`, `erdos-101-four-collinear-barriers` | The Erdős–Rado partition relation 𝔠 → (ω + n, 4)³₂ (Erdős Problem 70) |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 

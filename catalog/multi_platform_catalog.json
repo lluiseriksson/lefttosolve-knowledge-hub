@@ -1,22 +1,14 @@
 {
-  "updated_utc": "2026-12-11T22:41:41Z",
-  "cycle": 133,
+  "updated_utc": "2026-12-11T23:18:14Z",
+  "cycle": 134,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
-      "generated_at": "2026-12-11T19:45:20.906020+00:00",
-      "total_theorems": 1275242,
-      "total_definitions": 306690,
-      "total_edges": 27175507,
+      "generated_at": "2026-12-11T22:45:21.557796+00:00",
+      "total_theorems": 1278181,
+      "total_definitions": 306765,
+      "total_edges": 27181619,
       "environments": [
-        {
-          "dir": "0df444a",
-          "toolchain": "leanprover/lean4:v4.33.1",
-          "theorems": 1238286,
-          "definitions": 299758,
-          "solutions": 1264447,
-          "edges": 26998176
-        },
         {
           "dir": "c5ea003",
           "toolchain": "leanprover/lean4:v4.30.0",
@@ -24,6 +16,14 @@
           "definitions": 6070,
           "solutions": 17786,
           "edges": 123363
+        },
+        {
+          "dir": "0df444a",
+          "toolchain": "leanprover/lean4:v4.33.1",
+          "theorems": 1241225,
+          "definitions": 299833,
+          "solutions": 1267723,
+          "edges": 27004288
         },
         {
           "dir": "777aaa6",
@@ -43,10 +43,42 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2559,
-        "projects": 1914
+        "results": 2560,
+        "projects": 1915
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000065",
+          "title": "A sharp shape-dependent Jones bound for opaque barriers",
+          "arxiv_cats": [
+            "math.MG"
+          ],
+          "repository": "vltanh/lean4-opaque-sets",
+          "trust": "high",
+          "published_at": "2026-12-11T22:58:47Z",
+          "abstract": "A lower bound for the unrestricted rectifiable opaque-barrier infimum of a full-dimensional compact convex body, in terms of its John semiaxes. The lower estimate comes from a planar minimum-width inequality and averaging over two-dimensional sections. An affine cone reaches the ",
+          "theorem_names": [
+            "OpaqueSets.Palomar.affine_incidence_excess",
+            "OpaqueSets.Palomar.lateral_surface_blocks",
+            "OpaqueSets.Palomar.optimal_axial_ellipsoid",
+            "OpaqueSets.Palomar.coordinate_minor_moment",
+            "OpaqueSets.Palomar.finite_line_cover",
+            "OpaqueSets.Palomar.ellipsoid_section"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "convex-body-affine-volume-geometry",
+            "erdos-222-two-squares-gap-barriers",
+            "affine-subspace-coprime-barrier",
+            "subgaussian-convex-order-constants",
+            "unit-equilateral-density-c100-lean-c60",
+            "affine-subspace-odd-half-barrier"
+          ],
+          "top_repo_score": 16,
+          "priority_score": 65
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000064",
@@ -1465,47 +1497,6 @@
           ],
           "top_repo_score": 9,
           "priority_score": 92
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000026",
-          "title": "VanVoorhisSuperLinear: All-r Super-Linear Van Voorhis (1974) Parity-Corner Sorting Network Theorem",
-          "arxiv_cats": [
-            "cs.DS",
-            "math.CO",
-            "cs.DM"
-          ],
-          "repository": "totomanov/sortforge",
-          "trust": "high",
-          "published_at": "2026-12-11T08:59:57Z",
-          "abstract": "Pure core Lean 4.35.0 formalization (zero external dependencies, zero sorry, zero native_decide) proving a search-free all-r parity-corner pruning theorem for Van Voorhis (1974)'s four-quadrant Young-diagram merger gamma2(r) ++ F2B(2r, r) and lifting it to a super-linear improvem",
-          "theorem_names": [
-            "VanVoorhisSuperLinear.prunedYoung4Step_length",
-            "VanVoorhisSuperLinear.exists_pruned_young4_pow2",
-            "VanVoorhisSuperLinear.exists_young_merger_pow2_superlinear",
-            "VanVoorhisSuperLinear.exists_sort_4pow2m_superlinear",
-            "VanVoorhisSuperLinear.prunedYoung4Step_lengths_4_to_8",
-            "VanVoorhisSuperLinear.exists_young_merger_concrete_records"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "boolean",
-            "hall",
-            "np"
-          ],
-          "matched_repos": [
-            "ym-d4-all-lengths-zero-straddling-osrp",
-            "turan-parity-cone",
-            "grid-nogo-combinatorial-certificates-v2",
-            "ym-gww-free-lsi-phase-diagram",
-            "all-r-lorentz-kkt-hamming-turan",
-            "jsp-000656-list-chromatic-random"
-          ],
-          "top_repo_score": 13,
-          "priority_score": 95
         }
       ]
     },
