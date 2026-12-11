@@ -1,0 +1,36 @@
+{
+  "id": "mo-130836",
+  "title": "Computation of Ext(Z^N,Z)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/130836",
+  "module": "OMAStatements.S_mo_130836",
+  "file": "statements/mo-130836.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-130836.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is $Ext_{\\mathbb Z}^1 (\\mathbb Z^{\\mathbb N},\\mathbb Z)$, where $\\mathbb Z^{\\mathbb N}$ stands for the infinite product $\\prod_{n \\in \\mathbb N} \\mathbb Z$?",
+  "lean": "theorem main :\n    letI := HasExt.standard AddCommGrpCat.{0}\n    Nonempty\n      (Abelian.Ext (AddCommGrpCat.of (ℕ → ℤ)) (AddCommGrpCat.of ℤ) 1 ≃+\n        (DirectSum (Set (Set ℕ)) (fun _ => ℚ) ×\n          DirectSum (Set (Set ℕ)) (fun _ => AddCircle (1 : ℚ))))",
+  "solution": {
+    "problem_id": "mo-130836",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185601#proofs/mo-130836.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:03:18.018864+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:17:52Z"
+}

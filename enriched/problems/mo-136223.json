@@ -1,0 +1,37 @@
+{
+  "id": "mo-136223",
+  "title": "Inverse Fourier Transform involving a Bessel Function, Exponential, and Power",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/136223",
+  "module": "OMAStatements.S_mo_136223",
+  "file": "statements/mo-136223.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-136223.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm interested in this integral as a function of $r$ for various spectral densities $S(s)$:\n$\\frac{2 \\pi}{r^{p/2}-1} \\int_{0}^{\\infty} S(s) J_{p/2-1}(2 \\pi r s) s^{p/2} ds $, where $J_{p/2-1}$ is a Bessel function of order $(p/2-1)$.\n\nFor example, if $S(s)$ is a Gaussian centred at the origin, we can use the integral identity\n$ \\int_{0}^{\\infty} x^{\\nu+1} e^{-\\alpha x^2} J_{\\nu}(\\beta x) dx = \\frac{\\beta^\\nu}{(2\\alpha)^{\\nu+1}} \\exp(-\\frac{\\beta^2}{4 \\alpha}) \\qquad \\text{Re}(\\alpha) > 0 \\,, \\quad \\text{Re}(\\nu) > -1 $\n\nto recover a zero mean Gaussian in $r$ centred at 0.\n\nHowever, suppose $S(s)$ is a Gaussian with mean $\\mu$, in which case I want to analytically solve\n$\n\\frac{2 \\pi}{r^{p/2}-1} \\int_{0}^{\\infty} \\exp[-\\frac{(s-\\mu)^2}{2 \\sigma^2}] J_{p/2-1}(2 \\pi r s) s^{p/2} ds$.\nI am not sure how I should best do this integral. I found the possibly helpful identities\n$\n \\int_{0}^{\\infty} x^{\\nu+1} e^{-\\alpha x} J_{\\nu}(\\beta x) dx = \\frac{2 \\alpha (2 \\beta)^{\\nu} \\Gamma(\\nu+\\frac{3}{2})}{\\sqrt{\\pi}(\\alpha^2 + \\beta^2)^{\\nu+\\frac{3}{2}}} \\qquad \\text{Re}(\\nu) > -1, \\text{Re}(\\alpha) > |\\text{Im}(\\beta)| $\n\n$ \\int_{0}^{\\infty} x^{m+1} e^{-\\alpha x} J_{\\nu}(\\beta x) dx = (-1)^{m+1} …",
+  "lean": "theorem main :\n    ∀ (p σ μ r : ℝ), 0 < p → 0 < σ → 0 < r → r ≠ 1 →\n      let ν : ℝ := p / 2 - 1\n      let q : ℝ := 1 / (Real.sqrt 2 * σ)\n      let w : ℝ := Real.pi * r / q\n      let z : ℝ := w ^ (2 : ℕ)\n      let f : ℝ → ℝ := fun s =>\n        Real.exp (-((s - μ) ^ (2 : ℕ) / (2 * σ ^ (2 : ℕ)))) *\n          besselJ ν (2 * Real.pi * r * s) *\n          Real.rpow s (p / 2)\n      let c : ℕ → ℝ := fun n =>\n        Real.Gamma (ν + 1 + (n : ℝ) / 2) * (2 * q * μ) ^ n *\n          regularizedKummer (-(n : ℝ) / 2) (ν + 1) z /\n          (Nat.factorial n : ℝ)\n      let prefactor : ℝ := 2 * Real.pi / (Real.rpow r (p / 2) - 1)\n      IntegrableOn f (Set.Ioi (0 : ℝ)) ∧\n        Summable (fun n : ℕ => |c n|) ∧\n        prefactor * (∫ s in Set.Ioi (0 : ℝ), f s) =\n          prefactor *\n            (Real.rpow w ν * Real.exp (-((q * μ) ^ (2 : ℕ)) - z) /\n              (2 * Real.rpow q (ν + 2))) * tsum c",
+  "solution": {
+    "problem_id": "mo-136223",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185601#proofs/mo-136223.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:03:20.220205+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:17:48Z"
+}

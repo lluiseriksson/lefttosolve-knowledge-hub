@@ -1,0 +1,37 @@
+{
+  "id": "mo-118374",
+  "title": "Quantitative Weierstrass Approximation and Paley-Wiener for the Laplace Transform II",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/118374",
+  "module": "OMAStatements.S_mo_118374",
+  "file": "statements/mo-118374.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-118374.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a modification of a previous question.\n\nQuestion: Suppose $a(s)\\in C^\\infty([0,1])$ and $H(s,x)\\in C^\\infty([0,1]\\times [0,1])$ with $H(s,x)>0$, $\\forall s,x\\in [0,1]$. Suppose,\n$$\\sup_{\\lambda>1} \\bigg|\\lambda \\int_0^1 \\exp\\big( \\lambda\\int_s^1 H(r,1/\\lambda) \\: dr \\big) a(s) ds \\bigg|<\\infty.$$\nMust $a(1)=0$? Must $a\\equiv 0$?\n\nComments: If $H(s,x)$ is independent of $x$, then $a$ must be zero. Indeed, define the entire function\n$$F(\\lambda)=\\int_0^1 \\exp\\big( \\lambda\\int_s^1 H(r) \\: dr \\big) a(s) ds.$$\nBy assumption $F$ is bounded for $\\lambda>0$. $F$ is clearly bounded on the imaginary axes,\nand clearly tends to zero as $\\lambda\\rightarrow -\\infty$. A Phragmen-Lindelof theorem (applied to each quadrant) shows that $F$ is bounded. As a bounded, entire function it must be constant. Since $F$ tends to zero as $\\lambda\\rightarrow -\\infty$, we have $F\\equiv 0$. From here, it is easy to conclude that $a\\equiv 0$. A similar proof, using Laurent series, applies to the case when $H$ is real analytic in $x$. So the main purpose is to understand the case when $H$ is not real analytic.\n\nFor comments on the choice of title for this post, and for an example showing that a particular …",
+  "lean": "theorem main :\n    (¬ (∀ (a : ℝ → ℝ) (H : ℝ × ℝ → ℝ), Admissible a H → a 1 = 0)) ∧\n    (¬ (∀ (a : ℝ → ℝ) (H : ℝ × ℝ → ℝ), Admissible a H →\n      ∀ s ∈ Set.Icc (0 : ℝ) 1, a s = 0))",
+  "solution": {
+    "problem_id": "mo-118374",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185601#proofs/mo-118374.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:03:14.504422+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:17:51Z"
+}

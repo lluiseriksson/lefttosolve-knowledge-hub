@@ -1,0 +1,36 @@
+{
+  "id": "mo-142745",
+  "title": "Pullback of global sections of twisted ideal sheaves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/142745",
+  "module": "OMAStatements.S_mo_142745",
+  "file": "statements/mo-142745.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-142745.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth projective hypersurface in $\\mathbb{P}^3$ and $C_1, C_2$ be integral curves on $X$. Let $n$ be such that the ideal sheaf $\\mathcal{I}_{C_1 \\cup C_2}(n)$ is globally generated as an $\\mathcal{O}_{\\mathbb{P}^3}$-module. \nAssume that $C_1 \\cup C_2$ is connected.\nUnder what condition on $C_1$ and $C_2$ is the natural morphism $H^0(X,\\mathcal{I}_{C_1 \\cup C_2}(n)) \\to H^0(C_1, \\mathcal{I}_{C_1 \\cup C_2} \\otimes_{\\mathcal{O}_{\\mathbb{P}^3}} \\mathcal{O}_{C_1}(n))$ surjective? \nFor example if $C_1, C_1 \\cup C_2$ are both complete intersection curves in $\\mathbb{P}^3$ (not in $X$) can this hold true?",
+  "lean": "theorem main :\n    ∀ {k : Type*} [Field k] (F : Coord k) (J₁ J₂ : Ideal (Coord k)) (n : ℤ),\n      SmoothHypersurfaceEquation F →\n      IntegralCurveIdeal J₁ →\n      IntegralCurveIdeal J₂ →\n      F ∈ J₁ →\n      F ∈ J₂ →\n      ConnectedProjectiveLocus (J₁ ⊓ J₂) →\n      GloballyGeneratedTwist (J₁ ⊓ J₂) n →\n      let I := J₁ ⊓ J₂\n      let K := I * Ideal.span ({F} : Set (Coord k))\n      let L := I * J₁\n      (RestrictionSurjective I K L n ↔ CechInjectivityCondition I K L n) ∧\n        (GeneratedByTwoForms J₁ → GeneratedByTwoForms I →\n          RestrictionSurjective I K L n)",
+  "solution": {
+    "problem_id": "mo-142745",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185601#proofs/mo-142745.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:03:23.555287+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:17:47Z"
+}
