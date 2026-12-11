@@ -1,0 +1,37 @@
+{
+  "id": "mo-298249",
+  "title": "Generalized viscosity sub(super)solution and it's convolution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/298249",
+  "module": "OMAStatements.S_mo_298249",
+  "file": "statements/mo-298249.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-298249.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that $\\Gamma \\subsetneq \\mathbb{R}^n$ is an open symmetric convex cone containing positive orthant.\nNote that $\\Gamma \\subset \\left\\{x=(x_1,...,x_n) \\in \\mathbb{R}^n | \\sum_{i=1}^{n} x_i > 0 \\right\\}$.\n\nWe say that a continuous function $u: \\mathbb{C}^n \\rightarrow \\mathbb{R}$ is a viscosity $\\Gamma$-subsolution (resp. viscosity $\\Gamma$-subsolution) if $\\forall h \\in C^2$, $u-h$ achieves local maximum (resp. local minimum) at $z_0$, we have $\\lambda(h_{i \\bar{j}}(z_0)) \\in \\overline{\\Gamma}$ (resp. $\\lambda(h_{i \\bar{j}}(z_0)) \\in \\mathbb{R}^n \\backslash \\Gamma$), where $\\lambda(A)$ is the $n$-tuple of eigenvalues of the hermitian matrix $A$.\n\nIn addition, denote the standard convolution of $u$ as follows\n$$[u]_r(z) := \\int_{\\mathbb{C}^n} u(z+r\\tilde{z}) \\eta(\\tilde{z}) \\Omega(\\tilde{z}) = \\int_{\\mathbb{C}^n} u(z') \\eta\\left(\\frac{z'-z}{r}\\right) \\frac{1}{r^{2n}} \\Omega(z'),$$\nwhere $\\Omega$ is the standard wolume form on $\\mathbb{C}^n$, and $\\eta$ is a standard mollifier with $\\eta \\geq 0$, $\\text{supp}(\\eta) \\subset B_1(0)$, and $\\int_{\\mathbb{C}^n} \\eta(z') \\Omega(z') = 1$.\n\nNow, let a continuous function $u$ be a viscosity $\\Gamma$-solution (ie. viscosity …",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 0 < n → ∀ (Γ : ConvexCone ℝ (Fin n → ℝ)),\n      IsOpen (Γ : Set (Fin n → ℝ)) →\n      (Γ : Set (Fin n → ℝ)) ≠ Set.univ →\n      (∀ (σ : Equiv.Perm (Fin n)) (x : Fin n → ℝ), x ∈ Γ → (x ∘ σ) ∈ Γ) →\n      (∀ x : Fin n → ℝ, (∀ i, 0 < x i) → x ∈ Γ) →\n      ∀ x ∈ Γ, 0 < ∑ i, x i",
+  "solution": {
+    "problem_id": "mo-298249",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256219",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T22:52:08.287735+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:04:30Z"
+}
