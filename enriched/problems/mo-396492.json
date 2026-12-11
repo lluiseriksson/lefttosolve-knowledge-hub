@@ -1,0 +1,37 @@
+{
+  "id": "mo-396492",
+  "title": "Fermat's Last Theorem (FLT) in standard model space corresponding to an infinite Blaschke product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/396492",
+  "module": "OMAStatements.S_mo_396492",
+  "file": "statements/mo-396492.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396492.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $u$ be an inner function and denote by $H^2$ the Hardy space on the open unit disc D. A model space $K_u$ associated to $u$ is a Hilbert space of the form $K_u=(uH^2)^⊥$ where ⊥ denotes the orthogonal complement in $H^2$. Does FLT still true in $K_u$ when u is an infinite Blaschke product ?\n\nNB: (1) FLT for $K_u$ is stated as follows:\nProve or disprove that there is no f,g,h in $K_u$ such that $$f^n+g^n=h^n$$\nwhen $dim(span(f,g,h))>1$ and $n>2$.\n\n(2) It was shown that FLT is true for $K_u$ when u is a finite Blaschke product ( cf. Stephan Ramon Garcia, Javad Mashreghi, William T. Ross - Introduction to Model Spaces and their Operators-Cambridge University Press (2016), p. 125. Here is a link https://libgen.is/search.php?req=Introduction+to+Model+Spaces+and+their+Operators&open=0&res=25&view=simple&phrase=1&column=def).\n\nGeneral question: What about the general case when $u$ is an arbitrary inner function ?",
+  "lean": "theorem main :\n    ∀ (u : Disk → ℂ), IsInfiniteBlaschke u →\n      ∀ (n : ℕ), 2 < n →\n        ∀ (f g h : Hardy), InModelSpace u f → InModelSpace u g → InModelSpace u h →\n          1 < Module.finrank ℂ (Submodule.span ℂ ({f, g, h} : Set Hardy)) →\n            ¬ (∀ z : Disk, hardyValue f z ^ n + hardyValue g z ^ n = hardyValue h z ^ n)",
+  "solution": {
+    "problem_id": "mo-396492",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250696",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:35:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:51:36Z"
+}

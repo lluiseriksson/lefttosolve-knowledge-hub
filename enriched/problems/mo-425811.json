@@ -1,0 +1,36 @@
+{
+  "id": "mo-425811",
+  "title": "Equivalence of weak and weak-* convergence for sequences and reflexivity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/425811",
+  "module": "OMAStatements.S_mo_425811",
+  "file": "statements/mo-425811.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-425811.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a Banach space and $X^*$ its topological dual space. Let us define the property (WS):\n\nFor all sequences $(x_n^*) \\subset X^*$ and all $x^* \\in X^*$, we have\n$$x_n^* \\rightharpoonup x^* \\quad \\Leftrightarrow \\quad x_n^* \\stackrel*\\rightharpoonup x^*,$$\ni.e., weak and weak-* convergence of sequences are equivalent in $X^*$.\n\nIt is clear that reflexive spaces have the property (WS). Moreover, if $X$ is separable and has (WS), then one can show that $X$ is reflexive, see this MSE question.\n\nWhat happens if $X$ is not separable?\n\nTo add a little bit of context:\nIt is a classical result, that reflexivity is equivalent to the equality of the weak topology and the weak-* topology on $X^*$. However, the topologies are not determined by the convergent sequences.\n\nSimilar question arise also for strong and weak convergence, but seems to be easier to answer. The coincidence of the strong topology and the weak topology is equivalent to the space being finite dimensional. However, in $\\ell^1$ weak and strong convergence of sequences coincides (Schur property).",
+  "lean": "theorem main :\n    ∀ (𝕜 X : Type*) [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]\n      [CompleteSpace X],\n      ¬ SeparableSpace X → HasWS 𝕜 X →\n        Function.Surjective (NormedSpace.inclusionInDoubleDual 𝕜 X)",
+  "solution": {
+    "problem_id": "mo-425811",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250767",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:38:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:51:50Z"
+}

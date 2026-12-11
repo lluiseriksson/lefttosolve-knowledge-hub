@@ -1,0 +1,36 @@
+{
+  "id": "mo-392607",
+  "title": "Properties of C′(1/6) groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/392607",
+  "module": "OMAStatements.S_mo_392607",
+  "file": "statements/mo-392607.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392607.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I asked this question on Math Stack Exchange about a week ago, but nobody answered.\n\nLet $G = \\langle X \\mid R\\rangle$ be a group presentation, where $R$ \\subset $F(X)$ is a set of freely and cyclically reduced words, such as $R$ is symmetrized. Presentation satisfies $C'(\\lambda)$ condition $0 < \\lambda < 1$ iff for any words $u, v \\in R$ their common initial segment $w$ has length\n$$\n|w| < \\lambda |u|\n$$\n\nI need to prove the following properties of $C'(1/6)$ groups:\n\n• If $h^k$ is a defining relation, then $k$ is the order of $h$.\n\n• All finite subgroups are cyclic.\n\n• All abelian subgroups are cyclic.\n\nI guess I've proved 1. with Greendlinger's lemma, assuming that the order of $h$ is less than $k$ contradicts the $C'(1/6)$ condition.\n\nBut I have no idea how to prove 2.–3.\n\nI'm solving some problems of a combinatorial group theory course, but I can't prove 2.–3. I don't see any instruments except definition, Dehn's algorithm and Greendlinger's lemma. In the second and third, I'm trying to explore structure of finite cyclic subgroup by applying Dehn's algorithm to generator and comparing it to relations using Greendlinger's lemma. It turns out (if I'm right) that square of …",
+  "lean": "theorem main :\n    ∀ {X : Type*} (R : Set (Word X)),\n      (∀ r ∈ R, FreeGroup.IsCyclicallyReduced r) →\n      IsSymmetrized R →\n      SmallCancellationOneSixth R →\n      ∀ H : Subgroup (PresentedGroup (FreeGroup.mk '' R)), Finite H → IsCyclic H",
+  "solution": {
+    "problem_id": "mo-392607",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250697",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:35:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:52:03Z"
+}

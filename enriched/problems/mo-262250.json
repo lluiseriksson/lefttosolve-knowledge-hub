@@ -1,0 +1,36 @@
+{
+  "id": "mo-262250",
+  "title": "On discrepancy of integer sequences related to Erdos-Turan-Koksma",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/262250",
+  "module": "OMAStatements.S_mo_262250",
+  "file": "statements/mo-262250.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-262250.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume we have a sequence $a_1,\\dots,a_k\\in\\Bbb N$ with each $a_i\\approx n$ where $n$ is some integer.\n\nSuppose there exists an $\\eta\\in(0,1)$ such that for every $d_1,\\dots,d_k\\in\\Bbb Z$ with $$a_1d_1+\\dots+a_kd_k=0$$ there is a $d_i$ with $|d_i|>n^\\eta$ then is it true that for every prime $p\\approx n^{\\ell'+\\eta}$ where $1\\leq\\ell'$ holds there is an $m\\in\\Bbb N$ with $n^{\\eta+\\ell'-1}<m<p-n^{\\eta+\\ell'-1}$ such that each of $$ma_i\\bmod p$$ lie in $[0,n^{\\ell'}]$?\n\nIs there a way to get such a result from discrepancy theory and Erdos-Turan-Koksma result?",
+  "lean": "theorem main :\n    ∀ (k n : ℕ) (a : Fin k → ℕ) (η : ℝ) (ell : ℕ) (p : ℕ),\n      0 < η → η < 1 → 0 < k → 0 < n → 1 ≤ ell →\n      (∀ i, n ≤ a i ∧ a i ≤ 2 * n) →\n      (∀ d : Fin k → ℤ,\n        (∑ i, (a i : ℤ) * d i) = 0 →\n        (∀ i, ((|d i| : ℤ) : ℝ) ≤ (n : ℝ) ^ η) →\n        (∀ i, d i = 0)) →\n      Nat.Prime p →\n      (n : ℝ) ^ ((ell : ℝ) + η) ≤ (p : ℝ) →\n      (p : ℝ) ≤ 2 * (n : ℝ) ^ ((ell : ℝ) + η) →\n      ∃ m : ℕ,\n        (n : ℝ) ^ (η + (ell : ℝ) - 1) < (m : ℝ) ∧\n        (m : ℝ) < (p : ℝ) - (n : ℝ) ^ (η + (ell : ℝ) - 1) ∧\n        ∀ i, m * a i % p ≤ n ^ ell",
+  "solution": {
+    "problem_id": "mo-262250",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250813",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:42:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:51:27Z"
+}

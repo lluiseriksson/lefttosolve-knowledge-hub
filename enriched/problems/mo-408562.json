@@ -1,0 +1,37 @@
+{
+  "id": "mo-408562",
+  "title": "Find a good drawing for the edges of any two component of $G-S$ that do not cross",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/408562",
+  "module": "OMAStatements.S_mo_408562",
+  "file": "statements/mo-408562.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408562.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A drawing of a graph $G$ on the plane $P$ is a representation of $G$, where vertices are distinct points in $P$, and edges are Jordan arcs in the plane joining the points corresponding to their end vertices.\n\nMy first question is:\n\nQuestion 1 Let $S$ is a separate set of a graph $G$ for $|S|\\le 2$. Is there a good drawing such that any edges belonging to two different component of $G-S$ do not cross each other?\n\nIf we do not impose any restrictions on the drawing of graph,\nobviously it can be done. The schematic diagram is as follows. Thus we consider here drawing of graph\nis a good drawing. Good drawing means that no edge crosses itself,\nno two edges cross more than once, and no two edges incident with the\nsame vertex cross each other.\n\nFurthermore we limit general graphs to $k$-plane graphs, especially $1$-plane graphs. (A drawing of a graph is a $1$-planar drawing if each edge is crossed at most once. A graph is $1$-planar if it has a $1$-planar drawing. A graph together with a 1-planar drawing is a $1$-plane graph.)\n\nSo my another question will become as follows:\n\nQuestion 2 Let $G$ be a $1$-plane graph and $S$ be a separate set for $|S|\\le 2$. Is there a $1$-plane drawing …",
+  "lean": "theorem main :\n    ∀ (V : Type*) [Finite V] (G : SimpleGraph V) (S : Finset V),\n      S.card ≤ 2 → IsSeparator G S →\n        ∃ d : Drawing G, IsGood d ∧\n          ∀ (C D : (deleteVertices G S).ConnectedComponent) (e f : G.edgeSet),\n            C ≠ D → EdgeInComponent e C → EdgeInComponent f D →\n              Disjoint (edgeInterior d e) (edgeInterior d f)",
+  "solution": {
+    "problem_id": "mo-408562",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250692",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T06:35:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:51:59Z"
+}

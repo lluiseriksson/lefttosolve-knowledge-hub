@@ -1,0 +1,36 @@
+{
+  "id": "mo-506006",
+  "title": "Deformation of abelian scheme",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/506006",
+  "module": "OMAStatements.S_mo_506006",
+  "file": "statements/mo-506006.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506006.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A/k$ be an abelian variety over a characteristic $p>0$ perfect field $k$. Usually, we say $A$ admits a lift to $W_2(k)$ if there exists an abelian scheme $\\mathcal{A}/W_2(k)$ such that $\\mathcal{A}\\times_{W_2(k)}k\\cong A$. However, by Serre-Tate theorem, the lifts of $A$ are unobstructed, that is, the deformation space of $A$ to abelian scheme over $W_2(k)$ has dimension $g^2$.\n\nI think this implies: if there exists a smooth scheme $\\mathcal{X}/W_2(k)$ lifting $A/k$, then $\\mathcal{X}$ is necessary an abelian scheme. My question is: is there any simple proof for this fact? I think one can use the formal smoothness to lift the group maps, but I don't know how to take the identification for these maps to satisfy the group axioms.\n\nPlease correct me if I understood the Serre-Tate wrong and any help will be appreciated!",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (k : Type u) [Field k] [CharP k p] [PerfectField k]\n      (A : Over (Spec (.of k))) (X : Over (Spec (.of (TruncatedWittVector p 2 k)))),\n      IsAbelianScheme A → Smooth X.hom →\n      Nonempty ((Over.pullback (Spec.map (CommRingCat.ofHom (wittResidue p k)))).obj X ≅ A) →\n      IsAbelianScheme X",
+  "solution": {
+    "problem_id": "mo-506006",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250864",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T06:45:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:51:44Z"
+}

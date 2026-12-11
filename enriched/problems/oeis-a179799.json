@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a179799",
+  "title": "A179799: Values x for records of minima of the positive distance d between an 11th power of a positive integer x and a square of an integer",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A179799",
+  "module": "OMAStatements.S_oeis_a179799",
+  "file": "statements/oeis-a179799.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a179799.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: For any positive number x >= A179799(n) the distance d between the 11th power of x and the square of any y (such that x<>k^2 and y<>k^13) can't be less than A179798(n).",
+  "lean": "theorem main :\n    ∀ i x y : ℕ, 0 < i → ∀ z ∈ positions[i - 1]?,\n      z ≤ x → 0 < x → (∀ k : ℕ, x ≠ k^2) → (∀ k : ℕ, y ≠ k^13) →\n      y^2 < x^11 → recordGap z ≤ x^11 - y^2",
+  "solution": {
+    "problem_id": "oeis-a179799",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250854",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-11T06:45:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:51:41Z"
+}

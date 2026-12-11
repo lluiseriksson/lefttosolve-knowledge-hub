@@ -1,0 +1,36 @@
+{
+  "id": "mo-489081",
+  "title": "Comparison Weil height and size",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/489081",
+  "module": "OMAStatements.S_mo_489081",
+  "file": "statements/mo-489081.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-489081.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K/\\mathbb F_q(T)$ be a finite extension and $\\alpha \\in K$. Let $\\Omega$ be the completion of an algebraic closure of $\\mathbb F_q\\left(\\left(\\frac 1T\\right)\\right)$ for the topology induced by the valuation $-\\deg$ of $\\mathbb F_q\\left(\\left(\\frac 1T\\right)\\right)$. One still denotes $\\deg$ the continuation.\nDefine the size $s(\\alpha)$ of $\\alpha$ by:\n$$s(\\alpha)=\\max(\\deg(\\alpha'),\\deg(\\delta)).$$\nwhere $\\alpha'$ runs over any conjugate of $\\alpha$ considered in $\\Omega$ and $\\delta$ is the monic polynomial of $\\mathbb F_q[T]$ with least degree such that $\\delta\\alpha$ belongs to the integral closure of $K$.\n\nDenote by $h(\\alpha)$ the Weil height of $\\alpha$. Do there exist absolute constants $c_1$ and $c_2$ such for $\\alpha\\in\\overline{\\mathbb F_q(T)}$\n$$c_1s(\\alpha)\\le h(\\alpha)\\le c_2s(\\alpha)?$$\n\nThanks in advance for any help.",
+  "lean": "theorem main :\n    ∀ (F : Type) [Field F] [Fintype F],\n      ∃ c₁ c₂ : ℝ, 0 < c₁ ∧ 0 < c₂ ∧\n        ∀ α : AlgebraicClosure (RatFunc F),\n          c₁ * size α ≤ weilHeight α ∧ weilHeight α ≤ c₂ * size α",
+  "solution": {
+    "problem_id": "mo-489081",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250777",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:38:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:51:53Z"
+}

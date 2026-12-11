@@ -1,0 +1,77 @@
+{
+  "id": "oeis-a380317",
+  "title": "A380317: The lexicographically earliest sequence of positive numbers which is identical to the run lengths of its first differences.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 32,
+  "points": 36,
+  "ref": "https://oeis.org/A380317",
+  "module": "OMAStatements.S_oeis_a380317",
+  "file": "statements/oeis-a380317.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a380317.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: Every positive integer eventually appears.",
+  "lean": "theorem main : ∃ a, IsA380317 a ∧ ∀ k : ℕ, 0 < k → ∃ i, a i = k",
+  "solution": {
+    "problem_id": "oeis-a380317",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250808",
+    "points": 36,
+    "contributors": null,
+    "created_at": "2026-12-11T06:42:11.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a380317.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∃ a, IsA380317 a"
+    },
+    {
+      "id": "oeis-a380317.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ a, IsA380317 a → a 0 = 1 ∧ ∀ i, a (i + 1) ≤ a i + 1"
+    },
+    {
+      "id": "oeis-a380317.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ a, IsA380317 a → ∀ M : ℕ, ∃ i, M < a i"
+    },
+    {
+      "id": "oeis-a380317.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 18,
+      "statement_preview": "∀ seq : ℕ → ℕ, IsA380317 seq →\n  (∃ cap : ℕ, ∀ index, seq index ≤ cap) → ∀ floor : ℕ, ∃ index, floor ≤ index ∧ seq index = 1"
+    },
+    {
+      "id": "oeis-a380317.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 18,
+      "statement_preview": "∀ (seq : ℕ → ℕ) (cap : ℕ), IsA380317 seq →\n  (∀ index, seq index ≤ cap) → (∀ index, seq index = cap → seq (index+1) ≠ cap) →\n  ∃ width : ℕ, ∀ left right : ℕ,\n    (∀ offset ≤ width, seq (left+offset) = seq (right+offset)) → seq (left+width) "
+    }
+  ],
+  "enriched_utc": "2026-12-11T06:51:28Z"
+}

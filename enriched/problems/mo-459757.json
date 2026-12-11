@@ -1,0 +1,36 @@
+{
+  "id": "mo-459757",
+  "title": "A function whose derivatives belong to $BMO(\\mathbb{R}^n)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/459757",
+  "module": "OMAStatements.S_mo_459757",
+  "file": "statements/mo-459757.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459757.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading the paper \"Bounded Mean Oscillation and Sobolev Spaces\" by Robert\ns. Strichartz, Indiana University Mathematics Journal , 1980, Vol. 29, pp.\n539-558. In this paper he defines the space $I_{\\alpha}(BMO)$ as the image of\n$BMO(\\mathbb{R}^{n})$ under the Riesz potential\n$$\nI_{\\alpha}f=\\mathcal{F}^{-1}(|\\xi|^{-\\alpha}\\mathcal{F}(f)),\n$$\nthe Riesz potential being defined on tempered distributions modulo polynomials\nof degree $\\leq\\alpha$. For $\\alpha=1$ he states that $f\\in I_{1}(BMO)$ if and\nonly if $\\frac{\\partial f}{\\partial x_{i}}\\in BMO(\\mathbb{R}^{n})$ for every\n$i=1,\\ldots,n$.\n\nIn Theorem 3.3 he proves that $f\\in I_{1}(BMO)$ if and only if $f$ is of\ntemperate growth and\n$$\n\\sup_{Q_{s}}\\left( \\frac{1}{|Q_{s}|}\\int_{Q_{s}}\\int_{|y|\\leq s}\n\\frac{|f(x+y)-2f(x)+f(x+y)|^{2}}{|x-y|^{n+2}}dydx\\right) ^{1/2}<\\infty.\n$$\nIn the proof he does not show that if $f\\in I_{1}(BMO)$, then $f$ is of\ntemperate growth, which I assume means that $f$ is bounded in absolute value\nby a polynomial. I don't see an easy way to prove this. Am I missing something trivial?",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n → ∀ f : Space n → ℂ, LocallyIntegrable f volume →\n      (∀ i : Fin n, ∃ g : Space n → ℂ, BMO g ∧ IsWeakPartial f g i) →\n      DefinesTemperedDistribution f",
+  "solution": {
+    "problem_id": "mo-459757",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250852",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T06:45:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:52:15Z"
+}
