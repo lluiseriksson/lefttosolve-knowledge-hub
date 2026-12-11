@@ -1,0 +1,37 @@
+{
+  "id": "mo-470320",
+  "title": "Animated rings and $\\mathbb E_{\\infty}$-rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/470320",
+  "module": "OMAStatements.S_mo_470320",
+  "file": "statements/mo-470320.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470320.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a discrete commutative ring. The Proposistion 25.1.2.4 in Lurie's Spectral Algebraic Geometry says that the natural functor from the $\\infty$-category of animated $R$-algebras to the $\\infty$-category of connective $\\mathbb E_{\\infty}$-algebras over $R$ admits left and right adjoints. I am wondering if both adjoints are identity on discrete objects?",
+  "lean": "theorem main :\n    part1_general_adjunction_analysis ∧\n    part2_left_adjoint_not_identity_witness ∧\n    part3_equivalence_implies_both_identity",
+  "solution": {
+    "problem_id": "mo-470320",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249025",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T02:57:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:27:05Z"
+}

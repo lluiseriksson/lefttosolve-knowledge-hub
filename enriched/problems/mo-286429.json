@@ -1,0 +1,37 @@
+{
+  "id": "mo-286429",
+  "title": "Existence of right adjoint for a certain functor from rings to bimodules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/286429",
+  "module": "OMAStatements.S_mo_286429",
+  "file": "statements/mo-286429.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-286429.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fix a (possibly noncommutative) ring R and consider the category $Rings_R$ of rings $S$ with a map $S \\to R$. There is a extension of scalars functor to R-bimodules $Rings_R \\to R-Mod-R$ which sends $S \\mapsto R\\otimes_S R$.\n\nThis functor turns out to preserve colimits. Does it have a right adjoint?\n\nMore specifically, I am interested in showing that its derived version $S \\mapsto R \\otimes^L_S R$ preserves homotopy colimits, where $S$ and $R$ are now dg categories. Does this functor have a derived right adjoint?",
+  "lean": "theorem main : ¬ (∀ R : RingCat.{0}, hasRightAdjoint R)",
+  "solution": {
+    "problem_id": "mo-286429",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252799",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T10:14:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:26:51Z"
+}

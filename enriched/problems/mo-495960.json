@@ -1,0 +1,36 @@
+{
+  "id": "mo-495960",
+  "title": "Conditions on the unit and coünit of a geometric morphism",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/495960",
+  "module": "OMAStatements.S_mo_495960",
+  "file": "statements/mo-495960.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495960.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f = (f^* \\dashv f_*) \\colon \\mathscr{F} \\to \\mathscr{E}$ be a geometric morphism between topoi. Call $\\eta \\colon 1_{\\mathscr{E}} \\to f_* f^*$ the unit and $\\varepsilon \\colon f^* f_* \\to 1_{\\mathscr{F}}$ the coünit of the adjunction.\n\nWe easily find the following equivalences and definitions in the literature:\n\n• $\\eta$ is monic iff $f^*$ is faithful iff (by definition:) $f$ is a surjection [Elephant, A.4.2.6]\n\n• $\\eta$ is iso iff $f^*$ is full and faithful iff (by definition:) $f$ is connected [Elephant, after C.1.5.7]\n(John Longley's thesis, Realizability Toposes and Language Semantics (1995), definition 2.5.8, calls this a “geometric retraction”, but this doesn't appear to be an ideal terminology.)\n\n• $\\varepsilon$ is monic iff $f$ factors as a hyperconnected geometric morphism followed by an inclusion [Elephant, A.4.6.10]\n\n• $\\varepsilon$ is iso iff $f_*$ is full and faithful iff (by definition:) $f$ is an inclusion [Elephant, A.4.2.9]\n\n• $\\eta$ and $\\varepsilon$ are both monic iff the natural map $f_*\\Omega_{\\mathscr{F}} \\to \\Omega_{\\mathscr{E}}$ is iso iff (by definition:) $f$ is hyperconnected [Elephant, A.4.6.6]\n\n• $\\eta$ and $\\varepsilon$ are both iso, of course, …",
+  "lean": "theorem main :\n    (∀ (E F : Type 1) [Category.{0, 1} E] [Category.{0, 1} F] [Balanced E] [Balanced F]\n      (fStar : E ⥤ F) (fLower : F ⥤ E) (adj : fStar ⊣ fLower),\n      ((∀ Y, Epi (adj.counit.app Y)) ↔ fLower.Faithful) ∧\n      ((∀ X, Mono (adj.unit.app X)) ↔ fStar.Faithful) ∧\n      ((∀ X, Epi (adj.unit.app X)) → IsIdempotentAdj adj) ∧\n      ((∀ Y, Mono (adj.counit.app Y)) → IsIdempotentAdj adj) ∧\n      (∀ sη sε, SatisfiesStatus adj.unit sη → SatisfiesStatus adj.counit sε →\n        Allowed sη sε)) ∧\n    (∀ sη sε : NatStatus,\n      Allowed sη sε ↔\n        ∃ (C D : Type) (_ : SmallCategory C) (_ : SmallCategory D)\n          (fStar : (C ⥤ Type) ⥤ (D ⥤ Type)) (fLower : (D ⥤ Type) ⥤ (C ⥤ Type))\n          (adj : fStar ⊣ fLower),\n          PreservesFiniteLimits fStar ∧\n          SatisfiesStatus adj.unit sη ∧\n          SatisfiesStatus adj.counit sε)",
+  "solution": {
+    "problem_id": "mo-495960",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252792",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T10:14:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:26:58Z"
+}

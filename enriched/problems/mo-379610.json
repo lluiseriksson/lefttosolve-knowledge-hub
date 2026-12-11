@@ -1,0 +1,36 @@
+{
+  "id": "mo-379610",
+  "title": "Yoneda product on Ext",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/379610",
+  "module": "OMAStatements.S_mo_379610",
+  "file": "statements/mo-379610.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379610.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a closed manifold and consider the constant sheaf $\\mathbb{R}_M$. I have heard that the Yoneda product on $\\operatorname{Ext}(\\mathbb{R}_M, \\mathbb{R}_M)= H^*(M; \\mathbb{R})$ coincides with the usual cup product of cohomology. How does one prove this? More generally, I would like to show that the differential graded algebra $\\operatorname{RHom}(\\mathbb{R}_M, \\mathbb{R}_M)$ coincides with the algebra of differential forms on $M$.\n\nIs this easy to show? If not, what is a good reference? I guess that a natural thing to try is just to resolve $\\mathbb{R}_M$ by de Rham cochains, but this didn't seem to work for me.",
+  "lean": "theorem main :\n    -- Part 1: Strict DGA morphism `Φ : Γ(A) → End*(A)` and cochain retraction `ev_1`\n    (∀ (K : CRing) (C : SmallCat) (A : PShDGA K C),\n      (HomEq (leftMulMap A A.unit) (idHomCochain A.cpx)) ∧\n      (∀ (p q : Nat) (a : GlobalSec (A.cpx.obj p)) (b : GlobalSec (A.cpx.obj q)),\n        HomEq (leftMulMap A (dgaCup A a b)) (homComp (leftMulMap A a) (leftMulMap A b))) ∧\n      (∀ (p : Nat) (a : GlobalSec (A.cpx.obj p)),\n        HomEq (homDiff (leftMulMap A a)) (leftMulMap A (globalDiff A.cpx p a))) ∧\n      (∀ (p : Nat) (f : HomCochain A.cpx A.cpx p) (U : C.Obj),\n        (evalAtOne A A.cpx (homDiff f)).val U = (globalDiff A.cpx p (evalAtOne A A.cpx f)).val U) ∧\n      (∀ (p : Nat) (a : GlobalSec (A.cpx.obj p)) (U : C.Obj),\n        (evalAtOne A A.cpx (leftMulMap A a)).val U = a.val U)) ∧\n    -- Part 2: Strict DGA quasi-isomorphism `Φ_I : Γ(A) → End*(I)` for `A`-dg-module resolutions\n    (∀ (K : CRing) (C : SmallCat) (A : PShDGA K C) (I : PShDGMod A) (q : PShDGModMap A I),\n      (HomEq (leftMulModMap I A.unit) (idHomCochain I.cpx)) ∧\n      (∀ (p q' : Nat) (a : GlobalSec (A.cpx.obj p)) (b : GlobalSec (A.cpx.obj q')),\n        HomEq (leftMulModMap I (dgaCup A a b)) (homComp (leftMulModMap I a) (leftMulModMap I b))) ∧\n      (∀ (p : Nat) (a : GlobalSec (A.cpx.obj p)),\n        HomEq (homDiff (leftMulModMap I a)) (leftMulModMap I (globalDiff A.cpx p a))) ∧\n      (∀ (p : Nat) (a : GlobalSec (A.cpx.obj p)) (U : C.Obj),\n        (evalAtQOne q.chain (leftMulModMap I a)).val U = (globalMap q.chain p a).val U) ∧\n      (IsGlobalQis q.chain → IsEvalQOneQis q.chain →\n        (∀ (p : Nat) (a : GlobalSec (A.cpx.obj p)),\n          IsGlobalCocycle A.cpx a → IsHomCocycle (leftMulModMap I a)) ∧\n        (∀ (p : Nat) (a a' : GlobalSec (A.cpx.obj p)),\n          GlobalCohom A.cpx a a' → HomCohom (leftMulModMap I a) (leftMulModMap I a')) ∧\n        (∀ (p : Nat) (a : GlobalSec (A.cpx.obj p)),\n          IsGlobalCocycle A.cpx a → IsHomCoboundary (leftMulModMap I a) → IsGlobalCoboundary A.cpx a) ∧\n        (∀ (p : Nat) (g : HomCochain I.cpx I.cpx p),\n          IsHomCocycle g → ∃ a : GlobalSec (A.cpx.obj p),\n            IsGlobalCocycle A.cpx a ∧ HomCohom (leftMulModMap I a) g))) ∧\n    -- Part 3: General injective-resolution zig-zag (Yoneda product = cup product)\n    (∀ (K : CRing) (C : SmallCat) (A : PShDGA K C) (I : PShComplex K C) (q : PShChainMap A.cpx I),\n      IsGlobalQis q → IsPreCompQis q → IsEvalQis A I →\n      (∀ (p : Nat) (a : GlobalSec (A.cpx.obj p)),\n        IsGlobalCocycle A.cpx a →\n        ∃ g : HomCochain I I p, IsHomCocycle g ∧ HomCohom (preComp q g) (postComp q (leftMulMap A a))) ∧\n      (∀ (p : Nat) (a : GlobalSec (A.cpx.obj p)) (g g' : HomCochain I I p),\n        IsHomCocycle g → IsHomCocycle g' →\n        HomCohom (preComp q g) (postComp q (leftMulMap A a)) →\n        HomCohom (preComp q g') (postComp q (leftMulMap A a)) →\n        HomCohom g g') ∧\n      (∀ (p : Nat) (g : HomCochain I I p),\n        IsHomCocycle g →\n        ∃ a : GlobalSec (A.cpx.obj p), IsGl",
+  "solution": {
+    "problem_id": "mo-379610",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248903",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T02:54:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:27:13Z"
+}

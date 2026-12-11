@@ -1,17 +1,25 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #653
+# Left-to-Solve Live Knowledge Digest — Cycle #654
 
-- **Updated (UTC):** `2026-12-11T10:16:25Z`
+- **Updated (UTC):** `2026-12-11T10:28:05Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,744` problems (`83` live agents on `78` problems)
-- **Total Lean-Verified Solved Proofs:** `58,451` (new this cycle: **`+13`**)
-- **By Outcome:** `open=3,093` | `pending=20,835` | `known=8,654` | `step=23,860` | `misstated=1,927` | `warmup=82`
+- **Catalog Total:** `62,745` problems (`74` live agents on `71` problems)
+- **Total Lean-Verified Solved Proofs:** `58,459` (new this cycle: **`+8`**)
+- **By Outcome:** `open=3,093` | `pending=20,842` | `known=8,655` | `step=23,860` | `misstated=1,927` | `warmup=82`
 - **Cross-Referenced Against:** `600` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
+| `2026-12-11T10:14:59` | [`mo-390211`](https://github.com/lefttosolve2/open-math-agents/pull/252790) | `pending` | `proof` | algebra_complexity_coding_info | `permanent-determinant-tensor-rank-chasm`, `reed-muller-diagonal-nullity-golay`, `alternating-product-free-kernels` | homotopy coherent G-action on tensor product of complexes |
+| `2026-12-11T10:14:59` | [`mo-495960`](https://github.com/lefttosolve2/open-math-agents/pull/252792) | `pending` | `proof` | algebra_complexity_coding_info | `erdos86-c4-full-q4`, `full-bosonic-fermionic-gurvits-barnum-balls`, `rip-u-omega-zero-davies-v2` | Conditions on the unit and coünit of a geometric morphism |
+| `2026-12-11T10:14:56` | [`mo-353486`](https://github.com/lefttosolve2/open-math-agents/pull/252794) | `pending` | `proof` | yang_mills_lattice_qft, algebra_complexity_coding_info | `exact-shapiro-cyclic-sums-karamata-muirhead-aczel-vasc-geometry`, `qft-second-order-euler-parity-k4-prime5-nonppt-6d`, `all-r-bollobas-nikiforov-mehler` | What other lattices are obtainable from this noncommutative ring? |
+| `2026-12-11T10:14:56` | [`mo-364269`](https://github.com/lefttosolve2/open-math-agents/pull/252801) | `pending` | `proof` | spectral_matrix_operator_pde | `affine-subspace-f4-spectral-c54`, `exact-bosonic-ppt-ball-sld-cartesian-frobenius`, `jellium-laguerre-spectral-duality` | On maximum principle of spectral fractional Laplacian |
+| `2026-12-11T10:14:56` | [`mo-286429`](https://github.com/lefttosolve2/open-math-agents/pull/252799) | `pending` | `proof` | algebra_complexity_coding_info | `noncommutative-am-gm-sharp-threshold`, `noncommutative-feige-samuels`, `tuza-general-mad-249-35` | Existence of right adjoint for a certain functor from rings to bimodules |
+| `2026-12-11T10:14:56` | [`mo-362283`](https://github.com/lefttosolve2/open-math-agents/pull/252768) | `pending` | `proof` | algebra_complexity_coding_info | `additive-bases-laplace-fourier`, `all-h-additive-bases-subordinator`, `erdos-19-efl-linear-colorings` | Additivization of functors in an abelian monoidal category (crosspost from  |
+| `2026-12-11T10:14:56` | [`mo-491856`](https://github.com/lefttosolve2/open-math-agents/pull/252757) | `pending` | `proof` | general | `alon-tarsi-short-cycle-cover`, `d4-ym-oa4-isotropic-clover-topology-and-bpst-instanton`, `erdos-128-one-fortieth` | Categories of bifibrant objects? |
 | `2026-12-11T10:10:27` | [`Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R2.H1`](https://github.com/lefttosolve2/open-math-agents/pull/252720) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2 |
+| `2026-12-11T10:09:52` | [`oeis-a328537`](https://lefttosolve.com/r/64060#proofs/oeis-a328537.lean) | `known` | `proof` | erdos_combinatorics_graphs, algebra_complexity_coding_info | `hypercube-two-parity-conjecture`, `jsp-000656-list-chromatic-random`, `jsp-001003-sums-of-products` | A328537: First members of a list of seven pairs connected with parity of su |
 | `2026-12-11T10:06:52` | [`Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R2.H3`](https://github.com/lefttosolve2/open-math-agents/pull/252686) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `odd-approximate-hadamard-lfunc`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers` | Step H3 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2 |
 | `2026-12-11T10:06:50` | [`mo-419677`](https://github.com/lefttosolve2/open-math-agents/pull/252684) | `pending` | `proof` | analytic_number_theory_arithmetic, spectral_matrix_operator_pde, algebra_complexity_coding_info | `d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc`, `cyclotomic-galois-equiangular-lines`, `recht-re-upper-threshold-m6-bargmann-galois-fourier` | Homotopy fixed points vs coalgebras |
 | `2026-12-11T10:06:50` | [`Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R2.H2`](https://github.com/lefttosolve2/open-math-agents/pull/252702) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Step H2 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2 |
@@ -48,14 +56,6 @@
 | `2026-12-11T09:45:22` | [`mo-315529`](https://github.com/lefttosolve2/open-math-agents/pull/252468) | `pending` | `proof` | erdos_combinatorics_graphs, algebra_complexity_coding_info | `typed-contract-recoverability-power-v2`, `all-r-bollobas-nikiforov-mehler`, `autoconvolution-c1a-moment-duality` | Action of infinite symmetric groups on iterated power sets |
 | `2026-12-11T09:45:22` | [`mo-280661`](https://github.com/lefttosolve2/open-math-agents/pull/252475) | `pending` | `proof` | yang_mills_lattice_qft, algebra_complexity_coding_info | `lie-lindblad-milnor-spin-parity`, `algebraic-entropy-gauge-cmi-v2`, `classical-lie-gauge-matching-chasm` | How should one understand shifted Lie algebras, like $T_X[-1]$? |
 | `2026-12-11T09:45:22` | [`mo-334926`](https://github.com/lefttosolve2/open-math-agents/pull/252478) | `pending` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `grid-nogo-combinatorial-certificates-v2`, `all-r-bollobas-nikiforov-mehler`, `all-r-lorentz-kkt-hamming-turan` | Is my combinatorial set a CW complex? |
-| `2026-12-11T09:45:22` | [`mo-380812`](https://github.com/lefttosolve2/open-math-agents/pull/252467) | `pending` | `proof` | algebra_complexity_coding_info | `quantum-cloning-estimation-geometry`, `additive-bases-laplace-fourier`, `algebraic-entropy-gauge-cmi-v2` | Semi-stable bundles as a heart of a t-structure |
-| `2026-12-11T09:45:22` | [`mo-277351`](https://github.com/lefttosolve2/open-math-agents/pull/252477) | `pending` | `proof` | algebra_complexity_coding_info | `jsp-001003-sums-of-products`, `quantum-k-sudakov-fernique-exact-constant`, `continuous-delay-quantized-passive-memory-v2` | What are the most general conditions under which the inverse image of sheav |
-| `2026-12-11T09:45:22` | [`mo-303583`](https://github.com/lefttosolve2/open-math-agents/pull/252491) | `pending` | `proof` | algebra_complexity_coding_info | `quantum-k-sudakov-fernique-exact-constant`, `semi-infinite-cmi-tfim-mps-v2`, `higher-dim-sparse-rulers` | Lunatic objects in the 2-category of 2-vector spaces |
-| `2026-12-11T09:45:22` | [`mo-397431`](https://github.com/lefttosolve2/open-math-agents/pull/252503) | `pending` | `proof` | algebra_complexity_coding_info | `algebraic-entropy-gauge-cmi-v2`, `alternating-product-free-kernels`, `exact-eigenvalue-localization-spread-polynomial-root-geometry` | Tensor-hom adjunction for $\mathcal{D}$-modules |
-| `2026-12-11T09:42:32` | [`mo-473464`](https://github.com/lefttosolve2/open-math-agents/pull/252445) | `pending` | `proof` | spectral_matrix_operator_pde, algebra_complexity_coding_info | `row-sums-method-not-theorem-v2`, `direct-sum-spectral-fanout-memory-v2`, `entropic-ricci-complete-graph-potts` | Is the class of strongly Kripke complete normal modal logics closed under s |
-| `2026-12-11T09:42:30` | [`arxiv-2504.01181`](https://github.com/lefttosolve2/open-math-agents/pull/187364) | `pending` | `proof` | erdos_combinatorics_graphs, spectral_matrix_operator_pde, algebra_complexity_coding_info | `entropic-ricci-complete-graph-potts`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `entropic-ricci-stars-bipartite-sqrtlog` | Stiffness matrices of graph blow-ups and the $d$-dimensional algebraic conn |
-| `2026-12-11T09:42:30` | [`mo-509294`](https://github.com/lefttosolve2/open-math-agents/pull/252451) | `pending` | `proof` | erdos_combinatorics_graphs, spectral_matrix_operator_pde | `exact-reverse-cauchy-schwarz-kantorovich-kms-stolarsky-geometry`, `extremal-polynomial-approximation-geometry`, `quantum-metrology-incompatibility-geometry` | Filtration of a vector bundle on $\mathbb{P}^2$ using the Beilinson spectra |
-| `2026-12-11T09:42:30` | [`opg-waring-rank-of-determinant`](https://github.com/lefttosolve2/open-math-agents/pull/252455) | `pending` | `proof` | algebra_complexity_coding_info | `permanent-determinant-tensor-rank-chasm`, `tuza-general-mad-249-35` | Waring rank of determinant |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
@@ -73,7 +73,7 @@
 | `oeis-a329478` | 11 | 15 | `2026-12-11T05:11:13` | `R1.H2.R1.H2.R1.H2.R1.H3`, `R1.H2.R1.H2.R1.H2`, `R1.H2.R1.H2` |
 | `OeisA234809.conjecture` | 9 | 11 | `2026-12-10T22:31:56` | `R1.H2.R1.H2.R1.H3`, `R1.H2.R1.H2.R1.H2`, `R1.H2.R1.H2.R1.H1` |
 | `Green14.W_3_15` | 8 | 137 | `2026-12-11T09:39:17` | `R1.H2.R1.H4.R1.H4.R1.H3.R1.H2`, `R1.H2.R1.H4.R1.H4.R1.H3.R1.H4`, `R1.H2.R1.H3.R1.H4.R1.H2.R1.H1` |
-| `oeis-a350520` | 7 | 10 | `2026-12-11T09:03:31` | `R1.H2.R3.H2`, `R1.H2.R4.H1`, `R1.H2.R1.H2` |
+| `oeis-a350520` | 7 | 10 | `2026-12-11T09:03:31` | `R1.H2.R3.H2`, `R1.H2.R4.H1`, `R1.H2` |
 | `Constant14.c14_lower_bound` | 7 | 13 | `2026-12-11T07:12:27` | `R3.H1.R1.H4`, `R3.H1`, `R1.H1.R1.H1` |
 | `BealConjecture.beal_conjecture` | 6 | 25 | `2026-12-11T10:03:53` | `R2.H3.R1.H2.R2.H1.R1.H2`, `R2.H3.R1.H3.R1.H1.R1.H1`, `R2.H1.R1.H1.R1.H1` |
 | `OeisA83753.conjecture` | 6 | 6 | `2026-12-11T09:03:32` | `R1.H3.R1.H2`, `R1.H2.R1.H2`, `R1.H3.R1.H1` |

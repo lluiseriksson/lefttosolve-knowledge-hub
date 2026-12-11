@@ -1,0 +1,36 @@
+{
+  "id": "mo-325496",
+  "title": "Skorokhod representation for weak convergence of exchangeable arrays",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/325496",
+  "module": "OMAStatements.S_mo_325496",
+  "file": "statements/mo-325496.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325496.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X_e)=(X_e)_{e\\in \\mathbb{N}^{(k)}}$ be a $k$-dimensional exchangeable real random array (see this note for the definition), where $k\\in \\{1,2,\\ldots \\}$ is fixed and $\\mathbb{N}^{(k)}$ denotes subsets of $\\mathbb{N}$ of size $k$. Suppose $(X_{e,n})=(X_{e,n})_{e\\in \\mathbb{N}^{(k)}}$, $n=1,2,\\ldots$ is a sequence of $k$-dimensional exchangeable array and as $n\\rightarrow\\infty$,\n\\begin{equation}\\ \n(X_{e,n})\\Rightarrow (X_e),\n\\end{equation} \nwhere $\\Rightarrow$ denotes convergence of finite-dimensional distributions. According to Skorokhod Representation, there exist $(X_{e,n}^*)\\overset{d}{=}(X_{e,n})$ and $(X_e^*)\\overset{d}{=}(X_e)$, so that $(X_{e,n}^*)\\rightarrow (X_e^*)$ a.s..\n\nQuestion: is it possible to strengthen the conclusion of Skorokhod Representation to ensure that $(X_{e,n}^*,X_e^*)_{e\\in \\mathbb{N}^{(k)}}$ is an exchangeable array?\n\nThis seems true for $k=1$, where $(X_e)_{e\\in \\mathbb{N}}$ reduces to an exchangeable sequence.\n\nProof for $k=1$ case: \n By de Finetti's Theorem, Theorem 3.2 of \"Kallenberg (2005) Probabilistic Symmetries and Invariance Principles\" and Skorokhod Representation, one has $(X_{e,n})\\overset{d}{=}(X_{e,n}^*):=(F_n(U_e))$ and …",
+  "lean": "theorem main :\n    ∀ (k : ℕ) (_hk : 0 < k) (μ : ℕ → Measure (Edge k → ℝ))\n      (ν : Measure (Edge k → ℝ)),\n      (∀ n, IsProbabilityMeasure (μ n) ∧ Exchangeable (μ n)) →\n      IsProbabilityMeasure ν → Exchangeable ν → FiniteDimensionalConvergence μ ν →\n      ∃ ρ : Measure ((ℕ → Edge k → ℝ) × (Edge k → ℝ)),\n        IsProbabilityMeasure ρ ∧ Measure.map Prod.snd ρ = ν ∧\n        (∀ n, Measure.map (fun w => w.1 n) ρ = μ n ∧\n          Exchangeable (Measure.map (fun w e => (w.1 n e, w.2 e)) ρ)) ∧\n        ∀ᵐ w ∂ρ, ∀ e, Tendsto (fun n => w.1 n e) atTop (𝓝 (w.2 e))",
+  "solution": {
+    "problem_id": "mo-325496",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248884",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T02:50:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:27:27Z"
+}

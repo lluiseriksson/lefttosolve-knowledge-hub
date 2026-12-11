@@ -1,0 +1,37 @@
+{
+  "id": "mo-390211",
+  "title": "homotopy coherent G-action on tensor product of complexes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/390211",
+  "module": "OMAStatements.S_mo_390211",
+  "file": "statements/mo-390211.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-390211.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a discrete group and $k$ a field. Suppose $C_1$ and $C_2$ are complexes over $k$ with homotopy coherent actions of $G$ in the sense of Cordier (I've been reading https://arxiv.org/pdf/1801.07404.pdf as a reference). $C_1\\otimes_k C_2$ should inherit a homotopy coherent $G$ action which induces the diagonal $G$-action on $$ H_*(C_1 \\otimes_k C_2) \\cong H_*(C_1)\\otimes_k H_*(C_2). $$\n\nHow do I explicitly construct this homotopy coherent $G$-action on $C_1 \\otimes_k C_2$? I'm interested in some explicit universal formulas (or a method for generating such formulas) in terms of the $G$-actions on $C_1,C_2.$ It is elementary to see how to do this \"by hand\" at the level of \"2-simplices\" (i.e. right down a homotopy between the composition of diagonal actions of $g,h$ and the diagonal action of $gh$). I could probably do something similar for \"3-simplices,\" but I feel like this should be standard for people who know more homotopical algebra.",
+  "lean": "theorem main :\n    ∀ (k G : Type) [CommRing k] [Group G]\n      (C₁ C₂ : NonNegChainComplex k)\n      (h₁ : HomotopyCoherentAction k G C₁)\n      (h₂ : HomotopyCoherentAction k G C₂),\n    ∃ H : HomotopyCoherentAction k G (tensorComplex C₁ C₂),\n      (∀ g : Fin 1 → G,\n        H.act 0 g = tensorEndMap (h₁.act 0 g) (h₂.act 0 g)) ∧\n      (∀ g : Fin 2 → G,\n        H.act 1 g =\n          addEnd\n            (castEnd (by omega : 1 + (0 + 0) = 1)\n              (tensorEndMap (h₁.act 1 g)\n                (compEnd (h₂.act 0 (leftTuple 0 g)) (h₂.act 0 (rightTuple 0 g)))))\n            (castEnd (by omega : 0 + 1 = 1)\n              (tensorEndMap (h₁.act 0 (mergeTuple 0 g)) (h₂.act 1 g)))) ∧\n      (IsNormalizedHCA h₁ → IsNormalizedHCA h₂ → IsNormalizedHCA H) ∧\n      (∀ (g : G) (p q : Nat),\n        (inducedHomology (H.act 0 (fun _ => g)) (H.act_zero_chainMap _) (p + q)).comp\n          (kunnethMap C₁ C₂ p q) =\n        (kunnethMap C₁ C₂ p q).comp\n          (TensorProduct.map\n            (inducedHomology (h₁.act 0 (fun _ => g)) (h₁.act_zero_chainMap _) p)\n            (inducedHomology (h₂.act 0 (fun _ => g)) (h₂.act_zero_chainMap _) q))) ∧\n      (∀ (g₁ g₂ : G) (m : Nat),\n        inducedHomology (H.act 0 (fun _ => g₁ * g₂)) (H.act_zero_chainMap _) m =\n          (inducedHomology (H.act 0 (fun _ => g₁)) (H.act_zero_chainMap _) m).comp\n            (inducedHomology (H.act 0 (fun _ => g₂)) (H.act_zero_chainMap _) m))",
+  "solution": {
+    "problem_id": "mo-390211",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252790",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T10:14:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:26:46Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-379389",
+  "title": "Twisted cochain as a model for universal cover",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/379389",
+  "module": "OMAStatements.S_mo_379389",
+  "file": "statements/mo-379389.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379389.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a pointed connected cw-complex and $C_{\\ast}(X)$ the singular chain complex associated to $X$.\nLet denote $G=\\pi_{1}(X)$ and $\\tilde{X}$ the universal covering space for $X$.\nAs far as I understand there is a twist $\\tau: C_{\\ast}(X)\\rightarrow \\mathbb{Z}G[1]$ i.e. a chain map (of degree $-1$) from $C_{\\ast}(X)$ to $\\mathbb{Z}G$ verifying the Maurer–Cartan equation such that the twisted chain complex $C_{\\ast}(X)\\otimes_{\\tau}\\mathbb{Z}G$ is quasi-isomorphic to $C_{\\ast}(\\tilde{X})$. I was wondering if there is a concrete description of the twist $\\tau$? Moreover can we construct it in a natural (functorial) way?",
+  "lean": "theorem main :\n    AlexanderWhitneyAndMaurerCartanTheorem.{u, v} ∧\n    UniversalCoverTwistedModelTheorem.{u, v} ∧\n    FunctorialityTheorem.{u} ∧\n    ConcreteTwistedWitnesses",
+  "solution": {
+    "problem_id": "mo-379389",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248908",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T02:50:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:27:21Z"
+}

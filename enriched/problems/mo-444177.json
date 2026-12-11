@@ -1,0 +1,37 @@
+{
+  "id": "mo-444177",
+  "title": "Efficient way to calculate Smith Normal Form of large integer matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/444177",
+  "module": "OMAStatements.S_mo_444177",
+  "file": "statements/mo-444177.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444177.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am interested in calculating the Smith Normal Form for Laplacian matrices of hypercube graphs. Using the elementary divisors method from SAGE, I was able calculate up to the 11-cube (which has a $2^{11} \\times 2^{11}$ Laplacian), but anything more than that is taking too long and giving me a PARI error. Is there a better way to calculate SNF for large integer matrices? I would at least like to calculate up to a $2^{13} \\times 2^{13}$ matrix.",
+  "lean": "theorem main :\n    (∀ n : ℕ,\n      (∃ e : Vertex (n + 1) ≃ Vertex n ⊕ Vertex n,\n        ∀ s t, laplacian (n + 1) s t = splitLaplacian n (e s) (e t)) ∧\n      (∃ U V : Matrix (Vertex n ⊕ Vertex n) (Vertex n ⊕ Vertex n) ℤ,\n        IsUnit U.det ∧ IsUnit V.det ∧ U * splitLaplacian n * V = compressed n)) ∧\n    (∀ n : ℕ, ∃ P : Matrix (Vertex n) (Vertex n) ℤ,\n      IsUnit P.det ∧\n        P * (laplacian n * (laplacian n + 2 • (1 : Matrix (Vertex n) (Vertex n) ℤ))) =\n        (2 • sparseRemainder n) * P) ∧\n    (∀ n : ℕ, ∃ d : Fin (2 ^ n) → ℤ, SmithDiagonal (laplacian n) d ∧\n      (Finset.univ.filter fun i => d i = 0).card = 1 ∧\n      ∀ p k : ℕ, p.Prime → p ≠ 2 → multiplicity d p k = oddMultiplicity n p k) ∧\n    (∃ d : Fin (2 ^ 13) → ℤ, SmithDiagonal (laplacian 13) d ∧\n      (Finset.univ.filter fun i => d i = 0).card = 1 ∧\n      (∀ k : ℕ, multiplicity d 2 k = twoMultiplicities13.getD k 0) ∧\n      ∀ p k : ℕ, p.Prime → p ≠ 2 → multiplicity d p k = oddMultiplicity 13 p k)",
+  "solution": {
+    "problem_id": "mo-444177",
+    "handle": "mrcoven94",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248799",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T02:33:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:27:35Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-362283",
+  "title": "Additivization of functors in an abelian monoidal category (crosspost from MSE)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/362283",
+  "module": "OMAStatements.S_mo_362283",
+  "file": "statements/mo-362283.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362283.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I posted a question a week ago on math.stackexchange. As is sometimes the case, I got no answers. Considering that the question is about a research article, I hope that it might be relevant for MathOverflow.\n\nHere is the original question:\n\nI'm having trouble with the proof of Lemma 2.9 in \"Cohomology of Monoids in Monoidal Categories\" by Baues, Jibladze, and Tonks, and I was wondering if someone could clarify a detail. I'll try to summarize the context of the lemma.\n\nContext\n\nLet $(\\Bbb A,\\circ,I)$ be an monoidal category where $\\Bbb A$ is abelian: in particular, $\\circ$ is not necessarily additive in both arguments. Suppose that $\\circ$ is left distributive, i.e. the natural transformation\n$$(X_1\\circ Y)\\oplus(X_2\\circ Y)\\rightarrow (X_1\\oplus X_2)\\circ Y$$\nis an isomorphism. For example, $\\Bbb A$ could be the category of linear operads (this is a motivating example of the article). Given an endofunctor $F$ of $\\Bbb A$, we define its cross-effect\n$$F(A|B):=\\ker(F(A\\oplus B)\\rightarrow F(A)\\oplus F(B)).$$\nThe additivization of $F$ is then the functor $F^\\text{add}$ defined by\n$$F^\\text{add}(A):=\\text{coker}\\left(F(A|A)\\rightarrow F(A\\oplus A)\\xrightarrow{F(+)}F(A)\\right).$$\nThe …",
+  "lean": "theorem main :\n    ∀ (C : PreAbelianCat),\n    (∀ (F : EndoFunctor C), IsReduced F →\n      ∃ (Fadd : EndoFunctor C) (q : NatTrans F Fadd),\n        (∀ A : C.Obj, IsCoker C (additivizationRel F A) (q.app A)) ∧\n        IsUniversalAdditivization F Fadd q) ∧\n    (∀ (G1 G2 G1a G2a : EndoFunctor C)\n       (q1 : NatTrans G1 G1a) (q2 : NatTrans G2 G2a),\n      IsReduced G1 → IsReduced G2 → PreservesReflCoequalizers G1 →\n      (∀ A : C.Obj, IsCoker C (additivizationRel G1 A) (q1.app A)) →\n      (∀ A : C.Obj, IsCoker C (additivizationRel G2 A) (q2.app A)) →\n      IsAdditive G1a → IsAdditive G2a →\n      IsUniversalAdditivization (EndoFunctor.comp G1 G2) (EndoFunctor.comp G1a G2a)\n        (NatTrans.comp (NatTrans.whiskerRight q1 G2a) (NatTrans.whiskerLeft G1 q2))) ∧\n    (∀ (G : EndoFunctor C), PreservesCokernels G → IsReduced G ∧ IsAdditive G) ∧\n    (∀ (F : EndoFunctor C),\n      IsZeroObj C (crossEffectObj F C.zeroObj C.zeroObj) ∧\n      IsIso C (C.cokerMap (additivizationRel F C.zeroObj)) ∧\n      ∃ (Fbar : EndoFunctor C) (p : NatTrans F Fbar),\n        IsReduced Fbar ∧\n        ∀ A : C.Obj,\n          IsCoker C (F.map (C.zero (X := C.zeroObj) (Y := A))) (p.app A) ∧\n          IsIso C (prodLift C (F.map (C.zero (X := A) (Y := C.zeroObj))) (p.app A)))",
+  "solution": {
+    "problem_id": "mo-362283",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252768",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T10:14:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:27:00Z"
+}

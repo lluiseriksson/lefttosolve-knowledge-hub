@@ -1,0 +1,36 @@
+{
+  "id": "mo-374958",
+  "title": "What is the relationship between free bicompletion and the Isbell envelope?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/374958",
+  "module": "OMAStatements.S_mo_374958",
+  "file": "statements/mo-374958.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374958.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a small category $\\mathbb C$, we can form the free cocompletion $\\mathbf y : \\mathbb C \\to \\mathcal P(\\mathbb C)$ and the free completion $\\mathbf y^\\circ : \\mathbb C \\to \\mathcal P^\\circ(\\mathbb C)$. These constructions factor through two others:\n\n• The free bicompletion $\\mathbf b : \\mathbb C \\to \\mathcal B(\\mathbb C)$.\n\n• The Isbell envelope $\\mathbf i :\\mathbb C \\to \\mathcal I(\\mathbb C)$.\n\nBoth constructions have universal properties: the former freely adds limits and colimits; whilst the latter freely constructs a cylinder factorisation system.\n\nHowever, it is not clear to me exactly how the two relate. May one construction be expressed in terms of the other (e.g. is there a factorisation of free bicompletion through the Isbell envelope)? If not, is there some other relationship?",
+  "lean": "theorem main :\n    -- Part 1: Isbell adjunction O -| Spec and fully faithful adjoint embeddings\n    -- P(C) -> Env(C) <- P^op(C) factoring yoneda and coyoneda through isbellEmbed\n    (∀ C : SmallCat,\n      ∃ (O : LFunctor (PshCat C) (CopshOpCat C))\n        (Spec : LFunctor (CopshOpCat C) (PshCat C))\n        (L : LFunctor (PshCat C) (EnvCat C))\n        (R : LFunctor (CopshOpCat C) (EnvCat C)),\n        Nonempty (Adjunction O Spec) ∧\n        Nonempty (Adjunction L (envForgetPsh C)) ∧\n        Nonempty (Adjunction (envForgetCopsh C) R) ∧\n        IsFullyFaithfulL L ∧\n        IsFullyFaithfulL R ∧\n        IsFullyFaithfulS (isbellEmbed C) ∧\n        Nonempty (SNatIso (SFunctor.postcomp L (yoneda C)) (isbellEmbed C)) ∧\n        Nonempty (SNatIso (SFunctor.postcomp R (coyoneda C)) (isbellEmbed C))) ∧\n    -- Part 2: Env(C) is bicomplete and carries the canonical orthogonal cylinder\n    -- factorization system (E_cyl, M_cyl) where E_cyl has iso presheaf component\n    -- and M_cyl has iso copresheaf component\n    (∀ C : SmallCat,\n      IsBicomplete (EnvCat C) ∧\n      IsOrthFactSys (C := EnvCat C)\n        (fun f => IsIso (C := PshCat C) f.toPsh)\n        (fun f => IsIso (C := CopshOpCat C) f.toCopsh)) ∧\n    -- Part 3: Canonical comparison functor Phi : B(C) -> Env(C) from any free\n    -- bicompletion (B, b) of C, preserving all small limits and colimits and\n    -- unique up to natural isomorphism\n    (∀ (C : SmallCat) (B : LargeCat) (b : SFunctor C B),\n      IsFreeBicompletion C B b ->\n      (∃ Phi : LFunctor B (EnvCat C),\n        PreservesSmallLimits Phi ∧\n        PreservesSmallColimits Phi ∧\n        Nonempty (SNatIso (SFunctor.postcomp Phi b) (isbellEmbed C))) ∧\n      (∀ (Phi1 Phi2 : LFunctor B (EnvCat C)),\n        PreservesSmallLimits Phi1 -> PreservesSmallColimits Phi1 ->\n        Nonempty (SNatIso (SFunctor.postcomp Phi1 b) (isbellEmbed C)) ->\n        PreservesSmallLimits Phi2 -> PreservesSmallColimits Phi2 ->\n        Nonempty (SNatIso (SFunctor.postcomp Phi2 b) (isbellEmbed C)) ->\n        Nonempty (LNatIso Phi1 Phi2))) ∧\n    -- Part 4: Negative resolution of factorization/equivalence on C = 1:\n    -- (a) Set is bicomplete;\n    -- (b) in Env(1), i(*) + 1_Env ~= 1_Env + 1_Env and i(*) x 0_Env ~= 0_Env x 0_Env;\n    -- (c) no functor Env(1) -> Set preserving terminal objects and binary coproducts\n    --     maps i(*) to Empty;\n    -- (d) consequently, for any free bicompletion (B, b) of 1, b does not factor\n    --     through i via any functor preserving terminal objects and binary coproducts,\n    --     and no comparison functor Phi : B -> Env(1) with Phi o b ~= i is an equivalence.\n    (IsBicomplete setCat ∧\n     (∃ (T I S1 S2 P1 P2 : (EnvCat unitCat).Obj)\n        (inl1 : (EnvCat unitCat).Hom ((isbellEmbed unitCat).obj ()) S1)\n        (inr1 : (EnvCat unitCat).Hom T S1)\n        (inl2 inr2 : (EnvCat unitCat).Hom T S2)\n        (fst1 : (EnvCat unitCat).Hom P1 ((isbellEmbed unitCat).obj ()))\n        (snd1 : (EnvCat unitCat).Hom P1 I)\n        (fst2 snd2 : (EnvCat uni",
+  "solution": {
+    "problem_id": "mo-374958",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248905",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T02:50:16.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:27:32Z"
+}

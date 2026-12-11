@@ -1,0 +1,36 @@
+{
+  "id": "mo-434525",
+  "title": "Reconstruct a variety from the category of locally free sheaves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/434525",
+  "module": "OMAStatements.S_mo_434525",
+  "file": "statements/mo-434525.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-434525.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We know that the category of the (quasi-)coherent sheaves on a smooth projective variety $X$ determine the variety (aka. Gabriel–Rosenberg reconstruction theorem) and the derived category of coherent sheaves on a smooth projective variety $X$ with $\\omega_X$ ample or anti-ample determine the variety (aka. Bondal–Orlov reconstruction theorem).\n\nDo we have any known results about whether the category of algebraic vector bundles (or locally free sheaves) $\\mathbf{Vect}_a(X)$ can determine a variety?\n$$\\mathbf{Vect}_a(X)\\cong \\mathbf{Vect}_a(Y)\\implies X\\cong Y$$\nDoes it work when the equivalence is between categories, $k$-linear categories or a $k$-linear tensor categories?\n\nEdit: refer to Martin Brandenburg in the comment, the affine case is algebraic and one can show it by corresponding results in algebra.",
+  "lean": "theorem main :\n    (∀ (k : CommRingS) (R : CommAlgS k),\n      Function.Bijective (centerCanonFn R.toCommRingS)) ∧\n    (∀ (k : CommRingS) (A B : CommAlgS k),\n      Nonempty (KLinEquiv A B) → Nonempty (AlgIsoS A B)) ∧\n    (∀ (k : CommRingS) (A B : CommAlgS k),\n      Nonempty (KLinTensorEquiv A B) → Nonempty (AlgIsoS A B)) ∧\n    (∀ (A B : CommRingS),\n      Nonempty (CatEquiv A B) → Nonempty (MulMonoidIsoS A B)) ∧\n    (∃ (k : CommRingS) (A B : CommAlgS k),\n      k.one ≠ k.zero ∧\n      (∀ a b : k.R, k.mul a b = k.zero → a = k.zero ∨ b = k.zero) ∧\n      Nonempty (AddCatEquiv A.toCommRingS B.toCommRingS) ∧\n      IsEmpty (AlgIsoS A B)) ∧\n    (IsCatEpi intRing mulTwoHom ∧ ¬ Function.Surjective mulTwoHom.fn) ∧\n    (∃ (R : CommRingS) (P : FgProjMod R),\n      R.one ≠ R.zero ∧\n      (∃ x y : P.mod.M, x ≠ y) ∧\n      (∀ n : Nat, IsEmpty (RModIsoS P.mod (freeFgProj R n).mod)))",
+  "solution": {
+    "problem_id": "mo-434525",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248990",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T02:57:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:27:03Z"
+}

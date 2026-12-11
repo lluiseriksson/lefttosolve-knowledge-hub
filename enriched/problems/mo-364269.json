@@ -1,0 +1,36 @@
+{
+  "id": "mo-364269",
+  "title": "On maximum principle of spectral fractional Laplacian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/364269",
+  "module": "OMAStatements.S_mo_364269",
+  "file": "statements/mo-364269.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364269.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $(-\\Delta)^s u=g \\geq 0$ in $\\Omega$ and $u=0$ in $ \\partial \\Omega.$ Also suppose $u$ is $C^{2}$ non-negative and $(-\\Delta)^s u=0$ in $\\Omega \\setminus B$ and $u\\leq a$ on $\\partial B $ where $B\\subset \\Omega$ is a unit ball and $a$ is a positive constant. Is it true that $u\\leq a$ in $\\Omega \\setminus B$ where $s\\in (0,1)$ and $\\Omega$ is a smooth bounded domain.",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (Ω : Set (Point d)) (c : Point d), 0 < d →\n      IsOpen Ω → Bornology.IsBounded Ω → Metric.closedBall c 1 ⊆ Ω →\n      let μ := volume.restrict Ω\n      ∀ (φ : ℕ → Point d → ℝ) (eigenvalue : ℕ → ℝ)\n        (b : HilbertBasis ℕ ℝ (Lp ℝ 2 μ)) (hφ : ∀ j, MemLp (φ j) 2 μ),\n        (∀ j, (hφ j).toLp (φ j) = b j) →\n        (∀ j, 0 < eigenvalue j ∧ ContinuousOn (φ j) (closure Ω) ∧ ContDiffOn ℝ 2 (φ j) Ω ∧\n          (∀ x ∈ frontier Ω, φ j x = 0) ∧\n          ∀ x ∈ Ω, -InnerProductSpace.laplacianWithin (φ j) Ω x = eigenvalue j * φ j x) →\n        ∀ (s a : ℝ) (u g : Point d → ℝ), 0 < s → s < 1 → 0 < a →\n          ContDiffOn ℝ 2 u Ω → ContinuousOn u (closure Ω) →\n          MemLp u 2 μ → MemLp g 2 μ →\n          (∀ x ∈ Ω, 0 ≤ u x) → (∀ x ∈ frontier Ω, u x = 0) →\n          (∀ x ∈ Ω, 0 ≤ g x) → (∀ x ∈ Ω \\ Metric.ball c 1, g x = 0) →\n          (∀ j, (∫ x, g x * φ j x ∂μ) =\n            Real.rpow (eigenvalue j) s * (∫ x, u x * φ j x ∂μ)) →\n          (∀ x ∈ Metric.sphere c 1, u x ≤ a) →\n          ∀ x ∈ Ω \\ Metric.ball c 1, u x ≤ a",
+  "solution": {
+    "problem_id": "mo-364269",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252801",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T10:14:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:26:43Z"
+}

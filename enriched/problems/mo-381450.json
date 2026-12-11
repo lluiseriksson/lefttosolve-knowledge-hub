@@ -1,0 +1,37 @@
+{
+  "id": "mo-381450",
+  "title": "Picard group of $(SL(n)\\times SL(m))$-orbits",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/381450",
+  "module": "OMAStatements.S_mo_381450",
+  "file": "statements/mo-381450.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-381450.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb{P}^N$ be the projective space of $n\\times m$ matrices with complex entries modulo scalar. Consider the $(SL(n)\\times SL(m))$-action on $\\mathbb{P}^N$ given by $((A,B),Z)\\mapsto AZB^{T}$. Now, consider the matrix\n$$\nJ_k = \\left(\n\\begin{array}{cc}\nI_{k} & 0 \\\\ \n0 & 0\n\\end{array} \n\\right)\n$$\nand let $X_k\\subset\\mathbb{P}^N$ be the orbit of $J_k$. I would like to ask if anyone knows how to compute the Picard group of $X_k$.\n\nThank you very much.",
+  "lean": "theorem main :\n    ∀ (k r s : Nat) (hk : 1 ≤ k),\n      -- Part 1: Exact block characterization, determinant relations, and surjectivity onto D_{k,r,s}(R)\n      (∀ (R : Type) [CommRing R],\n        (∀ (g : Matrix (Fin k ⊕ Fin r) (Fin k ⊕ Fin r) R)\n           (g' : Matrix (Fin k ⊕ Fin s) (Fin k ⊕ Fin s) R) (lam : Rˣ),\n          (g * JBlock R k r s * g'.transpose = (lam : R) • JBlock R k r s) ↔\n          (g.toBlocks₂₁ = 0 ∧ g'.toBlocks₂₁ = 0 ∧\n           g.toBlocks₁₁ * g'.toBlocks₁₁.transpose = (lam : R) • (1 : Matrix (Fin k) (Fin k) R))) ∧\n        (∀ h : StabH R k r s,\n          h.g.toBlocks₁₁.det * h.g.toBlocks₂₂.det = 1 ∧\n          h.g'.toBlocks₁₁.det * h.g'.toBlocks₂₂.det = 1 ∧\n          h.g.toBlocks₁₁.det * h.g'.toBlocks₁₁.det = (h.lam : R) ^ k ∧\n          (r = 0 → h.g.toBlocks₂₂.det = 1 ∧ h.g.toBlocks₁₁.det = 1) ∧\n          (s = 0 → h.g'.toBlocks₂₂.det = 1 ∧ h.g'.toBlocks₁₁.det = 1) ∧\n          (r = 0 → s = 0 → (h.lam : R) ^ k = 1)) ∧\n        (∀ uA uA' lam uD uD' : Rˣ,\n          uA * uD = 1 → uA' * uD' = 1 → uA * uA' = lam ^ k →\n          (r = 0 → uD = 1) → (s = 0 → uD' = 1) →\n          ∃ h : StabH R k r s,\n            h.lam = lam ∧\n            h.g.toBlocks₁₁.det = (uA : R) ∧ h.g'.toBlocks₁₁.det = (uA' : R) ∧\n            h.g.toBlocks₂₂.det = (uD : R) ∧ h.g'.toBlocks₂₂.det = (uD' : R))) ∧\n      -- Part 2: Universal relations and exact 4-case classification of X(H_{k,r,s}) ~= Pic(X_k)\n      (∃ (charAdd : CharGroup k r s → CharGroup k r s → CharGroup k r s)\n         (charSmul : Int → CharGroup k r s → CharGroup k r s),\n        (∀ w₁ w₂, charAdd (chiOf w₁) (chiOf w₂) = chiOf (cwAdd w₁ w₂)) ∧\n        (∀ m w, charSmul m (chiOf w) = chiOf (cwSmul m w)) ∧\n        (charAdd chiDA chiDD = chiZero) ∧\n        (charAdd chiDA' chiDD' = chiZero) ∧\n        (charAdd chiDA chiDA' = charSmul (k : Int) chiLam) ∧\n        -- Case 1: n > k and m > k (r > 0 and s > 0) => Z oplus Z\n        (0 < r → 0 < s →\n          ∃ e : CharGroup k r s ≃ Int × Int,\n            (∀ x y, e (charAdd x y) = ((e x).1 + (e y).1, (e x).2 + (e y).2)) ∧\n            e chiDA = (1, 0) ∧ e chiLam = (0, 1)) ∧\n        -- Case 2: n = k and m > k (r = 0 and s > 0) => Z\n        (r = 0 → 0 < s →\n          chiDD (k := k) (r := r) (s := s) = chiZero ∧\n          chiDA (k := k) (r := r) (s := s) = chiZero ∧\n          ∃ e : CharGroup k r s ≃ Int,\n            (∀ x y, e (charAdd x y) = e x + e y) ∧\n            e chiLam = 1) ∧\n        -- Case 3: n > k and m = k (r > 0 and s = 0) => Z\n        (0 < r → s = 0 →\n          chiDD' (k := k) (r := r) (s := s) = chiZero ∧\n          chiDA' (k := k) (r := r) (s := s) = chiZero ∧\n          ∃ e : CharGroup k r s ≃ Int,\n            (∀ x y, e (charAdd x y) = e x + e y) ∧\n            e chiLam = 1) ∧\n        -- Case 4: n = k and m = k (r = 0 and s = 0) => Z / k Z\n        (r = 0 → s = 0 →\n          chiDD (k := k) (r := r) (s := s) = chiZero ∧\n          chiDD' (k := k) (r := r) (s := s) = chiZero ∧\n          chiDA (k := k) (r := r) (s := s) = chiZero ∧\n          chiDA' (k := k) (r",
+  "solution": {
+    "problem_id": "mo-381450",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248901",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T02:54:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:27:10Z"
+}

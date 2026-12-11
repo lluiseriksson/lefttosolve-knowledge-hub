@@ -1,0 +1,37 @@
+{
+  "id": "mo-491856",
+  "title": "Categories of bifibrant objects?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/491856",
+  "module": "OMAStatements.S_mo_491856",
+  "file": "statements/mo-491856.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-491856.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The notion of a category of fibrant objects\n\nhttps://ncatlab.org/nlab/show/category+of+fibrant+objects\n\naxiomatizes the properties of the full subcategory $C^{fib}$ of a model category $C$ on fibrant objects. (There is probably a symmetric version for the category of cofibrant objects.) Question: Is there a similar construction which formalizes the properties of the full subcategory of bifibrant objects if a model category?\n\nHere is what it seems reasonable to expect as an answer. Let $C$ be a category with weak equivalences\n\nhttps://ncatlab.org/nlab/show/category+with+weak+equivalences\n\nplus some extra properties which make it behave like the category of bifibrant objects of a model category. Then one uses these extra properties to define left or right homotopy of maps (or both) and proves that the localization $C[W^{-1}]$ of $C$ in the weak equivalences is obtained by taking $C$ and quotienting the mapping sets by the left (or right) homotopy.\n\nHere are some examples I would like the definition to cover. First, the obvious ones come from genuine model categories. Second, let $C$ be the category of $A_\\infty$-algebras (say over a field of characteristic 0) and (not necessarily …",
+  "lean": "theorem main :\n    (∀ (M : ModelCategory),\n      IsBifibrantCat (bifibrantSubcat M)\n        (fun f => M.W f) (fun f => M.Cof f) (fun f => M.Fib f)) ∧\n    (∀ (C : Cat) (W Cof Fib : ∀ {X Y : C.Obj}, C.Hom X Y → Prop),\n      IsBifibrantCat C W Cof Fib →\n      (∀ (X Y : C.Obj),\n        Equivalence (@LeftHomotopy C W Cof Fib X Y) ∧\n        Equivalence (@RightHomotopy C W Cof Fib X Y) ∧\n        ∀ (f g : C.Hom X Y),\n          LeftHomotopy C W Cof Fib f g ↔ RightHomotopy C W Cof Fib f g) ∧\n      (∃ (S : QuotientCatStruct C W Cof Fib),\n        (∀ {X Y : C.Obj} (f : C.Hom X Y),\n          W f ↔ IsIso S.toCat (S.quotientFunctor.map f)) ∧\n        IsLocalization C W S.toCat S.quotientFunctor))",
+  "solution": {
+    "problem_id": "mo-491856",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252757",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T10:14:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:27:43Z"
+}

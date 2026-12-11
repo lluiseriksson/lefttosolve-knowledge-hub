@@ -1,0 +1,36 @@
+{
+  "id": "mo-400656",
+  "title": "A finiteness condition for Grothendieck categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/400656",
+  "module": "OMAStatements.S_mo_400656",
+  "file": "statements/mo-400656.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-400656.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{E}$ be a locally finitely generated Grothendieck category. Let us say that an object $X$ of $\\mathcal{E}$ is finitely cogenerated if every set of subojects of $X$ whose intersection is zero has a finite subset whose intersection is zero (this finiteness property is standard, but I do not know whether its name is fixed).\n\nLet us consider the following condition on $\\mathcal{E}$:\n\n(C) Every object of $\\mathcal{E}$ which is both finitely generated and finitely cogenerated is finite (that is, of finite length).\n\n(It is trivially equivalent to the fact that the injective hulls of simple objects of $\\mathcal{E}$ are locally finite.)\n\nHas this property been yet studied? Are there nice equivalent characterisations of (C) under suitable further assumptions on $\\mathcal{E}$? I am indeed interested with locally finitely presented Grothendieck categories and espacially categories of abelian presheaves on a small additive category. Even if $\\mathcal{E}$ is the category of left $R$-modules, I know very few things about (C), except obvious situations (for example, $R$ left artinian, of $R$ commutative and noetherian, implies (C)).",
+  "lean": "theorem main :\n    part1_general_theory ∧ part2_positive_witnesses ∧ part3_counterexample",
+  "solution": {
+    "problem_id": "mo-400656",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248919",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T02:50:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:27:16Z"
+}
