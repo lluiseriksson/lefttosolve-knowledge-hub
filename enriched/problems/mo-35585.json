@@ -1,0 +1,36 @@
+{
+  "id": "mo-35585",
+  "title": "A question about totally disconnected point sets.",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/35585",
+  "module": "OMAStatements.S_mo_35585",
+  "file": "statements/mo-35585.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-35585.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let H be an infinite dimensional and separable Hilbert space. Let C be a closed and\nconnected subset of H containing more than one point. Can C ever be the countable union\nof closed and totally disconnected subsets of H?",
+  "lean": "theorem main :\n    ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n      [TopologicalSpace.SeparableSpace H],\n      ¬ FiniteDimensional ℝ H →\n      ∃ C : Set H,\n        IsClosed C ∧\n        IsConnected C ∧\n        C.Nontrivial ∧\n        ∃ F : ℕ → Set H,\n          (∀ n, IsClosed (F n) ∧ IsTotallyDisconnected (F n)) ∧\n          C = ⋃ n, F n",
+  "solution": {
+    "problem_id": "mo-35585",
+    "handle": "dynamicwebpaige",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256251",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-11T23:08:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:16:27Z"
+}

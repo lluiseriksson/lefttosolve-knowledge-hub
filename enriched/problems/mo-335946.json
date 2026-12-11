@@ -1,0 +1,36 @@
+{
+  "id": "mo-335946",
+  "title": "Finding a cover of the Hilbert functor, that corresponds to a cover of the Grassmannian",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/335946",
+  "module": "OMAStatements.S_mo_335946",
+  "file": "statements/mo-335946.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-335946.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathrm{Grass}_{k+1,n+1}:\\mathrm{Sch}^{\\circ}\\rightarrow\\mathrm{Set}$ be the Grassmann functor, which maps a scheme $S$ to the set:\n\n$$\\left\\{\\mathscr{U}\\subseteq\\mathscr{O}_S^{n+1}:\\,\\,\\mathscr{O}_S^{n+1}/\\mathscr{U} \\text{ is locally free of rank }n-k\\right\\}$$\n\nWe have a cover of $\\mathrm{Grass}_{k+1,n+1}$ by open subfunctors $\\mathrm{Grass}_{k+1,n+1}^{I}$, where $I\\subseteq\\{1,...,n+1\\}$ ranges over all subsets with $n-k$ elements and $\\mathrm{Grass}_{k+1,n+1}^{I}$ is defined as \n\n$$\\mathrm{Grass}_{k+1,n+1}^{I}(S)=\\left\\{\\mathscr{U}\\in\\mathrm{Grass}_{k+1,n+1}(S):\\,\\, \\mathscr{U}\\oplus\\mathscr{O}_S^{I}=\\mathscr{O}_S^{n+1}\\right\\}$$\n\nLet $P=\\binom{m+k}{k}\\in\\mathbb{Q}[m]$ and $h_P:\\mathrm{Sch}^{\\circ}\\rightarrow\\mathrm{Set}$ the Hilbert functor, that associates to any scheme $S$ the set of closed subschemes $Z\\subseteq S\\times \\mathbb{P}_{\\mathbb{Z}}^n$, such that $Z$ is flat over $S$ and all fibers $Z_s$ over $S$ have Hilbert Polynomial $P$.\n\nIs there are cover of $h_P$ by open subfunctors $h_P^{I}$, such that $\\mathrm{Grass}_{k+1,n+1}^{I}\\cong h_P^{I}$ ?. Since $\\mathrm{Grass}_{k+1,n+1}\\cong h_P$ , there has to be such a cover, but I am not really able to find one.\n\nFor …",
+  "lean": "theorem main : ∀ (n k : ℕ) (G H : PSh.{u}) (e : G ≅ H)\n    (A : {I : Finset (Fin (n+1)) // I.card = n-k} → Chart G), OpenCover A →\n    ∃ B : {I : Finset (Fin (n+1)) // I.card = n-k} → Chart H,\n      OpenCover B ∧ (∀ i S z, (B i).mem S z ↔ (A i).mem S (e.inv.app (op S) z)) ∧\n      ∀ i, ∃ a : (A i).functor ≅ (B i).functor, ∀ S x, (a.hom.app S x).val = e.hom.app S x.val",
+  "solution": {
+    "problem_id": "mo-335946",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256273",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T23:00:32.722827+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:16:00Z"
+}

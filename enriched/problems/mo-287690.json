@@ -1,0 +1,36 @@
+{
+  "id": "mo-287690",
+  "title": "Optimizing input of an unknown function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/287690",
+  "module": "OMAStatements.S_mo_287690",
+  "file": "statements/mo-287690.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287690.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a machine which takes the input $x_{in}$. In this machine the variable $x_{in}$ is converted to $y_{in}$ with the function $f(x)$, $f(x_{in})=y_{in}$. $f(x)$ is a known function, but not very easy to evaluate. \n\nSecondly the machine is externally measured. This gives a measurement $x_{out}$. Assuming the measurement device has no errors, then there is phenomenon that converts $y_{in}$ to $x_{out}$ by a function, which we call $g(y)$. Since we don't know this phenomenon, $g(y)$ is unknown.\n\nThe machine works correct when for every $x_{in} > 0$, $x_{in}$ and $x_{out}$ are close together. To accomplish this, it is possible to set two parameters into the machine. Let's call those parameters $a$ and $b$. These paremeters are used in the following way: we take $y_{in}$ and set $y_{new} = a\\times y_{in} + b$.\n\nSince we do not know the function $g(y)$, we do not know what effect those parameters have on the measured output $x_{out}$. So in fact the problem here is about minimizing the following:\n\n$||x_{in} - x_{out}|| = ||x_{in} - g(a\\times y_{in} + b)||$\n\nover $a$ and $b$, with the unknown function $g(y)$. \n\nAt the moment those parameters are set by using trial and error, …",
+  "lean": "theorem main :\n    ∀ ε : ℝ, 0 ≤ ε →\n    ¬ ∃ step : List (ℝ × ℝ) → (ℝ × ℝ) ⊕ ℝ,\n      ∀ g : ℝ → ℝ, ∃ p : ℝ × ℝ, Returns step g [] p ∧\n        ∀ a b C : ℝ, ErrorBound g a b C → ErrorBound g p.1 p.2 (C + ε)",
+  "solution": {
+    "problem_id": "mo-287690",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256309",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T23:00:33.293431+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:16:15Z"
+}

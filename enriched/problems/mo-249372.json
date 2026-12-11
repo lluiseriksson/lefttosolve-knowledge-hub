@@ -1,0 +1,37 @@
+{
+  "id": "mo-249372",
+  "title": "Birational map from even to odd degree curve. What is the image of one of infinity points?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/249372",
+  "module": "OMAStatements.S_mo_249372",
+  "file": "statements/mo-249372.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249372.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have a curve $C_1$ determined by $C_1: y^2 = (x+a)(f_{2g+1} x^{2g+1} + \\dots + f_0)$. It has even degree polynomial of $x$ on the right side. I want to consider its image under birational map $X = 1/(x + a),\\ Y = y/(x+a)^{g+1}$. It should be the curve $C_2: Y^2 = h_{2g+1} X^{2g+1} + \\dots + h_0$ which has odd degree polynomial on the right side.\n\nIt is easy to calculate image of arbitrary point of $C_1$ except one of infinity points.\n\nHow can I calculate image of $P_{\\infty_1}$ and $P_{\\infty_2}$ (points at infinity) under that birational map? Is it possible to do using weighted projective model?",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] (g : ℕ) (a : K) (f : Fin (2*g+2) → K),\n    f (Fin.last (2*g+1)) ≠ 0 →\n    let P : K → K → K := fun s t =>\n      ∑ i : Fin (2*g+2), f i * s^i.val * t^(2*g+1-i.val)\n    let C₁ : K → K → K → Prop := fun s t w => w^2 = (s+a*t)*P s t\n    let C₂ : K → K → K → Prop := fun S T W => W^2 = T*P (T-a*S) S\n    (∀ s t w, C₁ s t w ↔ C₂ t (s+a*t) w) ∧\n    (∀ S T W, C₂ S T W ↔ C₁ (T-a*S) S W) ∧\n    (∀ x y, C₁ x 1 y → x+a ≠ 0 → C₂ (1/(x+a)) 1 (y/(x+a)^(g+1))) ∧\n    (∀ u v, C₁ 1 u v → 1+a*u ≠ 0 → C₂ (u/(1+a*u)) 1 (v/(1+a*u)^(g+1))) ∧\n    (∀ r : K, r^2 = f (Fin.last (2*g+1)) →\n      C₁ 1 0 r ∧ C₁ 1 0 (-r) ∧\n      C₂ (0/(1+a*0)) 1 (r/(1+a*0)^(g+1)) ∧\n      (0/(1+a*0) : K) = 0 ∧ r/(1+a*0)^(g+1) = r ∧ C₂ 0 1 r ∧ C₂ 0 1 (-r))",
+  "solution": {
+    "problem_id": "mo-249372",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256272",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T23:00:30.168839+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:16:08Z"
+}

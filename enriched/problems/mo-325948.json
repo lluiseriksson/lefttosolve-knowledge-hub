@@ -1,0 +1,36 @@
+{
+  "id": "mo-325948",
+  "title": "Formula for difference between curvature operators?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/325948",
+  "module": "OMAStatements.S_mo_325948",
+  "file": "statements/mo-325948.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325948.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a re-editing of a prerviously posted question:\n\nLet $(M,g)$ be a Riemannian manifold. Let $C:TM\\to TM$ be symmetric positive definite. Define the metric\n$$\n(X,Y)_C = (X,CY)_g.\n$$\nDenote by $\\nabla^g$ and $\\nabla^C$ the Levi-Civita connections of $g$ and $C$ and by $d^{\\nabla^g}$ and $d^{\\nabla^C}$ the corresponding exterior covariant derivatives. Denote by $R^g$ and $R^C$ the corresponding curvature operators (i.e., the $(2,2)$-tensors which are two forms with values in $\\wedge^2TM$).\n\nWe denote by $K_g(TM)$ and $K_C(TM)$ the bundles of algebraic curvatures with respect to $g$ and $C$, i.e., the sub-bundles of $End(\\wedge^2TM)$ of tensors satisfying an algebraic Bianchi identity (which depends on the metric).\n\nI am looking for a \"simple\" relation between the curvature operators $R^g$ and $R^C$. \n\nThe first observation is that those two tensors do not satisfy the same symmetries: one is a section of $K_g(TM)$ and the other is a section of $K_C(TM)$. However, $(C^{-1})^*R^C$ is a section of $K_g(TM)$. Moreover (unless I am wrong), both $R^g$ and $(C^{-1})^*R^C$ satisfy the same differential Bianchi identity,\n$$\nd^{\\nabla^g} R^g = d^{\\nabla^g} (C^{-1})^*R^C = 0.\n$$\n\nThus, the …",
+  "lean": "theorem main :\n    ∀ {S V : Type} [CommRing S] [AddCommGroup V]\n      (g : V →+ V →+ S) (C : V →+ V)\n      (δ : V → S → S) (br : V → V → V) (D E : V →+ V →+ V),\n      (∀ x y, g x y = g y x) →\n      (∀ x y, g (C x) y = g x (C y)) →\n      (∀ x y, D x y - D y x = br x y) →\n      (∀ x y, E x y - E y x = br x y) →\n      (∀ x y z, δ x (g y z) = g (D x y) z + g y (D x z)) →\n      (∀ x y z, δ x (g y (C z)) = g (E x y) (C z) + g y (C (E x z))) →\n      let A := E - D\n      (∀ x y z, 2 * g (C (A x y)) z =\n        g (endDeriv D C x y) z + g (endDeriv D C y x) z - g (endDeriv D C z x) y) ∧\n      (∀ x y z w, g (curvature E br x y z) (C w) - g (curvature D br x y z) w =\n        g (curvature D br x y z) (C w - w) +\n        g (D x (A y z) - A y (D x z) - A (D x y) z -\n          (D y (A x z) - A x (D y z) - A (D y x) z) +\n          (A x (A y z) - A y (A x z))) (C w))",
+  "solution": {
+    "problem_id": "mo-325948",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256268",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T23:00:33.687008+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:16:06Z"
+}

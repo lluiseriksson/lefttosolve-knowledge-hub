@@ -1,0 +1,37 @@
+{
+  "id": "mo-445329",
+  "title": "What's the purpose of the operator $(\\Delta^{-1}+\\lambda)^{-1}$ in Tomita-Takesaki modular theory?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/445329",
+  "module": "OMAStatements.S_mo_445329",
+  "file": "statements/mo-445329.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-445329.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was reading Tomita-Takesaki modular theory (from all the books, and articles), the goal is to relate a von Neumann algebra $\\mathcal{A}$ with its commutant $\\mathcal{A}'$ on a Hilbert space $\\mathcal{H}$ as 'seen' by a cyclic, and separating vector, say $\\Omega$.\n\nI have so far read all the stuff about the operator\n$$S: A\\Omega\\mapsto A^*\\Omega$$\n\nThen surprisingly for each $A\\in \\mathcal{A}$, and $\\lambda\\in \\mathbb{R}_+$,\n$$(SS^*+\\lambda)^{-1}A\\in \\mathcal{A}'$$\n\nI can follow the logic in the proofs, but this relation is quite surprising, and I was wondering what is the heuristics/intuition behind this relation. This looks like resolvent type thing, but after spending weeks I still can't seem to figure out the motivation/intuition behind this or how someone would have figured it out.",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ (A : H n) (t : ℝ), 0 < t →\n    ∀ R : H n → H n,\n    (∀ X, R (S (S X) + (t : ℂ) • X) = X) →\n    (∀ X, S (S (R X)) + (t : ℂ) • R X = X) →\n    ∀ B X : H n, R (left A (left B X)) = left B (R (left A X))",
+  "solution": {
+    "problem_id": "mo-445329",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256306",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T23:00:30.571838+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:16:03Z"
+}

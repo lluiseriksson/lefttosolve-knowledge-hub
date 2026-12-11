@@ -1,0 +1,36 @@
+{
+  "id": "mo-211495",
+  "title": "What is the importance of convergence of variation of Fourier reconstruction to that of variation of the function?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/211495",
+  "module": "OMAStatements.S_mo_211495",
+  "file": "statements/mo-211495.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-211495.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f$ be a periodic function of bounded variation which jumps at a point $x_0\\in\\mathbb{R}$. Let $S_{N}[f]$ denote the partial Fourier sum of $f$ and let $C_{N}[f]$ denote the Cesaro partial sum. It is known that, given an interval $(a,b)$,(Also assume throughout entire question, that $f$ does not jump at either $a$ or $b$) and if $x_0\\notin(a,b)$, then $\\lim_{N \\to \\infty} V_a^bS_{N}[f] = V_a^b f$.\n\nBut when $x_0\\in (a,b)$, $\\lim_{N \\to \\infty} V_a^bS_{N}[f] = \\infty$, although this is some what different for Cesaro summation where the limit exists but not equal to that of the function $f$. $\\lim_{N \\to \\infty} V_a^b C_{N}[f]$ is finite but not equal to $V_a^b f$.\n\nLet any general mechanism of Fourier reconstruction using a finite number (first $N$) of Fourier coefficients (like what is done by partial sum and Cesaro partial sum) be denoted as $G_N[f]$, we know it is useful if $G_N[f] \\to f$ pointwise as $N\\to \\infty$, Fourier partial sum and Cesaro sum being two examples which obey this. My question is how important it is for a general mechanism $G_N[f]$ to not only converge pointwise to $f$ as $N\\to \\infty$, but also $$\\lim_{N \\to \\infty} V_a^bG_{N}[f] = V_a^bf$$ even when …",
+  "lean": "theorem main :\n    ∀ (f : ℝ → ℝ) (a b x₀ : ℝ),\n    Function.Periodic f 1 → BoundedVariationOn f (Icc (0 : ℝ) 1) →\n    BoundedVariationOn f (Icc a b) → ContinuousAt f a → ContinuousAt f b →\n    x₀ ∈ Ioo a b →\n    (∃ l r : ℝ, l ≠ r ∧ Tendsto f (𝓝[<] x₀) (𝓝 l) ∧ Tendsto f (𝓝[>] x₀) (𝓝 r)) →\n    ∀ (G : (N : ℕ) → (Fin (2 * N + 1) → ℂ) → ℝ → ℝ),\n    (∀ x, Tendsto (fun N => G N (data f N) x) atTop (𝓝 (f x))) →\n    ∃ H : (N : ℕ) → (Fin (2 * N + 1) → ℂ) → ℝ → ℝ,\n      (∀ x, ∀ᶠ N in atTop, ∀ d, H N d x = G N d x) ∧\n      (∀ x, Tendsto (fun N => H N (data f N) x) atTop (𝓝 (f x))) ∧\n      Tendsto (fun N => eVariationOn (H N (data f N)) (Icc a b)) atTop (𝓝 ⊤)",
+  "solution": {
+    "problem_id": "mo-211495",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256315",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T23:00:32.740875+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:15:56Z"
+}

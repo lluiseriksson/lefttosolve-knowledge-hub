@@ -1,0 +1,36 @@
+{
+  "id": "mo-319950",
+  "title": "Conceptual meaning of generalized Kloosterman sums for cuspidal representations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/319950",
+  "module": "OMAStatements.S_mo_319950",
+  "file": "statements/mo-319950.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-319950.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Piatetski-Shapiro, in §13 of his book on complex representations of $GL_2(\\mathbf F_q)$, constructs cuspidal representations out of non-decomposable characters $\\nu: L^\\times \\to \\mathbf C^\\times$ of the unique quadratic extension $L/\\mathbf F_q$. Crucial for this construction is a function\n\n$$j: \\mathbf F_q^\\times \\to \\mathbf C$$\ndefined by\n$$j(u):=\\frac 1 q \\sum_{Nt=u, t \\in L^\\times} \\psi(t+\\overline t)\\nu(t).$$\nHere $N: L^\\times \\to \\mathbf F_q^\\times$ is the norm, and the bar denotes the action of the non-trivial element in the Galois group of the quadratic extension. Other sources refer to such an expression as a generalized Kloosterman sum. \n\nWhat is the conceptual reason behind this definition? Or, more generally, what is a conceptual explanation of such generalized Kloosterman sums? My goal (in posing the question) is to avoid some of the manual verifications of certain formulas in loc. cit. by exhibiting the function $j$ in more structural terms.",
+  "lean": "theorem main : ∀ {K L : Type*} [Field K] [Field L] [Fintype K] [Fintype L]\n  [DecidableEq K] [DecidableEq L] [Algebra K L],\n  Module.finrank K L = 2 → (ψ : AddChar K ℂ) → (ν : Lˣ →* ℂˣ) →\n  (f : Kˣ → ℂ) → (x : Lˣ) →\n    (Fintype.card K : ℂ)⁻¹ * ∑ y : Lˣ, ψ (Algebra.trace K L ((x : L) * y)) *\n      (ν y : ℂ) * f (Units.map (Algebra.norm K) y) =\n    ((ν x : ℂ)⁻¹) * ∑ u : Kˣ, j ψ ν (Units.map (Algebra.norm K) x * u) * f u",
+  "solution": {
+    "problem_id": "mo-319950",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256308",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T23:00:30.309283+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:16:05Z"
+}

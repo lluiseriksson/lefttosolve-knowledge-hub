@@ -1,0 +1,36 @@
+{
+  "id": "mo-327466",
+  "title": "Apart from Tarski's study, is there any other source that has been looking at the parallelism of concepts and theorems?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/327466",
+  "module": "OMAStatements.S_mo_327466",
+  "file": "statements/mo-327466.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-327466.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Alfred Tarski in his next study (Some Methodological Investigations on the definability of concepts, TARSKI, Logic, Semantics, Metamathematics. Papers from 1923 to 1938. Clarendon Press, Oxford, 1956, 296-308.) describes the parallelism between concepts and theorems:\n\n• axiom - primitive concept,\n\n• theorem - defined concept,\n\n• proof and its rules - definition and its rules.\n\nI always thought this was mysterious, and I might have noticed myself.\n\nMy question would be that, apart from Tarski's study, there are other sources, research in this direction. Or what could be the deeper reason for far-reaching parallelism?",
+  "lean": "theorem main :\n    (∀ {A : Type u} (G : Set A) (R : (n : ℕ) → (Fin n → A) → A → Prop)\n      (a : A), Nonempty (ProofTree G R a) ↔\n        ∀ C : Set A, G ⊆ C →\n          (∀ n p b, R n p b → (∀ i, p i ∈ C) → b ∈ C) → a ∈ C) ∧\n    (∀ {A : Type u} (G : Set A) {Op : Type v} {arity : Op → ℕ}\n      (act : (o : Op) → (Fin (arity o) → A) → A) (a : A),\n        (∃ e : DefExpr G Op arity, e.value act = a) ↔\n          Nonempty (ProofTree G (OperationRule act) a))",
+  "solution": {
+    "problem_id": "mo-327466",
+    "handle": "eltociear",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256310",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T23:00:31.012266+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:16:43Z"
+}

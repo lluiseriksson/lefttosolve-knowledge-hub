@@ -1,0 +1,37 @@
+{
+  "id": "mo-355868",
+  "title": "Uniquely describing a polytopal complex by prescribing the local structure around its vertices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/355868",
+  "module": "OMAStatements.S_mo_355868",
+  "file": "statements/mo-355868.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355868.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a $d$-dimensional (abstract) polytopal complex.\nMost of what I say below could be asked in this general setting, but for a start, let's further restrict to simple polytopal spheres, that is, $C$ is homeomorphic to the $d$-sphere, and at each vertex meet exactly $d+1$ facets.\n\nMy goal is to formalize and then prove a certain kind of statement.\nFor a warmup, here are two examples of what I am after:\n\n• Assume that each vertex of $C$ is incident to $d+1$ facets, each one combinatorially equivalent to the $d$-cube. From that I can already deduce that $C$ is combinatorially equivalent to the (boundary of the) $(d+1)$-cube.\n\n• Assume that $d=2$ and each vertex is incident to a 4-gonal cell and two 6-gonal cells. This already suffices to conclude that $C$ is combinatorially equivalent to the (boundary of the) permutahedron.\n\nIn general, I want to prove something like this:\n\n If each vertex of a simple polytopal sphere $C$ looks the same locally (that is, is incident to the same type of facets), then $C$ is already uniquely determined.\n\nSo how to prove this?\n\nIntuitively, this is easy.\nTake, for example, the second example from above (and see the image below): if you try to …",
+  "lean": "theorem main : ∃ P Q : Polygon,\n    twoSegments P ∧ twoSegments Q ∧ ¬ combinatoriallyEquivalent P Q",
+  "solution": {
+    "problem_id": "mo-355868",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256305",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T23:00:31.277545+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:16:19Z"
+}

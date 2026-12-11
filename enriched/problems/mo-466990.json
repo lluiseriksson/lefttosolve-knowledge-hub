@@ -1,0 +1,37 @@
+{
+  "id": "mo-466990",
+  "title": "Continuity of Kernel Mean Embeddings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/466990",
+  "module": "OMAStatements.S_mo_466990",
+  "file": "statements/mo-466990.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466990.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given some kernel $k: X \\times X \\to \\mathbb{R}$ with RKHS $H_k$ we say that $k$ is characteristic on the space of signed Radon measures over $X$, denoted by $\\mathcal{M}(X)$, if the kernel mean embedding (KME) map is injective, i.e. the map\n$$\\mathcal{M}(X) \\ni \\mu \\mapsto \\int_X k(x,\\cdot) \\mu(dx) \\in H_k$$\nis one-to-one. The integral is to be seen in the Pettis sense.\n\nDo we know anything about the continuity of the KME map? The topology usually considered on $\\mathcal{M}(X)$ is the weak-$*$-topology. I have good reasons to believe that if $k(x,\\cdot)$ is continuous and bounded, and $X$ is assumed to be a separable Banach space, then the KME map is continuous wrt the weak-$*$-topology. That said, I find the assumptions on $k$ too restrictive. Do you know anything about the continuity of kernel mean embeddings? Any insights/references are appreciated.",
+  "lean": "theorem main :\n    ∀ (X H : Type) [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X]\n      [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n      (feature : X → H) (B : ℝ), 0 ≤ B → (∀ x, ‖feature x‖ ≤ B) →\n      ∀ (test : H → C₀(X, ℝ)), (∀ h x, test h x = ⟪feature x, h⟫_ℝ) →\n      ∃ mean : StrongDual ℝ C₀(X, ℝ) →L[ℝ] H,\n        (∀ μ h, ⟪mean μ, h⟫_ℝ = μ (test h)) ∧\n        (∀ μ, ‖mean μ‖ ≤ ‖μ‖ * B) ∧\n        Continuous (fun μ : WeakDual ℝ C₀(X, ℝ) =>\n          toWeakSpace ℝ H (mean μ.toStrongDual))",
+  "solution": {
+    "problem_id": "mo-466990",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256275",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T23:00:33.30944+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:16:13Z"
+}

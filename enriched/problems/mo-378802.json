@@ -1,0 +1,37 @@
+{
+  "id": "mo-378802",
+  "title": "Binomial transform of Dirchlet series (2)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/378802",
+  "module": "OMAStatements.S_mo_378802",
+  "file": "statements/mo-378802.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-378802.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Referring to this MO question, i managed to do the following :\n\nWe denote by $J(k+1,z)$ the sum :\n$$J(n+1,z)=\\sum_{k=0}^{n}(-1)^{k}\\binom{n}{k}\\frac{\\theta(k+1)}{(k+1)^{z}}$$\nand by $S(k+1,z)$ the sum :\n$$S(n+1,z)=\\sum_{k=0}^{n}\\frac{\\theta(k+1)}{(k+1)^{z}}$$\nAfter some algebra, we obtain :\n$$J(n+1,z)=\\sum_{k=0}^{n}(-1)^{k}\\binom{n+1}{k+1}S(k+1,z)$$\nThus :\n$$\\Phi(z)=\\sum_{n=0}^{\\infty}a_{n}\\sum_{k=0}^{n}(-1)^{k}\\binom{n+1}{k+1}S(k+1,z)$$\nUsing the notation in the aforementioned question, and a variant of Perron's formula, we have :\n$$S(k+1,z)=\\frac{1}{2\\pi i }\\int_{c-i\\infty}^{c+i\\infty}\\Theta(s+z)\\frac{(k+1+\\delta)^{s}}{s}ds$$\nWhere $\\Re(z)>\\beta-c,\\;\\;\\;\\;c>0,\\;\\;\\;\\;0<\\delta<1$.\n\nIgnoring issues of convergence (not justified), we have :\n$$\\Phi(z)=\\frac{1}{2\\pi i }\\int_{c-i\\infty}^{c+i\\infty}\\Theta(s+z)\\frac{f(s)}{s}ds\\;\\;\\;\\;\\;(A)$$\nWhere we define:\n$$f(s)=\\sum_{n=0}^{\\infty}a_{n}\\sum_{k=0}^{n}(-1)^{k}\\binom{n+1}{k+1}(k+1+\\delta)^{s}$$\nTo take a concrete example, consider the globally convergent series for the Riemann zeta function :\n$$\\zeta(z)-\\frac{1}{z-1}=\\sum_{n=0}^{\\infty}|G_{n+1}|\\sum_{k=0}^{n}(-1)^{k}\\binom{n}{k}(k+1)^{-z}$$\nWhere $G_{n}$ are the Gregory coefficients. …",
+  "lean": "theorem main : ∀ (θ : ℕ → ℂ) (z : ℂ) (n : ℕ),\n    ∑ k ∈ Finset.range (n + 1),\n        (-1 : ℂ) ^ k * (n.choose k : ℂ) * (θ (k + 1) / ((k : ℂ) + 1) ^ z)\n      = ∑ k ∈ Finset.range (n + 1),\n          (-1 : ℂ) ^ k * ((n + 1).choose (k + 1) : ℂ) *\n            ∑ j ∈ Finset.range (k + 1), θ (j + 1) / ((j : ℂ) + 1) ^ z",
+  "solution": {
+    "problem_id": "mo-378802",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256270",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T23:00:31.381428+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:16:39Z"
+}

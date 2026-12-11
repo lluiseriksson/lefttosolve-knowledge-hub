@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2212.05872",
+  "title": "Concentration and non-concentration of eigenfunctions of second-order elliptic operators in layered media",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 28,
+  "points": 57,
+  "ref": "https://arxiv.org/abs/2212.05872",
+  "module": "OMAStatements.S_arxiv_2212_05872",
+  "file": "statements/arxiv-2212.05872.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2212.05872.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "However the validity of such results when c(y) is not of bounded variation (even if it is continuous) remains an open problem.\n\nThis work is concerned with operators of the type A = --c$Δ$ acting in domains $Ω$ := $Ω$ ' x (0, H) $\\subseteq$ R^d x R ^+. The diffusion coefficient c > 0 depends on one coordinate y $\\in$ (0, H) and is bounded but may be discontinuous. This corresponds to the physical model of ''layered media'', appearing in acoustics, elasticity, optical fibers... Dirichlet boundary conditions are assumed. In general, for each $ε$ > 0, the set of eigenfunctions is divided into a disjoint union of three subsets : Fng (non-guided), Fg (guided) and Fres (residual). The residual set shrinks as $ε$ $\\rightarrow$ 0. The customary physical terminology of guided/non-guided is often replaced in the mathematical literature by concentrating/non-concentrating solutions, respectively. For guided waves, the assumption of ''layered media'' enables us to obtain rigorous estimates of their exponential decay away from concentration zones. The case of non-guided waves has attracted less attention in the literature. While it is not so closely connected to physical models, it leads to some very interesting questions concerning oscillatory solutions and their asymptotic properties. Classical asymptotic methods are available for c(y) …",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 0 < d → ∀ Ω : Set (Space d), IsSmoothDomain Ω →\n    ∀ (H : ℝ), 0 < H → ∀ c : ℝ → ℝ, ContinuousOn c (Icc 0 H) →\n      (∀ y ∈ Icc (0 : ℝ) H, 0 < c y) →\n      (∃ y ∈ Icc (0 : ℝ) H, ∃ z ∈ Icc (0 : ℝ) H, c y < c z) →\n      ∀ ε : ℝ, 0 < ε → MinimalAmplitude Ω H c ε",
+  "solution": {
+    "problem_id": "arxiv-2212.05872",
+    "handle": "dynamicwebpaige",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256322",
+    "points": 57,
+    "contributors": null,
+    "created_at": "2026-12-11T23:00:33.548259+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:15:51Z"
+}
