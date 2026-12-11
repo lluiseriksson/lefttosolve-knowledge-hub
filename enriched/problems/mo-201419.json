@@ -1,0 +1,37 @@
+{
+  "id": "mo-201419",
+  "title": "What is the status on questions related to Bhargava's factorial function?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/201419",
+  "module": "OMAStatements.S_mo_201419",
+  "file": "statements/mo-201419.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-201419.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Manjul Bhargava's The Factorial Function and Generalizations he motivates a new type of factorial $n!_S$ using by generalizing a few theorems like:\n\n• For $k, l \\in \\mathbb{Z}$, we have $k! \\times l!$ divides $(k+l)!$.\n\n• For any primitive polynomial $f(x) \\in \\mathbb{Z}[x]$ with $\\deg f = k$ then $\\mathrm{gcd}\\{ f(a): a \\in \\mathbb{Z}\\}$ divides $k!$\n\nIn the process of solving generalizing these two results, he invents a factorial for any set of integers $S \\in \\mathbb{Z}$. For any prime $p$, order the element of $S$ by:\n\n• choose $a_0 \\in S$\n\n• find $a_1$ giving the smallest power of $(a_1 - a_0)$\n\n• find $a_2$ giving the smallest power of $(a_2 - a_0)(a_2 - a_1)$\n\n• ...\n\n• find $a_k$ giving the smallest power of $\\prod_{i< k} (a_k - a_i)$\n\nOne could look for analogues of the gamma function, stirling's approximation, binomial theorem and taylor series expansion of $e$ and indeed, Bhargava mentions these questions towards the end of the paper.\n\nHave any of these questions been answered (partially or otherwise)?",
+  "lean": "theorem main : ∀ k l : ℕ, Nat.factorial k * Nat.factorial l ∣ Nat.factorial (k + l)",
+  "solution": {
+    "problem_id": "mo-201419",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182565#proofs/mo-201419.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T11:57:15.316026+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:16:49Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-407697",
+  "title": "Is there an effective genus theory for indefinite quadratic forms?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/407697",
+  "module": "OMAStatements.S_mo_407697",
+  "file": "statements/mo-407697.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-407697.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For positive definite quadratic forms, there is a way to check if two forms are isomorphic by arithmetic equivalence over $GL_n(Z)$ by computing configurations of vector up to some norm and then checking for equivalence of those vector configurations. Similarly, we can compute the arithmetic automorphism group which is the finite subgroup of $GL_n(Z)$. See AUTO/Isom by Plesken & Souvignier and subsequent developments.\n\nFor the case of signature $(1,n)$ we can build a theory of perfect forms and check for isomorphism. This is very expensive but gives a finite algorithm for testing if two forms of signature $(1,n)$ are equivalent and give an explicit isomorphism. For the automorphism group, the algorithm that computes the perfect forms gives a side product a generating set of the automorphism group of the quadratic form of signature $(1,n)$.\n\nFor the binary quadratic form case $(1,1)$, the theory of Pell's equation provides another approach to the problem.\n\nNow in the general indefinite case, the answer to the question is as I understand genus theory. The problem is that I would need it to be effective. That is given two forms of signature $(p,q)$, I would like to know if they are …",
+  "lean": "theorem main : ∀ d : ℤ, 0 < d → ¬ IsSquare d → ∃ x y : ℤ, x ^ 2 - d * y ^ 2 = 1 ∧ y ≠ 0",
+  "solution": {
+    "problem_id": "mo-407697",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182565#proofs/mo-407697.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T11:57:44.694508+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:16:35Z"
+}

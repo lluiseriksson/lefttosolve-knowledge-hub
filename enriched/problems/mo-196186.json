@@ -1,0 +1,37 @@
+{
+  "id": "mo-196186",
+  "title": "Can we extend the twisted Poisson Summation formula with functions having a singularity in zero?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/196186",
+  "module": "OMAStatements.S_mo_196186",
+  "file": "statements/mo-196186.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-196186.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The following \"twisted\" Poisson Summation formula for $\\chi$ primitive of conductor $q$ :\n\n$$ \\sum_{n\\in\\mathbb{Z}}\\chi(n)f\\left(\\frac{nx}{\\sqrt{q}}\\right) =\n\\frac{A}{x}\\sum_{n\\in\\mathbb{Z}}\\bar\\chi(n)\\hat f\\left(\\frac{n/x}{\\sqrt{q}}\\right) $$\n\nholds for integrable continuous functions $f:\\mathbb{R}\\to\\mathbb{C}$ satisfying $|f(t)|+|\\hat f(t)|\\ll (1+|t|)^{-1-\\delta}$ for some $\\delta>0$\n\nbut I think this holds also for functions having a singulartiy in zero providing they have a Fourier transform and a good behavior at infinity like: $f(x)=|x|^{-\\frac{1}{2}} e^{-x^2} $ \n\nI did not find any reference on this subject, Poisson summation formula is always shown for functions satisfying $|f(t)|+|\\hat f(t)|\\ll (1+|t|)^{-1-\\delta}$ for some $\\delta>0$.\n\nDoes it exists somewhere ? Or I will need to make the demo ? (I would prefer a reference!)\n\n(Here $A:=\\sqrt{q}/\\tau(\\bar\\chi)$ is the so-called root number, it is of modulus $1$)",
+  "lean": "theorem main : ∀ (f : ℝ → ℂ), Continuous f → ∀ b : ℝ, 1 < b →\n    Asymptotics.IsBigO (Filter.cocompact ℝ) f (fun t : ℝ => |t| ^ (-b)) →\n    Asymptotics.IsBigO (Filter.cocompact ℝ) (𝓕 f) (fun t : ℝ => |t| ^ (-b)) →\n    ∑' n : ℤ, f n = ∑' n : ℤ, 𝓕 f n",
+  "solution": {
+    "problem_id": "mo-196186",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182565#proofs/mo-196186.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T11:57:13.300727+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:16:51Z"
+}

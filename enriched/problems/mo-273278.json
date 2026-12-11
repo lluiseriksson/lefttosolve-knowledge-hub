@@ -1,0 +1,37 @@
+{
+  "id": "mo-273278",
+  "title": "Amenable Banach algebras -- homological characterization",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/273278",
+  "module": "OMAStatements.S_mo_273278",
+  "file": "statements/mo-273278.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-273278.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall from Theorem VII.2.19 of Helemskii's monograph \"The homology of Banach and Topological Algebras\" that amenability of a Banach algebra $A$ is equivalent to any of the conditions below:\n\n(i) derivations into dual modules are inner,\n\n(ii) $\\mathcal{H}_1(A,X)=0$ and $\\mathcal{H}_0(A,X)$ is Hausdorff for all $A$-bimodules $X$.\n\nThe condition $\\mathcal{H}_0(A,X)$ means that the image of the map\n\n$d_0\\colon A\\widehat{\\otimes}X\\to X,\\,\\,\\,\\,d_0(a\\otimes x):=a\\cdot x-x\\cdot a$\n\nis closed. Now, when proving $(i)\\Rightarrow(ii)$ the closedness of $\\operatorname{im}d_0$ follows by a general fact (see Lemma 0.5.1 in this same Helemskii's monograph). My question is: is it possible to show closedness of $\\operatorname{im}d_0$ directly?\n\nThe reason for a direct proof lies in the fact that I am working beyond Banach algebra category where -- in particular -- Open Mapping Theorem is not available.",
+  "lean": "theorem main : ∀ (E F : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] [NormedAddCommGroup F]\n    [NormedSpace ℝ F] [CompleteSpace F] (f : E →L[ℝ] F), Function.Surjective f → IsOpenMap f",
+  "solution": {
+    "problem_id": "mo-273278",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182565#proofs/mo-273278.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T11:57:19.829295+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:16:46Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-452562",
+  "title": "On natural examples, how much stronger is this than Löwenheim–Skolem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/452562",
+  "module": "OMAStatements.S_mo_452562",
+  "file": "statements/mo-452562.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-452562.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a logic (= regular logic in the sense of Ebbinghaus/Flum/Thomas) $\\mathcal{L}$, let a $\\downarrow$-sentence be an $\\mathcal{L}$-sentence $\\varphi$ such that, whenever $\\mathfrak{M}\\models\\varphi$ and $\\mathfrak{N}$ is a substructure of $\\mathfrak{M}$, we have $\\mathfrak{N}\\models\\varphi$ as well. For instance, the proof of the Łoś–Tarski theorem shows that every $\\downarrow$-sentence in a compact extension of $\\mathsf{FOL}$ is equivalent to an $\\mathsf{FOL}$-sentence of $\\forall^*$-form.\n\nNow say that $\\mathcal{L}$ is internally-dLS iff for each language $\\Sigma$ and each $\\mathcal{L}[\\Sigma]$-sentence $\\varphi$ there is a larger language $\\Pi$ and an $\\mathcal{L}[\\Pi]$-sentence $\\psi$ such that\n\n• $\\psi$ is a $\\downarrow$-sentence, and\n\n• for every $\\Sigma$-structure $\\mathfrak{A}$ we have $\\mathfrak{A}\\models\\varphi$ iff $\\mathfrak{A}$ has an expansion satisfying $\\psi$.\n\nThis is a very strong form of the downward (to $\\vert\\mathcal{L}\\vert$) Löwenheim–Skolem property, but it's also what the usual proof of the downward Löwenheim–Skolem theorem for first-order logic actually establishes (the existence of $\\psi$ corresponding to Skolemization. I'm curious how common this …",
+  "lean": "theorem main : ∀ (L : FirstOrder.Language.{0, 0}) (M : Type) [L.Structure M] (s : Set M) (κ : Cardinal.{0}),\n    Cardinal.aleph0 ≤ κ → Cardinal.mk s ≤ κ → L.card ≤ κ → κ ≤ Cardinal.mk M →\n    ∃ S : L.ElementarySubstructure M, s ⊆ (S : Set M) ∧ Cardinal.mk S = κ",
+  "solution": {
+    "problem_id": "mo-452562",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182565#proofs/mo-452562.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T11:57:51.262289+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:16:58Z"
+}

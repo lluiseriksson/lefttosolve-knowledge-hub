@@ -1,0 +1,37 @@
+{
+  "id": "mo-139602",
+  "title": "Markov operators and existence of ergodic measures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/139602",
+  "module": "OMAStatements.S_mo_139602",
+  "file": "statements/mo-139602.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-139602.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question refers to the yesterday's question (see here)\nof John Learner and goes as follows:\n\nCan we deduce the existence of an ergodic measure if we know that an invariant measure exists, but the state space is noncompact? Let say it is complete and separable. To be more precise, let us assume that we have a Markov operator $P$ (a linear operator on the space of bounded measurable functions on\ncomplete and separable $\\Omega$). We consider the discrete-time Markov chain corresponding to $P$. We assume that some $P$-invariant measure $\\mu$ exists on $\\Omega$, i.e. there is a measure $\\mu$ such that for any bounded measurable function $g$ on $\\Omega$, we have $$\\int_{\\Omega}Pg\\,d\\mu=\\int_{\\Omega}g\\,d\\mu.$$ Can we deduce that an ergodic invariant measure exists? (And can we deduce the existence of two distinct ergodic invariant measures from the existence of two distinct invariant measures?)\n\nMy doubt concernes the existence of an extremal point of the set of all invariant measures. I know that the set of all ergodic invariant measures forms the subset of extremal points of the set of invariant measures. So by the Krein–Milman theorem it is nonempty provided if we assume that …",
+  "lean": "theorem main : ∀ (E : Type) [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [T2Space E] [IsTopologicalAddGroup E]\n    [ContinuousSMul ℝ E] [LocallyConvexSpace ℝ E] (s : Set E), IsCompact s → s.Nonempty →\n    (s.extremePoints ℝ).Nonempty",
+  "solution": {
+    "problem_id": "mo-139602",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182565#proofs/mo-139602.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T11:57:04.931317+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:16:14Z"
+}

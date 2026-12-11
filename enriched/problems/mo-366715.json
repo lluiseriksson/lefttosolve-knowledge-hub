@@ -1,0 +1,37 @@
+{
+  "id": "mo-366715",
+  "title": "Deterministic Cipolla's algorithm",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/366715",
+  "module": "OMAStatements.S_mo_366715",
+  "file": "statements/mo-366715.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-366715.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Cipolla's algorithm for computing square roots in a finite field\n(Wikipedia)\nrequires finding $x$ such that $x^2 - a$ is not a square (for computing a square root of $a$). The usual way to do this is to try random values of $x$ until one verifies this condition.\n\nWhat about trying $x = 0, 1, 2, ...$ (assuming the field is $GF(p)$ for prime $p$)? What is known about the smallest integer that verifies the condition (possibly assuming GRH)?\n\nIn Tonelli–Shanks' algorithm, we would instead be looking for $y$ that is not a square, and assuming GRH one can prove that the smallest such $y$ in $O(\\log(p)^2)$ (even $\\leq 2 \\log(p)^2$ IIRC, this is due to Bach and can be found in\nPrime Numbers A Computational Perspective\nby Crandall and Pomerance). Without GRH, some much weaker bounds are available ($O(p^{1/2})$ is easy IIRC).\n\nMy question is whether a similar bound is known for the variant of Cipolla's algorithm that I described above.\n\nNote that I'm not asking whether it is advisable to implement the algorithm like this. Selecting $x$ randomly is certainly easy enough and theoretically well grounded. However, this question seems natural to me.\n\nI'm pretty sure that no good (meaning, …",
+  "lean": "theorem main : ∀ p : ℕ, Nat.Prime p → p ≠ 2 → ∃ a : ZMod p, ¬IsSquare a",
+  "solution": {
+    "problem_id": "mo-366715",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182565#proofs/mo-366715.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T11:57:32.333836+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:17:03Z"
+}

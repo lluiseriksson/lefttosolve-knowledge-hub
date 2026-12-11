@@ -1,0 +1,37 @@
+{
+  "id": "mo-302298",
+  "title": "Is Feferman's unlimited category theory dead?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 56,
+  "fame": 40,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/302298",
+  "module": "OMAStatements.S_mo_302298",
+  "file": "statements/mo-302298.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302298.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In 2013 Solomon Feferman in Foundations of unlimited category theory: what remains to be done (The Review of Symbolic Logic, 6 (2013) pp 6-15, link) laid out three desirable axioms for \"unlimited category theory\":\n\n• There exists a category containing all objects of a given type (set, group, topological space, etc). It should literally include all such objects with no size limitations.\n\n• For any two categories $A$, $B$, there should exist a functor category $B^A$.\n\n• It should enable all standard constructions such as $\\mathbb{N}$ and sums and products, etc.\n\nThen in 2014 in The prospects of unlimited category theory: doing what remains to be done, 2014 (The Review of Symbolic Logic, 8 (2015) pp 306-327, link), Ernst discusses Feferman's program. Ernst shows that these axioms are inconsistent, by proving a version of Cantor's theorem for the category of reflexive graphs, thereby demonstrating a version of Cantor's paradox, showing that desired axioms are inconsistent.\n\nHe concludes that the search for such foundations is misguided, and so are objections to a ZFC-based set theoretic foundation for category theory.\n\nTo me this seems analogous to the situation with formal set theory …",
+  "lean": "theorem main : ∀ (α : Type) (f : α → Set α), ¬ Function.Surjective f",
+  "solution": {
+    "problem_id": "mo-302298",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182565#proofs/mo-302298.lean",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-11T11:57:24.930322+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:17:06Z"
+}

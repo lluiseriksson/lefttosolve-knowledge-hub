@@ -1,0 +1,37 @@
+{
+  "id": "mo-511678",
+  "title": "Size bounds for embeddings of abelian groups without choice",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/511678",
+  "module": "OMAStatements.S_mo_511678",
+  "file": "statements/mo-511678.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511678.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathsf{Groups}(X)$ denote the set of groups with underlying set $X$. Cayley's theorem does not use choice: it is a theorem of $\\mathsf{ZF}$ that, for every set $X$, there is a function $i:\\mathsf{Groups}(X)\\rightarrow (S_X)^X$ such that, whenever $\\mathcal{G}$ is a group with underlying set $X$, $i$ sends $\\mathcal{G}$ to a group embedding of $\\mathcal{G}$ into $S_X$.\n\nNow what if we want to focus on abelian groups (so let $\\mathsf{AbGs}(X)$ be the set of abelian groups with underlying set $X$)? Without choice, $S_X$ may not have any \"large\" abelian subgroups.\n\nSay that a set $Y$ is nice iff there is an abelian group $\\mathcal{H}\\le S_Y$ and a function $j:\\mathsf{AbGs}(Y)\\rightarrow\\mathcal{H}^Y$ such that, whenever $\\mathscr{G}\\in\\mathsf{AbGs}(Y)$ is an abelian group with underlying set $Y$, we have $j(\\mathscr{G})$ is (the underlying set function of) an embedding of $\\mathscr{G}$ into $\\mathcal{H}$.\n\nQuestion: Is the existence of an infinite non-nice set consistent with $\\mathsf{ZF}$?\n\nNote that without choice the universality of $(\\mathbb{Q}/\\mathbb{Z})^\\kappa$ can fail.\n\nI'm also interested in the version of this question where we require the map $Y\\mapsto \\mathcal{H}$ …",
+  "lean": "theorem main : ∀ (G : Type) [Group G], ∃ f : G →* Equiv.Perm G, Function.Injective f",
+  "solution": {
+    "problem_id": "mo-511678",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182565#proofs/mo-511678.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T11:57:55.711738+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:16:02Z"
+}

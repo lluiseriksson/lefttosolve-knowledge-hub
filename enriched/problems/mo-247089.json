@@ -1,0 +1,36 @@
+{
+  "id": "mo-247089",
+  "title": "Definition of p-adic regulator and Minkowski theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/247089",
+  "module": "OMAStatements.S_mo_247089",
+  "file": "statements/mo-247089.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247089.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In \"Cohomology of number fields\" there is an interesting analogy between the Leopoldt conjecture and Minkowski's proof of the Dirichlet's unit theorem, in particular the homomorphism\n\n$$j_\\infty: K^\\times \\longrightarrow \\prod \\mathbb{C}^\\times \\longrightarrow \\prod \\mathbb{R}$$\n\ndefined by $j_\\infty(x)_\\sigma=\\log |\\sigma(x)|$.\n\nIn the p-adic case we have $j_p(x)_\\sigma=\\log_p \\sigma(x)$ instead, for an homomorphism\n\n$$j_p: K^\\times \\longrightarrow \\prod \\mathbb{C}_p^\\times \\longrightarrow \\prod \\mathbb{C}_p$$\n\nNow, in the \"archimedean case\" the absolute value in the definition of the homomorphism is key, since it allows us to descend to the euclidean space\n\n$$\\bigg[\\prod_\\tau \\mathbb{R}\\bigg]^+\\cong \\mathbb{R}^{r+s}$$\n\nand ultimately get the isomorphism between the Minkowski units and a subgroup of the trace-zero hyperplane.\n\nMy question is,\n\n Why is it $j_p(x)_\\sigma=\\log_p \\sigma(x)$ instead of\n $j_p(x)_\\sigma=\\log_p |\\sigma(x)|$?\n\nI guess the direct answer is that that's the way it shows up in the residue at $s=1$ of the p-adic zeta function.\n\nBut for instance, is the rank of the p-adic regulator matrix the same with both definitions, or can we show that it is strictly less …",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [NumberField K],\n    Module.finrank ℤ (Additive (NumberField.RingOfIntegers K)ˣ) =\n        Fintype.card (NumberField.InfinitePlace K) - 1",
+  "solution": {
+    "problem_id": "mo-247089",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182565#proofs/mo-247089.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T11:57:17.79275+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:16:12Z"
+}

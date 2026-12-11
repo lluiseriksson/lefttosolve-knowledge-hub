@@ -1,0 +1,36 @@
+{
+  "id": "mo-473010",
+  "title": "Trace morphism in Deligne/Milne's \"Tannakian categories\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/473010",
+  "module": "OMAStatements.S_mo_473010",
+  "file": "statements/mo-473010.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-473010.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I originally posted this on MSE, but only got a comment linking an article (Bontea and Nikshych's \"Pointed braided tensor categories\"). So I'll repost the question in full here:\n\nIs there a connection between the trace morphism (1.7.3 in Deligne and Milne's Tannakian categories) and characters of finite groups?\n\nI am also trying to understand why 1.7.4 on the same page (ibid.) holds. Any clarification on this would be much appreciated.\n\nI tried finding something more in Etingof et al.'s book \"Tensor Categories\" about this.\n\nWould for example $\\operatorname{rank}(X) = \\operatorname{tr}_X(\\mathrm{id}_X)$ correspond to the dimension of a representation $(V, \\rho)$ in $\\operatorname{Rep}_G$ in some functorial sense (i.e. as $\\operatorname{tr}(\\rho(1_G))$)?\n\nPerhaps I am wildly off.\n\nOne finds that 1.7.5 follows from 1.7.4 so that $\\operatorname{rank}(X \\otimes X') = \\operatorname{rank}(X) \\cdot \\operatorname{rank}(X')$ is just an application of the first equation in 1.7.4.\n\nSimilarly, we have\n$\n\\operatorname{rank}(\\mathbb{1}) := \\operatorname{tr}_{\\mathbb{1}}(\\mathrm{id}_{\\mathbb{1}}) = \\mathrm{id}_{\\mathbb{1}}$ by the second equation in 1.7.4.\n\nI suppose that …",
+  "lean": "theorem main : ∀ {G W : Type*} [Group G] [Finite G] [AddCommGroup W] [Module k W] [FiniteDimensional k V] [FiniteDimensional k W] {ι κ : Type*} [Fintype ι] [Fintype κ] (b : Module.Basis ι k V) (c : Module.Basis κ k W) (ρ : Representation k G V),\n  (∀ g, contraction b (ρ g) = ρ.character g) ∧\n  contraction b (ρ 1) = (Module.finrank k V : k) ∧\n  (∀ (f : V →ₗ[k] V) (h : W →ₗ[k] W), contraction (b.tensorProduct c) (TensorProduct.map f h) = contraction b f * contraction c h) ∧\n  (∀ a : k, contraction (Module.Basis.singleton Unit k) (a • LinearMap.id) = a)",
+  "solution": {
+    "problem_id": "mo-473010",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252974",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T11:59:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:15:58Z"
+}

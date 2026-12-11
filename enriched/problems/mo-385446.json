@@ -1,0 +1,36 @@
+{
+  "id": "mo-385446",
+  "title": "How can we use Martingales to identify an unknown particle?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/385446",
+  "module": "OMAStatements.S_mo_385446",
+  "file": "statements/mo-385446.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-385446.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose there is a particle in a box. We are interested in identifying what type of particle it is, but are not allowed look inside the box. All we can do is observe the particles that are entering the box and how their behaviour changes as they exit. For example if a proton enters the box and\nleaves with it's trajectory bent towards the centre of the box we get some evidence that the unknown particle is negatively charged. Assume the order of incoming particles is deterministic but unknown in advance.\n\nAll exit behaviour is subject to random fluctuation. So it's a possible a proton will be bent away from the centre of the box by a negatively-charged particle. However we know the parameters of the random fluctuations for each type of entering particle. For example the means and subgaussian proxies of all possible interactions. So for example if a series of protons enters and is bent towards the centre, we can compute a confidence with which the unknown particle is negative.\n\nMathematically we can reduce this to a seres of random varaiables $X_1,X_2,\\ldots, X_N$ with known proxies $\\sigma_1^2,\\sigma_2^2,\\ldots, \\sigma_N^2$ and mean $1$ in case the unknown particle is positive …",
+  "lean": "theorem main : ∀ {Ω : Type} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n    (ℱ : Filtration ℕ ‹MeasurableSpace Ω›) (Y : ℕ → Ω → ℝ) (p : ℕ → ℝ),\n    (∀ i, 0 ≤ p i) →\n    StronglyAdapted ℱ (likelihood Y p) →\n    (∀ n, Integrable (likelihood Y p n) μ) →\n    (∀ i, Integrable (fun ω ↦ Real.exp (Y i ω / 2 - p i / 8)) μ) →\n    (∀ i, μ[(fun ω ↦ Real.exp (Y i ω / 2 - p i / 8)) | ℱ i] ≤ᵐ[μ] 1) →\n    ∀ m N : ℕ,\n      μ.real {ω | ∃ n ∈ Set.Icc m N, precision p n / 2 ≤ score Y n ω} ≤\n        Real.exp (-(precision p m / 8))",
+  "solution": {
+    "problem_id": "mo-385446",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252971",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T11:59:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:16:23Z"
+}

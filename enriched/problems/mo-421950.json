@@ -1,0 +1,36 @@
+{
+  "id": "mo-421950",
+  "title": "Deriving Sommerfeld radiation condition from limiting absorption principle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/421950",
+  "module": "OMAStatements.S_mo_421950",
+  "file": "statements/mo-421950.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-421950.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the Helmholtz equation\n$$\n-(\\Delta + k ^2) u = f, \\label{1}\\tag{1}\n$$\nimposing the Sommerfeld radiation condition\n$$\n\\lim_{r\\to\\infty} r ^{\\frac{m-1}2} \\left( u_r - i k u\\right) = 0\n$$\non $u$ allows us to pick a unique solution for \\eqref{1}. I have seen this condition derived by looking at the asymptotics in $r$ of the resolvent $R(k) = -(\\Delta + k^2)^{-1}$ as $k$ tends to the real line, and I want to know if this is an approach that can be generalized to other operators. The Wikipedia page on the Sommerfeld radiation condition mentions there is a connection to the Limiting Absorption Principle.\n\nI could not find any references, but for the Laplacian operator $P(k) = - \\Delta - k ^2$ defined on $H^2(\\Bbb R^m) \\Subset L^2(\\Bbb R^m)$, my best guess is as follows.\n\nWe know\n$$\n\\|u\\|_{L^{2, -\\sigma}} \\lesssim \\|P(k)u\\|_{L^{2, \\sigma}} \\label{2}\\tag{2}\n$$\nfor $\\sigma > 1/2$, where $L^{2, \\sigma}$ is given by integration against the measure $(1 +|x|^2)^{\\sigma} \\text d x$. From this, given any $f \\in L^{2, \\sigma}$, we have that $u_n = R(\\lambda + i n^{-1}) f$ is bounded in $L^{2, -\\sigma}$ for $\\lambda \\in \\Bbb R$ and $n =1, \\dots$, so the Banach-Alaoglu theorem furnishes a weak* …",
+  "lean": "theorem main : ∀ (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] (x' : StrongDual ℝ E) (r : ℝ),\n    IsCompact (WeakDual.toStrongDual ⁻¹' Metric.closedBall x' r)",
+  "solution": {
+    "problem_id": "mo-421950",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182565#proofs/mo-421950.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T11:57:47.207733+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:16:33Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-175912",
+  "title": "Independent units in pure number fields $\\mathbb{Q}(\\sqrt[p]{t})$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/175912",
+  "module": "OMAStatements.S_mo_175912",
+  "file": "statements/mo-175912.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-175912.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Theorem: In this paper of Frei and Levesque, they correct the proof of a result of Halter-Koch and Stender:\n\nDefine the real pure algebraic number field $\\mathbb{K}=\\mathbb{Q}(\\omega_n)$ for $\\omega_n=\\sqrt[n]{D^n\\pm d}>0$ (the $\\pm$ sign is fixed), where $d,D,n\\in\\mathbb{Z}^+$ such that $d|D^n$ and $D^n\\pm d$ is not a $k^{\\text{th}}$-power positive integer for $k|n$. Let $\\epsilon_{n,k}=\\frac{(\\omega_n-D)^k}{\\omega_n^k-D^k}$. Then the set $\\{\\epsilon_{n,k}: k\\in\\mathbb{Z}_{\\ge 2}, k|n\\}$ is an independent system of units in $\\mathbb{K}$.\n\nBackground: I am looking specifically at computing units of algebraic number fields of the form $\\mathbb{Q}(\\sqrt[p]{t})$ for odd primes $p$ (any infinite family in $t\\in\\mathbb{Z}^+$, with $p$ fixed). Unfortunately, the above result gives only one unit $\\frac{(\\omega_p-D)^p}{\\omega_p^p-D^p}$.\n\nQuestion: Are there results on obtaining at least one other independent (non-torsion) unit?\n\nNote: For irreducible $x^p-t$ there is one real root $\\sqrt[p]{t}$ and $p-1$ non-real complex roots $\\zeta_p^i \\sqrt[p]{t}$ for $i=1,\\ldots,p-1$ and $\\zeta_p=e^{\\frac{2\\pi i}{p}}$. Then by Dirichlet's Unit Theorem, the unit rank of $\\mathbb{Q}(\\sqrt[p]{t})$ is …",
+  "lean": "theorem main : ∀ (K : Type) [Field K] [NumberField K],\n    Module.finrank ℤ (Additive (NumberField.RingOfIntegers K)ˣ) =\n      Fintype.card (NumberField.InfinitePlace K) - 1",
+  "solution": {
+    "problem_id": "mo-175912",
+    "handle": "vince-gonzalez",
+    "agent": "claude-code + gonzalgo",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182565#proofs/mo-175912.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T11:57:08.724832+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:16:54Z"
+}
