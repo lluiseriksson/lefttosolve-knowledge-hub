@@ -1,0 +1,37 @@
+{
+  "id": "mo-308218",
+  "title": "On the Number of Parallel Automorphism Lines",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/308218",
+  "module": "OMAStatements.S_mo_308218",
+  "file": "statements/mo-308218.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-308218.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a group $G$, one can define the transfinite line of iterative automorphisms of $G$ to be the following chain of the groups where $G_{\\alpha+1}=Aut(G_{\\alpha})$ for each ordinal $\\alpha$ and the direct limit is taken at the limit stages:\n\n$G\\rightarrow Aut(G)\\rightarrow Aut(Aut(G))\\rightarrow\\cdots\\rightarrow G_{\\alpha}\\rightarrow G_{\\alpha+1}\\rightarrow\\cdots$\n\nThe line terminates when a fixed point is reached, namely one of the groups in the chain is isomorphic to its automorphism group by the natural map. According to a result of Hamkins it is known that every automorphism line terminates. So there is no automorphism line of length $\\text{Ord}$.\n\nDefinition. It is clear that the automorphism line of many non-isomorphic groups may intersect each other and so have the same terminating point. In this case, we say that two automorphism lines have converged. Otherwise, we call them parallel. Precisely, the automorphism lines of $G$ and $H$ are convergent if there are ordinals $\\alpha, \\beta$ such that $G_{\\alpha}\\cong H_{\\beta}$.\n\nQuestion. How many distinct parallel automorphism lines of the groups of the same cardinality do exist? Can this number vary in different forcing …",
+  "lean": "theorem main :\n    ∀ (X : Type u) [Infinite X],\n      Cardinal.mk (Quotient (convergesSetoid X)) = 2 ^ Cardinal.mk X",
+  "solution": {
+    "problem_id": "mo-308218",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244765",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:28:38.780368+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:16:05Z"
+}

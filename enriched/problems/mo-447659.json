@@ -1,0 +1,37 @@
+{
+  "id": "mo-447659",
+  "title": "Projective model categories on homotopy equivalent index categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/447659",
+  "module": "OMAStatements.S_mo_447659",
+  "file": "statements/mo-447659.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447659.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a fixed proper simplicial combinatorial model category $\\mathcal{M}$. Consider a functor $F:I\\to J$ between small categories. It induces a right Quillen functor $F^*:\\mathcal{M}^J \\to \\mathcal{M}^I$ between the projective model structures.\n\nSuppose that $F:I\\to J$ induces a homotopy equivalence between the\nclassifying spaces of $I$ and $J$. Can we say something more about\n$F^*:\\mathcal{M}^J \\to \\mathcal{M}^I$ or its left adjoint ?",
+  "lean": "theorem main :\n    (∀ (I J : SmallCat) (M : ModelCat) (F : CatFunctor I J)\n      (D₁ D₂ : Diag J M) (α : DiagNat D₁ D₂),\n      (ProjFib α → ProjFib (pullbackNat F α)) ∧\n      (ProjFib α ∧ ProjWE α → ProjFib (pullbackNat F α) ∧ ProjWE (pullbackNat F α))) ∧\n    (∀ (I J : SmallCat) (M : ModelCat)\n      (L : CatFunctor J I) (F : CatFunctor I J) (adj : CatAdjunction L F),\n      (∀ (D : Diag J M) (Z : M.C.Obj),\n        (∀ c : Cocone J M D Z, coconeExtend adj D Z (coconeRestrict F D Z c) = c) ∧\n        (∀ d : Cocone I M (pullback F D) Z, coconeRestrict F D Z (coconeExtend adj D Z d) = d)) ∧\n      (∀ D : Diag J M, IsLocConst D → ProjWE (unitDiagNat adj D)) ∧\n      (∀ E : Diag I M, IsLocConst E → ProjWE (counitDiagNat adj E))) ∧\n    (∃ (I J : SmallCat) (L : CatFunctor J I) (F : CatFunctor I J)\n       (adj : CatAdjunction L F) (M : ModelCat)\n       (F_left : Diag I M → Diag J M)\n       (adjNat : ∀ (A : Diag I M) (D : Diag J M),\n         DiagNat (F_left A) D ≃ DiagNat A (pullback F D))\n       (D : Diag J M),\n      IsLocConst D ∧\n      ProjWE (unitDiagNat adj D) ∧\n      ¬ ProjWE ((adjNat (pullback F D) D).symm\n        { app := fun i => M.C.id ((pullback F D).obj i)\n          naturality := fun u => by rw [M.C.id_comp, M.C.comp_id] }))",
+  "solution": {
+    "problem_id": "mo-447659",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244723",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T18:26:00.059894+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:16:16Z"
+}

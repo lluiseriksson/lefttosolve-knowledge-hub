@@ -1,0 +1,37 @@
+{
+  "id": "mo-402818",
+  "title": "Variations on Thomason's equivalence between connective spectra and symmetric monoidal categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/402818",
+  "module": "OMAStatements.S_mo_402818",
+  "file": "statements/mo-402818.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-402818.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There's a number of results relating monoidal categories to connective spectra (which are themselves equivalent to $\\mathbb{E}_{\\infty}$-spaces):\n\n• Symmetric monoidal categories model all connective spectra;\n\n• In Modelling Connective Spectra via Multicategories, Fuentes-Keuthan proves the statement in the title, and also refines in Theorem 5.3 Thomason's result, showing that symmetric monoidal groupoids suffice to model all connective spectra;\n\n• In Modeling Stable One-Types, Johnson–Osorno showed that Picard categories model $1$-truncated spectra;\n\n• In Stable homotopy hypothesis in the Tamsamani model, Moser–Ozornova–Paoli–Sarazola–Verdugo proved that symmetric monoidal weak $n$-groupoids model $n$-truncated spectra.\n\nAre the following three variants on these results true?\n\n• Do symmetric monoidal categories with zero model all $\\mathbb{E}_\\infty$-spaces with zero?\n\n• Do (braided, symmetric) semiring categories model all connective ($\\mathbb{E}_{2}$-, $\\mathbb{E}_{\\infty}$-)ring spaces?\n\n• Do (braided, symmetric) ring categories model all connective $1$-truncated ($\\mathbb{E}_{2}$-, $\\mathbb{E}_{\\infty}$-)ring spectra? (Related: see Modeling Stable One-Types, Remark 3.2).",
+  "lean": "theorem main :\n    -- (1a) Groupoid with zero collapses: every object is isomorphic to zero\n    (∀ (S : SymMonWithZero), IsGroupoid S.C → ∀ X : S.C.Obj, AreIso S.C X S.zero) ∧\n    -- (1b) Non-groupoid SymMonWithZero positive witness with non-zero object\n    (∃ S : SymMonWithZero, ∃ X : S.C.Obj, ¬ AreIso S.C X S.zero) ∧\n    -- (2) Every RigCategory decategorifies to a commutative semiring modulo AreIso\n    (∀ (R : RigCategory),\n      (∀ X, AreIso R.C X X) ∧\n      (∀ {X Y}, AreIso R.C X Y → AreIso R.C Y X) ∧\n      (∀ {X Y Z}, AreIso R.C X Y → AreIso R.C Y Z → AreIso R.C X Z) ∧\n      (∀ {X₁ Y₁ X₂ Y₂}, AreIso R.C X₁ Y₁ → AreIso R.C X₂ Y₂ →\n        AreIso R.C (R.addM.op X₁ X₂) (R.addM.op Y₁ Y₂) ∧\n        AreIso R.C (R.mulM.op X₁ X₂) (R.mulM.op Y₁ Y₂)) ∧\n      (∀ A B C', AreIso R.C (R.addM.op (R.addM.op A B) C') (R.addM.op A (R.addM.op B C'))) ∧\n      (∀ A B, AreIso R.C (R.addM.op A B) (R.addM.op B A)) ∧\n      (∀ A, AreIso R.C (R.addM.op R.addM.unit A) A) ∧\n      (∀ A B C', AreIso R.C (R.mulM.op (R.mulM.op A B) C') (R.mulM.op A (R.mulM.op B C'))) ∧\n      (∀ A B, AreIso R.C (R.mulM.op A B) (R.mulM.op B A)) ∧\n      (∀ A, AreIso R.C (R.mulM.op R.mulM.unit A) A) ∧\n      (∀ A B C', AreIso R.C (R.mulM.op A (R.addM.op B C'))\n        (R.addM.op (R.mulM.op A B) (R.mulM.op A C'))) ∧\n      (∀ A, AreIso R.C (R.mulM.op R.addM.unit A) R.addM.unit)) ∧\n    -- (3a) Every RingCategory has additive inverses modulo AreIso\n    (∀ (R : RingCategory) (A : R.C.Obj), AreIso R.C (R.addM.op A (R.neg A)) R.addM.unit) ∧\n    -- (3b) Positive RingCategory witness (ℤ) with non-zero object\n    (∃ R : RingCategory, ∃ X : R.C.Obj, ¬ AreIso R.C X R.addM.unit) ∧\n    -- (3c) Negative Rig-vs-Ring separation witness (ℕ): non-zero object with no additive inverse\n    (∃ R : RigCategory, ∃ X : R.C.Obj,\n      ¬ AreIso R.C X R.addM.unit ∧ ∀ Y : R.C.Obj, ¬ AreIso R.C (R.addM.op X Y) R.addM.unit)",
+  "solution": {
+    "problem_id": "mo-402818",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244718",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:25:55.851519+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:16:18Z"
+}

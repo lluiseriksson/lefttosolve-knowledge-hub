@@ -1,0 +1,37 @@
+{
+  "id": "mo-409332",
+  "title": "Explicitly calculating the homotopy fiber of a 3-cocycle in the category of simplicial sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/409332",
+  "module": "OMAStatements.S_mo_409332",
+  "file": "statements/mo-409332.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409332.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am stuck at a critical step in my master's thesis. If someome can help me out here, I will give appropriate credit.\n\nWe know that the data of a 2-group $G$ can be given by a group $\\tau_0(G)$ and a 3-cocycle $\\alpha:\\tau_0(G)^3\\rightarrow A$ into some abelian group $A$, which serves as the associator of $G$. I would like to link this result to the more general internal theory of the topos of $\\infty$-groupoids $Grpd_\\infty$ by showing that the homotopy fiber of $\\alpha$ as a morphism $\\tau_0(G)\\rightarrow B^3 A$ in $Grpd_\\infty$ is homotopy-equivalent to $B G$. For this I wanted to explicitly calculate the pullback of $\\alpha$ in $Set^{\\Delta^{op}}$ along the decalage morphism of the image of the chain complex $A[2]$ under the Dold-Kan-correspondence, $w:W(DK(A[2]))\\rightarrow \\bar{W}(DK(A[2]))$. As can be read on the nlab page for simplicial classifying spaces, the pullback of $\\alpha$ along $w$ should represent the homotopy fiber of $\\alpha$. However, I seem to be getting a wrong result, so please read critically so you might find hidden mistakes.\n\nI proceeded to calculate this pullback step by step, starting with the Dold-Kan image of $A[2]$, using this explicit formula. …",
+  "lean": "theorem main :\n    DoldKanAndUniversalBundleTheorem.{u} ∧\n    HomotopyFiberDuskinNerveTheorem.{u} ∧\n    CohomologicalClassificationTheorem.{u} ∧\n    NonTrivial2GroupSeparationWitness",
+  "solution": {
+    "problem_id": "mo-409332",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244769",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:28:38.526461+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:16:08Z"
+}

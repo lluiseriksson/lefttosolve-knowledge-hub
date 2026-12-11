@@ -1,0 +1,37 @@
+{
+  "id": "mo-258234",
+  "title": "Chern isomorphism theorem in odd theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/258234",
+  "module": "OMAStatements.S_mo_258234",
+  "file": "statements/mo-258234.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-258234.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I posted this question on StackExchange however no one has answered it therefore I though that it may be appriopraiet for Mathoverflow. So here is the question: \n\nLet $M$ be a manifold (closed). I know the following result connecting K-theory with cohomology: there is a natural isomorphism \n$K^0(M) \\otimes \\mathbb{C} \\cong H^{ev}(M,\\mathbb{C})$ (the same is true for the field of rationas and real numbers) where $H^{ev}$ is the even cohomology ring. This iso is implemented by the Chern homomorphism. I would like to deduce the same statement for odd theory, namely that $K^1(M) \\otimes \\mathbb{C} \\cong H^{odd}(M,\\mathbb{C})$. The idea is to use suspension $SM$ and already established isomorphism (for example it is true that $H_{n+1}(M) \\cong H_n(X)$ for $n \\geq 1$ and $H_0(X) \\cong H_1(SX) \\oplus \\mathbb{C}$ and $H_0(SX) \\cong \\mathbb{C}$): I'm pretty sure that this is everything which is needed. However I'm getting some (single) extra copy of $\\mathbb{C}$ and I'm wondering whether there are some nuances concerning reduced versions of the theory etc.\n\nI will appreciate any help.",
+  "lean": "theorem main :\n    /- 1. Reduced & odd Chern isomorphism canonically induced from `ch_SM` -/\n    (∀ S : ChernSuspensionSystem,\n      ∃ (ch_red : AbIso (AbKernel S.iK) (AbKernel S.iH))\n        (ch_odd : AbIso S.K1_M S.H_odd_M),\n        (∀ x, (ch_red.fwd.toFun x).val = S.ch_SM.fwd.toFun x.val) ∧\n        (∀ x, ch_odd.fwd.toFun x = S.suspH.bwd.toFun (ch_red.fwd.toFun (S.suspK.fwd.toFun x)))) ∧\n    /- 2. Unreduced suspension splitting `K⁰(SM) ≅ K¹(M) ⊕ K⁰(pt)` and `H^ev(SM) ≅ H^odd(M) ⊕ H^ev(pt)`\n          under which `ch_SM` decomposes as `ch_odd ⊕ ch_pt` -/\n    (∀ S : ChernSuspensionSystem,\n      ∃ (splitK : AbIso S.K0_SM (AbProd S.K1_M S.K0_pt))\n        (splitH : AbIso S.H_ev_SM (AbProd S.H_odd_M S.H_ev_pt))\n        (ch_odd : AbIso S.K1_M S.H_odd_M),\n        (∀ x, (splitK.fwd.toFun x).2 = S.iK.toFun x) ∧\n        (∀ y, (splitH.fwd.toFun y).2 = S.iH.toFun y) ∧\n        (∀ x, splitH.fwd.toFun (S.ch_SM.fwd.toFun x) =\n          (ch_odd.fwd.toFun (splitK.fwd.toFun x).1, S.ch_pt.fwd.toFun (splitK.fwd.toFun x).2))) ∧\n    /- 3. Naturality of the induced odd Chern isomorphism -/\n    (∀ (S₁ S₂ : ChernSuspensionSystem) (Φ : ChernSysHom S₁ S₂)\n        (ch₁ : AbIso S₁.K1_M S₁.H_odd_M) (ch₂ : AbIso S₂.K1_M S₂.H_odd_M),\n      (∀ x, (S₁.suspH.fwd.toFun (ch₁.fwd.toFun x)).val = S₁.ch_SM.fwd.toFun (S₁.suspK.fwd.toFun x).val) →\n      (∀ x, (S₂.suspH.fwd.toFun (ch₂.fwd.toFun x)).val = S₂.ch_SM.fwd.toFun (S₂.suspK.fwd.toFun x).val) →\n      ∀ x, Φ.fHodd.toFun (ch₁.fwd.toFun x) = ch₂.fwd.toFun (Φ.fK1.toFun x)) ∧\n    /- 4. Positive witness (`M = S¹`, `SM = S²`): non-trivial odd Chern iso, while unreduced `K⁰(S²) ≇ H^odd(S¹)` -/\n    ((∃ ch_odd : AbIso circleChernSys.K1_M circleChernSys.H_odd_M,\n        ch_odd.fwd.toFun (1 : Int) = (1 : Int) ∧\n        ch_odd.fwd.toFun (1 : Int) ≠ circleChernSys.H_odd_M.zero) ∧\n      ¬ Nonempty (AbIso circleChernSys.K0_SM circleChernSys.H_odd_M)) ∧\n    /- 5. Negative / extra-copy witness (`M = pt`): unreduced `K⁰(S(pt)) = ℤ` fails to match `H^odd(pt) = 0` -/\n    (Nonempty (AbIso ptChernSys.K1_M ptChernSys.H_odd_M) ∧\n      ¬ Nonempty (AbIso ptChernSys.K0_SM ptChernSys.H_odd_M))",
+  "solution": {
+    "problem_id": "mo-258234",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244729",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T18:28:34.558834+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:16:14Z"
+}

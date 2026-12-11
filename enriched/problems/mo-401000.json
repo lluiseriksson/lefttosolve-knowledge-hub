@@ -1,0 +1,36 @@
+{
+  "id": "mo-401000",
+  "title": "Kernels of completely positive maps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/401000",
+  "module": "OMAStatements.S_mo_401000",
+  "file": "statements/mo-401000.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401000.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the excellent book “$C^*$-algebras and their automorphism groups” by Pedersen there are results on the left ideals $L_\\phi$ associated to states $\\phi$ on a $C^*$-algebra $A$ and more results in the special case of a pure state. It seems likely that the some of the definitions generalise to the case of a completely positive map $\\psi:A\\to B$ between $C^*$-algebras (the previous case just being $B=\\mathbb{C}$). For purposes of looking at noncommutative ‘submanifolds’ it would be useful to consider the kernel of such a general cp map. I was wondering if there were already known generalisations of the results in Pedersen to cp maps $\\psi:A\\to B$, and any guidance would be gratefully appreciated.\n\nFor example, what special properties would a cp map which is an extreme point of the set of cp maps have, similar to the definition of pure state? What would this tell us about the kernel of the cp map? I suspect that people studying Hilbert $C^*$-modules must have looked at questions like these.",
+  "lean": "theorem main :\n    (∀ (n m r : ℕ) (K : Fin r → Matrix (Fin n) (Fin m) ℂ) (A : Square n),\n      krausMap K (Aᴴ * A) = 0 ↔ ∀ k, A * K k = 0) ∧\n    krausMap twoKraus 1 = 1 ∧\n    (∀ A : Square 3, krausMap twoKraus (Aᴴ * A) = 0 → A = 0) ∧\n    (∃ A : Square 3, A ≠ 0 ∧ A.IsHermitian ∧ krausMap twoKraus A = 0 ∧\n      krausMap twoKraus (A * A) ≠ 0) ∧\n    (∀ (i j : Fin 3) (a b : Fin 2),\n      exampleChoi (i, a) (j, b) = krausMap twoKraus (Matrix.single i j 1) a b) ∧\n    exampleChoi.PosSemidef ∧ marginal exampleChoi = 1 ∧\n    (∀ D E : Choi, D.PosSemidef → E.PosSemidef →\n      marginal D = 1 → marginal E = 1 → D + E = exampleChoi + exampleChoi →\n      D = exampleChoi ∧ E = exampleChoi)",
+  "solution": {
+    "problem_id": "mo-401000",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177128#proofs/mo-401000.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:23:37.790951+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:16:26Z"
+}

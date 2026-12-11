@@ -1,0 +1,36 @@
+{
+  "id": "mo-381683",
+  "title": "$K$-theory with respect to two different choices of quasi-isomorphisms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/381683",
+  "module": "OMAStatements.S_mo_381683",
+  "file": "statements/mo-381683.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-381683.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is related to another question asked here. Let's assume we have an exact category $C$ that consists of specific vector bundles on a variety. Furthermore assume $C$ is idempotent complete but it is not closed under taking kernels of surjections. Now looking at bounded chain complexes $Ch^b(C)$ we have two choices of acyclic complexes. Let's assume $q_1$ refer when we choose those acyclic complexes that are acyclic as a complex of coherent sheaves and $q_2$ refer when we choose acyclic complexes that are acyclic and differentials have kernels and cokernels in $C$. Clearly there are more acyclic complexes in $q_1$ than $q_2$. By Waldhausen-Gillet, $K$-theory of $q_2$ is $K(C)$. Is there any way to compare $K$-theory of $q_1$ to $q_2$? (I know in Thomason's paper he mentions you can embed this in another abelian category that satisfies the condition of being closed under taking kernels, in that case it is gonna give $K(C)$, but of course in the process we are changing the acyclic complexes and the $K$-theory space)",
+  "lean": "theorem main :\n    /- 1. Strict inclusion `q_2 ⊆ q_1` and Gillet–Waldhausen isomorphism `K_0(Ch^b(C), q_2) ≃ K_0(C)` -/\n    (∀ (E : ExactEmbedding),\n      (∀ C : BoundedComplex E, IsQ2Acyclic E C → IsQ1Acyclic E C) ∧\n      ∃ e : K0Q2 E ≃ K0Cat E,\n        (∀ C : BoundedComplex E, e (K0Wald.ofComplex C) = eulerChar E C) ∧\n        (∀ X : ObjC E, e.symm (K0Cat.ofObj E X) = K0Wald.ofComplex (singleComplex E X))) ∧\n    /- 2. Waldhausen fibration / localization exact comparison sequence on `K_0` -/\n    (∀ (E : ExactEmbedding),\n      ∃ (Φ : K0Q2 E → K0Q1 E) (j : K0Fib E → K0Q2 E),\n        (∀ C : BoundedComplex E, Φ (K0Wald.ofComplex C) = K0Wald.ofComplex C) ∧\n        (∀ C : Q1AcyclicComplex E, j (K0Fib.ofComplex C) = K0Wald.ofComplex C.val) ∧\n        (∀ x y, Φ (K0Wald.add x y) = K0Wald.add (Φ x) (Φ y)) ∧\n        (∀ x y, j (K0Fib.add x y) = K0Wald.add (j x) (j y)) ∧\n        (∀ y : K0Q1 E, ∃ x : K0Q2 E, Φ x = y) ∧\n        (∀ x : K0Q2 E, Φ x = K0Wald.zero E (IsQ1Acyclic E) ↔ ∃ z : K0Fib E, j z = x)) ∧\n    /- 3. Kernel-closure sufficiency: `KernelClosed E → q_1 = q_2` and `Φ` is an isomorphism -/\n    (∀ (E : ExactEmbedding), KernelClosed E →\n      (∀ C : BoundedComplex E, IsQ1Acyclic E C ↔ IsQ2Acyclic E C) ∧\n      ∃ e : K0Q2 E ≃ K0Q1 E,\n        ∀ C : BoundedComplex E, e (K0Wald.ofComplex C) = K0Wald.ofComplex C) ∧\n    /- 4. Positive witness: `intFreeEmb` is kernel-closed with `K_0(q_2) ≃ ℤ` and `K_0(q_1) ≃ ℤ` -/\n    (KernelClosed intFreeEmb ∧\n      (∃ e₂ : K0Q2 intFreeEmb ≃ Int,\n        ∀ n : Nat, e₂ (K0Wald.ofComplex (singleComplex intFreeEmb ⟨n, trivial⟩)) = (n : Int)) ∧\n      (∃ e₁ : K0Q1 intFreeEmb ≃ Int,\n        ∀ n : Nat, e₁ (K0Wald.ofComplex (singleComplex intFreeEmb ⟨n, trivial⟩)) = (n : Int))) ∧\n    /- 5. Negative witness: `a3ExactEmb` is NOT kernel-closed, `a3WitnessComplex` separates `q_1` from `q_2`,\n          and `K_0(q_2) ≃ ℤ⁴` strictly surjects onto `K_0(q_1) ≃ ℤ³` with nontrivial kernel `[a3WitnessComplex]` -/\n    (¬ KernelClosed a3ExactEmb ∧\n      IsQ1Acyclic a3ExactEmb a3WitnessComplex ∧\n      ¬ IsQ2Acyclic a3ExactEmb a3WitnessComplex ∧\n      (K0Wald.ofComplex (Acyc := IsQ2Acyclic a3ExactEmb) a3WitnessComplex ≠\n        K0Wald.zero a3ExactEmb (IsQ2Acyclic a3ExactEmb)) ∧\n      (K0Wald.ofComplex (Acyc := IsQ1Acyclic a3ExactEmb) a3WitnessComplex =\n        K0Wald.zero a3ExactEmb (IsQ1Acyclic a3ExactEmb)) ∧\n      (∃ e₂ : K0Q2 a3ExactEmb ≃ (Int × Int × Int × Int),\n        ∀ X : ObjC a3ExactEmb,\n          e₂ (K0Wald.ofComplex (singleComplex a3ExactEmb X)) =\n            ((X.val.a : Int), (X.val.b : Int), (X.val.c : Int), (X.val.d : Int))) ∧\n      (∃ e₁ : K0Q1 a3ExactEmb ≃ (Int × Int × Int),\n        ∀ X : ObjC a3ExactEmb,\n          e₁ (K0Wald.ofComplex (singleComplex a3ExactEmb X)) =\n            (((X.val.a + X.val.b : Nat) : Int),\n             ((X.val.b + X.val.c : Nat) : Int),\n             ((X.val.c + X.val.d : Nat) : Int))))",
+  "solution": {
+    "problem_id": "mo-381683",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244752",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T18:28:35.044199+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:16:10Z"
+}

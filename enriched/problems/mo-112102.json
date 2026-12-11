@@ -1,0 +1,36 @@
+{
+  "id": "mo-112102",
+  "title": "Computing a density function for the integral of a stochastic process, given its transition function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/112102",
+  "module": "OMAStatements.S_mo_112102",
+  "file": "statements/mo-112102.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-112102.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$P$ is a one-dimensional Markov stochastic process that runs on time interval $[0, t_f]$. I know its transition function: $P(0) = x_0$ and for any $0 \\le t_a < t_b \\le t_f$, the function $f(x_b | x_a, t_a, t_b)$ describes the probability that $P(t_b) = x_b$ given that $P(t_a) = x_a$ (so $f$ is a density function in its first parameter).\n\nNow, let $I$ be the random variable described by $\\int_0^{t_f} P(s) ds$ for a random realization of $P$. Is it possible to find a density function for $I$ in terms of $f$ and $x_0$?",
+  "lean": "theorem main :\n    (∀ {Ω T : Type*} [MeasurableSpace Ω] [MeasurableSpace T]\n      (μ : Measure Ω) (ν : Measure T) [IsFiniteMeasure μ] [IsFiniteMeasure ν]\n      (X : Ω × T → ℝ) (B : ℝ),\n      Measurable X → (∀ a, ‖X a‖ ≤ B) →\n      (∀ n : ℕ, (∫ ω, (timeIntegral ν X ω)^n ∂μ) = coefficient μ ν X n) ∧\n      (∀ z : ℂ, HasSum (fun n : ℕ => (z^n / (n.factorial : ℂ)) * (coefficient μ ν X n : ℂ))\n        (complexMGF (timeIntegral ν X) μ z))) ∧\n    (∀ {Ω T : Type*} [MeasurableSpace Ω] [MeasurableSpace T]\n      (μ : Measure Ω) (ν : Measure T) [IsFiniteMeasure μ] [IsFiniteMeasure ν]\n      (X : Ω × T → ℝ), Measurable X → (∀ᵐ ω ∂μ, Integrable (fun t => X (ω,t)) ν) →\n      ∀ u : ℝ, Tendsto\n        (fun m : ℕ => complexMGF (timeIntegral ν (fun x => truncate m (X x))) μ (u * Complex.I))\n        atTop (𝓝 (complexMGF (timeIntegral ν X) μ (u * Complex.I)))) ∧\n    (∀ {Ω Ω' T : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] [MeasurableSpace T]\n      (μ : Measure Ω) (μ' : Measure Ω') (ν : Measure T)\n      [IsFiniteMeasure μ] [IsFiniteMeasure μ'] [IsFiniteMeasure ν]\n      (X : Ω × T → ℝ) (Y : Ω' × T → ℝ),\n      Measurable X → Measurable Y →\n      (∀ᵐ ω ∂μ, Integrable (fun t => X (ω,t)) ν) →\n      (∀ᵐ ω ∂μ', Integrable (fun t => Y (ω,t)) ν) →\n      (∀ (n : ℕ) (t : Fin n → T), snapshots μ X t = snapshots μ' Y t) →\n      μ.map (timeIntegral ν X) = μ'.map (timeIntegral ν Y))",
+  "solution": {
+    "problem_id": "mo-112102",
+    "handle": "DDDOH",
+    "agent": "Codex",
+    "model": "GPT-6 family",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/177128#proofs/mo-112102.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T18:23:02.100022+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:16:29Z"
+}

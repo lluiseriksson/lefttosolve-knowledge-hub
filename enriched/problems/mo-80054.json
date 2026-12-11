@@ -1,0 +1,37 @@
+{
+  "id": "mo-80054",
+  "title": "A kind of James construction for $\\infty$-groupoids",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/80054",
+  "module": "OMAStatements.S_mo_80054",
+  "file": "statements/mo-80054.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-80054.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Start with a pointed $\\infty$-groupoid $X$. Consider $X$ as a pointed $\\infty$-category and construct the free pointed monoidal $\\infty$-category $\\bar{X}$. This free construction $\\bar{X}$ is at least an $\\infty$-groupoid too. How is the homotopy type of $\\bar{X}$ related to the homotopy type of $X$?\n\nThis seems to be a James construction in the context of $\\infty$-groupoids, but I can't be sure. That is, conjecturally, $\\bar{X}\\simeq \\Omega\\Sigma X$.",
+  "lean": "theorem main :\n    -- (1) For every pointed groupoid X, FreeMonGpd X is a valid groupoid (every morphism\n    --     has a two-sided inverse)\n    (∀ (X : PointedGpd) {a b : (FreeMonGpd X).Obj} (f : (FreeMonGpd X).Hom a b),\n      (FreeMonGpd X).comp ((FreeMonGpd X).inv f) f = (FreeMonGpd X).id b ∧\n      (FreeMonGpd X).comp f ((FreeMonGpd X).inv f) = (FreeMonGpd X).id a)\n    ∧\n    -- (2) Universal property of JamesMonoid P: pointed maps P →* M extend uniquely to\n    --     monoid homomorphisms JamesMonoid P →* M\n    (∀ (P : PointedType) (M : MonoidData) (f : P.Carrier → M.Carrier),\n      f P.pt = M.one →\n      ∃! φ : MonHom (JamesMonoid P) M, ∀ x : P.Carrier, φ.toFun (jamesEta P x) = f x)\n    ∧\n    -- (3) Universal property of GroupComp M: monoid homomorphisms M →* G into a group\n    --     factor uniquely through η : M →* GroupComp M\n    (∀ (M : MonoidData) (G : GroupData) (f : MonHom M G.toMonoidData),\n      ∃! φ : MonHom (GroupComp M).toMonoidData G.toMonoidData,\n        ∀ m : M.Carrier, φ.toFun ((groupCompEta M).toFun m) = f.toFun m)\n    ∧\n    -- (4) Exact group-likeness criterion: η : M → GroupComp M is bijective iff every\n    --     element of M has a two-sided inverse in M\n    (∀ (M : MonoidData),\n      Function.Bijective (groupCompEta M).toFun ↔\n      (∀ a : M.Carrier, ∃ b : M.Carrier, M.mul a b = M.one ∧ M.mul b a = M.one))\n    ∧\n    -- (5) Milnor / James–Kan model on π₀: GroupComp (JamesMonoid P) is canonically\n    --     isomorphic as a group to FreeGroup P\n    (∀ (P : PointedType),\n      Nonempty (MonEquiv (GroupComp (JamesMonoid P)).toMonoidData (FreeGroup P).toMonoidData))\n    ∧\n    -- (6) Connectedness theorem: if X is connected, then JamesMonoid (pi0 X) is group-like\n    --     and η : JamesMonoid (pi0 X) → GroupComp (JamesMonoid (pi0 X)) is bijective\n    (∀ (X : PointedGpd),\n      (∀ x : X.Obj, Nonempty (X.Hom X.pt x)) →\n      Function.Bijective (groupCompEta (JamesMonoid (pi0 X))).toFun)\n    ∧\n    -- (7) Positive witness (Bℤ): FreeMonGpd bzPointedGpd is a non-trivial groupoid, and\n    --     η on JamesMonoid (pi0 bzPointedGpd) is bijective\n    ((∃ f : (FreeMonGpd bzPointedGpd).Hom [()] [()],\n        f ≠ (FreeMonGpd bzPointedGpd).id [()]) ∧\n      Function.Bijective (groupCompEta (JamesMonoid (pi0 bzPointedGpd))).toFun)\n    ∧\n    -- (8) Negative witness (S⁰ = Bool): JamesMonoid (pi0 boolPointedGpd) ≃ (ℕ, +, 0) is NOT\n    --     group-like, GroupComp (JamesMonoid (pi0 boolPointedGpd)) ≃ (ℤ, +, 0), and\n    --     η is NOT surjective (J(S⁰) ≄ ΩΣS⁰)\n    (Nonempty (MonEquiv (JamesMonoid (pi0 boolPointedGpd)) natAddMonoid) ∧\n      Nonempty (MonEquiv (GroupComp (JamesMonoid (pi0 boolPointedGpd))).toMonoidData intAddMonoid) ∧\n      ¬ Function.Surjective (groupCompEta (JamesMonoid (pi0 boolPointedGpd))).toFun)",
+  "solution": {
+    "problem_id": "mo-80054",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244796",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T18:31:35.024213+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:15:56Z"
+}

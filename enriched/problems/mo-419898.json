@@ -1,0 +1,36 @@
+{
+  "id": "mo-419898",
+  "title": "Nilpotent orbits and mixed Hodge structures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/419898",
+  "module": "OMAStatements.S_mo_419898",
+  "file": "statements/mo-419898.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-419898.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(H_\\mathbb{Z}, \\{h^{p,q}\\}_{p+q=n}, \\phi)$ be the datum to define weight $n$ polarized Hodge structures on $H_\\mathbb{Z}$, $h^{p,q}$ is the Hodge numbers, $\\phi$ is a polarization. Let $D$ be the classifying space of polarized Hodge structures of the above type, and $\\check{D}$ the compact dual of $D$. Let $G_R=Aut(H_R, \\phi)$ with $R=\\mathbb{Q}, \\mathbb{R}, \\mathbb{C}$, and $\\mathfrak{g}_R:=Lie(G_R)$ the associated Lie algebra. Let $N\\in \\mathfrak{g}_\\mathbb{Q}$ be a nilpotent element whose index at most equals to rank$H_\\mathbb{Z}$. Due to the fundamental works of W. Schmid et al., we may say a nilpotent orbit w.r.t. $N$ is a map on the upper-half plane $\\mathfrak{h}$, together with a fixed $F\\in \\check{D}$\n\\begin{equation}\n\\theta: \\mathfrak{h}\\rightarrow \\check{D}, ~\\theta(z)=\\operatorname{exp}(zN)F\n\\end{equation}\nsatisfying\n\n• $NF^p\\subset F^{p-1}$;\n\n• $\\operatorname{exp}(zN)F\\in D, \\operatorname{Im}z\\to \\infty$.\n\nFor a nilpotent orbit as above, the monodromy weight filtration $W(N)$ defined by $N$ and the decreasing filtration $F$ determines a polarized mixed Hodge structure on $H_\\mathbb{Z}$.\n\nMy question: for a fixed nilpotent element $N$, the associated polarized …",
+  "lean": "theorem main :\n    ∃ (Q M : Matrix J J ℤ) (F G : Filtration),\n      Q.transpose = Q ∧ (∀ x, (∀ y, pairing Q x y = 0) → x = 0) ∧\n      ((monodromy M).comp (monodromy M)) = 0 ∧\n      (∀ x y, pairing Q (monodromy M x) y + pairing Q x (monodromy M y) = 0) ∧\n      (∀ k, Module.finrank ℂ (F k) = Module.finrank ℂ (G k)) ∧\n      IsOrbit Q (monodromy M) F ∧ IsOrbit Q (monodromy M) G ∧\n      h41 (monodromy M) F ≠ h41 (monodromy M) G",
+  "solution": {
+    "problem_id": "mo-419898",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244709",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T18:25:55.67983+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:16:24Z"
+}

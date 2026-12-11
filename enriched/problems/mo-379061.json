@@ -1,0 +1,36 @@
+{
+  "id": "mo-379061",
+  "title": "Higher version of 3x3 lemma",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/379061",
+  "module": "OMAStatements.S_mo_379061",
+  "file": "statements/mo-379061.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379061.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a category of complexes over some additive category, and suppose we have a square that commutes up to homotopy. Then, one can consider mapping cones over all edges of the square, and obtain a 3x3 diagram where all faces commute up to homotopy (this is the classical 3x3 lemma in triangulated categories).\n\nNow my intuition is that given a cube where each face commutes up to homotopy, and there is a higher homotopy filling the cube, then one should also be able to complete it in a 3x3x3 diagram where each face commute up to homotopy. This should hold in general for higher dimensional cubes also. I think I read that something of this flavor is proven in \"Munson and Volic, Cubical homotopy theory\", but I'm not sure and I was wondering if there exists a reference where it would be proven in the particular case of the category of complexes ? Or if it is wrong and I'm missing something ?",
+  "lean": "theorem main :\n    -- Part 1: Classical 3x3 lemma with strict cone commutativity and canonical double-cone iso\n    (∀ sq : HomotopySquare,\n      (∀ n y, ((ChainMap.comp (coneMapHoriz sq) (coneIn sq.f)).f n).toFun y =\n        ((ChainMap.comp (coneIn sq.g) sq.v).f n).toFun y) ∧\n      (∀ n p, ((ChainMap.comp (coneOut sq.g) (coneMapHoriz sq)).f n).toFun p =\n        ((ChainMap.comp (ChainMap.shift sq.u) (coneOut sq.f)).f n).toFun p) ∧\n      (∃ iso : ChainIso (mappingCone (coneMapHoriz sq))\n          (mappingCone (coneMapHoriz sq.transpose)),\n        ∀ n p, (iso.toMap.f n).toFun p = doubleConeMap sq n p)) ∧\n    -- Part 2: Higher 3x3x3 lemma from any HomotopyCube with a higher 2-homotopy filling\n    (∀ (C : HomotopyCube) (fill : CubeFilling C),\n      ∃ R : ChainHomotopy\n          (ChainMap.comp (coneMapHoriz C.xzFace1) (coneMapHoriz C.xyFace0))\n          (ChainMap.comp (coneMapHoriz C.xyFace1) (coneMapHoriz C.xzFace0)),\n        (∀ n y,\n          (R.h n).toFun (((coneIn C.f00).f n).toFun y) =\n            ((coneIn C.f11).f (n - 1)).toFun ((C.r1.h n).toFun y)) ∧\n        (∀ n p,\n          ((coneOut C.f11).f (n - 1)).toFun ((R.h n).toFun p) =\n            (C.X011.obj (n - 1 + 1)).neg\n              (degCast C.X011 (by omega : n + 1 - 1 = n - 1 + 1)\n                ((C.r0.h (n + 1)).toFun (((coneOut C.f00).f n).toFun p)))) ∧\n        (let coneSq : HomotopySquare :=\n          ⟨mappingCone C.f00, mappingCone C.f10, mappingCone C.f01, mappingCone C.f11,\n           coneMapHoriz C.xyFace0, coneMapHoriz C.xyFace1,\n           coneMapHoriz C.xzFace0, coneMapHoriz C.xzFace1, R⟩\n         ∃ iso3 : ChainIso (mappingCone (coneMapHoriz coneSq))\n             (mappingCone (coneMapHoriz coneSq.transpose)),\n           ∀ n p, (iso3.toMap.f n).toFun p = doubleConeMap coneSq n p)) ∧\n    -- Part 3: Positive witness (non-degenerate filled cube) and negative witness (unfillable cube)\n    ((∃ (C : HomotopyCube) (fill : CubeFilling C) (x : (C.X000.obj 0).Carrier),\n        x ≠ (C.X000.obj 0).zero ∧\n        (fill.H 0).toFun x ≠ (C.X111.obj (0 - 2)).zero) ∧\n     (∃ (C : HomotopyCube),\n        (IsEmpty (CubeFilling C)) ∧\n        (IsEmpty (ChainHomotopy\n          (ChainMap.comp (coneMapHoriz C.xzFace1) (coneMapHoriz C.xyFace0))\n          (ChainMap.comp (coneMapHoriz C.xyFace1) (coneMapHoriz C.xzFace0))))))",
+  "solution": {
+    "problem_id": "mo-379061",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244746",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:28:41.592465+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:16:01Z"
+}

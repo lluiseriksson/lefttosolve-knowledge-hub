@@ -1,0 +1,37 @@
+{
+  "id": "mo-429412",
+  "title": "About homotopy weighted colimit",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/429412",
+  "module": "OMAStatements.S_mo_429412",
+  "file": "statements/mo-429412.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429412.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X:I\\to M$ be a functor from a small category $I$ to a simplicial accessible (not combinatorial) proper model category $M$ which is already injective cofibrant. Let $W:I^{op}\\to \\mathrm{Set}$ be a weight. I consider the weighted colimit\n\n$$\n\\int^{c\\in I} W(c).X(c) = {\\mathrm{coeq}}\\bigg(\\coprod_{c,c'}(W(c')\\times I(c,c')).X(c)\\rightrightarrows \\coprod_{c} W(c).X(c)\\bigg)\n$$\n\nI cannot figure out whether there is a general fact behind what follows: in my case, if $X:I\\to M$ is projective cofibrant, then the weighted colimit behaves like a homotopy weighted colimit, i.e. by replacing a projective cofibrant $X:I\\to M$ by another one which is objectwise weakly equivalent, I obtain a weak equivalent weighted colimit. Taking a cofibrant replacement of $X:I\\to M$ in the projective model structure is quite complicated. Now here is my question.\n\nIs there a way to use the simplicial structure of $M$ to obtain a\nformula for the homotopy weighted colimit without having to find a\nprojective cofibrant replacement of $X:I\\to M$ ?",
+  "lean": "theorem main :\n    BarWeightResolutionTheorem.{u} ∧\n    BarAsWeightedColimitTheorem.{u} ∧\n    PointwiseHomotopyInvarianceTheorem.{u} ∧\n    HomotopyColimitSeparationWitness",
+  "solution": {
+    "problem_id": "mo-429412",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244779",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T18:28:41.107752+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:16:03Z"
+}

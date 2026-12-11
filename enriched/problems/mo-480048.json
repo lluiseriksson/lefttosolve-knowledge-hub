@@ -1,0 +1,37 @@
+{
+  "id": "mo-480048",
+  "title": "Properties of categorical zeta function II",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/480048",
+  "module": "OMAStatements.S_mo_480048",
+  "file": "statements/mo-480048.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480048.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{C}$ denote a category with a zero object. From the following definition of a norm of an object, where, if $X$ is in $\\mathrm{Ob}(\\mathcal{C})$, then\n$$\n\\text{N}(X) := \\prod_{[P]\\in \\text{P}(\\mathcal{C})}|\\mathrm{Hom}(X, P)|,\n$$\nwhere $\\mathrm{P}(\\mathcal{C})$ denotes the isomorphism classes of all finite simple objects, where finite simple object means $|\\mathrm{Hom}(P,P)|$ is finite for a simple object $P$. We can extend this notion to say a non-zero object $X$ is finite if $\\mathrm{N}(X)$ is finite. As demonstrated in Z. Goldthorpe's, if we define the categorical zeta function of our category $\\mathcal{C}$ as\n\n$$\\zeta_\\mathcal{C}(s) = \\prod_{[P] \\in \\mathrm{P}(\\mathcal{C})} \\frac{1}{1-\\text{N}(P)^{-s}},$$ then this definition has the advantage of not only agreeing with Kurokawa's categorical zeta function $\\zeta_\\mathcal{C}^{\\text{Ku}}(s)$in [1] but also satisfies\n$$\n\\prod_{[P]\\in \\text{P}(\\mathcal{C})}\\frac1{1-\\text{N}(P)^{-s}} = \\sum_{[X]\\in \\text{M}(\\mathcal{C})}\\frac1{\\text{N}(X)^s}\n$$\nwhenever $\\mathcal{C}$ is a category with a zero object with finite coproducts such that the finite simple objects satisfy Schur's lemma, and $\\text{M}(\\mathcal{C})$ denotes the …",
+  "lean": "theorem main :\n    IsZero Obj.singleton ∧\n    (∀ X : Obj, Simple X ↔ X = Obj.pair) ∧\n    Fintype.card ((Obj.pair : Obj) ⟶ Obj.pair) = 2 ∧\n    (𝟭 Obj).IsLocalization awayFromPair ∧\n    (∀ (D : Type) [Category D] [Fintype D] [∀ X Y : D, Fintype (X ⟶ Y)],\n      ∃ s : ℝ, 0 < s ∧ Summable (noguchiTerms D s) ∧ eulerFactor s ≠ noguchi D s)",
+  "solution": {
+    "problem_id": "mo-480048",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244790",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:31:34.800983+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:15:59Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-245448",
+  "title": "Does derived equivalence imply dg Morita equivalence between DG algebras over field with char$=0$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/245448",
+  "module": "OMAStatements.S_mo_245448",
+  "file": "statements/mo-245448.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-245448.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$, $B$ be two DG algebras and $D(A)$, $D(B)$ be derived categories of DG-modules of $A$, $B$, respectively. We call $A$ and $B$ are dg Morita equivalent if there is an $A$-$B$ bimodule $T$ with the following properties\n\n• $H^i(A)\\cong \\text{Hom}_{D(B)}(T,T[i])$ for any $i\\in \\mathbb{Z}$;\n\n• $T$ defines a compact object in $D(B)$;\n\n• For an object $N\\in D(B)$,$\\text{Hom}_{D(B)}(T,N[i])=0$ for any $i\\in \\mathbb{Z}$ implies $N=0$.\n\nWe know that $D(A)\\simeq D(B)$ does not imply $A$ and $B$ are dg Morita equivalent. A counterexample could be found in On Differential Graded Categories Page 166.\n\nHowever, we notice that the DG algebras in this counterexample have char$=p$. If we consider DG algebras $A$, $B$ over a field $k$ with char$k=0$, does $D(A)\\simeq D(B)$ implies $A$ and $B$ are dg Morita equivalent? If not, is there any counterexample in char $0$?",
+  "lean": "theorem main :\n    -- (1) Universal Stasheff A_∞-obstruction invariance on annihilated triples\n    (∀ (A B : GradedMinimalAInf) (φ : GradedAInfIso A B) (x y z : A.G.ty),\n      A.m2 x y = A.G.zero →\n      A.m2 y z = A.G.zero →\n      B.m2 (φ.f1.val x) (φ.f2 y z) = B.G.zero →\n      B.m2 (φ.f2 x y) (φ.f1.val z) = B.G.zero →\n      φ.f1.val (A.m3 x y z) = B.m3 (φ.f1.val x) (φ.f1.val y) (φ.f1.val z)) ∧\n    -- (2) Reflexivity of GradedAInfIso\n    (∀ A : GradedMinimalAInf, Nonempty (GradedAInfIso A A)) ∧\n    -- (3) Non-trivial positive Keller dg-Morita compact-generator witness\n    (∃ D : DerivedModel, ∃ H : Int → AbGroup, ∃ T : D.Obj,\n      T ≠ D.zeroObj ∧ IsKellerMoritaWitness D H T) ∧\n    -- (4) Concrete characteristic-0 separation witness: H*(A) ≅ H*(B) yet no A_∞-equivalence\n    (∃ A B : GradedMinimalAInf,\n      HasCharZero A ∧ HasCharZero B ∧\n      Nonempty (GradedAlgIso A B) ∧\n      (∃ x y z : B.G.ty, B.m3 x y z ≠ B.G.zero) ∧\n      (GradedAInfIso A B → False))",
+  "solution": {
+    "problem_id": "mo-245448",
+    "handle": "eltociear",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244667",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:22:30.57621+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:16:32Z"
+}
