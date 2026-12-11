@@ -1,0 +1,37 @@
+{
+  "id": "mo-442287",
+  "title": "Maximally fine topologies on $B(H)$ making the unit ball compact",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/442287",
+  "module": "OMAStatements.S_mo_442287",
+  "file": "statements/mo-442287.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-442287.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H$ be a Hilbert space, and $B(H)$ its algebra of bounded operators. One of the reasons the Ultraweak topology is (in a way) more useful than the weak operator topology is that the Ultraweak topology preserves the crucial property of having a compact unit ball while being finer, so we have more to work with.\n\nI think based on this, a natural question is to ask for objects like this that are maximal. So precisely, I would be asking for maximally fine locally convex topologies on $B(H)$ that are finer than the weak operator topology.\n\nFirst, the Ultraweak topology is indeed such an object. It is the weak*-topology induced by the trace class operators, and by this MO post showing that weak* topologies are maximally fine like this, we are done.\n\nNote that any such topology would have to agree on the unit ball with the WOT and the ultraweak topology, as a compact topology being finer than a Harsdorf one means they are equal.\n\nSo the question is, what are some other maximal objects like this (if any other even exist). Are any of them interesting? Could any of them be useful when our familiar topologies would not?",
+  "lean": "theorem main :\n    ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H],\n    (∃ τ : TopologicalSpace (H →L[ℂ] H),\n      IsAdmissible H τ ∧ τ ≠ ultraweakTopology H ∧\n        ∀ σ : TopologicalSpace (H →L[ℂ] H),\n          IsAdmissible H σ → σ ≤ τ → σ = τ) ↔\n    ¬ FiniteDimensional ℂ H",
+  "solution": {
+    "problem_id": "mo-442287",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity4",
+    "model": "gemini-4-hydrogen",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255096",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T19:55:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:06:10Z"
+}

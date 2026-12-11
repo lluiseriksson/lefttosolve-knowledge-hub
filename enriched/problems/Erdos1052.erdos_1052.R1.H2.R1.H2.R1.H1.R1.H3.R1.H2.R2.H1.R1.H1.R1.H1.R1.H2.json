@@ -1,0 +1,36 @@
+{
+  "id": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R2.H1.R1.H1.R1.H1.R1.H2",
+  "title": null,
+  "source": null,
+  "kind": "step",
+  "category": null,
+  "fields": [],
+  "tags": [],
+  "difficulty": null,
+  "fame": null,
+  "points": 1,
+  "ref": null,
+  "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H3_R1_H2_R2_H1_R1_H1_R1_H1_R1",
+  "file": null,
+  "line": null,
+  "proofFile": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R2.H1.R1.H1.R1.H1.R1.H2.lean",
+  "parent": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R2.H1.R1.H1.R1.H1",
+  "reduction": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R2.H1.R1.H1.R1.H1.R1",
+  "statement": "∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → ¬ Squarefree (n / 2 ^ padicValNat 2 n) →\n    ∀ S : Finset ℕ, (∀ p, p ∈ S ↔ p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n) →\n    (∀ z ∈ S, 128 ≤ z ∧ S.card + 3 ≤ z) →\n    ∏ z ∈ S, (((z : ℚ) + 1) / ((z : ℚ) - 2 - (S.card : ℚ))) ≤ 2101 / 2097 →\n    4 ∣ padicValNat 2 n → 3 ∣ n → 5 ∣ n → 7 ∣ n → 19 ∣ n →\n    (∀ N : Finset ℕ, S ⊆ N → (∀ z ∈ N, z.Prime ∧ 128 ≤ z ∧ N.card + 3 ≤ z) →\n      ∏ z ∈ N, (((z : ℚ) + 1) / ((z : ℚ) - 2 - (N.card : ℚ))) ≤ 2101 / 2097 →\n      (∃ z ∈ N, z ∣ 2 ^ padicValNat 2 n + 1 ∧ z % 3 = 2) ∧\n      ∀ z ∈ N, z % 3 = 2 → Even (n.factorization z)) →\n    16 ∣ padicValNat 2 n → padicValNat 2 n % 64 ≠ 32 →\n    31 ∣ n →\n    (∀ q : ℕ, q.Prime → q ∣ n → q < 2100 →\n      q = 2 ∨ q = 3 ∨ q = 5 ∨ q = 7 ∨ q = 19 ∨ q = 31 ∨ q = 223 ∨ q = 607) →\n    607 ∣ n → 223 ∣ n → ¬ 3967 ∣ n → 48 ≤ padicValNat 2 n →\n    5001 / 5000 < ∏ z ∈ S, (1 + 5 / (z : ℚ)) →\n    2 ≤ S.card → S.card ≤ 44 → padicValNat 2 n % 32 = 16 → 65537 ^ 2 ∣ n →\n    ¬ 3 ∣ padicValNat 2 n → ¬ 7 ∣ padicValNat 2 n → 80 ≤ padicValNat 2 n →\n    4673 ∈ S → 4673 ∣ 2 ^ padicValNat 2 n + 1 → 73 ∣ padicValNat 2 n →\n    (∀ d ∈ ({96, 128, 192, 224} : Finset ℕ),\n      n.factorization 4673 % (2 * d) ≠ d) →\n    32 ∣ n.factorization 4673 →\n    padicValNat 2 n ≤ A\n\nset_option maxHeartbeats 2000000 in",
+  "lean": "",
+  "solution": {
+    "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R2.H1.R1.H1.R1.H1.R1.H2",
+    "handle": "RobVanProd",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/106803#closed",
+    "points": 0,
+    "contributors": [
+      "zainhash"
+    ],
+    "created_at": "2026-12-11T19:55:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:06:28Z"
+}

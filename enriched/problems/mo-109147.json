@@ -1,0 +1,37 @@
+{
+  "id": "mo-109147",
+  "title": "How to endow an n-fold Segal Space with a symmetric monoidal structure?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/109147",
+  "module": "OMAStatements.S_mo_109147",
+  "file": "statements/mo-109147.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-109147.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to understand how I can endow an n-fold (complete) Segal Space with a symmetric monoidal structure. My question is basically the same as in this post: What is a symmetric monoidal $(\\infty,n)$-category? \nbut I'm still not sure how to formulate this in terms of complete Segal spaces. \nIf I just try to copy the definition from Lurie's book \"Higher Algebra\" I guess I get something like this: \n\nLet $X:\\Delta^{op}\\rightarrow Top$ be a complete Segal space ( or $(\\infty,1)$-category) then a symmetric monoidal structure on $X$ is a morphism $F: X^{\\otimes}\\rightarrow N(Fin_{*})$ between two Segal spaces with $X^{\\otimes}_{<1>}:=F^{-1}(<1>)=X$ (so $F$ is a natural transformation $F$= { $F_n: X_n^{\\otimes} \\rightarrow N(Fin_{*})_n $} and I guess $F^{-1}(<1>)$ = { $F_n^{-1}(<1>) $ }$_{n\\geq 0}$ ) with the following two properties:\n\n1)$F$ is a coCartesian fibration\n\n2)For all $n\\geq 0$ the morphisms $ p^i:< n > \\rightarrow <1>;p^i(i)=1;p^i(j\\neq i)=* $ induce an equivalence of Segal spaces: $X_{< n >}^{\\otimes} \\rightarrow X_{<1>}^{\\otimes}\\times...\\times X^{\\otimes}_{<1>}$. \n\n$Fin_*$ is the category of pointed sets $< n >$ = { * ,1,...,n } and functions with $ f(*) = * $ as …",
+  "lean": "theorem main :\n    -- (1) Operadic identities in Fin_* and fiber subtlety witness in N(Fin_*)_1\n    ((FinStarHom.comp activeMul swapMap = activeMul) ∧\n      (FinStarHom.comp activeMul mulLeft3 = FinStarHom.comp activeMul mulRight3) ∧\n      (FinStarHom.comp activeMul unitLeftMap = FinStarHom.id 1) ∧\n      (FinStarHom.comp activeMul unitRightMap = FinStarHom.id 1) ∧\n      (edgeSimplex (FinStarHom.id 1) ≠ edgeSimplex (zeroMap 1 1))) ∧\n    -- (2) Extracted tensor product and unit satisfy associativity, unitality, and symmetry\n    (∀ (n : Nat) (M : SymMonNFold n),\n      (∀ m : Nat, ∃ iso : NFoldIso (M.obj m) (nFoldPow m (M.obj 1)),\n        iso.toHom = inertTuple M m) ∧\n      ∀ (α : Fin n → Nat),\n        let t := (extractTensor M).app α\n      let u := (extractUnit M).app α emptyFin0\n      (∀ x y z : (M.obj 1).obj α, t (pairFin2 (t (pairFin2 x y)) z) = t (pairFin2 x (t (pairFin2 y z)))) ∧\n      (∀ x : (M.obj 1).obj α, t (pairFin2 u x) = x) ∧\n      (∀ x : (M.obj 1).obj α, t (pairFin2 x u) = x) ∧\n      (∀ x y : (M.obj 1).obj α, t (pairFin2 x y) = t (pairFin2 y x))) ∧\n    -- (3) Unstraightening over N(Fin_*): coCartesian lifting, corrected fiber ≅ M(⟨m⟩), and inert Segal iso\n    (∀ (n : Nat) (M : SymMonNFold n),\n      (∀ (m k : Nat) (f : FinStarHom m k) (α : Fin n → Nat) (x : (M.obj m).obj α),\n        ∃ e : UnstraightSimplex M 1 α, IsCoCartesianLift M f x e) ∧\n      (∀ (m k : Nat), Nonempty (NFoldIso (fiberOver M m k) (M.obj m))) ∧\n      (∀ (m k : Nat), Nonempty (NFoldIso (fiberOver M m k) (nFoldPow m (fiberOver M 1 k))))) ∧\n    -- (4) Concrete realization of every commutative monoid as a symmetric monoidal n-fold complete Segal space\n    (∀ (n : Nat) (A : CommMonoidData),\n      ∃ (M : SymMonNFold n) (φ : TypeIso ((M.obj 1).obj (fun _ => 0)) A.carrier),\n        (∀ m : Nat, IsNFoldComplete (M.obj m)) ∧\n        (∀ x y : (M.obj 1).obj (fun _ => 0),\n          φ.toFun ((extractTensor M).app (fun _ => 0) (pairFin2 x y)) =\n            A.mul (φ.toFun x) (φ.toFun y)) ∧\n        (φ.toFun ((extractUnit M).app (fun _ => 0) emptyFin0) = A.one))",
+  "solution": {
+    "problem_id": "mo-109147",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255125",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T19:55:32.987981+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:06:08Z"
+}

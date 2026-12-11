@@ -1,0 +1,36 @@
+{
+  "id": "mo-492133",
+  "title": "A spectral sequence in \"Faisceaux pervers\" by Beilinson, Bernstein, Deligne, Gabber",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/492133",
+  "module": "OMAStatements.S_mo_492133",
+  "file": "statements/mo-492133.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492133.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the paper \"Faisceaux pervers\" by Beilinson, Bernstein, Deligne, Gabber one claims the following in the proof of Proposition 3.2.2. Let $S$ be a topological space (or topos) with a sheaf of rings $\\mathcal{O}$. Let $K$ and $L$ be objects in the derived categories of $\\mathcal{O}$-modules $D^-(S)$ and $D^+(S)$ respectively. Then there exists a spectral sequence 'from\nlocal to global' such that\n$$E^{pq}_2=H^p(S,\\mathcal{Ext}^q(K,L))\\implies \\operatorname{Ext}^{p+q}(K,L).$$\n\nHow to get this spectral sequence?",
+  "lean": "theorem main :\n    ∀ {C : Type u} [SmallCategory C] (J : GrothendieckTopology C)\n      (R : Sheaf J RingCat.{u}),\n    letI : HasDerivedCategory.{u + 1} (SheafOfModules.{u} R) := HasDerivedCategory.standard _\n    ∀ (K L : DerivedCategory (SheafOfModules.{u} R)),\n      (∃ a : ℤ, K.IsLE a) → (∃ b : ℤ, L.IsGE b) →\n      ∃ (A I : CochainComplex (SheafOfModules.{u} R) ℤ),\n        (∃ a : ℤ, A.IsStrictlyLE a) ∧ (∃ b : ℤ, I.IsStrictlyGE b) ∧\n        (∀ i, Injective (I.X i)) ∧\n        Nonempty (DerivedCategory.Q.obj A ≅ K) ∧ Nonempty (DerivedCategory.Q.obj I ≅ L) ∧\n        ∃ E : E₂CohomologicalSpectralSequence AddCommGrpCat.{u + 1},\n          (∀ p q : ℤ, Nonempty ((E.page 2).X (p, q) ≅ sheafCohomology (sheafExt A I q) p)) ∧\n          Abuts E (fun n => AddCommGrpCat.of (K ⟶ L⟦n⟧))",
+  "solution": {
+    "problem_id": "mo-492133",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255094",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T19:51:21.61983+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:06:05Z"
+}

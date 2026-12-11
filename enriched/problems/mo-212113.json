@@ -1,0 +1,37 @@
+{
+  "id": "mo-212113",
+  "title": "Barycentric interpolation in hyperbolic triangles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/212113",
+  "module": "OMAStatements.S_mo_212113",
+  "file": "statements/mo-212113.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-212113.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T$ and $T'$ be triangles in the hyperbolic plane $\\mathbb{H}^2$, denote by $A, B, C$ and$A', B', C'$ their vertices respectively. Let $f : T \\to T'$ be the unique \"barycentric interpolation\" that maps $A \\mapsto A'$, $B \\mapsto B'$, $C \\mapsto C'$. What is the energy of $f$?\n\nNow let me write some precisions to make this question intelligible.\n\nGiven a point $x \\in \\mathbb{H}^2$ inside $T$ (the convex hull of $\\{A, B, C\\}$), this point $x$ has uniquely defined barycentric coordinates $\\alpha$, $\\beta$, $\\gamma$. These are nonnegative real numbers such that $\\alpha + \\beta + \\gamma = 1$ and $x$ is the Riemannian center of mass of the points $A$, $B$, $C$ with weights $\\alpha$, $\\beta$, $\\gamma$ 1.\n\nOkay so now the \"barycentric interpolation\" $f : T \\to T'$ is defined as the map which is \"the identity in barycentric coordinates\". In other words, $f$ sends a point $x \\in T$ with barycentric coordinates $\\alpha, \\beta, \\gamma$ to the point $f(x) \\in T'$ such that $\\alpha$, $\\beta$ and $\\gamma$ are the barycentric coordinates of $f(x)$ in the triangle $T'$.\n\nWhat I would like to have, if possible, is an explicit expression of the energy of this map. In general, the energy of a map …",
+  "lean": "theorem main :\n    ∀ (P Q : Triangle), AffineIndependent ℝ (fun i => klein (P i)) →\n      AffineIndependent ℝ (fun i => klein (Q i)) →\n      ∃ c d f : Point → Point,\n        KarcherCoordinates P c ∧ KarcherCoordinates Q d ∧\n        ContDiffOn ℝ 1 c weightTriangle ∧ ContDiffOn ℝ 1 d weightTriangle ∧\n        ContDiffOn ℝ 1 f (triangleInterior P) ∧\n        (∀ u ∈ weightTriangle, f (c u) = d u) ∧\n        dirichletEnergy P f = weightEnergy P Q c d",
+  "solution": {
+    "problem_id": "mo-212113",
+    "handle": "LiJiaHua1024",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255069",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T19:51:21.632749+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:06:15Z"
+}

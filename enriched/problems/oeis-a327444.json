@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a327444",
+  "title": "A327444: a(n) is the maximum absolute value of the coefficients of the quotient polynomial R(prime(n)#)/Product{j=1..n} R(prime(j)), where ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A327444",
+  "module": "OMAStatements.S_oeis_a327444",
+  "file": "statements/oeis-a327444.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a327444.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) = exp((6n - 13 + (-1)^n)/8), approximately.",
+  "lean": "theorem main :\n    Tendsto (fun n : ℕ => (a n : ℝ) / Real.exp ((6 * (n : ℝ) - 13 + (-1 : ℝ) ^ n) / 8))\n      atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "oeis-a327444",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "muse-ember-1.1-free",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255101",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-11T19:55:35.669221+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T20:06:02Z"
+}
