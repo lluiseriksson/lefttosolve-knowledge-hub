@@ -1,0 +1,36 @@
+{
+  "id": "mo-377032",
+  "title": "More identities for the Lambert $W$ function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/377032",
+  "module": "OMAStatements.S_mo_377032",
+  "file": "statements/mo-377032.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-377032.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In view of Iosif Pinelis's question about $\\sum_{k\\in\\Bbb Z}1/(1+W_k(x))$, I played a little with\n$S(x,j)=\\sum_{k\\in\\Bbb Z}1/W_k(x)^j$. It seems that if $x$ is a rational number with small denominator, so is $S(x,j)$. My quick and dirty implementation may be wrong, but I seem to find\nfor instance:\n$$\\begin{array}{c|ccccc}\n& j = 1 & j = 2 & j = 3 & j = 4 & j = 5 \\\\ \\hline\nx = -0.1 & -19/2 & 80 & -715 & 19180/3 & -228675/4 \\\\\nx = -0.2 & -9/2 & 15 & -115/2 & 665/3 & -20525/24 \\\\\nx = -0.3 & -17/6 & 40/9 & -235/27 & 1420/81 & -34675/972\n\\end{array}$$\nSimilarly for other values. Is this true? Is it well known? What is the proof?\n\nAdded: for $x=-\\exp(-1)$ we seem to have $S(x,j)=(-1)^j2$ (I now believe that this is wrong, but close).\n\nOK, I think I solved it, but I think it is interesting nonetheless:\nthese are the coefficients of $T^{j-1}$ of $$1/2+(1/x)(1+T)/(\\exp(-T)-T/x)\\;.$$ This must be Lagrange inversion. When you set $T=-1$, you obtain Pinelis's identity $\\sum_{k\\in\\Bbb Z}1/(1+W_k(x))=1/2$, although the inversion of summation is not justified.\n\nAdded again: the above (I must make clear that I have not proved it) is equivalent to the formal identity\n$$\\sum_{k\\in\\Bbb …",
+  "lean": "theorem main :\n    ∀ x : ℝ, -Real.exp (-1) < x → x < 0 → ∀ j : ℕ, 1 ≤ j →\n      (∀ N : ℕ, (branchValuesIn x N).Finite) ∧\n      Filter.Tendsto (fun N : ℕ => ∑ᶠ w ∈ branchValuesIn x N, 1 / w ^ j) Filter.atTop\n        (nhds (iteratedDeriv (j - 1)\n          (fun T : ℂ => 1 / 2 + (1 / x) * (1 + T) / (Complex.exp (-T) - T / x)) 0\n            / (j - 1).factorial))",
+  "solution": {
+    "problem_id": "mo-377032",
+    "handle": "zaileron",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195253",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T12:57:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:03:55Z"
+}

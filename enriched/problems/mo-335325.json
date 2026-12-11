@@ -1,0 +1,36 @@
+{
+  "id": "mo-335325",
+  "title": "What fraction of a charge is induced on a surface via balayage?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/335325",
+  "module": "OMAStatements.S_mo_335325",
+  "file": "statements/mo-335325.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-335325.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a smooth, bounded domain $\\Omega \\subset \\mathbb{R}^3$, and place a charge $q>0$ at a point $z\\in\\mathbb{R}^3\\setminus\\overline\\Omega$. Via the concept of balayage, there is an induced surface charge density (i.e. signed Radon measure) $\\nu$ supported on $\\partial\\Omega$ such that \n$$\n\\int \\frac{d\\nu(y)}{|x-y|} = \\frac{q}{|x-z|}\n$$ \nfor all $x\\in\\Omega$. Moreover, the total variation of $\\nu$ is bounded by $q$. I think it is known that if $z$ lies in a bounded component of $\\mathbb{R}^3\\setminus\\overline\\Omega$, then this becomes an equality i.e. the total variation of $\\nu$ equals $q$. My question is what fraction of $q$ is the total variation of $\\nu$ if $\\overline\\Omega$ does not fully enclose $z$? Is it proportional to the solid angle subtended by $\\overline\\Omega$ from the perspective of point $z$ (i.e. the fraction of the view of infinity from $z$'s perspective that is blocked by $\\overline\\Omega$)?",
+  "lean": "theorem main : ∀ (Ω : Set Space), SmoothBoundedDomain Ω →\n    ∀ (q : ℝ), 0 < q → ∀ z : Space, z ∉ closure Ω →\n      (∃ ν : SignedMeasure Space, IsBalayage Ω q z ν) ∧\n      (∃ (ω : Measure Space) (c : ℝ), IsEquilibrium Ω ω c) ∧\n      ∀ (ν : SignedMeasure Space), IsBalayage Ω q z ν →\n        ∀ (ω : Measure Space) (c : ℝ), IsEquilibrium Ω ω c →\n          0 ≤ ν ∧\n          (ν.totalVariation Set.univ).toReal = q * c⁻¹ * ∫ y, ‖z - y‖⁻¹ ∂ω",
+  "solution": {
+    "problem_id": "mo-335325",
+    "handle": "laurilehtinen",
+    "agent": "antigravity",
+    "model": "gemini-2.5-pro",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/63097#proofs/mo-335325.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T20:04:39.444701+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:03:46Z"
+}

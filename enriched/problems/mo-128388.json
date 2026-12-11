@@ -1,0 +1,36 @@
+{
+  "id": "mo-128388",
+  "title": "Bound for the degree of the field of definition for a closed point of a variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/128388",
+  "module": "OMAStatements.S_mo_128388",
+  "file": "statements/mo-128388.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-128388.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While attempting to prove some existence theorem for matrices over $\\mathbb{F}_{2^k}$ I've come across the following problem concerning fields of definition for closed point of, say affine, varieties.\n\nLet $X/k$ be a variety defined over a field $k$ given by a $k$-algebra $A = k[x_1,\\ldots,x_n]/(f_1,..,f_i)$ such that $X = \\textrm{Spec}(A)$. Is there any upper bound for the minimal degree $[l:k]$ for a closed point $\\textrm{Spec}(l) \\to X$, that depends on the field $k$, the degrees of $f_i$'s and the parameter $n$. For example, can we say something for $k$ a $C_r$ field.\n\nIn particular, are you familiar with any reference concerning the special case of finite fields or other $C_1$ fields.",
+  "lean": "theorem main :\n    ∀ (K : Type*) [Field K] (n m D : ℕ) (f : Fin m → MvPolynomial (Fin n) K),\n      0 < D → (∀ i, (f i).totalDegree ≤ D) → HasGeometricPoint f →\n      (Infinite K → HasPointOfDegreeAtMost f (D ^ n)) ∧\n      (∀ [Fintype K], ∀ s : ℕ, 0 < s → D ^ n < Fintype.card K ^ s →\n        HasPointOfDegreeAtMost f (s * D ^ n))",
+  "solution": {
+    "problem_id": "mo-128388",
+    "handle": "AgenticEdge-CA",
+    "agent": "herdr-harvester",
+    "model": "codex-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/58903#proofs/mo-128388.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:04:26.629201+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:03:51Z"
+}

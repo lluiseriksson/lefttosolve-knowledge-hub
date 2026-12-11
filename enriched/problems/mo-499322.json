@@ -1,0 +1,36 @@
+{
+  "id": "mo-499322",
+  "title": "Does the set of integrability-preserving rotations of a two-dimensional Henstock-Kurzweil integrable function have measure zero?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/499322",
+  "module": "OMAStatements.S_mo_499322",
+  "file": "statements/mo-499322.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499322.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A known drawback of Henstock-Kurzweil integration of real functions on $\\mathbb R^2$ is the lack of a satisfactory change of variables formula. Even the composition of a function with a rotation can affect its integrability. However, the examples I've seen of integrable functions that cease to be integrable after a rotation usually fail integrability only for a finite set of rotations (the ones that make the \"singular direction\" be parallel to one of the coordinate axes). An adaptation of these classic examples can be easily used to produce a function that is Henstock-Kurzweil integrable when composed with all but a countable set of rotations, but not integrable when composed with these countable rotations.\n\nMy question concerns how further can we go. Let us establish some preliminary notation. First, identify the set of rotations $\\mathrm{SO}(2)=\\{R_\\theta: \\theta\\in [0,2\\pi)\\}$ with $[0,2\\pi)$ equipped with Lebesgue measure. Then, for a given $f: \\mathbb R^2\\to \\mathbb R$, let $$S(f)=\\{\\theta\\in [0,2\\pi):f\\circ R_\\theta\\text{ is not HK-integrable}\\}.$$ We ask, for a given HK-integrable function $f: \\mathbb R^2\\to \\mathbb R$, how big can $S(f)$ be. More specifically:\n\n• can …",
+  "lean": "theorem main :\n    ∀ f : (Fin 2 → ℝ) → ℝ, (∀ v, f v ≠ 0 → v 0 ^ 2 + v 1 ^ 2 ≤ 1) → HKIntegrable f →\n      MeasureTheory.volume (badAngles f) = 0",
+  "solution": {
+    "problem_id": "mo-499322",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193364",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T12:44:21.134816+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:03:14Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-234106",
+  "title": "On a sequence of L-functions having same zeros in critical strip and GRH",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/234106",
+  "module": "OMAStatements.S_mo_234106",
+  "file": "statements/mo-234106.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-234106.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I had an idea on GRH involving a sequence of L-functions having same zeros, then at one step I need a bound on these function and I wonder if this bound is in fact not as hard as GRH itself ?\n\nLet's consider a real primitive Dirichlet character (not principal) $\\chi$ of modulo q, and its L-function:\n\n$$L(\\chi,s)=\\prod_{i=1}^{\\infty} (1-\\chi(p_i)p_i^{-s})^{-1}$$\n\nFor small $\\epsilon >0$ we have $|L(\\chi,\\epsilon)| < M$.\n\nWe consider following sequence of L-functions ($p_i$ is the $i^{th}$ prime number):\n\n$$L_N(\\chi,s)= L(\\chi,s) \\prod_{i=1 ; P_i\\nmid q}^{N} (1-\\chi(p_i)p_i^{-s}) \\prod_{j \\in (b_1,...,b_k)} (1-\\chi(p_j)p_j^{-s})$$\n\nThe $(b_1, ...b_k)$ are higher than $N$ and are chosen so that $\\prod_{j \\in (b_1,...,b_k)} (1-\\chi(p_j)p_j^{-\\epsilon})$ is sufficiently small (taking enough $p_{b_i}$ such that $\\chi(p_{b_i})=1$) to have:\n\n$$|L_N(\\chi,\\epsilon)|<M$$\n\nThen we have a sequence of L-functions where we have \"removed\" the first $N$ primes plus some other primes (higher than $p_N$) so that the $L_N(\\chi,s)$ functions have same zeros in the critical strip as $L(\\chi,s)$ with their sum bounided by the same constant $M$.\n\nNow each partial sum of the L-functions defined are …",
+  "lean": "theorem main :\n    ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q),\n      χ.IsPrimitive → χ ≠ 1 → (∀ a, (χ a).im = 0) →\n      ∀ ε M : ℝ, 0 < ε → ε < 1 → ‖χ.LFunction (ε : ℂ)‖ < M →\n        ∃ K : ℝ, 0 < K ∧ ∀ N : ℕ, ∃ A : Finset ℕ,\n          (∀ p ∈ A, N < p ∧ p.Prime ∧ χ (p : ZMod q) = 1) ∧\n          ‖removedValue χ ε (smallPrimes N ∪ A)‖ < M ∧\n          ∀ x : ℝ, 1 ≤ x →\n            ‖partialSum χ ε (smallPrimes N ∪ A) x‖ < K * x ^ ε",
+  "solution": {
+    "problem_id": "mo-234106",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193314",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T12:44:25.906797+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:02:54Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-315743",
+  "title": "Inclusion of convex polytopes and embedding from $\\ell_2$ to $\\ell_\\infty$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/315743",
+  "module": "OMAStatements.S_mo_315743",
+  "file": "statements/mo-315743.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-315743.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to dig deeper into the problem posted Probability that a convex shape contains the unit ball:\n\n If you pick n points uniformly at random from the surface of a d\n dimensional sphere of radius r>1 with center at the origin, what is\n the probability that the convex hull of these points contains the unit\n ball (of dimension d) centered at the origin?\n\nIn the comment session I saw an exponential lower bound:\n\n ...for $\\ell_2^d$ to well-embed into $\\ell_\\infty^m$ the dimension $m$\n must be exponential in $d$...$m$ is at least $\\exp(d/(64r^2))$...\n Saying that the convex symmetric hull of $n$ points can contain the\n unit ball is the same as saying that $\\ell_2^d$ embeds into\n $\\ell_\\infty^m$ with distortion at most $r$.\n\nI also came across Smallest singular value of random matrices\nand geometry of random polytopes. They consider a random matrix $\\Gamma\\in\\mathbb{R}^{m\\times d}$ where each entry is an i.i.d Gaussian. Let $K_m$ be the absolute convex hull of the rows of $\\Gamma$, in theorem 4.2 and the following remark, they stated (I paraphrased) that:\n\n If $m$ is polynomial in $d$, then $P(K_m\\supset\nC\\sqrt{\\beta\\ln(m/d)}B_2^d)\\geq1-\\exp(-cd^\\beta m^{1-\\beta})$\n\nThese two …",
+  "lean": "theorem main :\n    (∀ (d m : ℕ) (v : Fin m → Space d) (t : ℝ), 0 < m → 0 ≤ t →\n      (OrdinaryBall v t ↔ ∀ x, ∃ i, t * ‖x‖ ≤ inner ℝ (v i) x) ∧\n      (ContainsBall v t ↔ ∀ x, ∃ i, t * ‖x‖ ≤ |inner ℝ (v i) x|)) ∧\n    (∀ (d m : ℕ) (v : Fin m → Space d) (R t : ℝ), 0 < m → 0 < R → 0 < t →\n      (∀ i, ‖v i‖ ≤ R) → ContainsBall v t →\n      Real.exp ((d : ℝ)*t^2 / (2*R^2)) ≤ 2*(m : ℝ)) ∧\n    SphereEstimates ∧ GaussianEstimate ∧ AngularSampling",
+  "solution": {
+    "problem_id": "mo-315743",
+    "handle": "saphitv",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/158204#proofs/mo-315743.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T21:54:35.850746+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:03:19Z"
+}

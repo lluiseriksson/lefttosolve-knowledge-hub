@@ -1,0 +1,37 @@
+{
+  "id": "mo-247354",
+  "title": "Degrees of generators of ideal of finite number points in the plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/247354",
+  "module": "OMAStatements.S_mo_247354",
+  "file": "statements/mo-247354.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247354.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $I_X\\subseteq \\mathbb{C}[x_0,\\ldots,x_n]$ be the homogeneous vanishing ideal of a set $X$ of $s$ points in $\\mathbb{P}^2$. Let $d_1$ resp. $d_2$ denote the minimal resp. maximal degree of elements in a minimal set of generators of $I_X$. We always have $d_2\\leq s$, but unless $X$ is contained in a line (i.e. $d_1=1$) this bound is not sharp. By Bezout's Theorem we have that $d_2\\geq \\frac{s}{d_1}$, so there is a lower bound on $d_2$ that is getting smaller for growing $d_1$. Is there something similar known for upper bounds, i.e. :\n\nWhat is the best known upper bound on $d_2$ depending only on $s$ and $d_1$?",
+  "lean": "theorem main : ∀ s d : ℕ, 0 < d → (d + 1).choose 2 ≤ s →\n    IsGreatest {e : ℕ | realizes s d e} (s - d.choose 2)",
+  "solution": {
+    "problem_id": "mo-247354",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/193917",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T12:57:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:02:57Z"
+}

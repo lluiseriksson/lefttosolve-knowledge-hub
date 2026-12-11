@@ -1,0 +1,36 @@
+{
+  "id": "mo-371557",
+  "title": "Is the collection scheme provable in ZF-Regularity?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/371557",
+  "module": "OMAStatements.S_mo_371557",
+  "file": "statements/mo-371557.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-371557.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "By the axiom schema of collection in ZF, I mean: $$\\forall A \\exists B \\forall x \\in A (\\exists y \\phi(x,y) \\to \\exists y \\in B \\phi(x,y))$$, for every formula $\\phi$ that doesn't use the symbol $B$.\n\nOn the other hand the axiom schema of replacement states that if $\\phi$ is a first-order formula, and $A$ is a set such that for any $x\\in A$ there exists a unique $y$ such that $\\phi(x,y)$, then there exists a set $B$ such that $y\\in B$ if and only if $\\phi(x,y)$ for some $x\\in A$. That is, $B$ is the \"image\" of $A$ under the \"definable class function\" $\\phi$. [Quoted from here]\n\nThe proof that I know of uses Regularity. We replace each element $x$ of $A$ by the minimal stage of the cumulative hierarchy that has an element $y$ that satisfy $\\phi(x,y)$, then we take the union of the resulting set.\n\nI'm personally not aware of another proof of collection in ZF. Since the above proof clearly depends on Regularity, hence my question:\n\nIs collection scheme provable in ZF-Regularity?\n\nIn other words, is there a model of ZF-Regularity in which collection fails?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (φ : setLanguage.Formula (Fin n ⊕ Fin 2)),\n      zfWithoutRegularity ⊨ᵇ collectionInstance φ",
+  "solution": {
+    "problem_id": "mo-371557",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246517",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T21:52:43.347616+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:03:29Z"
+}

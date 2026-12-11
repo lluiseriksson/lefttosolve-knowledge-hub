@@ -1,0 +1,36 @@
+{
+  "id": "mo-176580",
+  "title": "Expectation of a generalization of Dirichlet distribution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/176580",
+  "module": "OMAStatements.S_mo_176580",
+  "file": "statements/mo-176580.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-176580.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For the standard Dirichlet, the expectation of $X_i$ is $\\alpha_i/\\alpha_0$, where $\\alpha_0 = \\sum_i \\alpha_i$ [http://en.wikipedia.org/wiki/Dirichlet_distribution].\n\nI am considering the following generalization. Suppose we are playing a simple poker game as follows. We are player 1 and observing player 2's plays. Player 2 can be dealt one of two hands with probability 1/2 (or more generally probability p) -- K or Q (player 2 sees this and player 1 does not). Then player 2 selects one of i actions. Let $X_i$ denote the rv for the probability player 2 plays action i with a K, and let $Y_i$ denote the rv for Q. Suppose that he is following a static probability distribution for all rounds, and that the $X_i$'s and $Y_i$'s are independent (his strategy for a K is independent of his strategy for a Q). Player 1 only observes the action i of P2, and not his card.\n\nI am trying to find a closed form for $E[X_i]$ and $E[Y_i]$.\n\nThis generalization differs from the \"Generalized Dirichlet distribution,\" which has a relatively simple closed-form solution for the expectations (http://en.wikipedia.org/wiki/Generalized_Dirichlet_distribution). \n\nI think the pdf of this distribution is the …",
+  "lean": "theorem main : forall (n : Nat) (a b : Vec n) (c : Count n) (p : Real)\n    (mu nu : Measure (Vec n)), 0 < n -> (forall i, 0 < a i /\\ 0 < b i) ->\n    0 <= p -> p <= 1 -> dirLaw n a mu -> dirLaw n b nu ->\n    let L := fun xy : Vec n × Vec n => likelihood n c p xy.1 xy.2\n    let Z := integral (mu.prod nu) L\n    0 < Z /\\ Z = zsum n a b c p /\\\n    (forall i : Fin n,\n      integral (mu.prod nu) (fun xy => xy.1 i * L xy) / Z =\n        (Finset.univ.sum (fun u : Allocation n c => weight n a b c p u *\n          ((a i + ((u i).val : Real)) / (Finset.univ.sum a + (Finset.univ.sum (fun j : Fin n => (first n c u j : Real))))))) / Z /\\\n      integral (mu.prod nu) (fun xy => xy.2 i * L xy) / Z =\n        (Finset.univ.sum (fun u : Allocation n c => weight n a b c p u *\n          ((b i + (second n c u i : Real)) / (Finset.univ.sum b + (Finset.univ.sum (fun j : Fin n => (second n c u j : Real))))))) / Z)",
+  "solution": {
+    "problem_id": "mo-176580",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245613",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T20:08:12.218549+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:03:44Z"
+}

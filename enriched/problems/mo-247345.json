@@ -1,0 +1,36 @@
+{
+  "id": "mo-247345",
+  "title": "A variant of Bernstein's localization principle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/247345",
+  "module": "OMAStatements.S_mo_247345",
+  "file": "statements/mo-247345.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247345.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Bernstein's localization principle says the following:\nLet $G$ be an l-group and $X,Y$ be two l-spaces. Assume $X$ is a $G$-space. Let $q:X\\rightarrow Y$ be a continuous map of l-spaces, such that each fiber $q^{-1}(y)$ is $G$-invariant. Then if $S^*(q^{-1}(y))^G=0$ for all $y\\in Y$, then $S^*(X)^G=0$. Here $S(X)$ is the Bruhat-Schwarts function space on $X$, and $S^*(X)$ is the linear dual of $S(X)$, i.e., the distributions on $X$.\n(The reference for this is J.Bernstein's paper \"P-invariant distributions on GL(N) and the classification of unitary representation on GL(N)\", LNM, 1041, 1984).\n\nI want to know if the following variant is correct or not. As above, let $G$ be an l-group, $X,Y$ be two l-spaces. Suppose that $X$ has a $G$-action. Let $Z$ be a closed $G$-invariant subset of $X$. Let $q:X-Z\\rightarrow Y$ be a continuous map. For each $y\\in Y$, suppose that $Z$ is closed in $q^{-1}(y)\\cup Z$.\n\nMy question is:\n\nIf $S^*(q^{-1}(y)\\cup Z)^G=S^*(Z)^G$ for all $y\\in Y$, can we conclude that $S^*(X)^G=S^*(Z)^G$?\n\n(If $Z$ is the empty set, then this is exactly the above Bernstein's localization principle.)\n\nIf this is false, is it possible to add more restrictions on $Z$ so that …",
+  "lean": "theorem main :\n    ∀ (G : Type uG) (X : Type uX) (Y : Type uY)\n      [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n      [T2Space G] [LocallyCompactSpace G] [TotallyDisconnectedSpace G]\n      [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X] [TotallyDisconnectedSpace X]\n      [TopologicalSpace Y] [T2Space Y] [LocallyCompactSpace Y] [TotallyDisconnectedSpace Y]\n      [MulAction G X] [ContinuousSMul G X] (Z : Set X),\n      (IsClosed Z →\n        ∀ (hZ : InvariantSet G Z) (q : (Zᶜ : Set X) → Y),\n          (Continuous q →\n            ∀ (hFiber : ∀ y, InvariantSet G (fiberWithZ Z q y)),\n              ((∀ y, IsClosed (Subtype.val ⁻¹' Z : Set (fiberWithZ Z q y))) →\n                ((∀ y, InvariantDistributions (restrictedAction (hFiber y)) =\n                  pushforwardDistributions\n                    (Set.inclusion (Set.subset_union_right : Z ⊆ fiberWithZ Z q y))\n                    (InvariantDistributions (restrictedAction hZ))) →\n                  InvariantDistributions (fun (g : G) (x : X) => g • x) =\n                    pushforwardDistributions (Subtype.val : Z → X)\n                      (InvariantDistributions (restrictedAction hZ))))))",
+  "solution": {
+    "problem_id": "mo-247345",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195717",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T12:57:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:02:59Z"
+}

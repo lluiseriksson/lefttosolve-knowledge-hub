@@ -1,0 +1,36 @@
+{
+  "id": "mo-362194",
+  "title": "Enlarging a compact set in order to improve its shape",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/362194",
+  "module": "OMAStatements.S_mo_362194",
+  "file": "statements/mo-362194.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362194.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In my previous question it was established that if $X$ is a metrizable, connected, locally path connected space and $K\\subset X$ is compact, then there is a Peano continuum $L\\subset X$ such that $K\\subset L$. This motivated the following questions.\n\nLet $X$ be as above and $\\pi_k(X)$ is trivial, for $k=0,...,n$ (resp $X$ is contractible). If $K\\subset X$ is a Peano continuum, can we find a compact $L\\subset X$ such that $K\\subset L$ and $\\pi_k(L)$ is trivial, for $k=0,...,n$ (resp $L$ is contractible)?\n\nRegarding the \"contractible version\", here is an idea that does not work: let $F:X\\times[0,1] \\to X$ be a homotopy from the identity to a constant. It is tempting to try to show that $F(K\\times [0,1])$ is the set that we are looking for. However, if we started with $K$ a singleton, the obtained set can be any Peano continuum, and so not necessarily contractible.\n\nEdit: There is a good candidate for a counterexample suggested by HJRW. Let $X$ be the Whitehead manifold, which is a contractible $3$-dimensional manifold, not homeomorphic to $\\mathbb{R}^3$. It is proven in the paper Brick & Mihalik - The QSF property for groups and spaces, that $X$ fails the so called QSF property. …",
+  "lean": "theorem main :\n    ∀ (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X]\n      [ConnectedSpace X] [LocallyPathConnectedSpace X],\n      (∀ n : ℕ, (HasTrivialHomotopyThrough X n →\n        ∀ K : Set X, (IsPeanoContinuum K →\n          ∃ L : Set X, IsCompact L ∧ K ⊆ L ∧ HasTrivialHomotopyThrough L n))) ∧\n      (ContractibleSpace X →\n        ∀ K : Set X, (IsPeanoContinuum K →\n          ∃ L : Set X, IsCompact L ∧ K ⊆ L ∧ ContractibleSpace L))",
+  "solution": {
+    "problem_id": "mo-362194",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195751",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T12:57:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:03:03Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-57680",
+  "title": "Irreducible non-singular M-matrices and complex numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/57680",
+  "module": "OMAStatements.S_mo_57680",
+  "file": "statements/mo-57680.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-57680.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that a non-singular M-matrix that is irreducible has a strictly positive inverse (all entries $>0$).\n\nAn M-matrix is a matrix that has eigenvalues with positive real part, and the off-diagonal entries are non-positive ($\\leq 0$). M-matrices can be expressed as $\\alpha I-P$ for some non-negative matrix $P$ and real $\\alpha > 0$.\n\nA matrix $A$ is irreducible iff there does not exist a permutation matrix $P$ such that \n$P^TAP = \\left[ \\begin{array}{cc} B & C\\\\ \n 0 & D \\end{array}\\right]$.\n There are many definitions for irreducibility of a matrix.\n\nConsider the M-matrix $M=sI-L$, where $s > 0$ and $L$ is a symmetric semi-definite non-negative and irreducible matrix.\n\nWhat happens if I consider $s \\in \\mathbb{C}$, with $real (s) > 0$? Can I claim that the real part of $(sI-L)^{-1}$ is also positive? Is there an extension of M-matrices for complex numbers?\n\nI am admittedly at a real loss with this, any help would be much appreciated!",
+  "lean": "theorem main : ∀ (n : ℕ) (L : Matrix (Fin n) (Fin n) ℝ), L.IsSymm → L.PosSemidef →\n    (∀ i j, 0 ≤ L i j) → Irred L →\n    ∀ s : ℂ, 0 < s.re → (∀ μ ∈ spectrum ℂ (M s L), 0 < μ.re) →\n      ∀ i j, 0 < ((M s L)⁻¹ i j).re",
+  "solution": {
+    "problem_id": "mo-57680",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with claude-opus-5-5 subagents",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/83523",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:50:27.225452+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:03:39Z"
+}

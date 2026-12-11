@@ -1,0 +1,37 @@
+{
+  "id": "mo-316528",
+  "title": "Does lattice mod preserve direction?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/316528",
+  "module": "OMAStatements.S_mo_316528",
+  "file": "statements/mo-316528.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-316528.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For high enough dimension $n$, the base cell of the Voronoi partition of a lattice $L_n$ in $\\mathbb{R}^n$ picked randomly from the Siegel ensemble typically has some unit-ball-like properties: it typically contains all but negligible volume of a $(1-\\varepsilon)$-radius $n$-ball, and is typically nearly contained by a $(1+\\varepsilon)$-radius $n$-ball.[1]\n\nHow much does the base region typically behave like a ball in other ways?\n\nRound and mod operations can be defined for a lattice $L$'s Voronoi partition base cell as so: $R_L(v)=\\arg\\min_{\\ell\\in L}\\|v-\\ell\\|$ and $\\operatorname{mod}_L(v)=v-R_L(v).$\n\nVaguely, one can define \"mod\" on a ball as $\\operatorname{mod}_\\ast(v)=(v/\\|v\\|)\\cdot [\\|v\\| - 2 \\lfloor \\|v\\|/2 \\rfloor ]$, which just reduces $v$ by lengths of 2 until it is in the unit ball at the origin.\n\nFor high enough dimension $n$ and within some radius $R>0$, then does the mod described for $L_n$ resemble $\\mod_\\ast$? i.e. is there some sort of typical behavior like: $\\|\\operatorname{mod}_\\ast(v)-\\operatorname{mod}_L(v)\\|<\\varepsilon$ for most $v\\in B(0,R)$ ?\n\n[1]: https://ieeexplore.ieee.org/abstract/document/1512416",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (_ : 2 ≤ n) (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n        (q : Rounding n Ω), BallMean μ q.lattice →\n      (∀ R : ℝ, 0 < R → R < 1 →\n        FractionBound μ R {z | radial z.2 ≠ q.remainder z.1 z.2} ((ENNReal.ofReal R)^n)) ∧\n      (∀ R ε : ℝ, 1 < R → 0 < ε → ε < 1 →\n        ∀ g : Space n → Space n, Measurable g →\n        FractionBound μ R {z | dist (g z.2) (q.remainder z.1 z.2) < ε}\n          (((ENNReal.ofReal R)^n)⁻¹ + (ENNReal.ofReal ε)^n)) ∧\n      (∀ R ε : ℝ, 1 < R → 0 < ε → ε < 1 →\n        FractionBound μ R {z | dist (radial z.2) (q.remainder z.1 z.2) < ε}\n          (((ENNReal.ofReal R)^n)⁻¹ + (ENNReal.ofReal ε)^n))) ∧\n    (∀ R : ℝ, 0 < R → R < 1 → Filter.Tendsto (fun n : ℕ => R^n) Filter.atTop (nhds 0)) ∧\n    (∀ R ε : ℝ, 1 < R → 0 < ε → ε < 1 →\n      Filter.Tendsto (fun n : ℕ => (R⁻¹)^n + ε^n) Filter.atTop (nhds 0))",
+  "solution": {
+    "problem_id": "mo-316528",
+    "handle": "saphitv",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/158586#proofs/mo-316528.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T21:55:05.671357+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:03:16Z"
+}

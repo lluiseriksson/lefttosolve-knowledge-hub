@@ -1,0 +1,36 @@
+{
+  "id": "mo-362145",
+  "title": "GCD of polynomial values over a box",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/362145",
+  "module": "OMAStatements.S_mo_362145",
+  "file": "statements/mo-362145.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362145.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f,g$ be two polynomials with integer coefficients and equal degree $r \\geq 3$, and co-prime as polynomials. I am interested in the following question: what is the distribution of $\\gcd(f(m), g(n))$ as $m,n$ vary over a box? \n\nIn particular, I want to count the number of pairs of integers $(m,n)$ with $|m|, |n| \\leq X$ and such that $\\gcd(f(m), g(n)) > X^2$. \n\nIn the special case I am interested in, $f,g$ are given by $f(x) = F(x,\\alpha), g(x) = F(x,\\beta)$ for a binary form $F$ with integer coefficients and degree $r \\geq 3$, with $\\alpha, \\beta$ distinct integers having size at most $X$.",
+  "lean": "theorem main :\n    (∀ (f g : ℤ[X]) (r : ℕ), 3 ≤ r → f.natDegree = r → g.natDegree = r →\n      IsCoprime (f.map (Int.castRingHom ℚ)) (g.map (Int.castRingHom ℚ)) →\n      (∀ d : ℕ, 0 < d →\n        Tendsto (fun X : ℕ => frequency X (fun a => valueGcd f g a = d))\n          atTop (𝓝 (∏' p : {p : ℕ // p.Prime}, localMass f g d p.val))) ∧\n      Tendsto (fun X : ℕ => frequency X (fun a => X ^ 2 < valueGcd f g a)) atTop (𝓝 0)) ∧\n    (∀ (r : ℕ) (c : Fin (r + 1) → ℤ), 3 ≤ r → c (Fin.last r) ≠ 0 →\n      ∀ ε : ℝ, 0 < ε → ∀ᶠ X : ℕ in atTop,\n        ∀ a b : ℤ, a ≠ b → |a| ≤ (X : ℤ) → |b| ≤ (X : ℤ) →\n          frequency X (fun z => X ^ 2 < valueGcd (specialize c a) (specialize c b) z) < ε)",
+  "solution": {
+    "problem_id": "mo-362145",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/194445",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T12:53:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:02:50Z"
+}

@@ -1,0 +1,64 @@
+{
+  "id": "mo-225299",
+  "title": "LDP respectively almost sure convergence in the context of randomly weighted trees",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/225299",
+  "module": "OMAStatements.S_mo_225299",
+  "file": "statements/mo-225299.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-225299.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am currently working on the following Problem:\n\nImagine you are given a $d$-ary tree $T_d$, which means an infinite tree with one vertex $x_0$ on top and in which each vertex has $d$ children.\n\nNext, I'm assigning iid random variables $\\omega_e$ to all edges $e$ in the graph. Here $\\omega_e$ should follow an exponential distribution with mean $d$.\n\nNow define\n$$X_n:=\\min\\{\\frac{1}{|t|}\\sum_{e\\in t}\\omega_e: t\\text{ is a subgraph of }T_d, |t|=n, x_0\\in t\\}.$$\n\nwhere, in a slight abuse of notation, I wrote $|t|=n$ to say \"$t$ has exactly $n$ edges\" and $e\\in t$ just means \"the edge $e$ is contained in the edge set of the subgraph $t$\"\n\nSo I'm basically looking for the \"lightest\" or \"shortest\" subgraphs of a given length $n$ and then compute the mean weight.\n\nSo much for the model, and here comes the actual question:\n\nDoes the sequence $X_n$ satisfy a large deviations principle for $n\\to\\infty$? If yes, what are speed and rate function?\n\nI already tried applying the Gärtner-Ellis Theorem but couldn't show that $$\\Lambda(\\lambda)=\\lim_{n\\to\\infty}\\frac{1}{n}\\log\\mathbb{E}[e^{n\\lambda X_n}]$$ is indeed finite for every $\\lambda\\in \\mathbb{R}$ (which is one of the two prerequisites of …",
+  "lean": "theorem main : ∀ (d : ℕ), 0 < d → ∀ (Ω : Type) [MeasurableSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (weight : Edge d → Ω → ℝ),\n    iIndepFun weight μ →\n    (∀ e, Measurable (weight e) ∧ Measure.map (weight e) μ = expMeasure (1 / (d : ℝ))) →\n    ∃ (I : ℝ → EReal) (c : ℝ), GoodRate I ∧ LargeDeviations μ (minAverage weight) I ∧\n      (∀ᵐ ω ∂μ, Tendsto (fun n => minAverage weight n ω) atTop (nhds c))",
+  "solution": {
+    "problem_id": "mo-225299",
+    "handle": "UlteriorAI",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/221864#closed",
+    "points": 4,
+    "contributors": [
+      "granaria",
+      "Interne52105110"
+    ],
+    "created_at": "2026-12-10T20:04:29.212282+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-225299.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (d : ℕ), 2 ≤ d → ∀ (Ω : Type) [MeasurableSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (weight : Edge d → Ω → ℝ),\n    iIndepFun weight μ →\n    (∀ e, Measurable (weight e) ∧ Measure.map (weight e) μ = expMeasure (1 / (d : ℝ))) →\n  "
+    },
+    {
+      "id": "mo-225299.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (d : ℕ), 2 ≤ d → ∀ (Ω : Type) [MeasurableSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (weight : Edge d → Ω → ℝ),\n    iIndepFun weight μ →\n    (∀ e, Measurable (weight e) ∧ Measure.map (weight e) μ = expMeasure (1 / (d : ℝ))) →\n  "
+    },
+    {
+      "id": "mo-225299.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ (Ω : Type) [MeasurableSpace Ω]\n    (μ : Measure Ω) [IsProbabilityMeasure μ] (weight : Edge 1 → Ω → ℝ),\n    iIndepFun weight μ →\n    (∀ e, Measurable (weight e) ∧ Measure.map (weight e) μ = expMeasure 1) →\n    let X := minAverage weight\n  "
+    }
+  ],
+  "enriched_utc": "2026-12-11T13:03:49Z"
+}

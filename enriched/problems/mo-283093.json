@@ -1,0 +1,36 @@
+{
+  "id": "mo-283093",
+  "title": "Does this iterated Delaunay triangulation process always \"explode\"?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/283093",
+  "module": "OMAStatements.S_mo_283093",
+  "file": "statements/mo-283093.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-283093.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P$ be a set of three noncollinear points in $\\mathbb{R}^2$.\nIteratively form the \nDelaunay triangulation \n$\\cal T$ of $P$, and then\naugment $P$ by the circumcircle centers of all triangles in $\\cal T$,\nrepeating these two steps:\n\n(1) ${\\cal T} = \\operatorname{DelTri}( P )$.\n\n(2) $P = P \\cup \\{ x : x \\; \\textrm{is center of circumcircle of}\\; \\triangle \\in {\\cal T} \\}$.\n\nIt appears that, after a few iterations, $P$ contains either\nan exactly zero-area triangle of three collinear points, \nor three nearly collinear points whose circumcircle center lies far outside\nthe initial $P$. For example:\n\nAfter $5$ iterations, subsets of $3$ nearly collinear points occur.\n\nStarting with an equilateral triangle leads to collinearity in four steps:\n\nInitial $P$ consists of corners of equilateral triangle.\n\n Q. Is there any initial triangle that does not lead to\n a $3$-points-collinear or nearly collinear triangle?\n\nBy nearly collinear I mean that, as the number of iterations\nincreases, the diameter of $P$ grows without bound:\nit grows because some triangles become very flat and their circumcenters\nare cast far away. Truly $3$-points-collinear would throw the circumcenter\nto $\\infty$.\nI'm …",
+  "lean": "theorem main :\n    ∃ initial : Fin 3 → Plane, AffineIndependent ℝ initial ∧\n      ¬ ((∃ (n : ℕ) (triple : Fin 3 → Plane),\n            Function.Injective triple ∧\n            Set.range triple ⊆ sitesAfter (Set.range initial) n ∧\n            Collinear ℝ (Set.range triple)) ∨\n          (∀ bound : ℝ, ∃ n : ℕ, bound < Metric.diam (sitesAfter (Set.range initial) n)))",
+  "solution": {
+    "problem_id": "mo-283093",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/195822",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T12:57:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:03:54Z"
+}

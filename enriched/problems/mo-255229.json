@@ -1,0 +1,36 @@
+{
+  "id": "mo-255229",
+  "title": "integrating with respect to parameters in beta function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/255229",
+  "module": "OMAStatements.S_mo_255229",
+  "file": "statements/mo-255229.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-255229.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to evaluate an integral:\n$$\\int_t^1\\frac{1}{B(1+s\\phi,1+\\phi(1-s))}p^{s\\phi}(1-p)^{\\phi(1-s)}ds,$$\nwhere $B(a,b)$ is a beta function and $p\\in(0,1)$ and $\\phi>0$ are some parameters. Notice that the integration is with respect to $s$, which appears both in the exponent and in the beta function. This is integrating over a family of pdfs of beta distributions, indexed by the parameters in beta.\n\nAs an analogy with this question, I would expect the integral to be connected to $B(t\\phi,1+\\phi(1-t))$ distribution, presumably, equal to the incomplete beta function evaluated at $p$: $$B(p;t\\phi,1+\\phi(1-t)).$$\n\nHowever, I have no idea whether this intuition is correct and how to prove it.\n\nEdit: apparently, this integral has sth do to with $\\nu$ function. However, I have not found any formula to help me with the problem.\n\nEdit2: since I got no hints, I am thinking of a workaround. In principle, I do not need to caculate the integral, I just need to determine for which $t$ we have:\n$$\\int_t^1\\frac{1}{B(1+s\\phi,1+\\phi(1-s))}p^{s\\phi}(1-p)^{\\phi(1-s)}ds>c,$$\nfor some predefined $c\\in[0,1]$. Maybe there is a way to derive it without explicit formula for the integral.",
+  "lean": "theorem main :\n    (∀ t p φ : ℝ, 0 < t → t < 1 → 0 < p → p < 1 → 0 < φ →\n      lhs t p φ = incBeta p (t * φ) (1 + φ * (1 - t))) ∨\n    (∀ t p φ : ℝ, 0 < t → t < 1 → 0 < p → p < 1 → 0 < φ →\n      lhs t p φ = incBeta p (t * φ) (1 + φ * (1 - t)) / betaFn (t * φ) (1 + φ * (1 - t)))",
+  "solution": {
+    "problem_id": "mo-255229",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246447",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T21:52:44.480834+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:03:27Z"
+}

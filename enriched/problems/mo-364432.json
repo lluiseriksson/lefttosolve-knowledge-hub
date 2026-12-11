@@ -1,0 +1,36 @@
+{
+  "id": "mo-364432",
+  "title": "Calabi-Yau structures on dg-categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/364432",
+  "module": "OMAStatements.S_mo_364432",
+  "file": "statements/mo-364432.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364432.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A (smooth) dg algebra is called (left) Calabi-Yau if (see for example here)\n$$ A^! = A[-n]$$\nHere we use the inverse dualizing complex $A^!=\\mathbf{R}\\operatorname{Hom}_{(A^e)^{op}}(A,A^e)$. In topological string theory (e.g. in the context of matrix factorizations, see here or here), it is interesting to regard $A$ as a dg-category and form a sort of Yondeda-embedding $\\hat{A} := \\operatorname{Int}(A-{\\operatorname{Mod}})$ defined in Toen of it, the full subcategory of fibrant-cofibrant objects in the category of $A$-dg-modules.\n9\nMy questions are the following:\n\n• Is the dg-category $\\hat{A}$ (where the dg-structure is inherited from $A-{\\operatorname{Mod}}$ automatically a Calabi-Yau $A_\\infty$-category when regarded as an $A_\\infty$-category? So, are both of these definitions of Calabi-Yau compatible? Due to the work of Costello, that would be required for the above construction to actually define a TCFT, and it is often stated it actually does - however I have never actually seen a discussion of this subtle point.\n\n• If this is not always the case, is the homotopy category of $\\hat{A}$ at least a Calabi-Yau category?",
+  "lean": "theorem main :\n    Nonempty (Module.Dual ℚ ℚ ≃ₗ[ℚ] ℚ) ∧\n    ∀ n : ℤ,\n      ¬ ∃ tr : (X : H) → (X ⟶ (shiftFunctor H n).obj X) →ₗ[ℚ] ℚ,\n        (∀ (X Y : H) (f : X ⟶ Y) (g : Y ⟶ (shiftFunctor H n).obj X),\n          tr X (f ≫ g) = tr Y (g ≫ (shiftFunctor H n).map f)) ∧\n        (∀ (X Y : H) (f : X ⟶ Y), f ≠ 0 →\n          ∃ g : Y ⟶ (shiftFunctor H n).obj X, tr X (f ≫ g) ≠ 0)",
+  "solution": {
+    "problem_id": "mo-364432",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245988",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T20:43:17.495369+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:03:41Z"
+}
