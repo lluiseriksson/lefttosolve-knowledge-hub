@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T14:18:18Z",
-  "cycle": 119,
+  "updated_utc": "2026-12-11T14:54:03Z",
+  "cycle": 120,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,43 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2535,
-        "projects": 1895
+        "results": 2536,
+        "projects": 1896
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000041",
+          "title": "Upper bounds for multicolour Ramsey numbers",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "gdahia/MulticolourRamsey",
+          "trust": "qualified",
+          "published_at": "2026-12-11T14:28:21Z",
+          "abstract": "Lean 4 formalization of the main results of Paul Balister, Béla Bollobás, Marcelo Campos, Simon Griffiths, Eoin Hurley, Robert Morris, Julian Sahasrabudhe and Marius Tiba, Upper bounds for multicolour Ramsey numbers (J. Amer. Math. Soc. 39 (2026), 765–780): for r >= 2 colors, del",
+          "theorem_names": [
+            "SimpleGraph.ramseyNumber_le_exp_mul_pow'",
+            "SimpleGraph.exists_eventually_ramseyNumber_fin_two_le_exp_mul_pow'"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "graph",
+            "ramsey"
+          ],
+          "matched_repos": [
+            "all-r-bollobas-nikiforov-mehler",
+            "c89c-ramsey-k6-bilinear-refinement",
+            "jsp-000455-induced-ramsey",
+            "all-cut-bosonic-ppt-balls-radical-law",
+            "all-r-lorentz-kkt-hamming-turan",
+            "bent-laplacian-ramsey-k8"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 74
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000040",
@@ -1510,41 +1543,6 @@
             "all-r-lorentz-kkt-hamming-turan"
           ],
           "top_repo_score": 10,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000003",
-          "title": "Erdős Problem 21 (Erdős–Lovász Lower Bound) and Erdős Problem 573 ({C_4, C_5}-Free Extremal Upper Bound)",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "alpalbayrak91-boop/erdos21-573-palomar",
-          "trust": "high",
-          "published_at": "2026-12-11T01:02:44Z",
-          "abstract": "Standalone Lean 4 formalization proving two solved extremal combinatorics statements from google-deepmind/formal-conjectures: (1) Erdos21.erdos_21.variants.lower, the Erdős–Lovász (1975) lower bound (8/3)n - 3 <= f(n) for all n >= 0, where f(n) is the minimum cardinality of an in",
-          "theorem_names": [
-            "Erdos21.erdos_21.variants.lower",
-            "Erdos573.erdos_573.variants.c4_c5"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "extremal",
-            "graph"
-          ],
-          "matched_repos": [
-            "erdos-128-one-fortieth",
-            "erdos-222-two-squares-gap-barriers",
-            "erdos-911-size-ramsey-barriers",
-            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
-            "erdos-142-ap-free-behrend-barriers",
-            "erdos-19-efl-linear-colorings"
-          ],
-          "top_repo_score": 13,
           "priority_score": 80
         }
       ]
@@ -3831,44 +3829,44 @@
       ],
       "formal_conjectures_commits": [
         {
-          "sha": "1fc9b81b17",
-          "date": "2026-12-11T10:31:05",
-          "message": "feat(GreensOpenProblems/35): prove `c_inf_lower_young` (#9410)"
+          "sha": "7e4ae77636",
+          "date": "2026-12-11T10:46:59",
+          "message": "feat(ErdosProblems/1183): link proof of erdos_1183.parts.iii (#9332)"
         },
         {
-          "sha": "947238c297",
-          "date": "2026-12-11T10:31:02",
-          "message": "feat(Arxiv/2607.05739): prove the recurrence for `x` when `A n ≠ 0` (#9407)"
+          "sha": "31a40e1f52",
+          "date": "2026-12-11T10:34:58",
+          "message": "Erdős 1173: solved, negative answer under GCH (#9295)"
         },
         {
-          "sha": "5a83767eec",
-          "date": "2026-12-11T10:30:58",
-          "message": "feat(ErdosProblems/13): prove the r = 1 case of the general variant (#9406)"
+          "sha": "b3b4c10298",
+          "date": "2026-12-11T10:31:36",
+          "message": "Erdős Problem 475: valid orderings with distinct partial sums (#6430)"
         },
         {
-          "sha": "448531d55f",
-          "date": "2026-12-11T10:30:54",
-          "message": "feat(Wikipedia/Jacobson): prove jacobson_conjecture_of_comm_ring (#8331)"
+          "sha": "ce800e04ff",
+          "date": "2026-12-11T10:31:32",
+          "message": "add Erdős Problem 634 (#8021)"
         },
         {
-          "sha": "b28759c84b",
-          "date": "2026-12-11T10:30:50",
-          "message": "test(ErdosProblems/359): prove `erdos_359.variants.isGoodFor_1_low_values` (#8905)"
+          "sha": "d8f3885475",
+          "date": "2026-12-11T10:31:29",
+          "message": "feat(ErdosProblems): 809 (#6634)"
         },
         {
-          "sha": "ac629f4f65",
-          "date": "2026-12-11T10:30:47",
-          "message": "test(Arxiv/2602.05192): prove `finiteAdditiveConvolution_degree` (#8904)"
+          "sha": "874f76eeb0",
+          "date": "2026-12-11T10:31:24",
+          "message": "feat: formalize the Bochner-Riesz conjecture #7976 (#8005)"
         },
         {
-          "sha": "38a5153588",
-          "date": "2026-12-11T10:30:43",
-          "message": "test(WrittenOnTheWallII): prove the Petersen graph girth (#8444)"
+          "sha": "59d1a240c3",
+          "date": "2026-12-11T10:31:20",
+          "message": "feat(Wikipedia/Mersenne): add the Lenstra–Pomerance–Wagstaff conjecture (#7866)"
         },
         {
-          "sha": "2b56f47e9c",
-          "date": "2026-12-11T10:30:39",
-          "message": "test(WrittenOnTheWallII): prove the six-cycle girth (#8443)"
+          "sha": "fba417d921",
+          "date": "2026-12-11T10:31:17",
+          "message": "Add graph neighborhood, degree-class, and set-distance definitions (#8823)"
         }
       ]
     }
