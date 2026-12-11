@@ -1,0 +1,36 @@
+{
+  "id": "mo-472465",
+  "title": "Find necessary & sufficient conditions for two families of sets to have $m$ pairwise disjoint common partial transversals of given sizes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/472465",
+  "module": "OMAStatements.S_mo_472465",
+  "file": "statements/mo-472465.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-472465.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ be a finite set, $I$ a finite index set, $\\mathcal A=(A_i:i\\in I)$ and $\\mathcal B=(B_i:i\\in I)$ families of subsets of $S$.\n\nFor $J\\subseteq I$, let $A(J)$ denote $\\bigcup_{j\\in J} A_j$.\n\nA partial transversal of $\\mathcal A$ is the image of an injective map $f:J\\to S$ from a subset $J$ of $I$ such that $f(i)\\in A_i$ for all $i\\in J$. We have a transversal if $J=I$. A common partial transversal of $\\mathcal A$ and $\\mathcal B$ is a subset that is a partial transversal of $\\mathcal A$ and $\\mathcal B$; it is a common transversal if the subset is a transversal of $\\mathcal A$ and $\\mathcal B$.\n\nThe following is the finite version of Theorem 7 in the article by J. de Sousa (also publishing as Joan Davies), \"Disjoint Common Transversals,\" Combinatorial Mathematics and its Applications: Proceedings of a Conference held at the Mathematical Institute, Oxford, from 7-10 July, 1969 (D.J.A. Welsh, ed.).\n\nIf $m\\ge1$, then $\\mathcal A$ and $\\mathcal B$ have $m$ pairwise disjoint common transversals if and only if, for all $J,K\\subseteq I$, $|A(J)\\cap B(K)|\\ge m(|J|+|K|-|I|)$.\n\nFor $\\\\\\$$123 (I am not Lavinia Clay! and please see the caveat below), can someone provide necessary and …",
+  "lean": "theorem main :\n    ∀ {I S : Type*} [Fintype I] [Fintype S] [DecidableEq I] [DecidableEq S]\n      (A B : I → Finset S) (m : ℕ) (k : Fin m → ℕ),\n    Pairwise (fun i j => Disjoint (A i) (A j)) →\n    Pairwise (fun i j => Disjoint (B i) (B j)) →\n    (HasTransversals A B k ↔ TableFeasible (fun p => (A p.1 ∩ B p.2).card) k)",
+  "solution": {
+    "problem_id": "mo-472465",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246687",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T22:08:28.011897+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:51:44Z"
+}

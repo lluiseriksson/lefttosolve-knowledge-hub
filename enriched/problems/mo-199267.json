@@ -1,0 +1,37 @@
+{
+  "id": "mo-199267",
+  "title": "About the small set expansion conjecture",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/199267",
+  "module": "OMAStatements.S_mo_199267",
+  "file": "statements/mo-199267.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-199267.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a graph $G=(V,E)$ and a $\\delta > 0$ one wants to calculate $h(G,\\delta)=min_{\\vert S\\vert \\leq \\delta \\vert V \\vert } \\phi(S)$. ($\\phi(S) = \\frac{ E(S,\\bar{S}) }{d min \\{\\vert S \\vert , n - \\vert S\\vert \\} }$) The ``small-set expansion conjecture\" states that it is NP-Hard to determine if this is below $\\epsilon$ or above $1-\\epsilon$ for $\\epsilon = 1/O(log(\\frac{1}{\\delta} ) )$ \n\nFor context one notes that $h(G,\\delta = \\frac{1}{2})$ is the Cheeger constant which is known to be NP-hard to bound. But there does seem to exist values of $\\delta$ (which ones?) for which $\\phi(G,\\delta)$ can be computed in polynomial time? \n\nTowards understanding the small-set expansion conjecture one seems to prove this statement, \n\n• If $W$ is the span of the Laplacian eigenvectors of $G$ such that their eigenvalues are less than some $\\lambda \\in [0,1]$ and if every $w \\in W$ satisfies $\\mathbb{E}_i[w_i^4 ] \\leq C ( E_i [w_i ^2 ] )^2$ then for every set $S$ of measure $\\delta$ we have $\\phi(S) \\geq \\lambda(1 - \\sqrt{C \\delta} )$\n\nMy questions are,\n\n• Its not clear from the proof of this above theorem as to what exactly is the meaning of ``set $S$ of measure $\\delta$\". Does it mean that …",
+  "lean": "theorem main : ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (d : ℕ), 0 < d →\n    G.IsRegularOfDegree d → ∀ (lam C δ : ℝ), 0 ≤ lam → lam ≤ 1 →\n    (∀ w ∈ W G d lam, (∑ i, w i ^ 4) / n ≤ C * ((∑ i, w i ^ 2) / n) ^ 2) →\n    ∀ S : Finset (Fin n), S.Nonempty → (S.card : ℝ) ≤ δ * n →\n    lam * (1 - Real.sqrt (C * δ)) ≤ φ G d S",
+  "solution": {
+    "problem_id": "mo-199267",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246640",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T22:04:04.049954+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:52:03Z"
+}

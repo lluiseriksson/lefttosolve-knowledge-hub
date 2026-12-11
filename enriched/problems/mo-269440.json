@@ -1,0 +1,36 @@
+{
+  "id": "mo-269440",
+  "title": "\"Almost everywhere\" in the Pontryagin Maximum Principle?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/269440",
+  "module": "OMAStatements.S_mo_269440",
+  "file": "statements/mo-269440.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269440.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In several accounts of the Pontryagin Maximum Principle, I have found that the statement says that the conclusion must hold for almost all $t$ (e.g., books by Clarke, Agrachev-Sachkov, etc.), and in other accounts (e.g., Wikipedia, notes by Evans) it is ascertained that it must hold for all $t$. So, which one is true? Does it vary according to the specific setting? Are there known counterexamples?\n\nThanks a lot in advance!",
+  "lean": "theorem main :\n    ∃ u : ℝ → ℝ, admissible u ∧\n      (∀ v : ℝ → ℝ, admissible v →\n        (∫ t in (0 : ℝ)..1, u t) ≤ ∫ t in (0 : ℝ)..1, v t) ∧\n      (∀ κ : ℝ, 0 < κ → ∀ᵐ t : ℝ ∂volume.restrict (Icc 0 1), maximizes u κ t) ∧\n      (∀ κ : ℝ, 0 < κ → ∃ t ∈ Ioo (0 : ℝ) 1, ¬ maximizes u κ t)",
+  "solution": {
+    "problem_id": "mo-269440",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246683",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T22:08:29.064611+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:51:34Z"
+}

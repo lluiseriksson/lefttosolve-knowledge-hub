@@ -1,0 +1,36 @@
+{
+  "id": "mo-83728",
+  "title": "Higher Composition laws",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/83728",
+  "module": "OMAStatements.S_mo_83728",
+  "file": "statements/mo-83728.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-83728.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I can not understand the definition of balanced triple $(I_1,I_2,I_3)$ in a Dedekind Domain which is defined in the Higher composition laws I of Manjul Bhargava. \n\nI would be so thankful if somebody can help me!",
+  "lean": "theorem main : ∀ (R K : Type*) [CommRing R] [IsDedekindDomain R]\n    [Module.Free ℤ R] [Module.Finite ℤ R] [Field K] [Algebra R K]\n    [IsFractionRing R K]\n    (I₁ I₂ I₃ : FractionalIdeal (nonZeroDivisors R) K) (s₁ s₂ s₃ : ℤˣ),\n    (I₁ * I₂ * I₃ ≤ 1 ∧\n      (((s₁ : ℤ) : ℚ) * FractionalIdeal.absNorm I₁) *\n      (((s₂ : ℤ) : ℚ) * FractionalIdeal.absNorm I₂) *\n      (((s₃ : ℤ) : ℚ) * FractionalIdeal.absNorm I₃) = 1) ↔\n    (I₁ * I₂ * I₃ = 1 ∧ s₁ * s₂ * s₃ = 1)",
+  "solution": {
+    "problem_id": "mo-83728",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246713",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T22:08:26.00689+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:52:01Z"
+}

@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-11T12:41:12Z",
-  "cycle": 665,
-  "count": 17627,
+  "updated_utc": "2026-12-11T12:52:32Z",
+  "cycle": 666,
+  "count": 17642,
   "items": [
     {
       "problem_id": "mo-352741",
@@ -35485,6 +35485,39 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-103200",
+      "title": "Is there a difference between a Picard stack and a stack of symmetric monoidal categories?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-10T22:12:04.363532+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246717",
+      "fields": [
+        "Differential Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_103200",
+      "proofFile": "proofs/mo-103200.lean",
+      "lean_preview": "theorem main : IsPicardMonoid",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "monoid"
+      ],
+      "matched_repos": [
+        "algebraic-entropy-gauge-cmi-v2",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "extremal-polynomial-approximation-geometry",
+        "quantum-cloning-estimation-geometry",
+        "quantum-coherence-resource-geometry",
+        "quantum-thermomajorization-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
       "problem_id": "mo-285750",
       "title": "Connection between Gauss's lemma and Zolotarev's lemma",
       "outcome": "pending",
@@ -35630,6 +35663,284 @@
       "priority_score": 142
     },
     {
+      "problem_id": "mo-269440",
+      "title": "\"Almost everywhere\" in the Pontryagin Maximum Principle?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T22:08:29.064611+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246683",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_269440",
+      "proofFile": "proofs/mo-269440.lean",
+      "lean_preview": "theorem main :\n    ∃ u : ℝ → ℝ, admissible u ∧\n      (∀ v : ℝ → ℝ, admissible v →\n        (∫ t in (0 : ℝ)..1, u t) ≤ ∫ t in (0 : ℝ)..1, v t) ∧\n      (∀ κ : ℝ, 0 < κ → ∀ᵐ t : ℝ ∂volume.restrict (Icc 0 1), maximizes u κ t) ∧\n      (∀ κ : ℝ, 0 < κ → ∃ t ∈ Ioo (0 : ℝ) 1, ¬ maximizes u κ t)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "all-cut-bosonic-ppt-balls-radical-law",
+        "all-r-bollobas-nikiforov-mehler",
+        "all-r-lorentz-kkt-hamming-turan",
+        "jrs-antidistinguishability-all-n",
+        "one-amos-three-sites-v2",
+        "rate-inheritance-principle-v2"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-268412",
+      "title": "A well pointed inclusion induces injection of pointed homotopy classes",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T22:08:28.671908+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246682",
+      "fields": [
+        "General Topology"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_268412",
+      "proofFile": "proofs/mo-268412.lean",
+      "lean_preview": "theorem main :\n    ∀ X Y : Under (⊥_ C), Cofibration X.hom →\n      Function.Injective\n        (fun f :\n          (MorphismProperty.under (weakEquivalences C) (X := ⊥_ C)).Q.obj X ⟶\n            (MorphismProperty.under (weakEquivalences C) (X := ⊥_ C)).Q.obj Y =>\n          (forgetPointedHoCat (C := C)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "complex-seidel-congruence-classes",
+        "ym-gww-free-lsi-phase-diagram",
+        "alon-tarsi-short-cycle-cover",
+        "alternating-product-free-kernels",
+        "finite-free-anticommutator-chasm",
+        "free-lsi-circle-sharp-constant"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-224658",
+      "title": "Defining Inertia Stack",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T22:08:28.280423+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246710",
+      "fields": [
+        "Algebraic Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_224658",
+      "proofFile": "proofs/mo-224658.lean",
+      "lean_preview": "theorem main :\n    ∀ (C : Type u₁) (D : Type u₂) [Category.{v₁} C] [Category.{v₂} D]\n      (R : D ⥤ C) (f : C) (g : D) (e : f ≅ R.obj g),\n    ∃ r : Aut g → Aut f,\n      (∀ a, (r a).hom ≫ e.hom = e.hom ≫ R.map a.hom ∧\n        ∀ b : Aut f, b.hom ≫ e.hom = e.hom ≫ R.map a.hom → b = r a) ∧\n      r (Iso.",
+      "open_steps_remaining": [],
+      "domains": [
+        "analytic_number_theory_arithmetic"
+      ],
+      "matched_keywords": [
+        "zeta"
+      ],
+      "matched_repos": [
+        "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+        "exact-quadrature-peano-ostrowski-gruss-euler-maclaurin-geometry",
+        "extremal-polynomial-approximation-geometry",
+        "quantum-cloning-estimation-geometry",
+        "quantum-thermomajorization-geometry",
+        "special-function-complete-monotonicity-geometry"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
+    },
+    {
+      "problem_id": "mo-472465",
+      "title": "Find necessary & sufficient conditions for two families of sets to have $m$ pairwise disjoint common partial transversals of given sizes",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T22:08:28.011897+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246687",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_472465",
+      "proofFile": "proofs/mo-472465.lean",
+      "lean_preview": "theorem main :\n    ∀ {I S : Type*} [Fintype I] [Fintype S] [DecidableEq I] [DecidableEq S]\n      (A B : I → Finset S) (m : ℕ) (k : Fin m → ℕ),\n    Pairwise (fun i j => Disjoint (A i) (A j)) →\n    Pairwise (fun i j => Disjoint (B i) (B j)) →\n    (HasTransversals A B k ↔ TableFeasible (fun p => (A p.1",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "spherical-khintchine-all-d",
+        "acyclic-index-c55",
+        "airr-science-index",
+        "all-cut-bosonic-ppt-balls-radical-law",
+        "all-r-bollobas-nikiforov-mehler",
+        "all-r-lorentz-kkt-hamming-turan"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-428658",
+      "title": "Evaluate $\\int_\\phi e^{tr(RM)} dR$ where $\\phi$ is a set of all real orthonormal matrices of a certain size",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T22:08:27.935359+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246685",
+      "fields": [
+        "Differential Geometry",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_428658",
+      "proofFile": "proofs/mo-428658.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (M : Matrix (Fin n) (Fin n) ℝ)\n    (μ : Measure (Matrix.orthogonalGroup (Fin n) ℝ)) [IsProbabilityMeasure μ]\n    [μ.IsHaarMeasure],\n    Real.exp (-entrySum M) ≤\n      (∫ R : Matrix.orthogonalGroup (Fin n) ℝ, Real.exp (Matrix.trace (R.val * M)) ∂μ) ∧\n    (∫ R : Matrix.orthogo",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "matrix",
+        "trace"
+      ],
+      "matched_repos": [
+        "extremal-polynomial-approximation-geometry",
+        "noncommutative-trace-operator-mean-geometry",
+        "quantum-cloning-estimation-geometry",
+        "all-cut-bosonic-ppt-balls-radical-law",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+        "gaussian-elliptic-wick-spectral-turan"
+      ],
+      "top_repo_score": 14,
+      "priority_score": 123
+    },
+    {
+      "problem_id": "mo-181826",
+      "title": "Stricter Notion of Crossing in a Partition",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T22:08:27.715872+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246686",
+      "fields": [
+        "Combinatorics",
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_181826",
+      "proofFile": "proofs/mo-181826.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (edges : Finset (Fin n × Fin n)),\n    (∀ e ∈ edges, e.1 < e.2) →\n    ∃ w : List (Fin n),\n      (∀ a, a ∈ w ∧ parity a w = 0) ∧\n      ∀ a b, a < b → crossing a b w = if (a, b) ∈ edges then 1 else 0",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
+        "turan-parity-cone",
+        "affine-subspace-even-quadratic",
+        "bessel-wronskian-endpoint-parity-v2",
+        "grassmannian-spherical-4designs-exterior-non-hadamard",
+        "jsp-000656-list-chromatic-random"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-306781",
+      "title": "Gray Code for Combinations",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T22:08:27.602461+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246674",
+      "fields": [
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_306781",
+      "proofFile": "proofs/mo-306781.lean",
+      "lean_preview": "theorem main : ∀ n ≤ 8, ∀ k ≤ n, ∃ l : List (Finset (Fin n)), IsGrayCode n k l",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "clique",
+        "coding"
+      ],
+      "matched_repos": [
+        "all-r-bollobas-nikiforov-mehler",
+        "all-r-lorentz-kkt-hamming-turan",
+        "erdos-911-size-ramsey-barriers",
+        "jrs-antidistinguishability-all-n",
+        "jsp-000656-list-chromatic-random",
+        "jsp-000853-set-mappings"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 114
+    },
+    {
+      "problem_id": "mo-408993",
+      "title": "Weak convergence of atomic measure to Lebesgue measure",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T22:08:26.723121+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246714",
+      "fields": [
+        "Uncategorised"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_408993",
+      "proofFile": "proofs/mo-408993.lean",
+      "lean_preview": "theorem main :\n    Tendsto (fun n : ℕ => totalMass (n + 1)) atTop atTop",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "jsp-000853-set-mappings",
+        "vector-tomaszewski-rademacher-chaos",
+        "alternating-product-free-kernels",
+        "boson-fermion-racah-partial-transpose-duality",
+        "direct-sum-spectral-fanout-memory-v2",
+        "exact-bosonic-ppt-ball-sld-cartesian-frobenius"
+      ],
+      "top_repo_score": 6,
+      "priority_score": 81
+    },
+    {
+      "problem_id": "mo-421814",
+      "title": "Smoothness of Radon transform",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T22:08:26.39019+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246712",
+      "fields": [
+        "Operator Theory",
+        "Harmonic Analysis"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_421814",
+      "proofFile": "proofs/mo-421814.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin n) → ℝ), Measurable f →\n    (∀ x, 0 ≤ f x) →\n    IsProbabilityMeasure (volume.withDensity (fun x => ENNReal.ofReal (f x))) →\n    ¬ ∃ g : EuclideanSpace ℝ (Fin n) → ℝ → ℝ, ∀ w,\n      Measure.map (fun x => inner ℝ x w) (volume.withDensity (fun x => E",
+      "open_steps_remaining": [],
+      "domains": [
+        "spectral_matrix_operator_pde"
+      ],
+      "matched_keywords": [
+        "operator",
+        "sobolev"
+      ],
+      "matched_repos": [
+        "noncommutative-trace-operator-mean-geometry",
+        "gaussian-elliptic-wick-spectral-turan",
+        "graph-operator-snf-duality-v2",
+        "jacobi-beta-exact-log-sobolev",
+        "nazarov-shcheglova-sobolev-sharp",
+        "recht-re-degree-6-7-upper-refutation"
+      ],
+      "top_repo_score": 11,
+      "priority_score": 108
+    },
+    {
       "problem_id": "mo-196500",
       "title": "Equivalence of two non-degenerate Gaussian measures on Banach space",
       "outcome": "pending",
@@ -35664,6 +35975,39 @@
       ],
       "top_repo_score": 10,
       "priority_score": 123
+    },
+    {
+      "problem_id": "mo-83728",
+      "title": "Higher Composition laws",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T22:08:26.00689+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246713",
+      "fields": [
+        "Number Theory"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_83728",
+      "proofFile": "proofs/mo-83728.lean",
+      "lean_preview": "theorem main : ∀ (R K : Type*) [CommRing R] [IsDedekindDomain R]\n    [Module.Free ℤ R] [Module.Finite ℤ R] [Field K] [Algebra R K]\n    [IsFractionRing R K]\n    (I₁ I₂ I₃ : FractionalIdeal (nonZeroDivisors R) K) (s₁ s₂ s₃ : ℤˣ),\n    (I₁ * I₂ * I₃ ≤ 1 ∧\n      (((s₁ : ℤ) : ℚ) * FractionalIdeal.absNorm ",
+      "open_steps_remaining": [],
+      "domains": [
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "ideal",
+        "ring"
+      ],
+      "matched_repos": [
+        "alternating-product-free-kernels",
+        "gauss-pearson-finite-free-svd",
+        "higher-dim-sparse-rulers",
+        "unitary-finite-free-information-theory",
+        "ym-sharp-free-circular-lsi-compact-groups",
+        "finite-free-anticommutator-chasm"
+      ],
+      "top_repo_score": 7,
+      "priority_score": 99
     },
     {
       "problem_id": "mo-414365",
@@ -35920,6 +36264,47 @@
       "priority_score": 123
     },
     {
+      "problem_id": "mo-199267",
+      "title": "About the small set expansion conjecture",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T22:04:04.049954+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246640",
+      "fields": [
+        "Operator Theory",
+        "Combinatorics"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_199267",
+      "proofFile": "proofs/mo-199267.lean",
+      "lean_preview": "theorem main : ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (d : ℕ), 0 < d →\n    G.IsRegularOfDegree d → ∀ (lam C δ : ℝ), 0 ≤ lam → lam ≤ 1 →\n    (∀ w ∈ W G d lam, (∑ i, w i ^ 4) / n ≤ C * ((∑ i, w i ^ 2) / n) ^ 2) →\n    ∀ S : Finset (Fin n), S.Nonempty → (S.card : ℝ) ≤ δ * n →\n    lam *",
+      "open_steps_remaining": [],
+      "domains": [
+        "erdos_combinatorics_graphs",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "eigenvalue",
+        "eigenvector",
+        "graph",
+        "laplacian",
+        "np",
+        "operator",
+        "polynomial"
+      ],
+      "matched_repos": [
+        "graph-operator-snf-duality-v2",
+        "noncommutative-trace-operator-mean-geometry",
+        "jsp-000853-set-mappings",
+        "bent-laplacian-ramsey-k8",
+        "biased-graph-lorentzian-wall-chasm",
+        "exact-eigenvalue-localization-spread-polynomial-root-geometry"
+      ],
+      "top_repo_score": 12,
+      "priority_score": 138
+    },
+    {
       "problem_id": "mo-193658",
       "title": "The Bilu-Linial conjecture and Ramanujan graphs",
       "outcome": "pending",
@@ -35956,6 +36341,99 @@
       ],
       "top_repo_score": 8,
       "priority_score": 117
+    },
+    {
+      "problem_id": "mo-309564",
+      "title": "Cyclic vectors for regular representations",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T22:00:05.74866+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246595",
+      "fields": [
+        "Operator Theory",
+        "General Algebra"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_309564",
+      "proofFile": "proofs/mo-309564.lean",
+      "lean_preview": "theorem main :\n    ∀ (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]\n      [CompactSpace G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]\n      (μ : Measure G) [μ.IsHaarMeasure],\n    ∃ v : Lp ℂ 2 μ,\n      LinearIndependent ℂ (fun k : G =>\n        Lp.com",
+      "open_steps_remaining": [],
+      "domains": [
+        "yang_mills_lattice_qft",
+        "spectral_matrix_operator_pde",
+        "algebra_complexity_coding_info"
+      ],
+      "matched_keywords": [
+        "group",
+        "lie group",
+        "operator"
+      ],
+      "matched_repos": [
+        "lie-lindblad-milnor-spin-parity",
+        "classical-lie-gauge-matching-chasm",
+        "ym-high-conc-lsi-lie-groups-nc4",
+        "ym-sharp-free-circular-lsi-compact-groups",
+        "exact-shapiro-cyclic-sums-karamata-muirhead-aczel-vasc-geometry",
+        "graph-operator-snf-duality-v2"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 135
+    },
+    {
+      "problem_id": "mo-499646",
+      "title": "Is the central limit theorem valid in finitely additive probability spaces?",
+      "outcome": "pending",
+      "polarity": "proof",
+      "created_at": "2026-12-10T22:00:03.69077+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246575",
+      "fields": [
+        "Probability"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_499646",
+      "proofFile": "proofs/mo-499646.lean",
+      "lean_preview": "theorem main :\n    ∀ (Ω : Type*) [MeasurableSpace Ω] (P : Charge Ω) (X : ℕ → Ω → ℝ),\n      IsIID P X →\n      IntegrableOn (secondTail P (X 0)) (Set.Ioi (0 : ℝ)) volume →\n      (∫ t in Set.Ioi (0 : ℝ), secondTail P (X 0) t) = 1 →\n      mean P (X 0) = 0 →\n        (∀ r : ℝ, Tendsto\n          (fun n : ℕ",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "all-h-additive-bases-subordinator",
+        "classical-lie-gauge-matching-chasm",
+        "jrs-antidistinguishability-all-n",
+        "jsp-000853-set-mappings",
+        "additive-bases-laplace-fourier",
+        "all-cut-bosonic-ppt-balls-radical-law"
+      ],
+      "top_repo_score": 9,
+      "priority_score": 90
+    },
+    {
+      "problem_id": "mo-214610",
+      "title": "When is the time one map of a suspension flow ergodic?",
+      "outcome": "pending",
+      "polarity": "disproof",
+      "created_at": "2026-12-10T22:00:03.091315+00:00",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246565",
+      "fields": [
+        "Dynamical Systems"
+      ],
+      "difficulty": 55,
+      "module": "OMAStatements.S_mo_214610",
+      "proofFile": "proofs/mo-214610.lean",
+      "lean_preview": "theorem main : ∀ (k : ℕ) (μ : Measure (ℕ → Fin k)) (f : (ℕ → Fin k) → ℝ),\n    IsProbabilityMeasure μ → Ergodic shift μ → IsHolder f → (∀ a, 0 < f a) →\n    (¬ ∃ c : ℚ, CohomologousToConst μ f (c : ℝ)) →\n    Ergodic (timeOne f) (suspMeasure μ f)",
+      "open_steps_remaining": [],
+      "domains": [],
+      "matched_keywords": [],
+      "matched_repos": [
+        "hunter-conjecture-continuous-measure-odd-n",
+        "continuous-delay-quantized-passive-memory-v2",
+        "d4-ym-emt-wf4-universality-and-suzuki-gradient-flow",
+        "d4-ym-gradient-flow",
+        "d4-ym-sun-involution-flow",
+        "full-bosonic-fermionic-gurvits-barnum-balls"
+      ],
+      "top_repo_score": 10,
+      "priority_score": 93
     },
     {
       "problem_id": "oeis-a293858",

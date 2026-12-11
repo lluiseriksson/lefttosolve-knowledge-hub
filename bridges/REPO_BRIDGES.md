@@ -1,8 +1,8 @@
 # Left-to-Solve → `lluiseriksson` Repository Knowledge Bridges
 
-Updated `2026-12-11T12:41:13Z` (Cycle #665). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
+Updated `2026-12-11T12:52:33Z` (Cycle #666). Each entry includes the Lean 4 theorem signature and exact mathematical statement inside `enriched/problems/<id>.json`.
 
-## Domain: `algebra_complexity_coding_info` (8694 enriched items)
+## Domain: `algebra_complexity_coding_info` (8700 enriched items)
 
 - **`mo-352741`** (`pending` / `proof`, 2026-12-11) — Deformations that flatten small curvature
   - Repos: `convex-body-affine-volume-geometry`, `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `exact-apollonian-descartes-soddy-ptolemy-casey-inversive-geometry`, `all-cut-bosonic-ppt-balls-radical-law` | Detail: `enriched/problems/mo-352741.json`
@@ -62,7 +62,7 @@ Updated `2026-12-11T12:41:13Z` (Cycle #665). Each entry includes the Lean 4 theo
   - Repos: `jsp-001003-sums-of-products`, `tuza-general-mad-249-35`, `all-r-bollobas-nikiforov-mehler`, `all-r-lorentz-kkt-hamming-turan` | Detail: `enriched/problems/mo-302298.json`
   - Lean: `theorem main : ∀ (α : Type) (f : α → Set α), ¬ Function.Surjective f`
 
-## Domain: `analytic_number_theory_arithmetic` (5053 enriched items)
+## Domain: `analytic_number_theory_arithmetic` (5054 enriched items)
 
 - **`oeis-a318199`** (`pending` / `disproof`, 2026-12-11) — A318199: a(n) is the largest integer m such that m^n <= n^prime(n).
   - Repos: `chebyshev-block-sensitivity-bounds`, `geometric-markov-modulo-fixed-points-v2`, `lattice-gauge-block-coercivity-v2` | Detail: `enriched/problems/oeis-a318199.json`
@@ -119,7 +119,7 @@ Updated `2026-12-11T12:41:13Z` (Cycle #665). Each entry includes the Lean 4 theo
   - Repos: `noncommutative-trace-operator-mean-geometry`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4`, `additive-bases-laplace-fourier` | Detail: `enriched/problems/mo-247089.json`
   - Lean: `theorem main : ∀ (K : Type) [Field K] [NumberField K],     Module.finrank ℤ (Additive (NumberField.RingOfIntegers K)ˣ) =         Fintype.card (NumberField.InfinitePlace K) - 1`
 
-## Domain: `erdos_combinatorics_graphs` (3500 enriched items)
+## Domain: `erdos_combinatorics_graphs` (3502 enriched items)
 
 - **`BergeFulkersonConjecture.berge_fulkerson_conjecture.variants.fan_raspaud.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-11) — Step H1 of BergeFulkersonConjecture.berge_fulkerson_conjecture.variants.fan_raspaud.R1.H1
   - Repos: `fermionic-ky-fan-negativity-multigraphs`, `affine-subspace-odd-half-barrier`, `clifford-odd-spectral-localiser`, `hunter-conjecture-continuous-measure-odd-n` | Detail: `enriched/problems/BergeFulkersonConjecture.berge_fulkerson_conjecture.variants.fan_raspaud.R1.H1.R1.H1.json`
@@ -170,7 +170,7 @@ Updated `2026-12-11T12:41:13Z` (Cycle #665). Each entry includes the Lean 4 theo
 - **`Erdos324.erdos_324.variants.quintic.R1.H1.R1.H1`** (`step` / `proof`, 2026-12-11) — Step H1 of Erdos324.erdos_324.variants.quintic.R1.H1
   - Repos: `affine-subspace-coprime-barrier`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Detail: `enriched/problems/Erdos324.erdos_324.variants.quintic.R1.H1.R1.H1.json`
 
-## Domain: `general` (3085 enriched items)
+## Domain: `general` (3092 enriched items)
 
 - **`oeis-a302249.R1.H2`** (`step` / `proof`, 2026-12-11) — Step H2 of A302249: a(n) is the number of divisors of A279254(n) in Gaussian integers.
   - Repos: `affine-subspace-odd-half-barrier`, `beyond-gaussian-clustering-recovery-v2`, `clifford-odd-spectral-localiser`, `gaussian-elliptic-wick-spectral-turan` | Detail: `enriched/problems/oeis-a302249.R1.H2.json`
@@ -220,7 +220,7 @@ Updated `2026-12-11T12:41:13Z` (Cycle #665). Each entry includes the Lean 4 theo
 - **`oeis-a398769.R1.H2.R1.H1`** (`step` / `proof`, 2026-12-11) — Step H1 of oeis-a398769.R1.H2
   - Repos: `affine-subspace-odd-half-barrier`, `all-cut-bosonic-ppt-balls-radical-law`, `all-r-bollobas-nikiforov-mehler`, `all-r-lorentz-kkt-hamming-turan` | Detail: `enriched/problems/oeis-a398769.R1.H2.R1.H1.json`
 
-## Domain: `spectral_matrix_operator_pde` (5064 enriched items)
+## Domain: `spectral_matrix_operator_pde` (5068 enriched items)
 
 - **`mo-282934`** (`pending` / `proof`, 2026-12-11) — Asymptotic behavior of gradient descent on a smooth, convex, non-negative function with no finite minimum - part II
   - Repos: `convex-body-affine-volume-geometry`, `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `lieb-convex-descent-swap-barriers` | Detail: `enriched/problems/mo-282934.json`
@@ -283,7 +283,7 @@ Updated `2026-12-11T12:41:13Z` (Cycle #665). Each entry includes the Lean 4 theo
   - Repos: `exact-shapiro-cyclic-sums-karamata-muirhead-aczel-vasc-geometry`, `graph-operator-snf-duality-v2`, `plucker-grassmannian-exterior-square-two-qubit-magic`, `fluctuation-operator-modulus-v2` | Detail: `enriched/problems/mo-91344.json`
   - Lean: `theorem main :     ∀ (K : Type u) [Field K] [CharZero K] (δ : K →+ K), IsDerivation δ →       (∃ (D : Type u) (_ : Ring D) (ι : K →+* D) (d : D), IsDiffOpRing δ D ι d) ∧       (∀ (`
 
-## Domain: `yang_mills_lattice_qft` (727 enriched items)
+## Domain: `yang_mills_lattice_qft` (728 enriched items)
 
 - **`mo-464499`** (`pending` / `proof`, 2026-12-11) — Looking for counterexamples: Are maximal tori in the automorphism groups of smooth complex quasiprojective varieties conjugate?
   - Repos: `affine-subspace-even-quadratic`, `convex-body-affine-volume-geometry`, `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `lie-lindblad-milnor-spin-parity` | Detail: `enriched/problems/mo-464499.json`

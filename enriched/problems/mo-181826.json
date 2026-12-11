@@ -1,0 +1,37 @@
+{
+  "id": "mo-181826",
+  "title": "Stricter Notion of Crossing in a Partition",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/181826",
+  "module": "OMAStatements.S_mo_181826",
+  "file": "statements/mo-181826.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181826.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be an integer. Traditionally a partition $\\pi=V_1\\cup \\dots \\cup V_n$ of the set $[k]:=\\{1,\\dots, k\\}$ is called crossing when there exist $a,c\\in V_i$ and $b,d\\in V_j\\not= V_i$ such that $a<b<c<d$. For example, the partition $\\{1,3\\}\\cup\\{2,4,5\\}$ (which, for convenience, I will just denote by $(12122)$) is a crossing partition of $[5]$ whereas $(21122)$ is a non-crossing partition. \n\nFor my needs I am interested in a different notion of crossing, namely only those crossings that can't be resolved in an even number of permutations. For example, in my stricter notion of crossing $(1223123)$ would not have a crossing between $1$ and $2$ since for resolving this crossing, we would have to move $1$ past an even number of $2$'s. It would, however, still have crossings between $1$,$3$ and $2$,$3$.\n\nIs this notion known? Do there exist results on the combinatorics of this stricter notion of crossing?",
+  "lean": "theorem main : ∀ (n : ℕ) (edges : Finset (Fin n × Fin n)),\n    (∀ e ∈ edges, e.1 < e.2) →\n    ∃ w : List (Fin n),\n      (∀ a, a ∈ w ∧ parity a w = 0) ∧\n      ∀ a b, a < b → crossing a b w = if (a, b) ∈ edges then 1 else 0",
+  "solution": {
+    "problem_id": "mo-181826",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246686",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T22:08:27.715872+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:51:50Z"
+}

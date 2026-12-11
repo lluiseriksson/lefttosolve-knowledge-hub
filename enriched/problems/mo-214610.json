@@ -1,0 +1,36 @@
+{
+  "id": "mo-214610",
+  "title": "When is the time one map of a suspension flow ergodic?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/214610",
+  "module": "OMAStatements.S_mo_214610",
+  "file": "statements/mo-214610.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-214610.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm sure the answer to the following question is well known but I couldn't find the answer I needed.\n\nLet $(\\Sigma,\\sigma)$ denote the full shift on $k$ symbols and let $\\mu$ be an invariant measure for which the system is ergodic. Let $f:\\Sigma\\to\\mathbb R^+$ be a Holder continuous roof function. Let $$\\Sigma_f:=\\{(\\underline a,t):\\underline a\\in\\Sigma, 0\\leq t\\leq f(\\underline a)\\} $$ and let $\\mu_f$ denote the measure $(\\mu\\times Leb)|_{\\Sigma_f}$. Let $\\phi$ denote the usual suspension flow on $\\Sigma_F$, it is known that $(\\Sigma_f, \\phi,\\mu_f)$ is ergodic. \n\nLet $T:\\Sigma_f\\to\\Sigma_f$ denote the time one map associated to $\\phi$, $T$ preserves measure $\\mu_f$. Under what conditions on $f$ is the system $(\\Sigma_f, T, \\mu_f)$ ergodic?\n\nMy guess is that the system is ergodic unless $f$ is cohomologous to a rational constant, but if anyone knows the correct statement and a reference for it that would be great.",
+  "lean": "theorem main : ∀ (k : ℕ) (μ : Measure (ℕ → Fin k)) (f : (ℕ → Fin k) → ℝ),\n    IsProbabilityMeasure μ → Ergodic shift μ → IsHolder f → (∀ a, 0 < f a) →\n    (¬ ∃ c : ℚ, CohomologousToConst μ f (c : ℝ)) →\n    Ergodic (timeOne f) (suspMeasure μ f)",
+  "solution": {
+    "problem_id": "mo-214610",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246565",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T22:00:03.091315+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:52:11Z"
+}

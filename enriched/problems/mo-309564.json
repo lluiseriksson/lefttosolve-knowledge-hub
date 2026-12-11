@@ -1,0 +1,37 @@
+{
+  "id": "mo-309564",
+  "title": "Cyclic vectors for regular representations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/309564",
+  "module": "OMAStatements.S_mo_309564",
+  "file": "statements/mo-309564.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309564.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm looking for references about the following aspect of cyclic vectors for regular representations.\n\nLet $K$ be a compact Lie group. Let $K$ act on $L^2(K)$ by the left regular representation. Then $L^2(K)$ has a cyclic vector $v$, so that $K\\cdot v$ has dense linear span in $L^2(K)$ (for example one can find a proof of this in the 1971 paper of Greenleaf and Moskowitz \"Cyclic Vectors for Representations of Locally Compact Groups\"). \n\nQuestion: do we have any control over linear dependence of the set $A=\\{kv:k\\in K\\}$? More precisely, is it possible to choose the cyclic vector $v$ so that $A$ is linearly independent; if not, is it possible to choose $v$ so that there exists some measure-zero set $S\\subseteq K$ so that $A'=\\{kv:k\\in K\\backslash S\\}$ is linearly independent?\n\nPS: I noticed that the paper \"Linear Dependency of Translations and Square Integrable Representations\" by Linnell, Puls and Roman discusses the problem of finding $v$ so that $A$ becomes linearly dependent; I'm interested in the case when $v$ is cyclic.",
+  "lean": "theorem main :\n    ∀ (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]\n      [CompactSpace G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]\n      (μ : Measure G) [μ.IsHaarMeasure],\n    ∃ v : Lp ℂ 2 μ,\n      LinearIndependent ℂ (fun k : G =>\n        Lp.compMeasurePreserving (fun g : G => k⁻¹ * g) (measurePreserving_mul_left μ k⁻¹) v) ∧\n      Dense (Submodule.span ℂ (Set.range (fun k : G =>\n        Lp.compMeasurePreserving (fun g : G => k⁻¹ * g) (measurePreserving_mul_left μ k⁻¹) v)) :\n          Set (Lp ℂ 2 μ))",
+  "solution": {
+    "problem_id": "mo-309564",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246595",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T22:00:05.74866+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:52:06Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-421814",
+  "title": "Smoothness of Radon transform",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/421814",
+  "module": "OMAStatements.S_mo_421814",
+  "file": "statements/mo-421814.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-421814.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f:\\mathbb R^n \\to \\mathbb R$ be density function (i.e nonnegative function which integrates to $1$), and consider its Radon transform $R[f]$ defined by\n\n$$\nR[f](w,b) := \\int_{\\mathbb R^n}\\delta(x^\\top w - b)f(x)\\,dx,\n$$\n\nfor any $(w,b) \\in \\mathbb R^{n+1}$.\n\nQuestion. What are sufficient (and minimal) smoothness conditions on $f$ which ensure that for every $w \\in \\mathbb R$, the function $g_w:\\mathbb R \\to \\mathbb R$ defined by $\\overline{f}_w(b):= R[f](w,b)$ is continuously differentiable and $s(f):=\\sup_{w,b} |\\overline f'_w(b)| < \\infty$. Also, what is a good upper-bound on $s(f)$ expressed in terms of some Sobolev norm of $f$ ?\n\nSanity check. The proposal should at least give miningful results for $f(x):= (2\\pi\\sigma^2)^{-n/2}e^{-\\|x-c\\|^2/(2\\sigma^2)}$, the unnormalized Gaussian pdf on $\\mathbb R^n$ with variance $\\sigma^2I_n$ and mean $c \\in \\mathbb R^n$.\n\nWhat is known\n\nThanks to this post https://mathoverflow.net/a/395470/78539, we know that if $f \\in W^{k,p}(\\mathbb R^n)$ for some $k \\in \\mathbb Z_+$ and $p \\ge 1$ (finite!), then\n$$\n\\sup_w \\|\\overline f_w\\|_{W^{k,p}(\\mathbb R)} \\le \\|f\\|_{W^{k,p}(\\mathbb R^n)}.\n$$\n\nHowever, this says nothing about $s(f)$, which …",
+  "lean": "theorem main : ∀ (n : ℕ) (f : EuclideanSpace ℝ (Fin n) → ℝ), Measurable f →\n    (∀ x, 0 ≤ f x) →\n    IsProbabilityMeasure (volume.withDensity (fun x => ENNReal.ofReal (f x))) →\n    ¬ ∃ g : EuclideanSpace ℝ (Fin n) → ℝ → ℝ, ∀ w,\n      Measure.map (fun x => inner ℝ x w) (volume.withDensity (fun x => ENNReal.ofReal (f x))) =\n        volume.withDensity (fun b => ENNReal.ofReal (g w b))",
+  "solution": {
+    "problem_id": "mo-421814",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246712",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T22:08:26.39019+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:51:59Z"
+}

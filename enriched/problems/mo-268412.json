@@ -1,0 +1,36 @@
+{
+  "id": "mo-268412",
+  "title": "A well pointed inclusion induces injection of pointed homotopy classes",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/268412",
+  "module": "OMAStatements.S_mo_268412",
+  "file": "statements/mo-268412.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-268412.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Strom, 5.144 shows that there exists a short exact sequence of pointed sets\n$$\n0 \\to [X,Y]\\overset{\\phi}\\to \\langle X,Y\\rangle \\to \\pi_0(Y)\\to 0\n$$\nwhere\n\n• $X$ is well-pointed, i.e. $*\\to X$ is a cofibration;\n\n• $[X,Y]$ are pointed homotopy classes of maps $X\\to Y$;\n\n• $\\langle X,Y\\rangle$ are free homotopy classes of maps $X\\to Y$.\n\nHence $\\phi$ is surjective as soon as $Y$ is path-connected.\n\n Is anything similar true in a generic model category, where\n\n • $(X,x) \\in */{\\cal M}$ is a pointed object such that $x : *\\to X$ is a cofibration;\n\n • $[X,Y]=\\text{ho}(*/{\\cal M})(X,Y)$;\n\n • $\\langle X,Y\\rangle=\\text{ho}({\\cal M})(X,Y)$.",
+  "lean": "theorem main :\n    ∀ X Y : Under (⊥_ C), Cofibration X.hom →\n      Function.Injective\n        (fun f :\n          (MorphismProperty.under (weakEquivalences C) (X := ⊥_ C)).Q.obj X ⟶\n            (MorphismProperty.under (weakEquivalences C) (X := ⊥_ C)).Q.obj Y =>\n          (forgetPointedHoCat (C := C)).map f)",
+  "solution": {
+    "problem_id": "mo-268412",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246682",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T22:08:28.671908+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:51:40Z"
+}
