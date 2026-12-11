@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T19:03:53Z",
-  "cycle": 127,
+  "updated_utc": "2026-12-11T19:43:31Z",
+  "cycle": 128,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,79 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2549,
-        "projects": 1905
+        "results": 2551,
+        "projects": 1906
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000056",
+          "title": "Ball–Rivoal Theorem: Infinitely Many Odd Values of the Riemann Zeta Function Are Irrational",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "ChironTheCentaur/rh-lab-ball-rivoal",
+          "trust": "high",
+          "published_at": "2026-12-11T19:18:47Z",
+          "abstract": "Complete unconditional Lean 4 / Mathlib formalization of the Rivoal (2000) / Ball–Rivoal (2001) theorem that infinitely many odd zeta values ζ(2n + 1) are irrational (RiemannZetaValues.infinite_irrational_at_odd in google-deepmind/formal-conjectures). The proof constructs explici",
+          "theorem_names": [
+            "RiemannZetaValues.infinite_irrational_at_odd"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "prime",
+            "riemann",
+            "zeta"
+          ],
+          "matched_repos": [
+            "odd-approximate-hadamard-lfunc",
+            "schur-weyl-mixed-symmetry-riemann-ppt-balls",
+            "special-function-complete-monotonicity-geometry",
+            "jsp-000661-local-independence",
+            "affine-subspace-odd-half-barrier",
+            "clifford-odd-spectral-localiser"
+          ],
+          "top_repo_score": 9,
+          "priority_score": 77
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000055",
+          "title": "Separator search for two separable factors under a balanced-refinement hypothesis",
+          "arxiv_cats": [
+            "math.CO",
+            "cs.DS"
+          ],
+          "repository": "lykahb/math",
+          "trust": "high",
+          "published_at": "2026-12-11T18:58:46Z",
+          "abstract": "An accepting run gives two factor trees with the same middle word. Every feasible instance is accepted assuming the stated balanced-refinement property for its descendants. Independent of this hypothesis, the number of visited cut prefixes admits a square-root exponent, the depth",
+          "theorem_names": [
+            "Recognition.component_feasibility",
+            "Recognition.separator_time_bound",
+            "Recognition.CutTask.recognize_sound",
+            "Recognition.CutTask.recognize_two_factors",
+            "Recognition.CutTask.root_search_bounds"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "polynomial"
+          ],
+          "matched_repos": [
+            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+            "plucker-grassmannian-exterior-square-two-qubit-magic",
+            "quantum-max-d-cut-breaking-two-thirds",
+            "extremal-polynomial-approximation-geometry",
+            "quantum-k-polynomial-confinement",
+            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 80
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000054",
@@ -1464,75 +1533,6 @@
           ],
           "top_repo_score": 12,
           "priority_score": 110
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000016",
-          "title": "Planar point sets in general position with polynomially many sweeping sequences",
-          "arxiv_cats": [
-            "math.CO",
-            "cs.CG"
-          ],
-          "repository": "skyho0526/sweeping-polynomial",
-          "trust": "high",
-          "published_at": "2026-12-11T05:49:37Z",
-          "abstract": "A sweeping sequence of a finite planar point set P is a permutation of P in which, for every cut between a prefix and the remaining suffix, the convex hulls of the two parts are disjoint (equivalently, the order in which a continuously moving line crosses the points). The stateme",
-          "theorem_names": [
-            "SweepingProblem.exists_polynomial_sweeping_sets"
-          ],
-          "domains": [
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "polynomial"
-          ],
-          "matched_repos": [
-            "subgaussian-convex-order-constants",
-            "quantum-max-d-cut-breaking-two-thirds",
-            "extremal-polynomial-approximation-geometry",
-            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
-            "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
-            "quantum-k-polynomial-confinement"
-          ],
-          "top_repo_score": 16,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000015",
-          "title": "Convex geometry of empty and underfilled windows in an ideal Fermi gas",
-          "arxiv_cats": [
-            "math.PR",
-            "math.MG"
-          ],
-          "repository": "VanGogh7777/c181-lean",
-          "trust": "high",
-          "published_at": "2026-12-11T05:32:41Z",
-          "abstract": "This formalization gives fixed-body hard-hole rates and strict depletion comparisons for an ideal Fermi gas. With ordered determinantal count laws and almost-everywhere measurable counts, the selected confinement-profile theorem proves profile existence and convergence, convergen",
-          "theorem_names": [
-            "C181Broader.fixed_body_hard_hole_and_strict_shape",
-            "C181Broader.eq16_actual_original_theorem2_with_limits",
-            "C181Broader.eq14_canonical_profile_unique_for_any_caps",
-            "C181Broader.cor3_actual_pressure_and_depletion_dual",
-            "C181Broader.eq21_actual_native_pressure_bm",
-            "C181Broader.eq21_actual_native_spatial_pressure_bm"
-          ],
-          "domains": [
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "ideal"
-          ],
-          "matched_repos": [
-            "convex-body-affine-volume-geometry",
-            "exact-bosonic-ppt-ball-sld-cartesian-frobenius",
-            "geometric-markov-modulo-fixed-points-v2",
-            "quantum-thermomajorization-geometry",
-            "extremal-polynomial-approximation-geometry",
-            "quantum-coherence-resource-geometry"
-          ],
-          "top_repo_score": 16,
-          "priority_score": 80
         }
       ]
     },
@@ -3818,6 +3818,11 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "323cdb6a89",
+          "date": "2026-12-11T19:07:15",
+          "message": "feat(Wikipedia/SumnerUniversalTournamentConjecture): link Lean proof of `sumner_conjecture.variants.el_sahili`"
+        },
+        {
           "sha": "2d411254ee",
           "date": "2026-12-11T16:26:14",
           "message": "feat(Wikipedia/SkewesNumber): link a Lean proof of Littlewood's sign-change theorem (#8357)"
@@ -3851,11 +3856,6 @@
           "sha": "f76cfc6012",
           "date": "2026-12-11T10:51:19",
           "message": "feat(ErdosProblems/394): link disproof of erdos_394.variants.hall_conjecture (#9334)"
-        },
-        {
-          "sha": "7e4ae77636",
-          "date": "2026-12-11T10:46:59",
-          "message": "feat(ErdosProblems/1183): link proof of erdos_1183.parts.iii (#9332)"
         }
       ]
     }

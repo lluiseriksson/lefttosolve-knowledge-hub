@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #127
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #128
 
-- **Updated (UTC):** `2026-12-11T19:03:53Z`
+- **Updated (UTC):** `2026-12-11T19:43:31Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,270,867` thms / `305,357` defs / `26,842,967` edges | `2026-12-11T16:45:20.612686+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,549` results across `1,905` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,551` results across `1,906` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-11` | `PALOMAR-2026-12-11-000056` | `high` | `odd-approximate-hadamard-lfunc`, `schur-weyl-mixed-symmetry-riemann-ppt-balls`, `special-function-complete-monotonicity-geometry` | Ball–Rivoal Theorem: Infinitely Many Odd Values of the Riemann Zeta Function Are Irra |
+| `2026-12-11` | `PALOMAR-2026-12-11-000055` | `high` | `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `plucker-grassmannian-exterior-square-two-qubit-magic`, `quantum-max-d-cut-breaking-two-thirds` | Separator search for two separable factors under a balanced-refinement hypothesis |
 | `2026-12-11` | `PALOMAR-2026-12-11-000054` | `high` | `erdos-107-happy-ending-chirotope-barriers`, `erdos-lovasz-tihany-4-4-alpha-3-lean4`, `erdos-101-four-collinear-barriers` | Asymptotics of Powerful Numbers: Erdős–Szekeres, Bateman–Grosswald, and RH Error Impr |
 | `2026-12-11` | `PALOMAR-2026-12-11-000053` | `high` | `autoconvolution-c1a-moment-duality`, `quantum-max-d-cut-hook`, `quantum-max-d-cut-breaking-two-thirds` | Minimax Selective-Oversight Games for Correlated Binary Judge Panels: Exact Saddle-Po |
 | `2026-12-11` | `PALOMAR-2026-12-11-000052` | `high` | `affine-subspace-f4-spectral-c54`, `covering-spectral-gap-dichotomy`, `hadamard-kronecker-rayleigh-equiangular-lines` | WengerHalvers: Bipartite Halver Characterization, Hourglass Separation, Power-of-2 Pr |
@@ -30,8 +32,6 @@
 | `2026-12-11` | `PALOMAR-2026-12-11-000044` | `high` | `all-cut-bosonic-ppt-balls-radical-law`, `cartier-laurent-residue-certificates-v2`, `commutator-euler-dyson-trichotomy` | Brocard-Ramanujan Rising-Factorial Theory: 2-Adic Laurent Trichotomy, Linear Non-Squa |
 | `2026-12-11` | `PALOMAR-2026-12-11-000043` | `high` | `iterated-sum-product-dimension-v2`, `levine-hat-c99-fourier-sdp`, `odd-approximate-hadamard-lfunc` | Explicit positive density for Collatz convergence at 1/2^2^2^116 |
 | `2026-12-11` | `PALOMAR-2026-12-11-000042` | `high` | `entropic-ricci-complete-graph-potts`, `extremal-polynomial-approximation-geometry`, `ym-d4-all-lengths-zero-straddling-osrp` | Ohba's Conjecture (Noel–Reed–Wu) and Shitov's Upper Bound for the Černý Conjecture |
-| `2026-12-11` | `PALOMAR-2026-12-11-000041` | `qualified` | `all-r-bollobas-nikiforov-mehler`, `c89c-ramsey-k6-bilinear-refinement`, `jsp-000455-induced-ramsey` | Upper bounds for multicolour Ramsey numbers |
-| `2026-12-11` | `PALOMAR-2026-12-11-000040` | `high` | `littlewood-l1-sharp-constant`, `potts-ising-simplex-ir-critical-bounds`, `steinhaus-littlewood-biunimodular` | Littlewood's 1914 Oscillation Theorem for π(x) - li(x) (Skewes's Number) |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
