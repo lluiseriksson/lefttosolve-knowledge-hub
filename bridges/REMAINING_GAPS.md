@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-11T15:16:35Z` (Cycle #677).
+Updated `2026-12-11T15:29:08Z` (Cycle #678).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -79,7 +79,7 @@ Updated `2026-12-11T15:16:35Z` (Cycle #677).
 - **`Erdos101.erdos_101`**: `30` steps solved in last 24h (`1424` total solved steps)
 - **`oeis-a376118`**: `16` steps solved in last 24h (`39` total solved steps)
 - **`BealConjecture.beal_conjecture`**: `12` steps solved in last 24h (`31` total solved steps)
-- **`oeis-a329478`**: `11` steps solved in last 24h (`15` total solved steps)
+- **`oeis-a329478`**: `10` steps solved in last 24h (`15` total solved steps)
 - **`Green14.W_3_15`**: `9` steps solved in last 24h (`138` total solved steps)
 - **`OeisA234809.conjecture`**: `9` steps solved in last 24h (`11` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `7` steps solved in last 24h (`77` total solved steps)

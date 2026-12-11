@@ -1,0 +1,37 @@
+{
+  "id": "mo-163202",
+  "title": "Closure of pseudodifferential operators of order 0 on compact manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/163202",
+  "module": "OMAStatements.S_mo_163202",
+  "file": "statements/mo-163202.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-163202.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a compact manifold. If we have a pseudodifferential operator $P$ of order $0$ on $M$, then $P$ is pseudolocal, i.e., every commutator $[f,P]$ with a continuous function $f \\in C(M)$ is a compact operator.\n\n Let $M$ be a compact manifold. Denoting the pseudodifferential operators of order $0$ on $M$ by $\\Psi^0(M)$, and the pseudolocal operators by $D^\\ast(M)$, do we have that the closure of $\\Psi^0(M) \\subset \\mathfrak{B}(L^2(M))$ coincides with $D^\\ast(M)$?\n\nThere was already the question What is the smallest $C^*$-algebra containing the \"standard\" pseudodifferential operators? asking about the closure of $\\Psi^0(\\mathbb{R})$. But this question seems to be harder to answer since in this case we certainly have $\\overline{\\Psi^0(\\mathbb{R})} \\subsetneqq D^\\ast({\\mathbb{R})}$.\n\nNote that it is important here to work with pseudodifferential operators from Hörmanders class $S_{1,0}^0(M)$ and not with pseudodifferential operators with a homogeneous symbol (i.e., not with polyhomogeneous pseudodifferential operators), since it was shown by Melo that $\\overline{\\Psi^0_{phg}(M)} \\subsetneqq \\overline{\\Psi^0(M)}$.",
+  "lean": "theorem main :\n    ¬ (∀ (n : ℕ) (M : Type*) [TopologicalSpace M] [T2Space M]\n        [SecondCountableTopology M] [CompactSpace M]\n        [ChartedSpace (Coordinates n) M] [IsManifold (CoordinateModel n) ∞ M]\n        [MeasurableSpace M] [BorelSpace M] (μ : Measure M) [IsFiniteMeasure μ],\n        IsSmoothPositiveDensity (n := n) μ →\n          closure (psiZero (n := n) μ) = pseudolocal μ)",
+  "solution": {
+    "problem_id": "mo-163202",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185737#proofs/mo-163202.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T15:05:10.340941+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:27:20Z"
+}

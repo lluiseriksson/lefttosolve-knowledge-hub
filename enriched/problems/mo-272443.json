@@ -1,0 +1,36 @@
+{
+  "id": "mo-272443",
+  "title": "More on rearrangements of series . . .",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/272443",
+  "module": "OMAStatements.S_mo_272443",
+  "file": "statements/mo-272443.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-272443.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Earlier I posted this question. First I'll quote the question before refining it and elaborating on it:\n\n For which classes $C$ of bijections from $\\{1,2,3,\\ldots\\}$ to itself is it the case that for all sequences $\\{a_i\\}_{i=1}^\\infty$ of real numbers, if $\\displaystyle f\\mapsto \\lim_{n \\to\\infty} \\sum_{i=1}^n a_{f(i)}$ remains the same for all $f\\in C$ then it remains the same for all bijections $f$ from $\\{1,2,3,\\ldots\\}$ to itself?\n\n Thus if you have a conditionally convergent series, then at least one of the rearrangements that change the value of the sum is within $C$.\n\nAmong the replies, two concrete examples were given by Robert Israel and Aaron Meyerowitz:\n\n• \n For example, it is true if $C$ contains a representative of every equivalence class of bijections of $\\mathbb N$, where $f \\sim g$ if there exist $N,M$ such that $|f(i) - g(i)| < M$ for all $i > N$.\n (Robert Israel)\n\n• \n It is true if $C$ is the set of involutions $(i_1j_1)(i_2j_2)\\cdots$ or even the set of all involutions with the added condition $$i_1 \\lt i_2 \\lt \\cdots\\text{ and }j_1 \\lt j_2 \\lt \\cdots \\tag{$*$} $$ (Aaron Meyerowitz)\n\nTo these I will add two more examples before getting to the actual …",
+  "lean": "theorem main : ∀ (I : Set (Set ℕ)),\n    (∀ (a : ℕ → ℝ) (L : ℝ),\n      Tendsto (fun N => ∑ n ∈ Finset.range N, a n) atTop (𝓝 L) →\n      (∀ S ∈ I, ∀ σ : Equiv.Perm ℕ, Function.Involutive σ → OrderedTranspositions σ →\n        (∀ n, n ∉ S → σ n = n) →\n        Tendsto (fun N => ∑ n ∈ Finset.range N, a (σ n)) atTop (𝓝 L)) →\n      ∀ σ : Equiv.Perm ℕ, Tendsto (fun N => ∑ n ∈ Finset.range N, a (σ n)) atTop (𝓝 L)) ↔\n    (∀ w : ℕ → ℝ, (∀ n, 0 ≤ w n) → Tendsto w atTop (𝓝 0) → ¬ Summable w →\n      ∃ S ∈ I, ¬ Summable (S.indicator w))",
+  "solution": {
+    "problem_id": "mo-272443",
+    "handle": "parton69",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186373#proofs/mo-272443.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T15:08:36.79952+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:28:13Z"
+}

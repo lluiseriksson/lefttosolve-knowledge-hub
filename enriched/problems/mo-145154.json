@@ -1,0 +1,36 @@
+{
+  "id": "mo-145154",
+  "title": "Inverse problems for an asymptotic series which depends on a parameter?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/145154",
+  "module": "OMAStatements.S_mo_145154",
+  "file": "statements/mo-145154.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-145154.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the series \n\n $\\sum_{n=0}^{\\infty}(-1)^{n}a_{n}(\\nu)\\frac{\\sin[\\nu\\,(m-n)]}{\\nu\\,(m^2-n^2)}=\\frac{1}{m}$,\n\nwhere $m$ is an integer. Is it possible to compute the coefficients $a_{n}(\\nu)$? An exact solution is found for $\\nu=\\pi$:\n\n $a_0=1, a_{n}=2\\times(-1)^n$.\n\nIt is related to a well known problem of Pierce's electrodes in physics. My problem also deals with the Pierce electrodes but in a different geometry. I found a numerical solution for the most wanted value $\\nu=2\\pi/3$ using SVD pseudoinverse but is not satisfactory in a certain sense. Since the above equation for $a_{n}$ looks simple it is hoped that a simple solution to the problem might exist. \n\nAttached sequence of numerical solutions of the truncated system \n\n $\\sum_{n=0}^{N}(-1)^{n}a_{n}(\\nu)\\frac{\\sin[\\nu\\,(m-n)]}{\\nu\\,(m^2-n^2)}=\\frac{1}{m}$,\n\nseems to indicate that the numerical solution slowly converges to an oscillating function.\n\nNumerical solution for $N=60$ equations:\n$N=60$ equations\">\n\nNumerical solution for $N=120$ equations:\n$N=120$ equations\">\n\nNumerical solution for $n=240$ equations:\n$N=240$ equations\">",
+  "lean": "theorem main :\n    ∀ ν : ℝ, ν ≠ 0 → ∃ a : ℕ → ℝ, ∀ m : ℕ, 0 < m →\n      HasSum (fun n : ℕ => (-1 : ℝ) ^ n * a n * kernel ν m n)\n        (1 / (m : ℝ)) (SummationFilter.conditional ℕ)",
+  "solution": {
+    "problem_id": "mo-145154",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185737#proofs/mo-145154.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T15:04:45.975248+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:28:07Z"
+}

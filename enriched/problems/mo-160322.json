@@ -1,0 +1,36 @@
+{
+  "id": "mo-160322",
+  "title": "Cylinder isotopy relative to its bases",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/160322",
+  "module": "OMAStatements.S_mo_160322",
+  "file": "statements/mo-160322.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-160322.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is n-times twisted cylinder isotopic to 0-times twisted cylinder relative to its bases? (I hope I got the terms right)\nThat is, is it possible to twist (stretching, bending etc. is allowed) a cylinder in 3 dimensions without moving its bases at all?\nFor n=2k the answer is yes (stretch the middle, flip the lower part over the top base, straighten, repeat k times) and it seems like for n=1 it is no.\n\nAny hints and directions are welcome.\n\nEdit: Adding formal problem statement.\nLet $X=S^1\\times[0,1]$, $K=S^1\\times\\{0, 1\\} \\subset X$. $f_n: X\\rightarrow \\mathbb R^3; f_n(\\varphi, t) = (\\cos(\\varphi+2\\pi nt), \\sin(\\varphi+2\\pi nt), t), \\varphi \\in [0,2\\pi), t \\in [0,1]$. Is $f_n$ isotopic to $f_0$ relative to $K$?\n\nEdit: Adding a visualization for $f_0$ and $f_2$ isotopy.\n\nWe can keep all the twisting near points a and b. Each gets a $2\\pi$ twist.\nAnd the direction of the twist is the same as they are both \"left-threaded\" in steps 2-4 and steps 4-5 don't make them \"right-threaded\", so they combine to a $4\\pi$ twist as in $f_2$.",
+  "lean": "theorem main : ∀ n : ℕ, IsotopicRelBases (f n) (f 0) ↔ Even n",
+  "solution": {
+    "problem_id": "mo-160322",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185737#proofs/mo-160322.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T15:05:03.441227+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:27:58Z"
+}

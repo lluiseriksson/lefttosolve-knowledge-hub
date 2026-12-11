@@ -1,0 +1,36 @@
+{
+  "id": "mo-46922",
+  "title": "Generalization of First Variation of Area",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/46922",
+  "module": "OMAStatements.S_mo_46922",
+  "file": "statements/mo-46922.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-46922.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The area of an $m$-rectifiable varifold in $n$-dimensional space can be expressed in terms of the surface divergence. More precisely, if $M$ is $m$-rectifiable, $\\Omega$ is open, $\\eta$ is a $C^1_c$ vector field, and $\\Phi_\\varepsilon(x)=x+\\varepsilon\\eta(x)$,\n\n$$\\left.\\frac{d}{d\\varepsilon}\\mathscr{H}^m(\\Phi_\\varepsilon(M\\cap\\Omega))\\right|_{\\varepsilon=0}=\\int_A \\eta d \\mathscr{H}^m$$\n\nwhere $A=M\\cap\\Omega$.\n\nIn codimension one, the normal velocity of $M$ under this variation will be $\\eta\\cdot n$, where $n$ is a normal vector.\n\nMy question: is it possible to generalize this result to normal velocities in $L^2$? I do know that if A generalization like this holds, it will be necessary to assume that $M$ has weak mean curvature in $L^2$.",
+  "lean": "theorem main : WeakExtension ∧ FlatCounterexample",
+  "solution": {
+    "problem_id": "mo-46922",
+    "handle": "parton69",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186373#proofs/mo-46922.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T15:08:50.407961+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:27:37Z"
+}

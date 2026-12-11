@@ -1,0 +1,36 @@
+{
+  "id": "mo-155379",
+  "title": "First Fundamental Theorem for Alternating Group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/155379",
+  "module": "OMAStatements.S_mo_155379",
+  "file": "statements/mo-155379.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-155379.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know it fails but is there an answer?\n\nMore precisely, let $V$ be the standard complex $n$-dimensional representation of the alternating group $A_n$, $kV$ the direct sum of its $k$ copies, $S(kV)$ its symmetric algebra. What are the generators of the invariants $S(kV)^{A_n}$?\n\nComment: the generators of $S(kV)^{S_n}$ are polarizations of the generators of $S(V)^{S_n}$, the fact known as the first fundamental theorem. It is no longer true in this case: polarizations of elements of $S(V)^{A_n}$ generate a smaller subalgebra than $S(kV)^{A_n}$ except some small cases.",
+  "lean": "theorem main :\n    ∀ n k : ℕ,\n      Algebra.adjoin ℂ\n        {p : Poly n k | ∃ d : (Fin n × Fin k) →₀ ℕ,\n          (MvPolynomial.monomial d (1 : ℂ)).totalDegree ≤ max n (n.choose 2) ∧\n            p = orbitSum d} =\n        invariantSubalgebra n k",
+  "solution": {
+    "problem_id": "mo-155379",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185737#proofs/mo-155379.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T15:04:57.548749+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:27:26Z"
+}

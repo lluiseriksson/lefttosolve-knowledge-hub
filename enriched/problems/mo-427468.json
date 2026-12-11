@@ -1,0 +1,37 @@
+{
+  "id": "mo-427468",
+  "title": "Decay of orthogonal contributions in a random set of vectors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/427468",
+  "module": "OMAStatements.S_mo_427468",
+  "file": "statements/mo-427468.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-427468.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we sample $k$ vectors $v$ from normal distribution centered at zero and diagonal covariance with diagonal entries $1,\\frac{1}{2},\\ldots,\\frac{1}{d}$ and normalize $v$:\n\n$$\\frac{v_1}{\\|v_1\\|},\\frac{v_2}{\\|v_2\\|}, \\ldots ,\\frac{v_k}{\\|v_k\\|}$$\n\nWe apply Gram-Schmidt orthogonalization to this list to get a new list of vectors:\n\n$$u_1,u_2,u_3,\\ldots,u_k$$\n\n$u_i$ contains component of $v_i$ orthogonal to $v_{i-1},v_{i-2},\\ldots$ so we expect it to shrink with $i$.\nCan we say how the expected value of $\\|u_i\\|^2$ decays with $i$? For isotropic Gaussian, it decays linearly, while simulation below suggests there is a simple correspondence for the case at hand, can we say what it is?\n\nFor $d=1000$, the following is graph for mean and variance of $\\|u_k\\|^2$\n\nMotivation some optimization tasks in ML exhibit $1/k$ decay of eigenvalues (Section 3.5 of NQM paper. $1/k$ decay is implied by log-regularity, and by alpha-capacity conditions, Appendix A.1 of Varre paper. Knowing the rate at new vectors approach linear dependence lets us bound regret from using a subset of the full dataset for linear estimation problems",
+  "lean": "theorem main : (∀ d, 0<d → expected d 0=1) ∧ ∀ (d k : ℕ), 0<d → 0<k → k≤d →\n    H d-H k-2 ≤ H d*expected d k ∧\n    (∀ m : ℕ, m≤d → H d*expected d k ≤ H d-H m+((m:ℝ)*H d+H m)/k+2) ∧\n    |expected d k-(1-H k/H d)|≤(5+Real.log (H d))/H d",
+  "solution": {
+    "problem_id": "mo-427468",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185749#proofs/mo-427468.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T15:05:46.056376+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:27:51Z"
+}

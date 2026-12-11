@@ -1,0 +1,36 @@
+{
+  "id": "mo-326846",
+  "title": "What to do when Euler Lagrange Equation is highly nonlinear ode?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/326846",
+  "module": "OMAStatements.S_mo_326846",
+  "file": "statements/mo-326846.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326846.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In $\\mathbb{R}^3$, suppose there is a curve on X-Y plane $y(x)$ defined on $x\\in [-a,a]$ satisfying:\n\n• $y(x)\\geqslant 0$;\n\n• $y(-a)=y(a)=0.$\n\nRotate $y(x)$ along x-axis in $\\mathbb{R}^3$ and get a solid revolution.\n\nMinimize surface area $A=\\int_{-a}^{a}2\\pi y\\sqrt{1+(y')^2}\\mathrm{d}x$, given fixed volume $V=\\int_{-a}^{a}\\pi y^2\\mathrm{d}x=C$, for some constant $C$.\n\nBy standard variational method and Lagrange multiplier, ($\\lambda$ is Lagrange constant), we get the Euler Lagrange equation, which is nonlinear.\n$$\\frac{1}{(1+(y')^2)^{1/2}}+\\lambda y = \\frac{yy''}{(1+(y')^2)^{3/2}}$$\n\nMy question is how to do with this nonlinear equations. Is there any way to get the minimal $A$ without solving $y$ explicitly?",
+  "lean": "theorem main : ∀ a v : ℝ, 0 < a →\n    (v = 0 → IsAreaInfimum a v 0 ∧ ∃ y, Admissible a v y ∧ area a y = 0) ∧\n    (0 < v → v ≤ 4 * a ^ 3 / 3 →\n      ∃ r > 0, r ≤ a ∧ v = 4 * r ^ 3 / 3 ∧ IsAreaInfimum a v (2 * r ^ 2) ∧\n        ∃ y, Admissible a v y ∧ area a y = 2 * r ^ 2) ∧\n    (4 * a ^ 3 / 3 < v →\n      ∃ l r, 1 < l ∧ 0 < r ∧ a = r * L l ∧ v = 2 * r ^ 3 * M l ∧\n        IsAreaInfimum a v (B a v l r) ∧ ∀ y, Admissible a v y → B a v l r < area a y)",
+  "solution": {
+    "problem_id": "mo-326846",
+    "handle": "parton69",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/186373#proofs/mo-326846.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T15:08:41.331414+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:27:17Z"
+}

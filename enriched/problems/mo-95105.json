@@ -1,0 +1,36 @@
+{
+  "id": "mo-95105",
+  "title": "Galois invariants in a ring of fractional power series over a finite field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/95105",
+  "module": "OMAStatements.S_mo_95105",
+  "file": "statements/mo-95105.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-95105.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbf{F}_q$ be a finite field, and let $A=\\mathbf{F}_q [[ x^{1/q^\\infty} ]]$ be the completion of $\\mathbf{F}_q[x^{1/q^\\infty}]$ with respect to the $x$-adic topology. Then the $q$th power Frobenius map $\\pi\\colon A\\to A$ is an automorphism. If $F$ is the local field $\\mathbf{F}_q((\\pi))$, there is an action $F^\\times\\to \\text{Aut} A$ by continuous automorphisms; an element of $F$ sends $x$ to the corresponding linear fractional power series. Let $\\mathcal{O}_F=\\mathbf{F}_q[[\\pi]]$. \n\nMy question is: Can anyone produce an explicit nonconstant element of $A$ which is $\\mathcal{O}_F^\\times$-invariant?\n\nI assure you that such elements exist! Here's why: Let $f(X)=\\pi X+X^q\\in F[X]$. Let $x_1,x_2,\\dots$ be a compatible family of roots of iterates of $f$, with $x_1\\neq 0$. Let $F_n=F(x_n)$. Then by Lubin-Tate theory, $\\text{Gal}(F_n/F)\\cong (\\mathcal{O}_F/\\pi^n)^\\times$. If $F_\\infty$ is the union of the $F_n$, then $F_\\infty/F$ is a maximal totally ramified abelian extension of $F$, with Galois group $\\mathcal{O}_F^\\times$. Let $K$ be the $\\pi$-adic completion of $F_\\infty$.\n\nI claim that $\\mathcal{O}_K$ is isomorphic to $A$. Indeed, it isn't hard to see that the sequence …",
+  "lean": "theorem main : ∀ (R : Type) [NormedCommRing R] [NormMulClass R] [NormOneClass R]\n    [CompleteSpace R] [IsUltrametricDist R] (m : ℕ) (b : ℕ → R),\n    (∀ u v : R, (u+v)^(m+2)=u^(m+2)+v^(m+2)) →\n    (∀ i, b (i+1)^(m+2)=b i) → 0<‖b 0‖ → (∀ i, ‖b i‖<1) →\n    ∃ y : R, Tendsto (approx m b) atTop (𝓝 y) ∧ ‖y‖=‖b 0‖^(m+1) ∧\n      (∀ (s : R ≃+* R), (∀ v, ‖s v‖=‖v‖) → ∀ a : ℕ → R,\n        (∀ k, (a k)^(m+2)=a k) → (a 0)^(m+1)=1 → (∀ k, ‖a k‖≤1) →\n        (∀ i, HasSum (fun k => a k*(b i)^((m+2)^k)) (s (b i))) → s y=y) ∧\n      (∀ (v : ℕ → R) (z : R), z= -(v 0)^(m+1) →\n        (∀ i, v i=v (i+1)^(m+2)+z*v (i+1)) →\n        (∀ i, ‖v i-b i‖≤‖b 0‖^(m+1)) → z=y)",
+  "solution": {
+    "problem_id": "mo-95105",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185749#proofs/mo-95105.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T15:05:49.797383+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:27:15Z"
+}

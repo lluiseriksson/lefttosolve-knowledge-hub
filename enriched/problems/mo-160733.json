@@ -1,0 +1,37 @@
+{
+  "id": "mo-160733",
+  "title": "Changing the test function space in a weak formulation of parabolic PDE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/160733",
+  "module": "OMAStatements.S_mo_160733",
+  "file": "statements/mo-160733.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-160733.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we are interested in the existence of a $u \\in L^2(0,T;V)$ with $u' \\in L^2(0,T;V^*)$ such that\n$$(u(T),\\varphi(t))_H -\\int_0^T \\langle \\varphi'(t), u(t) \\rangle_{V^*,V} + \\int_0^T a(u(t),\\varphi(t)) = (u_0, \\varphi(0))_H$$\nholds for all $\\varphi \\in L^2(0,T;V)$ with $\\varphi \\in L^2(0,T;V^*)$. \n\nWhat happens if instead look for solutions with requiring $\\varphi' \\in L^2(0,T;H)$, i.e., the weak formulation becomes: find $u \\in L^2(0,T;V)$ with $u' \\in L^2(0,T;V^*)$ such that\n$$(u(T),\\varphi(t))_H -\\int_0^T (\\varphi'(t), u(t))_H + \\int_0^T a(u(t),\\varphi(t)) = (u_0, \\varphi(0))_H$$\nholds for all $\\varphi \\in L^2(0,T;V)$ with $\\varphi' \\in L^2(0,T;H)$.\n\nThe reason I want to do this because I consider an approximate problem\n$$(u_n(T),\\varphi(t))_H -\\int_0^T \\langle \\varphi'(t), A_nu_n(t) \\rangle_{V^*,V} + \\int_0^T a(u_n(t),\\varphi(t)) = (u_0, \\varphi(0))_H$$\nwhere $u_n$ satisfies some estimates which allow us to pass to the limit in every term except the second one, where the only estimate I have is $Au_n \\rightharpoonup u$ in $L^2(0,T;H)$. So this is why I want to change the test space, so that this estimate will suffice (the duality product turns into an inner product). Is …",
+  "lean": "theorem main :\n    ∀ (T : ℝ), 0 < T →\n    ∀ (i : V →L[ℝ] H), Function.Injective i → DenseRange i →\n    Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ V) →\n    ∀ (a : V →L[ℝ] StrongDual ℝ V) (u₀ : H)\n      (u : ℝ → V) (du : ℝ → StrongDual ℝ V) (uH : ℝ → H),\n      MemLp u 2 (timeMeasure T) →\n      MemLp du 2 (timeMeasure T) →\n      HasWeakTimeDerivative T (fun t => pivotDual i (i (u t))) du →\n      IsPivotRepresentative T i u uH →\n      ((∀ (φ : ℝ → V) (dφ : ℝ → StrongDual ℝ V) (φH : ℝ → H),\n        MemLp φ 2 (timeMeasure T) →\n        MemLp dφ 2 (timeMeasure T) →\n        HasWeakTimeDerivative T (fun t => pivotDual i (i (φ t))) dφ →\n        IsPivotRepresentative T i φ φH →\n        inner ℝ (uH T) (φH T)\n          - (∫ t, dφ t (u t) ∂(timeMeasure T))\n          + (∫ t, a (u t) (φ t) ∂(timeMeasure T)) =\n            inner ℝ u₀ (φH 0)) ↔\n       (∀ (φ : ℝ → V) (dφ : ℝ → H) (φH : ℝ → H),\n        MemLp φ 2 (timeMeasure T) →\n        MemLp dφ 2 (timeMeasure T) →\n        HasWeakTimeDerivative T (fun t => i (φ t)) dφ →\n        IsPivotRepresentative T i φ φH →\n        inner ℝ (uH T) (φH T)\n          - (∫ t, inner ℝ (dφ t) (i (u t)) ∂(timeMeasure T))\n          + (∫ t, a (u t) (φ t) ∂(timeMeasure T)) =\n            inner ℝ u₀ (φH 0)))",
+  "solution": {
+    "problem_id": "mo-160733",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185737#proofs/mo-160733.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T15:05:04.950705+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:27:56Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-470874",
+  "title": "Estimating an integral of the Green function in the plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/470874",
+  "module": "OMAStatements.S_mo_470874",
+  "file": "statements/mo-470874.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470874.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\Omega$ is a bounded, simply connected domain, $z_{0}\\in{\\Omega}$ and for any $z\\in{\\Omega}$, $d_{z}:=\\text{dist}(z,\\partial{\\Omega})$. I am interested in understanding the behavior of integrals of the form:\n$$\n\\int_{\\Omega}d_{z}^{-\\beta}G_{\\Omega}(z,z_{0})dA(z)\n$$\nwhere \"$dA(z)$\" is integration with respect to area on $\\Omega$, and $\\beta\\in{(0,1/2)}$. If $\\beta=0$, by interpreting this integral probabilistically as:\n$$\n\\int_{\\Omega}G_{\\Omega}(z,z_{0})dA(z)=\\mathbb{E}^{z_{0}}T_{\\partial{\\Omega}}\n$$\nwhere $T_{\\partial{\\Omega}}$ is the hitting time of $\\partial{\\Omega}$ by a planar Brownian motion, I can show that:\n$$\n\\int_{\\Omega}G_{\\Omega}(z,z_{0})dA(z)\\lesssim{d_{z_{0}}^{1/2}\\text{diam}(\\Omega)^{3/2}}\n$$\nHowever, without a probabilistic interpretation, I'm not sure what to do when $\\beta\\in{(0,1/2)}$. In particular, what I'm looking for is a quantitative upper bound for this integral that is strong enough to show that:\n$$\n\\int_{\\Omega}d_{z}^{-\\beta}G_{\\Omega}(z,z_{0})dA(z)\\rightarrow{0} \\hspace{5pt}\\text{as $z_{0}\\rightarrow{\\partial{\\Omega}}$}\n$$",
+  "lean": "theorem main : ∀ (Ω : Set ℂ) (G : ℂ → ℂ → ℝ) (C β : ℝ),\n    IsOpen Ω → Bornology.IsBounded Ω → IsSimplyConnected Ω → IsGreen Ω G →\n    0 < C → 0 < β → β < 1/2 →\n    (∀ x ∈ Ω, IntegrableOn (G x) Ω ∧ (∫ y in Ω, G x y) ≤ C * Real.sqrt (depth Ω x)) →\n    (∀ x ∈ Ω, IntegrableOn (fun y => (depth Ω y)^(-β) * G x y) Ω ∧\n      weighted Ω G β x ≤ C * (1 + Real.sqrt 2 * (2*β)/(1-2*β)) *\n        (depth Ω x)^(1/2-β)) ∧\n    ∀ b ∈ frontier Ω, Tendsto (weighted Ω G β) (𝓝[Ω] b) (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-470874",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185749#proofs/mo-470874.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T15:05:47.817328+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:27:47Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-159973",
+  "title": "Conditions for a semidirect product to be a complete group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/159973",
+  "module": "OMAStatements.S_mo_159973",
+  "file": "statements/mo-159973.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-159973.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let A, B and H be groups with $\\theta_{1}$ an injective homomorphism from H to Aut(A) while $\\theta_{2}$ is an homomorphism from H to Aut(B). \n\nWe know there is a subgroup of Aut(A $\\times$ B) which is isomorphic to Aut(A) $\\times$ Aut(B) consisting of those automorphisms of A $\\times$ B of the form f(ab) = g(a)h(b) where g is an automorphism on A and h an automorphism on B. \n\nLet $\\theta$: H $\\rightarrow$ Aut(A $\\times$ B) be defined as $\\theta$(h) = $\\theta_{1}$(h) $\\theta_{2}$(h). \n\nAssume A $\\times_{\\theta_{1}}$ H is complete. Does anyone have lead on the necessary and sufficient conditions for the group (A $\\times$ B) $\\times_{\\theta}$ H to also be complete?",
+  "lean": "theorem main :\n    ∀ {A : Type*} {B : Type*} {H : Type*} [Group A] [Group B] [Group H]\n      (θ₁ : H →* MulAut A) (θ₂ : H →* MulAut B),\n      Function.Injective θ₁ →\n      IsCompleteGroup (SemidirectProduct A H θ₁) →\n      let θ := diagonalAction θ₁ θ₂\n      let Q := SemidirectProduct A H θ₁\n      let G := SemidirectProduct (A × B) H θ\n      let ρ : Q → MulAut B := fun q => θ₂ q.right\n      let ι : B →* G := (SemidirectProduct.inl (φ := θ)).comp (MonoidHom.inr A B)\n      IsCompleteGroup G ↔\n        (∀ b : B, b ∈ Subgroup.center B → (∀ h : H, θ₂ h b = b) → b = 1) ∧\n        ι.range.Characteristic ∧\n        (∀ (α : MulAut B) (d : Q → B),\n          (∀ q r : Q, d (q * r) = d q * ρ q (d r)) →\n          (∀ q : Q, α * ρ q = MulAut.conj (d q) * ρ q * α) →\n          ∃ b : B, α = MulAut.conj b ∧ ∀ q : Q, d q = b * ρ q (b⁻¹))",
+  "solution": {
+    "problem_id": "mo-159973",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185737#proofs/mo-159973.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T15:05:00.665181+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:27:22Z"
+}

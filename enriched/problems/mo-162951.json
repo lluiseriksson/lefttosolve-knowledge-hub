@@ -1,0 +1,37 @@
+{
+  "id": "mo-162951",
+  "title": "Tauberian theorem from generalized Gelfand transform",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/162951",
+  "module": "OMAStatements.S_mo_162951",
+  "file": "statements/mo-162951.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-162951.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Wiener's theorem gives the necessary and sufficient conditions for the set of translates of a set of functions to be dense in $L^1(\\mathbb{R}^n)$, which translates algebraically into a statement about the closed ideals of the $C^*$ algebra, $L^1(\\mathbb{R}^n)$. It is known that $L^1(G)$ is a $C^*$ algebra for general groups, and that the algebra is commutative iff $G$ is. In the case $G$ is abelian, the result implies that the PNT is equivalent to $\\zeta(1+it)\\ne 0$ for $t\\in\\mathbb{R}$ after using Wiener's theorem to prove the Wiener-Ikehara theorem, and ultimately provides a very efficient proof of this result, ultimately depending on the fact that functions with non-vanishing Fourier transforms (on $\\mathbb{R}^n$) are those which are not in any maximal ideal of the Fourier algebra.\n\nIn the case $G\\ne\\mathbb{R}^n$ but is still abelian, there is still a notion of \"Fourier\" transform, more appropriately called the Gelfand transform, which is a genuine generalization of the classical Fourier transform. In the case $G$ is not commutative, then this paper provides a notion of Gelfand transform for the algebra which generalizes the one for the case $G$ is abelian, now with characters …",
+  "lean": "theorem main :\n    ∀ {G I : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]\n      [CompactSpace G] [T2Space G] [MeasurableSpace G] [BorelSpace G]\n      (_hG : ∃ x y : G, x * y ≠ y * x)\n      (f : I → Lp ℂ 1 (Measure.haarMeasure (⊤ : TopologicalSpace.PositiveCompacts G))),\n      (∀ (n : ℕ) (ρ : Representation ℂ G (EuclideanSpace ℂ (Fin n))),\n        (∀ v : EuclideanSpace ℂ (Fin n), Continuous (fun x : G => (ρ x) v)) →\n        (∀ (x : G) (v : EuclideanSpace ℂ (Fin n)), ‖(ρ x) v‖ = ‖v‖) →\n        ρ.IsIrreducible →\n        ∀ v : EuclideanSpace ℂ (Fin n), (∀ i : I, gelfandApply ρ (f i) v = 0) → v = 0) ↔\n      Dense (↑(Submodule.span ℂ (Set.range (fun p : G × I => leftTranslate p.1 (f p.2)))) :\n        Set (Lp ℂ 1 (Measure.haarMeasure (⊤ : TopologicalSpace.PositiveCompacts G))))",
+  "solution": {
+    "problem_id": "mo-162951",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185737#proofs/mo-162951.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T15:05:09.146169+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:28:16Z"
+}

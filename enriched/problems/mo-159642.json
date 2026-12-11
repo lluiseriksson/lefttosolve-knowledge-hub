@@ -1,0 +1,36 @@
+{
+  "id": "mo-159642",
+  "title": "Transfinite sequence of contiguous simplicial maps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/159642",
+  "module": "OMAStatements.S_mo_159642",
+  "file": "statements/mo-159642.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-159642.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that two simplicial maps of (abstract) simplicial complexes $f,g\\colon K\\to L$ are contiguous if $f(\\sigma)\\cup g(\\sigma)$ is a simplex of $L$ for every simplex $\\sigma\\in K$. Contiguous simplicial maps have homotopic geometric realisations: $|f|\\simeq |g|$.\n\nLet $K$, $L$ be simplicial complexes and let $(f_\\phi\\colon K\\to L)_{\\phi\\leq \\alpha}$ be a transfinite sequence of simplicial maps such that:\n\n• $f_\\phi$ is contiguous to $f_{\\phi+1}$ for all $\\phi<\\alpha$;\n\n• for each limit ordinal $\\psi$ and each vertex $v\\in K$ there is some $\\beta<\\psi$ such that $f_\\phi(v)=f_\\beta(v)=f_\\psi(v)$ for each $\\beta\\leq \\phi<\\psi$.\n\n Is there a homotopy between $|f_0|$ and $|f_\\alpha|$?\n\nIf $\\alpha$ is countable, we can embed it into $[0,1]$ and construct a homotopy by gluing homotopies between consecutive maps in the sequence. (I believe this should be continuous.) But what happens for arbitrary $\\alpha$? \n\nIs there some general theorem that answers this kind of questions? For a sequence of spaces instead of a sequence of maps I would use the Whitehead theorem, but see Whitehead for maps.",
+  "lean": "theorem main :\n    ∀ {V W : Type*} (K : AbstractSimplicialComplex V)\n      (L : AbstractSimplicialComplex W) (α : Ordinal)\n      (f : Set.Iic α → SimplicialMap K L),\n      (∀ (φ : Ordinal) (hφ : φ < α),\n        Contiguous (f ⟨φ, hφ.le⟩)\n          (f ⟨Order.succ φ, Order.succ_le_of_lt hφ⟩)) →\n      (∀ ψ : Set.Iic α, Order.IsSuccLimit ψ.val → ∀ v : V,\n        ∃ β : Set.Iic α, β.val < ψ.val ∧\n          ∀ φ : Set.Iic α, β.val ≤ φ.val → φ.val < ψ.val →\n            (f φ).val v = (f β).val v ∧ (f β).val v = (f ψ).val v) →\n      ∃ F₀ Fα : ContinuousMap (Realization K) (Realization L),\n        Realizes (f ⟨⊥, (show (⊥ : Ordinal) ≤ α from bot_le)⟩) F₀ ∧\n        Realizes (f ⟨α, (show α ≤ α from le_rfl)⟩) Fα ∧\n        ContinuousMap.Homotopic F₀ Fα",
+  "solution": {
+    "problem_id": "mo-159642",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185737#proofs/mo-159642.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T15:04:58.940286+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:28:02Z"
+}

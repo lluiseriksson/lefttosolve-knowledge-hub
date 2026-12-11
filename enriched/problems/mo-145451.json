@@ -1,0 +1,36 @@
+{
+  "id": "mo-145451",
+  "title": "The Turán problem for graphs with given chromatic number",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/145451",
+  "module": "OMAStatements.S_mo_145451",
+  "file": "statements/mo-145451.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-145451.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The ordinary Turán problem for graphs asks, \"Given a graph $H$, if $G$ is an $H$-free graph on $n$ vertices, what is the largest number of edges that $G$ can have?\" As is well known, if $\\chi(H) = r + 1$, then the maximum value is attained by the Turán graph $T_{r}(n)$, a nearly balanced complete $r$-partite graph.\n\nI'm interested in a variant of this problem in which the chromatic number of $G$ is specified. Namely, if $r \\geq 2$ and $G$ is a $K_{r+1}$-free graph on $n$ vertices with chromatic number $t \\geq r + 1$, what is the largest number of edges that $G$ can have? I'm most interested in the case when $t = r + 1$.\n\nWhen $r = 2$ and $t = 3$, the answer is well known: the maximum is $(n - 1)^2/4 + 1$, with equality holding, for example, in the case of a complete bipartite graph with a single edge subdivided.\n\nThis paper of Andrásfai, Erdős, and Sós says that the answer for all $r$ and $t$ is given by Erdős, Gallai, Andrásfai, and Simonovits in this paper. The latter paper answers the question for $r = 2$ and $t = 3$ (see Lemma 1), but, as far as I can tell, says nothing about the general case.\n\nDoes the result of Erdős et al. in the second paper extend (for any value of $t$) …",
+  "lean": "theorem main : ∀ r : ℕ, 3 ≤ r →\n    ∃ t : ℕ, r + 1 ≤ t ∧\n      (∀ n : ℕ, 2 * r + 1 ≤ n →\n        IsSharpEdgeBound r t n ((SimpleGraph.turanGraph n r).edgeSet.ncard - n / r + 1)) ∧\n      (∀ n : ℕ, r + 3 ≤ n → n ≤ 2 * r →\n        IsSharpEdgeBound r t n ((SimpleGraph.turanGraph n r).edgeSet.ncard - 2))",
+  "solution": {
+    "problem_id": "mo-145451",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185737#proofs/mo-145451.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T15:04:49.679733+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:27:27Z"
+}

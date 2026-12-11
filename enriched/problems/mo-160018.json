@@ -1,0 +1,36 @@
+{
+  "id": "mo-160018",
+  "title": "Bounding volume of cell in complement of zero set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/160018",
+  "module": "OMAStatements.S_mo_160018",
+  "file": "statements/mo-160018.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-160018.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am given an integer polynomial $f \\in \\mathbb{Z}[X_1, \\ldots, X_n]$ of bounded degree and bounded coefficient size. The polynomial's zero set partitions $\\mathbb{R}^n$ into cells. What I am looking for is a lower bound on the volume of the cells (in terms of dimension, coefficient size and degree of $f$).\n\nDo there exist results of this kind? And, if yes, where can I learn about them?",
+  "lean": "theorem main :\n    ∀ n d H : ℕ, ∃ b : ℝ, 0 < b ∧\n      ∀ f : MvPolynomial (Fin n) ℤ, f.totalDegree ≤ d →\n        (∀ m : Fin n →₀ ℕ, (MvPolynomial.coeff m f).natAbs ≤ H) →\n        let s : Set (EuclideanSpace ℝ (Fin n)) :=\n          {x | MvPolynomial.eval₂ (Int.castRingHom ℝ) (fun i => x i) f ≠ 0}\n        ∀ x ∈ s, ENNReal.ofReal b ≤ MeasureTheory.volume (connectedComponentIn s x)",
+  "solution": {
+    "problem_id": "mo-160018",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185737#proofs/mo-160018.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T15:05:02.020293+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T15:28:00Z"
+}
