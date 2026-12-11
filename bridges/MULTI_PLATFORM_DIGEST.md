@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #112
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #113
 
-- **Updated (UTC):** `2026-12-11T10:04:32Z`
+- **Updated (UTC):** `2026-12-11T10:40:39Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,262,988` thms / `304,643` defs / `26,785,712` edges | `2026-12-11T07:45:20.343264+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,523` results across `1,885` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,524` results across `1,886` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,21 +17,21 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
-| `2026-12-11` | `PALOMAR-2026-12-11-000028` | `high` | `covering-spectral-gap-dichotomy`, `classical-lie-gauge-matching-chasm`, `hypercube-vertex-q4-q5` | The first Mills number on fourteen vertices |
+| `2026-12-11` | `PALOMAR-2026-12-11-000029` | `high` | `dwz-fourth-power-surplus-barriers`, `jacobi-beta-exact-log-sobolev`, `quantum-bohr-radius-purity-duality` | Power-law lower bounds for cylinders tangent to a sphere |
+| `2026-12-11` | `PALOMAR-2026-12-11-000028` | `high` | `covering-spectral-gap-dichotomy`, `classical-lie-gauge-matching-chasm`, `immanant-matching-staircase-chasm` | The first Mills number on fourteen vertices |
 | `2026-12-11` | `PALOMAR-2026-12-11-000027` | `high` | `all-r-bollobas-nikiforov-mehler`, `alon-tarsi-short-cycle-cover`, `dwz-fourth-power-surplus-barriers` | Erdős 514(ii): total disk length of a superpolynomial escape path |
 | `2026-12-11` | `PALOMAR-2026-12-11-000026` | `high` | `ym-d4-all-lengths-zero-straddling-osrp`, `turan-parity-cone`, `grid-nogo-combinatorial-certificates-v2` | VanVoorhisSuperLinear: All-r Super-Linear Van Voorhis (1974) Parity-Corner Sorting Ne |
 | `2026-12-11` | `PALOMAR-2026-12-11-000025` | `high` | `biased-graph-lorentzian-wall-chasm`, `additive-bases-laplace-fourier`, `entropic-ricci-complete-graph-potts` | Irregular subgraph in a regular graph |
 | `2026-12-11` | `PALOMAR-2026-12-11-000024` | `high` | `iterated-sum-product-dimension-v2`, `jsp-001003-sums-of-products`, `odd-approximate-hadamard-lfunc` | Explicit positive density for Collatz convergence at 1/2^2^2^156 |
-| `2026-12-11` | `PALOMAR-2026-12-11-000023` | `high` | `covering-spectral-gap-dichotomy`, `non-tracial-petz-harmonic-rigidity-many-body-ising-collapse`, `three-gap-renyi-spectrum-v2` | Strict Asymptotic Wilf Density Gap, Finiteness of Counterexamples at Fixed Embedding  |
-| `2026-12-11` | `PALOMAR-2026-12-11-000022` | `high` | `iterated-sum-product-dimension-v2`, `all-r-bollobas-nikiforov-mehler`, `hypercube-vertex-turan-q5` | Poisson bounds for marked matchings and the optimal retained mass |
+| `2026-12-11` | `PALOMAR-2026-12-11-000023` | `high` | `covering-spectral-gap-dichotomy`, `geometric-markov-modulo-fixed-points-v2`, `non-tracial-petz-harmonic-rigidity-many-body-ising-collapse` | Strict Asymptotic Wilf Density Gap, Finiteness of Counterexamples at Fixed Embedding  |
+| `2026-12-11` | `PALOMAR-2026-12-11-000022` | `high` | `iterated-sum-product-dimension-v2`, `all-r-bollobas-nikiforov-mehler`, `komlos-weighted-epigraph-lift` | Poisson bounds for marked matchings and the optimal retained mass |
 | `2026-12-11` | `PALOMAR-2026-12-11-000021` | `high` | `affine-subspace-even-quadratic`, `turan-parity-cone`, `special-function-complete-monotonicity-geometry` | StaircaseTwoCore: Exact Littlewood 2-Core Reachability of Parity-Split Young Diagrams |
 | `2026-12-11` | `PALOMAR-2026-12-11-000020` | `high` | `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `one-amos-three-sites-v2`, `recht-re-degree-6-7-upper-refutation` | Abel's Theorem on the Polynomial Pell Equation and the Genus-g Theta Addition Lemma f |
 | `2026-12-11` | `PALOMAR-2026-12-11-000019` | `high` | `classical-lie-gauge-matching-chasm`, `exact-classical-algebraic-curves-evolutes-pedals-envelopes`, `exact-eigenvalue-localization-spread-polynomial-root-geometry` | Resolution of the Blekherman-Lindberg-Shu Conjecture on Hook-Shaped Symmetric Hyperbo |
 | `2026-12-11` | `PALOMAR-2026-12-11-000018` | `high` | `exact-classical-algebraic-curves-evolutes-pedals-envelopes`, `all-cut-bosonic-ppt-balls-radical-law`, `linear-arboricity-forest-barriers` | Uniform Chow-Chart Cutout Degree Bound for Symmetric Powers of Projective Varieties |
 | `2026-12-11` | `PALOMAR-2026-12-11-000017` | `high` | `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `nonlocal-bochner-davies-d4-minimal-healing`, `ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4` | The hexagonal lattice minimises the theta and Epstein zeta functions; y⁶/Δ/ is larges |
-| `2026-12-11` | `PALOMAR-2026-12-11-000016` | `high` | `quantum-max-d-cut-breaking-two-thirds`, `extremal-polynomial-approximation-geometry`, `exact-eigenvalue-localization-spread-polynomial-root-geometry` | Planar point sets in general position with polynomially many sweeping sequences |
-| `2026-12-11` | `PALOMAR-2026-12-11-000015` | `high` | `convex-body-affine-volume-geometry`, `exact-bosonic-ppt-ball-sld-cartesian-frobenius`, `quantum-thermomajorization-geometry` | Convex geometry of empty and underfilled windows in an ideal Fermi gas |
-| `2026-12-11` | `PALOMAR-2026-12-11-000014` | `high` | `all-cut-bosonic-ppt-balls-radical-law`, `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `dwz-fourth-power-surplus-barriers` | Fixed-window weak-nonlinearity limits of a thermal network coordinate |
+| `2026-12-11` | `PALOMAR-2026-12-11-000016` | `high` | `subgaussian-convex-order-constants`, `quantum-max-d-cut-breaking-two-thirds`, `extremal-polynomial-approximation-geometry` | Planar point sets in general position with polynomially many sweeping sequences |
+| `2026-12-11` | `PALOMAR-2026-12-11-000015` | `high` | `convex-body-affine-volume-geometry`, `exact-bosonic-ppt-ball-sld-cartesian-frobenius`, `geometric-markov-modulo-fixed-points-v2` | Convex geometry of empty and underfilled windows in an ideal Fermi gas |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
@@ -41,6 +41,7 @@
 | `777aaa6` | `Open` | `mme_dwz_fourth_value_surplus_witness` | `dwz-fourth-power-surplus-barriers`, `recht-re-degree-6-7-upper-refutation`, `lean-transfer-matrix` | DWZ fourth-power surplus certificate witness |
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.norm_pairedFou` | `qft-second-order-euler-parity-k4-prime5-nonppt-6d`, `dwz-fourth-power-surplus-barriers`, `sharp-costs-semigroups-forgotten-order-v2` | Prime-power decay of the paired first-order model |
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.SmoothSieveCut` | `komlos-weighted-epigraph-lift`, `erdos791-fourier-bochner-hbases`, `nonabelian-fourier-coxeter-ricci` | Integrability of the derivative-weighted Fourier transform |
+| `0df444a` | `Proved` | `GlobalTheory.InvTransposeIso.det_fwd` | `schur-weyl-mixed-symmetry-riemann-ppt-balls`, `boson-fermion-racah-partial-transpose-duality` | Inv Transpose Iso: det fwd |
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.tendsto_integr` | `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `erdos791-fourier-bochner-hbases`, `nonabelian-fourier-coxeter-ricci` | An integrable function has vanishing mass outside growing Fourier boxe |
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.summable_norm_` | `erdos791-fourier-bochner-hbases`, `jsp-000661-local-independence`, `nonabelian-fourier-coxeter-ricci` | Absolute summability of paired Fourier prime-local errors |
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.sum_bernoulliA` | `autoconvolution-c1a-moment-duality`, `iterated-sum-product-dimension-v2`, `planar-polar-transference` | The Bernoulli moment of selected coordinates |
@@ -54,7 +55,6 @@
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.eventually_sie` | `jacobi-beta-exact-log-sobolev`, `erdos-687-jacobsthal-sieve-barriers`, `proper-delay-majorization-finsler-v2` | The sieve level eventually retains half the logarithmic exponent |
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.cutCorrelation` | `blaschke-chebyshev-boolean-bounds`, `gauge-twisted-quantum-max-cut`, `iterated-sum-product-dimension-v2` | Exact Bernoulli expansion of a cut correlation |
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.SmoothSieveCut` | `commutator-euler-dyson-trichotomy`, `exact-quadrature-peano-ostrowski-gruss-euler-maclaurin-geometry`, `qft-second-order-euler-parity-k4-prime5-nonppt-6d` | Integrability of the finite unrestricted Euler integrand |
-| `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.SmoothSieveCut` | `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `erdos791-fourier-bochner-hbases`, `nonabelian-fourier-coxeter-ricci` | The one-pair Fourier integral equals the cutoff normalizer |
 
 ## DeepMind `formal-papers` Recent Activity
 

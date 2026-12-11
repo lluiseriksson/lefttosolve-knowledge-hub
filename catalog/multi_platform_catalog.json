@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T10:04:32Z",
-  "cycle": 112,
+  "updated_utc": "2026-12-11T10:40:39Z",
+  "cycle": 113,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,47 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2523,
-        "projects": 1885
+        "results": 2524,
+        "projects": 1886
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000029",
+          "title": "Power-law lower bounds for cylinders tangent to a sphere",
+          "arxiv_cats": [
+            "math.MG",
+            "math.CO"
+          ],
+          "repository": "vltanh/lean4-cylinder-insertion",
+          "trust": "high",
+          "published_at": "2026-12-11T10:08:48Z",
+          "abstract": "The supremal common radius of congruent infinite cylinders tangent to the unit ball has a power-law lower bound with exponent 22/25. In particular, the radius multiplied by the number of cylinders tends to infinity. A nested construction gives every exponent above 21/(21 + 5 log(",
+          "theorem_names": [
+            "CylinderPacking.Palomar.fixed_depth",
+            "CylinderPacking.Palomar.above_endpoint",
+            "CylinderPacking.Palomar.rational_exponent",
+            "CylinderPacking.Palomar.endpoint_with_log",
+            "CylinderPacking.Palomar.scaled_radius_diverges",
+            "CylinderPacking.Palomar.eight_radius"
+          ],
+          "domains": [
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "frame"
+          ],
+          "matched_repos": [
+            "dwz-fourth-power-surplus-barriers",
+            "jacobi-beta-exact-log-sobolev",
+            "quantum-bohr-radius-purity-duality",
+            "all-cut-bosonic-ppt-balls-radical-law",
+            "bessel-wronskian-endpoint-parity-v2",
+            "exact-bosonic-ppt-ball-sld-cartesian-frobenius"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 74
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000028",
@@ -75,10 +112,10 @@
           "matched_repos": [
             "covering-spectral-gap-dichotomy",
             "classical-lie-gauge-matching-chasm",
-            "hypercube-vertex-q4-q5",
-            "hypercube-vertex-q5-q5",
             "immanant-matching-staircase-chasm",
-            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4"
+            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+            "d4-ym-reflection-positivity-static-quark-potential-and-mass-gap",
+            "davies-heisenberg-cut-witness-v2"
           ],
           "top_repo_score": 8,
           "priority_score": 74
@@ -260,11 +297,11 @@
           ],
           "matched_repos": [
             "covering-spectral-gap-dichotomy",
+            "geometric-markov-modulo-fixed-points-v2",
             "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse",
             "three-gap-renyi-spectrum-v2",
             "d4-ym-reflection-positivity-static-quark-potential-and-mass-gap",
-            "erdos-222-two-squares-gap-barriers",
-            "higher-dim-sparse-rulers"
+            "erdos-222-two-squares-gap-barriers"
           ],
           "top_repo_score": 12,
           "priority_score": 95
@@ -302,10 +339,10 @@
           "matched_repos": [
             "iterated-sum-product-dimension-v2",
             "all-r-bollobas-nikiforov-mehler",
-            "hypercube-vertex-turan-q5",
             "komlos-weighted-epigraph-lift",
             "lovasz-theta-triangle-free-thresholds",
-            "quantum-max-d-cut-breaking-two-thirds"
+            "quantum-max-d-cut-breaking-two-thirds",
+            "affine-subspace-odd-half-barrier"
           ],
           "top_repo_score": 12,
           "priority_score": 95
@@ -542,15 +579,15 @@
             "polynomial"
           ],
           "matched_repos": [
+            "subgaussian-convex-order-constants",
             "quantum-max-d-cut-breaking-two-thirds",
             "extremal-polynomial-approximation-geometry",
             "exact-eigenvalue-localization-spread-polynomial-root-geometry",
             "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
-            "quantum-k-polynomial-confinement",
-            "sharp-costs-semigroups-forgotten-order-v2"
+            "quantum-k-polynomial-confinement"
           ],
-          "top_repo_score": 9,
-          "priority_score": 77
+          "top_repo_score": 16,
+          "priority_score": 80
         },
         {
           "platform": "palomar",
@@ -581,10 +618,10 @@
           "matched_repos": [
             "convex-body-affine-volume-geometry",
             "exact-bosonic-ppt-ball-sld-cartesian-frobenius",
+            "geometric-markov-modulo-fixed-points-v2",
             "quantum-thermomajorization-geometry",
             "extremal-polynomial-approximation-geometry",
-            "quantum-coherence-resource-geometry",
-            "strassen-spectral-profile-certificates-v2"
+            "quantum-coherence-resource-geometry"
           ],
           "top_repo_score": 16,
           "priority_score": 80
@@ -804,8 +841,8 @@
             "jsp-000912-divisor-ratio-sum",
             "monotone-ground-state-hardy-lieb-thirring",
             "noncommutative-trace-operator-mean-geometry",
-            "special-function-complete-monotonicity-geometry",
-            "antidistinguishability-asymptotic-law"
+            "schur-weyl-mixed-symmetry-riemann-ppt-balls",
+            "special-function-complete-monotonicity-geometry"
           ],
           "top_repo_score": 14,
           "priority_score": 95
@@ -881,11 +918,11 @@
           ],
           "matched_repos": [
             "entropic-ricci-complete-graph-potts",
-            "hypercube-vertex-turan-q5",
-            "hypercube-vertex-q4-q5",
             "jsp-000853-set-mappings",
             "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
-            "all-r-lorentz-kkt-hamming-turan"
+            "all-r-lorentz-kkt-hamming-turan",
+            "alternating-product-free-kernels",
+            "biased-graph-lorentzian-wall-chasm"
           ],
           "top_repo_score": 11,
           "priority_score": 95
@@ -925,8 +962,8 @@
             "wilson-area-law-cluster-lean-v2",
             "hypercube-single-vertex-conj95-disproof",
             "extremal-polynomial-approximation-geometry",
-            "hypercube-vertex-turan-q5",
-            "bessel-ratio-riccati-hierarchy-v3"
+            "bessel-ratio-riccati-hierarchy-v3",
+            "erdos-128-one-fortieth"
           ],
           "top_repo_score": 11,
           "priority_score": 110
@@ -998,11 +1035,11 @@
           ],
           "matched_repos": [
             "hadamard-kronecker-rayleigh-equiangular-lines",
+            "schur-weyl-mixed-symmetry-riemann-ppt-balls",
             "littlewood-l1-sharp-constant",
             "fluctuation-operator-modulus-v2",
             "free-lsi-circle-sharp-constant",
-            "jacobi-beta-exact-log-sobolev",
-            "qft-second-order-euler-parity-k4-prime5-nonppt-6d"
+            "jacobi-beta-exact-log-sobolev"
           ],
           "top_repo_score": 12,
           "priority_score": 95
@@ -1076,11 +1113,11 @@
           ],
           "matched_repos": [
             "erdos-142-ap-free-behrend-barriers",
-            "erdos128-matching-intersection",
             "erdos-128-one-fortieth",
             "erdos-lovasz-tihany-4-4-alpha-3-lean4",
             "erdos-lovasz-tihany-4-5-alpha-3-lean4",
-            "on-commutator-rotation-ir-bounds"
+            "on-commutator-rotation-ir-bounds",
+            "all-r-lorentz-kkt-hamming-turan"
           ],
           "top_repo_score": 10,
           "priority_score": 80
@@ -1262,10 +1299,10 @@
           "matched_repos": [
             "erdos-101-four-collinear-barriers",
             "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
-            "non-tracial-kms-ancilla-collapse-ricci",
             "linear-arboricity-forest-barriers",
             "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse",
-            "recht-re-degree-4-5-resolution"
+            "recht-re-degree-4-5-resolution",
+            "nonppt-global-closure-sl3-rank2-prime3-quintic-qft-prime11"
           ],
           "top_repo_score": 13,
           "priority_score": 125
@@ -1296,9 +1333,9 @@
             "biased-graph-lorentzian-wall-chasm",
             "entropic-ricci-complete-graph-potts",
             "graph-operator-snf-duality-v2",
-            "hypercube-edge-c6-q4",
             "hypercube-edge-khitting-q3-hierarchy",
-            "hypercube-edge-punctured-q3"
+            "hypercube-edge-punctured-q3",
+            "hypercube-edge-q3"
           ],
           "top_repo_score": 7,
           "priority_score": 86
@@ -1336,7 +1373,7 @@
             "hypercube-single-vertex-conj95-disproof",
             "recht-re-degree-6-7-upper-refutation",
             "graph-operator-snf-duality-v2",
-            "hypercube-vertex-q4-q5"
+            "jrs-antidistinguishability-all-n"
           ],
           "top_repo_score": 12,
           "priority_score": 95
@@ -1372,8 +1409,8 @@
             "all-r-bollobas-nikiforov-mehler",
             "ising-strip-os-gap-v2",
             "jrs-antidistinguishability-all-n",
-            "ym-d4-strip-banach-1e5-hk014485-symchair-2loop",
-            "all-r-lorentz-kkt-hamming-turan"
+            "all-r-lorentz-kkt-hamming-turan",
+            "classical-lie-gauge-matching-chasm"
           ],
           "top_repo_score": 9,
           "priority_score": 107
@@ -1532,42 +1569,6 @@
           ],
           "top_repo_score": 14,
           "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-06-000002",
-          "title": "walsh-integral",
-          "arxiv_cats": [
-            "math.PR"
-          ],
-          "repository": "chenle02/walsh-integral-lean",
-          "trust": "high",
-          "published_at": "2026-12-10T19:24:57Z",
-          "abstract": "Constructed space-time white noise and predictable Walsh integration with real-p moment estimates and predictable modifications of stochastic convolutions, together with Rio's inequality for finite sums of real martingale differences, p >= 2.",
-          "theorem_names": [
-            "WalshIntegralPalomar.exists_completed_whiteNoise",
-            "WalshIntegralPalomar.measurable_timeSection",
-            "WalshIntegralPalomar.eLpNorm_sum_sq_le",
-            "WalshIntegralPalomar.existsUnique_extendsElementary",
-            "WalshIntegralPalomar.integral_sq_eq",
-            "WalshIntegralPalomar.integral_eq_zero"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic"
-          ],
-          "matched_keywords": [
-            "artin"
-          ],
-          "matched_repos": [
-            "jsp-000753-measurable-differences",
-            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
-            "autoconvolution-c1a-moment-duality",
-            "direct-sum-spectral-fanout-memory-v2",
-            "exact-shapiro-cyclic-sums-karamata-muirhead-aczel-vasc-geometry",
-            "iterated-sum-product-dimension-v2"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 80
         }
       ]
     },
