@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #129
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #130
 
-- **Updated (UTC):** `2026-12-11T20:19:10Z`
+- **Updated (UTC):** `2026-12-11T20:54:54Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,275,242` thms / `306,690` defs / `27,175,507` edges | `2026-12-11T19:45:20.906020+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,553` results across `1,908` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,555` results across `1,910` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-11` | `PALOMAR-2026-12-11-000060` | `high` | `convex-body-affine-volume-geometry`, `jrs-antidistinguishability-all-n`, `quantum-cloning-estimation-geometry` | The maximum number of stable matchings for six men and six women is 48 |
+| `2026-12-11` | `PALOMAR-2026-12-11-000059` | `high` | `one-amos-three-sites-v2`, `decoupled-z2-uniform-spectral-modulus-v2`, `grid-nogo-combinatorial-certificates-v2` | The Borel countable-to-one case of Martin's Conjecture Part I |
 | `2026-12-11` | `PALOMAR-2026-12-11-000058` | `high` | `beyond-gaussian-clustering-recovery-v2`, `entropic-ricci-johnson-triangle-square`, `eulerian-bipartite-c4-packing` | Keyed cells force the stackings: ice and the close-packed metals |
 | `2026-12-11` | `PALOMAR-2026-12-11-000057` | `high` | `all-r-bollobas-nikiforov-mehler`, `algebraic-entropy-gauge-cmi-v2`, `all-cut-bosonic-ppt-balls-radical-law` | Off-half Gaussian capacity of a conserved thermal register |
 | `2026-12-11` | `PALOMAR-2026-12-11-000056` | `high` | `odd-approximate-hadamard-lfunc`, `schur-weyl-mixed-symmetry-riemann-ppt-balls`, `special-function-complete-monotonicity-geometry` | Ball–Rivoal Theorem: Infinitely Many Odd Values of the Riemann Zeta Function Are Irra |
@@ -30,8 +32,6 @@
 | `2026-12-11` | `PALOMAR-2026-12-11-000048` | `high` | `erdos-1-sum-distinct-n9`, `ym-d4-all-lengths-zero-straddling-osrp`, `all-r-bollobas-nikiforov-mehler` | The reciprocal sum of cycle lengths is ≫ log k (Erdős Problem 65, part i) |
 | `2026-12-11` | `PALOMAR-2026-12-11-000047` | `high` | `one-amos-three-sites-v2`, `lovasz-theta-triangle-free-thresholds`, `special-function-complete-monotonicity-geometry` | Hill–Robertson interference under complete linkage: the exact fixation probability, i |
 | `2026-12-11` | `PALOMAR-2026-12-11-000046` | `high` | `one-amos-three-sites-v2`, `affine-subspace-quotient-l1-proj-jbs-c56`, `finite-field-affine-stats-f3-exactness-c59` | Uniform Exterior-Quotient Instanton Symbols for Three Classical Compact Symmetric-Spa |
-| `2026-12-11` | `PALOMAR-2026-12-11-000045` | `high` | `grid-nogo-combinatorial-certificates-v2`, `chebyshev-block-sensitivity-bounds`, `free-lsi-circle-sharp-constant` | Caldwell–Cheng Mills' Constant Bound under RH and Effective Completely-Split Chebotar |
-| `2026-12-11` | `PALOMAR-2026-12-11-000044` | `high` | `all-cut-bosonic-ppt-balls-radical-law`, `cartier-laurent-residue-certificates-v2`, `commutator-euler-dyson-trichotomy` | Brocard-Ramanujan Rising-Factorial Theory: 2-Adic Laurent Trichotomy, Linear Non-Squa |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 

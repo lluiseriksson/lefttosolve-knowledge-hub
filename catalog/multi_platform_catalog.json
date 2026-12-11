@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T20:19:10Z",
-  "cycle": 129,
+  "updated_utc": "2026-12-11T20:54:54Z",
+  "cycle": 130,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,76 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2553,
-        "projects": 1908
+        "results": 2555,
+        "projects": 1910
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000060",
+          "title": "The maximum number of stable matchings for six men and six women is 48",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "insammael/stable-marriage-f6-lean",
+          "trust": "high",
+          "published_at": "2026-12-11T20:40:13Z",
+          "abstract": "A Lean formalization of f(6) = 48: among all strict complete preference profiles with six men and six women the greatest number of stable matchings is 48. The upper bound is proved through the lattice structure of the stable matchings: they form a finite distributive lattice (ord",
+          "theorem_names": [
+            "StableMarriageF6Order.max_stable_matchings_six"
+          ],
+          "domains": [
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "birkhoff",
+            "ring"
+          ],
+          "matched_repos": [
+            "convex-body-affine-volume-geometry",
+            "jrs-antidistinguishability-all-n",
+            "quantum-cloning-estimation-geometry",
+            "special-function-complete-monotonicity-geometry",
+            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+            "extremal-polynomial-approximation-geometry"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000059",
+          "title": "The Borel countable-to-one case of Martin's Conjecture Part I",
+          "arxiv_cats": [
+            "math.LO"
+          ],
+          "repository": "bjoernkjoshanssen/martin",
+          "trust": "high",
+          "published_at": "2026-12-11T20:17:48Z",
+          "abstract": "Every Borel countable-to-one function on Cantor space that preserves Turing equivalence is above the identity on a Turing cone: there is a real b such that x computes b implies that f(x) computes x. The formalization uses Mathlib's actual Turing reducibility and assumes neither u",
+          "theorem_names": [
+            "PalomarMartin.countableToOne_partOne"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "artin",
+            "ring"
+          ],
+          "matched_repos": [
+            "one-amos-three-sites-v2",
+            "decoupled-z2-uniform-spectral-modulus-v2",
+            "grid-nogo-combinatorial-certificates-v2",
+            "hunter-conjecture-continuous-measure-odd-n",
+            "su2-crossing-ward-identity-v2",
+            "turan-parity-cone"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 86
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000058",
@@ -1430,94 +1496,6 @@
           ],
           "top_repo_score": 14,
           "priority_score": 110
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000020",
-          "title": "Abel's Theorem on the Polynomial Pell Equation and the Genus-g Theta Addition Lemma for Effective Uniform Manin-Mumford",
-          "arxiv_cats": [
-            "math.NT",
-            "math.AG"
-          ],
-          "repository": "david44hello/paper_effective-uniform-manin-mumford-bft-pell-abel",
-          "trust": "high",
-          "published_at": "2026-12-11T07:12:10Z",
-          "abstract": "A Lean 4.35.0 formalization of supporting results of \"Uniform Manin-Mumford in All Dimensions, Higher-Dimensional Bogomolov-Fu-Tschinkel, and Abel's (1826) Pell Problem Are Effective\" (Dave Goel, v1.00). The Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, three delib",
-          "theorem_names": [
-            "EffectiveUniformMMRegistry.abel_pell",
-            "EffectiveUniformMMRegistry.abel_elementary",
-            "EffectiveUniformMMRegistry.lem_3_2"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic",
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "continued fraction",
-            "frobenius",
-            "group",
-            "hall",
-            "polynomial",
-            "riemann",
-            "ring",
-            "siegel"
-          ],
-          "matched_repos": [
-            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
-            "one-amos-three-sites-v2",
-            "recht-re-degree-6-7-upper-refutation",
-            "all-r-lorentz-kkt-hamming-turan",
-            "jrs-antidistinguishability-all-n",
-            "lemniscate-zolotarev-bs-deg"
-          ],
-          "top_repo_score": 13,
-          "priority_score": 125
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000019",
-          "title": "Resolution of the Blekherman-Lindberg-Shu Conjecture on Hook-Shaped Symmetric Hyperbolic Polynomials",
-          "arxiv_cats": [
-            "math.AG",
-            "math.OC",
-            "math.CO"
-          ],
-          "repository": "david44hello/paper_blekherman-lindberg-shu-2023-hook-shaped-hyperbolic",
-          "trust": "high",
-          "published_at": "2026-12-11T06:51:49Z",
-          "abstract": "A complete, 100% unconditional Lean 4.35.0 formalization of \"The Blekherman-Lindberg-Shu (2023) conjecture on hook-shaped symmetric hyperbolic polynomials is true\" (Dave Goel, v1.00, 19 pp.), with zero custom Lean axioms, zero external literature hypotheses, zero structural envel",
-          "theorem_names": [
-            "BLS082Registry.thm_1_1_main",
-            "BLS082Registry.thm_1_3_smoothness_bezout",
-            "BLS082Registry.thm_1_4_nonext",
-            "BLS082Registry.thm_1_5_conj22_disproof"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic",
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "euler",
-            "hall",
-            "krawtchouk",
-            "np",
-            "polynomial",
-            "positive semidefinite"
-          ],
-          "matched_repos": [
-            "classical-lie-gauge-matching-chasm",
-            "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
-            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
-            "one-amos-three-sites-v2",
-            "linear-arboricity-forest-barriers",
-            "rooted-tree-majorants-holes-v2"
-          ],
-          "top_repo_score": 16,
-          "priority_score": 125
         }
       ]
     },
