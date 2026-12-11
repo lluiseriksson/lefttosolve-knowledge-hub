@@ -1,0 +1,37 @@
+{
+  "id": "mo-346405",
+  "title": "Clarification on definition of closed $\\mathcal{C}$-module for a category $\\mathcal{C}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/346405",
+  "module": "OMAStatements.S_mo_346405",
+  "file": "statements/mo-346405.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-346405.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hovey introduces the notion of a closed monoidal structure and a closed monoidal functor. Then he goes on to say that this naturally gives rise to the notion of closed modules over a closed monoidal category. I am a bit confused about what this means and how this definition 'interacts' with the definition of modules over monoidal model categories.\n\nin particular I am not quite sure what additional structure a closed module has.\nSo let $\\mathcal{C}$ be a closed monoidal category. Let $\\mathcal{D}$ be a closed $\\mathcal{C}$-module. That means there is a functor \n\n$$\n\\otimes: \\mathcal{D}\\times \\mathcal{C}\\to\\mathcal{D}\n$$\n\nand associativity and unit transformations, subject to the standard axioms.\n\nNow a monoidal model category is automatically closed and if $\\mathcal{M}$ is such a monoidal model category a $\\mathcal{M}$-model category is by definition required to be a model category $\\mathcal{N}$ making\n\n$$\n\\otimes :\\mathcal{N}\\times\\mathcal{M}\\to\\mathcal{N}\n$$\ninto a Quillen bifunctor. Is it then automatically a closed module, when forgetting the model structure?",
+  "lean": "theorem main :\n    -- (1) Cotensor associativity & unit isomorphisms in any closed C-module\n    (∀ (C : ClosedMonoidalCat) (M : ClosedModule C) (c₁ c₂ : C.Obj) (e : M.D.Obj),\n      Nonempty (CatIso M.D\n        (M.cotensorData.cotensor (C.tensorObj c₁ c₂) e)\n        (M.cotensorData.cotensor c₁ (M.cotensorData.cotensor c₂ e))))\n    ∧\n    (∀ (C : ClosedMonoidalCat) (M : ClosedModule C) (e : M.D.Obj),\n      Nonempty (CatIso M.D (M.cotensorData.cotensor C.unit e) e))\n    ∧\n    -- (2) Enriched tensor-hom, enriched cotensor-hom, and underlying Hom recovery\n    (∀ (C : ClosedMonoidalCat) (M : ClosedModule C) (d e : M.D.Obj) (c : C.Obj),\n      Nonempty (CatIso C.toSmallCat\n        (M.enrichedHomData.mapObj (M.actObj d c) e)\n        (C.homL c (M.enrichedHomData.mapObj d e))))\n    ∧\n    (∀ (C : ClosedMonoidalCat) (M : ClosedModule C) (d e : M.D.Obj) (c : C.Obj),\n      Nonempty (CatIso C.toSmallCat\n        (M.enrichedHomData.mapObj d (M.cotensorData.cotensor c e))\n        (C.homR c (M.enrichedHomData.mapObj d e))))\n    ∧\n    (∀ (C : ClosedMonoidalCat) (M : ClosedModule C) (d e : M.D.Obj),\n      Nonempty (Equiv (C.Hom C.unit (M.enrichedHomData.mapObj d e)) (M.D.Hom d e)))\n    ∧\n    -- (3) Canonical C-enriched left and right unit laws\n    (∀ (C : ClosedMonoidalCat) (M : ClosedModule C) (d e : M.D.Obj),\n      C.comp (C.tensorMap (M.enrichedUnit d) (C.id (M.enrichedHomData.mapObj d e)))\n        (M.enrichedComp d d e) =\n        (C.leftUnitor (M.enrichedHomData.mapObj d e)).hom)\n    ∧\n    (∀ (C : ClosedMonoidalCat) (M : ClosedModule C) (d e : M.D.Obj),\n      C.comp (C.tensorMap (C.id (M.enrichedHomData.mapObj d e)) (M.enrichedUnit e))\n        (M.enrichedComp d e e) =\n        (C.rightUnitor (M.enrichedHomData.mapObj d e)).hom)\n    ∧\n    -- (4) Hovey Lemma 4.2.2: equivalence of pushout-product, pullback-cotensor, and\n    --     pullback-enriched-hom lifting problems and their lifts\n    (∀ (C : ClosedMonoidalCat) (M : ClosedModule C)\n      {a b x y : M.D.Obj} {k l : C.Obj}\n      (i : M.D.Hom a b) (j : C.Hom k l) (p : M.D.Hom x y),\n      ∃ eC : Equiv (M.PushoutProductProblem i j p) (M.PullbackCotensorProblem i j p),\n      ∃ eM : Equiv (M.PushoutProductProblem i j p) (M.PullbackMapProblem i j p),\n        (∀ prob, Nonempty (Equiv (M.PushoutProductLift prob) (M.PullbackCotensorLift (eC prob)))) ∧\n        (∀ prob, Nonempty (Equiv (M.PushoutProductLift prob) (M.PullbackMapLift (eM prob)))))\n    ∧\n    -- (5) Hovey Definition 4.2.18: forgetting the model structure of a Quillen M-module\n    --     automatically yields a closed M-module with the exact same underlying RightModule\n    --     and pullback-cotensor / pullback-enriched-hom lifting properties\n    (∀ (C : ClosedMonoidalCat) (MC : ModelClasses C.toSmallCat) (Q : QuillenModule C MC),\n      let M := Q.toClosedModule\n      (∀ {a b x y : M.D.Obj} {k l : C.Obj}\n        (i : M.D.Hom a b) (j : C.Hom k l) (p : M.D.Hom x y),\n        Q.MD.Cof i → MC.Cof j → Q.MD.TrivFib p →\n        (∀ prob : M.PullbackCotensorProblem i j p, Non",
+  "solution": {
+    "problem_id": "mo-346405",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244668",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T18:22:26.963181+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:40:26Z"
+}

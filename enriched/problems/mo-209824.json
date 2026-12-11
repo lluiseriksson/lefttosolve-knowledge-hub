@@ -1,0 +1,37 @@
+{
+  "id": "mo-209824",
+  "title": "Lattice parallelogram of minimal area containing convex lattice polygon",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/209824",
+  "module": "OMAStatements.S_mo_209824",
+  "file": "statements/mo-209824.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-209824.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is the minimal constant $\\alpha$ so that for any convex lattice polygon $F$ there exists a lattice parallelogram $P\\supseteq F$ of area $A(P)\\leq \\alpha\\cdot A(F)$?\n\nIt is not hard to show that $\\alpha\\leq 4$ by the following argument (which I know for a long as it was some competition problem): let $AB$ be diameter of $F$ (or affine diameter), $C$ and $D$ be two vertices of $F$ most far from the line $AB$ in both half-planes, take $C\\pm (A-B)$, $D\\pm (A-B)$ as vertices of $P$. But I do not see why it is sharp nor how to strengthen it.",
+  "lean": "theorem main : ∀ α : ℝ,\n    (∀ F : Set (Fin 2 → ℝ), IsConvexLatticePolygon F →\n      ∃ v a b : ℤ × ℤ, F ⊆ latticeParallelogram v a b ∧\n        area (latticeParallelogram v a b) ≤ α * area F) →\n    2 ≤ α",
+  "solution": {
+    "problem_id": "mo-209824",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244204",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T17:23:07.500504+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:40:35Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-492299",
+  "title": "Existence of normal element whose spectrum coincides with a realizable spectrum",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/492299",
+  "module": "OMAStatements.S_mo_492299",
+  "file": "statements/mo-492299.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492299.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a $C^*$ algebra. Assume that $x\\in A$ is a given element.\n\nDoes there exist a normal element $n\\in A$ whose spectrum coincides with the spectrum of $x$ namely $\\sigma(n)=\\sigma(x)$? If the answer is \"NO\", does there exist a normal element $n$ such that $\\sigma(n)$ is homeomorphic to $\\sigma(x)$?\n\nThe motivation comes from the comment- conversations in the following post In serch for certain simple algebras inspired bythe \"Space Filling Curve",
+  "lean": "theorem main :\n    (∀ (A : Type) [CStarAlgebra A] (x : A),\n      ∃ y : A, IsStarNormal y ∧ spectrum ℂ y = spectrum ℂ x) ∧\n    (∀ (A : Type) [NonUnitalCStarAlgebra A] (x : A),\n      ∃ y : A, IsStarNormal y ∧ quasispectrum ℂ y = quasispectrum ℂ x)",
+  "solution": {
+    "problem_id": "mo-492299",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/164668",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T14:28:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:40:23Z"
+}

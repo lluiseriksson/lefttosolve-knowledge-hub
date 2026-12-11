@@ -1,0 +1,36 @@
+{
+  "id": "mo-310129",
+  "title": "Piece rank probability in this Stratego-like game",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/310129",
+  "module": "OMAStatements.S_mo_310129",
+  "file": "statements/mo-310129.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-310129.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There's this game in a 9x8 board where 2 players take turns moving pieces. The players have pieces ranked 1-21. Players can't see the opponent's pieces' ranks, just positions. Pieces landing on the same block is a challenge, which is resolved by removing the lower value piece (or both if same value). Challenges are decided by a third party arbiter.\n\nI need a way to calculate the probability of opponent's pieces being a certain rank. Information about the player's pieces are revealed through challenges. Say, my rank 2 piece challenges an opponent's piece and loses. Now I know the opponent's piece has $0\\%$ probability of being a 2 or 1 and higher probability for being a 3, 4, 5 etc. I also need to adjust other piece's probabilities to account for this.\n\nI've reduced the problem to a constraints problem. Let's limit the problem to a 4 piece set. I represent the possible values of piece $x_i$ like this:\n\n$x_1 = \\{1,2,3\\}$\n\n$x_2 = \\{2,3\\}$\n\n$x_3 = \\{1,2\\}$\n\n$x_4 = \\{2,3,4\\}$\n\n(In this example, piece $x_1$ was challenged by my rank 4 piece, etc.)\n\nThe solutions are $\\{1,3,2,4\\}$, $\\{3,2,1,4\\}$ and $\\{2,3,1,4\\}$.\n\nSo, empirically, the probabilities are:\n\n$P(x_1 = 1) = 33\\%, P(x_1 = 2) = …",
+  "lean": "theorem main : ∀ (n : ℕ) (allowed : Fin n → Finset (Fin n)) (piece rank : Fin n),\n    (assignments allowed).Nonempty →\n      (((assignments allowed).filter (fun f => f piece = rank)).card : ℚ) /\n          (assignments allowed).card =\n        (subsetCount (forceRank allowed piece rank) : ℚ) / subsetCount allowed",
+  "solution": {
+    "problem_id": "mo-310129",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244203",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T17:23:08.061219+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:40:28Z"
+}

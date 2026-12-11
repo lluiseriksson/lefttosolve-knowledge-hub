@@ -1,0 +1,36 @@
+{
+  "id": "mo-347709",
+  "title": "Sufficient condition for complementation of abelian normal subgroup",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/347709",
+  "module": "OMAStatements.S_mo_347709",
+  "file": "statements/mo-347709.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347709.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that we are given a finite $p$-group $G$ and an abelian normal subgroup $A$ of $G$. The question I have is whether any sufficient conditions are known for $A$ to have a complement in $G$. From briefly looking around a bit, I have found nothing on this topic.\n\nI would be most interested if there were a necessary and sufficient condition for $A$ to have a complement in $G$, but I am fairly confident that no such condition is known. \n\nThe only thing in this line that I am aware of is a theorem of Gaschütz which works more generally: \n\n Ιf $A$ is an abelian normal subgroup of the finite group $G$ and \n $A \\cap \\Phi(G)=1$, then $A$ has a complement in $G$.\n\nOf course, if $G$ is assumed to be a $p$-group then only an elementary abelian subgroup $A$ can satisfy Gaschütz's condition. It follows easily from Gaschütz's theorem that if $A \\leq \\Omega_1(Z(G))$, that is, if $A$ is central and elementary abelian, then $A$ has a complement in $G$ if and only if $A \\cap \\Phi(G)=1$.\n\nIt is perhaps worth pointing out that if $G$ is abelian, then a necessary and sufficient condition for $A$ to have a complement in $G$ is for $A$ to be a pure subgroup of $G$. This, in turn, admits the …",
+  "lean": "theorem main : ∀ (p : ℕ) (G : Type) [Group G] [Finite G], IsPGroup p G →\n    ∀ (A : Subgroup G) [A.Normal], (∀ a b : A, a * b = b * a) →\n    ∀ (s : G ⧸ A → G), (∀ q, QuotientGroup.mk' A (s q) = q) →\n    ((∃ H : Subgroup G, Subgroup.IsComplement' A H) ↔\n    ∃ u : G ⧸ A → A, ∀ x y,\n      (u x : G) * (s x * (u y : G) * (s x)⁻¹) *\n        (s x * s y * (s (x * y))⁻¹) = (u (x * y) : G))",
+  "solution": {
+    "problem_id": "mo-347709",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244221",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T17:23:07.760983+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:40:33Z"
+}

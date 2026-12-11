@@ -1,0 +1,37 @@
+{
+  "id": "mo-179742",
+  "title": "Asymptotic formula for the number of ways to write a number as the sum of $k$ triangular numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/179742",
+  "module": "OMAStatements.S_mo_179742",
+  "file": "statements/mo-179742.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-179742.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How would one derive an asymptotic formula for the number of representations of a number $n$ as the sum of $k$ numbers of the form $\\frac{m(m + 1)}{2}$\n\nI think that one could use the circle method, but I don't know how to deal with the extra term in the $\\frac{m^2 + m}{2}$.",
+  "lean": "theorem main : ∀ n k : ℕ,\n    Nonempty (TriRep n k ≃ OddRep n k) ∧\n      Nat.card (TriRep n k) = Nat.card (OddRep n k)",
+  "solution": {
+    "problem_id": "mo-179742",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244207",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T17:23:08.059605+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T14:40:30Z"
+}
