@@ -1,0 +1,37 @@
+{
+  "id": "mo-323013",
+  "title": "Compatibility of Kirillov-Kostant-Souriau form and Killing form",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/323013",
+  "module": "OMAStatements.S_mo_323013",
+  "file": "statements/mo-323013.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323013.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{g}$ be a real semisimple Lie algebra. We know that a coadjoint orbit $\\mathcal{O} \\hookrightarrow \\mathfrak{g}^*$ carries a natural symplectic form $\\omega$, namely the Kirillov-Kostant-Souriau form. Is there something tying $\\omega$ to the Killing form $\\kappa$ of $\\mathfrak{g}$? It seems to me like there should be something like that, since both objects are intrinsic to $\\mathfrak{g}$. I'm thinking something along the lines of, \"if $\\mathcal{O}$ is a semi-Riemannian submanifold of $\\mathfrak{g}^*$, then the Levi-Civita connection of $\\kappa$ (defined on the dual $\\mathfrak{g}^*$ in the obvious way) induces a symplectic connection on $\\mathcal{O}$\", or something.",
+  "lean": "theorem main : ∀ (L : Type*) [LieRing L] [LieAlgebra ℝ L] [FiniteDimensional ℝ L]\n    [LieAlgebra.IsSemisimple ℝ L] (f : Module.Dual ℝ L),\n    ∃ x : L, killingForm ℝ L x = f ∧\n      ∃ ω : LinearMap.BilinForm ℝ (LinearMap.range (LieAlgebra.ad ℝ L x)),\n        ω.IsAlt ∧ ω.Nondegenerate ∧ ∀ a b : L,\n          ω ((LieAlgebra.ad ℝ L x).rangeRestrict a) ((LieAlgebra.ad ℝ L x).rangeRestrict b) = f ⁅a,b⁆ ∧\n          f ⁅a,b⁆ = killingForm ℝ L ⁅x,a⁆ b",
+  "solution": {
+    "problem_id": "mo-323013",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185911#proofs/mo-323013.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T00:17:17.149557+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:27:35Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2605.16921",
+  "title": "${\\mathrm{ASL}_n}(\\mathbb Z)$ invariant random subsets of $\\mathbb Z^n$",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2605.16921",
+  "module": "OMAStatements.S_arxiv_2605_16921",
+  "file": "statements/arxiv-2605.16921.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2605.16921.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivated by this classification, we formulate a conjecture for $\\mathrm{ASL}_d(\\mathbb{R})$-invariant point processes on $\\mathbb{R}^d$, predicting that any such set decomposes into a Poisson part and a quasicrystal part.\n\nWe classify measures on $\\{0,1\\}^{\\mathbb{Z}^d}$, $d \\geq 3$, the space of subsets of $\\mathbb{Z}^d$, which are invariant under all affine special linear transformations. In other words, we classify simple point processes on $\\mathbb{Z}^d$ whose law is invariant under affine special linear transformations. We show that every such process is built from a random equivariant polynomial together with independent random sampling, a higher-order generalisation of the cut-and-project method: a random polynomial map is drawn from a distribution invariant under a natural action of $\\mathrm{SL}_d(\\mathbb{Z})$, each site is then retained independently with a probability determined by a measurable function of the polynomial's value, and the classical cut-and-project construction is recovered in the degree-one case. As a corollary, when the underlying $\\mathbb{Z}^d$-action is weakly mixing the measure must be a convex combination of Bernoulli shifts, in the spirit of de Finetti's theorem on exchangeable processes. Our theorem also makes precise how the Howe--Moore theorem fails for the pair $(\\mathrm{ASL}_d(\\mathbb{Z}), …",
+  "lean": "theorem main : ∀ (d : ℕ), 0 < d → ∀ μ : Measure (Configuration d),\n    IsProbabilityMeasure μ → (∀ᵐ S ∂μ, S.locallyFinite) → Invariant μ →\n    PoissonLaw μ ∨\n      ∃ ν : Measure (Configuration d), IsProbabilityMeasure ν ∧\n        CutProjectLaw ν ∧ Invariant ν ∧ MeetsInInvariantCoupling μ ν",
+  "solution": {
+    "problem_id": "arxiv-2605.16921",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248115",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-11T00:49:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:27:16Z"
+}

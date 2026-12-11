@@ -1,0 +1,36 @@
+{
+  "id": "mo-65121",
+  "title": "Question on Bergman minimal domains",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/65121",
+  "module": "OMAStatements.S_mo_65121",
+  "file": "statements/mo-65121.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-65121.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $D \\subseteq \\mathbb{C}^n$ be a bounded domain and let $t \\in D$. We say that $D$ is a minimal domain with center $t$ if for each biholomorphism $F:D \\to D' \\subseteq \\mathbb{C}^n$ such that $JF(t) = 1$ ($JF$ denotes the complex jacobian), we have $vol(D) \\leq vol(D')$. I need to prove that a necessary and sufficient criterion for a domain $D$ to be minimal with center $t$ is $K(z,t) = \\frac{1}{vol(D)}$, where $K$ is the Bergman kernel function of $D$. The sufficiency follows from the second extremal property of the Bergman kernel function mentioned here. How do I prove the converse?",
+  "lean": "theorem main : forall (n : Nat) (D : Set (CSpace n)) (t : CSpace n),\n    0 < n -> IsOpen D -> IsConnected D -> Bornology.IsBounded D -> t ∈ D ->\n    (minimalAt n D t <-> reproducingSection n D t\n      (fun _ => 1 / Complex.ofReal (volume D).toReal))",
+  "solution": {
+    "problem_id": "mo-65121",
+    "handle": "dynamicwebpaige",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248234",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:12:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:26:57Z"
+}

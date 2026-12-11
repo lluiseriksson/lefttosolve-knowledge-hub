@@ -1,0 +1,37 @@
+{
+  "id": "mo-379187",
+  "title": "A question for regularity of solutions to wave equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/379187",
+  "module": "OMAStatements.S_mo_379187",
+  "file": "statements/mo-379187.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-379187.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "let $T>0$ and suppose $\\Omega$ is a bounded domain with smooth boundary. Let $g \\in L^\\infty(0,T;H^1(\\partial \\Omega))$ and consider the wave equation\n\\begin{equation}\\label{pf0}\n\\begin{aligned}\n\\begin{cases}\n\\partial^2_t u-\\Delta u=0\\,\\quad &\\text{on $(0,T)\\times \\Omega$},\n\\\\\nu=g\\,\\quad &\\text{on $(0,T)\\times \\partial \\Omega$,}\\\\\nu(0,x)=\\partial_t u(0,x)=0\\quad &\\text{on $\\Omega$}\\\\\n\\end{cases}\n \\end{aligned}\n\\end{equation}\n\nIs it true that the above equation admits a unique solution\n$$ u \\in C^1(0,T;L^2(\\Omega))\\cap C(0,T;H^1(\\Omega))$$\nand that $\\partial_\\nu u \\in L^{\\infty}(0,T;H^{-\\frac{1}{2}}(\\partial \\Omega))$, where $\\nu$ is the normal unit vector field on $\\partial \\Omega$?",
+  "lean": "theorem main : MemLp datum ⊤ (volume.restrict (Ioo (0:ℝ) 2)) ∧\n  ¬ ∃ u : ℝ → H, ContinuousOn u (Ioo 0 2) ∧ Wave u ∧\n    (fun t => (spatial (u t) 0, spatial (u t) 1)) =ᵐ[volume.restrict (Ioo 0 2)] datum",
+  "solution": {
+    "problem_id": "mo-379187",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185911#proofs/mo-379187.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T00:17:23.907946+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:27:27Z"
+}

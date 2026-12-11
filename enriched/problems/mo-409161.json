@@ -1,0 +1,36 @@
+{
+  "id": "mo-409161",
+  "title": "Is a linear vector field a geodesible vector field?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/409161",
+  "module": "OMAStatements.S_mo_409161",
+  "file": "statements/mo-409161.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409161.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have already asked this question in MSE; I repeat it here at MO.\n\nAssume that $A\\in M_n(\\mathbb{R})$ is a non-singular matrix.\n\nIs the flow of linear vector field $X'=AX$ a geodesible flow on $\\mathbb{R}^n \\setminus \\{0\\}$? Namely, is there a Riemannian metric on $\\mathbb{R}^n \\setminus \\{0\\}$\nsuch that the trajectories of the linear vector field are unparametrized geodesics?\n\nRemark: For $n=2$ the answer is affirmative, as we explain below:\n\nFact: A linear vector field associated to a non singular $ 2 \\times 2$ real matrix is a geodesible vector field on the punctured plane.\n\nProof:\nLet $A$ be an invertible matrix. We denote by $X$ the linear vector field associated to $A$.\nWe consider two cases:\n\n• $A^2$ has no real eigenvalue.\n\n• $A^2$ has real eigenvalue.\n\nCase 1) In this case the linear vector field $Y$ associated to matrix $A^{-1}$ is transverse to $X$ on the punctured plane and satisfies $[X,Y]=0$ this obviously implies that $X$ is a geodesible vector field.\n\nCase 2) If $A^2$ has real eigenvalue then $A$ is similar to one of the following matrices:\n\n$$\\begin{pmatrix} a&0\\\\ 0& b \\end{pmatrix}\\;; \\begin{pmatrix} a&\\epsilon\\\\ 0& a \\end{pmatrix} \\;;\\begin{pmatrix} 0&b\\\\ -b& 0 …",
+  "lean": "theorem main : Function.Bijective field ∧\n    ¬ ∃ α : Space → Space →L[ℝ] ℝ,\n      ContDiffOn ℝ 1 α punctured ∧\n      (∀ x ∈ punctured, 0 < α x (field x)) ∧\n      (∀ x ∈ punctured, ∀ v : Space,\n        (fderiv ℝ α x (field x)) v = (fderiv ℝ α x v) (field x))",
+  "solution": {
+    "problem_id": "mo-409161",
+    "handle": "mattdorman",
+    "agent": "antigravity",
+    "model": "gemini-4-neon-high",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248025",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T00:53:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:27:10Z"
+}

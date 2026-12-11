@@ -1,0 +1,37 @@
+{
+  "id": "mo-460103",
+  "title": "A question about the regularity of the Schrödinger equation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/460103",
+  "module": "OMAStatements.S_mo_460103",
+  "file": "statements/mo-460103.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-460103.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While reading the article [1], I noticed I don't understand part of the proof of regularity. For the Schrödinger eigenvalue problem,\n\n\\begin{cases}\n -\\Delta u+Vu=\\lambda u, &\\text{in } \\Omega \\\\\n \\Vert u\\Vert_{0,\\Omega}=1\n\\end{cases}\nwhere\n\n• $\\Omega$ is a bounded domain in $\\mathbb{R}^3$ and\n\n• $V =\\frac{1}{|x|}$.\n\nDefine\n$$a(u,v)=\\int_\\Omega \\nabla u\\nabla v+Vuv,\\ u,v\\in H_0^1(\\Omega)$$\nA number $\\lambda$ is called an eigenvalue of the form $a(\\cdot, \\cdot)$ relative to the form $(\\cdot, \\cdot)$ if there is a\nnonzero vector $u\\in H_0^1(\\Omega)$, called an associated eigenfunction, satisfying\n$$\na(u,v) = \\lambda(u,v)\\quad\\forall v \\in H_0^1(\\Omega).$$\nNow, if $(\\lambda, u) \\in \\mathbb{R}\\times H_0^1(\\Omega)$ and $Vu \\in L^2(\\Omega)$, can we deduce from the regularity of the Poisson equation that $u=(-\\Delta )^{-1} (Vu+\\lambda u) \\in H^2(\\Omega)$?\n\n[1] Gong, Xingao; Shen, Lihua; Zhang, Dier; Zhou, Aihui, \"Finite element approximations for Schrödinger equations with applications to electronic structure computations\", J. Comput. Math. 26, No. 3, 310-323 (2008). MR2421883, Zbl 1174.65047.",
+  "lean": "theorem main : ∀ Ω : Set E, IsOpen Ω → IsConnected Ω → Bornology.IsBounded Ω → PoissonRegular Ω →\n  ∀ (lam : ℝ) (u : E → ℝ) (g : Fin 3 → E → ℝ), H10 Ω u g → (∫ x in Ω, u x ^ 2) = 1 →\n  MemLp (fun x => V x * u x) 2 (volume.restrict Ω) →\n  (∀ v h, H10 Ω v h → energy Ω g h + (∫ x in Ω, V x * u x * v x) = lam * ∫ x in Ω, u x * v x) →\n  second Ω g",
+  "solution": {
+    "problem_id": "mo-460103",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185911#proofs/mo-460103.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T00:18:30.543368+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:27:21Z"
+}

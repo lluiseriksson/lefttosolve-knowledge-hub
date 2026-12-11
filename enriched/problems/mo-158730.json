@@ -1,0 +1,36 @@
+{
+  "id": "mo-158730",
+  "title": "Birkhoff orthogonal of a Banach space in its bidual",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/158730",
+  "module": "OMAStatements.S_mo_158730",
+  "file": "statements/mo-158730.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-158730.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a Banach space embedded in $X^{**}$ in the usual way.\nWe consider the set\n$$\nO_X := \\{ x^{**}\\in X^{**} : \\|x^{**}-x\\|\\geq \\|x\\| \\textrm{ for all }x\\in X\\}.\n$$\nI think this is the orthogonal set of the subspace $X$ in the sense of Birkhoff.\nIt is a closed cone in $X^{**}$, but not a subspace in general.\n\nSuppose that $X$ is (isometrically) a dual space with unique predual $X_*$.\nHence $X^{**} = X \\oplus X_*^\\perp$ and, since the associated projection $X^{**}\\to X$ has norm one, $X_*^\\perp\\subset O_X$.\n\nQUESTION: Is is true in this special case that $X_*^\\perp= O_X$?",
+  "lean": "theorem main :\n    ∀ (X Z : Type u) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]\n      [NormedAddCommGroup Z] [NormedSpace ℝ Z] [CompleteSpace Z]\n      (e : X ≃ₗᵢ[ℝ] StrongDual ℝ Z),\n      (∀ (W : Type u) [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace W],\n        Nonempty (StrongDual ℝ W ≃ₗᵢ[ℝ] X) → Nonempty (W ≃ₗᵢ[ℝ] Z)) →\n      {φ : StrongDual ℝ (StrongDual ℝ X) |\n          ∀ x : X, ‖x‖ ≤ ‖φ - NormedSpace.inclusionInDoubleDual ℝ X x‖} =\n        {φ : StrongDual ℝ (StrongDual ℝ X) |\n          ∀ z : Z, φ ((NormedSpace.inclusionInDoubleDual ℝ Z z).comp\n            (e.toContinuousLinearEquiv : X →L[ℝ] StrongDual ℝ Z)) = 0}",
+  "solution": {
+    "problem_id": "mo-158730",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183386",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T11:14:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:26:48Z"
+}

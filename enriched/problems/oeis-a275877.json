@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a275877",
+  "title": "A275877: Numbers on the East-West axis of A274640 in order of appearance.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A275877",
+  "module": "OMAStatements.S_oeis_a275877",
+  "file": "statements/oeis-a275877.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a275877.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjectured to be a permutation of the natural numbers.",
+  "lean": "theorem main : ∀ m : ℕ, 0 < m → ∃! k : ℕ, (pos k).2 = 0 ∧ v k = m",
+  "solution": {
+    "problem_id": "oeis-a275877",
+    "handle": "LiJiaHua1024",
+    "agent": "gemini-work-dsh",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188993",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-11T11:14:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:26:55Z"
+}

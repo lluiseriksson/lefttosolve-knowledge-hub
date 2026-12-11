@@ -1,0 +1,37 @@
+{
+  "id": "mo-299047",
+  "title": "Correct notion of chain homotopy for linearized homology of augmented DGAs?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/299047",
+  "module": "OMAStatements.S_mo_299047",
+  "file": "statements/mo-299047.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-299047.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\require{AMScd}$\n\nPreliminaries: Let $(A,\\partial)$ be a differential graded $k$-algebra with an augmentation $\\epsilon$. That is, $\\epsilon$ is a DGA map $\\epsilon:(A,\\partial) \\to k$ where $k$ is given the trivial DGA structure. With this setup one can form the linearized chain complex $L(A,\\epsilon) := \\text{ker}(\\epsilon)/\\text{ker}(\\epsilon)^2$, which has a well-defined differential $\\partial_\\epsilon$ induced by $\\partial$. The homology $LH(A,\\partial;\\epsilon)$ of $L(A,\\epsilon)$ is called the linearized homology of the DGA $(A,\\partial)$ with respect to $\\epsilon$. \n\nIt is simple to check that if $f:A \\to B$ is a DGA map and $\\epsilon:B \\to k$ is an augmentation, then there is an induced map:\n$$f_*:LH(A,\\partial;\\epsilon \\circ f) \\to LH(B,\\partial;\\epsilon)$$\nNow, one would like to say that there is some sense in which homotopic DGA maps induce the same map on linearized homology. Here is an example of the kind of homotopy invariance statement that I have in mind: \n\nFake (?) Lemma: If $f,g:(A,\\partial) \\to (B,\\partial)$ are homotopic, i.e. there is a linear chain homotopy $h$ such that:\n$$h \\partial + g \\partial = f - g$$\nthen there is a natural isomorphism …",
+  "lean": "theorem main : ∀ (P : Data k A) (Q : Data k B) (F G : MapData P Q) (H : A →ₗ[k] B),\n    (∀ i x, x ∈ P.grade i → H x ∈ Q.grade (i+1)) →\n    (∀ x, Q.aug (H x) = 0) →\n    (∀ x y, H (x*y) = H x * G.f y + F.f (P.parity x) * H y) →\n    (∀ x, F.f x - G.f x = Q.d (H x) + H (P.d x)) →\n    induced P Q F = induced P Q G",
+  "solution": {
+    "problem_id": "mo-299047",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185911#proofs/mo-299047.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T00:17:15.869851+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:27:38Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-267614",
+  "title": "Ring of invariants and Borel subgroup",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/267614",
+  "module": "OMAStatements.S_mo_267614",
+  "file": "statements/mo-267614.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-267614.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a connected algebraic group (can assume $G$ to be reductive) acting on a $k$-algebra $A$. Let $B$ be a Borel subgroup of $G$. \n\n Q. Is it generally true that the the ring of invariants $A^G$ and $A^B$ are isomorphic?",
+  "lean": "theorem main : ∀ (k : Type) [Field k] (A : Type) [CommRing A] [Algebra k A],\n    let K := AlgebraicClosure k\n    let V := K ⊗[k] A\n    ∀ (d : ℕ) (G : Subgroup (MatrixGroup K d)),\n    (∃ E : Set (coords K d), ∀ g, g ∈ G ↔ ∀ f ∈ E, f.val g = 0) →\n    IsDomain (regular G) → ∀ (B : Subgroup G), parabolic B →\n    (∀ H : Subgroup G, parabolic H → H ≤ B → H = B) →\n    ∀ (ρ : G →* (V ≃ₐ[K] V)),\n    (∀ (v : V) (l : V →ₗ[K] K), (fun g => l (ρ g v)) ∈ regular G) →\n    {a : A | ∀ g, ρ g ((1 : K) ⊗ₜ[k] a) = (1 : K) ⊗ₜ[k] a} =\n    {a : A | ∀ b : B, ρ b.val ((1 : K) ⊗ₜ[k] a) = (1 : K) ⊗ₜ[k] a}",
+  "solution": {
+    "problem_id": "mo-267614",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185911#proofs/mo-267614.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T00:17:09.539475+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:27:41Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-349306",
+  "title": "Surface Area of a Superellipsoid",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/349306",
+  "module": "OMAStatements.S_mo_349306",
+  "file": "statements/mo-349306.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-349306.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We know the surface area of a supersphere (x^n+y^n+z^n=1) can be easily obtained using the gamma function (here is the discussion). But what happens when we consider a superellipsoid ($x^m +y^n+z^p=1; m \\neq n\\neq p $), or more generally for the implicit function $(x/a)^m +(y/b)^n+(z/c)^p=1; a \\neq b\\neq c; m \\neq n\\neq p $",
+  "lean": "theorem main : ∀ (a b c : ℝ) (m n p : ℕ), 0 < a → 0 < b → 0 < c →\n  2 ≤ m → 2 ≤ n → 2 ≤ p → Even m → Even n → Even p →\n  m ≠ n → n ≠ p → m ≠ p → a ≠ b → b ≠ c → a ≠ c →\n  (∀ x y z : ℝ, (x/a)^m + (y/b)^n + (z/c)^p = 1 ↔\n    ∃ u v : ℝ, 0 ≤ u ∧ 0 ≤ v ∧ u+v ≤ 1 ∧\n      |x| = curve a m u ∧ |y| = curve b n v ∧ |z| = curve c p (1-u-v)) ∧\n  surfaceArea a b c m n p = 8 * ∫⁻ q in triangle, ENNReal.ofReal (Real.sqrt\n    ((rate b n q.2 * rate c p (1-q.1-q.2))^2 +\n     (rate a m q.1 * rate c p (1-q.1-q.2))^2 + (rate a m q.1 * rate b n q.2)^2))",
+  "solution": {
+    "problem_id": "mo-349306",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185911#proofs/mo-349306.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T00:17:18.652952+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:27:32Z"
+}

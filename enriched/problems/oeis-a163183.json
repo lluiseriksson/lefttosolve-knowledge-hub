@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a163183",
+  "title": "A163183: Primes dividing 2^j + 1 for some odd j.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A163183",
+  "module": "OMAStatements.S_oeis_a163183",
+  "file": "statements/oeis-a163183.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a163183.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From Jianing Song, Jun 22 2025: The multiplicative order of -2 modulo a(n) is A385228(n). Contained in primes congruent to 1 or 3 modulo 8 (primes p such that -2 is a quadratic residue modulo p, A033200), and contains primes congruent to 3 modulo 8 (A007520). Conjecture: this sequence has density 7/24 among the primes (see A014663).",
+  "lean": "theorem main :\n    Filter.Tendsto (fun x : ℕ => (count x : ℝ) / (primeCount x : ℝ)) Filter.atTop\n      (nhds (7 / 24))",
+  "solution": {
+    "problem_id": "oeis-a163183",
+    "handle": "chocomoonc",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/65693#proofs/oeis-a163183.lean",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-12-11T11:01:41.216277+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:26:50Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-401883",
+  "title": "Existence of a quasi-open (a.k.a. semi-open) map into a Cantor cube",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/401883",
+  "module": "OMAStatements.S_mo_401883",
+  "file": "statements/mo-401883.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401883.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recall that a topological space is extremally disconnected if the closure of any open set is open.\n\nA continuous map is quasi-open if it maps nonempty open sets onto sets with nonempty interior. For some reason this class of maps shows up in the literature under different names, the most common of which is semi-open.\n\nIf $K$ is an extremally disconnected compact Hausdorff space without isolated points does there exist an infinite cardinal $\\alpha$ and a quasi-open continuous map $\\varphi:K\\to\\{0,1\\}^\\alpha$?",
+  "lean": "theorem main :\n    ∀ (K : Type u) [TopologicalSpace K] [CompactSpace K] [T2Space K]\n      [ExtremallyDisconnected K],\n      (∀ x : K, ¬ IsOpen ({x} : Set K)) →\n      ∃ (α : Type) (_ : Infinite α) (φ : K → (α → Bool)), Continuous φ ∧ QuasiOpen φ",
+  "solution": {
+    "problem_id": "mo-401883",
+    "handle": "scott-cmd11",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/162091",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T01:04:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:27:00Z"
+}

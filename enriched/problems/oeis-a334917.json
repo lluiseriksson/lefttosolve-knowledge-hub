@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a334917",
+  "title": "A334917: Indices in A334916 where records occur.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 20,
+  "points": 38,
+  "ref": "https://oeis.org/A334917",
+  "module": "OMAStatements.S_oeis_a334917",
+  "file": "statements/oeis-a334917.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a334917.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If the conjecture \"A334916(n)>0 for n>3\" is true, then the next term is a(12)=107.",
+  "lean": "theorem main : (∀ n : ℕ, 3 < n → 0 < A334916 n) → a 12 = 107",
+  "solution": {
+    "problem_id": "oeis-a334917",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/167110",
+    "points": 38,
+    "contributors": null,
+    "created_at": "2026-12-11T11:14:27.181884+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:27:43Z"
+}

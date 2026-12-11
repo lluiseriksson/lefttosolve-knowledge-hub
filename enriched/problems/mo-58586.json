@@ -1,0 +1,36 @@
+{
+  "id": "mo-58586",
+  "title": "Linear complementarity problem – tridiagonal and convex case",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/58586",
+  "module": "OMAStatements.S_mo_58586",
+  "file": "statements/mo-58586.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-58586.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I need an algorithm for the following LCP:\n\n• $\\mathbf{Mz}+\\mathbf{q} \\ge \\mathbf{0}$\n\n• $\\mathbf{z} \\ge \\mathbf{0}$\n\n• $\\mathbf{z}^{\\mathrm{T}}(\\mathbf{Mz}+\\mathbf{q}) = 0$\n\nHere, $\\mathbf{M}$, is a general tridiagonal, positive (semi-)definite Matrix.\n\nI am considering to design a fast algorithm that takes into account the special tridiagonal structure. Especially, because I cannot find any material on the web! (There are algorithms for M-matrices, but not for more general ones!)\n\nAlso for the equivalent quadratic program there seems to be no special tridiagonal algorithm.\n\nDo you know of any algorithm or have a general advice for the design of such an algorithm?\n\nThanks",
+  "lean": "theorem main : ∀ (n : ℕ) (M : Matrix (Fin n) (Fin n) ℝ) (q : Fin n → ℝ),\n    (∀ i j, j ∉ neighbors i → M i j = 0) →\n    ((∃ z : Fin n → ℝ,\n        (∀ i, 0 ≤ z i) ∧ (∀ i, 0 ≤ (M *ᵥ z) i + q i) ∧\n        z ⬝ᵥ (fun i => (M *ᵥ z) i + q i) = 0) ↔\n      ∃ (S : Finset (Fin n)) (x : S → ℝ),\n        (∀ j, 0 ≤ x j) ∧ (∀ i ∈ S, rowResidual M q S x i = 0) ∧\n        (∀ i ∉ S, 0 ≤ rowResidual M q S x i))",
+  "solution": {
+    "problem_id": "mo-58586",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248114",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-11T00:49:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:27:13Z"
+}
