@@ -1,0 +1,37 @@
+{
+  "id": "mo-362494",
+  "title": "Family of Lie algebras parametrized by a discrete valuation ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/362494",
+  "module": "OMAStatements.S_mo_362494",
+  "file": "statements/mo-362494.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362494.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a family of Lie algebras parametrized by a discrete valuation ring, whose generic fiber is reductive and whose special fiber is nilpotent. I'd like to learn about the relationship between the cohomology of the special fiber and the cohomology of the generic fiber. In particular, I have good reason to believe that a certain part of the cohomology of the special fiber is isomorphic to the cohomology of the generic fiber. \n\nAre there any results related to Lie algebra cohomology that can help with my situation ? More generally, I'd like to know about results related to how cohomology varies from the special fiber to the generic fiber for varieties over a discrete valuation ring. Everything I've found is related to mod-$p$ étale cohomology, but I'd really like to know about results related to Lie algebra cohomology. \n\nThank you!",
+  "lean": "theorem main :\n    (∀ (p n : Nat) (c : Nat → Nat → Nat → RatQ),\n      IsPrimeNat p →\n      IsLieAlgFamily p n c →\n      (∀ q : Nat,\n        MatEqQ (binom n (q + 2)) (binom n q)\n          (matMulQ (binom n (q + 1)) (ceMatrix n c (q + 1)) (ceMatrix n c q)) matZeroQ) ∧\n      (∀ q : Nat, ∃ (ρ : Nat) (exps : Nat → Nat),\n        HasSNF p (binom n (q + 1)) (binom n q) (ceMatrix n c q) ρ exps) ∧\n      (∀ q b₁ b₂ : Nat, IsGenericBetti n c q b₁ → IsGenericBetti n c q b₂ → b₁ = b₂) ∧\n      (∀ q b₁ b₂ : Nat, IsSpecialBetti p n c q b₁ → IsSpecialBetti p n c q b₂ → b₁ = b₂) ∧\n      (∃ (bGen bSpec τ : Nat → Nat),\n        (∀ q : Nat, IsGenericBetti n c q (bGen q)) ∧\n        (∀ q : Nat, IsSpecialBetti p n c q (bSpec q)) ∧\n        (∀ q : Nat, IsTorsionJump p n c q (τ q)) ∧\n        (∀ q : Nat, bSpec q = bGen q + (if q = 0 then 0 else τ (q - 1)) + τ q) ∧\n        (∀ q : Nat, bGen q ≤ bSpec q) ∧\n        ((∀ q : Nat, bSpec q = bGen q) ↔ (∀ q : Nat, τ q = 0)) ∧\n        altSumInt (n + 1) bSpec = altSumInt (n + 1) bGen ∧\n        altSumInt (n + 1) bGen = (if n = 0 then 1 else 0))) ∧\n    (∀ (p : Nat), IsPrimeNat p → 3 ≤ p →\n      IsLieAlgFamily p 3 (sl2Contraction p) ∧\n      AreLieIsoQ 3 (sl2Contraction p) sl2Std ∧\n      ratEq (det3Q (killingMatrix 3 (sl2Contraction p))) (RatQ.ofInt (-128 * (p : Int) * (p : Int) * (p : Int) * (p : Int))) ∧\n      IsTwoStepNilpotentMod p 3 (sl2Contraction p) ∧\n      IsGenericBetti 3 (sl2Contraction p) 0 1 ∧\n      IsGenericBetti 3 (sl2Contraction p) 1 0 ∧\n      IsGenericBetti 3 (sl2Contraction p) 2 0 ∧\n      IsGenericBetti 3 (sl2Contraction p) 3 1 ∧\n      IsSpecialBetti p 3 (sl2Contraction p) 0 1 ∧\n      IsSpecialBetti p 3 (sl2Contraction p) 1 2 ∧\n      IsSpecialBetti p 3 (sl2Contraction p) 2 2 ∧\n      IsSpecialBetti p 3 (sl2Contraction p) 3 1 ∧\n      IsTorsionJump p 3 (sl2Contraction p) 0 0 ∧\n      IsTorsionJump p 3 (sl2Contraction p) 1 2 ∧\n      IsTorsionJump p 3 (sl2Contraction p) 2 0)",
+  "solution": {
+    "problem_id": "mo-362494",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250969",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:53:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:03:56Z"
+}

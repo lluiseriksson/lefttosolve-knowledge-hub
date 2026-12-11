@@ -1,0 +1,36 @@
+{
+  "id": "mo-424472",
+  "title": "Has anyone heard of a Lax Monoidal Functor where one of the arrows is flipped?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/424472",
+  "module": "OMAStatements.S_mo_424472",
+  "file": "statements/mo-424472.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424472.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I've encountered the following scenario\n\nI have a category $\\mathcal C$ and for every object\n$c\\in\\mathcal C$, I have found a monoidal category\n$(\\mathcal D, \\otimes_c, 1_c,\\cdots)$ such that I'm able to\nfunctorially map $j:c\\to c'$ to:\n\n• $\\epsilon_j\\,:1_{c'}\\to 1_c$;\n\n• $\\mu^j: \\otimes_c\\Rightarrow\\otimes_{c'}$.\n\nNote that $\\mathcal D$ doesn't vary, so effectively,\nI could think of this setting as\n$$ \\operatorname{id} = F : \\mathcal D\\to\\mathcal D $$\n$$ \\epsilon_j : 1_{c'} \\to F(1_c) $$\n$$ \\mu^j: F\\circ\\otimes_c \\Rightarrow F\\otimes_{c'} F $$\n\nNow, because my brain is so smooth it could be a half-decent manifold, I read $\\mu^j$ as being $F\\otimes_{c'} F\\to F\\circ\\otimes_{c}$ (because, remember, $F$ is the identity, it disappears, so the arrow was simply flipped ) which would make that data a candidate for a lax monoidal functor. And I was very happy about that (because they all happened to be injections of some sort, etc. I was sure it was going to work) for a while until I started going over my notes. What I wanted was a (pseudo)functor from $\\mathcal C$ to the 2-category of monoidal categories and lax monoidal functors.\n\nI know for a fact that it is possible to, essentially, …",
+  "lean": "theorem main :\n    -- (1a) Identity foobar monoidal functor\n    (∀ (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C],\n      ∃ S : FoobarMonoidal (𝟭 C),\n        S.ε = 𝟙 (𝟙_ C) ∧ ∀ X Y : C, S.δ X Y = 𝟙 (X ⊗ Y)) ∧\n    -- (1b) Composition of foobar monoidal functors\n    (∀ (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C]\n       (D : Type u₂) [Category.{v₂} D] [MonoidalCategory D]\n       (E : Type u₃) [Category.{v₃} E] [MonoidalCategory E]\n       (F : C ⥤ D) (G : D ⥤ E)\n       (SF : FoobarMonoidal F) (SG : FoobarMonoidal G),\n      ∃ SGF : FoobarMonoidal (F ⋙ G),\n        SGF.ε = SG.ε ≫ G.map SF.ε ∧\n        ∀ X Y : C, SGF.δ X Y = G.map (SF.δ X Y) ≫ SG.δ (F.obj X) (F.obj Y)) ∧\n    -- (1c) 2-categorical closure of foobar monoidal natural transformations\n    (∀ (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C]\n       (D : Type u₂) [Category.{v₂} D] [MonoidalCategory D]\n       (E : Type u₃) [Category.{v₃} E] [MonoidalCategory E]\n       (F₁ F₂ F₃ : C ⥤ D) (G₁ G₂ : D ⥤ E)\n       (SF₁ : FoobarMonoidal F₁) (SF₂ : FoobarMonoidal F₂) (SF₃ : FoobarMonoidal F₃)\n       (SG₁ : FoobarMonoidal G₁) (SG₂ : FoobarMonoidal G₂)\n       (SGF₁ : FoobarMonoidal (F₁ ⋙ G₁)) (SGF₂ : FoobarMonoidal (F₂ ⋙ G₂)),\n      (SGF₁.ε = SG₁.ε ≫ G₁.map SF₁.ε) →\n      (∀ X Y, SGF₁.δ X Y = G₁.map (SF₁.δ X Y) ≫ SG₁.δ (F₁.obj X) (F₁.obj Y)) →\n      (SGF₂.ε = SG₂.ε ≫ G₂.map SF₂.ε) →\n      (∀ X Y, SGF₂.δ X Y = G₂.map (SF₂.δ X Y) ≫ SG₂.δ (F₂.obj X) (F₂.obj Y)) →\n      IsFoobarNatTrans SF₁ SF₁ (𝟙 F₁) ∧\n      (∀ (θ : F₁ ⟶ F₂) (η : F₂ ⟶ F₃),\n        IsFoobarNatTrans SF₁ SF₂ θ → IsFoobarNatTrans SF₂ SF₃ η →\n        IsFoobarNatTrans SF₁ SF₃ (θ ≫ η)) ∧\n      (∀ (θ : F₁ ⟶ F₂) (η : G₁ ⟶ G₂),\n        IsFoobarNatTrans SF₁ SF₂ θ → IsFoobarNatTrans SG₁ SG₂ η →\n        IsFoobarNatTrans SGF₁ SGF₂ (θ ◫ η))) ∧\n    -- (2a) Universal unit symmetry law\n    (∀ (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C]\n       (D : Type u₂) [Category.{v₂} D] [MonoidalCategory D]\n       (F : C ⥤ D) (S : FoobarMonoidal F),\n      (λ_ (F.obj (𝟙_ C))).inv ≫ (S.ε ▷ F.obj (𝟙_ C)) =\n        (ρ_ (F.obj (𝟙_ C))).inv ≫ (F.obj (𝟙_ C) ◁ S.ε)) ∧\n    -- (2b) Equivalence with normal oplax monoidal functors when ε / η is an isomorphism\n    (∀ (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C]\n       (D : Type u₂) [Category.{v₂} D] [MonoidalCategory D]\n       (F : C ⥤ D),\n      (∀ (S : FoobarMonoidal F) [IsIso S.ε],\n        ∃ O : F.OplaxMonoidal, O.η = inv S.ε ∧ ∀ X Y, O.δ X Y = S.δ X Y) ∧\n      (∀ (O : F.OplaxMonoidal) [IsIso O.η],\n        ∃ S : FoobarMonoidal F, S.ε = inv O.η ∧ ∀ X Y, S.δ X Y = O.δ X Y)) ∧\n    -- (3) Cartesian collapse in Type u\n    (∀ (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C]\n       (F : C ⥤ Type u) (S : FoobarMonoidal F),\n      IsIso S.ε) ∧\n    -- (4) Linear dichotomy in ModuleCat k over any field k\n    (∀ (k : Type u) [Field k]\n       (C : Type u₁) [Category.{v₁} C] [MonoidalCategory C]\n       (F : C ⥤ ModuleCat k),\n      (∀ (S : FoobarMonoidal F),\n        (S.ε = 0 ∧ ∀ X : C, S.δ (𝟙_ C) X = 0 ∧ S.δ X ",
+  "solution": {
+    "problem_id": "mo-424472",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250943",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:53:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:04:22Z"
+}

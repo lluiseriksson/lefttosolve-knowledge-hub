@@ -1,0 +1,36 @@
+{
+  "id": "mo-81635",
+  "title": "Hom of Nuclear spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/81635",
+  "module": "OMAStatements.S_mo_81635",
+  "file": "statements/mo-81635.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-81635.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "• Let V be a Nuclear space (not necessary Frechet, but complete). Let V^* be the dual space considered with the weak topology (i.e. pointwise convergence). Is it true that $V^*$ is also nuclear?\n\n• Is it true that the map to the double dual $V \\to V^{**}$ is a linear isomorphism (not necessary continuously invertible)?\n\n• Let $W$ be a space like $V$. Is the map $V^* \\hat \\otimes W \\to Hom(V,W)$ is a linear isomorphism?\nHere $V^* \\hat{ \\otimes} W $ is the completed tensor product and $Hom(V,W)$ is the space of continuous linear maps.\nIf yes what topology does it induce on $Hom(V,W)$?\nIf not what are the kernel and the image of this map?\n\n• The same questions for different kinds of duals.",
+  "lean": "theorem main : ∀ (𝕜 : Type) [RCLike 𝕜]\n    (V : Type u) [AddCommGroup V] [Module 𝕜 V] [UniformSpace V]\n    (W : Type v) [AddCommGroup W] [Module 𝕜 W] [UniformSpace W]\n    [IsUniformAddGroup V] [ContinuousSMul 𝕜 V] [T2Space V]\n    [PolynormableSpace 𝕜 V] [CompleteSpace V]\n    [IsUniformAddGroup W] [ContinuousSMul 𝕜 W] [T2Space W]\n    [PolynormableSpace 𝕜 W] [CompleteSpace W]\n    (_ : IsNuclear 𝕜 V) (_ : IsNuclear 𝕜 W),\n    ∃ e : Completion (WeakDual 𝕜 V ⊗[𝕜] W) ≃ₗ[𝕜] (V →L[𝕜] W),\n      ∀ t x, e t x = completedEvaluation 𝕜 V W x t",
+  "solution": {
+    "problem_id": "mo-81635",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250941",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:53:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:04:49Z"
+}

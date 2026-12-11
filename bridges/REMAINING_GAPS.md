@@ -1,11 +1,13 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-11T06:53:31Z` (Cycle #639).
+Updated `2026-12-11T07:05:37Z` (Cycle #640).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
 - **`arxiv-2107.05744`** (1 open steps remaining; repos: dense-sidon-projective-barriers, all-r-lorentz-kkt-hamming-turan, all-r-bollobas-nikiforov-mehler, erdos-911-size-ramsey-barriers, schoenberg-bures-projective-snowflaking-collapse, algebraic-entropy-gauge-cmi-v2)
   - Open step: `arxiv-2107.05744.R3.H1`
+- **`arxiv-1911.11038`** (1 open steps remaining; repos: lattice-gauge-large-field-suppression-v2, discrete-integral-hardy-carleman-hilbert-opial-geometry, exact-eigenvalue-localization-spread-polynomial-root-geometry, extremal-polynomial-approximation-geometry, grid-nogo-combinatorial-certificates-v2, lattice-gauge-block-coercivity-v2)
+  - Open step: `arxiv-1911.11038.R1.H2`
 - **`mo-512692`** (1 open steps remaining; repos: extremal-polynomial-approximation-geometry, exact-eigenvalue-localization-spread-polynomial-root-geometry, noncommutative-trace-operator-mean-geometry, genus2-twist-jacobian-barriers, all-cut-bosonic-ppt-balls-radical-law, exact-classical-algebraic-curves-evolutes-pedals-envelopes)
   - Open step: `mo-512692.R1.H3`
 - **`mo-512924`** (1 open steps remaining; repos: ramanujan-fp-nullity-isogeny, orth-matrix-rep-phase-transition, biased-graph-lorentzian-wall-chasm, d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix, entropic-ricci-complete-graph-potts, gaussian-elliptic-wick-spectral-turan)
@@ -62,16 +64,14 @@ Updated `2026-12-11T06:53:31Z` (Cycle #639).
   - Open step: `mo-259626.R1.H1`
 - **`arxiv-2010.10326`** (1 open steps remaining; repos: hypercube-vertex-q4-q5, hypercube-vertex-turan-q5, ym-entropic-ricci-cycles-exact-order, biased-graph-lorentzian-wall-chasm, entropic-ricci-complete-graph-potts, erdos-128-one-fortieth)
   - Open step: `arxiv-2010.10326.R1.H2`
-- **`oeis-a381616`** (1 open steps remaining; repos: ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4)
-  - Open step: `oeis-a381616.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `188` steps solved in last 24h (`4508` total solved steps)
+- **`Erdos1052.erdos_1052`**: `187` steps solved in last 24h (`4508` total solved steps)
 - **`Erdos107.erdos_107`**: `164` steps solved in last 24h (`619` total solved steps)
-- **`Erdos396.erdos_396`**: `98` steps solved in last 24h (`1108` total solved steps)
+- **`Erdos396.erdos_396`**: `94` steps solved in last 24h (`1108` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `85` steps solved in last 24h (`173` total solved steps)
-- **`Erdos101.erdos_101`**: `45` steps solved in last 24h (`1421` total solved steps)
+- **`Erdos101.erdos_101`**: `44` steps solved in last 24h (`1421` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `44` steps solved in last 24h (`1062` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `43` steps solved in last 24h (`252` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `30` steps solved in last 24h (`382` total solved steps)
@@ -80,11 +80,10 @@ Updated `2026-12-11T06:53:31Z` (Cycle #639).
 - **`oeis-a329478`**: `11` steps solved in last 24h (`15` total solved steps)
 - **`OeisA234809.conjecture`**: `10` steps solved in last 24h (`11` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `9` steps solved in last 24h (`207` total solved steps)
+- **`Green14.W_3_15`**: `7` steps solved in last 24h (`136` total solved steps)
 - **`oeis-a185091`**: `7` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a329073`**: `7` steps solved in last 24h (`7` total solved steps)
-- **`Green14.W_3_15`**: `6` steps solved in last 24h (`130` total solved steps)
 - **`Constant14.c14_lower_bound`**: `6` steps solved in last 24h (`11` total solved steps)
-- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `6` steps solved in last 24h (`72` total solved steps)
 - **`oeis-a047949`**: `6` steps solved in last 24h (`12` total solved steps)
 - **`oeis-a060324`**: `6` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a393460`**: `6` steps solved in last 24h (`6` total solved steps)
@@ -95,5 +94,6 @@ Updated `2026-12-11T06:53:31Z` (Cycle #639).
 - **`opg-exact-colorings-of-graphs`**: `5` steps solved in last 24h (`8` total solved steps)
 - **`Erdos414.erdos_414`**: `5` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a344146`**: `4` steps solved in last 24h (`4` total solved steps)
+- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `4` steps solved in last 24h (`72` total solved steps)
 - **`oeis-a066023`**: `4` steps solved in last 24h (`6` total solved steps)
 - **`BealConjecture.beal_conjecture`**: `4` steps solved in last 24h (`23` total solved steps)

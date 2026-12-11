@@ -1,0 +1,36 @@
+{
+  "id": "mo-222670",
+  "title": "$\\theta$-characteristics and Heisenberg action",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/222670",
+  "module": "OMAStatements.S_mo_222670",
+  "file": "statements/mo-222670.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-222670.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a complete smooth curve over $\\mathbb C$ and $A=Jac[2]$ be the group of 2-torsion elements in the Jacobian of $X$. Is their a relation between: \n\n1) The $A$-torsor of $\\theta$-characteristics and its decomposition into odd and even parts.\n\n2) The projective action of $A$ on sections of ${\\mathcal O}_{Jac}(2\\Theta)$, where $\\Theta$ is the $\\Theta$-divisor, lifting to a Heisenberg group action.",
+  "lean": "theorem main :\n    ∀ g : ℕ,\n      -- (1) Regular A-torsor, Arf dichotomy, and exact counts\n      (∀ q₁ q₂ : ThetaChar g, ∃! v : SymplecticSpace g, thetaTranslate g v q₁ = q₂) ∧\n      (∀ q : ThetaChar g, (IsEvenTheta g q ∨ IsOddTheta g q) ∧ ¬ (IsEvenTheta g q ∧ IsOddTheta g q)) ∧\n      (∃ (eEven : Fintype { q : ThetaChar g // IsEvenTheta g q })\n         (eOdd : Fintype { q : ThetaChar g // IsOddTheta g q }),\n        2 * @Fintype.card _ eEven = 2 ^ g * (2 ^ g + 1) ∧\n        2 * @Fintype.card _ eOdd = 2 ^ g * (2 ^ g - 1)) ∧\n      -- (2) Heisenberg representation law\n      (∀ h₁ h₂ : HeisElem g,\n        schrodingerOp g h₁ * schrodingerOp g h₂ = schrodingerOp g (heisMul g h₁ h₂)) ∧\n      -- (3) Eigenvectors of projective A-action, torsor equivariance, and orthogonality\n      (∀ (q : ThetaChar g) (h : HeisElem g),\n        schrodingerOp g h * thetaOp g q =\n          signQ (weilPairing g (h.2.1, h.2.2) (thetaVec g q)) •\n            (thetaOp g q * schrodingerOp g h)) ∧\n      (∀ (v : SymplecticSpace g) (q : ThetaChar g),\n        thetaOp g (thetaTranslate g v q) =\n          signQ (∑ i : Fin g, v.2 i * (thetaVec g q).1 i) •\n            (schrodingerOp g (0, v.1, v.2) * thetaOp g q)) ∧\n      (∀ q₁ q₂ : ThetaChar g,\n        (q₁ = q₂ → matInner g (thetaOp g q₁) (thetaOp g q₂) = (2 : ℚ) ^ g) ∧\n        (q₁ ≠ q₂ → matInner g (thetaOp g q₁) (thetaOp g q₂) = 0)) ∧\n      -- (4) Even/Odd <-> Symmetric/Skew-symmetric and Square = ±1\n      (∀ q : ThetaChar g,\n        (IsEvenTheta g q ↔ (thetaOp g q).transpose = thetaOp g q) ∧\n        (IsEvenTheta g q ↔ thetaOp g q * thetaOp g q = 1) ∧\n        (IsOddTheta g q ↔ (thetaOp g q).transpose = -(thetaOp g q)) ∧\n        (IsOddTheta g q ↔ thetaOp g q * thetaOp g q = -1)) ∧\n      -- (5) Explicit Fourier expansion on Sym(W) and Alt(W)\n      (∀ M : Matrix (Fin g → ZMod 2) (Fin g → ZMod 2) ℚ,\n        (M.transpose = M →\n          ∃ s : Finset (ThetaChar g), (∀ q ∈ s, IsEvenTheta g q) ∧\n            ((2 : ℚ) ^ g) • M = ∑ q ∈ s, matInner g M (thetaOp g q) • thetaOp g q) ∧\n        (M.transpose = -M →\n          ∃ s : Finset (ThetaChar g), (∀ q ∈ s, IsOddTheta g q) ∧\n            ((2 : ℚ) ^ g) • M = ∑ q ∈ s, matInner g M (thetaOp g q) • thetaOp g q))",
+  "solution": {
+    "problem_id": "mo-222670",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250965",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:53:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:04:24Z"
+}

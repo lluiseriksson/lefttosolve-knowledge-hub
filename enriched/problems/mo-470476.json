@@ -1,0 +1,36 @@
+{
+  "id": "mo-470476",
+  "title": "Inverse direction of Hodge index theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/470476",
+  "module": "OMAStatements.S_mo_470476",
+  "file": "statements/mo-470476.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470476.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Hodge index theorem states that the intersection matrix associated to curves on a smooth algebraic surface has a specified signature---namely, if the intersection matrix has size $n \\times n$ then it has signature $(1, n-1)$, meaning it has 1 positive eigenvalue and $(n-1)$ negative eigenvalues.\nThis gives a fairly strong restriction on matrices that come from the intersection pairing on some surface.\n\nWhat is known about the \"inverse\" direction of this problem?\nIf we write down some symmetric, integer-valued matrix $M$ whose signature is $(1, n-1)$, does there exist some smooth algebraic surface $X$ whose intersection matrix is $M$?\nAny information or references would be appreciated.\n\nFor a more concrete sub-question, is there a smooth algebraic surface whose intersection matrix is the following one?\n$$\n\\begin{pmatrix}\n0 & 1 & 1 & 1 \\\\\n1 & 0 & 2 & 2 \\\\\n1 & 2 & 0 & 2 \\\\\n1 & 2 & 2 & 0\n\\end{pmatrix}\n$$\n\nCross-posted on Math Stack Exchange.",
+  "lean": "theorem main :\n    (IsSymmetric 4 targetMat ∧\n      IsEvenLattice 4 targetMat ∧\n      det4 targetMat = -12 ∧\n      ¬ IsUnimodular 4 targetMat ∧\n      HasHodgeSignature 4 targetMat ∧\n      (let e : Fin 4 → Int := fun _ => 1\n       0 < quadForm 4 targetMat e ∧\n       ∀ v : Fin 4 → Int, bilinForm 4 targetMat e v = 0 →\n         (∃ i : Fin 4, v i ≠ 0) → quadForm 4 targetMat v < 0)) ∧\n    (∃ cols : Fin 4 → Fin 8 → Int,\n      IsPrimitiveIsometricEmbedding 4 8 targetMat (blQuadMat 6) cols ∧\n      ∀ i : Fin 4,\n        quadForm 8 (blQuadMat 6) (cols i) +\n          bilinForm 8 (blQuadMat 6) (cols i) (blQuadCanonical 6) = -2 ∧\n        0 ≤ bilinForm 8 (blQuadMat 6) (cols i) (blQuadRuling1 6) ∧\n        0 ≤ bilinForm 8 (blQuadMat 6) (cols i) (blQuadRuling2 6)) ∧\n    (∃ cols : Fin 4 → Fin 8 → Int,\n      IsPrimitiveIsometricEmbedding 4 8 targetMat (blP2Mat 7) cols ∧\n      ∀ i : Fin 4,\n        quadForm 8 (blP2Mat 7) (cols i) +\n          bilinForm 8 (blP2Mat 7) (cols i) (blP2Canonical 7) = -2 ∧\n        0 < bilinForm 8 (blP2Mat 7) (cols i) (blP2Hyperplane 7)) ∧\n    (IsSymmetric 22 k3LatticeMat ∧\n      IsEvenLattice 22 k3LatticeMat ∧\n      IsUnimodular 22 k3LatticeMat ∧\n      ∃ cols : Fin 4 → Fin 22 → Int,\n        IsPrimitiveIsometricEmbedding 4 22 targetMat k3LatticeMat cols) ∧\n    ((∀ M : Fin 4 → Fin 4 → Int, IsUnimodular 4 M → det4 M = 1 ∨ det4 M = -1) ∧\n      ∀ r : Nat,\n        IsSymmetric (r + 1) (blP2Mat r) ∧\n        IsUnimodular (r + 1) (blP2Mat r) ∧\n        HasHodgeSignature (r + 1) (blP2Mat r))",
+  "solution": {
+    "problem_id": "mo-470476",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251023",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T06:59:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:04:28Z"
+}

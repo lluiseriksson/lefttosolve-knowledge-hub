@@ -1,0 +1,36 @@
+{
+  "id": "mo-109659",
+  "title": "What's the relation between henselianization and completion?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/109659",
+  "module": "OMAStatements.S_mo_109659",
+  "file": "statements/mo-109659.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-109659.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It's a short question, namely\n\n When can one think about the henselianization $A^h$ of a local ring $A$ as the \"algebraic part\" of its completion $\\hat{A}$?\n\nIt seems to be true for $k[\\vec{x}]$, where $\\vec{x}$ is a bunch of indeterminants.\n\nAnd clearly there is a morphism from $A^h$ to $\\hat{A}$.\n\nAre there more general situation where $A^h$ embeds into $\\hat{A}$ as the algebraic part?\n\n(In case this is not a good question, let me ask a different one: what's a good way to think about $A^h$?)",
+  "lean": "theorem main :\n    (∀ (A : Type) [CommRing A] [IsDomain A] [IsLocalRing A],\n      (IsLocalRing.maximalIdeal A).FG →\n      Function.Injective (algebraMap A (completionOfLocal A)) →\n      ∃ (_ : HenselianLocalRing (algebraicPart A)),\n        IsLocalHom (algebraMap A (algebraicPart A)) ∧\n        Nonempty (IsLocalRing.ResidueField A ≃+*\n          IsLocalRing.ResidueField (algebraicPart A))) ∧\n    (∀ (A : Type) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [CharZero A],\n      ∃ (_ : HenselianLocalRing (algebraicPart A)),\n        IsLocalHom (algebraMap A (algebraicPart A)) ∧\n        ∀ (C : Type) [CommRing C] [IsDomain C] [HenselianLocalRing C]\n          (φ : A →+* C) (_ : IsLocalHom φ),\n          ∃! (ψ : algebraicPart A →+* C),\n            IsLocalHom ψ ∧ ψ.comp (algebraMap A (algebraicPart A)) = φ) ∧\n    (∀ (p : ℕ) [Fact p.Prime],\n      (∃ x : algebraicPart (ZLoc p),\n        ∀ a : ZLoc p, algebraMap (ZLoc p) (algebraicPart (ZLoc p)) a ≠ x) ∧\n      ¬ IsLocalRing (integralClosure (ZLoc p) (completionOfLocal (ZLoc p))))",
+  "solution": {
+    "problem_id": "mo-109659",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250950",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:53:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:04:35Z"
+}

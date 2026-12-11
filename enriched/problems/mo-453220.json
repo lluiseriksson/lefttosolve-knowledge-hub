@@ -1,0 +1,36 @@
+{
+  "id": "mo-453220",
+  "title": "How can one determine the fan of a toric Weil divisor of a complete toric variety?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/453220",
+  "module": "OMAStatements.S_mo_453220",
+  "file": "statements/mo-453220.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453220.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It's well known that there is a so-called cone-orbit correspondence between the cones in the fan of a toric variety and the orbits of the T-action on the toric variety. My question aims to understand the geometry of the toric subvarieties.\n\nLet $\\Delta$ be the fan of a complete toric variety $X$, and $l\\in \\Delta$ be a ray. Then there exists a unique toric Weil divisor $D$ corresponding to $l$, which is a codimension one toric variety. I would like to determine the fan $\\Delta_D$ of $D$ by $\\Delta$ and $l$, and get a combinatorial description of the closed embedding $D\\to X$ using fans or the toric polytope. It would be nice if there are some references about it.\n\nThanks very much for your answer.",
+  "lean": "theorem main :\n    ∀ {d : ℕ} (Δ : Fan d) (_hcomp : Δ.IsComplete)\n      (ρ : RatCone d) (_hρ : ρ ∈ Δ.cones) (u : Fin d → ℤ) (_hray : IsRay ρ u),\n    -- (1) Exact quotient projection & strong convexity in N(ρ)_ℚ\n    (∀ σ ∈ Δ.cones, IsFace ρ σ →\n      (∀ v : Fin d → ℚ, memCone (starCone u σ) v ↔ ∃ w : Fin d → ℚ, memCone σ w ∧ ModRay u v w) ∧\n      (∀ v : Fin d → ℚ, memCone (starCone u σ) v → memCone (starCone u σ) (-v) → ModRay u v 0)) ∧\n    -- (2a) Face-closedness & face correspondence in N(ρ)_ℚ\n    (∀ σ ∈ Δ.cones, IsFace ρ σ →\n      (∀ τ : RatCone d, IsQuotFace u τ (starCone u σ) →\n        ∃ τ' ∈ Δ.cones, IsFace ρ τ' ∧ SameCone τ (starCone u τ')) ∧\n      (∀ τ : RatCone d, IsFace τ σ → IsFace ρ τ →\n        IsQuotFace u (starCone u τ) (starCone u σ))) ∧\n    -- (2b) Intersection property of Star(ρ) in N(ρ)_ℚ\n    (∀ σ₁ ∈ Δ.cones, IsFace ρ σ₁ → ∀ σ₂ ∈ Δ.cones, IsFace ρ σ₂ →\n      SameCone (interCone (starCone u σ₁) (starCone u σ₂)) (starCone u (interCone σ₁ σ₂)) ∧\n      IsQuotFace u (starCone u (interCone σ₁ σ₂)) (starCone u σ₁) ∧\n      IsQuotFace u (starCone u (interCone σ₁ σ₂)) (starCone u σ₂)) ∧\n    -- (2c) Completeness of Star(ρ) in N(ρ)_ℚ\n    (∀ v : Fin d → ℚ, ∃ σ ∈ Δ.cones, IsFace ρ σ ∧ memCone (starCone u σ) v) ∧\n    -- (3a) Dual cone identification S_{starCone u σ} = S_σ ∩ ρ^⊥\n    (∀ σ ∈ Δ.cones, IsFace ρ σ → ∀ m : Fin d → ℤ,\n      InDualCone (starCone u σ) m ↔ InDualCone σ m ∧ dotZ m u = 0) ∧\n    -- (3b) Affine closed embedding ring homomorphisms & compatibility on faces\n    (∀ (R : Type) [CommRing R],\n      ∃ φ : ∀ (σ : RatCone d), σ ∈ Δ.cones → IsFace ρ σ →\n        AddMonoidAlgebra R (DualMonoid σ) →+* AddMonoidAlgebra R (DualMonoid (starCone u σ)),\n      (∀ σ (hσ : σ ∈ Δ.cones) (hρσ : IsFace ρ σ),\n        Function.Surjective (φ σ hσ hρσ) ∧\n        (∀ (m : DualMonoid σ) (r : R),\n          (∀ (m' : DualMonoid (starCone u σ)), m'.1 = m.1 →\n            φ σ hσ hρσ (AddMonoidAlgebra.single m r) = AddMonoidAlgebra.single m' r) ∧\n          (dotZ m.1 u ≠ 0 → φ σ hσ hρσ (AddMonoidAlgebra.single m r) = 0)) ∧\n        (∀ f : AddMonoidAlgebra R (DualMonoid σ),\n          φ σ hσ hρσ f = 0 ↔ ∀ m : DualMonoid σ, dotZ m.1 u = 0 → f.coeff m = 0)) ∧\n      (∀ σ (hσ : σ ∈ Δ.cones) (hρσ : IsFace ρ σ)\n         τ (hτ : τ ∈ Δ.cones) (hρτ : IsFace ρ τ) (_hτσ : IsFace τ σ)\n         (m : DualMonoid σ) (mτ : DualMonoid τ) (_hm : mτ.1 = m.1) (r : R)\n         (ι : AddMonoidAlgebra R (DualMonoid (starCone u σ)) →+*\n              AddMonoidAlgebra R (DualMonoid (starCone u τ))),\n        (∀ (a : DualMonoid (starCone u σ)) (a' : DualMonoid (starCone u τ)) (c : R),\n          a'.1 = a.1 → ι (AddMonoidAlgebra.single a c) = AddMonoidAlgebra.single a' c) →\n        φ τ hτ hρτ (AddMonoidAlgebra.single mτ r) =\n          ι (φ σ hσ hρσ (AddMonoidAlgebra.single m r)))) ∧\n    -- (4) Polytope / normal fan description\n    (∀ (V F : List (Fin d → ℤ)),\n      (∀ p ∈ F, p ∈ minFacet V u) →\n      SameCone (starCone u (normalCone V F)) (normalCone (minFacet V u) F))",
+  "solution": {
+    "problem_id": "mo-453220",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250936",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T06:53:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:04:26Z"
+}

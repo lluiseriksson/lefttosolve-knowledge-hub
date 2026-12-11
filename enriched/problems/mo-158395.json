@@ -1,0 +1,36 @@
+{
+  "id": "mo-158395",
+  "title": "dual notion to hopf galois extension and properties thereof",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/158395",
+  "module": "OMAStatements.S_mo_158395",
+  "file": "statements/mo-158395.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-158395.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H$ be a finite dimensional hopf algebra and $B \\subset A$ be an $H$-extension of algebras. We know that the following are equivelant\n\n1) $A \\cong B \\times_\\sigma H$ is a cocycle crossed product of $B$ with $H$ for some cocyle $\\sigma: H \\otimes H \\to C$\n\n2) $B \\subset A$ is a Cleft $H$-Extension.\n\n3) $A$ $H$-Galois and $A$ is $B$-free and if $\\{f_i\\}$ is a dual basis for $H^\\ast$, then there exist a $u\\in A$ such that $\\{f_i \\cdot u\\}$ is a $B$-basis for $A$.\n\nNow we have a dual notion for 1), that is, a cocycle crossed coproduct coalgebra. That is, if $C$ is a coalgebra, and $H$ coacts on $C$ by $\\beta: H \\otimes C$, $\\beta(c) = \\sum c^{(1)}\\otimes c^{(2)}$, and we have a cocylce $\\psi: C \\to H \\otimes H$ $\\psi(c) = \\sum \\psi(c)^{(1)}\\otimes\\psi(c)^{(2)}$, then we have a new coalgebra $C^\\psi\\times H$ built from $C \\otimes H$ with coproduct $\\Delta(c\\otimes h) = \\sum c_{(1)}\\otimes c_{(2)}^{(1)}\\psi(c_{(3)})^{(1)}h_{(1)}\\otimes c_{(2)}^{(2)} \\otimes \\psi(c_{(3)})^{(2)}h_{(2)}$\n\nWhat are the dual notions for 2 and 3? are they also equivalent?",
+  "lean": "theorem main :\n    (∀ {R C D H : Type} [CommRing R]\n      [AddCommGroup C] [Module R C] [Coalgebra R C]\n      [AddCommGroup D] [Module R D] [Coalgebra R D]\n      [Ring H] [HopfAlgebra R H]\n      (act : D ⊗[R] H →ₗ[R] D) (π : D →ₗc[R] C),\n      IsRightHModCoalg act →\n      IsQuotientCoalg act π →\n      (IsCrossedCoproductCoext act π ↔ IsCleftCoext act) ∧\n      (IsCleftCoext act ↔ (IsHopfGaloisCoext act π ∧ HasNormalBasis act π))) ∧\n    (∃ π : MonoidAlgebra ℤ (ℤˣ × ℤˣ) →ₗc[ℤ] MonoidAlgebra ℤ ℤˣ,\n      (∀ g : ℤˣ × ℤˣ, π (MonoidAlgebra.single g 1) = MonoidAlgebra.single g.1 1) ∧\n      IsRightHModCoalg prodGroupAct ∧\n      IsQuotientCoalg prodGroupAct π ∧\n      IsCleftCoext prodGroupAct ∧\n      IsHopfGaloisCoext prodGroupAct π ∧\n      HasNormalBasis prodGroupAct π ∧\n      IsCrossedCoproductCoext prodGroupAct π)",
+  "solution": {
+    "problem_id": "mo-158395",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250960",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:53:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:04:16Z"
+}

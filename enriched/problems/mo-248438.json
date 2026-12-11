@@ -1,0 +1,36 @@
+{
+  "id": "mo-248438",
+  "title": "Gluing connections on the projective line",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/248438",
+  "module": "OMAStatements.S_mo_248438",
+  "file": "statements/mo-248438.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-248438.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\{U_1,U_2\\}$ be the standard open cover of $\\mathbb{P}^1_{\\mathbb{C}}$. Thus, $U_1=\\mathrm{Spec}\\, \\mathbb{C}[t_1]$ and $U_2=\\mathrm{Spec} \\,\\mathbb{C}[t_2]$ where $t_2=t_1^{-1}$. We take $0\\in U_1$ and $\\infty\\in U_2$. Let $\\nabla_1$ be a connection on the trivial vector bundle $\\mathbb{C}^n$ on $U_1$. Assume $\\nabla_1$ is regular everywhere except possibly at $0$. Thus, we can write\n$$\n\\nabla_1=d+A_1dt \\quad \\quad A_1\\in \\mathfrak{gl}_n(\\mathbb{C}[t_1,t_1^{-1}]). \n$$\nLet $\\nabla_2$ be a connection on the trivial bundle on $U_2$ which is regular everywhere except possibly at $\\infty$. So we may write \n$$\n\\nabla_2=d+A_2dt,\\quad \\quad A_2\\in \\mathfrak{gl}_n(\\mathbb{C}[t_2,t_2^{-1}]).\n$$\n\nQuestion: Under what conditions does there exists a pair $(V,\\nabla)$ consisting of a vector bundle together with a connection on $\\mathbb{P}^1$ whose restriction to $U_i$ is isomorphic to $(\\mathbb{C}^n, \\nabla_i)$? What is the set of isomorphism classes of such pairs $(V,\\nabla)$?",
+  "lean": "theorem main :\n    (∀ {R : Type} [CommRing R] {n : ℕ}\n      (A₁ A₂ : Matrix (Fin n) (Fin n) (LaurentPolynomial R))\n      (g g₁ g₂ : (Matrix (Fin n) (Fin n) (LaurentPolynomial R))ˣ),\n      gaugeAct (1 : (Matrix (Fin n) (Fin n) (LaurentPolynomial R))ˣ) A₁ = A₁ ∧\n      gaugeAct (g₁ * g₂) A₁ = gaugeAct g₁ (gaugeAct g₂ A₁) ∧\n      (gaugeAct g A₁ = A₂ ↔\n        matDeriv (g : Matrix (Fin n) (Fin n) (LaurentPolynomial R)) +\n          A₂ * (g : Matrix (Fin n) (Fin n) (LaurentPolynomial R)) =\n          (g : Matrix (Fin n) (Fin n) (LaurentPolynomial R)) * A₁)) ∧\n    (∀ {R : Type} [CommRing R] {n : ℕ}\n      (A₁ A₂ : Matrix (Fin n) (Fin n) (LaurentPolynomial R))\n      (g₀ : Gluing A₁ A₂),\n      Equivalence (GluingIso A₁ A₂) ∧\n      Equivalence (DoubleCosetRel A₁ A₂ g₀) ∧\n      Nonempty (Quot (GluingIso A₁ A₂) ≃ Quot (DoubleCosetRel A₁ A₂ g₀))) ∧\n    (∀ {K : Type} [Field K] [CharZero K] (n : ℕ),\n      (∀ γ : Aut12 (0 : Matrix (Fin n) (Fin n) (LaurentPolynomial K)),\n        (∀ i j (k : ℤ), k ≠ 0 →\n          ((γ.1 : Matrix (Fin n) (Fin n) (LaurentPolynomial K)) i j).coeff k = 0) ∧\n        IsRegUnitU1 γ.1 ∧ IsRegUnitU2 γ.1) ∧\n      Nonempty (Quot (GluingIso (0 : Matrix (Fin n) (Fin n) (LaurentPolynomial K)) 0)) ∧\n      Subsingleton (Quot (GluingIso (0 : Matrix (Fin n) (Fin n) (LaurentPolynomial K)) 0)))",
+  "solution": {
+    "problem_id": "mo-248438",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250947",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T06:53:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:04:33Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-137144",
+  "title": "Twisted product structure on product of Eilenberg-MacLane spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/137144",
+  "module": "OMAStatements.S_mo_137144",
+  "file": "statements/mo-137144.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-137144.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The product of Eilenberg-MacLane spaces $K(\\mathbb{Z}/2,1) \\times K(\\mathbb{Z}/2,2)$ is an $H$-space with respect to a \"twisted product structure\", where you add the product of the first entries to the second, i.e.\n$$\n(a,b)\\circ (a', b') := (a + a', b+b'+a\\cdot a'),\n$$\nwhere the $+$ denotes the additive $H$-space structure on $K(\\mathbb{Z}/2,i)$ and $\\cdot \\colon K(\\mathbb{Z}/2,1) \\times K(\\mathbb{Z}/2,1) \\to K(\\mathbb{Z}/2,2)$ is induced by the multiplication in the Eilenberg-MacLane spectrum. This structure describes for example the addition of the (low-dimensional) twists of $KO$-theory. \n\n The above turns the homology $H_*(K(\\mathbb{Z}/2,1) \\times K(\\mathbb{Z}/2,2); \\mathbb{Z}/2)$ into a ring. Inspection of the low degrees shows that the ring structure does not coincide with the \"untwisted\" one. Is there a nice description of this ring? Has it been studied in the literature?",
+  "lean": "theorem main :\n    (∀ f g : ℕ → ℕ → Bool, mulTw f g = mulTw g f) ∧\n    (∀ f g h : ℕ → ℕ → Bool, mulTw (mulTw f g) h = mulTw f (mulTw g h)) ∧\n    (∀ f : ℕ → ℕ → Bool, mulTw unitH f = f) ∧\n    (∀ f₁ f₂ g : ℕ → ℕ → Bool, mulTw (addH f₁ f₂) g = addH (mulTw f₁ g) (mulTw f₂ g)) ∧\n    (∀ f g : ℕ → ℕ → Bool, mulTw f g = mulTwFormula f g) ∧\n    (∀ r : ℕ,\n      mulTw (basisH (2 ^ r) 0) (basisH (2 ^ r) 0) = basisH 0 (2 ^ r) ∧\n      mulTw (basisH 0 (2 ^ r)) (basisH 0 (2 ^ r)) = zeroH ∧\n      powTw (basisH (2 ^ r) 0) 4 = zeroH ∧\n      mulUntw (basisH (2 ^ r) 0) (basisH (2 ^ r) 0) = zeroH) ∧\n    (phi zeroTP = zeroH ∧\n      phi unitTP = unitH ∧\n      (∀ k : ℕ, phi (basisTP k) = phiBasis k) ∧\n      (∀ f g : ℕ → Bool, phi (addTP f g) = addH (phi f) (phi g)) ∧\n      (∀ f g : ℕ → Bool, IsFinSuppTP f → IsFinSuppTP g →\n        phi (mulTP f g) = mulTw (phi f) (phi g)) ∧\n      (∀ f : ℕ → Bool, IsFinSuppTP f → IsFinSuppH (phi f)) ∧\n      (∀ f g : ℕ → Bool, IsFinSuppTP f → IsFinSuppTP g → phi f = phi g → f = g) ∧\n      (∀ h : ℕ → ℕ → Bool, IsFinSuppH h → ∃ f : ℕ → Bool, IsFinSuppTP f ∧ phi f = h)) ∧\n    (¬ ∃ ψ : (ℕ → ℕ → Bool) → (ℕ → ℕ → Bool),\n      (∀ f, IsFinSuppH f → IsFinSuppH (ψ f)) ∧\n      ψ zeroH = zeroH ∧\n      (∀ f g, IsFinSuppH f → IsFinSuppH g → ψ (mulTw f g) = mulUntw (ψ f) (ψ g)) ∧\n      (∀ f g, IsFinSuppH f → IsFinSuppH g → ψ f = ψ g → f = g))",
+  "solution": {
+    "problem_id": "mo-137144",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250964",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:53:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:04:37Z"
+}

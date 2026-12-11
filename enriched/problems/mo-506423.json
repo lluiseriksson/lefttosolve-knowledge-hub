@@ -1,0 +1,36 @@
+{
+  "id": "mo-506423",
+  "title": "How to write down a crepant resolution of this variety?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/506423",
+  "module": "OMAStatements.S_mo_506423",
+  "file": "statements/mo-506423.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506423.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We work over $\\mathbb{C}$. I have been studying crepant resolutions of threefolds and am trying to write down explicit examples. Let $X\\subset \\mathbb{A}^{4}$ be the hypersurface defined by $y^{2}=x^{3}+u^{4}x+u^{5}v$. This defines an elliptic fibration over $\\mathbb{A}^{2}_{u,v}$. Does $X$ admit a crepant resolution, and if so, how can one describe it explicitly?",
+  "lean": "theorem main :\n    (∀ (K : Type) [Field K], (2 : K) ≠ 0 → (3 : K) ≠ 0 →\n      ∀ p : Fin 4 → K, IsSingularPoint K weierstrassPoly p ↔ p 0 = 0 ∧ p 1 = 0 ∧ p 2 = 0) ∧\n    (∃ (T : BlowupTree) (charts : List (Expr4 × (Fin 4 → Expr4) × Expr4)),\n      charts.length = T.leaves.length ∧\n      ∀ (K : Type) [Field K], (2 : K) ≠ 0 → (3 : K) ≠ 0 →\n        (∀ (i : Nat) (hi : i < T.leaves.length) (hc : i < charts.length),\n          let ch := T.leaves[i]'hi\n          let (eq, map, exc) := charts[i]'hc\n          (∀ (p : Fin 4 → K) (j : Fin 4), evalBlowupChain ch p j = eval4 (map j) p) ∧\n          IsSmoothHypersurface K eq ∧\n          (∀ (p : Fin 4 → K), eval4 weierstrassPoly (fun j => eval4 (map j) p) = eval4 exc p * eval4 eq p) ∧\n          (∀ (p : Fin 4 → K), jacobianDet4 map p = eval4 exc p ∨ jacobianDet4 map p = - eval4 exc p)) ∧\n        (∀ p : Fin 4 → K, eval4 weierstrassPoly p = 0 →\n          ¬ (p 0 = 0 ∧ p 1 = 0 ∧ p 2 = 0) →\n          ∃ (i : Nat) (hc : i < charts.length) (t : Fin 4 → K),\n            let (eq, map, exc) := charts[i]'hc\n            eval4 eq t = 0 ∧ (∀ j, eval4 (map j) t = p j) ∧ eval4 exc t ≠ 0) ∧\n        (∀ p : Fin 4 → K, eval4 weierstrassPoly p = 0 →\n          ∃ (i : Nat) (hc : i < charts.length) (t : Fin 4 → K),\n            let (eq, map, _exc) := charts[i]'hc\n            eval4 eq t = 0 ∧ (∀ j, eval4 (map j) t = p j)))",
+  "solution": {
+    "problem_id": "mo-506423",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250968",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T06:53:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:04:30Z"
+}
