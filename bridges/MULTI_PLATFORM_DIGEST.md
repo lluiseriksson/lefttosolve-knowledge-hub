@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #131
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #132
 
-- **Updated (UTC):** `2026-12-11T21:30:41Z`
+- **Updated (UTC):** `2026-12-11T22:07:54Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,275,242` thms / `306,690` defs / `27,175,507` edges | `2026-12-11T19:45:20.906020+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,556` results across `1,911` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,557` results across `1,912` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,7 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-11` | `PALOMAR-2026-12-11-000062` | `high` | `erdos-396-kummer-carry-divisibility`, `erdos-lovasz-tihany-4-5-alpha-3-lean4`, `erdos36-minimum-overlap-038052` | A Certified Upper Bound of 0.380855628331949470 for Erdős's Minimum Overlap Problem ( |
 | `2026-12-11` | `PALOMAR-2026-12-11-000061` | `high` | `erdos-107-happy-ending-chirotope-barriers`, `qft-snf-euler-optimality-dyson-beta-quaternionic-exterior`, `residual-derivative-windowed-lsi-v2` | Pure Singularity of the Euler Totient Ratio Distribution (Erdős Problem #50) |
 | `2026-12-11` | `PALOMAR-2026-12-04-000078` | `high` | `plucker-grassmannian-exterior-square-two-qubit-magic`, `erdos-222-two-squares-gap-barriers`, `spin-product-ising-spectral-law-frustration-collapse` | Optimal Four-Site Spectral Gap Threshold for Frustration-Free Spin Rings and Non-Regu |
 | `2026-12-11` | `PALOMAR-2026-12-11-000060` | `high` | `convex-body-affine-volume-geometry`, `jrs-antidistinguishability-all-n`, `quantum-cloning-estimation-geometry` | The maximum number of stable matchings for six men and six women is 48 |
@@ -31,7 +32,6 @@
 | `2026-12-11` | `PALOMAR-2026-12-11-000051` | `high` | `erdos-107-happy-ending-chirotope-barriers`, `erdos-723-projective-plane-kernels`, `erdos-101-four-collinear-barriers` | The Erdős–Rado partition relation 𝔠 → (ω + n, 4)³₂ (Erdős Problem 70) |
 | `2026-12-11` | `PALOMAR-2026-12-11-000050` | `high` | `exact-complete-carlen-maas-depolarizing`, `rooted-tree-majorants-holes-v2`, `subgaussian-convex-order-constants` | El Sahili's 3n - 3 Bound for Sumner's Universal Tournament Conjecture |
 | `2026-12-11` | `PALOMAR-2026-12-11-000049` | `high` | `all-r-lorentz-kkt-hamming-turan`, `entropic-ricci-complete-graph-potts`, `gaussian-elliptic-wick-spectral-turan` | Spectral Consistency and the Spectral Turan Problem for the Regular Icosahedron |
-| `2026-12-11` | `PALOMAR-2026-12-11-000048` | `high` | `erdos-1-sum-distinct-n9`, `ym-d4-all-lengths-zero-straddling-osrp`, `all-r-bollobas-nikiforov-mehler` | The reciprocal sum of cycle lengths is ≫ log k (Erdős Problem 65, part i) |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 

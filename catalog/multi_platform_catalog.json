@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T21:30:41Z",
-  "cycle": 131,
+  "updated_utc": "2026-12-11T22:07:54Z",
+  "cycle": 132,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,48 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2556,
-        "projects": 1911
+        "results": 2557,
+        "projects": 1912
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000062",
+          "title": "A Certified Upper Bound of 0.380855628331949470 for Erdős's Minimum Overlap Problem (Erdős Problem #36)",
+          "arxiv_cats": [
+            "math.NT",
+            "math.CO"
+          ],
+          "repository": "jsamar/erdos36-upper-bound-v2-lean4",
+          "trust": "high",
+          "published_at": "2026-12-11T21:45:05Z",
+          "abstract": "A complete, self-contained proof and Lean 4.36.0 / Mathlib formalization establishing the continuous upper bound C_{1b} <= 2325558207470908012800003221996432027 / 6106141105636957291151863683162832896 < 0.380855628331949470 for Erdős's Minimum Overlap Problem (Erdős Problem #36 /",
+          "theorem_names": [
+            "Erdos36UB.erdos_36_upper_exact",
+            "Erdos36UB.erdos_36_upper_decimal"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős",
+            "kronecker",
+            "np",
+            "rack"
+          ],
+          "matched_repos": [
+            "erdos-396-kummer-carry-divisibility",
+            "erdos-lovasz-tihany-4-5-alpha-3-lean4",
+            "erdos36-minimum-overlap-038052",
+            "erdos-101-four-collinear-barriers",
+            "erdos-687-jacobsthal-sieve-barriers",
+            "discrete-integral-hardy-carleman-hilbert-opial-geometry"
+          ],
+          "top_repo_score": 15,
+          "priority_score": 95
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000061",
@@ -1453,47 +1491,6 @@
           ],
           "top_repo_score": 8,
           "priority_score": 89
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000023",
-          "title": "Strict Asymptotic Wilf Density Gap, Finiteness of Counterexamples at Fixed Embedding Dimension, and Refutation of Zhai's Limit Question",
-          "arxiv_cats": [
-            "math.CO",
-            "math.NT"
-          ],
-          "repository": "truth-mines/wilf-asymptotic-density-gap",
-          "trust": "high",
-          "published_at": "2026-12-11T08:13:31Z",
-          "abstract": "Standalone Lean 4.35.0 formalization over Mathlib proving that for every fixed embedding dimension e >= 3, there exist explicit positive rational constants b_e = wilfGap e > 0 and C_e = conductorCutoff e > 0 such that every numerical semigroup S <= N with embedding dimension e(S)",
-          "theorem_names": [
-            "WilfDensityGap.isMinimalGen_spec",
-            "WilfDensityGap.exists_numericalSemigroup_with_embeddingDim_and_multiplicity",
-            "WilfDensityGap.wilfGap_pos",
-            "WilfDensityGap.wilf_of_multiplicity_eq_embeddingDim",
-            "WilfDensityGap.two_mul_leftCount_eq_conductor_of_embeddingDim_eq_two",
-            "WilfDensityGap.wilf_of_conductor_ge_quadratic_threshold"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "graph",
-            "group",
-            "hall",
-            "ring"
-          ],
-          "matched_repos": [
-            "covering-spectral-gap-dichotomy",
-            "geometric-markov-modulo-fixed-points-v2",
-            "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse",
-            "three-gap-renyi-spectrum-v2",
-            "d4-ym-reflection-positivity-static-quark-potential-and-mass-gap",
-            "erdos-222-two-squares-gap-barriers"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
         }
       ]
     },
