@@ -1,0 +1,37 @@
+{
+  "id": "mo-120273",
+  "title": "Formal criterion of flatness",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/120273",
+  "module": "OMAStatements.S_mo_120273",
+  "file": "statements/mo-120273.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-120273.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field, $S$ and $R$ be local $k$-algebras with residue field $k$ and $\\phi:S\\to R$ be a local homomorphism. Then $\\phi$ induces (obviously) a natural transformation of \"functors of points\" $\\phi^*:h_R \\to h_S$ (where $h_A(B) = Hom(A, B)$). Let $Art_k$ be the category of local artinian $k$-algebras with residue field $k$ and let $F$, $G$ be the restrictions of $h_R$, resp. $h_S$ to $Art_k$. \n\nThere are well-known criteria of (formal) smoothness/etaleness of $\\phi$ in terms of the induced transformation $\\phi^* : F\\to G$. There is also an infinitesimal criterion of flatness, but that is different in spirit.\n\n Question. Is there a criterion on $\\phi^*:F\\to G$ which ensures that $\\phi$ is flat?\n\nYou can assume that $\\phi$ is finite and that $S$ and $R$ are completions of finitely generated $k$-algebras.",
+  "lean": "theorem main :\n    ∀ {k : Type u} [Field k] {S R : Type u}\n      [CommRing S] [Algebra k S] [IsNoetherianRing S] [IsLocalRing S]\n      [CommRing R] [Algebra k R] [Algebra S R] [IsScalarTower k S R]\n      [IsLocalRing R] [IsLocalHom (algebraMap S R)] [Module.Finite S R],\n      Function.Surjective ((IsLocalRing.residue S).comp (algebraMap k S)) →\n      Function.Surjective ((IsLocalRing.residue R).comp (algebraMap k R)) →\n      (Module.Flat S R ↔ HasFiniteFlatArtinianFibers (IsScalarTower.toAlgHom k S R))",
+  "solution": {
+    "problem_id": "mo-120273",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252583",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T09:52:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:01:38Z"
+}

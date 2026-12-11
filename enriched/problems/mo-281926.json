@@ -1,0 +1,36 @@
+{
+  "id": "mo-281926",
+  "title": "Fong's Causal Theories: what's to be gained by adding a monoid structure (frobenius monads)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/281926",
+  "module": "OMAStatements.S_mo_281926",
+  "file": "statements/mo-281926.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281926.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Fong's paper Causal Theories: A Categorical Perspective on Bayesian Networks talks about causal theories. He refers to comonoid structure, copying and deleting at the top of page 42. What is added to causal theories when we add monoid structure, and especially if the monoid and comonoid interact as a Frobenius monoid?",
+  "lean": "theorem main :\n    (∀ (C : SymmMonCat.{u}) (X : C.Obj) (F : CommFrobeniusMonoid C X),\n      C.comp (C.rightUnitorInv X)\n        (C.comp (C.tensorHom (C.id X) (frobCup F))\n          (C.comp (C.assocInv X X X)\n            (C.comp (C.tensorHom (frobCap F) (C.id X)) (C.leftUnitor X)))) = C.id X ∧\n      C.comp (C.leftUnitorInv X)\n        (C.comp (C.tensorHom (frobCup F) (C.id X))\n          (C.comp (C.assoc X X X)\n            (C.comp (C.tensorHom (C.id X) (frobCap F)) (C.rightUnitor X)))) = C.id X) ∧\n    (∀ (C : SymmMonCat.{u}) (X Y Z : C.Obj)\n      (FX : CommFrobeniusMonoid C X) (FY : CommFrobeniusMonoid C Y)\n      (FZ : CommFrobeniusMonoid C Z)\n      (f : C.Hom X Y) (g : C.Hom Y Z),\n      frobTranspose FX FX (C.id X) = C.id X ∧\n      frobTranspose FX FZ (C.comp f g) =\n        C.comp (frobTranspose FY FZ g) (frobTranspose FX FY f) ∧\n      frobTranspose FY FX (frobTranspose FX FY f) = f) ∧\n    (∀ (C : SymmMonCat.{u}) (X : C.Obj) (F : CommFrobeniusMonoid C X),\n      IsCausalMul F →\n      C.comp F.eps F.eta = C.id X ∧\n      (IsCausalUnit F →\n        C.comp F.eps F.eta = C.id X ∧ C.comp F.eta F.eps = C.id C.unit)) ∧\n    (∃ F : ∀ X : Type u, CommFrobeniusMonoid relCat.{u} X,\n      (∀ X : Type u, relCat.comp (F X).comul (F X).mul = relCat.id X) ∧\n      (∀ (X Y : Type u) (R : X → Y → Prop) (y : Y) (x : X),\n        frobTranspose (F X) (F Y) R y x ↔ R x y))",
+  "solution": {
+    "problem_id": "mo-281926",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252471",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T09:45:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:00:18Z"
+}

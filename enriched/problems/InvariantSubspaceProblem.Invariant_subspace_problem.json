@@ -1,0 +1,117 @@
+{
+  "id": "InvariantSubspaceProblem.Invariant_subspace_problem",
+  "title": "Invariant Subspace Problem",
+  "source": "Wikipedia",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 47,
+  "fame": 85,
+  "points": 86,
+  "ref": "https://en.wikipedia.org/wiki/Invariant_subspace_problem",
+  "module": "FormalConjectures.Wikipedia.InvariantSubspaceProblem",
+  "file": "FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean",
+  "line": 48,
+  "proofFile": "proofs/InvariantSubspaceProblem.Invariant_subspace_problem.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Show that every bounded linear operator `T : H → H` on a separable Hilbert space `H` of dimension\nat least 2 has a non-trivial closed `T`-invariant subspace: a closed linear subspace `W` of `H`,\nwhich is different from `H` and from `{0}`, such that `T ( W ) ⊂ W`. One needs the assumption that\nthe dimension of `H` is at least 2 because otherwise any subspace would be either `H` or `{0}`.",
+  "lean": "theorem Invariant_subspace_problem [InnerProductSpace ℂ H] [TopologicalSpace.SeparableSpace H]\n    [CompleteSpace H] (hdim : 2 ≤ Module.rank ℂ H) (T : H →L[ℂ] H) :\n    Nonempty (ClosedInvariantSubspace T)",
+  "solution": {
+    "problem_id": "InvariantSubspaceProblem.Invariant_subspace_problem",
+    "handle": "mucoucah",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187775",
+    "points": 86,
+    "contributors": null,
+    "created_at": "2026-12-11T09:42:26.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "InvariantSubspaceProblem.Invariant_subspace_problem.R3.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 43,
+      "statement_preview": "∀ {H : Type} [NormedAddCommGroup H] [NormedSpace ℂ H]\r\n    (T S : H →L[ℂ] H), S ≠ 0 → (∀ x, S (T x) = T (S x)) →\r\n    (¬ Function.Injective S ∨ ¬ DenseRange S) → Nonempty (ClosedInvariantSubspace T)"
+    },
+    {
+      "id": "InvariantSubspaceProblem.Invariant_subspace_problem.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 43,
+      "statement_preview": "∀ (T : ℓ²(ℕ, ℂ) →L[ℂ] ℓ²(ℕ, ℂ)),\r\n    (∀ (S : ℓ²(ℕ, ℂ) →L[ℂ] ℓ²(ℕ, ℂ)), S ≠ 0 → (∀ x, S (T x) = T (S x)) →\r\n      Function.Injective S ∧ DenseRange S) → Nonempty (ClosedInvariantSubspace T)"
+    },
+    {
+      "id": "InvariantSubspaceProblem.Invariant_subspace_problem.R1.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ T : ℓ²(ℕ, ℂ) →L[ℂ] ℓ²(ℕ, ℂ),\n    (∀ z : ℂ, Function.Injective (T - z • ContinuousLinearMap.id ℂ ℓ²(ℕ, ℂ)) ∧\n      DenseRange (T - z • ContinuousLinearMap.id ℂ ℓ²(ℕ, ℂ))) →\n    (∀ p : ℂ[X], p ≠ 0 →\n      Function.Injective (Polynomial.aeva"
+    },
+    {
+      "id": "InvariantSubspaceProblem.Invariant_subspace_problem.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 6,
+      "statement_preview": "∀ T : ℓ²(ℕ, ℂ) →L[ℂ] ℓ²(ℕ, ℂ), ‖T‖ = 1 →\n    (∀ p : ℂ[X], p ≠ 0 →\n      Function.Injective (Polynomial.aeval T p) ∧ DenseRange (Polynomial.aeval T p)) →\n    ∃ x : ℓ²(ℕ, ℂ), x ≠ 0 ∧\n      (Submodule.span ℂ (Set.range fun n : ℕ => (T ^ n) x))"
+    },
+    {
+      "id": "InvariantSubspaceProblem.Invariant_subspace_problem.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 43,
+      "statement_preview": "∀ T : ℓ²(ℕ, ℂ) →L[ℂ] ℓ²(ℕ, ℂ),\n    ∃ (x : ℓ²(ℕ, ℂ)) (f : ℓ²(ℕ, ℂ) →L[ℂ] ℂ) (d : ℕ), x ≠ 0 ∧ f ≠ 0 ∧\n      ∀ N : ℕ, ∃ c : Fin (d + 1) → ℂ, c ≠ 0 ∧\n        ∀ n < N, ∑ j : Fin (d + 1), c j * f ((T ^ (n + j.val)) x) = 0"
+    },
+    {
+      "id": "InvariantSubspaceProblem.Invariant_subspace_problem.R2.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 43,
+      "statement_preview": "∀ (m : ℕ → ℂ) (d : ℕ),\n    (∀ N : ℕ, ∃ c : Fin (d + 1) → ℂ, c ≠ 0 ∧\n       ∀ n < N, ∑ j : Fin (d + 1), c j * m (n + j.val) = 0) →\n    ∃ c : Fin (d + 1) → ℂ, c ≠ 0 ∧\n      ∀ n : ℕ, ∑ j : Fin (d + 1), c j * m (n + j.val) = 0"
+    },
+    {
+      "id": "InvariantSubspaceProblem.Invariant_subspace_problem.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "(∀ T : ℓ²(ℕ, ℂ) →L[ℂ] ℓ²(ℕ, ℂ), ‖T‖ = 1 →\n    (∀ z : ℂ, Function.Injective (T - z • ContinuousLinearMap.id ℂ ℓ²(ℕ, ℂ)) ∧\n      DenseRange (T - z • ContinuousLinearMap.id ℂ ℓ²(ℕ, ℂ))) →\n    Nonempty (InvariantSubspaceProblem.ClosedInvariantS"
+    },
+    {
+      "id": "InvariantSubspaceProblem.Invariant_subspace_problem.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ T : ℓ²(ℕ, ℂ) →L[ℂ] ℓ²(ℕ, ℂ), ‖T‖ = 1 →\n    (∀ z : ℂ, Function.Injective (T - z • ContinuousLinearMap.id ℂ ℓ²(ℕ, ℂ)) ∧\n      DenseRange (T - z • ContinuousLinearMap.id ℂ ℓ²(ℕ, ℂ))) →\n    Nonempty (InvariantSubspaceProblem.ClosedInvariantSu"
+    },
+    {
+      "id": "InvariantSubspaceProblem.Invariant_subspace_problem.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 24,
+      "statement_preview": "∀ (T : ℓ²(ℕ, ℂ) →L[ℂ] ℓ²(ℕ, ℂ)) (z : ℂ),\n    (¬ Function.Injective (T - z • ContinuousLinearMap.id ℂ ℓ²(ℕ, ℂ)) ∨\n      ¬ DenseRange (T - z • ContinuousLinearMap.id ℂ ℓ²(ℕ, ℂ))) →\n    Nonempty (InvariantSubspaceProblem.ClosedInvariantSubspac"
+    },
+    {
+      "id": "InvariantSubspaceProblem.Invariant_subspace_problem.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 24,
+      "statement_preview": "∀ T : ℓ²(ℕ, ℂ) →L[ℂ] ℓ²(ℕ, ℂ),\n    (∀ z : ℂ, Function.Injective (T - z • ContinuousLinearMap.id ℂ ℓ²(ℕ, ℂ)) ∧\n      DenseRange (T - z • ContinuousLinearMap.id ℂ ℓ²(ℕ, ℂ))) →\n    Nonempty (InvariantSubspaceProblem.ClosedInvariantSubspace T)"
+    }
+  ],
+  "enriched_utc": "2026-12-11T10:01:24Z"
+}

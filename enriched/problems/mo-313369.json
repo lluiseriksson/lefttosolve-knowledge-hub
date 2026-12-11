@@ -1,0 +1,36 @@
+{
+  "id": "mo-313369",
+  "title": "Does Leray Spectral sequence degenerates at $E_2$ over product of curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/313369",
+  "module": "OMAStatements.S_mo_313369",
+  "file": "statements/mo-313369.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-313369.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a smooth, projective curve (can assume to be rational) and $X:=C \\times C$. Denote by $p:X \\to C$ one of the two natural projections. Let $E$ be a vector bundle on $X$. Is it true that,\n\n$$H^1(E)=H^1(p_*E) \\oplus H^0(R^1p_*E)?$$\n\ni.e., the corresponding Leray spectral sequence degrenerates at $E_2$?",
+  "lean": "theorem main :\n    (∀ (k : Type) [Field k] (B : CechBicomplex k),\n      Nonempty (B.H0Tot ≃ₗ[k] B.E2_00) ∧\n      Nonempty (B.H2Tot ≃ₗ[k] B.E2_11) ∧\n      (∃ (ι : B.E2_10 →ₗ[k] B.H1Tot) (π : B.H1Tot →ₗ[k] B.E2_01),\n        Function.Injective ι ∧ Function.Surjective π ∧\n        LinearMap.range ι = LinearMap.ker π) ∧\n      Nonempty (B.H1Tot ≃ₗ[k] B.E2_10 × B.E2_01)) ∧\n    (∀ (k : Type) [Field k],\n      (let E := lineBundleP1xP1 k (-2) 0\n       Nonempty (E.E2_10 ≃ₗ[k] k) ∧ Subsingleton E.E2_01 ∧ Nonempty (E.H1Tot ≃ₗ[k] k)) ∧\n      (let E := lineBundleP1xP1 k 0 (-2)\n       Subsingleton E.E2_10 ∧ Nonempty (E.E2_01 ≃ₗ[k] k) ∧ Nonempty (E.H1Tot ≃ₗ[k] k)) ∧\n      (let E := lineBundleP1xP1 k (-2) (-2)\n       Subsingleton E.H1Tot ∧ Nonempty (E.E2_11 ≃ₗ[k] k) ∧ Nonempty (E.H2Tot ≃ₗ[k] k)) ∧\n      (let E := CechBicomplex.directSum (lineBundleP1xP1 k (-2) 0) (lineBundleP1xP1 k 0 (-2))\n       Nonempty (E.E2_10 ≃ₗ[k] k) ∧ Nonempty (E.E2_01 ≃ₗ[k] k) ∧\n       Nonempty (E.H1Tot ≃ₗ[k] k × k)))",
+  "solution": {
+    "problem_id": "mo-313369",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252496",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T09:45:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:00:22Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-292959",
+  "title": "Dimension of a fiber of a local homomorphism",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/292959",
+  "module": "OMAStatements.S_mo_292959",
+  "file": "statements/mo-292959.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-292959.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\varphi:(R,m) \\to (S,n)$ be a local homomorphism between local noetherian rings.\n\nRecall that the fiber of $\\varphi$ is by definition the ring $F(\\varphi) = S/mS$.\n\nIf $\\varphi$ is flat, it is well known that the Krull dimension of $F(\\varphi)$ satisfies \n$ \\dim F(\\varphi) = \\dim S - \\dim R$.\n\nOf course, if $\\varphi$ is not flat, this fails. In my case, all I know about $\\varphi$ is that it is of finite flat dimension.\n\nI wonder if there is still a formula for $ \\dim F(\\varphi) $ in terms of $\\dim S$, $\\dim R$ and some other homological invariants related to $R,S, \\varphi$?\n\nEdit: As Neil Epstein explained in the comment, there is an inequality\n\n$ \\dim R + \\dim F(\\varphi) \\le \\dim S$. Thus, the question is equivalent to: can the non-negative number $ \\dim S - \\dim R - \\dim F(\\varphi) $, which we know to be $0$ if $\\varphi$ is flat, be written in terms of some other invariants?\n\nI am also interested in answers in more restrictive sitations, for instance, assuming that $R \\to S$ is finite or surjective.",
+  "lean": "theorem main :\n    (∀ {R S : Type*} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S]\n      [IsNoetherianRing R] [IsNoetherianRing S] (φ : R →+* S) [IsLocalHom φ],\n      ringKrullDim S ≤\n        ringKrullDim R + ringKrullDim (S ⧸ Ideal.map φ (IsLocalRing.maximalIdeal R))) ∧\n    (∀ {R S : Type*} [CommRing R] [CommRing S] [IsLocalRing R] [IsLocalRing S]\n      [IsNoetherianRing R] [IsNoetherianRing S] (φ : R →+* S) [IsLocalHom φ],\n      @Module.Flat R S _ _ φ.toModule →\n      ringKrullDim S =\n        ringKrullDim R + ringKrullDim (S ⧸ Ideal.map φ (IsLocalRing.maximalIdeal R))) ∧\n    (∃ (R S : Type) (_ : CommRing R) (_ : CommRing S) (_ : IsLocalRing R) (_ : IsLocalRing S)\n      (_ : IsNoetherianRing R) (_ : IsNoetherianRing S) (φ : R →+* S) (_ : IsLocalHom φ),\n      Function.Surjective φ ∧\n      ringKrullDim S <\n        ringKrullDim R + ringKrullDim (S ⧸ Ideal.map φ (IsLocalRing.maximalIdeal R)))",
+  "solution": {
+    "problem_id": "mo-292959",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252472",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T09:45:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:01:06Z"
+}

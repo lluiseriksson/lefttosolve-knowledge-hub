@@ -1,0 +1,36 @@
+{
+  "id": "mo-325702",
+  "title": "Connection between Provability Logic (GL) and geometry?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/325702",
+  "module": "OMAStatements.S_mo_325702",
+  "file": "statements/mo-325702.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325702.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Provability Logic (aka GL) we have\n\n• The Beth definability theorem and\n\n• De Jong-Sambin Fixed Point Theorem\n\nThe former has a vague similarity to the implicit function theorem in that you can loosely read it as saying that injective (in some sense) functions of sentences define equations with unique well-defined solutions.\n\nThe latter is also about equations having solutions and is vaguely suggestive of the contraction mapping theorem. For example the function $P\\mapsto\\neg\\Box P$ has a fixed point and it has one because the $P$ appears inside a $\\Box$ operation, suggesting $\\Box$ is a bit like a contraction.\n\nIs there a topological or metric space interpretation of these theorems?",
+  "lean": "theorem main :\n    (∀ F : KripkeFrame,\n      ValidOnFrame F lobAxiom ↔ (TransitiveFrame F ∧ ConverselyWellFounded F)) ∧\n    (∀ F : KripkeFrame,\n      ConverselyWellFounded F →\n        (∀ S : Set F.W, S.Nonempty → ∃ m ∈ S, ∀ u, F.R m u → u ∉ S) ∧\n        (¬ ∃ f : ℕ → F.W, ∀ n, F.R (f n) (f (n + 1)))) ∧\n    (∀ (F : KripkeFrame) (T : (F.W → Prop) → (F.W → Prop)),\n      ConverselyWellFounded F → IsModalized F T →\n        ∃ P : F.W → Prop,\n          (∀ w, T P w ↔ P w) ∧\n          ∀ Q : F.W → Prop, (∀ w, T Q w ↔ Q w) → ∀ w, Q w ↔ P w) ∧\n    (∀ F : KripkeFrame,\n      IsModalized F (negBoxOp F) ∧\n      (ValidOnFrame F lobAxiom →\n        ∃ P : F.W → Prop,\n          (∀ w, negBoxOp F P w ↔ P w) ∧\n          (∀ Q : F.W → Prop, (∀ w, negBoxOp F Q w ↔ Q w) → ∀ w, Q w ↔ P w) ∧\n          (∀ w, (∀ u, ¬ F.R w u) → ¬ P w)))",
+  "solution": {
+    "problem_id": "mo-325702",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252474",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T09:45:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:01:09Z"
+}

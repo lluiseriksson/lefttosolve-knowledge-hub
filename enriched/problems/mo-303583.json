@@ -1,0 +1,36 @@
+{
+  "id": "mo-303583",
+  "title": "Lunatic objects in the 2-category of 2-vector spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/303583",
+  "module": "OMAStatements.S_mo_303583",
+  "file": "statements/mo-303583.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303583.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\def\\duevec{2{\\rm Vect}}$See here for the notation.\n\nThe 2-category of 2-vector spaces is extremely rich in structure: I'm interested in studying some of its properties in the following perspective.\n\nFact 1: there is an involution of $\\duevec$ transposing 1-cells and applying transposition entry-wise to 2-cells.\n\nFact 2: there is a semi-tautological embedding ${\\rm Vect}\\hookrightarrow \\duevec$ which is constant on $\\langle 1\\rangle$ on 0-cells, and sends $V$ into the endomorphism of $\\langle 1\\rangle$ determined by the integer $\\dim_KV$.\n\nNow.\n\nLet $\\cal K$ be a 2-category which is monoidal closed, and endowed with an \"involution\" (for the purpose of this discussion, an involution is a functor doing the same job that $(-)^{op}$ does on $\\duevec$ in Fact 1 above). Let's call an object $\\Omega$ of such a monoidal closed 2-category lunatic if it has the following properties:\n\n• the 1-cell $\\phi^* = [ \\phi^{op},\\Omega]$ has a left adjoint for each $\\phi : X\\to Y$; denote $\\phi_! \\dashv \\phi^*$ this adjunction.\n\n• there is a map $X \\to [X^{op},\\Omega]$ which is the unit of a monad structure for the 2-functor $T=[\\,\\_\\,^{op},\\Omega]$\n\n• the multiplication of this monad is obtained …",
+  "lean": "theorem main : ∀ (K : Type) [Field K],\n    (∀ (n m : Nat) (φ : OneCell n m), op1 (op1 φ) = φ) ∧\n    (∀ (n m p : Nat) (ψ : OneCell m p) (φ : OneCell n m),\n      op1 (comp1 ψ φ) = comp1 (op1 φ) (op1 ψ)) ∧\n    (∀ (n m : Nat) (φ ψ : OneCell n m) (α : TwoCell K φ ψ), op2 (op2 α) = α) ∧\n    (∀ (a b c : Nat),\n      (∀ φ : OneCell (a * b) c, uncurry1 (curry1 φ) = φ) ∧\n      (∀ ψ : OneCell a (b * c), curry1 (uncurry1 ψ) = ψ) ∧\n      (∀ (φ : OneCell (a * b) c), curry2 (vid (K := K) φ) = vid (curry1 φ)) ∧\n      (∀ (φ₁ φ₂ φ₃ : OneCell (a * b) c) (β : TwoCell K φ₂ φ₃) (α : TwoCell K φ₁ φ₂),\n        curry2 (vcomp β α) = vcomp (curry2 β) (curry2 α)) ∧\n      (∀ (φ₁ φ₂ : OneCell (a * b) c) (α : TwoCell K φ₁ φ₂),\n        ∀ (y : Fin c) (ab : Fin (a * b))\n          (u : Fin (uncurry1 (curry1 φ₂) y ab)) (v : Fin (uncurry1 (curry1 φ₁) y ab)),\n          ∃ (u' : Fin (φ₂ y ab)) (v' : Fin (φ₁ y ab)),\n            u'.val = u.val ∧ v'.val = v.val ∧\n            uncurry2 (curry2 α) y ab u v = α y ab u' v')) ∧\n    (∀ (n m Ω : Nat) (φ : OneCell n m),\n      ∃ φ_shriek : OneCell (m * Ω) (n * Ω), Nonempty (TwoAdj K φ_shriek (phiStar φ Ω))) ∧\n    (vectEmbed1 1 = id1 vectEmbedObj) ∧\n    (IsLunaticObj K vectEmbedObj) ∧\n    (∀ Ω : Nat, IsLunaticObj K Ω ↔ Ω = 0 ∨ Ω = vectEmbedObj) ∧\n    (∀ Ω : Nat, Ω ≠ 0 → IsLunaticObj K Ω → Ω = vectEmbedObj)",
+  "solution": {
+    "problem_id": "mo-303583",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252491",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T09:45:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:01:20Z"
+}

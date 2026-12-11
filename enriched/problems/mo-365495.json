@@ -1,0 +1,37 @@
+{
+  "id": "mo-365495",
+  "title": "On the ''generalised'' Chebyshev psi function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/365495",
+  "module": "OMAStatements.S_mo_365495",
+  "file": "statements/mo-365495.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365495.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\chi$ be a Dirichlet character mod $q$ and $\\Lambda(n)$ be the von Mangoldt function. Let $c(\\chi)=1$ if $\\chi$ is the principal character, and zero otherwise. Let $\\Theta_\\chi$ be the supremum of real part of the zeros of the associated $L$-function $L(s, \\chi)$. Define the generalised Chebyshev psi function $\\psi(x, \\chi):=\\sum_{n\\leq x} \\Lambda(n)\\chi(n)$. Are there infinitely many $x \\rightarrow \\infty$ such that $$\\psi(x, \\chi) - c(\\chi)x = \\Omega(x^{\\Theta_{\\chi}-\\varepsilon})$$ for each $\\chi$ mod $q$ and every $\\epsilon>0$ ?",
+  "lean": "theorem main : ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (ε : ℝ), 0 < ε →\n    ∃ c : ℝ, 0 < c ∧ ∃ᶠ x : ℝ in atTop,\n      c * x ^ (theta χ - ε) ≤ ‖psi χ x - principalIndicator χ * (x : ℂ)‖",
+  "solution": {
+    "problem_id": "mo-365495",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/192149",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T09:42:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:01:26Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-509294",
+  "title": "Filtration of a vector bundle on $\\mathbb{P}^2$ using the Beilinson spectral sequence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/509294",
+  "module": "OMAStatements.S_mo_509294",
+  "file": "statements/mo-509294.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-509294.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be a vector bundle on $\\mathbb{P}^2$. We consider the Beilinson spectral sequence $E_1^{p, q}=H^q(\\mathbb{P}^2, E(p)) \\otimes_{k} (\\Omega^1_{\\mathbb{P}^2})^{-p}(-p)$. Then, from the convergence of the spectral sequence, $\\bigoplus_{p=0}^2 E_{\\infty}^{-p, p}$ is the associated graded sheaf of a filtration of $E$.\n\nFrom the spectral sequence formalism, is there a filtration $$0=F^1 \\subseteq F^0 \\subseteq F^{-1} \\subseteq F^{-2}=E$$\nsuch that $E_{\\infty}^{p, -p} \\cong F^p/F^{p+1}$? In particular, $E_{\\infty}^{0, 0} \\cong F^0$?",
+  "lean": "theorem main :\n    -- Parts I–III: General spectral sequence filtration and convergence for any 3-column double complex\n    (∀ (K : DoubleComplex3),\n      -- (1) Decreasing column filtration 0 = F^1 ⊆ F^0 ⊆ F^{-1} ⊆ F^{-2} = H^0(Tot(K))\n      (∀ c, InF1 K c → InF0 K c) ∧\n      (∀ c, InF0 K c → InFm1 K c) ∧\n      (∀ c, InFm1 K c → InFm2 K c) ∧\n      -- (2) Well-definedness (totality, uniqueness, additivity) of d_2 : E_2^{-2, q+1} → E_2^{0, q}\n      (∀ q : Nat,\n        (∀ a : E2_m2 K q, ∃ b : E2_0 K q, D2Graph K q a b) ∧\n        (∀ a b1 b2, D2Graph K q a b1 → D2Graph K q a b2 → b1 = b2) ∧\n        (∀ (x1 x2 x12 : Z2_m2 K q) (y1 y2 y12 : Zv0 K q),\n          x12.1 = (K.obj_m2 (q + 1)).add x1.1 x2.1 →\n          y12.1 = (K.obj_0 q).add y1.1 y2.1 →\n          D2Graph K q (e2_m2Mk K q x1) (e2_0Mk K q y1) →\n          D2Graph K q (e2_m2Mk K q x2) (e2_0Mk K q y2) →\n          D2Graph K q (e2_m2Mk K q x12) (e2_0Mk K q y12))) ∧\n      -- (3) Canonical isomorphism E_∞^{0, 0} ≅ F^0 (so E_∞^{0, 0} ≅ F^0 / F^1 = F^0)\n      (∃ (φ0 : E3_00 K → { c : H0Tot K // InF0 K c }),\n        Function.Bijective φ0 ∧\n        (∀ (x : Zv0 K 0) (u : Z0Tot K),\n          u.1 = ⟨(K.obj_m2 2).zero, (K.obj_m1 1).zero, x.1⟩ →\n          (φ0 (e3_00Mk K x)).1 = h0Mk K u)) ∧\n      -- (4) Canonical surjection E_1^{0, 0} ↠ E_∞^{0, 0} (reflecting H^0(P^2, E) ⊗ O ↠ F^0)\n      (∃ (π0 : E1_00 K → E3_00 K),\n        Function.Surjective π0 ∧ ∀ x : Zv0 K 0, π0 x = e3_00Mk K x) ∧\n      -- (5) Canonical isomorphism F^{-1} / F^0 ≅ E_2^{-1, 1} = E_∞^{-1, 1}\n      (∃ (φm1 : Fm1ModF0 K → E2_m11 K),\n        Function.Bijective φm1 ∧\n        (∀ (u : Z0Fm1 K) (x : Z2_m11 K),\n          x.1 = u.1.1.x_m1 → φm1 (fm1ModF0Mk K u) = e2_m11Mk K x)) ∧\n      -- (6) Canonical isomorphism F^{-2} / F^{-1} = H^0(Tot(K)) / F^{-1} ≅ ker(d_2^{-2, 2}) = E_∞^{-2, 2}\n      (∃ (φm2 : H0ModFm1 K → E3_m22 K),\n        Function.Bijective φm2 ∧\n        (∀ (u : Z0Tot K) (x : Z2_m2 K 1),\n          x.1 = u.1.x_m2 → (φm2 (h0ModFm1Mk K u)).1 = e2_m2Mk K 1 x)) ∧\n      -- (7) Under Beilinson acyclicity H^{-1}(Tot) = 0, d_2^{-2, 1} is injective\n      (IsAcyclicM1 K → ∀ a : E2_m2 K 0, D2Graph K 0 a (e2_0Zero K 0) → a = e2_m2Zero K 0) ∧\n      -- (8) Under Beilinson acyclicity H^1(Tot) = 0, d_2^{-2, 2} is surjective\n      (IsAcyclic1 K → ∀ b : E2_0 K 1, ∃ a : E2_m2 K 1, D2Graph K 1 a b)) ∧\n    -- Part IV: Concrete 3-column double complex with H^{-1} = H^1 = 0, strict 3-step filtration\n    -- 0 = F^1 ⊊ F^0 ⊊ F^{-1} ⊊ F^{-2} = H^0(Tot(K)), and nontrivial d_2^{-2, 1}\n    (∃ (K : DoubleComplex3),\n      IsAcyclicM1 K ∧\n      IsAcyclic1 K ∧\n      (∃ c0 : H0Tot K, InF0 K c0 ∧ ¬ InF1 K c0) ∧\n      (∃ cm1 : H0Tot K, InFm1 K cm1 ∧ ¬ InF0 K cm1) ∧\n      (∃ cm2 : H0Tot K, InFm2 K cm2 ∧ ¬ InFm1 K cm2) ∧\n      (∃ (a : E2_m2 K 0) (b : E2_0 K 0), D2Graph K 0 a b ∧ b ≠ e2_0Zero K 0))",
+  "solution": {
+    "problem_id": "mo-509294",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252451",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T09:42:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:00:42Z"
+}

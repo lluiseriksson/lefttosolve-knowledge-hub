@@ -1,0 +1,37 @@
+{
+  "id": "mo-315529",
+  "title": "Action of infinite symmetric groups on iterated power sets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/315529",
+  "module": "OMAStatements.S_mo_315529",
+  "file": "statements/mo-315529.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-315529.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be an infinite set, and $k \\ge 1$ be a natural number. We work without the axiom of choice.\n\nLet $G_0$ be the full symmetric group on $X$, and let $G_1$ be the\nfull symmetric group on ${\\cal P}(X)$, the power set of $X$. Both\nthese groups act on ${\\cal P}^k(X)$ (the $k$-fold power set $\\mathcal{P}(\\mathcal{P}(\\cdots(X)\\cdots)$ of $X$)\nin a natural way, with $G_0$ a subgroup of $G_1$. So in ${\\cal P}^k(X)$ the orbits of $G_1$ split into orbits of $G_0$. \n\n Is the following true in ZF: for all $k\\ge 1$, for all distinct elements $a\\neq b$ of ${\\cal P}^k(X)$\n that belong to the same $G_1$-orbit, there exists $\\sigma \\in G_1$ such that\n $\\sigma(a)$ and $\\sigma(b)$ belong to distinct $G_0$-orbits?\n\nA positive result would have nice consequences for the model theory of Russell-Ramsey typed set theory, but I'll say nothing about that for the moment!",
+  "lean": "theorem main :\n    ∀ {X : Type u} [Infinite X],\n      Function.Injective (permEmbed X) ∧\n      (∀ (k : ℕ) (a b : IterPow X (k + 1)), SameG0Orbit k a b → SameG1Orbit k a b) ∧\n      (∀ a b : IterPow X 1, SameG1Orbit 0 a b) ∧\n      (∀ a b : IterPow X 1, a ≠ b →\n        ∃ σ : Equiv.Perm (Set X), ¬ SameG0Orbit 0 (actIter X 0 σ a) (actIter X 0 σ b)) ∧\n      (∀ a b : IterPow X 2, a ≠ b →\n        ∃ σ : Equiv.Perm (Set X), ¬ SameG0Orbit 1 (actIter X 1 σ a) (actIter X 1 σ b)) ∧\n      (∀ (k : ℕ) (a b : IterPow X (k + 2)) (p : IterPow X (k + 1)),\n        (∀ g : Equiv.Perm X, actIter X k (permEmbed X g) p = p) →\n        p ∈ a → p ∉ b → ¬ SameG0Orbit (k + 1) a b) ∧\n      (∀ (k : ℕ), ∃ f : ℕ → IterPow X (k + 1),\n        ∀ m₁ m₂ : ℕ, m₁ ≠ m₂ → ¬ SameG0Orbit k (f m₁) (f m₂))",
+  "solution": {
+    "problem_id": "mo-315529",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252468",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T09:45:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:00:37Z"
+}

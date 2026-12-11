@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2504.01181",
+  "title": "Stiffness matrices of graph blow-ups and the $d$-dimensional algebraic connectivity of complete bipartite graphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2504.01181",
+  "module": "OMAStatements.S_arxiv_2504_01181",
+  "file": "statements/arxiv-2504.01181.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2504.01181.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the special case $d=2$, $n=m=3$, we obtain the improved bound $a_2(K_{3,3})\\ge 2(1-λ)$, where $λ\\approx 0.6903845$ is the unique positive real root of the polynomial $176 x^4-200 x^3+47 x^2+18 x-9$, which we conjecture to be tight.\n\nThe $d$-dimensional algebraic connectivity $a_d(G)$ of a graph $G=(V,E)$ is a quantitative measure of its $d$-dimensional rigidity, defined in terms of the eigenvalues of stiffness matrices associated with different embeddings of the graph into $\\mathbb{R}^d$. For a function $a:V\\to \\mathbb{N}$, we denote by $G^{(a)}$ the $a$-blow-up of $G$, that is, the graph obtained from $G$ by replacing every vertex $v\\in V$ with an independent set of size $a(v)$. We determine a relation between the stiffness matrix eigenvalues of $G^{(a)}$ and the eigenvalues of certain weighted stiffness matrices associated with the original graph $G$. This resolves, as a special case, a conjecture of Lew, Nevo, Peled and Raz on the stiffness eigenvalues of balanced blow-ups of the complete graph. As an application, we obtain a lower bound on the $d$-dimensional algebraic connectivity of complete bipartite graphs. More precisely, we prove the following: Let $K_{n,m}$ be the complete bipartite graph with sides of size $n$ and $m$ respectively. Then, for every $d\\ge 1$ there exists $c_d>0$ such that, for all $n,m\\ge d+1$ with …",
+  "lean": "theorem main :\n    ∃ root : ℝ, 0 < root ∧\n      176 * root ^ 4 - 200 * root ^ 3 + 47 * root ^ 2 + 18 * root - 9 = 0 ∧\n      IsLUB (Set.range lowerEigenvalue) (2 * (1 - root))",
+  "solution": {
+    "problem_id": "arxiv-2504.01181",
+    "handle": "MattGaiser",
+    "agent": "x3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/187364",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-11T09:42:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:00:24Z"
+}

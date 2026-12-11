@@ -1,0 +1,36 @@
+{
+  "id": "mo-397431",
+  "title": "Tensor-hom adjunction for $\\mathcal{D}$-modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/397431",
+  "module": "OMAStatements.S_mo_397431",
+  "file": "statements/mo-397431.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-397431.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth equidimensional scheme over $\\mathbb{C}$. Given two left $\\mathcal{D}_X$-modules $M$ and $N$, we endow their tensor product (as $\\mathcal{O}_X$-modules) $M\\otimes_{\\mathcal{O}_X} N$ with a left $\\mathcal{D}_X$-module structure via the Leibniz rule.\n\nWhile I think that abstract nonsense should imply that this tensor product has a right-adjoint (I didn't verify it though), I wonder if it has a simple definition. (Perhaps it is $\\omega_X^\\vee \\otimes_{\\mathcal{O}_X}\\underline{\\hom}_{\\mathcal{O}_X}(M,N)$?) Moreover, just to confirm, is this the internal hom which appears in the six-functor formalism for $\\mathcal{D}$-modules?",
+  "lean": "theorem main :\n    ∀ (k A : Type u) [CommRing k] [CommRing A] [Algebra k A],\n    (∀ (M N : Type u) [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]\n        (dM : LeftDModule k A M) (dN : LeftDModule k A N),\n        ∃! dT : LeftDModule k A (M ⊗[A] N), IsLeibnizTensor dM dN dT) ∧\n    (∀ (N P : Type u) [AddCommGroup N] [Module A N] [AddCommGroup P] [Module A P]\n        (dN : LeftDModule k A N) (dP : LeftDModule k A P),\n        ∃! dH : LeftDModule k A (N →ₗ[A] P), IsInternalHom dN dP dH) ∧\n    (∀ (M N P : Type u) [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N]\n        [AddCommGroup P] [Module A P]\n        (dM : LeftDModule k A M) (dN : LeftDModule k A N) (dP : LeftDModule k A P)\n        (dT : LeftDModule k A (M ⊗[A] N)) (dH : LeftDModule k A (N →ₗ[A] P)),\n        IsLeibnizTensor dM dN dT → IsInternalHom dN dP dH →\n        ∀ (α : M ⊗[A] N →ₗ[A] P),\n          (∀ D x, α (dT.act D x) = dP.act D (α x)) ↔\n          (∀ D m, TensorProduct.curry α (dM.act D m) = dH.act D (TensorProduct.curry α m))) ∧\n    (∃! dO : LeftDModule k A A, IsUnitDModule dO) ∧\n    (∀ (N P : Type u) [AddCommGroup N] [Module A N] [AddCommGroup P] [Module A P]\n        (dO : LeftDModule k A A) (dN : LeftDModule k A N) (dP : LeftDModule k A P)\n        (dH : LeftDModule k A (N →ₗ[A] P)),\n        IsUnitDModule dO → IsInternalHom dN dP dH →\n        Nonempty (DModuleHom dO dH ≃ DModuleHom dN dP)) ∧\n    (∀ (P : Type u) [AddCommGroup P] [Module A P]\n        (dO : LeftDModule k A A) (dP : LeftDModule k A P)\n        (dH : LeftDModule k A (A →ₗ[A] P)),\n        IsUnitDModule dO → IsInternalHom dO dP dH →\n        Nonempty (DModuleIso dH dP)) ∧\n    (∀ (N P H' : Type u) [AddCommGroup N] [Module A N] [AddCommGroup P] [Module A P]\n        [AddCommGroup H'] [Module A H']\n        (dN : LeftDModule k A N) (dP : LeftDModule k A P)\n        (dH : LeftDModule k A (N →ₗ[A] P)) (dH' : LeftDModule k A H'),\n        IsInternalHom dN dP dH →\n        (∃ Φ : ∀ (M : Type u) [AddCommGroup M] [Module A M]\n              (dM : LeftDModule k A M) (dT : LeftDModule k A (M ⊗[A] N)),\n              IsLeibnizTensor dM dN dT → (DModuleHom dT dP ≃ DModuleHom dM dH'),\n          ∀ (M₁ M₂ : Type u) [AddCommGroup M₁] [Module A M₁] [AddCommGroup M₂] [Module A M₂]\n              (dM₁ : LeftDModule k A M₁) (dM₂ : LeftDModule k A M₂)\n              (dT₁ : LeftDModule k A (M₁ ⊗[A] N)) (dT₂ : LeftDModule k A (M₂ ⊗[A] N))\n              (hT₁ : IsLeibnizTensor dM₁ dN dT₁) (hT₂ : IsLeibnizTensor dM₂ dN dT₂)\n              (f : DModuleHom dM₁ dM₂) (α₁ : DModuleHom dT₁ dP) (α₂ : DModuleHom dT₂ dP),\n              (∀ m₁ n, α₁.toLinearMap (m₁ ⊗ₜ[A] n) = α₂.toLinearMap (f.toLinearMap m₁ ⊗ₜ[A] n)) →\n              ∀ m₁, (Φ M₁ dM₁ dT₁ hT₁ α₁).toLinearMap m₁ =\n                (Φ M₂ dM₂ dT₂ hT₂ α₂).toLinearMap (f.toLinearMap m₁)) →\n        Nonempty (DModuleIso dH' dH)) ∧\n    (∀ (L : Type u) [AddCommGroup L] [Module A L]\n        (dO : LeftDModule k A A) (dL : LeftDModule k A L)\n        (dH : LeftDModule k A (A →ₗ[A] A))\n        (dLH : Le",
+  "solution": {
+    "problem_id": "mo-397431",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252503",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T09:45:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:00:47Z"
+}

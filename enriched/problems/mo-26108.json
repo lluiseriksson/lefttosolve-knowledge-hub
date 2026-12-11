@@ -1,0 +1,37 @@
+{
+  "id": "mo-26108",
+  "title": "Ring objects in the category of cocommutative coalgebras (aka Hopf rings).",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/26108",
+  "module": "OMAStatements.S_mo_26108",
+  "file": "statements/mo-26108.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-26108.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have recently been doing some calculations in topology which are naturally expressed in terms commutative ring objects in the category of cocommutative coalgebras. These have been studied for quite a while - initially by Milgram and Ravenel-Wilson since they arise in studying homology of ring spectra - and go by the name \"Hopf rings\" (for better or worse).\n\nI'd like to make the calculations more \"meaningful\" if possible so my question is: how much of commutative algebra has been reproduced for ring objects in categories other than vector spaces sets? For some suitably nice categories C, hopefully including cocommutative coalgebras, do ring objects in C have analogues of ideals/modules, dimension, Spec, localization,...? I realize this is open-ended, but if there is existing work along any of these lines it would be nice to look and see if the ring objects I am considering fit in with and are illuminated by such a framework. Since (an interesting subset of) cocommutative Hopf algebras are given by group objects in the category of cocommutative coalgebras, one would suspect that this category's ring objects are also particularly nice but I am not aware of any such general …",
+  "lean": "theorem main :\n    (∀ (C : CartCat.{0}) (X : C.Obj) (R : CommRingObj C X),\n      (C.comp R.mul (C.pair (C.comp R.zero (C.toTerm X)) (C.id X)) =\n        C.comp R.zero (C.toTerm X)) ∧\n      (C.comp R.neg R.neg = C.id X) ∧\n      HopfRingDistrib R) ∧\n    (∀ (C : CartCat.{0}) (X : C.Obj),\n      ∃ (toNat : CommRingObj C X → NatCommRing C X)\n        (ofNat : NatCommRing C X → CommRingObj C X),\n        (∀ R, ofNat (toNat R) = R) ∧\n        (∀ N, toNat (ofNat N) = N)) ∧\n    (∀ (C : CartCat.{0}) (X : C.Obj) (R : CommRingObj C X),\n      ∃ M : ModuleObj R X, M.smul = R.mul) ∧\n    (∀ (C : CartCat.{0}) (X Y : C.Obj) (R : CommRingObj C X) (S : CommRingObj C Y)\n      (φ : RingObjHom R S) (E : Equalizer C φ.toHom (C.comp S.zero (C.toTerm X))),\n      Nonempty (IdealObj R E.obj E.inc)) ∧\n    (∀ (C : CartCat.{0}) (X : C.Obj) (R : CommRingObj C X)\n      (U : ∀ {T : C.Obj}, C.Hom T X → Prop)\n      (L₁ L₂ : Localization R U),\n      ∃ (f : RingObjHom L₁.target L₂.target) (g : RingObjHom L₂.target L₁.target),\n        C.comp g.toHom f.toHom = C.id L₁.targetObj ∧\n        C.comp f.toHom g.toHom = C.id L₂.targetObj) ∧\n    (Nonempty (CommRingObj typeCartCat Int))",
+  "solution": {
+    "problem_id": "mo-26108",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252469",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T09:45:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:01:15Z"
+}

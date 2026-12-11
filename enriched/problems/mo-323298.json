@@ -1,0 +1,37 @@
+{
+  "id": "mo-323298",
+  "title": "Requirement for weak pullback to be a Lie groupoid (Moerdijk)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/323298",
+  "module": "OMAStatements.S_mo_323298",
+  "file": "statements/mo-323298.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323298.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\phi:\\mathcal{G}\\rightarrow \\mathcal{K}$ and $\\psi:\\mathcal{H}\\rightarrow \\mathcal{K}$ be morphisms of Lie groupoids.\n\nWe define weak pullback/2-fibre product corresponding to $\\phi:\\mathcal{G}\\rightarrow \\mathcal{K}$ and $\\psi:\\mathcal{H}\\rightarrow \\mathcal{K}$ to be a groupoid $\\mathcal{G}\\times_{\\mathcal{K}}\\mathcal{H}$ whose object set is \n$$(\\mathcal{G}\\times_{\\mathcal{K}}\\mathcal{H})_0=\\{(a,\\alpha,b)| a\\in \\mathcal{G}_0, b\\in \\mathcal{H}_0,\\alpha:\\phi(a)\\rightarrow \\psi(b) \\in \\mathcal{K}_1\\}.$$\nGiven $(a,\\alpha,b ),(a',\\alpha',b')\\in (\\mathcal{G}\\times_{\\mathcal{K}}\\mathcal{H})_0$ we declare \n$$\\text{Mor}((a,\\alpha,b),(a',\\alpha,b'))=\\{u:a\\rightarrow a'\\in \\mathcal{G}_1, v:b\\rightarrow b'\\in \\mathcal{H}_1| \\alpha'\\circ \\phi(u)=\\psi(v)\\circ \\alpha\\}.$$\n\nWe then see that $$(\\mathcal{G}\\times_{\\mathcal{K}}\\mathcal{H})_0= \\mathcal{G}_0\\times_{\\phi,\\mathcal{K}_0,s}\\mathcal{K}_1\\times_{t\\circ pr_2,\\mathcal{K}_0,\\psi}\\mathcal{H}_0$$\n\n$$(\\mathcal{G}\\times_{\\mathcal{K}}\\mathcal{H})_1=\\mathcal{G}_1\\times_{t\\circ \\phi,\\mathcal{K}_0,s}\\mathcal{K}_1\\times_{t,\\mathcal{K}_0,s\\circ \\psi}\\mathcal{H}_1.$$\nSource, target maps are given by \n$$s(u,\\gamma,v)=(s(u),\\gamma\\circ …",
+  "lean": "theorem main :\n    (∀ (C : SubmersionCategory.{u}) (G H K : LieGroupoid C)\n       (φ : LieGroupoidMorphism G K) (ψ : LieGroupoidMorphism H K),\n       let pbGK := C.pb φ.mapObj K.src K.src_subm\n       let pbG1K := C.pb (C.comp K.tgt φ.mapMor) K.src K.src_subm\n       C.IsSubmersion (C.comp K.tgt pbGK.snd) →\n       ∃ (W : LieGroupoid C)\n         (objGK : C.Hom W.obj pbGK.apex) (objH : C.Hom W.obj H.obj)\n         (morGK : C.Hom W.mor pbG1K.apex) (morH : C.Hom W.mor H.mor),\n         IsPullback C.Obj C.Hom C.comp objGK objH (C.comp K.tgt pbGK.snd) ψ.mapObj ∧\n         IsPullback C.Obj C.Hom C.comp morGK morH\n           (C.comp K.tgt pbG1K.snd) (C.comp K.src ψ.mapMor) ∧\n         C.comp (C.comp pbGK.fst objGK) W.src = C.comp G.src (C.comp pbG1K.fst morGK) ∧\n         (∃ h : C.Hom W.mor (C.pb K.src K.tgt K.tgt_subm).apex,\n           C.comp (C.pb K.src K.tgt K.tgt_subm).fst h = C.comp pbG1K.snd morGK ∧\n           C.comp (C.pb K.src K.tgt K.tgt_subm).snd h =\n             C.comp φ.mapMor (C.comp pbG1K.fst morGK) ∧\n           C.comp (C.comp pbGK.snd objGK) W.src = C.comp K.mul h) ∧\n         C.comp objH W.src = C.comp H.src morH ∧\n         C.comp (C.comp pbGK.fst objGK) W.tgt = C.comp G.tgt (C.comp pbG1K.fst morGK) ∧\n         (∃ h : C.Hom W.mor (C.pb K.src K.tgt K.tgt_subm).apex,\n           C.comp (C.pb K.src K.tgt K.tgt_subm).fst h = C.comp ψ.mapMor morH ∧\n           C.comp (C.pb K.src K.tgt K.tgt_subm).snd h = C.comp pbG1K.snd morGK ∧\n           C.comp (C.comp pbGK.snd objGK) W.tgt = C.comp K.mul h) ∧\n         C.comp objH W.tgt = C.comp H.tgt morH ∧\n         C.IsSubmersion W.src ∧\n         C.IsSubmersion W.tgt) ∧\n    (∃ (C : SubmersionCategory.{1}) (G H K : LieGroupoid C)\n       (φ : LieGroupoidMorphism G K) (ψ : LieGroupoidMorphism H K),\n       C.IsSubmersion (C.comp K.tgt (C.pb φ.mapObj K.src K.src_subm).snd) ∧\n       ¬ C.IsSubmersion φ.mapObj ∧\n       ¬ C.IsSubmersion φ.mapMor ∧\n       ¬ C.IsSubmersion ψ.mapObj ∧\n       ¬ C.IsSubmersion ψ.mapMor)",
+  "solution": {
+    "problem_id": "mo-323298",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252494",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T09:45:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:00:20Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-287155",
+  "title": "Linear logic with storage preserving positives",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/287155",
+  "module": "OMAStatements.S_mo_287155",
+  "file": "statements/mo-287155.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-287155.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand\\!{\\mathord!}$Has anyone studied a version of linear logic in which the storage modality $\\!$ preserves the positive connectives and quantifiers $\\otimes$, $\\oplus$, $\\exists$? That is, such that we have $\\!(A\\otimes B) = \\!A \\otimes \\!B$ and $\\!(A\\oplus B) = \\!A \\oplus \\!B$ and $\\!\\exists x. A = \\exists x.\\!A$. It seems that there ought to be a reasonable sequent calculus for such a theory, e.g. using a \"modal context zone\" as in Girard's LU or Pfenning's LV enhanced with left rules that allow introducing $\\otimes$, $\\oplus$, $\\exists$ in the modal zone.",
+  "lean": "theorem main :\n    (∀ A B : Formula,\n      (Prov true [] [.bang (.tensor A B)] (.tensor (.bang A) (.bang B)) ∧\n        Prov true [] [.tensor (.bang A) (.bang B)] (.bang (.tensor A B))) ∧\n      (Prov true [] [.bang (.oplus A B)] (.oplus (.bang A) (.bang B)) ∧\n        Prov true [] [.oplus (.bang A) (.bang B)] (.bang (.oplus A B))) ∧\n      (Prov true [] [.bang (.ex A)] (.ex (.bang A)) ∧\n        Prov true [] [.ex (.bang A)] (.bang (.ex A))) ∧\n      (Prov true [] [.bang .one] .one ∧ Prov true [] [.one] (.bang .one)) ∧\n      (Prov true [] [.bang .zero] .zero ∧ Prov true [] [.zero] (.bang .zero)) ∧\n      (Prov true [] [.bang A] A ∧\n        Prov true [] [.bang A] (.bang (.bang A)) ∧\n        Prov true [] [.bang A] (.tensor (.bang A) (.bang A)) ∧\n        Prov true [] [.bang A] .one) ∧\n      (Prov true [] [.bang (.with_ A B)] (.tensor (.bang A) (.bang B)) ∧\n        Prov true [] [.tensor (.bang A) (.bang B)] (.bang (.with_ A B)))) ∧\n    (¬ Prov true [] [] .zero ∧\n      ¬ Prov true [] [.atom 0 0] .one ∧\n      ¬ Prov true [] [.atom 0 0] (.tensor (.atom 0 0) (.atom 0 0)) ∧\n      ¬ Prov true [] [.atom 0 0] (.bang (.atom 0 0))) ∧\n    (Prov true [] [.bang (.lolli .one (.tensor (.atom 0 0) (.atom 1 0)))] (.atom 0 0) ∧\n      ¬ Prov false [] [.bang (.lolli .one (.tensor (.atom 0 0) (.atom 1 0)))] (.atom 0 0))",
+  "solution": {
+    "problem_id": "mo-287155",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252473",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T09:45:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:01:08Z"
+}

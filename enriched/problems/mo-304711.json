@@ -1,0 +1,36 @@
+{
+  "id": "mo-304711",
+  "title": "Multiset or Bag monad on Finite-Dimensional Hilbert Spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/304711",
+  "module": "OMAStatements.S_mo_304711",
+  "file": "statements/mo-304711.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304711.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Edit: I will be happy if someone can get me the Bag monad on a 2-category of groupoids, regardless of any reference to Hilbert Spaces. (It's a fire sale!!)\n\nI am trying to create the quantum commutative monoid monad (aka Bag, multiset monad). On the one hand, quantum containers are interesting for quantum computing. I have my own reasons for looking for this and they are based in theoretical physics. To this end, I would like to define a 2-category which has the following properties:\n\n• It's objects are groupoids\n\n• To place it in the realm of the quantum, I am wondering if it's objects can be finite dimensional Hilbert spaces, with unitary transformations as morphisms, making each object a groupoid. If you have an idea similar to this, that actually works, it would be most appreciated.\n\n• Since I would like the objects to be something like Hilbert spaces, I would then constrain the morphisms to be maps between Hilbert spaces. I am afraid I do not know how to constrain the morphisms. If that leaves this question unanswerable, then so be it. If you can see how to constrain the morphisms, to achieve the goal of supporting the proposed monad, please answer.\n\n• It admits a polynomial …",
+  "lean": "theorem main :\n    IsTwoCatGpd.{u} ∧\n    (∃ T : TwoEndoFunctorGpd.{u},\n      T.onObj = bagGrpd.{u} ∧ Nonempty (PseudoMonadOnGpd T)) ∧\n    (∀ x y : (bagGrpd termGrpd.{u}).Obj,\n      Nonempty (Bij ((bagGrpd termGrpd.{u}).Hom x y) (Bij (Fin x.size) (Fin y.size)))) ∧\n    (∀ G : Grpd.{u},\n      ∃ (empty : (bagGrpd G).Obj)\n        (union : GrpdFunctor (prodGrpd (bagGrpd G) (bagGrpd G)) (bagGrpd G))\n        (swap : GrpdNatIso union (GrpdFunctor.comp (swapProdGrpd (bagGrpd G)) union)),\n        empty.size = 0 ∧\n        (∀ x y : (bagGrpd G).Obj, (union.obj (x, y)).size = x.size + y.size) ∧\n        (∀ x y : (bagGrpd G).Obj,\n          (bagGrpd G).comp (swap.app (x, y)) (swap.app (y, x)) =\n            (bagGrpd G).id (union.obj (x, y))))",
+  "solution": {
+    "problem_id": "mo-304711",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252497",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T09:45:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:00:30Z"
+}

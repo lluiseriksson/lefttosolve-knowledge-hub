@@ -1,0 +1,36 @@
+{
+  "id": "mo-473464",
+  "title": "Is the class of strongly Kripke complete normal modal logics closed under sums?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/473464",
+  "module": "OMAStatements.S_mo_473464",
+  "file": "statements/mo-473464.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-473464.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given an arbitrary set of normal modal logics $\\mathcal{L}$, one can define their sum $\\bigoplus \\mathcal{L}$ (or $\\bigoplus_{L \\in \\mathcal{L}} L$ if you prefer) to be the least normal modal logic containing their union $\\bigcup_{L \\in \\mathcal{L}} L$.\n\nA logic $L$ is strongly Kripke complete if whenever a set of formulas $\\Gamma$ (over the full unimodal language, i.e. with infinitely many atomic propositions) is $L$-consistent then $\\Gamma$ is satisfiable in a single point in a model on a frame of $L$.\n\nNow I was wondering whether it is known whether the set of strongly Kripke complete (normal modal) logics is closed under taking these $\\bigoplus$ sums.\n\nI was wondering since I'd like to know whether the strongly Kripke complete logics form a complete lattice. They are not closed under arbitrary intersections (but are under finite ones). If they would be closed under $\\bigoplus$, like for example the canonical logics are, then they would still form a complete lattice.",
+  "lean": "theorem main :\n    (∀ ℒ : Set (Set Formula),\n      ((∀ L ∈ ℒ, IsNormalModalLogic L) → IsNormalModalLogic (⋂₀ ℒ)) ∧\n      IsNormalModalLogic (logicSum ℒ) ∧\n      (∀ L ∈ ℒ, L ⊆ logicSum ℒ) ∧\n      (∀ K : Set Formula, IsNormalModalLogic K → (∀ L ∈ ℒ, L ⊆ K) → logicSum ℒ ⊆ K)) ∧\n    (∀ F : KripkeFrame,\n      IsNormalModalLogic (FrameLogic F) ∧\n      ∀ ℒ : Set (Set Formula), IsFrameOf (logicSum ℒ) F ↔ ∀ L ∈ ℒ, IsFrameOf L F) ∧\n    (∀ (L Γ : Set Formula) (F : KripkeFrame) (V : ℕ → F.W → Prop) (w : F.W),\n      IsNormalModalLogic L → IsFrameOf L F → (∀ φ ∈ Γ, Forces F V w φ) →\n      Consistent L Γ) ∧\n    (StronglyKripkeComplete Set.univ ∧\n      ∀ L₁ L₂ : Set Formula,\n        StronglyKripkeComplete L₁ → StronglyKripkeComplete L₂ →\n        StronglyKripkeComplete (L₁ ∩ L₂)) ∧\n    (∀ C : Set (Set Formula),\n      (∀ L ∈ C, IsNormalModalLogic L) →\n      (∀ S : Set (Set Formula), S ⊆ C → logicSum S ∈ C) →\n      ∀ S : Set (Set Formula), S ⊆ C →\n        (∃ supL ∈ C, (∀ L ∈ S, L ⊆ supL) ∧ (∀ K ∈ C, (∀ L ∈ S, L ⊆ K) → supL ⊆ K)) ∧\n        (∃ infL ∈ C, (∀ L ∈ S, infL ⊆ L) ∧ (∀ K ∈ C, (∀ L ∈ S, K ⊆ L) → K ⊆ infL)))",
+  "solution": {
+    "problem_id": "mo-473464",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252445",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T09:42:32.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:01:22Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-319913",
+  "title": "Criterion for a sheaf $\\mathfrak{S}^{op}\\rightarrow (Set)$ to be representable",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/319913",
+  "module": "OMAStatements.S_mo_319913",
+  "file": "statements/mo-319913.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-319913.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading Differentiable stacks and gerbes by Kai Behrend and Ping Xu.\n\nLet $\\mathfrak{S}$ denote the category of smooth manifolds and smooth maps. Consider Grothendieck topology given by open covers $\\{U_i\\rightarrow X\\}$.\n\nThe result I am trying to understand is the following.\n\n Let $F$ be a sheaf over $\\mathfrak{S}$. Let $X$ be a manifold and $F\\rightarrow X$ be a morphism. Suppose that $\\{U_i\\rightarrow X\\}$ is a cover for $X$ and that for every $i$, the sheaf $F_i=U_i\\times_XF$ is representable. Then $F$ is representable.\n\nA sheaf $F:\\mathfrak{S}^{op}\\rightarrow (Set)$ defines a groupoid fibration (category fibered in groupoids $\\mathcal{D}$) over $\\mathfrak{S}$ as follows. \nObjects of $\\mathcal{D}$ are $(U,x)$ such that $U$ is an object of $\\mathfrak{S}$ and $x\\in F(U)$. \nGiven objects $(U,x)$ and $(V,y)$, a morphism $(U,x)\\rightarrow (V,y)$ consists of a smooth map $f:U\\rightarrow V$ such that $F(f):F(V)\\rightarrow F(U)$ takes $y$ to $x$ i.e., $F(f)(y)=x$.\n\nAs $F_i$ is representable, there exists a manifold $Y_i$ representing $F_i$. I am trying to use that $F$ is a sheaf to glue these manifolds $Y_i$ to produce a manifold $Y$ and an isomorphism $F\\rightarrow Y$ without …",
+  "lean": "theorem main :\n    ∀ (F : ManifoldSheaf) (X : SmoothManifold)\n      (p : SheafMorphism F (representableSheaf X))\n      (ι : Type) (U : ι → Opens X.carrier),\n      (⋃ i, (U i : Set X.carrier) = Set.univ) →\n      ∀ (n : ℕ),\n      (∀ i, ∃ Y : SmoothManifold, Y.dim = n ∧\n        Nonempty (SheafIso (fiberProductSheaf F X p (U i)) (representableSheaf Y))) →\n      ∃ Y : SmoothManifold, Y.dim = n ∧ Nonempty (SheafIso F (representableSheaf Y))",
+  "solution": {
+    "problem_id": "mo-319913",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252495",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T09:45:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:01:11Z"
+}

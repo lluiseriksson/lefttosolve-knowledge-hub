@@ -1,0 +1,36 @@
+{
+  "id": "mo-122200",
+  "title": "Are there a group of mappings from (n-1)-dim space to an (n-1)-sphere guaranteeing the orthogonality of images?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/122200",
+  "module": "OMAStatements.S_mo_122200",
+  "file": "statements/mo-122200.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-122200.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hello, everyone.\n\nAs we know that in an $n$-dimensional Euclidean space $\\mathbb{R}^n$, there exists a continuous bijective mapping from a subset $V^{n-1}\\subseteq\\mathbb{R}^{n-1}$ to a unit $(n-1)$-sphere $S^{n-1}=\\{\\mathbf{x}\\in\\mathbb{R}^n:\\|\\mathbf{x}\\|=1\\}$ since the $(n-1)$-sphere is indeed an $(n-1)$-dimensional manifold.\n\nThe most straightforward example is obtained from the spherical coordinate transformation by setting $r=1$, which bijectively maps a $(n-1)$-dimenional cuboid $V^{n-1}=[0,\\pi]\\times\\ldots\\times[0,\\pi]\\times[0,2\\pi)$ to $S^{n-1}$.\n(Refer to http://en.wikipedia.org/wiki/N-sphere#Spherical_coordinates)\n\nThen I wonder if there exist $n$ such mappings $\\{\\mathbf{p}_i:V^{n-1}\\mapsto S^{n-1}\\subset\\mathbb{R}^n\\}\\_{i=1}^n$ so that the $n$ images $\\mathbf{p}\\_1(\\theta),\\ldots,\\mathbf{p}\\_n(\\theta)$ corresponding to any same inverseimage $\\theta\\in V^{n-1}$ are orthogonal to each other.\n\nConsider the case where $n=2$. In $\\mathbb{R}^2$, we can map a line segment $[0,2\\pi)\\subseteq\\mathbb{R}^1$ to a unit circle $S^1=\\{\\mathbf{x}\\in\\mathbb{R}^2:\\|\\mathbf{x}\\|=1\\}$ by either of the following two …",
+  "lean": "theorem main :\n    ∀ n : ℕ, 2 < n →\n      ∃ (domain : Set (Ambient (n - 1))) (maps : Fin n → domain → UnitSphere n),\n        (∀ i, Continuous (maps i) ∧ Function.Bijective (maps i)) ∧\n          ∀ (x : domain) (i j : Fin n), i ≠ j →\n            ⟪(maps i x : Ambient n), (maps j x : Ambient n)⟫_ℝ = 0",
+  "solution": {
+    "problem_id": "mo-122200",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252525",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T09:49:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:00:44Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-469580",
+  "title": "Minimal Model for $\\mathbb{CP}^2 \\# \\mathbb{CP}^2 \\# \\mathbb{CP}^2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/469580",
+  "module": "OMAStatements.S_mo_469580",
+  "file": "statements/mo-469580.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-469580.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm a grad student studying non-negative curvature on simply-connected manifolds and the conjectured relationship with rational homotopy theory.\n\nThe rational homotopy groups (and so the number of generators in the Sullivan minimal model) of the connected sum $\\mathbb{CP}^2 \\# \\mathbb{CP}^2 \\# \\mathbb{CP}^2$ (both positive orientation gluings) grow exponentially as a function of degree. I am interested in calculating the actual exponent of the growth, or understanding it asymptotically, or at least getting the largest lower bound for it that I can.\n\nHere is my current strategy: because minimal models are constructed inductively in \"phases\", I thought I could find and prove an inductive pattern in the way new generators are added to destroy cohomology that occurs past degree 4. A good reference for the inductive construction of Sullivan minimal models is Felix-Halperin-Thomas, Rational Homotopy Theory 2001, pp. 141. In their notation, what I am calling the \"phase\" is $k \\in \\mathbb{N}$ where the Sullivan condition is $d:V_k \\rightarrow \\Lambda (\\bigoplus_{i=0}^{k-1} V_i)$.\n\nI am working with the Sage CDGA package to experiment with patterns. To simplify the problem, I've made a …",
+  "lean": "theorem main :\n    -- (1) Loop-space homology algebra basis & Hilbert-Poincare series (1 - 3t + t^2)^{-1}\n    ((∃ nf : Word3 → Word3 → ℚ,\n        (∀ w u, nf w u ≠ 0 → IsUVFree u ∧ u.length = w.length) ∧\n        (∀ w, IsUVFree w → ∀ u, nf w u = if u = w then 1 else 0) ∧\n        (∀ p s u, nf (p ++ [0, 1] ++ s) u + nf (p ++ [1, 0] ++ s) u +\n            2 * nf (p ++ [2, 2] ++ s) u = 0)) ∧\n     (∀ n : ℕ, (uvFreeWords n).Nodup ∧\n        (∀ w : Word3, w ∈ uvFreeWords n ↔ w.length = n ∧ IsUVFree w) ∧\n        (uvFreeWords n).length = hilbLoop n)) ∧\n    -- (2) Logarithmic derivative, PBW Moebius inversion, and initial Sullivan generator counts\n    ((∀ m : ℕ, 1 ≤ m →\n        (m : ℤ) * (hilbLoop m : ℤ) =\n          ∑ k ∈ Finset.Icc 1 m, (lucas2 k : ℤ) * (hilbLoop (m - k) : ℤ)) ∧\n     (∀ b : ℕ → ℚ,\n        (∀ m : ℕ, 1 ≤ m →\n          ∑ d ∈ Nat.divisors m, (-1 : ℚ) ^ (m - d) * (d : ℚ) * b d = (lucas2 m : ℚ)) ↔\n        (∀ n : ℕ, 1 ≤ n → b n = sullivanGen n)) ∧\n     (sullivanGen 1 = 3 ∧ sullivanGen 2 = 5 ∧ sullivanGen 3 = 5 ∧\n      sullivanGen 4 = 10 ∧ sullivanGen 5 = 24 ∧ sullivanGen 6 = 55)) ∧\n    -- (3) Binet formula, two-sided error bound, and quantitative lower bound for all n >= 1\n    ((∀ n : ℕ, (lucas2 n : ℝ) = phi ^ (2 * n) + (phi ^ (2 * n))⁻¹) ∧\n     (∀ n : ℕ, 1 ≤ n →\n        |(n : ℝ) * (sullivanGen n : ℝ) - phi ^ (2 * n)| ≤ 1 + (n : ℝ) * phi ^ n) ∧\n     (∀ n : ℕ, 1 ≤ n → phi ^ (2 * n) / (2 * (n : ℝ)) ≤ (sullivanGen n : ℝ))) ∧\n    -- (4) Exact asymptotic formula and exponential growth rate phi^2 = (3 + sqrt 5) / 2\n    ((∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 1 ≤ n →\n        |(n : ℝ) * (sullivanGen n : ℝ) / phi ^ (2 * n) - 1| < ε) ∧\n     (∀ ε : ℝ, 0 < ε → ε < phi ^ 2 → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n        (phi ^ 2 - ε) ^ n ≤ (sullivanGen n : ℝ) ∧ (sullivanGen n : ℝ) ≤ (phi ^ 2 + ε) ^ n))",
+  "solution": {
+    "problem_id": "mo-469580",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252446",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T09:42:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:01:28Z"
+}

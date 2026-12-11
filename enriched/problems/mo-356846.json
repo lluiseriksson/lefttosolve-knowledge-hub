@@ -1,0 +1,36 @@
+{
+  "id": "mo-356846",
+  "title": "Choosing a complementary Lie subalgebra well",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/356846",
+  "module": "OMAStatements.S_mo_356846",
+  "file": "statements/mo-356846.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-356846.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a compact connected Lie group $G$ with Lie algebra $\\mathfrak{g}$ and a codimension one closed subgroup $H$ with Lie algebra $\\mathfrak{h}$. Using an inner product on $\\mathfrak{g}$ one can then choose some complementary Lie subalgebra $\\mathfrak{k}$ and exponeniate that to get a Lie subgroup $K$. Now, as there are a lot of inner products, there is presumably a lot of ways to choose a complementary Lie subalgebra. However, there are clearly some choices that are better than others e.g. I would like to choose $\\mathfrak{k}$ so that $\\exp(t\\mathfrak{k})$ is closed and so the associated Lie group is isomorphic to $S^1$. Then I would like to choose it so that it's the most \"basic\" $S^1$ possible, which I guess is asking that it represents a generator of $H_1(G)$... Is there a way to choose the inner product so that one chooses the \"correct\" complementary Lie algebra?",
+  "lean": "theorem main :\n    (∀ (L : Type) [LieRing L] [LieAlgebra ℝ L] [Module.Finite ℝ L]\n        (I : AdInvariantInnerProduct L) (H : LieSubalgebra ℝ L),\n        (∃ φ : L →ₗ[ℝ] ℝ, φ ≠ 0 ∧ LinearMap.ker φ = (H : Submodule ℝ L)) →\n        IsCompl (H : Submodule ℝ L) (orthComp I H) ∧\n        (∃ v ∈ orthComp I H, v ≠ 0 ∧ orthComp I H = Submodule.span ℝ {v}) ∧\n        (∀ v ∈ orthComp I H, v ∈ LieAlgebra.center ℝ L) ∧\n        (∀ x : L, ∀ h ∈ H, ⁅x, h⁆ ∈ H) ∧\n        (∀ x y : L, ⁅x, y⁆ ∈ H)) ∧\n    (∀ (L : Type) [LieRing L] [LieAlgebra ℝ L] [Module.Finite ℝ L]\n        (I : AdInvariantInnerProduct L) (H : LieSubalgebra ℝ L),\n        (∃ φ : L →ₗ[ℝ] ℝ, φ ≠ 0 ∧ LinearMap.ker φ = (H : Submodule ℝ L)) →\n        ∀ w : L, w ∈ LieAlgebra.center ℝ L → w ∉ H →\n        IsCompl (H : Submodule ℝ L) (Submodule.span ℝ {w}) ∧\n        ∃ I' : AdInvariantInnerProduct L, orthComp I' H = Submodule.span ℝ {w}) ∧\n    (∀ (m : ℕ) (α : Fin m → ℤ), α ≠ 0 →\n        0 < vecGcd α ∧\n        (∀ u : Fin m → ℤ, (vecGcd α : ℤ) ∣ ∑ i : Fin m, α i * u i) ∧\n        (∃ w : Fin m → ℤ, (∑ i : Fin m, α i * w i = (vecGcd α : ℤ)) ∧ vecGcd w = 1) ∧\n        (vecGcd α = 1 → ∀ w : Fin m → ℤ, (∑ i : Fin m, α i * w i = 1) →\n          ∀ t : ℝ, (∑ i : Fin m, (α i : ℝ) * (t * (w i : ℝ))) ∈ Set.range (Int.cast : ℤ → ℝ) →\n          t ∈ Set.range (Int.cast : ℤ → ℝ))) ∧\n    (∀ (S : Type) [LieRing S] [LieAlgebra ℝ S]\n        (IS : AdInvariantInnerProduct S) (m : ℕ) (α : Fin m → ℤ), α ≠ 0 →\n        ∃ (w : Fin m → ℤ) (I : AdInvariantInnerProduct (CompactLieProduct S m)),\n          vecGcd w = 1 ∧\n          (∑ i : Fin m, α i * w i = (vecGcd α : ℤ)) ∧\n          orthComp I (centralHyperplane S α) =\n            Submodule.span ℝ {CompactLieProduct.mk (0 : S) (fun i => (w i : ℝ))})",
+  "solution": {
+    "problem_id": "mo-356846",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252596",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T09:52:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:00:57Z"
+}

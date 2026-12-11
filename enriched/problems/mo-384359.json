@@ -1,0 +1,36 @@
+{
+  "id": "mo-384359",
+  "title": "Factorizing classical Eisenstein series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/384359",
+  "module": "OMAStatements.S_mo_384359",
+  "file": "statements/mo-384359.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-384359.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the course of my research, I found some surprising (for me) factorizations\nof Eisenstein series in levels $1$, $2$, $3$, and $4$. For instance, in level $1$\nset with standard modular form notation\n$$G_{\\pm}(\\tau)=2E_2(\\tau)-((3\\pm\\sqrt{-3})/6)E_2(\\tau/2)-((3\\mp\\sqrt{-3})/6) E_2((\\tau+1)/2)$$\nThen, among other properties we have $G_{\\pm}^3=E_6\\pm\\sqrt{-1728\\Delta}$ but especially\nthe factorization\n$$E_4=G_{+}G_{-}$$\nSimilar formulas occur in levels $2$, $3$, and $4$, and in level $4$ an additional amusing\nthing happens: set (with $\\theta=\\sum_{n\\in{\\mathbb Z}}q^{n^2}$)\n$$G_{\\pm}(\\tau)=\\theta(2\\tau)\\pm(\\sqrt{-1}/2)(\\theta(\\tau/2)-\\theta((\\tau+1)/2)$$\nThen $G_{\\pm}^4$ is again an explicit modular form of weight $2$, but more amusingly we have\n$$\\theta^2=G_{+}G_{-}$$\nso a modular form of weight $1$ equal in two different ways as the product of two modular\nforms of weight $1/2$. I realize that this is a possibility, but surprising nonetheless.\nIn passing note that $\\theta$ is an eta quotient, but the $G_{\\pm}$ are only \"twisted\" eta quotients, in a suitable sense.\n\nQuestion 1. Since all this is so elementary, it must be well-known. Is there a reference?\n\nQuestion 2. What is really …",
+  "lean": "theorem main :\n    (∀ k : Nat, 2 * ((thetaHalfCoeff k - thetaHalfShiftCoeff k) / 2) =\n      thetaHalfCoeff k - thetaHalfShiftCoeff k) ∧\n    (∀ N : Nat, cauchyMul GPlus GMinus N = cauchyMul thetaSeries thetaSeries N) ∧\n    (∀ N : Nat, GaussInt.add (cauchyMul GPlus GPlus N) (cauchyMul GMinus GMinus N) =\n      GaussInt.smul 2 (cauchyMul thetaShiftSeries thetaShiftSeries N)) ∧\n    (∀ N : Nat, cauchyMul thetaHalfSeries thetaHalfShiftSeries N =\n      cauchyMul thetaShiftSeries thetaShiftSeries N) ∧\n    (GPlus ≠ thetaSeries ∧ GMinus ≠ thetaSeries ∧ GPlus ≠ GMinus)",
+  "solution": {
+    "problem_id": "mo-384359",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252470",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T09:45:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:01:03Z"
+}

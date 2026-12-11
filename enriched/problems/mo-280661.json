@@ -1,0 +1,37 @@
+{
+  "id": "mo-280661",
+  "title": "How should one understand shifted Lie algebras, like $T_X[-1]$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/280661",
+  "module": "OMAStatements.S_mo_280661",
+  "file": "statements/mo-280661.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-280661.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be an algebraic variety, $at(E) \\in Ext^1(E, E \\otimes T)$ the Atiyah class of a complex $E \\in D(Coh X)$ (see Markaryan, $\\S$1.1-1.2).\n\nThen $at(\\Omega[1])$ gives a \"shifted Lie algebra\" on $T_X[-1]$, that is a morphism $T_X[-1] \\otimes T_X[-1] \\to T_X[-1]$ in the derived category $D(Coh X)$, satisfying certain properties.\n\nHow can one think about such an object? For example, can one explicitly (but, maybe up to quasi-isomorphism or something?) describe it for $X=\\mathbb P^1$?",
+  "lean": "theorem main :\n    (∀ (G : GradedMod) (op : GradedOp G),\n      (IsShiftedSkew op ↔ IsDecalageSym op) ∧\n      (IsShiftedJacobi op ↔ IsDecalageJacobi op) ∧\n      (IsShiftedLeibniz op ↔ IsDecalageLeibniz op) ∧\n      (IsShiftedSkew op → ∀ x y : G.M, G.deg x = 0 → G.deg y = 0 → op.br x y = op.br y x)) ∧\n    (∀ (p₀ p₁ : LaurentPoly),\n      (InO_U0 p₀ ∧ InO_U1 2 p₁ ∧ cechDiff p₀ p₁ = fun _ => 0) ↔\n      (p₀ = p₁ ∧ ∀ k : Int, k < 0 ∨ 2 < k → p₀ k = 0)) ∧\n    (∀ (f : LaurentPoly), IsLaurent f →\n      ∃ p₀ p₁ : LaurentPoly, InO_U0 p₀ ∧ InO_U1 2 p₁ ∧ cechDiff p₀ p₁ = f) ∧\n    (∀ (f : LaurentPoly), IsLaurent f →\n      ((∃ p₀ p₁ : LaurentPoly, InO_U0 p₀ ∧ InO_U1 (-2) p₁ ∧ cechDiff p₀ p₁ = f) ↔ f (-1) = 0)) ∧\n    (IsLaurent atiyahP1 ∧\n      ¬∃ p₀ p₁ : LaurentPoly, InO_U0 p₀ ∧ InO_U1 (-2) p₁ ∧ cechDiff p₀ p₁ = atiyahP1) ∧\n    (∀ (p q : Cech0P1),\n      IsLaurent (cechBracketP1 p q) ∧\n      cechBracketP1 p q = cechBracketP1 q p) ∧\n    (cechDiff cartanP1.p0 cartanP1.p1 = (fun _ => 0) ∧\n      cechBracketP1 cartanP1 cartanP1 1 = 4 ∧\n      ∃ p₀ p₁ : LaurentPoly, InO_U0 p₀ ∧ InO_U1 2 p₁ ∧\n        cechDiff p₀ p₁ = cechBracketP1 cartanP1 cartanP1)",
+  "solution": {
+    "problem_id": "mo-280661",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252475",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T09:45:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:00:39Z"
+}

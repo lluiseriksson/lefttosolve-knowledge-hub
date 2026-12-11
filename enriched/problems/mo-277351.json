@@ -1,0 +1,36 @@
+{
+  "id": "mo-277351",
+  "title": "What are the most general conditions under which the inverse image of sheaves of abelian groups has a left adjoint?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/277351",
+  "module": "OMAStatements.S_mo_277351",
+  "file": "statements/mo-277351.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277351.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $f: E \\to X$ is an étale map (a local homeomorphism), then the inverse image of sheaves of abelian groups $f^{-1}$ has a left adjoint, as shown by Roland in his answer here. This subsumes as a special case the construction of the exension by zero functor $j_!$ for $j: U \\hookrightarrow X$ an open embedding.\n\nI am curious what are the most general conditions under which we can guarantee the existence of a left adjoint? After generalizing from open embeddings to etale maps, the next step would be to check if it holds for open maps.\n\n Question 1: If $f:Y \\to X$ is an open map, does $f^{-1}$ have a left adjoint? What additional hypotheses on $f$ (hopefully weaker than being a local homeomorphism) or the spaces involved would make this true?\n\nAt least for the case of the terminal map $t: X \\to 1$ from a locally connected space $X$, this is true (as pointed out by მამუკა ჯიბლაძე in the comments, the locally connected assumption is necessary). The inverse image $t^{-1}$ constructs constant sheaves on $X$ out of abelian groups, and since $t^{-1}$ is exact, we can apply the adjoint functor theorem if we can merely verify that it preserves infinite products, which it obviously does. \n\nI …",
+  "lean": "theorem main :\n    (Continuous (fun _ : OnePoint ℕ => PUnit.unit) ∧\n      IsOpenMap (fun _ : OnePoint ℕ => PUnit.unit) ∧\n      ¬ HasLeftAdjoint (fun _ : OnePoint ℕ => PUnit.unit)) ∧\n    (∀ (Y : Type) [TopologicalSpace Y],\n      HasLeftAdjoint (fun _ : Y => PUnit.unit) ↔ LocallyConnectedSpace Y) ∧\n    (∀ (L : AbSheaf ℝ → AbSheaf PUnit)\n      (adj : ∀ (F : AbSheaf ℝ) (G : AbSheaf PUnit),\n        AbSheafHom (L F) G ≃ AbSheafHom F (invImage (fun _ : ℝ => PUnit.unit) G)),\n      (∀ (F : AbSheaf ℝ) (G₁ G₂ : AbSheaf PUnit) (φ : AbSheafHom G₁ G₂) (α : AbSheafHom (L F) G₁),\n        adj F G₂ (AbSheafHom.comp α φ) =\n          AbSheafHom.comp (adj F G₁ α) (invImageMap (fun _ : ℝ => PUnit.unit) φ)) →\n      ¬ Nonempty\n        ((L (invImage (fun _ : ℝ => PUnit.unit) (ptSheaf ℤ))).sec Set.univ isOpen_univ ≃+\n          compactSupportGlobalSec (invImage (fun _ : ℝ => PUnit.unit) (ptSheaf ℤ)))) ∧\n    (∀ {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (f : Y → X),\n      IsLocallyConnectedMap f → HasLeftAdjoint f) ∧\n    ((∀ {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (f : Y → X),\n        IsLocalHomeomorph f → IsLocallyConnectedMap f) ∧\n     (∀ {F X : Type} [TopologicalSpace F] [TopologicalSpace X] [LocallyConnectedSpace F],\n        IsLocallyConnectedMap (Prod.snd : F × X → X)) ∧\n     (IsLocallyConnectedMap (Prod.snd : ℝ × ℝ → ℝ) ∧\n        ¬ IsLocalHomeomorph (Prod.snd : ℝ × ℝ → ℝ)))",
+  "solution": {
+    "problem_id": "mo-277351",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252477",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T09:45:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:00:50Z"
+}

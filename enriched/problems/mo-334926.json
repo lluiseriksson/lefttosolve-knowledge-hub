@@ -1,0 +1,36 @@
+{
+  "id": "mo-334926",
+  "title": "Is my combinatorial set a CW complex?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/334926",
+  "module": "OMAStatements.S_mo_334926",
+  "file": "statements/mo-334926.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334926.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I come from combinatorics and my notions of algebraic topology are very limited. I have a purely combinatorial definition of a certain set of \"cells\" and I want to know if what I have is \"enough\" to say that it is a CW-complex or if I need to prove more.\n\n• My cells of dimension 0 are just a discrete finite set.\n\n• My cells of dimension 1 are edges between those 0-cells (so basically, I have a graph)\n\n• My cells of dimension $n$ are given by certain subsets (not all) of 0-cells (the dimension here is a certain combinatorial property of this subset) \n\nA face $f_1$ is included in face $f_2$ if the subset of 0-cells corresponding to $f_1$ is included in the subset of $f_2$\n\nWith the following properties:\n\nA face of dimension $n$ is always a a certain subset of faces of dimension $n-1$ (so my poset of face inclusion is graded) \n\nIf $f_1$ is a face of dimension $n_1$ and $f_2$ a face of dimension $n_2$, if I intersect $f_1$ and $f_2$ (as sets of 0-cells), I get a face $f_3$ of dimension $n_3 \\leq min(n_1,n_2)$ such that $n_3 = n_1$ iif $f_1 \\subseteq f_2$ (and $n_3 = n_2$ iif $f_2 \\subseteq f_1$).\n\nIn particular, if $f_1$ and $f_2$ are distinct and of similar dimension, their …",
+  "lean": "theorem main :\n    (∀ (V : Type) [DecidableEq V] (K : CombinatorialFaceComplex V),\n      (∀ f₁ ∈ K.faces, ∀ f₂ ∈ K.faces,\n        f₁ ≠ f₂ → K.dim f₁ = K.dim f₂ → (f₁ ∩ f₂).Nonempty →\n        K.dim (f₁ ∩ f₂) < K.dim f₁) ∧\n      (∀ f ∈ K.faces, 1 ≤ K.dim f → 2 ≤ f.card)) ∧\n    (∃ K : CombinatorialFaceComplex (Bool × Bool × Bool),\n      IsLatticeIntervalComplex K ∧\n      ¬ IsEulerianComplex K ∧\n      ∃ f ∈ K.faces, K.dim f = 2 ∧\n        boundaryEuler K f = -4 ∧\n        (∀ v ∈ f, boundaryVertexDeg K f v = 3) ∧\n        ¬ HasCycleBoundary K f) ∧\n    (∃ K : CombinatorialFaceComplex (Fin 7),\n      (∀ f ∈ K.faces, 1 ≤ K.dim f → K.dim f ≤ 2 →\n        boundaryEuler K f = sphereEuler (K.dim f)) ∧\n      (∀ f ∈ K.faces, K.dim f = 2 → HasCycleBoundary K f) ∧\n      (∀ e ∈ K.faces, K.dim e = 1 →\n        (K.faces.filter (fun t => K.dim t = 2 ∧ e ⊆ t)).card = 2) ∧\n      ¬ IsEulerianComplex K ∧\n      ∃ f ∈ K.faces, K.dim f = 3 ∧ boundaryEuler K f = 0) ∧\n    (∀ (V : Type) [DecidableEq V] (K : CombinatorialFaceComplex V),\n      (∀ f ∈ K.faces, K.dim f ≤ 2) →\n      (∀ f ∈ K.faces, K.dim f = 2 → HasCycleBoundary K f) →\n      IsEulerianComplex K)",
+  "solution": {
+    "problem_id": "mo-334926",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252478",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T09:45:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:01:17Z"
+}
