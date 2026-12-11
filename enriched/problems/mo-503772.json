@@ -1,0 +1,36 @@
+{
+  "id": "mo-503772",
+  "title": "Relation of two notions of n-ineffable cardinal",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/503772",
+  "module": "OMAStatements.S_mo_503772",
+  "file": "statements/mo-503772.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503772.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are two notions of n-ineffable. One is standard, defined in Baumgartner's paper, used by Harvey Friedman: κ is n-ineffable iff for every 2-coloring of $[\\kappa]^{n+1}$, there is a stationary subset $A$ of κ s.t. the color of elements of $[A]^{n+1}$ only depends on the least coordinate. Another comes from iterating the ineffable ideal. It's noticed in Baumgartner's second paper of ineffable cardinals, and more recently Cody and Holy wrote a paper that study it deeper (arxiv 2105.01776). For an ideal $I$ of the boolean algebra $P(\\kappa)$, define $\\mathcal{I}(I)$ consists of sets $A$ such that there is a 2-coloring of $[\\kappa]^2$ such that if $B\\subseteq A$ s.t. the color of $[B]^2$ only depends on the least coordinate, then $B\\in I$. Appplying $\\mathcal{I}$ n times on the nonstationary ideal, if the resulting ideal is not the whole algebra, we say that $κ$ is ideal n-ineffable.\n\nQuestion: Are these two notions equivalent? If not, which one has stronger consistency strength?\n\nMy intuition is that the first one is stronger, but I can't prove it.",
+  "lean": "theorem main :\n    (∀ (kappa : Type) (O : StrictLinOrder kappa) (I : Ideal kappa) (A : kappa -> Prop),\n      I.mem A ->\n        colMinIdeal O I.mem A ∧\n        (∀ k : Nat, homIdeal O k I.mem A) ∧\n        (∀ k : Nat, listIdeal O k I.mem A)) ∧\n    (∀ (kappa : Type) (O : StrictLinOrder kappa) (I J : (kappa -> Prop) -> Prop),\n      (∀ X, I X -> J X) ->\n        (∀ A, colMinIdeal O I A -> colMinIdeal O J A) ∧\n        (∀ k A, homIdeal O k I A -> homIdeal O k J A) ∧\n        (∀ k A, listIdeal O k I A -> listIdeal O k J A)) ∧\n    (∀ (kappa : Type) (O : StrictLinOrder kappa) (I : Ideal kappa) (A B : kappa -> Prop),\n      Sub B A ->\n        (colMinIdeal O I.mem A -> colMinIdeal O I.mem B) ∧\n        (∀ k, homIdeal O k I.mem A -> homIdeal O k I.mem B) ∧\n        (∀ k, listIdeal O k I.mem A -> listIdeal O k I.mem B)) ∧\n    (∀ (kappa : Type) (O : StrictLinOrder kappa) (I : Ideal kappa),\n      IdealPos (listIdeal O 2 (homIdeal O 2 I.mem)) (fun _ => True) ->\n        HasHomProp O I.mem 2 (fun _ => True) ∧ HasMinCoordProp O I.mem 2 (fun _ => True)) ∧\n    (∀ (kappa : Type) (O : StrictLinOrder kappa) (I : Ideal kappa)\n        (n : Nat) (A : kappa -> Prop),\n      n ≥ 1 -> IdealPos (iterMinIdeal O I.mem n) A -> HasMinCoordProp O I.mem n A) ∧\n    (∀ (kappa : Type) (O : StrictLinOrder kappa) (I : Ideal kappa)\n        (n : Nat) (A : kappa -> Prop),\n      n ≥ 1 -> IdealPos (iterHomIdeal O I.mem n) A ->\n        HasHomProp O I.mem n A ∧ HasMinCoordProp O I.mem n A) ∧\n    (IdealPos boundedIdeal.mem evenSet ∧\n      (∀ i : Bool, ¬ IsHomogeneous parityColor3 (fun _ => True) i) ∧\n      IsHomogeneous parityColor3 evenSet true ∧\n      ¬ DependsOnLeast secondParityColor2 (fun _ => True) ∧\n      IsHomogeneous secondParityColor2 evenSet true)",
+  "solution": {
+    "problem_id": "mo-503772",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249869",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T05:25:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:32:08Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-46756",
+  "title": "Cohomology and tensor product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/46756",
+  "module": "OMAStatements.S_mo_46756",
+  "file": "statements/mo-46756.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-46756.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a profinite group, $A$ a free $\\mathbb{Z}_p$-module of finite rank with a continuous action of $G$ and $B$ any $\\mathbb{Z}_p$-module (I am not supposing it to be free), with the trivial action of $G$.\n\nI am looking at continuous cohomology groups. I tought that $H^i(G,A \\otimes B)$ would be isomorphic to $H^i(G,A) \\otimes B$, which is false in general.\n\nIs there a condition on $B$ making this statement true ?",
+  "lean": "theorem main :\n    (∃ (p : ℕ) (_ : Fact (Nat.Prime p)) (G : Type) (_ : TopologicalSpace G) (_ : CompactSpace G)\n      (_ : T2Space G) (_ : TotallyDisconnectedSpace G) (_ : Group G) (_ : IsTopologicalGroup G)\n      (A : Type) (_ : AddCommGroup A) (_ : Module (PadicInt p) A) (_ : Module.Free (PadicInt p) A)\n      (_ : Module.Finite (PadicInt p) A) (_ : DistribMulAction G A) (_ : SMulCommClass G (PadicInt p) A)\n      (_ : TopologicalSpace A) (_ : IsTopologicalAddGroup A) (_ : ContinuousConstSMul (PadicInt p) A)\n      (_ : ContinuousSMul G A) (B : Type) (_ : AddCommGroup B) (_ : Module (PadicInt p) B) (i : ℕ),\n      IsEmpty (contCohomologyTensor G p A B i ≃ₗ[PadicInt p]\n        TensorProduct (PadicInt p) (contCohomology G (PadicInt p) A i) B)) ∧\n    (∀ (p : ℕ) [Fact (Nat.Prime p)] (G : Type) [TopologicalSpace G] [CompactSpace G] [T2Space G]\n      [TotallyDisconnectedSpace G] [Group G] [IsTopologicalGroup G]\n      (A : Type) [AddCommGroup A] [Module (PadicInt p) A] [Module.Free (PadicInt p) A]\n      [Module.Finite (PadicInt p) A] [DistribMulAction G A] [SMulCommClass G (PadicInt p) A]\n      [TopologicalSpace A] [IsTopologicalAddGroup A] [ContinuousConstSMul (PadicInt p) A]\n      [ContinuousSMul G A]\n      (B : Type) [AddCommGroup B] [Module (PadicInt p) B] [Module.Free (PadicInt p) B]\n      [Module.Finite (PadicInt p) B] (i : ℕ),\n      Nonempty (contCohomologyTensor G p A B i ≃ₗ[PadicInt p]\n        TensorProduct (PadicInt p) (contCohomology G (PadicInt p) A i) B))",
+  "solution": {
+    "problem_id": "mo-46756",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252438",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T09:20:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:31:04Z"
+}

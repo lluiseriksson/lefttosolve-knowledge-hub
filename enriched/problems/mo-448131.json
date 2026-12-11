@@ -1,0 +1,37 @@
+{
+  "id": "mo-448131",
+  "title": "A kind of “weak” filtered colimit in the effective topos",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/448131",
+  "module": "OMAStatements.S_mo_448131",
+  "file": "statements/mo-448131.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-448131.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I was recently reminded that even filtered colimits in the effective topos generally do not exist. However, there is an important (albeit restrictive) situation that looks a lot like them and that I had hitherto believed to be a colimit. Let me describe this situation:\n\nSetup: Assume $I$ is a partially ordered index set that is filtered (viꝫ. any finite subset has an upper bound), perhaps even totally ordered. Assume $(X_i, E_i)$ is an object in the effective topos $\\mathrm{Eff}$ for each $i\\in I$, where $X_i$ is a set and $E_i\\colon X_i^2 \\to \\mathscr{P}(\\mathbb{N})$ is its equality-existence predicate (often written $[\\bullet=\\bullet]$, but $E_i$ will be more convenient here), and that for $i\\leq j$ we are given an injective map of sets $g_{i,j}\\colon X_i \\to X_j$ which, for ease of notation, we'll pretend to be an inclusion, and also assume that $E_i$ is precisely the restriction of $E_j$ to $X_i^2$. (Thus, $g_{i,j}$ defines a morphism $(X_i,E_i) \\to (X_j,E_j)$ in $\\mathrm{Eff}$ in the obvious way, which is clearly a monomorphism.)\n\nNow let $X_\\infty$ be the colimit as sets of the $X_i$ (i.e., $X_\\infty = \\bigcup_{i\\in I} X_i$), and let $E_\\infty\\colon X_\\infty^2 \\to …",
+  "lean": "theorem main :\n    (∀ (P : PCA), (∃ x y : P.A, x ≠ y) → (∃ enum : Nat → P.A, ∀ a, ∃ n, enum n = a) →\n      ∃ (h : ∀ m : Nat, Fin (2 * m) → Fin (2 * m) → Set P.A),\n        (∀ m, IsEffIso P (finAsmObj P m) (finAsmObj P m) (h m)) ∧\n        (∀ (m n : Nat) (hmn : m ≤ n),\n          EffRelEq P\n            (effCompRel P (h m) (graphRel P (finAsmObj P m) (finAsmObj P n) (finIncl hmn)))\n            (effCompRel P (graphRel P (finAsmObj P m) (finAsmObj P n) (finIncl hmn)) (h n))) ∧\n        (¬ ∃ H : ColimCarrier (finAsmSystem P) → ColimCarrier (finAsmSystem P) → Set P.A,\n          IsEffMorphism P (colimObj (finAsmSystem P)) (colimObj (finAsmSystem P)) H ∧\n          ∀ m, EffRelEq P\n            (effCompRel P (graphRel P (finAsmObj P m) (colimObj (finAsmSystem P)) (colimIncl (finAsmSystem P) m)) H)\n            (effCompRel P (h m) (graphRel P (finAsmObj P m) (colimObj (finAsmSystem P)) (colimIncl (finAsmSystem P) m))))) ∧\n    (∀ (P : PCA) (I : Type) (D : DirectedEffSystem P I),\n      IsEffObj P (colimObj D) ∧\n      IsEffMorphism P (sigma0Obj D) (colimObj D) (colimProjRel D) ∧\n      EffRelEq P (effCompRel P (d0Rel D) (colimProjRel D)) (effCompRel P (d1Rel D) (colimProjRel D)) ∧\n      (∀ (Y : EffObj P), IsEffObj P Y →\n        ∀ (F : Sigma0Carrier D → Y.carrier → Set P.A),\n          IsEffMorphism P (sigma0Obj D) Y F →\n          EffRelEq P (effCompRel P (d0Rel D) F) (effCompRel P (d1Rel D) F) →\n          (∃ Fbar : ColimCarrier D → Y.carrier → Set P.A,\n            IsEffMorphism P (colimObj D) Y Fbar ∧\n            EffRelEq P (effCompRel P (colimProjRel D) Fbar) F ∧\n            ∀ G : ColimCarrier D → Y.carrier → Set P.A,\n              IsEffMorphism P (colimObj D) Y G →\n              EffRelEq P (effCompRel P (colimProjRel D) G) F →\n              EffRelEq P G Fbar))) ∧\n    (∀ (P : PCA) (I : Type) (D D' : DirectedEffSystem P I)\n      (Phi : Sigma0Carrier D → Sigma0Carrier D' → Set P.A)\n      (Phi1 : Sigma1Carrier D → Sigma1Carrier D' → Set P.A),\n      IsEffIso P (sigma0Obj D) (sigma0Obj D') Phi →\n      IsEffIso P (sigma1Obj D) (sigma1Obj D') Phi1 →\n      EffRelEq P (effCompRel P (d0Rel D) Phi) (effCompRel P Phi1 (d0Rel D')) →\n      EffRelEq P (effCompRel P (d1Rel D) Phi) (effCompRel P Phi1 (d1Rel D')) →\n      ∃ PhiInf : ColimCarrier D → ColimCarrier D' → Set P.A,\n        IsEffIso P (colimObj D) (colimObj D') PhiInf ∧\n        EffRelEq P (effCompRel P (colimProjRel D) PhiInf) (effCompRel P Phi (colimProjRel D')) ∧\n        ∀ Psi : ColimCarrier D → ColimCarrier D' → Set P.A,\n          IsEffMorphism P (colimObj D) (colimObj D') Psi →\n          EffRelEq P (effCompRel P (colimProjRel D) Psi) (effCompRel P Phi (colimProjRel D')) →\n          EffRelEq P Psi PhiInf)",
+  "solution": {
+    "problem_id": "mo-448131",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252421",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T09:17:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:31:51Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-480282",
+  "title": "Reedy cofibration category structure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/480282",
+  "module": "OMAStatements.S_mo_480282",
+  "file": "statements/mo-480282.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480282.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a notion of Reedy cofibration category written down somewhere\n? I don't want to reinvent the wheel.\n\nMotivation: I ask the question because I have a cofibration category in the sense of https://ncatlab.org/nlab/show/cofibration+category and I need to consider the diagrams in this cofibration category over the direct Reedy category $0\\to 1 \\to 2 \\to \\dots$. And I need the fact that the colimit functor is a left Quillen adjoint somehow. Does it make sense for a cofibration category ?",
+  "lean": "theorem main :\n    (∀ {𝒞 : Type u} [Category.{v} 𝒞] (K : CofibrationCategory 𝒞),\n      (∀ {X Y : ℕ ⥤ 𝒞} (α : X ⟶ Y), reedyC K α → ∀ n : ℕ, K.C (α.app n)) ∧\n      (∀ (I : ℕ ⥤ 𝒞) (hI : IsInitial I) (X : ℕ ⥤ 𝒞),\n        isReedyCofibrant K X ↔ reedyC K (hI.to X)) ∧\n      (∃ K_reedy : CofibrationCategory (isReedyCofibrant K).FullSubcategory,\n        (∀ {X Y : (isReedyCofibrant K).FullSubcategory} (α : X ⟶ Y),\n          K_reedy.W α ↔ reedyW K α.hom) ∧\n        (∀ {X Y : (isReedyCofibrant K).FullSubcategory} (α : X ⟶ Y),\n          K_reedy.C α ↔ reedyC K α.hom))) ∧\n    (∀ {𝒞 : Type u} [Category.{v} 𝒞] (K : CofibrationCategory 𝒞),\n      (∀ {X Y Z : ℕ ⥤ 𝒞} {α : X ⟶ Y} (β : X ⟶ Z), reedyC K α → HasPushout α β) ∧\n      (∀ {X Y Z P : ℕ ⥤ 𝒞} {α : X ⟶ Y} {β : X ⟶ Z} {inl : Y ⟶ P} {inr : Z ⟶ P},\n        IsPushout α β inl inr → reedyC K α → reedyC K inr) ∧\n      (∀ {X Y Z P : ℕ ⥤ 𝒞} {α : X ⟶ Y} {β : X ⟶ Z} {inl : Y ⟶ P} {inr : Z ⟶ P},\n        IsPushout α β inl inr → reedyC K α → reedyW K α → reedyW K inr) ∧\n      (∀ {X Y : ℕ ⥤ 𝒞} (α : X ⟶ Y),\n        ∃ (Z : ℕ ⥤ 𝒞) (i : X ⟶ Z) (p : Z ⟶ Y), reedyC K i ∧ reedyW K p ∧ i ≫ p = α)) ∧\n    (∀ {𝒞 : Type u} [Category.{v} 𝒞] (K : CofibrationCategory 𝒞) [HasColimitsOfShape ℕ 𝒞],\n      ClosedUnderSeqColim K.C →\n      ClosedUnderSeqColim (K.C ⊓ K.W) →\n      Functor.IsLeftAdjoint (colim (J := ℕ) (C := 𝒞)) ∧\n      (∀ {X Y : ℕ ⥤ 𝒞} (α : X ⟶ Y), reedyC K α → K.C (colim.map α)) ∧\n      (∀ {X Y : ℕ ⥤ 𝒞} (α : X ⟶ Y), reedyC K α → reedyW K α →\n        K.C (colim.map α) ∧ K.W (colim.map α)) ∧\n      (∀ {X Y : ℕ ⥤ 𝒞} (α : X ⟶ Y), isReedyCofibrant K X → isReedyCofibrant K Y →\n        reedyW K α → K.W (colim.map α)))",
+  "solution": {
+    "problem_id": "mo-480282",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252443",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T09:20:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:32:22Z"
+}

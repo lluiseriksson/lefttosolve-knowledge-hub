@@ -1,0 +1,36 @@
+{
+  "id": "mo-408552",
+  "title": "Let $\\gamma(s)$ be a unit speed planar curve with $\\kappa(s)$ as its curvature. Now what is $\\int \\frac{1}{\\kappa}ds$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/408552",
+  "module": "OMAStatements.S_mo_408552",
+  "file": "statements/mo-408552.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408552.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\gamma(s)$ be a unit speed planar curve with $\\kappa(s)$ as its curvature. Now what is $\\int \\frac{1}{\\kappa}ds$ and geometrically which things it represents?",
+  "lean": "theorem main :\n    ∀ (γ T N : ℝ → ℝ × ℝ) (κ r r' : ℝ → ℝ),\n      (∀ s, HasDerivAt γ (T s) s) →\n      (∀ s, HasDerivAt N ((-κ s) • T s) s) →\n      (∀ s, HasDerivAt r (r' s) s) →\n      (∀ s, r s * κ s = 1) →\n      (∀ s, cross (T s) (N s) = 1) →\n      let F := fun s (t : ℝ) => γ s + (t * r s) • N s\n      (∀ s t, cross (deriv (fun u => F u t) s) (deriv (F s) t) = (1 - t) * r s) ∧\n      ∀ a b : ℝ,\n        (∫ s in a..b, ∫ t in (0 : ℝ)..1,\n          cross (deriv (fun u => F u t) s) (deriv (F s) t)) =\n        (1 / 2) * ∫ s in a..b, r s",
+  "solution": {
+    "problem_id": "mo-408552",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243945",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T16:52:16.57553+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:31:42Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-463909",
+  "title": "Yetter-Drinfeld modules for Hopf monads",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/463909",
+  "module": "OMAStatements.S_mo_463909",
+  "file": "statements/mo-463909.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463909.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "1. Context.\n\n1.1. Classical Yetter-Drinfeld modules.\n\nLet $H$ a bialgebra in a braided monoidal category $\\mathcal{C}$. A left-right Yetter-Drinfeld module over $H$ is a triple $(V,\\rho,\\Delta)$ consisting of a left $H$-module $(V,\\rho)$ and a right $H$-comodule $(V,\\Delta)$ satisfying the Yetter-Drinfeld condition. Morphisms of left-right Yetter-Drinfeld modules are morphisms of left modules and right comodules. The category ${}_H{\\mathcal{YD}^H}$ of left-right Yetter-Drinfeld modules over $H$ can be given the structure of a braided monoidal category such that the forgetful functor to $\\mathcal{C}$ is a monoidal equivalence. If $\\mathcal{C}$ is the category of $k$-vector spaces and $H$ is a finite-dimensional Hopf algebra, then there are braided monoidal equivalences\n$${}_H{\\mathcal{YD}^H}\\cong \\mathcal{Z}(H\\text{-mod})\\cong D(H)\\text{-mod},$$ where $\\mathcal{Z}(H\\text{-mod})$ denotes the Drinfeld center of the category of left $H$-modules and $D(H)$ is the Drinfeld double of $H$. In other words, the category of (left-right) Yetter-Drinfeld modules realizes the braided monoidal category $\\mathcal{Z}(H\\text{-mod})$ directly in terms of the Hopf algebra $H$.\n\n1.2. Hopf …",
+  "lean": "theorem main :\n    (∀ (C : Type u) [Category.{v} C] [MonoidalCategory C] (T : Bimonad C),\n      ∃ (instAlg : MonoidalCategory (Monad.Algebra T.toMonad))\n        (instCat : Category.{v} (YetterDrinfeld T))\n        (instMon : MonoidalCategory (YetterDrinfeld T))\n        (instBr : BraidedCategory (YetterDrinfeld T))\n        (E : YetterDrinfeld T ≌ Center (Monad.Algebra T.toMonad))\n        (_ : E.functor.Braided),\n        (∀ M N : Monad.Algebra T.toMonad,\n          (M ⊗ N).A = M.A ⊗ N.A ∧\n          HEq (M ⊗ N).a (T.oplax.δ M.A N.A ≫ (M.a ⊗ₘ N.a))) ∧\n        ((𝟙_ (Monad.Algebra T.toMonad)).A = 𝟙_ C ∧\n          HEq (𝟙_ (Monad.Algebra T.toMonad)).a T.oplax.η) ∧\n        (∀ M N : YetterDrinfeld T,\n          Nonempty ((M ⟶ N) ≃ YetterDrinfeldHom M N)) ∧\n        (∀ M N : YetterDrinfeld T,\n          (M ⊗ N).alg = M.alg ⊗ N.alg) ∧\n        (∀ M : YetterDrinfeld T,\n          (E.functor.obj M).1 = M.alg ∧\n          ∀ X : Monad.Algebra T.toMonad,\n            HEq ((E.functor.obj M).2.β X).hom.f (M.σ X.A ≫ (X.a ▷ M.alg.A))) ∧\n        (∀ M N : YetterDrinfeld T,\n          HEq (E.functor.map (BraidedCategory.braiding M N).hom).f.f\n            (M.σ N.alg.A ≫ (N.alg.a ▷ M.alg.A)))) ∧\n    (∀ (G : Type u) [Group G],\n      ∃ (T : HopfMonad (Type u))\n        (eT : ∀ X : Type u, T.obj X ≃ (G × X))\n        (toYD : ClassicalGroupYD G → YetterDrinfeld T.toBimonad)\n        (ofYD : YetterDrinfeld T.toBimonad → ClassicalGroupYD G)\n        (eM : ∀ M : ClassicalGroupYD G, (toYD M).alg.A ≃ M.carrier),\n        (∀ M, ofYD (toYD M) = M) ∧\n        (∀ M, toYD (ofYD M) = M) ∧\n        (∀ (M : ClassicalGroupYD G) (g : G) (m : M.carrier),\n          eM M ((toYD M).alg.a ((eT _).symm (g, (eM M).symm m))) = M.act g m) ∧\n        (∀ (M : ClassicalGroupYD G) (U : Type u) (m : M.carrier) (u : U),\n          Prod.map (eT U) (eM M) ((toYD M).σ U ((eM M).symm m, u)) = ((M.deg m, u), m)) ∧\n        (∀ (M N : ClassicalGroupYD G) (m : M.carrier) (n : N.carrier),\n          Prod.map (eM N) (eM M)\n            (((toYD M).σ (toYD N).alg.A ≫ ((toYD N).alg.a ▷ (toYD M).alg.A))\n              ((eM M).symm m, (eM N).symm n)) =\n            (N.act (M.deg m) n, m)))",
+  "solution": {
+    "problem_id": "mo-463909",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252436",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T09:20:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:32:15Z"
+}

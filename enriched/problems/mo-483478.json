@@ -1,0 +1,37 @@
+{
+  "id": "mo-483478",
+  "title": "Tate cohomology as a derived functor",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/483478",
+  "module": "OMAStatements.S_mo_483478",
+  "file": "statements/mo-483478.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483478.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand in what sense Tate cohomology may be regarded as the co-fibre of the norm map, from the perspective of derived functors.\n\nSay $G$ is a finite group and $M$ is a $G$-module over a ring $R$. Group cohomology is $\\mathrm{RHom}_G(R[G], M)$. Group homology is $R\\otimes_{R[G]}^{\\mathbb{L}}M$.\n\nIt is said that Tate cohomology is the co-fibre of the norm map, which is a natural transformation from the co-invariants functor to the invariants functor. $\\mathrm{Hom}$ being a co-variant left exact functor, makes $\\mathrm{RHom}$ computed using an injective resolution, while tensor product is right exact, making derived co-invariants being computed using a projective resolution.\n\nGiven a module $M$, the norm map is a map $N: M_G\\to M^G$, and its co-fibre is the functor $M\\mapsto M^G/N(M_G)$. Let's call this functor the Tate functor, and denote it by $T$. Can Tate cohomology be realised as the derived functors of $T$ with respect to some resolution?",
+  "lean": "theorem main :\n    (∀ (R G P : Type) [CommRing R] [Group G] [Fintype G]\n        [AddCommGroup P] [Module (MonoidAlgebra R G) P]\n        [Module.Projective (MonoidAlgebra R G) P],\n        Subsingleton (tateZero R G P)) ∧\n    (∀ (R G Q : Type) [CommRing R] [Group G] [Fintype G]\n        [AddCommGroup Q] [Module (MonoidAlgebra R G) Q]\n        [Module.Injective (MonoidAlgebra R G) Q],\n        Subsingleton (tateZero R G Q)) ∧\n    (∃ (R G M : Type) (_ : CommRing R) (_ : Group G) (_ : Fintype G)\n        (_ : AddCommGroup M) (_ : Module (MonoidAlgebra R G) M),\n        Nontrivial (tateZero R G M)) ∧\n    (∃ (R G A B C : Type) (_ : CommRing R) (_ : Group G) (_ : Fintype G)\n        (_ : AddCommGroup A) (_ : Module (MonoidAlgebra R G) A)\n        (_ : AddCommGroup B) (_ : Module (MonoidAlgebra R G) B)\n        (_ : AddCommGroup C) (_ : Module (MonoidAlgebra R G) C)\n        (f : A →ₗ[MonoidAlgebra R G] B) (g : B →ₗ[MonoidAlgebra R G] C),\n        Function.Injective f ∧ Function.Surjective g ∧\n        LinearMap.ker g = LinearMap.range f ∧\n        ¬ Function.Injective (tateZeroMap f)) ∧\n    (∃ (R G A B C : Type) (_ : CommRing R) (_ : Group G) (_ : Fintype G)\n        (_ : AddCommGroup A) (_ : Module (MonoidAlgebra R G) A)\n        (_ : AddCommGroup B) (_ : Module (MonoidAlgebra R G) B)\n        (_ : AddCommGroup C) (_ : Module (MonoidAlgebra R G) C)\n        (f : A →ₗ[MonoidAlgebra R G] B) (g : B →ₗ[MonoidAlgebra R G] C),\n        Function.Injective f ∧ Function.Surjective g ∧\n        LinearMap.ker g = LinearMap.range f ∧\n        ¬ Function.Surjective (tateZeroMap g))",
+  "solution": {
+    "problem_id": "mo-483478",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252423",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T09:17:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:32:48Z"
+}

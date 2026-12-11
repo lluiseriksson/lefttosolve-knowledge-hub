@@ -1,0 +1,36 @@
+{
+  "id": "mo-461055",
+  "title": "Need help in trying to understand an argument by V. A. Yankov on the nonrealizability of Scott's axiom",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/461055",
+  "module": "OMAStatements.S_mo_461055",
+  "file": "statements/mo-461055.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-461055.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(This is really long because I give a lot of context, but you can skip right to the end where the excerpt I'm trying to make sense of is copied and translated.)\n\nBackground: I'm trying to understand the proof that V. A. Yankov (aka “Jankov”, “Ânkov” in ISO-9 transliteration, В. А. Янков in the original) gives in a 1963 paper of the nonrealizability of Scott's axiom $((¬¬a⇒a)⇒(¬a∨¬¬a))⇒(¬a∨¬¬a)$. It doesn't help that the paper (a) is in Russian (a language I learned a bit in school 30-ish years ago, but largely forgot since), (b) is very terse (it's not even clear to me whether Yankov is giving a sketch of proof to be detailed elsewhere and he never got around to it, or whether not proving the lemmas is his habitual mode of writing), and (c) probably contains at least one misprint that I don't see how to fix. Combine this with the fact that I'm not too familiar with this sort of reasoning, and I definitely need a bit of help.\n\nThe main difficulty isn't linguistic (thanks to Google Translate and all that), but I could be missing some clues in the original, so I'll copy both the Russian and a translation of the excerpt I'm interested in below.\n\n(This argument does not seem to have …",
+  "lean": "theorem main :\n    (∀ x k : ℕ,\n      rImp (rNot (rNot (yankovS x))) (yankovS x) k →\n      (kleeneApp x 0).Dom →\n      haltsIn x k) ∧\n    IsRealizable (rForall fun x =>\n      rImp (rImp (rNot (rNot (yankovS x))) (yankovS x))\n        (rOr (rNot (yankovS x)) (rNot (rNot (yankovS x))))) ∧\n    ¬ IsRealizable (rForall fun x =>\n      rOr (rNot (yankovS x)) (rNot (rNot (yankovS x)))) ∧\n    ¬ IsRealizable (rForall fun x => scottFormula (yankovS x)) ∧\n    ¬ ∃ e : ℕ, ∀ (A : ℕ → Prop), scottFormula A e",
+  "solution": {
+    "problem_id": "mo-461055",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252424",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T09:17:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:32:28Z"
+}

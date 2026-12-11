@@ -1,0 +1,37 @@
+{
+  "id": "mo-462401",
+  "title": "Recover the $C_k$-action of a cyclic object as from the $S^1$-action on Hochschild chain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/462401",
+  "module": "OMAStatements.S_mo_462401",
+  "file": "statements/mo-462401.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462401.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\Fun}{\\operatorname{Fun}}$Let $X\\in\\Fun(\\Lambda^\\mathrm{op}, \\mathcal{C})$ be a cyclic object in the ($\\infty$-)symmetric monoidal category $\\mathcal{C}$, where $\\Lambda$ is the cyclic category of Connes.\n\nThen, there exists a functor $\\Fun(\\Lambda^\\mathrm{op}, \\mathcal{C}) \\rightarrow \\Fun(BS^1, \\mathcal{C})$, whose underline object is given by $colim_{\\Delta^\\mathrm{op}} X$.\n\nOn one hand, there is a natural functor $\\Fun(BS^1, \\mathcal{C})\\rightarrow \\Fun(BC_k, \\mathcal{C})$ given by restriction to cyclic subgroup $C_k\\subset S^1$.\n\nOn the other hand, I might construction a functor by\n$$\\Fun(\\Lambda^\\mathrm{op}, \\mathcal{C})\\xrightarrow{sd_k} \\Fun(\\Lambda_k^\\mathrm{op}, \\mathcal{C})\\rightarrow \\Fun^{BC_k}(\\Lambda_k^\\mathrm{op}, \\mathcal{C}^{BC_k}) \\rightarrow \\mathcal{C}^{BC_k}=\\Fun(BC_k, \\mathcal{C}),$$\nwhere the first functor is edge subdivision, and the last is the evaluation at $0$ (or truncation whatever).\n\nMy first question I am not very sure is: Is the section functor well-defined?\n\nNext, we assume further that all arrows of the diagram of $X$ are isomorphisms in $\\mathcal{C}$, i.e. $X\\in \\Fun(\\Lambda^\\mathrm{op}, \\mathcal{C})_\\simeq \\simeq \\Fun(BS^1, …",
+  "lean": "theorem main :\n    (∀ (k : ℕ) [NeZero k],\n      (∀ n : ℕ, endoPow (LambdaK k) n (thetaK k n) k = (LambdaK k).id n) ∧\n      (∀ {m n : ℕ} (f : (LambdaK k).Hom m n),\n        (LambdaK k).comp (thetaK k n) f = (LambdaK k).comp f (thetaK k m)) ∧\n      (∃ h0 : (sdFunctor k).obj (0 : ℕ) = k - 1,\n        (sdFunctor k).map (thetaK k 0) =\n          Lambda.comp (eqToHom h0.symm) (Lambda.comp (tauGen (k - 1)) (eqToHom h0))) ∧\n      (∀ (C : SmallCat),\n        ∃ (lift : CatFunctor (OpCat (LambdaK k)) C →\n            CatFunctor (OpCat (LambdaK k)) (ActionCat C k))\n          (phiObj : CatFunctor (OpCat Lambda) C → ActionObj C k)\n          (phiMap : ∀ {X Y : CatFunctor (OpCat Lambda) C},\n            CatNatTrans X Y → (ActionCat C k).Hom (phiObj X) (phiObj Y)),\n          (∀ Y, (actionForget C k).comp (lift Y) = Y) ∧\n          (∀ Y (n : ℕ), ∃ hobj : ((lift Y).obj n).obj = Y.obj n,\n            ((lift Y).obj n).act =\n              C.comp (eqToHom hobj.symm) (C.comp (Y.map (thetaK k n)) (eqToHom hobj))) ∧\n          (∀ X, phiObj X = (lift (X.comp (sdFunctor k).op)).obj (0 : ℕ)) ∧\n          (∀ X, ∃ hobj : (phiObj X).obj = X.obj (k - 1),\n            (phiObj X).act =\n              C.comp (eqToHom hobj.symm)\n                (C.comp (X.map (tauGen (k - 1))) (eqToHom hobj))) ∧\n          (∀ {X Y} (α : CatNatTrans X Y),\n            HEq (phiMap α).1 (α.app (k - 1))))) ∧\n    (∀ (k : ℕ) [NeZero k] (C : SmallCat),\n      (∀ (X : CatFunctor (OpCat Lambda) C), IsAllIso X →\n        (∃ ι : ∀ n : ℕ, C.Hom (X.obj n) (X.obj (0 : ℕ)), IsColimitDelta X (X.obj (0 : ℕ)) ι) ∧\n        (∀ n : ℕ, X.map (tauGen n) = C.id (X.obj n))) ∧\n      (∃ (η : ∀ (X : CatFunctor (OpCat Lambda) C) (_ : IsAllIso X),\n          PSigma fun (hpow : endoPow C (X.obj (k - 1)) (X.map (tauGen (k - 1))) k = C.id (X.obj (k - 1))) =>\n            CatIso (ActionCat C k)\n              ⟨X.obj (k - 1), X.map (tauGen (k - 1)), hpow⟩\n              (trivActionObj C k (X.obj (0 : ℕ)))),\n        ∀ {X Y : CatFunctor (OpCat Lambda) C} (hX : IsAllIso X) (hY : IsAllIso Y)\n          (α : CatNatTrans X Y),\n          C.comp (α.app (0 : ℕ)) (η X hX).2.hom.1 = C.comp (η Y hY).2.hom.1 (α.app (k - 1)))) ∧\n    (∀ (k : ℕ) [NeZero k],\n      ∃ (j : CatFunctor (KLambda k) Lambda) (h0 : j.obj (fun (_ : ZMod k) => (0 : ℕ)) = k - 1),\n        j.map (kLambdaGen k) =\n          Lambda.comp (eqToHom h0.symm) (Lambda.comp (tauGen (k - 1)) (eqToHom h0))) ∧\n    (∀ (M : StrictSymMonCat) (A : MonoidObj M)\n      (_ : ∃ inv : M.cat.Hom A.obj (M.tensorObj A.obj A.obj),\n        M.cat.comp inv A.mul = M.cat.id (M.tensorObj A.obj A.obj) ∧\n        M.cat.comp A.mul inv = M.cat.id A.obj)\n      (k : ℕ) [NeZero k],\n      M.braid A.obj A.obj = M.cat.id (M.tensorObj A.obj A.obj) ∧\n      bubbleRight M A.obj (k - 1) = M.cat.id (tensorPow M A.obj (k - 1 + 1)) ∧\n      (∃ inv : M.cat.Hom A.obj (tensorPow M A.obj (k - 1 + 1)),\n        M.cat.comp inv (iterMul M A (k - 1)) = M.cat.id (tensorPow M A.obj (k - 1 + 1)) ∧\n        M.cat.comp (iterMul M A (k - 1)) inv = M.cat.id A.obj) ∧\n ",
+  "solution": {
+    "problem_id": "mo-462401",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252435",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T09:17:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:31:48Z"
+}

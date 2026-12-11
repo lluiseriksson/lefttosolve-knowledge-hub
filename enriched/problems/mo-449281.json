@@ -1,0 +1,36 @@
+{
+  "id": "mo-449281",
+  "title": "A branching law involving 2-power exterior representations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/449281",
+  "module": "OMAStatements.S_mo_449281",
+  "file": "statements/mo-449281.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449281.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K=SU(n)$.\nWe take a maximal torus $T$ in $K$ and fixed a simple root system with fundamental weights $\\eta_1,\\dots,\\eta_{n-1}$.\nFor $\\mu$ a dominant weight of $K$, we denote by $(\\tau_\\mu,V_\\mu)$ the irreducible complex representation of $K$ with highest weight $\\mu$.\nNote that $V_{\\eta_2}\\simeq \\Lambda^2(\\mathbb C^n)$.\n\nLet $(\\rho,W)$ be the real representation of $K$ with highest weight $\\eta_2$ in the sense that $W\\otimes_\\mathbb R\\mathbb C\\simeq V_{{\\eta_2}}\\oplus V_{{\\eta_2}}^*$.\nSince $\\rho$ is of complex type, $K$ embeds into $G:=SU(V_{\\eta_2})\\equiv SU(N)$ with $N=\\dim V_{\\eta_2} =\\frac{n(n-1)}{2}$.\n\nSimilarly as with $K$, take a maximal torus of $G$ containing $\\rho(T)$ and a simple root system compatible with the previous one and fundamental weights $\\omega_1,\\dots,\\omega_{N-1}$.\nLet $\\pi_{\\lambda}$ denote the irreducible representation of $G$ with highest weight $\\lambda$.\n\n(1) Does the representation $\\pi_{\\omega_2} \\circ \\rho:K\\to GL(V_{\\omega_2}) = GL(\\Lambda^2(\\mathbb C^{N}))$ have fixed point by $K$?\n\n(2) How can I decompose $\\pi_{\\omega_2} \\circ \\rho$ in irreducible representations of $K$?\n\nCalculations in Sage suggest that $\\pi_{\\omega_2} \\circ \\rho$ is …",
+  "lean": "theorem main :\n    ∀ (n : ℕ),\n      -- (1) No nonzero SU(n)-fixed vectors\n      (∀ v : Ext22 n, (∀ U : Matrix (Fin n) (Fin n) ℂ, IsSU U → ext22Act U v = v) → v = 0) ∧\n      -- (2a) Exact dimension & SSYT((2,1,1), n) cardinality\n      (8 * Fintype.card (Ext22Basis n) = (n + 1) * n * (n - 1) * (n - 2) ∧\n       Fintype.card (Ext22Basis n) = Fintype.card (SSYT211 n)) ∧\n      -- (2b) Character / plethysm identity e_2[e_2] = s_{(2,1,1)} = e_1 e_3 - e_4 and torus trace\n      ((∀ (R : Type) [CommRing R] (x : Fin n → R),\n          ext22Char x = schur211 x ∧\n          ext22Char x = elemSymm 1 x * elemSymm 3 x - elemSymm 4 x) ∧\n       (∀ d : Fin n → ℂ,\n          ∑ P : Ext22Basis n, ext22Matrix (Matrix.diagonal d) P P = ext22Char d)) ∧\n      -- (2c) Unique highest-weight line for n ≥ 3 (irreducibility, weight (2,1,1,0,...,0))\n      (∀ hn : 3 ≤ n,\n        (∀ v : Ext22 n,\n          (∀ i j : Fin n, i < j → raiseAct i j v = 0) ↔\n            ∃ c : ℂ, v = fun P => if P = hwBasis n hn then c else 0) ∧\n        (∀ d : Fin n → ℂ,\n          ext22Act (Matrix.diagonal d) (fun P => if P = hwBasis n hn then 1 else 0) =\n            fun P => if P = hwBasis n hn then d ⟨0, by omega⟩ ^ 2 * d ⟨1, by omega⟩ * d ⟨2, by omega⟩ else 0))",
+  "solution": {
+    "problem_id": "mo-449281",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252431",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T09:17:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:31:12Z"
+}

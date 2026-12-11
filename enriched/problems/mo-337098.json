@@ -1,0 +1,36 @@
+{
+  "id": "mo-337098",
+  "title": "When do zigzags of weak equivalences detect isomorphisms in the localization?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/337098",
+  "module": "OMAStatements.S_mo_337098",
+  "file": "statements/mo-337098.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-337098.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The usual way to prove that two model categories are equivalent is to construct a zigzag of Quillen equivalences between them, but is it always possible? We can ask a more general question.\n\n Question: Suppose that objects $X$ and $Y$ of a category with weak equivalences $(\\mathcal{C},\\mathcal{W})$ are isomorphic in its localization. Under which conditions on $(\\mathcal{C},\\mathcal{W})$ is there a zigzag of weak equivalences between $X$ and $Y$?\n\nThis is true if $(\\mathcal{C},\\mathcal{W})$ is a model category, but is there a weaker condition? It is not true in general. The counterexample is the category $A \\to B \\to C \\to D$ in which $A \\to C$ and $B \\to D$ are weak equivalences. It is also not enough to assume that $(\\mathcal{C},\\mathcal{W})$ satisfies 2-out-of-6. The counterexample is the simplest category with a retract of a weak equivalence. So, here are some natural conditions on $(\\mathcal{C},\\mathcal{W})$ which might be sufficient:\n\n• $(\\mathcal{C},\\mathcal{W})$ satisfies 2-out-of-6 and is closed under weak retracts (a weak retract is like an ordinary retract, but identity maps are replaced with weak equivalences).\n\n• $\\mathcal{W}$ is saturated (this implies the previous …",
+  "lean": "theorem main : ∀ {C D : Type} [Category C] [Category D] (L : C ⥤ D) (W : MorphismProperty C)\n    [L.IsLocalization W],\n    (∀ ⦃X Y : C⦄ (f : X ⟶ Y), IsIso (L.map f) → W f) →\n    ∀ X Y : C,\n    ([W.HasLeftCalculusOfFractions] →\n      (Nonempty (L.obj X ≅ L.obj Y) ↔ ∃ (Z : C) (f : X ⟶ Z) (g : Y ⟶ Z), W f ∧ W g)) ∧\n    ([W.HasRightCalculusOfFractions] →\n      (Nonempty (L.obj X ≅ L.obj Y) ↔ ∃ (Z : C) (f : Z ⟶ X) (g : Z ⟶ Y), W f ∧ W g))",
+  "solution": {
+    "problem_id": "mo-337098",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251891",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:15:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:31:56Z"
+}

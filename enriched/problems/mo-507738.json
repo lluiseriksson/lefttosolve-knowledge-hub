@@ -1,0 +1,36 @@
+{
+  "id": "mo-507738",
+  "title": "Change of base for double categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/507738",
+  "module": "OMAStatements.S_mo_507738",
+  "file": "statements/mo-507738.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-507738.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Ordinarily, a morphism $u \\colon I \\to J$ in a category $\\mathcal{B}$ with pullbacks induces the base change functor $u^* \\colon \\mathcal{B}/J \\to \\mathcal{B}/I$\n\nNow let double category $\\mathbb{B}$ with vertical pullbacks. Let $\\theta \\colon N \\to M$ be a cell in $\\mathbb{B}_1$ below\n\nSince $\\mathbb{B}$ has vertical pullbacks, we can obtain a pullback in $\\mathbb{B}_1$ from a pullback in $\\mathbb{B}_0$.\n\nQuestion 1: I do not have a construction but I want to see how, if given such $\\theta \\in \\mathbb{B}_1$ we can obtain some base change condition i.e., $\\mathbb{B}_1/M \\to \\mathbb{B}_1/N$ from the fact that $\\mathbb{B}_1$ has vertical pullbacks?\n\nOn the other hand, if $\\mathbb{B}$ is a framed bicategory, we have\n\nthe cell on the right is cartesian for the fibration $(s,t) \\colon \\mathbb{B}_1 \\to \\mathbb{B}_0 \\times \\mathbb{B}_0$.\n\nIt seems to me that this offers the notion of base change in a double category. If given a strict double fibration $F \\colon \\mathbb{E} \\to \\mathbb{B}$ and $\\mathbb{B}$ a framed bicategory with vertical pullbacks. For an object $e \\in \\mathbb{E}_1$ with $F_1e = M \\in \\mathbb{B}_1$, we can obtain an object $e' \\in \\mathbb{E}_1$ with $F_1e' = N$. Which to …",
+  "lean": "theorem main :\n    -- (1) Question 1: Vertical pullbacks induce base change θ* : B₁ / M → B₁ / N with Σ_θ ⊣ θ*\n    (∀ (B : DoubleCat) (hb : HasVertPullbacks B) {N M : B.Obj1} (θ : B.Mor1 N M),\n      (∀ y : SliceObj B M, baseChangeMap hb θ (sliceId y) = sliceId (baseChangeObj hb θ y)) ∧\n      (∀ {y₁ y₂ y₃ : SliceObj B M} (g : SliceHom y₂ y₃) (f : SliceHom y₁ y₂),\n        baseChangeMap hb θ (sliceComp g f) =\n          sliceComp (baseChangeMap hb θ g) (baseChangeMap hb θ f)) ∧\n      (∀ (x : SliceObj B N) (y : SliceObj B M),\n        ∃ (toAdj : SliceHom (postCompObj θ x) y → SliceHom x (baseChangeObj hb θ y))\n          (invAdj : SliceHom x (baseChangeObj hb θ y) → SliceHom (postCompObj θ x) y),\n          (∀ f, invAdj (toAdj f) = f) ∧ (∀ g, toAdj (invAdj g) = g))) ∧\n    -- Concrete witness: commutative squares in Type form a double category with vertical pullbacks\n    (Nonempty (HasVertPullbacks sqDoubleCat)) ∧\n    -- (2a) Question 2: A strict double fibration ALONE (without framing/pullbacks on B)\n    --      induces functorial, pseudofunctorial, and canonical base change Fiber(F₁, M) → Fiber(F₁, N)\n    (∀ {E B : DoubleCat} (F : StrictDoubleFibration E B),\n      (∀ {N M : B.Obj1} (θ : B.Mor1 N M) (x : FiberObj F.toStrictDoubleFunctor M),\n        reindexMap F θ (fiberId F.toStrictDoubleFunctor x) =\n          fiberId F.toStrictDoubleFunctor (reindexObj F θ x)) ∧\n      (∀ {N M : B.Obj1} (θ : B.Mor1 N M) {x y z : FiberObj F.toStrictDoubleFunctor M}\n        (g : FiberHom F.toStrictDoubleFunctor y z) (f : FiberHom F.toStrictDoubleFunctor x y),\n        reindexMap F θ (fiberComp F.toStrictDoubleFunctor g f) =\n          fiberComp F.toStrictDoubleFunctor (reindexMap F θ g) (reindexMap F θ f)) ∧\n      (∀ {M : B.Obj1} (x : FiberObj F.toStrictDoubleFunctor M),\n        Nonempty (FiberIso F.toStrictDoubleFunctor (reindexObj F (B.mor1Id M) x) x)) ∧\n      (∀ {L N M : B.Obj1} (θ₂ : B.Mor1 N M) (θ₁ : B.Mor1 L N)\n        (x : FiberObj F.toStrictDoubleFunctor M),\n        Nonempty (FiberIso F.toStrictDoubleFunctor\n          (reindexObj F (B.mor1Comp θ₂ θ₁) x)\n          (reindexObj F θ₁ (reindexObj F θ₂ x)))) ∧\n      (∀ {N M : B.Obj1} (θ : B.Mor1 N M) (x : FiberObj F.toStrictDoubleFunctor M)\n        (e' : E.Obj1) (hover : F.F1 e' = N) (φ : E.Mor1 e' x.obj),\n        F.F1Map φ = mor1Cast hover.symm x.over.symm θ →\n        IsCartesian1 F.toStrictDoubleFunctor φ →\n        Nonempty (FiberIso F.toStrictDoubleFunctor ⟨e', hover⟩ (reindexObj F θ x)))) ∧\n    -- (2b) Unification of Q1 and Q2: vertical pullbacks are precisely codomain-cartesian squares\n    (∀ (B : DoubleCat) {N M X P : B.Obj1}\n      (θ : B.Mor1 N M) (p : B.Mor1 X M) (π₁ : B.Mor1 P N) (π₂ : B.Mor1 P X),\n      IsVertPullback B θ p π₁ π₂ ↔ IsCodCartesian B θ p π₁ π₂) ∧\n    -- (2c) Role of framed bicategory: lifting (src, tgt)-cartesian cells along F₁\n    (∀ {E B : DoubleCat} (F : StrictDoubleFibration E B) (fb : IsFramedBicategory B)\n      (e : E.Obj1) {A' B' : B.Obj0}\n      (f : B.Hom0 A' (B.src (F.F1 e))) (g : B.Hom0 B",
+  "solution": {
+    "problem_id": "mo-507738",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252428",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T09:17:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:32:25Z"
+}

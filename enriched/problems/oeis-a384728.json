@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a384728",
+  "title": "A384728: The number of different shuffle square roots of the prefix of length 2n of the infinite word 00110011001100...",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A384728",
+  "module": "OMAStatements.S_oeis_a384728",
+  "file": "statements/oeis-a384728.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a384728.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: There are infinitely many natural numbers n such that, among all shuffle squares of length 2n, the prefix of the word 001100110011... has the greatest number of distinct shuffle square roots.",
+  "lean": "theorem main :\n    Set.Infinite {n : ℕ | 1 ≤ n ∧ ∀ w : Fin (2 * n) → Fin 2, numRoots w ≤ a n}",
+  "solution": {
+    "problem_id": "oeis-a384728",
+    "handle": "vick33",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183550",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-11T05:33:37.971028+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:32:05Z"
+}

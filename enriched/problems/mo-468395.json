@@ -1,0 +1,36 @@
+{
+  "id": "mo-468395",
+  "title": "Ribbon fusion categories for quantum $\\mathfrak{sl}_2$ at odd roots of unity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/468395",
+  "module": "OMAStatements.S_mo_468395",
+  "file": "statements/mo-468395.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-468395.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I will work over $\\mathbb{C}$. Let $q=e^{2\\pi i/N}$, and write $U_{q}(\\mathfrak{sl}_2)$ for Lusztig's divided power quantum group for $\\mathfrak{sl}_2$.\n\nOne can associate to $U_{q}(\\mathfrak{sl}_2)$ a ribbon fusion category $\\mathrm{Ver}_N$ by taking the semisimplification of the category of tilting modules for $U_{q}(\\mathfrak{sl}_2)$.\n\nIf $N$ is even (and $N\\geq 2$), it is well-known that $\\mathrm{Ver}_N$ is a modular tensor category, and its modular data can be found in many references (for instance the textbook authored by Bakalov and Kirillov).\n\nOn the other hand, if $N$ is odd (and $N\\geq 3$), it appears to be known to experts that $\\mathrm{Ver}_N$ is not modular: I have read that its Müger center is $\\mathrm{sVec}$. However, I have struggled to find a reference for this fact in the literature. I would also be interested to know what the \"modular\" data for $\\mathrm{Ver}_N$ is in this case. What are some comprehensive references for $\\mathrm{Ver}_N$?",
+  "lean": "theorem main :\n    /- 1. Odd `N ≥ 3`: exact Müger center `{0, N - 2}` (`sVec`), fermionic invariants, non-modularity -/\n    (∀ (R : CommDomain) (N : Nat) (q : R.Carrier),\n      3 ≤ N → N % 2 = 1 → PrimRoot R N q →\n      (∀ j : Nat, j + 1 < N → (IsTransparent R N q j ↔ j = 0 ∨ j = N - 2)) ∧\n      qDim R N q (N - 2) = R.neg R.one ∧\n      oddTwist R N q 0 = R.one ∧\n      oddTwist R N q (N - 2) = R.neg R.one ∧\n      (∀ k : Nat, sMat R N q (N - 2) k = R.neg (sMat R N q 0 k)) ∧\n      HasNonzeroSKernel R N q) ∧\n    /- 2. Even `N = 2ℓ ≥ 6`: trivial Müger center `{0}` (`Vec`) -/\n    (∀ (R : CommDomain) (ℓ : Nat) (q : R.Carrier),\n      3 ≤ ℓ → PrimRoot R (2 * ℓ) q →\n      ∀ j : Nat, j + 1 < ℓ → (IsTransparent R (2 * ℓ) q j ↔ j = 0)) ∧\n    /- 3. Modular data symmetry, non-vanishing quantum dimensions, and fermion reflection for odd `N ≥ 3` -/\n    (∀ (R : CommDomain) (N : Nat) (q : R.Carrier),\n      3 ≤ N → N % 2 = 1 → PrimRoot R N q →\n      (∀ j k : Nat, sMat R N q j k = sMat R N q k j) ∧\n      (∀ j : Nat, j + 1 < N → qDim R N q j ≠ R.zero) ∧\n      (∀ j : Nat, j + 1 < N → qDim R N q (N - 2 - j) = R.neg (qDim R N q j))) ∧\n    /- 4. Odd witness (`N = 3` in `ℤ[ω]`): transparent fermion `V_1` and degenerate `S`-matrix -/\n    (PrimRoot eisensteinDomain 3 omegaRoot ∧\n      IsTransparent eisensteinDomain 3 omegaRoot 1 ∧\n      oddTwist eisensteinDomain 3 omegaRoot 1 = eisensteinDomain.neg eisensteinDomain.one ∧\n      HasNonzeroSKernel eisensteinDomain 3 omegaRoot) ∧\n    /- 5. Even contrast witness (`N = 6` in `ℤ[ω]`): `V_1` non-transparent and `S`-matrix non-degenerate -/\n    (PrimRoot eisensteinDomain 6 sixthRoot ∧\n      ¬ IsTransparent eisensteinDomain 6 sixthRoot 1 ∧\n      ¬ HasNonzeroSKernel eisensteinDomain 6 sixthRoot)",
+  "solution": {
+    "problem_id": "mo-468395",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244711",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T18:25:55.53853+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:31:23Z"
+}

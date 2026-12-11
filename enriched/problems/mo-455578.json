@@ -1,0 +1,37 @@
+{
+  "id": "mo-455578",
+  "title": "On the invariance of the Kaledin class",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/455578",
+  "module": "OMAStatements.S_mo_455578",
+  "file": "statements/mo-455578.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-455578.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Formality of DG algebras (after Kaledin), Lunts introduces an $A_\\infty$-Hochschild cohomology class, called the Kaledin class, controlling formality of an $A_\\infty$-algebra up to a certain order. For minimal $A_\\infty$ algebras with just two multiplications, the binary multiplication $m_2$ and an $n$-ary multiplication $m_n$, this class is simply the Hochschild class of $m_n$ in the Hochschild cohomology $HHoch(A,A)$ of the associative algebra $(A,m_2)$ with coefficients in itself as an $A$-$A$-bimodule. Then invariance of the Kaledin class means that if $(A,m_2,m_n)$ and $(A,m_2,\\tilde{m}_n)$ are two $A_\\infty$-algebras with the same underlying $(A,m_2)$, these are $A_\\infty$-isomorphic up to order $n$ if and only if $[m_n]=[\\tilde{m}_n]$ in $HHoch(A,A)$. On direction is clear: if $[m_n]=[\\tilde{m}_n]$ then there exists $\\phi_{n-1}$ such that $d_{Hoch}\\phi_{n-1}=m_n-\\tilde{m}_n$, and then $(\\mathrm{id}_A,0,0,\\dots,\\phi_{n-1})$ is an isomorphism of $A_\\infty$-algebras up to order $n$. Notice that this is an isomorphism of a very special kind. The inverse direction is elusive to me: clearly if there is an isomorphism of very special kind between $(A,m_2,m_n)$ and …",
+  "lean": "theorem main :\n    (∀ (k V : Type) [CommRing k] [Algebra ℚ k] [AddCommGroup V] [Module k V]\n        (n : ℕ) (hn : 3 ≤ n) (σ : V →ₗ[k] V)\n        (b₂ : ⨂[k]^2 V →ₗ[k] ⨂[k]^1 V)\n        (bₙ bₙ' : ⨂[k]^n V →ₗ[k] ⨂[k]^1 V),\n      let D := barDiff2 k V n σ b₂ + barDiffN k V n hn bₙ\n      let D' := barDiff2 k V n σ b₂ + barDiffN k V n hn bₙ'\n      ((∃ F : TCoalg k V n →ₗ[k] TCoalg k V n,\n          IsBarCoalgAuto k V n F ∧ F.comp D = D'.comp F) ↔\n       (∃ φ : ⨂[k]^(n - 1) V →ₗ[k] ⨂[k]^1 V,\n          IsBarCoalgAuto k V n (specBarAuto k V n hn φ) ∧\n          (specBarAuto k V n hn φ).comp D = D'.comp (specBarAuto k V n hn φ))) ∧\n      ((∃ F : TCoalg k V n →ₗ[k] TCoalg k V n,\n          IsBarCoalgAuto k V n F ∧ F.comp D = D'.comp F) ↔\n       (∃ φ : ⨂[k]^(n - 1) V →ₗ[k] ⨂[k]^1 V,\n          bₙ' - bₙ = hochDiff k V n hn σ b₂ φ))) ∧\n    (∀ (k : Type) [CommRing k] [Nontrivial k] [CharP k 2],\n      ∃ b₄' : ⨂[k]^4 (k × k) →ₗ[k] ⨂[k]^1 (k × k),\n        (∃ F : TCoalg k (k × k) 4 →ₗ[k] TCoalg k (k × k) 4,\n          IsBarCoalgAuto k (k × k) 4 F ∧\n          F.comp (barDiff2 k (k × k) 4 LinearMap.id (dualNumMul k)) =\n            (barDiff2 k (k × k) 4 LinearMap.id (dualNumMul k) +\n              barDiffN k (k × k) 4 (by omega) b₄').comp F) ∧\n        (∀ φ : ⨂[k]^3 (k × k) →ₗ[k] ⨂[k]^1 (k × k),\n          b₄' ≠ hochDiff k (k × k) 4 (by omega) LinearMap.id (dualNumMul k) φ))",
+  "solution": {
+    "problem_id": "mo-455578",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252434",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T09:17:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:32:44Z"
+}

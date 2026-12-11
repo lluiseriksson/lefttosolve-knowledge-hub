@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-11T09:20:19Z` (Cycle #649).
+Updated `2026-12-11T09:33:19Z` (Cycle #650).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -70,10 +70,10 @@ Updated `2026-12-11T09:20:19Z` (Cycle #649).
 - **`Erdos1052.erdos_1052`**: `170` steps solved in last 24h (`4517` total solved steps)
 - **`Erdos107.erdos_107`**: `144` steps solved in last 24h (`624` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `137` steps solved in last 24h (`225` total solved steps)
-- **`Erdos396.erdos_396`**: `82` steps solved in last 24h (`1109` total solved steps)
+- **`Erdos396.erdos_396`**: `83` steps solved in last 24h (`1110` total solved steps)
+- **`RamseyNumbers.ramsey_number_four_five`**: `44` steps solved in last 24h (`254` total solved steps)
 - **`Erdos101.erdos_101`**: `43` steps solved in last 24h (`1422` total solved steps)
-- **`RamseyNumbers.ramsey_number_four_five`**: `42` steps solved in last 24h (`252` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `39` steps solved in last 24h (`1063` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `41` steps solved in last 24h (`1065` total solved steps)
 - **`Erdos114.erdos_114`**: `36` steps solved in last 24h (`62` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `30` steps solved in last 24h (`382` total solved steps)
 - **`oeis-a329478`**: `11` steps solved in last 24h (`15` total solved steps)
@@ -92,8 +92,8 @@ Updated `2026-12-11T09:20:19Z` (Cycle #649).
 - **`oeis-a393460`**: `6` steps solved in last 24h (`6` total solved steps)
 - **`OeisA34693.exists_k`**: `6` steps solved in last 24h (`9` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `5` steps solved in last 24h (`74` total solved steps)
-- **`Erdos699.erdos_699`**: `5` steps solved in last 24h (`8` total solved steps)
 - **`Erdos723.erdos_723.variants.leq_11`**: `5` steps solved in last 24h (`115` total solved steps)
 - **`wpc-yang-mills-existence-and-mass-gap`**: `5` steps solved in last 24h (`12` total solved steps)
 - **`Erdos414.erdos_414`**: `5` steps solved in last 24h (`8` total solved steps)
+- **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `4` steps solved in last 24h (`98` total solved steps)
 - **`oeis-a129817`**: `4` steps solved in last 24h (`4` total solved steps)

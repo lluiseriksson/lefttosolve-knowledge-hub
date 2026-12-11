@@ -1,0 +1,36 @@
+{
+  "id": "mo-410792",
+  "title": "Exponential map and Lie correspondence within a Hopf algebra setting",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/410792",
+  "module": "OMAStatements.S_mo_410792",
+  "file": "statements/mo-410792.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-410792.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Cartier-Konstant-Milnor-Moore (et al.) theorem for Hopf algebras states that a cocommutative Hopf algebra over $\\mathbb{C}$ is isomorphic to a smash product of a universal enveloping algebra of a Lie algebra and a group Hopf algebra. Hence in some sense Hopf algebras manage to interpolate between groups and Lie algebras. As a natural setting for both sides of the Lie correspondence, is there any map known within the realm of Hopf algebras that connects the two?\n\nI have seen examples before where people adjoin the (formal) exponential of a primitive element to an algebra to function as for example a quasitriangular structure or as a way to construct a new algebra (eg. Majid '95 lemma 3.1.3), so I am aware that the exponential of a primitive element forms a grouplike element. I also know that in Lusztig's Introduction to Quantum Groups the pairing between a group algebra on a lie group and the corresponding lie algebra is defined, so there is some sort of duality one can formulate within the language of Hopf algebras. I am looking for any result that instead does something like implement the Lie functor as an endofunctor on a (sub-)category of Hopf algebras.",
+  "lean": "theorem main :\n    ((∀ A : HopfAlg,\n        IsPrimitive A A.zero ∧\n        (∀ x y : A.H, IsPrimitive A x → IsPrimitive A y → IsPrimitive A (A.add x y)) ∧\n        (∀ x : A.H, IsPrimitive A x → IsPrimitive A (A.neg x)) ∧\n        (∀ x y : A.H, IsPrimitive A x → IsPrimitive A y → IsPrimitive A (A.bracket x y)) ∧\n        (∀ x : A.H, IsPrimitive A x → A.antipode x = A.neg x) ∧\n        (∀ x y z : A.H,\n          A.add (A.add (A.bracket x (A.bracket y z)) (A.bracket y (A.bracket z x)))\n            (A.bracket z (A.bracket x y)) = A.zero)) ∧\n      (∀ A : HopfAlg,\n        IsGrouplike A A.one ∧\n        (∀ g h : A.H, IsGrouplike A g → IsGrouplike A h → IsGrouplike A (A.mul g h)) ∧\n        (∀ g : A.H, IsGrouplike A g →\n          A.mul (A.antipode g) g = A.one ∧ A.mul g (A.antipode g) = A.one)) ∧\n      (∀ (A B : HopfAlg) (f : HopfHom A B),\n        (∀ x : A.H, IsPrimitive A x → IsPrimitive B (f.toFun x)) ∧\n        (∀ x y : A.H, f.toFun (A.bracket x y) = B.bracket (f.toFun x) (f.toFun y)) ∧\n        (∀ g : A.H, IsGrouplike A g → IsGrouplike B (f.toFun g)))) ∧\n    ((∀ p : DPSeries, IsPrimDP p ↔ p = primDP (p 1)) ∧\n      (∀ g : DPSeries, IsGroupDP g ↔ g = expDP (g 1)) ∧\n      (∀ c : Int, IsPrimDP (primDP c) ∧ IsGroupDP (expDP c)) ∧\n      (∀ c d : Int, mulDP (expDP c) (expDP d) = expDP (c + d)) ∧\n      (∀ c : Int, antipodeDP (expDP c) = expDP (-c)) ∧\n      (∀ c : Int, mulDP (expDP c) (antipodeDP (expDP c)) = oneDP) ∧\n      (∀ c : Int, logDP (expDP c) = primDP c)) ∧\n    ((∃ (A : HopfAlg) (g₁ g₂ x : A.H),\n        IsGrouplike A g₁ ∧ IsGrouplike A g₂ ∧ g₁ ≠ g₂ ∧\n        A.counit x = 0 ∧ ¬ IsPrimitive A x) ∧\n      (IsPrimDP (primDP 1) ∧ primDP 1 1 = 1 ∧ ¬ IsGroupDP (primDP 1) ∧\n        IsGroupDP (expDP 2) ∧ expDP 2 2 = 4 ∧ ¬ IsPrimDP (expDP 2) ∧\n        mulDP (expDP 2) (expDP 3) = expDP 5))",
+  "solution": {
+    "problem_id": "mo-410792",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244712",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T18:25:55.736738+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:31:20Z"
+}

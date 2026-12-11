@@ -1,0 +1,37 @@
+{
+  "id": "mo-466899",
+  "title": "Is taking Freyd envelopes adjoint to taking stable module categories?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/466899",
+  "module": "OMAStatements.S_mo_466899",
+  "file": "statements/mo-466899.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466899.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $T$ be an (idempotent-complete) triangulated category. Then the Freyd envelope $mod(T)$ is an abelian category, the universal recipient of a homological functor $T \\to mod(T)$. The Freyd envelope has enough injectives and enough projectives, and injectives coincide with projectives. I think this makes it roughly what is called a Frobenius abelian category. The universal homological functor $T \\to mod(T)$ is fully faithful, and its image is precisely the injective / projective objects. (From what I’ve said, it follows that $mod(T)$ is just the category of finitely-presentable additive functors $T^{op} \\to Ab$, i.e. the free completion of $T$ under cokernels). Thus the Freyd envelope construction is a functor\n\n$$mod : \\{\\text{triangulated categories}\\} \\to \\{\\text{Frobenius abelian categories}\\}$$\n\nConversely, if $A$ is a Frobenius abelian category, you can construct its stable module category by universally killing all maps which factor through a projective/injective object. You get a triangulated category $stmod(A)$, the universal recipient of an additive functor $A \\to stmod(A)$ which carries short exact sequences to triangles. Thus the stable module construction is a …",
+  "lean": "theorem main :\n    (∀ (A : PreAddCat) (P : A.Obj → Prop),\n      Nonempty (StableQuotientData A P)) ∧\n    (∀ T : PreAddCat,\n      ∃ (M : FreydEnvelopeData T)\n        (S : StableQuotientData M.cat (fun A => ∃ X : T.Obj, A = M.embed.obj X)),\n        (∀ X : T.Obj,\n          S.quot.map (M.embed.map (T.id X)) =\n            S.cat.zero (S.quot.obj (M.embed.obj X)) (S.quot.obj (M.embed.obj X))) ∧\n        (IsSplitPreAdd T →\n          ∀ A : S.cat.Obj, S.cat.id A = S.cat.zero A A) ∧\n        (IsSplitPreAdd T → IsNonTrivial T →\n          ¬ ∃ η : AddFunctor T S.cat, IsFaithful η)) ∧\n    (∃ T : PreAddCat, IsSplitPreAdd T ∧ IsNonTrivial T)",
+  "solution": {
+    "problem_id": "mo-466899",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252441",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T09:20:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:31:45Z"
+}

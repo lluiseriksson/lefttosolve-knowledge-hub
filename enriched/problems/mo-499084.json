@@ -1,0 +1,36 @@
+{
+  "id": "mo-499084",
+  "title": "Hall algebras and recollement",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/499084",
+  "module": "OMAStatements.S_mo_499084",
+  "file": "statements/mo-499084.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499084.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a finite quiver $Q$, and let $A= \\mathbb F_p Q$ be its path algebra over some finite field $\\mathbb F_p$. Let $e\\in A$ be the idempotent associated to some vertex. I shall use module to mean left module.\n\nWe then have a recollement (see, e.g. Example 2.7 of here) of the three module categories $A/(AeA)\\textsf{-mod},\\ A\\textsf{-mod},\\ eAe\\textsf{-mod} $, which among other things implies that the category $eAe\\textsf{-mod}$ of $eAe$-modules is equivalent to the Serre quotient $A\\textsf{-mod}/\\left(A/(AeA)\\textsf{-mod}\\right)$.\n\nLet us further assume that $eAe$ can be expressed as a quotient of the path algebra of a finite quiver.\nWe can then talk about the (completed) Hall algebras $H(A),\\ H(eAe),\\ H(A/(AeA))$ of the three algebras above. (I'm using the definition of Reineke and Mozgovoy in this paper, definition 3.1, adapted as necessary for $H(eAe)$.)\n\nHow are these algebras related? In particular, if I know $H(A)$ and $ H(A/(AeA))$, can I deduce anything about $H(eAe)$? There does not seem to be any algebra homomorphism from $H(eAe)$ to $H(A)$ or vice versa, but I may well be wrong (I hope I am!).",
+  "lean": "theorem main :\n    -- (1) General recollement over any ring `A` and idempotent `e ∈ A`:\n    -- `j* : M ↦ eM` is exact and `ker(j*)` is a Serre subcategory\n    (∀ (A : Type) [Ring A] (e : A) [Fact (e * e = e)]\n       (L M N : Type) [AddCommGroup L] [Module A L] [AddCommGroup M] [Module A M]\n       [AddCommGroup N] [Module A N]\n       (f : L →ₗ[A] M) (g : M →ₗ[A] N),\n      Function.Injective f →\n      LinearMap.ker g = LinearMap.range f →\n      Function.Surjective g →\n      Function.Injective (jStarMod.map (e := e) f) ∧\n      LinearMap.ker (jStarMod.map (e := e) g) = LinearMap.range (jStarMod.map (e := e) f) ∧\n      Function.Surjective (jStarMod.map (e := e) g) ∧\n      (Subsingleton (jStarMod e M) ↔ Subsingleton (jStarMod e L) ∧ Subsingleton (jStarMod e N))) ∧\n    -- (2) Concrete `A₂` path algebra `T₂(𝔽_p)` with idempotent `e₁`:\n    -- `e₁ A e₁ ≃+* 𝔽_p`, `ker(proj2) = A e₁ A`, and exact submodule classifications of `P₁` and `S₁ × S₂`\n    (∀ (p : ℕ) [Fact p.Prime],\n      e1 p * e1 p = e1 p ∧\n      (have : Fact (e1 p * e1 p = e1 p) := ⟨by\n         apply Subtype.ext; ext i j; fin_cases i <;> fin_cases j <;>\n           simp [e1, Matrix.mul_apply, Fin.sum_univ_two]⟩\n       Nonempty (CornerRing (T2 p) (e1 p) ≃+* ZMod p)) ∧\n      Function.Surjective (proj2 p) ∧\n      (∀ x : T2 p, proj2 p x = 0 ↔ ∃ a b : T2 p, x = a * e1 p * b) ∧\n      (∃ U₀ : Submodule (T2 p) (ModP1 p),\n        U₀ ≠ ⊥ ∧ U₀ ≠ ⊤ ∧\n        ∀ U : Submodule (T2 p) (ModP1 p), U = ⊥ ∨ U = U₀ ∨ U = ⊤) ∧\n      (∃ U₁ U₂ : Submodule (T2 p) (ModS1 p × ModS2 p),\n        U₁ ≠ U₂ ∧ U₁ ≠ ⊥ ∧ U₁ ≠ ⊤ ∧ U₂ ≠ ⊥ ∧ U₂ ≠ ⊤ ∧\n        ∀ U : Submodule (T2 p) (ModS1 p × ModS2 p),\n          U = ⊥ ∨ U = U₁ ∨ U = U₂ ∨ U = ⊤)) ∧\n    -- (3) Exact Grassmannian count in `𝔽_p²` matching `hallVecBasis`, and exact Hall / `q`-Serre\n    -- relations in `HallA2 p`\n    (∀ (p : ℕ) [Fact p.Prime],\n      Nat.card {U : Submodule (ZMod p) (Fin 2 → ZMod p) // Module.finrank (ZMod p) U = 1} = p + 1 ∧\n      hallVecBasis p 1 * hallVecBasis p 1 = ((p : ℚ) + 1) • hallVecBasis p 2 ∧\n      ∃ x y z : HallA2 p,\n        x.1 = opX p ∧ y.1 = opY ∧ z.1 = opZ p ∧\n        x * y - y * x = z ∧\n        x * y ≠ y * x ∧\n        x * z = (p : ℚ) • (z * x) ∧\n        z * y = (p : ℚ) • (y * z) ∧\n        x ^ 2 * y - ((p : ℚ) + 1) • (x * y * x) + (p : ℚ) • (y * x ^ 2) = 0) ∧\n    -- (4) Recollement–Hall algebra theorem on `T₂(𝔽_p)`:\n    -- injective algebra embeddings `i_*`, `j_!`, `j_*` from `H(𝔽_p)` into `H(𝔽_p A₂)`,\n    -- and obstruction to any multiplicative `j*` pushforward `H(𝔽_p A₂) → H(𝔽_p)`\n    (∀ (p : ℕ) [Fact p.Prime],\n      (∃ ι_serre : Polynomial ℚ →ₐ[ℚ] HallA2 p,\n        Function.Injective ι_serre ∧\n        ∀ n : ℕ, (ι_serre (hallVecBasis p n)).1 = (qFact p n)⁻¹ • opY ^ n) ∧\n      (∃ ι_left : Polynomial ℚ →ₐ[ℚ] HallA2 p,\n        Function.Injective ι_left ∧\n        ∀ n : ℕ, (ι_left (hallVecBasis p n)).1 = (qFact p n)⁻¹ • (opZ p) ^ n) ∧\n      (∃ ι_right : Polynomial ℚ →ₐ[ℚ] HallA2 p,\n        Function.Injective ι_right ∧\n        ∀ n : ℕ, (ι_right (ha",
+  "solution": {
+    "problem_id": "mo-499084",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249872",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:25:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:32:12Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-435884",
+  "title": "What properties do the categories $\\mathbf{GrpMod}$ and $\\mathbf{GrpMod}^*$ of compatible pairs have? Can we do homological algebra with them?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/435884",
+  "module": "OMAStatements.S_mo_435884",
+  "file": "statements/mo-435884.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-435884.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the following category $\\mathbf{GrpMod}^*$ of compatible pairs, that is:\nan object is a pair $(G,M)$, where $G$ is a group and $M$ is a left $\\Bbb Z[G]$-module. A morphism $(G,M) \\to (H,N)$ is a pair $(\\varphi,f)$, where $\\varphi:G \\to H$ is a group homomorphism and $f:\\varphi^* N \\to M$ is a $\\Bbb Z[G]$-module homomorphism, where $\\varphi^*$ denotes restriction of scalars along $\\varphi$. The motivation for considering this category is that for each $n$, group cohomology defines a contravariant functor $H^n:\\mathbf{GrpMod}^* \\to \\mathbf{Ab}$ and it is this functoriality that gives rise to all the usual ways of changing the group (restriction, corestriction, inflation, conjugation).\n\nThis is \"correct\" category for group cohomology if one wants to vary the group.\n\nThere's a very similar category for group homology called $\\mathbf{GrpMod}$, the definition is basically the same, but in the definition of a morphism, one has a map $f:M \\to \\varphi^*N$ instead of $\\varphi^*N \\to M$. This is the \"correct\" category for group homology if one wants to vary the group.\n\nSo the question arises, what properties do these categories have? I think they are not abelian. Are they …",
+  "lean": "theorem main :\n    IsHomological grpModCat.{u} ∧\n    IsHomological grpModStarCat.{u} ∧\n    ¬ HasPreadditiveStruct grpModCat.{u} ∧\n    ¬ HasPreadditiveStruct grpModStarCat.{u} ∧\n    (∃ (X Y : GrpModObj.{u}) (m : grpModCat.{u}.Hom X Y),\n      IsMono grpModCat.{u} m ∧\n      ∀ Z : GrpModObj.{u}, IsZero grpModCat.{u} Z →\n        ∀ (W : GrpModObj.{u}) (f : grpModCat.{u}.Hom Y W),\n          ¬ IsKernel grpModCat.{u} Z f m) ∧\n    (∃ (X Y : GrpModObj.{u}) (m : grpModStarCat.{u}.Hom X Y),\n      IsMono grpModStarCat.{u} m ∧\n      ∀ Z : GrpModObj.{u}, IsZero grpModStarCat.{u} Z →\n        ∀ (W : GrpModObj.{u}) (f : grpModStarCat.{u}.Hom Y W),\n          ¬ IsKernel grpModStarCat.{u} Z f m) ∧\n    ((∀ (X : GrpModObj.{u}) (m : Invariants X),\n        invariantsMap (grpModStarCat.{u}.id X) m = m) ∧\n     (∀ {X Y Z : GrpModObj.{u}} (α : GrpModStarHom X Y) (β : GrpModStarHom Y Z)\n        (m : Invariants Z),\n        invariantsMap (grpModStarCat.{u}.comp α β) m =\n          invariantsMap α (invariantsMap β m)))",
+  "solution": {
+    "problem_id": "mo-435884",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252440",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T09:20:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:32:19Z"
+}

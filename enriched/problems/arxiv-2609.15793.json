@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.15793",
+  "title": "A Threshold Constant for Exact Community Recovery in the Degree-Corrected Poisson Stochastic Block Model",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.15793",
+  "module": "OMAStatements.S_arxiv_2609_15793",
+  "file": "statements/arxiv-2609.15793.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.15793.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that $C(π,S)=1$ represents the sharp information-theoretic threshold, providing an upper bound on the exact-recovery transition, and we discuss analogies with the binary SBM and binary DC-SBM cases.\n\nWe study exact community recovery in the Degree-Corrected Poisson Stochastic Block Model (DC-SBM) through the maximum profile likelihood estimator. Our main contribution is identifying an explicit complexity constant $C(π,S)$, which closely captures the exact recovery threshold. This constant combines a weighted Chernoff--Hellinger separation between communities with a Kullback--Leibler correction induced by the degree-normalized block volumes. We rigorously prove that $C(π,S)>1$ ensures the strong consistency of the maximum profile likelihood estimator, yielding exact community recovery down to the logarithmic sparsity scale. We conjecture that $C(π,S)=1$ represents the sharp information-theoretic threshold, providing an upper bound on the exact-recovery transition, and we discuss analogies with the binary SBM and binary DC-SBM cases. Additionally, we establish weak consistency when the average degree diverges, offering a unified picture across sparse and dense regimes. The proofs require new control of the profile likelihood in the presence of heterogeneous degree parameters, whose node-specific weights …",
+  "lean": "theorem main : ∀ (k : ℕ), 2 ≤ k → ∀ (π : Fin k → ℝ≥0),\n    (∀ b, 0 < π b) → (∑ b, π b) = 1 →\n    ∀ (S : Matrix (Fin k) (Fin k) ℝ) (hS : S.IsSymm),\n    S.det ≠ 0 → (∀ a b, 0 < S a b) →\n    ∀ (θ : Weights k), (∀ n z i, 0 < θ n z i) →\n    (∀ n (z : Labels n k) b, (∑ i with z i = b, θ n z i) =\n      ((Finset.univ.filter (fun i => z i = b)).card : ℝ≥0)) →\n    threshold π S < 1 →\n    ∀ est : ∀ n, Graph n → Labels n k,\n      ¬ Tendsto (success π S hS θ est) atTop (𝓝 1)",
+  "solution": {
+    "problem_id": "arxiv-2609.15793",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243961",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T16:55:36.786308+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:31:34Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-99853",
+  "title": "Resources-Aware Combinatorial Game Theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/99853",
+  "module": "OMAStatements.S_mo_99853",
+  "file": "statements/mo-99853.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-99853.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "First of all, I preemptively apologize if my question happens to be naive, I am no expert of CGT (or general game theory, for that matter).\n\nNow the question: \n\n**is there such a thing as the study of resource-aware combinatorial games? \n\nBy this I mean the following: there are two players, each with an assigned amount of resources (say a heap of money). \n\nThe two players play a game in the sense of CGT, but each move is preassigned a cost. A player loses iff he loses in the standard sense (gets to some terminal state) OR he/she runs out of money. Using the graph terminology, this would amount to playing on a weighted graph, the weight being the cost of that particular move**\n\nNOTE: If I remember correctly, there has been some work on categorical CGT, and even on game semantics for resource-aware logics (Linear Logic and the like), so I would think that the scenario I informally described has been envisioned. If so, I would appreciate any pointers you may have.",
+  "lean": "theorem main :\n    (∀ {V : Type} (G : ResourceGame V) (u : V) (bL bR : Nat),\n      (LeftWinsBurned G u bL bR ↔ LeftWinsGame (reduceBurned G u bL bR)) ∧\n      (RightWinsBurned G u bL bR ↔ RightWinsGame (reduceBurned G u bL bR)) ∧\n      (LeftWinsTransfer G u bL bR ↔ LeftWinsGame (reduceTransfer G u bL bR)) ∧\n      (RightWinsTransfer G u bL bR ↔ RightWinsGame (reduceTransfer G u bL bR))) ∧\n    (∀ {V : Type} (G : ResourceGame V) (u : V) (bL bR : Nat),\n      (LeftSecondWinsBurned G u bL bR ↔ LeftSecondWinsGame (reduceBurned G u bL bR)) ∧\n      (LeftSecondWinsBurned G u bL bR ↔ ¬ RightWinsBurned G u bL bR)) ∧\n    (∀ {V : Type} (G : ResourceGame V) (u : V) (bL bL' bR bR' : Nat),\n      bL ≤ bL' → bR' ≤ bR →\n      LeftWinsBurned G u bL bR → LeftWinsBurned G u bL' bR') ∧\n    (∀ {n : Nat} (G : ResourceGame (Fin n)) (u v : Fin n) (bL bR x y : Nat),\n      ReachBurned G (u, bL, bR) (v, x, y) → x ≤ bL ∧ y ≤ bR) ∧\n    (∀ {n : Nat} (G : ResourceGame (Fin n)) (u v : Fin n) (bL bR x y : Nat),\n      ReachTransfer G (u, bL, bR) (v, x, y) → x + y = bL + bR ∧ x ≤ bL + bR) ∧\n    (∀ (B m k : Nat) (hm : 2 * m + 1 < 2 * B + 2),\n      LeftWinsBurned (chainGame B) ⟨2 * m + 1, hm⟩ k 0 ↔ m + 1 ≤ k)",
+  "solution": {
+    "problem_id": "mo-99853",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252422",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T09:17:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:32:40Z"
+}

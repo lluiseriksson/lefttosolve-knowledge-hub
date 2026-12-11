@@ -1,0 +1,36 @@
+{
+  "id": "mo-416300",
+  "title": "Derived category of dg modules vs. graded modules over a formal dg-algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/416300",
+  "module": "OMAStatements.S_mo_416300",
+  "file": "statements/mo-416300.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-416300.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R = \\oplus_{i\\geq0} R_i$, $R_0 = k$ ($k$ a field) be a positively-graded commutative noetherian algebra, regarded as an augmented dg-algebra with zero differential.\n\nDepending on one's interest, one may form $\\mathrm{D}^b(R\\text{-grmod})$, the derived category of graded $R$-modules with finitely generated, bounded cohomology. Alternatively, one may form $\\mathrm{D}^b(R\\text{-dgmod})$, the derived category of dg-modules with locally finite, bounded cohomology.\n\nIs there a way to compare these two categories? I am far from an expert, but to me it seems that $\\mathrm{D}^b(R\\text{-grmod}) \\subset \\mathrm{D}^b(R\\text{-dgmod})$ (perhaps the inclusion is not rigorously true but intuitively true). However I am unable to find any such relationship in the literature.\n\nIf the context helps, I am interested in the case where $R$ is Koszul.",
+  "lean": "theorem main :\n    part1_comparison_functor ∧\n    part2_fixed_internal_full_faithfulness ∧\n    part3_non_inclusion_witness",
+  "solution": {
+    "problem_id": "mo-416300",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252405",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T09:17:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:32:37Z"
+}
