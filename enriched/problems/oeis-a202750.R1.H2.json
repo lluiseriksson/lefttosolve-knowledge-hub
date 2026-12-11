@@ -1,0 +1,37 @@
+{
+  "id": "oeis-a202750.R1.H2",
+  "title": null,
+  "source": null,
+  "kind": "step",
+  "category": null,
+  "fields": [],
+  "tags": [],
+  "difficulty": null,
+  "fame": null,
+  "points": 5,
+  "ref": null,
+  "module": "OMAReductions.R_oeis_a202750_R1",
+  "file": null,
+  "line": null,
+  "proofFile": "proofs/oeis-a202750.R1.H2.lean",
+  "parent": "oeis-a202750",
+  "reduction": "oeis-a202750.R1",
+  "statement": "(∀ p n r : ℕ, p.Prime → ¬ (p : ℤ) ∣ -64 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n, ((8 * k + 7 : ℕ) : ℤ) * row (-64) k) ∧\n  (∀ p n r : ℕ, p.Prime → ¬ (p : ℤ) ∣ 4 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n, ((24 * k + 17 : ℕ) : ℤ) * row 4 k) ∧\n  (∀ p n r : ℕ, p.Prime → ¬ (p : ℤ) ∣ 36 → 0 < n → p ^ r ∣ n →\n    (p : ℤ) ^ r ∣ ∑ k ∈ Finset.range n, ((8 * k + 7 : ℕ) : ℤ) * row 36 k)",
+  "lean": "",
+  "solution": {
+    "problem_id": "oeis-a202750.R1.H2",
+    "handle": "MK-Henry",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249498#closed",
+    "points": 0,
+    "contributors": [
+      "MK-Henry",
+      "ordinarybob"
+    ],
+    "created_at": "2026-12-11T22:15:25.020765+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:30:15Z"
+}
