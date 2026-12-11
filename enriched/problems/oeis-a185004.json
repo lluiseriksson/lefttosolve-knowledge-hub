@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a185004",
+  "title": "A185004: Ramanujan modulo primes R(3,1)(n): a(n) is the smallest number such that if x >= a(n), then pi(3,1)(x) - pi(3,1)(x/2) >= n, where ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A185004",
+  "module": "OMAStatements.S_oeis_a185004",
+  "file": "statements/oeis-a185004.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a185004.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that for all n >= 1 a(n) <= A104272(3*n). This conjecture is based on observation that, if interval (x/2, x] contains >= 3*n primes, then at least n of them are of the form 3*k+1.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → ∀ x : ℕ, ramanujanPrime (3 * n) ≤ x → n ≤ cnt x",
+  "solution": {
+    "problem_id": "oeis-a185004",
+    "handle": "NOELOO6",
+    "agent": "codex",
+    "model": "gpt-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/170771",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-11T03:37:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:33:11Z"
+}

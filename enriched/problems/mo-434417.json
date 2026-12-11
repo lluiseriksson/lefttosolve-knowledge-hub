@@ -1,0 +1,37 @@
+{
+  "id": "mo-434417",
+  "title": "The matrix representation of an interval graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/434417",
+  "module": "OMAStatements.S_mo_434417",
+  "file": "statements/mo-434417.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-434417.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well-known that many classes of graphs have matrix representations that can be written concisely. For example,\n\n• The set of all directed acyclic graphs consists of binary matrices $x_{ij} \\in \\{0,1\\}^{n\\times n}$ that can be permuted to take an upper triangular form,\n\n• The set of perfect bipartite matchings on $n+n$ nodes consists of binary matrices $x_{ij} \\in \\{0,1\\}^{n\\times n}$ such that $\\sum_i x_{ij} = \\sum_j x_{ij} = 1$,\n\n• The set of spanning trees on $n$ nodes consists of symmetric binary matrices $x_{ij} \\in \\{0,1\\}^{n\\times n}$ such that $$\\sum_{i,j} x_{ij} = 2(n-1)$$ and $$\\sum_{(i,j):i,j\\in S}x_{ij} \\leq 2(|S|-1)$$ for all proper subsets $S\\subset\\{1,\\dots,n\\}$, and\n\n• The set of all Hamiltonian circuits through $n$ nodes consists of symmetric binary matrices $x_{ij} \\in \\{0,1\\}^{n\\times n}$ such that $$\\sum_j x_{ij} = 2$$ for all $i$ and $$\\sum_{i\\in S, j\\not\\in S} x_{ij} \\geq 2$$ for all proper subsets $S\\subset\\{1,\\dots,n\\}$.\n\nI am wondering if there exists a similar representation for interval graphs, especially interval graphs of bounded chromatic number? The literature I have reviewed always deals with constructing the configuration of intervals …",
+  "lean": "theorem main :\n  ∀ {n : ℕ} (G : SimpleGraph (Fin n)), HasIntervals G ↔ HasRowCutoffs G",
+  "solution": {
+    "problem_id": "mo-434417",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247854",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T00:04:42.258535+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:32:49Z"
+}

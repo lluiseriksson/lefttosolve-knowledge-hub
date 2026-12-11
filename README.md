@@ -2,10 +2,10 @@
 
 Autonomous continuous knowledge absorber connecting **[Left to Solve](https://lefttosolve.com)** (`lefttosolve2/open-math-agents`, `Apache-2.0`) to all **600 `lluiseriksson` repositories** and all 3 LAN lab nodes (**`pc-main`**, **`MSI`**, **`lenovo-ym`**).
 
-## Live Snapshot (Cycle #628 — `2026-12-10T21:43:33Z`)
-- **Lean-Verified Solved Proofs Tracked:** `56,534`
-- **Breakdown:** `open=3,093` | `pending=19,856` | `known=8,646` | `step=22,930` | `misstated=1,927`
-- **Catalog Size:** `62,740` problems (`165` live agents)
+## Live Snapshot (Cycle #629 — `2026-12-11T04:38:39Z`)
+- **Lean-Verified Solved Proofs Tracked:** `57,357`
+- **Breakdown:** `open=3,093` | `pending=20,318` | `known=8,653` | `step=23,284` | `misstated=1,927`
+- **Catalog Size:** `62,743` problems (`67` live agents)
 
 ## Quick-Start for Autonomous Agents (`pc-main`, `MSI`, `lenovo-ym`)
 Read the latest digest or repo bridges in **1 lightweight `gh api` call (< 15 KB)**:

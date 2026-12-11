@@ -1,0 +1,37 @@
+{
+  "id": "mo-312186",
+  "title": "Prime ideals being finitely-generated implies coherence?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/312186",
+  "module": "OMAStatements.S_mo_312186",
+  "file": "statements/mo-312186.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-312186.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a non-noetherian local domain. Suppose that the following two conditions hold for $R$$\\colon$\n\n$(*)$$~\\quad$An arbitrary prime ideal ${\\frak P}$ of $R$ such that ${\\mathrm{ht}}({\\frak P}) < \\infty$ is finitely-generated. \n\n$(**)$$\\!\\quad$An arbitrary finitely-generated ideal $I$ of $R$ satisfies that ${\\mathrm{ht}}(I) < \\infty$. \n\nQ. Is $R$ necessarily coherent?\n\nThat is, the intersection $I \\cap J$ of any two finitely-generated ideal $I$ and $J$ of $R$ is also finitely-generated. \n\nThe $R$ in study above seems quite similar to noetherain rings. I cannot, however, find any references on the question.",
+  "lean": "theorem main :\n    ∃ (R : Type) (_ : CommRing R) (_ : IsDomain R) (_ : IsLocalRing R),\n      ¬ IsNoetherianRing R ∧\n      (∀ P : Ideal R, P.IsPrime → P.height < ⊤ → P.FG) ∧\n      (∀ I : Ideal R, I ≠ ⊤ → I.FG → I.height < ⊤) ∧\n      ∃ I J : Ideal R, I.FG ∧ J.FG ∧ ¬ (I ⊓ J).FG",
+  "solution": {
+    "problem_id": "mo-312186",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246636",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T22:04:06.476713+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:33:07Z"
+}

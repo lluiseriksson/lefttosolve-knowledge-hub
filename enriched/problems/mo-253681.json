@@ -1,0 +1,36 @@
+{
+  "id": "mo-253681",
+  "title": "Is there a notion of octonionic structure on a Lie algebra? In the same way as there is one for complex and quaternionic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/253681",
+  "module": "OMAStatements.S_mo_253681",
+  "file": "statements/mo-253681.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-253681.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a notion of octonionic structure on a Lie group? In the same way as there is one for complex and quaternionic",
+  "lean": "theorem main :\n    -- Part 1: Strict A-bilinear Lie algebra hierarchy (C vs H vs O)\n    -- (1a) Complex: aff(C) is a non-abelian C-bilinear Lie algebra\n    ((∀ x, affCJ (affCJ x) = vecNeg x) ∧\n      (∀ x, affCBracket x x = vecZero) ∧\n      (∀ x y z,\n        vecAdd (vecAdd (affCBracket (affCBracket x y) z) (affCBracket (affCBracket y z) x))\n          (affCBracket (affCBracket z x) y) = vecZero) ∧\n      (∀ x y, affCBracket (affCJ x) y = affCJ (affCBracket x y)) ∧\n      (∀ x y, affCBracket x (affCJ y) = affCJ (affCBracket x y)) ∧\n      (∃ x y, affCBracket x y ≠ vecZero)) ∧\n    -- (1b) Quaternionic: every H-bilinear Lie algebra is abelian\n    (∀ (V : Type) (L : LieAlg V) (Q : QuatAction L.toAbGroup2TF),\n      (∀ x y, L.bracket (Q.I x) y = Q.I (L.bracket x y)) →\n      (∀ x y, L.bracket x (Q.I y) = Q.I (L.bracket x y)) →\n      (∀ x y, L.bracket (Q.J x) y = Q.J (L.bracket x y)) →\n      (∀ x y, L.bracket x (Q.J y) = Q.J (L.bracket x y)) →\n      ∀ x y, L.bracket x y = L.zero) ∧\n    -- (1c) Octonionic: every associative left O_Z-module collapses to zero\n    (∀ (V : Type) (G : AbGroup2TF V) (act : (Fin 8 → Int) → V → V),\n      (∀ x, act (stdBasis 0) x = x) →\n      (∀ a b x, act (vecAdd a b) x = G.add (act a x) (act b x)) →\n      (∀ a b x, act (octMul a b) x = act a (act b x)) →\n      ∀ x : V, x = G.zero) ∧\n    -- Part 2: Integrable left-invariant structures (Nijenhuis tensor N_J = 0)\n    -- (2a) Quaternionic hypercomplex witness: Z + su(2) is non-abelian, unimodular, and N_{L_i} = 0\n    ((∀ i : Fin 3, ∀ x, quatL i (quatL i x) = vecNeg x) ∧\n      (∀ x, su2PlusZBracket x x = vecZero) ∧\n      (∀ x y z,\n        vecAdd (vecAdd (su2PlusZBracket (su2PlusZBracket x y) z)\n          (su2PlusZBracket (su2PlusZBracket y z) x))\n          (su2PlusZBracket (su2PlusZBracket z x) y) = vecZero) ∧\n      (∀ x, adTrace su2PlusZBracket x = 0) ∧\n      (∀ i : Fin 3, ∀ x y, vecNijenhuis su2PlusZBracket (quatL i) x y = vecZero) ∧\n      (∃ x y, su2PlusZBracket x y ≠ vecZero)) ∧\n    -- (2b) Octonionic alternative laws and Cl_7 anticommutation of L_{e_1}, ..., L_{e_7}\n    ((∀ x y, octMul x (octMul x y) = octMul (octMul x x) y) ∧\n      (∀ x y, octMul (octMul y x) x = octMul y (octMul x x)) ∧\n      (∀ i : Fin 7, ∀ x, octL i (octL i x) = vecNeg x) ∧\n      (∀ i j : Fin 7, i ≠ j → ∀ x, vecAdd (octL i (octL j x)) (octL j (octL i x)) = vecZero)) ∧\n    -- (2c) Exact octonionic Nijenhuis classification on O_Z\n    (∀ B : SkewBilinear 8,\n      (∀ i : Fin 7, ∀ x y, vecNijenhuis B.br (octL i) x y = vecZero) ↔\n      (∃ α : Fin 8 → Int, ∀ x y, B.br x y = affineBracket α x y)) ∧\n    -- (2d) Affine brackets satisfy Jacobi (with non-abelian witness) and unimodular rigidity kills B\n    ((∀ α x y z,\n        vecAdd (vecAdd (affineBracket α (affineBracket α x y) z)\n          (affineBracket α (affineBracket α y z) x))\n          (affineBracket α (affineBracket α z x) y) = vecZero) ∧\n      (∃ x y, affineBracket (stdBasis 0) x y ≠ vecZero) ∧\n      (∀ B : SkewBilinear 8,\n        (∀ i : Fin 7, ∀ x y, vecNijenhuis",
+  "solution": {
+    "problem_id": "mo-253681",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248669",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T01:47:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:33:40Z"
+}

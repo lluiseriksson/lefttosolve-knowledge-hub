@@ -1,0 +1,36 @@
+{
+  "id": "mo-434449",
+  "title": "Domain of operator which is used in operator monotone function",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/434449",
+  "module": "OMAStatements.S_mo_434449",
+  "file": "statements/mo-434449.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-434449.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We are studying the paper\n\n• Rupert L. Frank, Leander Geisinger, Refined semiclassical asymptotics for fractional powers of the Laplace operator, Journal für die reine und angewandte Mathematik (Crelles Journal), vol. 2016, no. 712 (2016) pp. 1-37, doi:10.1515/crelle-2013-0120, arXiv:1105.5181\n\nand are confused with the proof of Lemma 6.4:\n\nLemma 6.4. (Lemma 19 in arXiv preprint) Let $B$ be a non-negative operator with $\\operatorname{ker} B=\\{0\\}$ and let $P$ be an orthogonal projection. Then for any operator monotone function $\\phi:(0, \\infty) \\rightarrow \\mathbb{R}$,\n$$\nP \\phi(P B P) P \\geq P \\phi(B) P .\n$$\nIf, in addition, $B$ is positive definite and $\\phi$ is not affine linear, then $P \\phi(P B P) P=P \\phi(B) P$ implies that the range of $P$ is a reducing subspace of $B$.\n\nHere, we recall that for\ntwo operators $A,B$, which are bounded from below, we write $A \\leq B$ if their quadratic forms $a, b$ with form domains $\\mathcal{D}[a], \\mathcal{D}[b]$ satisfy $\\mathcal{D}[a] \\supset \\mathcal{D}[b]$ and $a[u] \\leq b[u]$ for every $u \\in \\mathcal{D}[b]$.\n\nProblem: We are confused in the definition of domain of $P\\phi(PBP)P$ and $P\\phi(B)P$ in the description of Lemma 6.4. The …",
+  "lean": "theorem main :\n    (∀ {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n        (A A_inv P PAP_inv : H →L[ℝ] H),\n        IsSelfAdjoint A →\n        (∀ x : H, x ≠ 0 → 0 < inner ℝ (A x) x) →\n        IsSelfAdjoint P →\n        P * P = P →\n        A * A_inv = 1 →\n        P * PAP_inv = PAP_inv →\n        PAP_inv * P = PAP_inv →\n        (P * A * P) * PAP_inv = P →\n        (∀ u : H,\n          inner ℝ (A (A_inv (P u) - PAP_inv (P u))) (A_inv (P u) - PAP_inv (P u)) =\n            inner ℝ (A_inv (P u)) (P u) - inner ℝ (PAP_inv (P u)) (P u)) ∧\n        (∀ u : H, inner ℝ (PAP_inv (P u)) (P u) ≤ inner ℝ (A_inv (P u)) (P u)) ∧\n        (∀ t : ℝ, 0 ≤ t → ∀ u : H,\n          inner ℝ ((P - t • (P * A_inv * P)) u) u ≤ inner ℝ ((P - t • PAP_inv) u) u) ∧\n        ((∀ u : H, inner ℝ (PAP_inv (P u)) (P u) = inner ℝ (A_inv (P u)) (P u)) ↔\n          P * A = A * P)) ∧\n    (∀ {H Ω : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n        [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)\n        (w : Ω → ℝ≥0∞) (c : Ω → ℝ) (_hc : ∀ ω, 0 ≤ c ω)\n        (P : H →L[ℝ] H) (_hPsa : IsSelfAdjoint P) (_hPidem : P * P = P)\n        (A A_inv PAP_inv : Ω → H →L[ℝ] H),\n        (∀ ω, IsSelfAdjoint (A ω)) →\n        (∀ ω, ∀ x : H, x ≠ 0 → 0 < inner ℝ (A ω x) x) →\n        (∀ ω, A ω * A_inv ω = 1) →\n        (∀ ω, P * PAP_inv ω = PAP_inv ω) →\n        (∀ ω, PAP_inv ω * P = PAP_inv ω) →\n        (∀ ω, (P * A ω * P) * PAP_inv ω = P) →\n        let formB : H → ℝ≥0∞ := fun u =>\n          ∫⁻ ω, w ω * ENNReal.ofReal (inner ℝ (P u) (P u) - c ω * inner ℝ (A_inv ω (P u)) (P u)) ∂μ\n        let formPBP : H → ℝ≥0∞ := fun u =>\n          ∫⁻ ω, w ω * ENNReal.ofReal (inner ℝ (P u) (P u) - c ω * inner ℝ (PAP_inv ω (P u)) (P u)) ∂μ\n        (∀ u : H, formB u ≤ formPBP u) ∧\n        {u : H | formPBP u < ⊤} ⊆ {u : H | formB u < ⊤}) ∧\n    (IsSelfAdjoint opB2 ∧\n      (∀ x : H2, x ≠ 0 → 0 < inner ℝ (opB2 x) x) ∧\n      IsSelfAdjoint opP2 ∧\n      opP2 * opP2 = opP2 ∧\n      opB2 * opB2Inv = 1 ∧\n      opP2 * opPBP2Inv = opPBP2Inv ∧\n      opPBP2Inv * opP2 = opPBP2Inv ∧\n      (opP2 * opB2 * opP2) * opPBP2Inv = opP2 ∧\n      inner ℝ (opPBP2Inv (opP2 e0)) (opP2 e0) = 1 / 2 ∧\n      inner ℝ (opB2Inv (opP2 e0)) (opP2 e0) = 2 / 3 ∧\n      inner ℝ (opPBP2Inv (opP2 e0)) (opP2 e0) < inner ℝ (opB2Inv (opP2 e0)) (opP2 e0) ∧\n      opP2 * opB2 ≠ opB2 * opP2)",
+  "solution": {
+    "problem_id": "mo-434449",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248976",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T02:57:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:32:15Z"
+}

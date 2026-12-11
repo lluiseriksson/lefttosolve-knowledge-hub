@@ -1,0 +1,37 @@
+{
+  "id": "mo-45903",
+  "title": "Quantum polynomial rings and singularities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/45903",
+  "module": "OMAStatements.S_mo_45903",
+  "file": "statements/mo-45903.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-45903.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Something I've been thinking about lately has led me to wonder about the following. Consider the quantum polynomial ring $ Q= \\mathbb{C}_{-1}[x_1,...x_n]$ generated as a graded ring in degree 1 with relations $x_i*x_j=-x_j*x_i$ for $i\\neq j$. Set $u_i=x_i^2$ consider central homogeneous functions of the form $f(u_1,...,u_n)$ and the quotient ring R. The question is when, if ever, does Proj(R) have finite homological dimension. By Proj(R) I mean the quotient abelian category Gr(R)/Tor(R), where Gr(R) consists of finitely generated left modules and Tor(R) is the subcategory of torsion modules? Based upon some calculations, I believe the answer should be whenever $C[u_1,...u_n]/(u_idf/du_i)$ is finite dimensional.This is a condition about how the zero locus of f intersecting the coordinate axes $u_i$, which I believe should have a geometric interpretation in terms of the map $Z(Q)=C[u_1,...u_n] \\mapsto Q$ when the $u_i$ are not zero, the fibers are matrix algebras which degenerate at the locus when some of the $u_i=0$. By analogy with the ordinary projective space, I'd like to think of this as a smooth hypersurface in the quantum projective space $P_{-1}^{n-1}$ but I can't seem to …",
+  "lean": "theorem main :\n    ((∀ (n : Nat) (a b c : Fin n → Nat),\n        skewSign n a b * skewSign n (fun i => a i + b i) c =\n        skewSign n b c * skewSign n a (fun i => b i + c i)) ∧\n     (∀ (n : Nat) (e : Fin n → Nat),\n        n % 2 = 0 → (IsCentralMonomial n e ↔ ∀ i : Fin n, e i % 2 = 0)) ∧\n     (∀ (n : Nat) (e : Fin n → Nat),\n        n % 2 = 1 →\n        (IsCentralMonomial n e ↔\n          (∀ i : Fin n, e i % 2 = 0) ∨ (∀ i : Fin n, e i % 2 = 1))) ∧\n     (∀ n : Nat, n % 2 = 1 → IsCentralMonomial n (allOnesExp n))) ∧\n    ((∀ (s a2 : Int) (p q : FiberQ2),\n        fiberToMat2 s a2 (fiberMul (s * s) a2 p q) =\n        mat2Mul (fiberToMat2 s a2 p) (fiberToMat2 s a2 q)) ∧\n     (∀ (s a2 : Int), s ≠ 0 → a2 ≠ 0 →\n        ∀ p q : FiberQ2, fiberToMat2 s a2 p = fiberToMat2 s a2 q → p = q) ∧\n     (∀ (a2 : Int),\n        (∃ p : FiberQ2, InNilpIdeal p ∧ p ≠ ⟨0, 0, 0, 0⟩) ∧\n        (∀ p q : FiberQ2, InNilpIdeal p → InNilpIdeal (fiberMul 0 a2 p q)) ∧\n        (∀ p q : FiberQ2, InNilpIdeal q → InNilpIdeal (fiberMul 0 a2 p q)) ∧\n        (∀ p q : FiberQ2, InNilpIdeal p → InNilpIdeal q → fiberMul 0 a2 p q = ⟨0, 0, 0, 0⟩)) ∧\n     (∀ (t : Int), t ≠ 0 →\n        (∀ p q : FiberQ2, axisChar 1 t (fiberMul 0 (t * t) p q) =\n          axisChar 1 t p * axisChar 1 t q) ∧\n        (∀ p q : FiberQ2, axisChar (-1) t (fiberMul 0 (t * t) p q) =\n          axisChar (-1) t p * axisChar (-1) t q) ∧\n        axisChar 1 t ⟨0, 0, 1, 0⟩ ≠ axisChar (-1) t ⟨0, 0, 1, 0⟩)) ∧\n    ((∀ (n d : Nat) (P : HomPoly n) (a : Fin n → Int),\n        IsHomogeneous n d P →\n        sumFinInt n (fun i => a i * evalDerivPoly n P i a) = Int.ofNat d * evalPoly n P a) ∧\n     (∀ (n d : Nat) (P : HomPoly n) (a : Fin n → Int),\n        d ≥ 1 → IsHomogeneous n d P →\n        ((∀ i : Fin n, a i * evalDerivPoly n P i a = 0) ↔\n         (evalPoly n P a = 0 ∧ ∀ i : Fin n, a i ≠ 0 → evalDerivPoly n P i a = 0))) ∧\n     (IsHomogeneous 2 1 polySum2 ∧\n      (∀ a : Fin 2 → Int,\n        (∀ i : Fin 2, a i * evalDerivPoly 2 polySum2 i a = 0) → ∀ i : Fin 2, a i = 0)) ∧\n     (IsHomogeneous 2 1 polyAxis2 ∧\n      ∃ a : Fin 2 → Int,\n        (∀ i : Fin 2, a i * evalDerivPoly 2 polyAxis2 i a = 0) ∧ a ⟨1, by omega⟩ ≠ 0))",
+  "solution": {
+    "problem_id": "mo-45903",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248969",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T02:57:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:33:16Z"
+}

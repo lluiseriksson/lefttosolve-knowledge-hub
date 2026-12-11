@@ -1,0 +1,37 @@
+{
+  "id": "mo-469231",
+  "title": "Connection between certain finite groups and Frobenius algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/469231",
+  "module": "OMAStatements.S_mo_469231",
+  "file": "statements/mo-469231.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-469231.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is maybe not so precise yet, but contains some ideas that maybe just search for the right definition.\n\nLet $G=F/U$ be a finite group with presentation $F/U$ (here the presentation really matters).\nI noted that when the presentation of $G$ is \"nice enough\", then one can associate to $G$ a finite dimensional algebra over a field $K$ (lets take $K= \\mathbb{C}$ for simplicity) and we obtain a Frobenius algebra $A$ whose $K$-vector space basis is in canonical bijection to the elements of $G$ using the presentation.\n\nI think nice enough could mean (but feel free to suggest a better definition) we do the following: Assume we have relations of the form $w_i=1$ and $w_t=w_s$. Then to get a corresponding algebra, we replaced those relations by $w_i=0$ if $w_i$ is just a power of a single element and we replace $w_i=1$ by $w_i=0$ but replace the multiplication by a plus when $w_i$ is \"mixed\". We replace $w_t=w_s$ by $w_t-w_s=0$ as relations in the non-commutative polynomial ring.\n\nFrom $G=\\langle a_i \\mid w_l=1, w_s=w_t \\rangle$ we then obtain the $K$-algebra $K \\langle x_i \\rangle /(w_l=0, w_s-w_t)$, where the number of variables $x_i$ is equal to the number of generators …",
+  "lean": "theorem main :\n    (∀ m : ℕ, 1 ≤ m →\n      Nonempty (Module.Basis (Fin (2 * m)) ℚ (DihedralAlg m)) ∧\n      IsFrobeniusAlg (DihedralAlg m)) ∧\n    (∀ (k : ℕ) (n : Fin k → ℕ), (∀ i, 1 ≤ n i) →\n      Nonempty (Module.Basis (∀ i : Fin k, Fin (n i)) ℚ (AbelianAlg n)) ∧\n      IsFrobeniusAlg (AbelianAlg n)) ∧\n    (Nonempty (Module.Basis (Fin 3) ℚ RedundantV4Alg) ∧\n      ¬ IsFrobeniusAlg RedundantV4Alg ∧\n      ∀ lam : RedundantV4Alg →ₗ[ℚ] ℚ, ∃ v : RedundantV4Alg, v ≠ 0 ∧ ∀ u : RedundantV4Alg, lam (u * v) = 0)",
+  "solution": {
+    "problem_id": "mo-469231",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249028",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T03:00:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:32:22Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-125606",
+  "title": "Other Variant of Schur Polynomials/Functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/125606",
+  "module": "OMAStatements.S_mo_125606",
+  "file": "statements/mo-125606.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-125606.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We know that an important variant of the Schur Polynomial is the shifted Schur Polynomials that was developed by Okounkov & Olshanski.\n\nThe question here is: is there any other variant of Schur Polynomial which also has similar properties as Schur and Shifted Schur functions?\n\nEdits:\n\nWhat I mean by similar properties are things like:\n\na) this function satisfies Vanishing Theorem\n\nb) let $s_{\\mu}^* (\\lambda)$ be a shifted Schur polynomials, then these polynomials can be written in some forms like: $f(\\lambda) = s^*_ \\mu (\\lambda) \\times g(n)$ where $g(n)$ is a function of $n$.\n\nc) this function has some recursion equations\n\nSorry if the question is still too general enough...",
+  "lean": "theorem main : (∀ (n : ℕ) (a b : Fin n → ℕ), StrictMono a → StrictMono b →\n  ((∃ i, a i < b i) → binomSchur a b = 0) ∧\n  binomSchur a b = shifted a b * (∏ j, ((b j).factorial : ℚ))⁻¹) ∧\n  (∀ (n : ℕ) (a b : Fin (n+1) → ℕ), StrictMono a → StrictMono b →\n    binomSchur a b = (V (a ∘ Fin.succ) / V a) *\n      ∑ j : Fin (n+1), (-1 : ℚ)^j.val * ((a 0).choose (b j) : ℚ) *\n        binomSchur (a ∘ Fin.succ) (b ∘ j.succAbove))",
+  "solution": {
+    "problem_id": "mo-125606",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247441",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T23:15:41.384131+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:32:59Z"
+}

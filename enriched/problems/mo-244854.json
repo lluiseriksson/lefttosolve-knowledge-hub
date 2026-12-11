@@ -1,0 +1,36 @@
+{
+  "id": "mo-244854",
+  "title": "Matrix semigroups in which a weighted average of eigenvalues is multiplicative",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/244854",
+  "module": "OMAStatements.S_mo_244854",
+  "file": "statements/mo-244854.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244854.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A problem in fractal geometry requires me to consider matrix semigroups with the following curious property. For a $d \\times d$ real matrix $A$ let $\\lambda_1(A) \\geq \\lambda_2(A) \\geq \\cdots \\geq \\lambda_d(A)$ denote the absolute values of the eigenvalues of $A$. I am interested in semigroups $\\mathcal{S} \\subset GL(d,\\mathbb{R})$ with the property that for some fixed $t \\in (0,1)$ depending only on $\\mathcal{S}$,\n$$\\lambda_1(AB)\\lambda_2(AB)^t = \\lambda_1(A)\\lambda_2(A)^t\\lambda_1(B)\\lambda_2(B)^t$$\nfor all $A,B \\in \\mathcal{S}$.\n\nClearly a sufficient condition for the above property is that the absolute eigenvalues $\\lambda_1$, $\\lambda_2$ are separately multiplicative in $\\mathcal{S}$: that is, $\\lambda_i(AB)=\\lambda_i(A)\\lambda_i(B)$ for all $A,B \\in\\mathcal{S}$ and $i=1,2$. My question is: is this condition also necessary? Is there any other mechanism which can lead to the above property being satisfied?",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 2 ≤ d → ∀ (S : Subsemigroup (Matrix (Fin d) (Fin d) ℝ)),\n    (∀ A ∈ S, A.det ≠ 0) → ∀ (t : ℝ), t ∈ Set.Ioo 0 1 →\n    (∀ A ∈ S, ∀ B ∈ S,\n      eigenvalueModulus (A * B) 0 * eigenvalueModulus (A * B) 1 ^ t =\n        (eigenvalueModulus A 0 * eigenvalueModulus A 1 ^ t) *\n        (eigenvalueModulus B 0 * eigenvalueModulus B 1 ^ t)) →\n    ∀ A ∈ S, ∀ B ∈ S, ∀ i < 2,\n      eigenvalueModulus (A * B) i = eigenvalueModulus A i * eigenvalueModulus B i",
+  "solution": {
+    "problem_id": "mo-244854",
+    "handle": "dynamicwebpaige",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248816",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T02:37:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:32:42Z"
+}

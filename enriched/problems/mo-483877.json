@@ -1,0 +1,37 @@
+{
+  "id": "mo-483877",
+  "title": "Galois cohomology and Levi subgroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/483877",
+  "module": "OMAStatements.S_mo_483877",
+  "file": "statements/mo-483877.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-483877.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F$ a field and $G$ a smooth connected reductive group with a Levi subgroup $M$. Under what assumptions is $H^1(F, M) \\to H^1(F, G)$ injective? In the case $F$ is nonarchimedean local I believe this follows from Kottwitz's description $H^1(F, G) = \\pi_1(G)_{\\Gamma, tors}$. Is this also true over global fields, or perhaps just a formal result that holds for all $F$?",
+  "lean": "theorem main :\n    (∀ {Γ M P : Type} [Group Γ] [Group M] [Group P]\n        [MulDistribMulAction Γ M] [MulDistribMulAction Γ P]\n        (j : M →* P) (r : P →* M),\n      IsEquivariant Γ j →\n      IsEquivariant Γ r →\n      (∀ m : M, r (j m) = m) →\n      ∀ a b : Γ → M, IsCocycle a → IsCocycle b →\n        Cohomologous (j ∘ a) (j ∘ b) → Cohomologous a b) ∧\n    (∀ {Γ P G : Type} [Group Γ] [Group P] [Group G]\n        [MulDistribMulAction Γ P] [MulDistribMulAction Γ G]\n        (ι : P →* G),\n      Function.Injective ι →\n      IsEquivariant Γ ι →\n      ∀ a b : Γ → P, IsCocycle a → IsCocycle b →\n        HasBruhatLifting ι a →\n        Cohomologous (ι ∘ a) (ι ∘ b) → Cohomologous a b) ∧\n    (∀ {Γ M P G : Type} [Group Γ] [Group M] [Group P] [Group G]\n        [MulDistribMulAction Γ M] [MulDistribMulAction Γ P] [MulDistribMulAction Γ G]\n        (j : M →* P) (r : P →* M) (ι : P →* G),\n      Function.Injective ι →\n      IsEquivariant Γ j →\n      IsEquivariant Γ r →\n      IsEquivariant Γ ι →\n      (∀ m : M, r (j m) = m) →\n      ∀ a b : Γ → M, IsCocycle a → IsCocycle b →\n        HasBruhatLifting ι (j ∘ a) →\n        Cohomologous ((ι.comp j) ∘ a) ((ι.comp j) ∘ b) → Cohomologous a b) ∧\n    (∀ {K : Type} [Field K] [DecidableEq K],\n      (∀ X Y : Mat2 K, IsBorel2 X → IsBorel2 Y →\n        IsGL2 X ∧ IsTorus2 (borelProj X) ∧\n          borelProj (mat2Mul X Y) = mat2Mul (borelProj X) (borelProj Y)) ∧\n      (∀ T : Mat2 K, IsTorus2 T → IsBorel2 T ∧ borelProj T = T) ∧\n      (∀ X : Mat2 K, IsBorel2 X →\n        ∃ T U : Mat2 K, IsTorus2 T ∧ IsUnip2 U ∧ X = mat2Mul T U) ∧\n      (∀ x y : K, x ≠ 0 ∨ y ≠ 0 →\n        ∃ g : Mat2 K, IsGL2 g ∧ g.a = x ∧ g.c = y)) ∧\n    (∀ {K : Type} [Field K] (σ : K → K),\n      (2 : K) ≠ 0 →\n      (∀ x y : K, σ (x + y) = σ x + σ y) →\n      (∀ x y : K, σ (x * y) = σ x * σ y) →\n      σ 1 = 1 →\n      (∀ x : K, σ (σ x) = x) →\n      ∀ u : K, u + σ u = 0 → ∃ v : K, u = v - σ v)",
+  "solution": {
+    "problem_id": "mo-483877",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249024",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T02:57:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:32:24Z"
+}

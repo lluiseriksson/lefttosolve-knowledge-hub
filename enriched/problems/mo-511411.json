@@ -1,0 +1,37 @@
+{
+  "id": "mo-511411",
+  "title": "Does a transitive group action on an infinite locally finite graph have to move most points?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/511411",
+  "module": "OMAStatements.S_mo_511411",
+  "file": "statements/mo-511411.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511411.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\Aut{Aut}$I'm working on a problem involving automorphisms of vertex-transitive graphs. Say $G$ is an infinite, connected, and locally finite (every vertex has finite degree) vertex-transitive graph. A set $Z \\subseteq V(G)$ is called a maximal $L$-independent set if for any distinct $z_1, z_2 \\in Z$, $d_G(z_1,z_2) \\geq L$, and $Z$ is a maximal subset of $V(G)$ for this property. I essentially want to argue that $\\Aut(G)$ has a subgroup $\\Gamma$ that acts transitively on $G$ and no non-identity element of $\\Gamma$ fixes an $L$-independent set, for any $L$.\n\nMore precisely, for any $\\gamma \\in \\Gamma$ and $x \\in V(G)$ with $\\gamma x \\neq x$, is there a $z \\in Z$ that is close to $x$ (say $d(x,z) < cL$ for some constant $c$ independent of $L$ and $\\gamma$) and $\\gamma z \\neq z$?\n\nThe answer to this question is no if you require $\\Gamma = \\Aut(G)$. For a counterexample, let $G$ be the graph whose vertex set is $\\mathbb{Z} \\times C_4$, with edges from $(n,i)$ to every vertex $(n-1,i+1)$, $(n-1, i-1)$, $(n,i+1)$, $(n,i-1)$, $(n+1, i+1), (n+1, i-1)$. Essentially, replace every vertex of $\\mathbb{Z}$ with a copy of the $4$-cycle $C_4$, and connect consecutive copies …",
+  "lean": "theorem main :\n    ∃ (V : Type) (G : SimpleGraph V), Infinite V ∧ G.Connected ∧\n      (∀ x, (G.neighborSet x).Finite) ∧\n      (∀ x y, ∃ g : G ≃g G, g x = y) ∧\n      ∀ Γ : Subgroup (G ≃g G), (∀ x y, ∃ g ∈ Γ, g x = y) →\n        ∃ (g : G ≃g G) (Z : Set V), g ∈ Γ ∧ g ≠ 1 ∧\n          Separated G 3 Z ∧\n          (∀ Y : Set V, Z ⊆ Y → Separated G 3 Y → Y ⊆ Z) ∧\n          ∀ z ∈ Z, g z = z",
+  "solution": {
+    "problem_id": "mo-511411",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246695",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T22:08:29.942783+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:33:04Z"
+}

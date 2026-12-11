@@ -1,0 +1,37 @@
+{
+  "id": "mo-368351",
+  "title": "Chevalley restriction theorem: group vs lie algebra version",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/368351",
+  "module": "OMAStatements.S_mo_368351",
+  "file": "statements/mo-368351.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-368351.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a (split) reductive group over $k$, $T$ a split maximal torus, and W its Weyl group. I sometimes see the Chevalley restriction theorem stated as\n\n(1) $k[G]^G \\xrightarrow{\\sim} k[T]^W$\n\nand sometimes as\n\n(2) $k[\\mathfrak{g}]^G \\xrightarrow{\\sim} k[\\mathfrak{t}]^W$.\n\nI think both can be proved in essentially the same way, but is there a way to directly deduce them from each other?\n\nI think (1) implies (2) directly: equip $k[G]$ and $k[T]$ with the filtrations by the powers of the maximal ideals at the origins. Then the map in (2) is the associated graded of the map in (1). Since the map in (1) is a strict map of filtered rings, it being an isomorphism implies its associated graded is an isomorphism.\n\nIt's also clear that the injectivity of (2) implies the injectivity of (1). However I'm not quite seeing what to do about surjectivity -- is there an adjective one can put in front of \"filtered\" to guarantee that a map is surjective if its associated graded is? (This is the case when the filtration is finite, but that is not satisfied here...)",
+  "lean": "theorem main :\n    part1_strict_iso_implies_gr_iso ∧\n    part2_gr_inj_implies_inj_and_strict ∧\n    part3_complete_gr_surj_implies_surj ∧\n    part4_polynomial_power_series_obstruction",
+  "solution": {
+    "problem_id": "mo-368351",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248858",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T02:36:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:32:17Z"
+}

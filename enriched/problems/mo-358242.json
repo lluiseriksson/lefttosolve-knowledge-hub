@@ -1,0 +1,36 @@
+{
+  "id": "mo-358242",
+  "title": "Complete reducibility of integrable modules over symmetrizable Kac-Moody Lie algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/358242",
+  "module": "OMAStatements.S_mo_358242",
+  "file": "statements/mo-358242.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-358242.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading the book \"Infinite-dimensional Lie algebras\" by Victor G Kac. This is a long question regarding my understanding of the following theorem.\n\nIn Theorem 10.7 Kac proves the complete reducibility of the integrable modules over symmetrizable Kac-Moody lie algebras. we have the following proof where he proves that if $\\lambda$ and $\\mu$ be two primitive weights and $\\lambda - \\mu = \\beta \\in Q_+$ then $$2(\\lambda+\\rho \\mid \\beta) \\ne (\\beta,\\beta).$$\n\nTo prove complete reproducibility, it is enough to prove the above condition in view of the following Proposition 9.9.\n\nBut the proof of the above Proposition uses the following Lemma where it is claimed that to prove a module is completely reducible it is enough to prove that for any two primitive weights $\\lambda$ and $\\mu$ of $V$ the inequality $\\lambda \\ge \\mu$ implies $\\lambda = \\mu$.\n\nI want to understand the proof of Theorem 10.7. I have the following questions:\n\n• Let $V \\in \\mathcal O$ and $\\lambda_1,\\dots,\\lambda_k$ be the associated weights such that every weights in V is of the form $\\lambda_i - \\beta$ for some $\\beta \\in Q_+$ (Root lattice). Then $V^0 = \\oplus_{i=1}^k V_{\\lambda_i}$? ($V^0$ is defined in Lemma …",
+  "lean": "theorem main :\n    (∀ {K g V : Type*} [Field K] [IsAlgClosed K] [LieRing g] [LieAlgebra K g]\n        [AddCommGroup V] [Module K V] [LieRingModule g V] [LieModule K g V]\n        (h : LieSubalgebra K g)\n        (_hspan : (⨆ μ : h → K, weightSpace h V μ) = ⊤)\n        (_hfin : ∀ μ : h → K, Module.Finite K (weightSpace h V μ))\n        (Ω : LieModuleHom K g V V),\n        (∀ μ : h → K, ∀ v ∈ weightSpace h V μ, Ω v ∈ weightSpace h V μ) ∧\n        (∀ v : V, ∃ W : Submodule K V, Module.Finite K W ∧ v ∈ W ∧ ∀ w ∈ W, Ω w ∈ W) ∧\n        (iSupIndep (genEigenspaceSubmodule Ω) ∧\n          (⨆ α : K, genEigenspaceSubmodule Ω α) = ⊤) ∧\n        (Nontrivial V →\n          (∀ U W : LieSubmodule K g V, IsCompl U W → U = ⊥ ∨ W = ⊥) →\n          ∃! a : K, ∀ v : V, ∃ r : ℕ, ((Ω.toLinearMap - a • (1 : Module.End K V)) ^ r) v = 0)) ∧\n    (∀ {K E V : Type*} [Field K] [AddCommGroup E] [Module K E]\n        [AddCommGroup V] [Module K V]\n        (B : LinearMap.BilinForm K E) (_hB : B.IsSymm) (lam mu rho : E),\n        (B (lam + rho) (lam + rho) - B (mu + rho) (mu + rho) =\n          2 * B (lam + rho) (lam - mu) - B (lam - mu) (lam - mu)) ∧\n        (B (lam + rho) (lam + rho) = B (mu + rho) (mu + rho) ↔\n          2 * B (lam + rho) (lam - mu) = B (lam - mu) (lam - mu)) ∧\n        (∀ (T : Module.End K V) (a : K) (v₁ v₂ : V),\n          (∀ v : V, ∃ r : ℕ, ((T - a • (1 : Module.End K V)) ^ r) v = 0) →\n          v₁ ≠ 0 → v₂ ≠ 0 →\n          T v₁ = (B (lam + rho) (lam + rho) - B rho rho) • v₁ →\n          T v₂ = (B (mu + rho) (mu + rho) - B rho rho) • v₂ →\n          2 * B (lam + rho) (lam - mu) = B (lam - mu) (lam - mu))) ∧\n    (let v₀ : ℕ →₀ ℚ := Finsupp.single 0 1\n     let v₁ : ℕ →₀ ℚ := Finsupp.single 1 1\n     v₀ ≠ 0 ∧ v₁ ≠ 0 ∧\n     ⁅sl2E, v₀⁆ = 0 ∧ ⁅sl2H, v₀⁆ = (0 : ℚ) • v₀ ∧\n     ⁅sl2E, v₁⁆ = 0 ∧ ⁅sl2H, v₁⁆ = (-2 : ℚ) • v₁ ∧\n     ⁅sl2F, v₀⁆ = v₁ ∧\n     vermaProperSub ≠ ⊥ ∧ vermaProperSub ≠ ⊤ ∧\n     (¬ ∃ W : LieSubmodule ℚ sl2Q (ℕ →₀ ℚ), IsCompl vermaProperSub W) ∧\n     (∀ u : ℕ →₀ ℚ, vermaCasimir u = 0))",
+  "solution": {
+    "problem_id": "mo-358242",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248860",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T02:37:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:33:35Z"
+}

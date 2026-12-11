@@ -1,0 +1,37 @@
+{
+  "id": "mo-487547",
+  "title": "How does Dirichlet's argument for arithmetic progressions break down over the Gaussian integers?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/487547",
+  "module": "OMAStatements.S_mo_487547",
+  "file": "statements/mo-487547.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-487547.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A classic argument in analytic number theory is to use Dirichlet characters and Dirichlet series to show that the sum of the reciprocals of primes congruent to $ a $ modulo $ n $ diverges (where $ (a, n) = 1 $). As a consequence, there are infinitely primes $ p $ of the form $ a + nd $. Naturally, one wonders whether such an argument generalizes to other number systems, with the Gaussian integers being a rather nice prototypical example.\n\nHowever, primes in Gaussian integer progressions are far from trivial. Let $ N(a + bi) := a^2 + b^2 $ denote the norm of a Gaussian integer. A Gaussian integer $ z $ is a Gaussian prime iff $ z $ is inert up to multiplication by a unit or $ N(z) $ is prime in the natural number sense. Hence, a full analogue of Dirichlet's theorem could guarantee infinitely many primes of the form $ m^2 + 1 $ if we select $ a = 1, n = 2i $ (importantly, $ (a, n) = 1 $ here too). This is a large open problem in number theory, which makes me highly doubtful of its proof through elementary methods. With this being said, I'm not exactly sure at what point in Dirichlet's proof do the Gaussian integers break the argument, hence my posting of this question.\n\nI will now …",
+  "lean": "theorem main :\n    (∀ m a : GI, m ≠ 0 → IsCoprime m a →\n      (¬ Summable (fun z : {z : GI // InClass m a z} => ((z.val.norm : ℤ) : ℝ)⁻¹)) ∧\n      {z : GI | InClass m a z ∧ z.norm.natAbs.Prime}.Infinite) ∧\n    (let twoI : GI := ⟨0, 2⟩\n     IsEmpty ((GI ⧸ Ideal.span ({twoI} : Set GI)) ≃+* ZMod 4)) ∧\n    (let twoI : GI := ⟨0, 2⟩\n     let p : GI := ⟨3, 0⟩\n     InClass twoI 1 p ∧ p.re ≠ 1 ∧ ¬ p.norm.natAbs.Prime)",
+  "solution": {
+    "problem_id": "mo-487547",
+    "handle": "elisemory",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246644",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T22:04:09.506828+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:33:06Z"
+}

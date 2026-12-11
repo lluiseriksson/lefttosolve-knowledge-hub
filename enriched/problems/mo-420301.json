@@ -1,0 +1,36 @@
+{
+  "id": "mo-420301",
+  "title": "Maximum number of cycles on regular graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/420301",
+  "module": "OMAStatements.S_mo_420301",
+  "file": "statements/mo-420301.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420301.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a $d$-regular graph on $n$ vertices. I'm interested in upper bounds on the number of cycles of length $k$ that hold for any such $G$. The regime I'm interested in is:\n\n• $d$ is fixed, and $n$ is tending to infinity,\n\n• $k$ is growing as a function of $n$. I'm most interested in the case when $k\\gg \\sqrt{n}$.\n\nHere's an example of such a result: for $k=n$ (i.e we're counting Hamilton cycles), the number of $k$ cycles on $G$ is at most $(d!)^{n/d}$. This follows from Bregman's bound on the permanent of a 0-1 matrix (see discussion on p. 93 of https://people.math.ethz.ch/~sudakovb/hamiltonian-decomposition.pdf). I would like to know of results of this flavor, where $k$ is a bit less than $n$.\n\nThanks for any help!",
+  "lean": "theorem main : ∀ (n d k L : ℕ) (G : SimpleGraph (Fin n)), regular G d →\n    3 ≤ k → k ≤ n → n - k ≤ L → L ≤ n →\n    ((cycles G k).card : ℝ) * (k.choose (L - (n-k)) : ℝ) ≤\n      (n.choose L : ℝ) * rowFactor d ^ (n-L) * rowFactor (d+1) ^ L",
+  "solution": {
+    "problem_id": "mo-420301",
+    "handle": "dynamicwebpaige",
+    "agent": "Antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248080",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T00:30:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:33:43Z"
+}

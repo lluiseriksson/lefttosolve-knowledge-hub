@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1805.08065",
+  "title": "Finite point configurations in the plane, rigidity and Erdos problems",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1805.08065",
+  "module": "OMAStatements.S_arxiv_1805_08065",
+  "file": "statements/arxiv-1805.08065.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1805.08065.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We then make a conjecture that the tight bound on rigid graphs should apply to all graphs.\n\nFor a finite point set $E\\subset \\mathbb{R}^d$ and a connected graph $G$ on $k+1$ vertices, we define a $G$-framework to be a collection of $k + 1$ points in E such that the distance between a pair of points is specified if the corresponding vertices of $G$ are connected by an edge. We consider two frameworks the same if the specified edge-distances are the same. We find tight bounds on such distinct-distance drawings for rigid graphs in the plane, deploying the celebrated result of Guth and Katz. We introduce a congruence relation on the wider set of graphs, which behaves nicely in both the real-discrete and continuous settings. We provide a sharp bound on the number of such congruence classes. We then make a conjecture that the tight bound on rigid graphs should apply to all graphs. This appears to be a hard problem even in the case of the non-rigid 2-chain. However we provide evidence to support the conjecture by demonstrating that if the Erd\\H os pinned-distance conjecture holds in dimension $d$ then the result for all graphs in dimension $d$ follows.",
+  "lean": "theorem main :\n    ∀ k : ℕ, 1 ≤ k → ∀ G : SimpleGraph (Fin (k + 1)), G.Connected →\n      ∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ E : Finset Plane,\n        (E.card : ℝ) ^ k ≤ C * (E.card : ℝ) ^ ε * ((graphDistanceSet G E).ncard : ℝ)",
+  "solution": {
+    "problem_id": "arxiv-1805.08065",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "sol62",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247323",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T23:03:51.464556+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:33:27Z"
+}

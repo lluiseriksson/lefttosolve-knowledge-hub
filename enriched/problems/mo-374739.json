@@ -1,0 +1,36 @@
+{
+  "id": "mo-374739",
+  "title": "Galois groups associated to matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/374739",
+  "module": "OMAStatements.S_mo_374739",
+  "file": "statements/mo-374739.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374739.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When $A\\in M_n(\\mathbb{Q})$, we consider the pencil $A-xA^T$. Then $p_A(x)=\\det(A-xA^T)$ is a self-reciprocal polynomial. $p_A$ can only be irreducible if $n=2p$ is even.\n\nQuestion: For every $p$, does there exist a matrix $A\\in M_{2p}(\\mathbb{Q})$ such that $\\mathrm{Gal}(p_A)=C_2\\wr S_p$ (which is the maximal Galois group for a self-reciprocal polynomial; it contains a subgroup isomorphic to $S_p$ and has cardinality $2^pp!$) ?\n\nI am sure that the answer is yes; still have to show it !\n\nA candidate family $(A_{2p})$ is as follows.\n\nLet $A_{n}=[a_{i,j}]\\in M_n(\\mathbb{Q})$, where $a_{i,i}=i,a_{i,i+1}=1$ and otherwise, $a_{i,j}=0$.\n\n$f_{2p}(x)=\\det(A_{2p}-x{A_{2p}}^T)$, where $A_{2p}-x{A_{2p}}^T$ is a 1-band matrix.\n\nOne has the recurrence formula $f_n(x)=n(1-x)f_{n-1}(x)+xf_{n-2}(x)$.\n\nExperiments seem to \"show\" that it works. What do you think ? Thanks in advance.\n\nANSWER to RVD de Bruyn. There are $2$ problems.\n\n$\\bullet$ Is $C_2\\wr S_p$ realizable as a Galois group of a polynomial in $\\mathbb{Q}[x]$ ?\n\n$\\bullet$ Can we write such a polynomial in the form $\\det(A-xA^T)$ where $A$ is a rational matrix ?\n\nFor realization part, there are 2 standard methods\n\ni) We show the required …",
+  "lean": "theorem main :\n    ∀ p : ℕ, 1 ≤ p → ∃ A : Matrix (Fin (2 * p)) (Fin (2 * p)) ℚ,\n      Nat.card (pencilPoly A).Gal = 2 ^ p * Nat.factorial p",
+  "solution": {
+    "problem_id": "mo-374739",
+    "handle": "yyymess",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/160852",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T22:27:08.325624+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:33:01Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-262658",
+  "title": "If Lie algebra cohomology $H^2(g, M)=Ext^2_{U(g)}(k, M)$ classify $M$-extensions of $g$, are they $Ext^1_?(g, M)$ for some category?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/262658",
+  "module": "OMAStatements.S_mo_262658",
+  "file": "statements/mo-262658.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-262658.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If $\\mathfrak{g}$ is a Lie algebra and $M$ is an abelian $\\mathfrak{g}$-module, then Lie algebra cohomology $H^2(\\mathfrak{g}, M)=Ext^2_{U(\\mathfrak{g})}(k, M)$ classify (abelian) extensions of $\\mathfrak{g}$ by $M$, that is, exact sequences\n$$0 \\to M \\to \\mathfrak{g}' \\xrightarrow{\\pi} \\mathfrak{g} \\to 0$$\nof Lie algebras. (To be more precise, $M$ is automatically $\\mathfrak{g}$-module by $gm:=[g', m]$ for $\\pi(g')=g,$ abelianness of $M$ implies correctness, and we also ask that this $\\mathfrak{g}$-module structure coincides with a given one.)\n\nMoreover, $H^1(\\mathfrak{g}, M)=Hom_{Lie}(\\mathfrak{g}, M)$ for an abelian $\\mathfrak{g}$-module $M$. Unfortunately, the category of Lie algebras is not abelian (as the image is not an ideal).\n\n So is it possible to say that $H^i(\\mathfrak{g}, M)=Ext^i_{U(\\mathfrak{g})}(k, M)=Ext^{i-1}_?(\\mathfrak{g}, M)$ for some abelian category ?\n\nIf not, what phenomenon does it reflect? By the way, the same happens for group cohomology. Maybe, the question is better there?",
+  "lean": "theorem main :\n    (∀ (R : CRing) (g : LieAlg R) (U : EnvAlg R g) (M : AMod U.alg.toRAlg),\n      ∃ e : AModHom (augIdeal U.alg) M ≃ LieDer U M,\n        (∀ psi, e psi = modHomToLieDer U M psi) ∧\n        (∀ psi, IsInnerLieDer (e psi) ↔\n          ∃ h : AModHom (freeAMod U.alg.toRAlg) M,\n            ∀ x : (augIdeal U.alg).Carrier, psi.toFun x = h.toFun x.1)) ∧\n    (∀ (R : CRing) (G : Grp) (RG : GroupAlg R G) (M : AMod RG.alg.toRAlg),\n      ∃ e : AModHom (augIdeal RG.alg) M ≃ GrpDer RG M,\n        (∀ psi, e psi = modHomToGrpDer RG M psi) ∧\n        (∀ psi, IsInnerGrpDer (e psi) ↔\n          ∃ h : AModHom (freeAMod RG.alg.toRAlg) M,\n            ∀ x : (augIdeal RG.alg).Carrier, psi.toFun x = h.toFun x.1)) ∧\n    (∀ (R : CRing) (A : AugAlg R) (P : Resolution (augIdeal A)) (M : AMod A.toRAlg),\n      (∃ e1 : HomAugQuot A M ≃ ResExt (spliceResolution A P) M 0,\n        ∀ q, e1 q = homAugToExt1 A P M q) ∧\n      (∀ n : Nat, ∃ en : ResExt P M n ≃ ResExt (spliceResolution A P) M (n + 1),\n        ∀ q, en q = shiftExtMap A P M n q)) ∧\n    (∀ (R : CRing) (g : LieAlg R) (M : LieMod g),\n      ∃ e : LieExtClass g M ≃ LieH2 g M,\n        ∀ E : LieExt g M, ∃ w : LieCocycle2 g M,\n          w.toFun = lieExtToCocycleFun E ∧ e (Quot.mk _ E) = Quot.mk _ w) ∧\n    (∀ (G : Grp) (M : GrpMod G),\n      ∃ e : GrpExtClass G M ≃ GrpH2 G M,\n        ∀ E : GrpExt G M, ∃ w : GrpCocycle2 G M,\n          w.toFun = grpExtToCocycleFun E ∧ e (Quot.mk _ E) = Quot.mk _ w) ∧\n    (Quot.mk (@LieCohom2 intCRing abelianZ2Lie trivialZLieMod) heisenbergCocycle ≠\n      Quot.mk (@LieCohom2 intCRing abelianZ2Lie trivialZLieMod) zeroLieCocycle ∧\n     Quot.mk (@GrpCohom2 z2Grp trivialZ2Mod) z4GrpCocycle ≠\n      Quot.mk (@GrpCohom2 z2Grp trivialZ2Mod) zeroGrpCocycle ∧\n     ¬ ImageIsIdeal z1ToAff1)",
+  "solution": {
+    "problem_id": "mo-262658",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248641",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:47:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:33:38Z"
+}
