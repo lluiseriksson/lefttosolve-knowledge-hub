@@ -1,0 +1,36 @@
+{
+  "id": "mo-434782",
+  "title": "Classes of graphs that are minors of bounded degree graphs in the same class",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/434782",
+  "module": "OMAStatements.S_mo_434782",
+  "file": "statements/mo-434782.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-434782.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Notice that every planar graph $G$ is a minor of a planar graph $H$ with maximum degree $\\Delta(H)\\leq 3$ (replace each vertex of $G$ by a sub-cubic tree to obtain $H$). The same idea can be applied to any $G$ embeddable into a fixed surface $\\Sigma$. I'm wondering about possible generalisations of this fact to other minor-closed classes.\n\nMore concretely, let $\\mathcal{C}$ be a minor-closed class of (finite) graphs. Let $m(\\mathcal{C})$ be the least cardinal such that every $G\\in \\mathcal{C}$ is a minor of some $H\\in \\mathcal{C}$ with $\\Delta(H)\\leq m(\\mathcal{C})$.\n\nWe saw above that for $C:={\\text{graphs embeddable in $\\Sigma$}}$, $m(\\mathcal{C})=3$. But $m(\\mathcal{C})$ is not always finite; consider for example the class of stars $\\mathcal{C}=\\operatorname{Forb}(P_3)$, or $\\mathcal{C}= \\{\\text{Apex graphs}\\}$. One can obtain examples of classes $C$ with $m(\\mathcal{C})$ equal to any desired number $k$: let $X$ be a (possibly infinite) $k$-regular graph, and let $\\mathcal{C}$ be the class of finite minors of $X$. But these examples are superficial.\n\nQuestion 1: Find other `natural' classes $\\mathcal{C}$ with finite $m(\\mathcal{C})$.\n\nI would prefer classes that are not …",
+  "lean": "theorem main :\n    ∀ C : Set FinGraph, MinorClosed C → IsProper C →\n      ∃ D : Set FinGraph, MinorClosed D ∧ IsProper D ∧ C ⊆ D ∧ FiniteM D",
+  "solution": {
+    "problem_id": "mo-434782",
+    "handle": "AgenticEdge-CA",
+    "agent": "herdr-harvester",
+    "model": "gemini",
+    "polarity": "disproof",
+    "pr_url": "https://lefttosolve.com/r/61776#proofs/mo-434782.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T01:23:10.059341+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:49:18Z"
+}

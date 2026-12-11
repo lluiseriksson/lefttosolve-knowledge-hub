@@ -1,0 +1,37 @@
+{
+  "id": "mo-469731",
+  "title": "What is the finite group $(\\operatorname {PCO}^{\\circ}_{2n})^{+}(q)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/469731",
+  "module": "OMAStatements.S_mo_469731",
+  "file": "statements/mo-469731.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-469731.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Table 22.1 on Page 193 of Malle & Testerman's book \"Linear algebraic groups and finite groups of Lie type\", the fixed point subgroup $G^F$ (where $F$ is a Steinberg endomorphism) of the adjoint algebraic group of type \"$D_n$\" is $(\\operatorname {PCO}^{\\circ}_{2n})^{+}(q)$.\n\nHow do I realize this group $(\\operatorname {PCO}^{\\circ}_{2n})^{+}(q)$ in Magma? Is it $\\operatorname {PCSO}^+$, the projective conformal special orthogonal group?\n\nThank you.\n\nEdit: Only odd $q$ is considered here.",
+  "lean": "theorem main : ∀ (K : Type*) [Field K] [IsAlgClosed K] (p f n : ℕ)\n    [Fact p.Prime] [CharP K p], p ≠ 2 → 0 < f → 4 ≤ n → ∀ A : M n K,\n    FixedAdjoint (p ^ f) A ↔ PCSOplus (p ^ f) A",
+  "solution": {
+    "problem_id": "mo-469731",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185911#proofs/mo-469731.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T00:18:31.934563+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:49:29Z"
+}

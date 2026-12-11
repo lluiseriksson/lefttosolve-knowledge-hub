@@ -1,0 +1,36 @@
+{
+  "id": "mo-282226",
+  "title": "Defining the Euler class in different ways",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/282226",
+  "module": "OMAStatements.S_mo_282226",
+  "file": "statements/mo-282226.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282226.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\pi: E\\to M$ be a rank two real vector bundle over a manifold $M$. Bott and Tu defines the Euler class by:\n\n• giving $M$ a Riemannian structure,\n\n• taking a trivializing chart $U_\\alpha$ of $M$,\n\n• defining an angle function on each chart $\\theta_\\alpha : U_\\alpha \\to \\mathbb R$,\n\n• Defining functions $\\varphi_{\\alpha\\beta}: U_{\\alpha}\\cap U_\\beta \\to \\mathbb R$ by $\\pi^*\\varphi_{\\alpha\\beta} = \\theta_\\alpha-\\theta_\\beta$\n\nand then doing a bunch of stuff to it. Note that $\\varphi$ is not a Cech 1-cocycle since you can differ by multiples of $2\\pi$ around a cycle. The Euler class $e(M)$ ends up being a 2-form in $H^2_{DR}(M). $\n\nGiven $\\varphi$, another way to end up with a 2-form on $M$ is the following. Note that\n$$0 \\to 2\\pi\\mathbb Z\\to \\mathcal O_M \\to \\mathscr F \\to 0$$ \nis an exact sequence of sheaves on $M$. Here, $\\mathcal O_M$ is the sheaf of smooth real valued functions, $2\\pi\\mathbb Z$ is the sheaf of locally constant functions taking values in $2\\pi\\mathbb Z$ while $\\mathscr F$ is the sheaf of smooth functions to $\\mathbb R/2\\pi (\\cong S^1)$. We add two such functions $f,g: M \\to \\mathbb R/2\\pi\\mathbb Z$ by $(f+g)(x) = f(x) + g(x) \\pmod {2\\pi\\mathbb Z}$.\n\nThe first …",
+  "lean": "theorem main : ∀ {n : ℕ}\n    {M ι : Type*} [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n    [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]\n    [IsManifold (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) ∞ M]\n    (cover : GoodCover M ι) (angle : ι → ι → M → ℝ)\n    (smooth_angle : ∀ i j,\n      ContMDiffOn (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n)))\n        (modelWithCornersSelf ℝ ℝ) ∞ (angle i j) (cover.U i ∩ cover.U j))\n    (period : ∀ i j k (x : ↥((cover.U i ∩ cover.U j) ∩ cover.U k)),\n      ∃ m : ℤ, angle j k x - angle i k x + angle i j x =\n        (2 * Real.pi) * (m : ℝ)),\n    let φ : PairCochain cover.U := fun i j x => angle i j x\n    sameCechClass (connectingCocycle φ) (bottTuEulerCocycle φ)",
+  "solution": {
+    "problem_id": "mo-282226",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251593",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T07:32:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:48:47Z"
+}

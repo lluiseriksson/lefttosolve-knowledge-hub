@@ -1,0 +1,36 @@
+{
+  "id": "mo-188777",
+  "title": "inducing group action on a blowup",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/188777",
+  "module": "OMAStatements.S_mo_188777",
+  "file": "statements/mo-188777.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-188777.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$, $Y$ be a smooth projective varieties, say over the complex numbers, both acted upon by a connected linear group $G$. Let $f\\colon X\\to Y$ be an equivariant rational map. Let $Z$ be a smooth $G$-subvariety sitting in the indeterminacy locus of $f$.\nLet $X'$ be the blowup of $Z$ in $X$.\nWish a reference to show (1) the action of $G$ extends to $X'$, and (2) the rational\nmap $f\\colon X'\\to Y$ induced by $f$ is equivariant.",
+  "lean": "theorem main :\n    ((∀ {G A : Type} (Gr : GroupData G) (R : RingData A) (act : G → A → A) (I : A → Prop),\n        IsRingAction Gr R act → IsIdeal R I → (∀ g : G, ∀ a : A, I a → I (act g a)) →\n        (∀ d : Nat, ∀ a : A, InIdealPow R I (d + 1) a → I a) ∧\n        (∀ d : Nat, ∀ g : G, ∀ a : A, InIdealPow R I d a → InIdealPow R I d (act g a)) ∧\n        (∀ (act' : Nat → G → A → A),\n          (∀ g a, act' 0 g a = act g a) →\n          (∀ d g, act' d g R.zero = R.zero) →\n          (∀ d g x y, act' d g (R.add x y) = R.add (act' d g x) (act' d g y)) →\n          (∀ d g a b, I a → InIdealPow R I d b →\n            act' (d + 1) g (R.mul a b) = R.mul (act g a) (act' d g b)) →\n          ∀ d g a, InIdealPow R I d a → act' d g a = act g a)) ∧\n      (∀ {G X X' Y : Type} (actX : G → X → X) (actX' : G → X' → X') (actY : G → Y → Y)\n        (pi : X' → X) (U : X → Prop) (f : X → Y),\n        (∀ g x', pi (actX' g x') = actX g (pi x')) →\n        (∀ g x, U x → U (actX g x)) →\n        (∀ g x, U x → f (actX g x) = actY g (f x)) →\n        (∀ g x', U (pi x') → U (pi (actX' g x'))) ∧\n        (∀ g x', U (pi x') → f (pi (actX' g x')) = actY g (f (pi x'))))) ∧\n    ((∀ M : Mat2, IsGL2 M → ∀ pt : (Int × Int) × (Int × Int),\n        InBl0 pt → InBl0 (actBl0 M pt)) ∧\n      (∀ M : Mat2, ∀ p q : Int × Int,\n        projEquiv p q → projEquiv (actVec M p) (actVec M q)) ∧\n      (∀ pt : (Int × Int) × (Int × Int), actBl0 matId pt = pt) ∧\n      (∀ M N : Mat2, ∀ pt : (Int × Int) × (Int × Int),\n        actBl0 (matMul M N) pt = actBl0 M (actBl0 N pt)) ∧\n      (∀ M : Mat2, ∀ pt : (Int × Int) × (Int × Int),\n        piBl0 (actBl0 M pt) = actVec M (piBl0 pt)) ∧\n      (∀ pt : (Int × Int) × (Int × Int),\n        InBl0 pt → piBl0 pt ≠ (0, 0) → projEquiv (projBl0 pt) (piBl0 pt)) ∧\n      (∀ M : Mat2, ∀ pt : (Int × Int) × (Int × Int),\n        projBl0 (actBl0 M pt) = actVec M (projBl0 pt))) ∧\n    (IsGL2 rotMat ∧\n      InBl0 ((0, 0), (1, 0)) ∧\n      piBl0 ((0, 0), (1, 0)) = (0, 0) ∧\n      actBl0 rotMat ((0, 0), (1, 0)) = ((0, 0), (0, 1)) ∧\n      ¬ projEquiv (1, 0) (0, 1) ∧\n      actVec rotMat (1, 0) ≠ (1, 0))",
+  "solution": {
+    "problem_id": "mo-188777",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248528",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:40:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:49:13Z"
+}

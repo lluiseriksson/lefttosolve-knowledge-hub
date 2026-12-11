@@ -1,0 +1,37 @@
+{
+  "id": "mo-431454",
+  "title": "Does a discriminant condition on $f(x,y)$ imply that $f$ is weighted homogeneous?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/431454",
+  "module": "OMAStatements.S_mo_431454",
+  "file": "statements/mo-431454.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-431454.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "[This is an updated version of https://math.stackexchange.com/questions/4522399/.]\n\nLet $f = \\sum_{i=0}^n f_iy^i \\in \\mathbb{C}[x,y]$ be a polynomial (where $f_i \\in \\mathbb{C}[x]$ with $f_0,f_n \\ne 0$), and let $\\operatorname{Disc}_y(x) \\in \\mathbb{C}[x]$ be the discriminant of $f$ with respect to $y$ (i.e., for every $a \\in \\mathbb{C}$, $\\operatorname{Disc}_y(a)$ is the discriminant of $f(a,y)$). I got the impression that $f$ is weighted homogeneous (with possibly negative weights) if and only if the following three conditions hold:\n\n• $f_0$ is a (non-zero) monomial in $x$\n\n• $f_n$ is a (non-zero) monomial in $x$\n\n• $\\operatorname{Disc}_y$ is a non-zero monomial in $x$\n\nThe direction \"$\\Rightarrow$\" should not be too hard to prove: 1 and 2 are clear, and I think that 3 follows from the formula expressing the discriminant in terms of the coefficients of a polynomial. My question is: Is \"$\\Leftarrow$\" also (known to be) true?\n\nSome thoughts/remarks:\n\n• If one thinks of $f$ as defining a variety $V \\subset \\mathbb{C}^\\times \\times \\mathbb{P}^1\\mathbb{C}$, then 1 and 2 say that $V \\subset \\mathbb{C}^\\times \\times \\mathbb{C}^\\times$, and 3 says that the projection to the first …",
+  "lean": "theorem main :\n    ∀ f : Polynomial (Polynomial ℂ),\n      IsNonzeroMonomial (f.coeff 0) →\n      IsNonzeroMonomial f.leadingCoeff →\n      IsNonzeroMonomial f.discr →\n      IsWeightedHomogeneous f",
+  "solution": {
+    "problem_id": "mo-431454",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251649",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T07:32:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:49:36Z"
+}

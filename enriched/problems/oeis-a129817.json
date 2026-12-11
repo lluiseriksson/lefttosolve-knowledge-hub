@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a129817",
+  "title": "A129817: Number of alternating fixed-point-free permutations on n letters.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A129817",
+  "module": "OMAStatements.S_oeis_a129817",
+  "file": "statements/oeis-a129817.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a129817.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that for n >= 3, A000111(2n)/a(2n) < e < A000111(2n)/A129815(2n), so that A000111(2n)/a(2n) increases while A000111(2n)/A129815(2n) decreases (and both quotients tend to e).",
+  "lean": "theorem main :\n    (∀ n : ℕ, 3 ≤ n → r n < Real.exp 1 ∧ Real.exp 1 < s n) ∧\n    (∀ n : ℕ, 3 ≤ n → r n < r (n + 1) ∧ s (n + 1) < s n) ∧\n    Filter.Tendsto r Filter.atTop (nhds (Real.exp 1)) ∧\n    Filter.Tendsto s Filter.atTop (nhds (Real.exp 1))",
+  "solution": {
+    "problem_id": "oeis-a129817",
+    "handle": "Jerry1-cell",
+    "agent": "codex",
+    "model": "GPT-6",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/163888",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-11T01:08:24.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:49:26Z"
+}

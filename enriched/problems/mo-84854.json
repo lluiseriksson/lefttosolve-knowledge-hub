@@ -1,0 +1,36 @@
+{
+  "id": "mo-84854",
+  "title": "On the faces of the multicommodity flow polytope",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/84854",
+  "module": "OMAStatements.S_mo_84854",
+  "file": "statements/mo-84854.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-84854.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the multicommodity flow problem on an undirected graph with k source-destination pairs and specified capacity constraints on the edges. The set of concurrently achievable flows (R_1,R_2,...,R_k) forms a polytope. We know that for k=1 (Ford-Fulkerson theorem) and k=2 (T.C. Hu's theorem), the cutset outer bound on the flow region is tight, so the polytope is completely specified by the cutset bound inequalities. \n\nWe also know that for k=3, the cutset outer bound is not tight in general. I am interested in what is known about the faces of this polytope for k=3.\n\n• Is there a universal bound on the number of faces of the polytope (for all graphs where k=3)? Or is it the case that given any N>0, one can construct a graph with 3 source-destination pairs whose flow polytope has more than N faces?\n\n• Is it possible to express the equations for the new faces, namely the faces that don't correspond to the cutset bound, in terms of some combinatorial quantities associated with the graph?\n\nThanks.",
+  "lean": "theorem main : ∀ N : ℕ, ∃ (m : ℕ) (c : Fin m → Fin m → ℝ) (s t : Fin 3 → Fin m),\n    (∀ u v, c u v = c v u) ∧ (∀ u v, 0 ≤ c u v) ∧ (∀ i, s i ≠ t i) ∧\n      ¬ DescribedByHalfspaces c s t N",
+  "solution": {
+    "problem_id": "mo-84854",
+    "handle": "xor2k",
+    "agent": "oma2-sweep",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251650",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T07:32:34.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:49:40Z"
+}

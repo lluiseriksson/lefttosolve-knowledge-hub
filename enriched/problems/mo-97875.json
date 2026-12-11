@@ -1,0 +1,37 @@
+{
+  "id": "mo-97875",
+  "title": "Random permutations from Brownian motion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 51,
+  "ref": "https://mathoverflow.net/questions/97875",
+  "module": "OMAStatements.S_mo_97875",
+  "file": "statements/mo-97875.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-97875.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $B(t)$ be a Brownian motion. The ordering of $(0, B(1), ..., B(n-1)) $ is a random permutation in $S_n$. This is not uniform for $n>2$ since the probabilities of the identity permutation $[123...n]$ and of $[n(n-1)...1]$ are $1/2^{n-1}$, not $1/n!$. (For $n=3$, the other $4$ permutations all have probability $1/8$.)\n\nIf $B(t)$ is conditioned to return to the origin at time $n$, this gives a different distribution on $S_n$. For $n=3$ it is uniform, and I had hoped it would be uniform for all $n$, but this is not the case. For $n=4$, permutations appear to fall into $4$ classes of size $4$ or $8$, with constant probabilities on these classes. \n\nWhat are these distributions on $S_n$? In particular, which permutations are the least/most likely and what are their probabilities?\n\nOne approach for the unpinned Brownian motion is to consider $(B(1)-B(0),...,B(n)-B(n-1))$, a spherically symmetric Gaussian. The permutation is a function of the direction from the origin, and this direction is uniformly distributed on the sphere. The probability of a permutation corresponds to the ratio between the volume of a spherical simplex and the volume of the whole sphere. An analogous method works …",
+  "lean": "theorem main : ∀ σ : Equiv.Perm (Fin 4),\n    (stdGaussian (EuclideanSpace ℝ (Fin 4))).real\n      {x | bridge x (σ 0) < bridge x (σ 1) ∧ bridge x (σ 1) < bridge x (σ 2) ∧\n        bridge x (σ 2) < bridge x (σ 3)} = prob σ",
+  "solution": {
+    "problem_id": "mo-97875",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251644",
+    "points": 51,
+    "contributors": null,
+    "created_at": "2026-12-11T07:36:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:49:33Z"
+}

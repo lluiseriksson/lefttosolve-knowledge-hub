@@ -1,0 +1,36 @@
+{
+  "id": "mo-404550",
+  "title": "Expected value of $X^{\\top}(XAX^{\\top})^{-1}X$ for large random $X$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/404550",
+  "module": "OMAStatements.S_mo_404550",
+  "file": "statements/mo-404550.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-404550.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X\\in \\mathbb{R}^{m\\times n}$ be a random matrix where the entries are i.i.d. standard normal, and let $A\\in \\mathbb{R}^{n\\times n}$ be a deterministic diagonal matrix with positive entries on the diagonal. How to calculate the expectation\n$$\nM=\\mathbb{E}\\left[X^{\\top}\\left(XAX^{\\top}\\right)^{-1}X\\right]\n$$\nin the limit $m,n\\rightarrow\\infty$ and $m/n\\rightarrow c$ where $c<1$ ?\n\nIs it possible to use the Marchenko–Pastur law for this case ?\n\nThank you.",
+  "lean": "theorem main : ∀ (m n : ℕ) (hm : 0<m) (hmn : m≤n) (a : Fin n → ℝ)\n    (θ b : ℝ) (ht : 0<θ) (ha : ∀ i, 0<a i ∧ a i≤b),\n    (∀ i j, i≠j → meanEntry m a i j = 0) ∧\n    (∀ i K, partialEntry m a θ b i K ≤ meanEntry m a i i ∧\n      meanEntry m a i i ≤ partialEntry m a θ b i K + errorFactor m a θ b K/a i) ∧\n    Tendsto (errorFactor m a θ b) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-404550",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251719",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T07:39:47.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:49:31Z"
+}

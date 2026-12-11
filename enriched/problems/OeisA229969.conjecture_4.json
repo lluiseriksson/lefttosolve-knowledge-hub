@@ -1,0 +1,107 @@
+{
+  "id": "OeisA229969.conjecture_4",
+  "title": "Ways to write $n = x + y + z$ with six linear and quadratic forms prime — conjecture 4",
+  "source": "OEIS",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 53,
+  "fame": 42,
+  "points": 42,
+  "ref": "https://oeis.org/A229969",
+  "module": "FormalConjectures.OEIS.«229969»",
+  "file": "FormalConjectures/OEIS/229969.lean",
+  "line": 116,
+  "proofFile": "proofs/OeisA229969.conjecture_4.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture (ii): Each integer $n > 4$ can be written as $x + y + z$ with $x = 3$ or $6$ such that\n$2y+1, 2xyz-1$ and $2xyz+1$ are prime.\n- _Zhi-Wei Sun_",
+  "lean": "theorem conjecture_4 (n : ℕ) (hn : n > 4) :\n    ∃ x y z : ℕ, 0 < y ∧ 0 < z ∧ x + y + z = n ∧\n      (x = 3 ∨ x = 6) ∧\n      (2 * y + 1).Prime ∧ (2 * x * y * z - 1).Prime ∧ (2 * x * y * z + 1).Prime",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "OeisA229969.conjecture_4.R2.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ n : ℕ, 318 < n → n ≤ 800 → n % 5 = 3 → ∃ y : ℕ, 0 < y ∧ y < n - 6 ∧ (2 * y + 1).Prime ∧ (12 * y * (n - 6 - y) - 1).Prime ∧ (12 * y * (n - 6 - y) + 1).Prime"
+    },
+    {
+      "id": "OeisA229969.conjecture_4.R2.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ n : ℕ, 800 < n → n ≤ 1300 → n % 5 = 3 → ∃ y : ℕ, 0 < y ∧ y < n - 6 ∧ (2 * y + 1).Prime ∧ (12 * y * (n - 6 - y) - 1).Prime ∧ (12 * y * (n - 6 - y) + 1).Prime"
+    },
+    {
+      "id": "OeisA229969.conjecture_4.R2.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ n : ℕ, 1300 < n → n ≤ 1800 → n % 5 = 3 → ∃ y : ℕ, 0 < y ∧ y < n - 6 ∧ (2 * y + 1).Prime ∧ (12 * y * (n - 6 - y) - 1).Prime ∧ (12 * y * (n - 6 - y) + 1).Prime"
+    },
+    {
+      "id": "OeisA229969.conjecture_4.R2.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ n : ℕ, 1800 < n → n % 5 = 3 → ∃ y : ℕ, 0 < y ∧ y < n - 6 ∧ (2 * y + 1).Prime ∧ (12 * y * (n - 6 - y) - 1).Prime ∧ (12 * y * (n - 6 - y) + 1).Prime"
+    },
+    {
+      "id": "OeisA229969.conjecture_4.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, n > 4 → 1004 < n → n ≤ 2004 →\n    ∃ x y z : ℕ, 0 < y ∧ 0 < z ∧ x + y + z = n ∧\n      (x = 3 ∨ x = 6) ∧\n      (2 * y + 1).Prime ∧ (2 * x * y * z - 1).Prime ∧ (2 * x * y * z + 1).Prime"
+    },
+    {
+      "id": "OeisA229969.conjecture_4.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, n > 4 → 2004 < n →\n    ∃ x y z : ℕ, 0 < y ∧ 0 < z ∧ x + y + z = n ∧\n      (x = 3 ∨ x = 6) ∧\n      (2 * y + 1).Prime ∧ (2 * x * y * z - 1).Prime ∧ (2 * x * y * z + 1).Prime"
+    },
+    {
+      "id": "OeisA229969.conjecture_4.R2.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 21,
+      "statement_preview": "∀ n : ℕ, 318 < n → n % 5 ≠ 3 →\n    ∃ y : ℕ, 0 < y ∧ y < n - 3 ∧\n      (2 * y + 1).Prime ∧ (6 * y * (n - 3 - y) - 1).Prime ∧\n      (6 * y * (n - 3 - y) + 1).Prime"
+    },
+    {
+      "id": "OeisA229969.conjecture_4.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 21,
+      "statement_preview": "∀ n : ℕ, 318 < n → n % 5 = 3 →\n    ∃ y : ℕ, 0 < y ∧ y < n - 6 ∧\n      (2 * y + 1).Prime ∧ (12 * y * (n - 6 - y) - 1).Prime ∧\n      (12 * y * (n - 6 - y) + 1).Prime"
+    },
+    {
+      "id": "OeisA229969.conjecture_4.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 29,
+      "statement_preview": "∀ n : ℕ, n > 4 → n ≤ 1004 →\n    ∃ x y z : ℕ, 0 < y ∧ 0 < z ∧ x + y + z = n ∧\n      (x = 3 ∨ x = 6) ∧\n      (2 * y + 1).Prime ∧ (2 * x * y * z - 1).Prime ∧ (2 * x * y * z + 1).Prime"
+    },
+    {
+      "id": "OeisA229969.conjecture_4.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 29,
+      "statement_preview": "∀ n : ℕ, n > 4 → 1004 < n →\n    ∃ x y z : ℕ, 0 < y ∧ 0 < z ∧ x + y + z = n ∧\n      (x = 3 ∨ x = 6) ∧\n      (2 * y + 1).Prime ∧ (2 * x * y * z - 1).Prime ∧ (2 * x * y * z + 1).Prime"
+    }
+  ],
+  "enriched_utc": "2026-12-11T07:54:46Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-386276",
+  "title": "Artin groups of type $D_n$ as mapping class groups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/386276",
+  "module": "OMAStatements.S_mo_386276",
+  "file": "statements/mo-386276.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386276.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "According to Allcock (Braid Pictures for Artin groups, https://arxiv.org/abs/math/9907194), the Artin group $A(D_n$) of type $D_n$ may be realized as an index 2 subgroup of the orbifold fundamental group of $\\{x \\in L^n | \\forall i \\neq j, x_i \\neq x_j\\}$, where $L$ is the orbifold consisting of a disc with one cone point of order $2$.\n\nMy question is the following: is there a natural representation of the Artin group $A(D_n)$ as some mapping class group of $L$, similar to the Birman theorem realizing the classical braid group as a mapping class group of a punctured disc? Or is there a natural action of the Artin group $A(D_n)$ on some complex of curves/arcs on the orbifold $L$?",
+  "lean": "theorem main :\n    (∀ (n : ℕ), 3 ≤ n →\n      ∀ (p : Fin n → ℂ), IsValidMarkedPoints p →\n        ∀ (H : Subgroup (OrbifoldMod p)), H.FiniteIndex →\n          IsEmpty (ArtinGroupD n ≃* H)) ∧\n    (∀ (n : ℕ) (hn : 3 ≤ n),\n      coneGen n (by omega) ^ 2 ≠ 1 ∧\n      ∃ (H : Subgroup (OrbifoldBraidGroup n (by omega))),\n        H.Normal ∧ H.index = 2 ∧ Nonempty (ArtinGroupD n ≃* H))",
+  "solution": {
+    "problem_id": "mo-386276",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248588",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-11T01:44:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:49:05Z"
+}

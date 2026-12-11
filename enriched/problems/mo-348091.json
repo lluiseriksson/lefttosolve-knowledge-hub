@@ -1,0 +1,36 @@
+{
+  "id": "mo-348091",
+  "title": "Conjugation action of $Gal(\\bar{s}/s)$ on the tame ramification group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/348091",
+  "module": "OMAStatements.S_mo_348091",
+  "file": "statements/mo-348091.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-348091.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There is a statement in SGA 7-1 Exposé 1 (P. Deligne, Résumé des premiers exposés de A. Grothendieck, pdf of SGA7-1), (0.3.1):\n\n$S$ is a Henselian trait (i.e. the spectrum of a henselian discrete valuation ring), $\\eta$, $s$, $V$, $\\bar{V}$, $\\bar{\\eta}$, $\\bar{s}$ as usual, and $1\\to I\\to Gal(\\bar{\\eta}/\\eta) \\to Gal(\\bar{s}/s) \\to 1$. $p$ is a characteristic of the residue field of $s$, $P$ be the pro-$p$ part of $I$, then the tame ramification group $I/P$ is canonically isomorphic to $\\hat{\\mathbb{Z}}(1)(k(\\bar{s}))$.\n\nThen the action of $Gal(\\bar{s}/s)$ on $I/P$ can be identified with the natural action of $Gal(\\bar{s}/s)$ on $\\hat{\\mathbb{Z}}(1)(k(\\bar{s}))$.\n\nIt refers to Serre's Local Fields for proofs, but I cannot come up with a proof of this statement out of the this reference. Can somebody elaborate on this, or refer to a relevant section of the book?",
+  "lean": "theorem main :\n    part1_tame_character_hom_and_independence ∧\n    part2_conjugation_equivariance_deligne ∧\n    part3_compatibility_inverse_system ∧\n    part4_frobenius_law_and_nontrivial_witness",
+  "solution": {
+    "problem_id": "mo-348091",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248825",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T02:33:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:48:50Z"
+}

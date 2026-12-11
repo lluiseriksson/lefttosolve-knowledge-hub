@@ -1,0 +1,36 @@
+{
+  "id": "mo-248810",
+  "title": "Which Drinfeld centers are balanced monoidal, i.e. have a twist?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/248810",
+  "module": "OMAStatements.S_mo_248810",
+  "file": "statements/mo-248810.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-248810.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A twist is an automorphism $\\theta$ of the identity functor of a monoidal category with braiding $c$, such that $\\theta_{X \\otimes Y} = c_{Y,X} c_{X,Y} (\\theta_X \\otimes \\theta_Y)$. A braided monoidal category with twist is called balanced monoidal (not to be confused with a different notion of balanced).\n\nIt is known that modular categories are ribbon fusion, and thus have a twist. So all Drinfeld centers of fusion categories are balanced monoidal.\nFurthermore, Drinfeld centers of pivotal categories are pivotal again (see Figure 2 in this article. Pivotal structures and braidings give a balanced structure again. (Although I wouldn't know or care for now if they're ribbon.)\n\nAre Drinfeld centers always balanced monoidal? If not, under which conditions are they balanced monoidal? If yes, how is the twist constructed?\n\nNote that Drinfeld centers of monoidal categories without duals for every object may not have all duals either, and therefore needn't be pivotal. They can nevertheless be balanced monoidal. For example, take the category of all (complex) vector spaces. Infinite dimensional vector spaces don't have dual objects, so this category does not allow a pivotal structure. I'm …",
+  "lean": "theorem main : ¬ (∀ (C : Type) [SmallCategory C] [MonoidalCategory C],\n    ∃ θ : 𝟭 (Center C) ≅ 𝟭 (Center C), ∀ X Y : Center C,\n      θ.hom.app (X ⊗ Y) = (θ.hom.app X ⊗ₘ θ.hom.app Y) ≫\n        (β_ X Y).hom ≫ (β_ Y X).hom)",
+  "solution": {
+    "problem_id": "mo-248810",
+    "handle": "JohannesDav",
+    "agent": "antigravity-cli",
+    "model": "Gemini 4 Neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/160606",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T02:20:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:48:53Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-131186",
+  "title": "Lang isogeny for group stacks",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/131186",
+  "module": "OMAStatements.S_mo_131186",
+  "file": "statements/mo-131186.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-131186.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a commutative algebraic group stack over $\\mathbb{F}_q$ (I don't really care about the precise definition: I'm secretly thinking about the Picard stack of a projective curve). To what extent do the standard results on the Lang isogeny $x \\mapsto \\text{Fr}_q(x) \\cdot x^{-1}$ carry over from the theory of group schemes over $\\mathbb{F}_q$? For example, I don't see any reason for this map to be representable. But I would like to have a sense in which it is \"etale with group $G(\\mathbb{F}_q)$.\" Can this be done?\n\nEdit: I think that for the Picard stack $\\text{Pic}$ of a projective curve, the fiber of the Lang map $\\text{Pic} \\to \\text{Pic}$ over the trivial line bundle is identified with $$\\coprod_{\\text{Pic}(X)} \\bullet / \\mathbb{F}_q^{\\times}$$ (here $\\bullet = \\text{Spec } \\mathbb{F}_q$ and the disjoint union is taken over the Picard group of isomorphism classes). So the Lang map indeed fails to be representable, but my intuition suggests that it is \"smooth of relative dimension zero.\" Unfortunately, my technical facility with stacks is inadequate to formulate a statement along these lines.",
+  "lean": "theorem main :\n    (∀ {H G : Type} (GH : AbGroupData H) (GG : AbGroupData G)\n      (d : H → G) (frH : H → H) (frG : G → G),\n      IsAbGroup GH → IsAbGroup GG →\n      IsGroupHom GH GG d → IsGroupHom GH GH frH → IsGroupHom GG GG frG →\n      (∀ u : H, d (frH u) = frG (d u)) →\n      (IsGroupHom GH GH (langMap GH frH) ∧\n        IsGroupHom GG GG (langMap GG frG) ∧\n        (∀ u : H, d (langMap GH frH u) = langMap GG frG (d u))) ∧\n      ((∀ obj : G × H, HofibMor GH GG d frH obj obj GH.zero) ∧\n        (∀ a b c : G × H, ∀ u v : H,\n          HofibMor GH GG d frH a b u → HofibMor GH GG d frH b c v →\n          HofibMor GH GG d frH a c (GH.add v u)) ∧\n        (∀ a b : G × H, ∀ u : H,\n          HofibMor GH GG d frH a b u → HofibMor GH GG d frH b a (GH.neg u))) ∧\n      (∀ u : H, HofibMor GH GG d frH (GG.zero, GH.zero) (GG.zero, GH.zero) u ↔\n        d u = GG.zero ∧ frH u = u) ∧\n      ((∀ u : H, d u = GG.zero) → (∀ β : H, ∃ u : H, langMap GH frH u = β) →\n        (∀ obj : G × H, HofibObj GG d frG obj ↔ frG obj.1 = obj.1) ∧\n        (∀ a b : G × H, (∃ u : H, HofibMor GH GG d frH a b u) ↔ a.1 = b.1) ∧\n        (∀ obj : G × H, ∀ u : H, HofibMor GH GG d frH obj obj u ↔ frH u = u))) ∧\n    ((∀ x : Fin 3 × Fin 3, f9Fr x = f9Mul x (f9Mul x x)) ∧\n      (∀ x : Fin 3 × Fin 3, x ≠ (0, 0) → f9Mul (f9Lang x) x = f9Fr x) ∧\n      (∀ x : Fin 3 × Fin 3, x ≠ (0, 0) →\n        (f9Lang x = (1, 0) ↔ x = (1, 0) ∨ x = (2, 0))) ∧\n      (f9Lang (2, 0) = (1, 0) ∧ ((2 : Fin 3), (0 : Fin 3)) ≠ (1, 0)) ∧\n      (∀ y : Fin 3 × Fin 3, y ≠ (0, 0) →\n        ((∃ x : Fin 3 × Fin 3, x ≠ (0, 0) ∧ f9Lang x = y) ↔ f9Mul y (f9Fr y) = (1, 0))) ∧\n      (∀ x : Fin 2, x ≠ 0 → x = 1)) ∧\n    ((∀ a b : Fin 3, dualCube (a, b) = (a, 0)) ∧\n      (∀ b : Fin 3, dualMul (1, b) (dualInv1 b) = (1, 0)) ∧\n      (∀ b : Fin 3, dualMul (dualCube (1, b)) (dualInv1 b) = (1, -b)) ∧\n      (∀ v : Fin 3, ∃ b : Fin 3, -b = v ∧ ∀ b' : Fin 3, -b' = v → b' = b))",
+  "solution": {
+    "problem_id": "mo-131186",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248520",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:40:22.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:49:07Z"
+}
