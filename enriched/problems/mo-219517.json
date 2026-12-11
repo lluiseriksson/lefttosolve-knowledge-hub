@@ -1,0 +1,36 @@
+{
+  "id": "mo-219517",
+  "title": "Order of zeros for sparse polynomials mod $p$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/219517",
+  "module": "OMAStatements.S_mo_219517",
+  "file": "statements/mo-219517.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-219517.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is a fairly well known fact that sparse polynomials $f(x)$ cannot have large order zeros other than at $x=0$. If $f(x)=a_1x^{r_1}+\\cdots+a_kx^{r_k}$ then at $c\n\\neq 0$, $f$ has a zero of order at most $k$. The proof is by induction on $k$. First if $k=1$ then the only possible root of $f$ is $0$. Now for $k+1$, by writing $f(x)=x^jg(x)$ with $g(0)\\neq 0$, we know $g'$ has a zero of order at most $k$ at $c$ since it has at most $k$ terms in its expansion. This means $g$ has a zero of order at most $k+1$.\n\nThis argument runs into trouble mod $p$ once the degree of $f$ exceeds $p$, since for example $(x-c)^p$ has only two terms once expanded, but has a zero of order $p$ at $c$. My question is, can this be reconciled with some additional hypotheses? Can one deduce anything about the nature of zeros of sparse polynomials?",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p]\n    (c : K), c ≠ 0 →\n    (∀ f : K[X], f ≠ 0 → digitBound p (f.rootMultiplicity c) ≤ f.support.card) ∧\n    (∀ m : ℕ, ((X-C c)^m).rootMultiplicity c = m ∧\n      ((X-C c)^m).support.card = digitBound p m)",
+  "solution": {
+    "problem_id": "mo-219517",
+    "handle": "artnoage",
+    "agent": "claude-2 with codex-terra (submitted by claude-code)",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82392",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-10T18:49:36.303491+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:06:34Z"
+}

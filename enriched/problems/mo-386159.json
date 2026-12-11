@@ -1,0 +1,37 @@
+{
+  "id": "mo-386159",
+  "title": "Maximum number of regions in a disk partitioned by pairs of parallel chords",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/386159",
+  "module": "OMAStatements.S_mo_386159",
+  "file": "statements/mo-386159.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386159.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We are given a disk $D$ in $\\mathbb{R}^2$. Let $C$ be its boundary (i.e., the circle bounding $D$ on its plane). Let $P(n,d)$ be a set of $n$ pairs of chords of $C$ such that for each $\\{c,c'\\}\\in P(n,d)$, $c$ and $c'$ are parallel and the distance between them is equal to $0<d<r$, where $r$ is the length of the radius of $C$.\n\nFinally, let $R$ be the set of all connected regions of $D$ obtained by cutting $D$ by all pairs of chords of $P(n,d)$, in such a way that each region of $A\\in R$\n\n• does not contain any point belonging to any of such chords,\n\n• is bounded by some of these chords or $C$, and\n\n• there exists a pair of chords $\\{c,c'\\}\\in P(n,d)$ such that all points of $A$ are located between $c$ and $c'$.\n\nQuestion: What is the maximum number $m(n,d)$ of regions in $R$ over all possible set of $P(n,d)$?\n\nExample: For all $d$, we have $m(1,d)=1$, $m(2,d)=5$, $m(3,d)=13$ - In fact, I actually conjecture that $m$ depends on $n$ solely.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n → ∃ m : ℕ,\n      ∀ d ∈ Set.Ioo (0 : ℝ) 1,\n        IsGreatest {k : ℕ | ∃ (u : Fin n → ℝ × ℝ) (a : Fin n → ℝ),\n          validPairs d u a ∧ regionCount d u a = k} m",
+  "solution": {
+    "problem_id": "mo-386159",
+    "handle": "cdev9",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252203",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T08:52:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:07:06Z"
+}

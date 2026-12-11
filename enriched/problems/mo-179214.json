@@ -1,0 +1,37 @@
+{
+  "id": "mo-179214",
+  "title": "Separating duality for TVS?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/179214",
+  "module": "OMAStatements.S_mo_179214",
+  "file": "statements/mo-179214.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-179214.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is the modern concept (term) for \"separating duality\" (dualité séparante in french) in the sense of Bourbaki (TVS Ch II § 6) as explained in the following ? \n\n [code] \n\nI am currently using this notion in the context of Hopf algebras (where it is not usual). \n\nAnyone knows the modern terms ? links ? \n\nThanks in advance.",
+  "lean": "theorem main :\n    ∀ (K E F : Type) [Field K] [AddCommGroup E] [Module K E]\n      [AddCommGroup F] [Module K F] (B : E →ₗ[K] F →ₗ[K] K),\n      let separates :=\n        (∀ x : E, x ≠ 0 → ∃ y : F, B x y ≠ 0) ∧\n        (∀ y : F, y ≠ 0 → ∃ x : E, B x y ≠ 0)\n      (separates ↔ B.Nondegenerate) ∧\n      (∀ [TopologicalSpace K] [T2Space K],\n        separates ↔ T2Space (WeakBilin B) ∧ T2Space (WeakBilin B.flip))",
+  "solution": {
+    "problem_id": "mo-179214",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252183",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T08:52:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:07:02Z"
+}

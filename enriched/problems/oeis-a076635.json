@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a076635",
+  "title": "A076635: Let b(1)=1/n, b(2)=1, b(k+1)=abs(b(k))-b(k-1)^2; then b(k) is >0 for k>a(n).",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A076635",
+  "module": "OMAStatements.S_oeis_a076635",
+  "file": "statements/oeis-a076635.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a076635.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: lim_{k->infinity} (b(k)-k)/log(k) = f(n), constant depending on n. f(n) seems erratic: f(2)=2.9..., f(3)=2.5..., f(4)=3.2..., f(5)=2.25..., f(6)=4.0...",
+  "lean": "theorem main :\n    ∀ n : ℕ, 0 < n →\n      (∃ A : ℕ, ∀ k, A < k → 0 < b n k) ∧\n        ∃ L : ℝ, Tendsto (fun k : ℕ => (b n k - k) / Real.log k) atTop (𝓝 L)",
+  "solution": {
+    "problem_id": "oeis-a076635",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252196",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-11T08:52:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:07:34Z"
+}

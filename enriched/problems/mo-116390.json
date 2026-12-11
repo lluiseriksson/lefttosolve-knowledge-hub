@@ -1,0 +1,36 @@
+{
+  "id": "mo-116390",
+  "title": "Is there a Hodge isomorphism theorem for part-tangential, part-normal, harmonic differential forms?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/116390",
+  "module": "OMAStatements.S_mo_116390",
+  "file": "statements/mo-116390.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-116390.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be an oriented compact Riemannian $n$-manifold with boundary $\\partial M$. A differential $p$-form $\\omega$ on $M$ is normal if $i^* \\omega = 0$ holds, tangential if $i^* \\star \\omega = 0$ holds (where $i:\\partial M \\to M$ is the inclusion map), and harmonic if $\\mathrm{d} \\omega = 0 = \\mathrm{d}^* \\omega$ holds. \n\nHere are two generalizations to the Hodge isomorphism theorem:\n\n• For each de Rham $p$-cohomology class $[\\alpha] \\in H^p(M)$ there exists a unique tangential harmonic $p$-form $\\omega$. \n\n• For each relative de Rham $p$-cohomology class $[\\alpha] \\in H^p(M, \\partial M)$ there exists a unique normal harmonic $p$-form $\\omega$.\n\nMy question regards a situation where the boundary $\\partial M$ is decomposed in two \"non-overlapping\" parts: $\\partial M = A \\cup B$ with $\\partial A = \\partial B = A \\cap B$.\n\n Is it true (possibly under under some additional conditions) that for each relative de Rham $p$-cohomology class $[\\alpha] \\in H^p(M, B)$ there is a unique harmonic $p$-form $\\omega$ that is tangential to $A$ and normal to $B$?\n\nThis seems feasible with regard to the Lefschetz duality theorem and its generalization: $H^p(M) \\simeq H^{n-p}(M, \\partial M)$ and …",
+  "lean": "theorem main :\n    ∀ (n p : ℕ) (hp : p ≤ n)\n    {H HA HB M A B : Type*}\n    [TopologicalSpace H] [TopologicalSpace HA] [TopologicalSpace HB]\n    [TopologicalSpace M] [TopologicalSpace A] [TopologicalSpace B]\n    [T2Space M] [SecondCountableTopology M] [CompactSpace M]\n    (I : ModelWithCorners ℝ (Coordinates n) H)\n    (IA : ModelWithCorners ℝ (Coordinates (n - 1)) HA)\n    (IB : ModelWithCorners ℝ (Coordinates (n - 1)) HB)\n    [ChartedSpace H M] [ChartedSpace HA A] [ChartedSpace HB B]\n    [IsManifold I ∞ M] [IsManifold IA ∞ A] [IsManifold IB ∞ B]\n    (hI : IsBoundaryModel I) (hIA : IsBoundaryModel IA) (hIB : IsBoundaryModel IB)\n    (a : A → M) (b : B → M)\n    (ha : IsSmoothEmbedding I IA a) (hb : IsSmoothEmbedding I IB b)\n    (hcover : range a ∪ range b = I.boundary M)\n    (hA : a '' IA.boundary A = range a ∩ range b)\n    (hB : b '' IB.boundary B = range a ∩ range b)\n    (g : SmoothMetric I M) (vol : Form n n M) (hvol : IsOrientedVolume I g vol)\n    (c : RelativeDeRham I IB b p), ∃! w : RelativeCocycle I IB b p,\n      Quot.mk _ w = c ∧\n        ∃ σ : Form n (n - p) M, IsSmoothForm I σ ∧ IsHodgeStar I g vol hp w.val σ ∧\n          exteriorDerivative I σ = 0 ∧ PullbackVanishes I IA a σ",
+  "solution": {
+    "problem_id": "mo-116390",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245194",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T19:13:11.732395+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:06:30Z"
+}

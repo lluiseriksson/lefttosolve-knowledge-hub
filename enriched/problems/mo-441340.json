@@ -1,0 +1,36 @@
+{
+  "id": "mo-441340",
+  "title": "When is a prime considered to be ramified, split or inert in a non-maximal order of an imaginary quadratic number field?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/441340",
+  "module": "OMAStatements.S_mo_441340",
+  "file": "statements/mo-441340.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-441340.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading this paper on \"Averages of Elliptic curve constants\" here and in section 2.2 page no. 693 the formula for the conjectural constant in the asymptotics of the Lang-Trotter conjecture $C_{E,r}$ is defined based on the primes $l$ that either ramifies, splits or is inert in an order $\\mathcal{O}$ of an imaginary quadratic number field $K=\\mathbb{Q}(\\sqrt{-d})$ from which the elliptic curve has complex multiplication.\n\nBut I am unfamiliar with the notion of primes ramifying, splitting and being inert in a non-maximal order. Since the character $\\chi\\mathcal{O}(l)$\nis defined in a way that seems as if it has something to do with the Legendre symbol, is the following a correct description of those terms in this context:\n\ni) A prime $p$ ramifies in the order $\\mathcal{O}$ if and only if it divides the discriminant $D$ of $\\mathcal{O}$?\n\nii) A prime $p$ splits in the order $\\mathcal{O}$ if $\\left(\\frac{-d}{p}\\right)=1$ and, a prime $p$ is inert if $\\left(\\frac{-d}{p}\\right)=-1$? In this case, do all such primes actually splits or are inert, respectively in the order $\\mathcal{O}$?\n\nThe author further mentions on the same page that \"Since $E$ is defined over $\\mathbb{Q}$, the …",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (t u : ℤ), t ^ 2 - 4 * u < 0 →\n      let D := t ^ 2 - 4 * u\n      let O := AdjoinRoot (quadratic t u)\n      let A := AdjoinRoot (quadratic (t : ZMod p) (u : ZMod p))\n      let root := fun x : ZMod p => x ^ 2 - (t : ZMod p) * x + (u : ZMod p) = 0\n      Nonempty ((O ⧸ Ideal.span ({(p : O)} : Set O)) ≃+* A) ∧\n      (¬ IsReduced A ↔ (p : ℤ) ∣ D) ∧\n      (IsDomain A ↔ ¬ ∃ x, root x) ∧\n      (Nonempty (A ≃+* (ZMod p × ZMod p)) ↔ ∃ x y, x ≠ y ∧ root x ∧ root y) ∧\n      (p ≠ 2 →\n        (IsDomain A ↔ legendreSym p D = -1) ∧\n        (Nonempty (A ≃+* (ZMod p × ZMod p)) ↔ legendreSym p D = 1) ∧\n        (∀ f d : ℤ, D = f ^ 2 * d → ¬ (p : ℤ) ∣ f →\n          legendreSym p D = legendreSym p d))",
+  "solution": {
+    "problem_id": "mo-441340",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252176",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T08:52:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:05:59Z"
+}

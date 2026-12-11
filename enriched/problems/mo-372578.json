@@ -1,0 +1,37 @@
+{
+  "id": "mo-372578",
+  "title": "Isomorphism between $\\operatorname{End}_0(E)$ and $\\operatorname{End}_0(E')$ as Lie algebra bundles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/372578",
+  "module": "OMAStatements.S_mo_372578",
+  "file": "statements/mo-372578.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372578.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This may be a stupid question.\nI'm reading the paper \"Automorphisms of moduli spaces of vector bundles over a curve\" of Indranil Biswas, Tomas L. Gomez, V. Munoz (arXiv link). I have a problem in the proof of Theorem 5.3.\n\nLet $X$ be a smooth projective curve over $\\mathbb{C}$. $E$ and $E'$ are vector bundles of rank $r$ and degree $d$. $K_X$ is the canonical bundle.\n$\\mathcal{N}_{E}$ is the nilponent cone bundle whose fiber is $$\\mathcal{N}_{E,x}=\\{A \\in \\operatorname{End}E \\otimes K_X \\mid x \\mid A^r=0 \\}\\subset \\operatorname{End}_0E \\otimes K_X \\mid x.$$\n\nIn the proof of Theorem 5.3, this paper says\n\nThere is an isomorphism $\\mathcal{N}_E\\rightarrow \\mathcal{N}_{E'}$. By Lemma $5.2$, we get an isomorphism\n$\\operatorname{Fl}(E) \\rightarrow \\operatorname{Fl}(E')$\nof the corresponding flag variety bundles. Considering the global vertical fields, we have a Lie algebra bundle isomorphism $\\operatorname{End}_0E\\rightarrow \\operatorname{End}_0{E'}$.\n\nBut I don't understand how I can deduce $\\operatorname{End}_0E\\rightarrow \\operatorname{End}_0{E'}$ from $\\operatorname{Fl}(E) \\rightarrow \\operatorname{Fl}(E')$ explicitly, and why it is an isomorphism as a Lie algebra bundle. \n\nIn …",
+  "lean": "theorem main :\n    -- Part 1: Nilpotent cone spans sl_n(K) and nilpotent-bracket-preserving linear equivs are Lie equivs\n    (∀ (K : Type) [Field K] (n : ℕ), 2 ≤ n →\n      Submodule.span K (nilpotentCone n K) = ⊤ ∧\n      ∀ (Φ : sl (Fin n) K ≃ₗ[K] sl (Fin n) K),\n        (∀ A ∈ nilpotentCone n K, ∀ B ∈ nilpotentCone n K, Φ ⁅A, B⁆ = ⁅Φ A, Φ B⁆) →\n        ∃ Ψ : sl (Fin n) K ≃ₗ⁅K⁆ sl (Fin n) K, ∀ A, Ψ A = Φ A) ∧\n    -- Part 2: Kernel of global vector fields on Fl(K^n) is scalar matrices + characteristic dichotomy\n    ((∀ (K : Type) [Field K] (n : ℕ) (A : Matrix (Fin n) (Fin n) K),\n        (∀ F : CompleteFlag n K, StabilizesFlag A F) ↔ ∃ c : K, A = c • (1 : Matrix (Fin n) (Fin n) K)) ∧\n     (∀ (K : Type) [Field K] (n : ℕ), (n : K) ≠ 0 →\n        ∀ A : sl (Fin n) K, (∀ F : CompleteFlag n K, StabilizesFlag A.val F) → A = 0) ∧\n     (∃ A : sl (Fin 2) (ZMod 2), A ≠ 0 ∧ ∀ F : CompleteFlag 2 (ZMod 2), StabilizesFlag A.val F)) ∧\n    -- Part 3: Cocycle-compatible nilpotent-bracket-preserving bundle linear iso gives global Lie iso\n    (∀ (X U K : Type) [Field K] (r : ℕ), 2 ≤ r →\n      ∀ (E E' : VectorBundleCocycle X U r K)\n        (Φ : U → X → (sl (Fin r) K ≃ₗ[K] sl (Fin r) K)),\n        (∀ i j x (A : sl (Fin r) K),\n          (Φ i x (conjSl (E.g i j x) A)).val =\n            (E'.g i j x).val * (Φ j x A).val * (E'.g i j x)⁻¹.val) →\n        (∀ i x, ∀ A ∈ nilpotentCone r K, ∀ B ∈ nilpotentCone r K,\n          Φ i x ⁅A, B⁆ = ⁅Φ i x A, Φ i x B⁆) →\n        ∃ Ψ : End0Section E ≃ₗ⁅K⁆ End0Section E',\n          ∀ s i x, (Ψ s).sec i x = Φ i x (s.sec i x)) ∧\n    -- Part 4: Ad_g and flag-dualization τ(A) = -Aᵀ are Lie automorphisms preserving N_n(K), and τ is outer on sl_3(ℚ)\n    ((∀ (K : Type) [Field K] (n : ℕ) (g : Matrix.GeneralLinearGroup (Fin n) K),\n        ∃ Ad_g : sl (Fin n) K ≃ₗ⁅K⁆ sl (Fin n) K,\n          (∀ A, (Ad_g A).val = g.val * A.val * g⁻¹.val) ∧\n          (∀ A ∈ nilpotentCone n K, Ad_g A ∈ nilpotentCone n K)) ∧\n     (∀ (K : Type) [Field K] (n : ℕ),\n        ∃ τ : sl (Fin n) K ≃ₗ⁅K⁆ sl (Fin n) K,\n          (∀ A, (τ A).val = -(A.val)ᵀ) ∧\n          (∀ A ∈ nilpotentCone n K, τ A ∈ nilpotentCone n K) ∧\n          (∀ (A : sl (Fin n) K) (F : CompleteFlag n K), StabilizesFlag A.val F →\n            ∀ k w, (∀ v ∈ F.sub k, dotProduct w v = 0) →\n              ∀ v ∈ F.sub k, dotProduct ((τ A).val.mulVec w) v = 0)) ∧\n     (¬ ∃ g : Matrix.GeneralLinearGroup (Fin 3) ℚ,\n        ∀ A : sl (Fin 3) ℚ, -(A.val)ᵀ = g.val * A.val * g⁻¹.val))",
+  "solution": {
+    "problem_id": "mo-372578",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252209",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:55:41.765299+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:05:56Z"
+}

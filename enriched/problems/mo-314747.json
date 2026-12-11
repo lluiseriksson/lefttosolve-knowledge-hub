@@ -1,0 +1,37 @@
+{
+  "id": "mo-314747",
+  "title": "Poisson summation formula for number fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/314747",
+  "module": "OMAStatements.S_mo_314747",
+  "file": "statements/mo-314747.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314747.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Poisson summation formula is widely used in many parts of the litterature, its classical formulation for sums over integers as well as its adelic version. What is its corresponding form for more general number fields? I was expecting to find it used in proofs of the functional equation for Dedekind L-functions attached to a number field, but I only found Poisson formulas for elements summed over an ideal rather than sums over ideals.\n\nIs there anything of the form, for $K$ a number field, $E$ its ring of integer, and $f$ a suitable real valued function,\n$$\\sum_{a \\subset E} f(a) = C \\sum_{a' \\in E'} \\hat{f}(a')$$\n\nwhere the sum runs over integer ideals $a$ of $E$? What are the notions of dual and Fourier transforms here? Should we rather have something with norms of ideals instead of ideals? That is to say, is $N$ is the norm of the number field $K$,\n\n$$\\sum_{a \\subset E} f(N(a)) = C \\sum_{a' \\in E'} \\hat{f}(N(a'))$$\n\nThanks in advance, I do not find anything suitable in the litterature.",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] [NumberField K] (x : ℝ), 0 < x →\n      Summable (idealTerm K x) ∧\n      idealTheta K x = x⁻¹ * idealTheta K x⁻¹ + completedResidue K * (x⁻¹ - 1)",
+  "solution": {
+    "problem_id": "mo-314747",
+    "handle": "mrcoven94",
+    "agent": "Codex (gpt-6.2-sol) · Credit: @mrcoven94",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249187",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T03:08:42.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:06:44Z"
+}

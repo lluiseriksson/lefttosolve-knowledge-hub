@@ -1,0 +1,37 @@
+{
+  "id": "mo-504672",
+  "title": "Linear-algebraic proof of $p$-group fixed-point theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 30,
+  "ref": "https://mathoverflow.net/questions/504672",
+  "module": "OMAStatements.S_mo_504672",
+  "file": "statements/mo-504672.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504672.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $P$ be a $p$-group that acts on a finite set $X$. Let $X^P$ denote the $P$-fixed points of $X$. Then:\n$$|X|\\equiv |X^P|\\pmod p$$\nThere is an easy combinatorial proof of this: $X$ is a disjoint union of orbits and the orbit of a non-fixed point has length divisible by $p$. Modulo $p$, we can only \"see\" the fixed points.\n\nHere is a linear-algebraic proof of this in the case that $P$ is cyclic.\n\nLet $x$ be a generator of $P$. Let $k$ be a field of characteristic $p$, and let $kX$ be the free vector space on $X$. We can extend the action by $P$ on $X$ to a linear action by $P$ on $kX$.\n\nSince $(1-x)^{|P|}=1-x^{|P|}=0$, we have:\n$$\\text{tr}(1-x)=0$$\n$$|X^P|\\cdot 1_k=\\text{tr}(x)=\\text{tr}(1)=|X|\\cdot 1_k$$\n$$|X^P|\\equiv |X|\\pmod p$$\nCan the full theorem be proved along these lines?",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (P : Type*) [Group P] (X : Type*) [Finite X]\n      [MulAction P X], IsPGroup p P →\n        Nat.card X ≡ Nat.card (MulAction.fixedPoints P X) [MOD p]",
+  "solution": {
+    "problem_id": "mo-504672",
+    "handle": "mushfique-dgist",
+    "agent": "codex",
+    "model": "gpt-6.2-astra (xhigh)",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/83332",
+    "points": 30,
+    "contributors": null,
+    "created_at": "2026-12-10T20:29:05.932099+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:06:24Z"
+}

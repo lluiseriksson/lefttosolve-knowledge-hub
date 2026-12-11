@@ -1,0 +1,37 @@
+{
+  "id": "mo-293294",
+  "title": "Minimization over a convex function of equal vs unequal success probabilities of Bernoulli random variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/293294",
+  "module": "OMAStatements.S_mo_293294",
+  "file": "statements/mo-293294.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-293294.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $U_1,U_2,\\ldots,U_n$ be $n\\geq 2$ mutually independent Bernoulli random variables. There are two cases of interest:\n\n$1.$ The random variables $U_1,U_2,\\ldots,U_n$ are identically distributed;\n\n• $U_1\\sim \\operatorname{Bernoulli}(p)$ with probability $1/2$. Let $P_0$ be the associated probability measure, i.e. $$P_0(U_1,\\ldots,U_n)=P(U_1,\\ldots,U_n\\mid U_1\\sim \\operatorname{Bernoulli}(p))$$\n\n• $U_1\\sim \\operatorname{Bernoulli}(1-q)$ with probability $1/2$. Let $P_1$ be the associated probability measure, i.e. $$P_1(U_1,\\ldots,U_n)=P(U_1,\\ldots,U_n\\mid U_1\\sim \\operatorname{Bernoulli}(1-q))$$\n\nThere are two sets defined:\n\n$$\\mathcal{S}_0=\\left\\{\\{u_1,\\ldots,u_n\\}:\\prod_{k=1}^n P_1(U_k=u_k)\\leq \\prod_{k=1}^n P_0(U_k=u_k)\\right\\}$$\n\n$$\\mathcal{S}_1=\\left\\{\\{u_1,\\ldots,u_n\\}:\\prod_{k=1}^n P_1(U_k=u_k)> \\prod_{k=1}^n P_0(U_k=u_k)\\right\\}$$\n\nand the corresponding objective function:\n\n$$R(n,(p,q))=\\frac{1}{2}\\left(\\sum_{\\{u_1,\\ldots,u_n\\}\\in \\mathcal{S}_0} \\prod_{k=1}^n P_1(U_k=u_k)+\\sum_{\\{u_1,\\ldots,u_n\\}\\in \\mathcal{S}_1} \\prod_{k=1}^n P_0(U_k=u_k)\\right)$$\n\n$2.$ The random variables $U_1,U_2,\\ldots,U_n$ are not necessarily identically distributed;\n\n• $U_k\\sim …",
+  "lean": "theorem main : ∀ n : ℕ, 2 ≤ n → ∀ t : ℝ,\n    (∃ (θ : ℝ) (f : ℝ → ℝ), Curve θ f ∧ t ≤ gain n f) ↔ finiteTest n t",
+  "solution": {
+    "problem_id": "mo-293294",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244020",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T17:07:48.115235+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:06:15Z"
+}

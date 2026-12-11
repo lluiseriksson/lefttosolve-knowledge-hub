@@ -1,0 +1,36 @@
+{
+  "id": "mo-124458",
+  "title": "Is there in ZFC a  topological space which is normal, ccc, countably compact, first countable and non-compact?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/124458",
+  "module": "OMAStatements.S_mo_124458",
+  "file": "statements/mo-124458.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-124458.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for a space as in the title and since many very similar spaces do exist in the literature, I wonder whether someone has a reference (different from the ones I cite below) or just some remarks about this question.\n\nA space is ccc iff any family of pairwise disjoint open sets is at most countable, and countably compact iff any countable open cover has a finite subcover. A space is separable iff it has a countable dense subset. It is immediate that a separable space is ccc.\n\nRelated facts that I know:\n\n• If one looks for a perfectly normal such space, the answer is independent of ZFC: MA + $\\neg$CH implies that a perfectly normal countably compact space is compact (Weiss 1978), and this result is also compatible with CH (Eisworth 2002). Moreover, if $\\diamondsuit$ holds, there is a perfectly normal, (hereditarily) separable, first countable, countably compact, non-compact space (Ostaszewski 1976).\n\n• If one relaxes first countability, such spaces do exist in ZFC, see for instance Henno Brandsma's answer to this related question: https://mathoverflow.net/questions/79021 (the given examples are Frechet-Uryson and collectionwise normal). One can also obtain separable …",
+  "lean": "theorem main :\n    ∃ (X : Type) (_ : TopologicalSpace X),\n      T4Space X ∧ CCC X ∧ CountablyCompact X ∧ FirstCountableTopology X ∧\n        ¬ CompactSpace X",
+  "solution": {
+    "problem_id": "mo-124458",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248867",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T02:33:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:06:49Z"
+}

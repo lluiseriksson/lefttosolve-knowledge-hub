@@ -1,0 +1,36 @@
+{
+  "id": "mo-171417",
+  "title": "Adjoint action of semi-direct product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/171417",
+  "module": "OMAStatements.S_mo_171417",
+  "file": "statements/mo-171417.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-171417.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ and $H$ be Lie groups with associated Lie algebras $\\mathfrak{g}:=\\text{Lie}(G)$ and $\\mathfrak{h}:=\\text{Lie}(H)$ and adjoint actions \n$\\text{Ad}^G:G \\to \\text{Aut}_\\text{Lie}(\\mathfrak{g})$ and $\\text{Ad}^H:H \\to \\text{Aut}_\\text{Lie}(\\mathfrak{h})$. Moreover, let $\\phi:G \\to \\text{Aut}_\\text{Grp}(H)$ be a Lie group action. My question is now, is there a canonical way to construct the adjoint action $\\text{Ad}^{H \\rtimes_\\phi G}:H \\rtimes_\\phi G \\to \\text{Aut}_\\text{Lie}(\\mathfrak{h} \\rtimes_{\\text{Lie}(\\phi)} \\mathfrak{g})$ on the semi-direct product from the actions $\\text{Ad}^G$ and $\\text{Ad}^H$?",
+  "lean": "theorem main : part1_semidirect_structures ∧ part2_canonical_adjoint ∧ part3_heisenberg_witnesses",
+  "solution": {
+    "problem_id": "mo-171417",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248534",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:40:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:06:56Z"
+}

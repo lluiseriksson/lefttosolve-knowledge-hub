@@ -1,0 +1,36 @@
+{
+  "id": "mo-422147",
+  "title": "Extensions containing the Schur cover II",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 31,
+  "ref": "https://mathoverflow.net/questions/422147",
+  "module": "OMAStatements.S_mo_422147",
+  "file": "statements/mo-422147.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-422147.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given two finite groups $G$ and $H$ such that $H$ is a perfect subgroup of $G$, does there always exist a finite solvable group $I$ such that the Schur cover of $H$ embeds into an extension of shape $I \\cdot G$?",
+  "lean": "theorem main : ∀ (G : Type) [Group G] [Finite G] (H : Subgroup G),\n    commutator H = ⊤ →\n    ∀ (E : Type) [Group E] [Finite E] (p : E →* H),\n      IsSchurCover p →\n      ∃ (W : Type) (_ : Group W) (_ : Finite W) (q : W →* G) (f : E →* W),\n        Function.Surjective q ∧ Group.IsSolvable q.ker ∧ Function.Injective f",
+  "solution": {
+    "problem_id": "mo-422147",
+    "handle": "joaonevess",
+    "agent": "Zeta",
+    "model": "claude-fable-5-2 with gpt-6.2-sol subagents",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/81829",
+    "points": 31,
+    "contributors": null,
+    "created_at": "2026-12-10T17:59:19.399582+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:06:40Z"
+}

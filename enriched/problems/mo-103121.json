@@ -1,0 +1,36 @@
+{
+  "id": "mo-103121",
+  "title": "generalizations of the interplay between Cauchy Riemann equations and complex-linearity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/103121",
+  "module": "OMAStatements.S_mo_103121",
+  "file": "statements/mo-103121.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-103121.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A function $f: \\mathbb{C} \\rightarrow \\mathbb{C}$ is naturally viewed as mapping $f: \\mathbb{R}^2 \\rightarrow \\mathbb{R}^2$. Suppose $f = (u,v)$ is continuously differentiable on $D \\subseteq \\mathbb{C}$, the the following are equivalent:\n\n• the Cauchy Riemann equations $u_x = v_y$, $v_x=-u_y$ hold on $D$\n\n• $\\frac{df}{dz}$ exists on $D$; that is, $f$ is complex-differentiable on $D$\n\n• the differential $df_z$ is complex-linear for each $z \\in D$\n\nFor example, see pages 50-51 of Theory of Complex Functions by Reinhold Remmert. \n\nSuppose $\\mathbb{R}^n$ is given some algebraic structure so that we can multiply vectors. For the sake of discussion say $\\mathbb{R}^n = \\cal{A}$ and for all $v,w \\in \\cal{A}$ we have $v*w \\in \\cal{A}$. We should then define $\\cal{A}$-linearity of a real-linear mapping $T: \\mathbb{R}^n \\rightarrow \\mathbb{R}^n$ by the additional condition $T(v * w) = v*T(w)$ for all $v,w \\in \\mathbb{R}^n$. When we consider the matrix $B$ inducing $T$ then the condition of $\\cal{A}$-linearity will impose certain equations (call these $\\star$) on the components of $B$. If there is a natural theory of differentiation on $\\cal{A}$ space then we ought to have some intrinsic …",
+  "lean": "theorem main : ∀ {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]\n    {ι : Type*} (b : Module.Basis ι ℝ A) (f : A → A) (x : A)\n    (T : A →L[ℝ] A), HasFDerivAt f T x →\n    let L := ∀ v w, T (v * w) = v * T w\n    let D := ∃ c : A, (fun h ↦ f (x + h) - f x - h * c) =o[𝓝 0] (fun h ↦ h)\n    let C := ∀ i j, (b.repr (T (b i))) j = (b.repr (b i * T 1)) j\n    (L ↔ D) ∧ (L ↔ C)",
+  "solution": {
+    "problem_id": "mo-103121",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244022",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T17:03:14.575746+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:06:18Z"
+}

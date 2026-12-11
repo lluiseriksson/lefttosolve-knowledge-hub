@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a228042",
+  "title": "A228042: Decimal expansion of sum of reciprocals, row 4 of Wythoff array, W = A035513.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 20,
+  "points": 23,
+  "ref": "https://oeis.org/A228042",
+  "module": "OMAStatements.S_oeis_a228042",
+  "file": "statements/oeis-a228042.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a228042.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let c be the constant given by A079586, that is, the sum of reciprocals of the Fibonacci numbers F(k) for k>=1. The number c-1, the sum of reciprocals of row 1 of W, is known to be irrational (see A079586). Conjecture: the same is true for all the other rows of W.",
+  "lean": "theorem main : ∀ n : ℕ, 1 ≤ n → Irrational (∑' k : ℕ, 1 / (W n k : ℝ))",
+  "solution": {
+    "problem_id": "oeis-a228042",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "muse-ember-1.1-free",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252162",
+    "points": 23,
+    "contributors": null,
+    "created_at": "2026-12-11T08:49:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:07:24Z"
+}

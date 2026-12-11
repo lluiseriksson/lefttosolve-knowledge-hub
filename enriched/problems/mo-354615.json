@@ -1,0 +1,37 @@
+{
+  "id": "mo-354615",
+  "title": "Admissible relations for the quiver of the preprojective algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/354615",
+  "module": "OMAStatements.S_mo_354615",
+  "file": "statements/mo-354615.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354615.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a field of characteristic 0.\nLet $Q_n$ be the quiver of the preprojective algebra of Dynkin type $A_n$.\nSo from each point $i$ to its neighbor $i+1$ there is an arrow $a_i$ and an arrow back from $i+1$ to $i$ called $a_i^{*}$. Define $p:=\\sum\\limits_{i}^{}{a_i a_i^{*}}$.\n\nThen $A_n:=kQ_n/<p>$ is the preprojective algebra of Dynkin type $A_n$.\n\nFor $n=3$ the algebra is 10-dimensional and selfinjective.\n\nNow I noted that for $n=3$, we can alaso look at the algebra $k Q_3 /<p^2>$, which is a 68-dimensional algebra that is also selfinjective. (this also works for $n=2$ but here the quiver is rather simple).\n\nNow $kQ_4/<p^2>$ seems to be infinite dimensional. (Bonus question: Is there an easy way to see that $kQ_3/<p^2>$ is finite dimensional while $kQ_4/<p^2>$ is infinite dimensional by hand? I just did it with a computer using QPA).\n\n Question: Is the finite dimensional selfinjective algebra $k Q_3 /<p^2>$ just a coincidence or is there a similar construction for higher $n$ giving a finite dimensional selfinjective algebra? Can we modify the definition of $p$ to get \"preprojective algebras\" where the relations have summands of length 4 (instead of 2)?",
+  "lean": "theorem main :\n    -- Part 1: Preprojective algebra A_n = kQ_n/<p> (all n >= 1, all rings R):\n    -- J^n = 0 and exact Cartan dimension sum 6 * cartanSum n = n(n+1)(n+2)\n    ((∀ (n : Nat) (_hn : 1 ≤ n) (R : AssocRing) (φ : QuiverAlgHom n R),\n        SatisfiesP1 φ →\n        ∀ (u v : Fin n) (w : List (ArrowAn n)),\n          IsValidPath u v w → n ≤ w.length → evalPath φ u w = R.zero) ∧\n      (∀ n : Nat, 6 * cartanSum n = n * (n + 1) * (n + 2))) ∧\n    -- Part 2: Quartic quotient B_2 = kQ_2/<p^2> (all rings R): J^4 = 0\n    (∀ (R : AssocRing) (φ : QuiverAlgHom 2 R),\n      SatisfiesP2 φ →\n      ∀ (u v : Fin 2) (w : List (ArrowAn 2)),\n        IsValidPath u v w → 4 ≤ w.length → evalPath φ u w = R.zero) ∧\n    -- Part 3: Quartic quotient B_3 = kQ_3/<p^2> (all rings R):\n    -- Pure ring nilpotency identity (deg 6 = 0) and J^13 = 0 on Q_3\n    ((∀ (R : AssocRing) (x y : R.carrier),\n        R.mul (R.mul x x) x = R.zero →\n        R.mul (R.mul y y) y = R.zero →\n        R.mul (R.add x y) (R.add x y) = R.zero →\n        ∀ w : List Bool, w.length = 6 → evalWord2 R x y w = R.zero) ∧\n      (∀ (R : AssocRing) (φ : QuiverAlgHom 3 R),\n        SatisfiesP2 φ →\n        ∀ (u v : Fin 3) (w : List (ArrowAn 3)),\n          IsValidPath u v w → 13 ≤ w.length → evalPath φ u w = R.zero)) ∧\n    -- Part 4: Sharp phase transition — B_n = kQ_n/<p^2> is infinite-dimensional\n    -- for ALL n >= 4 over EVERY nontrivial ring R (1 != 0)\n    (∀ (n : Nat) (hn : 4 ≤ n) (R : AssocRing),\n      R.one ≠ R.zero →\n      ∃ (S : AssocRing) (_ι : RingHom R S) (φ : QuiverAlgHom n S),\n        SatisfiesP2 φ ∧\n        ∀ k : Nat,\n          IsValidPath ⟨1, by omega⟩ ⟨1, by omega⟩ (loopAtOne n hn k) ∧\n          (loopAtOne n hn k).length = 2 * k ∧\n          evalPath φ ⟨1, by omega⟩ (loopAtOne n hn k) ≠ S.zero) ∧\n    -- Part 5: Non-degenerate positive and negative witnesses contrasting A_3, B_3, and B_4\n    (cartanSum 3 = 10 ∧\n      cartanSum 4 = 20 ∧\n      (∀ R : AssocRing, R.one ≠ R.zero →\n        ∃ (S : AssocRing) (_ι : RingHom R S) (φ : QuiverAlgHom 3 S),\n          SatisfiesP1 φ ∧\n          evalPath φ ⟨0, by decide⟩ [ArrowAn.fwd 0 (by decide), ArrowAn.fwd 1 (by decide)] ≠ S.zero) ∧\n      (∀ R : AssocRing, R.one ≠ R.zero →\n        ∃ (S : AssocRing) (_ι : RingHom R S) (φ : QuiverAlgHom 3 S),\n          SatisfiesP2 φ ∧\n          preprojElem φ ⟨1, by decide⟩ ≠ S.zero))",
+  "solution": {
+    "problem_id": "mo-354615",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252163",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:49:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:07:37Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "OeisA83753.conjecture",
+  "title": "Smallest palindrome with exactly $n$ divisors",
+  "source": "OEIS",
+  "kind": "open",
+  "category": "research open",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 53,
+  "fame": 42,
+  "points": 38,
+  "ref": "https://oeis.org/A083753",
+  "module": "FormalConjectures.OEIS.«83753»",
+  "file": "FormalConjectures/OEIS/83753.lean",
+  "line": 94,
+  "proofFile": "proofs/OeisA83753.conjecture.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are no palindromic numbers greater than 1 which are the fifth or higher power of a natural\nnumber.",
+  "lean": "theorem conjecture (m k : ℕ) (hm : 1 < m) (hpal : IsDecimalPalindrome m) (hk : 5 ≤ k) :\n    ¬ ∃ x : ℕ, m = x ^ k",
+  "solution": null,
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:08:10Z"
+}

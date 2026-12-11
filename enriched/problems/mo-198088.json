@@ -1,0 +1,36 @@
+{
+  "id": "mo-198088",
+  "title": "Efficiently computing (plethysm-like?)substitutions of symmetric functions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/198088",
+  "module": "OMAStatements.S_mo_198088",
+  "file": "statements/mo-198088.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-198088.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a rather technical question, it arose in connection of some calculations that I need to have better grasp of the question Formal group law over $\\mathbb{F}_p$ and my own older one What is known about the sum x^{n^2}/n?.\n\nLet me formulate it for one specific particular case I need, it will be clear what is the general situation I'm interested in.\n\nLet $w_n$ be the Witt symmetric functions, defined usually by $\\sum_ix_i^n=\\sum_{d|n}dw_d(x_i)^{\\frac nd}$. I need to express $w_n(w_1,w_2^2,w_3^3,...,w_k^k,...)^n$ in some of the many bases for symmetric functions, to have maximally explicit and manageable formula. Actually I also need to further iterate this, i. e. obtaining some symmetric function $f$ as a result, further plug into it $w_k^k$ in place of $x_k$. The basis is not that important although I somehow feel that finding an expression in the $w$ basis again would be better.\n\nA straightforward approach is just to express each $w_n$ in terms of $x_i$, simply plug the $w_k^k$ in place of $x_k$ everywhere and recalculate, but I was not able to derive completely explicit formula along these lines.\n\nSo the question is - are there some methods to compute expressions like that …",
+  "lean": "theorem main :\n    (∀ (m i : ℕ),\n      (∑ j ∈ (Finset.range (i+1)).filter (fun j => (j+1) ∣ (i+1)),\n          (↑(j+1) : Poly m) * w m j ^ ((i+1)/(j+1))) =\n        ∑ k : Fin m, MvPolynomial.X k ^ (i+1)) ∧\n    (∀ (m n r : ℕ),\n      MvPolynomial.aeval (fun k : Fin m => w m k.val) (formula m n r) =\n      ((MvPolynomial.aeval (fun k : Fin m => w m k.val ^ (k.val+1)))^[r+1])\n        (w m n ^ (n+1)))",
+  "solution": {
+    "problem_id": "mo-198088",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252181",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:52:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:07:32Z"
+}

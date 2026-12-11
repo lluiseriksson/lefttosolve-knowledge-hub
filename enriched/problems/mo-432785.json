@@ -1,0 +1,36 @@
+{
+  "id": "mo-432785",
+  "title": "Combining SVD subspaces for low dimensional representations",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/432785",
+  "module": "OMAStatements.S_mo_432785",
+  "file": "statements/mo-432785.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432785.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have matrix $A$ of size $N_t \\times N_m$, containing $N_m$ measurements corrupted by some (e.g. Gaussian) noise. An SVD of this data $A = U_AS_A{V_A}^T$ can reveal the singular vectors $U_A$ that span a low dimensional basis for these measurements (which may itself be inaccurate due to noise).\n\nSay we consider now only a subset of those measurements $B$ of size $N_t \\times N_n$, with $N_n < N_m$ (e.g. only the first $N_n$ columns of $A$). The corresponding SVD $B = U_BS_B{V_B}^T$ will define its' corresponding low rank subspace $U_B$.\n\nIs there a way to \"average\" the estimates of $U_A$ and $U_B$ into a single subspace?\n\nThanks in advance :)",
+  "lean": "theorem main :\n    ∀ (n k a b : ℕ) (P Q : Mat n) (w : ℝ), k ≤ n → 0 ≤ w → w ≤ 1 →\n      IsProjection P a → IsProjection Q b →\n      ∃ (U : Mat n) (eigenvalues : Fin n → ℝ),\n        U.transpose * U = 1 ∧ U * U.transpose = 1 ∧ Antitone eigenvalues ∧\n        U.transpose * (w • P + (1 - w) • Q) * U = Matrix.diagonal eigenvalues ∧\n        let R := U * Matrix.diagonal (fun i : Fin n => if i.val < k then (1 : ℝ) else 0) *\n          U.transpose\n        IsProjection R k ∧\n          ∀ S : Mat n, IsProjection S k → cost P Q w R ≤ cost P Q w S",
+  "solution": {
+    "problem_id": "mo-432785",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252152",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T08:49:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:07:13Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-408153",
+  "title": "Characterizing polynomials which behave like a logarithm modulo $1$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/408153",
+  "module": "OMAStatements.S_mo_408153",
+  "file": "statements/mo-408153.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-408153.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a version of a question I asked in Math StackExchange about two weeks ago, which is still unanswered. (UPDATE: the original question for $R=\\mathbb{Z}$ has been finally answered, but its generalization to other $R$ is still open, see the edit below).\n\nFixing a prime $p$, consider the abelian group $\\Psi$ of logarithmic homomorphisms $\\pi: \\mathbb{Z}\\setminus p\\mathbb{Z} \\to \\mathbb{Q}/\\mathbb{Z}$ that are quotients of polynomial functions $\\mathbb{Z}\\setminus p\\mathbb{Z} \\to \\mathbb{Q}$. Equivalently, an element $\\pi \\in \\Psi$ can be identified with an equivalence class of polynomials $P \\in \\mathbb{Q}[x]$ such that the following condition\n\n$$P(ab) = P(a) + P(b) \\pmod 1$$\n\nholds for all integers $a, b$ coprime to $p$. Two polynomials belong to the same equivalence class if they induce the same homomorphism in $\\Psi$. I will make this identification implicitly in what follows.\n\nThe group $\\Psi_0$ spanned by polynomials of the form $P_N(x)=\\frac{x^N-1}{\\Delta_N^2}$, where $\\Delta_N = \\gcd\\limits_{a \\in \\mathbb{Z}\\setminus p\\mathbb{Z}} (a^N-1)$, is easily seen to be a subgroup of $\\Psi$, by an argument similar to the one in this MSE answer. If I'm not mistaken, $\\Psi_0$ can …",
+  "lean": "theorem main : ∀ p r : ℕ, p.Prime → ∀ e : ℕ, e = (if p = 2 ∧ 0 < r then r + 2 else r + 1) →\n    (∀ a : ℤ, ¬ (p : ℤ) ∣ a → (p : ℤ) ^ e ∣ a ^ ((p - 1) * p ^ r) - 1) ∧\n    (∀ d : ℤ, (∀ a : ℤ, ¬ (p : ℤ) ∣ a → d ∣ a ^ ((p - 1) * p ^ r) - 1) → d ∣ (p : ℤ) ^ e)",
+  "solution": {
+    "problem_id": "mo-408153",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252153",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T08:49:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:07:27Z"
+}

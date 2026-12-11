@@ -1,0 +1,37 @@
+{
+  "id": "mo-48187",
+  "title": "Does there exist a commutative ring R such that SL_3(R) and SL_2(R) have the same finite subgroups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/48187",
+  "module": "OMAStatements.S_mo_48187",
+  "file": "statements/mo-48187.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-48187.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is inspired, of course, by this question, and I don't know enough commutative algebra to know whether it's answered by silence dogood's answer to this follow-up question. If the answer is \"no,\" then the original problem will be solved. If the answer is \"yes,\" then the strategy that several people (including myself) were pursuing can't work.",
+  "lean": "theorem main : ∃ (R : Type) (_ : CommRing R), Nontrivial R ∧\n    ∀ (F : Type) [Group F] [Finite F],\n      (∃ f : F →* Matrix.SpecialLinearGroup (Fin 3) R, Function.Injective f) ↔\n        (∃ f : F →* Matrix.SpecialLinearGroup (Fin 2) R, Function.Injective f)",
+  "solution": {
+    "problem_id": "mo-48187",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "muse-ember-1.1-free",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252174",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:52:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T09:07:00Z"
+}
