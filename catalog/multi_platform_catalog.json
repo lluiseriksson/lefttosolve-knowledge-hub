@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T13:05:06Z",
-  "cycle": 117,
+  "updated_utc": "2026-12-11T13:41:20Z",
+  "cycle": 118,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,75 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2531,
-        "projects": 1891
+        "results": 2533,
+        "projects": 1893
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000038",
+          "title": "Optimal move counts for the cyclic-colors Tower of Hanoi",
+          "arxiv_cats": [
+            "math.CO",
+            "cs.DM"
+          ],
+          "repository": "skyho0526/cyclic-colors-hanoi",
+          "trust": "high",
+          "published_at": "2026-12-11T13:17:53Z",
+          "abstract": "Three pegs carry n disks of distinct sizes, all of colour 0 in Z/3, initially stacked on one peg. A move takes the top disk of a peg to another peg, raises its colour by 1 modulo 3, and is legal when the target peg is empty, or its top disk is larger and has the same colour as th",
+          "theorem_names": [
+            "CyclicHanoi.cyclic_hanoi_optimal_cost"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "one-amos-three-sites-v2",
+            "all-cut-bosonic-ppt-balls-radical-law",
+            "jrs-antidistinguishability-all-n",
+            "three-gap-renyi-spectrum-v2",
+            "all-r-bollobas-nikiforov-mehler",
+            "all-r-lorentz-kkt-hamming-turan"
+          ],
+          "top_repo_score": 10,
+          "priority_score": 65
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000037",
+          "title": "Random triangle areas in convex polytopes",
+          "arxiv_cats": [
+            "math.PR",
+            "math.MG"
+          ],
+          "repository": "vltanh/lean4-random-triangle",
+          "trust": "high",
+          "published_at": "2026-12-11T12:57:33Z",
+          "abstract": "Pick three points independently and uniformly inside a solid and join them to make a triangle. If you keep drawing triangles this way, what is their average area? Can you calculate it exactly from the solid's corners? Beck's 2025 thesis reports that in dimension three and higher,",
+          "theorem_names": [
+            "RandomTriangle.triangleArea_eq_cross_norm",
+            "RandomTriangle.triangleArea_eq_sine",
+            "RandomTriangle.areaSq_mem",
+            "RandomTriangle.integral_eval_cube",
+            "RandomTriangle.second_area_moment",
+            "RandomTriangle.fourth_area_moment"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "graph"
+          ],
+          "matched_repos": [
+            "all-cut-bosonic-ppt-balls-radical-law",
+            "geometric-markov-modulo-fixed-points-v2",
+            "entropic-ricci-johnson-triangle-square",
+            "turan-power-sum-c42",
+            "plucker-grassmannian-exterior-square-two-qubit-magic",
+            "dwz-fourth-power-surplus-barriers"
+          ],
+          "top_repo_score": 17,
+          "priority_score": 80
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000036",
@@ -1481,83 +1546,6 @@
           ],
           "top_repo_score": 8,
           "priority_score": 74
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000001",
-          "title": "The Hales–Jewett lower bound HJ(3,3) ≥ 22",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "8xp4jtb47i5h/hj33-lean",
-          "trust": "high",
-          "published_at": "2026-12-11T00:19:12Z",
-          "abstract": "The Hales–Jewett number HJ(3,3) is the least n such that every 3-colouring of [3]^n contains a monochromatic combinatorial line. Mouhib (arXiv:2607.02226) raised the lower bound from 14 to 22 by a computer-assisted symmetric colouring of [3]^21. We prove HJ(3,3) ≥ 22 in Lean, wit",
-          "theorem_names": [
-            "HJ33.exists_lineFree_coloring_21"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "chromatic",
-            "coloring",
-            "colouring",
-            "ring"
-          ],
-          "matched_repos": [
-            "alternating-product-free-kernels",
-            "grid-nogo-combinatorial-certificates-v2",
-            "tuza-general-mad-249-35",
-            "equiangular-lines-ldlt-snf-v2",
-            "gauss-pearson-finite-free-svd",
-            "hadamard-kronecker-rayleigh-equiangular-lines"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 89
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000061",
-          "title": "Unbounded Regularity of Minimal Apolar Schemes and Negative Resolution of the Bernardi-Oneto-Taufer (2024) Questions",
-          "arxiv_cats": [
-            "math.AG",
-            "math.AC"
-          ],
-          "repository": "david44hello/paper_minimal-apolar-regularity",
-          "trust": "high",
-          "published_at": "2026-12-10T22:43:32Z",
-          "abstract": "A complete, 100% unconditional Lean 4.35.0 formalization of \"Minimal Apolar Schemes Have Unbounded Regularity: Negative Answers to the Bernardi-Oneto-Taufer (2024) Questions\" (Dave Goel, v1.02, 24 pp.), with zero custom Lean axioms, zero external literature hypotheses, zero struc",
-          "theorem_names": [
-            "Apolar071Registry.thm_1_1_main",
-            "Apolar071Registry.thm_1_2_d2_sharpness",
-            "Apolar071Registry.thm_1_3_m2_collapse"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic",
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "artin",
-            "hall",
-            "hilbert",
-            "ideal",
-            "matrix",
-            "ring"
-          ],
-          "matched_repos": [
-            "erdos-101-four-collinear-barriers",
-            "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
-            "linear-arboricity-forest-barriers",
-            "non-tracial-petz-harmonic-rigidity-many-body-ising-collapse",
-            "recht-re-degree-4-5-resolution",
-            "nonppt-global-closure-sl3-rank2-prime3-quintic-qft-prime11"
-          ],
-          "top_repo_score": 13,
-          "priority_score": 125
         }
       ]
     },
