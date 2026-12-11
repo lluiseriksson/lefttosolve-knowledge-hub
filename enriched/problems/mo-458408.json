@@ -1,0 +1,36 @@
+{
+  "id": "mo-458408",
+  "title": "Limit of a distribution using Hörmander’s theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/458408",
+  "module": "OMAStatements.S_mo_458408",
+  "file": "statements/mo-458408.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-458408.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\alpha \\in \\mathbb{C}$. I want to prove that\n$$ (e^{i2\\theta}\\xi_1^2 + \\xi_2^2 + \\dots + \\xi_n^2)^{-\\alpha} \\longrightarrow (Q(\\xi)-i0)^{-\\alpha}, $$\n\nin $D’(\\mathbb{R}^n\\setminus \\left\\{0\\right\\})$ when $\\theta \\to - \\frac{\\pi}{2}$, where $Q(\\xi) := -\\xi_1^2 + \\xi_2^2 + \\dots + \\xi_n^2$. The distribution $(Q(\\xi)-i0)^{-\\alpha} $ is well-defined as the pullback of $(t-i0)^{-\\alpha}$ by the quadratic form $Q$ (provided by a condition verified by the wavefront set of $(t-i0)^{-\\alpha} \\in D’(\\mathbb{R})$). I could give more details about this but I do not think it is necessary for the limit I want to find.\n\nFor that my first idea is to apply (or at least follow the proof of) Theorem 3.1.15 in The Analysis of Linear Partial Differential Operators I written by Hörmander, which I recall :\n\nTheorem 3.1.15. Let $X$ be an open set in $\\mathbb{R}^n$, $\\Gamma$ an open convex cone in $\\mathbb{R}^n$, and set for some $\\gamma > 0$\n\n$$ Z = \\left\\{ z \\in \\mathbb{C}^n ; \\mathrm{Re}(z) \\in X, \\mathrm{Im}(z) \\in \\Gamma, \\vert \\mathrm{Im}(z) \\vert \\leq \\gamma \\right\\}. $$\nIf $f$ is an analytic function in $Z$ such that\n\n$$ \\vert f(z) \\vert \\leq C \\vert \\mathrm{Im}(z) \\vert^{-N}, \\; \\; \\; z \\in …",
+  "lean": "theorem main :\n    (∀ (n : ℕ),\n      (∀ ξ : ℝ × (Fin n → ℝ), ξ ≠ 0 → ξ.1 ≠ 0 ∨ 0 < lorentzQ ξ) ∧\n      (∀ θ : ℝ, -Real.pi / 2 < θ → θ < 0 →\n        ∀ ξ : ℝ × (Fin n → ℝ), ξ ≠ 0 → zForm θ ξ ∈ Complex.slitPlane) ∧\n      (∀ (α : ℂ) (ξ : ℝ × (Fin n → ℝ)), lorentzQ ξ ≠ 0 →\n        Filter.Tendsto (fun θ : ℝ => (zForm θ ξ) ^ (-α))\n          (nhdsWithin (-Real.pi / 2) (Set.Ioi (-Real.pi / 2)))\n          (nhds (boundaryPow α (lorentzQ ξ))))) ∧\n    (∀ (n : ℕ) (α : ℂ) (φ : ℝ × (Fin n → ℝ) → ℂ),\n      (α.re < 0 → Continuous φ → HasCompactSupport φ →\n        Filter.Tendsto (fun θ : ℝ => ∫ ξ, (zForm θ ξ) ^ (-α) * φ ξ)\n          (nhdsWithin (-Real.pi / 2) (Set.Ioi (-Real.pi / 2)))\n          (nhds (∫ ξ, boundaryPow α (lorentzQ ξ) * φ ξ))) ∧\n      (IsTestOnPosQ φ →\n        Filter.Tendsto (fun θ : ℝ => ∫ ξ, (zForm θ ξ) ^ (-α) * φ ξ)\n          (nhdsWithin (-Real.pi / 2) (Set.Ioi (-Real.pi / 2)))\n          (nhds (∫ ξ, boundaryPow α (lorentzQ ξ) * φ ξ)))) ∧\n    (∀ (n k : ℕ) (α : ℂ) (θ : ℝ) (φ : ℝ × (Fin n → ℝ) → ℂ),\n      -Real.pi / 2 < θ → θ < 0 →\n      (∀ j : Fin k, (((j : ℕ) + 1 : ℂ) - α) ≠ 0) →\n      IsTestOnNonzeroX k φ →\n      ∫ ξ, (zForm θ ξ) ^ (-α) * φ ξ =\n        (Complex.exp (-(2 * Complex.I * (k : ℂ) * (θ : ℂ))) /\n          ∏ j : Fin k, (((j : ℕ) + 1 : ℂ) - α)) *\n        ∫ ξ, (zForm θ ξ) ^ ((k : ℂ) - α) * (regOp^[k] φ) ξ) ∧\n    (∀ (n k : ℕ) (α : ℂ) (φ : ℝ × (Fin n → ℝ) → ℂ),\n      α.re < (k : ℝ) →\n      (∀ j : Fin k, (((j : ℕ) + 1 : ℂ) - α) ≠ 0) →\n      IsTestOnNonzeroX k φ →\n      Filter.Tendsto (fun θ : ℝ => ∫ ξ, (zForm θ ξ) ^ (-α) * φ ξ)\n        (nhdsWithin (-Real.pi / 2) (Set.Ioi (-Real.pi / 2)))\n        (nhds ((((-1 : ℂ) ^ k) / ∏ j : Fin k, (((j : ℕ) + 1 : ℂ) - α)) *\n          ∫ ξ, boundaryPow (α - (k : ℂ)) (lorentzQ ξ) * (regOp^[k] φ) ξ))) ∧\n    (∀ (n m : ℕ) (φ : ℝ × (Fin n → ℝ) → ℂ),\n      IsTestOnNonzeroX (m + 2) φ →\n      Filter.Tendsto (fun θ : ℝ => ∫ ξ, (zForm θ ξ) ^ (-((m + 1 : ℕ) : ℂ)) * φ ξ)\n        (nhdsWithin (-Real.pi / 2) (Set.Ioi (-Real.pi / 2)))\n        (nhds ((((-1 : ℂ) ^ (m + 2)) /\n            ∏ j : Fin m, (((j : ℕ) + 1 : ℂ) - ((m + 1 : ℕ) : ℂ))) *\n          ∫ ξ, boundaryLogPrim (lorentzQ ξ) * (regOp^[m + 2] φ) ξ)))",
+  "solution": {
+    "problem_id": "mo-458408",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255434",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T21:01:58.092045+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:16:59Z"
+}

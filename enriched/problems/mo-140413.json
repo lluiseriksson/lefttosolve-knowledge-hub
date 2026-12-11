@@ -1,0 +1,36 @@
+{
+  "id": "mo-140413",
+  "title": "Partitioning the Projective Plane",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/140413",
+  "module": "OMAStatements.S_mo_140413",
+  "file": "statements/mo-140413.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-140413.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Throughout this post, by projective plane I mean the set of all lines through the origin in $\\mathbb{R}^3$. \n\nSide Note: If there are more standard definitions for any of the ideas presented here, please let me know.\n\nDefinition: Say that a subset $S$ of the projective plane is octahedral if all lines in $S$ pass through the closure of two opposite faces of a regular octahedron centered at the origin.\n\nDefinition: Say that a subset $S$ of the projective plane is weakly octahedral if every set $S'\\subseteq S$ such that $|S'|=3$ is octahedral.\n\nEquivalent Definition: Say that a subset $S$ of the projective plane is weakly octahedral if for any three lines in $S$ and any three vectors $x, y$ and $z$ which span these lines, we have\n$$\\langle x,y\\rangle \\cdot\\langle x,z\\rangle \\cdot\\langle y,z\\rangle \\geq 0$$\nwhere $\\langle\\cdot,\\cdot\\rangle$ is the standard (dot) inner product on $\\mathbb{R}^3$.\n\nNow, here is my question.\n\nQuestion: Suppose that the projective plane can be partitioned into four sets, say $S_1,S_2,S_3$ and $S_4$ such that each set $S_i$ is weakly octahedral. Then is it necessarily true that each $S_i$ is octahedral? \n\nNote: The fact that $S_1,S_2,S_3$ and $S_4$ …",
+  "lean": "theorem main :\n    ∀ S : Fin 4 → Set (ℙ ℝ V),\n      (∀ i j, i ≠ j → Disjoint (S i) (S j)) → (⋃ i, S i) = Set.univ →\n      (∀ i, IsWeaklyOctahedral (S i)) → ∀ i, IsOctahedral (S i)",
+  "solution": {
+    "problem_id": "mo-140413",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255440",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T21:01:59.389341+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:16:16Z"
+}

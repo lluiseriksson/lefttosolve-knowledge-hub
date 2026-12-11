@@ -1,0 +1,37 @@
+{
+  "id": "mo-423253",
+  "title": "Eigenvalues of Witten Laplacian induced by log-concave probability measure on manifold",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/423253",
+  "module": "OMAStatements.S_mo_423253",
+  "file": "statements/mo-423253.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-423253.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a closed $n$-dimensional Riemannian manifold and let $\\mu=e^{-V}d\\mathrm{vol}_M$ be a log-concave probability measure on $M$, such that the pair $(M,\\mu)$ verifies the so-called Bakry-Emery curvature conditions (i.e $\\mathrm{Ricci_M} + \\nabla^2 V \\succeq cI_n$, for some $c > 0$). Consider the so-called Witten Laplacian\n$$\n\\Delta_\\mu(f):=\\Delta f - \\langle \\nabla V, \\nabla f\\rangle,\n$$\nwhere $\\nabla^2$ is the Hessian and $\\Delta$ is the usual Laplacian and $\\Delta$.\nIt is known that $\\Delta_\\mu$ is a self-adjoint compact operator on $L^2(M,\\mu)$. Let $0 = \\lambda_0 < \\lambda_1 \\le \\lambda_2 \\le \\ldots \\le \\lambda_k \\le \\ldots$ be its eigenvalues.\n\nQuestion. What is a good upper-bound for $\\lambda_k$ in terms of $k$, $n$, $c$ (and perhaps $\\lambda_1$, if that helps) ?\n\nFor example, the Gaussian case where $M=\\mathbb R^n$ (euclidean) and $V(x) \\equiv \\|x\\|^2/2+(n/2)\\log(2\\pi)$, would already be useful. Note that in this case, one has $c=1$.",
+  "lean": "theorem main :\n    (∀ (α : ℝ), 0 < α →\n      (∀ m : ℕ,\n        scaledHermitePoly α m ≠ 0 ∧\n        (scaledHermitePoly α m).natDegree = m ∧\n        wittenLaplacian1D α (scaledHermitePoly α m) =\n          -Polynomial.C (α * (m : ℝ)) * scaledHermitePoly α m) ∧\n      (∀ (n : ℕ) (m : Fin n → ℕ) (x : Fin n → ℝ),\n        ∑ i : Fin n,\n          Polynomial.eval (x i) (wittenLaplacian1D α (scaledHermitePoly α (m i))) *\n            ∏ j ∈ Finset.univ.erase i, Polynomial.eval (x j) (scaledHermitePoly α (m j)) =\n          -(α * ∑ i : Fin n, (m i : ℝ)) *\n            ∏ i : Fin n, Polynomial.eval (x i) (scaledHermitePoly α (m i)))) ∧\n    (∀ (n : ℕ), 1 ≤ n →\n      (∀ M : ℕ,\n        Fintype.card { m : Fin n → Fin (M + 1) // ∑ i : Fin n, (m i : ℕ) ≤ M } =\n          Nat.choose (M + n) n) ∧\n      gaussianEigenvalue n 0 = 0 ∧\n      gaussianEigenvalue n 1 = 1 ∧\n      (∀ k M : ℕ, gaussianEigenvalue n k ≤ M ↔ k < Nat.choose (M + n) n) ∧\n      (∀ k : ℕ,\n        (gaussianEigenvalue n k) ^ n ≤ Nat.factorial n * k ∧\n        Nat.factorial n * k < (gaussianEigenvalue n k + n) ^ n ∧\n        (gaussianEigenvalue n k : ℝ) ≤\n          ((Nat.factorial n : ℝ) * (k : ℝ)) ^ ((1 : ℝ) / (n : ℝ)) ∧\n        ((Nat.factorial n : ℝ) * (k : ℝ)) ^ ((1 : ℝ) / (n : ℝ)) <\n          (gaussianEigenvalue n k : ℝ) + (n : ℝ))) ∧\n    (∀ (n : ℕ), 1 ≤ n →\n      (∀ (c : ℝ) (k : ℕ) (B : ℝ), 0 < c → 1 ≤ k →\n        ∃ α : ℝ, c ≤ α ∧ B < α * (gaussianEigenvalue n k : ℝ)) ∧\n      (∀ (α : ℝ) (k : ℕ), 0 < α →\n        α * (gaussianEigenvalue n k : ℝ) ≤\n          (α * (gaussianEigenvalue n 1 : ℝ)) *\n            ((Nat.factorial n : ℝ) * (k : ℝ)) ^ ((1 : ℝ) / (n : ℝ)))) ∧\n    (∀ (α : ℝ) (p : Polynomial ℝ),\n      wittenLaplacian1D α (Polynomial.derivative p) -\n        Polynomial.derivative (wittenLaplacian1D α p) =\n        Polynomial.C α * Polynomial.derivative p) ∧\n    (∀ (α lam : ℝ) (p : Polynomial ℝ), 0 < α → 1 ≤ p.natDegree →\n      wittenLaplacian1D α p = -Polynomial.C lam * p →\n      lam = α * (p.natDegree : ℝ) ∧ α ≤ lam)",
+  "solution": {
+    "problem_id": "mo-423253",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255383",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:45:17.057355+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:15:41Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-473137",
+  "title": "Presentation of double categories as algebras for a monad on an inverse category and its virtualisation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/473137",
+  "module": "OMAStatements.S_mo_473137",
+  "file": "statements/mo-473137.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-473137.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is motivated by the theory of walking structures and computads. Namely see the end of the linked paragraph on computads over at nlab:\n\nFor example, if $\\mathcal{J} = \\mathcal{P}\\times \\mathcal{P}$, where $\\mathcal{P} = (1 \\rightrightarrows 0)$, then there is a monad on $Set^{\\mathcal{J}}$ whose algebras are double categories, and in this way we can obtain a notion of “double computad”.\n\nWith the silent part being that $\\mathcal{J}$ is an inverse category.\nIs there a good reference for this claim of presenting double categories?\nIs there a similar presentation of virtual double categories as algebras for some monad on $Set^{\\mathcal{X}}$ for some inverse category $\\mathcal{X}$?\n\nP.S. I would say monadic over copresheaves on an inverse category, which would be a snappier title, but I am not sure if this presentation should extend to a correspondence between double functors and algebra morphisms.",
+  "lean": "theorem main :\n    -- Part 1: Inverse categories J = P × P and X, and copresheaf isomorphisms\n    (IsInverseCat JCat ∧\n     (∃ (toG : Copresheaf JCat → DblGraph) (ofG : DblGraph → Copresheaf JCat),\n       (∀ F, ofG (toG F) = F) ∧ (∀ G, toG (ofG G) = G) ∧\n       (∀ F1 F2 : Copresheaf JCat,\n         ∃ (toH : CopresheafHom F1 F2 → DblGraphHom (toG F1) (toG F2))\n           (ofH : DblGraphHom (toG F1) (toG F2) → CopresheafHom F1 F2),\n           (∀ α, ofH (toH α) = α) ∧ (∀ β, toH (ofH β) = β))) ∧\n     IsInverseCat XCat ∧\n     (∃ (toVG : Copresheaf XCat → VDblGraph) (ofVG : VDblGraph → Copresheaf XCat),\n       (∀ F, ofVG (toVG F) = F) ∧ (∀ G, toVG (ofVG G) = G) ∧\n       (∀ F1 F2 : Copresheaf XCat,\n         ∃ (toH : CopresheafHom F1 F2 → VDblGraphHom (toVG F1) (toVG F2))\n           (ofH : VDblGraphHom (toVG F1) (toVG F2) → CopresheafHom F1 F2),\n           (∀ α, ofH (toH α) = α) ∧ (∀ β, toH (ofH β) = β)))) ∧\n    -- Part 2: Presentation of strict double categories as algebras for a monad on DblGraph ≅ Set^J\n    (∃ (M : DblMonad)\n       (toCat : DblMonadAlg M → StrictDblCat)\n       (ofCat : StrictDblCat → DblMonadAlg M),\n       (∀ A, (toCat A).graph = A.carrier) ∧\n       (∀ A, ofCat (toCat A) = A) ∧\n       (∀ D, toCat (ofCat D) = D) ∧\n       (∀ A B : DblMonadAlg M,\n         ∃ (toF : DblAlgHom A B → StrictDblFunctor (toCat A) (toCat B))\n           (ofF : StrictDblFunctor (toCat A) (toCat B) → DblAlgHom A B),\n           (∀ f, ofF (toF f) = f) ∧ (∀ F, toF (ofF F) = F))) ∧\n    -- Part 3: Presentation of virtual double categories as algebras for a monad on VDblGraph ≅ Set^X\n    (∃ (M : VDblMonad)\n       (toVCat : VDblMonadAlg M → VirtualDblCat)\n       (ofVCat : VirtualDblCat → VDblMonadAlg M),\n       (∀ A, (toVCat A).graph = A.carrier) ∧\n       (∀ A, ofVCat (toVCat A) = A) ∧\n       (∀ D, toVCat (ofVCat D) = D) ∧\n       (∀ A B : VDblMonadAlg M,\n         ∃ (toF : VDblAlgHom A B → VirtualDblFunctor (toVCat A) (toVCat B))\n           (ofF : VirtualDblFunctor (toVCat A) (toVCat B) → VDblAlgHom A B),\n           (∀ f, ofF (toF f) = f) ∧ (∀ F, toF (ofF F) = F)))",
+  "solution": {
+    "problem_id": "mo-473137",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255435",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T21:01:58.820416+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:17:02Z"
+}

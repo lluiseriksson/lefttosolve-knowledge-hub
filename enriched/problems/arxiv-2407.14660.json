@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2407.14660",
+  "title": "More on the sum-freedom of the multiplicative inverse function",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 30,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2407.14660",
+  "module": "OMAStatements.S_arxiv_2407_14660",
+  "file": "statements/arxiv-2407.14660.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2407.14660.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Some general results were given for this function (in particular, the case of affine spaces that do not contain 0 was solved positively), and the cases of $k\\in \\{3,n-3\\}$ and of $k$ not co-prime with $n$ were solved as well (negatively); but the cases of those linear subspaces of dimension $k\\in [\\![ 4;n-4]\\!]$, co-prime with $n$, were left open.\n\nIn two papers entitled ``Two generalizations of almost perfect nonlinearity\" and ``On the vector subspaces of $\\mathbb F_{2^n}$ over which the multiplicative inverse function sums to zero\", the first author has introduced and studied the notion of sum-freedom of vectorial functions, which expresses that a function sums to nonzero values over all affine subspaces of $\\Bbb F_{2^n}$ of a given dimension $k\\geq 2$, and he then focused on the $k$th order sum-freedom of the multiplicative inverse function $x\\in \\Bbb F_{2^n}\\mapsto x^{2^n-2}$. Some general results were given for this function (in particular, the case of affine spaces that do not contain 0 was solved positively), and the cases of $k\\in \\{3,n-3\\}$ and of $k$ not co-prime with $n$ were solved as well (negatively); but the cases of those linear subspaces of dimension $k\\in [\\![ 4;n-4]\\!]$, co-prime with $n$, were left open. The present paper is a continuation of the previous work. After studying, from two different angles, the …",
+  "lean": "theorem main : ∀ n k : ℕ, 4 ≤ k → k + 4 ≤ n → Nat.Coprime k n →\n    ∃ E : Submodule (ZMod 2) (GaloisField 2 n),\n      Module.finrank (ZMod 2) E = k ∧ ∑ᶠ x ∈ (E : Set (GaloisField 2 n)), x⁻¹ = 0",
+  "solution": {
+    "problem_id": "arxiv-2407.14660",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "sol62",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255371",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-11T20:45:13.012398+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:15:48Z"
+}

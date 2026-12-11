@@ -1,0 +1,37 @@
+{
+  "id": "mo-341684",
+  "title": "Noncrossing partitions in Hopf algebras/monoids via compositional inversion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/341684",
+  "module": "OMAStatements.S_mo_341684",
+  "file": "statements/mo-341684.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-341684.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Partition polynomials constructed from the face structures of the associahedra (OEIS A133437) and permutahedra (A133314) comprise the antipodes/compositional inverses in a Faa-di-Bruno-type Hopf monoid/algebra and a symmetric polynomial Hopf monoid/algebra, respectively (see Aguilar and Ardila, \"Hopf monoids and generalized permutahedra\"). Partition polynomials (A134264) constructed from the noncrossing partitions (NCPs) can also be used for compositional inversion. (All polytopes here and the NCPs are type A.)\n\nQuestion: What role does this compositional inversion via the noncrossing partitions play in any Hopf monoids/algebras?\n\n(Related discussions in \"Hopf algebras and the logarithm of the S-transform in free probability\" by Mastnak and Nica, \"Incidence Hopf algebras: Antipodes, forest formulas, and noncrossing partitions\" by Einziger, and \"Operads of (noncrossing) partitions, interacting bialgebras, and moment-cumulant relations\" by Ebrahimi-Fard, Foissy, and Patras.)\n\n(Edit Sept. 19, 2019)\n\nIt would probably suffice to unwrap this observation I found in \"Faa di Bruno Hopf Algebras\" by Figueroa, Gracia-Bondia, and Varilly:\n\nUse of partitions with special properties may lead …",
+  "lean": "theorem main :\n    (∀ (R : Type) [CommRing R] (a : ℕ → R), a 0 = 1 →\n      let A : PowerSeries R := PowerSeries.mk a\n      let G : PowerSeries R := ncSeries a\n      G = PowerSeries.X * A.subst G ∧\n      ∃ Ainv : PowerSeries R, A * Ainv = 1 ∧\n        (PowerSeries.X * Ainv).subst G = PowerSeries.X ∧\n        G.subst (PowerSeries.X * Ainv) = PowerSeries.X) ∧\n    (∀ (R : Type) [CommRing R],\n      (∀ G : PowerSeries R, G.constantCoeff = 0 → PowerSeries.coeff 1 G = 1 →\n        ∃! a : ℕ → R, a 0 = 1 ∧ ncSeries a = G) ∧\n      (∀ (a b : ℕ → R), a 0 = 1 → b 0 = 1 →\n        let A : PowerSeries R := PowerSeries.mk a\n        let B : PowerSeries R := PowerSeries.mk b\n        let c : ℕ → R := fun n => PowerSeries.coeff n (A * B)\n        c 0 = 1 ∧\n        ncSeries c = ncSeries (fun n => PowerSeries.coeff n (B * A)) ∧\n        ∀ (Ainv Binv Cinv : PowerSeries R),\n          A * Ainv = 1 → B * Binv = 1 → (A * B) * Cinv = 1 →\n          PowerSeries.X * (PowerSeries.X * Cinv) = (PowerSeries.X * Ainv) * (PowerSeries.X * Binv)) ∧\n      (ncSeries (fun n => if n = 0 then (1 : R) else 0) = PowerSeries.X) ∧\n      (∀ (a : ℕ → R), a 0 = 1 →\n        ∀ Ainv : PowerSeries R, PowerSeries.mk a * Ainv = 1 →\n          let ainv : ℕ → R := fun n => PowerSeries.coeff n Ainv\n          ainv 0 = 1 ∧\n          ncSeries (fun n => PowerSeries.coeff n (PowerSeries.mk a * PowerSeries.mk ainv)) =\n            PowerSeries.X)) ∧\n    (let G1 : PowerSeries ℤ := ncSeries (fun _ => (1 : ℤ));\n      G1 - G1 ^ 2 = PowerSeries.X ∧\n      ∀ n : ℕ, PowerSeries.coeff (n + 1) G1 =\n        (((Finset.univ : Finset (Finpartition (Finset.univ : Finset (Fin n)))).filter\n          IsNoncrossing).card : ℤ))",
+  "solution": {
+    "problem_id": "mo-341684",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255342",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:41:04.18658+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:16:46Z"
+}

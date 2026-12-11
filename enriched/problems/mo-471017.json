@@ -1,0 +1,37 @@
+{
+  "id": "mo-471017",
+  "title": "Centers and conjugacy classes of groups relative to a pair of group homomorphisms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/471017",
+  "module": "OMAStatements.S_mo_471017",
+  "file": "statements/mo-471017.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471017.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\defeq}{\\mathbin{\\overset{\\mathrm{def}}{=}}}$Given a group $G$, its center $\\mathrm{Z}(G)$ and set of conjugacy classes $\\mathrm{Cl}(G)$ are defined by\n\\begin{align*}\n\\mathrm{Z}(G) &\\defeq \\{b\\in G\\ |\\ \\text{$ab=ba$ for each $a\\in G$}\\},\\\\\n\\mathrm{Cl}(G) &\\defeq G/(a\\sim b^{-1}ab).\n\\end{align*}\nThe following generalisation of these notions has recently shown up naturally in my research: let $f,g\\colon G\\rightrightarrows H$ be group homomorphisms. Define the centre and set of conjugacy classes of $H$ relative to $(f,g)$ by\n\\begin{align*}\n\\mathrm{Z}_H(f,g) &\\defeq \\{b\\in H\\ |\\ \\text{$bf(a)=g(a)b$ for each $a\\in G$}\\},\\\\\n\\mathrm{Cl}_H(f,g) &\\defeq H/(b\\sim f(a)^{-1}bg(a)).\n\\end{align*}\nNote that taking $G=H$ and $f=g=\\mathrm{id}_{G}$ recovers the usual notions of the centre and set of conjugacy classes of $G$.\n\nQuestion. Have these notions been studied before? Do they lead to interesting applications in the same way that centres and conjugacy classes do?\n\nEdit: As LSpice mentioned in the comments, there are a couple notions that have been studied that fit as special cases of the notions in the question body:\n\n• When $f$ and $g$ are inclusions of subgroups (or group …",
+  "lean": "theorem main :\n    (∀ (G : Type*) [Group G] (b b₁ b₂ : G),\n      (relCenter (MonoidHom.id G) (MonoidHom.id G) b ↔ ∀ a : G, a * b = b * a) ∧\n      (relConj (MonoidHom.id G) (MonoidHom.id G) b₁ b₂ ↔ ∃ a : G, b₂ = a⁻¹ * b₁ * a) ∧\n      (∀ φ : G →* G, relConj (MonoidHom.id G) φ b₁ b₂ ↔ ∃ a : G, b₂ = a⁻¹ * b₁ * φ a)) ∧\n    (∀ (G H : Type*) [Group G] [Group H] (f g h : G →* H),\n      (∀ b c : H, relCenter f g b → relCenter g h c → relCenter f h (c * b)) ∧\n      (∀ b : H, relCenter f g b ↔ relCenter g f b⁻¹) ∧\n      (∀ b₁ b₂ : H, relCenter f g b₁ → relCenter f g b₂ →\n        relCenter f f (b₁⁻¹ * b₂) ∧ relCenter g g (b₁ * b₂⁻¹)) ∧\n      (relCenter f g 1 ↔ f = g)) ∧\n    (∀ (G H : Type*) [Group G] [Group H] (f g : G →* H),\n      Equivalence (relConj f g) ∧\n      (∀ b : H,\n        ((f 1)⁻¹ * b * g 1 = b) ∧\n        (∀ a₁ a₂ : G, (f a₁)⁻¹ * b * g a₁ = b → (f a₂)⁻¹ * b * g a₂ = b →\n          (f (a₁ * a₂))⁻¹ * b * g (a₁ * a₂) = b) ∧\n        (∀ a : G, (f a)⁻¹ * b * g a = b → (f a⁻¹)⁻¹ * b * g a⁻¹ = b)) ∧\n      (∀ b : H, relCenter g f b ↔ ∀ b' : H, relConj f g b b' → b' = b)) ∧\n    (∀ (G H : Type*) [Group G] [Group H] (f g : G →* H) (b₀ : H),\n      relCenter f g b₀ →\n      (∃ (Φ : RelCl f g → RelCl f f) (Ψ : RelCl f f → RelCl f g),\n        (∀ x : H, Φ (Quot.mk _ x) = Quot.mk _ (x * b₀)) ∧\n        (∀ q : RelCl f g, Ψ (Φ q) = q) ∧\n        (∀ q : RelCl f f, Φ (Ψ q) = q)) ∧\n      (∃ (Φ : RelCl f g → RelCl g g) (Ψ : RelCl g g → RelCl f g),\n        (∀ x : H, Φ (Quot.mk _ x) = Quot.mk _ (b₀ * x)) ∧\n        (∀ q : RelCl f g, Ψ (Φ q) = q) ∧\n        (∀ q : RelCl g g, Φ (Ψ q) = q))) ∧\n    (∀ (G H K G' X : Type*) [Group G] [Group H] [Group K] [Group G']\n        (f g : G →* H) (ψ : H →* K) (α : G' →* G),\n      (∀ χ : H → X,\n        (∃ χ' : RelCl f g → X, ∀ b : H, χ' (Quot.mk _ b) = χ b) ↔\n        (∀ (a : G) (b : H), χ (b * g a) = χ (f a * b))) ∧\n      (∀ b : H, relCenter f g b → relCenter (ψ.comp f) (ψ.comp g) (ψ b)) ∧\n      (∃ map : RelCl f g → RelCl (ψ.comp f) (ψ.comp g),\n        ∀ b : H, map (Quot.mk _ b) = Quot.mk _ (ψ b)) ∧\n      (∀ b : H, relCenter f g b → relCenter (f.comp α) (g.comp α) b) ∧\n      (∃ proj : RelCl (f.comp α) (g.comp α) → RelCl f g,\n        (∀ b : H, proj (Quot.mk _ b) = Quot.mk _ b) ∧ Function.Surjective proj)) ∧\n    ((∀ (M N X : Type*) [Monoid M] [Monoid N] (f g h : M →* N),\n        (∀ b c : N, relCenter f g b → relCenter g h c → relCenter f h (c * b)) ∧\n        (∀ χ : N → X,\n          (∃ χ' : MonoidRelCl f g → X, ∀ b : N, χ' (Quot.mk _ b) = χ b) ↔\n          (∀ (a : M) (b : N), χ (f a * b) = χ (b * g a)))) ∧\n     (∀ (G H : Type*) [Group G] [Group H] (f g : G →* H) (x y : H),\n        monoidRelConj f g x y ↔ relConj f g x y))",
+  "solution": {
+    "problem_id": "mo-471017",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255384",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:45:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:15:46Z"
+}

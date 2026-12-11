@@ -1,0 +1,37 @@
+{
+  "id": "mo-442960",
+  "title": "Grothendieck schemes and the Sheffer differential op calculus (Rota, Roman, et al. finite operator calculus)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/442960",
+  "module": "OMAStatements.S_mo_442960",
+  "file": "statements/mo-442960.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-442960.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In \"Left differential operators on non-commutative algebras\" on p. 4, Michiel Hazewinkel displays \"precisely the right definition of differential operator\" as\n\n$$D\\; X^n = F(\\tfrac{d}{dX})\\; X^n = (f_0 + f_1 \\tfrac{d}{dX} + f_2 \\tfrac{d^2}{dX^2} + \\dotsb + f_n \\tfrac{d^n}{dX^n})\\;(X^n).$$\n\nI'm most familiar with the cases in which $f_0=1$ and otherwise $f_n$ is independent of $x$, as occurs in the Sheffer-Appell calculus; a variation in which $F_m(\\tfrac{d}{dx})= (g(x)\\tfrac{d}{dx})^m$, as occurs in the Sheffer-binomial calculus, the diff op calculus of compositional inversion and formal group laws, and Witt algebra (see (MO-Q1, MO-Q2, MO-Q3, MP-Q4, MO-Q5, MO-6 ); and another variation in which operators are of the Rodriguez-type as in this MO-Q and this one or of the raising diff ops of general Sheffer sequences (see eqn. 9 of Wolfram MathWorld's Sheffer sequence and also eqns. 4, 5, 7, 12, and 16, all with $t$ replaced by $\\tfrac{d}{dx}$). See also this MSE-Q1 and MSE-Q2.\n\n(Update July 6, 2023: My pdf at my blog post \"The umbral compositional inverse and lowering and raising operators of a Sheffer polynomial sequence\" gives the diff ops for the substitution and ladder ops--the …",
+  "lean": "theorem main :\n    ∀ (R : Type) [CommRing R],\n      (shefferOp (1 : R⟦X⟧) = LinearMap.id ∧\n        (∀ F G : R⟦X⟧, shefferOp (F * G) = shefferOp F ∘ₗ shefferOp G) ∧\n        (∀ F : R⟦X⟧,\n          shefferOp F ∘ₗ Polynomial.derivative (R := R) =\n            Polynomial.derivative (R := R) ∘ₗ shefferOp F)) ∧\n      ((∀ F : R⟦X⟧,\n          shefferOp F ∘ₗ LinearMap.mulLeft R (Polynomial.X : R[X]) -\n            LinearMap.mulLeft R (Polynomial.X : R[X]) ∘ₗ shefferOp F =\n          shefferOp (PowerSeries.derivative R F)) ∧\n        (∀ (n : ℕ) (P : R[X]), P.natDegree ≤ n →\n          IsGrothendieckDiffOp n (shefferOp (P : R⟦X⟧)))) ∧\n      (∀ (A : R⟦X⟧), PowerSeries.constantCoeff A = 1 →\n        let Ainv : R⟦X⟧ := PowerSeries.invOfUnit A 1\n        let L : R[X] →ₗ[R] R[X] := Polynomial.derivative (R := R)\n        let R_op : R[X] →ₗ[R] R[X] :=\n          shefferOp A ∘ₗ LinearMap.mulLeft R (Polynomial.X : R[X]) ∘ₗ shefferOp Ainv\n        (∀ n : ℕ, L (shefferOp A (Polynomial.X ^ (n + 1))) =\n          ((n + 1 : ℕ) : R) • shefferOp A (Polynomial.X ^ n)) ∧\n        L (shefferOp A 1) = 0 ∧\n        (∀ n : ℕ, R_op (shefferOp A (Polynomial.X ^ n)) =\n          shefferOp A (Polynomial.X ^ (n + 1))) ∧\n        R_op = LinearMap.mulLeft R (Polynomial.X : R[X]) +\n          shefferOp (PowerSeries.derivative R A * Ainv) ∧\n        (∀ h : R⟦X⟧,\n          shefferOp h ∘ₗ R_op - R_op ∘ₗ shefferOp h =\n            shefferOp (PowerSeries.derivative R h)) ∧\n        shefferOp A ∘ₗ shefferOp Ainv = LinearMap.id ∧\n        shefferOp Ainv ∘ₗ shefferOp A = LinearMap.id)",
+  "solution": {
+    "problem_id": "mo-442960",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255390",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:45:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:15:50Z"
+}

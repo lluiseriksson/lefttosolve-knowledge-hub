@@ -1,0 +1,37 @@
+{
+  "id": "mo-314443",
+  "title": "Best constant for Hölder inequality in Lorentz spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/314443",
+  "module": "OMAStatements.S_mo_314443",
+  "file": "statements/mo-314443.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314443.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It's well known (and proved by R. O'neil) that there is a version of Hölder's inequality for Lorentz spaces, namely \n\n$$\\|fg\\|_{L^{p, q}} \\lesssim_{p_1, p_2, q_1, q_2} \\|f\\|_{L^{p_1, q_1}}\\|g\\|_{L^{p_2, q_2}}$$\n\nfor all $0 < p, q, p_1, q_1, p_2, q_2 \\leq \\infty$ such that $1/p = 1/p_1 + 1/p_2$ and $1/q = 1/q_1 + 1/q_2$. \n\nMy question is whether anything is known about the best dependence on the exponents, and in particular best dependence on $p_2$ asymptotically for $p_2$ very large?",
+  "lean": "theorem main :\n    (∀ {α : Type*} [MeasurableSpace α] (μ : Measure α)\n      (p p₁ p₂ : ℝ) (_hp : 0 < p) (_hp1 : 0 < p₁) (_hp2 : 0 < p₂)\n      (_hpeq : p⁻¹ = p₁⁻¹ + p₂⁻¹)\n      (q q₁ q₂ : ℝ≥0∞) (_hq : 0 < q) (_hq1 : 0 < q₁) (_hq2 : 0 < q₂)\n      (_hqeq : q⁻¹ = q₁⁻¹ + q₂⁻¹)\n      (f g : α → ℝ),\n      lorentzNorm μ p q (fun x => f x * g x) ≤\n        ENNReal.ofReal (lorentzHolderConst p₁ p₂) *\n          lorentzNorm μ p₁ q₁ f * lorentzNorm μ p₂ q₂ g) ∧\n    (∀ (p p₁ p₂ : ℝ), 0 < p → 0 < p₁ → 0 < p₂ → p⁻¹ = p₁⁻¹ + p₂⁻¹ →\n      ∃ f g : ℝ → ℝ,\n        lorentzNorm volume p₁ ⊤ f = 1 ∧\n        lorentzNorm volume p₂ ⊤ g = 1 ∧\n        lorentzNorm volume p ⊤ (fun x => f x * g x) =\n          ENNReal.ofReal (lorentzHolderConst p₁ p₂)) ∧\n    (∀ p₁ : ℝ, 0 < p₁ →\n      Filter.Tendsto (fun p₂ : ℝ => lorentzHolderConst p₁ p₂) Filter.atTop (nhds 1))",
+  "solution": {
+    "problem_id": "mo-314443",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255337",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T20:37:15.423746+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:16:48Z"
+}

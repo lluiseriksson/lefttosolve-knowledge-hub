@@ -1,0 +1,37 @@
+{
+  "id": "mo-373083",
+  "title": "Combinatorial meaning of Kazhdan-Lusztig-Stanley polynomial",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/373083",
+  "module": "OMAStatements.S_mo_373083",
+  "file": "statements/mo-373083.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-373083.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question is motivated by\n\n• Why do combinatorial abstractions of geometric objects behave so well?\n\n• The algebraic geometry of Kazhdan-Lusztig-Stanley polynomials\n\nKazhdan-Lusztig-Stanley polynomials (KLS) are vast generalizations of the classical Kazhdan-Lusztig polynomials, whose special values have deep meaning in representation theory [1]. They also include the matroid analogue studied in the past ten years. (Aside: they also include general zeta functions.)\n\nKLS bridge combinatorics and algebraic geometry. While the nonnegative coefficients of the KLS can be interpreted as the dimension of suitable cohomologies of certain perverse sheaves [2], it seems to be less transparent in pure combinatorial settings.\n\nI hope to understand KLS more from its combinatorial perspective, without any interference by the geometrical side. However, the definition of KLS [2] is done algebraically on the deformed dual of the underlying poset, making its meaning less transparent.\n\nQuestion\n\n• Why did combinatorialists consider KLS in their point of view?\n\n• Any baby examples of posets whose KLS shows rich combinatorial information right away?\n\nRemark: I have no background in combinatorics. …",
+  "lean": "theorem main :\n    (∀ (P : Type) [Fintype P] [PartialOrder P] [DecidableEq P]\n       [DecidableRel ((· ≤ ·) : P → P → Prop)]\n       (ρ : P → ℕ) (κ : P → P → Polynomial ℤ),\n       IsGradedRank ρ → IsPKernel ρ κ →\n       ∃! f : P → P → Polynomial ℤ, IsKLSPoly ρ κ f) ∧\n    (∀ n : ℕ,\n       IsGradedRank (Finset.card : Finset (Fin n) → ℕ) ∧\n       IsPKernel (Finset.card : Finset (Fin n) → ℕ)\n         (eulerKernel (Finset.card : Finset (Fin n) → ℕ)) ∧\n       IsKLSPoly (Finset.card : Finset (Fin n) → ℕ)\n         (eulerKernel (Finset.card : Finset (Fin n) → ℕ))\n         (fun s t => if s ≤ t then 1 else 0)) ∧\n    (∀ m : ℕ, 3 ≤ m →\n       IsGradedRank (@polyRank m) ∧\n       IsPKernel (@polyRank m) (eulerKernel (@polyRank m)) ∧\n       ∀ f : PolygonFace m → PolygonFace m → Polynomial ℤ,\n         IsKLSPoly (@polyRank m) (eulerKernel (@polyRank m)) f →\n         f .bot .top = 1 + C ((m : ℤ) - 3) * X) ∧\n    (∀ m : ℕ, 3 ≤ m →\n       IsGradedRank (@u3Rank m) ∧\n       IsPKernel (@u3Rank m) (charKernelU3 m) ∧\n       ∀ f : UniformMatroid3 m → UniformMatroid3 m → Polynomial ℤ,\n         IsKLSPoly (@u3Rank m) (charKernelU3 m) f →\n         f .bot .top = 1 + C (((m * (m - 3)) / 2 : ℕ) : ℤ) * X)",
+  "solution": {
+    "problem_id": "mo-373083",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255346",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T20:41:03.858958+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:16:01Z"
+}

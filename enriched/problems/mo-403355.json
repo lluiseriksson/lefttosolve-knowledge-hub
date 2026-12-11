@@ -1,0 +1,37 @@
+{
+  "id": "mo-403355",
+  "title": "Generalising supercommutativity as a grading by the $1$-truncated sphere spectrum",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/403355",
+  "module": "OMAStatements.S_mo_403355",
+  "file": "statements/mo-403355.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403355.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A discussion that has been going recently is that supersymmetry corresponds to grading over the sphere spectrum, coming from an insight due to Kapranov.\n\nTo formalise such a statement, one needs a generalised notion of grading allowing the sphere spectrum as a possible candidate. Section 2 of Bunke–Nikolaus's Twisted differential cohomology provides such a definition: given a monoidal $\\infty$-category $\\mathcal{C}$, we define a $\\mathcal{C}$-graded(-commutative) $\\mathbb{E}_k$-ring to be a lax (symmetric) $\\mathbb{E}_k$-monoidal functor $(\\mathcal{C},\\otimes_{\\mathcal{C}},\\mathbf{1}_{\\mathcal{C}})\\to(\\mathsf{Sp},\\otimes_{\\mathbb{S}},\\mathbb{S})$.\n\nFor $\\mathcal{C}$ an ordinary category, we replace $(\\mathsf{Sp},\\otimes_{\\mathbb{S}},\\mathbb{S})$ by $(\\mathrm{N}_{\\bullet}(\\mathsf{Ab}),\\otimes_{\\mathbb{Z}},\\mathbb{Z})$. Now, we have a bijection between the following data:\n\n• Lax (symmetric) $\\mathbb{E}_k$-monoidal functors $(\\mathcal{C},\\otimes_{\\mathcal{C}},\\mathbf{1}_{\\mathcal{C}})\\to((\\mathrm{N}_{\\bullet}(\\mathsf{Ab}),\\otimes_{\\mathbb{Z}},\\mathbb{Z})$;\n\n• Lax (symmetric) $\\mathbb{E}_k$-monoidal functors …",
+  "lean": "theorem main :\n    (∀ (R : Tau1SLaxSymMonFunctor),\n      let ε := (R.sigma 0).toFun R.toRing.one\n      castPart R.toRing (Int.add_zero 0) (R.toRing.mul ε ε) = R.toRing.one ∧\n      (∀ (k : Int) (a : (R.toRing.part k).Carrier),\n        (R.sigma k).toFun a = castPart R.toRing (Int.zero_add k) (R.toRing.mul ε a) ∧\n        castPart R.toRing (Int.zero_add k) (R.toRing.mul ε a) =\n          castPart R.toRing (Int.add_zero k) (R.toRing.mul a ε)) ∧\n      (∀ {k l : Int} (a : (R.toRing.part k).Carrier) (b : (R.toRing.part l).Carrier),\n        castPart R.toRing (Int.add_comm l k) (R.toRing.mul b a) =\n          if oddProd k l then\n            castPart R.toRing (Int.zero_add (k + l)) (R.toRing.mul ε (R.toRing.mul a b))\n          else R.toRing.mul a b)) ∧\n    (∀ (R : Tau1SLaxSymMonFunctor), HasHalf R.toRing →\n      ∃ (Rplus Rminus : ZGradedRing),\n        IsGradedComm Rplus ∧ IsSuperComm Rminus ∧\n        Nonempty (GradedRingIso R.toRing (gradedRingProd Rplus Rminus))) ∧\n    (∃ (R : Tau1SLaxSymMonFunctor),\n      ¬ IsGradedComm R.toRing ∧\n      ¬ IsSuperComm R.toRing ∧\n      ∀ (A B : ZGradedRing), IsGradedComm A → IsSuperComm B →\n        IsEmpty (GradedRingIso R.toRing (gradedRingProd A B)))",
+  "solution": {
+    "problem_id": "mo-403355",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255357",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:45:11.303772+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:16:30Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-406471",
+  "title": "Local dimension of measures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/406471",
+  "module": "OMAStatements.S_mo_406471",
+  "file": "statements/mo-406471.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-406471.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a Borel prob measure $\\mu$ in $\\mathbb{R}^n$, define the local dimension of $\\mu$ at $x$ by\n$$\n{\\rm dim}_*(\\mu, x)=\\liminf_{r\\to 0} \\frac{\\log \\mu(B(x,r))}{\\log r}, {\\rm dim}^*(\\mu, x)=\\limsup_{r\\to 0} \\frac{\\log \\mu(B(x,r))}{\\log r}.\n$$\nThen define\n$$\n\\dim_*(\\mu)={\\rm ess} \\inf {\\rm dim}_*(\\mu, x), \\dim^*(\\mu)={\\rm ess} \\sup {\\rm dim}_*(\\mu, x),\n$$\nand\n$$\n{\\rm Dim}_*(\\mu)={\\rm ess} \\inf {\\rm dim}^*(\\mu, x), {\\rm Dim}^*(\\mu)={\\rm ess} \\sup {\\rm dim}^*(\\mu, x).\n$$\n\nIt is well-known in fractal geometry that\n$$\n\\dim_*(\\mu)=\\inf (\\dim_H(E): \\mu(E)>0), \\dim^*(\\mu)=\\inf (\\dim_H(E): \\mu(E)=1),\n$$\nand\n$$\n{\\rm Dim}_*(\\mu)=\\inf (\\dim_P(E): \\mu(E)>0), {\\rm Dim}^*(\\mu)=\\inf (\\dim_P(E): \\mu(E)=1),\n$$\nwhere $\\dim_H$ is Hausdorff dimension and $\\dim_P$ is Packing dimension.\n\nI am trying to prove this, but I didn't find the detailed proof. If one could provide a detailed proof or a reference, I would be appreciated.\n\nThanks.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin n))) [IsProbabilityMeasure μ],\n      essInf (lowerLocalDimension μ) μ =\n        ⨅ (E : Set (EuclideanSpace ℝ (Fin n))) (_ : 0 < μ E), dimH E",
+  "solution": {
+    "problem_id": "mo-406471",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44605#proofs/mo-406471.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:44:36.826747+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:16:40Z"
+}

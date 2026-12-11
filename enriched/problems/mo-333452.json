@@ -1,0 +1,37 @@
+{
+  "id": "mo-333452",
+  "title": "Elements of vector-valued $L^1$-spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/333452",
+  "module": "OMAStatements.S_mo_333452",
+  "file": "statements/mo-333452.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-333452.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $E$ be a complete locally convex space and let $(X, \\Sigma, \\mu)$ be a measure space where $\\mu$ is a Radon measure. Then the space $L^{1}(X,E)$ is defined as a the completion of the space $S(X,E)$ of simple functions with respect to the topology defined by the seminorms\n$$ f \\mapsto \\int_{X} p(f(x))\\,\\mathrm{d}\\mu(x)$$\nwhere $p$ ranges over a family of seminorms defining the topology of $E$. \n\nUnder which assumptions (more general than Fréchet spaces) is it known wheter the elements of this completion can be regarded as functions $X\\to E$?\n\nEdit:\nOne motivation for this question is that in the second volume of Köthe's \"Topological vector spaces\" he writes\n\n For arbitrary locally convex $F$ the situation is more complex. There are cases in which not all elements of $L^{1}_{X,\\mu}\\{F\\}$, $F$ complete, are representable as classes of $F$-valued functions.\n\nI am particularly interested in the question of whether these problems can already arise in locally convex Suslin spaces, where most of the problems in the context of vector-valued integration do not appear.\n\nEdit 2: The precise definition of $L_{X,\\mu}^{1}\\{F\\}$ (as used by Köthe) is the following: Denote by $S(F)$ the space …",
+  "lean": "theorem main :\n    -- Part 1: Fréchet spaces (countable seminorm family) — existence via a.e. subsequence + a.e. uniqueness\n    (∀ {X : Type} [MeasurableSpace X] (μ : Measure X)\n      {E : Type} [AddCommGroup E] [Module ℝ E] [UniformSpace E] [IsUniformAddGroup E] [CompleteSpace E]\n      (p : SeminormFamily ℝ E ℕ), WithSeminorms p →\n      ∀ (s : ℕ → SimpleFunc X E), IsL1CauchySeq μ p s →\n        (∃ (f : X → E) (φ : ℕ → ℕ),\n          StrictMono φ ∧\n          (∀ᵐ x ∂μ, Tendsto (fun k => s (φ k) x) atTop (nhds (f x))) ∧\n          RepresentsSeq μ p s f) ∧\n        (T2Space E → ∀ f₁ f₂ : X → E,\n          RepresentsSeq μ p s f₁ → RepresentsSeq μ p s f₂ → f₁ =ᵐ[μ] f₂)) ∧\n    -- Part 2: Arbitrary complete LCS on discrete counting measure (ℕ, Measure.count)\n    (∀ {E : Type} [AddCommGroup E] [Module ℝ E] [UniformSpace E] [IsUniformAddGroup E] [CompleteSpace E]\n      {ι : Type} (p : SeminormFamily ℝ E ι), WithSeminorms p →\n      ∀ {α : Type} [Preorder α] [IsDirected α (· ≤ ·)] [Nonempty α]\n        (s : α → SimpleFunc ℕ E), IsL1CauchyNet Measure.count p s →\n        ∃ f : ℕ → E,\n          (∀ k : ℕ, Tendsto (fun a => s a k) atTop (nhds (f k))) ∧\n          RepresentsNet Measure.count p s f ∧\n          (T2Space E → ∀ g : ℕ → E, RepresentsNet Measure.count p s g → g = f)) ∧\n    -- Part 3: Beyond Fréchet — Fréchet-step factorization (covering strict LF-spaces)\n    (∀ {X : Type} [MeasurableSpace X] (μ : Measure X)\n      {E : Type} [AddCommGroup E] [Module ℝ E] [UniformSpace E] [IsUniformAddGroup E]\n      {ι : Type} (p : SeminormFamily ℝ E ι), WithSeminorms p →\n      ∀ (F : Submodule ℝ E) [CompleteSpace F]\n        (q : SeminormFamily ℝ F ℕ), WithSeminorms q →\n        ∀ (sF : ℕ → SimpleFunc X F), IsL1CauchySeq μ q sF →\n          ∃ f : X → E, (∀ x, f x ∈ F) ∧\n            RepresentsSeq μ p (fun m => (sF m).map (Subtype.val : F → E)) f) ∧\n    -- Part 4: Obstruction in non-metrizable complete Hausdorff LCS (ℝ → ℝ) on ([0, 1], Lebesgue)\n    (WithSeminorms coordSeminorm ∧\n      (∃ f₁ f₂ : ℝ → (ℝ → ℝ),\n        (∀ t : ℝ, Integrable (fun x => coordSeminorm t (f₁ x - f₂ x)) muUnit ∧\n          l1Seminorm muUnit (coordSeminorm t) (fun x => f₁ x - f₂ x) = 0) ∧\n        (∀ x ∈ Set.Icc (0 : ℝ) 1, f₁ x ≠ f₂ x)) ∧\n      (IsL1CauchyNet muUnit coordSeminorm stepNet ∧\n        ∀ f : ℝ → (ℝ → ℝ), RepresentsNet muUnit coordSeminorm stepNet f →\n          ∀ K : Set ℝ, K ⊆ Set.Icc (0 : ℝ) 1 → MeasurableSet K → 0 < muUnit K →\n            ¬ ContinuousOn f K))",
+  "solution": {
+    "problem_id": "mo-333452",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255331",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:37:12.345047+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:16:51Z"
+}

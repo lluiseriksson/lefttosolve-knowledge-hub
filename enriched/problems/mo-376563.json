@@ -1,0 +1,36 @@
+{
+  "id": "mo-376563",
+  "title": "Spin networks as functionals on the moduli space of connections modulo gauge transformations on a graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/376563",
+  "module": "OMAStatements.S_mo_376563",
+  "file": "statements/mo-376563.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-376563.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have just read a big part of John Baez's nice article Spin network states in Gauge theory. The definitions are quite clear in that article. However, there is a part which is not explained explicitly there, in my humble opinion. Let us say you have a spin network corresponding to a compact connected Lie group $G$ (the gauge group), which is a finite oriented graph with each edge labeling an irreducible representation of $G$ and each vertex $v$ labeling an intertwining operator (for the action of $G$) from the tensor product of the (irreducible) representations labeled by the set of all incoming edges at $v$ to the tensor product of the reps labeled by the set of all outgoing edges at $v$.\n\nWhat I would like to understand though, is how to regard a spin network as an element of $\\mathrm{L}^2(\\mathcal{A}/\\mathcal{G})$, where $\\mathcal{A}$ denotes the space of connections on the graph (here regarded as parallel transport maps associated to each edge, please see the article for more detail) and $\\mathcal{G}$ is the group of gauge transformations which acts on $\\mathcal{A}$.\n\nGiven a spin network and a \"connection\" $A$ on the graph, how do we \"evaluate\" the spin network on the …",
+  "lean": "theorem main :\n    (∀ (V E : Type) [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]\n        (Γ : OrientedGraph V E) (G : Type) [Group G] (R : Type) [CommRing R]\n        (d : E → ℕ) (sn : SpinNetwork Γ G R d),\n      (∀ (g : GaugeTrans V G) (A : Connection E G),\n        spinNetworkEval sn (gaugeAct Γ g A) = spinNetworkEval sn A) ∧\n      (∃ f : ModuliSpace Γ G → R, ∀ A : Connection E G,\n        f (Quot.mk _ A) = spinNetworkEval sn A) ∧\n      (∀ A : Connection E G,\n        spinNetworkEval sn A = Matrix.trace (intertwinerMatrix sn * transportMatrix sn A)) ∧\n      (∀ (P Q : ∀ e : E, Matrix (Fin (d e)) (Fin (d e)) R),\n        (∀ e, P e * Q e = 1) → (∀ e, Q e * P e = 1) →\n        (∃ sn' : SpinNetwork Γ G R d, IsBasisConjugate sn sn' P Q) ∧\n        (∀ sn' : SpinNetwork Γ G R d, IsBasisConjugate sn sn' P Q →\n          ∀ A : Connection E G, spinNetworkEval sn' A = spinNetworkEval sn A))) ∧\n    (∀ (G : Type) [Group G] (R : Type) [CommRing R] (n : ℕ)\n        (ρ : G →* Matrix (Fin n) (Fin n) R),\n      ∃ sn : SpinNetwork loopGraph G R (fun _ => n),\n        (∀ g, sn.rep () g = ρ g) ∧\n        (∀ α β, sn.intertwiner () α β = if α ⟨(), rfl⟩ = β ⟨(), rfl⟩ then 1 else 0) ∧\n        (∀ A : Connection Unit G, spinNetworkEval sn A = Matrix.trace (ρ (A ()))))",
+  "solution": {
+    "problem_id": "mo-376563",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255329",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T20:37:11.902803+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:15:36Z"
+}

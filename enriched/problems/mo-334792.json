@@ -1,0 +1,36 @@
+{
+  "id": "mo-334792",
+  "title": "Drinfeld Polynomial for Yangian $Y(\\mathfrak{sl}_2)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/334792",
+  "module": "OMAStatements.S_mo_334792",
+  "file": "statements/mo-334792.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334792.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for a direct proof that a highest weight representation of $Y(\\mathfrak{sl}_2)$ is finite-dimensional if its highest weight is determined by a Drinfeld polynomial.\n\nThe results was figured out in Tarasov's paper in 1984 and also was claimed in Drinfeld's paper in 1988.I found a proof of the similar result for the quantum affine algebra $U_q(\\widehat{\\mathfrak{sl}}_2)$ in the parper by Chari and Pressley in 1991 [Quantum Affine Algebras, Comm. Math. Phys. 142]. My question is: Is it possible to formulate a proof similar to Chari and Pressley for Yangian $Y(\\mathfrak{sl}_2)$. \n\nI understand that there is detailed proof in Molev's book. But that proof used the fact that a finite irreducible highest weight representation is a tensor product of evaluation representations. I wish to find a proof based on a direct calculation.\n\nAny comments and suggestions are appreciated.",
+  "lean": "theorem main :\n    ∀ (k : Type) [Field k], (∀ n : Nat, n ≠ 0 → (n : k) ≠ 0) →\n      -- 1. Coproduct closure on tensor products of finite-dimensional representations\n      (∀ (n1 n2 : Nat)\n        (ρ1 : YangianRep k (finVecSpace k n1))\n        (ρ2 : YangianRep k (finVecSpace k n2)),\n        ∃ ρ12 : YangianRep k (tensorVecSpace k n1 n2),\n          ∀ (i j : Fin 2) (r : Nat) (v1 : Fin n1 → k) (v2 : Fin n2 → k)\n            (p1 : Fin n1) (p2 : Fin n2),\n            (ρ12.t i j r).toFun (fun x y => v1 x * v2 y) p1 p2 =\n            finSum 2 (fun a =>\n              finSum (r + 1) (fun q =>\n                (ρ1.t i a q.val).toFun v1 p1 *\n                (ρ2.t a j (r - q.val)).toFun v2 p2))) ∧\n      -- 2. Existence of 2^N-dimensional evaluation tensor product with split Drinfeld polynomial\n      (∀ (N : Nat) (a : Fin N → k),\n        ∃ (ρW : YangianRep k (finVecSpace k (2 ^ N))) (d : Nat → k)\n          (vPlus : (finVecSpace k (2 ^ N)).Carrier),\n          IsHighestWeightVec ρW d vPlus ∧\n          IsDrinfeldPoly N (splitPoly N a) d) ∧\n      -- 3. Direct singular-vector calculation (Chari-Pressley / Drinfeld)\n      (∀ (V : VecSpace k) (ρ : YangianRep k V) (d : Nat → k) (v0 : V.Carrier)\n        (N : Nat) (p : List k),\n        IsHighestWeightVec ρ d v0 →\n        IsDrinfeldPoly N p d →\n        d 1 = (N : k) ∧\n        ∀ (s r : Nat),\n          (ρ.t 1 0 (r + 1)).toFun\n            (vecFinSum V (N + 1) (fun j =>\n              V.smul (p.getD j.val 0) ((ρ.t 0 1 (s + j.val + 1)).toFun v0))) =\n          V.zero) ∧\n      -- 4. Finite-dimensionality of irreducible highest-weight representations\n      (∀ (V : VecSpace k) (ρ : YangianRep k V) (d : Nat → k) (v0 : V.Carrier)\n        (N : Nat) (a : Fin N → k),\n        IsIrredHighestWeight ρ d v0 →\n        IsDrinfeldPoly N (splitPoly N a) d →\n        HasDimLe V (2 ^ N))",
+  "solution": {
+    "problem_id": "mo-334792",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255336",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:37:14.203717+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:16:06Z"
+}

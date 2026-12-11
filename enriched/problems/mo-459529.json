@@ -1,0 +1,37 @@
+{
+  "id": "mo-459529",
+  "title": "Homotopy theory of differential objects",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/459529",
+  "module": "OMAStatements.S_mo_459529",
+  "file": "statements/mo-459529.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459529.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Kashiwara and Schapira's wonderful book Categories and Sheaves, they define a category with translation to be a category $\\mathsf{C}$ equipped with an auto-equivalence $S: \\mathsf{C} \\to \\mathsf{C}$ called shift or translation. A differential object is then a coalgebra for the shift endofunctor (i.e. an arrow $d: A \\to SA$). Differential morphisms are defined in the obvious way as coalgebra morphisms. Assuming the category $\\mathsf{C}$ is enriched in Abelian groups, then the shift extends to the category of differential objects by flipping the sign on the differential.\n\nFor example, give any category $\\mathsf{A}$ we could construct the category of $\\mathbb{Z}$-graded objects $\\mathsf{A}^\\mathbb{Z}$, and then we have two obvious choices of shift: either [+1] or [-1]. The former choice results in differentials that increase degree, and the latter decrease degree.\n\nNow, assuming the category is additive, Kashiwara and Schapira define homotopies between differential morphisms in the obvious way: a homotopy $\\eta: f \\Rightarrow g$ between a parallel pair of differential morphisms $f,g: A \\to B$ is a map (not in general differential) $\\eta: A \\to S^{-1}B$ such that the obvious …",
+  "lean": "theorem main :\n    -- (1a) Curvature obstruction for homotopy-generated maps\n    (∀ (C : AddTransCat) (A B : DiffObj C) (η : C.Hom A.obj (C.SInv B.obj)),\n      C.sub (C.comp B.d (coboundary η)) (C.comp (C.SMap (coboundary η)) A.d) =\n        C.sub (C.comp (C.comp B.d (C.comp (C.unitInv B.obj) (C.SInvMap B.d))) η)\n              (C.comp (C.SMap (C.counit B.obj)) (C.comp (C.SMap (C.SMap η)) (curvHom A)))) ∧\n    -- (1b) Homotopy is a congruence on Diff(C) (equivalence relation + additive + shift + two-sided ideal)\n    (∀ (C : AddTransCat),\n      (∀ (A B : DiffObj C) (f : DiffHom A B), Homotopic f f) ∧\n      (∀ (A B : DiffObj C) (f g : DiffHom A B), Homotopic f g → Homotopic g f) ∧\n      (∀ (A B : DiffObj C) (f g h : DiffHom A B), Homotopic f g → Homotopic g h → Homotopic f h) ∧\n      (∀ (A B : DiffObj C) (f₁ f₂ g₁ g₂ : DiffHom A B),\n        Homotopic f₁ g₁ → Homotopic f₂ g₂ → Homotopic (DiffHom.add f₁ f₂) (DiffHom.add g₁ g₂)) ∧\n      (∀ (A B : DiffObj C) (f g : DiffHom A B),\n        Homotopic f g → Homotopic (shiftHom f) (shiftHom g)) ∧\n      (∀ (A B D : DiffObj C) (f g : DiffHom A B) (u : DiffHom B D),\n        Homotopic f g → Homotopic (DiffHom.comp u f) (DiffHom.comp u g)) ∧\n      (∀ (A B D : DiffObj C) (v : DiffHom D A) (f g : DiffHom A B),\n        Homotopic f g → Homotopic (DiffHom.comp f v) (DiffHom.comp g v))) ∧\n    -- (2a) TR1: exactness of cone composition and contractibility of Cone(id)\n    (∀ (C : AddTransCat) (A B : DiffObj C) (f : DiffHom A B),\n      Homotopic (DiffHom.comp (coneInr f) f) (DiffHom.zero A (coneObj f)) ∧\n      (DiffHom.comp (coneFst f) (coneInr f)).hom = C.zero B.obj (C.S A.obj) ∧\n      Homotopic (DiffHom.id (coneObj (DiffHom.id A))) (DiffHom.zero _ _)) ∧\n    -- (2b) TR2 (Rotation): Cone(coneInr f) ≃ T(A) compatibly with the rotated triangle\n    (∀ (C : AddTransCat) (A B : DiffObj C) (f : DiffHom A B),\n      ∃ (p : DiffHom (coneObj (coneInr f)) (shiftObj A))\n        (s : DiffHom (shiftObj A) (coneObj (coneInr f))),\n        DiffHom.comp p s = DiffHom.id (shiftObj A) ∧\n        Homotopic (DiffHom.comp s p) (DiffHom.id (coneObj (coneInr f))) ∧\n        DiffHom.comp p (coneInr (coneInr f)) = coneFst f ∧\n        DiffHom.comp (coneFst (coneInr f)) s = DiffHom.neg (shiftHom f)) ∧\n    -- (2c) TR3 (Morphism of triangles): homotopy-commutative square lifts to Cone(f) → Cone(f')\n    (∀ (C : AddTransCat) (A B A' B' : DiffObj C)\n      (f : DiffHom A B) (f' : DiffHom A' B') (u : DiffHom A A') (v : DiffHom B B'),\n      Homotopic (DiffHom.comp v f) (DiffHom.comp f' u) →\n      ∃ w : DiffHom (coneObj f) (coneObj f'),\n        DiffHom.comp w (coneInr f) = DiffHom.comp (coneInr f') v ∧\n        DiffHom.comp (coneFst f') w = DiffHom.comp (shiftHom u) (coneFst f)) ∧\n    -- (2d) TR4 (Octahedral axiom): Cone(f) → Cone(g ∘ f) → Cone(g) → T(Cone(f)) is a cone triangle\n    (∀ (C : AddTransCat) (A B D : DiffObj C) (f : DiffHom A B) (g : DiffHom B D),\n      ∃ (α : DiffHom (coneObj f) (coneObj (DiffHom.comp g f)))\n        (β : DiffHom (coneObj (DiffHom.comp ",
+  "solution": {
+    "problem_id": "mo-459529",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255437",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T21:01:58.180662+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:17:04Z"
+}

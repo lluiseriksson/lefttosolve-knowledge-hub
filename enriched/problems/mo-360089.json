@@ -1,0 +1,36 @@
+{
+  "id": "mo-360089",
+  "title": "Cutting up the Bring surface into six pairs of pants",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 36,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/360089",
+  "module": "OMAStatements.S_mo_360089",
+  "file": "statements/mo-360089.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360089.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Bring sextic, with 120 automorphisms, is the numerically most symmetric compact Riemann surface of genus 4. To cut it up into six pairs of pants, we need to cut along nine disjoint geodesic loops. How short can those loops be, and how symmetric can we make the decomposition?\n\nI am studying the Bring sextic, by the way, because one can elegantly map all of the possible shapes of equilateral pentagons in the Euclidean plane to the points of the Bring sextic. (Calling it \"the Bring sextic\", by analogy with \"the Klein quartic\", obviates the clumsy need to choose between \"the Bring surface\" over $\\mathbb{R}$ and \"the Bring curve\" over $\\mathbb{C}$.) \n\nFor comparison, the Bolza quintic is the numerically most symmetric compact Riemann surface back in genus 2, with 48 automorphisms. The systole of the Bolza quintic is $2\\operatorname{arccosh}(1+\\sqrt{2})\\approx 3.057$, and there are $12$ systolic loops (that is, loops of that length). There are triples of systolic loops that are disjoint, and such a triple cuts up the Bolza quintic into two isometric pairs of pants. In that decomposition, the three cuffs of one pair of pants are sewn to the three cuffs of the other, and all three …",
+  "lean": "theorem main :\n    ((∀ g : ℕ, 2 ≤ g → 3 * (2 * g - 2) = 2 * (3 * g - 3)) ∧\n      (3 ∣ 48) ∧ (6 ∣ 168) ∧ ¬ (9 ∣ 120) ∧ ¬ (9 ∣ 240)) ∧\n    (0 < bolzaSystole ∧\n      bolzaSystole < bringLen1 ∧\n      bringLen1 < bringLen2 ∧\n      bringLen2 < bringLen3 ∧\n      hypCosh (bolzaSystole / 2) = 1 + Real.sqrt 2 ∧\n      hypCosh (bringLen1 / 2) = (9 + 5 * Real.sqrt 5) / 4 ∧\n      hypCosh (bringLen2 / 2) = (11 + 5 * Real.sqrt 5) / 4 ∧\n      hypCosh (bringLen3 / 2) = (26 + 10 * Real.sqrt 5) / 4 ∧\n      6 * bringLen1 + 3 * bringLen2 < 6 * bringLen2 + 3 * bringLen3) ∧\n    (∀ a b : ℝ, 0 < a → 0 < b →\n      1 < pantsSeamCosh a a b ∧\n      1 < pantsSeamCosh a b a ∧\n      pantsSeamCosh a b a = pantsSeamCosh b a a) ∧\n    (∀ σ : Fin 3 → Bool,\n      (∀ u : PantsV, ¬ pantsAdj σ u u) ∧\n      (∀ u v : PantsV, pantsAdj σ u v → pantsAdj σ v u) ∧\n      (∀ u : PantsV, ∃ v₁ v₂ v₃ : PantsV,\n        v₁ ≠ v₂ ∧ v₁ ≠ v₃ ∧ v₂ ≠ v₃ ∧\n        rungAdj u v₁ ∧ cycleAdj σ u v₂ ∧ cycleAdj σ u v₃ ∧\n        ∀ w : PantsV, pantsAdj σ u w → w = v₁ ∨ w = v₂ ∨ w = v₃) ∧\n      (twistParity σ = true →\n        IsBipartite σ ∧ ¬ HasTriangle σ ∧ ∃ f, IsPantsIso σ sigmaK33 f) ∧\n      (twistParity σ = false →\n        ¬ IsBipartite σ ∧ HasTriangle σ ∧ ∃ f, IsPantsIso σ sigmaPrism f)) ∧\n    ((∃ act : D6 → PantsV → PantsV,\n        (∀ g : D6, IsPantsIso sigmaK33 sigmaK33 (act g)) ∧\n        (∀ g₁ g₂ : D6, (∀ v : PantsV, act g₁ v = act g₂ v) → g₁ = g₂) ∧\n        (∀ u v : PantsV, ∃ g : D6, act g u = v) ∧\n        (∀ u₁ v₁ u₂ v₂ : PantsV, rungAdj u₁ v₁ → rungAdj u₂ v₂ →\n          ∃ g : D6, (act g u₁ = u₂ ∧ act g v₁ = v₂) ∨ (act g u₁ = v₂ ∧ act g v₁ = u₂)) ∧\n        (∀ u₁ v₁ u₂ v₂ : PantsV, cycleAdj sigmaK33 u₁ v₁ → cycleAdj sigmaK33 u₂ v₂ →\n          ∃ g : D6, (act g u₁ = u₂ ∧ act g v₁ = v₂) ∨ (act g u₁ = v₂ ∧ act g v₁ = u₂))) ∧\n     (∃ act : D6 → PantsV → PantsV,\n        (∀ g : D6, IsPantsIso sigmaPrism sigmaPrism (act g)) ∧\n        (∀ g₁ g₂ : D6, (∀ v : PantsV, act g₁ v = act g₂ v) → g₁ = g₂) ∧\n        (∀ u v : PantsV, ∃ g : D6, act g u = v) ∧\n        (∀ u₁ v₁ u₂ v₂ : PantsV, rungAdj u₁ v₁ → rungAdj u₂ v₂ →\n          ∃ g : D6, (act g u₁ = u₂ ∧ act g v₁ = v₂) ∨ (act g u₁ = v₂ ∧ act g v₁ = u₂)) ∧\n        (∀ u₁ v₁ u₂ v₂ : PantsV, cycleAdj sigmaPrism u₁ v₁ → cycleAdj sigmaPrism u₂ v₂ →\n          ∃ g : D6, (act g u₁ = u₂ ∧ act g v₁ = v₂) ∨ (act g u₁ = v₂ ∧ act g v₁ = u₂))))",
+  "solution": {
+    "problem_id": "mo-360089",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255327",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-11T20:37:11.409961+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:16:54Z"
+}

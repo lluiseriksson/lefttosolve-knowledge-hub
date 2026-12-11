@@ -1,0 +1,36 @@
+{
+  "id": "mo-457970",
+  "title": "Calculate the Riemannian Hessian of Karcher mean problem on positive definite matrices",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/457970",
+  "module": "OMAStatements.S_mo_457970",
+  "file": "statements/mo-457970.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-457970.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a collection of positive definite matrices $\\{A_1,...,A_n\\}\\in\\mathbb{S}_{++}^d$, the Karcher mean of these matrices is given by (see (5.4) in [1]):\n$$\n\\min_{X\\in\\mathbb{S}_{++}^d} f(X):=\\frac{1}{n}\\sum_{i=1}^{n}\\|\\ln(X^{-1/2}A_i X^{-1/2})\\|_F^2\n$$\nwhere $f$ is simply the sum of squared geodesic distances of $X$ to all the $A_i$s.\n\nThe Riemannian gradient of $f$ is given as (5.5) in [1]:\n$$\n\\mathrm{grad} f(X) = \\frac{1}{n}\\sum_{i=1}^{n} X^{1/2}\\ln(X^{1/2}A_i^{-1}X^{1/2})X^{1/2}\n$$\n\nMy question is how to calculate the Riemannian Hessian (or Hessian-vector product) of this function $f$, if it enjoys closed form?\n\n(A more generic question is that can the Riemannian Hessian of squared geodesic distance be expressed in closed form by operators on Riemannian manifolds, such as exponential and logarithm mappings?)\n\nAny comment or reference are appreciated!\n\nReferences:\n[1] O. P. Ferreira, M. S. Louzeiro, and L.F. Prudente. \"Gradient method for optimization on Riemannian manifolds with lower bounded curvature.\" SIAM Journal on Optimization 29.4 (2019): 2517-2541.",
+  "lean": "theorem main :\n    -- (1) Exact Jacobi-field ODE derivation of the Hessian kernel ψ(ω) = ω coth(ω).\n    (∀ ω v : ℝ,\n      jacobiMode ω v 0 = 0 ∧\n      jacobiMode ω v 1 = v ∧\n      (∀ t : ℝ,\n        HasDerivAt (jacobiMode ω v) (jacobiModeDeriv ω v t) t ∧\n        HasDerivAt (jacobiModeDeriv ω v) (ω ^ 2 * jacobiMode ω v t) t) ∧\n      jacobiModeDeriv ω v 1 = hessKernel ω * v) ∧\n    -- (2) Exact evenness, strict lower bound (strong convexity), and linear upper bound on ψ.\n    (∀ u : ℝ,\n      hessKernel (-u) = hessKernel u ∧\n      1 ≤ hessKernel u ∧\n      (hessKernel u = 1 ↔ u = 0) ∧\n      hessKernel u ≤ 1 + |u|) ∧\n    -- (3) Two-sided Riemannian Hessian bounds for the Karcher objective and flat commuting case.\n    (∀ (n d : Nat), 0 < n →\n      ∀ (lam : Fin n → Fin d → ℝ) (V : Fin n → Fin d → Fin d → ℝ) (normSq Dmax : ℝ),\n        (∀ i : Fin n, ∑ j : Fin d, ∑ k : Fin d, (V i j k) ^ 2 = normSq) →\n        (∀ i j k, |lam i j - lam i k| / 2 ≤ Dmax) →\n        0 ≤ Dmax →\n        2 * normSq ≤ karcherHessQuad lam V ∧\n        karcherHessQuad lam V ≤ 2 * (1 + Dmax) * normSq ∧\n        ((∀ i j k, lam i j = lam i k) → karcherHessQuad lam V = 2 * normSq)) ∧\n    -- (4) Exact 1D (d = 1) geodesic first/second derivatives and unique geometric-mean minimizer.\n    (∀ (n : Nat), 0 < n →\n      ∀ (A : Fin n → ℝ), (∀ i, 0 < A i) →\n        ∀ (x v : ℝ), 0 < x →\n          HasDerivAt (fun t : ℝ => karcher1D A (x * Real.exp (t * (v / x))))\n            ((2 / (n : ℝ)) * (∑ i : Fin n, Real.log (x / A i)) * (v / x)) 0 ∧\n          HasDerivAt (fun t : ℝ =>\n              (2 / (n : ℝ)) * (∑ i : Fin n, Real.log (x * Real.exp (t * (v / x)) / A i)) * (v / x))\n            (2 * (v / x) ^ 2) 0 ∧\n          ((∑ i : Fin n, Real.log (x / A i) = 0) ↔\n            x = Real.exp ((1 / (n : ℝ)) * ∑ i : Fin n, Real.log (A i))))",
+  "solution": {
+    "problem_id": "mo-457970",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255389",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:45:17.954841+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:16:12Z"
+}

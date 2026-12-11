@@ -1,0 +1,37 @@
+{
+  "id": "mo-345056",
+  "title": "Wedge product on cohomology groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/345056",
+  "module": "OMAStatements.S_mo_345056",
+  "file": "statements/mo-345056.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-345056.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a complex smooth projective scheme $X$ with the sheaf of Kähler differentials $\\Omega_{X/\\mathbb{C}}$ (or only $\\Omega$). Denote its analytification $X^{an}$ with analytification morphism $h:X^{an} \\rightarrow X$. I already know that $h^*\\Omega_{X/\\mathbb{C}} \\cong \\Omega_{X^{an}}$ the sheaf of holomorphic $1$-forms on $X^{an}$. My goal is to define a wedge product:\n\n\\begin{align*}\nH^{q_1}(X, \\Omega^{p_1}) \\times H^{q_2}(X,\\Omega^{p_2}) &\\rightarrow H^{q_1+q_2}(X, \\Omega^{p_1+p_2}) \\\\\n(\\alpha, \\beta) \\rightarrow \\alpha \\wedge \\beta\n\\end{align*}\n\nMy first attempt is to use Čech cohomology and mimic the cup product of singular cohomology. In our setting Čech cohomology is the same as sheaf cohomology, moreover there is a finite standard affine covering of $X$, on which we can compute the cohomology. Let $\\check{\\alpha} \\in \\check{C}^{p_1}(X, \\Omega^{q_1})$ and $\\check{\\beta} \\in \\check{C}^{p_2}(X, \\Omega^{q_2})$ be the representative of $\\alpha, \\beta$, respectively, then we can define a represetative of $\\alpha \\wedge \\beta$ on the intersection $i_0,i_1, \\ldots, i_{p_1+p_2}$ as $\\check{\\alpha}_{i_0,i_1, \\cdots, i_{q_1}} \\wedge \\check{\\beta}_{i_{q_1}, i_{q_1 + 1}, \\cdots, …",
+  "lean": "theorem main :\n    (∀ (A B C : CochainComplex.{u}) (μ : CochainPairing A B C),\n      ∃ cupH : ∀ {q₁ q₂ : Nat}, Cohom A q₁ → Cohom B q₂ → Cohom C (q₁ + q₂),\n        (∀ {q₁ q₂} (a : Cocycle A q₁) (b : Cocycle B q₂),\n          ∃ hc : C.d (q₁ + q₂) (μ.cup a.val b.val) = (C.obj (q₁ + q₂ + 1)).zero,\n            cupH (cohomMk a) (cohomMk b) = cohomMk ⟨μ.cup a.val b.val, hc⟩) ∧\n        (∀ (A' B' C' : CochainComplex.{u}) (μ' : CochainPairing A' B' C')\n          (cupH' : ∀ {q₁ q₂ : Nat}, Cohom A' q₁ → Cohom B' q₂ → Cohom C' (q₁ + q₂)),\n          (∀ {q₁ q₂} (a' : Cocycle A' q₁) (b' : Cocycle B' q₂),\n            ∃ hc' : C'.d (q₁ + q₂) (μ'.cup a'.val b'.val) = (C'.obj (q₁ + q₂ + 1)).zero,\n              cupH' (cohomMk a') (cohomMk b') = cohomMk ⟨μ'.cup a'.val b'.val, hc'⟩) →\n          ∀ (f : CochainMap A A') (g : CochainMap B B') (h : CochainMap C C'),\n            (∀ {q₁ q₂} a b, h.map (q₁ + q₂) (μ.cup a b) = μ'.cup (f.map q₁ a) (g.map q₂ b)) →\n            ∀ {q₁ q₂} (α : Cohom A q₁) (β : Cohom B q₂),\n              cohomMap h (q₁ + q₂) (cupH α β) =\n                cupH' (cohomMap f q₁ α) (cohomMap g q₂ β))) ∧\n    (∀ (B : BigradedDGA.{u}),\n      (∀ p n x y, totD B p n ((totAbGrp B p n).add x y) =\n          (totAbGrp B p (n + 1)).add (totD B p n x) (totD B p n y)) ∧\n      (∀ p n, totD B p n (totAbGrp B p n).zero = (totAbGrp B p (n + 1)).zero) ∧\n      (∀ p n x, totD B p n ((totAbGrp B p n).neg x) =\n          (totAbGrp B p (n + 1)).neg (totD B p n x)) ∧\n      (∀ p n x, totD B p (n + 1) (totD B p n x) = (totAbGrp B p (n + 2)).zero) ∧\n      (∀ p₁ p₂ n₁ n₂ (a : TotObj B p₁ n₁) (b : TotObj B p₂ n₂),\n        totD B (p₁ + p₂) (n₁ + n₂) (totCup B a b) =\n          (totAbGrp B (p₁ + p₂) (n₁ + n₂ + 1)).add\n            (Nat.add_right_comm n₁ 1 n₂ ▸ totCup B (n₁ := n₁ + 1) (n₂ := n₂) (totD B p₁ n₁ a) b)\n            (signAct (A := totAbGrp B (p₁ + p₂) (n₁ + n₂ + 1)) n₁\n              (totCup B (n₁ := n₁) (n₂ := n₂ + 1) a (totD B p₂ n₂ b)))) ∧\n      (∀ p n (x : CechEdgeObj B p n),\n        cechInclFn B p (n + 1) ((cechEdgeComplex B p).d n x) =\n          totD B p n (cechInclFn B p n x)) ∧\n      (∀ p₁ p₂ q₁ q₂ (a : CechEdgeObj B p₁ q₁) (b : CechEdgeObj B p₂ q₂),\n        cechInclFn B (p₁ + p₂) (q₁ + q₂) ((cechEdgePairing B p₁ p₂).cup a b) =\n          totCup B (cechInclFn B p₁ q₁ a) (cechInclFn B p₂ q₂ b)) ∧\n      (∀ p n (x : DolbEdgeObj B p n),\n        dolbInclFn B p (n + 1) ((dolbEdgeComplex B p).d n x) =\n          totD B p n (dolbInclFn B p n x)) ∧\n      (∀ p₁ p₂ q₁ q₂ (a : DolbEdgeObj B p₁ q₁) (b : DolbEdgeObj B p₂ q₂),\n        dolbInclFn B (p₁ + p₂) (q₁ + q₂) ((dolbEdgePairing B p₁ p₂).cup a b) =\n          totCup B (dolbInclFn B p₁ q₁ a) (dolbInclFn B p₂ q₂ b)))",
+  "solution": {
+    "problem_id": "mo-345056",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255344",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:41:02.950266+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:16:04Z"
+}

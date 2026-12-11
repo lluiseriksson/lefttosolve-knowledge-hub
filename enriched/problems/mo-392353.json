@@ -1,0 +1,37 @@
+{
+  "id": "mo-392353",
+  "title": "Structure of fibers of (complex) moment map of hypertoric variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/392353",
+  "module": "OMAStatements.S_mo_392353",
+  "file": "statements/mo-392353.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392353.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am primarily interested in the hypertoric variety $\\mathfrak M(\\mathcal B_d)$ associated to the braid arrangement.\n\nAny hypertoric variety $X$, say of complex dimension $2n$, comes equipped with an action of a complex torus $T = (\\mathbb C^\\times)^n$. We have a moment map $p\\colon X\\to \\mathbb C^n$, and the action of $T$ on $X$ preserves the fibers of $p$.\n\nWhat can one say about the structure of $T$-orbits in each fiber? For example, is each fiber a toric variety? Is the number of $T$-orbits finite? Can one say interesting things about this structure using the combinatorial data from the hyperplane arrangement? Thanks!\n\nEdit: The fibers are not necessarily toric varieties, as the fiber $p^{-1}(0)$ contains the core of the hypertoric (which is a union of toric varieties, in general). For smooth hypertoric varieties associated to hyperplane arrangements, I've managed to show that the number of $T$-orbits is finite, but I would still like to know more about the structure of these orbits.",
+  "lean": "theorem main : ∀ (k : Type) [Field k] [DecidableEq k],\n    (∀ (n m : Nat) (A : ArrData n m), IsSmoothUnimodular A →\n      -- (1a) Free gauge action on mu_K^{-1}(0)^{st}\n      (∀ (p : StableMomentPt k A) (t : Torus k m),\n        InGaugeK A t → torusActD t p.1 = p.1 → t = torusOne k m) ∧\n      -- (1b) Unique complex moment map fiber and T-invariance\n      (∀ (x : HypertoricVar k A),\n        (∃ lam : Fin n → k, InMomentFiber A lam x) ∧\n        (∀ lam₁ lam₂, InMomentFiber A lam₁ x → InMomentFiber A lam₂ x → lam₁ = lam₂)) ∧\n      (∀ (lam : Fin n → k) (x y : HypertoricVar k A),\n        InMomentFiber A lam x → SameTOrbit A x y → InMomentFiber A lam y) ∧\n      -- (1c) Exact bijection of T-orbits in p^{-1}(lam) with FeasSign A lam, and finiteness <= 3^{|F_lam|}\n      (∀ (lam : Fin n → k),\n        (∃ f : OrbitInFiber (k := k) A lam → { eps : Fin m → Sign // FeasSign A lam eps },\n          Function.Bijective f) ∧\n        (∃ (N : Nat) (inj : { eps : Fin m → Sign // FeasSign A lam eps } → Fin N),\n          Function.Injective inj ∧ N ≤ 3 ^ (flatOf A lam).card)) ∧\n      -- (1d) Exact stabilizer group isomorphism Stab_T(x) ~= (k^*)^{|Z(eps)|}\n      (∀ (p : StableMomentPt k A),\n        let eps : Fin m → Sign := fun e => signOfPair (p.1.z e) (p.1.w e)\n        let x : HypertoricVar k A := Quot.mk (GaugeRel A) p\n        ∃ φ : ({ e : Fin m // e ∈ zeroSet eps } → kˣ) → { g : Torus k n // InTStab A x g },\n          Function.Bijective φ ∧\n          ∀ u₁ u₂, (φ (fun e => u₁ e * u₂ e)).1 = torusMul (φ u₁).1 (φ u₂).1) ∧\n      -- (1e) Generic fiber (F_lam = empty) is a single free T-orbit\n      (∀ (lam : Fin n → k), (∀ e : Fin m, evalLinear A e lam ≠ 0) →\n        (∃ x : HypertoricVar k A, InMomentFiber A lam x) ∧\n        (∀ x y : HypertoricVar k A, InMomentFiber A lam x → InMomentFiber A lam y → SameTOrbit A x y) ∧\n        (∀ (x : HypertoricVar k A) (g : Torus k n),\n          InMomentFiber A lam x → (InTStab A x g ↔ g = torusOne k n))) ∧\n      -- (1f) Chamber stratification: every orbit lies in the face-closure of an open free orbit\n      (∀ (lam : Fin n → k) (eps : Fin m → Sign), FeasSign A lam eps →\n        ∃ eps_max : Fin m → Sign,\n          FeasSign A lam eps_max ∧ zeroSet eps_max = ∅ ∧ FaceLe eps eps_max)) ∧\n    -- (2) Braid arrangement B_d (d >= 2): smooth unimodular, >= 2 open free orbits & >= 1 T-fixed point in p^{-1}(0)\n    (∀ d : Nat, 2 ≤ d →\n      IsSmoothUnimodular (braidArr d) ∧\n      (∃ x₁ x₂ : HypertoricVar k (braidArr d),\n        InMomentFiber (braidArr d) (fun _ => (0 : k)) x₁ ∧\n        InMomentFiber (braidArr d) (fun _ => (0 : k)) x₂ ∧\n        ¬ SameTOrbit (braidArr d) x₁ x₂ ∧\n        (∀ g, InTStab (braidArr d) x₁ g ↔ g = torusOne k (d - 1)) ∧\n        (∀ g, InTStab (braidArr d) x₂ g ↔ g = torusOne k (d - 1))) ∧\n      (∃ x₀ : HypertoricVar k (braidArr d),\n        InMomentFiber (braidArr d) (fun _ => (0 : k)) x₀ ∧\n        ∀ g : Torus k (d - 1), InTStab (braidArr d) x₀ g))",
+  "solution": {
+    "problem_id": "mo-392353",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255355",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:45:13.363741+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:16:26Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-340219",
+  "title": "How many edges can be in an unbalanced bipartite graph of girth $>6$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/340219",
+  "module": "OMAStatements.S_mo_340219",
+  "file": "statements/mo-340219.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-340219.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G = (V, E)$ be a bipartite graph with $n, m$ nodes in its bipartition and girth (shortest cycle length) $>6$.\nThere is a simple counting argument called the Moore Bounds that gives\n$$|E| = O\\left(n + m + (nm)^{2/3}\\right)$$\n(proof sketch: pick a random node, run a BFS search to depth $3$, and use the fact that all discovered nodes must be distinct or else we would have a short cycle).\n\nThis bound is definitely best possible (up to hidden constant) in a few special cases: when $n=m$ and a few others arising from the incidence graphs of finite generalized quadrangles.\nOn the other hand, this is not best possible in the entire range of parameters: the Ruzsa-Szemeredi Theorem, plus some light combinatorial massaging, implies that one can shave roughly $\\log^*(n)$ when the $n, m$ are very unbalanced (here $\\log^*(n)$ is inverse tower function).\nSo, my question is:\n\n In what range of tradeoffs between $n, m$ are the Moore Bounds for girth $>6$ known to be tight?\n\n(Trivially they are tight when $n = O(\\sqrt{m})$ or $m = O(\\sqrt{n})$ since the $+m$ or $+n$ terms dominate, but I am interested more in the intermediate range.)",
+  "lean": "theorem main :\n    (∀ (n m : ℕ) (G : BipartiteGraph n m), GirthGt6 G →\n      (∑ e ∈ G.edges, (G.leftDeg e.1 - 1) * (G.rightDeg e.2 - 1)) + G.edgeCount ≤ n * m ∧\n      (G.edgeCount ≤ 8 * n + 8 * m ∨ G.edgeCount ^ 3 ≤ 128 * (n * m) ^ 2)) ∧\n    (∀ n m : ℕ, 1 ≤ n → 1 ≤ m →\n      ∃ G : BipartiteGraph n m, GirthGt6 G ∧ G.edgeCount = n + m - 1) ∧\n    (∀ p : ℕ, Nat.Prime p →\n      ∃ G : BipartiteGraph (p ^ 3) (p ^ 3), GirthGt6 G ∧ G.edgeCount = p ^ 4) ∧\n    (∀ p : ℕ, Nat.Prime p → p % 4 = 3 →\n      ∃ G : BipartiteGraph (p ^ 5) (p ^ 4), GirthGt6 G ∧ G.edgeCount = p ^ 6) ∧\n    (∀ p : ℕ, Nat.Prime p → 129 ≤ p →\n      ∃ G : BipartiteGraph (p ^ 2) (p ^ 2),\n        C4Free G ∧ G.edgeCount = p ^ 3 ∧\n        8 * p ^ 2 + 8 * p ^ 2 < G.edgeCount ∧\n        128 * (p ^ 2 * p ^ 2) ^ 2 < G.edgeCount ^ 3)",
+  "solution": {
+    "problem_id": "mo-340219",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255335",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:37:09.722796+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:16:09Z"
+}

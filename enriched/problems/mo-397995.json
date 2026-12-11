@@ -1,0 +1,36 @@
+{
+  "id": "mo-397995",
+  "title": "Obtaining an exact sequence of Galois modules via derived functors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/397995",
+  "module": "OMAStatements.S_mo_397995",
+  "file": "statements/mo-397995.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-397995.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question has two parts, the first part will be to obtain the desired exact sequence while the second will be to study it in the corresponding derived category and try to obtain it from there.\n\nLet $X$ be a smooth geometrically integral variety over a number field $k$ with canonical morphism $\\pi:X \\rightarrow \\mathrm{Spec}\\,k$, I want to obtain the following exact sequence of $\\mathrm{Gal}(\\bar{k}/k)$-modules (all tensor products are over $\\mathbb{Z}$):\n\n$$\\mu_\\infty \\rightarrow \\bar{k}[X]^* \\rightarrow \\bar{k}[X]^* \\otimes \\mathbb{Q} \\rightarrow H^1(\\bar{X},\\mu_\\infty) \\rightarrow \\mathrm{Pic}(\\bar{X}) \\rightarrow \\mathrm{Pic}(\\bar{X})_{free} \\rightarrow 0,$$\n\nwhere $\\bar{X} := X \\times _k \\bar{k}$, $\\mu_\\infty = \\mathrm{colim}_n\\mu_n$, and $\\mathrm{Pic}(\\bar{X})_{free}$ denotes the maximal free quotient of $\\mathrm{Pic}(\\bar{X})$.\n\nA very natural approach will be to apply the etale cohomology functor $H^i(\\bar{X},-)$ to the exact sequence\n\n$$1 \\rightarrow \\mu_\\infty \\rightarrow \\mathbb{G}_m \\rightarrow \\mathbb{G}_m \\otimes \\mathbb{Q} \\rightarrow 1.$$\n\nTo see why this sequence is exact refer to the answer of my post A Kummer exact sequence involving $\\mu_\\infty$.\n\nSo …",
+  "lean": "theorem main :\n    (∀ (G : Type*) [Group G] (H1 M H2 : GModule G)\n      (β : GHom H1 M) (δ : GHom (ratGMod M) H2),\n      ExactAt β (toRat M) → ExactAt (toRat M) δ →\n      (∀ m : M.carrier, (toRat M).toAddHom m = 0 ↔ ∃ n : PosNat, n.1 • m = 0) ∧\n      (∀ hcomp : ∀ m : M.carrier, δ.toAddHom ((toRat M).toAddHom m) = 0,\n        Function.Bijective (freeToKer M H2 δ hcomp).toAddHom) ∧\n      ExactAt β (toFree M) ∧\n      Function.Surjective (toFree M).toAddHom) ∧\n    (∀ (G : Type*) [Group G],\n      (¬ ∃ φ : (ratGMod (intTrivGMod G)).carrier →+ (freeGMod (intTrivGMod G)).carrier,\n          Function.Bijective φ) ∧\n      (∀ (H2 : GModule G) (δ : GHom (ratGMod (intTrivGMod G)) H2),\n        ExactAt (toRat (intTrivGMod G)) δ → ∃ y : H2.carrier, y ≠ 0)) ∧\n    (∀ (G : Type*) [Group G] (A B : NonnegComplex G) (f : CochainMap A B),\n      Function.Injective (coneProjNeg1 (truncLe1Map f)).toAddHom ∧\n      ExactAt (coneProjNeg1 (truncLe1Map f)) (cohomMap0 (truncLe1Map f)) ∧\n      ExactAt (cohomMap0 (truncLe1Map f)) (coneIncl0 (truncLe1Map f)) ∧\n      ExactAt (coneIncl0 (truncLe1Map f)) (coneProj0 (truncLe1Map f)) ∧\n      ExactAt (coneProj0 (truncLe1Map f)) (cohomMapSucc (truncLe1Map f) 0) ∧\n      ExactAt (cohomMapSucc (truncLe1Map f) 0) (coneIncl1 (truncLe1Map f)) ∧\n      Function.Surjective (coneIncl1 (truncLe1Map f)).toAddHom ∧\n      (∀ n : ℕ, ∀ x : (coneCohomSucc (truncLe1Map f) (n + 1)).carrier, x = 0) ∧\n      Function.Bijective (truncCohom0 A).toAddHom ∧\n      Function.Bijective (truncCohom1 A).toAddHom ∧\n      Function.Bijective (coneTruncComp0 f).toAddHom ∧\n      Function.Bijective (coneTruncComp1ToKer f).toAddHom) ∧\n    (∀ (G : Type*) [Group G] (A B : NonnegComplex G) (f : CochainMap A B)\n      (e₀ : GHom (coneCohom0 f) (ratGMod (cohom0 B)))\n      (e₁ : GHom (coneCohomSucc f 0) (ratGMod (cohomSucc B 0))),\n      Function.Injective (cohomMap0 f).toAddHom →\n      Function.Bijective e₀.toAddHom →\n      (∀ b : (cohom0 B).carrier,\n        e₀.toAddHom ((coneIncl0 f).toAddHom b) = (toRat (cohom0 B)).toAddHom b) →\n      Function.Bijective e₁.toAddHom →\n      (∀ b : (cohomSucc B 0).carrier,\n        e₁.toAddHom ((coneIncl1 f).toAddHom b) = (toRat (cohomSucc B 0)).toAddHom b) →\n      (∀ x : (coneCohomNeg1 (truncLe1Map f)).carrier, x = 0) ∧\n      Function.Bijective (e₀.comp (coneTruncComp0 f)).toAddHom ∧\n      (∀ he₁_comm : ∀ b : (cohomSucc B 0).carrier,\n          e₁.toAddHom ((coneIncl1 f).toAddHom b) = (toRat (cohomSucc B 0)).toAddHom b,\n        Function.Bijective (coneTruncToFree f e₁ he₁_comm).toAddHom) ∧\n      ExactAt (cohomMap0 f) (toRat (cohom0 B)) ∧\n      ExactAt (cohomMapSucc f 0) (toFree (cohomSucc B 0)) ∧\n      Function.Surjective (toFree (cohomSucc B 0)).toAddHom)",
+  "solution": {
+    "problem_id": "mo-397995",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255361",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:45:10.896435+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:15:53Z"
+}

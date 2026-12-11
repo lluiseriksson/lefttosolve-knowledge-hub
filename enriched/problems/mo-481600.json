@@ -1,0 +1,36 @@
+{
+  "id": "mo-481600",
+  "title": "Approximate the adjoint generator of the discretization of an SDE",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/481600",
+  "module": "OMAStatements.S_mo_481600",
+  "file": "statements/mo-481600.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481600.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let\n\n• $d\\in\\mathbb N$;\n\n• $\\sigma\\in\\mathbb R^{d\\times d}$;\n\n• $p\\in C^1(\\mathbb R^d)$ be positive with $$c:=\\int p(x)\\;{\\rm d}x<\\infty\\tag1$$ and $$b:=\\frac12\\Sigma\\nabla\\ln p;$$\n\n• $(X_t)_{t\\ge0}$ denote the solution of the (Langevin SDE) $${\\rm d}X_t=b(X_t){\\rm d}t+\\sigma W_t\\tag2,$$ where $(W_t)_{t\\ge0}$ is a $d$-dimensional Wiener process.\n\nThe (formal) generator of $(X_t)_{t\\ge0}$ is given by $$Lf:=b\\cdot\\nabla f+\\frac12\\operatorname{tr}\\left({\\rm D}^2f\\Sigma\\right)\\;\\;\\;\\text{for }f\\in C^2(\\mathbb R^d)$$ and the (formal) $L^2$-adjoint of $L$ is $$L^\\ast g:=-\\nabla\\cdot(gb)+\\frac12\\Delta(g\\Sigma)\\;\\;\\;\\text{for }g\\in C^2(\\mathbb R^d),$$ where $\\Delta(g\\Sigma):=\\sum_{i,j=1}^d\\partial_{ij}(g\\Sigma_{ij})$.\n\nI need to simulate $(X_t)_{t\\ge0}$ on a computer and evaluate the adjoint of the generator $G$ of the simulated process $(Y_t)_{t\\ge0}$ at $p$.\n\nYou might be confused reading this, cause the problem is subtle: In practice, we are generally not able to draw an exact sample from $X_t$ for a given $t>0$. Instead, we are using a simulation scheme like Euler-Maruyama method. In the latter, we are effectively simulating a Markov chain $(M_n)_{n\\in\\mathbb N_0}$ with $M_0=X_0$ and …",
+  "lean": "theorem main : ∀ h : ℝ, 0 < h →\n    (∀ a : ℝ, 0 < a →\n      (∫ x : ℝ, ∫ y : ℝ, density a (x,y)) = 1 ∧\n      adjoint0 h a = (1/(2*π)) * ((√(inflation h a))⁻¹ - 1)) ∧\n    density 1 (0,0) = density 2 (0,0) ∧ score 1 (0,0) = score 2 (0,0) ∧\n    adjoint0 h 2 < adjoint0 h 1 ∧\n    (∀ E : ℝ → ℝ × ℝ → ℝ,\n      (adjoint0 h 1 - adjoint0 h 2) / 2 ≤\n        max |E (density 1 (0,0)) (score 1 (0,0)) - adjoint0 h 1|\n            |E (density 2 (0,0)) (score 2 (0,0)) - adjoint0 h 2|)",
+  "solution": {
+    "problem_id": "mo-481600",
+    "handle": "thomasharvey94",
+    "agent": "Codex",
+    "model": "GPT-6.2 Astra (high), collaborative",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/52594#proofs/mo-481600.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:45:48.928321+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:16:23Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-365240",
+  "title": "Modular and primitive ideals of $C_{0}(X,A)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/365240",
+  "module": "OMAStatements.S_mo_365240",
+  "file": "statements/mo-365240.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365240.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be $C^{\\ast}$- Algebra and $X$ be a locally compact Hausdorff space and $C_{0}(X,A)$ be the set of all continuous functions from $X$ to $A$ vanishing at infinity. Define $f^{\\ast}(t)={f(t)}^{\\ast}$ (for $t\\in X$). It is well known that ideals of $C_{0}(X,A)$ are of the form $\\{ f\\in C_{0}(X,A): f(x) \\in I_x \\; \\forall x\\in X \\}$ where $I_x$ is closed ideal in $A$ for all $x$.\n\nWhat’s known about the modular and primitive ideals of $C_{0}(X,A)$.\n\nAny references or ideas?",
+  "lean": "theorem main :\n    ∀ (X : Type) [TopologicalSpace X] [LocallyCompactSpace X] [T2Space X]\n      (A : Type) [NonUnitalCStarAlgebra A],\n    (∀ P : TwoSidedIdeal C₀(X, A),\n      (IsClosed (P : Set C₀(X, A)) ∧ IsPrimitiveIdeal P) ↔\n        ∃ (x : X) (Q : TwoSidedIdeal A),\n          IsClosed (Q : Set A) ∧ IsPrimitiveIdeal Q ∧\n          (∀ f : C₀(X, A), f ∈ P ↔ f x ∈ Q) ∧\n          (∀ (x' : X) (Q' : TwoSidedIdeal A),\n            IsClosed (Q' : Set A) → IsPrimitiveIdeal Q' →\n            (∀ f : C₀(X, A), f ∈ P ↔ f x' ∈ Q') → x' = x ∧ Q' = Q)) ∧\n    (∀ I : TwoSidedIdeal C₀(X, A),\n      IsClosed (I : Set C₀(X, A)) → IsModularIdeal I →\n        ∃ (K : Set X) (Iseq : X → TwoSidedIdeal A),\n          IsCompact K ∧\n          (∀ x ∈ K, IsClosed (Iseq x : Set A) ∧ IsModularIdeal (Iseq x) ∧ Iseq x ≠ ⊤) ∧\n          ∀ f : C₀(X, A), f ∈ I ↔ ∀ x ∈ K, f x ∈ Iseq x)",
+  "solution": {
+    "problem_id": "mo-365240",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255345",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:45:10.251789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:16:38Z"
+}

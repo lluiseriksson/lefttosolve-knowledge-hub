@@ -1,0 +1,36 @@
+{
+  "id": "mo-462864",
+  "title": "Array-determined operator ideals",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/462864",
+  "module": "OMAStatements.S_mo_462864",
+  "file": "statements/mo-462864.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462864.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For a Banach space $X$, we, of course, know what it means for a sequence to be weakly null (to converge to zero in the weak topology).\n\nAn array in the Banach space $X$ is a sequence of sequences, $(x_n^i)_{n=1}^\\infty$, $i=1,2,\\ldots$. We say the array $(x_n^i)_{n=1}^\\infty$, $i=1,2,\\ldots$, is weakly null if for each $i\\in\\mathbb{N}$, $(x_n^i)_{n=1}^\\infty$ is weakly null. A diagonal of the array is a sequence of the form $(x^i_{n_i})_{i=1}^\\infty$ for some positive integers $n_1<n_2<\\ldots$.\n\nLet $\\mathcal{F}$ denote the set of non-empty, finite, strictly increasing sequences of natural numbers. That is, $$\\mathcal{F}=\\{(n_k)_{k=1}^i:k,n_1,\\ldots,n_k\\in\\mathbb{N},n_1<\\ldots<n_k\\}.$$ Let $\\varnothing$ denote the empty sequence. For $t\\in \\mathcal{F}\\cup \\{\\varnothing\\}$ and $n\\in\\mathbb{N}$, let $t<n$ denote the relation that either $t=\\varnothing$ or $t=(n_k)_{k=1}^i\\in \\mathcal{F}$ and $n_i<n$. For $t\\in\\mathcal{F}\\cup \\{\\varnothing\\}$ and $n\\in\\mathbb{N}$ with $t<n$, we let $t\\smallfrown n$ denote the concatenation. So $t\\smallfrown n=(n)\\in\\mathcal{F}$ if $t=\\varnothing$ and if $t=(n_k)_{k=1}^i$, $t\\smallfrown n= (n_1,\\ldots, n_i,n)$. We say a collection …",
+  "lean": "theorem main :\n    (∀ (X Y : Type) [NormedAddCommGroup X] [NormedSpace ℝ X]\n        [NormedAddCommGroup Y] [NormedSpace ℝ Y]\n        (C : (ℕ → Y) → Prop) (T : X →L[ℝ] Y),\n      (HasTreeProp C T → HasArrayProp C T) ∧\n      (HasArrayProp C T → HasSeqProp C T)) ∧\n    (∀ (W X Y Z : Type)\n        [NormedAddCommGroup W] [NormedSpace ℝ W]\n        [NormedAddCommGroup X] [NormedSpace ℝ X]\n        [NormedAddCommGroup Y] [NormedSpace ℝ Y]\n        [NormedAddCommGroup Z] [NormedSpace ℝ Z]\n        (R : W →L[ℝ] X) (T : X →L[ℝ] Y) (S : Y →L[ℝ] Z)\n        (CY : (ℕ → Y) → Prop) (CZ : (ℕ → Z) → Prop),\n      (∀ y : ℕ → Y, CY y → CZ (fun k => S (y k))) →\n      (HasSeqProp CY T → HasSeqProp CZ ((S.comp T).comp R)) ∧\n      (HasArrayProp CY T → HasArrayProp CZ ((S.comp T).comp R)) ∧\n      (HasTreeProp CY T → HasTreeProp CZ ((S.comp T).comp R))) ∧\n    (∀ (X Y : Type) [NormedAddCommGroup X] [NormedSpace ℝ X]\n        [NormedAddCommGroup Y] [NormedSpace ℝ Y]\n        (T : X →L[ℝ] Y),\n      (IsCompletelyContinuous T ↔ HasSeqProp IsNormNull T) ∧\n      (HasSeqProp IsNormNull T ↔ HasArrayProp IsNormNull T) ∧\n      (HasArrayProp IsNormNull T ↔ HasTreeProp IsNormNull T)) ∧\n    (∀ (X Y : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]\n        [NormedAddCommGroup Y] [NormedSpace ℝ Y]\n        (T : X →L[ℝ] Y),\n      HasSeqProp IsNormBounded T ∧\n      (HasArrayProp IsNormBounded T ↔ IsCompletelyContinuous T) ∧\n      (HasTreeProp IsNormBounded T ↔ IsCompletelyContinuous T)) ∧\n    (HasSeqProp IsNormBounded (ContinuousLinearMap.id ℝ (lp (fun _ : ℕ => ℝ) 2)) ∧\n      ¬ HasArrayProp IsNormBounded (ContinuousLinearMap.id ℝ (lp (fun _ : ℕ => ℝ) 2)) ∧\n      ¬ IsCompletelyContinuous (ContinuousLinearMap.id ℝ (lp (fun _ : ℕ => ℝ) 2)))",
+  "solution": {
+    "problem_id": "mo-462864",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255391",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:45:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:15:38Z"
+}

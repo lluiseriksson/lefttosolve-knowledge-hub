@@ -1,0 +1,36 @@
+{
+  "id": "mo-401556",
+  "title": "The cohomology groups corresponding to a modified global sections functor",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/401556",
+  "module": "OMAStatements.S_mo_401556",
+  "file": "statements/mo-401556.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401556.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{F}$ be a sheaf on the big etale site of $Sm_k$. I am looking for a way to calculate a modified version of sheaf cohomology. Let $X$ be a smooth scheme and $Z$ a closed sub-scheme. After taking an injective resolution of $\\mathcal{F}|_X$, instead of taking global sections, let's take the modified global sections $\\Gamma'_Z$, which is those global sections $s$ such that the image of $s$ under the pullback in the global sections of $Z$ is zero (pullback of big sites not the small site on $X$ i.e. each sheaf on $Sm_k$ defines a presheaf which is a contravariant functor from $Sm_k$ to groups and this is the presheaf pullback). Is there a way to understand the resulted cohomology groups?\n\nMore precisely the case I am interested in is the following: Replace $\\mathcal{F}$ with a complex of sheaves corresponding to $R\\varprojlim\\limits_{r}\\mu_{l^r}^{\\otimes n}$ which calculates the continuous etale cohomology of the inverse system of sheaves defined by $\\mu_{l^r}^{\\otimes n}$ as $r$ varies. The scheme $X$ is an open subschemes of the algebraic simplex $\\Delta^m$ that does not contain the vertices. The subscheme $Z$ is the faces of the simplex (their intersection with the open …",
+  "lean": "theorem main :\n    (∀ (A B : NonnegComplex) (r : CochainMap A B)\n      (hsurj : ∀ n : ℕ, Function.Surjective (r.f n)),\n      Function.Injective (cohomMap0 (kerIncl r)) ∧\n      ExactAt (cohomMap0 (kerIncl r)) (cohomMap0 r) ∧\n      ExactAt (cohomMap0 r) (connHom0 r hsurj) ∧\n      ExactAt (connHom0 r hsurj) (cohomMapSucc (kerIncl r) 0) ∧\n      (∀ n : ℕ,\n        ExactAt (cohomMapSucc (kerIncl r) n) (cohomMapSucc r n) ∧\n        ExactAt (cohomMapSucc r n) (connHomSucc r hsurj n) ∧\n        ExactAt (connHomSucc r hsurj n) (cohomMapSucc (kerIncl r) (n + 1)))) ∧\n    (∀ (A B : NonnegComplex) (r : CochainMap A B),\n      (∀ n : ℕ, Function.Surjective (r.f n)) →\n      Function.Bijective (cohomMap0 (kerToShiftCone r)) ∧\n      (∀ n : ℕ, Function.Bijective (cohomMapSucc (kerToShiftCone r) n))) ∧\n    ((∀ (A B : NonnegComplex) (r : CochainMap A B)\n        (_hsurj : ∀ n : ℕ, Function.Surjective (r.f n)) (m : ℕ),\n        (∀ k : ℕ, m ≤ k → IsTorsion (cohomSucc A k)) →\n        (∀ k : ℕ, m ≤ k → IsTorsion (cohomSucc B k)) →\n        (∀ k : ℕ, m + 1 ≤ k → IsTorsion (cohomSucc (kerComplex r) k))) ∧\n     (∀ (A B : NonnegComplex) (r : CochainMap A B)\n        (_hsurj : ∀ n : ℕ, Function.Surjective (r.f n)),\n        IsTorsion (cohomSucc A 0) →\n        (IsTorsion (cohomSucc (kerComplex r) 0) ↔\n          ∀ y : (cohom0 B).carrier, ∃ d : PosNat, ∃ x : (cohom0 A).carrier,\n            cohomMap0 r x = d.1 • y)) ∧\n     (∀ (A B : NonnegComplex) (r : CochainMap A B)\n        (_hsurj : ∀ n : ℕ, Function.Surjective (r.f n)) (m : ℕ),\n        IsTorsion (cohomSucc A (m + 1)) →\n        (IsTorsion (cohomSucc (kerComplex r) (m + 1)) ↔\n          ∀ y : (cohomSucc B m).carrier, ∃ d : PosNat, ∃ x : (cohomSucc A m).carrier,\n            cohomMapSucc r m x = d.1 • y)) ∧\n     (∀ (C M D₁ D₂ : AbGroup)\n        (f : C.carrier →+ M.carrier) (g : M.carrier →+ (ProdAb D₁ D₂).carrier),\n        ExactAt f g → IsTorsion C → IsTorsion D₁ → IsTorsion D₂ → IsTorsion M)) ∧\n    (∀ m : ℕ,\n      (∀ k : ℕ, Function.Surjective ((counterexMap m).f k)) ∧\n      (∀ x : (cohom0 (counterexA m)).carrier, x = 0) ∧\n      (∀ k : ℕ, ∀ x : (cohomSucc (counterexA m) k).carrier, x = 0) ∧\n      (∀ k : ℕ, m ≤ k → ∀ x : (cohomSucc (counterexB m) k).carrier, x = 0) ∧\n      ¬ IsTorsion (cohomSucc (kerComplex (counterexMap m)) m))",
+  "solution": {
+    "problem_id": "mo-401556",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255362",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:41:04.383496+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:15:59Z"
+}

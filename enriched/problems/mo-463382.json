@@ -1,0 +1,37 @@
+{
+  "id": "mo-463382",
+  "title": "Is there a way to “derive” a (non-exact) functor which preserves images?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/463382",
+  "module": "OMAStatements.S_mo_463382",
+  "file": "statements/mo-463382.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463382.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F : \\mathcal A \\to \\mathcal B$ be an additive functor between abelian categories. If $F$ is left exact, then under certain conditions $F$ admits right derived functors which “measure” its failure to be exact. If $F$ is right exact, then dually $F$ can often be derived.\n\nBeing left or right exact are ways to ber “almost exact, but not quite”. Another way to be “almost exact, but not quite” is to preserve both epimorphisms and monomorphisms — or equivalently, to preserve images. I’m tempted to call such a functor “outer exact”. For example, for fixed $n \\in \\mathbb Z$, the functor $Ab \\to Ab, X \\to nX$, which sends $X$ to the image of the map $n : X \\to X$, is a functor which preserves images.\n\nQuestion: Let $F : \\mathcal A \\to \\mathcal B$ be an additive functor between nice abelian categories, and assume that $F$ preserves images. Then is there some collection of functors $I_n F : \\mathcal A \\to \\mathcal B$ which “measure” the failure of $F$ to be exact in some sense?\n\nThis is of course a vague question, and probably most of the difficulty lies in trying to make the question more precise.\n\nMotivation:\n\nLet $\\mathcal A$ be an abelian category, and let $\\mathcal A^{[1]}$ be the …",
+  "lean": "theorem main :\n    (∀ (F : AddFunctor.{u}), IsOuterExact F → Nonempty (OuterDerivedData.{u} F)) ∧\n    (∀ (n : Nat) (hn : 1 ≤ n),\n      IsOuterExact (mulImageFunctor.{u} n) ∧\n      ∃ D : OuterDerivedData.{u} (mulImageFunctor.{u} n),\n        (∀ X : AbGrp.{u}, Nonempty (AbIso ((D.L 0).obj X) X)) ∧\n        (∀ X : AbGrp.{u}, Nonempty (AbIso (D.I₁.obj X) (torsionSubgrp n X))) ∧\n        (∀ (k : Nat) (X : AbGrp.{u}), IsZeroAb ((D.L (k + 1)).obj X)) ∧\n        (2 ≤ n → ¬ IsZeroAb (D.I₁.obj (zmodAbGrp n hn)) ∧ ¬ IsExact (mulImageFunctor.{u} n)))",
+  "solution": {
+    "problem_id": "mo-463382",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255387",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:45:12.358486+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:16:28Z"
+}
