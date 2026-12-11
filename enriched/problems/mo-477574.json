@@ -1,0 +1,37 @@
+{
+  "id": "mo-477574",
+  "title": "Gamma and Poisson distributions and their relations to the randomness",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/477574",
+  "module": "OMAStatements.S_mo_477574",
+  "file": "statements/mo-477574.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-477574.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm reading the following paper:\n\nhttps://academic.oup.com/bioinformatics/article/32/1/122/1743683\n\nand in Figure 3 (Section 4.4) the authors have shown some vertex degree distributions:\n\nenter image description here\n\nThe above are vertex degree distributions $p(k)$ for some biological networks.\n\nThe authors claim that because the distribution of the measured degree distribution is a Gamma distribution and not a Poisson, thus the network is not random. But what's the reason behind the validity of this claim?\n\nIs this claim from the paper correct: \"A sufficient proof for the non-randomness of a graph is the significant deviation of the vertex degree distribution from the corresponding Poisson distribution.\"",
+  "lean": "theorem main : ∃ P : PMF (SimpleGraph (Fin 4)),\n    (∃ G H, G ≠ H ∧ G ∈ P.support ∧ H ∈ P.support) ∧\n    ∀ v, P.map (graphDegree · v) = PMF.pure 1 ∧\n      poissonMeasure 1 {1} + (1 / 2 : ℝ≥0∞) < (P.map (graphDegree · v)) 1",
+  "solution": {
+    "problem_id": "mo-477574",
+    "handle": "faddat",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/206588",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-09T00:01:08.555975+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:52:58Z"
+}

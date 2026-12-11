@@ -1,0 +1,36 @@
+{
+  "id": "mo-76989",
+  "title": "Does every hyperbolic 3 manifold with totally geodesic boundary has some finite covering space with more than one boundary component?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/76989",
+  "module": "OMAStatements.S_mo_76989",
+  "file": "statements/mo-76989.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-76989.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am thinking about the question that: if we double a hyperbolic 3 manifold along its boundary, will the rank of fundemental group of the resulting closed manifold be strictly larger than before?\\\nThe answer is \"Yes\" if the following question is true.\nDoes every hyperbolic 3 manifold with totally geodesic boundary has some connected finite covering space with more than one boundary component?",
+  "lean": "theorem main :\n    ∀ (D : Set Spatial) (Γ : Type) [Group Γ] [MulAction Γ D]\n      [ContinuousConstSMul Γ D] [ProperlyDiscontinuousSMul Γ D] [IsCancelSMul Γ D],\n    IsGeodesicRegion D → IsHyperbolicAction D Γ → (quotientBoundary D Γ).Nonempty →\n    ∃ (X : Type) (t : TopologicalSpace X),\n      letI := t\n      ∃ p : X → ManifoldQuotient D Γ,\n        ConnectedSpace X ∧ Function.Surjective p ∧ IsCoveringMap p ∧\n          (∀ y, Finite (p ⁻¹' {y} : Set X)) ∧\n          ∃ x ∈ p ⁻¹' quotientBoundary D Γ,\n            ∃ y ∈ p ⁻¹' quotientBoundary D Γ,\n              y ∉ connectedComponentIn (p ⁻¹' quotientBoundary D Γ) x",
+  "solution": {
+    "problem_id": "mo-76989",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256050",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T22:24:14.069076+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:52:19Z"
+}

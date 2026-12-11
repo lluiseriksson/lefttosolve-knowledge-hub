@@ -1,0 +1,36 @@
+{
+  "id": "mo-442036",
+  "title": "Intersection of Stein opens admits a Stein neighborhood basis?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/442036",
+  "module": "OMAStatements.S_mo_442036",
+  "file": "statements/mo-442036.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-442036.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a Stein manifold, $K$ be a compact subset of $X$. Consider the following conditions:\n\n1.$K$ admit an open neighborhood basis in $X$ whose members are Stein;\n\n2.$K=\\cap_{j\\ge 1}V_j$, where $V_1\\supset V_2\\supset V_3\\dots$ is a decreasing sequence of Stein opens in $X$;\n\n3.there exists a family of Stein opens $\\{U_i\\}_{i\\in I}$ in $X$ with $K=\\cap_{i\\in I}U_i$.\n\nWe have that 1 implies 2, and 2 implies 3. I wonder if the three conditions are equivalent.\n\nThe question arises because I have seen in difference papers that they all bear the same names: holomorphic set, $S_{\\delta}$, Stein compactum, Stein compact, etc.",
+  "lean": "theorem main :\n    ∀ {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]\n      [MetricSpace M] [SecondCountableTopology M] [ChartedSpace E M]\n      [IsManifold (𝓘(ℂ, E)) ω M] (_ : IsSteinOpen (E := E) (univ : Set M))\n      (K : Set M) (_ : IsCompact K),\n      (SteinNeighborhoodBasis (E := E) K ↔ SteinSequenceIntersection (E := E) K) ∧\n      (SteinSequenceIntersection (E := E) K ↔ SteinFamilyIntersection (E := E) K)",
+  "solution": {
+    "problem_id": "mo-442036",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245233",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T19:21:05.00942+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:52:42Z"
+}

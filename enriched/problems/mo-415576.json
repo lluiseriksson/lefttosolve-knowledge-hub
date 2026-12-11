@@ -1,0 +1,36 @@
+{
+  "id": "mo-415576",
+  "title": "Smooth fibers in Stein factorization",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/415576",
+  "module": "OMAStatements.S_mo_415576",
+  "file": "statements/mo-415576.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415576.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X, Y$ be projective varieties over the complex numbers with $X$ smooth. Let $f : X \\to Y$ be a projective surjective morphism with connected fibers. Let $\\tilde f : X \\to \\tilde Y, g : \\tilde Y \\to Y, f= g \\circ \\tilde f$ be the Stein factorization. Then $g$ is bijective [Debarre, Higher dimensional Algebraic geometry, 1.13]. If all scheme-theoretic fibers of $f$ are smooth and irreducible (not necessarily of the same dimension), is $g$ an isomorphism?",
+  "lean": "theorem main :\n    ∀ (X Y : Scheme.{u}) (sX : X ⟶ complexBase.{u}) (sY : Y ⟶ complexBase.{u}),\n      (IsIntegral X → IsIntegral Y →\n        IsProjectiveOverComplex (𝟙 complexBase) sX →\n        IsProjectiveOverComplex (𝟙 complexBase) sY →\n        Smooth sX →\n        ∀ f : X ⟶ Y,\n          (f ≫ sY = sX →\n            IsProjectiveOverComplex sY f →\n            Surjective f →\n            (∀ y : Y, ConnectedSpace ↥(f.fiber y)) →\n            ∀ (Z : Scheme.{u}) (h : X ⟶ Z) (g : Z ⟶ Y),\n              (IsSteinFactorization f h g →\n                (∀ y : Y,\n                  Smooth (f.fiberToSpecResidueField y) ∧ IrreducibleSpace ↥(f.fiber y)) →\n                IsIso g)))",
+  "solution": {
+    "problem_id": "mo-415576",
+    "handle": "mrcoven94",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245729",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T20:14:57.889479+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:52:41Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-309428",
+  "title": "Maximal separable subalgebras of semisimple algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/309428",
+  "module": "OMAStatements.S_mo_309428",
+  "file": "statements/mo-309428.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-309428.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is anything known about maximal separable subalgebras of semisimple algebras in finite-dimension? Are those subalgebras of unique dimension or isomorphic or conjugate?",
+  "lean": "theorem main :\n    ∀ (k A : Type) [Field k] [Ring A] [Algebra k A] [FiniteDimensional k A]\n      [IsSemisimpleRing A] (S₁ S₂ : Subalgebra k A),\n      IsMaximalSeparable S₁ → IsMaximalSeparable S₂ →\n        Module.finrank k S₁ = Module.finrank k S₂",
+  "solution": {
+    "problem_id": "mo-309428",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216168",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:26:40.83214+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:53:05Z"
+}

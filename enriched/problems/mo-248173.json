@@ -1,0 +1,36 @@
+{
+  "id": "mo-248173",
+  "title": "Inner amenable groups with property (T)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/248173",
+  "module": "OMAStatements.S_mo_248173",
+  "file": "statements/mo-248173.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-248173.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well-known that amenable groups which have property T are necessarily compact. I am interested if the situation is the same for inner amenable group with property T? Especially if the group is discrete.",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G], HasPropertyFM G →\n      ((¬ ∃ m : Set {x : G // x ≠ 1} → ℝ, IsMean m ∧ IsConjInvariantNonOne m) ↔\n        ∀ g : G, g ≠ 1 → (conjClass g).Infinite) ∧\n      ((¬ ∃ m : Set G → ℝ, IsMean m ∧ IsConjInvariant m ∧ ∀ x : G, m {x} = 0) ↔\n        (fcCenter G).Finite)",
+  "solution": {
+    "problem_id": "mo-248173",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256096",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T22:28:16.295084+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:52:35Z"
+}

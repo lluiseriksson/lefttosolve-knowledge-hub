@@ -1,0 +1,36 @@
+{
+  "id": "mo-291589",
+  "title": "Question about Corollary 7.3 from Silverman's The Arithmetic of Elliptic Curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/291589",
+  "module": "OMAStatements.S_mo_291589",
+  "file": "statements/mo-291589.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291589.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand an argument of Corollary 7.3 from Silverman's The Arithmetic of Elliptic Curves. I am stuck and I would appreciate any explanations. \n\nLet $E$ be an elliptic curve over $K$, a local field with valuation $v$. Let $K'$ be a finite Galois extension over $K$ with valuation $v'$. Suppose $I_{v'}$ (the inertia subgroup) acts trivially on $T_{\\ell}(E)$, the Tate module. How do we know that \n\n1) $I_{v'}$ is a normal subgroup of $I_v$?\n\n2) $I_{v}/I_{v'}$ is finite?\n\nIt says in the proof below \"Hence, the action of $I_v$ on $T_{\\ell}(E)$ factors through the finite quotient $I_{v}/I_{v'}$. \" so I think these two things must be true but I am not quite seeing how this is the case. \n\nAny comments are appreciated. Thank you. \n\n Corollary 7.3. Let $E/K$ be an elliptic curve. \n Then $E$ has potential good reduction if and only if the inertia group $I_v$ acts on the Tate module $T_\\ell(E)$ through a finite quotient for some (all) prime(s) $\\ell\\ne\\operatorname{char}(k)$. \n\n Proof. Suppose that $E$ has potential good reduction, and let $K'/K$ be a finite extension such that $E$ has good reduction over $K'$. \n Extending $K'$, we may assume that $K'/K$ is a Galois extension. …",
+  "lean": "theorem main :\n    ∀ (K : Type*) [Field K] [ValuativeRel K] [TopologicalSpace K]\n      [IsNonarchimedeanLocalField K] (E : IntermediateField K (AlgebraicClosure K))\n      [FiniteDimensional K E] [IsGalois K E]\n      (Γ : Type*) [LinearOrderedCommGroupWithZero Γ]\n      (v : Valuation (AlgebraicClosure K) Γ),\n      (v.comap (algebraMap K (AlgebraicClosure K))).Compatible →\n      let I := inertia (K := K) v\n      let I' := E.fixingSubgroup.subgroupOf I\n      I'.Normal ∧ Finite (I ⧸ I')",
+  "solution": {
+    "problem_id": "mo-291589",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256101",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T22:34:28.743161+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:52:16Z"
+}

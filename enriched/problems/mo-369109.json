@@ -1,0 +1,36 @@
+{
+  "id": "mo-369109",
+  "title": "Rigorous results on chaos in a driven damped pendulum",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/369109",
+  "module": "OMAStatements.S_mo_369109",
+  "file": "statements/mo-369109.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-369109.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The harmonically driven damped pendulum is often used as a simple example of a chaotic system, the equation is just $\\ddot{\\phi}+\\frac1q\\dot{\\phi}+\\sin\\phi=A\\cos(\\omega t)$. As long as $A$ and $\\omega$ are small it behaves like a driven harmonic oscillator, and asymptotically settles into regular oscillations with a fixed period. However, as $A$ (or $\\omega$) are increased, with the rest of parameters fixed, the system undergoes a cascade of period doubling bifurcations leading to chaotic behavior, which then gives way to regular oscillations again when it is increased further. For example, when $q=2$ and $\\omega=2/3$ the first period doubling (\"symmetry breaking\") occurs at $A\\approx1.07$ and the first chaos at $A\\approx1.08$.\n\nUnfortunately, these results seem to be obtained by numerical simulations. I am actually interested in situations where chaos does not occur. Are there known rigorous conditions on $A,\\omega$ and $q$ that put the system below the first period doubling?\n\nThe most common references are to Baker-Gollub's Chaotic Dynamics and Baker-Blackburn's The Pendulum that have a lot of phase diagrams with attractors, but no theorems. From what I understand there is …",
+  "lean": "theorem main :\n    ∀ q amplitude frequency : ℝ,\n      0 < q → q < 1 / 2 → |amplitude| < 1 → 0 < frequency →\n      ∀ angle velocity : ℝ → ℝ, PendulumSolution q amplitude frequency angle velocity →\n        let period := 2 * Real.pi / frequency\n        (∃ x v : ℝ → ℝ, PendulumSolution q amplitude frequency x v ∧\n          Function.Periodic x period ∧ Function.Periodic v period ∧\n          TendstoUniformlyOn (fun (n : ℕ) t =>\n            (angle (t + n * period), velocity (t + n * period)))\n            (fun t => (x t, v t)) atTop (Icc 0 period)) ∧\n        (∀ (m : ℕ) (winding : ℤ), 0 < m →\n          (∀ t, angle (t + (m : ℝ) * period) = angle t + winding * (2 * Real.pi)) →\n          winding = 0 ∧ Function.Periodic angle period ∧ Function.Periodic velocity period)",
+  "solution": {
+    "problem_id": "mo-369109",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216019",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-07T07:16:11.714044+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:53:08Z"
+}

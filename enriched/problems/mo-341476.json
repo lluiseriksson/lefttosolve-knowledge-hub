@@ -1,0 +1,62 @@
+{
+  "id": "mo-341476",
+  "title": "How to use Stein-Tomas theorem to check to following inequality?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/341476",
+  "module": "OMAStatements.S_mo_341476",
+  "file": "statements/mo-341476.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-341476.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently, I am reading Rodnianski & Schlag \nTime decay for solutions of Schrödinger equations with rough and time-dependent potentials. In lemma 3.2, R&S said that by using Stein-Tomas theorem in Stein's version one has\n\\begin{equation}\\lVert \\int_{\\mathbb{R}^3} \\frac{exp(i|x-y|)}{4 \\pi |x-y|} f(y) dy\\rVert_{L^4(\\mathbb{R}^3)} \\le C \\lVert f \\rVert_{L^{\\frac{4}{3}}(\\mathbb{R}^3)}.\n\\end{equation}\nI have read some references about Stein-Tomas theorem (Fourier Restriction estimate), but I really don't know how to apply this theorem to the proof of the inequality? Can some one give me some tips?",
+  "lean": "theorem main : ∃ K : NNReal, ∀ f : E → ℂ, test f → eLpNorm (out f) 4 volume ≤ K*eLpNorm f (4/3) volume",
+  "solution": {
+    "problem_id": "mo-341476",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/224618",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T03:16:54.642419+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-341476.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ f : E → ℂ, test f → (∀ x, Integrable (core f x)) ∧ ∀ n : ℕ, AEStronglyMeasurable (reg n f) volume"
+    },
+    {
+      "id": "mo-341476.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∃ K : NNReal, ∀ f : E → ℂ, test f → ∀ n : ℕ, eLpNorm (reg n f) 4 volume ≤ K*eLpNorm f (4/3) volume"
+    },
+    {
+      "id": "mo-341476.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 15,
+      "statement_preview": "∀ f : E → ℂ, ∀ x : E, Integrable (core f x) → Tendsto (fun n => reg n f x) atTop (𝓝 (out f x))"
+    }
+  ],
+  "enriched_utc": "2026-12-11T22:52:54Z"
+}

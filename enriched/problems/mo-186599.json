@@ -1,0 +1,36 @@
+{
+  "id": "mo-186599",
+  "title": "stein structure of cotangent bundles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/186599",
+  "module": "OMAStatements.S_mo_186599",
+  "file": "statements/mo-186599.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-186599.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a compact manifold with dimension $\\geq 3$. By a theorem of ELIASHBERG,\n\nthe cotangent bundle of $M$ admits an integrable complex structure $J$ such that\n\n$(T^*M, J)$ is a stein manifold. My question is: Define the map $f$ by\n\n$$f: T^*M \\rightarrow T^*M, (x,v) \\rightarrow (x, -v), x \\in M, v \\in T_x^*M$$.\nIs it true that $f$ is an anti-holomorphic map with respect to the complex structure $J$ on $T^*M$?",
+  "lean": "theorem main :\n    (∃ e : TorusCotangent ≃ₜ (Fin 3 → Punctured),\n      ∀ p i, (e p i : ℂ) = coord (p i)) ∧\n    ¬ ∃ F : ComplexCoords → ComplexCoords,\n      (∀ p, F (fun i => coord (p i)) = fun i => coord (fiberNegation p i)) ∧\n      DifferentiableAt ℂ (fun z i => conj (F z i)) (fun _ => 1)",
+  "solution": {
+    "problem_id": "mo-186599",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217126",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T06:18:46.131891+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:52:52Z"
+}

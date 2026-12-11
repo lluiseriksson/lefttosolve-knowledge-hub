@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-11T22:30:42Z` (Cycle #710).
+Updated `2026-12-11T22:53:49Z` (Cycle #711).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -10,7 +10,7 @@ Updated `2026-12-11T22:30:42Z` (Cycle #710).
   - Open step: `arxiv-1911.11038.R1.H2`
 - **`mo-512692`** (1 open steps remaining; repos: extremal-polynomial-approximation-geometry, exact-eigenvalue-localization-spread-polynomial-root-geometry, noncommutative-trace-operator-mean-geometry, genus2-twist-jacobian-barriers, all-cut-bosonic-ppt-balls-radical-law, exact-classical-algebraic-curves-evolutes-pedals-envelopes)
   - Open step: `mo-512692.R1.H3`
-- **`mo-512924`** (1 open steps remaining; repos: ramanujan-fp-nullity-isogeny, orth-matrix-rep-phase-transition, biased-graph-lorentzian-wall-chasm, d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix, entropic-ricci-complete-graph-potts, gaussian-elliptic-wick-spectral-turan)
+- **`mo-512924`** (1 open steps remaining; repos: ramanujan-fp-nullity-isogeny, biased-graph-lorentzian-wall-chasm, d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix, entropic-ricci-complete-graph-potts, gaussian-elliptic-wick-spectral-turan, graph-operator-snf-duality-v2)
   - Open step: `mo-512924.R1.H2`
 - **`Erdos1056.erdos_1056.variants.noll_simmons`** (1 open steps remaining; repos: erdos-1056-factorial-congruences, erdos-107-happy-ending-chirotope-barriers, erdos-101-four-collinear-barriers, erdos-1053-multiperfect-smoothness-barriers, erdos-1159-projective-blocking-caps, erdos-12-divisibility-barriers)
   - Open step: `Erdos1056.erdos_1056.variants.noll_simmons.R1.H2`
@@ -40,13 +40,15 @@ Updated `2026-12-11T22:30:42Z` (Cycle #710).
   - Open step: `oeis-a232463.R1.H2`
 - **`opg-the-crossing-number-of-the-complete-bipartite-graph`** (1 open steps remaining; repos: entropic-ricci-complete-graph-potts, zarankiewicz-bipartite-crossing-barriers, entropic-ricci-stars-bipartite-sqrtlog, biased-graph-lorentzian-wall-chasm, eulerian-bipartite-c4-packing, graph-operator-snf-duality-v2)
   - Open step: `opg-the-crossing-number-of-the-complete-bipartite-graph.R1.H2`
-- **`oeis-a180493`** (1 open steps remaining; repos: all-r-bollobas-nikiforov-mehler, wilson-area-law-cluster-lean-v2, ym-d4-all-lengths-zero-straddling-osrp, exact-2d-su2-wilson-evaluation-v2, lgt-recoverability-wilson-2d-v2, wilson-rg-interface-v2)
+- **`oeis-a180493`** (1 open steps remaining; repos: all-r-bollobas-nikiforov-mehler, wilson-area-law-cluster-lean-v2, ym-d4-all-lengths-zero-straddling-osrp, ym2d-all-coupling-lsi, exact-2d-su2-wilson-evaluation-v2, lgt-recoverability-wilson-2d-v2)
   - Open step: `oeis-a180493.R1.H2`
-- **`oeis-a113917`** (1 open steps remaining; repos: jrs-antidistinguishability-all-n, all-h-additive-bases-subordinator, all-cut-bosonic-ppt-balls-radical-law, all-r-bollobas-nikiforov-mehler, all-r-lorentz-kkt-hamming-turan, spherical-khintchine-all-d)
+- **`mo-341476`** (1 open steps remaining; repos: erdos791-fourier-bochner-hbases, graph-operator-snf-duality-v2, nonabelian-fourier-coxeter-ricci, recht-re-upper-threshold-m6-bargmann-galois-fourier, additive-bases-laplace-fourier, convex-body-affine-volume-geometry)
+  - Open step: `mo-341476.R1.H2`
+- **`oeis-a113917`** (1 open steps remaining; repos: jrs-antidistinguishability-all-n, all-h-additive-bases-subordinator, all-cut-bosonic-ppt-balls-radical-law, all-r-bollobas-nikiforov-mehler, all-r-lorentz-kkt-hamming-turan, hl-maximal-c47-upper)
   - Open step: `oeis-a113917.R1.H2`
 - **`oeis-a399659`** (1 open steps remaining; repos: exact-eigenvalue-localization-spread-polynomial-root-geometry, extremal-polynomial-approximation-geometry, quantum-k-polynomial-confinement, ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4, erdos-222-two-squares-gap-barriers, polynomial-decomposition-reconfig-certificates-v2)
   - Open step: `oeis-a399659.R1.H1`
-- **`erdos-222`** (1 open steps remaining; repos: erdos-222-two-squares-gap-barriers, erdos-107-happy-ending-chirotope-barriers, covering-spectral-gap-dichotomy, erdos-101-four-collinear-barriers, erdos-1053-multiperfect-smoothness-barriers, erdos-1056-factorial-congruences)
+- **`erdos-222`** (1 open steps remaining; repos: erdos-222-two-squares-gap-barriers, erdos-107-happy-ending-chirotope-barriers, erdos-101-four-collinear-barriers, erdos-1053-multiperfect-smoothness-barriers, erdos-1056-factorial-congruences, erdos-1159-projective-blocking-caps)
   - Open step: `erdos-222.R1.H1`
 - **`Erdos12.erdos_12.parts.iii`** (1 open steps remaining; repos: erdos-1-sum-distinct-n9, erdos-107-happy-ending-chirotope-barriers, erdos-12-divisibility-barriers, jsp-000853-set-mappings, erdos-101-four-collinear-barriers, erdos-1053-multiperfect-smoothness-barriers)
   - Open step: `Erdos12.erdos_12.parts.iii.R1.H2`
@@ -60,40 +62,38 @@ Updated `2026-12-11T22:30:42Z` (Cycle #710).
   - Open step: `mo-425944.R1.H2`
 - **`opg-multicolour-erdos-hajnal-conjecture`** (1 open steps remaining; repos: erdos-107-happy-ending-chirotope-barriers, erdos-101-four-collinear-barriers, erdos-1053-multiperfect-smoothness-barriers, erdos-1056-factorial-congruences, erdos-1159-projective-blocking-caps, erdos-12-divisibility-barriers)
   - Open step: `opg-multicolour-erdos-hajnal-conjecture.R1.H2`
-- **`mo-244828`** (1 open steps remaining; repos: quantum-k-antidistinguishability-phase-transition, complex-antidistinguishability-phase-transition, hypergraph-sre-orbit-phase-transition, orth-matrix-rep-phase-transition, grid-nogo-combinatorial-certificates-v2, jsp-000419-random-poly-max)
+- **`mo-244828`** (1 open steps remaining; repos: quantum-k-antidistinguishability-phase-transition, complex-antidistinguishability-phase-transition, hypergraph-sre-orbit-phase-transition, grid-nogo-combinatorial-certificates-v2, jsp-000419-random-poly-max, monotone-ground-state-hardy-lieb-thirring)
   - Open step: `mo-244828.R1.H3`
-- **`mo-259626`** (1 open steps remaining; repos: exact-eigenvalue-localization-spread-polynomial-root-geometry, extremal-polynomial-approximation-geometry, algebraic-entropy-gauge-cmi-v2, lattice-gauge-block-coercivity-v2, polynomial-decomposition-reconfig-certificates-v2, quantum-cloning-estimation-geometry)
-  - Open step: `mo-259626.R1.H1`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `177` steps solved in last 24h (`275` total solved steps)
-- **`Erdos1052.erdos_1052`**: `87` steps solved in last 24h (`4575` total solved steps)
+- **`Erdos1052.erdos_1052`**: `85` steps solved in last 24h (`4575` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `63` steps solved in last 24h (`289` total solved steps)
-- **`Erdos114.erdos_114`**: `62` steps solved in last 24h (`105` total solved steps)
+- **`Erdos114.erdos_114`**: `61` steps solved in last 24h (`105` total solved steps)
 - **`oeis-a344146`**: `45` steps solved in last 24h (`45` total solved steps)
-- **`Erdos107.erdos_107`**: `42` steps solved in last 24h (`627` total solved steps)
-- **`Erdos396.erdos_396`**: `22` steps solved in last 24h (`1114` total solved steps)
-- **`oeis-a329478`**: `17` steps solved in last 24h (`23` total solved steps)
-- **`Erdos101.erdos_101`**: `17` steps solved in last 24h (`1426` total solved steps)
+- **`oeis-a329478`**: `21` steps solved in last 24h (`27` total solved steps)
+- **`Erdos396.erdos_396`**: `18` steps solved in last 24h (`1114` total solved steps)
+- **`Erdos107.erdos_107`**: `17` steps solved in last 24h (`627` total solved steps)
 - **`Erdos19.erdos_19`**: `16` steps solved in last 24h (`87` total solved steps)
 - **`oeis-a376118`**: `16` steps solved in last 24h (`39` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `14` steps solved in last 24h (`1067` total solved steps)
-- **`oeis-a202750`**: `12` steps solved in last 24h (`12` total solved steps)
+- **`Erdos1020.erdos_1020`**: `14` steps solved in last 24h (`20` total solved steps)
+- **`Erdos101.erdos_101`**: `14` steps solved in last 24h (`1426` total solved steps)
+- **`oeis-a202750`**: `13` steps solved in last 24h (`13` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `13` steps solved in last 24h (`1067` total solved steps)
 - **`oeis-a263979`**: `11` steps solved in last 24h (`56` total solved steps)
 - **`Arxiv.2607.06396.alon_tarsi_short_cycle_cover`**: `11` steps solved in last 24h (`17` total solved steps)
-- **`BealConjecture.beal_conjecture`**: `9` steps solved in last 24h (`31` total solved steps)
 - **`Green14.W_3_15`**: `9` steps solved in last 24h (`138` total solved steps)
 - **`Erdos1095.erdos_1095.variants.lower_solved`**: `8` steps solved in last 24h (`10` total solved steps)
-- **`Erdos1020.erdos_1020`**: `8` steps solved in last 24h (`14` total solved steps)
+- **`BealConjecture.beal_conjecture`**: `8` steps solved in last 24h (`31` total solved steps)
 - **`oeis-a350520`**: `7` steps solved in last 24h (`10` total solved steps)
 - **`Constant14.c14_lower_bound`**: `7` steps solved in last 24h (`13` total solved steps)
+- **`oeis-a347928`**: `6` steps solved in last 24h (`9` total solved steps)
 - **`OeisA83753.conjecture`**: `6` steps solved in last 24h (`6` total solved steps)
-- **`Arxiv.2610.08796.exists_isPolyTime_bayesNash`**: `6` steps solved in last 24h (`28` total solved steps)
 - **`arxiv-2402.01471`**: `6` steps solved in last 24h (`79` total solved steps)
 - **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `6` steps solved in last 24h (`77` total solved steps)
 - **`Erdos542.erdos_542.variants.only_two`**: `6` steps solved in last 24h (`10` total solved steps)
 - **`mo-319175`**: `6` steps solved in last 24h (`6` total solved steps)
-- **`OeisA229969.conjecture_4`**: `6` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a331784`**: `5` steps solved in last 24h (`7` total solved steps)
 - **`CollatzConjecture.collatz_conjecture`**: `5` steps solved in last 24h (`64` total solved steps)
+- **`erdos-132`**: `5` steps solved in last 24h (`29` total solved steps)

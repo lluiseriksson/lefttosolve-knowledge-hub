@@ -1,0 +1,37 @@
+{
+  "id": "mo-433113",
+  "title": "Show that continuous maps between smooth manifolds can be approximated by smooth maps WITHOUT using Whitney's embedding theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/433113",
+  "module": "OMAStatements.S_mo_433113",
+  "file": "statements/mo-433113.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-433113.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "As it is well-known (and for example this question shows) each continuous map between smooth manifolds is homotopically equivalent to a smooth map that can be constructed using the Whitney embedding theorem.\n\nMy question is: does an intrinsic proof of this result exist, i.e. one that avoids using Whitney or other embedding theorems?\n\nMy vague idea is the following: without loss of generality, we can assume that the smooth manifolds are Riemannian manifolds. Now I would like to say something along the lines of \"since we can smooth our continuous function locally, we can try to exploit the metric to define a notion of convex combination of points on the codomain manifold so that we can attach the local pieces together using a partition of unity in the same way as we do in the Euclidean case\". The idea seems nice, but I suspect that it might not work because convex combination of points might be hard to define in a smooth way, but I don't know.\n\nA similar and very related question is how to show that the collection of smooth maps between two Riemannian manifolds is dense in the set of continuous maps w.r.t. the sup norm without resorting to the Nash embedding theorem.\n\nEvery comment …",
+  "lean": "theorem main :\n    ∀ {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n      {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]\n      {M : Type w} [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n      [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]\n      {N : Type z} [TopologicalSpace N] [T2Space N] [SecondCountableTopology N]\n      [ChartedSpace F N] [IsManifold 𝓘(ℝ, F) ∞ N]\n      (f : C(M, N)),\n      ∃ g : C(M, N), ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ g ∧ f.Homotopic g",
+  "solution": {
+    "problem_id": "mo-433113",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256167",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T22:47:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:52:25Z"
+}

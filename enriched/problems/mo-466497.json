@@ -1,0 +1,36 @@
+{
+  "id": "mo-466497",
+  "title": "Mutants or not?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/466497",
+  "module": "OMAStatements.S_mo_466497",
+  "file": "statements/mo-466497.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466497.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Two 4-tangles (drawn unneccesarily complicated to show how they are\nrelated - both are 6-tangles capped off with the same cap):\n\n(alternate version with ends at the same point)\n\nIf I could turn over the inner red box...but I can't, 6-tangles have no mutants. Nevertheless, an example where the box is asymmetric with respect to turnover:\n\nYet (if I didn't botch the isotopies), the two tangles in image 1 are mutants.\n\nCan you either\n\n• prove (maybe by induction) that both tangles are always mutants or\n\n• give a counterexample? If it makes the 4-tangles non-algebraic, it \"doesn't count\" for my purpose (devising a new language for algebraic knots), but it is still good to know.",
+  "lean": "theorem main : ∀ T : Set Space, IsSixTangle T → ConwayMutants (upperTangle T) (lowerTangle T)",
+  "solution": {
+    "problem_id": "mo-466497",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256149",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T22:42:08.465024+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:53:10Z"
+}

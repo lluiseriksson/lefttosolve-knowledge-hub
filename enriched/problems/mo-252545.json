@@ -1,0 +1,36 @@
+{
+  "id": "mo-252545",
+  "title": "local root number calculation",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/252545",
+  "module": "OMAStatements.S_mo_252545",
+  "file": "statements/mo-252545.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-252545.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For discrete series L-parameter $\\phi:W_\\mathbb{R}\\rightarrow Sp(2n)(\\mathbb{C})$\ngiven by Harish-Chandra parameter $(a_1,\\cdots, a_n)$ with $a_1>\\cdots>a_n>0$ and $a_i\\in \\mathbb{Z}+1/2$. How to calculate the root number $\\epsilon(1/2,\\phi)$ in terms of $a_1,\\cdots,a_n$? Is it true $\\epsilon(1/2,\\phi)=\\prod\\limits_{j=1}^{n}(-1)^{a_j+1/2}$? Thanks in advance!\n\nRemark: Note first that $\\phi=\\bigoplus\\limits_i\\phi_i$, where $\\phi_i:W_\\mathbb{R}\\rightarrow Sp(2)(\\mathbb{C})$ is determined by the Harish-Chandra parameter $(a_i)$. Then by the additive property of $\\epsilon$-factor, we have $\\epsilon(1/2,\\phi)=\\prod\\limits_{i}\\epsilon(1/2,\\phi_i)$. Thus the issue is to calculate each $\\epsilon(1/2,\\phi_i)$ accordingly. On the other hand, $\\phi_i|_{\\mathbb{C}^\\times}: z\\mapsto diag((z/\\bar{z})^{a_i},(z/\\bar{z})^{-a_i})$, then Knapp's article as above tells us that $\\epsilon(1/2,\\phi_i)=i^{2a_i+1}=(-1)^{a_i+1/2}$. Whence the above identity hold.",
+  "lean": "theorem main :\n    ∀ {n : ℕ+} (φ : SymplecticWeilRepresentation n) (k : Fin (n : ℕ) → ℕ)\n      (hφ : HasHarishChandraParameter φ k),\n    rootNumber φ hφ = ∏ j, (-1 : ℂ) ^ (k j + 1)",
+  "solution": {
+    "problem_id": "mo-252545",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256093",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T22:28:18.857413+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:52:33Z"
+}

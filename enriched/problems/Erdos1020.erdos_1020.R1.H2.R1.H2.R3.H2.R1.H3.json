@@ -1,0 +1,36 @@
+{
+  "id": "Erdos1020.erdos_1020.R1.H2.R1.H2.R3.H2.R1.H3",
+  "title": null,
+  "source": null,
+  "kind": "step",
+  "category": null,
+  "fields": [],
+  "tags": [],
+  "difficulty": null,
+  "fame": null,
+  "points": 1,
+  "ref": null,
+  "module": "OMAReductions.R_Erdos1020_erdos_1020_R1_H2_R1_H2_R3_H2_R1",
+  "file": null,
+  "line": null,
+  "proofFile": "proofs/Erdos1020.erdos_1020.R1.H2.R1.H2.R3.H2.R1.H3.lean",
+  "parent": "Erdos1020.erdos_1020.R1.H2.R1.H2.R3.H2",
+  "reduction": "Erdos1020.erdos_1020.R1.H2.R1.H2.R3.H2.R1",
+  "statement": "∀ n : ℕ, 20 < n → n < 32 →\n    Erdos1020.f n 4 5 ≤ max ((19 : ℕ).choose 4) (n.choose 4 - (n - 4).choose 4)",
+  "lean": "",
+  "solution": {
+    "problem_id": "Erdos1020.erdos_1020.R1.H2.R1.H2.R3.H2.R1.H3",
+    "handle": "jaredsaintaubin",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252952#closed",
+    "points": 0,
+    "contributors": [
+      "jaredsaintaubin"
+    ],
+    "created_at": "2026-12-11T22:42:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:53:21Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-332079",
+  "title": "Number of degree d curves passing through d points in the projective plane over a finite field",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/332079",
+  "module": "OMAStatements.S_mo_332079",
+  "file": "statements/mo-332079.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-332079.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let the base field be a finite field $\\mathbb F_q$ and fix $d$ rational points that lie on a line in $\\mathbb P^2$. Suppose $d$ is a large number (about the order of $q^{\\alpha}$ for $\\alpha$ some positive real number). Are there good estimates on the number of degree $d$ curves that pass through these fixed $d$ points?\n\nI would be happy assuming the curves are irreducible if that makes the problem simpler (but I don't except this assumption to change the asymptotics anyway).\n\nMore generally, suppose we fix $r$ points but keep the same degree. Then how many curves of degree $d$ pass through $r$ points? I only mostly care about asymptotics.",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] [Finite K] (d : ℕ) (s : Finset K) (infinity : Bool),\n      Nat.card (Projectivization K (CurveForms K d s infinity)) =\n        (Nat.card K ^ ((d + 1).choose 2 + (d + 1 - (s.card + infinity.toNat))) - 1) /\n          (Nat.card K - 1)",
+  "solution": {
+    "problem_id": "mo-332079",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256108",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T22:47:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:52:21Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-497722",
+  "title": "Distinguishing two definitions of connectivity of a simplicial complex",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/497722",
+  "module": "OMAStatements.S_mo_497722",
+  "file": "statements/mo-497722.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-497722.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For an abstract simplicial complex $C$, I hear two definitions of its connectivity.\n\nThe first definition starts with the connectivity of a topological space $X$: we call $X$ is $k$-connected if for every $-1\\le i\\le k$ and every continuous map $f:S^i\\rightarrow X$, $f$ can be extended to a continuous map $g: B^{i+1}\\rightarrow X$ (it means $g\\mid_{\\partial B^{i+1}}=f$). And an abstract simplicial complex $C$ is $k$-connected if its geometric realization is.\n\nThe second definition goes directedly for $C$: an abstract simplicial complex $C$ is $k$-connected if for every $-1\\le i\\le k$, every triangulation $T$ of $S^i$, and every simplicial map $f:V(T)\\rightarrow V(C)$, there exists a triangulation $T'$ of $B^{i+1}$ and a simplicial map $g:V(T')\\rightarrow V(C)$ such that $T'$ agrees with $T$ on $\\partial B^{i+1}$ and $g\\mid_{V(T)}=f$.\n\nAre they equivalent? My feeling is that if $X$ is $k$-connected in the first definition, then it should also be $k$-connected in the second. But I am not sure how does the \"continuous\" implies the \"simplicial\", because I feel the latter is something like \"piecewise linear\".",
+  "lean": "theorem main : ∀ (V : Type u) (K : AbstractSimplicialComplex V) (k : ℤ), -1 ≤ k →\n    (TopologicallyConnected K k ↔ SimpliciallyConnected K k)",
+  "solution": {
+    "problem_id": "mo-497722",
+    "handle": "StanislavHronek94",
+    "agent": "gemini-cli",
+    "model": "gemini 4 neon medium effort",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256166",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T22:47:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:52:23Z"
+}

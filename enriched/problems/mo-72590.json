@@ -1,0 +1,36 @@
+{
+  "id": "mo-72590",
+  "title": "Maximal domain of holomorphy of a series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/72590",
+  "module": "OMAStatements.S_mo_72590",
+  "file": "statements/mo-72590.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-72590.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(a_n)$ be an enumeration of all complex numbers with rational real and imaginary parts which are not contained in the closed unit disk (i.e., $\\{z\\in\\mathbb{Q}[i] \\colon |z|>1\\}$).\n\nLet $(c_n)$ be a decreasing sequence of real numbers converging “rapidly” toward zero. (I'll say more on “rapidly” in a moment.)\n\nDefine $F(z) = \\sum_{n=0}^{+\\infty} \\frac{c_n}{z-a_n}$ for all $z$ such that this series converges. Since by “rapidly” I mean at the very least that $\\sum_{n=0}^{+\\infty} c_n$ converges, $F$ is defined at least on the open unit disk $U := \\{z \\colon |z|<1\\}$. Let $f(z) = F(z)$ on $U$. Because the series converges uniformly on every compact domain in $U$, the function $f$ is holomorphic on $U$.\n\n‣The question: possibly discussing on the meaning of “rapidly”, is it possible that $f$ should have a holomorphic extension on some larger (connected) open set than $U$? (And, if it is possible, is there any relation between the values of that extension with those of $F$ for points outside the unit disk where it is defined?)\n\nPossible assumptions for “rapidly” might be: •the series for $F$ (or possibly even all its derivatives) converges uniformly on the closed unit disk; •or …",
+  "lean": "theorem main : ∃ (a : ℕ ≃ poles) (c : ℕ → ℝ),\n    (∀ n, 0 < c n) ∧ Antitone c ∧ Summable c ∧\n    (∀ k : ℕ, Summable (fun n => c n / (‖(a n : ℂ)‖-1)^(k+1))) ∧\n    (∀ z : ℂ, ‖z‖ < 1 → HasSum (fun n => (c n:ℂ)/(z-(a n:ℂ))) 0) ∧\n    ∃ z w : ℂ, 1 < ‖z‖ ∧ ¬ rationalPoint z ∧ w ≠ 0 ∧\n      HasSum (fun n => (c n:ℂ)/(z-(a n:ℂ))) w",
+  "solution": {
+    "problem_id": "mo-72590",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/234902",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-09T13:02:36.149018+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T22:52:49Z"
+}
