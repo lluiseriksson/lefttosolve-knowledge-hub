@@ -1,21 +1,21 @@
 {
-  "updated_utc": "2026-12-11T10:40:39Z",
-  "cycle": 113,
+  "updated_utc": "2026-12-11T11:16:36Z",
+  "cycle": 114,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
-      "generated_at": "2026-12-11T07:45:20.343264+00:00",
-      "total_theorems": 1262988,
-      "total_definitions": 304643,
-      "total_edges": 26785712,
+      "generated_at": "2026-12-11T10:45:20.439629+00:00",
+      "total_theorems": 1266221,
+      "total_definitions": 305030,
+      "total_edges": 26828329,
       "environments": [
         {
           "dir": "0df444a",
           "toolchain": "leanprover/lean4:v4.33.1",
-          "theorems": 1226032,
-          "definitions": 297711,
-          "solutions": 1252667,
-          "edges": 26608381
+          "theorems": 1229265,
+          "definitions": 298098,
+          "solutions": 1255980,
+          "edges": 26650998
         },
         {
           "dir": "c5ea003",
@@ -43,10 +43,76 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2524,
-        "projects": 1886
+        "results": 2526,
+        "projects": 1888
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000031",
+          "title": "Edge-disjoint Hamilton cycles in near-bipartite graphs (Csaba–Kühn–Lo–Osthus–Treglown, Theorem 1.3.8)",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "jtraverso/cklot-bipartite-hamilton-decompositions",
+          "trust": "high",
+          "published_at": "2026-12-11T11:03:30Z",
+          "abstract": "A Lean 4 / Mathlib proof of Theorem 1.3.8 of Csaba–Kühn–Lo–Osthus–Treglown, Proof of the 1-factorization and Hamilton decomposition conjectures (Memoirs AMS 244, 2016; arXiv:1401.4159), the near-bipartite case of their Hamilton cycle results (CKLOT.theorem138 : CKLOT.Theorem138).",
+          "theorem_names": [
+            "CKLOT.theorem138"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "bipartite",
+            "graph"
+          ],
+          "matched_repos": [
+            "ym-entropic-ricci-cycles-exact-order",
+            "eulerian-bipartite-c4-packing",
+            "biased-graph-lorentzian-wall-chasm",
+            "entropic-ricci-stars-bipartite-sqrtlog",
+            "hypercube-edge-khitting-q3-hierarchy",
+            "jsp-000853-set-mappings"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 80
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000030",
+          "title": "Erdos Problem 750: Independent Sets in Graphs of Infinite Chromatic Number",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "XLHsy/palomar-proofs",
+          "trust": "high",
+          "published_at": "2026-12-11T10:34:54Z",
+          "abstract": "Lean 4 formalization of two known bounds for Erdos Problem 750. For each real epsilon > 0, there is a graph of infinite chromatic number in which every nonempty finite set of m vertices contains an independent set of size at least m/2 - epsilon*m. The other theorem states the sam",
+          "theorem_names": [
+            "Erdos750.erdos_750.variants.c_gt_quarter",
+            "Erdos750.erdos_750.variants.epsilon"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "chromatic",
+            "erdos",
+            "graph"
+          ],
+          "matched_repos": [
+            "erdos-911-size-ramsey-barriers",
+            "erdos-222-two-squares-gap-barriers",
+            "erdos-128-one-fortieth",
+            "erdos-lovasz-tihany-4-4-alpha-3-lean4",
+            "jsp-000656-list-chromatic-random",
+            "jsp-000853-set-mappings"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 80
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000029",
@@ -1486,89 +1552,6 @@
           ],
           "top_repo_score": 10,
           "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000055",
-          "title": "Lean 4 Formalization of the Descent-Counting Polynomial Identity, Zero-Set Expansion, Kitaev-Remmel Identification, and Algebraic Cores Behind Sundaram's Subwor",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "mathdiscoveries/subword-order-homology-sundaram",
-          "trust": "high",
-          "published_at": "2026-12-10T20:11:34Z",
-          "abstract": "For an n-letter alphabet (n>=2) under subword order and finite nonempty T subseteq [1,k], write H(T) for reduced S_n-homology of the rank-selected order complex. Sundaram (2021) conjectured that H(T) is a nonnegative integer combination of positive tensor powers of V=S_{(n-1,1)},",
-          "theorem_names": [
-            "SubwordOrderHomologySundaramChallenge.theorem_A_coeff",
-            "SubwordOrderHomologySundaramChallenge.theorem_A_nonneg",
-            "SubwordOrderHomologySundaramChallenge.theorem_A_eval",
-            "SubwordOrderHomologySundaramChallenge.theorem_A_k_independent",
-            "SubwordOrderHomologySundaramChallenge.lemma_D_support",
-            "SubwordOrderHomologySundaramChallenge.theorem_B_ring_conjecture11"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "hall",
-            "polynomial",
-            "ring",
-            "tensor"
-          ],
-          "matched_repos": [
-            "permanent-determinant-tensor-rank-chasm",
-            "polynomial-decomposition-reconfig-certificates-v2",
-            "quantum-k-polynomial-confinement",
-            "affine-subspace-even-quadratic",
-            "chebyshev-block-sensitivity-bounds",
-            "erdos-128-one-fortieth"
-          ],
-          "top_repo_score": 11,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000054",
-          "title": "Robust positive semidefinite completion: compatible reserves and attained duality",
-          "arxiv_cats": [
-            "math.OC",
-            "math.CO"
-          ],
-          "repository": "jtraverso/lovasz-theta",
-          "trust": "high",
-          "published_at": "2026-12-10T19:47:45Z",
-          "abstract": "Main theorems of Paper I (preprint 1.0.1), stated with Mathlib definitions only, over real matrices indexed by a finite type. (1) Theorem 1.1: if the feasible set {X PSD : <D_i, X> = b_i} of a real SDP with symmetric C and symmetric rows D_i (finitely many, possibly redundant) co",
-          "theorem_names": [
-            "RobustPSDCompletion.attained_sdp_duality",
-            "RobustPSDCompletion.attained_sdp_duality_of_isCompact",
-            "RobustPSDCompletion.triangleFree_compatible_reserve",
-            "RobustPSDCompletion.adaptive_budget_iff_sparse_l1",
-            "RobustPSDCompletion.reserved_diagonal_iff_sparse_psd",
-            "RobustPSDCompletion.forest_reserved_iff_adaptive"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "clique",
-            "graph",
-            "matrix",
-            "positive semidefinite",
-            "psd",
-            "trace"
-          ],
-          "matched_repos": [
-            "lovasz-theta-triangle-free-thresholds",
-            "ym-sharp-free-circular-lsi-compact-groups",
-            "entropic-ricci-complete-graph-potts",
-            "all-cut-bosonic-ppt-balls-radical-law",
-            "d4-ym-fcc-glueball-duality-static-potential-and-transfer-matrix",
-            "d4-ym-reflection-positivity-static-quark-potential-and-mass-gap"
-          ],
-          "top_repo_score": 14,
-          "priority_score": 95
         }
       ]
     },
@@ -3854,44 +3837,44 @@
       ],
       "formal_conjectures_commits": [
         {
-          "sha": "8a06ed29dd",
-          "date": "2026-12-11T07:46:13",
-          "message": "docs: add Ying Chen to AUTHORS (#10171)"
+          "sha": "2b56f47e9c",
+          "date": "2026-12-11T10:30:39",
+          "message": "test(WrittenOnTheWallII): prove the six-cycle girth (#8443)"
         },
         {
-          "sha": "9eddb4ac83",
-          "date": "2026-12-11T05:56:29",
-          "message": "feat(Paper/RiemannZetaMoments): link a Lean proof of `moment_isEquiv₁` (#8349)"
+          "sha": "5837650ac2",
+          "date": "2026-12-11T10:30:35",
+          "message": "test(ErdosProblems/554): prove the one-colour five-cycle Ramsey value (#8439)"
         },
         {
-          "sha": "a565539f01",
-          "date": "2026-12-11T04:37:20",
-          "message": "feat(Paper/RiemannZetaMoments): link a Lean proof of `moment_isEquiv₂` (#8611)"
+          "sha": "cacea1b6ce",
+          "date": "2026-12-11T10:30:31",
+          "message": "feat(OEIS/108569): exhibit an odd term with seven distinct primes (#8394)"
         },
         {
-          "sha": "257e56652a",
-          "date": "2026-12-10T20:38:01",
-          "message": "feat(GreensOpenProblems/87): link Lean proof of `exists_tendsto` (#8800)"
+          "sha": "1c557bb47e",
+          "date": "2026-12-11T10:30:27",
+          "message": "OEIS 183129, 181076, 181078, 181084, 183128: prove a_0 (#8713)"
         },
         {
-          "sha": "e45e048441",
-          "date": "2026-12-10T16:40:22",
-          "message": "feat(Paper/RiemannHypothesisEquivalents): link Lean proofs of five RH criteria (#8459)"
+          "sha": "417cad025c",
+          "date": "2026-12-11T10:30:23",
+          "message": "OEIS 181082: prove a_0 (#8709)"
         },
         {
-          "sha": "c8a6b1dd06",
-          "date": "2026-12-10T15:07:48",
-          "message": "feat(ErdosProblems/982): add near-circle variant (#9202)"
+          "sha": "0beaef18f9",
+          "date": "2026-12-11T10:30:20",
+          "message": "OEIS 158110: prove a_0 (#8708)"
         },
         {
-          "sha": "6f35ad2055",
-          "date": "2026-12-10T14:52:15",
-          "message": "feat(Arxiv/2211.15847): add the continuous periodic tiling conjecture in the plane, with solved variants (#100"
+          "sha": "c12ef398cc",
+          "date": "2026-12-11T10:30:15",
+          "message": "Prove recurrences and the integrality bridge for arctangent sums (#7055)"
         },
         {
-          "sha": "582113c5e6",
-          "date": "2026-12-10T14:51:25",
-          "message": "feat(Wikipedia/TuzaConjecture): add Wang and Kandasamy bounds (#9005)"
+          "sha": "5122ffc3e9",
+          "date": "2026-12-11T10:30:11",
+          "message": "feat(ErdosProblems/373): add `erdos_373.variants.of_abc` with Palomar formal proof (#10113)"
         }
       ]
     }
