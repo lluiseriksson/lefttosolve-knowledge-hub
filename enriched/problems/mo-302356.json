@@ -1,0 +1,37 @@
+{
+  "id": "mo-302356",
+  "title": "Is this a pseudodifferential operator?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/302356",
+  "module": "OMAStatements.S_mo_302356",
+  "file": "statements/mo-302356.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302356.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a non-compact manifold and $D$ a first-order self-adjoint elliptic differential operator on $M$. Then is the bounded operator\n\n$$A:=\\sqrt{(D^2+1)^{-1}}:L^2(M)\\rightarrow H^1(M)$$\n\na pseudodifferential operator? More precisely, is there a pseudodifferential operator $P:C_c^\\infty(M)\\rightarrow C_c^\\infty(M)$ of order $-1$ such that $P$ extends to $A$?\n\nHere I am defining the inner product on $H^1(M)$ by $$\\langle s,t\\rangle_{H^1}=\\langle s,t\\rangle_{L^2}+\\langle Ds,Dt\\rangle_{L^2}.$$",
+  "lean": "theorem main :\n    ¬ ∃ P : TestFunction → TestFunction, ∀ f x,\n      (P (P f)).val x - deriv (deriv (P (P f)).val) x = f.val x",
+  "solution": {
+    "problem_id": "mo-302356",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247852",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T00:04:35.930411+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:22:42Z"
+}

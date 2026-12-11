@@ -1,0 +1,37 @@
+{
+  "id": "mo-416182",
+  "title": "Two basic questions on congruence subgroups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/416182",
+  "module": "OMAStatements.S_mo_416182",
+  "file": "statements/mo-416182.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-416182.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\DeclareMathOperator\\SL{SL}\\DeclareMathOperator\\GL{GL}$I have two questions related to congruence subgroups.\n\nLet $$\\Gamma=\\Gamma_0(N)=\\Big\\{\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\subset \\SL_2(\\mathbb{Z}) \\mid c \\equiv 0 \\pmod{N} \\Big\\}$$ be a congruence subgroup.\n\n• I am wondering why $\\Gamma \\backslash \\SL_2(\\mathbb{R}) \\simeq Z(\\mathbb{R})\\Gamma' \\backslash \\GL_2(\\mathbb{R})$, where $$\\Gamma'=\\Big\\{\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\subset \\GL_2(\\mathbb{Z}) \\mid c \\equiv 0 \\pmod{N} \\Big\\}.$$ (Here, $Z(\\mathbb{R})$ is the center of $\\GL_2(\\mathbb{R})$.) I think it might be true but I cannot prove it rigorously.\n\n• For $\\alpha \\in \\GL_2(\\mathbb{Q})$, consider the double coset decomposition\n$\\Gamma \\alpha \\Gamma = \\bigcup \\Gamma a_i$ in $\\GL_2(\\mathbb{Q})$, where $a_i \\in \\GL_2(\\mathbb{Q})$. Let $\\mathbb{A}_f$ be the finite adele ring of $\\mathbb{Q}$ and let $U_{\\Gamma} \\subset \\GL_2(\\mathbb{A}_{f})$ be an open compact subgroup such that $U_{\\Gamma} \\cap \\GL_2(\\mathbb{Q})=\\Gamma$ and $\\GL_2(\\mathbb{A})=\\GL_2(\\mathbb{Q})GL_2(\\mathbb{A}_f)$. I am wondering why the double coset decomposition $U_{\\Gamma}\\alpha U_{\\Gamma}=\\bigcup U_{\\Gamma}a_i$ holds in …",
+  "lean": "theorem main : ∀ N : ℕ, 0 < N →\n    (∀ a b : Mat ℝ, a.det = 1 → b.det = 1 → (slSame N a b ↔ glSame N a b)) ∧\n    (∀ b : Mat ℝ, b.det ≠ 0 → ∃ a : Mat ℝ, a.det = 1 ∧ glSame N a b)",
+  "solution": {
+    "problem_id": "mo-416182",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247840",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T00:04:42.052093+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:22:36Z"
+}

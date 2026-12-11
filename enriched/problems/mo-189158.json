@@ -1,0 +1,36 @@
+{
+  "id": "mo-189158",
+  "title": "Covering a finite set of points of height 1 by an affine open",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/189158",
+  "module": "OMAStatements.S_mo_189158",
+  "file": "statements/mo-189158.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-189158.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be a Noetherian ring and let $X$ be a finite type, separated $R$-scheme that is normal and integral. Let $x_1, \\dotsc, x_n \\in X$ be points of height $1$. Does there exist an open affine $U \\subset X$ containing the $x_i$?\n\nTo give some context, Lemma 4 of section 6.4 of \"Neron models\" of Bosch, Lutkebohmert, and Raynaud says that the answer should be 'yes' but I don't understand its proof (how does EGA IV, 8.10.5 apply to the $u_j$ constructed there?).",
+  "lean": "theorem main :\n    ∀ (R : Type*) [CommRing R] [IsNoetherianRing R]\n      (X : Scheme) (f : X ⟶ Spec (CommRingCat.of R))\n      [LocallyOfFiniteType f] [QuasiCompact f] [IsSeparated f]\n      [AlgebraicGeometry.IsIntegral X],\n      (∀ y : X, IsDomain ↥(X.presheaf.stalk y) ∧\n        IsIntegrallyClosed ↥(X.presheaf.stalk y)) →\n      ∀ (n : ℕ) (x : Fin n → X),\n        (∀ i : Fin n, ringKrullDim ↥(X.presheaf.stalk (x i)) = 1) →\n        ∃ U : X.Opens, IsAffineOpen U ∧ ∀ i : Fin n, x i ∈ U",
+  "solution": {
+    "problem_id": "mo-189158",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185737#proofs/mo-189158.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T00:14:41.366551+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:22:22Z"
+}

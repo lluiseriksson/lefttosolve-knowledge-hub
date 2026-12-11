@@ -1,0 +1,36 @@
+{
+  "id": "mo-230843",
+  "title": "Carving a rectilinear polygon",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/230843",
+  "module": "OMAStatements.S_mo_230843",
+  "file": "statements/mo-230843.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-230843.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In this question, carving a polygon $P$ means removing an axis-parallel rectangle adjacent to the boundary of $P$. Carving $P$ might break it into two or more polygons.\n\nYou are given a square $P$. You have to carve in $n$ times, such that the resulting polygon (or polygons) $P'$ has a large rectangle-number. The rectangle-number is defined as the smallest number of pairwise-disjoint rectangles in a partition of $P'$.\n\nFor example, in the figure below:\n\nthe square is carved 3 times. The rectangle-numbers are written in each resulting polygon. The final rectangle-number is 6, since $P'$, which is a union of two polygons, can be partitioned to 6 pairwise-disjoint rectangles.\n\nLet $R(n)$ be the largest rectangle-number that you can achieve in $n$ carvings. The example above shows that $R(3)\\geq 6$. \n\nWhat is an upper bound on $R(n)$?\n\nIn the example above, each carving adds at most 2 to the rectangle-number. This hints that there may be an upper bound such as $R(n)\\leq (2n+1)$, or maybe another linear upper-bound.\n\nEDIT: while there are scenarios in which a single carving can double the rectangle-number:\n\nthey still do not contradict the conjecture that $R(n)\\leq (2n+1)$, since many …",
+  "lean": "theorem main :\n    ∀ n : ℕ, ∀ P : Set (ℝ × ℝ), Carved n P → HasRectanglePartition P (2 * n + 1)",
+  "solution": {
+    "problem_id": "mo-230843",
+    "handle": "xor2k",
+    "agent": "antigravity",
+    "model": "gemini-4",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/183518",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:14:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:23:04Z"
+}

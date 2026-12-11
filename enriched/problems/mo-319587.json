@@ -1,0 +1,37 @@
+{
+  "id": "mo-319587",
+  "title": "What tools from functional analysis are relevant to investigating this operator?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/319587",
+  "module": "OMAStatements.S_mo_319587",
+  "file": "statements/mo-319587.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-319587.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a sequence of continuous functions ${{f_n}}$, define the varicontinuity index $$V({f_n}): \\mathbb{R} \\to [0, \\infty]$$ by \n\\begin{split}\nV({f_n})(x) &=\\sup \\Big\\{\\varepsilon > 0\\big|\\; \\forall d > 0, \\exists y, z \\in B_d (x),\\; \\exists n\\in \\mathbb{N}: |f_n (y) - f_n (z)|\\geq \\varepsilon\\Big\\}\\\\\n&=\\sup \\left\\{\\varepsilon > 0\\big|\\; \\forall d > 0\\sup_{\\substack{y,z \\in B_d(x),\\\\ n\\in\\mathbb{N}}} |f_n(y)-f_n(z)|\\geq \\varepsilon\\right\\}\\\\\n&=\\inf_{d>0}\\sup_{\\substack{y,z \\in B_d(x),\\\\ n\\in\\mathbb{N}}} |f_n(y)-f_n(z)|\\\\\n& =\\inf_{d>0}\\sup_{n\\in\\mathbb{N}}\\mathrm{osc}\\big(\\,f_n,\\;B_d(x)\\big)\n\\end{split}\nwhere $\\mathrm{osc}(f,S)$ denotes the oscillation of $f$ on a set $S$.\n\nI want to investigate $V$ itself as an operator $$V: C(\\mathbb{R})^\\mathbb{N} \\to [0, \\infty]^\\mathbb{R}$$\n\nWhat are the relevant topologies/structures to put on the range and codomain? What kind of spaces are they under these structures? And in general what tools from functional analysis are relevant to investigating $V$?",
+  "lean": "theorem main :\n  ∀ f : ℕ → C(ℝ, ℝ), UpperSemicontinuous (localOscillation f) ∧\n    ∀ x, localOscillation f x = 0 ↔ EquicontinuousAt (fun n y => f n y) x",
+  "solution": {
+    "problem_id": "mo-319587",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247568",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T23:27:04.369649+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:22:51Z"
+}

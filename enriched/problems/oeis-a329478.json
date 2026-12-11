@@ -1,0 +1,179 @@
+{
+  "id": "oeis-a329478",
+  "title": "A329478: a(n) = (Sum_{k=0..n-1}(-1)^k*(15*k+8)*beta(k)*t(k))/(2*n), where beta(k) = A005258(k), and t(k) is the coefficient of x^k in the e",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A329478",
+  "module": "OMAStatements.S_oeis_a329478",
+  "file": "statements/oeis-a329478.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a329478.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture 1: (i) a(n) is an integer for each n > 0. Moreover, a(n) is odd if and only if n is a positive power of two. · Conjecture 2: Let p > 5 be a prime and let S(p) = Sum_{k=0..p-1}(-1)^k*beta(k)*t(k). If p == 1,4 (mod 5) and p = x^2 + 15*y^2 (with x and y integers), then S(p) == 4*x^2-2p (mod p^2). If p == 2,8 (mod 15) and p = 3*x^2 + 5*y^2, then S(p) == 12*x^2-2p (mod p^2). If Leg(-15/p) = -1, then S(p) == 0 (mod p^2).",
+  "lean": "theorem main :\n    (∀ n : ℕ, 0 < n → ∃ z : ℤ, a n = z) ∧\n    (∀ n : ℕ, 0 < n → ∀ z : ℤ, a n = z → (Odd z ↔ ∃ j : ℕ, 1 ≤ j ∧ n = 2 ^ j)) ∧\n    (∀ p : ℕ, p.Prime → ∀ z : ℤ, a p = z →\n      8 * z ≡ 27 * jacobiSym p 3 + 5 * jacobiSym p 5 [ZMOD p]) ∧\n    (∀ p : ℕ, p.Prime → 5 < p →\n      ((p % 5 = 1 ∨ p % 5 = 4) → ∀ x y : ℤ, (p : ℤ) = x ^ 2 + 15 * y ^ 2 →\n        S p ≡ 4 * x ^ 2 - 2 * p [ZMOD (p : ℤ) ^ 2]) ∧\n      ((p % 15 = 2 ∨ p % 15 = 8) → ∀ x y : ℤ, (p : ℤ) = 3 * x ^ 2 + 5 * y ^ 2 →\n        S p ≡ 12 * x ^ 2 - 2 * p [ZMOD (p : ℤ) ^ 2]) ∧\n      (jacobiSym (-15) p = -1 → S p ≡ 0 [ZMOD (p : ℤ) ^ 2]))",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a329478.R1.H2.R1.H2.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (O : Type) [CommRing O] (k gt a b : O) (N Den Wp : O[X]),\n    k ^ 8 + k ^ 7 + 7 * k ^ 6 - 7 * k ^ 5 + 7 * k ^ 3 + 7 * k ^ 2 - k + 1 = 0 →\n    IsUnit (30 : O) →\n    5 * gt = 2 + 23 * k + 26 * k ^ 2 - 15 * k ^ 3 - 15 * k ^ 4 + 21 * k ^ 5 + "
+    },
+    {
+      "id": "oeis-a329478.R1.H2.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (O : Type) [CommRing O] (k gt a b : O) (N Den Wp : O[X]),\n    k ^ 8 + k ^ 7 + 7 * k ^ 6 - 7 * k ^ 5 + 7 * k ^ 3 + 7 * k ^ 2 - k + 1 = 0 →\n    IsUnit (30 : O) →\n    5 * gt = 2 + 23 * k + 26 * k ^ 2 - 15 * k ^ 3 - 15 * k ^ 4 + 21 * k ^ 5 + "
+    },
+    {
+      "id": "oeis-a329478.R1.H2.R1.H2.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (O : Type) [CommRing O] (k gt a b c t : O) (N Den Wp : O[X]),\n    k ^ 8 + k ^ 7 + 7 * k ^ 6 - 7 * k ^ 5 + 7 * k ^ 3 + 7 * k ^ 2 - k + 1 = 0 →\n    IsUnit (30 : O) →\n    5 * gt = 2 + 23 * k + 26 * k ^ 2 - 15 * k ^ 3 - 15 * k ^ 4 + 21 * k ^ "
+    },
+    {
+      "id": "oeis-a329478.R1.H2.R1.H2.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (O : Type) [CommRing O] (k gt a b c t : O) (N Den Wp : O[X]),\n    k ^ 8 + k ^ 7 + 7 * k ^ 6 - 7 * k ^ 5 + 7 * k ^ 3 + 7 * k ^ 2 - k + 1 = 0 →\n    IsUnit (30 : O) →\n    5 * gt = 2 + 23 * k + 26 * k ^ 2 - 15 * k ^ 3 - 15 * k ^ 4 + 21 * k ^ "
+    },
+    {
+      "id": "oeis-a329478.R1.H3.R1.H2.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, p.Prime → 5 < p → jacobiSym (-15) p = 1 → (p % 15 = 2 ∨ p % 15 = 8) →\n    ∃ th : ℕ → ℤ, th 0 = 0 ∧ th 1 = 5 ∧ (∀ n : ℕ, n + 2 < p → (p : ℤ) ∣ ((n : ℤ) + 2) ^ 2 * th (n + 2) - ((11 * (n : ℤ) ^ 2 + 33 * n + 25) * th (n + 1) + ((n : ℤ"
+    },
+    {
+      "id": "oeis-a329478.R1.H3.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (O : Type) [CommRing O] [IsDomain O] [CharZero O]\n    (p : ℕ) [Fact p.Prime] (hp : 13 ≤ p)\n    (hloc : ∀ x : O, IsUnit x ∨ (p : O) ∣ x) (hnu : ¬ IsUnit (p : O))\n    (hsep : ∀ x : O, x ≠ 0 → ∃ n : ℕ, ¬ (p : O) ^ (n + 1) ∣ x)\n    (k : O) (h"
+    },
+    {
+      "id": "oeis-a329478.R1.H3.R1.H2.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ (O : Type) [CommRing O] [IsDomain O] [CharZero O]\n    (p : ℕ) [Fact p.Prime] (hp : 13 ≤ p)\n    (hloc : ∀ x : O, IsUnit x ∨ (p : O) ∣ x) (hnu : ¬ IsUnit (p : O))\n    (hsep : ∀ x : O, x ≠ 0 → ∃ n : ℕ, ¬ (p : O) ^ (n + 1) ∣ x)\n    (k : O) (h"
+    },
+    {
+      "id": "oeis-a329478.R1.H3.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, ((n : ℤ) + 2) ^ 2 * beta (n + 2) = (11 * (n : ℤ) ^ 2 + 33 * n + 25) * beta (n + 1) + ((n : ℤ) + 1) ^ 2 * beta n"
+    },
+    {
+      "id": "oeis-a329478.R1.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, p.Prime → 5 < p → jacobiSym (-15) p = 1 → (p % 15 = 1 ∨ p % 15 = 4) →\n    ∃ th : ℕ → ℤ, th 0 = 0 ∧ th 1 = 5 ∧ (∀ n : ℕ, n + 2 < p → (p : ℤ) ∣ ((n : ℤ) + 2) ^ 2 * th (n + 2) - ((11 * (n : ℤ) ^ 2 + 33 * n + 25) * th (n + 1) + ((n : ℤ"
+    },
+    {
+      "id": "oeis-a329478.R1.H2.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, p.Prime → 13 ≤ p → ∀ (O : Type) [CommRing O] [IsDomain O] [CharZero O],\n    (∀ a : O, IsUnit a ∨ (p : O) ∣ a) → ¬ IsUnit (p : O) →\n    (∀ a : O, a ≠ 0 → ∃ n : ℕ, ¬ (p : O) ^ (n + 1) ∣ a) →\n    ∀ (k t z : O), k ^ 8 + k ^ 7 + 7 * k ^"
+    },
+    {
+      "id": "oeis-a329478.R1.H2.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ p : ℕ, p.Prime → 13 ≤ p → ∀ (O : Type) [CommRing O] [IsDomain O] [CharZero O],\n    (∀ a : O, IsUnit a ∨ (p : O) ∣ a) → ¬ IsUnit (p : O) →\n    ∀ (k t z s F Θ : O) (th : ℕ → ℤ), k ^ 8 + k ^ 7 + 7 * k ^ 6 - 7 * k ^ 5 + 7 * k ^ 3 + 7 * k ^ 2 "
+    },
+    {
+      "id": "oeis-a329478.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ p : ℕ, p.Prime → 5 < p → jacobiSym (-15) p = 1 →\n    ∃ (A : Type) (_ : CommRing A) (k t x y : A) (σ : A →+* A),\n      k ^ 8 + k ^ 7 + 7 * k ^ 6 - 7 * k ^ 5 + 7 * k ^ 3 + 7 * k ^ 2 - k + 1 = 0\n      ∧ 10 * t = 1\n      ∧ x = t ^ 3 * (875 - "
+    },
+    {
+      "id": "oeis-a329478.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ p : ℕ, p.Prime → 5 < p → (p % 5 = 1 ∨ p % 5 = 4) →\n    ∀ x0 y0 : ℤ, (p : ℤ) = x0 ^ 2 + 15 * y0 ^ 2 →\n    ∀ (A : Type) [CommRing A] (k t x y : A) (σ : A →+* A),\n      k ^ 8 + k ^ 7 + 7 * k ^ 6 - 7 * k ^ 5 + 7 * k ^ 3 + 7 * k ^ 2 - k + 1 = "
+    },
+    {
+      "id": "oeis-a329478.R1.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ p : ℕ, p.Prime → 5 < p → jacobiSym (-15) p = 1 →\n    ∃ (A : Type) (_ : CommRing A) (k t x y : A) (σ : A →+* A),\n      k ^ 8 + k ^ 7 + 7 * k ^ 6 - 7 * k ^ 5 + 7 * k ^ 3 + 7 * k ^ 2 - k + 1 = 0\n      ∧ 10 * t = 1\n      ∧ x = t ^ 3 * (875 - "
+    },
+    {
+      "id": "oeis-a329478.R1.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 3,
+      "statement_preview": "∀ p : ℕ, p.Prime → 5 < p → (p % 15 = 2 ∨ p % 15 = 8) →\n    ∀ x0 y0 : ℤ, (p : ℤ) = 3 * x0 ^ 2 + 5 * y0 ^ 2 →\n    ∀ (A : Type) [CommRing A] (k t x y : A) (σ : A →+* A),\n      k ^ 8 + k ^ 7 + 7 * k ^ 6 - 7 * k ^ 5 + 7 * k ^ 3 + 7 * k ^ 2 - k +"
+    },
+    {
+      "id": "oeis-a329478.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ p : ℕ, p.Prime → ∀ z : ℤ, a p = z →\n      8 * z ≡ 27 * jacobiSym p 3 + 5 * jacobiSym p 5 [ZMOD p]"
+    },
+    {
+      "id": "oeis-a329478.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ p : ℕ, p.Prime → 5 < p →\n      ((p % 5 = 1 ∨ p % 5 = 4) → ∀ x y : ℤ, (p : ℤ) = x ^ 2 + 15 * y ^ 2 →\n        S p ≡ 4 * x ^ 2 - 2 * p [ZMOD (p : ℤ) ^ 2])"
+    },
+    {
+      "id": "oeis-a329478.R1.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ p : ℕ, p.Prime → 5 < p →\n      ((p % 15 = 2 ∨ p % 15 = 8) → ∀ x y : ℤ, (p : ℤ) = 3 * x ^ 2 + 5 * y ^ 2 →\n        S p ≡ 12 * x ^ 2 - 2 * p [ZMOD (p : ℤ) ^ 2])"
+    },
+    {
+      "id": "oeis-a329478.R1.H4",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 7,
+      "statement_preview": "∀ p : ℕ, p.Prime → 5 < p →\n      (jacobiSym (-15) p = -1 → S p ≡ 0 [ZMOD (p : ℤ) ^ 2])"
+    }
+  ],
+  "enriched_utc": "2026-12-11T05:26:01Z"
+}

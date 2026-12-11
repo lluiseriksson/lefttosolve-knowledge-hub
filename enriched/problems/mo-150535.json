@@ -1,0 +1,36 @@
+{
+  "id": "mo-150535",
+  "title": "\"order two sequence\" in a paper of Waldhausen",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/150535",
+  "module": "OMAStatements.S_mo_150535",
+  "file": "statements/mo-150535.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-150535.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In F. Waldhausen's paper \"Algebraic K-theory of generalized free products, Part I\", page 142,line 19, there is a term \"order two sequence\". Can anyone explain its meaning to me? \nAccording to the context, it should be a generalization of short exact sequence. Thanks!",
+  "lean": "theorem main :\n    (∀ (C : PreadditiveCat) (A B D : C.Obj)\n        (iota : C.Hom A B) (kappa : C.Hom B D),\n      (∀ (p : C.Hom B A) (s : C.Hom D B),\n        IsCompletedSplitting C A B D iota kappa p s →\n        IsOrderTwo C A B D iota kappa ∧ C.comp p s = C.zeroMor D A ∧\n        IsShortExact C A B D iota kappa) ∧\n      (IsShortExact C A B D iota kappa →\n        IsExactAt C A B D iota kappa ∧ IsOrderTwo C A B D iota kappa) ∧\n      (IsExactAt C A B D iota kappa → IsOrderTwo C A B D iota kappa)) ∧\n    (∃ (C : PreadditiveCat),\n      (∃ (A1 B1 D1 : C.Obj) (iota1 : C.Hom A1 B1) (kappa1 : C.Hom B1 D1),\n        ¬ IsOrderTwo C A1 B1 D1 iota1 kappa1) ∧\n      (∃ (A2 B2 D2 : C.Obj) (iota2 : C.Hom A2 B2) (kappa2 : C.Hom B2 D2),\n        IsOrderTwo C A2 B2 D2 iota2 kappa2 ∧\n        ¬ IsExactAt C A2 B2 D2 iota2 kappa2) ∧\n      (∃ (A3 B3 D3 : C.Obj) (iota3 : C.Hom A3 B3) (kappa3 : C.Hom B3 D3),\n        IsShortExact C A3 B3 D3 iota3 kappa3 ∧\n        ¬ ∃ (p3 : C.Hom B3 A3) (s3 : C.Hom D3 B3),\n          IsCompletedSplitting C A3 B3 D3 iota3 kappa3 p3 s3) ∧\n      (∃ (A4 B4 D4 : C.Obj) (iota4 : C.Hom A4 B4) (kappa4 : C.Hom B4 D4)\n          (p4 : C.Hom B4 A4) (s4 : C.Hom D4 B4),\n        IsCompletedSplitting C A4 B4 D4 iota4 kappa4 p4 s4))",
+  "solution": {
+    "problem_id": "mo-150535",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249725",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:14:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:22:56Z"
+}

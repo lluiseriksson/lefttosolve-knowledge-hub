@@ -1,0 +1,56 @@
+{
+  "id": "oeis-a359628",
+  "title": "A359628: Triangle read by rows: T(n,k) is the maximum number of connected endofunctions that are spanning subgraphs of a semi-regular loopl",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A359628",
+  "module": "OMAStatements.S_oeis_a359628",
+  "file": "statements/oeis-a359628.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a359628.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: T(n,n-2) = A000435(n-1)*(n-2) for n > 2.",
+  "lean": "theorem main : ∀ n : ℕ, 2 < n → T n (n - 2) = A000435 (n - 1) * (n - 2)",
+  "solution": {
+    "problem_id": "oeis-a359628",
+    "handle": "Mapika",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/108871#closed",
+    "points": 2,
+    "contributors": [
+      "Hiphex",
+      "xor2k"
+    ],
+    "created_at": "2026-12-10T23:42:08.880778+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a359628.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 2 < n → ∀ (h : Fin n → Fin n) (a b : Fin n), (∀ i, h i ≠ i) →\n    a ∈ Set.range h → b ∈ Set.range h → a ≠ b → h a = h b →\n    countConn (fun i => (Finset.univ.erase i).erase (h i)) ≤\n    countConn (fun i => (Finset.univ.erase i).er"
+    },
+    {
+      "id": "oeis-a359628.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "∀ n : ℕ, 2 < n → ∀ h : Fin n → Fin n, (∀ i, h i ≠ i) → Set.InjOn h (Set.range h) →\n    let cuts := (Finset.univ : Finset (Finset (Fin n))).filter fun S => S.Nonempty ∧ S ≠ Finset.univ\n    let row (i : Fin n) := (Finset.univ.erase i).erase ("
+    }
+  ],
+  "enriched_utc": "2026-12-11T05:22:49Z"
+}

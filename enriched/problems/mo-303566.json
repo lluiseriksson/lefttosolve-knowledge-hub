@@ -1,0 +1,37 @@
+{
+  "id": "mo-303566",
+  "title": "Estimates for the Sobolev inequality",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/303566",
+  "module": "OMAStatements.S_mo_303566",
+  "file": "statements/mo-303566.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303566.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How to prove the Sobolev estimate:\n\nIf $\\Omega$ is a bounded open subset of $\\mathbb R^N$, then\nfor any $q>1$\n$$ \n\\|u\\|_{L^{q}(\\Omega)} \\leq C|\\Omega|^{1/q} q^{1- 1/N}\\| \\nabla u \\|_{L^{N} (\\Omega)} ; \\forall u\\in W^{1, N}_{0} (\\Omega),\n$$\n\nwhere the constant $C>0$ depends on $N$ only.",
+  "lean": "theorem main : ∀ N : ℕ, 1 ≤ N → ∃ C : ℝ, 0 < C ∧\n    ∀ Ω : Set (EuclideanSpace ℝ (Fin N)), IsOpen Ω → Bornology.IsBounded Ω →\n      ∀ q : ℝ, 1 < q →\n        ∀ u : EuclideanSpace ℝ (Fin N) → ℝ, ContDiff ℝ (⊤ : ℕ∞) u → HasCompactSupport u →\n          tsupport u ⊆ Ω →\n            (∫ x in Ω, |u x| ^ q) ^ (1 / q) ≤\n              C * (volume Ω).toReal ^ (1 / q) * q ^ (1 - 1 / (N : ℝ)) *\n                (∫ x in Ω, ‖fderiv ℝ u x‖ ^ (N : ℝ)) ^ (1 / (N : ℝ))",
+  "solution": {
+    "problem_id": "mo-303566",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248165",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T01:08:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:22:13Z"
+}

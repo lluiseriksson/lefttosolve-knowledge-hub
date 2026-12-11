@@ -1,0 +1,37 @@
+{
+  "id": "mo-503733",
+  "title": "a density/regularization for Fisher information functional",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/503733",
+  "module": "OMAStatements.S_mo_503733",
+  "file": "statements/mo-503733.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-503733.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\newcommand{\\R}{\\mathbb R}\\newcommand{\\O}{\\mathbb \\Omega}\\newcommand{\\P}{\\mathcal P}$Let $\\O\\subset \\R^d$ be a smooth and bounded but possibly non-convex domain in the Euclidean space. The Fisher information functional of a probability measure $\\rho\\in\\P(\\O)$ is\n$$\nI(\\rho)\n=\\int_\\O |\\nabla\\log\\rho|^2\\rho\n=\\int_\\O\\frac{|\\nabla\\rho|^2}{\\rho}\n = 4\\int_\\O|\\nabla\\sqrt{\\rho}|^2.\n$$\n[Edit: Here and throughout I am identifying a measure $\\rho\\in\\P(\\O)$ and its density $\\rho(x)$ w.r.t the Lebesgue measure on $\\O$, so the above intergrals are implicitly computed w.r.t $dx$. This is legitimate because any measure with finite Fisher information must indeed be absolutely continuous, see the rigorous definitions below.]\n\nThese 3 formulas are indeed equivalent to each other when $\\rho$ is smooth enough and bounded away from zero, in which case $\\log\\rho$ is well defined and division by zero is not an issue. In general there are two clean and rigorous equivalent definitions: the first one simply puts $I(\\rho)=4\\|\\nabla\\sqrt\\rho\\|^2_{L^2}$ whenever $u=\\sqrt{\\rho}\\in H^1(\\O)$ (the standard Sobolev space $H^1=W^{1,2}$), and $+\\infty$ otherwise.\nThe second consistis in requriring that the …",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 0 < d → ∀ (Ω : Set (Space d)), Ω.Nonempty →\n      Bornology.IsBounded Ω → smoothDomain Ω →\n      ∀ (ρ : Space d → ℝ) (v : Space d → Space d),\n        IntegrableOn ρ Ω → (∀ᵐ x ∂(volume.restrict Ω), 0 ≤ ρ x) →\n        (∫ x in Ω, ρ x) = 1 → hasLogDerivative Ω ρ v →\n        MemLp v 2 (densityMeasure Ω ρ) →\n        ∃ φ : ℕ → Space d → ℝ,\n          (∀ n, ContDiffOn ℝ 1 (φ n) (closure Ω)) ∧\n          Tendsto (fun n =>\n            ∫ x, ‖v x - gradient (φ n) x‖ ^ 2 ∂(densityMeasure Ω ρ)) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-503733",
+    "handle": "deetilya",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248504",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T01:36:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:22:08Z"
+}

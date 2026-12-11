@@ -1,0 +1,37 @@
+{
+  "id": "mo-150536",
+  "title": "Global sections of the structure sheaf of a non-reduced projective scheme",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/150536",
+  "module": "OMAStatements.S_mo_150536",
+  "file": "statements/mo-150536.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-150536.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a curve in $\\mathbb{P}^3$ which is of local complete intersection is some smooth surface in $\\mathbb{P}^3$. Assume $C$ is non-reduced. What can we say about $h^0(\\mathcal{O}_C)$? When can we say that $h^0(\\mathcal{O}_C) \\le 1$? The curve that I have is mind is of the form $2l+C'$ (seen as a divisor in a smooth surface in $\\mathbb{P}^3$) where $l$ is a line and $C'$ is a reduced plane curve lying on the same plane as $l$. Any idea/reference for the direction of approaching this problem will be most appreciated.\n\nEDIT Note that $h^0(\\mathcal{O}_C)) \\ge 1$ and is equal to $1$ if and only if $h^1(\\mathcal{O}_X(-C))=h^1(\\mathcal{O}_X(C)(d-4))$ vanish.",
+  "lean": "theorem main :\n    -- (1) Exact Čech cohomology dimensions of `𝒪_{ℙ¹_k}(m)` for every field `k` and `m : ℤ`\n    (∀ (k : Type) [Field k] (m : ℤ),\n      Module.finrank k (H0P1 k m) = (if m < 0 then 0 else (m + 1).toNat) ∧\n      Module.finrank k (H1P1 k m) = (if -1 ≤ m then 0 else (-m - 1).toNat) ∧\n      (m < 0 → Subsingleton (H0P1 k m)) ∧\n      (-1 ≤ m → Subsingleton (H1P1 k m))) ∧\n    -- (2) Concrete non-reduced ribbon global section algebra `H⁰(C_m, 𝒪_{C_m})`:\n    -- exact dimension, sharp `h⁰ ≤ 1` threshold, and reducedness dichotomy\n    (∀ (k : Type) [Field k] (m : ℤ),\n      Module.finrank k (RibbonGlobalSections k m) = (if m < 0 then 1 else (m + 2).toNat) ∧\n      (Module.finrank k (RibbonGlobalSections k m) ≤ 1 ↔ m < 0) ∧\n      (IsReduced (RibbonGlobalSections k m) ↔ m < 0)) ∧\n    -- (3) General exact-sequence criterion for `C = 2ℓ + C'` on a smooth surface of degree `d ≥ 1`\n    -- with intersection number `r = ℓ · C'` (conormal twist `m = d - 2 - r`)\n    (∀ (k : Type) [Field k] (d r : ℕ), 1 ≤ d →\n      ∀ (V_C V_red : Type) [AddCommGroup V_C] [Module k V_C] [Module.Finite k V_C]\n        [AddCommGroup V_red] [Module k V_red] [Module.Finite k V_red]\n        (ι : H0P1 k ((d : ℤ) - 2 - (r : ℤ)) →ₗ[k] V_C)\n        (ρ : V_C →ₗ[k] V_red)\n        (δ : V_red →ₗ[k] H1P1 k ((d : ℤ) - 2 - (r : ℤ))),\n        Function.Injective ι →\n        LinearMap.ker ρ = LinearMap.range ι →\n        LinearMap.ker δ = LinearMap.range ρ →\n        (d - 1 ≤ r → Module.finrank k V_C ≤ Module.finrank k V_red) ∧\n        (r ≤ d - 1 →\n          Function.Surjective ρ ∧\n          Module.finrank k V_C = Module.finrank k V_red + (d - 1 - r)) ∧\n        (Module.finrank k V_red = 1 → r ≤ d - 1 →\n          (Module.finrank k V_C ≤ 1 ↔ r = d - 1))) ∧\n    -- (4) Concrete smooth degree-`d` surface `X_d = V₊(x₂ x₀^(d-1) - x₃ x₁^(d-1)) ⊂ ℙ³_k`\n    -- containing `ℓ = V₊(x₂, x₃)`, smooth along `ℓ`, witnessing `h⁰(𝒪_{2ℓ}) = 1` for `d = 1`\n    -- and `h⁰(𝒪_{2ℓ}) = d ≥ 2` (non-reduced) for all `d ≥ 2`\n    (∀ (k : Type) [Field k] (d : ℕ), 1 ≤ d →\n      MvPolynomial.IsHomogeneous (surfacePoly k d) d ∧\n      (∀ a b : k, MvPolynomial.eval ![a, b, 0, 0] (surfacePoly k d) = 0) ∧\n      (∀ a b : k, (a ≠ 0 ∨ b ≠ 0) →\n        MvPolynomial.eval ![a, b, 0, 0] (MvPolynomial.pderiv 2 (surfacePoly k d)) ≠ 0 ∨\n        MvPolynomial.eval ![a, b, 0, 0] (MvPolynomial.pderiv 3 (surfacePoly k d)) ≠ 0) ∧\n      Module.finrank k (RibbonGlobalSections k ((1 : ℤ) - 2)) = 1 ∧\n      Module.finrank k (RibbonGlobalSections k ((2 : ℤ) - 2)) = 2 ∧\n      (2 ≤ d →\n        Module.finrank k (RibbonGlobalSections k ((d : ℤ) - 2)) = d ∧\n        ¬ IsReduced (RibbonGlobalSections k ((d : ℤ) - 2))))",
+  "solution": {
+    "problem_id": "mo-150536",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249723",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:14:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:22:53Z"
+}

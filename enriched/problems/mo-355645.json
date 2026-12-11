@@ -1,0 +1,37 @@
+{
+  "id": "mo-355645",
+  "title": "Singular integral operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/355645",
+  "module": "OMAStatements.S_mo_355645",
+  "file": "statements/mo-355645.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-355645.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am working on a problem involving the Biot-Savart law in fluid dynamics. I found a theorem of singular integral which is intimately related to my research.\n\nAssume that $K(x)$ is a classical Calderon-Zygmund kernel in $\\mathbb{R}^{3}$ and $f$ is a smooth function satisfying\n\\begin{equation}\n|f(x)|\\leq\\frac{1}{(1+r)^{a}} \\quad \\text{for} \\quad 0<a<2,\n\\end{equation}\nand\n\\begin{equation}\n|\\nabla f(x)|\\leq\\frac{1}{(1+r)^{b}} \\quad \\text{for} \\quad 0<b<2,\n\\end{equation}\nwhere $r=\\sqrt{x_{1}^{2}+x_{2}^{2}}$. Decays only appear in horizontal directions. No information on the vertical direction.\n\nLet $Tf(x)=\\int K(x-y)f(y)dy$. Then there exists a constant $c_{0}$ such that\n\\begin{equation}\n|Tf(x)|\\leq\\frac{c_{0}}{(1+r)^{d}},\n\\end{equation}\nwhere $d$ can be any number strictly less than $min\\{a,b\\}$.\n\nIf you can show me that this theorem is sharp, there is no more problems. Otherwise, my questions:\n\n• Someone suggested me that this theorem might be able to get improved. Since it is a pointwise or $L^{\\infty}$ estimate for the singular integral which was not covered by any existing theory. Is that possible to prove something like $d=\\frac{a+b}{2}$ which will bring great help to my …",
+  "lean": "theorem main : ∀ (K f : E → ℝ) (a b : ℝ), CZ K → GivenBound K →\n    ContDiff ℝ ∞ f → 0 < b → b < a → a < 2 →\n    (∀ x, |f x| ≤ 1 / wt a x) → (∀ x, ‖fderiv ℝ f x‖ ≤ 1 / wt b x) →\n    (∀ x, ‖fderiv ℝ (fderiv ℝ f) x‖ ≤ 1 / wt a x) → Estimate K f ((a+b)/2)",
+  "solution": {
+    "problem_id": "mo-355645",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185911#proofs/mo-355645.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T00:17:20.21305+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:22:19Z"
+}

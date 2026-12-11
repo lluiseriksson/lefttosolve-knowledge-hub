@@ -1,0 +1,37 @@
+{
+  "id": "mo-140732",
+  "title": "Is a certain group, derivable from the surreal numbers, isomorphic to the surreal numbers?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/140732",
+  "module": "OMAStatements.S_mo_140732",
+  "file": "statements/mo-140732.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-140732.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's treat $\\mathbf{No}$ as a group under addition, and forget its field structure for a little bit.\n\nI will define a \"maximally Archimedean subgroup\" of $\\mathbf{No}$ as a subgroup which is\n\n• Archimedean, and\n\n• not strictly contained by any larger Archimedean subgroup of $\\mathbf{No}$.\n\nEach of these groups is isomorphic to $\\mathbb{R}$. Examples: $\\mathbb{R}$, $\\omega\\mathbb{R}$, $\\frac{1}{\\omega}\\mathbb{R}$, $\\sqrt{\\omega_1}\\mathbb{R}$ etc.\n\nNow consider the direct sum of all of these subgroups. Is this group isomorphic to $\\mathbf{No}$?\n\nAlso, can anything useful be said about the direct product of the subgroup instead, other than that it contains things like the sum of all infinite cardinals, stuff like $\\sum_{r\\in\\mathbb{R}} \\omega^r$, $\\sum_{r\\in\\mathbf{Ord}} \\omega^r$, $\\aleph_0+\\aleph_1-\\aleph_2+\\aleph_3-...$, etc, and hence is just baffling all around?\n\nYou can formalize $\\mathbf{No}$ however you like when dealing with the surreals to handle the foundational issues.",
+  "lean": "theorem main :\n    (∀ v : SurrealSeries, v ≠ 0 →\n      IsMaxArchimedean (realLine v) ∧ Nonempty (realLine v ≃+ ℝ)) ∧\n    (∀ ψ : ℝ →+ ℝ,\n      IsMaxArchimedean (twistedArch ψ) ∧ Nonempty (twistedArch ψ ≃+ ℝ)) ∧\n    Function.Injective twistedArch ∧\n    (∃ g : SurrealSeries, ∀ f : ℕ →₀ ℝ, (fun n => f n) ≠ g) ∧\n    Nonempty ((ℕ →₀ ℝ) ≃+ SurrealSeries) ∧\n    Nonempty ((RealLineSubgroup →₀ ℝ) ≃+ SurrealSeries) ∧\n    IsEmpty ((MaxArchSubgroup →₀ ℝ) ≃+ SurrealSeries) ∧\n    IsEmpty ((RealLineSubgroup → ℝ) ≃+ SurrealSeries) ∧\n    IsEmpty ((MaxArchSubgroup → ℝ) ≃+ SurrealSeries)",
+  "solution": {
+    "problem_id": "mo-140732",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249726",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:14:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:22:59Z"
+}

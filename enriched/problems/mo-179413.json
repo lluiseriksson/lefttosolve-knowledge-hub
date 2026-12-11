@@ -1,0 +1,37 @@
+{
+  "id": "mo-179413",
+  "title": "Algorithm for determining when polynomial iteration is bounded?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/179413",
+  "module": "OMAStatements.S_mo_179413",
+  "file": "statements/mo-179413.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-179413.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f: \\mathbb{Q}\\to \\mathbb{Q}$ be a polynomial map with rational coefficients. Let $p\\in \\mathbb{Q}^n$. Is there a known algorithm that given this data determines whether or not the iterates $f(p),f(f(p)),\\ldots$ are bounded? Is this problem known to be algorithmically undecidable? \n\nThis was posted on Math stackexchange here .",
+  "lean": "theorem main : ComputablePred (fun input => WellFormed input ∧ BoundedOrbit input)",
+  "solution": {
+    "problem_id": "mo-179413",
+    "handle": "dynamicwebpaige",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248481",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T01:30:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:22:10Z"
+}

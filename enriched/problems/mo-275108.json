@@ -1,0 +1,37 @@
+{
+  "id": "mo-275108",
+  "title": "Fourier support condition in the paper 'A study guide for the $l^2$ decoupling theorem'",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/275108",
+  "module": "OMAStatements.S_mo_275108",
+  "file": "statements/mo-275108.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-275108.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm currently reading Bourgain and Demeter's study guide for the $l^2$ decoupling theorem (https://arxiv.org/pdf/1604.06032.pdf). I have some trouble with understanding the proof of Proposition 8.4.\n\nLet me describe the setting. We define the truncated paraboloid \n$$\n\\mathbb{P}^{n-1} = \\{(\\xi_1,\\dotsc,\\xi_{n-1},\\xi_1^2 + \\dotsc + \\xi_{n-1}^2) : 0 \\leq \\xi_i \\leq 1\\}\n$$\nand the $\\delta$-neighborhood of $\\mathbb{P}^{n-1}$ above some set $U\\subset [0,1]^{n-1}$\n$$\nN_\\delta(U)=\\{(\\xi_1,\\dotsc,\\xi_{n-1},\\xi_1^2+\\dotsc+\\xi_{n-1}^2+t):(\\xi_1,\\dotsc,\\xi_{n-1})\\in U,0\\leq t \\leq \\delta\\}.\n$$ \n\nLet us now restrict ourselves to $n=3$ dimensions.\nLet $L$ be the line in the $(\\xi_1,\\xi_2)$-plane given by $\\eta=0$ (actually the authors choose $\\eta = 1$ but this shouldn't change anything due to translation invariance) and let $S_L = \\{(\\xi_1,\\xi_2)\\in [0,1]^2:\\text{dist}((\\xi_1,\\xi_2),L)<\\frac{C}{K}\\}$ be the fattened line for some constant $C>0$.\nNext, for a function $g:[0,1]^2\\rightarrow \\mathbb{C}$ we define the extension operator \n$$ \nE_{S_L}g(x,y,z)=\\int_{S_L}g(\\xi_1,\\xi_2)e(\\xi_1 x + \\xi_2y+(\\xi_1^2+\\xi_2^2)z)d(\\xi_1,\\xi_2)\n$$\nwhere $e(z)=e^{2\\pi i z}$, which extends $g$ to $\\mathbb{P}^2$. …",
+  "lean": "theorem main : ∀ (C K y : ℝ), 0 < C → 1 ≤ K → ∀ (g : ℝ × ℝ → ℂ),\n    IntegrableOn g (strip C K) → ∀ (φ : 𝓢(Plane, ℂ)),\n    (∀ w ∈ slab (C ^ 2 / K), φ w = 0) →\n    ∫ q, (𝓕 φ) q * extension C K y g q = 0",
+  "solution": {
+    "problem_id": "mo-275108",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247663",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T23:55:27.063803+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:22:45Z"
+}
