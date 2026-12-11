@@ -1,0 +1,36 @@
+{
+  "id": "mo-409564",
+  "title": "Spectral approximation of $(XX^\\top/d)\\circ(X\\Sigma_dX^\\top/d)$ where $X$ is an $n \\times d$ random matrix with iid rows from $N(0,\\Sigma_d)$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/409564",
+  "module": "OMAStatements.S_mo_409564",
+  "file": "statements/mo-409564.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409564.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X \\in \\mathbb R^{n \\times d}$ be a random matrix with iid rows from $N(0,\\Sigma_d)$ where $\\Sigma_d$ is a $d \\times d$ psd matrix verifying w.h.p,\n\n• $\\mbox{trace}(\\Sigma_d/d)= 1$.\n\n• $\\|\\Sigma_d\\|_{op},\\|\\Sigma_d^{-1}\\|_{op} = \\mathcal O(1)$.\n\nDefine $R := Q\\circ \\overline{Q}$, the Hadamard (i.e element-wise) product of $Q:=XX^\\top/d$ and $\\overline{Q} := X\\Sigma_dX^\\top/d$.\n\nQuestion. Does there exist absolute constants $a,b \\in \\mathbb R$ such that w.h.p $\\|R-R_0\\|_{op} \\lesssim n^{-1/2}\\log^c n$, where $R_0 := a Q + b I_n$ ?\n\nSolution to isotropic case\n\nIf $\\Sigma_d = I_d$., then $\\overline{Q} = Q$, and so $R = Q \\circ Q/d=f(Q):=(f(q_{ij}/d)_{i,j \\in [n]}$, where $h:\\mathbb R \\to \\mathbb R$ is defined by $f(t) = t^2$. By, Theorem 2.3 of El Karoui (2010), we know that we may take\n$$\n\\begin{split}\nd \\cdot R_0 &= \\left(f(0)+\\dfrac{f''(0)\\mbox{trace}(\\Sigma_d^2))}{2d^2}\\right)1_n1_n^\\top + f'(0)Q+(f(1)-f(0)-f'(0))I_n\\\\\n& = (I_n+\\Delta),\n\\end{split}\n$$\nwhere $\\|\\Delta\\|_{op} \\lesssim n^{-1/2}\\log^c n$ w.h.p,\nso that $\\|R-d^{-1}I_n\\|_{op} \\lesssim d^{-1/2}\\log^c n$ w.h.p. We deduce that $\\|R\\|_{op} \\lesssim d^{-1/2}\\log^c n$ w.h.p.",
+  "lean": "theorem main :\n    ConvergesInProbability (fun d X => quadratic (gram X) (first d)) 1 ∧\n    ConvergesInProbability (fun d X => quadratic (gram X) (uniform d)) 1 ∧\n    ConvergesInProbability (fun d X => quadratic (entrywiseSquare X) (first d)) 1 ∧\n    ConvergesInProbability (fun d X => quadratic (entrywiseSquare X) (uniform d)) 3 ∧\n    (∀ a b : ℝ,\n      Tendsto (fun d : ℕ => ((sampleLaw d) {X |\n        ∃ v : Rows d → ℝ, (∑ i, (v i) ^ 2) = 1 ∧\n          (1 / 2 : ℝ) < |quadratic (entrywiseSquare X -\n            (a • gram X + b • (1 : Matrix (Rows d) (Rows d) ℝ))) v|}).toReal)\n        atTop (𝓝 1))",
+  "solution": {
+    "problem_id": "mo-409564",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247064",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T22:47:00.709197+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:49:33Z"
+}

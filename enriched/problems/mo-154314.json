@@ -1,0 +1,36 @@
+{
+  "id": "mo-154314",
+  "title": "Local limit theorem for the exponential of chi-squared random variables",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/154314",
+  "module": "OMAStatements.S_mo_154314",
+  "file": "statements/mo-154314.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-154314.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let's denote a chi-squared distribution with $k$ degrees of freedom as $\\chi^2_k$, and a random variable $Z_k=\\frac{X_k-k}{\\sqrt{2k}}$, where $X_k\\sim\\chi^2_k$. Thus, $Z_k$ is a chi-squared random variable that is normalized to zero mean and unity variance.\n\nIt's well known that a chi-squared random variable with $k$ degrees of freedom can be expressed as a sum of $k$ i.i.d. chi-squared random variables each with one degree of freedom, i.e. $X_k=\\sum_{i=1}^k Y_i$ with $Y_i\\sim\\chi^2_1$. The fact that chi-squared random variable with one degree of freedom has bounded moment generating function around zero implies that the right tail of $Z_k$ is normal even in the large deviation regime, when $x=o(\\sqrt{k})$: $P\\left(Z_k>x\\right)\\approx1-\\Phi(x)$ where $\\Phi(x)=\\int_0^x\\frac{e^{-t^2/2}}{\\sqrt{2\\pi}}dt$ is the standard normal cumulative density function. This is per Chapter 8 of Petrov's \"Sums of Independent Random Variables\" (1975).\n\nAlso, since the probability density function of $Z_k$, $f_{Z_k}(x)$, is bounded for $k>2$, per my understanding of Theorem 7 in Chapter 7 of the aforementioned book by Petrov, a local limit theorem holds for $Z_k$, whereby …",
+  "lean": "theorem main : TendstoUniformly expChiPDF standardLognormalPDF atTop",
+  "solution": {
+    "problem_id": "mo-154314",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249495",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T04:43:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:50:16Z"
+}

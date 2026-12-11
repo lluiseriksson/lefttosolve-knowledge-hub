@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-11T04:38:39Z` (Cycle #629).
+Updated `2026-12-11T04:54:27Z` (Cycle #630).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,26 +67,26 @@ Updated `2026-12-11T04:38:39Z` (Cycle #629).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `205` steps solved in last 24h (`4504` total solved steps)
+- **`Erdos1052.erdos_1052`**: `205` steps solved in last 24h (`4506` total solved steps)
 - **`Erdos107.erdos_107`**: `176` steps solved in last 24h (`615` total solved steps)
 - **`Erdos396.erdos_396`**: `103` steps solved in last 24h (`1106` total solved steps)
-- **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `62` steps solved in last 24h (`147` total solved steps)
-- **`Erdos101.erdos_101`**: `48` steps solved in last 24h (`1420` total solved steps)
-- **`Erdos142.erdos_142.variants.lower`**: `47` steps solved in last 24h (`1061` total solved steps)
+- **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `59` steps solved in last 24h (`147` total solved steps)
+- **`Erdos101.erdos_101`**: `46` steps solved in last 24h (`1420` total solved steps)
+- **`Erdos142.erdos_142.variants.lower`**: `46` steps solved in last 24h (`1061` total solved steps)
 - **`Erdos1.erdos_1.variants.least_N_9`**: `30` steps solved in last 24h (`382` total solved steps)
 - **`Erdos114.erdos_114`**: `24` steps solved in last 24h (`46` total solved steps)
-- **`RamseyNumbers.ramsey_number_four_five`**: `21` steps solved in last 24h (`227` total solved steps)
+- **`RamseyNumbers.ramsey_number_four_five`**: `20` steps solved in last 24h (`227` total solved steps)
 - **`OeisA234809.conjecture`**: `10` steps solved in last 24h (`11` total solved steps)
 - **`oeis-a376118`**: `10` steps solved in last 24h (`23` total solved steps)
 - **`oeis-a185091`**: `7` steps solved in last 24h (`8` total solved steps)
-- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `7` steps solved in last 24h (`71` total solved steps)
 - **`WeierstrassCurve.Affine.Rat.weakBSD`**: `7` steps solved in last 24h (`205` total solved steps)
 - **`oeis-a329073`**: `7` steps solved in last 24h (`7` total solved steps)
-- **`Green14.W_3_15`**: `6` steps solved in last 24h (`133` total solved steps)
+- **`WeierstrassCurve.Affine.NumberField.weakBSD`**: `6` steps solved in last 24h (`72` total solved steps)
 - **`oeis-a047949`**: `6` steps solved in last 24h (`12` total solved steps)
 - **`oeis-a060324`**: `6` steps solved in last 24h (`8` total solved steps)
 - **`oeis-a393460`**: `6` steps solved in last 24h (`6` total solved steps)
 - **`OeisA34693.exists_k`**: `6` steps solved in last 24h (`9` total solved steps)
+- **`Green14.W_3_15`**: `5` steps solved in last 24h (`133` total solved steps)
 - **`oeis-a329478`**: `5` steps solved in last 24h (`9` total solved steps)
 - **`oeis-a066023`**: `5` steps solved in last 24h (`6` total solved steps)
 - **`wpc-yang-mills-existence-and-mass-gap`**: `5` steps solved in last 24h (`12` total solved steps)

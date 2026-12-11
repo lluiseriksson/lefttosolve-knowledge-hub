@@ -1,0 +1,37 @@
+{
+  "id": "mo-434986",
+  "title": "On Fredholm alternative for Neumann conditions",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/434986",
+  "module": "OMAStatements.S_mo_434986",
+  "file": "statements/mo-434986.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-434986.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Omega$ be a bounded Lipschitz domain in $\\mathbb{R}^n$ and $f \\in L^2(\\Omega)$. It is well known that if $\\lambda$ is a Dirichlet Laplacian eigenvalue, then the equation $$\\begin{cases}\n-\\Delta u=\\lambda u+f\\quad &\\mbox{in $\\Omega$}\\\\\nu=0\\quad &\\mbox{on $\\partial \\Omega$}\n \\end{cases}$$\nadmits a weak solution in $H^1_0(\\Omega)$ if and only if $f$ is perpendicular (in $L^2$ scalar product) to any eigenfunction of $\\lambda$.\n\nNow let us consider a similar problem with Neumann condition. That is, let $\\mu$ be a Neumann Laplacian eigenvalue and consider the existence of the equation\n$$\\begin{cases}\n-\\Delta u=\\mu u+f\\quad &\\mbox{in $\\Omega$}\\\\\n\\frac{\\partial u}{\\partial \\nu}=0\\quad &\\mbox{on $\\partial \\Omega$}\n \\end{cases}$$\nIs it true that a weak solution in $H^1(\\Omega)$ exists if and only if $f$ is perpendicular to any eigenfunction of $\\mu$?\n\nI know this is a necessary condition, since for any eigenfunction $v$ of $\\mu$, from the second Green identity we have that\n$$\\int_{\\Omega}\\Delta u v\\, dx-\\int_{\\Omega}\\Delta v u\\, dx=0,$$and thus $\\int_{\\Omega}fv\\, dx=0$. I'm not sure whether this is a sufficient condition. It seems that the functional analysis method does not work. In …",
+  "lean": "theorem main :\n    ∀ (d : ℕ) (Ω : Set (Ambient d)), IsBoundedLipschitzDomain Ω →\n      ∀ (f : DomainL2 Ω) (μ : ℝ), (∃ u : H1 Ω, IsNeumannEigenfunction μ u) →\n        ((∃ u : H1 Ω, IsWeakNeumannSolution μ f u) ↔\n          (∀ v : H1 Ω, IsNeumannEigenfunction μ v → ⟪f, v.value⟫_ℝ = 0))",
+  "solution": {
+    "problem_id": "mo-434986",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249327",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T04:38:47.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:50:36Z"
+}

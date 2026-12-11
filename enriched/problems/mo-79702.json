@@ -1,0 +1,36 @@
+{
+  "id": "mo-79702",
+  "title": "Unitary unit conjecture for group rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/79702",
+  "module": "OMAStatements.S_mo_79702",
+  "file": "statements/mo-79702.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-79702.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The famous \"unit conjecture\" for group rings states that all units of a group ring $K[G]$ are trivial for a field $K$ and a torison-free group $G$. We are far away from solving the conjecture (See e.g. http://people.maths.ox.ac.uk/craven/docs/seminars/220909slides.pdf). \n\nI wonder whether more is known about unitary units: Given a group homomorphism $w\\colon G \\rightarrow \\mathbb{Z}/2\\mathbb{Z}=\\left\\{\\pm 1\\right\\}$ we can define an involution on $K[G]$ via $g\\in G \\mapsto \\overline{g}=w(g)g^{-1}$ . The unitary units are those elements $x$ of the group ring with $\\overline{x}x=1$. Do we know they are trivial for torsion-free groups?",
+  "lean": "theorem main :\n    ∀ (K : Type u) [Field K] (G : Type v) [Group G], (∀ g : G, g ≠ 1 → ¬ IsOfFinOrder g) →\n      ∀ (w : G →* ℤˣ) (x : MonoidAlgebra K G), bar w x * x = 1 →\n        ∃ (k : Kˣ) (g : G), x = MonoidAlgebra.single g (k : K)",
+  "solution": {
+    "problem_id": "mo-79702",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249393",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T04:35:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:49:43Z"
+}

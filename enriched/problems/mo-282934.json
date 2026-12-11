@@ -1,0 +1,37 @@
+{
+  "id": "mo-282934",
+  "title": "Asymptotic behavior of gradient descent on a smooth, convex, non-negative function with no finite minimum - part II",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/282934",
+  "module": "OMAStatements.S_mo_282934",
+  "file": "statements/mo-282934.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282934.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f: \\mathbb{R}^d\\rightarrow\\mathbb{R}_{\\geq 0}$ be a function which is convex and smooth (i.e., in $C^{\\infty}$). If $x^* \\in \\mathbb{R}^d$ is the (global) minimum of $f$, it is well known that gradient descent with a (sufficiently small) fixed step size $\\eta$,\n$$ x_{n+1} = x_{n} - \\eta \\nabla f(x_n), $$\nconverges to the global minimum $x_n \\rightarrow x^*$.\n\nWhen a finite minimizer $x^*$ does not exist (i.e., when $\\forall x \\in \\mathbb{R}^d : \\nabla f(x)\\neq 0$), one might expect that $x_n/||x_n||$ should converge to a finite solution. However, there are counterexamples to this claim.\n\nQuestion: What additional assumptions (as \"light\" as possible) do we need to add to have on $f$ so that $x_n/||x_n||$ would converge (for a sufficiently small $\\eta$)? The counterexample above suggests that the Hessian of $f$ perhaps should have a bounded eigenvalue ratio. Is this enough?\n\nThanks in advance!",
+  "lean": "theorem main :\n    ∀ (d : ℕ), 1 ≤ d →\n    ∀ (f : EuclideanSpace ℝ (Fin d) → ℝ),\n      ContDiff ℝ ∞ f →\n      ConvexOn ℝ Set.univ f →\n      (∀ x, 0 ≤ f x) →\n      (∀ x, gradient f x ≠ 0) →\n      HasBoundedHessianEigenvalueRatio f →\n      ∀ x₀ : EuclideanSpace ℝ (Fin d),\n        ∃ η₀ : ℝ, 0 < η₀ ∧ ∀ η : ℝ, 0 < η → η < η₀ →\n          ∃ u : EuclideanSpace ℝ (Fin d), ‖u‖ = 1 ∧\n            Filter.Tendsto (fun n => (‖gdOrbit f η x₀ n‖)⁻¹ • gdOrbit f η x₀ n)\n              Filter.atTop (nhds u)",
+  "solution": {
+    "problem_id": "mo-282934",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249354",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T04:35:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:50:14Z"
+}

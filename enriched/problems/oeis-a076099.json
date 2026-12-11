@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a076099",
+  "title": "A076099: Triangle read by rows in which the n-th row contains n numbers not occurring in the previous rows whose product is an n-th power. ",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 24,
+  "points": 32,
+  "ref": "https://oeis.org/A076099",
+  "module": "OMAStatements.S_oeis_a076099",
+  "file": "statements/oeis-a076099.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a076099.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The first n-1 elements of the n-th group are the smallest n-1 numbers that haven't already appeared, say u1, u2, ..., u(n-1) and let un be the unknown final element of the n-th group. Let u1*u2*u3*...*u(n-1) = (p1^e1)(p2^e2)...(pr^er). Then un = product(i=1 to r) pi^(ei + n*floor(ei/n) - n) ...unless this has already appeared in the sequence (probably this never happens). More simply, I conjecture that un = product(i=1 to r) p_i^(ei - n).",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n →\n    let used := preceding (n - 1)\n    let init := initialTerms used (n - 1)\n    (lastTerm n used init : ℚ) =\n      ∏ p ∈ init.prod.factorization.support,\n        (p : ℚ) ^ ((init.prod.factorization p : ℤ) - n)",
+  "solution": {
+    "problem_id": "oeis-a076099",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247689",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-10T23:55:27.260245+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:49:30Z"
+}

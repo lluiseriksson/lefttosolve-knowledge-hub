@@ -1,0 +1,37 @@
+{
+  "id": "mo-404515",
+  "title": "Tensor product by the canonical module preserves Cohen-Macaulayness",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/404515",
+  "module": "OMAStatements.S_mo_404515",
+  "file": "statements/mo-404515.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-404515.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a $\\mathbb{Q}$-Gorenstein variety of dimension at least $2$. Suppose that $X$ is normal and Cohen-Macaulay with at worst isolated singularities. Let $F$ be a maximal Cohen-Macaulay $\\mathcal{O}_X$-module and $\\omega_X$ denotes the canonical module/dualizing sheaf on $X$. Is $F \\otimes \\omega_X$ also Cohen-Macaulay?",
+  "lean": "theorem main :\n    -- (1) A = Q[X^3, Y^3] is a 2-variable polynomial ring, and R is a normal,\n    --     2-dimensional Cohen-Macaulay ring (free of rank 3 over A) with isolated singularity at m.\n    (∃ e : S2 ≃ₐ[ℚ] veroneseBase, (e polyX).1 = polyX ^ 3 ∧ (e polyY).1 = polyY ^ 3) ∧\n    IsIntegrallyClosed veroneseRing ∧\n    (∃ b : Module.Basis (Fin 3) veroneseBase veroneseRing,\n      (b 0).1 = 1 ∧ (b 1).1 = polyX ^ 2 * polyY ∧ (b 2).1 = polyX * polyY ^ 2) ∧\n    (∀ r ∈ maxIdeal, r ^ 2 ∈ Ideal.span ({veroneseX3, veroneseY3} : Set veroneseRing)) ∧\n    -- (2) M_1 is the canonical module Hom_A(R, A), is maximal Cohen-Macaulay (free of rank 3 over A),\n    --     and R is Q-Gorenstein of index 3 (not Gorenstein: M_1 is not isomorphic to R).\n    (∃ phi : canonicalMod ≃ₗ[veroneseBase] (veroneseRing →ₗ[veroneseBase] veroneseBase),\n      ∀ (r : veroneseRing) (m : canonicalMod) (x : veroneseRing),\n        phi (r • m) x = phi m (r * x)) ∧\n    (∃ b : Module.Basis (Fin 3) veroneseBase canonicalMod,\n      (b 0).1 = polyX ∧ (b 1).1 = polyY ∧ (b 2).1 = polyX ^ 2 * polyY ^ 2) ∧\n    (¬ Nonempty (canonicalMod ≃ₗ[veroneseRing] veroneseRing)) ∧\n    (∀ f g h : canonicalMod, f.1 * g.1 * h.1 ∈ veroneseRing) ∧\n    -- (3) Taking F = omega_R = M_1, the tensor product M_1 (x)_R M_1 is NOT Cohen-Macaulay:\n    --     t = X (x) Y - Y (x) X is nonzero and annihilated by all of m (depth 0),\n    --     while M_1 (x)_R M_1 is not m-torsion (X^3 and Y^3 act nontrivially to all powers).\n    (let t : TensorProduct veroneseRing canonicalMod canonicalMod :=\n        TensorProduct.tmul veroneseRing elemX elemY +\n        TensorProduct.tmul veroneseRing (-elemY) elemX;\n      t ≠ 0 ∧\n      (∀ r ∈ maxIdeal, r • t = 0) ∧\n      (∀ k : ℕ, veroneseX3 ^ k • TensorProduct.tmul veroneseRing elemX elemX ≠ 0) ∧\n      (∀ k : ℕ, veroneseY3 ^ k • TensorProduct.tmul veroneseRing elemY elemY ≠ 0))",
+  "solution": {
+    "problem_id": "mo-404515",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248922",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T02:50:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:50:11Z"
+}

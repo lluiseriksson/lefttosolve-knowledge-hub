@@ -1,0 +1,203 @@
+{
+  "id": "oeis-a047949",
+  "title": "A047949: a(n) is the largest m such that n-m and n+m are both primes, or -1 if no such m exists.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 37,
+  "fame": 40,
+  "points": 33,
+  "ref": "https://oeis.org/A047949",
+  "module": "OMAStatements.S_oeis_a047949",
+  "file": "statements/oeis-a047949.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a047949.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Goldbach's conjecture says a(n) >= 0 for all n.",
+  "lean": "theorem main :\n    ∀ n : ℕ, 2 ≤ n →\n      ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)",
+  "solution": null,
+  "steps_summary": [
+    {
+      "id": "oeis-a047949.R2.H3.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 20150 < n → n ≤ 30000 → 2 ≤ n → Odd n → ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    },
+    {
+      "id": "oeis-a047949.R2.H3.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 30000 < n → n ≤ 40000 → 2 ≤ n → Odd n → ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    },
+    {
+      "id": "oeis-a047949.R2.H3.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 40000 < n → n ≤ 50000 → 2 ≤ n → Odd n → ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    },
+    {
+      "id": "oeis-a047949.R2.H3.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 50000 < n → 2 ≤ n → Odd n → ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    },
+    {
+      "id": "oeis-a047949.R2.H2.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 20150 < n → n ≤ 30000 → 2 ≤ n → Even n → ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    },
+    {
+      "id": "oeis-a047949.R2.H2.R1.H2.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 30000 < n → n ≤ 40000 → 2 ≤ n → Even n → ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    },
+    {
+      "id": "oeis-a047949.R2.H2.R1.H2.R1.H3",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 40000 < n → n ≤ 50000 → 2 ≤ n → Even n → ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    },
+    {
+      "id": "oeis-a047949.R2.H2.R1.H2.R1.H4",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 1,
+      "statement_preview": "∀ n : ℕ, 50000 < n → 2 ≤ n → Even n → ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    },
+    {
+      "id": "oeis-a047949.R2.H3.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ n : ℕ, 20000 < n → n ≤ 20150 → ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    },
+    {
+      "id": "oeis-a047949.R2.H3.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ n : ℕ, 20150 < n → 2 ≤ n → Odd n → ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    },
+    {
+      "id": "oeis-a047949.R2.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ n : ℕ, 20000 < n → n ≤ 20150 → ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    },
+    {
+      "id": "oeis-a047949.R2.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 5,
+      "statement_preview": "∀ n : ℕ, 20150 < n → 2 ≤ n → Even n → ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    },
+    {
+      "id": "oeis-a047949.R1.H2.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ n : ℕ, 2 ≤ n → 1001 < n → n ≤ 1501 → ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    },
+    {
+      "id": "oeis-a047949.R1.H2.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 8,
+      "statement_preview": "∀ n : ℕ, 1501 < n → ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    },
+    {
+      "id": "oeis-a047949.R3.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ n : ℕ, 2 ≤ n → n ≤ 20000 →\n    ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    },
+    {
+      "id": "oeis-a047949.R3.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ n : ℕ, 2 ≤ n → 20000 < n → Even n →\n    ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    },
+    {
+      "id": "oeis-a047949.R3.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ n : ℕ, 2 ≤ n → 20000 < n → Odd n →\n    ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    },
+    {
+      "id": "oeis-a047949.R2.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ n : ℕ, 2 ≤ n → n ≤ 20000 →\n    ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    },
+    {
+      "id": "oeis-a047949.R2.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ n : ℕ, 2 ≤ n → 20000 < n → Even n →\n    ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    },
+    {
+      "id": "oeis-a047949.R2.H3",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 11,
+      "statement_preview": "∀ n : ℕ, 2 ≤ n → 20000 < n → Odd n →\n    ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    },
+    {
+      "id": "oeis-a047949.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ n : ℕ, 2 ≤ n → n ≤ 1001 →\n    ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    },
+    {
+      "id": "oeis-a047949.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 17,
+      "statement_preview": "∀ n : ℕ, 2 ≤ n → 1001 < n →\n    ∃ m : ℕ, m ≤ n ∧ Nat.Prime (n - m) ∧ Nat.Prime (n + m)"
+    }
+  ],
+  "enriched_utc": "2026-12-11T04:54:26Z"
+}

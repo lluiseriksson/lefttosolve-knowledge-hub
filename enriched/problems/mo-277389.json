@@ -1,0 +1,37 @@
+{
+  "id": "mo-277389",
+  "title": "Is a non vanishing holomorphic vector field necessarily a geodesible vector field?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/277389",
+  "module": "OMAStatements.S_mo_277389",
+  "file": "statements/mo-277389.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277389.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Motivated by the \"The obvious Fact\" part of this answer,, we ask the following question:\n\nFirst we recall a definition, which is used in the above link:\n\nDefinition: A non vanishing vector field $V$ on a manifold $M$ is a geodesible vector field if there is a Riemannian metric $g$ on $M$ such that \nall trajectories of $V$ are (unparametrized) geodesics with respect to $g$.\n\n Assume that $U$ is an open subset of $\\mathbb{C}^n$ and $V:U \\to \\mathbb{C}^n$ is a non vanishing holomorphic function. This holomorphic function $V$ defines a natural vector field on $U\\subseteq \\mathbb{R}^{2n}$. (Here we identify $\\mathbb{C}^{n}$ with $\\mathbb{R}^{2n}$). Is $V$ necessarily a geodesible flow?\n\nRemark: The concept \"geodesible flow\" can be used to count the number of limit cycles of a planar vector field. In this regard please see the following posts:\n\nFlat Riemannian metrics adapted to quadratic vector fields with center\n\nLimit cycles of quadratic systems and closed geodesics(Finitness of $H(2)$)",
+  "lean": "theorem main :\n    ∀ (n : ℕ), 1 ≤ n →\n    ∀ (U : Set (Fin n → ℂ)), IsOpen U →\n    ∀ (V : (Fin n → ℂ) → (Fin n → ℂ)),\n      DifferentiableOn ℂ V U →\n      (∀ z ∈ U, V z ≠ 0) →\n      IsGeodesibleOn (realToComplex ⁻¹' U) (realVectorField V)",
+  "solution": {
+    "problem_id": "mo-277389",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/180180",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T04:38:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:50:22Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-449861",
+  "title": "The dimension of the representation ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/449861",
+  "module": "OMAStatements.S_mo_449861",
+  "file": "statements/mo-449861.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-449861.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a compact Lie group. I am trying to characterize the algebraic properties of the representation ring $R(G)$ of $G$. In the case of the $n$-torus, the representation ring $R(T)$ is isomorphic to the ring $\\mathbb{Z}[x_1,x_2,...,x_n,({x_1x_2...x_n})^{-1}]$, whose dimension is seen to be $n+1$. An internet search suggests that the dimension of the representation ring of a compact Lie group $G$ is equal to $\\text{rank}(G)+1$ and cites Segal's paper titled 'The representation-ring of a compact Lie group' as a reference. In the paper, Segal gives a detailed description of the prime ideals of $R(G)$, but does not give an explicit computation of the dimension of the representation ring. Can someone please redirect me to a source or provide a proof for $\\text{dim}R(G)=\\text{rank}(G)+1$?",
+  "lean": "theorem main :\n    part1_torus_rep_ring_dim ∧\n    part2_integral_extension_preserves_dim ∧\n    part3_rep_ring_dim_eq_rank_add_one",
+  "solution": {
+    "problem_id": "mo-449861",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248991",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T02:57:33.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:49:54Z"
+}

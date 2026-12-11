@@ -1,0 +1,36 @@
+{
+  "id": "mo-365843",
+  "title": "Boundary differences in two graphs",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/365843",
+  "module": "OMAStatements.S_mo_365843",
+  "file": "statements/mo-365843.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-365843.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Gamma, \\Xi$ be two graphs with the same set of vertices $V$ with $n$ elements. Assume $\\Gamma$ is connected. Write $\\Gamma\\cup \\Xi$ (or $\\Gamma\\cap \\Xi$) for the graph whose set of edges is the union (or, correspondingly, the intersection) of the sets of edges of $\\Gamma$ and $\\Xi$. Given $S\\subset V$, write $\\partial_\\Gamma S$ for the set of all $v\\in V\\setminus S$ such that there is a $w\\in S$ for which $\\{v,w\\}$ is an edge in $\\Gamma$.\n\nUnder what conditions is it the case that there must be a subset $S\\subset V$ such that (a) $S$ is connected in $\\Gamma \\cup \\Xi$ and (b) $\\partial_\\Gamma S\\setminus (\\partial_{\\Gamma\\cap \\Xi} S)$ is large? (\"Large\" here may mean \"having at least $\\epsilon n$ elements\".)\n\nThe \"conditions\" I'm looking for here would be local. For instance, for $\\Xi$ an empty graph, it is enough to require the degree of every vertex in $\\Gamma$ to be $\\geq 3$. (See Existence of connected component with large boundary?)",
+  "lean": "theorem main :\n    (∀ (n b c : Nat), 0 < n → 1 ≤ c →\n      ∀ (Γ Ξ : SimpleGraph n),\n        IsConnected Γ →\n        (∀ v : Fin n, (6 * c * (b + 1)) * (6 * c * (b + 1)) ≤ deg Γ v + 1) →\n        (∀ v : Fin n, deg (graphInter Γ Ξ) v ≤ b) →\n        ∃ S : Fin n → Bool,\n          IsConnectedSubset (graphUnion Γ Ξ) S ∧\n          (c - 1) * n ≤ c * countFin n (boundaryDiff Γ Ξ S)) ∧\n    (∀ (n b : Nat), 0 < n →\n      ∀ (Γ Ξ : SimpleGraph n),\n        IsConnected Γ →\n        (∀ v : Fin n, 144 * (b + 1) * (b + 1) ≤ deg Γ v + 1) →\n        (∀ v : Fin n, deg (graphInter Γ Ξ) v ≤ b) →\n        ∃ S : Fin n → Bool,\n          IsConnectedSubset (graphUnion Γ Ξ) S ∧\n          n ≤ 2 * countFin n (boundaryDiff Γ Ξ S)) ∧\n    (∀ (n b : Nat), 144 * (b + 1) * (b + 1) ≤ n →\n      ∃ Γ Ξ : SimpleGraph n,\n        IsConnected Γ ∧\n        (∀ v : Fin n, 144 * (b + 1) * (b + 1) ≤ deg Γ v + 1) ∧\n        (∀ v : Fin n, deg (graphInter Γ Ξ) v ≤ b)) ∧\n    (∀ (n : Nat) (Γ Ξ : SimpleGraph n),\n      (∀ u v : Fin n, Γ.adj u v = true → Ξ.adj u v = true) →\n      ∀ S : Fin n → Bool, countFin n (boundaryDiff Γ Ξ S) = 0)",
+  "solution": {
+    "problem_id": "mo-365843",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249106",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T03:04:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:49:51Z"
+}

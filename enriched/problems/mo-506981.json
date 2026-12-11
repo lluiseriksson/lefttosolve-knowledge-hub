@@ -1,0 +1,36 @@
+{
+  "id": "mo-506981",
+  "title": "Groups with many representations but no unitary ones?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/506981",
+  "module": "OMAStatements.S_mo_506981",
+  "file": "statements/mo-506981.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-506981.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking for an example of an infinite finitely presented group $\\Gamma$ with the following properties:\n\n• $\\Gamma$ has a non-rigid representation into $\\operatorname{GL}_n(\\mathbb{C})$ for some $n$;\n\n• Every finite-dimensional unitary representation of $\\Gamma$ has finite image.\n\nYou can think about this as a general question of whether there exist groups with \"rich\" representation theory but without interesting unitary representations. Any references or ideas were to look at would be deeply appreciated.",
+  "lean": "theorem main : ∃ (Γ : Type) (_ : Group Γ), Infinite Γ ∧ Group.IsFinitelyPresented Γ ∧\n    (∃ (n : ℕ) (ρ : Γ →* GL (Fin n) ℂ), NonRigid ρ) ∧\n    ∀ (m : ℕ) (σ : Γ →* Matrix.unitaryGroup (Fin m) ℂ), (Set.range σ).Finite",
+  "solution": {
+    "problem_id": "mo-506981",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249148",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T03:08:41.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:49:46Z"
+}

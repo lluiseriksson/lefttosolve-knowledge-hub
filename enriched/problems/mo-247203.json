@@ -1,0 +1,36 @@
+{
+  "id": "mo-247203",
+  "title": "Does a rectangle exist on any Jordan curve?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/247203",
+  "module": "OMAStatements.S_mo_247203",
+  "file": "statements/mo-247203.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-247203.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a Jordan curve in $\\mathbb{R}^2$. Does there exist points $P,Q,R,S$ on $C$ such that quadrangle $PQRS$ is a non-degenerate rectangle?",
+  "lean": "theorem main : ∀ γ : Circle → EuclideanSpace ℝ (Fin 2), Topology.IsEmbedding γ →\n    ∃ t₁ t₂ t₃ t₄ : Circle,\n      γ t₁ + γ t₃ = γ t₂ + γ t₄ ∧ dist (γ t₁) (γ t₃) = dist (γ t₂) (γ t₄) ∧\n      γ t₁ ≠ γ t₂ ∧ γ t₂ ≠ γ t₃",
+  "solution": {
+    "problem_id": "mo-247203",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249511",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T04:43:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:50:19Z"
+}

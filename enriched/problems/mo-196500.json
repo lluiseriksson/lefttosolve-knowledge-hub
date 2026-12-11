@@ -1,0 +1,37 @@
+{
+  "id": "mo-196500",
+  "title": "Equivalence of two non-degenerate Gaussian measures on Banach space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/196500",
+  "module": "OMAStatements.S_mo_196500",
+  "file": "statements/mo-196500.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-196500.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The motivation of this question is to show that two probabilities on \n$C_{0}^{n}(0,1)$ (the space of continuous $\\mathbb R^{n}$ valued process\non $[0,1]$ starting from zero) induced by two non-degenerate $n$ dimensional Brownian\nmotions $W_{1}$ and $W_{2}$ are equivalent to each other.\n\nIntuitively, it may be correct, if we think of these two probability measures\nby Gaussian measures on the space $C_{0}^{n}(0,1)$ in terms of\nabstract Wiener space. However, due to the lack of knowledge in this area,\nI could not find a rigorous proof.\n\nI appreciate if one can provide a detailed proof. Thanks.\n\nIn this below, I will given one example to make the question clear:\nSuppose $W_1$ is 2-D standard BM, $W_2$ is given by $W_2 (t) = [1, 0; \\rho, \\sqrt{1 - \\rho^2}] W_1(t)$ for some $\\rho\\in (0,1)$. Are $W_1$ and $W_2$ are singular or equivalent?\n\nMotivated from the comments below, $W_1$ and $W_2$ seems to be mutually singular. The argument is that $W_1$ is concentrated to the set $A_1 = \\{x\\in C_0^2[0,1]: [x](t) = I t\\}$, but $W_2$ is concentrated on another disjoint set $A_2 = \\{x \\in C_0^2[0,1]: [x](t) = [1, \\rho; \\rho, 1] t\\}$, where $[x](t)$ is quadratic variation of $x$ on …",
+  "lean": "theorem main : ¬ (∀ (n : ℕ), 0 < n →\n    ∀ μ ν : Measure (Paths n), BrownianLaw μ → BrownianLaw ν →\n      ∀ E : Set (Paths n), MeasurableSet E → (μ E = 0 ↔ ν E = 0))",
+  "solution": {
+    "problem_id": "mo-196500",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246661",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T22:08:26.176034+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:49:39Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-431140",
+  "title": "Analogous tensor product operation for reflexive sheaf",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/431140",
+  "module": "OMAStatements.S_mo_431140",
+  "file": "statements/mo-431140.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-431140.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose now $(X,\\mathcal O_X)$ is a normal complex space, and $\\mathcal F$ is a coherent analytic sheaf on it.\n\nProduct the reflexive sheaf $$\\mathcal F^{[p]}:=(\\mathcal F^{\\otimes p})^{**},$$ where $\\mathcal G^{**}:=\\text{Hom}_{\\mathcal O_X}(\\text{Hom}_{\\mathcal O_X}(\\mathcal G,\\mathcal O_X),\\mathcal O_X)$ denotes the double dual of some coherent sheaf $\\mathcal G$.\n\nHere is my possibly trivial question: do the following relationship\n\n$$(\\mathcal F^{[p]})^{[q]}=\\mathcal F^{[pq]}$$\n\nhold?\n\nAny comments and references would be appreciated.",
+  "lean": "theorem main :\n    part1_dual_eval_retract ∧\n    part2_fg_projective_reflexive_power_mul ∧\n    part3_pid_fg_module_reflexive_power_mul ∧\n    part4_infinite_dim_counterexample",
+  "solution": {
+    "problem_id": "mo-431140",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248966",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T02:54:19.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:49:59Z"
+}

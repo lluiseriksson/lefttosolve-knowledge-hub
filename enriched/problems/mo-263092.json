@@ -1,0 +1,36 @@
+{
+  "id": "mo-263092",
+  "title": "Does the reciprocal of a polynomial define a tempered distribution when it is locally integrable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/263092",
+  "module": "OMAStatements.S_mo_263092",
+  "file": "statements/mo-263092.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-263092.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a complex polynomial in $n$ variables $z=(z_1,\\dots,z_n)$:\n\\begin{equation}\nP(z)=\\sum_{|\\alpha| \\leq N} c_{\\alpha} z^{\\alpha},\n\\end{equation}\nwhere as usual for every $\\alpha=(\\alpha_1,\\dots,\\alpha_n) \\in \\mathbb{N}^{n}$ we set $|\\alpha|=\\alpha_1+\\dots+\\alpha_n$, and $z^{\\alpha}=z_1^{\\alpha_1}\\dots z_n^{\\alpha_n}$. Let $Z= \\{ x \\in \\mathbb{R}^n : P(x) = 0 \\}$ and define $H:\\mathbb{R}^n \\rightarrow \\mathbb{C}$ as\n\\begin{equation}\nH(x)= \\begin{cases} \\frac{1}{P(x)} & \\textit{if } x \\in \\mathbb{R}^n \\backslash Z,\\\\\n0 & \\textit{if }x \\in Z. \\end{cases}\n\\end{equation}\nAssume that $H \\in L_{loc}^{1}(\\mathbb{R}^n)$. Is it then true that $H$ defines a tempered distribution? More explicitly, if we set\n\\begin{equation}\nT(\\phi)=\\int_{\\mathbb{R}^n} H(x) \\phi(x) dx, \\quad (\\phi \\in \\mathscr{D}(\\mathbb{R}^n)),\n\\end{equation}\ndoes $T$ extends to a continuous linear functional on $\\mathscr{S}(\\mathbb{R}^n)$?\n\nI guess the answer is positive, but I have no idea of a possible proof.\n\nNOTE (1). Let $x \\in \\mathbb{R}^n$, and let $Q(x)$ and $R(x)$ be respectvely the real and imaginary part of $P(x)$. $Z$ is the intersection of the zero sets of the two real polynomials $Q(x)$ and $R(x)$. Since …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (P : MvPolynomial (Fin n) ℂ),\n      MeasureTheory.LocallyIntegrable (recipPoly n P) →\n      ∃ L : SchwartzMap (EuclideanSpace ℝ (Fin n)) ℂ →L[ℂ] ℂ,\n        ∀ φ : SchwartzMap (EuclideanSpace ℝ (Fin n)) ℂ, HasCompactSupport (⇑φ) →\n          L φ = ∫ x, recipPoly n P x * φ x",
+  "solution": {
+    "problem_id": "mo-263092",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249499",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T04:43:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:49:41Z"
+}

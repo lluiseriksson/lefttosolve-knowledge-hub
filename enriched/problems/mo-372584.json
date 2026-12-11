@@ -1,0 +1,36 @@
+{
+  "id": "mo-372584",
+  "title": "Questions to the proof of Proposition 9.3 in Humphreys “Representations of Semisimple Lie algebras in the BGG Category $\\mathcal{O}$\"",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/372584",
+  "module": "OMAStatements.S_mo_372584",
+  "file": "statements/mo-372584.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372584.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{g}$ be a semisimple Lie algebra over $\\mathbb{C}$ with Cartan subalgebra $\\mathfrak{h}$, root system $\\Phi \\subset \\mathfrak{h}^*$ and Weyl group $W$. Fix a set of positive roots $\\Phi^+ \\subset \\Phi$ and simple roots $\\Delta \\subset \\Phi$. This defines a Cartan decomposition $\\mathfrak{g}=\\mathfrak{n}^- \\oplus \\mathfrak{h}\\oplus \\mathfrak{n} $ with $\\mathfrak{n}^- =\\bigoplus_{\\alpha \\in -\\Phi^+}$ and $\\mathfrak{n} =\\bigoplus_{\\alpha \\in \\Phi^+}\\mathfrak{g}_\\alpha $. Furthermore let $\\mathfrak{b}=\\mathfrak{h}\\oplus \\mathfrak{n}$. Then we have for $I \\subset \\Delta$ a standard parabolic subalgebra\n$\\mathfrak{p}_I \\supset \\mathfrak{b}$. Moreover it defines a root system $\\Phi_I \\subset \\Phi$ with positive roots $\\Phi_I^+ \\subset \\Phi^+$ and a Weyl group $W_I \\subset W$.\n\nAdditionally we have the following subalgebras of $\\mathfrak{g}$:\n\n• $\\mathfrak{l}_I=\\mathfrak{h}\\oplus \\sum_{\\alpha \\in \\Phi_I}\\mathfrak{g}_\\alpha$,\n\n• $\\mathfrak{u}_I=\\bigoplus_{\\alpha \\in \\Phi^+\\backslash \\Phi_I^+}\\mathfrak{g}_\\alpha$,\n\n• $\\mathfrak{g}_I=[\\mathfrak{l}_I,\\mathfrak{l}_I]$,\n\n• $\\mathfrak{h}_I=\\bigoplus_{\\alpha \\in I} \\mathbb{C}h_\\alpha$,\n\n• $\\mathfrak{n}_I=\\bigoplus_{\\alpha \\in …",
+  "lean": "theorem main :\n    (∀ {K l M : Type*} [Field K] [LieRing l] [LieAlgebra K l]\n        [AddCommGroup M] [Module K M] [LieRingModule l M] [LieModule K l M]\n        (h : LieSubalgebra K l) (gI : LieIdeal K l)\n        (_hlevi : h.toSubmodule ⊔ gI.toSubmodule = ⊤),\n        (∀ (lam : h → K) (v : M), v ∈ weightSpace h M lam →\n          ∃ N : LieSubmodule K l M,\n            v ∈ N ∧\n            N.toSubmodule = (LieSubmodule.lieSpan K gI.toLieSubalgebra ({v} : Set M)).toSubmodule) ∧\n        ((⨆ μ : h → K, weightSpace h M μ) = ⊤ →\n          iSupIndep (weightSpace h M) ∧\n          ∀ N : Submodule K M, (∀ x : h, ∀ w ∈ N, ⁅(x : l), w⁆ ∈ N) →\n            N = ⨆ μ : h → K, N ⊓ weightSpace h M μ) ∧\n        ((⨆ μ : h → K, weightSpace h M μ) = ⊤ →\n          (∀ (μ : h → K) (v : M), v ∈ weightSpace h M μ →\n            Module.Finite K (LieSubmodule.lieSpan K gI.toLieSubalgebra ({v} : Set M))) →\n          ∀ u : M, ∃ N' : LieSubmodule K l M, Module.Finite K N' ∧ u ∈ N')) ∧\n    (∀ {K l M : Type*} [Field K] [LieRing l] [LieAlgebra K l]\n        [AddCommGroup M] [Module K M] [LieRingModule l M] [LieModule K l M],\n        (∀ u : M, ∃ N' : LieSubmodule K l M, Module.Finite K N' ∧ u ∈ N') →\n        (∀ N : LieSubmodule K l M, Module.Finite K N →\n          ∀ U : LieSubmodule K l M, U ≤ N →\n            ∃ W : LieSubmodule K l M, W ≤ N ∧ U ⊓ W = ⊥ ∧ U ⊔ W = N) →\n        ∃ T : Set (LieSubmodule K l M),\n          (∀ S ∈ T, IsAtom S ∧ Module.Finite K S) ∧\n          iSupIndep (fun S : T => (S : LieSubmodule K l M)) ∧\n          (⨆ S : T, (S : LieSubmodule K l M)) = ⊤) ∧\n    (cartanLevi.toSubmodule ⊔ sl2IdealLevi.toSubmodule = ⊤ ∧\n      sl2IdealLevi ≠ ⊤ ∧ cartanLevi ≠ ⊤)",
+  "solution": {
+    "problem_id": "mo-372584",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248902",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T02:54:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:50:02Z"
+}

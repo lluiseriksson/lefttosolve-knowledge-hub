@@ -1,0 +1,36 @@
+{
+  "id": "mo-351976",
+  "title": "Is there a Dedekind domain which has infinite class group and is free of finite rank over a finite quotient PID?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/351976",
+  "module": "OMAStatements.S_mo_351976",
+  "file": "statements/mo-351976.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-351976.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there a Dedekind domain $B$ satisfying the following two conditions:\n\n• $B$ is an algebra over a finite quotient PID $A$ such that $B$ is free of finite rank as a module over $A$;\n\n• $B$ has infinite class group?\n\nHere a finite quotient PID is a principal ideal domain all of whose proper quotients are finite rings.\n\nIt is known that if we demand in addition that $A$ has \"enough elements of small norm\" and its ideal norm satisfies a weakened form of the triangle inequality, then no such $B$ exists (see this MO answer).\n\nPapers by Goldman and Heitmann mentioned in the answers to this MO question, construct Dedekind domains with finite quotients and with infinite class group. These are overrings of $\\mathbb{Z}[X]$, so are not finite over $\\mathbb{Z}$, but I do not know whether they are finite over any other PID. \n\nOn the other hand, Leedham-Green showed that for every abelian group $G$ there is a PID $A$ with fraction field $K$ and a separable quadratic extension $L/K$ such that the integral closure of $A$ in $L$ has class group isomorphic to $G$. He thus constructs Dedekind domains which are finite over a PID, but have infinite class group. However, as far as I can tell, he is …",
+  "lean": "theorem main :\n    ∃ (A B : Type) (_ : CommRing A) (_ : CommRing B) (_ : IsDomain A) (_ : IsDomain B)\n      (_ : Algebra A B),\n      IsPrincipalIdealRing A ∧\n      (∀ I : Ideal A, I ≠ ⊥ → Finite (A ⧸ I)) ∧\n      IsDedekindDomain B ∧\n      Module.Free A B ∧\n      Module.Finite A B ∧\n      Infinite (ClassGroup B)",
+  "solution": {
+    "problem_id": "mo-351976",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249146",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T03:05:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:49:49Z"
+}

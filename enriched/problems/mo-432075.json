@@ -1,0 +1,36 @@
+{
+  "id": "mo-432075",
+  "title": "Generating cycles inside Tits' graph of words for a positive braid",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/432075",
+  "module": "OMAStatements.S_mo_432075",
+  "file": "statements/mo-432075.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432075.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Br_n$ be the braid group and consider words in its generators (not in the inverses). Two such words define the same \"positive\" braid if one can be obtained from the other by commuting and braid moves. Put another way, there is a graph whose vertices are words and whose edges are these two sorts of moves, and we're interested in one connected component of this graph.\n\nWhat is a set of cycles in this graph that generates its $\\pi_1$?\n\nFor example, $\\tau_1 \\tau_3 \\tau_7 \\tau_9 \\sim \\tau_3 \\tau_1 \\tau_7 \\tau_9 \\sim \\tau_3 \\tau_1 \\tau_9 \\tau_7 \\sim \\tau_1 \\tau_3 \\tau_9 \\tau_7 \\sim \\tau_1 \\tau_3 \\tau_7 \\tau_9$ is a 4-cycle.\n\nI expect it's not hard to figure out by thinking about the stratification of the space of pictures of a braid, so what I'd most like is a reference.\n\nAlso I expect the answer shouldn't be too different for Artin braid groups outside type A, and I'm interested in those as well.",
+  "lean": "theorem main :\n    (∀ (m : Nat) (w : List (Fin m)) (p : BraidPath m w w),\n      PathHomotopy m p .nil) ∧\n    (∀ (m : Nat) (s t : Fin m) (u v : List (Fin m)),\n      BraidEquiv m (s :: u) (t :: v) →\n        (s = t ∧ BraidEquiv m u v) ∨\n        (NonAdj s t ∧ ∃ r : List (Fin m), BraidEquiv m u (t :: r) ∧ BraidEquiv m v (s :: r)) ∨\n        (Adj s t ∧ ∃ r : List (Fin m), BraidEquiv m u (t :: s :: r) ∧ BraidEquiv m v (s :: t :: r))) ∧\n    (¬ FreeHomotopy 9 knutson4Cycle .nil ∧ PathHomotopy 9 knutson4Cycle .nil) ∧\n    (¬ PathHomotopyNoA3 3 delta4Loop .nil)",
+  "solution": {
+    "problem_id": "mo-432075",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248980",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T02:54:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T04:50:05Z"
+}
