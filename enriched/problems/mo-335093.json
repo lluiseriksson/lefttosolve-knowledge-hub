@@ -1,0 +1,36 @@
+{
+  "id": "mo-335093",
+  "title": "Partially commutative elements in powers of augmentation ideal",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/335093",
+  "module": "OMAStatements.S_mo_335093",
+  "file": "statements/mo-335093.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-335093.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\vartheta$ a relation of parcial commutation over a set $X,$ and consider the respective free parcially commutative group $F(X, \\vartheta).$ Let $K[F(X, \\vartheta)]$ the parcially commutative free group ring. Let\n$$\\varepsilon \\colon K[F(X, \\vartheta)] \\to K$$\n$$ \\sum\\limits_{\\overline{x} \\in F(X, \\vartheta)} \\alpha_{\\overline{x}} \\overline{x} \\mapsto \\sum\\limits_{\\overline{x} \\in F(X, \\vartheta)} \\alpha_{\\overline{x}}$$\nWe define in $K[F(X, \\vartheta)]$ the augmentation ideal $\\mathfrak{X} = \\ker(\\varepsilon).$\n\nDenote by $\\frac{\\partial f}{\\partial \\omega}$ the Fox derivative, with $\\frac{\\partial x_i}{\\partial x_j} = \\delta_{ij}$ for $x_i \\in K[F(X)],$ and\n\n$$\\frac{\\partial^n f}{\\partial x_{j_n}\\partial x_{j_{n-1}} \\cdots \\partial x_{j_{1}} } = \\frac{\\partial}{\\partial x_{j_n}} \\left( \\frac{\\partial^{n-1} f}{\\partial x_{j_{n-1}} \\cdots \\partial x_{j_{1}} } \\right) \n$$\n\nAlso, $\\varphi \\colon K[F(X)] \\to K[F(X, \\vartheta)]$ is defined by $\\varphi(x_i) =\\overline{x_i},$ for $x_i \\in F(X).$\n\nWe can define a derivation in $K[F(X, \\vartheta)],$ letting $D(\\overline{x_i}) = \\overline{x_1}-1$ for $\\overline{x_i} \\in F(X, \\vartheta)$ and\n\n$$\nD(\\overline{f}) = \\sum\\limits_i …",
+  "lean": "theorem main : ∀ {K X : Type*} [CommRing K] (r : X → X → Prop) (n : ℕ)\n    (f : MonoidAlgebra K (FreeGroup X)),\n    forward K r f ∈ (RingHom.ker (augmentation K r).toRingHom) ^ n ↔\n      ∀ w : positive r, Multiplicative.toAdd (degree r w.1) < (n : ℤ) →\n        groupedFox K r f w = 0",
+  "solution": {
+    "problem_id": "mo-335093",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246887",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T22:31:56.15136+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:40:18Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-500876",
+  "title": "Conics and Hermitian curves over $\\mathbb{F}_{q^2}$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/500876",
+  "module": "OMAStatements.S_mo_500876",
+  "file": "statements/mo-500876.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-500876.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{H} \\subset \\mathbb{P}^2(\\mathbb{F}_{q^2})$ be the Hermitian curve, defined (up to projective equivalence) by\n$$\nX^{q+1} + Y^{q+1} + Z^{q+1} = 0.\n$$\nIts automorphism group is $\\mathrm{PGU}(3,q)$, a subgroup of $\\mathrm{PGL}(3,q^2)$.\n\nNondegenerate conics in $\\mathbb{P}^2(\\mathbb{F}_{q^2})$ correspond to nonsingular quadratic forms, and $\\mathrm{PGL}(3,q^2)$ acts transitively on them. However, under the smaller group $\\mathrm{PGU}(3,q)$, they split into several orbits.\n\nIs it possible to classify these $\\mathrm{PGU}(3,q)$-orbits and relate each orbit to the number of $\\mathbb{F}_{q^2}$-rational intersection points with $\\mathcal{H}$? In particular:\n\n• Do certain orbits force the intersection size $|\\mathcal{C} \\cap \\mathcal{H}|$ to be a fixed value, such as $q+1$?\n\n• Has this ``relative orbit'' problem—i.e., orbit decomposition under a subgroup and its geometric consequences—been systematically studied in the literature?\n\nI am especially interested in whether the intersection size is constant on each $\\mathrm{PGU}(3,q)$-orbit of conics.",
+  "lean": "theorem main : ∀ (q : ℕ) (K : Type) [Field K] [Fintype K], Fintype.card K = q ^ 2 →\n    ∀ Q Q' : QuadraticForm K (Fin 3 → K), Q.Nondegenerate → Q'.Nondegenerate →\n    SameOrbit q Q Q' →\n    (conicPoints Q ∩ hermitianCurve q K).ncard = (conicPoints Q' ∩ hermitianCurve q K).ncard",
+  "solution": {
+    "problem_id": "mo-500876",
+    "handle": "isaiahadams7",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178094#proofs/mo-500876.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T22:29:05.101935+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:40:28Z"
+}

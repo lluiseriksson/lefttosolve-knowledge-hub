@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 664,
-  "last_cycle_utc": "2026-12-11T12:29:24Z",
-  "last_total_solved": 58627,
+  "cycles_run": 665,
+  "last_cycle_utc": "2026-12-11T12:41:13Z",
+  "last_total_solved": 58629,
   "last_by_outcome": {
     "open": 3093,
     "pending": 20931,
     "misstated": 1927,
     "known": 8656,
     "warmup": 82,
-    "step": 23938
+    "step": 23940
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -17667,6 +17667,7 @@
     "ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.variants.pokrovskiy.R1.H2.R1.H2",
     "ManickamMiklosSinghiConjecture.manickam_miklos_singhi_conjecture.variants.quadratic",
     "MathOverflow434111.restricted_prime_number_theorem.R1.H1.R1.H2",
+    "MathOverflow434111.restricted_prime_number_theorem.variants.even_subsequence.R3.H2",
     "Mathoverflow10799.discrete_isoperimetric_inequality",
     "Mathoverflow10799.mathoverflow_10799.variants.weak_kahn_kalai",
     "Mathoverflow17560.mathoverflow_17560.R1.H1",
@@ -18659,6 +18660,7 @@
     "PartitionParity.kolberg",
     "PartitionParity.ono_swaminathan.odd_bound.R1.H2.R1.H2",
     "PartitionParity.ono_swaminathan.quadratic.R2.H1.R1.H2",
+    "PartitionParity.ono_swaminathan.quadratic.R2.H2.R1.H2",
     "PartitionParity.ono_swaminathan.quadratic.R2.H2.R1.H2.R1.H1",
     "PartitionParity.ono_swaminathan.quadratic.R2.H2.R1.H2.R1.H2",
     "PartitionParity.parkin_shanks.R2.H1",
@@ -59084,21 +59086,6 @@
   ],
   "cycle_history": [
     {
-      "cycle": 565,
-      "utc": "2026-12-10T04:12:57Z",
-      "total_solved": 54036,
-      "new_absorbed": 33,
-      "enriched_now": 35,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 18527,
-        "misstated": 1927,
-        "known": 8638,
-        "warmup": 82,
-        "step": 21769
-      }
-    },
-    {
       "cycle": 566,
       "utc": "2026-12-10T04:25:17Z",
       "total_solved": 54054,
@@ -60581,6 +60568,21 @@
         "known": 8656,
         "warmup": 82,
         "step": 23938
+      }
+    },
+    {
+      "cycle": 665,
+      "utc": "2026-12-11T12:41:13Z",
+      "total_solved": 58629,
+      "new_absorbed": 2,
+      "enriched_now": 17,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 20931,
+        "misstated": 1927,
+        "known": 8656,
+        "warmup": 82,
+        "step": 23940
       }
     }
   ]

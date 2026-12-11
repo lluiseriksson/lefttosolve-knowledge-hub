@@ -1,0 +1,37 @@
+{
+  "id": "mo-206998",
+  "title": "A basic minimization problem over finite fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/206998",
+  "module": "OMAStatements.S_mo_206998",
+  "file": "statements/mo-206998.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-206998.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be a prime, and suppose we are given $n$ values mod $p$: $a_1,...,a_n\\in Z_p$. Is there a fast algorithm for finding $\\alpha\\in Z_p$ which minimizes the value $\\max_i (\\alpha\\cdot a_i$ mod $p$)? If we think of the $n$ values as a vector $\\vec a\\in Z_p^n$, I want to know if there is a way to find the point on the line spanned by $\\vec a$ which has minimum $\\ell_\\infty$ norm.\n\nOf course when $p$ is small, one can simply examine all values of $\\alpha\\in Z_p$, however I am wondering whether there is a polynomial time (in $n$) algorithm even for large values of $p$ (say $p\\approx 2^n$).",
+  "lean": "theorem main : ∀ (p n : ℕ) [Fact p.Prime] (a : Fin n → ZMod p) (c : ZMod p),\n    Finset.univ.sup (fun i => (minimizer p * a i).val) ≤\n      Finset.univ.sup (fun i => (c * a i).val)",
+  "solution": {
+    "problem_id": "mo-206998",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246889",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T22:31:54.709202+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:40:23Z"
+}

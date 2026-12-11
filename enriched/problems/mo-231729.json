@@ -1,0 +1,37 @@
+{
+  "id": "mo-231729",
+  "title": "Interchanging integrals and continuous linear forms in RKHS",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/231729",
+  "module": "OMAStatements.S_mo_231729",
+  "file": "statements/mo-231729.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-231729.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading Reproducing kernel Hilbert spaces in probability and statistics by A Berlinet, C Thomas-Agnan. \n\nIn Chapter 5 INTEGRATION OF $\\mathcal{H}$-VALUED RANDOM VARIABLES they write One of the most useful result is the possibility of interchanging integrals and continuous linear forms. however I cannot find an explicit statement on the requirements therefore.\n\nWe have the following preliminaries:\n\n• $(E,\\mathcal{T})$ a measurable space,\n\n• $\\mathcal{M}$ the space of signed measures on $(E,\\mathcal{T})$,\n\n• $\\mathcal{P}$ the set of probability measures on $(E,\\mathcal{T})$,\n\n• $K$ a real reproducing kernel on $E\\times E$,\n\n• $\\mathcal{H}$ the (separable) reproducing kernel Hilbert space (RKHS) with kernel $K$,\n\n• $\\mathcal{B}_\\mathcal{H}$ is the Borel $\\sigma$-algebra of $\\mathcal{H}$\n\nPage 210:\n\n If $K$ is bounded and measurable then \n \\begin{align}\n(E,\\mathcal{T},\\mu) &\\to (\\mathcal{H},\\mathcal{B}_\\mathcal{H})\\\\\nx & \\mapsto K(.,x)\n\\end{align}\n is strongly (Bochner) integrable for all $\\mu$ in $\\mathcal{M}$ and we can define a mapping\n \\begin{align}\nI\\colon \\mathcal{M} &\\to \\mathcal{H}\\\\\n\\mu &\\mapsto I_\\mu = \\int K(.,x) d\\mu(x)\n\\end{align}\n\nThe authors write earlier on page …",
+  "lean": "theorem main : ∀ {X E : Type*} [MeasurableSpace X]\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] [SeparableSpace E]\n    [MeasurableSpace E] [BorelSpace E]\n    (sectionAt : X → E)\n    (hspan : Dense (Submodule.span ℝ (Set.range sectionAt) : Set E))\n    (K : X × X → ℝ) (hK : ∀ x y, K (x, y) = ⟪sectionAt x, sectionAt y⟫),\n    Measurable K → (∃ M : ℝ, ∀ p, |K p| ≤ M) →\n    (∀ (μ : SignedMeasure X), Integrable sectionAt μ.toJordanDecomposition.posPart ∧\n      Integrable sectionAt μ.toJordanDecomposition.negPart) ∧\n    (∀ (μ ν : SignedMeasure X),\n      ⟪signedIntegral μ sectionAt, signedIntegral ν sectionAt⟫ =\n        signedIntegral μ (fun x => signedIntegral ν (fun y => K (x, y))) ∧\n      signedIntegral μ (fun x => signedIntegral ν (fun y => K (x, y))) =\n        signedProductIntegral μ ν K)",
+  "solution": {
+    "problem_id": "mo-231729",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246718",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T22:12:08.537019+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:40:39Z"
+}

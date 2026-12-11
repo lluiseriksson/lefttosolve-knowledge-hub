@@ -1,0 +1,36 @@
+{
+  "id": "mo-40022",
+  "title": "Finite Idempotent Semirings (Dioids)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/40022",
+  "module": "OMAStatements.S_mo_40022",
+  "file": "statements/mo-40022.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-40022.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How many finite idempotent semirings (dioids) are there of order n?\n\nAnd how many have an addition operation that coincides with a maximum operation for some ordering of the elements ?\n\nEven if the exact numbers aren't known, what bounds are there?\n\nAs per Todd's comment: underlying additive structure is a commutative monoid, the underlying multiplicative structure is a monoid, and multiplication distributes over addition?\n\nIdempotent means the addition satisfies a+a=a.\n\nMultiplication is not necessarily commutative. (Correspondence principle for idempotent\ncalculus and some computer applications. G. L. Litvinov and V. P. Maslov)\n\nAlso the statement a*0=0 has to be stated as it is independent of the others (M. A. Shubin (1992), \"Algebraic remarks on idempotent semirings and the kernel theorem in spaces of bounded functions’\" in books.google.com/books?&id=ZoxXoYoZuo0C&oi=fnd&pg=PA151)\n\nDioids are described as plentiful in \"An Introduction to Idempotency\" Jeremy Gunawardena\n\nThey are ennumerated for some special cases in J. H. Conway. Regular Algebra and Finite Machines. Chapman and Hall, 1971, Chapter 12",
+  "lean": "theorem main : ∀ n : ℕ,\n    Nat.card {t : Tables n // IsDioid t} ≤\n      (n ^ (n * n)) ^ 2 * n ∧\n    Nat.card {t : Tables n // IsDioid t ∧ IsMaxAddition t} ≤\n      n.factorial * (n ^ (n * n)) * n",
+  "solution": {
+    "problem_id": "mo-40022",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246952",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T22:35:39.529531+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:40:12Z"
+}

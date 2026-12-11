@@ -1,0 +1,36 @@
+{
+  "id": "mo-374010",
+  "title": "Reducible finite order mappings classes and their action on the Thurston boundary",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/374010",
+  "module": "OMAStatements.S_mo_374010",
+  "file": "statements/mo-374010.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-374010.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $S$ denote the closed oriented surface of genus $g\\geq 2$, and $\\text{Mod}(S)$ be the mapping class group of $S$. Let $f\\in \\text{Mod}(S)$ be a finite order reducible element i.e. $f$ has a representative $\\phi\\in \\text{Homeo}^+(S)$ such that $\\phi^k=$ identity for some $k>1$ and $\\phi$ preserve a multi-curve in $S$. There is a natural action of the cyclic group $\\text{Mod}(S)$ on the Thurston boundary $\\mathcal{PMF}(S)$. Is the set\n$$\\text{Fix}(f):=\\{[(\\mathcal{F},\\mu)]\\in \\mathcal{PMF}(S)|\\, f.[(\\mathcal{F},\\mu)]=[(\\mathcal{F},\\mu)]\\},$$ always a finite set?",
+  "lean": "theorem main :\n    ∀ (g : ℕ), 2 ≤ g → ∀ f : MappingClass g,\n      (∃ (h : OrientedHomeo g) (k : ℕ),\n        mappingClass h = f ∧ 1 < k ∧ h.val ^ k = 1 ∧ PreservesMulticurve h.val) →\n      {r : PMF g | Fixed f r}.Finite",
+  "solution": {
+    "problem_id": "mo-374010",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246820",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T22:27:08.585758+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:40:34Z"
+}

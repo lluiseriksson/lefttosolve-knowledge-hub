@@ -1,0 +1,36 @@
+{
+  "id": "mo-390702",
+  "title": "Convergence of Hahn series",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/390702",
+  "module": "OMAStatements.S_mo_390702",
+  "file": "statements/mo-390702.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-390702.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Enumerate $\\Bbb{Q}^+$ with $\\Bbb{Z}^+$ by a bijiective map $f:\\Bbb{Z}^+ \\rightarrow \\Bbb{Q}^+$. Consider the Hahn series: $$P_f(x)=\\sum_{n=1}^{+\\infty}c_nx^{f(n)}$$ where $c_n \\in \\Bbb{C}$, $x \\in \\Omega = \\Bbb{C} \\setminus \\Bbb{R}^-$ and each $x^{f(n)}$ is chosen as the holomorphic branch mapping $\\Bbb{R}^+$ to $\\Bbb{R}^+$. Note these series with finite support form a commutative ring without maximal ideals (and that is where I began to look into them).\n\nWith $f$ and $c_n$ given, I want to discuss 2 problems:\n\nQ1: For classic power series, non-absolute convergence only happens at the boundary of the convergence domain, which has Lebesgue measure $0$. Does the same happen for $P_f$ with nontrivial convergence set? I know little about this question because rational indexes are too 'dense' -- construction of a counterexample may involve axiom of choice with which I am not familiar.\n\nQ2: Nontrivial convergence domains of classic power series are always disk-shaped -- that is, a set between an open disk centered at $O$ and its closure. What shapes of nontrivial convergence domains of $P_f$ could be? Specifically, does there exist $P_f$ which has path-disconnected convergence domains? …",
+  "lean": "theorem main :\n    (∃ (f : ℕ ≃ PositiveRat) (c : ℕ → ℂ),\n      convergenceSet f c = Complex.slitPlane ∧\n      (∀ z ∈ Complex.slitPlane, ¬ Summable (fun n ↦ ‖term f c z n‖)) ∧\n      0 < volume {z | z ∈ convergenceSet f c ∧ ¬ Summable (fun n ↦ ‖term f c z n‖)}) ∧\n    (∃ (f : ℕ ≃ PositiveRat) (c : ℕ → ℂ),\n      convergenceSet f c = {z | z ∈ Complex.slitPlane ∧ (‖z‖ < 1 ∨ z = 3)} ∧\n      (interior (convergenceSet f c)).Nonempty ∧ ¬ IsPathConnected (convergenceSet f c))",
+  "solution": {
+    "problem_id": "mo-390702",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246808",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T22:22:37.132426+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:40:37Z"
+}
