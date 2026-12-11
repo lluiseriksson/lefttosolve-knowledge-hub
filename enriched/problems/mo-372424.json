@@ -1,0 +1,36 @@
+{
+  "id": "mo-372424",
+  "title": "Lifting a metric on a principal bundle with non-compact fibre",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/372424",
+  "module": "OMAStatements.S_mo_372424",
+  "file": "statements/mo-372424.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372424.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\pi \\colon P \\to M$ be a $G$-principal bundle. If $G$ is compact, we may lift any metric $m$ on $M$ to a $G$-invariant metric $\\bar{m}$ on $P$ such that $\\pi_\\ast\\bar{m} = m$. Doing so accounts for choosing a connection on $P$ and an $\\mathrm{Ad}$-invariant inner-product on $\\mathfrak{g}$ to put a metric on the vertical bundle of $P$. Finally one gets a metric on $P$ declaring the horizontal and vertical bundle to be orthogonal.\n\nMy question is:\n\nWhat happens when $G$ is non-compact? Can we still lift arbitrary metrics on $M$ to $G$-invariant metrics on $P$? If so, is there any nice construction of the metric on $P$ as in the case when $G$ is compact?\n\nOn the one hand, denoting by $\\xi_v$ the infinitesimal generator of the action one has that\n$$\n (\\text{d} \\mu_g)_p(\\xi_v(p)) = \\xi_{\\text{Ad}_{g^{-1}}(v)}(\\mu_g(p))\\qquad \\forall g \\in G, p \\in P, v \\in \\mathfrak{g}\n$$\nmeaning that de construction above just works in the case when we can find an $\\text{Ad}$-invariant inner-product on $\\mathfrak{g}$, which just exists for (products of) compact and Euclidean Lie algebras.\n\nOn the other hand, a result of Palais says that if one has a proper $G$-action on a manifold $P$, there …",
+  "lean": "theorem main :\n    ∀ [FiniteDimensional ℝ EM] [FiniteDimensional ℝ EP] [FiniteDimensional ℝ EG]\n      [T2Space M] [T2Space P] [T2Space G]\n      [SecondCountableTopology M] [SecondCountableTopology P] [SecondCountableTopology G]\n      [LieGroup 𝓘(ℝ, EG) ∞ G]\n      (π : P → M) (act : P → G → P),\n      IsSmoothPrincipalBundle (EM := EM) (EP := EP) (EG := EG) π act →\n      ¬ IsCompact (Set.univ : Set G) →\n      ∀ base : SmoothMetric EM M,\n        ∃ lifted : SmoothMetric EP P, IsInvariant act lifted ∧ IsRiemannianSubmersion π lifted base",
+  "solution": {
+    "problem_id": "mo-372424",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254509",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T18:09:58.235063+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T18:16:08Z"
+}

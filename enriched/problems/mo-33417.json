@@ -1,0 +1,37 @@
+{
+  "id": "mo-33417",
+  "title": "Kahler forms on Cohen Macaulay spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/33417",
+  "module": "OMAStatements.S_mo_33417",
+  "file": "statements/mo-33417.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-33417.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Hi.\n\nCan anyone answer the two following questions:\n\n • For $n$-dimensional $X$ Cohen-Macaulay complex space, is it true that the sheaf of top degree homolorphic forms $\\Omega^{n}_{X}$ has no torsion?\n\n • For $f:X\\rightarrow S$ Cohen-Macaulay morphism of reduced complex spaces, is it true that $\\Omega^{n}_{X/S}$ has no torsion on $X$?\n\nI think that these two questions have negative answers; but I don't know how to prove it.\n\nIn fact, if it is true then the \"fundamental class morphism\" would be injective!\n\nThank you.",
+  "lean": "theorem main : ∃ x y : A, x.val = (X,0) ∧ y.val = (0,X) ∧ ∃ a : A, (∀ b : A, a*b = 0 → b = 0) ∧ ∃ ω : forms x y, ω ≠ 0 ∧ a • ω = 0",
+  "solution": {
+    "problem_id": "mo-33417",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254477",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T18:09:58.304282+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T18:16:23Z"
+}

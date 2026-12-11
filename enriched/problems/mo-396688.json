@@ -1,0 +1,36 @@
+{
+  "id": "mo-396688",
+  "title": "Sequence of minimal surfaces with bounded second fundamental form and area",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/396688",
+  "module": "OMAStatements.S_mo_396688",
+  "file": "statements/mo-396688.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396688.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M^3$ be a closed orientable smooth manifold, let $g_n$ be a sequence of Riemannian metrics on $M$ converging to $g$ and let $\\Sigma_n$ be a sequence of closed orientable $g_n$-minimal surfaces embedded in $M$ such that (a): every surface in the sequence has genus $\\gamma$, (b): the norm of the second fundamental form of $\\Sigma_n$ is uniformly bounded above and (c): the area of $\\Sigma_n$ is uniformly bounded above. Does it follow that the sequence smoothly converges (after passing to a subsequence) to a closed orientable embedded $g$-minimal surface of genus $\\gamma$? I strongly suspect that this has an afirmative answer. Do you have references?",
+  "lean": "theorem main :\n    ∀ (M : Type u) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n    [CompactSpace M] [ChartedSpace (Coordinates 3) M]\n    [IsManifold (𝓘(ℝ, Coordinates 3)) ∞ M],\n    OrientableManifold (M := M) (d := 3) →\n    ∀ (γ : ℕ) (gₙ : ℕ → SmoothMetric M) (g : SmoothMetric M), MetricsConverge gₙ g →\n    ∀ Sₙ : ℕ → Set M,\n    (∀ n, ClosedEmbeddedSurface (Sₙ n) ∧ OrientableSurface (Sₙ n) ∧\n      HasGenus (Sₙ n) γ ∧ IsMinimal (gₙ n) (Sₙ n)) →\n    (∃ C : ℝ, 0 ≤ C ∧ ∀ n, SecondFundamentalFormBound (gₙ n) (Sₙ n) C) →\n    (∃ A : ℝ, ∀ n, AreaBound (gₙ n) (Sₙ n) A) →\n    ∃ (φ : ℕ → ℕ) (S : Set M), StrictMono φ ∧\n      ClosedEmbeddedSurface S ∧ OrientableSurface S ∧ HasGenus S γ ∧ IsMinimal g S ∧\n      SurfacesConverge (Sₙ ∘ φ) S",
+  "solution": {
+    "problem_id": "mo-396688",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254527",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T18:09:58.325779+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T18:16:15Z"
+}

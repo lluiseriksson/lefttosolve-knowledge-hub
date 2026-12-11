@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-11T18:05:24Z` (Cycle #691).
+Updated `2026-12-11T18:17:29Z` (Cycle #692).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,19 +67,19 @@ Updated `2026-12-11T18:05:24Z` (Cycle #691).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `166` steps solved in last 24h (`261` total solved steps)
-- **`Erdos1052.erdos_1052`**: `107` steps solved in last 24h (`4557` total solved steps)
+- **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `180` steps solved in last 24h (`275` total solved steps)
+- **`Erdos1052.erdos_1052`**: `106` steps solved in last 24h (`4557` total solved steps)
 - **`Erdos114.erdos_114`**: `73` steps solved in last 24h (`104` total solved steps)
-- **`RamseyNumbers.ramsey_number_four_five`**: `55` steps solved in last 24h (`265` total solved steps)
+- **`RamseyNumbers.ramsey_number_four_five`**: `62` steps solved in last 24h (`272` total solved steps)
 - **`Erdos107.erdos_107`**: `49` steps solved in last 24h (`624` total solved steps)
 - **`oeis-a344146`**: `45` steps solved in last 24h (`45` total solved steps)
 - **`Erdos396.erdos_396`**: `43` steps solved in last 24h (`1110` total solved steps)
 - **`Erdos101.erdos_101`**: `26` steps solved in last 24h (`1426` total solved steps)
 - **`Erdos142.erdos_142.variants.lower`**: `24` steps solved in last 24h (`1067` total solved steps)
 - **`Erdos19.erdos_19`**: `21` steps solved in last 24h (`92` total solved steps)
-- **`Erdos1.erdos_1.variants.least_N_9`**: `17` steps solved in last 24h (`384` total solved steps)
 - **`oeis-a376118`**: `16` steps solved in last 24h (`39` total solved steps)
 - **`BealConjecture.beal_conjecture`**: `12` steps solved in last 24h (`31` total solved steps)
+- **`Erdos1.erdos_1.variants.least_N_9`**: `11` steps solved in last 24h (`384` total solved steps)
 - **`oeis-a329478`**: `9` steps solved in last 24h (`15` total solved steps)
 - **`Green14.W_3_15`**: `9` steps solved in last 24h (`138` total solved steps)
 - **`Erdos1020.erdos_1020`**: `8` steps solved in last 24h (`14` total solved steps)

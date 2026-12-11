@@ -1,0 +1,36 @@
+{
+  "id": "mo-401914",
+  "title": "Smooth cut-off in homogeneous Besov space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/401914",
+  "module": "OMAStatements.S_mo_401914",
+  "file": "statements/mo-401914.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401914.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a Littlewood-Paley decomposition\n\n$$1 = \\chi(\\xi) + \\sum_{j \\geq 0}\\varphi(2^{-j} \\xi), \\quad \\xi \\in \\mathbb R^n$$\n\nwhere $\\chi$ is smooth, supported on a ball, and $\\varphi$ is smooth, supported on an annulus, let's ​consider the homogeneous Besov space\n\n\\begin{align*}\n\\dot{B}^{s}_{p,r}(\\mathbb R^n) = \\{u \\in S'(\\mathbb R^n) : &\\lim \\limits_{n \\to +\\infty}||\\chi(2^nD)u||_{L^{\\infty}} = 0, \\\\\n&||u||_{\\dot{B}^{s}_{p,r}} = ||(2^{js}||\\varphi(2^{-j}D)u||_{L^p})_{l \\in \\mathbb Z}||_{\\ell^r} < +\\infty\\}\n\\end{align*}\n\nFor $s > 0$ and $p, r < \\infty$, it is shown in G. Leoni \"A First Course in Sobolev Spaces\" (Ch. 17) that convolution with an approximate identity converges in $\\dot{B}^{s}_{p,r}$ to the original function.\n\nHence, $C^{\\infty} \\cap \\dot{B}^{s}_{p,r}$ is a dense subset of $\\dot{B}^{s}_{p,r}$.\n\nIs it possible to obtain density of $C_c^{\\infty} \\cap \\dot{B}^{s}_{p,r}$ by considering a smooth cut-off of an element in $C^{\\infty} \\cap \\dot{B}^{s}_{p,r}$ ? In the inhomogeneous case, it is definitely possible.\n\nI'm interested in approximating elements (by functions which are Schwartz or compactly supported) in intersections such as $\\dot{B}^{s}_{p,r} \\cap L^q$. If the …",
+  "lean": "theorem main : ∀ (n : ℕ), 0 < n → ∀ (L : LittlewoodPaley n)\n    (s : ℝ), 0 < s → ∀ (p r : ℝ≥0), 1 ≤ p → 1 ≤ r →\n    ∀ u : Distribution n, MemBesov L s p r u → HasSmoothRepresentative u →\n    ∃ η : Space n → ℝ, IsCutoff η ∧\n      (∀ᶠ R : ℝ in atTop, MemBesov L s p r (cutOff η R u)) ∧\n      Tendsto (fun R : ℝ => besovNorm L s p r (u - cutOff η R u)) atTop (𝓝 0)",
+  "solution": {
+    "problem_id": "mo-401914",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254508",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T18:09:57.684836+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T18:16:20Z"
+}

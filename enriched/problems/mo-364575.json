@@ -1,0 +1,36 @@
+{
+  "id": "mo-364575",
+  "title": "Left Kan extensions of \"strong\" monoidal functors",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/364575",
+  "module": "OMAStatements.S_mo_364575",
+  "file": "statements/mo-364575.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364575.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the 2-category $\\mathsf{MonCat}$ where objects are monoidal categories,\n1-cells are strong monoidal functors, and 2-cells are monoidal natural transformations.\n\nGiven arrows $f: \\mathsf{C} \\to \\mathsf{D}, g: \\mathsf{C} \\to \\mathsf{E}$ in this category,\nwe can obviously ask for a left Kan extension $Lan_fg : \\mathsf{D} \\to \\mathsf{E}$.\n\nIf we instead work in $\\mathsf{MonCat}^\\mathrm{lax}$, the 2-category of monoidal categories, lax monoidal functors and monoidal natural transformations, this left Kan extension is known to exist under some reasonable assumptions.\n\nQuestions:\n\n• Under reasonable assumptions on the categories involved, does the \"strong monoidal Kan extension\" exist?\n\n• Does the \"lax monoidal Kan extension\" recover the strong version in the case where the two input functors are strong monoidal? In other words, are the subcategories of strong monoidal functors stable under left Kan extension along strong monoidal functors?\n\nAt the highest level of generality, we can consider lax or strong $\\mathcal{O}$-monoidal functors between $\\mathcal{O}$-monoidal $\\infty$-categories, in the sense of Lurie.\nIn that context, the lax left kan extensions seem to correspond to …",
+  "lean": "theorem main : ∃ (f : ℤ →+ ℤ) (G H : Fam), Strong G ∧ Lan Lax f G H ∧ ¬ Strong H ∧ ¬ ∃ K, Lan Strong f G K",
+  "solution": {
+    "problem_id": "mo-364575",
+    "handle": "eltociear",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254478",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T18:09:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T18:16:18Z"
+}

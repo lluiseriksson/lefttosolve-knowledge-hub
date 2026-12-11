@@ -1,0 +1,37 @@
+{
+  "id": "mo-396520",
+  "title": "Does the weak formulation of a parabolic PDE applies to a (good) non-test function?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/396520",
+  "module": "OMAStatements.S_mo_396520",
+  "file": "statements/mo-396520.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396520.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\rho:\\mathbb R^d\\times[0,\\infty)\\to(0,\\infty)$ such that $\\int \\rho_t(x)\\,dx=1$ for all $t\\geq0\\,$, $\\rho$ is Holder-continuous (in both variables) and $\\rho_t\\in W^{1,1}(\\mathbb R^d)$ for a.e. $t>0$.\n\nLet $A$ be a positive definite symmetric matrix and $b\\in C^1(\\mathbb R^d;\\mathbb R^d)$. Suppose that $\\rho$ solves the following weak version of a parabolic PDE:\n$$\n\\begin{align} \\label{1}\\tag{1} & \\int_{\\mathbb R^d} \\varphi_t(x)\\,\\rho_t(x)\\,dx \\,-\\, \\int_{\\mathbb R^d} \\varphi_0(x)\\,\\rho_0(x)\\,d x \\;=\\\\[5pt] &=\\, \\lim_{\\epsilon\\to0}\\int_\\epsilon^t\\!\\!\\int_{\\mathbb R^d} \\Big(\\partial_s\\varphi_s(x) - \\big(A\\,\\nabla\\!\\log\\rho_s(x) \\,+\\, b(x)\\big)\\cdot\\nabla\\!\\varphi_s(x)\\,\\Big)\\,\\rho_s(x)\\;d x\\,d s \n\\end{align}\n$$\nfor all $t>0$, for all $\\varphi\\in C(\\mathbb R^d\\!\\times\\![0,\\infty))\\cap C^{2,1}(\\mathbb R^d\\!\\times\\!(0,\\infty))$ such that $\\textrm{supp}\\,\\varphi_t\\subseteq K$ compact subset of $\\mathbb R^d$ (the same $K$ for all $t$).\n\nMy question: Is the identity \\eqref{1} still true when $\\varphi$ is replaced by $\\log\\frac{\\rho}{R}$ for a suitable $R\\in C^\\infty(\\mathbb R^d)$, $R>0$, $\\int R(x)\\,dx=1$? Precisely:\n\\begin{align} \\label{1b}\\tag{1'} & \\int_{\\mathbb R^d} …",
+  "lean": "theorem main :\n    ∀ {d : ℕ} (ρ : ℝ → Space d → ℝ) (g : ℝ → Space d → Space d)\n    (A : Matrix (Fin d) (Fin d) ℝ) (b : Space d → Space d) (R : Space d → ℝ)\n    (hρpos : ∀ s ≥ 0, ∀ x, 0 < ρ s x)\n    (hρmass : ∀ s ≥ 0, Integrable (ρ s) ∧ (∫ x, ρ s x) = 1)\n    (hρholder : ∃ α C : ℝ≥0, 0 < α ∧ α ≤ 1 ∧\n      HolderOnWith C α (fun p : ℝ × Space d => ρ p.1 p.2) (Ici 0 ×ˢ univ))\n    (hgMeas : AEStronglyMeasurable (fun p : ℝ × Space d => g p.1 p.2)\n      ((volume.restrict (Ioi 0)).prod volume))\n    (hρSobolev : ∀ᵐ s ∂(volume.restrict (Ioi (0 : ℝ))),\n      HasWeakSpatialGradient (ρ s) (g s))\n    (hA : A.PosDef) (hb : ContDiff ℝ 1 b)\n    (hweak : WeakEquation ρ (FluxVelocity A b ρ g))\n    (hR : ContDiff ℝ ∞ R) (hRpos : ∀ x, 0 < R x)\n    (hRmass : Integrable R ∧ (∫ x, R x) = 1)\n    (hDrift : ∀ t ≥ 0, Integrable\n      (fun p : ℝ × Space d => ‖b p.2‖ ^ 2 * ρ p.1 p.2) (SlabMeasure d t))\n    (hFisher : ∀ t ≥ 0, Integrable\n      (fun p : ℝ × Space d => ‖g p.1 p.2‖ ^ 2 / ρ p.1 p.2) (SlabMeasure d t))\n    (hLogDensity : ∀ t ≥ 0, Integrable (fun x => |Real.log (ρ t x)| ^ 2 * ρ t x))\n    (hLogReference : ∀ t ≥ 0, Integrable (fun x => |Real.log (R x)| ^ 2 * ρ t x))\n    (hGradReference : ∀ t ≥ 0, Integrable\n      (fun p : ℝ × Space d => ‖gradient (fun x => Real.log (R x)) p.2‖ ^ 2 * ρ p.1 p.2)\n      (SlabMeasure d t))\n    (hTimeDual : LocalTimeDerivativeBound ρ)\n    (hInitial : Tendsto (fun ε : ℝ => ∫ x, |ρ ε x - ρ 0 x|) (𝓝[>] 0) (𝓝 0)),\n    ∀ t > 0, RelativeEntropy ρ R t - RelativeEntropy ρ R 0 =\n      -(∫ s in (0 : ℝ)..t, ∫ x, inner ℝ (FluxVelocity A b ρ g s x)\n        (LogGradient ρ g s x - gradient (fun y => Real.log (R y)) x) * ρ s x)",
+  "solution": {
+    "problem_id": "mo-396520",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254507",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T18:09:58.347751+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T18:16:12Z"
+}
