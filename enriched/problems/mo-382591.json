@@ -1,0 +1,36 @@
+{
+  "id": "mo-382591",
+  "title": "Infinite positive matrices with probability eigenvector",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/382591",
+  "module": "OMAStatements.S_mo_382591",
+  "file": "statements/mo-382591.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-382591.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be an infinite non-negative matrix with integer entries ($a_{ij} \\geq 0, \\forall i,j \\in \\mathbb N$).\nSuppose that $A$ is irreducible, aperiodic, and recurrent. So that it satisfies the condition of\nthe generalized Perron-Frobenius theorem. In particular, there exists a Perron eigenvalue\n$\\lambda >0$ (assumed to be finite) and a strictly positive eigenvector $x = (x_i)$ such that $Ax =\\lambda x$.\n\nMy question: under what conditions on $A$ can one find a probability eigenvector $x$, i.e.,\n$\\sum_i x_i =1$?\n\nI hope that this question has been discussed in the literature, and any references or suggestions are greatly appreciated.\n\nRemark There is an obvious condition: $A$ is positive recurrent and has the equal column sum property $\\sum_j a_{ij} = c, \\forall i$. But this condition seems too strong.\n\nRemark I missed to mention an important property of $A$: for all $n$, the entries $a^{(n)}_{ij}$ of $A^n$ are finite. It happens, for example,\nwhen every column of $A$ contains only finitely many nonzero entries.",
+  "lean": "theorem main : ∀ (A : ℕ → ℕ → ℕ) (eigenvalue : ℝ) (x : ℕ → ℝ),\n    0 < eigenvalue → PositiveEigenvector A eigenvalue x →\n    ∀ (anchors : Finset ℕ) (c : ℕ → ℕ → ℝ),\n      (∀ a ∈ anchors, (∀ i, 0 ≤ c a i) ∧ Summable (c a)) →\n      (∀ i j, (A i j : ℝ) ≤ ∑ a ∈ anchors, c a i * (A a j : ℝ)) →\n      ∃ y : ℕ → ℝ, PositiveEigenvector A eigenvalue y ∧ HasSum y 1",
+  "solution": {
+    "problem_id": "mo-382591",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254958",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T19:24:57.764338+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:42:09Z"
+}

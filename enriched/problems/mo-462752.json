@@ -1,0 +1,37 @@
+{
+  "id": "mo-462752",
+  "title": "Let $f: X \\to D$ be a proper holomorphic submersion. Does a holomorphic form on $X$, closed on each fiber of $f$, have holomorphic coefficients?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/462752",
+  "module": "OMAStatements.S_mo_462752",
+  "file": "statements/mo-462752.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462752.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $D$ be the unit disc in $\\mathbb{C}^n$ and let $f: X \\to D$ be a proper surjective holomorphic submersion, which is trivial as a smooth fiber bundle, with connected fiber $F$. We get an induced flat Gauss-Manin connection $\\nabla$ on $V = R^i f_* \\underline{\\mathbb{C}} \\otimes_{\\mathbb{C}} \\mathcal{O}_D$, where $\\underline{\\mathbb{C}}$ is the constant sheaf on $X$. $\\mathcal{F} = R^i f_* \\underline{\\mathbb{C}}$ is a locally constant sheaf on $D$, so on an open set $U \\subseteq D$ which trivializes the holomorphic vector bundle $V$, we can find sections $e_1,...,e_r$ of $\\mathcal{F}(U)$ which generate $V|_U$ as an $\\mathcal{O}_U$-module.\n\nConsider a smooth $r$-form $\\omega$ on $f^{-1}(U)$, such that for each $\\lambda \\in U$, the restriction of $\\omega$ to the fiber $\\pi^{-1}(\\lambda)$ is a closed form. By taking the fiberwise cohomology class of $\\omega$, we then get a well-defined section $\\sigma$ of $\\bigoplus_{\\lambda \\in U} H^i(f^{-1}(\\lambda), \\mathbb{C})$. Because the $e_i$ restrict to a $\\mathbb{C}$-basis of each fiber of $\\mathcal{F}$, we can uniquely write $\\sigma(\\lambda) = c_1(\\lambda) e_1(\\lambda) +...+c_r(\\lambda) e_r(\\lambda)$ for some functions $c_1,...,c_r$ on …",
+  "lean": "theorem main :\n    ∀ {n m d k r : ℕ} {X F : Type*}\n    [TopologicalSpace X] [T2Space X] [SecondCountableTopology X]\n    [ChartedSpace (ComplexSpace m) X]\n    [IsManifold 𝓘(ℂ, ComplexSpace m) ω X] [IsManifold 𝓘(ℝ, ComplexSpace m) ∞ X]\n    [TopologicalSpace F] [T2Space F] [SecondCountableTopology F] [ConnectedSpace F]\n    [ChartedSpace (EuclideanSpace ℝ (Fin d)) F]\n    [IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin d)) ∞ F]\n    (f : X → UnitDisc n) (_ : IsProperMap f) (_ : Function.Surjective f)\n    (_ : ContMDiff 𝓘(ℂ, ComplexSpace m) 𝓘(ℂ, ComplexSpace n) ω f)\n    (_ : ∀ x : X, Function.Surjective\n      (mfderiv 𝓘(ℂ, ComplexSpace m) 𝓘(ℂ, ComplexSpace n) f x))\n    (τ : (UnitDisc n × F) ≃ₘ⟮\n      (𝓘(ℝ, ComplexSpace n)).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin d)),\n      𝓘(ℝ, ComplexSpace m)⟯ X)\n    (_ : ∀ p : UnitDisc n × F, f (τ p) = p.1)\n    (U : Opens (UnitDisc n))\n    (e : U → Module.Basis (Fin r) ℂ (cubicalCohomology (EuclideanSpace ℝ (Fin d)) F k))\n    (_ : IsLocallyConstant e)\n    (η : ComplexForm m X k) (_ : IsHolomorphicFormOn η (f ⁻¹' (U : Set (UnitDisc n))))\n    (_ : IsFiberwiseClosed f η (f ⁻¹' (U : Set (UnitDisc n))))\n    (c : Fin r → U → ℂ)\n    (_ : ∀ z : U, ∀ a : cubicalCycles (EuclideanSpace ℝ (Fin d)) F k,\n      period η (fun y ↦ τ (z.val, y)) a.val =\n        ∑ j : Fin r, c j z * (e z j).val a),\n    ∀ j, MDifferentiable 𝓘(ℂ, ComplexSpace n) 𝓘(ℂ, ℂ) (c j)",
+  "solution": {
+    "problem_id": "mo-462752",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255057",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T19:31:18.662186+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:42:07Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-481471",
+  "title": "Expectation bounds on supremum of family of martingales",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/481471",
+  "module": "OMAStatements.S_mo_481471",
+  "file": "statements/mo-481471.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-481471.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I fix a filtered probability space $(\\Omega, \\mathcal{F}, \\mathbb{F}, P)$ and on it a Brownian motion $B$. Let $\\tau_\\alpha$ denote a set of stopping times which satisfies $\\sup_\\alpha \\tau_\\alpha \\leq M$ almost surely, and $f_\\alpha(t)$ be some bounded adapted processes which depend on some parameter $\\alpha \\in \\mathcal{A}$, where $\\mathcal{A}$ is a topological space. Suppose that $\\alpha \\mapsto \\tau_\\alpha$ and $(\\alpha,t) \\mapsto f_\\alpha(t)$ are continuous maps. I have looked for a very long time to try and find results which imply that\n$$E\\left( \\sup_\\alpha \\left|\\int_0^{\\tau_\\alpha} f_\\alpha(t) dB_t \\right| \\right) < \\infty,$$ and have had no luck, which causes me to be convinced that it is probably false. On the off chance that anyone can point me in the direction of a good resource on this type of topic, it would be hugely appreciated. Thanks!",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [m : MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n      (B : ℝ≥0 → Ω → ℝ) (F : Filtration ℝ≥0 m), IsBrownianReal B P →\n      (∀ a : ℝ, IsStoppingTime F (fun ω : Ω => (stop a ω : WithTop ℝ≥0))) ∧\n      (∀ a : ℝ, Adapted F (fun t (ω : Ω) => integrand a t ω)) ∧\n      (∀ a (ω : Ω), stop a ω ≤ 1) ∧\n      (∀ ω : Ω, Continuous (fun a : ℝ => stop a ω)) ∧\n      (∀ ω : Ω, Continuous (fun p : ℝ × ℝ≥0 => integrand p.1 p.2 ω)) ∧\n      (∀ a : ℝ, ∃ C : ℝ, ∀ t (ω : Ω), |integrand a t ω| ≤ C) ∧\n      (∫⁻ ω, ⨆ a : ℝ, ENNReal.ofReal |terminal B a ω| ∂P) = ⊤",
+  "solution": {
+    "problem_id": "mo-481471",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "Goedel-Prover-V3",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/255003",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T19:39:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T19:42:02Z"
+}
