@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T23:18:14Z",
-  "cycle": 134,
+  "updated_utc": "2026-12-11T23:54:27Z",
+  "cycle": 135,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,37 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2560,
+        "results": 2561,
         "projects": 1915
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000066",
+          "title": "Kingman's representation theorem for exchangeable random partitions",
+          "arxiv_cats": [
+            "math.PR"
+          ],
+          "repository": "cenozoic-works/rhone-theory",
+          "trust": "high",
+          "published_at": "2026-12-11T23:20:36Z",
+          "abstract": "Every exchangeable probability law on the partitions of the natural numbers is a mixture of paintbox laws, and the mixing measure on ranked mass sequences is unique. Here a law is exchangeable when it is invariant under every permutation of the natural numbers that moves only fin",
+          "theorem_names": [
+            "Rhone.Coalescent.ExchangeablePartition.kingman_ranked_paintbox_existsUnique_of_finite"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "all-cut-bosonic-ppt-balls-radical-law",
+            "all-r-lorentz-kkt-hamming-turan",
+            "hunter-conjecture-continuous-measure-odd-n",
+            "komlos-gaussian-mixture-disk-lift",
+            "mimo-fir-channel-mixing-calibration-v2",
+            "spherical-khintchine-all-d"
+          ],
+          "top_repo_score": 9,
+          "priority_score": 62
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000065",
@@ -1461,42 +1488,6 @@
           ],
           "top_repo_score": 7,
           "priority_score": 71
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000027",
-          "title": "Erdős 514(ii): total disk length of a superpolynomial escape path",
-          "arxiv_cats": [
-            "math.CV",
-            "math.LO"
-          ],
-          "repository": "Svyable/erdos-514-ii-palomar",
-          "trust": "high",
-          "published_at": "2026-12-11T09:17:54Z",
-          "abstract": "For every transcendental entire function f, a single unit-speed escaping path has superpolynomial function growth and total length in the open radius-r disk little-o of every positive power of the circle maximum M_f(r). The total length counts all visits, not merely the first exi",
-          "theorem_names": [
-            "Erdos514.LengthPublication.length_variant"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "erdős",
-            "hall",
-            "polynomial"
-          ],
-          "matched_repos": [
-            "all-r-bollobas-nikiforov-mehler",
-            "alon-tarsi-short-cycle-cover",
-            "dwz-fourth-power-surplus-barriers",
-            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
-            "ym2d-all-coupling-lsi",
-            "all-r-lorentz-kkt-hamming-turan"
-          ],
-          "top_repo_score": 9,
-          "priority_score": 92
         }
       ]
     },
@@ -3782,6 +3773,11 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "9c07ad104a",
+          "date": "2026-12-11T23:09:16",
+          "message": "feat(ErdosProblems/50): link Lean proof of `erdos_50_singular` (#8399)"
+        },
+        {
           "sha": "2fead132e2",
           "date": "2026-12-11T21:49:14",
           "message": "feat(Wikipedia/RiemannZetaValues): link Lean proof of `infinite_irrational_at_odd` (#8397)"
@@ -3815,11 +3811,6 @@
           "sha": "4bf4d85a75",
           "date": "2026-12-11T12:47:01",
           "message": "feat(ErdosProblems/32): link formal disproof of erdos_32.variants.log_bound (#9779)"
-        },
-        {
-          "sha": "e518ae726c",
-          "date": "2026-12-11T12:15:30",
-          "message": "feat(ErdosProblems/436): add the growth-rate question (#6961)"
         }
       ]
     }
