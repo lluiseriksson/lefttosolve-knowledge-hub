@@ -1,0 +1,37 @@
+{
+  "id": "mo-334985",
+  "title": "Extensions of rings",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/334985",
+  "module": "OMAStatements.S_mo_334985",
+  "file": "statements/mo-334985.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-334985.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K$ be a commutative but not necessarily unital ring. Let $C$ be a unital commutative ring. \n\nAn extension is the data of a unital commutative ring $R$, a homomorphism $\\phi:K\\rightarrow R$, a unital homomorphism $\\psi:R\\rightarrow C$ such that $\\mathrm{Im}\\:\\phi=\\mathrm{Ker}\\:\\psi$. Two extensions are said to be isomorphic if there is an isomorphism $R_1\\approx R_2$ making the rhomb-like diagram commute.\n\nIs there a standard name for the algebraic gadget parametrizing the isomorphism classes of extensions? Is there a textbook or an article where I can read about it?",
+  "lean": "theorem main :\n    -- Part 1 (Square-Zero Classification via Harrison Cohomology H^2_Har(C, M)):\n    -- (1a) Every extension E of C by a square-zero ring K with a section induces a canonical\n    --      C-module structure M on K and a Harrison 2-cocycle realizing E;\n    --      any two sections of E induce cohomologous cocycles.\n    (∀ {K : CommNonUnitalRing} {C : CommUnitalRing}\n       (hsq : ∀ x y : K.Carrier, K.mul x y = K.zero)\n       (E : RingExtension K C),\n       ∃ M : CModule K C, InducesCModule M E ∧\n         (∀ s : ExtensionSection E, ∃ c : HarrisonCocycle K C M,\n            IsCocycleExtension M c E ∧\n            ∀ s' : ExtensionSection E, ∃ c' : HarrisonCocycle K C M,\n              IsCocycleExtension M c' E ∧ Cohomologous M c c')) ∧\n    -- (1b) Conversely, every Harrison 2-cocycle c ∈ Z^2_Har(C, M) is realized by an extension E_c,\n    --      two cocycle extensions are isomorphic iff their cocycles are cohomologous,\n    --      and a cocycle extension splits iff its cocycle is a Harrison 2-coboundary.\n    (∀ {K : CommNonUnitalRing} {C : CommUnitalRing}\n       (hsq : ∀ x y : K.Carrier, K.mul x y = K.zero)\n       (M : CModule K C) (c : HarrisonCocycle K C M),\n       ∃ E : RingExtension K C, IsCocycleExtension M c E) ∧\n    (∀ {K : CommNonUnitalRing} {C : CommUnitalRing}\n       (M : CModule K C) (c1 c2 : HarrisonCocycle K C M)\n       (E1 E2 : RingExtension K C),\n       IsCocycleExtension M c1 E1 → IsCocycleExtension M c2 E2 →\n       (Nonempty (ExtIso E1 E2) ↔ Cohomologous M c1 c2)) ∧\n    (∀ {K : CommNonUnitalRing} {C : CommUnitalRing}\n       (M : CModule K C) (c : HarrisonCocycle K C M) (E : RingExtension K C),\n       IsCocycleExtension M c E →\n       (IsSplitExtension E ↔ IsHarrisonCoboundary M c)) ∧\n    -- Part 2 (General / Faithful Classification via Multiplier Ring Ω(K)):\n    -- When K is faithful (Ann(K) = 0), isomorphism classes of extensions of C by K\n    -- are parametrized bijectively by outer-multiplier homomorphisms θ : C → Ω(K)/ι_K(K).\n    (∀ {K : CommNonUnitalRing} {C : CommUnitalRing}\n       (hfaith : IsFaithful K) (θ : OuterMultiplierHom K C),\n       ∃ E : RingExtension K C,\n         (∀ r, ∃ m : Multiplier K,\n            SameOuterMultiplier m (θ.lift (E.ψ.toFun r)) ∧\n            ∀ k, E.φ.toFun (m.toFun k) = E.R.mul r (E.φ.toFun k)) ∧\n         (∀ E' : RingExtension K C,\n            (∀ r, ∃ m : Multiplier K,\n               SameOuterMultiplier m (θ.lift (E'.ψ.toFun r)) ∧\n               ∀ k, E'.φ.toFun (m.toFun k) = E'.R.mul r (E'.φ.toFun k)) →\n            Nonempty (ExtIso E E'))) ∧\n    -- Part 3 (Concrete Positive & Negative Witnesses):\n    -- (3a) Non-split square-zero witness: Z/4Z and split F_2[ε]/(ε^2) are non-isomorphic\n    --      extensions of F_2 by F_2 (square-zero), witnessed by a non-coboundary Harrison 2-cocycle.\n    (∃ (Esplit EZ4 : RingExtension f2ZeroMult f2Unital)\n       (cZ4 : HarrisonCocycle f2ZeroMult f2Unital f2ZeroCMod),\n       EZ4.R = z4Unital ∧\n       IsSplitExtension Esplit ∧\n       IsCocycleExtension f2",
+  "solution": {
+    "problem_id": "mo-334985",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248768",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T01:54:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:51:08Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-307095",
+  "title": "Commutation and minimal extension",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/307095",
+  "module": "OMAStatements.S_mo_307095",
+  "file": "statements/mo-307095.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-307095.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This question follows these two : 1 and 2. As far as it is specific, I ask it here.\n\nLet us denote by $f:X\\rightarrow Y$ a projective map between two varieties, $i:U\\rightarrow X$ an open inclusion and $M$ a (holonomic regular) $\\mathscr{D}$-module.\n\nIs it correct to write :\n\n$$f_* i_{!*}M = Im(f_* i_!M \\rightarrow f_* i_* M)$$\n\n(and should we assume that $f_* i_!M$ and $f_* i_* M$ are $\\mathscr{D}$-modules and not complexes ?)\n\nAccording to 1 (thanks to Donu Arapura), this property is true for coherent sheaves but in this case the map $i_! \\mathscr{F} \\rightarrow i_* \\mathscr{F}$ is injective.\n\nThank you. Jean.",
+  "lean": "theorem main :\n    -- Part 1: Exactness / vanishing-obstruction criterion for H^n(I) = Im(H^n(A) -> H^n(B))\n    (forall (K A I B C : CochainComplex)\n        (u : ChainMap K A) (p : ChainMap A I) (q : ChainMap I B) (v : ChainMap B C) (n : Int),\n      IsShortExact K A I u p ->\n      IsShortExact I B C q v ->\n      (VanishesH K (n + 1) -> HSurjective A I p n) /\\\n      (VanishesH C (n - 1) -> HInjective I B q n) /\\\n      (VanishesH K (n + 1) -> VanishesH C (n - 1) -> HImageMatches A I B p q n)) /\\\n    -- Part 2: Concrete projective failure for f : P^1 -> pt, i : A^1 -> P^1, M = Z_{A^1}[1]:\n    -- Short exact sequences 0 -> K -> A -> I -> 0 and 0 -> I -> B -> C -> 0 exist,\n    -- yet H^{-1}(I) != 0 while H^{-1}(A) = 0, and H^{+1}(I) != 0 while H^{+1}(B) = 0\n    -- (so H^k(I) != Im(H^k(A) -> H^k(B)) in degrees k = -1 and k = +1)\n    (exists (u : ChainMap p1K p1A) (p : ChainMap p1A p1I)\n            (q : ChainMap p1I p1B) (v : ChainMap p1B p1K),\n      IsShortExact p1K p1A p1I u p /\\\n      IsShortExact p1I p1B p1K q v /\\\n      VanishesH p1A (-1) /\\ NonzeroH p1I (-1) /\\ ¬ HImageMatches p1A p1I p1B p q (-1) /\\\n      VanishesH p1B 1 /\\ NonzeroH p1I 1 /\\ ¬ HImageMatches p1A p1I p1B p q 1) /\\\n    -- Part 3: Even assuming BOTH Rf_* i_! M and Rf_* i_* M are concentrated in degree 0\n    -- (not complexes, i.e., H^k(A) = 0 and H^k(B) = 0 for all k != 0), the formula STILL fails\n    -- whenever H^1(K) != 0 or H^{-1}(C) != 0\n    (exists (K A I B C : CochainComplex)\n            (u : ChainMap K A) (p : ChainMap A I) (q : ChainMap I B) (v : ChainMap B C),\n      IsShortExact K A I u p /\\\n      IsShortExact I B C q v /\\\n      (forall k, k ≠ 0 -> VanishesH A k) /\\\n      (forall k, k ≠ 0 -> VanishesH B k) /\\\n      NonzeroH I 0 /\\\n      ¬ HImageMatches A I B p q 0)",
+  "solution": {
+    "problem_id": "mo-307095",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248688",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T01:50:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:51:31Z"
+}

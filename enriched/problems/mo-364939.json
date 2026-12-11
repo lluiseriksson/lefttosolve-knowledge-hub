@@ -1,0 +1,37 @@
+{
+  "id": "mo-364939",
+  "title": "Is $\\mathbb{Z}_p \\otimes_{\\mathbb{Z}} \\mathbb{Z}_p$ coherent?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/364939",
+  "module": "OMAStatements.S_mo_364939",
+  "file": "statements/mo-364939.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-364939.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The question is as in the title:\n\nIs the ring $\\mathbb{Z}_p \\otimes_{\\mathbb{Z}} \\mathbb{Z}_p = \\mathbb{Z}_p \\otimes_{\\mathbb{Z}_{(p)}} \\mathbb{Z}_p$ coherent?\n\nAs shown in the related question, the ring $\\mathbb{Q}_p \\otimes_{\\mathbb{Q}} \\mathbb{Q}_p$ is coherent, and so one cannot reduce to this case. (On the other hand $\\mathbb{Q}_p \\otimes_{\\mathbb{Q}} \\mathbb{Q}_p$ is not Noetherian, and so neither is $\\mathbb{Z}_p \\otimes_{\\mathbb{Z}} \\mathbb{Z}_p$). The flatness lemma used in the answer to the rational case does also not appear to be applicable in this case.",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime], IsCoherentRing (ℤ_[p] ⊗[ℤ] ℤ_[p])",
+  "solution": {
+    "problem_id": "mo-364939",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/161008",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T10:40:07.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:51:57Z"
+}

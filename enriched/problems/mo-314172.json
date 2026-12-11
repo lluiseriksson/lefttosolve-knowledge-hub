@@ -1,0 +1,37 @@
+{
+  "id": "mo-314172",
+  "title": "K-theory of finite diagram categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/314172",
+  "module": "OMAStatements.S_mo_314172",
+  "file": "statements/mo-314172.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314172.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $I$ is a finite $\\infty$-category and $F:I\\rightarrow\\text{fCW}$ is a functor that takes values in finite CW complexes. For each $X\\in I$, let $[F(X)]$ denote the class of $F(X)$ in $K_0(\\text{fCW})\\cong\\mathbb{Z}$.\n\nSince evaluation at $X$ is a right exact functor, $[F(-)]$ is a homomorphism $K_0(\\text{fCW}^I)\\rightarrow\\mathbb{Z}$. As we let $X$ vary over equivalence classes of objects in $I$, these assemble into a homomorphism $$K_0(\\text{fCW}^I)\\xrightarrow{ev}\\bigoplus_{X\\in I/\\cong}\\mathbb{Z}.$$ Question: Is this an isomorphism?\n\nRemark: There is a splitting like this one when fCW is replaced by abelian/stable categories. See for example https://arxiv.org/abs/0908.3417\n\nEdit: Tom Goodwillie points out this is not the isomorphism one would expect, but I am still curious whether $K_0(\\text{fCW}^I)$ splits according to the objects of $I$ (and maybe their automorphism groups, as in the paper linked above), or whether it can be computed at all in general.\n\nK-theory can mean so many things, I want to be clear: When I write $K_0(\\mathcal{C})$, I mean the abelian group supporting a universal function $[-]:\\mathcal{C}\\rightarrow K_0(\\mathcal{C})$ such that:\n\n• if $X\\cong Y$, …",
+  "lean": "theorem main :\n    (IsAutoCW cwPt ∧ IsAutoCW cwTwoId ∧ IsAutoCW cwTwoSwap ∧\n     matMul swapMat2 swapMat2 = matId 2) ∧\n    (∃ (ev L : K0AutoCW → Int) (addK0 : K0AutoCW → K0AutoCW → K0AutoCW),\n      (∀ x y, addK0 (Quot.mk K0Rel x) (Quot.mk K0Rel y) = Quot.mk K0Rel (x ++ y)) ∧\n      (∀ X, ev (k0Class X) = eulerChar X) ∧\n      (∀ X, L (k0Class X) = lefschetzNum X) ∧\n      (∀ a b, ev (addK0 a b) = ev a + ev b) ∧\n      (∀ a b, L (addK0 a b) = L a + L b) ∧\n      ev (k0Class cwTwoId) = ev (k0Class cwTwoSwap) ∧\n      k0Class cwTwoId ≠ k0Class cwTwoSwap ∧\n      ¬ (∀ a b : K0AutoCW, ev a = ev b → a = b) ∧\n      ¬ ∃ φ : K0AutoCW → Int,\n          (∀ a b, φ (addK0 a b) = φ a + φ b) ∧\n          (∀ a b, φ a = φ b → a = b)) ∧\n    (∀ (n : Nat) (le : Fin n → Fin n → Bool),\n      (∀ i : Fin n, le i i = true) →\n      (∀ i j : Fin n, le i j = true → i.val ≤ j.val) →\n      (∀ c1 c2 : Fin n → Int,\n        posetIncidenceEval n le c1 = posetIncidenceEval n le c2 → c1 = c2) ∧\n      (∀ v : Fin n → Int, ∃ c : Fin n → Int, posetIncidenceEval n le c = v))",
+  "solution": {
+    "problem_id": "mo-314172",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248753",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T01:54:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:51:14Z"
+}

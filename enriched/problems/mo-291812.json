@@ -1,0 +1,36 @@
+{
+  "id": "mo-291812",
+  "title": "Dimensions of faces of convex hull of convex bodies",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/291812",
+  "module": "OMAStatements.S_mo_291812",
+  "file": "statements/mo-291812.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291812.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K_1,\\ldots,K_m\\subset\\mathbb{R}^n$ with $m\\geq n$ some convex bodies (i.e. compact with nonempty interior). I am interested in sufficient criteria for the convex hull $K=\\textrm{conv}(K_1,\\ldots,K_m)$ to have a face of dimension $n-1$. Are there some nice criteria known?\n\nIn particular, I am interested in the situation where for each subset $I\\subset\\{1,\\ldots,m\\}$ the convex hulls $\\textrm{conv}(K_i,\\,i\\in I)$ and $\\textrm{conv}(K_j,\\,j\\not\\in I)$ are disjoint. This seems to be sufficient for $K$ having a face of dimension $n-1$ in small dimensions but I can't prove it in general. Is it true for all $m\\geq n$?",
+  "lean": "theorem main :\n    ∀ (n m : ℕ) (K : Fin m → Set (Space n)), 0 < n → n ≤ m →\n      (∀ i : Fin m, Convex ℝ (K i) ∧ IsCompact (K i) ∧ (interior (K i)).Nonempty) →\n      IsWellSeparated K →\n      m ≤ n + 1 ∧\n      ∀ e : Fin n ↪ Fin m,\n        ∃ (L : Space n →L[ℝ] ℝ) (c : ℝ) (q : Fin n → Space n), L ≠ 0 ∧\n          (∀ x ∈ hullOf K Set.univ, L x ≤ c) ∧\n          (∀ i : Fin n, q i ∈ K (e i) ∧ L (q i) = c) ∧\n          AffineIndependent ℝ q ∧\n          Module.finrank ℝ\n            (affineSpan ℝ (hullOf K Set.univ ∩ {x | L x = c})).direction = n - 1",
+  "solution": {
+    "problem_id": "mo-291812",
+    "handle": "dynamicwebpaige",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248703",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T01:50:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:51:35Z"
+}

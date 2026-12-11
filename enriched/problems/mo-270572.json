@@ -1,0 +1,36 @@
+{
+  "id": "mo-270572",
+  "title": "The normalised form for the twisted Kac-Moody algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/270572",
+  "module": "OMAStatements.S_mo_270572",
+  "file": "statements/mo-270572.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-270572.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider the affine Kac-Moody algebra $\\mathfrak g=\\widehat{\\mathfrak{sl}}_r(\\mathbb C((t)))$ and consider the two involutions $$a(t)\\rightarrow \\sigma(a(t))=-\\,^ta(-t),$$ and when $r$ is even $$a(t)\\rightarrow \\tau(a(t))=-J_r\\,^ta(-t)J_r^{-1},$$ \nwhere $$J_r=\\begin{pmatrix} 0& D_{r/2} \\\\ -D_{r/2}& 0\\end{pmatrix},$$ where $D_{r/2}$ is the anti-diagonal matrix of size $r/2$ with all entries equal $1$. \n\n What is the normalized $2-$cocycle defining the twisted Kac-Moody algebra $\\mathcal L(\\mathfrak{sl}_r,\\sigma)$ and $\\mathcal L(\\mathfrak{sl}_r,\\tau)$? In other words, what is the canonical central element of these algebras w.r.t. that of $\\mathfrak{g}$? \n\nThe expectation is that they are the same for $\\sigma$ case, and it is half that of $\\mathfrak{g}$ in the othercase.\n\nThanks",
+  "lean": "theorem main :\n    (∀ r : Nat, r ≥ 1 →\n      (∀ A : Mat (2 * r), sigma0 r (sigma0 r A) = A ∧ tau0 r (tau0 r A) = A) ∧\n      (∀ A B : Mat (2 * r),\n        sigma0 r (matBracket A B) = matBracket (sigma0 r A) (sigma0 r B) ∧\n        tau0 r (matBracket A B) = matBracket (tau0 r A) (tau0 r B)) ∧\n      (∀ A : Mat (2 * r), matTrace A = 0 →\n        matTrace (sigma0 r A) = 0 ∧ matTrace (tau0 r A) = 0) ∧\n      (∀ A B : Mat (2 * r),\n        matTrace (matMul (sigma0 r A) (sigma0 r B)) = matTrace (matMul A B) ∧\n        matTrace (matMul (tau0 r A) (tau0 r B)) = matTrace (matMul A B)) ∧\n      (∀ P : LaurentPoly (2 * r),\n        sigmaLoop r (sigmaLoop r P) = P ∧ tauLoop r (tauLoop r P) = P) ∧\n      (∀ P Q : LaurentPoly (2 * r),\n        affineCocycle (sigmaLoop r P) (sigmaLoop r Q) = affineCocycle P Q ∧\n        affineCocycle (tauLoop r P) (tauLoop r Q) = affineCocycle P Q)) ∧\n    (∀ r : Nat, r ≥ 2 →\n      (∀ i j : Fin (r + 1),\n        pairedCartan r (corootEmbTau r) (rootResTau r) i j = twistedCartan r i j) ∧\n      (∀ i j : Fin (r + 1),\n        pairedCartan r (corootEmbSigma r) (rootResSigma r) i j = twistedCartan r i j)) ∧\n    (∀ r : Nat, ∀ hr : r ≥ 2,\n      IsLeftNull (untwistedCartan r) (untwistedCentral r) ∧\n      (∀ v : Fin (2 * r) → Int, IsLeftNull (untwistedCartan r) v →\n        ∀ j : Fin (2 * r), v j = v ⟨0, Nat.mul_pos (Nat.succ_pos 1) (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hr)⟩) ∧\n      IsLeftNull (twistedCartan r) (kacCorootLabels r) ∧\n      (∀ w : Fin (r + 1) → Int, IsLeftNull (twistedCartan r) w →\n        ∀ i : Fin (r + 1), w i = w ⟨0, Nat.zero_lt_succ r⟩ * kacCorootLabels r i) ∧\n      (∀ j : Fin (2 * r),\n        embeddedCentral r (corootEmbTau r) j = 2 * untwistedCentral r j ∧\n        embeddedCentral r (corootEmbSigma r) j = 2 * untwistedCentral r j)) ∧\n    ((∃ X : Mat 4, matTrace X = 0 ∧ sigma0 2 X = X ∧ tau0 2 X ≠ X) ∧\n      embeddedCentral 2 (corootEmbSigma 2) = embeddedCentral 2 (corootEmbTau 2) ∧\n      embeddedCentral 2 (corootEmbSigma 2) ≠ untwistedCentral 2 ∧\n      embeddedCentral 2 (corootEmbTau 2) ≠ fun _ => 0)",
+  "solution": {
+    "problem_id": "mo-270572",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248673",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T01:50:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:51:25Z"
+}

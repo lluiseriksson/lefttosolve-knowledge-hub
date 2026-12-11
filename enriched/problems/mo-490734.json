@@ -1,0 +1,37 @@
+{
+  "id": "mo-490734",
+  "title": "Generalization of the \"# of zeros cannot increase with time\" theorem to parabolic PDEs with inhomogenous term",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/490734",
+  "module": "OMAStatements.S_mo_490734",
+  "file": "statements/mo-490734.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-490734.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Various flavors of following result exist:\n\nSuppose we have a uniformly parabolic scalar PDE posed on real line, with all coefficients $a(x,t)$ and $b(x,t)$ bounded.\n\n$\\partial_tu(x,t)=(\\sigma^2/2)\\partial_{xx}u+a(x,t)\\partial_xu+b(x,t)u$.\n\nThen the number of zero crossings of $u$ cannot increase with time, e.g. see Sigurd Angenent, The zero set of a solution of a parabolic equation, Journal für die reine und angewandte Mathematik 390, 79-96 (1988), MR953678, Zbl 0644.35050.\n\nI am interested in knowing if any generalizations exist for the inhomogenous case:\n\n$\\partial_tu(x,t)=(\\sigma^2/2)\\partial_{xx}u+a(x,t)\\partial_xu+b(x,t)u+c(x,t)$,\nwith $c(x,t)$ bounded.\n\nSome additional comments:\n\n• I would be interested in finding conditions on $c(x,t)$ under which the theorem can be salvaged.\n\n• This question arose from a very special case:\nConsider th non-homogenous equation in divergence form:\n$\\partial_tu(x,t)=(\\sigma^2/2)\\partial_{xx}u+\\partial_x(v(x,t)u)+c(x,t)$, where drift v is odd in $x$, and $c$ is also odd in $x$.\n\nThis makes the equation preserve `odd symmetry', i.e., the solution with initial condition $u(x,0)=-u(-x,0)$ will have $u(x,t)=-u(-x,t)$.\n\nNow consider such an initial …",
+  "lean": "theorem main :\n    (∃ (σ : ℝ) (u a b v c : ℝ → ℝ → ℝ),\n      0 < σ ∧ Bounded u ∧ Bounded a ∧ Bounded b ∧ Bounded v ∧ Bounded c ∧\n      ClassicalDerivs u ∧ Equation σ u a b c ∧\n      (∀ t x, u t (-x) = -u t x ∧ v t (-x) = -v t x ∧ c t (-x) = -c t x) ∧\n      (∀ t x, DifferentiableAt ℝ (v t) x ∧\n        deriv (fun s => u s x) t = σ ^ 2 / 2 * deriv (deriv (u t)) x +\n        deriv (fun y => v t y * u t y) x + c t x) ∧\n      ¬ NonIncreasingCrossings u) ∧\n    (∀ (σ : ℝ) (u a b c : ℝ → ℝ → ℝ),\n      0 < σ → Bounded a → Bounded b → ClassicalDerivs u → Equation σ u a b c →\n      (∃ K : ℝ, ∀ t x, |c t x| ≤ K * |u t x|) →\n      (∀ B : ℝ → ℝ → ℝ, Bounded B → Equation σ u a B (fun _ _ => 0) →\n        NonIncreasingCrossings u) → NonIncreasingCrossings u)",
+  "solution": {
+    "problem_id": "mo-490734",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252859",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T10:40:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:51:02Z"
+}

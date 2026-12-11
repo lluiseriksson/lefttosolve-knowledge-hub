@@ -1,0 +1,36 @@
+{
+  "id": "mo-496693",
+  "title": "$K$-projective complexes of condensed abelian groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/496693",
+  "module": "OMAStatements.S_mo_496693",
+  "file": "statements/mo-496693.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-496693.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal A$ be a small Grothendieck abelian category. Construct the dervied category $D(\\mathcal A)$ as in Tag 05RU and notice that is a locally small category by Tag 09PA. The idea for local smallness is essentially: Every complex $D^\\bullet$ admits a quasi-isomorphism $D^\\bullet\\to I^\\bullet$ to a $K$-injective complex $I^\\bullet$ so that\n$$\\operatorname{Hom}_{D(\\mathcal A)}(C^\\bullet, D^\\bullet) \\cong \\operatorname{Hom}_{K(\\mathcal A)}(C^\\bullet, I^\\bullet),$$\nthat is $\\operatorname{Hom}$-sets in the derived category can be calculated in the (locally small) homotopy category of complexes. This isomorphism follows from (or rather is a reformulation of) $K$-injectivity by Tag 070I.\n\nMy question now is: How does this work in the condensed setting?\n\nLets consider condensed abelian groups. First of all, since this category does not not have enough injectives, see here, we should switch perspective to projectives (of which there are plenty, given by free abelian groups on extremally disconnected sets). Does there for every complex $C^\\bullet$ of condensed abelian groups exists a $K$-projective resolution? Now certainly we can pick a cardinal $\\kappa$ such that $C^\\bullet$ lives …",
+  "lean": "theorem main :\n    (∀ (C : PreaddCat.{u}) (P : CochainComplex C),\n      IsSemiProjective C P → IsKProjective C P) ∧\n    (∀ (C C' : PreaddCat.{u}) (i : AddFunctor C C'),\n      PreservesSeqColimits i →\n      (∀ Q : C.Obj, IsProjective C Q → IsProjective C' (i.obj Q)) →\n      ∀ (P : CochainComplex C), IsSemiProjective C P →\n        IsSemiProjective C' (mapComplex i P) ∧ IsKProjective C' (mapComplex i P)) ∧\n    (∀ (C : PreaddCat.{u}) (P X Y M : CochainComplex C) (s : ChainMap X Y),\n      IsKProjective C P →\n      Nonempty (IsMappingCone s M) →\n      IsAcyclic C M →\n      (∀ f g : ChainMap P X,\n        Nonempty (ChainHomotopy (compChainMap f s) (compChainMap g s)) →\n        Nonempty (ChainHomotopy f g)) ∧\n      (∀ g : ChainMap P Y,\n        ∃ f : ChainMap P X,\n          Nonempty (ChainHomotopy (compChainMap f s) g)))",
+  "solution": {
+    "problem_id": "mo-496693",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252853",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T10:40:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:50:52Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-244082",
+  "title": "singular points of $\\alpha_{p}$-torsor and $\\mu_{p}$-torsor of curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/244082",
+  "module": "OMAStatements.S_mo_244082",
+  "file": "statements/mo-244082.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-244082.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth projective curve over an algebraically closed field of characteristic $p>0$. Suppose that the genus of $X$ is >2. Let $Y$ be a non-trivial $\\alpha_{p}$-torsor or $\\mu_{p}$-torsor of $X$. Write $S$ for the set of singular points of $Y$.\n\nIs the cardinality $\\sharp S>2$ ?",
+  "lean": "theorem main :\n    -- Part 1: General degree-multiplicity constraint for the associated 1-form\n    (∀ (g n : Nat) (mult : Fin n → Nat),\n      (∀ i, mult i ≥ 1) →\n      sumNat n mult = 2 * g - 2 →\n      (g ≥ 2 → n ≥ 1) ∧ ((∀ i, mult i = 1) → n = 2 * g - 2)) ∧\n    -- Part 2: Explicit characteristic-7 genus-3 counterexample with #S = 1 <= 2\n    (∀ K : Char7Field,\n      -- (2a) Smooth projective atlas + exact birational & alpha_7-torsor gluing\n      (dg_dt K K.zero K.zero ≠ K.zero) ∧\n      (∀ x y : K.E,\n        K.mul y y = K.add (powK K x 7) (K.neg x) →\n        x ≠ K.zero → y ≠ K.zero →\n        let s := K.mul (powK K x 3) (K.inv y)\n        let t := K.inv x\n        inftyCurveEq K s t = K.zero ∧\n        K.add y (K.neg (f1Infty K s t)) = powK K (K.mul y (K.inv (powK K x 3))) 7) ∧\n      -- (2b) Birational non-triviality: y notin K(X)^7 + K\n      (∀ r q : List K.E,\n        (∃ i, polyCoeff K q i ≠ K.zero) →\n        polyMul K (polyPow K r 7) (polyPow K (x7SubXPoly K) 3) ≠ polyPow K q 7) ∧\n      -- (2c) Singular locus is the singleton {infty}, so cardinality #S = 1 <= 2\n      (∀ P : CurvePoint K, IsSingularOnY K P ↔ P = .infty)) ∧\n    -- Part 3: Concrete existence of a Char7Field (F_7)\n    Nonempty Char7Field",
+  "solution": {
+    "problem_id": "mo-244082",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248639",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:47:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:51:44Z"
+}

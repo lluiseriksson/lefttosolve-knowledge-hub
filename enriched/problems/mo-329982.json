@@ -1,0 +1,36 @@
+{
+  "id": "mo-329982",
+  "title": "Invertible sheaves of higher rank",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/329982",
+  "module": "OMAStatements.S_mo_329982",
+  "file": "statements/mo-329982.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-329982.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be an integral Noetherian scheme, let $F$ be a locally free sheaf of finite rank on $X$. Under what conditions is it true that there exists a locally free sheaf of finite rank $G$ on $X$ such that $F\\otimes_{O_X}G\\approx O_X^{\\oplus d}$ as $O_X$-modules for some $d>0$?",
+  "lean": "theorem main :\n    part1_pid_fg_projective_tensor_free ∧\n    part2_tensor_rank_one_fg_projective ∧\n    part3_domain_rank_divisibility ∧\n    part4_higher_rank_comaximal_invertible",
+  "solution": {
+    "problem_id": "mo-329982",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248746",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:54:47.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:51:06Z"
+}

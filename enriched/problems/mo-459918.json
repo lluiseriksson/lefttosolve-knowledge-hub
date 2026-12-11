@@ -1,0 +1,37 @@
+{
+  "id": "mo-459918",
+  "title": "Admissibility of Ulm's invariants",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/459918",
+  "module": "OMAStatements.S_mo_459918",
+  "file": "statements/mo-459918.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459918.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a reduced abelian $p$-group. We set $G_0=G$. Let $\\alpha$ be an ordinal. Inductively, if $\\alpha=\\beta+1$ is a successor ordinal, we define\n$$G_{\\alpha}=pG_{\\beta}.$$\nIf $\\alpha$ is a limit ordinal, we define\n$$G_{\\alpha}=\\bigcap_{\\beta<\\alpha}G_{\\beta}.$$\nLet $P$ be the set of all elements $x\\in G$ satisfying $px=0$. Then the $\\alpha$-th Ulm invariant is defined as\n$$f(\\alpha,G)=\\dim(P\\cap G_{\\alpha})/(P\\cap G_{\\alpha+1}).$$\nI am trying to solve Exercise 44 on Kaplansky's book ''Infinite Abelian Group'':\n\nIf for every finite $n$, its Ulm invariant satisfies $f(n)\\leqslant\\aleph_0$, then $f(\\omega)\\leqslant\\aleph_0$.\n\nI go through Fuchs' book ''infinite abelian group''. A function $g$ from the ordinals $<\\tau$ to the cardinals is said to be $\\tau$-admissible if\n$$(1)\\ \\tau=\\sup\\{\\sigma+1\\mid g(\\sigma)\\ne 0\\},$$\n$$(2) \\sum_{\\rho\\geqslant\\sigma+\\omega}g(\\rho)\\leqslant\\sum_{n<\\omega}g(\\sigma+n), \\text{ for all } \\sigma \\text{ with } \\sigma+\\omega<\\tau.$$\nIf $\\tau>\\omega$, and we take $\\sigma=0$, then (2) becomes\n$$\\sum_{\\rho\\geqslant\\omega}g(\\rho)\\leqslant\\sum_{n<\\omega}g(n).$$\nAs a corollary, Exercise 44 holds if $f$ is admissible. Theorem 78.6 on Fuchs' book states …",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (G : Type) [AddCommGroup G],\n    IsPrimary p G → IsReduced G →\n    (∀ n : ℕ, ulmFin p G n ≤ ℵ₀) → ulmOmega p G ≤ ℵ₀",
+  "solution": {
+    "problem_id": "mo-459918",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/161000",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T10:40:08.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:50:58Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-417198",
+  "title": "Interesting uniform posets",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/417198",
+  "module": "OMAStatements.S_mo_417198",
+  "file": "statements/mo-417198.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-417198.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A sequence $(P_0,P_1,\\ldots)$ of finite posets is called uniform if: each $P_n$ is graded of rank $n$ with a minimum $\\hat{0}_n$ and a maximum $\\hat{1}_n$; for any $p \\in P_n$ with $\\mathrm{rank}(p)=n-i$ we have $[p,\\hat{1}_n]\\simeq P_i$. This is a slight adaptation of the definition that appears in Stanley, \"Enumerative Combinatorics,\" Vol. 1, 2nd edition, Exercise 3.130: instead of defining \"uniform\" for a single poset, I am defining it for an infinite sequence.\n\nExercise 3.130(a) says that for $(P_0,P_1,\\ldots)$ uniform, the matrices of Whitney numbers of the 1st and 2nd kind for the $P_i$ are inverses to one another (this generalizes the fact that the Stirling numbers of the 1st and 2nd kind are inverses, which is the case with $P_i=\\Pi_{i+1}$, the lattice of set partitions of $\\{1,2,\\ldots,i+1\\}$). Apparently this is a result of Dowling.\n\nExercise 3.130(b) asks for interesting examples of uniform posets.\n\nQuestion: Are there any updates on this problem of finding interesting examples of (sequences of) uniform posets? Maybe even a classification under certain additional hypotheses?\n\nSome examples I know:\n\n• $P_i=B_i$, the Boolean lattice of subsets of $\\{1,2,\\ldots,i\\}$;\n\n• …",
+  "lean": "theorem main :\n    ∀ (K : Type) [Field K] [Finite K],\n      (∀ n : ℕ,\n        Finite (Submodule K (Fin n → K)) ∧\n        Module.finrank K (↥(⊥ : Submodule K (Fin n → K))) = 0 ∧\n        Module.finrank K (↥(⊤ : Submodule K (Fin n → K))) = n ∧\n        (∀ U V : Submodule K (Fin n → K), U < V →\n          Module.finrank K U < Module.finrank K V) ∧\n        (∀ U V : Submodule K (Fin n → K), U ⋖ V →\n          Module.finrank K V = Module.finrank K U + 1)) ∧\n      (∀ (n i : ℕ) (U : Submodule K (Fin n → K)),\n        Module.finrank K U + i = n →\n        Nonempty (↥(Set.Ici U) ≃o Submodule K (Fin i → K)))",
+  "solution": {
+    "problem_id": "mo-417198",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/252858",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T10:40:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:51:54Z"
+}

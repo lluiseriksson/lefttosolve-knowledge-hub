@@ -1,0 +1,37 @@
+{
+  "id": "mo-279778",
+  "title": "Global dimension of quiver algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/279778",
+  "module": "OMAStatements.S_mo_279778",
+  "file": "statements/mo-279778.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-279778.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a finite quiver $Q$, let $Y(Q)$ be the set of (isomorphism classes of) algebra $kQ/I$ (with admissible ideal $I$) that have finite global dimension.\nFor example in case $Q$ is acyclic, all algebras have this property and in case $Q$ contains a loop no algebras have this property.\nNow assume $Q$ has no loops and is not acyclic (I guess in this case there are always infinitely many algebras of infinite global dimension of the form $KQ/I$).\n\nQuestions:\n\n• Is there a classification of quivers where $Y(Q)$ is finite? This is for example true in case $Q$ is a circle with 1 arrow between neighboring points.\n\n• For which $Q$ is a classification of algebras in $Y(Q)$ known?\n\n• For which $Q$ is there a unique algebra with largest finite global dimension? This is for example true for $Q$ a circle and I would expect also in case of the quiver of the Schur algebra of finite representation type.",
+  "lean": "theorem main :\n    -- Part 1: Canonical bijection between admissible ideals on C_n and Kupisch series\n    (∀ (n : Nat) (_hn : 0 < n),\n      ∃ e : AdmissibleCycleIdeal n ≃ KupischSeries n,\n        (∀ c : KupischSeries n, e.symm c = kupischToIdeal c) ∧\n        (∀ I : AdmissibleCycleIdeal n, IdealMatchesKupisch I (e I))) ∧\n    -- Part 2: Loop obstruction on C_1 vs universal finite global dimension on acyclic A_n\n    (HasLoop (cycleQuiver 1) ∧\n      (∀ n, 2 ≤ n → ¬ HasLoop (cycleQuiver n)) ∧\n      (∀ n, 1 ≤ n → ¬ IsAcyclic (cycleQuiver n)) ∧\n      (∀ c : KupischSeries 1, ¬ HasFiniteGlDim (by decide : 0 < 1) c) ∧\n      (∀ n, 1 ≤ n → IsAcyclic (linearQuiver n)) ∧\n      (∀ (n : Nat) (hn : 1 ≤ n) (c : LinearKupisch n), linearGlDimLe c (n - 1))) ∧\n    -- Part 3: Finiteness of Y(C_n) (explicit Kupisch bound <= 2n-1) and Gustafson bound glDim <= 2n-2\n    (∀ (n : Nat) (hn : 2 ≤ n) (c : KupischSeries n),\n      HasFiniteGlDim (Nat.lt_of_lt_of_le (by decide : 0 < 2) hn) c →\n        (∃ v : Fin n, c.val v ≤ n) ∧\n        (∀ v : Fin n, c.val v ≤ 2 * n - 1) ∧\n        glDimLe (Nat.lt_of_lt_of_le (by decide : 0 < 2) hn) c (2 * n - 2)) ∧\n    -- Part 4: Existence and uniqueness (up to cyclic rotation) of the algebra on C_n\n    -- with largest finite global dimension 2n - 2\n    (∀ (n : Nat) (hn : 2 ≤ n),\n      ExactGlDim (Nat.lt_of_lt_of_le (by decide : 0 < 2) hn) (extremalKupisch n hn) (2 * n - 2) ∧\n      (∀ c : KupischSeries n,\n        HasFiniteGlDim (Nat.lt_of_lt_of_le (by decide : 0 < 2) hn) c →\n        ExactGlDim (Nat.lt_of_lt_of_le (by decide : 0 < 2) hn) c (2 * n - 2) →\n        ∃ k : Fin n, ∀ v : Fin n, c.val v = (rotateKupisch (extremalKupisch n hn) k).val v)) ∧\n    -- Part 5: Infinitely many pairwise non-isomorphic infinite-glDim algebras on C_n (n >= 1)\n    -- plus concrete non-degenerate positive/negative witnesses on C_3\n    ((∀ (n : Nat) (hn : 0 < n) (k : Nat) (hk : 2 ≤ k),\n        ¬ HasFiniteGlDim hn (constKupisch n k hk)) ∧\n      (∀ (n : Nat) (hn : 0 < n) (k1 k2 : Nat) (h1 : 2 ≤ k1) (h2 : 2 ≤ k2) (s : Fin n),\n        (∀ v : Fin n, (constKupisch n k1 h1).val v = (rotateKupisch (constKupisch n k2 h2) s).val v) →\n        k1 = k2) ∧\n      ExactGlDim (by decide : 0 < 3) (extremalKupisch 3 (by decide)) 4 ∧\n      ExactGlDim (by decide : 0 < 3) witnessC3_223 3 ∧\n      ¬ HasFiniteGlDim (by decide : 0 < 3) (constKupisch 3 2 (by decide)))",
+  "solution": {
+    "problem_id": "mo-279778",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248679",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:50:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:51:28Z"
+}

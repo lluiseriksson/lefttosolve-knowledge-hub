@@ -1,0 +1,36 @@
+{
+  "id": "mo-201742",
+  "title": "Writing down gerbes explicitly over the projective line",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/201742",
+  "module": "OMAStatements.S_mo_201742",
+  "file": "statements/mo-201742.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-201742.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X = [\\mathbb P^1/(\\mathbb Z/2\\mathbb Z)]$, where we take the trivial action of $\\mathbb Z/2\\mathbb Z$ on $\\mathbb P^1$. Is this DM stack over $\\mathbb C$ a gerbe over $\\mathbb P^1$? Is it the non-trivial element of $H^2(\\mathbb P^1,\\mathbb Z/2\\mathbb Z)$?\n\nIf not, what does the non-trivial element of $H^2(\\mathbb P^1,\\mathbb Z/2\\mathbb Z)$? then \"look\" like?",
+  "lean": "theorem main :\n    -- Part 1: Trivial gerbe [P^1 / mu_2] vs. weighted projective line P(2,2)\n    (∀ (R : Type) [CommRing R],\n      (1 : R) ≠ 0 → (1 + 1 : R) ≠ 0 → (∀ a b : R, a * b = 0 → a = 0 ∨ b = 0) →\n      -- (1a) [P^1 / mu_2] is a mu_2-gerbe with global section and order-2 stabilizer {1, -1}\n      (∀ p : R × R, IsNonZeroPair p →\n        (∀ ε : R, TrivGerbeHom p p ε ↔ (ε = 1 ∨ ε = -1)) ∧\n        TrivGerbeHom p p 1 ∧ (1 : R) ≠ -1) ∧\n      -- (1b) P(2,2) is a groupoid with stabilizer mu_2 = {1, -1} at every point\n      (∀ p : R × R, IsNonZeroPair p →\n        P22Hom p p 1 ∧\n        (∀ q r s₁ s₂, P22Hom p q s₁ → P22Hom q r s₂ → P22Hom p r (s₂ * s₁)) ∧\n        (∀ q s, P22Hom p q s → ∃ t, P22Hom q p t ∧ s * t = 1) ∧\n        (∀ s : R, P22Hom p p s ↔ (s = 1 ∨ s = -1))) ∧\n      -- (1c) Over quadratically closed domains (e.g. C), P(2,2) has coarse moduli space P^1\n      ((∀ u : R, (∃ v : R, u * v = 1) → ∃ r : R, r * r = u) →\n        ∀ p q : R × R, IsNonZeroPair p → IsNonZeroPair q →\n          ((∃ s : R, P22Hom p q s) ↔ ProjEq p q))) ∧\n    -- Part 2: Laurent units, Pic(P^1) = Z, and Kummer classification Pic(P^1)/2 = Z/2Z\n    (∀ (R : Type) [CommRing R],\n      (1 : R) ≠ 0 → (∀ a b : R, a * b = 0 → a = 0 ∨ b = 0) →\n      -- (2a) Every Laurent unit in R[t, t^{-1}]^* is a monomial c * t^d with c in R^*\n      (∀ f : RawLaurent R, IsLaurentUnit f ↔\n        ∃ (c v : R) (d : Int), c * v = 1 ∧ LEq f (lMonomial c d)) ∧\n      -- (2b) Pic(P^1_R) = Z: every transition unit is uniquely isomorphic to O(d)\n      (∀ g : RawLaurent R, IsLaurentUnit g →\n        ∃ d : Int, LineBundleIso g (lMonomial (1 : R) d)) ∧\n      (∀ d₁ d₂ : Int,\n        LineBundleIso (lMonomial (1 : R) d₁) (lMonomial (1 : R) d₂) ↔ d₁ = d₂) ∧\n      -- (2c) Kummer obstruction: O(d) admits a square root iff d is even\n      (∀ d : Int, HasSquareRootBundle (lMonomial (1 : R) d) ↔ ∃ k : Int, d = 2 * k) ∧\n      -- (2d) Explicit separation: [P^1 / mu_2] (O(0)) is trivial, P(2,2) (O(1)) is non-trivial\n      HasSquareRootBundle (lMonomial (1 : R) 0) ∧\n      ¬ HasSquareRootBundle (lMonomial (1 : R) 1) ∧\n      ¬ GerbeClassEq (lMonomial (1 : R) 0) (lMonomial (1 : R) 1) ∧\n      -- (2e) Exact 2-element classification of root mu_2-gerbes over P^1\n      (∀ g : RawLaurent R, IsLaurentUnit g →\n        (GerbeClassEq g (lMonomial (1 : R) 0) ∨ GerbeClassEq g (lMonomial (1 : R) 1)) ∧\n        ¬ (GerbeClassEq g (lMonomial (1 : R) 0) ∧ GerbeClassEq g (lMonomial (1 : R) 1)))) ∧\n    -- Part 3: Explicit Cech / simplicial 2-cocycle classification in H^2(S^2, mu_2) = Z/2Z\n    ((∀ α : Fin 4 → Bool,\n        (∃ β : Fin 6 → Bool, ∀ f : Fin 4, α f = cechCoboundary β f) ↔ sphereIntegral α = false) ∧\n     (∀ α₁ α₂ : Fin 4 → Bool, Cohomologous α₁ α₂ ↔ sphereIntegral α₁ = sphereIntegral α₂) ∧\n     Cohomologous trivCocycle (fun _ => false) ∧\n     ¬ Cohomologous trivCocycle p22Cocycle ∧\n     (∀ α : Fin 4 → Bool,\n       (Cohomologous α trivCocycle ∨ Cohomologous α p22Cocycle) ∧\n       ¬ (Cohomologous α trivCocycle ∧ Cohomologous α p22Cocycle)",
+  "solution": {
+    "problem_id": "mo-201742",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248636",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:47:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:51:41Z"
+}

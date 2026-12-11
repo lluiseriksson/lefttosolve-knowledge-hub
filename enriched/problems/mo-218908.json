@@ -1,0 +1,36 @@
+{
+  "id": "mo-218908",
+  "title": "A criterion for generic smoothness",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/218908",
+  "module": "OMAStatements.S_mo_218908",
+  "file": "statements/mo-218908.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218908.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f : X\\rightarrow Y$ be a dominant morphism between smooth projective varieties over an algebraically closed field $k$. \n\nIf $k$ has characteristic zero, then $f$ is generically smooth in the sense that there exists a non-empty open subset of $Y$ over which $f$ is smooth. \n\nIn general, if I assume furthermore that $f$ is proper and $f_*\\mathcal O_X=\\mathcal O_Y$, so that $f$ cannot factor through a purely inseparable morphism $Y'\\rightarrow Y$, does generic smoothness still hold ?",
+  "lean": "theorem main :\n    ((∀ x y : Int,\n        (fDual intRing (x, 1) (y, 0)).2 = -3 * (x * x) ∧\n        (fDual intRing (x, 0) (y, 1)).2 = 2 * y) ∧\n      (∀ x y : Int, (-3 * (x * x) = 0 ∧ 2 * y = 0) ↔ (x = 0 ∧ y = 0)) ∧\n      (∀ t0 x y : Int, t0 ≠ 0 → fMap intRing x y = t0 →\n        ¬ (-3 * (x * x) = 0 ∧ 2 * y = 0))) ∧\n    ((∀ {R : Type} (Rg : RingData R),\n        IsCommRing Rg → (∀ z : R, Rg.add (Rg.add z z) z = Rg.zero) →\n        (∀ x y : R,\n          (fDual Rg (x, Rg.one) (y, Rg.zero)).2 = Rg.zero ∧\n          (fDual Rg (x, Rg.zero) (y, Rg.one)).2 = Rg.add y y) ∧\n        (Rg.one ≠ Rg.zero → Rg.neg Rg.one ≠ Rg.zero) ∧\n        (∀ a : R,\n          fMap Rg (Rg.neg a) Rg.zero = Rg.mul a (Rg.mul a a) ∧\n          (fDual Rg (Rg.neg a, Rg.one) (Rg.zero, Rg.zero)).2 = Rg.zero ∧\n          (fDual Rg (Rg.neg a, Rg.zero) (Rg.zero, Rg.one)).2 = Rg.zero)) ∧\n      (∀ h : Nat → Fin 3, cubeCoeff2F3 h = 0 ∧ cubeCoeff2F3 h ≠ 1)) ∧\n    ((∀ {R : Type} (Rg : RingData R),\n        IsCommRing Rg → (∀ z : R, Rg.add z z = Rg.zero) →\n        (∀ x y : R,\n          (fDual Rg (x, Rg.one) (y, Rg.zero)).2 = Rg.neg (Rg.mul x x) ∧\n          (fDual Rg (x, Rg.zero) (y, Rg.one)).2 = Rg.zero) ∧\n        (∀ b : R,\n          fMap Rg Rg.zero b = Rg.mul b b ∧\n          (fDual Rg (Rg.zero, Rg.one) (b, Rg.zero)).2 = Rg.zero ∧\n          (fDual Rg (Rg.zero, Rg.zero) (b, Rg.one)).2 = Rg.zero)) ∧\n      (∀ h : Nat → Fin 2, sqCoeff3F2 h = 0 ∧ sqCoeff3F2 h ≠ 1))",
+  "solution": {
+    "problem_id": "mo-218908",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248640",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:47:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:51:47Z"
+}

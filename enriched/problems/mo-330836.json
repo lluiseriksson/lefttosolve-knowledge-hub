@@ -1,0 +1,36 @@
+{
+  "id": "mo-330836",
+  "title": "Hopf algebra in derived category vector spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/330836",
+  "module": "OMAStatements.S_mo_330836",
+  "file": "statements/mo-330836.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330836.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $H$ be a complex of vector spaces over some field $k$ which is endowed with the structure of a Hopf algebra object. I have heard several times that if $H$ is concentrated in positive or negative degrees, then the cohomology in degree zero of $H$ is a Hopf algebra in the usual sense. How does one prove such a statement and why is the condition on the degrees important?",
+  "lean": "theorem main :\n    -- Part 1: Degree-0 Classical Hopf Algebra Theorem under non-negative or non-positive concentration\n    (∀ (K : FieldStruct) (A : GrVecSpace K) (H : GradedHopfAlgebra K A),\n      (IsNonNegConcentrated K A ∨ IsNonPosConcentrated K A) →\n      ∃ (ι0 : LinearMap K (tensorVecSpace K (A 0) (A 0)) (grTensorVecSpace K A A 0))\n        (π0 : LinearMap K (grTensorVecSpace K A A 0) (tensorVecSpace K (A 0) (A 0))),\n        (∀ a b, ι0.toFun (tPure a b) = gtPure (n := 0) 0 0 rfl a b) ∧\n        (∀ x, π0.toFun (ι0.toFun x) = x) ∧\n        (∀ y, ι0.toFun (π0.toFun y) = y) ∧\n        ∃ H0 : ClassicalHopfAlgebra K (A 0),\n          (∀ x, H0.m.toFun x = (H.m 0).toFun (ι0.toFun x)) ∧\n          (∀ c, H0.u.toFun c = (H.u 0).toFun c) ∧\n          (∀ a, H0.Δ.toFun a = π0.toFun ((H.Δ 0).toFun a)) ∧\n          (∀ a, H0.ε.toFun a = (H.ε 0).toFun a) ∧\n          (∀ a, H0.S.toFun a = (H.S 0).toFun a)) ∧\n    -- Part 2: Cochain Complex & Kunneth Bridge (exact canonical isomorphism when d = 0)\n    (∀ (K : FieldStruct) (C : CochainComplex K),\n      (∀ n x, (C.d n).toFun x = (C.obj (n + 1)).zero) →\n      ∃ (CD : CochainComplex K)\n        (cohC : GrVecSpace K)\n        (cohCD : GrVecSpace K)\n        (hCD_obj : ∀ n, CD.obj n = grTensorVecSpace K C.obj C.obj n)\n        (hC : ∀ n, (cohC n).Carrier = Cohom K C n)\n        (hCD : ∀ n, (cohCD n).Carrier = Cohom K CD n)\n        (κ : ∀ n, LinearMap K (grTensorVecSpace K cohC cohC n) (cohCD n)),\n        (∀ n x, (CD.d n).toFun x = (CD.obj (n + 1)).zero) ∧\n        (∀ n i j (h : i + j = n) (a : Cocycle K C i) (b : Cocycle K C j)\n          (hab : (CD.d n).toFun (cast (congrArg VecSpace.Carrier (hCD_obj n).symm)\n            (gtPure i j h a.1 b.1)) = (CD.obj (n + 1)).zero),\n          cast (hCD n) ((κ n).toFun (gtPure i j h\n            (cast (hC i).symm (cohomMk a)) (cast (hC j).symm (cohomMk b)))) =\n          cohomMk ⟨cast (congrArg VecSpace.Carrier (hCD_obj n).symm) (gtPure i j h a.1 b.1), hab⟩) ∧\n        (∀ n, (∀ x y, (κ n).toFun x = (κ n).toFun y → x = y) ∧\n          (∀ y, ∃ x, (κ n).toFun x = y))) ∧\n    -- Part 3a: Concrete Negative Witness over F_3 (Lambda(x, y), deg x = 1, deg y = -1)\n    (∃ H : GradedHopfAlgebra f3Field extCounterexampleSpace,\n      ¬ IsNonNegConcentrated f3Field extCounterexampleSpace ∧\n      ¬ IsNonPosConcentrated f3Field extCounterexampleSpace ∧\n      ∀ (ι0 : LinearMap f3Field\n            (tensorVecSpace f3Field (extCounterexampleSpace 0) (extCounterexampleSpace 0))\n            (grTensorVecSpace f3Field extCounterexampleSpace extCounterexampleSpace 0))\n        (π0 : LinearMap f3Field\n            (grTensorVecSpace f3Field extCounterexampleSpace extCounterexampleSpace 0)\n            (tensorVecSpace f3Field (extCounterexampleSpace 0) (extCounterexampleSpace 0))),\n        (∀ a b, ι0.toFun (tPure a b) = gtPure (n := 0) 0 0 rfl a b) →\n        (∀ i j (h : i + j = 0) a b,\n          π0.toFun (gtPure i j h a b) =\n            if hi : i = 0 then\n              if hj : j = 0 then\n                tPure (cast (congrArg (fun m",
+  "solution": {
+    "problem_id": "mo-330836",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248765",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T01:54:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T10:51:19Z"
+}
