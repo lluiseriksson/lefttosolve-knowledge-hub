@@ -1,0 +1,36 @@
+{
+  "id": "mo-392985",
+  "title": "Sum involving consecutive prime numbers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/392985",
+  "module": "OMAStatements.S_mo_392985",
+  "file": "statements/mo-392985.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392985.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p_i$ be the $i$th prime number, $q$ any prime number and $m$ a positive integer $\\geq 1$. For real positive $x$ define the set: $$T_m(x,q)=\\left\\{p_i\\leqslant x;\\operatorname{frac}\\left(\\frac{p_{i+1}-1}{q^m}\\right) < \\operatorname{frac}\\left(\\frac{p_i-1}{q^m}\\right)\\right\\},$$\nwhere $\\operatorname{frac}(u)$ is the fractional part of $u$.\n\nQuestion: how to estimate the sum $T(x,q)=\\sum_{m\\geq1}\\lvert{T_m(x,q)\\rvert}$, as ${x\\to\\infty}$, where $\\lvert{T_m(x,q)\\rvert}$ is the cardinality of the set $T_m(x,q)$?",
+  "lean": "theorem main :\n  ∀ (q n B : ℕ), Nat.Prime q →\n    (∀ i < n, Nat.log q (primeAt (i + 1) - 1) < B) →\n    totalDescents q n B = totalValuations q n",
+  "solution": {
+    "problem_id": "mo-392985",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245423",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T19:44:10.29954+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:06:17Z"
+}

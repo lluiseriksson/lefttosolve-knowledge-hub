@@ -1,0 +1,36 @@
+{
+  "id": "mo-266213",
+  "title": "Orthogonality with Bessel functions of rational order",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/266213",
+  "module": "OMAStatements.S_mo_266213",
+  "file": "statements/mo-266213.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-266213.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I tried to ask this question on MSE (link), but got no comments or answers. So, I hope someone on MO would advise.\n\nGiven a set of functions $f_{mv}(r,\\phi)=J_{v}(k_{mv}r)\\cos(v \\phi)$ in polar coordinates, where $J_{v}$ denotes Bessel's function of the first kind of $v$th order and $k_{mv}$ denotes the $m$th root of $J'_{v}(k_{mv}a)=0$ at boundary $r=a$, how do we prove that these functions are orthogonal iff $v$ is integer? \n\n[Note that they are tested for orthogonality over $v$ and $m$, as they will be later used to express functions by expansions like $\\sum\\limits_{v}\\sum\\limits_{m}c_{mv}f_{mv}$].\n\nAnd then, for a case where we have rational $v$ (ratio of two integers, $v=M/N$), is there a way to construct a new orthogonal set that is of similar form to the one above (or linearly re-adjust/combine the terms in the original one above to make it orthogonal under such condition)?",
+  "lean": "theorem main : ∀ (a : ℝ) (_ : 0 < a) (N : ℕ) (_ : 0 < N) (B : ∀ n : ℕ, Radial a ((n:ℝ)/N)), let f := fun (i : ℕ × ℕ) (r t : ℝ) => (B i.1).R i.2 r * Real.cos ((i.1:ℝ)/2*t); ∀ i j, i ≠ j → prodDisk a (f i) (f j) = 0",
+  "solution": {
+    "problem_id": "mo-266213",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251819",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T07:51:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:06:28Z"
+}

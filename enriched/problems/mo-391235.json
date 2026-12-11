@@ -1,0 +1,37 @@
+{
+  "id": "mo-391235",
+  "title": "Signs in Chevalley systems for reductive groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/391235",
+  "module": "OMAStatements.S_mo_391235",
+  "file": "statements/mo-391235.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-391235.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a pinned split reductive group. There exists a Chevalley system:\n\nFor each root $b$ in its root system there are parametrisations $x_b: \\mathbb{G}_a \\rightarrow U_b$ of the corresponding root subgroup, and for each element $w$ of the Weyl group (of the root system) there are lifts $\\dot{w}$, such that\n$\\dot{w} x_b(c) \\dot{w}^{-1}$ = $x_{w(b)} (\\pm c)$.\n\nAre there any explicit statements about these signs? Do they have any plain coherence properties?\n\n(There are related questions on MO regarding signs in the commutator formula for root subgroups and signs in the Chevalley basis for Lie algebras; I wondered whether perhaps something else is known here.)",
+  "lean": "theorem main : ∀ {G W R K : Type*} [Group G] [Group W] [MulAction W R] [Field K]\n    (N : Subgroup G) (p : N →* W) (n : W → N) (hp : ∀ w, p (n w) = w)\n    (x : R → K → G) (hx : ∀ b, Function.Injective (x b))\n    (χ : R → p.ker →* Kˣ)\n    (ht : ∀ (a : p.ker) b c, ((a : N) : G) * x b c * ((a : N) : G)⁻¹ =\n      x b ((χ b a : K) * c))\n    (s : W → R → K)\n    (hs : ∀ w b, s w b = 1 ∨ s w b = -1)\n    (hn : ∀ w b c, (n w : G) * x b c * (n w : G)⁻¹ = x (w • b) (s w b * c)),\n    ∀ u v b,\n      let d : p.ker := ⟨(n (u*v))⁻¹ * (n u * n v), by simp [hp]⟩\n      s (u*v) b * (χ b d : K) = s u (v • b) * s v b ∧\n      ((χ b d : K) = 1 ∨ (χ b d : K) = -1)",
+  "solution": {
+    "problem_id": "mo-391235",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247560",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T23:40:02.94959+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:05:48Z"
+}

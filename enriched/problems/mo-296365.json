@@ -1,0 +1,36 @@
+{
+  "id": "mo-296365",
+  "title": "\"Elementary\" Proof that the divisor class group of varieties over finite fields is finite",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/296365",
+  "module": "OMAStatements.S_mo_296365",
+  "file": "statements/mo-296365.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-296365.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a geometrically integral (or geometrically reduced and geometrically connected) proper scheme over a finite field $k = \\mathbb{F}_q$, so its Picard scheme exists and $\\mathrm{Pic}^0_{X/k}$ is of finite type (e.g. $X$ projective with $X(k) \\neq \\emptyset$ works, and probably the argument works a bit more generally). By definition the divisor class group of $X$ is $\\mathrm{Pic}^0_{X/k}(k)$, which is finite because $k$ is finite and $\\mathrm{Pic}^0_{X/k}$ is of finite type over $k$. \n\nThis argument is short and conceptual, but it's hiding a lot of non-trivial work in constructing the Picard scheme. Is there an easier proof of this useful fact? (I'd be happy even if the proof just works for smooth curves).",
+  "lean": "theorem main : ∀ {P : Type*} [Nonempty P] (d : P → ℕ), (∀ p, 0 < d p) → (∀ n : ℕ, Set.Finite {p | d p ≤ n}) → ∀ (principal : AddSubgroup (P →₀ ℤ)) (g : ℕ), (∀ D, (g : ℤ) ≤ degree d D → ∃ E : P →₀ ℤ, (∀ p, 0 ≤ E p) ∧ degree d E = degree d D ∧ D - E ∈ principal) → Set.Finite ((fun D : P →₀ ℤ => QuotientAddGroup.mk' principal D) '' {D | degree d D = 0})",
+  "solution": {
+    "problem_id": "mo-296365",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251827",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T07:51:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:05:38Z"
+}

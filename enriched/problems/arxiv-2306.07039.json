@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2306.07039",
+  "title": "Anticyclotomic $p$-adic $L$-functions for Rankin--Selberg product",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "points": 59,
+  "ref": "https://arxiv.org/abs/2306.07039",
+  "module": "OMAStatements.S_arxiv_2306_07039",
+  "file": "statements/arxiv-2306.07039.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2306.07039.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "When the root number is $-1$, we construct an element in the Iwasawa Selmer group using the diagonal cycle on the product of unitary Shimura varieties, and conjecture that its $p$-adic height interpolates derivatives of cyclotomic $p$-adic $L$-functions.\n\nWe construct $p$-adic $L$-functions for Rankin--Selberg products of automorphic forms of hermitian type in the anticyclotomic direction for both root numbers. When the root number is $+1$, the construction relies on global Bessel periods on definite unitary groups which, due to the recent advances on the global Gan--Gross--Prasad conjecture, interpolate classical central $L$-values. When the root number is $-1$, we construct an element in the Iwasawa Selmer group using the diagonal cycle on the product of unitary Shimura varieties, and conjecture that its $p$-adic height interpolates derivatives of cyclotomic $p$-adic $L$-functions. We also propose the nonvanishing conjecture and the main conjecture in both cases.",
+  "lean": "theorem main : ∀ n q : ℕ,\n    q ^ (∑ i ∈ range n, (i + 1) * (n - (i + 1))) *\n    q ^ (∑ i ∈ range n, (i + 1) * (n - (i + 1))) *\n    q ^ (∑ i ∈ range n, (i + 1)) = q ^ (n * (n + 1) * (2 * n + 1) / 6)",
+  "solution": {
+    "problem_id": "arxiv-2306.07039",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247008",
+    "points": 59,
+    "contributors": null,
+    "created_at": "2026-12-10T22:42:39.401123+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:06:04Z"
+}

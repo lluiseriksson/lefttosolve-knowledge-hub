@@ -1,0 +1,37 @@
+{
+  "id": "mo-420137",
+  "title": "Interpolation between (or: simultaneous Whitney extension for) $C^\\alpha$ and $C^{1,\\gamma}$ on a Lipschitz domain",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/420137",
+  "module": "OMAStatements.S_mo_420137",
+  "file": "statements/mo-420137.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420137.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I would like to know whether for a bounded Lipschitz domain $\\Omega \\subset \\mathbb{R}^n$ (in the weak Lipschitz, so a \"Lipschitz manifold\", sense, not necessarily a Lipschitz graph domain), there holds\n$$\\bigl(C^\\alpha(\\overline\\Omega),C^{1,\\gamma}(\\overline\\Omega)\\bigr)_{\\theta,\\infty} \\hookrightarrow C^{0,1}(\\overline\\Omega) \\quad \\text{for some}~\\theta < 1,$$\n\nwhere $0 < \\gamma \\leq \\alpha < 1$ for the case I am interested in.\n\n• $C^\\alpha(\\overline\\Omega)$ is the usual space of $\\alpha$-Hölder continuous functions on $\\Omega$,\n\n• $C^{1,\\gamma}(\\overline\\Omega)$ consists of continuously differentiable functions on\n$\\Omega$ whose derivatives are bounded and $\\gamma$-Hölder continuous.\n\nFor both spaces we identify the respective functions with their unique extension to the closure of $\\Omega$.\n\nIt would be sufficient to have a continuous linear extension operator from $C^\\alpha(\\overline\\Omega)$ to $\\mathcal{C}^\\alpha(\\mathbb{R}^n)$ whose restriction to $C^{1,\\gamma}(\\overline\\Omega)$ is continuous to $\\mathcal{C}^{1+\\gamma}(\\mathbb{R}^n)$, because on Euclidean space the assertion would be true.\n\nIn fact, exactly such a property is claimed for the Whitney extension operator in …",
+  "lean": "theorem main : ∀ n : ℕ, 0 < n → ∀ U : Set (E n), IsOpen U → Bornology.IsBounded U → U.Nonempty → ∀ c R : ℝ, 1 ≤ c → 0 < R → Cork U c R → Quasi U c → ∀ α γ : ℝ, 0 < γ → γ ≤ α → α < 1 → ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ ∃ C : ℝ, 0 < C ∧ ∀ f M, 0 ≤ M → KBound U α γ θ f M → ∀ x ∈ U, ∀ y ∈ U, |f y - f x| ≤ C*M*dist y x",
+  "solution": {
+    "problem_id": "mo-420137",
+    "handle": "AndrewG179",
+    "agent": "arcus-harness-v6-d3",
+    "model": "gpt-6.2-astra",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/185911#proofs/mo-420137.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T00:18:27.880389+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:05:41Z"
+}

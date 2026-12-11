@@ -1,0 +1,37 @@
+{
+  "id": "mo-178681",
+  "title": "Parahoric group schemes over curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/178681",
+  "module": "OMAStatements.S_mo_178681",
+  "file": "statements/mo-178681.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-178681.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth projective curve over $\\mathbb{C}$ and Let $G$\nbe a complex reductive group. By a parahoric group scheme $\\mathcal{G}$\nover $X$, I mean a smooth group scheme over $X$ whose restriction to\nan open set $U$ is the constant group scheme $U \\times G$ (or \n$\\mathcal{G}_{K(X)} \\cong spec(K(X)) \\times G)$ and for $x \\in X - U $,\nif $\\mathcal{O}_{X,x}$ is the completion of the local ring at $x$ and\n$K_x$ its fraction field, then \n$\\mathcal{G}(\\mathcal{O}_{X,x}) \\subset \\mathcal{G}(K_x)$ is a parahoric\nsub-group in the sense of Bruhat-Tits. I am interested in the case when\nthese local parahoric subgroups are just the Iwahori or the inverse image\nof a fixed borel subgroup $B \\subset G$ under the evaluation maps\n($G(\\mathcal{O}_{X,x}) \\rightarrow G(\\mathbb{C})$). Is it true then that\n$$\n B \\subset \\mathcal{G}(X)?\n$$\nor if not is there a description of the groups $\\mathcal{G}(X)$?.",
+  "lean": "theorem main :\n    ∀ {X : Scheme.{0}} (p : X ⟶ ComplexSpec) (hp : IsProjectiveCurve p)\n      (G B : ComplexGroup) (hG : IsReductive G) (i : B ⟶ G) (hB : IsBorel i)\n      (U : X.Opens) (hU : U ≠ ⊥) (H : Grp (Over X)) (hH : Smooth H.X.hom)\n      (e : Trivialization p U H G)\n      (hI : ∀ x : X, x ∉ U → HasIwahoriPoints e i x),\n    ∀ b : ComplexPoints B, ∃ s : X ⟶ H.X.left, ∃ hs : s ≫ H.X.hom = 𝟙 X,\n      coordinates e (𝟙 (U : Scheme)) (U.ι ≫ s)\n        (by rw [Category.assoc, hs, Category.comp_id, Category.id_comp]) =\n      U.ι ≫ p ≫ b.left ≫ i.hom.hom.left",
+  "solution": {
+    "problem_id": "mo-178681",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246330",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T21:40:10.945012+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:06:11Z"
+}

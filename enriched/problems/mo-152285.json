@@ -1,0 +1,36 @@
+{
+  "id": "mo-152285",
+  "title": "Cone of morphism between semi-free DG modules",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/152285",
+  "module": "OMAStatements.S_mo_152285",
+  "file": "statements/mo-152285.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-152285.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A$ be a DG algebra. Recall that an $A$-module $M$ is free if it is isomorphic to a sum of shifts of $A$, or semi-free if it has an exhaustive filtration $0 = F_0 \\subset F_1 \\subset \\cdots \\subset M$ such that each $F_i/F_{i+1}$ is free.\n\nHere's my question: is the cone of a morphism of semi-free modules semi-free? In Drinfeld's \"DG quotients of DG categories\" he claims this without proof.\n\nI know how to prove that the cone of two semi-free modules is a direct summand of a semi-free module: an $A$-module $M$ is a summand of a semi-free module if and only if for any surjective quasi-isomorphism $N \\to P$, the induced map $$\\text{Hom}^{\\bullet}(M,N) \\to \\text{Hom}^{\\bullet}(M,P)$$ is a surjective quasi-isomorphism. But the latter property is clearly stable under extensions.\n\nEdit: Maybe the cone construction is not as standard as I thought, so I'll give it here. If $f : M \\to N$ is a morphism of $A$-modules, then $\\text{Con}(f) = M[1] \\oplus N$ as a graded module with the differential $$\n\\begin{bmatrix}\n-d_M & 0 \\\\\nf[1] & d_N\n\\end{bmatrix}.$$ The cone is a homotopy cokernel in the sense that for any $A$-module $P$, a morphism $\\text{Con}(f) \\to P$ is the same as a morphism $N …",
+  "lean": "theorem main : ∀ (A : DGA R) {I : Type v} {J : Type w}\n    (s : I → ℤ) (t : J → ℤ)\n    (dM : (I →₀ R) →+ (I →₀ R)) (dN : (J →₀ R) →+ (J →₀ R))\n    (f : (I →₀ R) →+ (J →₀ R)),\n    IsDG A s dM → IsDG A t dN →\n    (∀ n x, Homogeneous A s n x → Homogeneous A t n (f x)) →\n    (∀ x (a : R), f (rightMul x a) = rightMul (f x) a) →\n    (∀ x, f (dM x) = dN (f x)) →\n    SemiFree (fun i => dM (Finsupp.single i 1)) → SemiFree (fun j => dN (Finsupp.single j 1)) →\n    SemiFree (coneCol dM dN f)",
+  "solution": {
+    "problem_id": "mo-152285",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251820",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T07:51:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:06:20Z"
+}

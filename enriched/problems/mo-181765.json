@@ -1,0 +1,36 @@
+{
+  "id": "mo-181765",
+  "title": "Dislocations,Disclinations Latices, Displacement fields and scaling",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/181765",
+  "module": "OMAStatements.S_mo_181765",
+  "file": "statements/mo-181765.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181765.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am looking up Frank, and Burger vectors and associated material on dislocation/disclination. It seems straightforward describing a lattice and what dislocation means. It is even possible to restrict broken periodicity only to a line in the modified structure. \n\nHowever I have a question. If I chose to scale the entire thing say by some factor a, how do I account for an impurity of the form say $X \\rightarrow X + w(X)$ . $w(X)$ here I think is sometimes referred to as a displacement field. \n\nI think what I want to know is how to do a global lattice scaling that takes into account the implications of such a field. \n\nI have done extensive searching around. It seems rather simple but the displacement really puts me down. I have considered stacking and somewhat creating an effectively same problem by gluing together lattices, but it's not working. It turns out that there are cool mathematical implications of this, however I have not found any reference about the scaling problem.",
+  "lean": "theorem main : ∀ {E : Type*} [AddCommGroup E] [Module ℝ E]\n    (L : Set E) (w : E → E) (a : ℝ), a ≠ 0 → ∀ v : E → E,\n    (∀ x ∈ L, a • x + v (a • x) = a • (x + w x)) ↔\n    (∀ y ∈ (fun x : E => a • x) '' L, v y = a • w (a⁻¹ • y))",
+  "solution": {
+    "problem_id": "mo-181765",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251788",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T07:50:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:06:30Z"
+}

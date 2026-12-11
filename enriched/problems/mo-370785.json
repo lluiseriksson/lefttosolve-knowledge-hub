@@ -1,0 +1,37 @@
+{
+  "id": "mo-370785",
+  "title": "Numerical algorithms for geodesically convex optimization",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/370785",
+  "module": "OMAStatements.S_mo_370785",
+  "file": "statements/mo-370785.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-370785.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I want to solve a minimization problem of the form\n\n$\\inf_{x \\in M} f(x)$\n\nwhere $M$ is a Hadamard manifold and $f$ is geodesically convex (but not differentiable). Since I know that in general a minimizer does not exist for my problem, I want to find near-minimizers. In the results that I found in the literature (like subgradient algorithms), it is often assumed that the set of minimizers is nonempty. And otherwise, the results don't even guarantee that the produced sequence of points eventually becomes nearly minimal. Are there results that I have overlooked?",
+  "lean": "theorem main : ∀ (X : Type*) [TopologicalSpace X] (f : X → ℝ) (a : ℕ → X),\n    Continuous f → DenseRange a →\n    (∀ n, bestIndex f a n ≤ n) ∧\n    (∀ n k, k ≤ n → f (a (bestIndex f a n)) ≤ f (a k)) ∧\n    (∀ t : ℝ, (∃ x, f x < t) →\n      ∃ N : ℕ, ∀ n ≥ N, f (a (bestIndex f a n)) < t)",
+  "solution": {
+    "problem_id": "mo-370785",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251845",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T07:51:01.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:06:25Z"
+}

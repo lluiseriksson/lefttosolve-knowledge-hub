@@ -1,0 +1,37 @@
+{
+  "id": "mo-480666",
+  "title": "Definition of Loop in an Oriented Matroid",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/480666",
+  "module": "OMAStatements.S_mo_480666",
+  "file": "statements/mo-480666.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-480666.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I had posted this on Stackexchange because I don't believe this is a particlarly difficult question, but there were no answers, so I'm posting it on here now.\n\nI just had a quick question about the definition of a loop for an oriented matroid. This issue stemmed from trying to determine what the sign would be associated to a loop in a digraph when applying an oriented matroid structure onto it, and I soon ran into some trouble.\n\nIn the textbook Oriented Matroids by Bjorner et al., given an oriented matroid $\\mathcal{M} = (E, \\mathcal{C})$, where $\\mathcal{C}$ are the signed circuits, a loop is defined to be an element $e \\in E$ such that $(\\{e\\}, \\varnothing) \\in \\mathcal{C}$, where the notation $X = (X^+, X^-)$ represents that $X^+$ is the positive part of a signed set $X$, and $X^-$ is the negative part. Because $\\mathcal{C} = -\\mathcal{C}$ by the signed circuit axioms, a loop $\\{e\\}$ will have signs $(+)$ and $(-)$ associated with it.\n\nHowever, in these notes, in Definition 1.4, an element $e$ is called a loop if, for any signed set containing $e$, the sign associated to $e$ is $0$.\n\nTo me, it seems like these definitions are contradictory, and the more I try to find resources …",
+  "lean": "theorem main :\n    (∀ {E V : Type*} [AddCommGroup V] [Module ℝ V] (v : E → V) (e : E),\n      ((∃ c : ℝ, 0 < c ∧ c • v e = 0) ↔ ∀ F : V →ₗ[ℝ] ℝ, F (v e) = 0) ∧\n      ((∃ c : ℝ, c < 0 ∧ c • v e = 0) ↔ ∀ F : V →ₗ[ℝ] ℝ, F (v e) = 0)) ∧\n    (∀ {ι : Type*} [DecidableEq ι] (tail head : ι), incidence tail head = 0 ↔ tail = head)",
+  "solution": {
+    "problem_id": "mo-480666",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251791",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T07:51:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:05:29Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-32131",
+  "title": "Algebraic Dirichlet series and beyond",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/32131",
+  "module": "OMAStatements.S_mo_32131",
+  "file": "statements/mo-32131.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-32131.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I wonder what the \"right\" notion of \"algebraic Dirichlet series\" might be. Here I'm thinking of formal Dirichlet series $D(s)=\\sum_{n\\geq 1} a_n/n^s$, say with $a_n$ being rational numbers. \n\nI'm trying to figure out an analogon for the rich class of algebraic formal power series $A(z)=\\sum_{n\\geq 0} a_n z^n$, that satisfy a polynomial relation $p(z, A(z))=0$, for some polynomial $p$ with integer coefficients.\n\nThe main question is, what should be the replacement of $z$? A good candidate seems to be $\\zeta(s)$, i.e., maybe \"algebraic\" should mean \"satisfying a polynomial equation $p(\\zeta(s), D(s))$=0\".\n\nMore generally, what would an interesting notion of \"differentially algebraic Dirichlet series\", i.e., is there a good candidate for a replacement of the derivative, that plays nicely together with the replacement for $z$. It would be particularly nice if this derivative would send $z^k$ to a linear combination of smaller powers of $z$.\n\nOf course, most important are that such dependencies actually occur, so some nice examples beyond those on wikipedia:Dirichlet series would be very, very helpful.",
+  "lean": "theorem main :\n    ∃ (D : Derivation ℚ Series Series) (f : Series),\n      (∀ k : ℕ, D (zeta ^ k) = (k : Series) * zeta ^ (k - 1)) ∧\n      MvPowerSeries.constantCoeff f = 1 ∧ f ^ 2 = zeta ∧\n      2 * f * D f = 1",
+  "solution": {
+    "problem_id": "mo-32131",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247589",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T23:40:02.40453+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:05:50Z"
+}

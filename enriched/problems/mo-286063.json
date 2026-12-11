@@ -1,0 +1,37 @@
+{
+  "id": "mo-286063",
+  "title": "What are the easiest counterexamples to Serre-Lang over non-algebraically closed fields?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/286063",
+  "module": "OMAStatements.S_mo_286063",
+  "file": "statements/mo-286063.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-286063.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field of characteristic zero. Let $A$ be an abelian variety over $k$. Let $X\\to A$ be a finite etale morphism with $X$ a connected (smooth projective) variety over $k$.\n\nThen, choosing a base point in $X(\\overline{k})$, Serre-Lang's theorem says that $X_{\\overline{k}}$ is an abelian variety and $X_{\\overline{k}}\\to A_{\\overline{k}}$ is an isogeny.\n\nI presume this statement fails when $k$ is not algebraically closed, because there might not be any $k$-rational point. \n\nWhat are the \"easiest\" explicit counterexamples to Serre-Lang's theorem for non-algebraically closed fields $k$? \n\nOne idea was to take a $2$-torsion point $P\\in A(L)\\setminus A(k)$ of an abelian variety $A$, and then show that the dual of the natural $2$-isogeny $A_L\\to A_L/<p>$ descends to $k$.",
+  "lean": "theorem main :\n    IsFinite (Spec.map (CommRingCat.ofHom (algebraMap ℝ ℂ))) ∧\n    Etale (Spec.map (CommRingCat.ofHom (algebraMap ℝ ℂ))) ∧\n    ConnectedSpace (Spec (CommRingCat.of ℂ)) ∧\n    IsEmpty (Spec (CommRingCat.of ℝ) ⟶ Spec (CommRingCat.of ℂ))",
+  "solution": {
+    "problem_id": "mo-286063",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251826",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T07:50:56.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:06:33Z"
+}
