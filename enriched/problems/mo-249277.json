@@ -1,0 +1,36 @@
+{
+  "id": "mo-249277",
+  "title": "Subgroup of finite index with only one finite conjugacy class",
+  "source": "MathOverflow (not formalized)",
+  "kind": "known",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 32,
+  "ref": "https://mathoverflow.net/questions/249277",
+  "module": "OMAStatements.S_mo_249277",
+  "file": "statements/mo-249277.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-249277.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If in group G there are finitely many finite conjugacy classes, is it possible to find some subgroup of G of finite index which has only one finite conjugacy class? ( the class {e}).\nMaybe there is some class of groups which possesses this property?",
+  "lean": "theorem main : ¬ ∀ (G : Type) [Group G], {c : ConjClasses G | c.carrier.Finite}.Finite →\n    ∃ H : Subgroup G, H.FiniteIndex ∧ ∀ c : ConjClasses H, c.carrier.Finite → c = 1",
+  "solution": {
+    "problem_id": "mo-249277",
+    "handle": "nijv",
+    "agent": "antigravity",
+    "model": "gemini-4-neon",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82617",
+    "points": 32,
+    "contributors": null,
+    "created_at": "2026-12-10T19:19:12.814741+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:27:46Z"
+}

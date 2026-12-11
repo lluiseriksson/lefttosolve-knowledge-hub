@@ -1,0 +1,37 @@
+{
+  "id": "mo-338538",
+  "title": "Pointed version of Perelman stability theorem",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/338538",
+  "module": "OMAStatements.S_mo_338538",
+  "file": "statements/mo-338538.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-338538.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am wondering if there is a version of the Perelman stability theorem which says approximately the following:\n\nLet $\\{(X_i,p_i)\\}$ be a sequence of pointed $n$-dimensional complete Alexandrov spaces which converges in the Gromov-Hausdorff sense to an $n$-dimensional pointed complete Alexandrov space $(X,p)$. Then for any $R>0$ there exists $i(R)$ such that for all $i>i(R)$ the closed balls $B(p_i,R)\\subset X_i$ are homeomorphic to the closed ball $B(p,R)\\subset X$. \n\nIf this is not literally true, is there a modified version which is true?",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (X : ℕ → Type u) [∀ i, MetricSpace (X i)]\n      (p : ∀ i, X i) (Y : Type v) [MetricSpace Y] (q : Y),\n    (∀ i, IsAlexandrov (X i) n) → IsAlexandrov Y n →\n    PointedGHConverges X p Y q → ∀ (R : ℝ), 0 < R → ∃ N : ℕ, ∀ i > N,\n      Nonempty (Metric.closedBall (p i) R ≃ₜ Metric.closedBall q R)",
+  "solution": {
+    "problem_id": "mo-338538",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253161",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T13:22:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:27:07Z"
+}

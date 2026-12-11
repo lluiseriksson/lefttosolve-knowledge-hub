@@ -1,0 +1,37 @@
+{
+  "id": "mo-156742",
+  "title": "Kernel of the differential in de Rham complex in positive characteristic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/156742",
+  "module": "OMAStatements.S_mo_156742",
+  "file": "statements/mo-156742.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-156742.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Roughly, I'd like to ask how does the first terms in de Rham complex behaves for singular varieties.\n\nLet $Y$ be a potentially singular integral scheme over a perfect field $k$ of characteristic $p$ and $F : Y \\to Y$ be its Frobenius morphism. The first mapping in de Rham complex of $Y$ (after application of $F_*$) is just the differential:\n$$d : F_*\\mathcal{O}_Y \\to F_*\\Omega^1_{Y/k}.$$\nIts kernel clearly contains the image of the Frobenius morphism $F : \\mathcal{O}_Y \\to F_*\\mathcal{O}_Y$. What are the sufficient assumptions for which the kernel $\\textrm{Ker} (d)$ is in fact given by $F$?\n\nFor now, I can prove it for normal $Y$ with a torsion-free differential module $\\Omega^1_Y$. The proof, more or less, boils down to localization at the generic point (which is injective by torsion-freeness) and then using normality ($a^p = f$ for $a \\in k(Y)$ and $f \\in \\mathcal{O}_Y$ implies $a \\in \\mathcal{O}_Y$). \n\nIs there any well-known, explicit class of varieties for which the kernel is bigger?\n\nMaybe, there is a large class of normal singularities for which $\\Omega^1_Y$ is torsion-free?\nDo you know any reference for this kind of problems?",
+  "lean": "theorem main :\n    ∃ p : ℕ, p.Prime ∧ ∃ (A : Type) (ringA : CommRing A),\n      letI : CommRing A := ringA\n      ∃ algA : Algebra (ZMod p) A,\n        letI : Algebra (ZMod p) A := algA\n        IsDomain A ∧ Algebra.FiniteType (ZMod p) A ∧\n          ∃ f : A, KaehlerDifferential.D (ZMod p) A f = 0 ∧ ∀ g : A, g ^ p ≠ f",
+  "solution": {
+    "problem_id": "mo-156742",
+    "handle": "cdev9",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245406",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T19:44:08.038371+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:27:15Z"
+}

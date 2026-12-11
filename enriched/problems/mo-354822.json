@@ -1,0 +1,36 @@
+{
+  "id": "mo-354822",
+  "title": "Metaplectic group $Mp(2n)(\\mathbb{A}_F)$ splits over $Sp(2n)(F)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/354822",
+  "module": "OMAStatements.S_mo_354822",
+  "file": "statements/mo-354822.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-354822.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is the title.\n\nIn some literature, authors seem to use this without assumption.\n\nIs it ture in general?",
+  "lean": "theorem main :\n    ∀ (F : Type*) [Field F] [Infinite F] [Fact (GlobalField F)] [NeZero (2 : F)]\n      (n : ℕ) (model : WeilModel F n),\n      WeilThetaTheorem model →\n        ∃ s : Symplectic F n →* Metaplectic model.toSchrodingerModel model.normalization,\n          (projection model.toSchrodingerModel model.normalization).comp s = diagonal n",
+  "solution": {
+    "problem_id": "mo-354822",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245295",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T19:29:34.658281+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:27:27Z"
+}

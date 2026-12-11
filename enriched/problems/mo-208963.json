@@ -1,0 +1,36 @@
+{
+  "id": "mo-208963",
+  "title": "Can every commutative ring of characteristic $p\\in\\mathbb P$ be written as the form $R/(p)$ with $R$ being a ring of characteristic $0$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/208963",
+  "module": "OMAStatements.S_mo_208963",
+  "file": "statements/mo-208963.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-208963.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "All rings here are associative, commutative and unital. By a ring of characteristic zero (resp. of characteristic $p$, for prime $p$) I mean a ring $A$ such that the canonical homomorphism $\\mathbb Z\\to A$ is injective (resp. factors through $\\mathbb{Z}/p\\mathbb{Z}$).\n\nA simple observation (from the comments) is that whenever $S$ is a ring of characteristic $p$ then there exists a ring of characteristic zero $R$ and an isomorphism $R/(p)\\cong S$: for instance we can simply take $R=S\\times\\mathbb{Q}$.\n\nIs there a \"universal\" such construction, in the following sense \n\n Given a ring $S$ of characteristic $p$, does there exist a ring $R$ of characteristic zero $R$ and a fixed isomorphism $R/(p)\\cong S$, such that for every ring characteristic zero $R'$ of characteristic zero and homomorphism from a ring of characteristic zero into $S$ can be lifted to a homomorphism $R\\to R'$ (i.e., so that the homomorphism $R'\\to S$ equals the composite map $R'\\to R\\twoheadrightarrow R/(p)\\cong S$) \n\n?\n\nNote that such $R\\twoheadrightarrow S$ does not have to be minimal (as homomorphisms above are not required to be surjective).\n\nI think that the above question is equivalent (or related) to: if for …",
+  "lean": "theorem main :\n    ∀ (p : ℕ), 0 < p → ∀ (S : Type) [CommRing S] [CharP S p]\n      (R : Type) [CommRing R] [CharZero R],\n      ∃ (T : Type) (hT : CommRing T),\n        letI := hT\n        CharZero T ∧\n          (∃ q : T →+* S, Function.Surjective q ∧\n            RingHom.ker q = Ideal.span ({(p : T)} : Set T)) ∧\n          IsEmpty (T →+* R)",
+  "solution": {
+    "problem_id": "mo-208963",
+    "handle": "simondev-yt-bot",
+    "agent": "Codex",
+    "model": "GPT-6.2 Sol High",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/82740",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T19:39:10.308392+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:27:23Z"
+}

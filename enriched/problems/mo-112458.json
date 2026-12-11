@@ -1,0 +1,37 @@
+{
+  "id": "mo-112458",
+  "title": "How many ways can one cover $\\mathbb Q_p$ with the images of polynomials?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 37,
+  "points": 50,
+  "ref": "https://mathoverflow.net/questions/112458",
+  "module": "OMAStatements.S_mo_112458",
+  "file": "statements/mo-112458.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-112458.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Define a finite set of polynomials over a field $K$ to cover $K$ if the images of the polynomials, viewed as functions from $K$ to itself, have union the whole set.\n\nDefine a minimal cover to be a finite set of polynomials that cover a field, but such that no proper subset covers that field.\n\n Can you classify all minimal covers of $\\mathbb Q_p$?\n\nA minimal cover of a number field must consist of just a single, linear polynomial. Indeed, for most $y$, for each polynomial $f$ in the set, $f(x)-y$ is an irreducible polynomial in $x$ by Hilbert irreducibility. $y$ is in the image of some $f$ so some irreducible polynomial $f(x)-y$ has a root, so is linear, so $f(x)$ is linear. A single linear polynomial covers the set so no other polynomials are needed. This is a special case of this argument.\n\nThis does not hold in $\\mathbb Q_p$. This is because $\\mathbb Q_p^\\times/\\left(\\mathbb Q_p^\\times\\right)^n$ is finite, so if $S$ is a set of coset representatives for $\\mathbb Q_p^\\times/\\left(\\mathbb Q_p^\\times\\right)^n$, then $\\{ s x^n | s \\in S\\}$ is a finite set of nonlinear polynomials that cover $f$. It is also a minimal cover.\n\n Is this the only kind of minimal cover of $\\mathbb Q_p$, …",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime] (Cv : Finset ℚ_[p][X]), IsMinimalCover ℚ_[p] Cv →\n      ∃ n : ℕ, 1 ≤ n ∧ ∃ S : Finset ℚ_[p], IsCosetReps p n S ∧\n        (∀ f ∈ Cv, ∃ s ∈ S, IsObviousChange p f (C s * X ^ n)) ∧\n        (∀ s ∈ S, ∃ f ∈ Cv, IsObviousChange p f (C s * X ^ n))",
+  "solution": {
+    "problem_id": "mo-112458",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253106",
+    "points": 50,
+    "contributors": null,
+    "created_at": "2026-12-11T13:22:37.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:27:05Z"
+}

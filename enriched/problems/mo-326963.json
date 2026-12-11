@@ -1,0 +1,36 @@
+{
+  "id": "mo-326963",
+  "title": "When is a locally bounded complex of sheaves globally bounded",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/326963",
+  "module": "OMAStatements.S_mo_326963",
+  "file": "statements/mo-326963.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-326963.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X,Y$ be projective varieties over $\\mathbb{C}$ with $Y$ smooth. Suppose $\\mathcal{F} \\in D(X \\times Y)$, the unbounded derived category of coherent sheaves on $X \\times Y$. Suppose further that for any closed point $x \\in X$ I write $i_{x}:Y \\to X \\times Y$ for the inclusion along $x$ and that $ \\mathcal{F}_{x}=Li_{x}^{*}\\mathcal{F} \\in D^{b}(Y)$, then I'm pretty sure that $\\mathcal{F}$ is not bounded in general. For example pick $\\mathbb{Z}$ points in $X$ and label them $x_{i}$ and a point $y \\in Y$ then let $\\mathcal{F}^{i}=\\mathcal{O}_{(x_{i},y)}$.\n\nSuppose however that $\\mathcal{F}_{x}$ is bounded independently of $x$. That is $H^i(\\mathcal{F}_{x})=0$ for all $i \\notin [m,n]$ for some $m,n$ and all $x$. Is it then true that $\\mathcal{F}\\in D^{b}(X \\times Y)$? It is clear when $X$ is also smooth however I cannot make any headway in the general case.\n\nSince $Y$ is smooth we can consider this as a specific case of the more general question: Suppose $W$ is a projective variety with $\\mathcal{F} \\in D(W)$ such that for all $j_{w}:{w} \\to W$ we have $\\mathcal{F}_{w}=Lj_{w}^{*}\\mathcal{F}$ bounded independently of $w$ then is $\\mathcal{F}$ also bounded.",
+  "lean": "theorem main :\n    ∀ {X Y : Scheme.{0}} (pX : X ⟶ ComplexSpec) (pY : Y ⟶ ComplexSpec),\n    IsProjectiveVariety pX → IsProjectiveVariety pY → Smooth pY →\n    ∀ (F : CochainComplex (pullback pX pY).Modules ℤ),\n    (∀ j : ℤ, (F.X j).IsFinitePresentation) →\n    (∃ m n : ℤ, ∀ (x : ComplexSpec ⟶ X) (hx : x ≫ pX = 𝟙 ComplexSpec),\n      DerivedRestrictionInRange (fiberInclusion pY hx) F m n) →\n    ∃ a b : ℤ, ∀ j : ℤ, j < a ∨ b < j → IsZero (F.homology j)",
+  "solution": {
+    "problem_id": "mo-326963",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253102",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T13:22:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:27:55Z"
+}

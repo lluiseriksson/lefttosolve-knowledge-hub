@@ -1,0 +1,37 @@
+{
+  "id": "mo-320149",
+  "title": "Are there enough curves (to connect 'points' of f.g. algebras)?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/320149",
+  "module": "OMAStatements.S_mo_320149",
+  "file": "statements/mo-320149.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-320149.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "(Intuition: any two points in a connected space may be connected by a path. I would like to know if something like this holds in certain category of `connected algebraic spaces'. I formulate the precise question in terms of commutative algebra.)\n\nLet ${\\cal A}$ be the category of finitely generated (associative unital) commutative ${\\mathbb{C}}$-algebras with exactly two idempotents.\n\nLet ${f, g : A \\rightarrow \\mathbb{C}}$ be two maps in ${\\cal A}$.\n\nDoes it exist a map ${c : A \\rightarrow C}$ (always in ${\\cal A}$) with $C$ a curve such that both $f$ and $g$ factor through $c$? (I.e. such that there are maps ${f', g' : C \\rightarrow \\mathbb{C}}$ such that ${f' c = f}$ and ${g' c = g}$.) \n\nHere by \"curve\" I mean a connected finitely generated $\\mathbb{C}$-algebra of Krull dimension 1.",
+  "lean": "theorem main :\n    ∀ (A : Type u) [CommRing A] [Algebra ℂ A],\n      (Algebra.FiniteType ℂ A → HasExactlyTwoIdempotents A →\n        ∀ (f g : A →ₐ[ℂ] ℂ),\n          ∃ (C : Type u) (_ : CommRing C) (_ : Algebra ℂ C),\n            Algebra.FiniteType ℂ C ∧ HasExactlyTwoIdempotents C ∧ ringKrullDim C = 1 ∧\n              ∃ (c : A →ₐ[ℂ] C) (f' g' : C →ₐ[ℂ] ℂ),\n                f'.comp c = f ∧ g'.comp c = g)",
+  "solution": {
+    "problem_id": "mo-320149",
+    "handle": "mrcoven94",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245214",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T19:21:04.551303+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:27:38Z"
+}

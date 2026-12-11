@@ -1,0 +1,36 @@
+{
+  "id": "mo-149912",
+  "title": "Monodromy along strata of a pushforward",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/149912",
+  "module": "OMAStatements.S_mo_149912",
+  "file": "statements/mo-149912.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-149912.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Work with complex varieties and constructible sheaves on the complex analytic site. All functors will be tacitly derived.\n\nLet $X$ be a variety acted upon by a connected linear algebraic group. Let $X = \\bigsqcup X_i$ be the orbit decomposition (assumed to be finite). Let $f_i\\colon X_i \\hookrightarrow X$ be the inclusion. If you wish, assume each $f_i$ is affine.\n\nLet $\\underline{\\mathbb{C}}$ denote the constant (rank $1$) sheaf. Consider the cohomology sheaves $H^k(f_j^*f_{i*}\\underline{\\mathbb{C}})$. These are certainly semi simple local systems on $X_j$ (by equivariance). Without imposing any further conditions, is there any reason these will be the trivial local system (of some rank)? In particular, I don't want to impose any conditions on the isotropy groups of points.\n\nGeneralizing, one could replace $\\underline{\\mathbb{C}}$ by an arbitrary equivariant local system and ask for constraints on the monodromy of the analogous restriction. Apart from the fact that one gets equivariant local systems this way, are there any other constraints?",
+  "lean": "theorem main :\n    ∀ (G X : Over ComplexBase) [GrpObj G] [ModObj G X]\n    (hG : ComplexVariety G) (hAffine : IsAffine G.left) (hConnected : ConnectedSpace G.left)\n    (hX : ComplexVariety X)\n    (hFinite : Set.Finite (Set.range (MulAction.orbit (ComplexPoint G) :\n          ComplexPoint X → Set (ComplexPoint X)))) (x y : ComplexPoint X) (k : ℤ),\n    ∃ r : ℕ, Nonempty\n      (cohomologyRestriction\n        (orbitInclusion (MulAction.orbit (ComplexPoint G) x))\n        (orbitInclusion (MulAction.orbit (ComplexPoint G) y)) k ≅\n        constantSheaf (TopCat.of (MulAction.orbit (ComplexPoint G) y))\n          (ModuleCat.of ℂ (Fin r → ℂ)))",
+  "solution": {
+    "problem_id": "mo-149912",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245130",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T19:13:10.972041+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:27:53Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-182420",
+  "title": "The space of Fredholm operators as a classifying space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/182420",
+  "module": "OMAStatements.S_mo_182420",
+  "file": "statements/mo-182420.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-182420.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it true that the space of Fredholm operators on a separable Hilbert space is the classifying space for K-theory in the category of paracompact spaces?\n\nEveryone quotes the theorem of Atiyah-Janich in Atiyah's book - for example in the discussion Homotopy groups of Fredholm operators.\n\nHowever, this theorem that $[X,\\mathcal{F}] = K(X)$ is stated for compact spaces $X.$ Does the same hold for paracompact $X?$ Any $X?$",
+  "lean": "theorem main :\n    ∃ P : BundlePair Fredholm,\n      ∀ (X : Type u) [TopologicalSpace X] [T2Space X] [ParacompactSpace X],\n        ∃ e : HomotopyClasses X Fredholm ≃ KGroup X,\n          ∀ (f : C(X, Fredholm)) (k : KGroup X),\n            e (Quot.mk ContinuousMap.Homotopic f) = k ↔ IsPullbackClass f P k",
+  "solution": {
+    "problem_id": "mo-182420",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245174",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T19:13:12.661658+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:27:49Z"
+}

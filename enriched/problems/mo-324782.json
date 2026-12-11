@@ -1,0 +1,36 @@
+{
+  "id": "mo-324782",
+  "title": "Deformation of the Hochschild-Kostant-Rosenberg isomorphism for universal enveloping algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/324782",
+  "module": "OMAStatements.S_mo_324782",
+  "file": "statements/mo-324782.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-324782.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathfrak{g}$ be a Lie algebra over a char. $0$ field and let $\\iota: U\\mathfrak{g}\\rightarrow S\\mathfrak{g}$ be the Poincaré-Birkhoff-Witt (PBW) isomorphism, inverse to that natural map from the symmetric algebra.\n\nLet $C^\\mathrm{Hoch}_{*} (U\\mathfrak{g})$ be the graded vector space underlying the standard complex computing Hochschild homology of $U\\mathfrak{g}$, ie forget the differential for now. Composition of $\\iota$ with the Hochschild-Kostant-Rosenberg (HKR) morphism induces a map of graded vector spaces, $C^\\mathrm{Hoch}_{*} (U\\mathfrak{g})\\rightarrow \\Omega^{*} (S\\mathfrak{g})$. This respects the natural filtrations on both sides. \n\nWhat I'd like to know is whether there's a nice differential on the right hand side, such that our map intertwines the Hochschild differential on the LHS with this new differential. The leading order term (wrt the filtration) for this differential should be the lie derivative wrt the Poisson-Kirillov bracket on $S(\\mathfrak{g})$.",
+  "lean": "theorem main :\n    ∀ sym : S ≃ₗ[ℚ] U, Symmetrizes sym →\n      ¬ ∃ d : TwoForms →ₗ[ℚ] OneForms, ∀ a b c : U,\n        d (hkrTwo sym a b c) =\n          hkrOne sym (a * b) c - hkrOne sym a (b * c) + hkrOne sym (c * a) b",
+  "solution": {
+    "problem_id": "mo-324782",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245293",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T19:29:34.308094+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:27:33Z"
+}

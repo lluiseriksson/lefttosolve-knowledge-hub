@@ -1,0 +1,36 @@
+{
+  "id": "mo-220711",
+  "title": "Is the Gysin pullback of an effective cycle effective?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/220711",
+  "module": "OMAStatements.S_mo_220711",
+  "file": "statements/mo-220711.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-220711.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $E$ is a rank $r$ vector bundle over a projective variety $X$, denote the zero section by $i\\colon X\\to E$. Given an effective cycle $a\\in A_{k+r}(E)$, the Gysin pullback gives us a class $i^![a]\\in A_k(E)$. Can this class always be represented by an effective cycle on $X$?",
+  "lean": "theorem main : ∀ {K : Type u} [Field K] {X E : Scheme.{u}},\n    ∀ (q : X ⟶ Spec (CommRingCat.of K)) (p : E ⟶ X),\n    IsIntegral X → IsProjectiveOver q →\n    ∀ k r : ℕ, IsVectorBundle p r →\n    ∀ a : E →₀ ℤ, IsCycleOfDim (k + r) a → (∀ y, 0 ≤ a y) →\n    ∃ (b : X →₀ ℤ) (c : E →₀ ℤ),\n      IsCycleOfDim k b ∧ (∀ x, 0 ≤ b x) ∧ IsFlatPullback p b c ∧\n        a - c ∈ AddSubgroup.closure (PrincipalCycles E (k + r))",
+  "solution": {
+    "problem_id": "mo-220711",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245345",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T19:40:06.710498+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:27:19Z"
+}

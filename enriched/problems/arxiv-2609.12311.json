@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2609.12311",
+  "title": "Quantum Invariants indexed by Fibered Faces of the Thurston Polytope",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2609.12311",
+  "module": "OMAStatements.S_arxiv_2609_12311",
+  "file": "statements/arxiv-2609.12311.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2609.12311.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that these monomials correspond precisely to the fibered faces of the Thurston norm ball and provide extensive computational evidence for this correspondence.\n\nWe study the Gukov--Manolescu quantum invariant for oriented links. While this invariant is a single series in the knot case, we find that links admit multiple such series, each one consistent with the Melvin--Morton--Rozansky expansion of the colored Jones polynomials. We prove that convergent inverted state sums yield a family of multivariable Gukov--Manolescu series, indexed by monomials of the Alexander polynomial. We conjecture that these monomials correspond precisely to the fibered faces of the Thurston norm ball and provide extensive computational evidence for this correspondence. Further results concerning the leading term, the corresponding single-variable invariant, and the effect of partial Dehn surgery are also established.",
+  "lean": "theorem main : ∀ {E V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]\n    (R : Set V) (coord : V →ₗ[ℝ] (E → ℝ)) (coord_inj : Function.Injective coord)\n    (inverted : E → Bool)\n    (add_mem : ∀ {r s}, r ∈ R → s ∈ R → r + s ∈ R)\n    (smul_mem : ∀ {r : V} (t : ℝ), 0 ≤ t → r ∈ R → t • r ∈ R)\n    (signs : ∀ r ∈ R, ∀ e, if inverted e then coord r e ≤ 0 else 0 ≤ coord r e)\n    {W : Type*} [AddCommGroup W] [Module ℝ W]\n    (A : V →ₗ[ℝ] W) (totalDegree : W →ₗ[ℝ] ℝ)\n    (ground : V) (shift cutoff : ℝ)\n    (nice : Bornology.IsBounded {s : V | s - ground ∈ R ∧ totalDegree (A s) + shift ≤ cutoff})\n    (inhabitedCutoff : ∃ s : V, s - ground ∈ R ∧ totalDegree (A s) + shift ≤ cutoff),\n    ∀ v ∈ A '' R, -v ∈ A '' R → v = 0",
+  "solution": {
+    "problem_id": "arxiv-2609.12311",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245471",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T19:53:56.413448+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:27:13Z"
+}

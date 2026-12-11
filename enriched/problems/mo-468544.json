@@ -1,0 +1,36 @@
+{
+  "id": "mo-468544",
+  "title": "Can an ellipse roll down a tilted sine curve without jumping?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/468544",
+  "module": "OMAStatements.S_mo_468544",
+  "file": "statements/mo-468544.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-468544.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Background\n\nAssume that we have a solid ellipse with uniform density, and that it rolls along a curve.\n\nIn the following MO question, I asked along what curve an ellipse rolls down fastest. It was pointed out that one first needs to find any curve the ellipse rolls down from, without losing contact from the curve and jumping up and down. One can consider this as a variation of the classical Brachistochrone problem.\n\nNow, it turns out that there are various curves along which an ellipse can roll horizontally. These are described in this video by Morphocular. It turns out that, if one wants to describe the equation of the curve along which an ellipse with width $2a$ and height $2b$ rolls down horizontally with the center as its axle point, the $x$-coordinate of this parametric equation comes down to an elliptic integral (see the video at 5:04):\n\n$$x = \\int \\frac{b}{\\sqrt{1-\\epsilon^{2} \\cos^{2}(t)}} dt \\label{1}\\tag{1} $$\n\nThis is not an easy expression to deal with. However, there is a way out if one chooses the foci as the axle points, instead of the center of the ellipse. Assume that the ellipse has width $1$ and height $\\sqrt{2}$. In this case, we can describe the curve with a …",
+  "lean": "theorem main :\n    ∀ g θ : ℝ, 0 < g → 0 < Real.sin θ →\n      ¬ ∃ (x₀ E : ℝ) (u : ℝ → ℝ),\n        ∀ x > x₀, 0 ≤ u x ∧ DifferentiableAt ℝ u x ∧\n          u x / 2 * kineticFactor x + potential g θ x = E ∧\n          0 ≤ normalReaction g θ u x",
+  "solution": {
+    "problem_id": "mo-468544",
+    "handle": "Masquer",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/245228",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T19:21:03.929371+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T13:27:40Z"
+}
