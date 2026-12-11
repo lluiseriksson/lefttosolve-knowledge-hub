@@ -1,0 +1,36 @@
+{
+  "id": "mo-330000",
+  "title": "Finite Picard group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/330000",
+  "module": "OMAStatements.S_mo_330000",
+  "file": "statements/mo-330000.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-330000.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Does there exist a connected scheme, smooth, proper, and positive-dimensional over $\\mathbb{C}$ with finite Picard group? Note that Picard group has cardinality$>1$. Also note that this can not happen for projective schemes.",
+  "lean": "theorem main :\n    ∃ (X : Scheme) (f : X ⟶ Spec (CommRingCat.of ℂ)),\n      ConnectedSpace X ∧ Smooth f ∧ IsProper f ∧ 0 < topologicalKrullDim X ∧\n        Finite (Picard X) ∧ Nontrivial (Picard X)",
+  "solution": {
+    "problem_id": "mo-330000",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253799",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T16:20:09.32887+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:29:16Z"
+}

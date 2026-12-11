@@ -1,0 +1,37 @@
+{
+  "id": "mo-370264",
+  "title": "Torsion freeness of direct image of structure sheaf?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/370264",
+  "module": "OMAStatements.S_mo_370264",
+  "file": "statements/mo-370264.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-370264.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have the following question.\n\nLet $f:X\\rightarrow Y$ be a surjective projective morphism between smooth projective varieties.\nI learned that if $\\dim Y=1$, then $R^if_*\\mathcal O_X$ is torsion free $\\forall i\\geq0$.\nI think smoothness of $X,Y$ is important here, and I wonder what about the condition $dim Y=1$?\n\nQ1 Is it still true that $R^if_*\\mathcal O$ is torsion free $\\forall i\\geq0$ when $\\dim Y>1$? If false, what's a natural counter example? (To show how dimension of $Y$ matters).",
+  "lean": "theorem main :\n    ∀ (k : Type u) [Field k] (X Y : Scheme.{u})\n      (x : X ⟶ Spec (CommRingCat.of k)) (y : Y ⟶ Spec (CommRingCat.of k))\n      (f : X ⟶ Y),\n      f ≫ y = x →\n      IsIntegral X → IsIntegral Y →\n      Smooth x → Smooth y →\n      projectiveOver x (𝟙 _) → projectiveOver y (𝟙 _) →\n      Surjective f → projectiveOver f y →\n      1 < topologicalKrullDim Y →\n      ∃ I : InjectiveResolution (structureModule X),\n        ∀ i : ℕ, torsionFree (higherDirectImage f I i)",
+  "solution": {
+    "problem_id": "mo-370264",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253813",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T16:19:50.737289+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:29:19Z"
+}
