@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #121
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #122
 
-- **Updated (UTC):** `2026-12-11T15:29:51Z`
+- **Updated (UTC):** `2026-12-11T16:06:23Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,269,271` thms / `305,201` defs / `26,836,969` edges | `2026-12-11T13:45:20.761217+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,538` results across `1,897` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,540` results across `1,898` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-11` | `PALOMAR-2026-12-11-000045` | `high` | `grid-nogo-combinatorial-certificates-v2`, `chebyshev-block-sensitivity-bounds`, `free-lsi-circle-sharp-constant` | Caldwell–Cheng Mills' Constant Bound under RH and Effective Completely-Split Chebotar |
+| `2026-12-11` | `PALOMAR-2026-12-11-000044` | `high` | `all-cut-bosonic-ppt-balls-radical-law`, `cartier-laurent-residue-certificates-v2`, `commutator-euler-dyson-trichotomy` | Brocard-Ramanujan Rising-Factorial Theory: 2-Adic Laurent Trichotomy, Linear Non-Squa |
 | `2026-12-11` | `PALOMAR-2026-12-11-000043` | `high` | `iterated-sum-product-dimension-v2`, `levine-hat-c99-fourier-sdp`, `odd-approximate-hadamard-lfunc` | Explicit positive density for Collatz convergence at 1/2^2^2^116 |
 | `2026-12-11` | `PALOMAR-2026-12-11-000042` | `high` | `entropic-ricci-complete-graph-potts`, `extremal-polynomial-approximation-geometry`, `ym-d4-all-lengths-zero-straddling-osrp` | Ohba's Conjecture (Noel–Reed–Wu) and Shitov's Upper Bound for the Černý Conjecture |
 | `2026-12-11` | `PALOMAR-2026-12-11-000041` | `qualified` | `all-r-bollobas-nikiforov-mehler`, `c89c-ramsey-k6-bilinear-refinement`, `jsp-000455-induced-ramsey` | Upper bounds for multicolour Ramsey numbers |
@@ -30,8 +32,6 @@
 | `2026-12-11` | `PALOMAR-2026-12-11-000033` | `high` | `jsp-000656-list-chromatic-random`, `d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc`, `erdos36-minimum-overlap-038052` | What the expected site frequency spectrum reveals about selection: identifiability of |
 | `2026-12-11` | `PALOMAR-2026-12-11-000032` | `high` | `alon-tarsi-short-cycle-cover`, `cube-octahedron-exact-transference`, `dense-sidon-projective-barriers` | Unconditional Mills' Theorem and Existence of Mills' Constant |
 | `2026-12-11` | `PALOMAR-2026-12-11-000031` | `high` | `ym-entropic-ricci-cycles-exact-order`, `eulerian-bipartite-c4-packing`, `biased-graph-lorentzian-wall-chasm` | Edge-disjoint Hamilton cycles in near-bipartite graphs (Csaba–Kühn–Lo–Osthus–Treglown |
-| `2026-12-11` | `PALOMAR-2026-12-11-000030` | `high` | `erdos-911-size-ramsey-barriers`, `erdos-222-two-squares-gap-barriers`, `erdos-128-one-fortieth` | Erdos Problem 750: Independent Sets in Graphs of Infinite Chromatic Number |
-| `2026-12-11` | `PALOMAR-2026-12-11-000029` | `high` | `dwz-fourth-power-surplus-barriers`, `jacobi-beta-exact-log-sobolev`, `quantum-bohr-radius-purity-duality` | Power-law lower bounds for cylinders tangent to a sphere |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
@@ -58,8 +58,8 @@
 
 ## DeepMind `formal-papers` Recent Activity
 
+- `2026-12-10T18:08:27` (`6fbdced1be`): ci(pages): add 6h schedule and SHA-256 skip guard
 - `2026-12-10T13:55:40` (`7308d778fb`): ci(pages): trigger GitHub Pages deployment
 - `2026-12-10T09:32:21` (`7537be1fb5`): Internal change.
 - `2026-12-09T21:24:33` (`86a41d1afd`): Internal change.
 - `2026-12-09T21:04:58` (`4573418837`): ci(pages): drop invalid deploy-pages timeout above 600s cap
-- `2026-12-09T19:22:33` (`b7acf701b4`): docs: add Citing section to README.md and CITATION.cff

@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T15:29:51Z",
-  "cycle": 121,
+  "updated_utc": "2026-12-11T16:06:23Z",
+  "cycle": 122,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,96 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2538,
-        "projects": 1897
+        "results": 2540,
+        "projects": 1898
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000045",
+          "title": "Caldwell–Cheng Mills' Constant Bound under RH and Effective Completely-Split Chebotarev under ERH",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "ChironTheCentaur/formal-conjectures-proofs",
+          "trust": "high",
+          "published_at": "2026-12-11T15:49:25Z",
+          "abstract": "Complete, sorry-free Lean 4.35.0 / Mathlib formalization of five RH/ERH-conditional analytic number theory theorems with zero unproved seams: (1) `Mills.lower_bound_of_RH` (Caldwell–Cheng 2005), matching the statement in `FormalConjectures/Wikipedia/Mills.lean` verbatim from Math",
+          "theorem_names": [
+            "Mills.lower_bound_of_RH",
+            "ChebotarevSplitERH.abs_splitTheta_sub_le",
+            "ChebotarevSplitERH.abs_splitPrimeCounting_sub_integral_le",
+            "ChebotarevSplitERH.abs_splitPrimeCounting_sub_primeCounting_div_le",
+            "ChebotarevSplitERH.exists_splitsCompletely_le"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "chebotarev",
+            "ideal",
+            "np",
+            "prime",
+            "riemann",
+            "ring",
+            "zeta"
+          ],
+          "matched_repos": [
+            "grid-nogo-combinatorial-certificates-v2",
+            "chebyshev-block-sensitivity-bounds",
+            "free-lsi-circle-sharp-constant",
+            "polynomial-decomposition-reconfig-certificates-v2",
+            "all-r-lorentz-kkt-hamming-turan",
+            "alternating-product-free-kernels"
+          ],
+          "top_repo_score": 11,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000044",
+          "title": "Brocard-Ramanujan Rising-Factorial Theory: 2-Adic Laurent Trichotomy, Linear Non-Square Cutoff, ABC Barrier, Local Solubility, and Sieve Regimes",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "mathdiscoveries/brocard-ramanujan-factorial",
+          "trust": "high",
+          "published_at": "2026-12-11T15:24:49Z",
+          "abstract": "For the Brocard (1876) and Ramanujan (1913) equation n! + 1 = m^2, rising-factorial curves F_k(x) = prod_{j=1}^k (x+j) + 1 = y^2, and shifted factorials n! + A = m^2, this pure-kernel Lean 4 + Mathlib formalization proves 63 compared theorems across all eight analytical results w",
+          "theorem_names": [
+            "BrocardFactorial.brown_four",
+            "BrocardFactorial.brown_five",
+            "BrocardFactorial.brown_seven",
+            "BrocardFactorial.brown_six_at_one",
+            "BrocardFactorial.brown_six_at_neg_eight",
+            "BrocardFactorial.euler_k4_identity"
+          ],
+          "domains": [
+            "analytic_number_theory_arithmetic",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "abc",
+            "euler",
+            "polynomial",
+            "prime",
+            "ramanujan",
+            "ring",
+            "sieve"
+          ],
+          "matched_repos": [
+            "all-cut-bosonic-ppt-balls-radical-law",
+            "cartier-laurent-residue-certificates-v2",
+            "commutator-euler-dyson-trichotomy",
+            "quantum-grassmannian-universal-k-convergence-and-crossover",
+            "condorcet-padic-laurent-xu-v2",
+            "one-amos-three-sites-v2"
+          ],
+          "top_repo_score": 18,
+          "priority_score": 110
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000043",
@@ -1466,82 +1552,6 @@
           ],
           "top_repo_score": 11,
           "priority_score": 110
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000007",
-          "title": "The Lindelöf hypothesis for Dirichlet L-functions from GRH",
-          "arxiv_cats": [
-            "math.NT",
-            "math.CV"
-          ],
-          "repository": "markprizmic1-source/lindelof-grh-lean",
-          "trust": "high",
-          "published_at": "2026-12-11T02:31:29Z",
-          "abstract": "A Lean 4 proof that the generalized Riemann hypothesis for Dirichlet L-functions, in the form DirichletLNonvanishingRightOfHalf of leanprover-community/riemann-hypothesis (no L(s, χ) vanishes for Re s > 1/2 except at the pole of the trivial character at s = 1), implies the Lindel",
-          "theorem_names": [
-            "Lindelof.lindeloef_hypothesis_dirichletL_of_GRH",
-            "Lindelof.lindeloef_hypothesis_of_GRH"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic",
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "dirichlet",
-            "hadamard",
-            "l-function",
-            "littlewood",
-            "np",
-            "riemann"
-          ],
-          "matched_repos": [
-            "odd-approximate-hadamard-lfunc",
-            "plucker-grassmannian-exterior-square-two-qubit-magic",
-            "all-cut-bosonic-ppt-balls-radical-law",
-            "all-r-bollobas-nikiforov-mehler",
-            "all-r-lorentz-kkt-hamming-turan",
-            "direct-sum-spectral-fanout-memory-v2"
-          ],
-          "top_repo_score": 8,
-          "priority_score": 104
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000006",
-          "title": "The Lindelöf hypothesis from the Riemann hypothesis",
-          "arxiv_cats": [
-            "math.NT",
-            "math.CV"
-          ],
-          "repository": "markprizmic1-source/lindelof-rh-lean",
-          "trust": "high",
-          "published_at": "2026-12-11T02:09:44Z",
-          "abstract": "A Lean 4 proof that the Riemann hypothesis (Mathlib's RiemannHypothesis) implies the Lindelöf hypothesis: for every real ε > 0 there is C with |ζ(1/2 + it)| ≤ C (1 + |t|)^ε for all real t. The proof follows Littlewood (1912) as presented in Titchmarsh §14.2. A crude bound |ζ(s)| ",
-          "theorem_names": [
-            "Lindelof.lindeloef_hypothesis_of_riemannHypothesis"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic",
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "hadamard",
-            "littlewood",
-            "riemann",
-            "zeta"
-          ],
-          "matched_repos": [
-            "hadamard-kronecker-rayleigh-equiangular-lines",
-            "schur-weyl-mixed-symmetry-riemann-ppt-balls",
-            "littlewood-l1-sharp-constant",
-            "fluctuation-operator-modulus-v2",
-            "free-lsi-circle-sharp-constant",
-            "jacobi-beta-exact-log-sobolev"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
         }
       ]
     },
@@ -3785,6 +3795,11 @@
       "formal_papers_has_yaml": true,
       "formal_papers_commits": [
         {
+          "sha": "6fbdced1be",
+          "date": "2026-12-10T18:08:27",
+          "message": "ci(pages): add 6h schedule and SHA-256 skip guard"
+        },
+        {
           "sha": "7308d778fb",
           "date": "2026-12-10T13:55:40",
           "message": "ci(pages): trigger GitHub Pages deployment"
@@ -3818,11 +3833,6 @@
           "sha": "bf097988e0",
           "date": "2026-12-09T15:37:06",
           "message": "scripts: add period_ci.py helper and unit tests for period repository CI"
-        },
-        {
-          "sha": "2f7ec71040",
-          "date": "2026-12-09T14:43:22",
-          "message": "Fix verified citations in active PaperLib JSONL"
         }
       ],
       "formal_conjectures_commits": [
