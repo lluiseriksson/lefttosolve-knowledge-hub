@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #128
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #129
 
-- **Updated (UTC):** `2026-12-11T19:43:31Z`
+- **Updated (UTC):** `2026-12-11T20:19:10Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -8,8 +8,8 @@
 | Platform | Scale | Snapshot / Freshness | Role for MSI / `pc-main` / `lenovo-ym` |
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
-| **Prove2Me / Formalpedia** | `1,270,867` thms / `305,357` defs / `26,842,967` edges | `2026-12-11T16:45:20.612686+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,551` results across `1,906` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Prove2Me / Formalpedia** | `1,275,242` thms / `306,690` defs / `27,175,507` edges | `2026-12-11T19:45:20.906020+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
+| **Palomar Registry** | `2,553` results across `1,908` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-11` | `PALOMAR-2026-12-11-000058` | `high` | `beyond-gaussian-clustering-recovery-v2`, `entropic-ricci-johnson-triangle-square`, `eulerian-bipartite-c4-packing` | Keyed cells force the stackings: ice and the close-packed metals |
+| `2026-12-11` | `PALOMAR-2026-12-11-000057` | `high` | `all-r-bollobas-nikiforov-mehler`, `algebraic-entropy-gauge-cmi-v2`, `all-cut-bosonic-ppt-balls-radical-law` | Off-half Gaussian capacity of a conserved thermal register |
 | `2026-12-11` | `PALOMAR-2026-12-11-000056` | `high` | `odd-approximate-hadamard-lfunc`, `schur-weyl-mixed-symmetry-riemann-ppt-balls`, `special-function-complete-monotonicity-geometry` | Ball–Rivoal Theorem: Infinitely Many Odd Values of the Riemann Zeta Function Are Irra |
 | `2026-12-11` | `PALOMAR-2026-12-11-000055` | `high` | `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `plucker-grassmannian-exterior-square-two-qubit-magic`, `quantum-max-d-cut-breaking-two-thirds` | Separator search for two separable factors under a balanced-refinement hypothesis |
 | `2026-12-11` | `PALOMAR-2026-12-11-000054` | `high` | `erdos-107-happy-ending-chirotope-barriers`, `erdos-lovasz-tihany-4-4-alpha-3-lean4`, `erdos-101-four-collinear-barriers` | Asymptotics of Powerful Numbers: Erdős–Szekeres, Bateman–Grosswald, and RH Error Impr |
@@ -30,8 +32,6 @@
 | `2026-12-11` | `PALOMAR-2026-12-11-000046` | `high` | `one-amos-three-sites-v2`, `affine-subspace-quotient-l1-proj-jbs-c56`, `finite-field-affine-stats-f3-exactness-c59` | Uniform Exterior-Quotient Instanton Symbols for Three Classical Compact Symmetric-Spa |
 | `2026-12-11` | `PALOMAR-2026-12-11-000045` | `high` | `grid-nogo-combinatorial-certificates-v2`, `chebyshev-block-sensitivity-bounds`, `free-lsi-circle-sharp-constant` | Caldwell–Cheng Mills' Constant Bound under RH and Effective Completely-Split Chebotar |
 | `2026-12-11` | `PALOMAR-2026-12-11-000044` | `high` | `all-cut-bosonic-ppt-balls-radical-law`, `cartier-laurent-residue-certificates-v2`, `commutator-euler-dyson-trichotomy` | Brocard-Ramanujan Rising-Factorial Theory: 2-Adic Laurent Trichotomy, Linear Non-Squa |
-| `2026-12-11` | `PALOMAR-2026-12-11-000043` | `high` | `iterated-sum-product-dimension-v2`, `levine-hat-c99-fourier-sdp`, `odd-approximate-hadamard-lfunc` | Explicit positive density for Collatz convergence at 1/2^2^2^116 |
-| `2026-12-11` | `PALOMAR-2026-12-11-000042` | `high` | `entropic-ricci-complete-graph-potts`, `extremal-polynomial-approximation-geometry`, `ym-d4-all-lengths-zero-straddling-osrp` | Ohba's Conjecture (Noel–Reed–Wu) and Shitov's Upper Bound for the Černý Conjecture |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
@@ -41,7 +41,7 @@
 | `777aaa6` | `Open` | `mme_dwz_fourth_value_surplus_witness` | `dwz-fourth-power-surplus-barriers`, `recht-re-degree-6-7-upper-refutation`, `lean-transfer-matrix` | DWZ fourth-power surplus certificate witness |
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.norm_pairedFou` | `qft-second-order-euler-parity-k4-prime5-nonppt-6d`, `dwz-fourth-power-surplus-barriers`, `sharp-costs-semigroups-forgotten-order-v2` | Prime-power decay of the paired first-order model |
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.SmoothSieveCut` | `komlos-weighted-epigraph-lift`, `erdos791-fourier-bochner-hbases`, `nonabelian-fourier-coxeter-ricci` | Integrability of the derivative-weighted Fourier transform |
-| `0df444a` | `Proved` | `GlobalTheory.InvTransposeIso.det_fwd` | `schur-weyl-mixed-symmetry-riemann-ppt-balls`, `boson-fermion-racah-partial-transpose-duality` | Inv Transpose Iso: det fwd |
+| `0df444a` | `Proved` | `GlobalTheory.GLq.GenericConstituent.wh_hcL` | `schur-weyl-mixed-symmetry-riemann-ppt-balls` | Generic Constituent: wh hc L prod |
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.tendsto_integr` | `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `erdos791-fourier-bochner-hbases`, `nonabelian-fourier-coxeter-ricci` | An integrable function has vanishing mass outside growing Fourier boxe |
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.summable_norm_` | `erdos791-fourier-bochner-hbases`, `jsp-000661-local-independence`, `nonabelian-fourier-coxeter-ricci` | Absolute summability of paired Fourier prime-local errors |
 | `c5ea003` | `Proved` | `Wikipedia.SzemeredisTheorem.sum_bernoulliA` | `autoconvolution-c1a-moment-duality`, `iterated-sum-product-dimension-v2`, `planar-polar-transference` | The Bernoulli moment of selected coordinates |

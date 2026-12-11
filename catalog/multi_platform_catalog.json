@@ -1,21 +1,21 @@
 {
-  "updated_utc": "2026-12-11T19:43:31Z",
-  "cycle": 128,
+  "updated_utc": "2026-12-11T20:19:10Z",
+  "cycle": 129,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
-      "generated_at": "2026-12-11T16:45:20.612686+00:00",
-      "total_theorems": 1270867,
-      "total_definitions": 305357,
-      "total_edges": 26842967,
+      "generated_at": "2026-12-11T19:45:20.906020+00:00",
+      "total_theorems": 1275242,
+      "total_definitions": 306690,
+      "total_edges": 27175507,
       "environments": [
         {
           "dir": "0df444a",
           "toolchain": "leanprover/lean4:v4.33.1",
-          "theorems": 1233911,
-          "definitions": 298425,
-          "solutions": 1261143,
-          "edges": 26665636
+          "theorems": 1238286,
+          "definitions": 299758,
+          "solutions": 1264447,
+          "edges": 26998176
         },
         {
           "dir": "c5ea003",
@@ -43,10 +43,75 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2551,
-        "projects": 1906
+        "results": 2553,
+        "projects": 1908
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000058",
+          "title": "Keyed cells force the stackings: ice and the close-packed metals",
+          "arxiv_cats": [
+            "math.MG",
+            "cond-mat.mtrl-sci"
+          ],
+          "repository": "DICTOR-Master/dicto-keyed-stackings-lean",
+          "trust": "high",
+          "published_at": "2026-12-11T20:00:53Z",
+          "abstract": "The keyed cells of DICTO's papers #133 (rhombic and trapezo-rhombic dodecahedra, close-packed metals) and #131 (four oxygen cells, ice) are given by exact coordinates and marks. Proved in Lean: a motion of space carries one face onto another corner for corner exactly when it equa",
+          "theorem_names": [
+            "KeyedStackings.cells_corners_on_faces",
+            "KeyedStackings.metal_census",
+            "KeyedStackings.metal_counts_rd_rd",
+            "KeyedStackings.metal_counts_rd_trd",
+            "KeyedStackings.metal_counts_trd_rd",
+            "KeyedStackings.metal_counts_trd_trd"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "beyond-gaussian-clustering-recovery-v2",
+            "entropic-ricci-johnson-triangle-square",
+            "eulerian-bipartite-c4-packing",
+            "exact-projective-incidence-triangle-centers-conic-geometry",
+            "lovasz-theta-triangle-free-thresholds",
+            "one-amos-three-sites-v2"
+          ],
+          "top_repo_score": 5,
+          "priority_score": 50
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000057",
+          "title": "Off-half Gaussian capacity of a conserved thermal register",
+          "arxiv_cats": [
+            "math.IT",
+            "math.PR"
+          ],
+          "repository": "VanGogh7777/c200-lean",
+          "trust": "high",
+          "published_at": "2026-12-11T19:38:13Z",
+          "abstract": "On the original dyadic-address register with independent integer Gaussian rotors, the full-charge capacity is positive at every positive temperature away from half-integer offsets. The base-2 entropy of the full charge has a strict linear deficit at all sufficiently large registe",
+          "theorem_names": [
+            "C200.RegistrySurface.native_off_half_capacity_and_deficit"
+          ],
+          "domains": [
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "entropy"
+          ],
+          "matched_repos": [
+            "all-r-bollobas-nikiforov-mehler",
+            "algebraic-entropy-gauge-cmi-v2",
+            "all-cut-bosonic-ppt-balls-radical-law",
+            "all-r-lorentz-kkt-hamming-turan",
+            "gaussian-elliptic-wick-spectral-turan",
+            "parity-entropy-code-tensorization-v3"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 74
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000056",
@@ -1453,86 +1518,6 @@
           ],
           "top_repo_score": 16,
           "priority_score": 125
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000018",
-          "title": "Uniform Chow-Chart Cutout Degree Bound for Symmetric Powers of Projective Varieties",
-          "arxiv_cats": [
-            "math.AG",
-            "math.NT"
-          ],
-          "repository": "david44hello/paper_isolated-points-curves-uniform-effective",
-          "trust": "high",
-          "published_at": "2026-12-11T06:33:11Z",
-          "abstract": "A Lean 4.35.0 formalization of the uniform Chow-chart cutout degree bound (Lemma 2.2, Part 2(b)) and supporting algebraic, spectral, and combinatorial companion engines from \"Rank-Free Uniform Boundedness and Explicit Effective Heights in Every Degree: Isolated Points on Curves, ",
-          "theorem_names": [
-            "IsolatedPoints085Registry.lem_2_2_chart_cutout_weight"
-          ],
-          "domains": [
-            "yang_mills_lattice_qft",
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic",
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "galois",
-            "hall",
-            "np",
-            "poincare",
-            "polynomial",
-            "spectral"
-          ],
-          "matched_repos": [
-            "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
-            "all-cut-bosonic-ppt-balls-radical-law",
-            "linear-arboricity-forest-barriers",
-            "direct-sum-spectral-fanout-memory-v2",
-            "exact-projective-incidence-triangle-centers-conic-geometry",
-            "grid-nogo-combinatorial-certificates-v2"
-          ],
-          "top_repo_score": 18,
-          "priority_score": 140
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000017",
-          "title": "The hexagonal lattice minimises the theta and Epstein zeta functions; y⁶|Δ| is largest at ρ",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "rmorleysmith/morley-smith-formal",
-          "trust": "high",
-          "published_at": "2026-12-11T06:10:42Z",
-          "abstract": "For τ in the upper half-plane and Q_τ(c, d) = |cτ + d|²/Im τ, the norm form of the covolume-one lattice (Im τ)^{−1/2}(ℤτ + ℤ): (1) for every t > 0 the theta function Θ_τ(t) = ∑ exp(−πt Q_τ(c, d)) over (c, d) ∈ ℤ² converges and is smallest at the hexagonal point ρ = −1/2 + i√3/2 (",
-          "theorem_names": [
-            "HexagonalMinimum.summable_theta",
-            "HexagonalMinimum.theta_minimal",
-            "HexagonalMinimum.summable_epstein",
-            "HexagonalMinimum.epstein_minimal",
-            "HexagonalMinimum.discriminant_max"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "graph",
-            "kronecker",
-            "zeta"
-          ],
-          "matched_repos": [
-            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
-            "nonlocal-bochner-davies-d4-minimal-healing",
-            "ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4",
-            "ym-d4-zero-margin-osrp-m34-8p8x-direct-1p22e5-su17dk-bbg0605-L10-mc",
-            "alon-tarsi-short-cycle-cover",
-            "compact-group-fibration-lsi-ym"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 110
         }
       ]
     },
