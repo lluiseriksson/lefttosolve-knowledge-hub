@@ -1,0 +1,36 @@
+{
+  "id": "mo-289408",
+  "title": "Norming subspaces of duals of quotient spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/289408",
+  "module": "OMAStatements.S_mo_289408",
+  "file": "statements/mo-289408.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-289408.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Davis, William J., and William B. Johnson. \"Basic sequences and norming subspaces in non-quasi-reflexive Banach spaces.\" Israel Journal of Mathematics 14.4 (1973): 353-367., the authors discuss the following problem \n\n\"If $M$ is a norming subspace of $X^*$ and $Y$ is an $M$-closed subspace of $X$, then is $M \\cap Y^\\perp$ a norming subspace of $(X/Y)^*$ (where $Y^\\perp$ is identified with $(X/Y)^*$ in the canonical way)?\"\n\nIn the paper, the authors conclude that if $X$ is not quasi-reflexive, then there exists a norming subspace $M$ such that the conclusion fails. \n\nWhat I am interested in is whether the result can be salvaged in some way by adding some reasonable conditions on $M$, and I would like to know if there is anything in the literature that has addressed this. The papers citing this paper do not discuss this particular question any further.\n\nThank you for your time.",
+  "lean": "theorem main : ∀ {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]\n    (Y : Submodule ℝ X) [IsClosed (Y : Set X)] (n : ℕ)\n    (T : StrongDual ℝ X →L[ℝ] (Fin n → ℝ)),\n    (∀ z : X ⧸ Y, (∀ f : StrongDual ℝ (X ⧸ Y), T (f.comp Y.mkQL) = 0 → f z = 0) →\n      z = 0) →\n    ∃ C : ℝ, 0 < C ∧ ∀ z : X ⧸ Y, ∃ f : StrongDual ℝ (X ⧸ Y),\n      T (f.comp Y.mkQL) = 0 ∧ ‖f‖ ≤ 1 ∧ ‖z‖ ≤ C * ‖f z‖",
+  "solution": {
+    "problem_id": "mo-289408",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247003",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T22:42:37.130276+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:28:30Z"
+}

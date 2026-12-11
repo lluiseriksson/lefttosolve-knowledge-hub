@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-11T12:17:39Z` (Cycle #663).
+Updated `2026-12-11T12:29:24Z` (Cycle #664).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -67,7 +67,7 @@ Updated `2026-12-11T12:17:39Z` (Cycle #663).
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
-- **`Erdos1052.erdos_1052`**: `168` steps solved in last 24h (`4533` total solved steps)
+- **`Erdos1052.erdos_1052`**: `169` steps solved in last 24h (`4536` total solved steps)
 - **`Erdos107.erdos_107`**: `141` steps solved in last 24h (`624` total solved steps)
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `136` steps solved in last 24h (`226` total solved steps)
 - **`Erdos396.erdos_396`**: `66` steps solved in last 24h (`1115` total solved steps)
@@ -94,6 +94,6 @@ Updated `2026-12-11T12:17:39Z` (Cycle #663).
 - **`Erdos10.erdos_10.variants.gallagher`**: `5` steps solved in last 24h (`13` total solved steps)
 - **`oeis-a331784`**: `5` steps solved in last 24h (`7` total solved steps)
 - **`Erdos19.erdos_19`**: `5` steps solved in last 24h (`75` total solved steps)
-- **`WeierstrassCurve.Affine.Rat.weakBSD`**: `5` steps solved in last 24h (`207` total solved steps)
-- **`Erdos723.erdos_723.variants.leq_11`**: `5` steps solved in last 24h (`115` total solved steps)
 - **`wpc-yang-mills-existence-and-mass-gap`**: `5` steps solved in last 24h (`12` total solved steps)
+- **`LonelyRunnerConjecture.lonely_runner_conjecture`**: `4` steps solved in last 24h (`98` total solved steps)
+- **`oeis-a129817`**: `4` steps solved in last 24h (`4` total solved steps)

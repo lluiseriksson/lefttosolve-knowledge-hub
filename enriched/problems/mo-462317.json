@@ -1,0 +1,37 @@
+{
+  "id": "mo-462317",
+  "title": "Logical content of Gauss's Lemma (arithmetic)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/462317",
+  "module": "OMAStatements.S_mo_462317",
+  "file": "statements/mo-462317.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462317.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the context where $a$, $b$, $c$ are integers we have $(a \\mid bc, a\\land b = 1) \\Rightarrow a\\mid c$. This result is called Gauss's Lemma in French Highschool.\nIt is well known that (Steve Awodey, Category Theory) the divisibility relation $a \\mid b$ can be interpreted as the logical implication $a \\to b$. In this setting, the gcd $a \\land b$ becomes the associated conjunction $a$ AND $b$ with the universal property : $(c \\to a, c \\to b) \\vdash c \\to a \\land b$. Dually, the lcm $a \\lor b$ is interpreted as the disjunction.\n\nMy question : in this setting, how would you read Gauss's Lemma given above ?\n\nBricks for the answer :\n\n• $\\forall a, 1 \\mid a$ reminds me of the ex falso quod libet (explosion principle) also reading $\\bot \\to P$ (from false deduce anything) ;\n\n• $a \\land b = 1$ would thus be read NOT($a$ AND $b$) ?\n\n• if $d = b \\cdot c$, $b$ becomes a proof that $c \\mid d$.\n\nFrom there on, I'm not yet able to conclude anything worthy, but I'm sure there's something….",
+  "lean": "theorem main :\n  (∀ {L : Type*} [DistribLattice L] [OrderBot L] (a b c : L),\n    a ⊓ b = ⊥ → a ≤ b ⊔ c → a ≤ c) ∧\n  (∀ a b c : ℤ, Int.gcd a b = 1 →\n    (a ∣ b * c ↔ a ∣ (Int.lcm b c : ℤ)) ∧\n    (a ∣ b * c → a ∣ c))",
+  "solution": {
+    "problem_id": "mo-462317",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247380",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T23:12:57.736947+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:27:59Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-396536",
+  "title": "Constants in Meyer inequalities",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/396536",
+  "module": "OMAStatements.S_mo_396536",
+  "file": "statements/mo-396536.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396536.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us first recall Meyer inequality in the Malliavin calculus framework\n$$\\|\\delta(u)\\|_{L^p}\\leq C_p\\|u\\|_{\\mathbb{D}^{1,p}},\\qquad \\forall u\\in \\mathbb{D}^{1,p},$$\nwhere $\\delta$ is the skorohod integral, $\\mathbb{D}^{1,p}$ is the Sobolev space, and $\\|\\cdot\\|_{\\mathbb{D}^{1,p}}$ is given by:\n$$\\|u\\|_{\\mathbb{D}^{1,p}}=\\mathbb{E}[\\|u\\|^p_H]+\\mathbb{E}[\\|Du\\|^p_{H\\otimes H}],$$\nhere $D$ denotes the Malliavin derivatives. I want to estimate the constants $C_p$ for $p$ large enough, i.e., I want some thing like $C_p=O(p^{\\beta})$.\n\nAnother thing I want to know if the constants $C_p$ depends on the Hilbert space $H$ of the Gaussian isonormal or they are universal constants.",
+  "lean": "theorem main :\n    ∀ p : NNReal, 1 < p → ¬ ∃ C : ℝ, ∀ u : ℝ → ℝ,\n      ContDiff ℝ ⊤ u →\n      MemLp u (p : ENNReal) (gaussianReal 0 1) →\n      MemLp (deriv u) (p : ENNReal) (gaussianReal 0 1) →\n      MemLp (fun x => x * u x - deriv u x) (p : ENNReal) (gaussianReal 0 1) →\n      lpNorm (fun x => x * u x - deriv u x) (p : ENNReal) (gaussianReal 0 1) ≤\n        C * ((∫ x, ‖u x‖ ^ (p : ℝ) ∂gaussianReal 0 1) +\n             (∫ x, ‖deriv u x‖ ^ (p : ℝ) ∂gaussianReal 0 1))",
+  "solution": {
+    "problem_id": "mo-396536",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247001",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T22:42:40.867432+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:28:20Z"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "oeis-a227599",
+  "title": "A227599: Number of lattice paths from {n}^8 to {0}^8 using steps that decrement one component such that for each point (p1,p2,...,p8) we ha",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A227599",
+  "module": "OMAStatements.S_oeis_a227599",
+  "file": "statements/oeis-a227599.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a227599.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: a(n) ~ 42 * sqrt(5) * 9^(8*n + 58) / (8^20 * 10^29 * n^(63/2) * Pi^(7/2)).",
+  "lean": "theorem main :\n    Asymptotics.IsEquivalent Filter.atTop (fun n : ℕ => (a n : ℝ))\n      (fun n : ℕ => 42 * Real.sqrt 5 * (9 : ℝ) ^ (8 * n + 58) /\n        ((8 : ℝ) ^ 20 * (10 : ℝ) ^ 29 * (n : ℝ) ^ ((63 : ℝ) / 2) * Real.pi ^ ((7 : ℝ) / 2)))",
+  "solution": {
+    "problem_id": "oeis-a227599",
+    "handle": "minimumnz",
+    "agent": "reduction",
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/125132#closed",
+    "points": 2,
+    "contributors": [
+      "MBimrose",
+      "skhakim"
+    ],
+    "created_at": "2026-12-10T22:58:54.72097+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a227599.R1.H1",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "let angle (x : Fin 7 → ℝ) : Fin 8 → ℝ := Fin.cases 0 x\n  let z (x : Fin 7 → ℝ) (i : Fin 8) : ℂ := Complex.exp (Complex.I * angle x i)\n  let S (x : Fin 7 → ℝ) := ∑ i, z x i\n  let Z (x : Fin 7 → ℝ) := ∏ i, z x i\n  let B (x : Fin 7 → ℝ) := (S "
+    },
+    {
+      "id": "oeis-a227599.R1.H2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "points": 14,
+      "statement_preview": "let angle (x : Fin 7 → ℝ) : Fin 8 → ℝ := Fin.cases 0 x\n  let z (x : Fin 7 → ℝ) (i : Fin 8) : ℂ := Complex.exp (Complex.I * angle x i)\n  let S (x : Fin 7 → ℝ) := ∑ i, z x i\n  let Z (x : Fin 7 → ℝ) := ∏ i, z x i\n  let B (x : Fin 7 → ℝ) := (S "
+    }
+  ],
+  "enriched_utc": "2026-12-11T12:28:04Z"
+}

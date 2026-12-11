@@ -1,0 +1,36 @@
+{
+  "id": "mo-462309",
+  "title": "Čech cohomology refinement mapping",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/462309",
+  "module": "OMAStatements.S_mo_462309",
+  "file": "statements/mo-462309.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462309.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us consider the map $t_{AB}^*:H^1(A,F)\\to H^1(B,F)$ between the cohomology groups, induced by the refinement map $t_{AB}:J\\to I$, where $F$ is a sheaf of abelian groups on $X$, $A$ and $B$ are open coverings of $X$ with indices in $I$ and $J$. It is well known that this map is injective (see Forster, Lectures on Riemann Surfaces, Lemma 12.4).\n\nThe map $t_{AB}^*$ can be defined for cohomology groups $H^q$, $q>1$. Is this induced mapping still injective? Or is there a simple counterexample for $q=2$?",
+  "lean": "theorem main :\n    ∀ (X : TopCat.{0}) (F : X.Sheaf AddCommGrpCat.{0})\n      (I J : Type) (U : I → Opens X) (V : J → Opens X),\n      Cover U → Cover V →\n      ∀ (t : J → I) (h : ∀ j, V j ≤ U (t j))\n        (c : C2 F.presheaf U), Cocycle F.presheaf U c →\n        (∃ b, coboundary F.presheaf V b = refineCocycle F.presheaf t h c) →\n        ∃ b, coboundary F.presheaf U b = c",
+  "solution": {
+    "problem_id": "mo-462309",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246978",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T22:38:31.624256+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:28:35Z"
+}

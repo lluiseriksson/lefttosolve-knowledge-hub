@@ -1,0 +1,36 @@
+{
+  "id": "mo-284028",
+  "title": "Relative canonical sheaf and weighted blow up",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/284028",
+  "module": "OMAStatements.S_mo_284028",
+  "file": "statements/mo-284028.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-284028.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X=\\mathbb{C}^3$ and take the weighted blow up $f:Y\\to X$ where the weights $\\omega(x,y,z)=(1,1,2)$. Then by checking affine charts of $Y$, $K_Y=f^*K_X+(1+1+2-1)E$ where $E$ is the exceptional divisor of $f$ and $E\\cong \\mathbb{P}(1,1,2)$. Blow up the singular point of $Y$, we get $g: Z\\to Y$ and $K_Z\\sim g^*K_Y+\\frac{1}{2}E'$ since $Y$ is locally a cone over Veronese surface, which is explained well in this question:\n\nCone over the Veronese surface\n\nAlso $g^*E=\\tilde{E}+E'$, which can be computed by blowing up $\\mathbb{P}(1,1,1,2)$ and consider $E$ as a cone over a conic. The details can be found in:\n\nstrict transform under resolution of singularity along a singular $\\mathbb{Q}$-Cartier divisor\n\nThen I am confused. We can get $K_{Z/X}=K_Z-(g\\circ f)^*K_X=3\\tilde{E}+\\frac{7}{2}E'$ and this relative canonical divisor seems not Cartier, but only $\\mathbb{Q}$-Cartier. \n\n My question is : How can $K_{Z/X}$ be not Cartier when $Z, X$ are all smooth varieties and $h=g\\circ f$ is a birational morphism, isomorphic out of $0\\in X$?\n\nI have known $K_Y$ is not Cartier, but $2K_Y$ is Cartier. (Here is an answer: Example of a variety with $K_X$ $\\mathbb Q$-Cartier but not Cartier)\n $E$ …",
+  "lean": "theorem main :\n    (∃ m : M, ord m 0 = 0 ∧ ord m 1 = 0 ∧ ord m 3 = 2) ∧\n    (∀ m : M, ord m 0 = 0 → ord m 1 = 0 → ord m 3 = 2 →\n      (ord m 4 : ℚ) / 2 = 1 / 2) ∧\n    relativeK = ![0,0,0,3,2] ∧ Cartier relativeK",
+  "solution": {
+    "problem_id": "mo-284028",
+    "handle": "LeGenAI",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246997",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T22:42:39.236383+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:28:28Z"
+}

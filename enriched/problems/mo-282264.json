@@ -1,0 +1,36 @@
+{
+  "id": "mo-282264",
+  "title": "What does $L(A,\\mathbb{R})$ mean?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/282264",
+  "module": "OMAStatements.S_mo_282264",
+  "file": "statements/mo-282264.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-282264.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I many papers by Woodin, and on some answers here on MathOverflow (like the first answer of this question), I see the expression \"$L(A,\\mathbb{R})$\" being used, but I have never seen it defined. I first assumed it meant \"$L(A\\cup\\mathbb{R})$\" but on the answer I linked it is precised that $A\\subset\\mathbb{R}$ so clearly that's not it as it would be $L(\\mathbb{R})$ whatever $A$ is. A friend of mine suggested it might rather be $L(\\{A,\\mathbb{R}\\})$ which seems likely (as $A$ might just be not constructible from the reals) but I would like a confirmation by someone who knows.\n\nSo, what does it mean?",
+  "lean": "theorem main :\n    ∀ (inner : (ZFSet → Prop) → Prop),\n      (∀ M, inner M →\n        (∀ ⦃x y : ZFSet⦄, x ∈ y → M y → M x) ∧\n        (∀ ⦃x y : ZFSet⦄, M x → M y → M ({x, y} : ZFSet))) →\n      ∀ A : ZFSet,\n        (let R : ZFSet := powerset omega\n         (∀ M, (inner M ∧ M A ∧ M R) ↔ (inner M ∧ M ({A, R} : ZFSet))) ∧\n         (∀ L : ZFSet → Prop,\n           (inner L ∧ L A ∧ L R ∧\n             ∀ M, inner M → M A → M R → ∀ x, L x → M x) ↔\n           (inner L ∧ L ({A, R} : ZFSet) ∧\n             ∀ M, inner M → M ({A, R} : ZFSet) → ∀ x, L x → M x)) ∧\n         (A ⊆ R → ∀ M, (inner M ∧ M (A ∪ R)) ↔ (inner M ∧ M R)))",
+  "solution": {
+    "problem_id": "mo-282264",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247053",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T22:47:01.173889+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:28:12Z"
+}

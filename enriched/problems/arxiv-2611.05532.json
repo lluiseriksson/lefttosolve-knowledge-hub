@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2611.05532",
+  "title": "Shotgun Assembly of the Non-Uniform Labeled Lattice Model",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2611.05532",
+  "module": "OMAStatements.S_arxiv_2611_05532",
+  "file": "statements/arxiv-2611.05532.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2611.05532.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Then, we ask whether it is possible to reconstruct the coloring of the lattice given the coloring of each subgrid of length $k$.\n\nIn this paper, we study the graph shotgun assembly problem in the labeled lattice model, as introduced by Mossel and Ross (2019). We start with a $d$-dimensional lattice of length $n$, where the color of each vertex is sampled i.i.d. from a distribution $π$. Then, we ask whether it is possible to reconstruct the coloring of the lattice given the coloring of each subgrid of length $k$. While previous work by Ding and Liu (2023) and Demidovich, Panichkin, and Zhukovskii (2023) identified the reconstruction threshold when $π$ is uniform, we examine the non-uniform case. This paper establishes a sufficient condition for the impossibility of reconstruction for $d \\geq 2$ using information-theoretic arguments. Our negative result matches the known threshold in the uniform case.",
+  "lean": "theorem main :\n    ∀ (d r : ℕ), 2 ≤ d → 2 ≤ r →\n      ∀ p : Fin r → ℝ, (∀ c, 0 < p c) → (∑ c, p c) = 1 →\n      ∀ ε : ℝ, 0 < ε →\n        ∀ k : ℕ → ℕ, (∀ᶠ n in atTop, 1 ≤ k n ∧ k n ≤ n) →\n          ((∀ᶠ (n : ℕ) in atTop,\n              (k n : ℝ) ^ d ≤ (1 - ε) * Real.log ((n : ℝ) ^ d) / entropy p) →\n            Tendsto (fun n => probability d n (k n) r p) atTop (𝓝 0)) ∧\n          ((∀ᶠ (n : ℕ) in atTop,\n              (1 + ε) * Real.log ((n : ℝ) ^ d) / entropy p ≤ (k n : ℝ) ^ d) →\n            Tendsto (fun n => probability d n (k n) r p) atTop (𝓝 1))",
+  "solution": {
+    "problem_id": "arxiv-2611.05532",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247349",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-10T23:08:03.906314+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:28:01Z"
+}

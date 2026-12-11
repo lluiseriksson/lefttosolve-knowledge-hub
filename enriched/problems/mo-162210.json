@@ -1,0 +1,37 @@
+{
+  "id": "mo-162210",
+  "title": "Split exact categories arising naturally",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/162210",
+  "module": "OMAStatements.S_mo_162210",
+  "file": "statements/mo-162210.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-162210.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "If you're interested in the $K$-theory of rings, a useful feature of the exact category of finitely generated projective (or free) modules is that it is split exact, i.e. every short exact sequence is isomorphic to a canonical direct sum short exact sequence\n$$P' \\stackrel{i_{1}}{\\rightarrowtail} P' \\oplus P'' \\stackrel{\\pi_{2}}{\\twoheadrightarrow} P''.$$\nSuch split exact categories are often simpler to work with than general exact categories. For example, if $\\mathcal{P}$ is a split exact category then $K_{1}\\mathcal{P}$ agrees with the Bass $K$-theory group $K_{1}^{\\text{Bass}}\\mathcal{P}$.\n\nWhen working with split exact categories I usually have categories of f.g. projective (or free) modules in mind. This can cause problems, or make it hard to look for counterexamples to certain statements, as categories of projective modules have stronger properties that do not hold in a general split exact category. I want to broaden my intuition with some more examples.\n\nOne can give numerous examples by cheating, since every additive category can be considered as a split exact category with the minimal exact structure (the one comprised of all sequences isomorphic to the direct sum …",
+  "lean": "theorem main :\n    ∀ {𝕜 A B C : Type*} [RCLike 𝕜]\n      [NormedAddCommGroup A] [InnerProductSpace 𝕜 A] [CompleteSpace A]\n      [NormedAddCommGroup B] [InnerProductSpace 𝕜 B] [CompleteSpace B]\n      [NormedAddCommGroup C] [InnerProductSpace 𝕜 C] [CompleteSpace C]\n      (i : A →L[𝕜] B) (q : B →L[𝕜] C),\n      Function.Injective i → Function.Surjective q → Function.Exact i q →\n      ∃ e : (A × C) ≃L[𝕜] B, (∀ a, e (a, 0) = i a) ∧\n        (∀ z, q (e z) = z.2)",
+  "solution": {
+    "problem_id": "mo-162210",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246996",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T22:42:36.934582+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:28:32Z"
+}

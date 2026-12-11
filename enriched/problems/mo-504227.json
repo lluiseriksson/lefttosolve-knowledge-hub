@@ -1,0 +1,37 @@
+{
+  "id": "mo-504227",
+  "title": "Any direct and concise way to prove that $ \\Delta u+(\\theta, d u)_g=f $ is the E–L equation of some functional if and only if $\\theta$ is exact",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/504227",
+  "module": "OMAStatements.S_mo_504227",
+  "file": "statements/mo-504227.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-504227.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I wonder if there is any direct and concise way to prove that\n\nOn Riemannian manifold, $ \\Delta u+(\\theta, d u)_g=f $ is the E–L\nequation of some functional if and only if $\\theta$ is exact ($\\theta$\nis a 1-form on manifold).\n\nI thought this might be an intuitive result because when $\\theta$ is exact, the process is natural, we could consider the following functional as the energy functional of the PDE\n$$\nE(u)=\\int_M e^{-\\varphi}\\left(\\frac{1}{2}\\|d u\\|_g^2+f u\\right) d V_g,\n$$\nwhere $d\\varphi=\\theta$.\n\nBut for the necessary condition, if $ \\Delta u+(\\theta, d u)_g=f $ could be written as the E-L equation of some functional, could we draw the conclusion that $\\theta$ must be exact?\n\nProf.Bryant kindly introduced a rigorous theory to prove this in HERE, but I wonder if there is any direct way to prove this?\n\nIntuitively, if I do the differentiation to some energy functional and get the E-L function in the form of\n$$\n\\Delta u+(\\theta, d u)_g=f,\n$$\n$\\theta$ must have some properties that can be interpreted as being the differential of a certain object then we have the exactness. But I don't know how to write this rigorously, do you have some ideas?",
+  "lean": "theorem main : (∃ L : ℝ → ℝ → ℝ, ContDiff ℝ ⊤ (Function.uncurry L) ∧\n    ∃ m : ℝ → ℝ → ℝ, ∀ y v a, m y v ≠ 0 ∧ EL L y v a = m y v * (a + v - 1)) →\n    ∃ φ : ℝ → ℝ, Function.Periodic φ 1 ∧ ∀ x, HasDerivAt φ 1 x",
+  "solution": {
+    "problem_id": "mo-504227",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246993",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T22:42:39.332945+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T12:28:23Z"
+}
