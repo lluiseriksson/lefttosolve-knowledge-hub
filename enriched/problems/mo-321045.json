@@ -1,0 +1,37 @@
+{
+  "id": "mo-321045",
+  "title": "Weak generators of the right-bounded derived category of a finite-dimensional algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/321045",
+  "module": "OMAStatements.S_mo_321045",
+  "file": "statements/mo-321045.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-321045.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The setup:\n\n• Let $A$ be a finite-dimensional $k$-algebra over some field $k$.\n\n• Let $\\mathcal{B} = Hot^-(Proj \\, A)$ denote the homotopy category of cochain complexes of (possibly infinitely generated) projective right $A$-modules which are bounded from the right. This category can be identified with the right-bounded derived category $D^-(Mod \\, A)$ of $A$-modules.\n\n• Let $\\mathcal{C} = Hot^-(proj \\, A)$ denote the full subcategory of $\\mathcal{B}$ given by right-bounded complexes of finitely generated projective $A$-modules. In different terms, this category corresponds to the right-bounded derived category\n$D^-(mod \\, A)$ of finitely generated $A$-modules.\n\n• Let $P$ be a perfect object of $\\mathcal{B}$, that is, a bounded complex of finitely generated projective right $A$-modules. \nAssume also that $P$ is a weak generator of the subcategory $\\mathcal{C}$, so for any object $X \\in \\mathcal{C}$ there is some integer $m$ and some non-zero morphism $P \\to X[m]$ in $\\mathcal{C}$.\n\nMy question:\n\n Is $P$ already a weak generator of the big category $\\mathcal{B}$?\n\nSome background:\n\n• By a result of Jeremy Rickard, the answer is affirmative if $P$ is a partial tilting complex, that …",
+  "lean": "theorem main :\n    ∀ (k : Type*) (A : Type*) [Field k] [Ring A] [Algebra k A] [FiniteDimensional k A],\n      let V := ModuleCat (MulOpposite A)\n      ∀ P : CochainComplex V ℤ,\n        (∃ n : ℤ, P.IsStrictlyLE n) →\n        (∃ n : ℤ, P.IsStrictlyGE n) →\n        (∀ i : ℤ, Module.Projective (MulOpposite A) ↥(P.X i)) →\n        (∀ i : ℤ, Module.Finite (MulOpposite A) ↥(P.X i)) →\n        (∀ X : CochainComplex V ℤ,\n          (∃ n : ℤ, X.IsStrictlyLE n) →\n          (∀ i : ℤ, Module.Projective (MulOpposite A) ↥(X.X i)) →\n          (∀ i : ℤ, Module.Finite (MulOpposite A) ↥(X.X i)) →\n          DetectsZero P X) →\n        ∀ X : CochainComplex V ℤ,\n          (∃ n : ℤ, X.IsStrictlyLE n) →\n          (∀ i : ℤ, Module.Projective (MulOpposite A) ↥(X.X i)) →\n          DetectsZero P X",
+  "solution": {
+    "problem_id": "mo-321045",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188794#proofs/mo-321045.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:13:27.3733+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:41:30Z"
+}

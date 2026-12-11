@@ -1,0 +1,37 @@
+{
+  "id": "mo-403570",
+  "title": "A Nakayama type of claim for countably generated modules on complex affine varieties",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/403570",
+  "module": "OMAStatements.S_mo_403570",
+  "file": "statements/mo-403570.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-403570.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $U\\subset \\mathbb{A}^n_{\\mathbb{C}}$ be any Zariski open affine subvarity. Let $M$ be an $\\mathcal{O}(U)$-module. Suppose $M$ satisfies $M\\overset{L}{\\otimes}\\mathbb{C}_{\\mathfrak{M}}\\cong 0$ for every maximal ideal $\\mathfrak{M}\\subset \\mathcal{O}(U)$, where $\\mathbb{C}_{\\mathfrak{M}}=\\mathcal{O}(U)/\\mathfrak{M}$.\n\nMy questions are:\n\n(1) If $M$ is countably generated over $\\mathcal{O}(U)$, then must $M$ be $0$? This is true for $n=1$, because using the Koszul resolution of $\\mathbb{C}_{\\mathfrak{M}}$, we see that $M$ is a module over the fraction field $\\mathbb{C}(z)$, so it cannot be countably generated unless it is $0$.\n\n(2) Intuitively, one wanted to prove by induction on $n$. For this we need to take $M\\overset{L}{\\otimes}(\\mathcal{O}(U)/I)$ for different ideals $I$. A priori, the derived tensor is not necessarily concentrated in degree $0$. So does (1) hold with $M$ replaced by a bounded complex of modules $M^\\bullet$, where each cohomology module is countably generated?",
+  "lean": "theorem main : ∀ n : ℕ,\n    let X := AlgebraicGeometry.AffineSpace (ULift (Fin n))\n      (Spec (CommRingCat.of (ULift ℂ)))\n    ∀ U : X.Opens, IsAffineOpen U →\n      let R : CommRingCat := X.presheaf.obj (Opposite.op U)\n      (∀ M : ModuleCat R,\n        CountablyGenerated M →\n        (∀ m : Ideal R, m.IsMaximal →\n          DerivedFiberVanishes ((CochainComplex.singleFunctor (ModuleCat R) 0).obj M) m) →\n        IsZero M) ∧\n      (∀ K : CochainComplex (ModuleCat R) ℤ,\n        (∃ a b : ℤ, K.IsStrictlyGE a ∧ K.IsStrictlyLE b) →\n        (∀ i : ℤ, CountablyGenerated (K.homology i)) →\n        (∀ m : Ideal R, m.IsMaximal → DerivedFiberVanishes K m) →\n        ∀ i : ℤ, K.ExactAt i)",
+  "solution": {
+    "problem_id": "mo-403570",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188857#proofs/mo-403570.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:14:09.01741+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:41:22Z"
+}

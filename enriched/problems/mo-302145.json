@@ -1,0 +1,36 @@
+{
+  "id": "mo-302145",
+  "title": "Is the quantifier-free fragment of Robinson arithmetic essentially undecidable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/302145",
+  "module": "OMAStatements.S_mo_302145",
+  "file": "statements/mo-302145.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-302145.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that Robinson arithmetic (Q) is undecidable, and in fact essentially undecidable. Matiyasevich's theorem implies that the quantifier-free fragment of Q is also undecidable. However, I'm unsure as to whether that fragment is essentially undecidable. Is every theory that interprets the quantifier-free fragment of Q undecidable as well?",
+  "lean": "theorem main :\n    ∀ (F R : ℕ → Option ℕ), Computable F → Computable R →\n      ∀ T : (codedLanguage F R).Theory, T.IsSatisfiable →\n        interpretsQUniversal (F := F) (R := R) T →\n          ¬ decidableTheoremhood (F := F) (R := R) T",
+  "solution": {
+    "problem_id": "mo-302145",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188794#proofs/mo-302145.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:12:59.1111+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:41:39Z"
+}

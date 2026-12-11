@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2606.21997",
+  "title": "Failure of local equi-Lipschitzness for families of Lorentz distances to Cauchy surface foliations",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2606.21997",
+  "module": "OMAStatements.S_arxiv_2606_21997",
+  "file": "statements/arxiv-2606.21997.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2606.21997.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Moreover, we formulate conjectures based on the existence of Cauchy temporal functions in cosmological and timelike geodesically complete spacetimes such that the Lorentz distances to its level sets are equi-Lipschitz, which are equivalent to Bartnik's splitting conjecture.\n\nThe families of Lorentzian distance functions to and from points along a complete timelike line in a spacetime are known to be locally equi-Lipschitz continuous in a neighborhood of the line. This is an essential component in the proof of the classical Lorentzian splitting theorems. We show that this property fails in general for families of Lorentzian distances to and from the level sets of a given Cauchy temporal function. Moreover, we formulate conjectures based on the existence of Cauchy temporal functions in cosmological and timelike geodesically complete spacetimes such that the Lorentz distances to its level sets are equi-Lipschitz, which are equivalent to Bartnik's splitting conjecture.",
+  "lean": "theorem main :\n    (∀ s : ℝ, 0 < s → ∃! a : ℝ, 0 < a ∧ 2 * a + 4 * a ^ 3 / 3 = s) ∧\n    (∀ s a u : ℝ, 0 < s → 0 < a → 2 * a + 4 * a ^ 3 / 3 = s → 0 ≤ u →\n      u * (s - u - u ^ 3 / 3) ≤ a * (s - a - a ^ 3 / 3) ∧\n      (u * (s - u - u ^ 3 / 3) = a * (s - a - a ^ 3 / 3) → u = a)) ∧\n    (∀ M : ℝ, ∃ S : ℝ, ∀ s a : ℝ, S ≤ s → 0 < a → 2 * a + 4 * a ^ 3 / 3 = s →\n      M ≤ 1 / (2 * (1 + a ^ 2)) + (1 + a ^ 2) / 2)",
+  "solution": {
+    "problem_id": "arxiv-2606.21997",
+    "handle": "yhay81",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/44324#proofs/arxiv-2606.21997.lean",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-11T20:26:28.204253+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:41:15Z"
+}

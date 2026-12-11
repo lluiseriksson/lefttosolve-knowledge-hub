@@ -1,0 +1,37 @@
+{
+  "id": "mo-307026",
+  "title": "Model theory of Banach algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/307026",
+  "module": "OMAStatements.S_mo_307026",
+  "file": "statements/mo-307026.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-307026.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us consider the (metric) theory of Banach algebras. I have a sentence encoding the (possible) openness of multiplication in a given Banach algebra:\n\n$$(\\forall x) (\\forall y) (\\forall \\varepsilon > 0)( \\exists \\delta > 0)(\\forall z)\\; \\big(\\|z-xy\\| < \\delta \\Rightarrow (\\exists u)(\\exists v)[\\|u-x\\|<\\varepsilon \\& \\|v-y\\|<\\varepsilon \n\\;\\&\\; z = uv]\\big)$$\n\nThis sentence looks quite first-order to me. \n\n Suppose that a Banach algebra $A$ satisfies the above formula. Can we directly conclude that some ultrapower of $A$ would also satisfy it?\n\nBy an ultrapower, I mean the metric (Banach-space) ultrapower. I know that people in C*-algebras have mastered such methods but I am not sure to what extent a similar machinery is available in the more general setting of Banach algebras.\n\n(I know that this holds for all ultrapowers if we shift $(\\forall x)(\\forall y)$ after $(\\exists \\delta > 0)$ but the reason is not model-theoretic and the condition is too strong for me.)\n\nShould it hold, I would be most grateful for pointing out the relevant literature touching this topic.",
+  "lean": "theorem main :\n    ¬ (∀ (A : Type*) [NonUnitalNormedRing A] [NormedSpace ℂ A]\n        [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] [CompleteSpace A],\n      OpenMultiplication A →\n        ∃ (ι : Type*) (U : Ultrafilter ι),\n          ¬ CountableInterFilter (U : Filter ι) ∧\n            UltrapowerOpenMultiplication (A := A) U)",
+  "solution": {
+    "problem_id": "mo-307026",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188794#proofs/mo-307026.lean",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T20:13:17.455292+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:41:37Z"
+}

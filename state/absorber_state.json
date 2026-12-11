@@ -1,15 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "cycles_run": 705,
-  "last_cycle_utc": "2026-12-11T21:29:55Z",
-  "last_total_solved": 59671,
+  "cycles_run": 706,
+  "last_cycle_utc": "2026-12-11T21:42:19Z",
+  "last_total_solved": 59676,
   "last_by_outcome": {
     "open": 3093,
     "pending": 21342,
     "misstated": 1927,
     "known": 8658,
     "warmup": 82,
-    "step": 24569
+    "step": 24574
   },
   "seen_problem_ids": [
     "ABC.abc.R1.H1",
@@ -14231,6 +14231,7 @@
     "Erdos542.erdos_542.variants.one_add_little_o.R1.H1",
     "Erdos542.erdos_542.variants.one_add_little_o.R1.H2.R1.H1.R1.H1",
     "Erdos542.erdos_542.variants.one_add_little_o.R2.H1",
+    "Erdos542.erdos_542.variants.one_add_little_o.R2.H2.R1.H1",
     "Erdos542.erdos_542.variants.one_add_little_o.R3.H1",
     "Erdos542.erdos_542.variants.only_two.R1.H1",
     "Erdos542.erdos_542.variants.only_two.R1.H2.R1.H1",
@@ -18830,6 +18831,7 @@
     "OeisA78680.conjecture.R1.H1.R1.H1",
     "OeisA78680.conjecture.R1.H1.R2.H1",
     "OeisA78729.conjecture.R1.H1",
+    "OeisA78729.conjecture.R2.H1",
     "OeisA7918.conjecture1.R1.H1",
     "OeisA7918.conjecture1.R1.H2.R1.H1",
     "OeisA7918.conjecture1.R2.H1",
@@ -43748,6 +43750,7 @@
     "oeis-a051064",
     "oeis-a051159",
     "oeis-a051179.R1.H1.R1.H1",
+    "oeis-a051179.R2.H1",
     "oeis-a051195",
     "oeis-a051222",
     "oeis-a051233",
@@ -57360,6 +57363,7 @@
     "oeis-a360378",
     "oeis-a360425",
     "oeis-a360519",
+    "oeis-a360519.R1.H1",
     "oeis-a360519.R2.H1",
     "oeis-a360519.R2.H2",
     "oeis-a360533",
@@ -59175,6 +59179,7 @@
     "oeis-a400217",
     "oeis-a400218",
     "oeis-a400277",
+    "oeis-a400277.R1.H1",
     "oeis-a400277.R1.H2",
     "oeis-a400361",
     "oeis-a400411",
@@ -60140,21 +60145,6 @@
     "wpc-yang-mills-existence-and-mass-gap.R2.H3"
   ],
   "cycle_history": [
-    {
-      "cycle": 606,
-      "utc": "2026-12-10T13:38:45Z",
-      "total_solved": 55302,
-      "new_absorbed": 18,
-      "enriched_now": 21,
-      "by_outcome": {
-        "open": 3093,
-        "pending": 19196,
-        "misstated": 1927,
-        "known": 8644,
-        "warmup": 82,
-        "step": 22360
-      }
-    },
     {
       "cycle": 607,
       "utc": "2026-12-10T13:51:50Z",
@@ -61638,6 +61628,21 @@
         "known": 8658,
         "warmup": 82,
         "step": 24569
+      }
+    },
+    {
+      "cycle": 706,
+      "utc": "2026-12-11T21:42:19Z",
+      "total_solved": 59676,
+      "new_absorbed": 5,
+      "enriched_now": 18,
+      "by_outcome": {
+        "open": 3093,
+        "pending": 21342,
+        "misstated": 1927,
+        "known": 8658,
+        "warmup": 82,
+        "step": 24574
       }
     }
   ]

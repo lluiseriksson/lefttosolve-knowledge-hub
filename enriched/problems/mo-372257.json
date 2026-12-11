@@ -1,0 +1,36 @@
+{
+  "id": "mo-372257",
+  "title": "Real part of a holomorphic section of a vector bundle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/372257",
+  "module": "OMAStatements.S_mo_372257",
+  "file": "statements/mo-372257.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-372257.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $F\\to M$ be a holomorphic vector bundle over a complex manifold $M$ and let $s:M\\to F$ be a no-zero section. Let $E$ be the complexification of $F$, and suppose that $E$ admits a holomorphic structure (the transition maps need not be the ones arising from $F$). Furthermore, let $\\nabla$ be the Chern connection of $E$.\n\nWe'll say that $s$ is the real part of a holomorphic section if there is a holomorphic section $v$ and a real section $t$ such that, in a trivialization, we can express $$v = s+it$$\n\nMy question: is there a coordinate free way to express this condition? That is, a coordinate free manifestation of the Cauchy-Riemann equations?\n\nIn some special situations, it is possible to do so in coordinates. Or if $F=TM$, and $J$ is the almost complex structure on $M$, then one just needs to check if the (1,0)-component $s-iJs$ is holomorphic. I'm not sure about a general vector bundle. I should also remark I'm mostly interested in the case where $M$ is a Riemann surface.",
+  "lean": "theorem main : ∀\n    [FiniteDimensional ℂ V] [FiniteDimensional ℂ A] [FiniteDimensional ℂ B]\n    [T2Space M] [SecondCountableTopology M]\n    [IsScalarTower ℝ ℂ V] [IsScalarTower ℝ ℂ A] [IsScalarTower ℝ ℂ B]\n    [∀ x, IsScalarTower ℝ ℂ (F x)] [∀ x, IsScalarTower ℝ ℂ (E x)]\n    [IsManifold 𝓘(ℂ, V) ω M]\n    [VectorBundle ℂ A F] [ContMDiffVectorBundle ω A F 𝓘(ℂ, V)]\n    [VectorBundle ℂ B E] [ContMDiffVectorBundle ω B E 𝓘(ℂ, V)]\n    (c : ∀ x, (F x × F x) ≃ₗ[ℝ] E x)\n    (hc : ∀ (x : M) (a b : F x), c x (-b, a) = Complex.I • c x (a, b))\n    (hι : ContMDiff (𝓘(ℝ, V).prod 𝓘(ℝ, A)) (𝓘(ℝ, V).prod 𝓘(ℝ, B)) ∞\n      (fun p : TotalSpace A F => (⟨p.proj, c p.proj (p.snd, 0)⟩ : TotalSpace B E)))\n    (hre : ContMDiff (𝓘(ℝ, V).prod 𝓘(ℝ, B)) (𝓘(ℝ, V).prod 𝓘(ℝ, A)) ∞\n      (fun p : TotalSpace B E =>\n        (⟨p.proj, ((c p.proj).symm p.snd).1⟩ : TotalSpace A F)))\n    (s : ∀ x, F x)\n    (hs : ContMDiff 𝓘(ℝ, V) (𝓘(ℝ, V).prod 𝓘(ℝ, A)) ∞\n      (fun x => (⟨x, s x⟩ : TotalSpace A F)))\n    (hs₀ : ∀ x, s x ≠ 0),\n    (∃ (v : ∀ x, E x) (t : ∀ x, F x),\n      MDifferentiable 𝓘(ℂ, V) (𝓘(ℂ, V).prod 𝓘(ℂ, B))\n        (fun x => (⟨x, v x⟩ : TotalSpace B E)) ∧\n      ContMDiff 𝓘(ℝ, V) (𝓘(ℝ, V).prod 𝓘(ℝ, A)) ∞\n        (fun x => (⟨x, t x⟩ : TotalSpace A F)) ∧\n      ∀ x, v x = c x (s x, t x)) ↔\n    (∃ t : ∀ x, F x,\n      ContMDiff 𝓘(ℝ, V) (𝓘(ℝ, V).prod 𝓘(ℝ, A)) ∞\n        (fun x => (⟨x, t x⟩ : TotalSpace A F)) ∧\n      ∀ (x : M) (X : TangentSpace 𝓘(ℝ, V) x),\n        dolbeault (V := V) (B := B) (fun y => c y (t y, 0)) x X =\n          Complex.I • dolbeault (V := V) (B := B) (fun y => c y (s y, 0)) x X)",
+  "solution": {
+    "problem_id": "mo-372257",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188857#proofs/mo-372257.lean",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T20:13:50.633223+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:41:28Z"
+}

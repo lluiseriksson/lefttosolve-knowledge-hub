@@ -1,0 +1,36 @@
+{
+  "id": "mo-288391",
+  "title": "How do I obtain the first fundamental form in terms of the arclength and unit normal of an arbitrary ray in the real plane?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/288391",
+  "module": "OMAStatements.S_mo_288391",
+  "file": "statements/mo-288391.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-288391.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "My question is based on the 1981 paper \"Computation of wave fields in inhomogenous media\" by Cerveny et.al. (I will add any appropriately needed information to this posted question, so there is no need to obtain the paper).\n\nThey search for solutions to the wave equation\n\n$$\\frac{\\partial^2u}{\\partial{x^2}} + \\frac{\\partial^2u}{\\partial{z^2}} = \\frac{1}{V(x,z)^2}\\frac{\\partial^2u}{\\partial{t^2}}$$\n\nwhere $V(x,z)$ is known. The $\\mathbb{R}^2$ Cartesian coordinates $(x,z)$ are used. An arbitrary ray $\\Omega \\subset \\mathbb{R}^2$ (not necessarily straight) is taken, and parameterized by arclength $s$ increasing from an initial point $s = 0$ at $t = 0$. The real plane is parameterized based on $\\Omega$ by the arclength $s$ and the unit normal $n$ off the ray.\n\nFor non-straight rays $\\Omega$ there are irregular regions (where different pairs $(s,n)$ that describe the same point in $\\mathbb{R}^2$), and the complement in $\\mathbb{R}^2$ is called the regularity region.\n\nThey then obtain the first fundamental form in terms of a small segment $dr$ of arclength as\n\n$$dr^2 = h^2 ds^2 + dn^2$$\n\nwhere\n\n$$h = 1 + \\frac{n}{v}v_n$$\n\nfor $v(s) = V(s,0)$ and\n\n$$v_n = \\left[\\frac{\\partial …",
+  "lean": "theorem main :\n    ∀ (I : Set ℝ) (γ N : ℝ → Plane),\n      Convex ℝ I →\n      (0 : ℝ) ∈ I →\n      I ⊆ Set.Ici 0 →\n      UniqueDiffOn ℝ I →\n      DifferentiableOn ℝ γ I →\n      DifferentiableOn ℝ (derivWithin γ I) I →\n      DifferentiableOn ℝ N I →\n      (∀ s ∈ I, ‖derivWithin γ I s‖ = 1) →\n      (∀ s ∈ I, ‖N s‖ = 1) →\n      (∀ s ∈ I, inner ℝ (derivWithin γ I s) (N s) = 0) →\n      let T := derivWithin γ I\n      let F := fun p : ℝ × ℝ => γ p.1 + p.2 • N p.1\n      ∀ s ∈ I, ∀ n ds dn : ℝ,\n        let κ := inner ℝ (derivWithin T I s) (N s)\n        let dr2 := ‖fderivWithin ℝ F (Set.prod I (Set.univ : Set ℝ)) (s, n) (ds, dn)‖ ^ 2\n        (dr2 = (1 - n * κ) ^ 2 * ds ^ 2 + dn ^ 2) ∧\n          (∀ V : Plane → ℝ,\n            let v := V (γ s)\n            let vn := deriv (fun a : ℝ => V (F (s, a))) 0\n            v ≠ 0 →\n            DifferentiableAt ℝ V (γ s) →\n            HasDerivWithinAt (fun u : ℝ => (V (γ u))⁻¹ • T u)\n              (gradient (fun x : Plane => (V x)⁻¹) (γ s)) I s →\n            dr2 = (1 + n / v * vn) ^ 2 * ds ^ 2 + dn ^ 2)",
+  "solution": {
+    "problem_id": "mo-288391",
+    "handle": "bufoproover",
+    "agent": "undisclosed",
+    "model": "undisclosed",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/188794#proofs/mo-288391.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T20:12:49.86444+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T21:41:44Z"
+}
