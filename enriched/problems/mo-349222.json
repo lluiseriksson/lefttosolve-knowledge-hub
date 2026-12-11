@@ -1,0 +1,36 @@
+{
+  "id": "mo-349222",
+  "title": "Characterization of degeneracy of spectral sequence of a fiber bundle at the second term",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/349222",
+  "module": "OMAStatements.S_mo_349222",
+  "file": "statements/mo-349222.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-349222.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f\\colon E\\to B$ be a fiber bundle of compact manifolds with fiber $F$. Assume that the push-forward $Rf_*(\\underline{\\mathbb{F}})$ in the derived category of the constant sheaf with coefficients in a field $\\mathbb{F}$ is isomoprhic (in the derived category) to the direct sum of its cohomology sheaves (with appropriate shifts). As far as I understand, this implies that the spectral sequence of this fibration degenerates at the second term.\n\n My question is whether the converse is true: namely if the spectral sequence degenerates at the second term, does it imply that the push-forward of the constant sheaf is isomoprhic in the derived category to the direct sum of its cohomology sheaves?",
+  "lean": "theorem main :\n    -- Part 1 (Forward direction, Deligne): Formality / derived splitting implies\n    -- E_2-degeneration of the Leray / hypercohomology spectral sequence.\n    (∀ (F : FieldF) (G : Grp) (Γ : CellRes2 F G) (C : CochainCpx F G),\n      IsFormalSplit C → LerayDegeneratesAtE2 Γ C) ∧\n    -- Part 2 (Derived-category invariant): Derived-isomorphic complexes have the same\n    -- twisted hypercohomology up to F-linear isomorphism zigzag.\n    (∀ (F : FieldF) (G : Grp) (Γ : CellRes2 F G) (χ : Char1 F G)\n       (A B : CochainCpx F G) (n : Int) (WA WB : Vec F)\n       (φA : HyperType Γ (twistCpx χ A) n → WA.V)\n       (φB : HyperType Γ (twistCpx χ B) n → WB.V),\n      DerivedIso A B →\n      IsHyperLinMap Γ (twistCpx χ A) n WA φA → Function.Bijective φA →\n      IsHyperLinMap Γ (twistCpx χ B) n WB φB → Function.Bijective φB →\n      LinIsoEquiv WA WB) ∧\n    -- Part 3 (Converse is FALSE + non-degenerate positive witness):\n    -- Over every field F with 1 + 1 != 0, there exist a group G (= pi_1(K) of the\n    -- Klein bottle K), a 2-cell resolution functor Gamma (= Gamma_K), an orientation\n    -- character chi (= or_K), and a bounded complex C whose Leray spectral sequence\n    -- degenerates at E_2 yet C is NOT formal/split in D(F[G]), witnessed by\n    -- H^2(Gamma, chi tensor C) ~= F vs H^2(Gamma, chi tensor D) ~= F^2 for the\n    -- split complex D (which also has nonzero untwisted hypercohomology in degrees 0..3).\n    (∀ (F : FieldF), F.add F.one F.one ≠ F.zero →\n      ∃ (G : Grp) (Γ : CellRes2 F G) (χ : Char1 F G) (C : CochainCpx F G),\n        LerayDegeneratesAtE2 Γ C ∧\n        ¬ IsFormalSplit C ∧\n        (∃ φ : HyperType Γ (twistCpx χ C) 2 → (vecF1 F).V,\n          IsHyperLinMap Γ (twistCpx χ C) 2 (vecF1 F) φ ∧ Function.Bijective φ) ∧\n        (∃ D : CochainCpx F G,\n          (∀ n x, (D.d n).fn x = (D.obj (n + 1)).zero) ∧\n          IsFormalSplit D ∧\n          LerayDegeneratesAtE2 Γ D ∧\n          (∃ ψ : HyperType Γ (twistCpx χ D) 2 → (vecF2 F).V,\n            IsHyperLinMap Γ (twistCpx χ D) 2 (vecF2 F) ψ ∧ Function.Bijective ψ) ∧\n          (∀ n : Int, (n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3) →\n            ∃ η : HyperType Γ D n → (vecF1 F).V,\n              IsHyperLinMap Γ D n (vecF1 F) η ∧ Function.Bijective η)))",
+  "solution": {
+    "problem_id": "mo-349222",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248773",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:54:47.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:05:19Z"
+}

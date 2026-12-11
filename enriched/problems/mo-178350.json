@@ -1,0 +1,37 @@
+{
+  "id": "mo-178350",
+  "title": "Almost sure transversality of smooth random maps",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/178350",
+  "module": "OMAStatements.S_mo_178350",
+  "file": "statements/mo-178350.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-178350.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I still am novice as far as probability is concerned and after fruitlessly Googling for an answer for a few days I thought I might have a better chance with MO.\n\nLet me first formulate the question/claim. $\\newcommand{\\bR}{\\mathbb{R}}$ $\\DeclareMathOperator{\\ev}{\\mathbf{ev}}$ $\\newcommand{\\bu}{\\boldsymbol{u}}$ $\\newcommand{\\bsU}{\\boldsymbol{U}}$ \n\nFix positive integers $N\\geq n$ and suppose that $\\bu$ is a Gaussian random map $\\bR^N\\to\\bR^n$ satisfying the following conditions.\n\nRegularity. The random map is a.s. $C^\\infty$.\n\n$0$-jet ampleness. For any $x\\in \\bR^N$ the $\\bR^n$-valued Gaussian random variable $\\bu(x)$ has a nondegenerate covariance form. Equivalently this means that its probability distribution $\\Gamma_x$ is absolutely continuous with respect to the Lebesgue measure on $\\bR^n$. Another, more geometric, way of phrasing this is that $\\Gamma_x(V)=0$ for any proper vector subspace of $\\bR^n$.\n\nI claim that under the above assumptions one can conclude that $0\\in\\bR^n$ is almost surely a regular value of $\\bu$.\n\nHere is some evidence backing this claim.\n\nI. The conclusion is true in the case $N=n$. One source for this result is Proposition 6.5 in the book \n\n Level sets …",
+  "lean": "theorem main :\n    ∀ (N n : ℕ) (_ : 0 < N) (_ : 0 < n) (_ : n ≤ N)\n      {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (u : EuclideanSpace ℝ (Fin N) → Ω → EuclideanSpace ℝ (Fin n)),\n        ((∀ x, Measurable (u x)) →\n          (IsGaussianProcess u μ →\n            ((∀ᵐ sample ∂μ, ContDiff ℝ ∞ (fun x => u x sample)) →\n              ((∀ x, (Measure.map (u x) μ).AbsolutelyContinuous volume) →\n                ∀ᵐ sample ∂μ, ∀ x, (u x sample = 0 →\n                  ∃ D : EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin n),\n                    HasFDerivAt (fun y => u y sample) D x ∧ Function.Surjective D)))))",
+  "solution": {
+    "problem_id": "mo-178350",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249527",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T04:46:16.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:05:51Z"
+}

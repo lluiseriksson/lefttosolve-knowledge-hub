@@ -1,0 +1,36 @@
+{
+  "id": "mo-291580",
+  "title": "Equi-Hölder embeddings of compact metric spaces of finite packing dimension into $\\ell_2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/291580",
+  "module": "OMAStatements.S_mo_291580",
+  "file": "statements/mo-291580.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-291580.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Problem. Does a compact metric space of finite packing dimension admit an equi-Hölder embedding into a Hilbert space?\n\nA map $f:X\\to Y$ between metric spaces $(X,d_X)$, $(Y,d_Y)$ is called equi-Hölder embedding if there are positive real constants $c,C,\\alpha$ such that \n$$c\\cdot d_X(x,y)^\\alpha\\le d_Y(f(x),f(y))\\le C\\cdot d_X(x,y)^\\alpha$$\nfor all $x,y\\in X$. \n\nThe packing dimension of a compact metric space $(X,d)$ in the (finite or infinite) number\n$$Dim(X)=\\limsup_{\\varepsilon\\to 0}\\frac{\\ln N_\\varepsilon(X)}{\\ln(1/\\varepsilon)},$$\nwhere $N_\\varepsilon(X)$ is the cardinality of the smallest cover of $X$ by subsets of diameter $\\le\\varepsilon$.\n\nRemark. By the Assouad Embedding Theorem, a metric space $X$ admits an equi-Hölder embedding in a finite-dimensional Hilbert space if and only if $X$ is doubling. It can be shown that doubling metric spaces have finite packing dimension.",
+  "lean": "theorem main : ∀ (X : Type*) [MetricSpace X] [CompactSpace X],\n    HasFiniteUpperBoxDimension X →\n      ∃ (f : X → lp (fun _ : ℕ ↦ ℝ) 2) (c C α : ℝ),\n        0 < c ∧ 0 < C ∧ 0 < α ∧ ∀ x y : X,\n          c * dist x y ^ α ≤ dist (f x) (f y) ∧\n          dist (f x) (f y) ≤ C * dist x y ^ α",
+  "solution": {
+    "problem_id": "mo-291580",
+    "handle": "julianibarz",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/142534",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T04:54:46.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:05:48Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-314544",
+  "title": "It there a nice way to describe the structure of Malcev-complete groups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/314544",
+  "module": "OMAStatements.S_mo_314544",
+  "file": "statements/mo-314544.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-314544.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathbb k$ be a field of characteristic zero. The grouplike functor $\\mathbb G$ from complete Hopf algebras to groups is a faithful functor. Its image is the category of Malcev-complete groups over $\\mathbb k$ (see for example chapters 7 and 8 of the book of B. Fresse, \"Homotopy of operads and the Grothendieck-Teichmüller group\").\n\nThis subcategory of the category of groups is not full. That is, if $G = \\mathbb G (H)$ and $G' = \\mathbb G (H')$ are Malcev-complete groups, then the morphisms $\\varphi : G \\rightarrow G'$ of Malcev-complete groups between them are the group morphisms coming from Hopf morphisms $ H \\rightarrow H'$. \n\nMy question is the following : is there a nice way to describe additionnal structure on the groups such that a group morphism $\\varphi$ is a Malcev morphism if and only if it preserves the given structure ?\n\nA first step in that direction is given by the Malcev operations $g \\mapsto g^\\lambda = \\exp(\\lambda \\log g)$ for $\\lambda \\in \\mathbb k$ (given by the exp/log correspondance between the grouplikes and the primitives), that have to be preserved by $\\varphi$. But I do not think this is enough, or at least, I do not see why it should be.\n\nEdit …",
+  "lean": "theorem main :\n    (∀ {K : Type} [Field K], (2 : K) ≠ 0 →\n      (∀ a : Heis3 K, logU3 (expU3 a) = a) ∧\n      (∀ g : U3 K, expU3 (logU3 g) = g) ∧\n      (∀ a b : Heis3 K,\n        expU3 a * expU3 b = expU3 (heisAdd (heisAdd a b) (heisSmul (2 : K)⁻¹ (heisBr a b)))) ∧\n      (∀ a b : Heis3 K,\n        expU3 a * expU3 b * (expU3 a)⁻¹ * (expU3 b)⁻¹ = expU3 (heisBr a b)) ∧\n      (∀ g : U3 K, malcevPow g 0 = 1 ∧ malcevPow g 1 = g) ∧\n      (∀ (g : U3 K) (c d : K),\n        malcevPow g (c + d) = malcevPow g c * malcevPow g d ∧\n        malcevPow (malcevPow g c) d = malcevPow g (c * d))) ∧\n    (∀ {K : Type} [Field K], (2 : K) ≠ 0 →\n      ∀ φ : U3 K → U3 K,\n        (IsMalcevHom φ ↔ IsLieHom (fun a => logU3 (φ (expU3 a)))) ∧\n        (IsMalcevHom φ → ∀ g : U3 K, InAugFil2 g → InAugFil2 (φ g))) ∧\n    ((∀ g h : U3 QSqrt2, conjU3 (g * h) = conjU3 g * conjU3 h) ∧\n      (∀ g : U3 QSqrt2, conjU3 (conjU3 g) = g) ∧\n      (∀ g : U3 QSqrt2, InAugFil2 g → InAugFil2 (conjU3 g)) ∧\n      ¬ IsMalcevHom conjU3) ∧\n    (∀ {K : Type} [Field K],\n      (∀ f g : ℕ → K, shiftLeft (fun n => f n + g n) = fun n => shiftLeft f n + shiftLeft g n) ∧\n      (∀ (c : K) (f : ℕ → K), shiftLeft (fun n => c * f n) = fun n => c * shiftLeft f n) ∧\n      ∃ f : ℕ → K, InAbAugFil 1 f ∧ ¬ InAbAugFil 1 (shiftLeft f))",
+  "solution": {
+    "problem_id": "mo-314544",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248752",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:54:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:05:22Z"
+}

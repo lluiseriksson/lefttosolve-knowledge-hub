@@ -1,0 +1,36 @@
+{
+  "id": "mo-277982",
+  "title": "Galois descent for schemes over fields",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/277982",
+  "module": "OMAStatements.S_mo_277982",
+  "file": "statements/mo-277982.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277982.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $K\\subset L$ be a finite galois extension of fields (the case I have in mind is $K=\\mathbb{R},L=\\mathbb{C}$). Given a scheme $X$ over $K$ by pulling back to $L$ we get a scheme $Y=X\\times _K L$ over $L$ with a $K$ - action of $G=\\mathrm{Gal}(L/K)$. It is easy to see that this action satisfies the following: There exists an affine open cover $X=\\bigcup_{i\\in I}U_i $ such that any $\\sigma \\in G$ takes each $U_i$ to itself. Now let $Y$ be an arbitrary scheme over $L$ with a $K$ - action of $G$ that satisfies the above property (for all of this you can assume whatever finiteness and niceness conditions you want on everything, the main case I have in mind is that of finite type separated schemes over the base fields, not necessarily reduced or affine and if possible not necessarily quasi projective). My questions are the following:\n\n1) What other necessary conditions on the action of $G$ on $Y$ (other then the one I stated) must I assume to have a chance of $Y$ coming from a scheme $X$ over $K$?\n\n2) Are there any simple sufficient conditions for $Y$ to come from such an $X$?\n\n3)What are important examples of schemes $Y$ over $\\mathbb{C}$ with a $\\mathrm{Gal}(\\mathbb{C}/\\mathbb{R})$ …",
+  "lean": "theorem main :\n    -- (1) Affine Galois descent (Speiser's Lemma)\n    (∀ (K L A : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]\n        [CommRing A] [Algebra K A] [Algebra L A] [IsScalarTower K L A]\n        [MulSemiringAction (L ≃ₐ[K] L) A] (hsem : IsGaloisSemilinear K L A),\n      Function.Bijective (galoisDescentMap K L A hsem) ∧\n      ∀ (σ : L ≃ₐ[K] L) (l : L) (a : galoisFixedSubalgebra K L A hsem),\n        σ • galoisDescentMap K L A hsem (l ⊗ₜ[K] a) =\n          galoisDescentMap K L A hsem ((σ l) ⊗ₜ[K] a)) ∧\n    -- (2a) Functoriality of affine Galois descent\n    (∀ (K L A B : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]\n        [CommRing A] [Algebra K A] [Algebra L A] [IsScalarTower K L A]\n        [MulSemiringAction (L ≃ₐ[K] L) A] (hsemA : IsGaloisSemilinear K L A)\n        [CommRing B] [Algebra K B] [Algebra L B] [IsScalarTower K L B]\n        [MulSemiringAction (L ≃ₐ[K] L) B] (hsemB : IsGaloisSemilinear K L B)\n        (f : A →ₐ[L] B) (heq : ∀ (σ : L ≃ₐ[K] L) (a : A), f (σ • a) = σ • f a),\n      (∀ z : L ⊗[K] galoisFixedSubalgebra K L A hsemA,\n        f (galoisDescentMap K L A hsemA z) =\n          galoisDescentMap K L B hsemB\n            (Algebra.TensorProduct.map (AlgHom.id K L) (galoisFixedMap hsemA hsemB f heq) z)) ∧\n      (Function.Bijective f ↔ Function.Bijective (galoisFixedMap hsemA hsemB f heq))) ∧\n    -- (2b) Principal localization compatibility: (A_s)^G ≅ (A^G)_s for G-invariant s ∈ A^G\n    (∀ (K L A : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]\n        [CommRing A] [Algebra K A] [Algebra L A] [IsScalarTower K L A]\n        [MulSemiringAction (L ≃ₐ[K] L) A] (hsem : IsGaloisSemilinear K L A)\n        (s : galoisFixedSubalgebra K L A hsem),\n      ∃ (act : MulSemiringAction (L ≃ₐ[K] L) (Localization.Away s.1))\n        (hsemLoc : @IsGaloisSemilinear K L (Localization.Away s.1) _ _ _ _ _ act),\n        (∀ (σ : L ≃ₐ[K] L) (a : A),\n          @HSMul.hSMul _ _ _ (@instHSMul _ _ act.toSMul) σ (algebraMap A (Localization.Away s.1) a) =\n            algebraMap A (Localization.Away s.1) (σ • a)) ∧\n        Nonempty (Localization.Away s ≃ₐ[K]\n          @galoisFixedSubalgebra K L (Localization.Away s.1) _ _ _ _ _ _ _ act hsemLoc)) ∧\n    -- (3a) Orbit-in-affine cover criterion (separated sufficient condition)\n    (∀ (G Y : Type) [Group G] [Fintype G] [MulAction G Y]\n        (𝒜 : Set (Set Y)),\n      (∀ (σ : G) {U : Set Y}, U ∈ 𝒜 → (fun y => σ • y) '' U ∈ 𝒜) →\n      (∀ {U V : Set Y}, U ∈ 𝒜 → V ∈ 𝒜 → U ∩ V ∈ 𝒜) →\n      (∀ y : Y, ∃ U ∈ 𝒜, ∀ σ : G, σ • y ∈ U) →\n      ∀ y : Y, ∃ V ∈ 𝒜, y ∈ V ∧ ∀ σ : G, (fun z => σ • z) '' V = V) ∧\n    -- (3b) Projective hyperplane avoidance over infinite fields\n    (∀ (L : Type) [Field L] [Infinite L] (d : ℕ) (S : Finset (Fin (d + 1) → L)),\n      (∀ v ∈ S, v ≠ 0) →\n      ∃ H : Fin (d + 1) → L, ∀ v ∈ S, ∑ i : Fin (d + 1), H i * v i ≠ 0) ∧\n    -- (4) Concrete C/R non-descent counterexample: DoubledOriginC with conjDoubledOrigin\n  ",
+  "solution": {
+    "problem_id": "mo-277982",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248678",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T01:50:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:05:28Z"
+}

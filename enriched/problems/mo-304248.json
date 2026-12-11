@@ -1,0 +1,36 @@
+{
+  "id": "mo-304248",
+  "title": "Maps between Leray spectral sequences",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/304248",
+  "module": "OMAStatements.S_mo_304248",
+  "file": "statements/mo-304248.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-304248.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $f_1 : X_1 \\to Y_1$ and $f_2 : X_2 \\to Y_2$ be two continuous maps between topological spaces. Suppose that there exists a commutative diagram of singular cohomology groups (say with coefficients in $\\mathbb{C}$):\n\n$\\require{AMScd}$\n\\begin{CD}\nH^*(Y_1) @>{f_1^*}>> H^*(X_1)\\\\\n@VVV @VVV\\\\\nH^*(Y_2) @>{f_2^*}>> H^*(X_2).\n\\end{CD}\n\nIs it enough to induce a map between the Leray spectral sequences of $f_1$ and $f_2$ ?\n\nNote that I don't suppose that the above commutative diagram comes from topological maps, and therefore I have no way to define maps at the level of complexes preserving some filtration.\n\nMy question comes from the fact that, the $E_2$-term of the Leray spectral sequence of a map $f : X \\to Y$ involves the presheaf $$U \\to H^*(f^{-1}(U)),$$ and therefore only cohomological information on the map $f$ is required. Therefore, if we have a relation between two maps in cohomology, we should have a relation between their respective spectral sequences.\n\nThanks a lot !",
+  "lean": "theorem main :\n    part1_leray_filtration_and_functoriality ∧\n    part2_global_cohomology_does_not_preserve_leray_filtration ∧\n    part3_topological_leray_presheaf_counterexample",
+  "solution": {
+    "problem_id": "mo-304248",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248638",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:47:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:05:33Z"
+}

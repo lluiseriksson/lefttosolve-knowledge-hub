@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1803.05008",
+  "title": "Explicit tight bounds on the stably recoverable information for the inverse source problem",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "PDEs"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1803.05008",
+  "module": "OMAStatements.S_arxiv_1803_05008",
+  "file": "statements/arxiv-1803.05008.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1803.05008.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We also conjecture and support numerically a tight upper bound for the cut-off.\n\nFor the inverse source problem with the two-dimensional Helmholtz equation, the singular values of the 'source-to-near field' forward operator reveal a sharp frequency cut-off in the stably recoverable information on the source. We prove and numerically validate an explicit, tight lower bound for the spectral location of this cut-off. We also conjecture and support numerically a tight upper bound for the cut-off. The bounds are expressed in terms of zeros of Bessel functions of the first and second kind.",
+  "lean": "theorem main :\n    ∀ k sourceRadius measurementRadius : ℝ,\n      0 < k → 0 < sourceRadius → sourceRadius ≤ measurementRadius →\n      ∃ bandwidth upperBound : ℕ,\n        IsLeast (decreasingTailStarts k sourceRadius measurementRadius) bandwidth ∧\n          IsLeast {m : ℕ | k * sourceRadius ≤ firstPositiveYZero m} upperBound ∧\n            bandwidth ≤ upperBound",
+  "solution": {
+    "problem_id": "arxiv-1803.05008",
+    "handle": "deetilya",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248507",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-11T01:40:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:05:41Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-401067",
+  "title": "Edge morphism of a particular spectral sequence",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/401067",
+  "module": "OMAStatements.S_mo_401067",
+  "file": "statements/mo-401067.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-401067.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am not sure if this question is too elementary for MathOverflow and should strictly belong to Math StackExchange but I shall try my luck. Please feel free to close it in this case and I will migrate it over to the latter site.\n\nLet $\\mathcal{F}$ be a left exact functor between categories\n$\\mathcal{A}$ and $\\mathcal{B}$ and assume the former has enough injectives. Suppose $A^{\\bullet}$ is an object of $D^+(\\mathcal{A})$. If I am not mistaken there exists an $E_1$ spectral sequence $E_1^{p,q} = R^q\\mathcal{F}(A^p)\\Rightarrow R^{p+q}\\mathcal{F}(A^{\\bullet}) = E^{p+q}$. I have a rough idea pertaining to the edge morphism $E_2^{p,0}\\rightarrow E^{p}$ but could not wrap my head around the other edge morphism $E^{p}\\rightarrow E_1^{0,p}$. Could someone provide an explicit description (or a hint or sketch how one can attain an explicit description) of this edge morphism? It does not seem very ''natural'' to me at first glance. Thanks in advance.",
+  "lean": "theorem main :\n    part1_total_complex_and_edge_morphisms ∧\n    part2_derived_truncation_identification ∧\n    part3_concrete_witnesses",
+  "solution": {
+    "problem_id": "mo-401067",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248945",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T02:50:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:05:06Z"
+}

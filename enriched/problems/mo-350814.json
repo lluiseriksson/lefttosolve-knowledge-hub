@@ -1,0 +1,37 @@
+{
+  "id": "mo-350814",
+  "title": "special classes of ideals (eg. toric) that admit faster Buchberger algorithm?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/350814",
+  "module": "OMAStatements.S_mo_350814",
+  "file": "statements/mo-350814.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-350814.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have heard that toric ideals allow one to speed up the Buchberger algorithm considerably (see Grobner bases of toric ideals, Remark 2,3). My question is two-fold:\n\n• What are the precise complexity-theoretic bounds known for the Buchberger algorithm for toric ideals?\n\n• Are there other non-trivial classes of ideals on whom a grobner basis can be computed efficiently? Can you please provide a reference to them?\n\nFor context, I wish to use a grobner basis as a way to encode dataflow analysis problems in compiler construction, in a manner that allows mutiple analyses to \"share\" information easily. So, knowing special types of ideals and fast algorithms to compute their Grobner basis woud help design specific dataflow analyses.",
+  "lean": "theorem main :\n    (∀ (K : Type) [Field K] {n d : ℕ} (A : Fin n → Fin d → ℤ),\n      (∀ u v : Fin n →₀ ℕ,\n        monicBinomial (K := K) u v ∈ toricIdeal K A ↔ degA A u = degA A v) ∧\n      toricIdeal K A = Ideal.span {b : MvPolynomial (Fin n) K |\n        ∃ u v : Fin n →₀ ℕ, degA A u = degA A v ∧ b = monicBinomial u v} ∧\n      (toricIdeal K A).IsPrime) ∧\n    (∀ (K : Type) [CommRing K] {n d : ℕ} (A : Fin n → Fin d → ℤ)\n      (u₁ v₁ u₂ v₂ : Fin n →₀ ℕ),\n      spolyBinomial (K := K) u₁ v₁ u₂ v₂ =\n        monicBinomial ((u₁ ⊔ u₂) - u₂ + v₂) ((u₁ ⊔ u₂) - u₁ + v₁) ∧\n      (∀ w z u v : Fin n →₀ ℕ, u ≤ w →\n        monicBinomial (K := K) w z -\n          MvPolynomial.monomial (w - u) 1 * monicBinomial u v =\n          monicBinomial (w - u + v) z ∧\n        (degA A u = degA A v → degA A (w - u + v) = degA A w))) ∧\n    (∀ (K : Type) [CommRing K] {n : ℕ} (u₁ v₁ u₂ v₂ : Fin n →₀ ℕ),\n      Disjoint u₁.support u₂.support →\n      spolyBinomial (K := K) u₁ v₁ u₂ v₂ =\n        MvPolynomial.monomial v₂ 1 * monicBinomial u₁ v₁ -\n          MvPolynomial.monomial v₁ 1 * monicBinomial u₂ v₂) ∧\n    (∀ (K : Type) [Field K],\n      toricIdeal K twistedCubicMatrix =\n        Ideal.span ({X (0 : Fin 4) * X 2 - X 1 ^ 2,\n          X 0 * X 3 - X 1 * X 2,\n          X 1 * X 3 - X 2 ^ 2} : Set (MvPolynomial (Fin 4) K)))",
+  "solution": {
+    "problem_id": "mo-350814",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248823",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T02:37:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:05:09Z"
+}

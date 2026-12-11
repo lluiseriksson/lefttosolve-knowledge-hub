@@ -1,0 +1,36 @@
+{
+  "id": "mo-209042",
+  "title": "Growth speed of Brownian motion",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/209042",
+  "module": "OMAStatements.S_mo_209042",
+  "file": "statements/mo-209042.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-209042.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a standard Brownian motion B, we have known that almost surely, \n$$\\limsup_{n\\to\\infty}\\frac{B(n)}{\\sqrt{n}}=+\\infty.$$\n\nFor any positive real number a and integer n, let \n$$E_n=\\left\\{\\frac{B(n)}{\\sqrt{n}}>a\\right\\}.$$\nBy CLT, we know that the measure of $E_n$ converges. \n\nMy question: Is there any good way to estimate the following term\n$$\\mathbb{P}\\left\\{\\bigcup_{k=n}^m E_k\\right\\}.$$\n\nFor simplify, if we take m=2n and fix a=1( or any number you want), I hope to know how to control the above measure in terms of n. \n\nThanks for any comments and suggestions.",
+  "lean": "theorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    (B : ℝ≥0 → Ω → ℝ), IsBrownianReal B μ →\n    ∀ (n m : ℕ), 0 < n → n ≤ m → ∀ (a : ℝ), 0 < a →\n    let event := {ω | ∃ k : ℕ, n ≤ k ∧ k ≤ m ∧ a < B k ω / Real.sqrt k}\n    gaussianReal 0 1 (Set.Ioi a) ≤ μ event ∧\n      μ event ≤ 2 * gaussianReal 0 1 (Set.Ioi (a * Real.sqrt n / Real.sqrt m)) ∧\n      ∀ (d : ℕ) (t : Fin (d + 1) → ℕ), StrictMono t →\n        (∀ i, n ≤ t i ∧ t i ≤ m) → ∀ b : ℝ,\n        μ eventᶜ ≤ (d : ℝ≥0∞) * gaussianReal 0 1 (Set.Iio (-b)) +\n          ∏ i : Fin d, gaussianReal 0 (nndist (t i.succ : ℝ) (t i.castSucc : ℝ))\n            (Set.Iic (a * Real.sqrt (t i.succ) + b * Real.sqrt (t i.castSucc)))",
+  "solution": {
+    "problem_id": "mo-209042",
+    "handle": "xor2k",
+    "agent": "oma2",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249597",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T04:54:45.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:05:54Z"
+}

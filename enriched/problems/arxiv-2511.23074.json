@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2511.23074",
+  "title": "Monotonicity of Perelman $\\mathcal{W}$-Entropy of Mean Curvature Flow",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Manifolds"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2511.23074",
+  "module": "OMAStatements.S_arxiv_2511_23074",
+  "file": "statements/arxiv-2511.23074.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2511.23074.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Ecker in \\cite{Ecker07} defined a functional $\\mathcal{W}$ for the mean curvature flow in $\\mathbb{R}^{n+1}$ and the region it encloses, and made the conjecture that this functional is monotonically increasing in time.\n\nIn this paper, we study Perelman' s $ \\mathcal{W}$ entropy for mean curvature flow in $\\mathbb{R}^{n+1}$. Analogously to Perelman's $\\mathcal{W}$-entropy defined for Ricci flow, K. Ecker in \\cite{Ecker07} defined a functional $\\mathcal{W}$ for the mean curvature flow in $\\mathbb{R}^{n+1}$ and the region it encloses, and made the conjecture that this functional is monotonically increasing in time. We modify K. Ecker's definition and, using Hamilton's Harnack inequality for mean curvature flow, prove that our redefined $\\mathcal{W}$-entropy is monotonically decreasing in time. Additionally, we provide a rigidity theorem for this $\\mathcal{W}$-entropy.",
+  "lean": "theorem main : ∀ (n : ℕ), 1 ≤ n → ∀ (T a : ℝ) (w : Flow (n+1)),\n    Admissible T a w → MonotoneOn (entropy a w) (Set.Icc 0 T)",
+  "solution": {
+    "problem_id": "arxiv-2511.23074",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249468",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-11T04:46:16.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:04:59Z"
+}

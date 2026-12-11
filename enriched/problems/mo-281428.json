@@ -1,0 +1,37 @@
+{
+  "id": "mo-281428",
+  "title": "group action on Tor groups of modules and smash product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/281428",
+  "module": "OMAStatements.S_mo_281428",
+  "file": "statements/mo-281428.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-281428.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to understand theorem 3.4.2 from the paper \"Bernstein-Gelfand-Gelfand complexes and cohomology of nilpotent groups over $\\mathbf Z_{(p)}$ for representations with $p$-small weights\" by Polo and Tilouine.\n\nHere's the (part of the) setup relevant for my question.\n$S$ is a noncommutative ring with a two-sided ideal $I$. $\\Lambda$ is a group of automorphisms of $S$ preserving $I$.\nThey form the smash product $S \\Lambda$ defined as the ring $S \\otimes_{\\mathbf Z} \\mathbf Z [\\Lambda]$ with multiplication operation \\begin{equation} (s_1 \\otimes \\lambda_1) (s_2 \\otimes \\lambda_2) = s_1 \\lambda_1(s_2) \\otimes \\lambda_1 \\lambda_2 \\end{equation}\n\nLet now $N$ be a $S \\Lambda$-module (*). Then Theorem 3.4.2 gives (under some technical assumptions and more setup which I think is not relevant for my question) a filtered complex spectral sequence of $\\Lambda$-modules converging to \\begin{equation} \\mathrm {Tor}^S_{q-p} \\left( N, S / I \\right)_p \\end{equation}\n\nMy question: I do not understand how the structure of $\\Lambda$-modules is defined on these $\\mathrm {Tor}$-groups.\n\nFirst, let's address the (*): the statement of the theorem assumes that $N$ is a left $S \\Lambda$-module, but …",
+  "lean": "theorem main :\n    ∀ (S : Type) [Ring S] (I : TwoSidedIdeal S)\n      (Λ : Type) [Group Λ] [MulSemiringAction Λ S]\n      (_hI : ∀ (g : Λ) (x : S), x ∈ I → g • x ∈ I)\n      (N : Type) [AddCommGroup N] [Module (SkewMonoidAlgebra S Λ)ᵐᵒᵖ N],\n      letI : Module Sᵐᵒᵖ N :=\n        Module.compHom N (SkewMonoidAlgebra.singleOneRingHom (k := S) (G := Λ)).op\n      ∃ (instQ : Module (SkewMonoidAlgebra S Λ) I.ringCon.Quotient),\n        (∀ (g : Λ) (s x : S),\n          @HSMul.hSMul _ _ _ (@instHSMul _ _ instQ.toSMul)\n            (SkewMonoidAlgebra.single g s) (I.ringCon.mk' x) = I.ringCon.mk' (s * g • x)) ∧\n        letI : Module (SkewMonoidAlgebra S Λ) I.ringCon.Quotient := instQ\n        letI : Module S I.ringCon.Quotient :=\n          Module.compHom I.ringCon.Quotient (SkewMonoidAlgebra.singleOneRingHom (k := S) (G := Λ))\n        (∃ (P : LeftRes (SkewMonoidAlgebra S Λ) I.ringCon.Quotient),\n          ∀ n, @Module.Projective S _ (P.obj n) _\n            (Module.compHom (P.obj n) (SkewMonoidAlgebra.singleOneRingHom (k := S) (G := Λ)))) ∧\n        (∀ (L : LeftRes S I.ringCon.Quotient)\n           (dN : ∀ n, BalancedTensor S N (L.obj (n + 1)) →+ BalancedTensor S N (L.obj n))\n           (_hdN : ∀ n x y, dN n (tmul S N (L.obj (n + 1)) x y) = tmul S N (L.obj n) x (L.d n y))\n           (εN : BalancedTensor S N (L.obj 0) →+ BalancedTensor S N I.ringCon.Quotient)\n           (_hεN : ∀ x y, εN (tmul S N (L.obj 0) x y) = tmul S N I.ringCon.Quotient x (L.ε y)),\n          ∃ (act : ∀ n, DistribMulAction Λ (TorGroup S N I.ringCon.Quotient L dN n)),\n            (∃ (e0 : TorGroup S N I.ringCon.Quotient L dN 0 ≃+ BalancedTensor S N I.ringCon.Quotient),\n              (∀ z, e0 (QuotientAddGroup.mk ⟨z, trivial⟩) = εN z) ∧\n              (∀ (g : Λ) (x : N) (s : S),\n                e0 ((act 0).smul g (e0.symm (tmul S N I.ringCon.Quotient x (I.ringCon.mk' s)))) =\n                  tmul S N I.ringCon.Quotient\n                    (op (SkewMonoidAlgebra.single g⁻¹ (1 : S)) • x)\n                    (I.ringCon.mk' (g • s)))) ∧\n            (∀ (P : LeftRes (SkewMonoidAlgebra S Λ) I.ringCon.Quotient)\n               (hproj : ∀ n, @Module.Projective S _ (P.obj n) _\n                 (Module.compHom (P.obj n) (SkewMonoidAlgebra.singleOneRingHom (k := S) (G := Λ))))\n               (dNP : ∀ n, BalancedTensor S N ((restrictRes S Λ I.ringCon.Quotient P hproj).obj (n + 1)) →+\n                 BalancedTensor S N ((restrictRes S Λ I.ringCon.Quotient P hproj).obj n))\n               (_hdNP : ∀ n x y,\n                 dNP n (tmul S N ((restrictRes S Λ I.ringCon.Quotient P hproj).obj (n + 1)) x y) =\n                   tmul S N ((restrictRes S Λ I.ringCon.Quotient P hproj).obj n) x\n                     ((restrictRes S Λ I.ringCon.Quotient P hproj).d n y))\n               (φ : ∀ n, L.obj n →ₗ[S] (restrictRes S Λ I.ringCon.Quotient P hproj).obj n)\n               (_hφ : IsChainLift S I.ringCon.Quotient L (restrictRes S Λ I.ringCon.Quotient P hproj) φ)\n               (actP : ∀ n, DistribMulAction Λ\n                 (To",
+  "solution": {
+    "problem_id": "mo-281428",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248675",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:50:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:05:25Z"
+}

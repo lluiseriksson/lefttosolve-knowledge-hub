@@ -1,0 +1,37 @@
+{
+  "id": "mo-155947",
+  "title": "Action of Landweber-Novikov algebra on infinite polynomial ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/155947",
+  "module": "OMAStatements.S_mo_155947",
+  "file": "statements/mo-155947.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-155947.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Denote $\\text{Aut}(\\hat{{\\mathbb A}}^1)$ be the affine group over ${\\mathbb Z}$ that sends some ring $R$ to the strict automorphisms of $R[[t]]$, i.e. those of the form $X\\mapsto X + r_1 X^2 + r_2 X^3 + ...$ for some $r_i\\in R$. As far as I know, the dual Hopf algebra $B$ of ${\\mathcal O}(\\text{Aut}(\\hat{\\mathbb A}^1))$ is called the Landweber-Novikov algebra. Apart from this algebro-geometric and also the original topological definition in terms of $MU$, it can also be described as a particular algebra of differential operators acting on the infinite polynomial ring ${\\mathbb Z}[x_1,x_2,...]$ with all $x_i$ in degree $1$.\n\nQ: Is there a way to see the action of $B$ on ${\\mathbb Z}[x_1,x_2,...]$ form the above algebro-geometric definition?\n\nAny help and any comment about what I said is highly appreciated -- since I'm quite unfamiliar with the subject, it might well be that I already mixed up some things in what I said above.\n\nThank you!",
+  "lean": "theorem main :\n    -- Part 1: Aut(A^1_hat)(R) is a group under strict formal power series composition\n    (∀ (R : Type) [CommRing R],\n      strictId R 0 = 1 ∧\n      (∀ f g : Nat → R, f 0 = 1 → g 0 = 1 → strictComp f g 0 = 1) ∧\n      (∀ f : Nat → R, f 0 = 1 → strictComp (strictId R) f = f ∧ strictComp f (strictId R) = f) ∧\n      (∀ f g h : Nat → R, f 0 = 1 → g 0 = 1 → h 0 = 1 →\n        strictComp (strictComp f g) h = strictComp f (strictComp g h)) ∧\n      (∀ f : Nat → R, f 0 = 1 →\n        ∃ g : Nat → R, g 0 = 1 ∧ strictComp f g = strictId R ∧ strictComp g f = strictId R)) ∧\n    -- Part 2: Diagonal pullback action of Aut(A^1_hat)(R) on Z[x_0, x_1, ...]\n    (∀ (R : Type) [CommRing R] (f g : Nat → R), f 0 = 1 → g 0 = 1 →\n      (∀ P β, polyPullbackCoeff (strictId R) P β = (rawCoeff P β : R)) ∧\n      (∀ i k, polyPullbackCoeff f (polyVar i) (monPowVar i (k + 1)) = f k) ∧\n      (∀ a d, powCoeff (strictComp f g) a d =\n        finSum (d + 1) (fun c => powCoeff f a c * powCoeff g (a + c) (d - c))) ∧\n      (∀ α₁ α₂ β, monPullbackCoeff f (monMul α₁ α₂) β =\n        listSumR ((splitPairs β).map (fun p =>\n          monPullbackCoeff f α₁ p.1 * monPullbackCoeff f α₂ p.2)))) ∧\n    -- Part 3: Unique Landweber-Novikov coaction operations s_omega, Cartan formula,\n    -- differential operator realization, quadratic/Witt relations, and faithfulness\n    (∃ sOp : List Nat → RawPoly → RawPoly,\n      -- Respects polynomial equivalence and trimmed index equivalence\n      (∀ ω₁ ω₂ P Q, trim ω₁ = trim ω₂ → PolyEq P Q → PolyEq (sOp ω₁ P) (sOp ω₂ Q)) ∧\n      -- Z-linearity\n      (∀ ω P Q, PolyEq (sOp ω (polyAdd P Q)) (polyAdd (sOp ω P) (sOp ω Q))) ∧\n      (∀ ω c P, PolyEq (sOp ω (polySmul c P)) (polySmul c (sOp ω P))) ∧\n      -- Exact algebro-geometric dual pairing bridge\n      (∀ (R : Type) [CommRing R] (f : Nat → R), f 0 = 1 →\n        ∀ P β, polyPullbackCoeff f P β =\n          listSumR ((boundedSeqs (listSum β) (listSum β)).map (fun ω =>\n            (rawCoeff (sOp ω P) β : R) * evalMon f ω))) ∧\n      -- Uniqueness of sOp from the universal algebro-geometric pullback\n      (∀ sOp' : List Nat → RawPoly → RawPoly,\n        (∀ ω₁ ω₂ P, trim ω₁ = trim ω₂ → PolyEq (sOp' ω₁ P) (sOp' ω₂ P)) →\n        (∀ ω P β, listSum β < omegaWeight ω → rawCoeff (sOp' ω P) β = 0) →\n        (∀ (R : Type) [CommRing R] (f : Nat → R), f 0 = 1 →\n          ∀ P β, polyPullbackCoeff f P β =\n            listSumR ((boundedSeqs (listSum β) (listSum β)).map (fun ω =>\n              (rawCoeff (sOp' ω P) β : R) * evalMon f ω))) →\n        ∀ ω P, PolyEq (sOp' ω P) (sOp ω P)) ∧\n      -- Identity and Cartan / Leibniz formula\n      (∀ P, PolyEq (sOp [] P) P) ∧\n      (∀ ω P Q, PolyEq (sOp ω (polyMul P Q))\n        ((splitPairs ω).foldr\n          (fun p acc => polyAdd (polyMul (sOp p.1 P) (sOp p.2 Q)) acc) polyZero)) ∧\n      -- First-order differential operator identification s_{e_k} = sum_i x_i^{k+1} d/dx_i\n      (∀ k P, 1 ≤ k → PolyEq (sOp (monVar (k - 1)) P) (wittDiff k P)) ∧\n      -- Action on single variables x_i\n     ",
+  "solution": {
+    "problem_id": "mo-155947",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248579",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:44:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:05:39Z"
+}

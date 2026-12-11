@@ -1,0 +1,37 @@
+{
+  "id": "mo-420541",
+  "title": "Counting points of parabolic Springer fibers",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/420541",
+  "module": "OMAStatements.S_mo_420541",
+  "file": "statements/mo-420541.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-420541.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a reductive group over an (algebraically closed ) field. To each parabolic subgroup $P \\subseteq G$ and $x \\in G$ we can consider two types of partial Springer fibers associated to it :\n\n$$1)\\mathcal{P}_{x,1}=\\{\\ g \\in G/P \\ | \\ g^{-1}xg \\in U_P \\} $$ where $U_P$ is the unipotent radical of $P$ and\n\n$$2)\\mathcal{P}_{x,2}=\\{\\ g \\in G/P \\ | \\ g^{-1}xg \\in P_{uni} \\} $$ where $P_{uni}$ is the unipotent subvariety of $P$.\n\nI haven't really understood which one we should take as the correct generalization of the standard Springer fibers (for $P=B$ Borel subgroup). In the original article by Bohro-MacPherson I think they study the latter and they show its cohomology is given by the $W(L)$ invariant of the usual Springer fiber (where $L\\subseteq P$ is a Levi subgroup). In the same way more or less we are able to compute its points over a finite field at least in the case $G=Gl_n$(as in this answer Number of points of parabolic Springer fibres).\n\nWhat about the first type of fiber however? Is there a nice combinatorial expression for its number of points over a finite field? I'm really interested in the case $G=Gl_n$",
+  "lean": "theorem main :\n    -- Part 1: Inclusion, s-step nilpotency obstruction, and Borel coincidence (P = B)\n    (∀ (R : Type) [CommRing R],\n      (1 : R) ≠ 0 → (∀ a b : R, a * b = 0 → a = 0 ∨ b = 0) →\n      -- (1a) P_{u,1} is always contained in P_{u,2}\n      (∀ (n s : Nat) (N : Fin n → Fin n → R) (V : Fin (s + 1) → (Fin n → R) → Prop),\n        IsPartialFlag V → InFlagFiber1 N V → InFlagFiber2 N V) ∧\n      -- (1b) s-step obstruction: P_{u,1} != empty forces N^s = 0\n      (∀ (n s : Nat) (N : Fin n → Fin n → R) (V : Fin (s + 1) → (Fin n → R) → Prop),\n        IsPartialFlag V → InFlagFiber1 N V → ∀ v i, matVec (matPow N s) v i = 0) ∧\n      -- (1c) Borel coincidence: for upper-triangular nilpotent N, N in b iff N in u_B\n      (∀ (n m : Nat) (N : Fin n → Fin n → R),\n        IsUpperTri N → (∀ i j, matPow N m i j = 0) → IsStrictlyUpperTri N)) ∧\n    -- Part 2: Maximal parabolic P_{(k, n-k)} characterization & Jordan block separation (n >= 3)\n    (∀ (R : Type) [CommRing R],\n      (1 : R) ≠ 0 →\n      -- (2a) W in P_{u,1} iff im(N) <= W <= ker(N), which forces N^2 = 0\n      (∀ (n : Nat) (N : Fin n → Fin n → R) (W : (Fin n → R) → Prop),\n        InFlagFiber1 N (maxParabolicFlag W) ↔\n          ((∀ v, W v → ∀ i, matVec N v i = 0) ∧ (∀ w, W (matVec N w)))) ∧\n      -- (2b) For regular Jordan block J_n (n >= 3): P_{I+J_n, 1} = empty, while stdSubspace in P_{I+J_n, 2}\n      (∀ (n k : Nat), 3 ≤ n →\n        (∀ W : (Fin n → R) → Prop, ¬ InFlagFiber1 (jordanBlock R n) (maxParabolicFlag W)) ∧\n        InFlagFiber2 (jordanBlock R n) (maxParabolicFlag (stdSubspace n k)))) ∧\n    -- Part 3: Exact F_q-point counts & q-binomial formulas on GL_3(F_q) / P_{(1,2)}\n    (∀ (q : Nat) [CommRing (Fin q)],\n      IsFieldRing (Fin q) →\n      -- (3a) Partition (1,1,1) (N = 0): |P_{I,1}| = |P_{I,2}| = [3 choose 1]_q = q^2 + q + 1\n      qBinom q 3 1 = q * q + q + 1 ∧\n      qBinom q 2 1 = q + 1 ∧\n      qBinom q 1 0 = 1 ∧\n      ExactLineCount (InLineFiber1 (zeroMat3 (Fin q))) (qBinom q 3 1) ∧\n      ExactLineCount (InLineFiber2 (zeroMat3 (Fin q))) (qBinom q 3 1) ∧\n      -- (3b) Partition (2,1) (N = E_{0,1}, rank 1, N^2 = 0): |P_{u,1}| = [1 choose 0]_q = 1 < q + 1 = [2 choose 1]_q = |P_{u,2}|\n      ExactLineCount (InLineFiber1 (elemE01 (Fin q))) (qBinom q 1 0) ∧\n      ExactLineCount (InLineFiber2 (elemE01 (Fin q))) (qBinom q 2 1) ∧\n      -- (3c) Partition (3) (N = J_3, regular, J_3^2 != 0): |P_{u,1}| = 0 while |P_{u,2}| = 1\n      ExactLineCount (InLineFiber1 (jordanBlock (Fin q) 3)) 0 ∧\n      ExactLineCount (InLineFiber2 (jordanBlock (Fin q) 3)) 1) ∧\n    -- Part 4: Concrete finite field witness F_2 (q = 2, giving counts (7,7), (1,3), (0,1))\n    (∃ (_ : CommRing (Fin 2)),\n      IsFieldRing (Fin 2) ∧\n      qBinom 2 3 1 = 7 ∧ qBinom 2 2 1 = 3 ∧ qBinom 2 1 0 = 1)",
+  "solution": {
+    "problem_id": "mo-420541",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248943",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T02:50:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:05:02Z"
+}
