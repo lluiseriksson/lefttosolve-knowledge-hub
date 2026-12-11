@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T06:29:03Z",
-  "cycle": 107,
+  "updated_utc": "2026-12-11T07:06:14Z",
+  "cycle": 108,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,95 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2512,
-        "projects": 1877
+        "results": 2514,
+        "projects": 1879
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000019",
+          "title": "Resolution of the Blekherman-Lindberg-Shu Conjecture on Hook-Shaped Symmetric Hyperbolic Polynomials",
+          "arxiv_cats": [
+            "math.AG",
+            "math.OC",
+            "math.CO"
+          ],
+          "repository": "david44hello/paper_blekherman-lindberg-shu-2023-hook-shaped-hyperbolic",
+          "trust": "high",
+          "published_at": "2026-12-11T06:51:49Z",
+          "abstract": "A complete, 100% unconditional Lean 4.35.0 formalization of \"The Blekherman-Lindberg-Shu (2023) conjecture on hook-shaped symmetric hyperbolic polynomials is true\" (Dave Goel, v1.00, 19 pp.), with zero custom Lean axioms, zero external literature hypotheses, zero structural envel",
+          "theorem_names": [
+            "BLS082Registry.thm_1_1_main",
+            "BLS082Registry.thm_1_3_smoothness_bezout",
+            "BLS082Registry.thm_1_4_nonext",
+            "BLS082Registry.thm_1_5_conj22_disproof"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "euler",
+            "hall",
+            "krawtchouk",
+            "np",
+            "polynomial",
+            "positive semidefinite"
+          ],
+          "matched_repos": [
+            "classical-lie-gauge-matching-chasm",
+            "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
+            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+            "one-amos-three-sites-v2",
+            "linear-arboricity-forest-barriers",
+            "rooted-tree-majorants-holes-v2"
+          ],
+          "top_repo_score": 16,
+          "priority_score": 125
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000018",
+          "title": "Uniform Chow-Chart Cutout Degree Bound for Symmetric Powers of Projective Varieties",
+          "arxiv_cats": [
+            "math.AG",
+            "math.NT"
+          ],
+          "repository": "david44hello/paper_isolated-points-curves-uniform-effective",
+          "trust": "high",
+          "published_at": "2026-12-11T06:33:11Z",
+          "abstract": "A Lean 4.35.0 formalization of the uniform Chow-chart cutout degree bound (Lemma 2.2, Part 2(b)) and supporting algebraic, spectral, and combinatorial companion engines from \"Rank-Free Uniform Boundedness and Explicit Effective Heights in Every Degree: Isolated Points on Curves, ",
+          "theorem_names": [
+            "IsolatedPoints085Registry.lem_2_2_chart_cutout_weight"
+          ],
+          "domains": [
+            "yang_mills_lattice_qft",
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "galois",
+            "hall",
+            "np",
+            "poincare",
+            "polynomial",
+            "spectral"
+          ],
+          "matched_repos": [
+            "exact-classical-algebraic-curves-evolutes-pedals-envelopes",
+            "all-cut-bosonic-ppt-balls-radical-law",
+            "linear-arboricity-forest-barriers",
+            "direct-sum-spectral-fanout-memory-v2",
+            "exact-projective-incidence-triangle-centers-conic-geometry",
+            "grid-nogo-combinatorial-certificates-v2"
+          ],
+          "top_repo_score": 18,
+          "priority_score": 140
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000017",
@@ -1469,72 +1554,6 @@
           ],
           "top_repo_score": 7,
           "priority_score": 71
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000044",
-          "title": "Weighted edge recoloring and 1-factorization across a cut",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "jtraverso/weighted-edge-recoloring",
-          "trust": "high",
-          "published_at": "2026-12-10T15:44:07Z",
-          "abstract": "Lean formalization of Theorem 9 of the author's preprint \"Weighted edge recoloring and 1-factorization across a cut\" (Preprint 1.0). The comparison selects the hybrid factorization theorem alone. Theorem 9 (factorization_from_weighted_nibble): for every real δ with 0 < δ < 1 ther",
-          "theorem_names": [
-            "WeightedPaper.Repair.factorization_from_weighted_nibble"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "coloring",
-            "colouring",
-            "graph",
-            "hall",
-            "ring",
-            "spectral"
-          ],
-          "matched_repos": [
-            "quantum-max-d-cut-breaking-two-thirds",
-            "all-cut-bosonic-ppt-balls-radical-law",
-            "quantum-max-d-cut-hook",
-            "row-sums-method-not-theorem-v2",
-            "direct-sum-spectral-fanout-memory-v2",
-            "gauge-twisted-quantum-max-cut"
-          ],
-          "top_repo_score": 16,
-          "priority_score": 110
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000043",
-          "title": "The Full-Block MSRD Conjecture in Dimension Four over Quadratic Extensions",
-          "arxiv_cats": [
-            "math.CO",
-            "cs.IT"
-          ],
-          "repository": "jquesnelle/msrd-full-blocks-dim4-m2-lean",
-          "trust": "high",
-          "published_at": "2026-12-10T15:12:22Z",
-          "abstract": "Resolves the full-block case k = 4, m = 2 of the Maximum Sum-Rank Distance (MSRD) conjecture of Astore and Zullo unconditionally in both odd and even characteristic: for any finite field F = F_q, quadratic extension K/F, and t >= 4 two-dimensional F-subspaces U_1, ..., U_t <= K^4",
-          "theorem_names": [
-            "MSRDFullBlocksDim4.msrd_full_blocks_dim4_m2"
-          ],
-          "domains": [],
-          "matched_keywords": [],
-          "matched_repos": [
-            "affine-subspace-even-quadratic",
-            "iterated-sum-product-dimension-v2",
-            "hunter-conjecture-continuous-measure-odd-n",
-            "permanent-determinant-tensor-rank-chasm",
-            "affine-subspace-odd-half-barrier",
-            "chebyshev-block-sensitivity-bounds"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 65
         }
       ]
     },
