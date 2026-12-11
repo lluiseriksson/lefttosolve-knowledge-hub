@@ -1,0 +1,36 @@
+{
+  "id": "mo-495534",
+  "title": "Height Function on fibre of a fibration",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/495534",
+  "module": "OMAStatements.S_mo_495534",
+  "file": "statements/mo-495534.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495534.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $M$ be a smooth manifold of dimension $3$ and $h : M \\to \\mathbb{R}$ be a height function on $M$.\n\nHere , height function $h : M \\to \\mathbb{R}$ means a smooth function with the following properties :\n\n(i) $h|_{\\partial M}$ is Morse.\n\n(ii)$h$ is Morse on the interior of $M$.\n\n(iii)The level sets of $h$ meet $\\partial M$ transversely away from critical points of $h|_{\\partial M}$.\n\nNow ,we construct a family of functions $f_{t}:h^{-1}(t) \\to S^1$ (where , for all but finitely many $\\theta$, $f_{t} ^{-1}(\\theta)$ is a compact , properly embedded $1$-manifold )with rules on how $f_{t}$ changes with $t$ such that $F : M \\to S^1 $ by $F(x):=f _{h(x)} (x) $ is a fibration , i.e a fibre bundle over $S^1$.\n\nMy question : Is $h|_{F^{-1}(\\theta)}$ a height function on ${F^{-1}(\\theta)}$ $?$\n\nIntuitively , I think it is a height function on $F^{-1}(\\theta )$ as $F^{-1}(\\theta )$ has been created by gluing $f_{t} ^{-1}(\\theta) \\in h^{-1}(t)$ for all $t$ .\n\nCan you please help ?",
+  "lean": "theorem main : ∃ h : ℝ → ℝ → ℝ → ℝ,\n    ContDiff ℝ ∞ (fun p : ℝ × ℝ × ℝ => h p.1 p.2.1 p.2.2) ∧\n    (∀ y t, Function.Periodic (fun x => h x y t) (2 * π)) ∧\n    (∀ x t, Function.Periodic (fun y => h x y t) (2 * π)) ∧\n    (∀ x y, Function.Periodic (h x y) (2 * π)) ∧\n    (∀ x y t, Critical h x y t → (Hessian h x y t).det ≠ 0) ∧\n    (∀ s, {t ∈ Icc (-(π / 2)) (3 * π / 2) | ¬ IsRegularSlice h s t}.Finite) ∧\n    (∀ y, dx h 0 y 0 = 0 ∧ dy h 0 y 0 = 0 ∧\n      dy (dy h) 0 y 0 = 0 ∧ dx (dy h) 0 y 0 = 0)",
+  "solution": {
+    "problem_id": "mo-495534",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/217224",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T08:37:19.679141+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:41:13Z"
+}

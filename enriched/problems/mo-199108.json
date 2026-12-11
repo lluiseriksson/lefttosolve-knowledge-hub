@@ -1,0 +1,36 @@
+{
+  "id": "mo-199108",
+  "title": "Lower bound on the tail of the hypergeometric distribution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/199108",
+  "module": "OMAStatements.S_mo_199108",
+  "file": "statements/mo-199108.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-199108.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose there is a bag with $M$ white marbles and $N - M$ black marbles. Let $H(n, N, M)$ be a random variable which is number of white marbles in a draw, without replacement, of $n$ marbles from a bag. \n\nIt is known (see [1]) that\n$$\nPr\\left[ \\frac{H(n, N, M)}{n} \\geq \\frac{M}{N} + t\\right] \\leq e^{-2t^2 n}\n$$\nand \n$$\nPr\\left[ \\frac{H(n, N, M)}{n} \\leq \\frac{M}{N} - t\\right] \\leq e^{-2t^2 n}\n$$\n\nI am looking for a similar lower bound to the left hand side. Specifically a function $f(n, N, M, t)$ such that \n\n• $Pr\\left[ \\frac{H(n, N, M)}{n} \\geq \\frac{M}{N} + t\\right] \\geq f(n, N, M, t)$\n\n• $Pr\\left[ \\frac{H(n, N, M)}{n} \\leq \\frac{M}{N} - t\\right] \\geq f(n, N, M, t)$\n\n• For all $\\epsilon$ there are $k$ and $t^*$ such that \n$$\n\\frac{1}{2} - \\epsilon < f(kn, kN, kM, t^*)\n$$\n\nNote $\\frac{H(n, N, M)}{n}$ is the fraction of balls from the sample which are white and $\\frac{M}{N}$ is the expected value of $\\frac{H(n, N, M)}{n}$. Let $T_t$ be the even that \n$$\n\\left|\\frac{H(n, N, M)}{n} - Exp\\left[\\frac{H(n, N, M)}{n}\\right]\\right|\\geq t. \n$$\n\nCondition 3. can be thought of as saying, \n\n\"if we imagine the balls are infinitely divisible, then \n$$\n\\lim_{t \\to 0} \\Pr(T_t) = 1,\n$$ \ni.e. as …",
+  "lean": "theorem main : ∃ f : ℕ → ℕ → ℕ → ℝ → ℝ,\n  (∀ n N M, 0 < n → n ≤ N → M ≤ N → ∀ t, 0 < t →\n    f n N M t ≤ upper n N M t ∧ f n N M t ≤ lower n N M t) ∧\n  (∀ n N M, 0 < n → n ≤ N → M ≤ N → ∀ ε : ℝ, 0 < ε →\n    ∃ k : ℕ, 0 < k ∧ ∃ t : ℝ, 0 < t ∧\n      (1 / 2 : ℝ) - ε < f (k * n) (k * N) (k * M) t)",
+  "solution": {
+    "problem_id": "mo-199108",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247444",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T23:15:34.8316+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:41:08Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-415363",
+  "title": "Objects whose representable presheaf is a fibration",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/415363",
+  "module": "OMAStatements.S_mo_415363",
+  "file": "statements/mo-415363.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-415363.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is there any literature on representable presheaves which are fibrations, or categories such that all representable presheaves are fibrations?\n\nA representable presheaf $$\\mathcal{C}(-,X):\\mathcal{C}^{op}\\to{\\bf Set}$$ being a fibration would mean that for any function $$f':Y'\\to \\mathcal{C}(A,X)$$ there exists a Cartesian arrow $$f:A\\to Y$$ in $\\mathcal{C}$ such that $$\\mathcal{C}(-,X)(f)=\\circ f=f'$$ so $f'$ is just precomposition with $f$, and in particular $Y'=\\mathcal{C}(Y,X)$. This in turn means that for any coinitial arrow $$g:A\\to Z$$ (coterminal in $\\mathcal{C}^{op}$) such that there exists a function $v':\\mathcal{C}(Z,X)\\to\\mathcal{C}(Y,X)$ satisfying $$\\mathcal{C}(-,X)(f)\\circ v'=\\mathcal{C}(-,X)(g)$$ there exists a unique arrow $$v:Y\\to Z$$ such that $v'$ is precomposition with $v$ and $$v\\circ f=g.$$\n\nAll of this seems to be saying that we have nice representability properties for functions into Hom-sets such that the representable presheaf of the codomain object in the Hom-set is a fibration. This seems like something interesting, but a brief search for literature only turned up the notion of a fibrant object in a model category.\n\nThe Yoneda embedding of a category …",
+  "lean": "theorem main : (∀ (C : Type u) [Category.{u} C] (X : C),\n    ¬ HasRepresentableLifts C X) ∧\n    HasRepresentableLifts (Type u)ᵒᵖ (Opposite.op (PUnit : Type u))",
+  "solution": {
+    "problem_id": "mo-415363",
+    "handle": "DanielZagaynov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/203375",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-08T22:22:34.767111+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:41:11Z"
+}

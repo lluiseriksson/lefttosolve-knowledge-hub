@@ -1,6 +1,6 @@
 # Near-Completion Reduction Gaps (What Remains to Close Parent Conjectures)
 
-Updated `2026-12-11T16:30:15Z` (Cycle #683).
+Updated `2026-12-11T16:41:55Z` (Cycle #684).
 
 ## Parent Problems With Enriched Open Sub-Lemmas
 
@@ -16,17 +16,17 @@ Updated `2026-12-11T16:30:15Z` (Cycle #683).
   - Open step: `Erdos1056.erdos_1056.variants.noll_simmons.R1.H2`
 - **`Erdos1159.erdos_1159`** (1 open steps remaining; repos: erdos-723-projective-plane-kernels, erdos-1159-projective-blocking-caps, exact-projective-incidence-triangle-centers-conic-geometry, erdos-107-happy-ending-chirotope-barriers, erdos-lovasz-tihany-4-4-alpha-3-lean4, erdos-lovasz-tihany-4-5-alpha-3-lean4)
   - Open step: `Erdos1159.erdos_1159.R2.H1`
-- **`Erdos911.erdos_911`** (1 open steps remaining; repos: erdos-911-size-ramsey-barriers, erdos-128-one-fortieth, erdos-107-happy-ending-chirotope-barriers, erdos-lovasz-tihany-4-4-alpha-3-lean4, erdos-lovasz-tihany-4-5-alpha-3-lean4, jsp-000455-induced-ramsey)
+- **`Erdos911.erdos_911`** (1 open steps remaining; repos: erdos-911-size-ramsey-barriers, erdos-107-happy-ending-chirotope-barriers, erdos-lovasz-tihany-4-4-alpha-3-lean4, erdos-lovasz-tihany-4-5-alpha-3-lean4, jsp-000455-induced-ramsey, all-r-bollobas-nikiforov-mehler)
   - Open step: `Erdos911.erdos_911.R1.H2`
 - **`Erdos1053.erdos_1053`** (1 open steps remaining; repos: erdos-1-sum-distinct-n9, erdos-1052-unitary-perfect-obstructions, erdos-1053-multiperfect-smoothness-barriers, erdos-107-happy-ending-chirotope-barriers, jsp-000853-set-mappings, turan-power-sum-c42)
   - Open step: `Erdos1053.erdos_1053.R1.H2`
 - **`mo-294407`** (1 open steps remaining; repos: convex-body-affine-volume-geometry, ym-d4-all-lengths-zero-straddling-osrp, affine-subspace-conic-nonsquare, affine-subspace-exact-q8, affine-subspace-factor1-rigidity, affine-subspace-exact-q7)
   - Open step: `mo-294407.R1.H2`
-- **`oeis-a335315`** (1 open steps remaining; repos: erdos-1-sum-distinct-n9, jsp-000853-set-mappings, turan-power-sum-c42, direct-sum-spectral-fanout-memory-v2, iterated-sum-product-dimension-v2)
+- **`oeis-a335315`** (1 open steps remaining; repos: erdos-1-sum-distinct-n9, jsp-000853-set-mappings, jsp-000385-lean, turan-power-sum-c42, direct-sum-spectral-fanout-memory-v2, iterated-sum-product-dimension-v2)
   - Open step: `oeis-a335315.R1.H2`
 - **`arxiv-2402.02199`** (1 open steps remaining; repos: kneser-xor-power-cliques, entropic-ricci-stars-bipartite-sqrtlog, eulerian-bipartite-c4-packing, iterated-sum-product-dimension-v2, plucker-grassmannian-exterior-square-two-qubit-magic, quantum-max-d-cut-breaking-two-thirds)
   - Open step: `arxiv-2402.02199.R1.H2`
-- **`Homogeneous.monolithicSpace_exists_nhds_generated_countable`** (1 open steps remaining; repos: ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4, ym-sharp-free-circular-lsi-compact-groups, d4-ym-topological-admissibility, d4-ym-topological-charge-bpst-instanton-and-susceptibility, tuza-general-mad-249-35)
+- **`Homogeneous.monolithicSpace_exists_nhds_generated_countable`** (1 open steps remaining; repos: ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4, ym-sharp-free-circular-lsi-compact-groups, compact-group-fibration-lsi-ym, d4-ym-topological-admissibility, d4-ym-topological-charge-bpst-instanton-and-susceptibility, tuza-general-mad-249-35)
   - Open step: `Homogeneous.monolithicSpace_exists_nhds_generated_countable.R1.H2`
 - **`mse-1855226`** (1 open steps remaining; repos: all-cut-bosonic-ppt-balls-radical-law, qft-second-order-euler-parity-k4-prime5-nonppt-6d, all-r-bollobas-nikiforov-mehler, all-r-lorentz-kkt-hamming-turan, jrs-antidistinguishability-all-n, lattice-gauge-block-coercivity-v2)
   - Open step: `mse-1855226.R1.H2`
@@ -62,15 +62,15 @@ Updated `2026-12-11T16:30:15Z` (Cycle #683).
   - Open step: `mo-244828.R1.H3`
 - **`mo-259626`** (1 open steps remaining; repos: exact-eigenvalue-localization-spread-polynomial-root-geometry, extremal-polynomial-approximation-geometry, algebraic-entropy-gauge-cmi-v2, lattice-gauge-block-coercivity-v2, polynomial-decomposition-reconfig-certificates-v2, quantum-cloning-estimation-geometry)
   - Open step: `mo-259626.R1.H1`
-- **`arxiv-2010.10326`** (1 open steps remaining; repos: ym-entropic-ricci-cycles-exact-order, biased-graph-lorentzian-wall-chasm, entropic-ricci-complete-graph-potts, erdos-128-one-fortieth, graph-operator-snf-duality-v2, hypercube-edge-khitting-q3-hierarchy)
+- **`arxiv-2010.10326`** (1 open steps remaining; repos: ym-entropic-ricci-cycles-exact-order, biased-graph-lorentzian-wall-chasm, entropic-ricci-complete-graph-potts, graph-operator-snf-duality-v2, hypercube-edge-khitting-q3-hierarchy, hypercube-edge-punctured-q3)
   - Open step: `arxiv-2010.10326.R1.H2`
 
 ## Top Active Reduction Trees (Last 24h Surge)
 
 - **`Erdos470.erdos_470.variants.odd_weird_10_pow_21`**: `136` steps solved in last 24h (`231` total solved steps)
-- **`Erdos1052.erdos_1052`**: `133` steps solved in last 24h (`4554` total solved steps)
+- **`Erdos1052.erdos_1052`**: `130` steps solved in last 24h (`4554` total solved steps)
 - **`Erdos114.erdos_114`**: `60` steps solved in last 24h (`91` total solved steps)
-- **`Erdos107.erdos_107`**: `59` steps solved in last 24h (`624` total solved steps)
+- **`Erdos107.erdos_107`**: `56` steps solved in last 24h (`624` total solved steps)
 - **`RamseyNumbers.ramsey_number_four_five`**: `49` steps solved in last 24h (`259` total solved steps)
 - **`Erdos396.erdos_396`**: `46` steps solved in last 24h (`1116` total solved steps)
 - **`oeis-a344146`**: `45` steps solved in last 24h (`45` total solved steps)

@@ -1,0 +1,36 @@
+{
+  "id": "mo-269749",
+  "title": "Hurewicz fibration among categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/269749",
+  "module": "OMAStatements.S_mo_269749",
+  "file": "statements/mo-269749.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-269749.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "All Hurewicz fibrations in the category $Top$ of topological spaces are fibrations in all subcategories of $Top$, such as the category $CG$ of compactly generated spaces, but not conversely. \n\nMy request is: an example of a Hurewicz fibration in $CG$ that is not a Hurewicz fibration in $Top$.",
+  "lean": "theorem main :\n    ∃ (E B : Type) (instE : TopologicalSpace E) (instB : TopologicalSpace B) (p : E → B),\n      @T2Space E instE ∧ @T2Space B instB ∧\n      @IsHurewiczFibrationCG E B instE instB p ∧\n      ¬ @IsHurewiczFibrationTop E B instE instB p",
+  "solution": {
+    "problem_id": "mo-269749",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/216198",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-07T07:30:55.73101+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T16:41:15Z"
+}
