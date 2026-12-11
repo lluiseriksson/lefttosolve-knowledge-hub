@@ -1,0 +1,36 @@
+{
+  "id": "mo-342950",
+  "title": "Restriction of the ample and the effective cones to a very ample smooth hypersurface",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/342950",
+  "module": "OMAStatements.S_mo_342950",
+  "file": "statements/mo-342950.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-342950.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $Y\\subset X$ be a very ample smooth hypersurface in a smooth projective variety $X$ of dimension at least $4$. By Lefschetz hyperplane theorem this embedding induces an isomorphism $\\mathrm{NS}X\\cong \\mathrm{NS}Y$. Does this isomorphism induce an isomorphism on the cones of the pseudo-effective and nef divisors?\n\nIt is easy to see that the cone $\\overline{\\mathrm{NE^1}}(X)$ is a subcone of $\\overline{\\mathrm{NE^1}}(Y)$ and the same for $\\overline{\\mathrm{Eff^1}}(X)$. \nAre there additionals condition on $X$ and $Y$ to state an equality of the cones?",
+  "lean": "theorem main :\n    ∀ {k : Type u} [Field k] [IsAlgClosed k] {X Y : Scheme.{u}}\n    (s : X ⟶ Spec (CommRingCat.of k)) (t : Y ⟶ Spec (CommRingCat.of k))\n    (i : Y ⟶ X) (hi : i ≫ s = t)\n    (hX : IsIntegral X) (hs : Smooth s) (ht : Smooth t)\n    (hd : 4 ≤ topologicalKrullDim X) (hY : IsVeryAmpleHypersurface s i)\n    (m : ℕ) (a : Fin m → ℝ) (f : Fin m → ProjectiveMap s),\n    IsNef a f ↔ IsNef a (fun j => (f j).pullback i hi)",
+  "solution": {
+    "problem_id": "mo-342950",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254187",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T17:04:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T17:17:40Z"
+}

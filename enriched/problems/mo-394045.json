@@ -1,0 +1,36 @@
+{
+  "id": "mo-394045",
+  "title": "Bijective to algebraic space implies isomorphism",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/394045",
+  "module": "OMAStatements.S_mo_394045",
+  "file": "statements/mo-394045.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394045.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth irreducible variety over $\\mathbb{C}$ and $Y$ be a smooth algebraic space proper over $\\mathbb{C}$. Assume $f:X \\to Y$ is a morphism such that bijective on $\\mathbb{C}$-points.\n\nQuestion: Is $f$ an isomorphism? Hence $Y$ is a variety?\n\nWhen $Y$ is already a variety, this is true from Zariski's Main Theorem (see for example Bijection implies isomorphism for algebraic varieties).",
+  "lean": "theorem main :\n    ∀ (X : Scheme.{0}) (pX : X ⟶ ComplexSpectrum),\n      IrreducibleSpace X → IsSeparated pX → QuasiCompact pX → Smooth pX →\n      ∀ (Y : SmoothProperSpace ComplexSpectrum)\n        (f : yoneda.obj X ⟶ Y.F) (hf : f ≫ Y.p = yoneda.map pX),\n        Function.Bijective (mapSectionsOver f hf) → IsIso f",
+  "solution": {
+    "problem_id": "mo-394045",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254206",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T17:04:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T17:17:33Z"
+}

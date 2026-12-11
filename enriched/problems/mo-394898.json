@@ -1,0 +1,36 @@
+{
+  "id": "mo-394898",
+  "title": "Persistence of homoclinic points in the non-compact case",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/394898",
+  "module": "OMAStatements.S_mo_394898",
+  "file": "statements/mo-394898.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-394898.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "It is well known that a transverse homoclinic point of a hyperbolic periodic point of a $C^1$-diffeomorphism of a compact manifold $M$ persists under small $C^1$ perturbations. This follows easily from the general continuity properties of hyperbolic sets and the fact that the union of orbits of the periodic point and the homoclinic point form a hyperbolic set.\n\nDoes the same hold for non-compact manifolds (with the usual Whitney topology on the set of all $C^1$ diffeomorphisms)?",
+  "lean": "theorem main :\n    ∀ [T2Space M] [SecondCountableTopology M] [IsManifold (𝓘(ℝ, Model n)) 1 M]\n      [NoncompactSpace M],\n    ∀ (f : Diffeo n M) (p q : M) (k : ℕ),\n    HyperbolicPeriod f p k → TransverseHomoclinic f p q k →\n    ∀ P ∈ 𝓝 p, ∀ Q ∈ 𝓝 q, ∃ b : WhitneyData f,\n      ∀ g : Diffeo n M, InWhitneyNeighborhood b g →\n        ∃ p' ∈ P, ∃ q' ∈ Q, HyperbolicPeriod g p' k ∧ TransverseHomoclinic g p' q' k",
+  "solution": {
+    "problem_id": "mo-394898",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254232",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T17:10:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T17:17:31Z"
+}

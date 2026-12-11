@@ -1,0 +1,37 @@
+{
+  "id": "mo-393961",
+  "title": "Strong contractibility of unitary group of properly infinite von Neumann algebras",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/393961",
+  "module": "OMAStatements.S_mo_393961",
+  "file": "statements/mo-393961.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-393961.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the introduction of their 1993 paper (see reference below), Popa and Takesaki write\n\nAs it turns out, in these topologies [the weak and strong topology] $U(\\mathscr{H})$ is again contractible (cf.\n[8]) by an argument that goes back to Kakutani's proof in 1943 of the\ncontractibility of the unit sphere of the infinite dimensional Hilbert\nspace [10]. Moreover, the same proof shows that $U(\\mathscr{M})$ is contractible for any properly infinite yon Neumann algebra $\\mathscr{M}$.\n\nHere $U(\\mathscr{H})$ denotes the unitary group of a separable Hilbert space, and the citation [8] is the book of Dixmier, where the contractibility of $U(\\mathscr{H})$ is shown by taking $\\mathscr{H} = L^2([0, 1])$ using the homotopy\n$$ H_t(u) = 1-S_t S_t^* + S_t u S_t^*, ~~~~~~u \\in U(\\mathscr{H}),$$\nwith $S_t$ the partial isometry given by\n$$S_t(f)(x) = \\begin{cases} t^{-1/2}f(s/t) & s \\in [0, t] \\\\ 0 & s \\in [t, 1]. \\end{cases}$$\nI am trying to understand the last comment of the cited part above.\nTo make this proof work for the unitary group of a von Neumann algebra on a Hilbert space $\\mathscr{H}$, we would need a strongly continuous family $S_t \\in \\mathscr{M}$, $t \\in [0, 1]$ of partial isometries …",
+  "lean": "theorem main :\n    ∀ M : VonNeumannAlgebra H, IsProperlyInfinite M →\n      @ContractibleSpace (unitary M.toStarSubalgebra) (strongUnitaryTopology M)",
+  "solution": {
+    "problem_id": "mo-393961",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254207",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T17:04:59.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T17:17:24Z"
+}

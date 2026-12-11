@@ -1,0 +1,37 @@
+{
+  "id": "mo-198895",
+  "title": "Select n vectors from k vectors (in 3D) such that each component of the resultant vector >= each component of a given vector M",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/198895",
+  "module": "OMAStatements.S_mo_198895",
+  "file": "statements/mo-198895.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-198895.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "this was left unanswered for 1 week on MStackExchange, so I thought MOverflow would be more appropriate. Thanks :)\n\nLet $R = (R_x, R_y, R_z)$ be the resultant vector of the n vectors and $M = (M_x, M_y, M_z)$ is a given vector. \n\nSelect n vectors from $k$ vectors such that: $R_x ≥ M_x , R_y ≥ M_y,$ and $R_z ≥ M_z$.\n\nI am in search of an efficient algorithm/method (something faster than $k^5$, for n = 5)\nthat finds any valid set of n vectors.",
+  "lean": "theorem main :\n    ∃ (prog : List Instruction) (g : ℕ → ℕ),\n      (fun k : ℕ => (g k : ℝ)) =o[atTop] (fun k : ℕ => (k : ℝ) ^ 5) ∧\n      ∀ (k n : ℕ) (v : ℕ → Vector) (target : Vector), ∃ t : ℕ,\n        (n = 5 → t ≤ g k) ∧\n        CorrectAnswer prog k n v target ((step prog k v target)^[t] (start k n))",
+  "solution": {
+    "problem_id": "mo-198895",
+    "handle": "LiJiaHua1024",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254155",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T17:10:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T17:17:29Z"
+}

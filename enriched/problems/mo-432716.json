@@ -1,0 +1,37 @@
+{
+  "id": "mo-432716",
+  "title": "Optimization problem on randomly selecting subintervals from a given interval with combinatorial constraints",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/432716",
+  "module": "OMAStatements.S_mo_432716",
+  "file": "statements/mo-432716.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-432716.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We select uniformly at random $k$ pairwise disjoint intervals from a given interval $[0,s]$ with length respectively equal to $\\ell_1, \\ell_2, \\ldots, \\ell_k\\ $, i.e., we select uniformly at random $k$ points $p_1, p_2, \\ldots, p_k$ from $[0,s]$ such that the intervals $[p_1-\\ell_1/2,\\ p_1+\\ell_1/2],$ $[p_2-\\ell_2/2,\\ p_2+\\ell_2/2],$ $\\ldots,$ $[p_k-\\ell_k/2,\\ p_k+\\ell_k/2]$ are pairwise disjoint and included in $[0,s]$ (this random process is equivalent to select the intervals in a sequential fashion, one by\none, such that the non-overlapping constraint is satisfied, i.e., the $t$-th point $p_t$ for $t\\le k$ is selected from $[\\ell_t/2,\\ s-\\ell_t/2]$ such that the corresponding interval $[p_t-\\ell_t/2,\\ p_t+\\ell_t/2]$ does not overlap any of the $t-1$ previously selected intervals).\n\nLet $P$ be a set of $n$ points belonging to $[0,s]$. We denote by $I_P$ the subset of all the randomly selected intervals that do not include any point of $P$. Finally, let $L$ be the expected sum of the length of all intervals in $I_P$, where the expectation is taken over the random selection of the $k$ intervals.\n\nQuestion: What is $\\max_{\\ell_1,\\ldots,\\ell_k} \\min_{P} L$?",
+  "lean": "theorem main : maximumExists",
+  "solution": {
+    "problem_id": "mo-432716",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254209",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T17:04:58.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T17:17:44Z"
+}
