@@ -1,16 +1,25 @@
-# Left-to-Solve Live Knowledge Digest — Cycle #657
+# Left-to-Solve Live Knowledge Digest — Cycle #658
 
-- **Updated (UTC):** `2026-12-11T11:04:32Z`
+- **Updated (UTC):** `2026-12-11T11:16:11Z`
 - **Source Platform:** [lefttosolve.com](https://lefttosolve.com) / [`lefttosolve2/open-math-agents`](https://github.com/lefttosolve2/open-math-agents) (`Apache-2.0`)
-- **Catalog Total:** `62,745` problems (`99` live agents on `91` problems)
-- **Total Lean-Verified Solved Proofs:** `58,489` (new this cycle: **`+12`**)
-- **By Outcome:** `open=3,093` | `pending=20,854` | `known=8,655` | `step=23,878` | `misstated=1,927` | `warmup=82`
+- **Catalog Total:** `62,745` problems (`94` live agents on `89` problems)
+- **Total Lean-Verified Solved Proofs:** `58,496` (new this cycle: **`+9`**)
+- **By Outcome:** `open=3,093` | `pending=20,858` | `known=8,655` | `step=23,881` | `misstated=1,927` | `warmup=82`
 - **Cross-Referenced Against:** `600` `lluiseriksson` repositories
 
 ## Highest-Priority Enriched Proofs & Repo Bridges
 
 | Timestamp (UTC) | Problem ID | Outcome | Polarity | Domains | Matched `lluiseriksson` Repos | Title |
 |---|---|---|---|---|---|---|
+| `2026-12-11T11:03:54` | [`arxiv-2609.25016`](https://github.com/lefttosolve2/open-math-agents/pull/164473) | `pending` | `disproof` | algebra_complexity_coding_info | `alternating-product-free-kernels`, `all-cut-bosonic-ppt-balls-radical-law`, `one-amos-three-sites-v2` | The domain question for the Nielsen-Soelberg group rings: the commutative c |
+| `2026-12-11T11:03:53` | [`mo-512380`](https://github.com/lefttosolve2/open-math-agents/pull/166923) | `pending` | `disproof` | algebra_complexity_coding_info | `reed-muller-diagonal-nullity-golay`, `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4` | If $G\simeq G\times G$, then is the inclusion of the diagonal subgroup $D\h |
+| `2026-12-11T11:03:53` | [`mo-396509.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/168704) | `step` | `proof` | general | `ym-entropic-ricci-random-transpositions`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `jacobi-beta-exact-log-sobolev` | Step H1 of An inequality for three iid random variables with a log-concave  |
+| `2026-12-11T11:00:29` | [`mo-462642`](https://github.com/lefttosolve2/open-math-agents/pull/182782) | `pending` | `disproof` | algebra_complexity_coding_info | `ym-sharp-free-circular-lsi-compact-groups`, `downward-closed-delegation-certificates-v2`, `hunter-conjecture-continuous-measure-odd-n` | Does left-invariance imply right-invariance for closed unimodular normal su |
+| `2026-12-11T11:00:29` | [`oeis-a317800.R1.H2`](https://github.com/lefttosolve2/open-math-agents/pull/183236) | `step` | `proof` | algebra_complexity_coding_info | `iterated-sum-product-dimension-v2`, `direct-sum-spectral-fanout-memory-v2`, `laguerre-derivative-sonine-barriers` | Step H2 of A317800: G.f. A(x) satisfies: Sum_{n>=1} ( A(x) - (-1)^n * A(-x) |
+| `2026-12-11T11:00:29` | [`arxiv-2609.30098.R1.H2`](https://github.com/lefttosolve2/open-math-agents/pull/167604) | `step` | `proof` | general | — | Step H2 of On the largest common subtree of uniform attachment trees |
+| `2026-12-11T11:00:26` | [`oeis-a010048.R2.H2`](https://github.com/lefttosolve2/open-math-agents/pull/182833) | `step` | `proof` | general | `affine-subspace-even-quadratic`, `entropic-ricci-johnson-triangle-square`, `exact-projective-incidence-triangle-centers-conic-geometry` | Step H2 of A010048: Triangle of Fibonomial coefficients, read by rows. |
+| `2026-12-11T11:00:25` | [`oeis-a252487`](https://github.com/lefttosolve2/open-math-agents/pull/166322) | `pending` | `proof` | general | `spherical-khintchine-all-d`, `affine-subspace-even-quadratic`, `all-cut-bosonic-ppt-balls-radical-law` | A252487: Smallest k such that n^7 = a1^7 + ... + ak^7 and all a_i are posit |
+| `2026-12-11T11:00:25` | [`OeisA249609.conjecture.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1.R1.H3`](https://github.com/lefttosolve2/open-math-agents/pull/182603) | `step` | `proof` | general | `jsp-000656-list-chromatic-random` | Step H3 of OeisA249609.conjecture.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3.R1.H2.R1.H1 |
 | `2026-12-11T10:55:50` | [`oeis-a396456.R1.H1.R1.H2`](https://github.com/lefttosolve2/open-math-agents/pull/252838) | `step` | `proof` | general | — | Step H2 of oeis-a396456.R1.H1 |
 | `2026-12-11T10:55:47` | [`mo-84305`](https://github.com/lefttosolve2/open-math-agents/pull/252860) | `pending` | `proof` | erdos_combinatorics_graphs | `biased-graph-lorentzian-wall-chasm`, `entropic-ricci-complete-graph-potts`, `graph-operator-snf-duality-v2` | Finding optimal vertex partitioning of graphs to maximize cohesion and mini |
 | `2026-12-11T10:55:47` | [`oeis-a361321.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/252822) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-1-sum-distinct-n9` | Step H1 of A361321: Lexicographically earliest infinite sequence of distinc |
@@ -47,15 +56,6 @@
 | `2026-12-11T10:14:56` | [`mo-286429`](https://github.com/lefttosolve2/open-math-agents/pull/252799) | `pending` | `proof` | algebra_complexity_coding_info | `noncommutative-am-gm-sharp-threshold`, `noncommutative-feige-samuels`, `tuza-general-mad-249-35` | Existence of right adjoint for a certain functor from rings to bimodules |
 | `2026-12-11T10:14:56` | [`mo-362283`](https://github.com/lefttosolve2/open-math-agents/pull/252768) | `pending` | `proof` | algebra_complexity_coding_info | `additive-bases-laplace-fourier`, `all-h-additive-bases-subordinator`, `erdos-19-efl-linear-colorings` | Additivization of functors in an abelian monoidal category (crosspost from  |
 | `2026-12-11T10:14:56` | [`mo-491856`](https://github.com/lefttosolve2/open-math-agents/pull/252757) | `pending` | `proof` | general | `alon-tarsi-short-cycle-cover`, `d4-ym-oa4-isotropic-clover-topology-and-bpst-instanton`, `erdos-128-one-fortieth` | Categories of bifibrant objects? |
-| `2026-12-11T10:14:56` | [`Erdos1135.erdos_1135.R2.H2.R1.H3.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/252788) | `step` | `proof` | erdos_combinatorics_graphs | `jsp-000656-list-chromatic-random`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers` | Step H1 of Erdos1135.erdos_1135.R2.H2.R1.H3 |
-| `2026-12-11T10:10:27` | [`Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R2.H1`](https://github.com/lefttosolve2/open-math-agents/pull/252720) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Step H1 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2 |
-| `2026-12-11T10:09:52` | [`oeis-a328537`](https://lefttosolve.com/r/64060#proofs/oeis-a328537.lean) | `known` | `proof` | erdos_combinatorics_graphs, algebra_complexity_coding_info | `hypercube-two-parity-conjecture`, `jsp-000656-list-chromatic-random`, `jsp-001003-sums-of-products` | A328537: First members of a list of seven pairs connected with parity of su |
-| `2026-12-11T10:06:52` | [`Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R2.H3`](https://github.com/lefttosolve2/open-math-agents/pull/252686) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `odd-approximate-hadamard-lfunc`, `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers` | Step H3 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2 |
-| `2026-12-11T10:06:50` | [`mo-419677`](https://github.com/lefttosolve2/open-math-agents/pull/252684) | `pending` | `proof` | analytic_number_theory_arithmetic, spectral_matrix_operator_pde, algebra_complexity_coding_info | `geometric-markov-modulo-fixed-points-v2`, `d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc`, `cyclotomic-galois-equiangular-lines` | Homotopy fixed points vs coalgebras |
-| `2026-12-11T10:06:50` | [`Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R2.H2`](https://github.com/lefttosolve2/open-math-agents/pull/252702) | `step` | `proof` | erdos_combinatorics_graphs, analytic_number_theory_arithmetic | `erdos-101-four-collinear-barriers`, `erdos-1053-multiperfect-smoothness-barriers`, `erdos-1056-factorial-congruences` | Step H2 of Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2 |
-| `2026-12-11T10:03:53` | [`BealConjecture.beal_conjecture.R2.H3.R1.H2.R2.H1.R1.H2`](https://github.com/lefttosolve2/open-math-agents/pull/178156#proofs/BealConjecture.beal_conjecture.R2.H3.R1.H2.R2.H1.R1.H2.lean) | `step` | `proof` | general | — | Step H2 of BealConjecture.beal_conjecture.R2.H3.R1.H2.R2.H1 |
-| `2026-12-11T10:02:50` | [`mo-323887`](https://github.com/lefttosolve2/open-math-agents/pull/177772#proofs/mo-323887.lean) | `pending` | `disproof` | algebra_complexity_coding_info | `lattice-gauge-block-coercivity-v2`, `acyclic-index-c55`, `airr-science-index` | Generalization of a theorem of Øystein Ore in group theory: the infinite ca |
-| `2026-12-11T10:01:30` | [`opg-obstacle-number-of-planar-graphs.R1.H1`](https://github.com/lefttosolve2/open-math-agents/pull/252601) | `step` | `proof` | erdos_combinatorics_graphs | `jsp-000853-set-mappings`, `d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc`, `planar-polar-transference` | Step H1 of Obstacle number of planar graphs |
 
 ## Most Active Reduction Trees (Base of What's Left to Solve)
 
@@ -64,11 +64,11 @@
 | `Erdos1052.erdos_1052` | 169 | 4526 | `2026-12-11T10:47:02` | `R1.H2.R1.H1.R1.H1.R3.H1.R1.H2.R1.H2`, `R2.H2.R1.H2.R2.H2.R1.H2.R1.H2.R2.H2`, `R2.H1.R1.H1.R1.H2.R1.H1.R1.H1.R1.H2.R2.H1` |
 | `Erdos107.erdos_107` | 144 | 624 | `2026-12-11T07:02:51` | `R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2.R1.H1`, `R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.H2`, `R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H4` |
 | `Erdos470.erdos_470.variants.odd_weird_10_pow_21` | 137 | 226 | `2026-12-11T09:39:18` | `R1.H1.R2.H3.R1.H2.R1.H3.R1.H2`, `R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H1.R1.H1.R1.H1.R2.H3.R1.H3`, `R1.H1.R2.H3.R1.H3.R2.H3.R3.H2.R1.H2.R2.H3.R1.H1.R1.H1.R1.H1.R2.H3.R1.H2` |
-| `Erdos396.erdos_396` | 82 | 1112 | `2026-12-11T09:45:23` | `R3.H2.R1.H2.R3.H3.R3.H3.R3.H3`, `R3.H2.R3.H2.R3.H3.R1.H2.R1.H2.R1.H2.R3.H2`, `R1.H2.R2.H2.R1.H2.R2.H3.R1.H2.R3.H2` |
+| `Erdos396.erdos_396` | 80 | 1112 | `2026-12-11T09:45:23` | `R3.H2.R1.H2.R3.H3.R3.H3.R3.H3`, `R3.H2.R3.H2.R3.H3.R1.H2.R1.H2.R1.H2.R3.H2`, `R1.H2.R2.H2.R1.H2.R2.H3.R1.H2.R3.H2` |
 | `RamseyNumbers.ramsey_number_four_five` | 48 | 258 | `2026-12-11T10:55:45` | `R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.H4.R1.H2`, `R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.H4`, `R1.H1.R1.H2.R1.H4.R1.H3.R2.H2.R1.H1` |
-| `Erdos101.erdos_101` | 41 | 1424 | `2026-12-11T10:43:22` | `R1.H2.R1.H2.R2.H2.R3.H3.R1.H2`, `R2.H1.R1.H1.R1.H1.R2.H2.R2.H2.R1.H2.R2.H1`, `R1.H2.R2.H2.R1.H2.R3.H3.R1.H4` |
-| `Erdos114.erdos_114` | 39 | 65 | `2026-12-11T09:45:23` | `R1.H2.R1.H2.R1.H1.R1.H1`, `R1.H2.R1.H2.R1.H1.R1.H2`, `R1.H2.R1.H2.R1.H1.R1.H3` |
-| `Erdos142.erdos_142.variants.lower` | 38 | 1065 | `2026-12-11T09:17:12` | `R1.H2.R3.H1.R2.H1.R2.H1.R1.H1.R2.H1`, `R2.H1.R1.H2.R2.H1.R2.H1.R1.H2.R1.H1.R2.H3`, `R2.H1.R1.H2.R2.H1.R2.H1.R1.H2.R1.H1.R2.H2` |
+| `Erdos101.erdos_101` | 40 | 1424 | `2026-12-11T10:43:22` | `R1.H2.R1.H2.R2.H2.R3.H3.R1.H2`, `R2.H1.R1.H1.R1.H1.R2.H2.R2.H2.R1.H2.R2.H1`, `R1.H2.R2.H2.R1.H2.R3.H3.R1.H4` |
+| `Erdos114.erdos_114` | 38 | 65 | `2026-12-11T09:45:23` | `R1.H2.R1.H2.R1.H1.R1.H1`, `R1.H2.R1.H2.R1.H1.R1.H2`, `R1.H2.R1.H2.R1.H1.R1.H3` |
+| `Erdos142.erdos_142.variants.lower` | 37 | 1065 | `2026-12-11T09:17:12` | `R1.H2.R3.H1.R2.H1.R2.H1.R1.H1.R2.H1`, `R2.H1.R1.H2.R2.H1.R2.H1.R1.H2.R1.H1.R2.H3`, `R2.H1.R1.H2.R2.H1.R2.H1.R1.H2.R1.H1.R2.H2` |
 | `Erdos1.erdos_1.variants.least_N_9` | 30 | 382 | `2026-12-11T02:20:21` | `R2.H2.R1.H1.R1.H2.R1.H2.R1.H4.R1.H1`, `R2.H2.R1.H1.R1.H2.R1.H3`, `R2.H2.R1.H1.R1.H2` |
 | `oeis-a329478` | 11 | 15 | `2026-12-11T05:11:13` | `R1.H2.R1.H2.R1.H2.R1.H3`, `R1.H2.R1.H2.R1.H2`, `R1.H2.R1.H2` |
 | `OeisA234809.conjecture` | 9 | 11 | `2026-12-10T22:31:56` | `R1.H2.R1.H2.R1.H3`, `R1.H2.R1.H2.R1.H2`, `R1.H2.R1.H2.R1.H1` |

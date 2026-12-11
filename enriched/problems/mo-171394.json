@@ -1,0 +1,36 @@
+{
+  "id": "mo-171394",
+  "title": "Positive, Uni-modal, Log-concave Combinatorics",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/171394",
+  "module": "OMAStatements.S_mo_171394",
+  "file": "statements/mo-171394.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-171394.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We define a sequence, $\\{a_n\\}_{n=0}^\\infty$, to be a uni-modal sequence if for some $m$, $$a_0<a_1<\\cdots<a_m,\\ \\ \\ \\ a_m>a_{m+1}>a_{m+2}>\\cdots.$$ \n\nWe define a sequence, $\\{a_n\\}_{n=0}^\\infty$, to be log-concave if for all $k$, $$\\frac{a_k}{a_{k+1}}>\\frac{a_{k-1}}{a_k}.$$\n\nFor every positive, uni-modal, log-concave sequence, does there exist an $n$ so that, $$\\left(\\sum_{k=0}^n \\binom{n}{k} (a_{k+1}-a_k)(-1)^{n-k}\\right)\\cdot\\left(\\sum_{k=0}^n \\binom{n}{k} (a_{k+1}+a_k)(-1)^{n-k}\\right) <0?$$\n\nNote, that if we define $$f(x):=\\sum_{k=0}^\\infty \\frac{a_k}{k!}x^k,$$ then $$\\left.\\left(\\frac{d^k}{dx^k}e^{-x}(f'(x)-f(x))\\right)\\right|_{x=0} = \\left(\\sum_{k=0}^n \\binom{n}{k} (a_{k+1}-a_k)(-1)^{n-k}\\right)$$ and $$\\left.\\left(\\frac{d^k}{dx^k}e^{-x}(f'(x)+f(x))\\right)\\right|_{x=0} = \\left(\\sum_{k=0}^n \\binom{n}{k} (a_{k+1}+a_k)(-1)^{n-k}\\right)$$ \n\nHence, our question pertains to the functions $e^{-x}(f'-f)$ and $e^{-x}(f'+f)$; can we prove that these functions must have at least one Taylor coefficient of opposite sign?",
+  "lean": "theorem main :\n    ∀ a : ℕ → ℝ, (∀ k, 0 < a k) → Unimodal a → LogConcave a →\n      ∃ n : ℕ, S1 a n * S2 a n < 0",
+  "solution": {
+    "problem_id": "mo-171394",
+    "handle": "dynamicwebpaige",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248380",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:21:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:15:31Z"
+}

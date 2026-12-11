@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2601.17541",
+  "title": "One-dimensional and planar random motions with variable propagation speeds",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 32,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2601.17541",
+  "module": "OMAStatements.S_arxiv_2601_17541",
+  "file": "statements/arxiv-2601.17541.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2601.17541.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We conjecture that, in the hydrodynamic limit, this process is absorbed at a point in an arbitrarily small time.\n\nIn this paper, we study univariate and planar random motions with variable propagation speeds. We first consider motions with space-varying velocity, which can be reduced to constant-velocity motions by means of suitable nonlinear transformations. We examine a special case of a motion which is confined within the unit interval. To provide a general expression of the moments of this process, we introduce a new family of polynomials which generalize the classical Euler polynomials. We then examine a planar extension of this process which moves along orthogonal directions. A process with velocity depending on the direction is also examined, and its mean conditional on the initial direction and the number of direction changes is given in terms of confluent hypergeometric functions. We conjecture that, in the hydrodynamic limit, this process is absorbed at a point in an arbitrarily small time. We finally study a motion with time-dependent velocity. We prove that this process can be represented as an integral with respect to a standard telegraph process, and we obtain its covariance function explicitly. Moreover, we show that this process behaves as a Itô integral with respect to Brownian motion in the hydrodynamic limit.",
+  "lean": "theorem main : ∀ (Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ],\n    ∀ (x₀ : ℝ), x₀ ∈ Ioo 0 1 → ∀ (c : ℕ → ℝ) (rate : ℕ → NNReal)\n    (N : ℕ → ℝ → Ω → ℕ) (initial : ℕ → Ω → Bool),\n    (∀ k, 0 < c k ∧ 0 < rate k ∧ PoissonSwitches μ (rate k) (N k) (initial k)) →\n    Tendsto c atTop atTop → Tendsto (fun k ↦ (rate k : ℝ)) atTop atTop →\n    (∃ bound : ℝ, ∀ᶠ k in atTop, (c k) ^ 2 / (rate k : ℝ) ≤ bound) →\n    ∀ t : ℝ, 0 < t →\n      TendstoInMeasure μ (fun k ↦ position (c k) x₀ (N k) (initial k) t) atTop\n        (fun _ ↦ (1 / 2 : ℝ))",
+  "solution": {
+    "problem_id": "arxiv-2601.17541",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248307",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-11T01:21:09.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:15:25Z"
+}

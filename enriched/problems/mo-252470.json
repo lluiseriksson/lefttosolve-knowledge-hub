@@ -1,0 +1,36 @@
+{
+  "id": "mo-252470",
+  "title": "Geometrical meaning of admissible hermitian metric on a line bundle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/252470",
+  "module": "OMAStatements.S_mo_252470",
+  "file": "statements/mo-252470.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-252470.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X,\\Omega)$ be a complex compact Kahler manifold, where $\\Omega$ is the fundamental $(1,1)$-form. Moreover let $L$ be a holomorphic line bundle on $X$. \n\n A (smooth) hermitian metric $h$ on $X$ is said admissible with\n respect to $\\Omega$ if \n $$c_1(L,h)=a\\Omega$$\n for $a\\in\\mathbb R$. Here $c_1(L,h)$ is the curvature form or first Chern form of the hermitian line bundle $(L,h)$.\n\nI'd like to visualize geometrically (in some informal way) what is the meaning of the condition $c_1(L,h)=a\\Omega$. Admissible hermitian metrics are unique up to a multiplication by a smooth function, so they seem to be very particular hermtian metrics. What is their peculiarity?",
+  "lean": "theorem main : ∀ {X : Type*} {T : X → Type*} [∀ x, AddCommGroup (T x)]\n    [∀ x, Module ℝ (T x)] (J : ∀ x, T x →ₗ[ℝ] T x)\n    (g F : ∀ x, T x →ₗ[ℝ] T x →ₗ[ℝ] ℝ)\n    (_hJ : ∀ x u, J x (J x u) = -u)\n    (_hg : ∀ x u v, g x u v = g x v u)\n    (_hiso : ∀ x u v, g x (J x u) (J x v) = g x u v)\n    (_pos : ∀ x (u : T x), u ≠ 0 → 0 < g x u u)\n    (_halt : ∀ x u v, F x u v = - F x v u)\n    (_htype : ∀ x u v, F x (J x u) (J x v) = F x u v) (a : ℝ),\n    (∀ x u v, F x u v = a * g x (J x u) v) ↔\n    (∀ x (u : T x), u ≠ 0 → F x u (J x u) / g x u u = a)",
+  "solution": {
+    "problem_id": "mo-252470",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248213",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T01:12:02.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:15:36Z"
+}

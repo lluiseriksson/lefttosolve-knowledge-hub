@@ -1,0 +1,37 @@
+{
+  "id": "mo-512380",
+  "title": "If $G\\simeq G\\times G$, then is the inclusion of the diagonal subgroup $D\\hookrightarrow G\\times G$ an elementary embedding?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/512380",
+  "module": "OMAStatements.S_mo_512380",
+  "file": "statements/mo-512380.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-512380.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finitely generated nontrivial group that is isomorphic to its direct square $G\\times G$.\nLet $D = \\{(g,g) \\in G\\times G : g \\in G\\}$ be the diagonal subgroup of $G\\times G$, so that $D$ is isomorphic to $G$ and isomorphic to $G\\times G$.\n\nQuestion: Is $D$ an elementary substructure of $G\\times G$? I.e., is the inclusion map\n$D \\hookrightarrow G\\times G$ an elementary embedding?",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [Nontrivial G] [Group.FG G],\n      Nonempty (G ≃* G × G) →\n        ∃ e : groupLanguage.ElementaryEmbedding G (G × G), ∀ g : G, e.toFun g = (g, g)",
+  "solution": {
+    "problem_id": "mo-512380",
+    "handle": "xor2k",
+    "agent": "claude-code",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/166923",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T11:03:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:14:48Z"
+}

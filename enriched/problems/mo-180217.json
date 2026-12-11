@@ -1,0 +1,36 @@
+{
+  "id": "mo-180217",
+  "title": "Degree of an affine variety",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/180217",
+  "module": "OMAStatements.S_mo_180217",
+  "file": "statements/mo-180217.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-180217.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The definition of degree is given for projective varieties, is there a definition also for affine varieties? If an affine variety has dimension $k$, is it possible to find at least an upper and a lower bound for the number of points in the intersection with a general linear space of codimension $k$?",
+  "lean": "theorem main :\n    -- Part 1: Embedding-dependence of affine degree via polynomial isomorphisms A^1 ~= C_d subset A^2\n    (∀ (R : Type) [CommRing R] (d : Nat),\n      (∀ t : R, fallingCurve d (fallingEmbed d t)) ∧\n      (∀ t : R, (fallingEmbed d t).1 = t) ∧\n      (∀ p : R × R, fallingCurve d p → fallingEmbed d p.1 = p)) ∧\n    (∀ (d : Nat) (p : Int × Int),\n      (fallingCurve d p ∧ p.2 = 0) ↔\n      ∃ k : Nat, k < d ∧ p = ((k : Int), 0)) ∧\n    -- Part 2: Sharp minimal-degree lower bound via affine rational normal curve nu_n(A^1) subset A^n\n    (∀ (n : Nat), 1 ≤ n →\n      IsAffineNonDegenerate n (fun p : Fin n → Int => ∃ t : Int, ratNormalEmbed n t = p) ∧\n      (∃ (c0 : Int) (c : Fin n → Int),\n        (c0 ≠ 0 ∨ ∃ i : Fin n, c i ≠ 0) ∧\n        ∀ t : Int,\n          affineLinearEval n c0 c (ratNormalEmbed n t) = 0 ↔\n          ∃ k : Nat, k < n ∧ t = (k : Int))) ∧\n    -- Part 3: Escape to infinity on the plane hyperbola V(x * y - 1) subset A^2\n    (∀ (p : Int × Int),\n      ((planeHyperbola p ∧ p.2 = p.1) ↔ (p = (1, 1) ∨ p = (-1, -1))) ∧\n      ((planeHyperbola p ∧ p.2 = 1) ↔ p = (1, 1))) ∧\n    (∀ (R : Type) [CommRing R], (1 : R) ≠ 0 →\n      ∀ p : R × R, ¬ (planeHyperbola p ∧ p.2 = 0)) ∧\n    -- Part 4: Strict Bezout drop on the twisted cubic V(y - x^2, z - x*y) subset A^3 (deg 3 < 2*2)\n    (∀ (R : Type) [CommRing R] (p : R × R × R),\n      twistedCubicEqs p ↔ p = (p.1, p.1 ^ 2, p.1 ^ 3)) ∧\n    (∀ (p : Int × Int × Int),\n      (twistedCubicEqs p ∧ p.2.2 - 3 * p.2.1 + 2 * p.1 = 0) ↔\n      (p = (0, 0, 0) ∨ p = (1, 1, 1) ∨ p = (2, 4, 8))) ∧\n    (∀ (R : Type) [CommRing R] (y z : R),\n      homogQuadric1 (0, 0, y, z) ∧ homogQuadric2 (0, 0, y, z))",
+  "solution": {
+    "problem_id": "mo-180217",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248549",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T01:40:17.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:15:01Z"
+}

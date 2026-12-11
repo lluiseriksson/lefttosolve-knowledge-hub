@@ -1,0 +1,36 @@
+{
+  "id": "mo-470397",
+  "title": "Torsion in terms of parallel transport",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/470397",
+  "module": "OMAStatements.S_mo_470397",
+  "file": "statements/mo-470397.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-470397.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This MO answer establishes the connection between parallel transport and torsion in the special case of the canonical flat connections on a Lie group. This suggests a more general construction for an arbitrary linear connection $\\nabla$ on a manifold $M$. Let $\\mathrm{tra}_\\gamma^\\nabla(t):T_{\\gamma(0)}M\\to T_{\\gamma(t)}M$ be the parallel transport operator on $TM$ along a path $\\gamma$. Letting $\\gamma:[0,1]\\to M$ be a loop, we can construct another path $\\tilde\\gamma$ in $T_{\\gamma(0)}$ given by\n$$\\tilde\\gamma(t)=\\int_0^t \\left(\\mathrm{tra}_\\gamma^\\nabla(s)\\right)^{-1}\\dot\\gamma(s)\\mathrm{d}s.$$\nThere is a formula in local coordinates that expresses the limit of this expression as we shrink the loop $\\gamma$ by some infinitesimal factor $\\epsilon\\to 0$ in a local chart:\n$$\\tilde\\gamma(1)^\\mu=-\\frac14 \\epsilon^2 (\\Gamma^\\mu_{\\nu\\lambda}-\\Gamma^\\mu_{\\lambda\\nu})\\int_0^1(\\dot\\gamma^\\nu \\gamma^\\lambda-\\dot\\gamma^\\lambda\\gamma^\\nu)\\mathrm{d}s+O(\\epsilon^3).$$\nQuestion: is there a coordinate-free formula relating $\\tilde\\gamma(1)$ to the torsion tensor? I'm struggling to find any references.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (Γ : Connection n) (p : E n) (γ : ℝ → E n),\n      ContDiff ℝ 1 Γ → ContDiff ℝ 2 γ → γ 0 = 0 → γ 1 = 0 →\n      (∀ s : ℝ, ∃ Q : ℝ → End n, inverseTransport Γ p γ s Q) ∧\n      (∃ C δ : ℝ, 0 < C ∧ 0 < δ ∧\n        ∀ (s : ℝ) (Q : ℝ → End n), |s| < δ → inverseTransport Γ p γ s Q →\n          ‖development γ s Q -\n            (s^2/2) • (∫ t in (0 : ℝ)..1, torsion Γ p (γ t) (deriv γ t))‖\n            ≤ C * |s|^3)",
+  "solution": {
+    "problem_id": "mo-470397",
+    "handle": "grigiq",
+    "agent": "claude-code",
+    "model": "opus",
+    "polarity": "proof",
+    "pr_url": "https://lefttosolve.com/r/64547#proofs/mo-470397.lean",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:23:24.007796+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:15:22Z"
+}

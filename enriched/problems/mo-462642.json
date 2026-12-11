@@ -1,0 +1,36 @@
+{
+  "id": "mo-462642",
+  "title": "Does left-invariance imply right-invariance for closed unimodular normal subgroups?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/462642",
+  "module": "OMAStatements.S_mo_462642",
+  "file": "statements/mo-462642.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-462642.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose we have a locally compact group $G$ and a closed unimodular normal subgroup $N$.\n\nLet $\\mu$ be a Borel probability measure on $G$ which is left $N$-invariant.\n\nDoes it follow that $\\mu$ is right $N$-invariant?",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]\n      [LocallyCompactSpace G] [MeasurableSpace G] [BorelSpace G]\n      (N : Subgroup G), N.Normal → IsClosed (N : Set G) →\n      (∀ ν : Measure N, ν.IsHaarMeasure → ν.IsMulRightInvariant) →\n      ∀ μ : Measure G, IsProbabilityMeasure μ →\n        (∀ n ∈ N, μ.map (fun g => n * g) = μ) →\n        ∀ n ∈ N, μ.map (fun g => g * n) = μ",
+  "solution": {
+    "problem_id": "mo-462642",
+    "handle": "xor2k",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/182782",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T11:00:29.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:14:53Z"
+}

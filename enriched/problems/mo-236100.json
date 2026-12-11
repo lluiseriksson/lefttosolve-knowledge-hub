@@ -1,0 +1,37 @@
+{
+  "id": "mo-236100",
+  "title": "Kähler quotients of affine varieties and GIT",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/236100",
+  "module": "OMAStatements.S_mo_236100",
+  "file": "statements/mo-236100.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-236100.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X\\subseteq \\Bbb C^n$ be a smooth affine variety and $G=K_{\\Bbb C}$ a complex reductive group acting linearly on $\\Bbb C^n$ preserving $X$ (where $K$ is a maximal compact subgroup of $G$). Suppose that $X$ has a $K$-invariant Kähler metric and that there is a moment map\n$$\\mu:X\\longrightarrow {\\frak k}^*$$\nfor the action of $K$ on $X$. \n\nIf the Kähler structure on $X$ comes from a $K$-invariant hermitian product on $\\Bbb C^n$, then it is well known (by results of Kempf & Ness and Kirwan) that the symplectic reduction of $X$ by $K$ coincides with the GIT quotient of $X$ by $G$, i.e. the inclusion $\\mu^{-1}(0)\\subseteq X$ induces a homeomorphism\n$$\\mu^{-1}(0)/K\\overset{\\sim}{\\longrightarrow} X//G:=\\operatorname{Spec}{\\cal O}(X)^G.$$\n\n Question: Is it necessary that the Kähler structure comes from a $K$-invariant hermitian product, or is there a similar result for the more general context of the first paragraph?\n\nMotivation: There is a result by Reyer Sjamaar [1] which says that if $X$ is an integral Kähler manifold so that it has a Kodaira embedding $X\\subseteq \\Bbb P^n$, then the symplectic reduction $\\mu^{-1}(0)/K$ coincides with the GIT quotient $X//G$, even though the …",
+  "lean": "theorem main : ∀ (ρ m : ℝ → ℝ), ContDiffOn ℝ ∞ ρ (Set.Ioi 0) →\n    (∀ s > 0, 0 < ρ s) → (∀ s > 0, HasDerivAt m (ρ s / 2) s) →\n    Nonempty (Quotient (orbit (fun z => m (Complex.normSq z))) ≃ₜ PrimeSpectrum invAlg)",
+  "solution": {
+    "problem_id": "mo-236100",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248470",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T01:30:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:15:14Z"
+}

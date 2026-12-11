@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1805.05506",
+  "title": "A bound on judicious bipartitions of directed graphs",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1805.05506",
+  "module": "OMAStatements.S_arxiv_1805_05506",
+  "file": "statements/arxiv-1805.05506.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1805.05506.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "\\] %While it is not known whether or not the minimum outdegree condition %alone is sufficient, w We show that this conjecture holds under the additional natural condition that the minimum indegree is also at least $d$.\n\nJudicious partitioning problems on graphs ask for partitions that bound several quantities simultaneously, which have received a lot of attentions lately. Scott asked the following natural question: What is the maximum constant $c_d$ such that every directed graph $D$ with $m$ arcs and minimum outdegree $d$ admits a bipartition $V(D)= V_1\\cup V_2$ satisfying $\\min\\{e(V_1, V_2), e(V_2, V_1)\\}\\ge c_d m$? Here, for $i=1,2$, $e(V_{i},V_{3-i})$ denotes the number of arcs in $D$ from $V_{i}$ to $V_{3-i}$. Lee, Loh, and Sudakov %[Judicious partitions of directed graphs, Random Struct. Alg. 48 %(2016) 147--170] conjectured that every directed graph $D$ with $m$ arcs and minimum outdegree at least $d\\ge 2$ admits a bipartition $V(D)=V_1\\cup V_2$ such that \\[ \\min\\{e(V_1,V_2),e(V_2,V_1)\\}\\geq \\Big(\\frac{d-1}{2(2d-1)}+ o(1)\\Big)m. \\] %While it is not known whether or not the minimum outdegree condition %alone is sufficient, w We show that this conjecture holds under the additional natural condition that the minimum indegree is also at least $d$.",
+  "lean": "theorem main : ∀ d : ℕ, 2 ≤ d → ∀ ε : ℝ, 0 < ε → ∃ M : ℕ,\n    ∀ (n : ℕ) (D : Fin n → Fin n → Prop), (∀ v, ¬ D v v) →\n      (∀ v, d ≤ Set.ncard {w : Fin n | D v w}) →\n      M ≤ arcsBetween D Set.univ Set.univ →\n      ∃ S : Set (Fin n),\n        (((d : ℝ) - 1) / (2 * (2 * (d : ℝ) - 1)) - ε) * (arcsBetween D Set.univ Set.univ : ℝ)\n          ≤ min (arcsBetween D S Sᶜ : ℝ) (arcsBetween D Sᶜ S : ℝ)",
+  "solution": {
+    "problem_id": "arxiv-1805.05506",
+    "handle": "deetilya",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248497",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-11T01:36:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:15:06Z"
+}

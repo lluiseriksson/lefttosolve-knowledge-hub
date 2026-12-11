@@ -1,0 +1,36 @@
+{
+  "id": "mo-514280",
+  "title": "What property of $\\Delta_{\\text{inj}} \\to \\Delta$ implies that the forgetful functor from categories to semicategories admits a right adjoint?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/514280",
+  "module": "OMAStatements.S_mo_514280",
+  "file": "statements/mo-514280.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-514280.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Categories may be characterised as simplicial sets $\\Delta^{\\text{op}} \\to \\text{Set}$ satisfying the Segal conditions. Similarly, semicategories may be characterised as semi-simplicial sets $\\Delta_{\\text{inj}}^{\\text{op}} \\to \\text{Set}$ satisfying appropriate Segal conditions. Precomposition by the inclusion $J : \\Delta_{\\text{inj}} \\to \\Delta$ induces the forgetful functor $U : \\text{Cat} \\to \\text{Semicat}$. It is easy to verify by hand that $U$ admits a right adjoint, given by the idempotent splitting completion. Is there a way to see this purely from the properties of the inclusion $J$, e.g. using algebraic pattern structure on $\\Delta$ and $\\Delta_{\\text{inj}}$?",
+  "lean": "theorem main : ∀ C : Semicategory.{u},\n    SSet.IsStrictSegal ((SemiSimplexCategory.toSimplexCategory.op.ran (H := Type u)).obj (semiNerve C))",
+  "solution": {
+    "problem_id": "mo-514280",
+    "handle": "deetilya",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248502",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T01:36:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:15:04Z"
+}

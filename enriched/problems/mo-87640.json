@@ -1,0 +1,36 @@
+{
+  "id": "mo-87640",
+  "title": "Does antidifferentiability of continuous functions imply Dedekind completeness?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/87640",
+  "module": "OMAStatements.S_mo_87640",
+  "file": "statements/mo-87640.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-87640.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R$ be an ordered field, and let $I$ be {$x \\in R: a < x < b$} for some $a < b$ in $R$. Define notions of $R$-continuity and $R$-differentiability for functions $f : I \\rightarrow R$ by replacing every reference to the real numbers in the standard real-analysis definitions by a reference to $R$. (E.g., the quantification \"For all (real) $\\epsilon > 0$\" is replaced by quantification over all $\\epsilon \\in R$ satisfying $\\epsilon > 0_R$, where $0_R$ is the additive identity in $R$.)\n\nSay that $R$ has the all-continuous-functions-on-closed-bounded-intervals-have-antiderivatives property (let's call it \"The Property\" for short) iff for every $R$-continuous function $f : I \\rightarrow R$ there exists an $R$-differentiable function $F : I \\rightarrow R$ with $F'=f$.\n\nCan a non-archimedean ordered field have The Property? In my article-in-progress \"Real Analysis in Reverse\" ( http://jamespropp.org/reverse.pdf ), I made the mistake (on page 14) of saying that an article of Schikhof gives an affirmative answer, but as Matt Baker pointed out to me, my understanding of Schikhof's article was incorrect.\n\nIt's not too hard to show that every archimedean ordered field with The Property is …",
+  "lean": "theorem main :\n    ¬ ∀ (R : Type) [Field R] [LinearOrder R] [IsStrictOrderedRing R],\n      Archimedean R ∨ ¬ HasAntiderivProperty R",
+  "solution": {
+    "problem_id": "mo-87640",
+    "handle": "deetilya",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248498",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T01:36:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:15:08Z"
+}

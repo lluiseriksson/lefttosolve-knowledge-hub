@@ -1,0 +1,37 @@
+{
+  "id": "mo-471913",
+  "title": "Young symmetrizers-like projections to the center of group algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/471913",
+  "module": "OMAStatements.S_mo_471913",
+  "file": "statements/mo-471913.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471913.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $A:=\\mathbb{C}S_n$ be the symmetric group aglebra.\nLet $T$ be a standard Young tableaux of shape $\\lambda$. Denote $R(T)$ and $C(T)$ as row and column stabilizers of $T$. For a set $S \\subseteq S_n$ we write $S^+ := \\sum_{x \\in S} x \\in \\mathbb{C}S_n$ and $S^- := \\sum_{x \\in S} sgn(x) x \\in \\mathbb{C}S_n$. Define Young symmetrizer by\n$$\n c_{T} = R(T)^+ C(T)^-.\n$$\nYoung symmetrizer $c_T$ generates minimal left ideal $Ac_T \\cong V_\\lambda$, i.e. irreducible representation of $S_n$.\nDenote by $P(x) := (n!)^{-1}\\sum_{g \\in S_n} g x g^{-1}$ the averaging by conjugation, which is a projection to the center of group algebra $P: A \\to Z(A)$. It is known, that\n$$\nP(c_T) = \\frac{1}{\\dim V_\\lambda} \\chi_\\lambda\n$$\n\nQuestion. What is the image of projector $P$ on $x_T := R(T)^+ C(T)^+$ or $y_T = R(T)^- C(T)^-$? Is it true that it would be the scaled version of character of the representation $Ax_T$? If so, what are the multiplicities of that representation?",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (R C : Subgroup (Sym n)) (signed : Bool) (g : Sym n),\n      (average (subgroupSum R signed * subgroupSum C signed)).coeff g =\n        coeffFormula R C signed g) ∧\n    (∀ (n : ℕ) (x : Alg n) (V : Type) [AddCommGroup V] [Module ℂ V]\n      [FiniteDimensional ℂ V] (ρ : Representation ℂ (Sym n) V), ρ.IsIrreducible →\n      Module.finrank ℂ (ρ.IntertwiningMap (leftRep x)) =\n        Module.finrank ℂ (ρ.asAlgebraHom x).range) ∧\n    (∀ signed : Bool, ¬ ∃ z : ℂ, ∀ g : Sym 3,\n      (average (exampleProduct signed)).coeff g = z * (leftRep (exampleProduct signed)).character g)",
+  "solution": {
+    "problem_id": "mo-471913",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248465",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T01:30:52.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T11:15:16Z"
+}
