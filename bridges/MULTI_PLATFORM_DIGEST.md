@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #126
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #127
 
-- **Updated (UTC):** `2026-12-11T18:29:22Z`
+- **Updated (UTC):** `2026-12-11T19:03:53Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,270,867` thms / `305,357` defs / `26,842,967` edges | `2026-12-11T16:45:20.612686+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,548` results across `1,904` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,549` results across `1,905` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,7 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-11` | `PALOMAR-2026-12-11-000054` | `high` | `erdos-107-happy-ending-chirotope-barriers`, `erdos-lovasz-tihany-4-4-alpha-3-lean4`, `erdos-101-four-collinear-barriers` | Asymptotics of Powerful Numbers: Erdős–Szekeres, Bateman–Grosswald, and RH Error Impr |
 | `2026-12-11` | `PALOMAR-2026-12-11-000053` | `high` | `autoconvolution-c1a-moment-duality`, `quantum-max-d-cut-hook`, `quantum-max-d-cut-breaking-two-thirds` | Minimax Selective-Oversight Games for Correlated Binary Judge Panels: Exact Saddle-Po |
 | `2026-12-11` | `PALOMAR-2026-12-11-000052` | `high` | `affine-subspace-f4-spectral-c54`, `covering-spectral-gap-dichotomy`, `hadamard-kronecker-rayleigh-equiangular-lines` | WengerHalvers: Bipartite Halver Characterization, Hourglass Separation, Power-of-2 Pr |
 | `2026-12-11` | `PALOMAR-2026-12-11-000051` | `high` | `erdos-107-happy-ending-chirotope-barriers`, `erdos-723-projective-plane-kernels`, `erdos-101-four-collinear-barriers` | The Erdős–Rado partition relation 𝔠 → (ω + n, 4)³₂ (Erdős Problem 70) |
@@ -31,7 +32,6 @@
 | `2026-12-11` | `PALOMAR-2026-12-11-000042` | `high` | `entropic-ricci-complete-graph-potts`, `extremal-polynomial-approximation-geometry`, `ym-d4-all-lengths-zero-straddling-osrp` | Ohba's Conjecture (Noel–Reed–Wu) and Shitov's Upper Bound for the Černý Conjecture |
 | `2026-12-11` | `PALOMAR-2026-12-11-000041` | `qualified` | `all-r-bollobas-nikiforov-mehler`, `c89c-ramsey-k6-bilinear-refinement`, `jsp-000455-induced-ramsey` | Upper bounds for multicolour Ramsey numbers |
 | `2026-12-11` | `PALOMAR-2026-12-11-000040` | `high` | `littlewood-l1-sharp-constant`, `potts-ising-simplex-ir-critical-bounds`, `steinhaus-littlewood-biunimodular` | Littlewood's 1914 Oscillation Theorem for π(x) - li(x) (Skewes's Number) |
-| `2026-12-11` | `PALOMAR-2026-12-11-000039` | `high` | `non-tracial-petz-harmonic-rigidity-many-body-ising-collapse`, `iterated-sum-product-dimension-v2`, `alternating-product-free-kernels` | Positive Variation, Exponential Repulsion, and Sharp Aho–Sloane Phase Transitions for |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
