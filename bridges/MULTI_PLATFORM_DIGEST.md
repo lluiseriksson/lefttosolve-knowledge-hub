@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #108
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #109
 
-- **Updated (UTC):** `2026-12-11T07:06:14Z`
+- **Updated (UTC):** `2026-12-11T07:55:14Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,260,860` thms / `303,559` defs / `26,542,443` edges | `2026-12-11T05:04:02.058681+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,514` results across `1,879` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,516` results across `1,880` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-11` | `PALOMAR-2026-12-11-000021` | `high` | `affine-subspace-even-quadratic`, `turan-parity-cone`, `special-function-complete-monotonicity-geometry` | StaircaseTwoCore: Exact Littlewood 2-Core Reachability of Parity-Split Young Diagrams |
+| `2026-12-11` | `PALOMAR-2026-12-11-000020` | `high` | `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `one-amos-three-sites-v2`, `recht-re-degree-6-7-upper-refutation` | Abel's Theorem on the Polynomial Pell Equation and the Genus-g Theta Addition Lemma f |
 | `2026-12-11` | `PALOMAR-2026-12-11-000019` | `high` | `classical-lie-gauge-matching-chasm`, `exact-classical-algebraic-curves-evolutes-pedals-envelopes`, `exact-eigenvalue-localization-spread-polynomial-root-geometry` | Resolution of the Blekherman-Lindberg-Shu Conjecture on Hook-Shaped Symmetric Hyperbo |
 | `2026-12-11` | `PALOMAR-2026-12-11-000018` | `high` | `exact-classical-algebraic-curves-evolutes-pedals-envelopes`, `all-cut-bosonic-ppt-balls-radical-law`, `linear-arboricity-forest-barriers` | Uniform Chow-Chart Cutout Degree Bound for Symmetric Powers of Projective Varieties |
 | `2026-12-11` | `PALOMAR-2026-12-11-000017` | `high` | `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `nonlocal-bochner-davies-d4-minimal-healing`, `ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4` | The hexagonal lattice minimises the theta and Epstein zeta functions; y⁶/Δ/ is larges |
@@ -30,8 +32,6 @@
 | `2026-12-11` | `PALOMAR-2026-12-11-000010` | `high` | `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `jsp-000912-divisor-ratio-sum`, `monotone-ground-state-hardy-lieb-thirring` | Hardy–Littlewood Second Moment and Ingham Fourth Moment of the Riemann Zeta Function |
 | `2026-12-11` | `PALOMAR-2026-12-11-000009` | `high` | `jsp-000471-bipartite-subgraphs`, `entropic-ricci-stars-bipartite-sqrtlog`, `free-lsi-circle-sharp-constant` | Delcourt–Postle: colouring small K_t-minor-free graphs, Lemma 4.2 and small dense sub |
 | `2026-12-11` | `PALOMAR-2026-12-04-000080` | `high` | `entropic-ricci-complete-graph-potts`, `hypercube-vertex-turan-q5`, `hypercube-vertex-q4-q5` | The exact Steiner triple system codegree threshold and stability of the Lee obstructi |
-| `2026-12-11` | `PALOMAR-2026-12-11-000008` | `high` | `cartier-laurent-residue-certificates-v2`, `wilson-area-law-cluster-lean-v2`, `hypercube-single-vertex-conj95-disproof` | Congruent triangular tilings of regular polygons |
-| `2026-12-11` | `PALOMAR-2026-12-11-000007` | `high` | `odd-approximate-hadamard-lfunc`, `plucker-grassmannian-exterior-square-two-qubit-magic`, `all-cut-bosonic-ppt-balls-radical-law` | The Lindelöf hypothesis for Dirichlet L-functions from GRH |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 

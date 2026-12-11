@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T07:06:14Z",
-  "cycle": 108,
+  "updated_utc": "2026-12-11T07:55:14Z",
+  "cycle": 109,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,96 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2514,
-        "projects": 1879
+        "results": 2516,
+        "projects": 1880
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000021",
+          "title": "StaircaseTwoCore: Exact Littlewood 2-Core Reachability of Parity-Split Young Diagrams and Power-of-Two Four-Quarter Mergers",
+          "arxiv_cats": [
+            "math.CO",
+            "cs.DS",
+            "cs.DM"
+          ],
+          "repository": "totomanov/sortforge",
+          "trust": "high",
+          "published_at": "2026-12-11T07:31:45Z",
+          "abstract": "Pure core Lean 4.35.0 formalization (zero external dependencies, zero sorry, zero native_decide) characterizing the exact quadrant zero-count geometry of parity-split binary Young diagrams via Littlewood 2-cores and establishing existence of standard comparator networks on 4 * d^",
+          "theorem_names": [
+            "StaircaseTwoCore.youngQuarterSplit_parityCorner",
+            "StaircaseTwoCore.youngQuarterSplit_diagBound",
+            "StaircaseTwoCore.youngQuarterSplit_linearCorner",
+            "StaircaseTwoCore.youngQuarterSplit_reachable_iff",
+            "StaircaseTwoCore.exists_pruned_young2d_even",
+            "StaircaseTwoCore.exists_pruned_young2d_odd"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "hall",
+            "littlewood",
+            "ring"
+          ],
+          "matched_repos": [
+            "affine-subspace-even-quadratic",
+            "turan-parity-cone",
+            "special-function-complete-monotonicity-geometry",
+            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
+            "hypercube-two-parity-conjecture",
+            "quantum-cloning-estimation-geometry"
+          ],
+          "top_repo_score": 14,
+          "priority_score": 110
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000020",
+          "title": "Abel's Theorem on the Polynomial Pell Equation and the Genus-g Theta Addition Lemma for Effective Uniform Manin-Mumford",
+          "arxiv_cats": [
+            "math.NT",
+            "math.AG"
+          ],
+          "repository": "david44hello/paper_effective-uniform-manin-mumford-bft-pell-abel",
+          "trust": "high",
+          "published_at": "2026-12-11T07:12:10Z",
+          "abstract": "A Lean 4.35.0 formalization of supporting results of \"Uniform Manin-Mumford in All Dimensions, Higher-Dimensional Bogomolov-Fu-Tschinkel, and Abel's (1826) Pell Problem Are Effective\" (Dave Goel, v1.00). The Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, three delib",
+          "theorem_names": [
+            "EffectiveUniformMMRegistry.abel_pell",
+            "EffectiveUniformMMRegistry.abel_elementary",
+            "EffectiveUniformMMRegistry.lem_3_2"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "spectral_matrix_operator_pde",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "continued fraction",
+            "frobenius",
+            "group",
+            "hall",
+            "polynomial",
+            "riemann",
+            "ring",
+            "siegel"
+          ],
+          "matched_repos": [
+            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+            "one-amos-three-sites-v2",
+            "recht-re-degree-6-7-upper-refutation",
+            "all-r-lorentz-kkt-hamming-turan",
+            "jrs-antidistinguishability-all-n",
+            "lemniscate-zolotarev-bs-deg"
+          ],
+          "top_repo_score": 13,
+          "priority_score": 125
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000019",
@@ -1486,74 +1572,6 @@
           ],
           "top_repo_score": 12,
           "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000046",
-          "title": "Bent-function certificates for Tokareva's derivative conjecture in dimension 8",
-          "arxiv_cats": [
-            "math.CO",
-            "cs.IT"
-          ],
-          "repository": "innov8ion/tokareva-derivative-n8",
-          "trust": "high",
-          "published_at": "2026-12-10T16:13:18Z",
-          "abstract": "Tokareva's derivative conjecture (2016) says that, for even n, every balanced Boolean function on 𝔽₂ⁿ of algebraic degree at most n/2 − 1 with a nonzero period is a derivative g(x) + g(x + a) of a bent function g. It holds for n ≤ 6 and fails for every even n ≥ 10. This Lean 4 de",
-          "theorem_names": [
-            "TokarevaDerivative.repTables_length",
-            "TokarevaDerivative.certificates",
-            "TokarevaDerivative.isBentDerivative_comp_affine",
-            "TokarevaDerivative.exists_lift_of_period",
-            "TokarevaDerivative.tokarevaDerivative_eight_of_classification"
-          ],
-          "domains": [
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "boolean"
-          ],
-          "matched_repos": [
-            "affine-subspace-even-quadratic",
-            "grid-nogo-combinatorial-certificates-v2",
-            "bent-laplacian-ramsey-k8",
-            "algebraic-entropy-gauge-cmi-v2",
-            "alphabeta-monadic-continuations-certificates-v2",
-            "blaschke-chebyshev-boolean-bounds"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000045",
-          "title": "Gonshor's birthday conjecture",
-          "arxiv_cats": [
-            "math.LO",
-            "math.RA"
-          ],
-          "repository": "gaearon/gonshor-birthday",
-          "trust": "high",
-          "published_at": "2026-12-10T16:03:56Z",
-          "abstract": "A Lean proof that the birthday of the product of two surreal numbers is at most the natural (Hessenberg) product of their birthdays. The proof uses the surreal numbers and birthday defined in CombinatorialGames. The Mathlib-only Challenge gives an equivalent formulation using num",
-          "theorem_names": [
-            "GonshorBirthday.Palomar.birthday_mul_le"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs"
-          ],
-          "matched_keywords": [
-            "hall"
-          ],
-          "matched_repos": [
-            "plucker-grassmannian-exterior-square-two-qubit-magic",
-            "alternating-product-free-kernels",
-            "conway-99-graph-spectral-barriers",
-            "erdos-222-two-squares-gap-barriers",
-            "hypercube-two-parity-conjecture",
-            "quantum-max-d-cut-breaking-two-thirds"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 71
         }
       ]
     },
