@@ -1,0 +1,36 @@
+{
+  "id": "mo-362215",
+  "title": "Discriminants of Gleason's period-$n$ polynomials for the Mandelbrot set",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/362215",
+  "module": "OMAStatements.S_mo_362215",
+  "file": "statements/mo-362215.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-362215.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Gleason's polynomials are the sequence of monic integer polynomials defined recursively by\n$$\n\\prod_{d \\mid n} G_d(c) = (((c^2+c)^2+c)^2+\\cdots+c)^2+c \\quad \\quad \\quad [\\textrm{$n$ iterates}],\n$$\nfor $n=1,2, \\ldots$. Thus they start out like:\n$$\n\\begin{align}\nG_1(c) &= c, \\\\ \nG_2(c) &= c+1, \\\\\nG_3(c) &= c^3 + 2c^2 + c + 1, \\\\\nG_4(c) &= c^6 + 3c^5 + 3c^4 + 3c^3 + 2c^2 + 1\n\\end{align}\n$$\nThey give the period-$n$ centers for the hyperbolic components of the Mandelbrot set in complex dynamics. In many ways they resemble the cyclotomic polynomials, which would result if we had $c^n-1$ on the right-hand side of the recursive definition; or the dynatomic polynomials in the dynamical plane (this is their version in the parameter plane parametrizing the quadratic iterations $z^2+c$). \n\nFor example, $\\mathrm{Res}(G_n,G_m) = \\pm 1$ for any pair $n \\neq m$, just as for the cyclotomic polynomials. This is proved for instance in Corollary 4.8 of this paper by Hutz and Towsley. (Courtesy of Matt Baker for this reference. An aside: What are the exact signs?) \n\nMy question is about the discriminants of these polynomials: \n\nWhat are the lower and upper growth rates of $\\delta_n := …",
+  "lean": "theorem main :\n    ∃ G : ℕ → ℤ[X], IsGleasonSequence G ∧\n      (∀ n : ℕ, 0 < n → (G n).discr ≠ 0) ∧\n      (∃ lower upper : ℝ, 0 < lower ∧ 0 < upper ∧\n        ∀ n : ℕ, 3 ≤ n →\n          lower * (2 : ℝ) ^ n ≤ logDiscriminant (G n) ∧\n            logDiscriminant (G n) ≤ upper * (4 : ℝ) ^ n) ∧\n      Tendsto (fun n : ℕ => averagedLogDiscriminant G n / Real.log (n : ℝ))\n        atTop atTop",
+  "solution": {
+    "problem_id": "mo-362215",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251773",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:05:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:20:42Z"
+}

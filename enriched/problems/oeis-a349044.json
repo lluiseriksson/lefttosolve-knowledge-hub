@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a349044",
+  "title": "A349044: Non-Brauer numbers.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A349044",
+  "module": "OMAStatements.S_oeis_a349044",
+  "file": "statements/oeis-a349044.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a349044.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "These differences between l^*(n) and A003313(n) are highlighted by the following formulation: consider a machine which starts with a 1 in \"cache\" and can then at each step execute one of two operations: (1) Add any number that has ever been in cache to the current contents of cache, or (2) Restore any number that has previously been in cache to the cache, replacing its prior contents. Then n is in this sequence if and only if there is a shortest program that results in n in cache that includes a \"Restore\" step. Note further that if there is an entry in this sequence such that l^*(n) > A003313(n)+1, then all shortest programs producing n in cache would contain a \"Restore\" operation. The definition of A293771 is based on a similar machine with a separate \"Store\" operation that puts the cache value into \"memory,\" and one could formulate an analogous conjecture here that the \"Restore\" operat",
+  "lean": "theorem main :\n    ¬ ∀ n : ℕ, 0 < n →\n      ∃ (L : ℕ) (b : ℕ → ℕ), RestoreFree L b ∧ b L = n ∧\n        ∀ (K : ℕ) (a : ℕ → ℕ), CacheProgram K a → a K = n → L ≤ K",
+  "solution": {
+    "problem_id": "oeis-a349044",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251796",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-11T08:05:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:20:45Z"
+}

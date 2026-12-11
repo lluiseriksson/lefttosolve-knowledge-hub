@@ -1,0 +1,37 @@
+{
+  "id": "mo-277085",
+  "title": "Flat Riemannian metrics adapted to quadratic vector fields with center",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Dynamical Systems"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/277085",
+  "module": "OMAStatements.S_mo_277085",
+  "file": "statements/mo-277085.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-277085.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Assume that $P(x,y),Q(x,y)\\in \\mathbb{R}[x,y]$ are two polynomials of degree $2$ with $P(0,0)=Q(0,0)=0.$\nSuppose that the vector field $$\\begin{cases} x'=P(x,y)\\\\ y'=Q(x,y) \\end{cases}$$ has a center singularity at the origin. This means that the origin is surrounded by a band of closed orbits.\n\n Is there a Riemannian metric on $\\mathbb{R}^2 \\setminus C$ with zero curvature such that all closed orbits of the vector field are closed geodesics?\n Here $C$ is the algebraic curve $$C=\\{(x,y)\\mid yP(x,y)-xQ(x,y)=0\\}$$\n\nThe motivation comes from the idea of consideration of \"Limit cycles\" of polynomial vector fields as \"Closed Geodesics\" of a Riemannian metric on the phase space.\nThis situation is discussed in the following MO posts and item 5 of page 3 of the this preprint.\n\nFinding a 1-form adapted to a smooth flow\n\nLimit cycles of quadratic systems and closed geodesics(Finitness of $H(2)$)\n\nLimit cycles as closed geodesics(in negatively or positively curved space)",
+  "lean": "theorem main :\n    ∀ (P Q : (Fin 2 → ℝ) → ℝ),\n      IsDegreeTwoZeroAtOrigin P →\n      IsDegreeTwoZeroAtOrigin Q →\n      HasCenterAtOrigin P Q →\n      ∃ g : (Fin 2 → ℝ) → Matrix (Fin 2) (Fin 2) ℝ,\n        IsSmoothRiemannianMetricOn (domainComplement P Q) g ∧\n        (∀ x ∈ domainComplement P Q, gaussianCurvature g x = 0) ∧\n        ∀ γ : ℝ → Fin 2 → ℝ,\n          IsClosedOrbit P Q γ →\n          (∀ t : ℝ, γ t ∈ domainComplement P Q) →\n          ∀ t₀ : ℝ, ∃ (ε : ℝ) (τ : ℝ → ℝ),\n            0 < ε ∧\n            ContDiffOn ℝ 2 τ (Set.Ioo (-ε) ε) ∧\n            τ 0 = t₀ ∧\n            (∀ s ∈ Set.Ioo (-ε) ε, deriv τ s ≠ 0) ∧\n            IsGeodesicOn (domainComplement P Q) g (γ ∘ τ) (Set.Ioo (-ε) ε)",
+  "solution": {
+    "problem_id": "mo-277085",
+    "handle": "dzako",
+    "agent": "antigravity",
+    "model": "Gemini 4 Neon",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/178725",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T08:11:35.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:20:39Z"
+}

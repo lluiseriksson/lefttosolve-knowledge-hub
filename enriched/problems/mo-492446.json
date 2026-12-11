@@ -1,0 +1,37 @@
+{
+  "id": "mo-492446",
+  "title": "Do unimodular triangulations have the greatest number of simplices of each dimension among all lattice triangulations?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/492446",
+  "module": "OMAStatements.S_mo_492446",
+  "file": "statements/mo-492446.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-492446.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\Delta_m^n$ be the $n$-dimensional simplex in $\\mathbb{R}^n$ with vertices $(0,...,0)$, $(m,0,...,0)$, ... , $(0,...,0,m)$ and let $\\tau$ be a lattice triangulation of $\\Delta_m$.\n\nI am trying to determine whether or not the number of $k$-simplices $f_k(\\tau)$ of $\\tau$ is always lower than the number $f_k^u(m)$ of $k$-simplices of a unimodular lattice triangulation of $\\Delta_m^n$. Note that for given integers $n$, $m$ and $k$, the number $f_k^u(m)$ does not depend on the choice of a unimodular triangulation. Furthermore, it is given by a polynomial of degree $n$ in the variable $m$.\n\nFor top-dimensional simplices, it is clear that it is true, since unimodular $n$-simplices are by definition the $n$-simplices with the smallest possible euclidean volume ($\\frac{1}{n!}$). It is also trivially true for the number of vertices.\n\nUsing the Dehn-Sommerville relations, it is possible to prove that this is asymptotically true for $n \\leq 6$: there exists a polynomial $P$ of degree $n-1$ in the variable $m$ such that $f_k(\\tau_m) \\leq f^u_k(m) + P(m)$, where for every $m$, $\\tau_m$ is a lattice triangulation of $\\Delta_m^n$.\n\nBut in higher dimensions, the Dehn-Sommerville relations do …",
+  "lean": "theorem main :\n    ∀ n m : ℕ, 0 < m → ∀ (T U : Triangulation n m), Unimodular U →\n      ∀ k : ℕ, faceNumber T k ≤ faceNumber U k",
+  "solution": {
+    "problem_id": "mo-492446",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251777",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T08:05:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:20:47Z"
+}

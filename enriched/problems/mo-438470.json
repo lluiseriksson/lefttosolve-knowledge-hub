@@ -1,0 +1,37 @@
+{
+  "id": "mo-438470",
+  "title": "How many ways are there to pick $n$ points on the finite affine plane $(\\Bbb F_q)^2$ such that no three are collinear?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Convex & Discrete Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/438470",
+  "module": "OMAStatements.S_mo_438470",
+  "file": "statements/mo-438470.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-438470.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How many ways are there to pick $n$ points on the finite affine plane $(\\Bbb F_q)^2$ such that no three are collinear?\n\nFor example, how many ways can we pick $5$ points on $\\Bbb F_{32}\\times\\Bbb F_{32}$, no three collinear? (Is this brute-forceable, I wonder?)\n\nThe collinearity condition can be expressed as follows: the points $(a_0,b_0)$, $(a_1,b_1)$, and $(a_2,b_2)$ are collinear iff:\n$$\\begin{vmatrix}1&1&1\\\\a_0&a_1&a_2\\\\b_0&b_1&b_2\\end{vmatrix}=0$$\nThus the question makes sense over a finite field.\n\nConjecture: Call this number $f_n(q)$. Then $f_n$ is a polynomial in $q$ for fixed $n$.\n\nIs this conjecture true?\n\nThis is a cross-post of a question I previously asked on Math Stack Exchange, so you can see the comments there for some discussion. (They seem to have determined that $f_5$ is a polynomial, but I haven't verified this.)\n\nThe obvious strategy is inclusion-exclusion, but there are some difficulties. See the diagrams in this Imgur album. The first, the eleven-point extended pentagon (the ten points of a pentagram together with its center), can only be realized in fields possessing a $\\sqrt5$; the latter, the nine-point Hesse configuration, can only be realized in fields …",
+  "lean": "theorem main :\n    (¬ ∃ P : Polynomial ℂ, ∀ (K : Type) [Field K] [Fintype K],\n        P.eval (Fintype.card K : ℂ) = (countArcs K 7 : ℂ)) ∧\n    (∃ P : Polynomial ℚ, ∀ (K : Type) [Field K] [Fintype K],\n        (P.eval (Fintype.card K : ℚ) = (countArcs K 7 : ℚ) ↔ Odd (Fintype.card K))) ∧\n    (∀ (K : Type) [Field K] [Fintype K],\n        Fintype.card K = 32 → countArcs K 5 = 6795662573568)",
+  "solution": {
+    "problem_id": "mo-438470",
+    "handle": "mjkang-estrella",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251774",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:05:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:20:53Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-219705",
+  "title": "Any ways to Simplify Daboussi's Argument for Prime Number Theorem?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/219705",
+  "module": "OMAStatements.S_mo_219705",
+  "file": "statements/mo-219705.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-219705.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "One strategy to prove the Prime number theorem involves removing some factors:\n\n$$ \\limsup_{x \\to \\infty} \\underbrace{\\frac{1}{x}\\sum_{n \\leq x} \\mu(x)}_{\\color{red}{A}}\\leq \n\\prod_{p \\leq y} \\left( 1 - \\frac{1}{p}\\right)\n\\int_1^\\infty \\underbrace{ \\frac{1}{t}\\sum_{n \\leq t} \\mu(n)\\mathbf{1}_y(n)}_{\\color{blue}{B}} \\times \\frac{dt}{t} $$\n\nThe averages $A$ and $B$ are related since we are adding up the Möbius function on the subset of the integers whose factors $p \\leq y$.\n\nHere $\\mathbf{1}_y(n) = 1$ if all the prime factors $p | n$ are less than $y$ and $0$ otherwise. Can't think of a better way of explaining this at the moment, it is called $v_y(n)$ in Daboussi's paper.\n\nProving that $\\int_1^\\infty \\dots \\ll \\log y$ is rather convoluted. Are there any simpler ways to establish Daboussi's intermediate result?",
+  "lean": "theorem main : ∀ (P : Finset ℕ), (∀ p ∈ P, Nat.Prime p) →\n    (∫ t : ℝ in Set.Ici 1, ∑ S ∈ P.powerset,\n      (if ((∏ p ∈ S, p : ℕ) : ℝ) ≤ t then (-1 : ℝ)^S.card else 0) * t ^ (-2 : ℝ)) =\n      ∏ p ∈ P, (1 - (p : ℝ)⁻¹)",
+  "solution": {
+    "problem_id": "mo-219705",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251853",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:05:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:20:51Z"
+}

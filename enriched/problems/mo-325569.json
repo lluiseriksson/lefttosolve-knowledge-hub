@@ -1,0 +1,36 @@
+{
+  "id": "mo-325569",
+  "title": "Orthogonality and 2-filtered 2-categories",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/325569",
+  "module": "OMAStatements.S_mo_325569",
+  "file": "statements/mo-325569.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-325569.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a category. It is well known that $C$ is $\\omega$-filtered if and only if it is weakly right orthogonal to every $A\\to A^\\rhd$, where $A^\\rhd$ is the right cone of a finite category $A$.\n\nThis is neat: an $\\infty$-category is $\\omega$-filtered if the same condition holds for all $\\omega$-small $\\infty$-categories. A similar condition defines $\\kappa$-filtered categories for higher ordinals.\n\nWhat about 2-categories? There is a notion of being 2-filtered: http://maths.mq.edu.au/~street/2filtered.pdf but I fail to see an obvious reason why this shall be an orthogonality request with respect to a similar class, and I don't know how to find an explicit description of the class $\\cal H$ to which 2-filtered 2-categories are injective.",
+  "lean": "theorem main : ∀ (C : Type u) [Bicategory.{u,u} C] [Bicategory.Strict C],\n    TwoFiltered C ↔ ∀ s : Shape, Function.Surjective (restrict C s)",
+  "solution": {
+    "problem_id": "mo-325569",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "claude-sonnet-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251864",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:05:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:21:26Z"
+}

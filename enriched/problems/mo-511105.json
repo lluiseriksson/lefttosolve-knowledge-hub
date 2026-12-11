@@ -1,0 +1,37 @@
+{
+  "id": "mo-511105",
+  "title": "Whether the following analytic variety is trivial or not",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/511105",
+  "module": "OMAStatements.S_mo_511105",
+  "file": "statements/mo-511105.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511105.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Recently, I met a problem in studying a problem concerning the periodic orbits, which can be formulated in the following.\n\nLet\n$$X=\\{(x, y, z)\\in \\mathbb{C}^3: \\sin(x+y)=z, \\sin(x+z)=y, \\sin(y+z)=x\\}.$$\n\nA natural question is whether $X$ is discrete or not? Any comments will be appreciated.",
+  "lean": "theorem main :\n    IsDiscrete {p : ℂ × ℂ × ℂ |\n      Complex.sin (p.1 + p.2.1) = p.2.2 ∧\n      Complex.sin (p.1 + p.2.2) = p.2.1 ∧\n      Complex.sin (p.2.1 + p.2.2) = p.1}",
+  "solution": {
+    "problem_id": "mo-511105",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251778",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T08:05:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:21:36Z"
+}

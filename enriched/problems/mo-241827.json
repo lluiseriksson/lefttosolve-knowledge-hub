@@ -1,0 +1,37 @@
+{
+  "id": "mo-241827",
+  "title": "Proper full submodels of full models of type theory",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/241827",
+  "module": "OMAStatements.S_mo_241827",
+  "file": "statements/mo-241827.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-241827.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $N$ be the standard full model of the simply typed lambda calculus with infinite base type $o$ and let $X$ be an infinite and coinfinite subset of $N(o)$. I want to know if there's a full functional submodel $M$ of $N$ such that $M\\cap X=\\emptyset$.\n\nThe union of any chain of functional submodels disjoint from $X$ is also a functional submodel disjoint from $X$, so by Zorn's lemma there's a maximal submodel with this property. My conjecture is that any such maximal functional submodel would be full, but I haven't been able to show this. Any pointers to relevant literature would also be welcome.\n\nNote on terminology. Given some infinite set $N(o)$, $N(\\cdot)$ is defined on complex types by identifying $N(\\sigma\\to\\tau)$ with the set of all functions from $N(\\sigma)$ to $N(\\tau)$. Write $N$ for the union $\\bigcup_\\tau N(\\tau)$. A submodel of $N$, as I am using the term, is a subset $M\\subseteq N$ that is closed under application and contains the $S$ and $K$ combinators of $N$ (note in particular that it is not enough that a submodel merely contain and be closed under elements that behave like $S$ and $K$ relative to the submodel). Write $M(\\sigma)$ for $M\\cap N(\\sigma)$, and …",
+  "lean": "theorem main :\n    ∃ X : Set ℝ, X.Infinite ∧ Xᶜ.Infinite ∧\n      (¬ ∃ M : Model ℝ, Functional M ∧ Full M ∧ Avoids M X) ∧\n      (∃ M : Model ℝ, MaximalAvoiding X M ∧ ¬ Full M)",
+  "solution": {
+    "problem_id": "mo-241827",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251769",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:05:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:21:03Z"
+}

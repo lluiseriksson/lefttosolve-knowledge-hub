@@ -1,0 +1,36 @@
+{
+  "id": "mo-255029",
+  "title": "Bundles as Extensions and Jump Phenomena",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/255029",
+  "module": "OMAStatements.S_mo_255029",
+  "file": "statements/mo-255029.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-255029.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $C$ be a Riemann Surface of genus $g \\geq 2$. Consider a Vector Bundle of rank $r$ and degree $d$ on $C$. It is often convenient to construct such a Vector Bundle as an extension\n\n\\begin{equation}\n0 \\rightarrow E' \\rightarrow V \\rightarrow E'' \\rightarrow 0 \n\\end{equation}\n\nwhere $E'$ and $E''$ are \"smaller\" bundles. \n\nNow, I believe it is in general quite a non-trivial problem to study whether two distinct extensions can lead to bundles that are isomorphic. A simple instance of this is a case when the space of extensions is one dimensional. That is, $Ext^1(E'',E') = \\mathbb{C}$. For any non-zero element of $Ext^1(E'',E')$, one gets a distinct (non-trivial) extension, but the resulting bundles are isomorphic. On the other hand, the zero element $0 \\in Ext^1(E'',E') $ corresponds to the split extention. The corresponding bundle is just the direct sum $E' \\oplus E''$. \n\nMy post here concerns cases when the space $Ext^1(E'',E')$ is bigger. \n\n• First, how much is known about when such extensions lead to non-isomorphic bundles ? \n\n• Is Question 1. particularly easier to answer for (semi-)stable bundles vs unstable bundles ? (I am thinking here of Mumford's notion of stability for …",
+  "lean": "theorem main : ∀ {D : Type u} [Category.{v} D] [HasZeroMorphisms D] {A B : D}\n    (e f : Extension A B),\n    (EndpointOrbit e f ↔ ∃ h : e.V ≅ f.V,\n      e.i ≫ h.hom ≫ f.p = 0 ∧ f.i ≫ h.inv ≫ e.p = 0) ∧\n    ((∀ t : A ⟶ B, t = 0) → (Nonempty (e.V ≅ f.V) ↔ EndpointOrbit e f))",
+  "solution": {
+    "problem_id": "mo-255029",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251865",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:05:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:21:30Z"
+}

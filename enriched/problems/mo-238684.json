@@ -1,0 +1,37 @@
+{
+  "id": "mo-238684",
+  "title": "Isometry from a representation to the representation tensored with itself",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/238684",
+  "module": "OMAStatements.S_mo_238684",
+  "file": "statements/mo-238684.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-238684.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose, the group $ G=S(2^{\\infty})$ has a unitary representation $ \\pi $ on a separable infinite dimensional Hilbert space $ H $.\n\n(The group $ S(2^{\\infty}) $ is the direct limit of the following directed system of symmetric groups. $ S_1\\to S_2\\to S_4\\to .....\\to S_{2^n}\\to S_{2^{n+1}}\\to.... $ where the map from $ S_{2^i} $ to $ S_{2^{i+1}} $ is given by the composition of the maps $ S_{2^i}\\overset{x\\to (x,x)}{\\longrightarrow} S_{2^i}\\times S_{2^i} $ and $ S_{2^i}\\times S_{2^i}\\hookrightarrow S_{2^{i+1}} $)\n\nIf $ G $ has a unitary representation on $ H $, this gives unitary representation of $ S_{2^n} $ on $ H $ for each $ n $(through the inclusion $ S_{2^n}\\hookrightarrow G $ coming from the directed system in the definition of $ S(2^{\\infty})$).\n\nSuppose, for every $n $, $ H $ is isomorphic to $ \\mathbb{C}[S_{2^n}]\\otimes L$ as $ S_{2^n} $ module where $ \\mathbb{C}[S_{2^n}] $ is the regular representation of $ S_{2^n} $ and $ L $ is a infinite dimensional separable Hilbert space with $ S_{2^n} $ acting trivially on it. Consider, the representation $ \\pi\\otimes \\pi $ of $ G $ on $ H\\otimes H $.\n\nThen, is there a $ G $ module isometry from $ H $ to $ H\\otimes H $, i.e., an …",
+  "lean": "theorem main :\n    ∃ π : ∀ n, Stage n →* (Space ≃ₗᵢ[ℂ] Space),\n      (∀ n g, π (n + 1) (inclusion n g) = π n g) ∧\n      (∀ n, ∃ b : HilbertBasis (Stage n × ℕ) ℂ Space,\n        ∀ (g h : Stage n) (k : ℕ), π n g (b (h, k)) = b (g * h, k)) ∧\n      ¬ ∃ S : Space →ₗᵢ[ℂ] Square, ∀ n g v, tensorAction (π n g) (S v) = S (π n g v)",
+  "solution": {
+    "problem_id": "mo-238684",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251768",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T08:05:15.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:20:49Z"
+}

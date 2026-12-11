@@ -1,0 +1,36 @@
+{
+  "id": "mo-44048",
+  "title": "Lattice walks and a q-series curiosity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/44048",
+  "module": "OMAStatements.S_mo_44048",
+  "file": "statements/mo-44048.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-44048.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I had been fiddling around with a particular expression over the summer. Since I haven't had much luck with it, I thought it was about time I took an opinion over the question.\n\nSo here's where it all began. Consider the hexagonal lattice (also called the equilateral triangular lattice). Fix some point $P$ on the lattice to be the origin. Let $W_{n}$ be the number of walks of length $n$ which start and end at $P$. I was considering the simplest possible model, so there are no constraints (meaning no self-avoidance condition or anything of that sort). In trying to enumerate these walks, I came up with this 'cute' little identity \n\n$$\\displaystyle\\sum_{j=0}^{n}\\binom{n}{j}^{3} = \\sum_{j=0}^{n}\\binom{n}{j}2^{j}\\times W_{n-j}$$\nWe have the initial constraints being $W_{0}=1$, $W_{1}=0$.\n\nNext I tried to tweak out a q-deformation of this particular identity. Combinatory-wise I haven't got anything particularly exciting. But here is the q-version I am considering. The binomial coefficients are replaced with the q-binomial coefficients. Fix an integer $k$. Define $$2_{k}^{j} = \\prod_{i=1}^{j} (1+q^{k+i})$$\nwith the norm that $2^{0}=1$. Now this allows one to obtain polynomials …",
+  "lean": "theorem main :\n    ∀ d : ℕ, ∃ N : ℕ, ∀ n k : ℕ, N ≤ n → N ≤ k →\n      coeff d (qWalk k n) = coeff d (((qFactorial d)⁻¹) ^ 2)",
+  "solution": {
+    "problem_id": "mo-44048",
+    "handle": "mjkang-estrella",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251775",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:05:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:21:06Z"
+}

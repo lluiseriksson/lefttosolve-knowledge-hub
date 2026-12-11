@@ -1,0 +1,36 @@
+{
+  "id": "mo-409925",
+  "title": "Are unramified simple Rapoport-Zink spaces smooth?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/409925",
+  "module": "OMAStatements.S_mo_409925",
+  "file": "statements/mo-409925.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409925.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have read on different occasions that unramified simple Rapoport-Zink spaces are formally smooth, eg. stated in Remark 4.13 of Rapoport and Viehman's survey article. These spaces are formal schemes $\\mathcal M$ over the formal spectrum $\\mathrm{Spf}(\\mathcal O_E)$ of the ring of integers of an unramified extension $E/\\mathbb Q_p$. By general theory, they are also locally formally of finite type.\n\nI have found at least two definitions of smoothness for morphisms of formal schemes. The first says that it is a combination of being formally smooth and locally formally of finite type. Thus, by this definition my Rapoport-Zink space $\\mathcal M$ is smooth over $\\mathrm{Spf}(\\mathcal O_E)$.\n\nA second definition says that a morphism of formal schemes $f:\\mathfrak X \\to \\mathfrak Y$ is smooth if, when we describe both $\\mathfrak X$ and $\\mathfrak Y$ as inductive systems $(\\mathfrak X_n)$ and $(\\mathfrak Y_n)$ via compatible choices of ideals of definition, all the morphisms of schemes $f_n:\\mathfrak X_n \\to \\mathfrak Y_n$ are smooth. Then, let me take $I$ the largest ideal of definition of $\\mathcal M$. For $n\\geq 1$ the scheme $\\mathcal M_n = (\\mathcal M,\\mathcal O_{\\mathcal M}/I^n)$ …",
+  "lean": "theorem main : ∀ (R k : Type) [CommRing R] [Field k] (q : R →+* k) (π : R), q π = 0 →\n  let P := Ideal.span ({C π} : Set (PowerSeries R))\n  let I := Ideal.span ({C π, X} : Set (PowerSeries R))\n  (∀ n : ℕ, ¬ I^n ≤ P) ∧ ¬ IsReduced (PowerSeries R ⧸ (P ⊔ I^2))",
+  "solution": {
+    "problem_id": "mo-409925",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251869",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T08:05:11.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T08:21:38Z"
+}
