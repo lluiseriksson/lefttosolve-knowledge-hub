@@ -1,0 +1,36 @@
+{
+  "id": "mo-352189",
+  "title": "Exhaustion of a manifold by open $n$-cells",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/352189",
+  "module": "OMAStatements.S_mo_352189",
+  "file": "statements/mo-352189.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-352189.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that a differentiable manifold $M^n$ has an exhaustion $M^n=\\bigcup U_i$ with $U_i \\subset U_{i+1}$ such that each element $U_i$ is diffeomorphic to $\\mathbb R^n$.\n\nCan we prove that $M^n$ is diffeomorphic to $\\mathbb R^n$?\n\nNotice that if $n\\ne 4$, the question is true from this paper since there is a unique smooth structure on $\\mathbb R^n$. So the question only concerns four-dimensional case.",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (M : Type u) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n      [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [IsManifold (𝓡 n) ∞ M]\n      (U : ℕ → TopologicalSpace.Opens M), Monotone U → (⋃ i, (U i : Set M)) = Set.univ →\n      (∀ i, Nonempty (Diffeomorph (𝓡 n) (𝓡 n) (U i) (EuclideanSpace ℝ (Fin n)) ∞)) →\n        Nonempty (Diffeomorph (𝓡 n) (𝓡 n) M (EuclideanSpace ℝ (Fin n)) ∞)",
+  "solution": {
+    "problem_id": "mo-352189",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256434",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T23:14:52.940419+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:29:13Z"
+}

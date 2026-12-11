@@ -1,0 +1,53 @@
+{
+  "id": "oeis-a165545",
+  "title": "A165545: Number of permutations of length n which avoid the patterns 2341 and 3421.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 9,
+  "points": 24,
+  "ref": "https://oeis.org/A165545",
+  "module": "OMAStatements.S_oeis_a165545",
+  "file": "statements/oeis-a165545.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a165545.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "G.f. is conjectured to be non-D-finite (see Albert et al link).",
+  "lean": "theorem main : ¬ DFinite (PowerSeries.mk fun n => (a n : ℚ))",
+  "solution": {
+    "problem_id": "oeis-a165545",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256607",
+    "points": 24,
+    "contributors": null,
+    "created_at": "2026-12-11T23:25:52.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "oeis-a165545.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "¬ ∃ q : Fin 2 → Polynomial ℤ, (∃ j, q j ≠ 0) ∧\n    ∀ n : ℕ, (q 0).eval (n : ℤ) * (OMA.S_oeis_a165545.a n : ℤ) +\n      (q 1).eval (n : ℤ) * (OMA.S_oeis_a165545.a (n + 1) : ℤ) = 0"
+    },
+    {
+      "id": "oeis-a165545.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 12,
+      "statement_preview": "∀ r : ℕ, 2 ≤ r →\n    ¬ ∃ q : Fin (r + 1) → Polynomial ℤ, (∃ j, q j ≠ 0) ∧\n      ∀ n : ℕ, ∑ j : Fin (r + 1),\n        (q j).eval (n : ℤ) * (OMA.S_oeis_a165545.a (n + j.val) : ℤ) = 0"
+    }
+  ],
+  "enriched_utc": "2026-12-11T23:29:09Z"
+}

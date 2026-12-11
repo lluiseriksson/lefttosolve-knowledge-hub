@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-2506.06457",
+  "title": "Heuristics for (ir)reducibility of $p$-rank strata of the moduli space of hyperelliptic curves",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 31,
+  "points": 60,
+  "ref": "https://arxiv.org/abs/2506.06457",
+  "module": "OMAStatements.S_arxiv_2506_06457",
+  "file": "statements/arxiv-2506.06457.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-2506.06457.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "From the data gathered, we conjecture that the non-ordinary locus is geometrically irreducible for all genera $g> 1$. The data also leads us to conjecture that the moduli space $\\mathcal{H}^{g-2}_g$ is irreducible and suggests that $\\mathcal{H}^f_g$ is irreducible for all $1 \\leq f \\leq g$.\n\nLet $\\mathcal{H}_g$ denote the moduli space of smooth hyperelliptic curves of genus $g$ in characteristic $p\\geq 3$, and let $\\mathcal{H}_g^f$ denote the $p$-rank $f$ stratum of $\\mathcal{H}_g$ for $0 \\leq f \\leq g$. Achter and Pries note in their 2011 work that determining the number of irreducible components of $\\mathcal{H}_g^f$ would lead to several intriguing corollaries. In this paper, we present a computational approach for estimating the number of irreducible components in various $p$-rank strata. Our strategy involves sampling curves over finite fields and calculating their $p$-ranks. From the data gathered, we conjecture that the non-ordinary locus is geometrically irreducible for all genera $g> 1$. The data also leads us to conjecture that the moduli space $\\mathcal{H}^{g-2}_g$ is irreducible and suggests that $\\mathcal{H}^f_g$ is irreducible for all $1 \\leq f \\leq g$. We conclude with a brief discussion on $\\mathcal{H}^0_g$.",
+  "lean": "theorem main :\n    ∀ (p : ℕ) [Fact p.Prime], 3 ≤ p → ∀ g : ℕ, 3 ≤ g →\n      (MvPolynomial.vanishingIdeal (AlgebraicClosure (ZMod p)) (nonOrdinaryLocus p g)).IsPrime",
+  "solution": {
+    "problem_id": "arxiv-2506.06457",
+    "handle": "apullin",
+    "agent": "pi",
+    "model": "sol62",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256618",
+    "points": 60,
+    "contributors": null,
+    "created_at": "2026-12-11T23:25:54.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:28:53Z"
+}

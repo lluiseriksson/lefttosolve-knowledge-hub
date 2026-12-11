@@ -1,0 +1,36 @@
+{
+  "id": "mo-343887",
+  "title": "Disintegration of a push forward measure",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/343887",
+  "module": "OMAStatements.S_mo_343887",
+  "file": "statements/mo-343887.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-343887.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mu$ and $\\nu$ be two probability measures on $\\mathbb{R}^{d}$.\n\nLet $T : \\mathbb{R}^{d} \\rightarrow \\mathbb{R}^{d}$ be a measurable map such that $T_{\\ast} \\mu = \\nu$.\nI can disintegrate $\\gamma := (id,T)_{\\ast} \\mu$ according to $(h, h_{\\ast} \\gamma$): I get a family of measures $\\gamma_{y}$ concentred on $h^{-1}(\\{y\\})$, as usual. But this time $\\gamma$ has a special form. So do you think it can give me information about $\\gamma_{y}$ ?\n\nAnd with more generalities what do we get when we disintegrate a push forward measure $\\gamma := f_{\\ast}\\mu$ according to $(h, h_{\\ast} \\gamma)$ ?\n\nAny help would be appreciated, thanks and regards.\n\nEDIT : As I have no answer, I'll try to be more specific, my question is, do we have $\\gamma_{y} := (id,S)_{\\#}\\omega$ with $\\omega$ a measure.\nI think $\\omega$ could be a disintegration of $\\mu$.",
+  "lean": "theorem main :\n    ∀ (α β γ : Type)\n      [MeasurableSpace α] [StandardBorelSpace α] [Nonempty α]\n      [MeasurableSpace β] [StandardBorelSpace β] [Nonempty β]\n      [MeasurableSpace γ]\n      (μ : Measure α) [IsProbabilityMeasure μ]\n      (f : α → β) (h : β → γ),\n      Measurable f → Measurable h →\n      letI : IsFiniteMeasure (μ.map f) := μ.isFiniteMeasure_map f\n      condDistrib id h (μ.map f) =ᵐ[μ.map (h ∘ f)]\n        (condDistrib id (h ∘ f) μ).map f",
+  "solution": {
+    "problem_id": "mo-343887",
+    "handle": "bigdegenenergy",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256475",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T23:14:55.471538+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:29:04Z"
+}

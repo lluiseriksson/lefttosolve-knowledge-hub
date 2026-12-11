@@ -1,0 +1,36 @@
+{
+  "id": "mo-417225",
+  "title": "Uniqueness of normal microbundle of a smooth embedding",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/417225",
+  "module": "OMAStatements.S_mo_417225",
+  "file": "statements/mo-417225.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-417225.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $M$ is a topological manifold and $\\iota: N\\hookrightarrow M$ be a submanifold. A normal microbundle of $N$ consists of an open neighborhood $U$ of $N$ and a retraction $\\pi: U \\to N$ such that $(U, N, \\iota, \\pi)$ is a microbundle. It is known that if a normal microbundle exists, then it is unique up to isomorphism after certain stabilization, i.e., unique when we consider instead the induced embedding $N \\hookrightarrow M \\times \\{0\\}\\hookrightarrow M \\times {\\mathbb R}^k$. However, without doing stabilization we do not have uniqueness.\n\nOn the other hand, in the smooth category, we know that tubular neighborhoods of a smooth submanifold $N \\subset M$ exists and is unique upto isotopy. There is no need to do stabilization. By a tubular neighborhood I mean an open neighborhood $U$ of $N$ together with a smooth retraction $\\pi: U \\to N$ which restricts to the identity on $N$. Of course, a tubular neighhborhood induces a normal microbundle.\n\nQuestion A: suppose $M$ is a smooth manifold and $N \\subset M$ is a smooth submanifold. Are all normal microbundles isotopic, hence isotopic to the one coming from the smooth structure? Isotopy means the following: in this case a normal …",
+  "lean": "theorem main :\n    ∀ [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]\n      [T2Space N] [SecondCountableTopology N] [T2Space M] [SecondCountableTopology M]\n      [IsManifold 𝓘(ℝ, E) ∞ N] (i : N → M),\n      IsSmoothEmbedding 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ i →\n      ∀ (n : FiberNorm (E := E) (F := F) i) (e₀ e₁ : TubularEmbedding n), Isotopic e₀ e₁",
+  "solution": {
+    "problem_id": "mo-417225",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256460",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T23:14:53.129789+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:29:11Z"
+}

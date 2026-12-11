@@ -1,0 +1,36 @@
+{
+  "id": "mo-488086",
+  "title": "Regarding Rankin-Cohen bracket of two modular forms",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/488086",
+  "module": "OMAStatements.S_mo_488086",
+  "file": "statements/mo-488086.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-488086.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How does U-operator act on Rankin-Cohen brackets of two modular forms $[f_{1},f_{2}]$ where $f_{1}, f_{2} \\in M_{k_{i}}(N, \\chi)$ for $i \\in \\{1,2\\}$?\n\nHere, $U_{m}(f) = \\frac{1}{m} \\displaystyle{\\sum_{v \\pmod{4}}} f \\left( \\frac{z + v}{m} \\right)$ for a positive integer $m$. I am following the definition of Rankin-Cohen brackets given in Zagier's paper on \"Modular forms and differential operators\".",
+  "lean": "theorem main : ∀ (k l r m : ℕ), 0 < k → 0 < l → 0 < m →\n  ∀ (f g : PowerSeries ℂ) (n : ℕ),\n  PowerSeries.coeff n (U m (bracket k l r f g)) =\n  ((m : ℂ)⁻¹ * ∑ v ∈ Finset.range 4,\n    Complex.exp (2 * Real.pi * Complex.I * (v : ℂ) * (n : ℂ) / (m : ℂ))) *\n  ∑ j ∈ Finset.range (r+1), weight k l r j *\n    ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n,\n      ((p.1 : ℂ)^j * PowerSeries.coeff p.1 f) *\n      ((p.2 : ℂ)^(r-j) * PowerSeries.coeff p.2 g)",
+  "solution": {
+    "problem_id": "mo-488086",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256602",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T23:25:55.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:28:49Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-396712",
+  "title": "Zero-knowledge proofs for answers to the $P=NP$ question",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations",
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/396712",
+  "module": "OMAStatements.S_mo_396712",
+  "file": "statements/mo-396712.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-396712.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Are there zero-knowledge proofs for every answer to the $P=NP$ question?\n\nFor instance, if you have a polynomial-time algorithm of moderate complexity for the graph-coloring problem, then it is easy to prove that you have such an algorithm without revealing the algorithm itself. Are zero-knowledge proofs also possible for other proofs that $NP=P$ or for proofs that $NP\\ne P$?",
+  "lean": "theorem main :\n    ∀ a : Answer, (∃ pr : List Form, ProofCheck pr (Answer.Sent a)) →\n      HasZKProofSystem (Answer.CertLang a)",
+  "solution": {
+    "problem_id": "mo-396712",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256419",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T23:10:56.462035+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T23:29:06Z"
+}

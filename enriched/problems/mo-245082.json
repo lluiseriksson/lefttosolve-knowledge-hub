@@ -1,0 +1,54 @@
+{
+  "id": "mo-245082",
+  "title": "Coming up with a represenation for sum of functions in the Fourier algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/245082",
+  "module": "OMAStatements.S_mo_245082",
+  "file": "statements/mo-245082.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-245082.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is my first overflow question, so let me apologize in advance if this belongs on http://math.stackexchange.com.\n\nLet $G$ be a discrete group.\n\nLet $\\lambda:G\\to B(\\ell^{2}(G))$ be the left regular representation of $G$ and $A(G)$ the Fourier algebra of $G$.\n\nGiven $f,g\\in A(G)$, and writing $$f(s) = \\langle \\lambda(s)x,y\\rangle, g(s) = \\langle \\lambda(s)w,z\\rangle$$ for some choice $x,y,w,z\\in \\ell^{2}(G)$,\nis there a way to choose (in a way which directly comes from $x,y,w,z$) $u,v\\in \\ell^{2}(G)$ such that\n\n$$f(s) - g(s) = \\langle \\lambda(s)u,v\\rangle$$ for all $s\\in G$?",
+  "lean": "theorem main :\n    ∀ (G : Type) [Group G] (x w : ℓ²(G, ℂ)),\n      ∃ u : ℓ²(G, ℂ),\n        (∀ s : G, coefficient u u s = coefficient x x s + coefficient w w s) ∧\n        ∀ y z : ℓ²(G, ℂ), ∃ v : ℓ²(G, ℂ),\n          ‖v‖ ^ 2 ≤ ‖y‖ ^ 2 + ‖z‖ ^ 2 ∧\n          ∀ s : G, coefficient u v s = coefficient x y s - coefficient w z s",
+  "solution": {
+    "problem_id": "mo-245082",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/256598",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T23:25:50.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-245082.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (G : Type) [Group G] (x w : ℓ²(G, ℂ)),\n    (x = 0 ∨ ∃ c : ℂ, w = c • x) →\n    ∃ u : ℓ²(G, ℂ),\n      (∀ s : G, coefficient u u s = coefficient x x s + coefficient w w s) ∧\n      ∀ y z : ℓ²(G, ℂ), ∃ v : ℓ²(G, ℂ),\n        ‖v‖ ^ 2 ≤ ‖y‖ ^ 2 +"
+    },
+    {
+      "id": "mo-245082.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (G : Type) [Group G] (x w : ℓ²(G, ℂ)),\n    x ≠ 0 → (∀ c : ℂ, w ≠ c • x) →\n    ∃ u : ℓ²(G, ℂ),\n      ∀ s : G, coefficient u u s = coefficient x x s + coefficient w w s"
+    }
+  ],
+  "enriched_utc": "2026-12-11T23:28:51Z"
+}
