@@ -1,0 +1,37 @@
+{
+  "id": "mo-384664",
+  "title": "Range of divergence operator on the space of traceless symmetric $(0,2)$ tensors; conformal vector fields on an arbitrary metric on $S^2$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/384664",
+  "module": "OMAStatements.S_mo_384664",
+  "file": "statements/mo-384664.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-384664.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\gamma$ be a metric on $S^2$.\nI am trying to solve the following PDE on a $(0,2)$ symmetric traceless tensor $A$:\n$$div_{\\gamma} A = \\omega$$\nwhere $\\omega$ is a 1-form.\n\nIt is known that there exists a unique solution if and only if $\\omega$ is $L^2$ orthogonal to conformal killing (CK) vector fields on $(S^2,\\gamma)$ (the Lie algebra of the conformal group of $S^2$).\n\nIt is also known that if $\\gamma$ is the round sphere, then the space of CK vector fields is a 6-dim space.\n\nIf $\\gamma$ is not the round metric, what can we say about the space of CK vector fields? Will it also be 6-dimensional? I think that if $\\gamma$ is of negative curvature, then it won't admit any CK vector fields and so the divergence operator is an isomorphism onto the space of 1-forms. What about if $\\gamma$ is of positive curvature?\n\nUsing the uniformization theorem, we know there exists an $f$ (in a 3-dimensional space I think?) such that $\\gamma = f^2 \\gamma_0$ where $\\gamma_0$ is the round sphere, and so $div_{\\gamma} = \\frac{1}{f^2} div_{\\gamma_0}$. So we need $f^2 \\omega$ to be $L^2$ orthogonal to conformal killing vector fields on the round sphere. Can we utilize the freedom of choosing $f$ to …",
+  "lean": "theorem main :\n    SphereUniformization →\n    HasSixDimensionalConformalKillingSpace roundForm →\n    ∀ g : MetricOnSphere, HasSixDimensionalConformalKillingSpace (fun p u v => g.inner p u v)",
+  "solution": {
+    "problem_id": "mo-384664",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254054",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T16:52:44.080152+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T17:05:23Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-392306",
+  "title": "density of unipotent flows in algebraic groups",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/392306",
+  "module": "OMAStatements.S_mo_392306",
+  "file": "statements/mo-392306.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392306.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathcal{G}$ be a reductive algebraic group over $\\mathbb{Q}$ with a model $G$ over $\\mathbb{Z}$ such that $G(\\mathbb{R})$ is compact modulo centre. Let $T$ be a maximal torus of $\\mathcal{G}$. My question is: whether there exist a prime $p$ and a (non-trivial) homomorphism of $p$-adic groups $\\phi_p\\colon\\mathbb{Q}_p\\rightarrow G(\\mathbb{Q}_p)$ such that the image $\\mathrm{Im}(\\phi_p)$ is normalized by the maximal torus $T(\\mathbb{Q}_p)$ and the product set $G(\\mathbb{Z}[\\frac{1}{p}])\\mathrm{Im}(\\phi_p)$ is dense in $G(\\mathbb{Q}_p)$?\n\nThe question can also be reformulated as follows: whether there exist a prime $p$ and a homomorphism of $p$-adic groups $\\phi_p\\colon\\mathbb{Q}_p\\rightarrow G(\\mathbb{Q}_p)$ such that $\\mathrm{Im}(\\phi_p)$ is normalized by $T(\\mathbb{Q})$(equivalently, by $T(\\mathbb{Q}_p)$) and $G(\\mathbb{Q})\\mathrm{Im}(\\phi_p)$ is dense in $G(\\mathbb{A}_f)$?\n\nWe know that $\\mathrm{Im}(\\phi_p)$ is contained in a unipotent subgroup of $G(\\mathbb{Q}_p)$, thus 'unipotent flow' in the title. For the case $G=B^\\times$ for some definite quaternion algebra $B$ of centre $\\mathbb{Q}$, this answer is affirmative(a special case of Ratner's theorem). If we drop the …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (G : IntegralModel n) (T : Set (Coordinates n ℚ)),\n    GeometricallyReductive G → CompactModuloCenter G → IsMaximalRationalTorus G T →\n    ∃ (p : ℕ) (_ : Fact p.Prime)\n      (φ : Multiplicative ℚ_[p] →* ↥(G.points ℚ_[p])),\n      Continuous φ ∧ (∃ x, φ x ≠ 1) ∧\n      let image : Set (MatrixGL n ℚ_[p]) := Set.range (fun x => (φ x).val)\n      Normalizes (torusPoints G T ℚ_[p]) image ∧\n        (G.points ℚ_[p] : Set (MatrixGL n ℚ_[p])) ⊆ closure (integralPointsImage G p * image)",
+  "solution": {
+    "problem_id": "mo-392306",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254127",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T16:56:42.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T17:05:25Z"
+}

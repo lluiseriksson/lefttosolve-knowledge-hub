@@ -1,0 +1,37 @@
+{
+  "id": "mo-341880",
+  "title": "$G_0(X) \\cong G_0(X_{red})$ where X is a noetherian scheme",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/341880",
+  "module": "OMAStatements.S_mo_341880",
+  "file": "statements/mo-341880.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-341880.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\textbf {X}$ be a noetherian scheme,\n\n$\\textbf {M(X)}$ be the categroy of coherent sheaf over the scheme $\\textbf {X}$.\n\nWe denote $ \\textbf {K$_0$(M(X))}$ to be $ \\textbf {G$_0$(X)}$.\n\nNow I know that since $\\textbf {X}$ is noetherian it has a finite cover by Spec(A$_i$) for some $i$ = 1,2,..n. and A$_i$ for each $i$ is noetherian.\n\nand there is an equivalence between the categories of M(Spec(A$_i$)) and fintely generated A$_i$ modules.\n\nI have proved that G$_0$ (A$_i$$_{red}$) $\\cong $ G$_0$ (A$_i$) where G$_0$ (R) is K$_0$(M(R)); \n\nNotation M(R) = finitely generated R module (R -noetherian in this case).\n\nNow Can I say this, that since every open set in the cover of X has G$_0$ (A$_i$$_{red}$) $\\cong $ G$_0$ (A$_i$) then \n\nG$_0$(X) $\\cong$ G$_0$(X$_{red}$) . \n\nSo my query is to prove the above mentioned statement does it suffice to prove it for affine noetherian scheme? As I know that every open affine subset of a noetherian scheme is noetherian.",
+  "lean": "theorem main : ∀ (X : Scheme.{u}) [IsNoetherian X],\n    Nonempty (G₀ X ≃+ G₀ X.nilradical.subscheme)",
+  "solution": {
+    "problem_id": "mo-341880",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254028",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T16:49:13.677897+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T17:05:39Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-386868",
+  "title": "Classification of square roots of line bundles and metalinear/metaplectic structures",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/386868",
+  "module": "OMAStatements.S_mo_386868",
+  "file": "statements/mo-386868.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-386868.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Reading some books and articles about geometric quantization I got confused about the classification of square roots of complex line bundles over a manifold. Consider the group of isomorphism classes of complex line bundles $L$ over a closed manifold $M$. This group is isomorphic to $H^2(M;\\mathbb Z)$ via the Chern class $L\\mapsto c_1(L)$. Consider further the exact sequence $$0\\to\\mathbb Z\\stackrel{\\beta}{\\to}\\mathbb Z\\stackrel{\\gamma}{\\to} \\mathbb Z_2\\to 0,$$ where $\\beta$ is multiplication by $2$ and the bit of the corresponding long exact sequence in Cech-cohomology $$H^1(M;\\mathbb Z)\\stackrel{\\gamma_1}{\\to}H^1(M;\\mathbb Z_2)\\stackrel{\\delta_1}{\\to}H^2(M;\\mathbb Z)\\stackrel{\\beta_2}{\\to}H^2(M;\\mathbb Z).$$ Then under the isomorphism $L\\mapsto c_1(L)$, the set of square roots of the trivial line bundle is in bijection with $$\\ker\\beta_2=\\mathrm{Im}\\,\\delta_1\\cong H^1(M;\\mathbb Z_2)/\\mathrm{Im}\\,\\gamma_1.$$ Now Appendix A.3 in 1 or page 4 in 2 say on the other hand that the choice of the square root is labelled/parametrized by $H^1(M;\\mathbb Z_2)$. An analogous statement is made on page 56 (bullet point 4.) in 3 and on Wikipedia for metalinear/metaplectic structures on $M$ when …",
+  "lean": "theorem main :\n    ∀ (n : ℕ) (M : Type u) [TopologicalSpace M] [T2Space M]\n      [SecondCountableTopology M] [CompactSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]\n      (ι : Type v) (U : ι → Opens M), IsOpenCover U → ∀ c : CechOneCocycle U ℤ,\n      ∃ (κ : Type u) (V : κ → Opens M), IsOpenCover V ∧\n        ∃ (r : κ → ι) (hr : ∀ a, V a ≤ U (r a))\n          (b : ∀ a, LocallyConstant ↥(V a) (ZMod 2)),\n          ∀ (a d : κ) (x : M) (ha : x ∈ V a) (hd : x ∈ V d),\n            (c.value (r a) (r d) ⟨x, ⟨hr a ha, hr d hd⟩⟩ : ZMod 2) =\n              b d ⟨x, hd⟩ - b a ⟨x, ha⟩",
+  "solution": {
+    "problem_id": "mo-386868",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253989",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T16:52:40.769954+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T17:05:32Z"
+}

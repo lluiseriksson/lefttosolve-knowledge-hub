@@ -1,0 +1,37 @@
+{
+  "id": "mo-389338",
+  "title": "Holomorphic sectional curvature and Kobayashi hyperbolicity",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/389338",
+  "module": "OMAStatements.S_mo_389338",
+  "file": "statements/mo-389338.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-389338.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M,g)$ be a compact Hermitian manifold. Let $\\text{HSC}(g)$ denote the holomorphic sectional curvature of $g$. The implication $$\\text{HSC}(g) < 0 \\implies M \\ \\text{is Kobayashi hyperbolic}$$ is well-known, as is the failure of the converse to hold by an old example of Demailly (produce a projective surface which is fibered by hyperbolic curves over a hyperbolic curve such that one fiber is sufficiently singular to violate Demailly's Riemann--Hurwitz-type criterion for the existence of a metric with holomorphic sectional curvature).\n\nIt is natural to ask the following:\n\nSuppose that $\\text{HSC}(g) <0$ everywhere except at one, or a finite number of points. Is $M$ Kobayashi hyperbolic?\n\nOf course, the more natural question to ask is whether $\\text{HSC}_g \\leq 0$ implies Kobayashi hyperbolicity, but this is clearly false: Take $\\mathbb{C}^n$ with the flat metric.\n\nSince the converse to the implication mentioned in the beginning is false,\n\nare there known curvature constraints on the Hermitian metrics which live on a compact Kobayashi hyperbolic manifold? Is the scalar curvature necessarily negative, for example?",
+  "lean": "theorem main :\n    ∀ [T2Space M] [SecondCountableTopology M] [CompactSpace M]\n      [IsManifold (𝓘(ℂ, Coordinates n)) ∞ M] (g : HermitianMetric n M)\n      (S : Set M), S.Finite →\n      (∀ (x : M), x ∉ S → ∀ (v : Coordinates n), v ≠ 0 →\n        holomorphicSectionalCurvature g x v < 0) →\n      KobayashiHyperbolic n M",
+  "solution": {
+    "problem_id": "mo-389338",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254088",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T16:52:42.266188+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T17:05:30Z"
+}

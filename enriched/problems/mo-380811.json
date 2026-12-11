@@ -1,0 +1,36 @@
+{
+  "id": "mo-380811",
+  "title": "Functorial lift of certain vector bundles to the ambient projective space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/380811",
+  "module": "OMAStatements.S_mo_380811",
+  "file": "statements/mo-380811.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-380811.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given an very ample line bundle $L$ on a projective variety we embed it into a projective space such that pullback of $\\mathcal{O}(1)$ is $L$. Then we can identify the two. Consider the full sub-category of vector bundles of the form $\\bigoplus \\mathcal{O}(n_i)$ where $n_i\\geq 0$ (this is a finite direct sum, so these are finite rank vector bundles), obviously we can lift each object from the variety to the ambient projective space. For any variety $X$ we denote this category by $\\mathcal{C}_X$.\n\nNow consider a projective variety $X$ a subvariety $Z$ (assume $Z$ is a hyperplane section). Is it true that we can lift the morphisms between two objects $\\mathcal{C}_Z$ to a neighborhood of $Z$ in $X$?(or formal completion of $Z$ along $X$). If so is it possible to give a functorial lift from the category of vector bundles $\\mathcal{C}_Z$ on $Z$ to the formal completion $X_Z$? (or some neighborhood of $Z$ along $X$)\n\nSo the question is whether there is a functor from $\\mathcal{C}_Z$ to $\\mathcal{C}_{X_Z}$ denoted by $i$, such that $res\\circ i=id$ where $res$ is the restriction functor from $\\mathcal{C}_{X_Z}$ to $\\mathcal{C}_Z$? If such a functor exists (maybe in certain cases) when is …",
+  "lean": "theorem main :\n    ∀ (K : Type*) [Field K] (n : ℕ) (I : Ideal (Coordinates K n))\n      (t : Coordinates K n), HyperplaneSection I t →\n      ∃ lift : SplitBundles I t 0 ⥤ SplitBundles I t ⊤,\n        lift ⋙ restriction I t = 𝟭 (SplitBundles I t 0)",
+  "solution": {
+    "problem_id": "mo-380811",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/253990",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T16:49:16.873633+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T17:05:36Z"
+}
