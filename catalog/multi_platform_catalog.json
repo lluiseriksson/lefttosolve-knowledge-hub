@@ -1,21 +1,21 @@
 {
-  "updated_utc": "2026-12-11T16:42:39Z",
-  "cycle": 123,
+  "updated_utc": "2026-12-11T17:19:27Z",
+  "cycle": 124,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
-      "generated_at": "2026-12-11T13:45:20.761217+00:00",
-      "total_theorems": 1269271,
-      "total_definitions": 305201,
-      "total_edges": 26836969,
+      "generated_at": "2026-12-11T16:45:20.612686+00:00",
+      "total_theorems": 1270867,
+      "total_definitions": 305357,
+      "total_edges": 26842967,
       "environments": [
         {
           "dir": "0df444a",
           "toolchain": "leanprover/lean4:v4.33.1",
-          "theorems": 1232315,
-          "definitions": 298269,
-          "solutions": 1259317,
-          "edges": 26659638
+          "theorems": 1233911,
+          "definitions": 298425,
+          "solutions": 1261143,
+          "edges": 26665636
         },
         {
           "dir": "c5ea003",
@@ -43,10 +43,104 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2542,
-        "projects": 1899
+        "results": 2545,
+        "projects": 1902
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000050",
+          "title": "El Sahili's 3n - 3 Bound for Sumner's Universal Tournament Conjecture",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "ChironTheCentaur/rh-lab-sumner-el-sahili",
+          "trust": "high",
+          "published_at": "2026-12-11T17:07:17Z",
+          "abstract": "Complete Lean 4 / Mathlib formalization of El Sahili's (2004) theorem that every tournament on 3n - 3 vertices contains every oriented tree on n ≥ 2 vertices (SumnerUniversalTournamentConjecture.sumner_conjecture.variants.el_sahili in google-deepmind/formal-conjectures). The proo",
+          "theorem_names": [
+            "SumnerUniversalTournamentConjecture.sumner_conjecture.variants.el_sahili"
+          ],
+          "domains": [],
+          "matched_keywords": [],
+          "matched_repos": [
+            "exact-complete-carlen-maas-depolarizing",
+            "rooted-tree-majorants-holes-v2",
+            "subgaussian-convex-order-constants",
+            "universal-commutator-closure-ricci",
+            "affine-subspace-cubic-universal-quarter-c55",
+            "entropic-ricci-complete-graph-potts"
+          ],
+          "top_repo_score": 6,
+          "priority_score": 53
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000049",
+          "title": "Spectral Consistency and the Spectral Turan Problem for the Regular Icosahedron",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "jquesnelle/spectral-turan-icosahedron-lean",
+          "trust": "high",
+          "published_at": "2026-12-11T16:47:31Z",
+          "abstract": "Formally proves an eventual spectral upper bound for 12-vertex regular icosahedron (I^12)-free graphs: for all sufficiently large n, every I^12-free n-vertex graph has adjacency Rayleigh-quotient spectral radius at most that of the benchmark graph J_n = K_2 join T(n-2, 3) (Spectr",
+          "theorem_names": [
+            "SpectralTuranIcosahedron.icosahedron_spectral_turan"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "spectral_matrix_operator_pde"
+          ],
+          "matched_keywords": [
+            "graph",
+            "spectral",
+            "turan"
+          ],
+          "matched_repos": [
+            "all-r-lorentz-kkt-hamming-turan",
+            "entropic-ricci-complete-graph-potts",
+            "gaussian-elliptic-wick-spectral-turan",
+            "conway-99-graph-spectral-barriers",
+            "all-r-bollobas-nikiforov-mehler",
+            "lovasz-theta-triangle-free-thresholds"
+          ],
+          "top_repo_score": 14,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000048",
+          "title": "The reciprocal sum of cycle lengths is ≫ log k (Erdős Problem 65, part i)",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "nyapicom/erdos65-cycle-lengths",
+          "trust": "high",
+          "published_at": "2026-12-11T16:36:37Z",
+          "abstract": "A formal proof that there is c > 0 such that, for all large k, every graph with n > 0 vertices and kn edges has sum of 1/a over its distinct cycle lengths a at least c log k, stated as erdos_65.parts.i in google-deepmind/formal-conjectures. The proof follows Gyárfás, Komlós and S",
+          "theorem_names": [
+            "Erdos65GKS.erdos_65_parts_i"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős",
+            "graph"
+          ],
+          "matched_repos": [
+            "erdos-1-sum-distinct-n9",
+            "ym-d4-all-lengths-zero-straddling-osrp",
+            "all-r-bollobas-nikiforov-mehler",
+            "biased-graph-lorentzian-wall-chasm",
+            "erdos-107-happy-ending-chirotope-barriers",
+            "erdos-12-divisibility-barriers"
+          ],
+          "top_repo_score": 14,
+          "priority_score": 80
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000047",
@@ -1420,127 +1514,6 @@
           ],
           "top_repo_score": 11,
           "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000011",
-          "title": "CornerstoneSort: Constructive Sorting Networks Beating Van Voorhis (1974) on S(256), N = 16^k, and N = 4^(2^k)",
-          "arxiv_cats": [
-            "cs.DS",
-            "math.CO",
-            "cs.DM"
-          ],
-          "repository": "totomanov/sortforge",
-          "trust": "high",
-          "published_at": "2026-12-11T04:18:50Z",
-          "abstract": "Pure core Lean 4.35.0 formalization (zero external dependencies, zero sorry, zero native_decide, zero external SAT solver in the trusted computing base) establishing explicit standard-oriented Boolean comparator sorting networks and row-major Young-diagram mergers that improve up",
-          "theorem_names": [
-            "CornerstoneSort.exists_sort16_60",
-            "CornerstoneSort.exists_young16_1719",
-            "CornerstoneSort.exists_sort256_3639",
-            "CornerstoneSort.exists_sort_pow16_exact",
-            "CornerstoneSort.exists_sort4096_133581",
-            "CornerstoneSort.exists_young_pow2_beats_vv"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "boolean",
-            "hall",
-            "np",
-            "ring"
-          ],
-          "matched_repos": [
-            "hypercube-two-parity-conjecture",
-            "turan-parity-cone",
-            "erdos-911-size-ramsey-barriers",
-            "jrs-antidistinguishability-all-n",
-            "affine-subspace-even-quadratic",
-            "erdos-101-four-collinear-barriers"
-          ],
-          "top_repo_score": 13,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000010",
-          "title": "Hardy–Littlewood Second Moment and Ingham Fourth Moment of the Riemann Zeta Function",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "ChironTheCentaur/rh-lab-zeta-moments",
-          "trust": "high",
-          "published_at": "2026-12-11T03:56:06Z",
-          "abstract": "Complete unconditional Lean 4 / Mathlib formalization of the two proved asymptotic moment theorems for the Riemann zeta function on the critical line matching google-deepmind/formal-conjectures verbatim (FormalConjectures/Paper/RiemannZetaMoments.lean): (1) Hardy and Littlewood's",
-          "theorem_names": [
-            "RiemannZetaMoments.moment_isEquiv₁",
-            "RiemannZetaMoments.moment_isEquiv₂"
-          ],
-          "domains": [
-            "analytic_number_theory_arithmetic",
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "hardy",
-            "hilbert",
-            "littlewood",
-            "riemann",
-            "zeta"
-          ],
-          "matched_repos": [
-            "discrete-integral-hardy-carleman-hilbert-opial-geometry",
-            "jsp-000912-divisor-ratio-sum",
-            "monotone-ground-state-hardy-lieb-thirring",
-            "noncommutative-trace-operator-mean-geometry",
-            "schur-weyl-mixed-symmetry-riemann-ppt-balls",
-            "special-function-complete-monotonicity-geometry"
-          ],
-          "top_repo_score": 14,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-11-000009",
-          "title": "Delcourt–Postle: colouring small K_t-minor-free graphs, Lemma 4.2 and small dense subgraphs",
-          "arxiv_cats": [
-            "math.CO"
-          ],
-          "repository": "jtraverso/delcourt-postle-small-graphs",
-          "trust": "high",
-          "published_at": "2026-12-11T03:33:51Z",
-          "abstract": "A Lean 4 / Mathlib formalization of parts of Delcourt and Postle, Reducing linear Hadwiger's conjecture to coloring small graphs. Unconditional: duchet_meyniel (Duchet–Meyniel 1982, the paper's Theorem 3.3 with 2t − 3 in place of 2(t − 1): for t ≥ 2, if G has no K_t minor then ev",
-          "theorem_names": [
-            "DelcourtPostle.duchet_meyniel",
-            "DelcourtPostle.colorable_of_hallRatio",
-            "DelcourtPostle.colorable_of_not_isMinor",
-            "DelcourtPostle.thm15_of_thm16",
-            "DelcourtPostle.little_lemma",
-            "DelcourtPostle.small_dense_subgraph_of_np"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "coloring",
-            "colouring",
-            "graph",
-            "hall",
-            "np",
-            "ring"
-          ],
-          "matched_repos": [
-            "jsp-000471-bipartite-subgraphs",
-            "entropic-ricci-stars-bipartite-sqrtlog",
-            "free-lsi-circle-sharp-constant",
-            "grid-nogo-combinatorial-certificates-v2",
-            "hypercube-vertex-q3",
-            "lovasz-theta-triangle-free-thresholds"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 95
         }
       ]
     },
@@ -3826,6 +3799,11 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "2d411254ee",
+          "date": "2026-12-11T16:26:14",
+          "message": "feat(Wikipedia/SkewesNumber): link a Lean proof of Littlewood's sign-change theorem (#8357)"
+        },
+        {
           "sha": "e917d755c9",
           "date": "2026-12-11T15:06:32",
           "message": "feat(ErdosProblems/969): link a Lean proof of `erdos_969.variants.evelyn_linfoot` (#8351)"
@@ -3859,11 +3837,6 @@
           "sha": "7e4ae77636",
           "date": "2026-12-11T10:46:59",
           "message": "feat(ErdosProblems/1183): link proof of erdos_1183.parts.iii (#9332)"
-        },
-        {
-          "sha": "31a40e1f52",
-          "date": "2026-12-11T10:34:58",
-          "message": "Erdős 1173: solved, negative answer under GCH (#9295)"
         }
       ]
     }

@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #123
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #124
 
-- **Updated (UTC):** `2026-12-11T16:42:39Z`
+- **Updated (UTC):** `2026-12-11T17:19:27Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -8,8 +8,8 @@
 | Platform | Scale | Snapshot / Freshness | Role for MSI / `pc-main` / `lenovo-ym` |
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
-| **Prove2Me / Formalpedia** | `1,269,271` thms / `305,201` defs / `26,836,969` edges | `2026-12-11T13:45:20.761217+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,542` results across `1,899` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Prove2Me / Formalpedia** | `1,270,867` thms / `305,357` defs / `26,842,967` edges | `2026-12-11T16:45:20.612686+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
+| **Palomar Registry** | `2,545` results across `1,902` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,9 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-11` | `PALOMAR-2026-12-11-000050` | `high` | `exact-complete-carlen-maas-depolarizing`, `rooted-tree-majorants-holes-v2`, `subgaussian-convex-order-constants` | El Sahili's 3n - 3 Bound for Sumner's Universal Tournament Conjecture |
+| `2026-12-11` | `PALOMAR-2026-12-11-000049` | `high` | `all-r-lorentz-kkt-hamming-turan`, `entropic-ricci-complete-graph-potts`, `gaussian-elliptic-wick-spectral-turan` | Spectral Consistency and the Spectral Turan Problem for the Regular Icosahedron |
+| `2026-12-11` | `PALOMAR-2026-12-11-000048` | `high` | `erdos-1-sum-distinct-n9`, `ym-d4-all-lengths-zero-straddling-osrp`, `all-r-bollobas-nikiforov-mehler` | The reciprocal sum of cycle lengths is ≫ log k (Erdős Problem 65, part i) |
 | `2026-12-11` | `PALOMAR-2026-12-11-000047` | `high` | `one-amos-three-sites-v2`, `lovasz-theta-triangle-free-thresholds`, `special-function-complete-monotonicity-geometry` | Hill–Robertson interference under complete linkage: the exact fixation probability, i |
 | `2026-12-11` | `PALOMAR-2026-12-11-000046` | `high` | `one-amos-three-sites-v2`, `affine-subspace-quotient-l1-proj-jbs-c56`, `finite-field-affine-stats-f3-exactness-c59` | Uniform Exterior-Quotient Instanton Symbols for Three Classical Compact Symmetric-Spa |
 | `2026-12-11` | `PALOMAR-2026-12-11-000045` | `high` | `grid-nogo-combinatorial-certificates-v2`, `chebyshev-block-sensitivity-bounds`, `free-lsi-circle-sharp-constant` | Caldwell–Cheng Mills' Constant Bound under RH and Effective Completely-Split Chebotar |
@@ -29,9 +32,6 @@
 | `2026-12-11` | `PALOMAR-2026-12-11-000038` | `high` | `one-amos-three-sites-v2`, `all-cut-bosonic-ppt-balls-radical-law`, `jrs-antidistinguishability-all-n` | Optimal move counts for the cyclic-colors Tower of Hanoi |
 | `2026-12-11` | `PALOMAR-2026-12-11-000037` | `high` | `all-cut-bosonic-ppt-balls-radical-law`, `geometric-markov-modulo-fixed-points-v2`, `entropic-ricci-johnson-triangle-square` | Random triangle areas in convex polytopes |
 | `2026-12-11` | `PALOMAR-2026-12-11-000036` | `high` | `erdos-107-happy-ending-chirotope-barriers`, `erdos-1056-factorial-congruences`, `erdos-lovasz-tihany-4-4-alpha-3-lean4` | Evelyn–Linfoot Ω(x^(1/4)) Lower Bound for the Squarefree Counting Error (Erdős Proble |
-| `2026-12-11` | `PALOMAR-2026-12-11-000035` | `high` | `geometric-markov-modulo-fixed-points-v2`, `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `complex-seidel-congruence-classes` | Felsenstein's effective size for age-structured diploid populations as an exact large |
-| `2026-12-11` | `PALOMAR-2026-12-11-000034` | `high` | `exact-classical-algebraic-curves-evolutes-pedals-envelopes`, `gns-reflection-quotient-v2`, `universal-commutator-closure-ricci` | Genus-2 Fibonacci PSL_4(F_p) Quotients, Low-Genus Classification, and Boundary-Homolo |
-| `2026-12-11` | `PALOMAR-2026-12-11-000033` | `high` | `jsp-000656-list-chromatic-random`, `d4-ym-iterated-balaban-rg-fixed-point-and-2pp-glueball-qmc`, `erdos36-minimum-overlap-038052` | What the expected site frequency spectrum reveals about selection: identifiability of |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
