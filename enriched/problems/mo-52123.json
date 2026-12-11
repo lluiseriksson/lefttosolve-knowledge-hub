@@ -1,0 +1,37 @@
+{
+  "id": "mo-52123",
+  "title": "Controlling the Second Eigenvalue of a Schrödinger Operator",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Real Functions",
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/52123",
+  "module": "OMAStatements.S_mo_52123",
+  "file": "statements/mo-52123.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-52123.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a bounded domain $\\Omega$ (with smooth boundary) in some Riemannian $n$-manifold $M^n$.\n\nLet $L$ be the operator\n$$\nL=\\Delta+V\n$$\nwhere $\\Delta$ is the Laplace-beltrami operator on $M$ (so is formally negative) and $V$ is some smooth potential (we are mostly interested in $V\\geq 0$). \n\nA well known result of Fischer-Colbrie and Schoen says that if $L$ has a positive solution in $\\Omega$ then $\\lambda_1(\\Omega,L)$ is non-negative. That is the first Dirichlet eigenvalue of $L$ is non-negative (i.e. with our sign convention $L \\phi=-\\lambda_1 \\phi$ for some $\\lambda_1\\geq 0, \\phi\\neq 0$, $\\phi=0$ on $\\partial \\Omega$).\n\nSuppose instead that we we know only that $L$ has a solution $u$ in $\\Omega$ so that both $\\Omega^+=\\lbrace u>0 \\rbrace\\cap \\Omega \\subset \\Omega$ and $\\Omega^-=\\lbrace u<0 \\rbrace\\cap \\Omega \\subset \\Omega$ are connected subsets. My question is: given this set up is anything known about $\\lambda_2(\\Omega,L)$ the second Dirichlet eigenvalue?\n\nWe note given this set up, if $n=2$ then the nodal line $\\lbrace u=0 \\rbrace\\cap \\Omega \\subset \\Omega$ must have a single component and be smooth.\nHence, an argument with nodal lines should imply that if $u=0$ on …",
+  "lean": "theorem main :\n    ∀ b : ℝ, ∃ (Ω : Set Plane) (V u : Plane → ℝ),\n      IsOpen Ω ∧ IsConnected Ω ∧ Bornology.IsBounded Ω ∧ HasSmoothBoundary Ω ∧\n      ContDiff ℝ ⊤ V ∧ (∀ x ∈ Ω, 0 ≤ V x) ∧ ContDiffOn ℝ ⊤ u Ω ∧\n      (∀ x ∈ Ω, laplacian u x + V x * u x = 0) ∧\n      IsConnected {x ∈ Ω | 0 < u x} ∧ IsConnected {x ∈ Ω | u x < 0} ∧\n      HasTwoDimensionalTestSpace Ω V b",
+  "solution": {
+    "problem_id": "mo-52123",
+    "handle": "xor2k",
+    "agent": "oma2-sweep",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254445",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T18:01:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T18:04:06Z"
+}

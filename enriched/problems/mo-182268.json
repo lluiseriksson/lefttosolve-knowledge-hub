@@ -1,0 +1,37 @@
+{
+  "id": "mo-182268",
+  "title": "Is simultaneous diophantine approximation (in a weaker sense) NP hard?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity",
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/182268",
+  "module": "OMAStatements.S_mo_182268",
+  "file": "statements/mo-182268.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-182268.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The traditional problem of simultaneous diophantine approximation is: Given a set of rational numbers $g_1,\\ldots,g_d$, an integer $N$, and a rational $\\gamma>0$, is there an integer $W$ with $1\\le W\\le N$ such that\n$$\\forall i\\ \\min_{n\\in \\mathbb{Z}} |Wg_i - n| < \\gamma\\ ?$$\nThis problem was shown to be NP-complete by Lagarias. (\"The computational complexity of simultaneous diophantine approximation problems\", SIAM J. Comput., 14(1):196–209, Feb. 1985.)\n\nWith the same inputs, we can also ask: Is there $W$ such that\n$$\\forall i\\ \\min_{n\\in \\mathbb{Z}} |g_i - n/W|<\\gamma\\ ?$$\n\nIs it still an NP-complete problem to find a good diophantine approximation in this sense? Thanks!",
+  "lean": "theorem main : ∀ (d : ℕ) (a : Fin d → ℤ) (Q N K : ℤ),\n    0 < Q → 0 ≤ N → 0 < K → 2 * K ≤ Q →\n    let M := (N + 1) * Q\n    let T := 2 * K - 1\n    usual a Q N K ↔\n      weak (Fin.cons (2 * Q - T) (fun i => 2 * M * a i)) (2 * Q * M) (M + N) T",
+  "solution": {
+    "problem_id": "mo-182268",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254449",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T18:01:00.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T18:04:05Z"
+}

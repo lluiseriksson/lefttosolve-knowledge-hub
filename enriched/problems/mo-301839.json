@@ -1,0 +1,36 @@
+{
+  "id": "mo-301839",
+  "title": "Extension of a rational section of a projective bundle",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/301839",
+  "module": "OMAStatements.S_mo_301839",
+  "file": "statements/mo-301839.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-301839.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let us assume that we work over the complex field and let $X$ be a smooth projective variety and $\\pi: P \\to X$ a projective bundle (i.e. a fibration in projective spaces of constant dimension). Let $s : X \\dashrightarrow P$ be a rational section. When does $s$ extend to a regular section?\n\nAs far as I can see, if the image $s(X)$ is contained (by taking the closure?) in a \"horizontal\" closed subset $W\\subset P$ which is bijectively sent by $\\pi$ to $X$, then I am done since $\\pi$ is a bijective birational morphism $W \\to X$ and by Zariski's main theorem it is an isomorphism. I am not sure though whether $s(X)$ can be completed in such a way, maybe over a curve or a surface it is ok. Is there another way to show this?\n\nAs someone has remarked here below, the case of curves is clear. I am interested in a case where $S$ is a smooth surface.",
+  "lean": "theorem main :\n    ¬ ∃ (U : Set (ℂ × ℂ)) (a b : ℂ × ℂ → ℂ),\n      IsOpen U ∧ (0 : ℂ × ℂ) ∈ U ∧\n      ContinuousOn a U ∧ ContinuousOn b U ∧\n      (a 0 ≠ 0 ∨ b 0 ≠ 0) ∧\n      ∀ p ∈ U, p ≠ 0 → a p * p.2 = b p * p.1",
+  "solution": {
+    "problem_id": "mo-301839",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254309",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T17:47:49.445573+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T18:04:18Z"
+}

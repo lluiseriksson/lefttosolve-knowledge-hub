@@ -1,0 +1,36 @@
+{
+  "id": "oeis-a212916",
+  "title": "A212916: Number of standard Young tableaux of n cells and height <= 10.",
+  "source": "OEIS conjectures (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 45,
+  "fame": 20,
+  "points": 29,
+  "ref": "https://oeis.org/A212916",
+  "module": "OMAStatements.S_oeis_a212916",
+  "file": "statements/oeis-a212916.lean",
+  "line": 0,
+  "proofFile": "proofs/oeis-a212916.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Conjecture: generally (for tableaux with height <= k), a(n) ~ k^n/Pi^(k/2) * (k/n)^(k*(k-1)/4) * prod(j=1..k,Gamma(j/2)); set k=10 for this sequence.",
+  "lean": "theorem main : ∀ k : ℕ, 1 ≤ k →\n    Asymptotics.IsEquivalent atTop (fun n : ℕ => (a k n : ℝ))\n      (fun n : ℕ => (k : ℝ) ^ n / Real.pi ^ ((k : ℝ) / 2) *\n        ((k : ℝ) / (n : ℝ)) ^ ((k : ℝ) * ((k : ℝ) - 1) / 4) *\n        ∏ j ∈ Finset.Icc 1 k, Real.Gamma ((j : ℝ) / 2))",
+  "solution": {
+    "problem_id": "oeis-a212916",
+    "handle": "muhuuh",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254446",
+    "points": 29,
+    "contributors": null,
+    "created_at": "2026-12-11T18:00:57.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T18:04:22Z"
+}
