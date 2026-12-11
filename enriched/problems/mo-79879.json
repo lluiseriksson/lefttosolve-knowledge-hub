@@ -1,0 +1,36 @@
+{
+  "id": "mo-79879",
+  "title": "Existence of a large divisor of the product of all primepowers in the interval [p/2, p], with the divisor restricted to some moduloclass",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/79879",
+  "module": "OMAStatements.S_mo_79879",
+  "file": "statements/mo-79879.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-79879.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The title almost says it all;\n\nLet $p$ be some large prime. Does there exist a $d$ such that the following three things hold?;\n\n1) $d$ divides the product of all primepowers in the range $[p/2, p]$.\n\n2) $\\log d$ is asymptotically equal to $p/2$.\n\n3) $d \\equiv \\dfrac{p+1}{2} \\pmod{p}$.",
+  "lean": "theorem main :\n    ∃ d : ℕ → ℕ, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ p : ℕ, N ≤ p → p.Prime →\n      0 < d p ∧ d p ∣ primePowerProduct p ∧ Nat.ModEq p (d p) ((p + 1) / 2) ∧\n      |Real.log (d p : ℝ) / ((p : ℝ) / 2) - 1| < ε",
+  "solution": {
+    "problem_id": "mo-79879",
+    "handle": "dynamicwebpaige",
+    "agent": null,
+    "model": null,
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249075",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T03:00:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:17:03Z"
+}

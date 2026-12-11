@@ -1,0 +1,37 @@
+{
+  "id": "mo-424695",
+  "title": "Beurling's theorem on invariant subspaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Harmonic Analysis"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/424695",
+  "module": "OMAStatements.S_mo_424695",
+  "file": "statements/mo-424695.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-424695.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Beurling's theorem characterize the closed subspaces $M\\subset H^2$ of the Hardy space, which are invariant under the shift operator $Sf(z):=zf(z)$, as spaces of the form $\\varphi H^2 $ where $\\varphi$ is an inner function.\n\nFor $H^1$ the analogous theorem is due to Rudin and De Leeuw [Extreme points and extremum problems in $H_1$].\n\nA quick search in the literature suggests that no similar theorem is known for closed, shift invariant subspaces of the Hardy spaces $H^p, p\\neq 1,2$.\n\nI was wondering which is the state of the art in this problem. In particular:\n\nIs it known if there exists a closed invariant subspace of $H^p$ which is not of the form $\\varphi H^p$ for some inner function $\\varphi$ ?",
+  "lean": "theorem main :\n    ∃ p : ℝ, 0 < p ∧ p ≠ 1 ∧ p ≠ 2 ∧\n      ∃ M : Submodule ℂ DiskFunction,\n        M ≠ ⊥ ∧ (M : Set DiskFunction) ⊆ Hardy p ∧ HardyClosed p M ∧\n        (∀ f ∈ M, shift f ∈ M) ∧\n        ¬ ∃ φ : DiskFunction, IsInner φ ∧\n          (M : Set DiskFunction) = (fun f : DiskFunction => φ * f) '' Hardy p",
+  "solution": {
+    "problem_id": "mo-424695",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251107",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T07:02:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:17:30Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-331522",
+  "title": "Does this ideal in $B(L_1)$ have a (bounded) right approximate identity?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/331522",
+  "module": "OMAStatements.S_mo_331522",
+  "file": "statements/mo-331522.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-331522.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I will take a roundabout way to defining this ideal, because (a) this route is how my collaborators and I came to it (b) this alternative definition, rather than the standard one, may suggest a direct attack on the question stated in the title.\n\nNotational conventions: $L_p$ is short-hand for $L_p([0,1])$ with the Lebesgue measure on $[0,1]$. If $E$ is a Banach space then $L_\\infty(E)$ denotes the space of essentially bounded, strongly measurable functions $[0,1]\\to E$ (modulo equivalence a.e.).\n\nIn the case where $E=L_1$, we shall regard elements of the space $A=L_\\infty(L_1)$ as functions of two variables which are $L_\\infty$ in the second variable and $L_1$ in the first variable. So here the norm would be given by\n$$\n\\Vert f \\Vert = \\operatorname{ess.sup}_{t\\in [0,1]} \\Vert f( \\cdot, t)\\Vert_1\n$$\nThis convention has the advantage that given $f\\in A$ and $\\xi \\in L_1$ we can define $T_f(\\xi) \\in L_1$ by\n$$\nT_f(\\xi)(s) = \\int_0^1 f(s,y)\\xi(y)\\,dy\n$$\nThe map $f\\mapsto T_f$ is an isometric embedding of $A$ as a closed subalgebra of $B(L_1)$. For given $f,g\\in A$, we may define\n$$\n(f\\bullet g)(s,t) = \\int_0^1 f(s,x) g(x,t)\\,dt \n$$\nThen $f\\bullet g\\in A$ and $T_fT_g = T_{f\\bullet …",
+  "lean": "theorem main :\n    ∃ (ι : Type) (_ : Preorder ι) (_ : IsDirected ι (· ≤ ·)) (_ : Nonempty ι)\n      (e : ι → L1 →L[ℝ] L1),\n      (∀ i, IsRepresentable (e i)) ∧ (∃ C : ℝ, ∀ i, ‖e i‖ ≤ C) ∧\n      ∀ T : L1 →L[ℝ] L1, IsRepresentable T →\n        Filter.Tendsto (fun i => T ∘L e i) Filter.atTop (nhds T)",
+  "solution": {
+    "problem_id": "mo-331522",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248874",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T02:36:23.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:17:11Z"
+}

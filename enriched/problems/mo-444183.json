@@ -1,0 +1,37 @@
+{
+  "id": "mo-444183",
+  "title": "Must solutions to the time-independent Schrodinger equation that have discrete or negative eigenvalues be square-integrable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory",
+    "Real Functions"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/444183",
+  "module": "OMAStatements.S_mo_444183",
+  "file": "statements/mo-444183.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-444183.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This is a very straightforward question (although the answer may not be!) about a ubiquitous textbook physics situation. I assume that the answer is probably well-known, but I asked it on both Math and Physics SE, and to my surprise, I got many upvotes but not a single answer.\n\nConsider the following version of the time-independent Schrodinger equation:\n$$\n\\left( -\\frac{d^2}{dx^2} + V(x) \\right) \\psi(x) = \\lambda\\ \\psi(x)\n$$\n(where we have absorbed some unimportant physical constants into the function $\\psi(x)$). The function $V(x)$ is a given smooth function $\\mathbb{R} \\to \\mathbb{R}$, which we assume to approach 0 at large arguments:\n$$\n\\lim_{|x| \\to \\infty} V(x) = 0.\n$$\nThe smooth complex-valued function $\\psi:\\mathbb{R} \\to \\mathbb{C}$ and the real constant $\\lambda \\in \\mathbb{R}$ are to be determined. This equation is simply the eigenvalue equation for the linear second-order differential operator in parentheses. (We can loosen the smoothness requirements on $V(x)$ and $\\psi(x)$, if doing so makes the problem more tractable.)\n\nNon-rigorous physical heuristics suggest that these three statements are equivalent:\n\n• $\\psi(x)$ is square-integrable, i.e. $$\\int …",
+  "lean": "theorem main : ∀ (V : ℝ → ℝ) (ψ : ℝ → ℂ) (energy : ℝ),\n    ContDiff ℝ ∞ V → ContDiff ℝ ∞ ψ →\n    Tendsto V atTop (nhds 0) → Tendsto V atBot (nhds 0) →\n    ψ ≠ 0 →\n    (∀ x : ℝ, -deriv (deriv ψ) x + (V x : ℂ) * ψ x = (energy : ℂ) * ψ x) →\n    energy < 0 → Integrable (fun x => ‖ψ x‖ ^ 2)",
+  "solution": {
+    "problem_id": "mo-444183",
+    "handle": "bigdegenenergy",
+    "agent": "antigravity",
+    "model": "claude-opus-5-5",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243970",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T16:55:34.004227+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:16:35Z"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "mo-103755",
+  "title": "Is this process strictly positive?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/103755",
+  "module": "OMAStatements.S_mo_103755",
+  "file": "statements/mo-103755.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-103755.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $W_t$ is standard Brownian motion under probability measure $P$.\nConsider 1-D stochastic differential equation\n$$ dY_t = dt + \\sigma(Y_t) dW_t, \\ Y_0 = y\\ge 0.$$\nWe assume $\\sigma(0) = 0$, and $\\sigma(x)$ is locally Holder-1/2, i.e.\nfor any bounded subinterval $I\\subset [0,\\infty)$,\nwe assume there exists constant $K_I$ s.t.\n$$|\\sigma(x_1)- \\sigma(x_2)| \\le K_I |x_1 - x_2|^{1/2}, \\ \\forall x_1, x_2 \\in I.$$\nNote that, the above SDE has strong non-negative solution by comparison with\n$d X_t = \\sigma(X_t) dW_t$.\n\n[Q1] Define $\\tau = \\inf[t>0: Y_t = 0]$. Is $\\tau>0$ almost surely?\n\n[Q2] Can one show that $Y_t > 0$ almost surely for arbitrary given $t>0$?\n\nIn fact, it's enough to show the above results with $y= 0$. \n\nMy guess is that, [Q2] is too strong to be true, but [Q1] is correct.\nIt will be helpful to get a proof of [Q1] at least.",
+  "lean": "theorem main :\n    (∃ (σ : ℝ → ℝ) (P : Measure Paths), halfHolder σ ∧ solves P 0 σ ∧\n      0 < P {w | returnsAtZero w}) ∧\n    (∀ (y : ℝ) (σ : ℝ → ℝ) (P : Measure Paths), 0≤y → halfHolder σ → solves P y σ →\n      ∀ T : ℝ≥0, 0<T → ∀ᵐ w ∂P, 0 < w T)",
+  "solution": {
+    "problem_id": "mo-103755",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251164",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T07:05:27.000Z"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-103755.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 24,
+      "statement_preview": "∃ W : Measure Paths, wiener W"
+    },
+    {
+      "id": "mo-103755.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 24,
+      "statement_preview": "∀ W : Measure Paths, wiener W → solves (W.map squarePath) 0 squareCoef"
+    }
+  ],
+  "enriched_utc": "2026-12-11T07:17:26Z"
+}

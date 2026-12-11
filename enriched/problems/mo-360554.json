@@ -1,0 +1,36 @@
+{
+  "id": "mo-360554",
+  "title": "Poisson counting process subinterval distribution",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/360554",
+  "module": "OMAStatements.S_mo_360554",
+  "file": "statements/mo-360554.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-360554.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $N(\\omega,t)$ is a homogeneous Poisson counting process with a constant parameter $\\lambda,\\,\\forall\\omega \\in\\Omega$ where $\\Omega$ is the sample space. Given positive real numbers $T$ and $\\tau$, and non-negative integer $n$, what is the probability that $N(\\omega,t)$ counts exactly $n$ points within at least one subinterval $[t,t+\\tau]$ of $[0,T]$, or Prob$\\big(\\bigcup_t\\big\\{\\omega\\,\\big|\\, [t,t+\\tau]\\subseteq [0,T] \\wedge N(\\omega,t+\\tau)-N(\\omega,t)=n\\big\\}\\big)$?",
+  "lean": "theorem main :\n    ∀ (r : ℝ≥0) (T τ : ℝ) (n : ℕ), 0 < T → 0 < τ →\n    scanMeasure r T (scanEvent T τ n) =\n      ∑' k : ℕ, weight r T k * sampleLaw T k {x | window T τ n k x}",
+  "solution": {
+    "problem_id": "mo-360554",
+    "handle": "xor2k",
+    "agent": "oma2-presolve",
+    "model": "gpt-6.2-sol:med",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251212",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T07:09:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:17:21Z"
+}

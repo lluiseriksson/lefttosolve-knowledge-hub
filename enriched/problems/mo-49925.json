@@ -1,0 +1,36 @@
+{
+  "id": "mo-49925",
+  "title": "About a non-degeneracy of Hodge-Riemann form..",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/49925",
+  "module": "OMAStatements.S_mo_49925",
+  "file": "statements/mo-49925.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-49925.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M^{2n},\\omega)$ be a closed connected symplectic manifold and let \n$HR : H^2(M;R) \\times H^2(M;R) \\rightarrow R$ be the Hodge-Riemann form defined by\n$HR(\\alpha,\\beta) = \\int_M \\alpha \\beta \\omega^{n-2}$. \n\nI wonder when $HR$ is non-singular.\nWe can easily show that $HR$ is non-singular if and only if $\\omega^{n-2} : H^2(M;R) \\rightarrow H^{2n-2}(M;R)$ is an isomorphism.\nOf course if $\\omega$ is Kaehler or of Hard Lefschetz type, then it is true. \n\nMy question is, is there any other condition that makes $HR$ to be non-singular?\n\nAnd if you know the examples such that $\\omega^{n-2} : H^2(M;R) \\rightarrow H^{2n-2}(M;R)$\nis not an isomorphism, please let me know. \n\nThank you in advance.",
+  "lean": "theorem main :\n    (∀ {H₂ H₂nm₂ : Type} [AddCommGroup H₂] [Module ℝ H₂] [FiniteDimensional ℝ H₂]\n      [AddCommGroup H₂nm₂] [Module ℝ H₂nm₂] [FiniteDimensional ℝ H₂nm₂]\n      (P : H₂ →ₗ[ℝ] H₂nm₂ →ₗ[ℝ] ℝ),\n      (∀ α : H₂, (∀ γ : H₂nm₂, P α γ = 0) → α = 0) →\n      (∀ γ : H₂nm₂, (∀ α : H₂, P α γ = 0) → γ = 0) →\n      (∀ L : H₂ →ₗ[ℝ] H₂nm₂,\n        (∀ α : H₂, (∀ β : H₂, P β (L α) = 0) ↔ L α = 0) ∧\n        ((∀ α : H₂, (∀ β : H₂, P β (L α) = 0) → α = 0) ↔ Function.Bijective L)) ∧\n      (∀ (P₄ : H₂ →ₗ[ℝ] H₂ →ₗ[ℝ] ℝ),\n        (∀ γ : H₂, (∀ β : H₂, P₄ β γ = 0) → γ = 0) →\n        ∀ α : H₂, (∀ β : H₂, P₄ β (LinearMap.id (R := ℝ) α) = 0) → α = 0)) ∧\n    (wedge (wedge omegaTorus omegaTorus) omegaTorus Finset.univ ≠ 0 ∧\n      ∀ α : Form6, isDeg 2 α →\n        (∀ β : Form6, isDeg 2 β → wedge (wedge α β) omegaTorus Finset.univ = 0) →\n        α = 0) ∧\n    ((∀ α : Form6, dNil (dNil α) = 0) ∧\n      (∀ γ : Form6, dNil γ Finset.univ = 0) ∧\n      dNil omegaNil = 0 ∧\n      wedge (wedge omegaNil omegaNil) omegaNil Finset.univ ≠ 0 ∧\n      isDeg 2 (eBasis {1, 2}) ∧\n      dNil (eBasis {1, 2}) = 0 ∧\n      (∀ γ : Form6, dNil γ ≠ eBasis {1, 2}) ∧\n      wedge (eBasis {1, 2}) omegaNil = dNil (-eBasis {2, 4, 5}) ∧\n      (∀ β : Form6, isDeg 2 β → dNil β = 0 →\n        wedge (wedge (eBasis {1, 2}) β) omegaNil Finset.univ = 0))",
+  "solution": {
+    "problem_id": "mo-49925",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249036",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T03:00:50.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:16:47Z"
+}

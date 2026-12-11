@@ -1,0 +1,36 @@
+{
+  "id": "mo-459276",
+  "title": "Are there fast rank and unrank algorithms for integer vectors under the action of a permutation group?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/459276",
+  "module": "OMAStatements.S_mo_459276",
+  "file": "statements/mo-459276.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-459276.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "We are distributing $m$ indistinguishable balls in $k$ numbered boxes $S=\\{1,2,\\ldots,k\\}$. A distribution is a tuple of nonnegative integers $a=(a_1,\\ldots,a_k)$ whose sum is $m$. We also have a permutation group $G$ acting on $S$, and two distributions $a,b$ are considered equivalent, if there is a permutation $g \\in G$ such that $b_i = a_{g(i)}$ for all $i=1,\\ldots,k$. Denote the set of the equivalence classes by $V$. An equivalence class can be represented by some canonical element of it, for example the distribution that comes first in reverse lexical order.\n\nQuestion: Are there known fast rank and unrank algorithms for $V$?\n\nA rank function is a bijection $r : V \\to \\{1,\\ldots,\\lvert V\\rvert\\}$, and its inverse $u$ is an unrank function. So the unranking $u(i)$ gives \"the $i$th member\", in some linear order, and the ranking tells the index of a given member.\n\nBy \"fast\" I mean clearly faster than iterating the distributions in a linear order until a match is found. Let's say a \"fast\" unranking $u(i)$ takes time $O(\\lvert V \\rvert^\\alpha)$, where $\\alpha$ is a constant, $0 \\le \\alpha < 1$. The naive iteration takes time $\\Omega(\\lvert V \\rvert)$ when accessing the last element …",
+  "lean": "theorem main : ∀ (k : ℕ) (G : Subgroup (Equiv.Perm (Fin k))),\n    ∃ (s : ℕ) (rows : Fin s → OrbitBlock k),\n      (∀ i, (rows i).dim ≤ k) ∧\n      (∀ i j, ∑ t, (rows i).direction j t = k.factorial) ∧\n      (∀ x : Fin k → ℕ, ∃! c : Σ i, Fin (rows i).dim → ℕ,\n        orbitEq G x ((rows c.1).decode c.2)) ∧\n      (∀ i m, Nat.card {q : Fin (rows i).dim → ℕ // ∑ t, (rows i).decode q t = m} =\n        (rows i).sizeAt m)",
+  "solution": {
+    "problem_id": "mo-459276",
+    "handle": "jonradoff",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243972",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T16:55:30.371988+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:16:42Z"
+}

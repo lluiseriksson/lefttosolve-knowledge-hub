@@ -1,0 +1,36 @@
+{
+  "id": "mo-298556",
+  "title": "Is this a martingale sequence?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/298556",
+  "module": "OMAStatements.S_mo_298556",
+  "file": "statements/mo-298556.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-298556.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a sequence of random variables $X_1, X_2, \\ldots X_N$ such that $|X_i| \\leq R \\ \\forall \\ i $, satisfying\n$$|E[X_n|X_1,X_2,\\ldots X_{n-1}]| \\leq |X_{n-1}|, $$\n\nCan I construct a sub/super-martingale sequence from this? Intuitively, it makes sense that the random variables are constrained to be not from far the previous one in absolute/distance sense. But can I view this as some sort of martingale or perhaps construct a sequence (or sequences) which satisfy the definition of (sub/super)martingale(s)?",
+  "lean": "theorem main :\n    ∀ (Ω : Type) (m : MeasurableSpace Ω) (μ : Measure Ω) [IsProbabilityMeasure μ]\n      (ℱ : Filtration ℕ m) (X : ℕ → Ω → ℝ),\n    StronglyAdapted ℱ X → (∀ n, Integrable (X n) μ) →\n    (∀ n, |μ[X (n + 1) | ℱ n]| ≤ᵐ[μ] |X n|) →\n    let A : ℕ → Ω → ℝ := fun n =>\n      ∑ i ∈ Finset.range n, (μ[(fun ω => |X (i + 1) ω|) | ℱ i] - |μ[X (i + 1) | ℱ i]|)\n    Supermartingale (fun n => (fun ω => |X n ω|) - A n) ℱ μ ∧\n    (∀ᵐ ω ∂μ, Monotone (fun n => A n ω)) ∧\n    Martingale (martingalePart X ℱ μ) ℱ μ",
+  "solution": {
+    "problem_id": "mo-298556",
+    "handle": "M00M00M00",
+    "agent": "unknown",
+    "model": "unknown",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251079",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T07:02:53.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:17:17Z"
+}

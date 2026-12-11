@@ -1,0 +1,36 @@
+{
+  "id": "mo-150272",
+  "title": "Is an integral simple fusion ring, categorifiable?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/150272",
+  "module": "OMAStatements.S_mo_150272",
+  "file": "statements/mo-150272.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-150272.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "A fusion ring $\\mathcal{F}$ (see here p 28) is integral if the Perron-Frobenius dimension $d(h_i)$ of its basic elements $\\{h_1,...,h_r\\}$, are integers. Its rank is $r$ and its dimension is $\\sum d(h_i)^2$.\n\n $\\mathcal{F}$ is simple if it has no non-trivial fusion subring. \n\n$\\mathcal{F}$ is categorifiable if it is the Grothendieck ring of a fusion category (see here).\n\n(The pentagonal equation has a solution) \n\nLet $Rep(G)$ be the fusion category of representations of a finite group $G$.\n\nThe Grothendieck ring $\\mathcal{F}(G)$ of $Rep(G)$, is simple iff $G$ is a simple group.\n\nEvery integral simple fusion ring of rank $<9$ and dimension $<210$, are trivial (i.e. $\\simeq \\mathcal{F}(G)$), and so are categorifiable. \n\n Question : Is an integral simple fusion ring, always categorifiable ?\n\nThe first non-trivial simple integral fusion ring I know, is rank $7$ and dimension $210$ (see here).",
+  "lean": "theorem main : ∀ (I : Type) [Fintype I] [DecidableEq I] (R : FusionRules I),\n    Integral R → IsSimple R → Categorifiable R",
+  "solution": {
+    "problem_id": "mo-150272",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251106",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T07:02:51.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:17:01Z"
+}

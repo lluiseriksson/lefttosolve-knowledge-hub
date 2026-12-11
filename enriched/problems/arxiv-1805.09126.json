@@ -1,0 +1,36 @@
+{
+  "id": "arxiv-1805.09126",
+  "title": "Mimetic Properties of Difference Operators: Product and Chain Rules as for Functions of Bounded Variation and Entropy Stability of Second Derivatives",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Approximation"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 24,
+  "points": 56,
+  "ref": "https://arxiv.org/abs/1805.09126",
+  "module": "OMAStatements.S_arxiv_1805_09126",
+  "file": "statements/arxiv-1805.09126.lean",
+  "line": 0,
+  "proofFile": "proofs/arxiv-1805.09126.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "While well-posedness for nonlinear systems in several space dimensions is an open problem, mimetic properties such as summation-by-parts as discrete analogue of integration-by-parts allow a direct transfer of some results and their proofs, e.g. stability for linear systems.\n\nFor discretisations of hyperbolic conservation laws, mimicking properties of operators or solutions at the continuous (differential equation) level discretely has resulted in several successful methods. While well-posedness for nonlinear systems in several space dimensions is an open problem, mimetic properties such as summation-by-parts as discrete analogue of integration-by-parts allow a direct transfer of some results and their proofs, e.g. stability for linear systems. In this article, discrete analogues of the generalised product and chain rules that apply to functions of bounded variation are considered. It is shown that such analogues hold for certain second order operators but are not possible for higher order approximations. Furthermore, entropy dissipation by second derivatives with varying coefficients is investigated, showing again the far stronger mimetic properties of second order approximations compared to higher order ones.",
+  "lean": "theorem main :\n    (∀ (n : ℕ) (h : ℝ) (u v : ZMod n → ℝ) (i : ZMod n), 0 < h →\n      perD n h (fun l => u l * v l) i = perA n u i * perD n h v i + perD n h u i * perA n v i) ∧\n    (∀ (N : ℕ) (h : ℝ) (u v : ℕ → ℝ) (i : ℕ), 0 < h → 1 ≤ N → i ≤ N →\n      bdD N h (fun l => u l * v l) i = bdA N u i * bdD N h v i + bdD N h u i * bdA N v i) ∧\n    (∀ (x : ℤ → ℝ) (j : ℤ) (s : Finset ℤ) (c : ℤ → ℝ),\n      (∀ m : ℕ, m ≤ 4 →\n        ∑ k ∈ s, c k * (x (j + k) - x j) ^ m = if m = 2 then 2 else 0) →\n      ∃ k ∈ s, k ≠ 0 ∧ c k < 0)",
+  "solution": {
+    "problem_id": "arxiv-1805.09126",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/243923",
+    "points": 56,
+    "contributors": null,
+    "created_at": "2026-12-10T16:55:31.024018+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:16:37Z"
+}

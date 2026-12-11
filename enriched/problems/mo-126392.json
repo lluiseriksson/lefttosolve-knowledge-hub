@@ -1,0 +1,36 @@
+{
+  "id": "mo-126392",
+  "title": "Recursive presentability of outer automorphism group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/126392",
+  "module": "OMAStatements.S_mo_126392",
+  "file": "statements/mo-126392.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-126392.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Is it possible for a finitely generated, recursively presented group to have a non-recursively presented outer automorphism group? Or is the following true,\n\n $G$ finitely generated, recursively presented $\\Rightarrow$ $\\operatorname{Out}(G)$ recursively presented.\n\nIt has been known for some time (1989, I believe) that every group $Q$ can be realised as the outer automorphism group of some group $G_Q$. Indeed, $G_Q$ can be taken to have certain properties, such as simple or torsion-free metabelian with trivial centre.\nIf $Q$ is assumed to be countable then $G_Q$ can be taken to be a locally finite $p$-group, or finitely generated.\nIf $Q$ is assumed to be finitely presentable then $G_Q$ can be taken to be finitely generated and residually finite.\nIf $Q$ is assumed to be finite then $G_Q$ can be taken to be the fundamental group of a closed hyperbolic $3$-manifold.\n\nHand-wavingly: As $Q$ acquires more finiteness properties then so can $G_Q$.\n\nI cannot find anything which talks about recursive presentability though. I have a proof that if $Q$ is recursively presented then $G_Q$ can be taken to be finitely generated and recursively presented (and some other nice properties which are …",
+  "lean": "theorem main :\n    ∃ (G : Type) (_ : Group G),\n      (∃ n : ℕ, HasRecursivePresentation (Fin n) G) ∧\n        ¬ RecursivelyPresented (OuterAut G)",
+  "solution": {
+    "problem_id": "mo-126392",
+    "handle": "deetilya",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251140",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T07:05:28.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:17:15Z"
+}

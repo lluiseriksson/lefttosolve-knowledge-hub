@@ -1,0 +1,36 @@
+{
+  "id": "mo-363084",
+  "title": "What is the Onsager-Machlup function for $dX(t)=f(B(t)) dt+dB(t)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/363084",
+  "module": "OMAStatements.S_mo_363084",
+  "file": "statements/mo-363084.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-363084.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "What is the Onsager-Machlup function for $dX(t)=f(B(t)) dt+dB(t)$?\n\nI know that the Onsager-Machlup function for $dX(t)=f(X(t))dt+dB(t)$ is $$L(x,v)=\\frac12\\left[v-f(x)\\right]^2+\\frac12f'(x)$$\n\nBut what if instead of $f(X)$ it is $f(B)$? I have a strong suspicion that it is\n\n$$L(x,v)=\\frac12 E[(v-f(B(t)+x))^2]$$\n\nI have tried finding the SDE for $X(t)$ but it is quite difficult. I tried doing this through infinitesimal generator, but I can't find it.",
+  "lean": "theorem main :\n    ∀ {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)\n      (B : ℝ≥0 → Ω → ℝ), IsBrownianReal B P →\n      ∀ f : ℝ → ℝ, Measurable f →\n      ∀ (T : ℝ≥0), 0 < T →\n      ∀ x₀ : ℝ,\n        (∀ᵐ ω ∂P, IntervalIntegrable (fun s : ℝ ↦ f (B s.toNNReal ω)) volume 0 (T : ℝ)) →\n        ∀ v w : ℝ → ℝ,\n          MemLp v 2 (volume.restrict (Icc (0 : ℝ) (T : ℝ))) →\n          MemLp w 2 (volume.restrict (Icc (0 : ℝ) (T : ℝ))) →\n          proposedAction P B f T x₀ v < ⊤ →\n          proposedAction P B f T x₀ w < ⊤ →\n          Tendsto (fun ε ↦\n            tubeMass P (integratedDrift B f x₀) T (centerPath x₀ v) ε /\n              tubeMass P (integratedDrift B f x₀) T (centerPath x₀ w) ε)\n            (𝓝[>] (0 : ℝ))\n            (𝓝 (Real.exp ((proposedAction P B f T x₀ w).toReal -\n              (proposedAction P B f T x₀ v).toReal)))",
+  "solution": {
+    "problem_id": "mo-363084",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251109",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T07:05:31.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:17:24Z"
+}

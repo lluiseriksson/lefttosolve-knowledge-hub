@@ -1,0 +1,36 @@
+{
+  "id": "mo-161917",
+  "title": "Assigning unique binary strings to the squares of a chessboard s.t. inter-string Hamming distances are the same as inter-square Manhattan distances",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/161917",
+  "module": "OMAStatements.S_mo_161917",
+  "file": "statements/mo-161917.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-161917.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a chessboard with $(n_1 \\times n_2)$ squares, where we would like to assign a unique binary string, of some length $L$, to each square s.t. the Hamming distance between the strings corresponding to two squares on the board, $(s_a,s_b$), exactly corresponds to the Manhattan distance $H$ between $s_a$ and $s_b$ CONDITIONAL upon having $H \\leq C$, where $C \\in \\mathbb{Z}$ is some integer constant. \n\nKnowing that $L \\geq \\frac{ln(n_1 \\times n_2)}{ln(2)}$, what value for the minimum binary string length $L$ allows for this? And is there a clever way to perform the string assignment for each square? The problem becomes uninteresting for $C \\approx max(n_1,n_2)$, but for small values of $C$, it seems like there could be a neat strategy to achieve small values for $L$ relative to what one might expect.\n\n(I apologize. When I previously asked this question, I specified that we should consider Chebyshev instead of Manhattan distances, and this is of course impossible for $(n_1,n_2) >1$.)",
+  "lean": "theorem main :\n  ∀ (n₁ n₂ L : ℕ) (C : ℤ) (F : Fin n₁ × Fin n₂ → Fin L → Bool),\n    0 < n₁ → 0 < n₂ →\n    Function.Injective F →\n    (∀ a b : Fin n₁ × Fin n₂,\n      (manhattan a b : ℤ) ≤ C →\n        hamming (F a) (F b) = manhattan a b) →\n    Real.log ((n₁ * n₂ : ℕ) : ℝ) / Real.log (2 : ℝ) ≤ (L : ℝ)",
+  "solution": {
+    "problem_id": "mo-161917",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244185",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T17:15:47.513209+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:16:56Z"
+}

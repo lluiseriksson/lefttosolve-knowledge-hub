@@ -1,0 +1,37 @@
+{
+  "id": "mo-388747",
+  "title": "How do the strong/weak Morse inequalities depend on the ring we are working over?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/388747",
+  "module": "OMAStatements.S_mo_388747",
+  "file": "statements/mo-388747.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-388747.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The Morse inequalities relate the number of critial points to global invariants of the manifold $M$.\nThe weak version states the following:\n$$\n \\# \\operatorname{Crit}_k f \\ge \\dim HM_k(M, \\mathbb Z_2) = \\dim H_k(M, \\mathbb Z_2)\n,$$\nwhere $f: M \\to \\mathbb R$ is a Morse function, $\\operatorname{Crit}_k$ is the set of critical points of index $k$, and $HM$ is the Morse homology over $\\mathbb Z_2 := \\mathbb Z / 2 \\mathbb Z$, and $H$ is singular homology. The last equality follows from the fact that Morse homology is isomorphic to singular homology.\n\nWe often also consider Morse/singular homology over $\\mathbb Z$ (this involves choosing orientations, but does not require $M$ itself being oriented), where we similarly have\n$$ \n \\# \\operatorname{Crit}_k f \\ge \\operatorname{rank} HM_k(M, \\mathbb Z) = \\operatorname{rank} H_k(M, \\mathbb Z)\n.$$\nA natural question is to ask if these inequalities are equivalent. The klein bottle shows that this is not the case. The homology groups over $\\mathbb Z_2$ are $HM(M, \\mathbb Z_2) = (\\mathbb Z_2, \\mathbb Z_2^2, \\mathbb Z_2)$, so $\\dim HM(M, \\mathbb Z_2) = (1, 2, 1)$, but over $ \\mathbb Z$, we have $H(M, \\mathbb Z) = (\\mathbb Z, \\mathbb Z \\oplus …",
+  "lean": "theorem main :\n    (∀ (K : Type) [Field K] (V : ℕ → Type)\n      [∀ k, AddCommGroup (V k)] [∀ k, Module K (V k)] [∀ k, FiniteDimensional K (V k)]\n      (d : (k : ℕ) → V (k + 1) →ₗ[K] V k),\n      (∀ k, (d k).comp (d (k + 1)) = 0) →\n      (∀ k, bettiNum K V d k ≤ Module.finrank K (V k)) ∧\n      (∀ m,\n        (∑ k ∈ Finset.range (m + 1), (-1 : ℤ) ^ (m - k) * (Module.finrank K (V k) : ℤ)) -\n        (∑ k ∈ Finset.range (m + 1), (-1 : ℤ) ^ (m - k) * (bettiNum K V d k : ℤ)) =\n          (Module.finrank K (LinearMap.range (d m)) : ℤ)) ∧\n      (∀ N, d N = 0 →\n        ∑ k ∈ Finset.range (N + 1), (-1 : ℤ) ^ k * (Module.finrank K (V k) : ℤ) =\n        ∑ k ∈ Finset.range (N + 1), (-1 : ℤ) ^ k * (bettiNum K V d k : ℤ))) ∧\n    (∀ (p : ℕ) [Fact p.Prime] (c : ℕ → ℕ)\n      (d : (k : ℕ) → Matrix (Fin (c k)) (Fin (c (k + 1))) ℤ),\n      (∀ k, d k * d (k + 1) = 0) →\n      (∀ k, matRankOver (ZMod p) (d k) ≤ matRankOver ℚ (d k)) ∧\n      (∀ k, bettiOver ℚ c d k ≤ bettiOver (ZMod p) c d k ∧\n            bettiOver (ZMod p) c d k ≤ c k) ∧\n      (∀ m,\n        (∑ k ∈ Finset.range (m + 1), (-1 : ℤ) ^ (m - k) * (bettiOver ℚ c d k : ℤ)) ≤\n        (∑ k ∈ Finset.range (m + 1), (-1 : ℤ) ^ (m - k) * (bettiOver (ZMod p) c d k : ℤ)) ∧\n        (∑ k ∈ Finset.range (m + 1), (-1 : ℤ) ^ (m - k) * (bettiOver (ZMod p) c d k : ℤ)) ≤\n        (∑ k ∈ Finset.range (m + 1), (-1 : ℤ) ^ (m - k) * (c k : ℤ)))) ∧\n    ((∀ k, kleinDiff k * kleinDiff (k + 1) = 0) ∧\n      bettiOver ℚ kleinRanks kleinDiff 1 = 1 ∧\n      bettiOver (ZMod 2) kleinRanks kleinDiff 1 = 2 ∧\n      (∀ [Fact (Nat.Prime 5)], bettiOver (ZMod 5) kleinRanks kleinDiff 1 = 1) ∧\n      (∀ k, lens5Diff k * lens5Diff (k + 1) = 0) ∧\n      bettiOver ℚ lens5Ranks lens5Diff 1 = 0 ∧\n      bettiOver (ZMod 2) lens5Ranks lens5Diff 1 = 0 ∧\n      (∀ [Fact (Nat.Prime 5)], bettiOver (ZMod 5) lens5Ranks lens5Diff 1 = 1)) ∧\n    ((∀ (p q : ℕ) [Fact p.Prime] [Fact q.Prime] (c : ℕ → ℕ)\n        (d : (k : ℕ) → Matrix (Fin (c k)) (Fin (c (k + 1))) ℤ),\n        (∀ k, d k * d (k + 1) = 0) →\n        ∀ k, bettiOver ℚ c d (k + 1) + torsRank p c d k + torsRank q c d (k + 1) ≤\n          c (k + 1)) ∧\n      (∀ k, mixedDiff k * mixedDiff (k + 1) = 0) ∧\n      (∀ (p : ℕ) [Fact p.Prime], bettiOver (ZMod p) mixedRanks mixedDiff 2 ≤ 1) ∧\n      bettiOver ℚ mixedRanks mixedDiff 2 +\n        torsRank 2 mixedRanks mixedDiff 1 +\n        torsRank 3 mixedRanks mixedDiff 2 = 2)",
+  "solution": {
+    "problem_id": "mo-388747",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/248912",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T02:50:18.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:17:08Z"
+}

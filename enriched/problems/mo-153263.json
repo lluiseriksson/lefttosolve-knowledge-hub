@@ -1,0 +1,36 @@
+{
+  "id": "mo-153263",
+  "title": "Infinitesimal deformation and contractibility of algebraic curves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/153263",
+  "module": "OMAStatements.S_mo_153263",
+  "file": "statements/mo-153263.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-153263.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a smooth projective surface and $X'$ be an infinitesimal deformation of $X$. Denote by $f: X \\to X'$ the natural closed immersion. Let $C' \\subset X'$ be a curve such that $f^{-1}(C')$ is contractible in $X$. Does this imply that $C'$ is contractible in $X'$ as well? If not true in general is there any condition on $C'$ under which this would hold true?\n\nEDIT: Given a curve $C$ in a surface $S$, we say that $C$ is contractible in $S$ if there exists a proper surjective morphism $\\pi:S \\to S'$ for some surface $S'$ such that $\\pi|_{S\\backslash C}$ is an isomorphism and $\\pi$ maps $C$ to a finite set of point",
+  "lean": "theorem main :\n    ∀ (k A : Type u) [Field k] [CommRing A] [Algebra k A]\n      [IsLocalRing A] [IsArtinianRing A] (e : A →ₐ[k] k)\n      (X X' : Scheme.{u}) (p : X ⟶ Spec (CommRingCat.of k))\n      (p' : X' ⟶ Spec (CommRingCat.of A)) (f : X ⟶ X'),\n      IsPullback f p p' (Spec.map (CommRingCat.ofHom e.toRingHom)) →\n      Flat p' → Smooth p → ProjectiveOverField p → PureDimension X 2 →\n      ∀ (C' : Set X'), IsClosed C' → PureDimension C' 1 →\n      Contractible p ((fun x => f x) ⁻¹' C') → Contractible p' C'",
+  "solution": {
+    "problem_id": "mo-153263",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251207",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T07:09:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:16:59Z"
+}

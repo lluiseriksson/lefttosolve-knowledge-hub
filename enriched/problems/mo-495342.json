@@ -1,0 +1,36 @@
+{
+  "id": "mo-495342",
+  "title": "Proving the intersection of lattices is finitely generated over non-discrete valuation ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/495342",
+  "module": "OMAStatements.S_mo_495342",
+  "file": "statements/mo-495342.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-495342.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am trying to loosely follow Casselman's \"The Bruhat-Tits Trees of SL(2)\" instead using the field $F=\\mathbb R_\\rho$, a quotient of a subring of the hyperreals. It has a non-archimedean valuation with value group $\\mathbb R$ and valuation ring $\\mathcal O$. I am trying to show every bounded open subgroup of $\\mathrm{GL}_2(F)$ stabilizes a lattice over $F^2$, that is a finitely generated $\\mathcal O$-module which spans $F^2$ as an $F$-vector space.\n\nTo this end, I am trying to prove the following lemma: If $M$ is a lattice, $M\\subseteq X\\subseteq F^2$ with $X$ bounded, then the intersection of all lattices containing $X$ is finitely generated (and therefore a lattice.) Here $X$ is an $\\mathcal O$-module which is not necessarily finitely generated. To this end I am trying to make a Zorn's lemma argument on the set of lattices containing $X$: If $C$ is a descending chain of lattices\n$$L_1\\supseteq L_2 \\supseteq \\cdots$$\nthen, $\\bigcap L_i$ is finitely generated, which is where I am stuck. My advisor told me to scrape the literature for lemmas about nesting intersections of lattices over Bézout domains, or more generally Prüfer domains. Can anyone recommend any sources? Thank you.",
+  "lean": "theorem main :\n    (∀ (K : ValuedField) (D : CounterexampleData K),\n      IsLattice K (baseLattice K D.x) ∧\n      (∀ n, IsLattice K (chainLattice K D.x n)) ∧\n      (∀ n w, chainLattice K D.x (n + 1) w → chainLattice K D.x n w) ∧\n      (∀ w, baseLattice K D.x w → chainIntersection K D.x w) ∧\n      IsBounded K (chainIntersection K D.x) ∧\n      (∀ w, chainIntersection K D.x w ↔\n        ∀ L, IsLattice K L → (∀ u, chainIntersection K D.x u → L u) → L w) ∧\n      ¬ IsFinitelyGeneratedOModule K (chainIntersection K D.x) ∧\n      ¬ IsLattice K (chainIntersection K D.x)) ∧\n    (∃ (K : ValuedField) (D : CounterexampleData K),\n      ¬ IsFinitelyGeneratedOModule K (chainIntersection K D.x) ∧\n      ¬ IsLattice K (chainIntersection K D.x)) ∧\n    (∃ (K : ValuedField) (u : K.F),\n      (∀ a, a ≠ K.zero → ∃ k : Int, K.v a = some k) ∧\n      u ≠ K.zero ∧ K.v u = some 1 ∧\n      let M := fun w : Vec2 K => InOSpan K [(powK K u 2, K.zero), (K.zero, powK K u 2)] w\n      let L := fun (n : Nat) (w : Vec2 K) =>\n        InOSpan K [(K.one, K.zero), (K.zero, powK K u (min n 2))] w\n      let I := fun w : Vec2 K => ∀ n : Nat, L n w\n      IsLattice K M ∧\n      (∀ n, IsLattice K (L n)) ∧\n      (∀ n w, L (n + 1) w → L n w) ∧\n      (∀ w, M w → I w) ∧\n      IsBounded K I ∧\n      IsFinitelyGeneratedOModule K I ∧\n      IsLattice K I)",
+  "solution": {
+    "problem_id": "mo-495342",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249035",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T03:00:49.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:17:05Z"
+}

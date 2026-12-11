@@ -1,0 +1,36 @@
+{
+  "id": "mo-409279",
+  "title": "Decomposition of primes in cyclotomic extensions and their ramifications",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Number Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/409279",
+  "module": "OMAStatements.S_mo_409279",
+  "file": "statements/mo-409279.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409279.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $p$ be a prime. Suppose $L$ is a degree $p$ Galois extension over a number field $K$. Suppose $p$ splits both in $K$ and $L$.\n\nSo there will be $[K:\\mathbb{Q}]$ primes of $K$ over $p$. Call them $v_1,...,v_{[K:\\mathbb{Q}]}$. Now each of these $v_i$ will split into $p$-many primes in $L$. Let $\\mathfrak{B}_{j,v_i}$ be the primes of $L$ lying over $v_i$ for $j\\in[1,p].$\n\nLet $K_\\infty$ and $L_\\infty$ be the cyclotomic $\\mathbb{Z}_p$ extension of $K$ and $L$ respectively. I know that the primes $v_i$ will ramify (and there will only be one prime say $\\mathfrak{P}_{v_i}$) over $K_\\infty$. So $\\mathfrak{P}_{v_i}^{e_{v_i}}$ will lie over $v_i$, where $e_{v_i}$ is the ramification index of $v_i$ over $K_\\infty$.\n\nNow, similarly, $\\mathfrak{B}_{j,v_i}$ will also ramify in $L_\\infty$. Let $\\mathfrak{G}_{j,v_i}$ be the prime of $L_\\infty$ lying over $\\mathfrak{B}_{j,v_i}$with ramification index $f_{j,v_i}$.\n\n• What is the relation between the ramification indices $f_{j,v_i}$ and $e_{v_i}$?\n\n• Does $\\mathfrak{P}_{v_i}$ split in $L_\\infty$?\n\n• Let $L_{\\infty,\\mathfrak{G}_{j,v_i}} $ be the completion at $L_\\infty$ at the prime\n$\\mathfrak{G}_{j,v_i}$. What can be say about the local …",
+  "lean": "theorem main :\n    -- Part 1: Ramification indices and squeezing I_n = D_n = H_n\n    (∀ (p : Nat) (T : CycloDiamondTower p),\n      SplitsInL T → TotallyRamInKInf T →\n      ∀ n : Nat,\n        (∀ x : (T.G n).Carrier, (T.I n).mem x = (T.H n).mem x) ∧\n        (∀ x : (T.G n).Carrier, (T.D n).mem x = (T.H n).mem x) ∧\n        subgrpCard (T.G n) (interSubgrp (T.G n) (T.I n) (T.H n)) = p ^ n ∧\n        subgrpCard (T.G n) (interSubgrp (T.G n) (T.I n) (T.N n)) = 1) ∧\n    -- Part 2: Complete splitting of P_{v_i} into p primes in L_n and in L_∞ (canonical bijections)\n    (∀ (p : Nat) (T : CycloDiamondTower p),\n      SplitsInL T → TotallyRamInKInf T →\n      (∀ n : Nat,\n        ∃ e : Equiv { x : (T.G n).Carrier // (T.N n).mem x = true }\n          (CosetSpace (T.G n) (T.D n)),\n          ∀ x, e.toFun x = canonicalSplitMap (T.G n) (T.N n) (T.D n) x) ∧\n      (∃ e0 : Equiv (InvLimPrimes T) (CosetSpace (T.G 0) (T.D 0)),\n        ∀ s, e0.toFun s = evalAtZero T s)) ∧\n    -- Part 3: Trivial local extension and Brauer p-torsion vanishing (cd_p = 1 mechanism)\n    (∀ (p : Nat) (T : CycloDiamondTower p),\n      SplitsInL T → TotallyRamInKInf T →\n      (∀ n : Nat,\n        subgrpCard (T.G n) (interSubgrp (T.G n) (T.D n) (T.N n)) = 1 ∧\n        ∀ x : (T.G n).Carrier,\n          (interSubgrp (T.G n) (T.D n) (T.N n)).mem x = true → x = (T.G n).one) ∧\n      (∀ k a : Nat, ∃ n : Nat,\n        brauerTrivial p k (a * subgrpCard (T.G n) (T.D n))) ∧\n      (¬ brauerTrivial p 1 1)) ∧\n    -- Part 4: Explicit positive witness (split tower) and negative witness (inert tower) for all p ≥ 2\n    (∀ p : Nat, 2 ≤ p →\n      (∃ T_split : CycloDiamondTower p,\n        SplitsInL T_split ∧ TotallyRamInKInf T_split) ∧\n      (∃ T_inert : CycloDiamondTower p,\n        TotallyRamInKInf T_inert ∧ ¬ SplitsInL T_inert ∧\n        (∀ n : Nat,\n          subgrpCard (T_inert.G n) (interSubgrp (T_inert.G n) (T_inert.D n) (T_inert.N n)) = p) ∧\n        (∀ n : Nat, ∀ c1 c2 : CosetSpace (T_inert.G n) (T_inert.D n), c1 = c2)))",
+  "solution": {
+    "problem_id": "mo-409279",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/244766",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T18:28:38.083912+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:16:53Z"
+}

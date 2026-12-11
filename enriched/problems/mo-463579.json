@@ -1,0 +1,36 @@
+{
+  "id": "mo-463579",
+  "title": "Large JN-sets in Banach spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Operator Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/463579",
+  "module": "OMAStatements.S_mo_463579",
+  "file": "statements/mo-463579.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-463579.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "For every infinite-dimensional Banach space $X$ there is a weak*-null sequence in the unit sphere of $X^\\ast$. Does this extend under suitable circumstances to the non-separable setting?\n\nSay that $X$ is a Banach space such that the unit ball of $X^\\ast$ has weak*-density $\\kappa$. Is there a family $f_\\alpha$ ($\\alpha<\\kappa)$ in the unit sphere of $X^\\ast$ such that for each $x\\in X$ the function $\\alpha \\mapsto \\langle f_\\alpha, x\\rangle$ belongs to $c_0(\\kappa)$?",
+  "lean": "theorem main :\n    ∀ (𝕜 : Type v) [RCLike 𝕜] (X : Type u)\n      [NormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X],\n      ¬ FiniteDimensional 𝕜 X →\n      ∀ (κ : Cardinal.{max u v}), densityCharacter (WeakStarDualUnitBall 𝕜 X) = κ →\n        ∃ f : κ.ord.ToType → StrongDual 𝕜 X,\n          (∀ i, ‖f i‖ = 1) ∧\n          ∀ (x : X) (ε : ℝ), 0 < ε → {i | ε ≤ ‖f i x‖}.Finite",
+  "solution": {
+    "problem_id": "mo-463579",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/251110",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T07:05:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T07:16:30Z"
+}
