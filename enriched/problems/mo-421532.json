@@ -1,0 +1,36 @@
+{
+  "id": "mo-421532",
+  "title": "Changing the system of PDE by diffeomorphism",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/421532",
+  "module": "OMAStatements.S_mo_421532",
+  "file": "statements/mo-421532.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-421532.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "This problem comes from the book Hamilton's Ricci flow.\n\nGiven a smooth functional $f$, and following system. $$\\partial_tg_{ij}=-2(R_{ij}+\\nabla_i\\nabla_jf)$$ If there exist a 1 parameter family of diffeomorphism $\\Psi(t):M\\to M$ by $$\\partial_t\\Psi(t)=\\nabla_{g(t)}f(t), \\Psi(0)=id_M$$ Show that $\\tilde{g}_{ij}:=\\Psi(t)^*g(t)$ satisfy $$\\partial_t \\tilde{g}_{ij}=-2\\tilde{R}_{ij}$$\n\nMy progress is \\begin{align*}\\partial_t\\tilde{g}_{ij}&=\\partial_{t}g(\\Psi(t)_*(\\partial_i),\\Psi(t)_*(\\partial_j))\\\\\n&=(\\partial_tg)(\\Psi(t)_*(\\partial_i),\\Psi(t)_*(\\partial_j))+g(\\partial_t\\Psi(t)_*(\\partial_i),\\Psi(t)_*(\\partial_j))+g(\\Psi(t)_*(\\partial_i),\\partial_t\\Psi(t)_*(\\partial_j)) \\\\\n&=-2(\\tilde{R}_{ij}+\\tilde{\\nabla}_i\\tilde{\\nabla}_jf)+g(\\partial_t\\Psi(t)_*(\\partial_i),\\Psi(t)_*(\\partial_j))+g(\\Psi(t)_*(\\partial_i),\\partial_t\\Psi(t)_*(\\partial_j)) \n\\end{align*} So my question is how to show $$g(\\partial_t\\Psi(t)_*(\\partial_i),\\Psi(t)_*(\\partial_j))+g(\\Psi(t)_*(\\partial_i),\\partial_t\\Psi(t)_*(\\partial_j)) =2 \\tilde{\\nabla}_i\\tilde{\\nabla}_jf$$",
+  "lean": "theorem main :\n    ∀ {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (Coordinates n) M]\n    [T2Space M] [SecondCountableTopology M] [IsManifold 𝓘(ℝ, Coordinates n) ∞ M]\n    (T : Set ℝ) (hT : T.OrdConnected) (hTime : UniqueDiffOn ℝ T) (hZero : 0 ∈ T)\n    (g : MetricFamily n M) (f : ℝ → M → ℝ) (ψ : ℝ → Diffeomorphism n M)\n    (hg : IsSmoothMetricFamily T g)\n    (hf : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, Coordinates n)) 𝓘(ℝ, ℝ) ∞\n      (fun p : ℝ × M ↦ f p.1 p.2) (T ×ˢ univ))\n    (hψ : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, Coordinates n)) 𝓘(ℝ, Coordinates n) ∞\n      (fun p : ℝ × M ↦ ψ p.1 p.2) (T ×ˢ univ))\n    (hInit : ∀ x : M, ψ 0 x = x)\n    (hGradient : MovesByGradient T ψ g f)\n    (hModified : SolvesModifiedRicciFlow T g f),\n    SolvesRicciFlow T (pullback ψ g)",
+  "solution": {
+    "problem_id": "mo-421532",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254710",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T18:38:54.241137+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T18:52:16Z"
+}

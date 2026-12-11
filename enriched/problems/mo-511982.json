@@ -1,0 +1,53 @@
+{
+  "id": "mo-511982",
+  "title": "Reconstruction of connected $T_2$-spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/511982",
+  "module": "OMAStatements.S_mo_511982",
+  "file": "statements/mo-511982.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-511982.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(X_0, \\tau_0)$ and $(X_1, \\tau_1)$ be connected Hausdorff spaces with the following property:\n\nThere is a bijection on the ground sets $\\varphi: X_0 \\to X_1$ such that for all $x \\in X_0$ we have that $X_0 \\setminus \\{x\\}$ is homeomorphic to $X_1 \\setminus \\{\\varphi(x)\\}$.\n\nDoes this necessarily imply that that $(X_0,\\tau_0) \\cong (X_1,\\tau_1)$?",
+  "lean": "theorem main :\n    ∀ (X₀ X₁ : Type) [TopologicalSpace X₀] [TopologicalSpace X₁]\n      [ConnectedSpace X₀] [ConnectedSpace X₁] [T2Space X₀] [T2Space X₁] (φ : X₀ ≃ X₁),\n      (∀ x : X₀, Nonempty (({x}ᶜ : Set X₀) ≃ₜ ({φ x}ᶜ : Set X₁))) →\n        Nonempty (X₀ ≃ₜ X₁)",
+  "solution": {
+    "problem_id": "mo-511982",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "muse-ember-1.1-free",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/254674",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T18:38:54.408205+00:00"
+  },
+  "steps_summary": [
+    {
+      "id": "mo-511982.R1.H1",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (A B : Type) [TopologicalSpace A] [TopologicalSpace B]\n    [ConnectedSpace A] [ConnectedSpace B] [T2Space A] [T2Space B]\n    [CompactSpace A] [NoncompactSpace B] [LocallyCompactSpace B] (φ : A ≃ B),\n    (∀ x : A, ∃ (Z : Type) (_ : Topolog"
+    },
+    {
+      "id": "mo-511982.R1.H2",
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "points": 23,
+      "statement_preview": "∀ (A B : Type) [TopologicalSpace A] [TopologicalSpace B]\n    [ConnectedSpace A] [ConnectedSpace B] [T2Space A] [T2Space B]\n    [NoncompactSpace A] [NoncompactSpace B] (φ : A ≃ B),\n    (∀ x : A, Nonempty (({x}ᶜ : Set A) ≃ₜ ({φ x}ᶜ : Set B)))"
+    }
+  ],
+  "enriched_utc": "2026-12-11T18:52:14Z"
+}
