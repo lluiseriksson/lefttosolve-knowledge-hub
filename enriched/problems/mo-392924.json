@@ -1,0 +1,36 @@
+{
+  "id": "mo-392924",
+  "title": "The Galois resolvent in Lagrange",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Uncategorised"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/392924",
+  "module": "OMAStatements.S_mo_392924",
+  "file": "statements/mo-392924.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-392924.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In Edwards' \"Galois Theory\" articles 29-31, the notion of Galois resolvent is motivated by a result of Lagrange (article 104 in his Réflexions sur la résolution algébrique des équations). The theorem reads:\n\nIf $t$ and $y$ are polynomials in the roots of a polynomial equation $f(x) = 0$ and if $t$, $y$ are such that every permutation of the roots which changes $y$ also changes $t$, one can, generally speaking, express $y$ rationally in terms of $t$ and the coefficients of $f$.\n\nThe \"generally speaking\" provision restricts the statement to the case where the polynomial $F$ which gathers all the formally distinct polynomial $t, \\phi_1t, \\dotsc, \\phi_kt$:\n$$F(X) = (X-t)(X-\\phi_1t)\\ldots(X-\\phi_kt)$$\nhas simple roots, i.e. no two permutations of the roots of $t$ leads to the same numerical value.\n\nThe proof is made for this case, but even in Lagrange's text there seems to be a loop between article 100 and 103. Here I just say why I think that Edward's version of the proof seems inconsistent. He says:\n\nLet $t$ and $y$ be given polynomials in the $n$ roots and let $t_1, \\dotsc , t_k$ be all the distinct polynomials in the roots that can be obtained from $t$ by permutation of the roots. …",
+  "lean": "theorem main : ∀ (K : Type*) [Field K] [CharZero K] (f : K[X])\n    (t y : MvPolynomial (f.rootSet f.SplittingField) K),\n    (∀ σ : Equiv.Perm (f.rootSet f.SplittingField),\n      MvPolynomial.rename σ t = t → MvPolynomial.rename σ y = y) →\n    (∀ σ : Equiv.Perm (f.rootSet f.SplittingField),\n      MvPolynomial.aeval (fun r : f.rootSet f.SplittingField => r.val) (MvPolynomial.rename σ t) =\n        MvPolynomial.aeval (fun r : f.rootSet f.SplittingField => r.val) t → MvPolynomial.rename σ t = t) →\n    MvPolynomial.aeval (fun r : f.rootSet f.SplittingField => r.val) y ∈\n      IntermediateField.adjoin K\n        {MvPolynomial.aeval (fun r : f.rootSet f.SplittingField => r.val) t}",
+  "solution": {
+    "problem_id": "mo-392924",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247426",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T23:12:56.055771+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:27:08Z"
+}

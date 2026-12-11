@@ -1,0 +1,37 @@
+{
+  "id": "mo-218258",
+  "title": "Number of nodes in a given distance in (random) regular graph",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "Probability"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/218258",
+  "module": "OMAStatements.S_mo_218258",
+  "file": "statements/mo-218258.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-218258.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given a d-regular graph $G=<V,E>$ (connected, unweighted & simple), and a node $v$. \n\ndenote all nodes with distance $k$ from $v$ $$L_k=\\{u\\in V : dis(v,u) = k\\}$$\nLet's call it \"the k-th layer\", where the distance $dis$ is taken as the length of the minimal path.\n\nso, for instance, $L_0 = \\{v\\}$ and $|L_1|=d$.\n\nIn general: What is the size of the k-th layer? specifically, what is the size of the largest layer?\n\nDo we know the answer under any interesting assumption?\n\ne.g. \n\n• Do we know the expected answer for uniformly random d-regular graph for constant $d$ and $n\\rightarrow\\infty$ ?\n\n• If we take $v \\in V$ uniformly at random?\n\n• If we take $v$ as the central node or The peripheral node?\n\n• other assumptions?",
+  "lean": "theorem main :\n    ∃ G H : SimpleGraph (Fin 8),\n      G.Connected ∧ H.Connected ∧\n      (∀ v, (G.neighborSet v).ncard = 3) ∧\n      (∀ v, (H.neighborSet v).ncard = 3) ∧\n      layerSize G 0 2 = 3 ∧ layerSize H 0 2 = 4 ∧\n      (∀ k, layerSize G 0 k ≤ 3) ∧ (∀ k, layerSize H 0 k ≤ 4)",
+  "solution": {
+    "problem_id": "mo-218258",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246925",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T22:35:42.277057+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:27:30Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-237409",
+  "title": "Hemi-semi direct product of racks or quandles",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/237409",
+  "module": "OMAStatements.S_mo_237409",
+  "file": "statements/mo-237409.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-237409.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the category of racks (similarly quandles), instead of well-known semidirect product, we have the hemi-semi direct product construction as seen on Wagemann & Crans.\n\nAs far as I know, semi direct product, categorically, has sense under colimit issue; question here.\n\nI wonder if any clear algebraic or categorical explanation of hemi-semi direct products which makes this notion more coherent for me? \n\nAlso does this hemi-semi direct product have any relation with the normal semidirect product under the light of functor $\\mathbf{Conj \\colon Grp \\to Rack}$?",
+  "lean": "theorem main :\n    (∀ (R X : Type*) [Rack R] (a : R →◃ Quandle.Conj (Equiv.Perm X)),\n      ∃ H : Rack (X × R), ∀ x y, H.act x y = hemiAct a x y) ∧\n    ∀ (N G : Type*) [Group N] [Group G] (φ : G →* MulAut N),\n      (∀ x y : N ⋊[φ] G,\n        SemidirectProduct.inr x.right * y * (SemidirectProduct.inr x.right)⁻¹ =\n          groupHemiAct φ x y) ∧\n      ((∀ x y : N ⋊[φ] G, x * y * x⁻¹ = groupHemiAct φ x y) ↔\n        ∀ (n : N) (y : N ⋊[φ] G), Commute (SemidirectProduct.inl n) y)",
+  "solution": {
+    "problem_id": "mo-237409",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246999",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T22:42:38.729232+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:27:24Z"
+}

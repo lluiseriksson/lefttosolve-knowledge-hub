@@ -1,0 +1,36 @@
+{
+  "id": "mo-60979",
+  "title": "What is  the definition of an invariant  of  elliptic curve?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/60979",
+  "module": "OMAStatements.S_mo_60979",
+  "file": "statements/mo-60979.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-60979.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know what is the $j$-invariant but I am asking about a general definition in sence of classical invariant theory.\nThe following possible definition seems to be wrong:\nConsider an elliptic curve $C: y^2=x^3+ax+b.$ Acting by the transformation \n$$\n\\begin{array}{c}\nx=a_{1,1}x'+a_{1,2}y'+c_1,\\\\\ny=a_{2,1}x'+a_{2,2}y'+c_2,\n\\end{array}\n$$\nwe get new curve $C'.$ The invariant is a function of coefficients of the curves which is stable under above transformation. This definition is wrong becouse $C'$ now consists $y'^3$ and it isn't elliptic curve.\n\nSo, what is correct definition of an invariant of elliptic curve?",
+  "lean": "theorem main : ∀ (K : Type*) [Field K],\n    (∀ f : Model K → K,\n      (∀ (W V : Model K) (C : WeierstrassCurve.VariableChange K),\n        C • W.val = V.val → f W = f V) ↔\n      ∃! g : Classes K → K, ∀ W, g (classOf W) = f W) ∧\n    (∃! j : Classes K → K, ∀ W, j (classOf W) = jValue W)",
+  "solution": {
+    "problem_id": "mo-60979",
+    "handle": "Interne52105110",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247488",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-10T23:20:15.223315+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:26:58Z"
+}

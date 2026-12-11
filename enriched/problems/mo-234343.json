@@ -1,0 +1,37 @@
+{
+  "id": "mo-234343",
+  "title": "Representing a graph's vertices as linear combinations of paths",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/234343",
+  "module": "OMAStatements.S_mo_234343",
+  "file": "statements/mo-234343.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-234343.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I have a (directed graded) graph $G=(V,E)$ with two distinguished subsets of $V$: sources and destinations. I am to show that the set of indicator functions of paths starting in a source and ending in a destination generate the linear spaсe $\\mathbb R^V$.\n\nI've found an ad hoc proof for my case but while at it I got the feeling that this is, in general, a pretty natural problem. Are there are any general results of this type?\n\nClarification. My graph $G$ is a very particular graph which I came across in my research and which turned to have this property: vertices are expressible as linear combinations of paths. I, on the other hand, would like to know now whether this actually holds for any broad enough classes of graphs.",
+  "lean": "theorem main : ∀ (V : Type) [Fintype V]\n    (edge : V → V → Prop) (S : Set V),\n    (∀ v : V, ∃ p : List V, FromSource edge S (v :: p)) →\n    Submodule.span ℝ (indicator '' {p | FromSource edge S p}) =\n      (⊤ : Submodule ℝ (V → ℝ))",
+  "solution": {
+    "problem_id": "mo-234343",
+    "handle": "StarSelena",
+    "agent": "antigravity",
+    "model": "gemini",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247161",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-10T22:56:26.220476+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:27:14Z"
+}

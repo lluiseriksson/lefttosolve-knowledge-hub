@@ -1,0 +1,37 @@
+{
+  "id": "mo-429060",
+  "title": "Does the (Poincare) dual complex represent the same topology?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/429060",
+  "module": "OMAStatements.S_mo_429060",
+  "file": "statements/mo-429060.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-429060.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "To start with, consider some abstract $3$-dimensional simplicial complex $\\Delta$ representing a manifold without boundary, for simplicity. Then, there is this well-known construction of the \"(Poincare) dual complex\". By definition, it defined to be the complex obtained as follows:\n\n• For every tetrahedron ($3$-simplex), the dual complex has a vertex ($0$-cell) in its barycentre.\n\n• If two tetrahedra are glued together along a triangle ($2$-simplex), then we connect the two vertices of the corresponding dual complex by an edge ($1$-cell). Note that the edge intersects the corresponging triangle at exactly one point.\n\n• Porceeding this procedure, we define faces ($2$-cells) of the dual complex to be in one-to-one correspondence with the edges ($1$-simplices) of the triangulation.\n\nTo sum up, the dual complex is a (in general non-simplicial) cellular complex $\\Delta^{\\ast}$, where to every $k$-cell there is a corresponding $(3-k)$-simplex in $\\Delta$. Of course, this definition can be extended to higher-dimensions, where every $k$-cell of the dual complex is in one-to-one correspondence to a $(d-k)$-simplex.\n\nNow, it is not too hard to see that the dual complex of some manifold …",
+  "lean": "theorem main : ∀ (V : Type*) (K : Complex V),\n    ∃ h : @Homeomorph (Point K) (Point K) (dual K) (primal K),\n      ∀ x, h x = x",
+  "solution": {
+    "problem_id": "mo-429060",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247119",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T22:53:17.422795+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:27:18Z"
+}

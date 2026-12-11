@@ -1,0 +1,36 @@
+{
+  "id": "mo-335567",
+  "title": "About height function in the Arthur trace formula",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/335567",
+  "module": "OMAStatements.S_mo_335567",
+  "file": "statements/mo-335567.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-335567.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I am reading a book of Arthur's book \"Introduction to the trace formula\".\n\nIn page 24, Arthur defined height function $H_P:G(\\mathbb{A}) \\to \\mathcal{a}_P$\nby setting $H_p(nmk)=H_{M_p}(m)$ where $n\\in N(\\mathbb{A}), m\\in M(\\mathbb{A}), k\\in K$. (here, $P$ is a standard subgroup of $G$ and $NMK$ is the Iwasawa decomposition of $G$, $a_P$ is Lie algebra of $P$.)\n\nIf $P_1 \\subset P$ is a standard subgroup of $G$, I am wondering whether $p \\circ H_{P_1}(x)=H_P(x)$ where $p:a_{P_1} \\to a_P$ is the projection map.\n\nIt seems true because Arthur used it implicitly in many parts. But I cannot prove it. \n\nDoes it really true? If so, how to prove it?\n\nI am sorry for not explaining all the notation on my question. It is too long!\n\nAny comments will be great helpful!",
+  "lean": "theorem main : ∀\n    {G : Type*} [Group G]\n    (N₁ M₁ N M K : Subgroup G)\n    (hM : M₁ ≤ M)\n    (nested : ∀ n ∈ N₁, ∃ a ∈ N, ∃ u ∈ N₁, u ∈ M ∧ n = a * u)\n    (iwasawa : ∀ x : G, ∃ n ∈ N₁, ∃ m ∈ M₁, ∃ k ∈ K, x = n * m * k)\n    {X₁ X : Type*} [AddCommGroup X₁] [AddCommGroup X]\n    (restrict : X →+ X₁)\n    (χ₁ : X₁ → (M₁ →* Multiplicative ℝ))\n    (χ : X → (M →* Multiplicative ℝ))\n    (restriction : ∀ c m hm, χ₁ (restrict c) ⟨m, hm⟩ = χ c ⟨m, hM hm⟩)\n    (unipotent : ∀ c u (hu : u ∈ M), u ∈ N₁ → χ c ⟨u, hu⟩ = 1)\n    (H₁ : G → (X₁ →+ ℝ)) (H : G → (X →+ ℝ))\n    (height₁ : ∀ n (hn : n ∈ N₁) m (hm : m ∈ M₁) k (hk : k ∈ K) c,\n      H₁ (n * m * k) c = Multiplicative.toAdd (χ₁ c ⟨m, hm⟩))\n    (height : ∀ n (hn : n ∈ N) m (hm : m ∈ M) k (hk : k ∈ K) c,\n      H (n * m * k) c = Multiplicative.toAdd (χ c ⟨m, hm⟩)),\n    ∀ x, (H₁ x).comp restrict = H x",
+  "solution": {
+    "problem_id": "mo-335567",
+    "handle": "Volkopat",
+    "agent": "claude-code",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/247546",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T23:27:03.737561+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:26:52Z"
+}

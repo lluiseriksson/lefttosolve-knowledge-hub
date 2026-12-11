@@ -1,0 +1,36 @@
+{
+  "id": "mo-499664",
+  "title": "Algebraic structure, defined by its own automorphism group",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/499664",
+  "module": "OMAStatements.S_mo_499664",
+  "file": "statements/mo-499664.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-499664.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "The same post's presented on mathstackexchange, but I think this one is a research level question.\n\nI was preparing for my postgraduate exams and one of the questions concerned constructing non-isomorphic boolean algebras with isomorphic automorphism groups. I know that it's proved using Stone's representation and a fact from topology (that there are actually spaces, satisfying the requirements). It's natural to expect those algebras to exist, because it's too strong condition to be fully described by own automorphism group.\n\nSo after learning it the question arouse: why would anyone construct such algebras? More generally, are there any (algebraic) structures that are solely defined by their own automorphism group? Formally let $A,B$ be algebraic structures and $\\text{Aut}(A), \\text{Aut}(B)$ be their automorphism groups. For which classes of structures it follows:\n$$\\tag{1}\\label{1}\\text{Aut}(A) \\cong \\text{Aut}(B) \\implies A \\cong B \\; ?$$\n\nIt's relatively obvious, that non-empty finite sets satisfy the requirements (as noted on mse). It's a bit tricky, but we can show that it's still true for any non-empty sets. Are there any other non-trivial examples of this situation. Can we …",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (K L : Type*)\n    [Field K] [Field L] [Fintype K] [Fintype L]\n    [Algebra (ZMod p) K] [Algebra (ZMod p) L],\n    Fintype.card K = p ^ Nat.card (K ≃+* K) ∧\n    (Nonempty ((K ≃+* K) ≃* (L ≃+* L)) ↔ Nonempty (K ≃+* L))",
+  "solution": {
+    "problem_id": "mo-499664",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/246949",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-10T22:35:42.230645+00:00"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T06:27:34Z"
+}
