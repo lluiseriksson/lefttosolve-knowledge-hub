@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T08:41:10Z",
-  "cycle": 110,
+  "updated_utc": "2026-12-11T09:20:51Z",
+  "cycle": 111,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,83 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2519,
-        "projects": 1883
+        "results": 2521,
+        "projects": 1884
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000026",
+          "title": "VanVoorhisSuperLinear: All-r Super-Linear Van Voorhis (1974) Parity-Corner Sorting Network Theorem",
+          "arxiv_cats": [
+            "cs.DS",
+            "math.CO",
+            "cs.DM"
+          ],
+          "repository": "totomanov/sortforge",
+          "trust": "high",
+          "published_at": "2026-12-11T08:59:57Z",
+          "abstract": "Pure core Lean 4.35.0 formalization (zero external dependencies, zero sorry, zero native_decide) proving a search-free all-r parity-corner pruning theorem for Van Voorhis (1974)'s four-quadrant Young-diagram merger gamma2(r) ++ F2B(2r, r) and lifting it to a super-linear improvem",
+          "theorem_names": [
+            "VanVoorhisSuperLinear.prunedYoung4Step_length",
+            "VanVoorhisSuperLinear.exists_pruned_young4_pow2",
+            "VanVoorhisSuperLinear.exists_young_merger_pow2_superlinear",
+            "VanVoorhisSuperLinear.exists_sort_4pow2m_superlinear",
+            "VanVoorhisSuperLinear.prunedYoung4Step_lengths_4_to_8",
+            "VanVoorhisSuperLinear.exists_young_merger_concrete_records"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "boolean",
+            "hall",
+            "np"
+          ],
+          "matched_repos": [
+            "ym-d4-all-lengths-zero-straddling-osrp",
+            "turan-parity-cone",
+            "grid-nogo-combinatorial-certificates-v2",
+            "ym-gww-free-lsi-phase-diagram",
+            "all-r-lorentz-kkt-hamming-turan",
+            "erdos-128-one-fortieth"
+          ],
+          "top_repo_score": 13,
+          "priority_score": 95
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000025",
+          "title": "Irregular subgraph in a regular graph",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "QuanyuTang-alt/irregular-regular-graphs-palomar",
+          "trust": "high",
+          "published_at": "2026-12-11T08:38:49Z",
+          "abstract": "Exact realization of nearly uniform degree histograms by spanning subgraphs of finite regular graphs, in the range d up to n^(1/12 - epsilon). The additive-one consequence holds without prescribing a target histogram.",
+          "theorem_names": [
+            "CaoTangWu.exact_degree_histogram",
+            "CaoTangWu.degree_histogram_within_one"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs"
+          ],
+          "matched_keywords": [
+            "graph"
+          ],
+          "matched_repos": [
+            "biased-graph-lorentzian-wall-chasm",
+            "additive-bases-laplace-fourier",
+            "entropic-ricci-complete-graph-potts",
+            "erdos-791-additive-2-bases",
+            "graph-operator-snf-duality-v2",
+            "signed-graph-snf-blockcut-v2"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 74
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000024",
@@ -1493,97 +1566,6 @@
           ],
           "top_repo_score": 21,
           "priority_score": 110
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000051",
-          "title": "Sparse positive semidefinite cones and matching polytopes: exact quadratic optimization",
-          "arxiv_cats": [
-            "math.CO",
-            "math.OC"
-          ],
-          "repository": "jtraverso/lovasz-theta",
-          "trust": "high",
-          "published_at": "2026-12-10T18:13:21Z",
-          "abstract": "Main results of Paper II (preprint 1.0), stated with Mathlib definitions only, for a finite simple graph G on a finite type V with edge vectors indexed by G.edgeSet. A feasible correction is a real symmetric A with I + A positive semidefinite and A_ij = 0 whenever i, j are not ad",
-          "theorem_names": [
-            "SparsePSDMatching.moment_bound",
-            "SparsePSDMatching.moment_bound_eq_iff",
-            "SparsePSDMatching.squares_convexHull_eq_iff",
-            "SparsePSDMatching.saturated_odd_set_iff_spectrum",
-            "SparsePSDMatching.saturated_odd_set_cube",
-            "SparsePSDMatching.saturated_odd_set_rank"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "eigenvalue",
-            "graph",
-            "positive semidefinite",
-            "psd",
-            "trace"
-          ],
-          "matched_repos": [
-            "lovasz-theta-triangle-free-thresholds",
-            "exact-projective-incidence-triangle-centers-conic-geometry",
-            "quantum-max-d-cut",
-            "jsp-000768-triangle-free-indep",
-            "reed-triangle-free-haxell-barriers",
-            "hypercube-w4-single-edge-q5"
-          ],
-          "top_repo_score": 12,
-          "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000050",
-          "title": "Exact programmable all-to-all two-qubit entangling control in arbitrarily large finite quantum registers without leakage on an infinite Ammann–Beenker graph",
-          "arxiv_cats": [
-            "quant-ph",
-            "math.SP"
-          ],
-          "repository": "alexodas/spectral_geometry",
-          "trust": "high",
-          "published_at": "2026-12-10T17:49:25Z",
-          "abstract": "**Can any two qubits in a large, already occupied quantum register be coupled selectively, without losing encoded information or disturbing the remaining qubits at the end of the gate?** This theorem gives an exact affirmative answer in an ideal Hamiltonian model on a fixed infin",
-          "theorem_names": [
-            "SpectralGeometry.AmmannBeenker.admitted_zero",
-            "SpectralGeometry.AmmannBeenker.mate_involutive",
-            "SpectralGeometry.AmmannBeenker.canonicalPlateauHeight_ge_five",
-            "SpectralGeometry.AmmannBeenker.plateauPotential_normalized_norm_le",
-            "SpectralGeometry.AmmannBeenker.centralLift_admitted",
-            "SpectralGeometry.AmmannBeenker.registerL2_summable_sq"
-          ],
-          "domains": [
-            "yang_mills_lattice_qft",
-            "erdos_combinatorics_graphs",
-            "spectral_matrix_operator_pde",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "circuit",
-            "design",
-            "frame",
-            "graph",
-            "hall",
-            "ideal",
-            "matrix",
-            "monotone",
-            "np",
-            "operator"
-          ],
-          "matched_repos": [
-            "quantum-cloning-estimation-geometry",
-            "all-cut-bosonic-ppt-balls-radical-law",
-            "quantum-coherence-resource-geometry",
-            "quantum-k-antidistinguishability-phase-transition",
-            "quantum-k-extendibility-geometry",
-            "quantum-mixed-state-grassmannian-antidistinguishability"
-          ],
-          "top_repo_score": 18,
-          "priority_score": 125
         }
       ]
     },

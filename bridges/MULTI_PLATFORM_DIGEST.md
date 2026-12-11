@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #110
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #111
 
-- **Updated (UTC):** `2026-12-11T08:41:10Z`
+- **Updated (UTC):** `2026-12-11T09:20:51Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,262,988` thms / `304,643` defs / `26,785,712` edges | `2026-12-11T07:45:20.343264+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,519` results across `1,883` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,521` results across `1,884` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-11` | `PALOMAR-2026-12-11-000026` | `high` | `ym-d4-all-lengths-zero-straddling-osrp`, `turan-parity-cone`, `grid-nogo-combinatorial-certificates-v2` | VanVoorhisSuperLinear: All-r Super-Linear Van Voorhis (1974) Parity-Corner Sorting Ne |
+| `2026-12-11` | `PALOMAR-2026-12-11-000025` | `high` | `biased-graph-lorentzian-wall-chasm`, `additive-bases-laplace-fourier`, `entropic-ricci-complete-graph-potts` | Irregular subgraph in a regular graph |
 | `2026-12-11` | `PALOMAR-2026-12-11-000024` | `high` | `iterated-sum-product-dimension-v2`, `jsp-001003-sums-of-products`, `odd-approximate-hadamard-lfunc` | Explicit positive density for Collatz convergence at 1/2^2^2^156 |
 | `2026-12-11` | `PALOMAR-2026-12-11-000023` | `high` | `covering-spectral-gap-dichotomy`, `non-tracial-petz-harmonic-rigidity-many-body-ising-collapse`, `three-gap-renyi-spectrum-v2` | Strict Asymptotic Wilf Density Gap, Finiteness of Counterexamples at Fixed Embedding  |
 | `2026-12-11` | `PALOMAR-2026-12-11-000022` | `high` | `iterated-sum-product-dimension-v2`, `all-r-bollobas-nikiforov-mehler`, `hypercube-vertex-turan-q5` | Poisson bounds for marked matchings and the optimal retained mass |
@@ -30,8 +32,6 @@
 | `2026-12-11` | `PALOMAR-2026-12-11-000014` | `high` | `all-cut-bosonic-ppt-balls-radical-law`, `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `dwz-fourth-power-surplus-barriers` | Fixed-window weak-nonlinearity limits of a thermal network coordinate |
 | `2026-12-11` | `PALOMAR-2026-12-05-000044` | `high` | `exact-classical-algebraic-curves-evolutes-pedals-envelopes`, `extremal-polynomial-approximation-geometry`, `qft-second-order-euler-parity-k4-prime5-nonppt-6d` | Algebraic Independence of Carlitz Factorial Series and the Carlitz Period |
 | `2026-12-11` | `PALOMAR-2026-12-11-000013` | `high` | `erdos-222-two-squares-gap-barriers`, `biased-graph-lorentzian-wall-chasm`, `covering-spectral-gap-dichotomy` | Connectivity of the SAMC state space |
-| `2026-12-11` | `PALOMAR-2026-12-11-000012` | `high` | `erdos-128-one-fortieth`, `erdos-222-two-squares-gap-barriers`, `turan-power-sum-c42` | Erdős Problem 1033: a triangle of degree sum more than 99n/68 in every graph with mor |
-| `2026-12-11` | `PALOMAR-2026-12-11-000011` | `high` | `hypercube-two-parity-conjecture`, `turan-parity-cone`, `erdos-128-one-fortieth` | CornerstoneSort: Constructive Sorting Networks Beating Van Voorhis (1974) on S(256),  |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 
