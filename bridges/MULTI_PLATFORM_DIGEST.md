@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #114
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #115
 
-- **Updated (UTC):** `2026-12-11T11:16:36Z`
+- **Updated (UTC):** `2026-12-11T11:53:28Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,266,221` thms / `305,030` defs / `26,828,329` edges | `2026-12-11T10:45:20.439629+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,526` results across `1,888` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,527` results across `1,889` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,7 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-11` | `PALOMAR-2026-12-11-000032` | `high` | `alon-tarsi-short-cycle-cover`, `cube-octahedron-exact-transference`, `dense-sidon-projective-barriers` | Unconditional Mills' Theorem and Existence of Mills' Constant |
 | `2026-12-11` | `PALOMAR-2026-12-11-000031` | `high` | `ym-entropic-ricci-cycles-exact-order`, `eulerian-bipartite-c4-packing`, `biased-graph-lorentzian-wall-chasm` | Edge-disjoint Hamilton cycles in near-bipartite graphs (Csaba–Kühn–Lo–Osthus–Treglown |
 | `2026-12-11` | `PALOMAR-2026-12-11-000030` | `high` | `erdos-911-size-ramsey-barriers`, `erdos-222-two-squares-gap-barriers`, `erdos-128-one-fortieth` | Erdos Problem 750: Independent Sets in Graphs of Infinite Chromatic Number |
 | `2026-12-11` | `PALOMAR-2026-12-11-000029` | `high` | `dwz-fourth-power-surplus-barriers`, `jacobi-beta-exact-log-sobolev`, `quantum-bohr-radius-purity-duality` | Power-law lower bounds for cylinders tangent to a sphere |
@@ -31,7 +32,6 @@
 | `2026-12-11` | `PALOMAR-2026-12-11-000020` | `high` | `exact-eigenvalue-localization-spread-polynomial-root-geometry`, `one-amos-three-sites-v2`, `recht-re-degree-6-7-upper-refutation` | Abel's Theorem on the Polynomial Pell Equation and the Genus-g Theta Addition Lemma f |
 | `2026-12-11` | `PALOMAR-2026-12-11-000019` | `high` | `classical-lie-gauge-matching-chasm`, `exact-classical-algebraic-curves-evolutes-pedals-envelopes`, `exact-eigenvalue-localization-spread-polynomial-root-geometry` | Resolution of the Blekherman-Lindberg-Shu Conjecture on Hook-Shaped Symmetric Hyperbo |
 | `2026-12-11` | `PALOMAR-2026-12-11-000018` | `high` | `exact-classical-algebraic-curves-evolutes-pedals-envelopes`, `all-cut-bosonic-ppt-balls-radical-law`, `linear-arboricity-forest-barriers` | Uniform Chow-Chart Cutout Degree Bound for Symmetric Powers of Projective Varieties |
-| `2026-12-11` | `PALOMAR-2026-12-11-000017` | `high` | `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `nonlocal-bochner-davies-d4-minimal-healing`, `ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4` | The hexagonal lattice minimises the theta and Epstein zeta functions; y⁶/Δ/ is larges |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 

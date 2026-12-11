@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T11:16:36Z",
-  "cycle": 114,
+  "updated_utc": "2026-12-11T11:53:28Z",
+  "cycle": 115,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,44 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2526,
-        "projects": 1888
+        "results": 2527,
+        "projects": 1889
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000032",
+          "title": "Unconditional Mills' Theorem and Existence of Mills' Constant",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "ChironTheCentaur/rh-lab-mills",
+          "trust": "high",
+          "published_at": "2026-12-11T11:36:08Z",
+          "abstract": "Unconditional Lean 4 / Mathlib formalization of Mills' (1947) theorem that there exists a real number A > 1 such that ⌊A^(3^n)⌋ is prime for every positive integer n (Mills.exists'), together with the existence of a least such real number, Mills' constant (Mills.exists_least), ma",
+          "theorem_names": [
+            "Mills.exists'",
+            "Mills.exists_least"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic"
+          ],
+          "matched_keywords": [
+            "prime",
+            "sidon"
+          ],
+          "matched_repos": [
+            "alon-tarsi-short-cycle-cover",
+            "cube-octahedron-exact-transference",
+            "dense-sidon-projective-barriers",
+            "exact-2d-su2-yang-mills-lean-v2",
+            "littlewood-l1-sharp-constant",
+            "affine-subspace-exact-q8"
+          ],
+          "top_repo_score": 7,
+          "priority_score": 86
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000031",
@@ -1514,44 +1548,6 @@
           ],
           "top_repo_score": 12,
           "priority_score": 95
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000056",
-          "title": "Deterministic limit of trait-substitution chains: the canonical equation of adaptive dynamics",
-          "arxiv_cats": [
-            "q-bio.PE",
-            "math.PR",
-            "math.DS"
-          ],
-          "repository": "cenozoic-works/rhone-theory",
-          "trust": "high",
-          "published_at": "2026-12-10T20:27:47Z",
-          "abstract": "This entry formalizes a deterministic limit theorem for trait-substitution chains on the trait interval [0, 1] in the style of the canonical equation of adaptive dynamics. On the lattice k/(m + 1), nearest-neighbour chains with right and left jump probabilities pR and pL are resc",
-          "theorem_names": [
-            "Rhone.Palomar.AdaptiveDynamicsCanonicalEquation.nnChain_pathLaw_tendsto_ode",
-            "Rhone.Palomar.AdaptiveDynamicsCanonicalEquation.ecoChain_pathLaw_tendsto_canonicalODE",
-            "Rhone.Palomar.AdaptiveDynamicsCanonicalEquation.ecoChain_mutation_profile_canonicalODE",
-            "Rhone.Diffusion.AdaptiveDynamics.abs_moranFixProb_sub_posPart_le",
-            "Rhone.Palomar.AdaptiveDynamicsCanonicalEquation.moranTraitChain_pathLaw_tendsto_canonicalODE",
-            "Rhone.Palomar.AdaptiveDynamicsCanonicalEquation.moranTraitChain_mutation_profile_canonicalODE"
-          ],
-          "domains": [
-            "spectral_matrix_operator_pde"
-          ],
-          "matched_keywords": [
-            "lipschitz"
-          ],
-          "matched_repos": [
-            "lattice-gauge-large-field-suppression-v2",
-            "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
-            "quantum-max-d-cut-breaking-two-thirds",
-            "unit-equilateral-density-c100-lean-c60",
-            "plucker-grassmannian-exterior-square-two-qubit-magic",
-            "affine-subspace-even-quadratic"
-          ],
-          "top_repo_score": 10,
-          "priority_score": 80
         }
       ]
     },
@@ -3837,44 +3833,44 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "1fc9b81b17",
+          "date": "2026-12-11T10:31:05",
+          "message": "feat(GreensOpenProblems/35): prove `c_inf_lower_young` (#9410)"
+        },
+        {
+          "sha": "947238c297",
+          "date": "2026-12-11T10:31:02",
+          "message": "feat(Arxiv/2607.05739): prove the recurrence for `x` when `A n ≠ 0` (#9407)"
+        },
+        {
+          "sha": "5a83767eec",
+          "date": "2026-12-11T10:30:58",
+          "message": "feat(ErdosProblems/13): prove the r = 1 case of the general variant (#9406)"
+        },
+        {
+          "sha": "448531d55f",
+          "date": "2026-12-11T10:30:54",
+          "message": "feat(Wikipedia/Jacobson): prove jacobson_conjecture_of_comm_ring (#8331)"
+        },
+        {
+          "sha": "b28759c84b",
+          "date": "2026-12-11T10:30:50",
+          "message": "test(ErdosProblems/359): prove `erdos_359.variants.isGoodFor_1_low_values` (#8905)"
+        },
+        {
+          "sha": "ac629f4f65",
+          "date": "2026-12-11T10:30:47",
+          "message": "test(Arxiv/2602.05192): prove `finiteAdditiveConvolution_degree` (#8904)"
+        },
+        {
+          "sha": "38a5153588",
+          "date": "2026-12-11T10:30:43",
+          "message": "test(WrittenOnTheWallII): prove the Petersen graph girth (#8444)"
+        },
+        {
           "sha": "2b56f47e9c",
           "date": "2026-12-11T10:30:39",
           "message": "test(WrittenOnTheWallII): prove the six-cycle girth (#8443)"
-        },
-        {
-          "sha": "5837650ac2",
-          "date": "2026-12-11T10:30:35",
-          "message": "test(ErdosProblems/554): prove the one-colour five-cycle Ramsey value (#8439)"
-        },
-        {
-          "sha": "cacea1b6ce",
-          "date": "2026-12-11T10:30:31",
-          "message": "feat(OEIS/108569): exhibit an odd term with seven distinct primes (#8394)"
-        },
-        {
-          "sha": "1c557bb47e",
-          "date": "2026-12-11T10:30:27",
-          "message": "OEIS 183129, 181076, 181078, 181084, 183128: prove a_0 (#8713)"
-        },
-        {
-          "sha": "417cad025c",
-          "date": "2026-12-11T10:30:23",
-          "message": "OEIS 181082: prove a_0 (#8709)"
-        },
-        {
-          "sha": "0beaef18f9",
-          "date": "2026-12-11T10:30:20",
-          "message": "OEIS 158110: prove a_0 (#8708)"
-        },
-        {
-          "sha": "c12ef398cc",
-          "date": "2026-12-11T10:30:15",
-          "message": "Prove recurrences and the integrality bridge for arctangent sums (#7055)"
-        },
-        {
-          "sha": "5122ffc3e9",
-          "date": "2026-12-11T10:30:11",
-          "message": "feat(ErdosProblems/373): add `erdos_373.variants.of_abc` with Palomar formal proof (#10113)"
         }
       ]
     }
