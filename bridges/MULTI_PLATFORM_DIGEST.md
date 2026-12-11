@@ -1,6 +1,6 @@
-# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #106
+# Multi-Platform Lean 4 & Open-Math Knowledge Digest — Cycle #107
 
-- **Updated (UTC):** `2026-12-11T05:52:04Z`
+- **Updated (UTC):** `2026-12-11T06:29:03Z`
 - **Unified Hub:** Connects **Left-to-Solve**, **Prove2Me / Formalpedia**, **Palomar Registry**, **Erdős Problems (`teorth/erdosproblems`)**, and **Google DeepMind `formal-papers` / `formal-conjectures`** to all `lluiseriksson` repos.
 
 ## Live Platform Coverage Snapshot
@@ -9,7 +9,7 @@
 |---|---|---|---|
 | **Left-to-Solve** | `lefttosolve.com` (see `LATEST_DIGEST.md`) | Live every 10 min | Solved proofs, disproofs & fine-grained Lean reduction gaps |
 | **Prove2Me / Formalpedia** | `1,260,860` thms / `303,559` defs / `26,542,443` edges | `2026-12-11T05:04:02.058681+00:00` | Reusable Apache-2.0 lemmas, `Open` mission targets & `SKETCH_ACCEPTED` DAGs (`4235` OR missions) |
-| **Palomar Registry** | `2,510` results across `1,876` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
+| **Palomar Registry** | `2,512` results across `1,877` projects | Live cursor API (CC0) | Peer-audited arXiv + Erdős Lean 4 formalizations (`trust=high`) |
 | **Erdős Problems** | `1,221` problems (`570` open) | Live `problems.yaml` | Canonical prizes (`$25..$5000`), tags, OEIS & informal-vs-Lean deltas |
 | **DeepMind PaperLib & FormalConjectures** | Cross-repo feeds | Live GitHub commits | Megatheorem interfaces & upstream formal conjecture statements |
 
@@ -17,6 +17,8 @@
 
 | Updated | Palomar ID | Trust | Matched Repos | Summary |
 |---|---|---|---|---|
+| `2026-12-11` | `PALOMAR-2026-12-11-000017` | `high` | `ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4`, `nonlocal-bochner-davies-d4-minimal-healing`, `ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4` | The hexagonal lattice minimises the theta and Epstein zeta functions; y⁶/Δ/ is larges |
+| `2026-12-11` | `PALOMAR-2026-12-11-000016` | `high` | `quantum-max-d-cut-breaking-two-thirds`, `extremal-polynomial-approximation-geometry`, `exact-eigenvalue-localization-spread-polynomial-root-geometry` | Planar point sets in general position with polynomially many sweeping sequences |
 | `2026-12-11` | `PALOMAR-2026-12-11-000015` | `high` | `convex-body-affine-volume-geometry`, `exact-bosonic-ppt-ball-sld-cartesian-frobenius`, `quantum-thermomajorization-geometry` | Convex geometry of empty and underfilled windows in an ideal Fermi gas |
 | `2026-12-11` | `PALOMAR-2026-12-11-000014` | `high` | `all-cut-bosonic-ppt-balls-radical-law`, `discrete-integral-hardy-carleman-hilbert-opial-geometry`, `dwz-fourth-power-surplus-barriers` | Fixed-window weak-nonlinearity limits of a thermal network coordinate |
 | `2026-12-11` | `PALOMAR-2026-12-05-000044` | `high` | `exact-classical-algebraic-curves-evolutes-pedals-envelopes`, `extremal-polynomial-approximation-geometry`, `qft-second-order-euler-parity-k4-prime5-nonppt-6d` | Algebraic Independence of Carlitz Factorial Series and the Carlitz Period |
@@ -30,8 +32,6 @@
 | `2026-12-11` | `PALOMAR-2026-12-11-000007` | `high` | `odd-approximate-hadamard-lfunc`, `plucker-grassmannian-exterior-square-two-qubit-magic`, `all-cut-bosonic-ppt-balls-radical-law` | The Lindelöf hypothesis for Dirichlet L-functions from GRH |
 | `2026-12-11` | `PALOMAR-2026-12-11-000006` | `high` | `hadamard-kronecker-rayleigh-equiangular-lines`, `littlewood-l1-sharp-constant`, `fluctuation-operator-modulus-v2` | The Lindelöf hypothesis from the Riemann hypothesis |
 | `2026-12-11` | `PALOMAR-2026-12-11-000005` | `high` | `lattice-gauge-large-field-suppression-v2`, `lie-lindblad-milnor-spin-parity`, `one-amos-three-sites-v2` | On Albert's theorem and the cone without amplitudes |
-| `2026-12-11` | `PALOMAR-2026-12-11-000004` | `high` | `erdos-142-ap-free-behrend-barriers`, `erdos128-matching-intersection`, `erdos-128-one-fortieth` | Proof of Erdős Problem 1062 Part (ii) (Limiting Density and Irrationality of Fork-Fre |
-| `2026-12-11` | `PALOMAR-2026-12-11-000003` | `high` | `erdos-128-one-fortieth`, `erdos-222-two-squares-gap-barriers`, `erdos-911-size-ramsey-barriers` | Erdős Problem 21 (Erdős–Lovász Lower Bound) and Erdős Problem 573 ({C_4, C_5}-Free Ex |
 
 ## Recent Prove2Me / Formalpedia Matched Theorems
 

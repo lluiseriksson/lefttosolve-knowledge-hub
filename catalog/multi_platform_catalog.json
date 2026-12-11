@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T05:52:04Z",
-  "cycle": 106,
+  "updated_utc": "2026-12-11T06:29:03Z",
+  "cycle": 107,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,81 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2510,
-        "projects": 1876
+        "results": 2512,
+        "projects": 1877
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000017",
+          "title": "The hexagonal lattice minimises the theta and Epstein zeta functions; y⁶|Δ| is largest at ρ",
+          "arxiv_cats": [
+            "math.NT"
+          ],
+          "repository": "rmorleysmith/morley-smith-formal",
+          "trust": "high",
+          "published_at": "2026-12-11T06:10:42Z",
+          "abstract": "For τ in the upper half-plane and Q_τ(c, d) = |cτ + d|²/Im τ, the norm form of the covolume-one lattice (Im τ)^{−1/2}(ℤτ + ℤ): (1) for every t > 0 the theta function Θ_τ(t) = ∑ exp(−πt Q_τ(c, d)) over (c, d) ∈ ℤ² converges and is smallest at the hexagonal point ρ = −1/2 + i√3/2 (",
+          "theorem_names": [
+            "HexagonalMinimum.summable_theta",
+            "HexagonalMinimum.theta_minimal",
+            "HexagonalMinimum.summable_epstein",
+            "HexagonalMinimum.epstein_minimal",
+            "HexagonalMinimum.discriminant_max"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "analytic_number_theory_arithmetic",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "graph",
+            "kronecker",
+            "zeta"
+          ],
+          "matched_repos": [
+            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+            "nonlocal-bochner-davies-d4-minimal-healing",
+            "ym-d4-os-unpinned-m12-68x-L16-direct-su15dk-c02509-bbg0580-schuroa4",
+            "ym-d4-zero-margin-osrp-m34-8p8x-direct-1p22e5-su17dk-bbg0605-L10-mc",
+            "alon-tarsi-short-cycle-cover",
+            "conway-golay-srg-complement-quantum-antidistinguishability"
+          ],
+          "top_repo_score": 12,
+          "priority_score": 110
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000016",
+          "title": "Planar point sets in general position with polynomially many sweeping sequences",
+          "arxiv_cats": [
+            "math.CO",
+            "cs.CG"
+          ],
+          "repository": "skyho0526/sweeping-polynomial",
+          "trust": "high",
+          "published_at": "2026-12-11T05:49:37Z",
+          "abstract": "A sweeping sequence of a finite planar point set P is a permutation of P in which, for every cut between a prefix and the remaining suffix, the convex hulls of the two parts are disjoint (equivalently, the order in which a continuously moving line crosses the points). The stateme",
+          "theorem_names": [
+            "SweepingProblem.exists_polynomial_sweeping_sets"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "polynomial"
+          ],
+          "matched_repos": [
+            "quantum-max-d-cut-breaking-two-thirds",
+            "extremal-polynomial-approximation-geometry",
+            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
+            "qft-second-order-euler-parity-k4-prime5-nonppt-6d",
+            "quantum-k-polynomial-confinement",
+            "sharp-costs-semigroups-forgotten-order-v2"
+          ],
+          "top_repo_score": 9,
+          "priority_score": 77
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000015",
@@ -1464,71 +1535,6 @@
           ],
           "top_repo_score": 10,
           "priority_score": 65
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000042",
-          "title": "Random non-crossing plane configurations: A conditioned Galton-Watson tree approach",
-          "arxiv_cats": [
-            "math.PR"
-          ],
-          "repository": "igor-kortchemski/random-noncrossing-configurations",
-          "trust": "high",
-          "published_at": "2026-12-10T14:51:59Z",
-          "abstract": "Lean 4 formalization of every numbered result of arXiv:1201.3354v1, \"Random non-crossing plane configurations: A conditioned Galton-Watson tree approach\" by Nicolas Curien and Igor Kortchemski, with Conjecture 3.9 stated only. A uniform dissection of a polygon is coded by a leaf-",
-          "theorem_names": [
-            "MeasureTheory.isSigmaSubadditive_projectiveFamilyContent",
-            "ProbabilityTheory.IsPreBrownianReal.exists_continuous_modification",
-            "ProbabilityTheory.gaussianProjectiveFamily._proof_1",
-            "ProbabilityTheory.isProjectiveMeasureFamily_gaussianProjectiveFamily",
-            "ProbabilityTheory.gaussianLimit._proof_1",
-            "ProbabilityTheory.gaussianLimit._proof_2"
-          ],
-          "domains": [
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "np",
-            "ring"
-          ],
-          "matched_repos": [
-            "antidistinguishability-asymptotic-law",
-            "jsp-000419-random-poly-max",
-            "classical-lie-gauge-matching-chasm",
-            "exact-eigenvalue-localization-spread-polynomial-root-geometry",
-            "hunter-conjecture-continuous-measure-odd-n",
-            "hypercube-vertex-q4-q5"
-          ],
-          "top_repo_score": 11,
-          "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000041",
-          "title": "Unconditional k-Set Rendezvous Bounds for Synchronizing Automata",
-          "arxiv_cats": [
-            "math.CO",
-            "cs.FL"
-          ],
-          "repository": "jquesnelle/rendezvous-k-sets-lean",
-          "trust": "high",
-          "published_at": "2026-12-10T14:31:19Z",
-          "abstract": "Proves three unconditional upper bounds on the k-set rendezvous time rdv(k, A) of synchronizing complete n-state deterministic finite automata without assuming strong connectivity: (1) rdv(5, A) <= rdv(3, A) + C(n, 2) + 6 for n >= 5, (2) self-contained rdv(5, A) <= ((5 - sqrt(5))",
-          "theorem_names": [
-            "RendezvousKSets.main_theorem"
-          ],
-          "domains": [],
-          "matched_keywords": [],
-          "matched_repos": [
-            "antidistinguishability-asymptotic-law",
-            "entropic-ricci-johnson-triangle-square",
-            "jsp-000853-set-mappings",
-            "quantum-mixed-state-grassmannian-antidistinguishability",
-            "dobrushin-ising-quasilocal-state-v2",
-            "entropic-ricci-complete-graph-potts"
-          ],
-          "top_repo_score": 7,
-          "priority_score": 56
         }
       ]
     },
@@ -3814,6 +3820,11 @@
       ],
       "formal_conjectures_commits": [
         {
+          "sha": "9eddb4ac83",
+          "date": "2026-12-11T05:56:29",
+          "message": "feat(Paper/RiemannZetaMoments): link a Lean proof of `moment_isEquiv₁` (#8349)"
+        },
+        {
           "sha": "a565539f01",
           "date": "2026-12-11T04:37:20",
           "message": "feat(Paper/RiemannZetaMoments): link a Lean proof of `moment_isEquiv₂` (#8611)"
@@ -3847,11 +3858,6 @@
           "sha": "e98dad48e8",
           "date": "2026-12-10T14:50:10",
           "message": "chore(Paper/Chvatal): link the Palomar entry for `exists_maximal_star` (#9639)"
-        },
-        {
-          "sha": "1bfbfe4bfa",
-          "date": "2026-12-10T14:50:04",
-          "message": "chore(Wikipedia/Catalan): link the Palomar entry for `catalans_conjecture` (#9638)"
         }
       ]
     }
