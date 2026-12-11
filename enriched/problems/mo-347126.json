@@ -1,0 +1,37 @@
+{
+  "id": "mo-347126",
+  "title": "injective hulls in mixed characteristic",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/347126",
+  "module": "OMAStatements.S_mo_347126",
+  "file": "statements/mo-347126.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-347126.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $R=\\underleftarrow\\lim (R/\\mathfrak m^i)$ be a complete local ring, with residue field $k=R/\\mathfrak m$,\nand let's assume that $R$ is Noetherian.\n\n If $R$ is a $k$-algebra, then\n I believe that the following is correct:\n\n The injective hull of $k$ can be described as the set of continuous homomorphisms\n $$\nE(k) = \\hom_{\\mathrm{cts}}(R,k)=\\underrightarrow\\lim (\\hom(R/\\mathfrak m^i,k)),\n$$\n where continuity is with respect to the $\\mathfrak m$-adic topology.\n\nLet me now assume that we're in mixed characteristic ($R$ is no longer a $k$-algebra).\n\nQuestion: Is there a description of $E(k)$ along the same lines as above?\n\nIn particular, does the automorphism group of $R$ act on $E(k)$?",
+  "lean": "theorem main :\n    -- (1) For every commutative Noetherian local ring `R`, `ContDual R` is an injective\n    -- `R`-module and an essential extension of its `𝔪`-socle\n    (∀ (R : Type) [CommRing R] [IsLocalRing R] [IsNoetherianRing R],\n      Module.Injective R (ContDual R) ∧\n      ∀ φ : ContDual R, φ ≠ 0 →\n        ∃ r : R, r • φ ≠ 0 ∧ ∀ m ∈ IsLocalRing.maximalIdeal R, m • (r • φ) = 0) ∧\n    -- (2) When the residue field `k = R / 𝔪` is finite, `ContDual R` is the injective hull\n    -- of `k`: an injective `R`-module with an essential embedding `k ↪ ContDual R`\n    (∀ (R : Type) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]\n       [Fintype (IsLocalRing.ResidueField R)],\n      Module.Injective R (ContDual R) ∧\n      ∃ ι : IsLocalRing.ResidueField R →ₗ[R] ContDual R,\n        Function.Injective ι ∧\n        ∀ N : Submodule R (ContDual R), N ≠ ⊥ → (N ⊓ LinearMap.range ι) ≠ ⊥) ∧\n    -- (3) Canonical left group action of `Aut(R)` on `ContDual R`, `σ`-semilinear and\n    -- preserving the `𝔪`-socle\n    (∀ (R : Type) [CommRing R] [IsLocalRing R],\n      (∀ φ : ContDual R, ContDual.autAction (RingEquiv.refl R) φ = φ) ∧\n      (∀ (σ τ : R ≃+* R) (φ : ContDual R),\n        ContDual.autAction (τ.trans σ) φ = ContDual.autAction σ (ContDual.autAction τ φ)) ∧\n      (∀ (σ : R ≃+* R) (φ ψ : ContDual R),\n        ContDual.autAction σ (φ + ψ) = ContDual.autAction σ φ + ContDual.autAction σ ψ) ∧\n      (∀ (σ : R ≃+* R) (r : R) (φ : ContDual R),\n        ContDual.autAction σ (r • φ) = σ r • ContDual.autAction σ φ) ∧\n      (∀ (σ : R ≃+* R) (φ : ContDual R),\n        (∀ m ∈ IsLocalRing.maximalIdeal R, m • φ = 0) →\n        ∀ m ∈ IsLocalRing.maximalIdeal R, m • ContDual.autAction σ φ = 0)) ∧\n    -- (4) Concrete mixed-characteristic witness `R_p = ℤ_{(p)}` for every prime `p`:\n    -- characteristic 0, not a `k`-algebra, `ContDual R_p` is the injective hull `E_{R_p}(k)`,\n    -- and evaluation at `1` identifies `ContDual R_p` with the Prüfer `p`-group in `ℚ/ℤ`\n    (∀ (p : ℕ) [hp : Fact p.Prime],\n      have : (Ideal.span {(p : ℤ)}).IsPrime :=\n        (Ideal.span_singleton_prime (Int.natCast_ne_zero.mpr hp.out.ne_zero)).mpr\n          (Nat.prime_iff_prime_int.mp hp.out)\n      let Rp := Localization.AtPrime (Ideal.span {(p : ℤ)})\n      CharZero Rp ∧\n      IsEmpty (IsLocalRing.ResidueField Rp →+* Rp) ∧\n      Module.Injective Rp (ContDual Rp) ∧\n      (∃ ι : IsLocalRing.ResidueField Rp →ₗ[Rp] ContDual Rp,\n        Function.Injective ι ∧\n        ∀ N : Submodule Rp (ContDual Rp), N ≠ ⊥ → (N ⊓ LinearMap.range ι) ≠ ⊥) ∧\n      (∃ eval1 : ContDual Rp →+ QModZ,\n        (∀ φ : ContDual Rp, eval1 φ = φ.toAddMonoidHom 1) ∧\n        Function.Injective eval1 ∧\n        ∀ z : QModZ, (∃ φ : ContDual Rp, eval1 φ = z) ↔ ∃ n : ℕ, (p ^ n) • z = 0))",
+  "solution": {
+    "problem_id": "mo-347126",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249860",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T05:25:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:38:17Z"
+}

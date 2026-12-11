@@ -1,0 +1,36 @@
+{
+  "id": "mo-299848",
+  "title": "What is the map induced by Frobenius on the cohomology group $H_{fppf}^1(X, \\mathbb{G}_a)$?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/299848",
+  "module": "OMAStatements.S_mo_299848",
+  "file": "statements/mo-299848.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-299848.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X$ be a projective curve of degree $p$ in $\\mathbb{P}^2_k$, where $k$ is a field of charcteristic $p>0$. $X$ may not be reduced. I'm trying to compute $H_{fppf}^1(X, \\alpha_p)$ using the following exact sequence\n\n\\begin{equation}\n0\\to \\alpha_p \\to \\mathbb G_a \\stackrel{(-)^p}\\to \\mathbb G_a \\to 0\\tag{1}\n\\end{equation} \n\nBut I've not able figure out what is the map induced on $H_{fppf}^1(X, \\mathbb{G}_a)$ by the Frobenius morphism? What is the map here?\n\nSince, $H_{fppf}^1(X, \\mathbb{G}_a) = H_{zar}^1(X, \\mathbb{G}_a )$, I used the following exact sequence to compute $H_{zar}^1(X, \\mathbb{G}_a )$\n$$0 \\rightarrow \\mathcal O(-p) \\rightarrow \\mathcal O_{\\mathbb P^{2}} \\rightarrow i_{*} \\mathcal O_{X} \\rightarrow 0$$\n\nhere $i:X \\hookrightarrow \\mathbb P^{2}$ is closed immersion of $X$ in to \n$\\mathbb{P}^2_k$.\n\nFrom this we get,$H_{fppf}^1(X, \\mathbb{G}_a) = H^2_{zar}(\\mathbb P^{2}_k,O(-p)) $\n\nSo, may be question can be rephrased as the action of Frobenius on $H^2_{zar}(\\mathbb P^{2}_k,O(-p)) $? How can I find the map here? Any kind of help in approaching these questions will be very much appreciated.\n\nPS. I posted this math.stackexachange I don't think it got much …",
+  "lean": "theorem main :\n    -- (1) Explicit Čech cohomology `H^2(P^2_k, O(n)) ≃_k (NegTriples n →₀ k)`\n    -- and vanishing for `n ≥ -2` (including `H^2(P^2_k, O) = 0`)\n    (∀ (k : Type*) [Field k] (n : ℤ),\n      (∃ e : H2P2 k n ≃ₗ[k] (NegTriples n →₀ k),\n        ∀ t : NegTriples n, e (basisH2 k n t) = Finsupp.single t 1) ∧\n      (-2 ≤ n → Subsingleton (H2P2 k n))) ∧\n    -- (2) Commutative Frobenius square, well-defined `p`-semilinear operator\n    -- `Φ_f : H^2(P^2_k, O(-d)) →+ H^2(P^2_k, O(-d))`, and explicit Hasse–Witt matrix formula\n    (∀ (k : Type*) [Field k] (p : ℕ) [CharP k p], Nat.Prime p →\n      ∀ (d : ℕ) (f : MvPolynomial (Fin 3) k), f.IsHomogeneous d →\n        (∀ g : Laurent3 k,\n          mvToLaurent k f * frobTwistVal k p f g = (mvToLaurent k f * g) ^ p) ∧\n        (∃ (Φ : H2P2 k (-(d : ℤ)) →+ H2P2 k (-(d : ℤ)))\n           (hmem : ∀ g : cechC2 k (-(d : ℤ)), frobTwistVal k p f g.1 ∈ cechC2 k (-(d : ℤ))),\n          (∀ g : cechC2 k (-(d : ℤ)),\n            Φ (Submodule.Quotient.mk g) =\n              Submodule.Quotient.mk ⟨frobTwistVal k p f g.1, hmem g⟩) ∧\n          (∀ (c : k) (x : H2P2 k (-(d : ℤ))), Φ (c • x) = c ^ p • Φ x) ∧\n          (∀ (e : H2P2 k (-(d : ℤ)) ≃ₗ[k] (NegTriples (-(d : ℤ)) →₀ k)),\n            (∀ t : NegTriples (-(d : ℤ)), e (basisH2 k (-(d : ℤ)) t) = Finsupp.single t 1) →\n            ∀ (a b : NegTriples (-(d : ℤ))),\n              e (Φ (basisH2 k (-(d : ℤ)) a)) b = hasseWittEntry k p d f b a))) ∧\n    -- (3) Degree-`p` non-reduced `p`-fold line `f = L^p` (`deg L = 1`):\n    -- Frobenius on `H^1(X, G_a) ≅ H^2(P^2_k, O(-p))` is identically zero\n    (∀ (k : Type*) [Field k] (p : ℕ) [CharP k p], Nat.Prime p →\n      ∀ (L : MvPolynomial (Fin 3) k), L.IsHomogeneous 1 →\n        (L ^ p).IsHomogeneous p ∧\n        ∀ (Φ : H2P2 k (-(p : ℤ)) →+ H2P2 k (-(p : ℤ)))\n          (hmem : ∀ g : cechC2 k (-(p : ℤ)),\n            frobTwistVal k p (L ^ p) g.1 ∈ cechC2 k (-(p : ℤ))),\n          (∀ g : cechC2 k (-(p : ℤ)),\n            Φ (Submodule.Quotient.mk g) =\n              Submodule.Quotient.mk ⟨frobTwistVal k p (L ^ p) g.1, hmem g⟩) →\n          ∀ x : H2P2 k (-(p : ℤ)), Φ x = 0) ∧\n    -- (4) Concrete characteristic-3 cubic dichotomy over `ZMod 3` (`d = p = 3`):\n    -- ordinary cubic `X_0^3 + X_1^3 + X_2^3 + X_0 X_1 X_2` has `Φ(e_0) = e_0 ≠ 0`,\n    -- while Fermat cubic `X_0^3 + X_1^3 + X_2^3` has `Φ(e_0) = 0`\n    (let f_ord : MvPolynomial (Fin 3) (ZMod 3) :=\n        MvPolynomial.X 0 ^ 3 + MvPolynomial.X 1 ^ 3 + MvPolynomial.X 2 ^ 3 +\n          MvPolynomial.X 0 * MvPolynomial.X 1 * MvPolynomial.X 2\n     let f_ss : MvPolynomial (Fin 3) (ZMod 3) :=\n        MvPolynomial.X 0 ^ 3 + MvPolynomial.X 1 ^ 3 + MvPolynomial.X 2 ^ 3\n     let e₀ : NegTriples (-3 : ℤ) := ⟨fun _ => (-1 : ℤ), by decide⟩\n     f_ord.IsHomogeneous 3 ∧ f_ss.IsHomogeneous 3 ∧\n     basisH2 (ZMod 3) (-3) e₀ ≠ 0 ∧\n     (∀ (Φ : H2P2 (ZMod 3) (-3) →+ H2P2 (ZMod 3) (-3))\n        (hmem : ∀ g : cechC2 (ZMod 3) (-3), frobTwistVal (ZMod 3) 3 f_ord g.1 ∈ cechC2 (ZMod 3) (-3)),\n       (∀ g : cechC2 (ZMod 3)",
+  "solution": {
+    "problem_id": "mo-299848",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249810",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:22:04.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:36:27Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-383152",
+  "title": "Group-like elements of universal enveloping algebra",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/383152",
+  "module": "OMAStatements.S_mo_383152",
+  "file": "statements/mo-383152.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-383152.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose $\\mathfrak{g}$ is a finite-dimensional Lie algebra over $\\mathbb C$. Take $A=U(\\mathfrak g[[t]])$, a universal enveloping algebra of $\\mathfrak g[[t]]$ over $\\mathbb C[[t]]$.\n\nThen we may define inverse maps $\\exp$ and $\\log$ between $tA$ and $1+tA$. Note that $\\exp$ maps Lie-like elements to group-like elements.\nAlso, recall that group-like elements of any Hopf algebra form a group, which in this case coincides with the image of algebra of Lie-like elements under $\\exp$.\n\nThe questions is, how is this group related to complex Lie groups with Lie algebra $\\mathfrak g$, or corresponding local/formal groups, which might be more appropriate here?",
+  "lean": "theorem main :\n    ∀ (K : Type*) [Field K] [CharZero K]\n      (L : Type*) [LieRing L] [LieAlgebra K L],\n    (∀ f : FPS (UniversalEnvelopingAlgebra K L), f 0 = 0 →\n      expFPS (K := K) f 0 = 1 ∧ logFPS (K := K) (expFPS (K := K) f) = f) ∧\n    (∀ g : FPS (UniversalEnvelopingAlgebra K L), g 0 = 1 →\n      logFPS (K := K) g 0 = 0 ∧ expFPS (K := K) (logFPS (K := K) g) = g) ∧\n    (IsGroupLike (K := K) (L := L) 1 ∧\n      (∀ g₁ g₂, IsGroupLike (K := K) (L := L) g₁ → IsGroupLike (K := K) (L := L) g₂ →\n        IsGroupLike (K := K) (L := L) (g₁ * g₂)) ∧\n      (∀ g, IsGroupLike (K := K) (L := L) g →\n        ∃ g_inv, IsGroupLike (K := K) (L := L) g_inv ∧ g * g_inv = 1 ∧ g_inv * g = 1)) ∧\n    ((∀ f, IsPrimitive (K := K) (L := L) f → IsGroupLike (K := K) (L := L) (expFPS (K := K) f)) ∧\n      (∀ g, IsGroupLike (K := K) (L := L) g → IsPrimitive (K := K) (L := L) (logFPS (K := K) g))) ∧\n    ((∀ X Y, IsPrimitive (K := K) (L := L) X → IsPrimitive (K := K) (L := L) Y →\n        IsPrimitive (K := K) (L := L) (bchMul (K := K) X Y)) ∧\n      (∀ x y : L,\n        IsPrimitive (K := K) (L := L) (linearCurve (K := K) x) ∧\n        bchMul (K := K) (linearCurve (K := K) x) (linearCurve (K := K) y) 1 =\n          UniversalEnvelopingAlgebra.ι K (x + y) ∧\n        bchMul (K := K) (linearCurve (K := K) x) (linearCurve (K := K) y) 2 =\n          (2 : K)⁻¹ • UniversalEnvelopingAlgebra.ι K ⁅x, y⁆ ∧\n        bchMul (K := K) (linearCurve (K := K) x) (linearCurve (K := K) y) 3 =\n          (12 : K)⁻¹ • UniversalEnvelopingAlgebra.ι K (⁅x, ⁅x, y⁆⁆ + ⁅y, ⁅y, x⁆⁆) ∧\n        logFPS (K := K)\n          (expFPS (K := K) (linearCurve (K := K) x) * expFPS (K := K) (linearCurve (K := K) y) *\n           expFPS (K := K) (-linearCurve (K := K) x) * expFPS (K := K) (-linearCurve (K := K) y)) 2 =\n          UniversalEnvelopingAlgebra.ι K ⁅x, y⁆)) ∧\n    (∀ (V : Type*) [AddCommGroup V] [Module K V],\n      let _ : LieRing (Module.End K V) := LieRing.ofAssociativeRing\n      let _ : LieAlgebra K (Module.End K V) := LieAlgebra.ofAssociativeAlgebra\n      ∀ (ρ : L →ₗ⁅K⁆ Module.End K V),\n      let Φ := (UniversalEnvelopingAlgebra.lift K ρ).toRingHom\n      (∀ g₁ g₂, mapFPS Φ (g₁ * g₂) = mapFPS Φ g₁ * mapFPS Φ g₂) ∧\n      (∀ f, mapFPS Φ (expFPS (K := K) f) = expFPS (K := K) (mapFPS Φ f)) ∧\n      (∀ g, IsGroupLike (K := K) (L := L) g →\n        ∃ h, mapFPS Φ g * h = 1 ∧ h * mapFPS Φ g = 1))",
+  "solution": {
+    "problem_id": "mo-383152",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249900",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:28:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:37:29Z"
+}

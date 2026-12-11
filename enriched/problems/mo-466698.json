@@ -1,0 +1,36 @@
+{
+  "id": "mo-466698",
+  "title": "Are (commutative) squares in some sense universal among edge-symmetric double categories?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/466698",
+  "module": "OMAStatements.S_mo_466698",
+  "file": "statements/mo-466698.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-466698.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Definitions:\n\nGiven a category $\\mathcal{C}$, and a double category $\\mathbb{D}$, i.e. a category internal to $Cat$ with an “objects category” $\\mathcal{D}_0$ and a “morphisms category” $\\mathcal{D}_1$, call $\\mathbb{D}$ a “double category over $\\mathcal{C}$” if “$\\mathcal{D}_0$ is $\\mathcal{C}$”, i.e. if there are functors $\\mathbf{F}: \\mathcal{C} \\to \\mathcal{D}_0$, $\\mathbf{F}^{-1}: \\mathcal{D}_0 \\to \\mathcal{C}$, such that $\\mathbf{F}^{-1} \\circ \\mathbf{F} = \\mathbf{Id}_{\\mathcal{C}}$ and $\\mathbf{F} \\circ \\mathbf{F}^{-1} = \\mathbf{Id}_{\\mathcal{D}_0}$ (call this condition “strictly invertible”).\n\n(The use of equality / \"strict\" invertibility is deliberate, a natural isomorphism is too weak here and incompatible with the motivation for the question.)\n\nThe morphisms of $\\mathcal{D}_0$ are called “vertical morphisms”, the objects of $\\mathcal{D}_1$ are called “horizontal morphisms”. We can swap the roles of these two “morphisms” and still get valid categories, $\\tilde{\\mathcal{D}}_0$ whose objects are the objects of $\\mathcal{D}_0$ and whose morphisms are the objects of $\\mathcal{D}_1$, and $\\tilde{\\mathcal{D}}_1$ whose objects are the morphisms of $\\mathcal{D}_0$ and whose …",
+  "lean": "theorem main :\n    Nonempty (edgeFunctor ⊣ sqFunctor) ∧\n    (∀ (D : EdgeSymDoubleCat) (C : Cat.{0, 0}) (F : edgeFunctor.obj D ⥤ C),\n      Nonempty (Unique { Φ : D ⟶ sqFunctor.obj C // (edgeFunctor.map Φ).toFunctor = F })) ∧\n    (∃ (C : Cat.{0, 0}),\n      ¬ ∃ (Φ : sqDoubleCat C ⟶ comSqDoubleCat C),\n        Φ.toVFunctor = 𝟭 C)",
+  "solution": {
+    "problem_id": "mo-466698",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249861",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T05:25:13.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:37:36Z"
+}

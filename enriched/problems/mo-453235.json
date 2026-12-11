@@ -1,0 +1,36 @@
+{
+  "id": "mo-453235",
+  "title": "Commuting homotopy colimits and arbitrary products in spaces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/453235",
+  "module": "OMAStatements.S_mo_453235",
+  "file": "statements/mo-453235.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-453235.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $X : D \\rightarrow Spc$ be a diagram with values in the $\\infty$-category of spaces and $I$ some (discrete) set, not necessarily finite. ($D$ can be a 1-category if that makes statements easier, but a general $\\infty$-category is fine as well). I am interested in the following question:\n\nWhat is a practical criterion for checking that the canonical comparison map\n$$ \\text{colim}_D (X^I) \\rightarrow (\\text{colim}_D X)^I $$\nis an equivalence?\n\nThe question is inspired by the following Proposition due to Adamek, Koubek, Velebil (see below) for the case of a (1-categorical) diagram with values in Sets:\n\nProposition 4.5.: A small diagram $X : D \\rightarrow Set$ commutes with products of cardinality smaller than $\\lambda$ in the above sense iff\n\n• given less than $\\lambda$ many elements $(d_i,x_i)$ in the category of elements\n$\\text{Elts}(X)$ of $X$, there exists an object $d$ in $D$ such that each $(d_i,x_i)$ lies\nin the same component of $\\text{Elts}(X)$ as some element of $X(d)$;\n\n• given less than $\\lambda$ many pairs $(d, x_i)$ and $(d', x'_i)$ of elements of $X$ such\nthat for each $i$ the pair lies in one component of $\\text{Elts}(X)$, there exists a\nzig-zag $Z$ in $D$ …",
+  "lean": "theorem main :\n    (∀ (D : SmallCat) (X : SetDiagram D) (I : Type),\n      Function.Surjective (comparisonMap X I) ↔ AKVCondition1 X I) ∧\n    (∀ (D : SmallCat) (X : SetDiagram D) (I : Type),\n      Function.Injective (comparisonMap X I) ↔ AKVCondition2 X I) ∧\n    (∀ (D : SmallCat) (X : SetDiagram D) (I : Type),\n      IsBijective (comparisonMap X I) ↔ AKVCondition1 X I ∧ AKVCondition2 X I) ∧\n    (∀ (D : SmallCat) (X : SetDiagram D) (I : Type),\n      IsFilteredFor I D ->\n      UniformLengthTwoZigZag X I ∧ IsBijective (comparisonMap X I)) ∧\n    ((∀ (n : Nat) (X : SetDiagram natPosetCat),\n        IsBijective (comparisonMap X (Fin n))) ∧\n      (AKVCondition1 truncSubDiagram Nat ∧\n        Function.Surjective (comparisonMap truncSubDiagram Nat) ∧\n        ¬ AKVCondition2 truncSubDiagram Nat ∧\n        ¬ Function.Injective (comparisonMap truncSubDiagram Nat) ∧\n        ¬ IsBijective (comparisonMap truncSubDiagram Nat)))",
+  "solution": {
+    "problem_id": "mo-453235",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249934",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T05:28:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:37:57Z"
+}

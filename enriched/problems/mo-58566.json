@@ -1,0 +1,36 @@
+{
+  "id": "mo-58566",
+  "title": "Degrees of compactifications of affine space",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/58566",
+  "module": "OMAStatements.S_mo_58566",
+  "file": "statements/mo-58566.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-58566.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $k$ be a field and $V\\subset \\mathbb{P}^n$ a smooth variety over $k$. (Note: not assuming $k$ is algebraically closed). Now assume that for some point (I'm willing to assume every point), the variety $V\\setminus T_pV$ is isomorphic to an affine space. What can be said about the degree of $V$?\n\nI know that for $d=2$, this is true. Can it happen for anything that isn't a quadric, or does this property determine that you have a quadric, automatically?",
+  "lean": "theorem main :\n    (∀ (k : Type*) [Field k],\n      -- (1) Rational normal curves C_d ⊂ ℙᵈ_k for every degree d ≥ 2\n      (∀ (d : ℕ), 2 ≤ d →\n        ∃ (ν : Projectivization k (Fin 2 → k) → Projectivization k (Fin (d + 1) → k)),\n          (∀ (v : Fin 2 → k) (hv : v ≠ 0),\n            ∃ hvv : veroneseVec d v ≠ 0,\n              ν (Projectivization.mk k v hv) = Projectivization.mk k (veroneseVec d v) hvv) ∧\n          Function.Injective ν ∧\n          -- At EVERY point p, the osculating hyperplane contains T_{ν(p)} C_d and cuts C_d only at p\n          (∀ (p : Projectivization k (Fin 2 → k)),\n            (∀ (q : Projectivization k (Fin (d + 1) → k)),\n              inVeroneseTangent d p q → osculatingForm d p.rep q.rep = 0) ∧\n            (∀ (q : Projectivization k (Fin 2 → k)),\n              inVeroneseTangent d p (ν q) ↔ q = p) ∧\n            Nonempty ({q : Projectivization k (Fin 2 → k) // ¬ inVeroneseTangent d p (ν q)} ≃ k)) ∧\n          -- Exact degree d hyperplane section witness whenever k has d distinct elements\n          (∀ (r : Fin d → k), Function.Injective r →\n            Nonempty ({q : Projectivization k (Fin 2 → k) //\n              rootsHyperplane d r (ν q).rep = 0} ≃ Fin d))) ∧\n      -- (2) Smooth cubic rational normal surface scroll S_{1,2} ⊂ ℙ⁴_k (dim 2, deg 3)\n      ((∀ x : Projectivization k (Fin 5 → k), onCubicScroll x →\n          x.rep 0 ≠ 0 ∨ x.rep 2 ≠ 0 ∨ x.rep 3 ≠ 0 ∨ x.rep 4 ≠ 0) ∧\n       (∀ i ∈ ({0, 2, 3, 4} : Finset (Fin 5)),\n          Nonempty ((MvPolynomial (Fin 5) k ⧸ scrollChartIdeal (k := k) i) ≃ₐ[k]\n            MvPolynomial (Fin 2) k)) ∧\n       (∃ hp0 : scrollBaseVec (k := k) ≠ 0,\n          onCubicScroll (Projectivization.mk k scrollBaseVec hp0)) ∧\n       (∀ x : Projectivization k (Fin 5 → k),\n          inScrollTangentAt scrollBaseVec x ↔ x.rep 1 = 0 ∧ x.rep 2 = 0) ∧\n       (∀ x : Projectivization k (Fin 5 → k), onCubicScroll x →\n          (¬ inScrollTangentAt scrollBaseVec x ↔ x.rep 2 ≠ 0)) ∧\n       Nonempty ({x : Projectivization k (Fin 5 → k) //\n          onCubicScroll x ∧ ¬ inScrollTangentAt scrollBaseVec x} ≃ (Fin 2 → k)))) ∧\n    -- (2b) Exact degree-3 linear 2-plane section of S_{1,2} in characteristic 0\n    (∀ (k : Type*) [Field k] [CharZero k],\n      Nonempty ({x : Projectivization k (Fin 5 → k) //\n        onCubicScroll x ∧ inCubicSectionPlane x} ≃ Fin 3))",
+  "solution": {
+    "problem_id": "mo-58566",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249917",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:28:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:37:49Z"
+}

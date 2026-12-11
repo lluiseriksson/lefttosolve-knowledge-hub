@@ -1,0 +1,36 @@
+{
+  "id": "mo-252279",
+  "title": "Quantum Schur-Weyl duality for quantum affine algebras of other types",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/252279",
+  "module": "OMAStatements.S_mo_252279",
+  "file": "statements/mo-252279.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-252279.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the paper by Chari and Pressley, it is proved that the there is functor from the category $C_m$ of finite dimensional representations of the affine Hecke algebra of $GL(m)$ to the category $D_n$ of finite dimensional representations of $U_q(\\widehat{sl}_n)$.\n\n$U_q(\\widehat{sl}_n)$ is type A quantum affine algebra. Are there some references about similar results of quantum affine algebras of other types? Thank you very much.",
+  "lean": "theorem main :\n    (∀ (q : ℚ) (_hq : q ≠ 0) (m n : ℕ),\n      ∃ Φ : HeckeAlg q m →ₐ[ℚ] Module.End ℚ (TensorSpace m n),\n        ∀ i : Fin (m - 1), Φ (heckeGen q m i) = jimboCheckR q m n i) ∧\n    (∀ (A : Type) [Ring A] [Algebra ℚ A] (q : ℚ) (R₁ R₂ : A),\n      R₁ ^ 2 = (q - q⁻¹) • R₁ + 1 →\n      R₂ ^ 2 = (q - q⁻¹) • R₂ + 1 →\n      R₁ * R₂ * R₁ = R₂ * R₁ * R₂ →\n      ∀ u v : ℚ,\n        baxterR q R₁ u * baxterR q R₂ (u * v) * baxterR q R₁ v =\n        baxterR q R₂ v * baxterR q R₁ (u * v) * baxterR q R₂ u) ∧\n    (∀ (q : ℚ) (_hq : q ≠ 0),\n      jimboCheckR q 2 2 0 * uqsl2DeltaE q = uqsl2DeltaE q * jimboCheckR q 2 2 0 ∧\n      jimboCheckR q 2 2 0 * uqsl2DeltaF q = uqsl2DeltaF q * jimboCheckR q 2 2 0) ∧\n    (orthoE * orthoE = (3 : ℚ) • orthoE ∧\n      orthoE * swap3 = orthoE ∧\n      swap3 * orthoE = orthoE ∧\n      ∀ a b c : ℚ,\n        a • (1 : Module.End ℚ (TensorSpace 2 3)) + b • swap3 + c • orthoE = 0 →\n        a = 0 ∧ b = 0 ∧ c = 0)",
+  "solution": {
+    "problem_id": "mo-252279",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249775",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:18:38.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:36:30Z"
+}

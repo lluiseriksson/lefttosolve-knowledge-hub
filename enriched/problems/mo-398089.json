@@ -1,0 +1,36 @@
+{
+  "id": "mo-398089",
+  "title": "Equivalence relations, Segal groupoids and groupoid objects in an infinity category",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/398089",
+  "module": "OMAStatements.S_mo_398089",
+  "file": "statements/mo-398089.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-398089.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There are three forms of \"equivalence relations are effective\" as part of Giraud's axioms in $1$-Grothendieck topoi, Model topoi and Infinity topoi. I am trying to understand how they relate to one another.\n\nFor $1$-Grothendieck topoi, an equivalence relation is a subobject $R \\hookrightarrow X \\times X$ satisfying some conditions. We say an equivalence relation is effective if when we take the coequalizer $R \\rightrightarrows X \\to X/R$, then $R = X \\times_{X/R} X$. Intuitively I would have hoped an equivalence relation was just an internal groupoid, however the nlab says that an equivalence relation is only equivalent to an internal category with maps in both directions. Is there a good reason for this?\n\nThis is made more confusing because the way that equivalence relations are generalized to model topoi is using Segal groupoids. If an equivalence relation is not an internal groupoid, why should the generalization be groupoidal?\n\nSegal groupoids are simplicial objects in a model category satisfying the usual Segal conditions and such that $X_2 \\xrightarrow{(d_0, d_1)} X_1 \\times_{X_0} X_1$ is a weak equivalence.\n\nHowever a groupoid object in an infinity category requires much …",
+  "lean": "theorem main :\n    (∀ (C : SmallCat) (E : InternalEquivRel C),\n      ∃ G : InternalGroupoid C,\n        G.X = E.X ∧ G.R = E.R ∧\n        HEq G.d0 E.d0 ∧ HEq G.d1 E.d1 ∧\n        HEq G.n E.n ∧ HEq G.tau E.tau ∧ HEq G.m E.m) ∧\n    (∀ (C : SmallCat) (E : InternalEquivRel C) {Z : C.Obj} (a : C.Hom Z E.X)\n       (u : C.Hom Z E.R),\n      C.comp u E.d0 = a → C.comp u E.d1 = a → u = C.comp a E.n) ∧\n    (∀ (E : InternalEquivRel setCat),\n      (∀ r₁ r₂ : E.R, setEffectiveMap E r₁ = setEffectiveMap E r₂ → r₁ = r₂) ∧\n      (∀ kp : setKernelPair E, ∃ r : E.R, setEffectiveMap E r = kp)) ∧\n    (JointlyMonic mod2EquivRel.d0 mod2EquivRel.d1 ∧\n     ¬ JointlyMonic bz2InternalGroupoid.d0 bz2InternalGroupoid.d1)",
+  "solution": {
+    "problem_id": "mo-398089",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249887",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:28:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:38:07Z"
+}

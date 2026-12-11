@@ -1,0 +1,36 @@
+{
+  "id": "mo-324068",
+  "title": "Connectedness of isometry group of closed Kaehler manifolds",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/324068",
+  "module": "OMAStatements.S_mo_324068",
+  "file": "statements/mo-324068.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-324068.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $(M, g, J)$ be a closed Kaehler manifold. Is there some more-or-less non-tautological condition ensuring that its group of orientation-preserving isometries is connected? Also the same question, but for holomorphic isometries.\n\nIn the case of curves, holomorphic isometry is the same thing as orientation-preserving isometry. For sphere and torus, I believe, the group under consideration is connected, but for curves of genus 2 it is not (being a group of order at least 2 and at most 48).\n\nFor projective spaces, I believe, all orientation-preserving isometries are Hamiltonian, so both groups coincide and are known to be connected.\n\nThe underlying smooth manifold of a K3 surface, being a closed $4k$-dimensional manifold with non-zero signature, does not admit orientation-reversing diffeomorphisms. However, there do exist K3 surfaces with anti-holomorphic isometries: this implies that the group of isometries can not be connected. Namely, for any closed Kaehler manifold, every Killing vector field is holomorphic, and since the isometry group is a compact Lie group (in compact-open topology), Lie group of holomorphic isometries is a union of some connected components of the group of …",
+  "lean": "theorem main : ∀ {X : Type*} [MetricSpace X] {n : ℕ} (p : Fin n → X),\n    (∀ q : Fin n → X, (∀ i j, dist (q i) (q j) = dist (p i) (p j)) → q = p) →\n    (∀ x y : X, (∀ i, dist x (p i) = dist y (p i)) → x = y) →\n    ∀ (H : Subgroup (X ≃ᵢ X)) [TopologicalSpace H], ConnectedSpace H",
+  "solution": {
+    "problem_id": "mo-324068",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249979",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:31:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:37:22Z"
+}

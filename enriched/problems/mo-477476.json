@@ -1,0 +1,36 @@
+{
+  "id": "mo-477476",
+  "title": "When are solutions to a set of multi-variate quadratic equations isolated points?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/477476",
+  "module": "OMAStatements.S_mo_477476",
+  "file": "statements/mo-477476.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-477476.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose I have set of $n$ multi-variate polynomial equations with $n$ unknowns $x_1, \\dots, x_n$. The $n$ equations have real coefficients and are quadratic (so largest degree is $2$). How do I determine when the set of solutions are isolated points as opposed to having uncountably infinite number of solutions?\n\nI think this involves checking conditions about whether the equations share an irreducible component and some mention of Bezout's theorem, but the details are unclear to me. How do I show this rigorously?\n\nAs a specific example, suppose that equation $i$ is:\n\n$$ \\sum_{j = 1}^n a_{ij} x_i x_j + \\sum_{j = 1}^n b_{ij} x_j + 1 = 0$$.\n\nWhat conditions are necessary on $a_{ij}$ and $b_{ij}$ so the solutions are isolated points?",
+  "lean": "theorem main :\n    (∀ (R : CharZeroDomain) (n : Nat) (G : SimpleGraph n) (k : Nat),\n      (∀ x : Fin n → R.Carrier,\n        IsSolution (misQuadSystem R G k) x →\n        ∃ S : Fin n → Bool, IsIndependentSet G S ∧ setSize S = k ∧ x = indicator R S) ∧\n      (∀ S : Fin n → Bool,\n        IsIndependentSet G S → setSize S = k →\n        IsSolution (misQuadSystem R G k) (indicator R S)) ∧\n      (∀ S₁ S₂ : Fin n → Bool, indicator R S₁ = indicator R S₂ → S₁ = S₂)) ∧\n    (∀ (R : CharZeroDomain) (n : Nat) (G : SimpleGraph n) (k : Nat)\n       (x y : Fin n → R.Carrier),\n      IsSolution (misQuadSystem R G k) x →\n      IsSolution (misQuadSystem R G k) y →\n      x ≠ y →\n      ∃ i : Fin n, sub R (x i) (y i) = R.one ∨ sub R (y i) (x i) = R.one) ∧\n    (∀ (R : CharZeroDomain) (x : Fin 2 → R.Carrier),\n      IsSolution (diagFamilySystem R (isolatedA R) (isolatedB R)) x ↔\n      (x ⟨0, by decide⟩ = R.one ∧ x ⟨1, by decide⟩ = R.one)) ∧\n    (∀ (R : CharZeroDomain),\n      let line : Nat → Fin 2 → R.Carrier :=\n        fun t i => if i = ⟨0, by decide⟩ then R.one else natCast R t\n      (∀ t : Nat,\n        IsSolution (diagFamilySystem R (sharedCompA R) (sharedCompB R)) (line t)) ∧\n      (∀ t₁ t₂ : Nat, line t₁ = line t₂ → t₁ = t₂)) ∧\n    ((∃ x : Fin 3 → intDomain.Carrier, IsSolution (misQuadSystem intDomain path3 2) x) ∧\n     (¬ ∃ x : Fin 3 → intDomain.Carrier, IsSolution (misQuadSystem intDomain path3 3) x))",
+  "solution": {
+    "problem_id": "mo-477476",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249870",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:25:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:37:39Z"
+}

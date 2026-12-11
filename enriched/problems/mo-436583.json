@@ -1,0 +1,37 @@
+{
+  "id": "mo-436583",
+  "title": "Is $\\operatorname{Rep}(G,\\operatorname{SL}_2)$ representable by an algebraic space?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/436583",
+  "module": "OMAStatements.S_mo_436583",
+  "file": "statements/mo-436583.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-436583.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $G$ be a finite group. Consider the category of rigid analytic spaces over $\\operatorname{Spf}\\mathbb{Q}_p$, and let $\\operatorname{Rep}(G, \\operatorname{SL}_2)$ be the fibred category above it, with fibre $\\operatorname{Rep}(G, \\operatorname{SL}_2(U))$ above $U$ of the groupoid of isomorphism classes of representations $G\\longrightarrow \\operatorname{SL}_2(U)$ above it.\n\n$\\operatorname{Rep}(G,\\operatorname{SL}_2)$ is a fibred category with descent, making it a stack. My question is if this stack is in fact an algebraic space, if this makes sense.",
+  "lean": "theorem main : ∀ (p : ℕ) [Fact p.Prime] (G : Type) [Group G] [Finite G],\n    ¬ ∃ (S : Type) (F : Rep p G ⥤ Discrete S), F.Faithful",
+  "solution": {
+    "problem_id": "mo-436583",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249981",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:31:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:36:50Z"
+}

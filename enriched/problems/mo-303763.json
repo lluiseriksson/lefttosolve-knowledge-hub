@@ -1,0 +1,36 @@
+{
+  "id": "mo-303763",
+  "title": "Deciding positivity of real cyclotomic numbers efficiently",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 35,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/303763",
+  "module": "OMAStatements.S_mo_303763",
+  "file": "statements/mo-303763.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-303763.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Consider a cyclotomic field $\\mathbb{Q}[\\zeta_n]$ for fixed $n$ and assume that an embedding $\\mathbb{Q}[\\zeta_n] \\hookrightarrow \\mathbb{C}$ has been chosen, say by fixing once and for all $\\zeta_n=\\exp(\\frac{2\\pi i}{n})$ as the primitive $n$-th root of unity.\n\nGiven $x\\in\\mathbb{Q}[\\zeta_n]$ (as a polynomial in $\\zeta_n$ with rational coefficients) of which I know that it is also a real number, it is well-defined to ask whther it is positive. It is easy to see that deciding positivity is possible by computing enough digits of a decimal approximation to $x$.\n\nMy question is:\n\n Can we do better than that? Is there a more efficient algorithm to decide positivity?",
+  "lean": "theorem main :\n    -- Part 1: General Sturm-Tarski Theorem (Basu-Pollack-Roy / Coste Theorem 1.5) over ℝ\n    (∀ (P Q : ℝ[X]) (a b : ℝ),\n      P ≠ 0 → a < b → P.eval a ≠ 0 → P.eval b ≠ 0 →\n      sturmTarskiIndex P Q a b =\n        ((P.roots.toFinset.filter fun c => a < c ∧ c < b ∧ 0 < Q.eval c).card : ℤ) -\n        ((P.roots.toFinset.filter fun c => a < c ∧ c < b ∧ Q.eval c < 0).card : ℤ)) ∧\n    -- Part 2: Exact rational sign decision for any isolated real algebraic number\n    (∀ (P Q : ℚ[X]) (a b : ℚ) (α : ℝ),\n      P ≠ 0 → IsIsolatingInterval P a b α →\n      (0 < Polynomial.aeval α Q ↔ sturmTarskiIndex P Q a b = 1) ∧\n      (Polynomial.aeval α Q < 0 ↔ sturmTarskiIndex P Q a b = -1) ∧\n      (Polynomial.aeval α Q = 0 ↔ sturmTarskiIndex P Q a b = 0)) ∧\n    -- Part 3: Constructive Chebyshev reduction of real cyclotomic numbers to ℚ[psi n]\n    (∀ n : ℕ, 1 ≤ n →\n      zeta n + (zeta n)⁻¹ = (psi n : ℂ) ∧\n      ∀ f : ℚ[X],\n        (Polynomial.aeval (zeta n) f).re = Polynomial.aeval (psi n) (realCyclotomicPoly f) ∧\n        ((Polynomial.aeval (zeta n) f).im = 0 →\n          Polynomial.aeval (zeta n) f = (Polynomial.aeval (psi n) (realCyclotomicPoly f) : ℂ))) ∧\n    -- Part 4: Algebraic isolation and exact Sturm-Tarski positivity decision for all ℚ[zeta n]\n    (∀ n : ℕ, 1 ≤ n →\n      minpoly ℚ (psi n) ≠ 0 ∧\n      (∃ a b : ℚ, IsIsolatingInterval (minpoly ℚ (psi n)) a b (psi n)) ∧\n      ∀ (a b : ℚ), IsIsolatingInterval (minpoly ℚ (psi n)) a b (psi n) →\n        ∀ f : ℚ[X], (Polynomial.aeval (zeta n) f).im = 0 →\n          (0 < (Polynomial.aeval (zeta n) f).re ↔\n            sturmTarskiIndex (minpoly ℚ (psi n)) (realCyclotomicPoly f) a b = 1)) ∧\n    -- Part 5: Explicit cyclotomic witnesses in ℚ[zeta 5] and ℚ[zeta 7]\n    (let P5 : ℚ[X] := Polynomial.X ^ 2 + Polynomial.X - 1\n     let f5pos : ℚ[X] := Polynomial.X + Polynomial.X ^ 4 - Polynomial.C (1 / 2)\n     let f5neg : ℚ[X] := Polynomial.X + Polynomial.X ^ 4 - 1\n     let P7 : ℚ[X] := Polynomial.X ^ 3 + Polynomial.X ^ 2 - Polynomial.C 2 * Polynomial.X - 1\n     let f7pos : ℚ[X] := Polynomial.X + Polynomial.X ^ 6 - Polynomial.C (6 / 5)\n     IsIsolatingInterval P5 0 1 (psi 5) ∧\n     (Polynomial.aeval (zeta 5) f5pos).im = 0 ∧\n     sturmTarskiIndex P5 (realCyclotomicPoly f5pos) 0 1 = 1 ∧\n     0 < (Polynomial.aeval (zeta 5) f5pos).re ∧\n     (Polynomial.aeval (zeta 5) f5neg).im = 0 ∧\n     sturmTarskiIndex P5 (realCyclotomicPoly f5neg) 0 1 = -1 ∧\n     (Polynomial.aeval (zeta 5) f5neg).re < 0 ∧\n     IsIsolatingInterval P7 1 2 (psi 7) ∧\n     (Polynomial.aeval (zeta 7) f7pos).im = 0 ∧\n     sturmTarskiIndex P7 (realCyclotomicPoly f7pos) 1 2 = 1 ∧\n     0 < (Polynomial.aeval (zeta 7) f7pos).re)",
+  "solution": {
+    "problem_id": "mo-303763",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249805",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T05:22:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:37:19Z"
+}

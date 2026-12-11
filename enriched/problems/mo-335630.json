@@ -1,0 +1,37 @@
+{
+  "id": "mo-335630",
+  "title": "Cyclic version of Lie algebra cohomology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/335630",
+  "module": "OMAStatements.S_mo_335630",
+  "file": "statements/mo-335630.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-335630.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Lie algebra cochains have a differential $d$ where $d^2 =0$ because of the Jacobi identity, which can be written in the cyclic form or the Leibniz form. $L_\\infty$ algebra cochains have a differential $d$ where $d^2 =0$ because of higher Jacobi identities written in the unshuffle generalization of Leibniz. Is there some kind of algebra for which\ncochains have a differential $d$ where $d^2 =0$ because of the higher cyclic generalization of the Jacobi identity?",
+  "lean": "theorem main :\n    (∀ (R L : Type) [CommRing R] [AddCommGroup L] [Module R L] (m k : ℕ)\n      (μ : L [⋀^Fin m]→ₗ[R] L),\n      ∃ d : (L [⋀^Fin (k + 1)]→ₗ[R] R) →ₗ[R] (L [⋀^Fin (k + m)]→ₗ[R] R),\n        ∀ ω x, d ω x = cochainDiffEval μ ω x) ∧\n    (∀ (R L : Type) [CommRing R] [AddCommGroup L] [Module R L] (n : ℕ)\n      (μ : L [⋀^Fin (n + 1)]→ₗ[R] L) (x : Fin (n + (n + 1)) → L),\n      ∑ π : Equiv.Perm (Fin (n + (n + 1))),\n        (Equiv.Perm.sign π : ℤ) • jacobiCyc μ (x ∘ π) =\n        ((n + (n + 1)) * n.factorial * (n + 1).factorial : ℕ) • jacobiSh μ x) ∧\n    (∀ (R L : Type) [CommRing R] [AddCommGroup L] [Module R L] (n k : ℕ)\n      (_ : Even (n + 1)) (μ : L [⋀^Fin (n + 1)]→ₗ[R] L)\n      (ω : L [⋀^Fin (k + 1)]→ₗ[R] R) (dω : L [⋀^Fin ((k + n) + 1)]→ₗ[R] R),\n      (∀ y, dω y = cochainDiffEval μ ω y) →\n      (∀ z, jacobiSh μ z = 0) →\n      ∀ x, cochainDiffEval μ dω x = 0) ∧\n    (∀ (L : Type) [AddCommGroup L] [Module ℚ L] (n k : ℕ)\n      (_ : Even (n + 1)) (μ : L [⋀^Fin (n + 1)]→ₗ[ℚ] L)\n      (ω : L [⋀^Fin (k + 1)]→ₗ[ℚ] ℚ) (dω : L [⋀^Fin ((k + n) + 1)]→ₗ[ℚ] ℚ),\n      (∀ y, dω y = cochainDiffEval μ ω y) →\n      (∀ z, jacobiCyc μ z = 0) →\n      ∀ x, cochainDiffEval μ dω x = 0) ∧\n    (∀ (R L : Type) [CommRing R] [AddCommGroup L] [Module R L]\n      (μ : L [⋀^Fin 2]→ₗ[R] L),\n      (∀ x, jacobiSh μ x = jacobiCyc μ x) ∧\n      ((∀ x, jacobiCyc μ x = 0) ↔\n        ∀ a b c : L, μ ![a, μ ![b, c]] = μ ![μ ![a, b], c] + μ ![b, μ ![a, c]])) ∧\n    (∃ μ : (Fin 4 → ℚ) [⋀^Fin 4]→ₗ[ℚ] (Fin 4 → ℚ),\n      (∀ z, jacobiSh μ z = 0) ∧ ∃ z, jacobiCyc μ z ≠ 0) ∧\n    (∃ (μ : (Fin 8 → ℚ) [⋀^Fin 3]→ₗ[ℚ] (Fin 8 → ℚ))\n      (ω : (Fin 8 → ℚ) [⋀^Fin 2]→ₗ[ℚ] ℚ)\n      (dω : (Fin 8 → ℚ) [⋀^Fin 4]→ₗ[ℚ] ℚ),\n      (∀ y, dω y = cochainDiffEval μ ω y) ∧\n      (∀ z, jacobiCyc μ z = 0) ∧\n      (∀ z, jacobiSh μ z = 0) ∧\n      ∃ x, cochainDiffEval μ dω x ≠ 0)",
+  "solution": {
+    "problem_id": "mo-335630",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249819",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:25:10.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:36:33Z"
+}

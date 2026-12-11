@@ -1,0 +1,36 @@
+{
+  "id": "mo-471372",
+  "title": "Is there an alternating power functor on braided monoidal categories?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/471372",
+  "module": "OMAStatements.S_mo_471372",
+  "file": "statements/mo-471372.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-471372.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\mathsf{C}$ be a braided monoidal $\\mathbb{C}$-linear category and $V\\in \\mathsf{C}$ any object. Then we can form the tensor power $V^{\\otimes 2}$.\nThe braid group $B_2$ acts on $V^{\\otimes 2}$, and we can consider the map\n$$p : V^{\\otimes 2} \\to V^{\\otimes 2}$$\ngiven by\n$$p= \\frac{1}{2}(1 - b),$$\nwhere $b$ the usual generator of $B_2$.\nI want to call the cokernel of $1-p$ the alternating power $\\bigwedge^2 V$ of $V$.\n\nI have found literature where this is defined for at least some examples of $\\mathsf{C}$ and particular choices of $V$. I do not see why this construction would fail to be functorial in general, but I am struggling to see what should I show.\nIs there any place in the literature where this is defined?\nIf not, is there any reason why this could not possibly work?\n\n(Remark: the first paragraph is essentially copied from the n-lab page for exterior algebras and chaging \"symmetric\" for \"braided.\")",
+  "lean": "theorem main : ∀ (C : Type u) [Category.{v} C] [MonoidalCategory C]\n    [BraidedCategory C] [Preadditive C] [Linear ℂ C],\n    let q : (X : C) → (X ⊗ X ⟶ X ⊗ X) := fun X =>\n      𝟙 (X ⊗ X) - (2 : ℂ)⁻¹ • (𝟙 (X ⊗ X) - (β_ X X).hom)\n    (∀ X, HasCokernel (q X)) →\n      ∃ (F : C ⥤ C) (π : (X : C) → (X ⊗ X ⟶ F.obj X))\n        (h : ∀ X, q X ≫ π X = 0),\n        (∀ X, Nonempty (IsColimit (CokernelCofork.ofπ (π X) (h X)))) ∧\n        (∀ (X Y : C) (f : X ⟶ Y), (f ⊗ₘ f) ≫ π Y = π X ≫ F.map f)",
+  "solution": {
+    "problem_id": "mo-471372",
+    "handle": "bigdegenenergy",
+    "agent": "claude-code",
+    "model": "claude-fable-5-2",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249980",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:31:27.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:36:42Z"
+}

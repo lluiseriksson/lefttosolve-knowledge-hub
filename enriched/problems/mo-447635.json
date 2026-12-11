@@ -1,0 +1,37 @@
+{
+  "id": "mo-447635",
+  "title": "Dimensionality reduction preserving cyclic traces",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/447635",
+  "module": "OMAStatements.S_mo_447635",
+  "file": "statements/mo-447635.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-447635.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Suppose that I have $n$ matrices $A_1, \\ldots, A_n \\in \\mathbb{R}^{m \\times m}$ with $m \\gg n$. Can I find $n$ new matrices $B_1, \\ldots, B_n \\in \\mathbb{R}^{n \\times n}$ that have the same 3-way cyclic traces:\n$$ \\forall i, j, k : \\mathrm{Tr}(A_i A_j A_k) = \\mathrm{Tr}(B_i B_j B_k)?$$\nBy analogy, if I had $n$ vectors $v_1, \\ldots, v_n \\in \\mathbb{R}^m$, it would be easy to construct new vectors $u_1, \\ldots, u_n \\in \\mathbb{R}^n$ that have the same inner products (by choosing an orthonormal basis for the span of the $v_i$ and then writing each $v_i$ in that basis). Parameter counting suggests there should be matrices $B$ that match a given set of cyclic traces (we have $n^3$ parameters to pick and only $n^3/3$ constraints), but I have no idea how you could pick them \"naturally\" and don't have any reason beyond parameter counting to think they exist.\n\nContext: I'm interested in succinctly summarizing the interactions between the matrices $A$ in a way that lets me make reasonable guesses about arbitrary cyclic traces like $\\mathrm{Tr}(A_i A_j A_k A_l)$. I've found no leads on how to guess higher-order traces given lower-order traces, finding a small set of matrices with a given set …",
+  "lean": "theorem main :\n    ∀ (n m : ℕ) (A : Fin n → Matrix (Fin m) (Fin m) ℝ),\n      ∃ B : Fin n → Matrix (Fin n) (Fin n) ℝ,\n        ∀ i j k : Fin n, (A i * A j * A k).trace = (B i * B j * B k).trace",
+  "solution": {
+    "problem_id": "mo-447635",
+    "handle": "deetilya",
+    "agent": "antigravity",
+    "model": "deepseek-v4.1-flash-free",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249926",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:28:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:36:57Z"
+}

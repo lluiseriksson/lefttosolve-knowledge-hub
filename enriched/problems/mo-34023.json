@@ -1,0 +1,36 @@
+{
+  "id": "mo-34023",
+  "title": "Spectral sequence for reduced homology",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/34023",
+  "module": "OMAStatements.S_mo_34023",
+  "file": "statements/mo-34023.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-34023.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In the Serre spectral sequence, is it true that we can replace homology by reduced homology? That is:\nIf $f:X\\rightarrow B$ is a Serre fibration,with $F$ the fiber, then if\n$\\tilde E^2_{pq}=\\tilde H_p(B,\\tilde H_q F) \\longrightarrow \\tilde H_{p+q}(X)$?\n\nI think it is fine: we use complexes involving \"augmentation\", then filtration, do the usual things in the spectral sequence, and finally we get a sequence that converges to the homology of the original complex. Only now it becomes reduced homology. But I am not precisely sure.\n\nI ask this question because I want to know the answer of another problem (asked by me) \"homology dimension of mapping class group of surface with boundary\". (I am sorry I don't know how to insert a link). I need some help for that problem. Thanks!",
+  "lean": "theorem main :\n    (∀ (dC dD : ℕ → ℕ)\n      (C : AugChainComplex (fun n => Fin (dC n)))\n      (D : AugChainComplex (fun n => Fin (dD n))),\n      ∃ T : AugChainComplex (TensorIdx dC dD),\n        (∀ n, T.d n = tensorDiffMap C D n) ∧\n        T.aug = tensorAugMap C D ∧\n        (∀ n, betti T n = ∑ p ∈ Finset.range (n + 1), betti C p * betti D (n - p)) ∧\n        (∀ n, redBetti T n =\n          redBetti C n + redBetti D n + naiveRedSerreDim C D n) ∧\n        (∀ n, naiveRedSerreDim C D n = redBetti T n ↔\n          redBetti C n = 0 ∧ redBetti D n = 0) ∧\n        (betti C 0 = 1 → betti D 0 = 1 →\n          ∀ n, redBetti T n = trueRedSerreDim C D n)) ∧\n    (∃ T₁ : AugChainComplex (TensorIdx circleDim pointDim),\n      (∀ n, T₁.d n = tensorDiffMap circleComplex pointComplex n) ∧\n      T₁.aug = tensorAugMap circleComplex pointComplex ∧\n      (∀ n, naiveRedSerreDim circleComplex pointComplex n = 0) ∧\n      redBetti T₁ 1 = 1) ∧\n    (∃ T₂ : AugChainComplex (TensorIdx circleDim circleDim),\n      (∀ n, T₂.d n = tensorDiffMap circleComplex circleComplex n) ∧\n      T₂.aug = tensorAugMap circleComplex circleComplex ∧\n      naiveRedSerreDim circleComplex circleComplex 1 = 0 ∧\n      redBetti T₂ 1 = 2)",
+  "solution": {
+    "problem_id": "mo-34023",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250006",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:31:30.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:36:40Z"
+}

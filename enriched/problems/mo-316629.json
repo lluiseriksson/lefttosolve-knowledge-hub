@@ -1,0 +1,37 @@
+{
+  "id": "mo-316629",
+  "title": "How to formally connect the log-Euclidean and Riemannian metrics for Symmetric Positive Definite matrices?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Differential Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/316629",
+  "module": "OMAStatements.S_mo_316629",
+  "file": "statements/mo-316629.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-316629.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I'm a statistician working on a research project dealing with metrics on SPD matrices, specifically the log-Euclidean $d_{LE}(X, Y) = \\|\\log(X) - \\log(Y)\\|$ and the Riemannian metric $d_{R}(X, Y) = \\|\\log(Y^{-1/2}XY^{-1/2})\\|$, where the norm is the Frobenius norm.\n\nI understand that the two metrics are closely related, and that the LE metric is something like a linearization of the Riemannian metric, but I haven't been able to find a reference that makes this precise. Any comments or suggestions are appreciated.\n\nFor some references, [1] is a good intro to different metrics for SPD matrices, and [2] gives some more details on the context I'm working in.",
+  "lean": "theorem main :\n    (∀ {n : ℕ} (X Y : Matrix (Fin n) (Fin n) ℝ),\n      X.PosDef → Y.PosDef → Commute X Y → dLE X Y = dR X Y) ∧\n    (∀ {n : ℕ} (X Y L : Matrix (Fin n) (Fin n) ℝ),\n      X.PosDef → Y.PosDef → IsUnit L.det →\n      dR (L * X * Lᵀ) (L * Y * Lᵀ) = dR X Y) ∧\n    (∀ {n : ℕ} (X Y Q : Matrix (Fin n) (Fin n) ℝ) (c : ℝ),\n      X.PosDef → Y.PosDef → Q * Qᵀ = 1 → 0 < c →\n      dLE ((c • Q) * X * (c • Q)ᵀ) ((c • Q) * Y * (c • Q)ᵀ) = dLE X Y) ∧\n    (∃ (X Y L : Matrix (Fin 2) (Fin 2) ℝ),\n      X.PosDef ∧ Y.PosDef ∧ IsUnit L.det ∧\n      dLE X Y ≠ dR X Y ∧ dLE (L * X * Lᵀ) (L * Y * Lᵀ) ≠ dLE X Y)",
+  "solution": {
+    "problem_id": "mo-316629",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249806",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T05:22:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:37:32Z"
+}

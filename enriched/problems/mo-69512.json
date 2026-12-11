@@ -1,0 +1,36 @@
+{
+  "id": "mo-69512",
+  "title": "On the normalization and the quotient of the structure sheaves",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/69512",
+  "module": "OMAStatements.S_mo_69512",
+  "file": "statements/mo-69512.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-69512.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Let $\\nu:\\tilde{X}\\to X$ be the normalization of a projective variety with non-isolated singularity. The usual object to consider is $\\nu_*\\mathcal{O}_{\\tilde{X}}/\\mathcal{O}_X$. For example, one would like to compute $\\chi(\\nu_*\\mathcal{O}_{\\tilde{X}}/\\mathcal{O}_X)$. Or even particular cohomologies. (They all are finite, right?)\n\nIf the singularity is isolated everything works fine. In the non-isolated case this quotient is supported on the locus of \"non-normality\". It seems to be an unpleasant sheaf. At least, I am stuck even in the simplest case $\\{x^d=y^{d-1}z\\}\\subset\\Bbb P^3$. \n\nAny general remarks on the computation/understanding of this quotient? References? Or at least how to compute for this particular example?",
+  "lean": "theorem main :\n    ∀ (k : Type*) [Field k] (d : ℕ) (hd : 2 ≤ d),\n    -- 1. Normalization: `ν : R_d → R~_d` is an injective finite integral extension\n    --    with `R~_d` integrally closed and `ν(y)^(d-2) * R~_d ⊆ ν(R_d)`.\n    (Function.Injective (normMap k d hd) ∧\n      IsIntegrallyClosed (NormCoordRing k d) ∧\n      (∀ g : NormCoordRing k d, IsIntegral (normMap k d hd).range g) ∧\n      (∀ g : NormCoordRing k d,\n        normMap k d hd (Ideal.Quotient.mk (surfaceIdeal k d) (MvPolynomial.X 1)) ^ (d - 2) * g ∈\n          Set.range (normMap k d hd))) ∧\n    -- 2. Graded `k[z, w]`-module splitting `Q_d ≃ ⊕_{1 ≤ t < r ≤ d - 1} k[z, w](-t)`\n    --    and exact Hilbert function / Hilbert polynomial for all `m ∈ ℕ`.\n    ((∃ e : NormQuotient k d hd ≃ₗ[k] (summandIndex d → MvPolynomial (Fin 2) k),\n        (∀ p : MvPolynomial (Fin 2) k, ∀ f : NormCoordRing k d,\n          e (Submodule.Quotient.mk (lineInclusion k d p * f)) =\n            fun i => p * e (Submodule.Quotient.mk f) i) ∧\n        (∀ m : ℕ, ∀ q : NormQuotient k d hd,\n          q ∈ normQuotientDeg k d hd m ↔\n          ∀ i : summandIndex d, ∀ α ∈ (e q i).support,\n            α 0 + α 1 + i.val.2 = m)) ∧\n      (∀ m : ℕ, Module.finrank k (normQuotientDeg k d hd m) =\n        ∑ p ∈ summandIndex d, if p.2 ≤ m then m - p.2 + 1 else 0) ∧\n      (∀ m : ℕ, d - 2 ≤ m →\n        (Module.finrank k (normQuotientDeg k d hd m) : ℤ) =\n          (Nat.choose (d - 1) 2 : ℤ) * (m : ℤ) - (Nat.choose (d - 1) 3 : ℤ))) ∧\n    -- 3. Čech cohomology and Euler characteristic of `Q~_d = ⊕ O_{P^1}(-t)`:\n    --    `h^0 = 0`, `h^1 = Nat.choose (d - 1) 3`, `χ = -Nat.choose (d - 1) 3`.\n    ((∑ p ∈ summandIndex d, Module.finrank k (LinearMap.ker (cechDiff k (-(p.2 : ℤ))))) = 0 ∧\n      (∑ p ∈ summandIndex d,\n        Module.finrank k ((ℤ →₀ k) ⧸ LinearMap.range (cechDiff k (-(p.2 : ℤ))))) =\n        Nat.choose (d - 1) 3 ∧\n      (((∑ p ∈ summandIndex d, Module.finrank k (LinearMap.ker (cechDiff k (-(p.2 : ℤ))))) : ℤ) -\n        ((∑ p ∈ summandIndex d,\n          Module.finrank k ((ℤ →₀ k) ⧸ LinearMap.range (cechDiff k (-(p.2 : ℤ))))) : ℤ)) =\n        -(Nat.choose (d - 1) 3 : ℤ)) ∧\n    -- 4. Conductor ideal and non-normal locus:\n    --    `d = 2` is normal (`c_2 = ⊤`), `(x, y)^(d-2) ≤ c_d` for all `d ≥ 2`,\n    --    and `c_d ≤ (x, y)` (hence `√c_d = (x, y)`) for all `d ≥ 3`.\n    ((d = 2 → conductorIdeal k d hd = ⊤) ∧\n      singularLineIdeal k d ^ (d - 2) ≤ conductorIdeal k d hd ∧\n      (3 ≤ d → conductorIdeal k d hd ≤ singularLineIdeal k d))",
+  "solution": {
+    "problem_id": "mo-69512",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249985",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:31:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:37:42Z"
+}

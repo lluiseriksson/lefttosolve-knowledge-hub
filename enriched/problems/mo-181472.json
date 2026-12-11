@@ -1,0 +1,37 @@
+{
+  "id": "mo-181472",
+  "title": "discriminant of smooth quartic del Pezzo surface in $\\mathbb{P}^4$",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Algebraic Geometry",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/181472",
+  "module": "OMAStatements.S_mo_181472",
+  "file": "statements/mo-181472.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-181472.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I can't understand the proof of Lemma3.3 in Stability of genus 5 canonical curves.\n\nLet $C$ be a complete intersection of three quadrics in $\\mathbb{P}^4$ and let $\\Lambda$ be the net of quadrics containing $C$. If the discriminant $\\Delta(C)$ is reduced plane curve, then $C$ lies on a smooth quartic del Pezzo surface, defined by any pencil $l\\subset \\Lambda$ transverse to $\\Delta(C)$. Why?\n\nConversely, if $C$ lies on a smooth quartic del Pezzo $P$ in $\\mathbb{P}^4$, then the pencil of quadrics containing $P$ has a reduced discriminanat. Why?\n\nDoes only smooth quartic del Pezzo surface(among quartic surfaces in $\\mathbb{P}^4$) have a reduced discriminant?",
+  "lean": "theorem main :\n    (∀ (K : Type) [Field K] (lam : Vec5 K),\n      HasFiveDistinctDiscRoots lam ↔ PairwiseDistinct lam) ∧\n    (∀ (K : Type) [Field K] (lam : Vec5 K),\n      (2 : K) ≠ 0 -> HasFiveDistinctDiscRoots lam -> IsSmoothBaseLocus lam) ∧\n    (∀ (K : Type) [Field K] (lam : Vec5 K) (iota : K),\n      (2 : K) ≠ 0 -> iota * iota = -1 ->\n      (IsSmoothBaseLocus lam ↔ HasFiveDistinctDiscRoots lam) ∧\n      (IsSmoothBaseLocus lam ↔ PairwiseDistinct lam)) ∧\n    ((HasFiveDistinctDiscRoots smoothLamQ ∧ IsSmoothBaseLocus smoothLamQ) ∧\n      (∀ (K : Type) [Field K] (iota : K),\n        (2 : K) ≠ 0 -> iota * iota = -1 -> ¬ IsSmoothBaseLocus (singularLam K)))",
+  "solution": {
+    "problem_id": "mo-181472",
+    "handle": "bigdegenenergy",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249931",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:28:05.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:38:14Z"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "mo-254665",
+  "title": "Extension of Tits' theorem on groups with a BN-pair of rank ≥ 3",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/254665",
+  "module": "OMAStatements.S_mo_254665",
+  "file": "statements/mo-254665.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-254665.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Tits has proved that a finite simple group $G$ with a BN-pair of rank $n \\ge 3$, is of Lie type. Let $B$ be the Borel subgroup and $(W,S)$ the Coxeter system. The subset lattice of the set $S$ is lattice-equivalent to the interval $[B,G]$ of parabolic subgroups, so is equivalent to the boolean lattice of rank $n$.\n\nWe ask about the following extension of Tits' theorem:\n\nIs a finite simple group $G$ having a subgroup $H$ with $[H,G]$ boolean of rank $n \\ge 3$, of Lie type?\n\nFor $|G| < 4 \\cdot 10^6$ (using GAP) the only examples are ${\\rm A}_3(2)$, $^2{\\rm A}_2(5^2)$, ${\\rm C}_3(2)$ and $^2{\\rm A}_3(3^2)$.",
+  "lean": "theorem main :\n    ∀ (G : Type*) [Group G] [Finite G] [IsSimpleGroup G] (H : Subgroup G) (n : ℕ),\n      3 ≤ n → Nonempty (Set.Icc H (⊤ : Subgroup G) ≃o Set (Fin n)) →\n        isLieTypeOrder (Nat.card G)",
+  "solution": {
+    "problem_id": "mo-254665",
+    "handle": "evnsnclr",
+    "agent": "codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "disproof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249984",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:31:25.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:36:54Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-144260",
+  "title": "What is known about this short exact sequence in Lie algebra cohomology?",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Topology",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/144260",
+  "module": "OMAStatements.S_mo_144260",
+  "file": "statements/mo-144260.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-144260.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "In its most general form, I look at the following. Let $g$ be a dg Lie algebra and $Z$ be its center. The sequence $ Z \\to g \\to g/Z $ gives me a short exact\n\n$ 0\\to C(g,Z) \\to C(g,g) \\to C(g,g/Z) \\to 0$\n\nof Chevalley-Eilenberg cohomology complexes. Are there any known standard tricks associated to computations with the corresponding long exact in cohomology? Any conditions that ensure the induced maps $H(g,g)\\to H(g,g/Z)$ in the long exact sequence are isomorphisms (apart from $H(g,Z)=0$)? In the particular case I look at $g$ has a filtration \n\n$g=F^0g \\supset F^1g \\supset \\dots$,\n\nthe bracket maps $F^rg\\otimes F^sg$ into $F^{r+s-1}g$ and $Z=F^0g/F^1g$ is one-dimensional. Apart from that my $g$ does not have any nice properties that I know of; in particular, it is not even finite-dimensional.",
+  "lean": "theorem main :\n    (∀ (R L : Type) [CommRing R] [LieRing L] [LieAlgebra R L],\n      LieModule.IsTrivial L (LieAlgebra.center R L) ∧\n      Z0 R L (LieAlgebra.center R L) = ⊤ ∧\n      B1 R L (LieAlgebra.center R L) = ⊥ ∧\n      ∀ (f : oneCochain R L (LieAlgebra.center R L)) (x y : L),\n        d₁₂ R L (LieAlgebra.center R L) f x y = -f ⁅x, y⁆) ∧\n    (∀ (K L : Type) [Field K] [LieRing L] [LieAlgebra K L],\n      let Z := LieAlgebra.center K L\n      let ι : Z →ₗ⁅K,L⁆ L := LieSubmodule.incl Z\n      let π : L →ₗ⁅K,L⁆ L ⧸ Z := LieSubmodule.Quotient.mk' Z\n      Function.Injective ι ∧\n      Function.Surjective π ∧\n      LinearMap.range ι.toLinearMap = LinearMap.ker π.toLinearMap ∧\n      Function.Injective (cochainMap1 ι) ∧\n      Function.Surjective (cochainMap1 π) ∧\n      LinearMap.range (cochainMap1 ι) = LinearMap.ker (cochainMap1 π) ∧\n      Function.Injective (cochainMap2 ι) ∧\n      Function.Surjective (cochainMap2 π) ∧\n      LinearMap.range (cochainMap2 ι) = LinearMap.ker (cochainMap2 π) ∧\n      cochainMap1 ι ∘ₗ d01 K L Z = d01 K L L ∘ₗ ι.toLinearMap ∧\n      cochainMap1 π ∘ₗ d01 K L L = d01 K L (L ⧸ Z) ∘ₗ π.toLinearMap ∧\n      cochainMap2 ι ∘ₗ d₁₂ K L Z = d₁₂ K L L ∘ₗ cochainMap1 ι ∧\n      cochainMap2 π ∘ₗ d₁₂ K L L = d₁₂ K L (L ⧸ Z) ∘ₗ cochainMap1 π ∧\n      (∀ (a : twoCochain K L Z) (x y z : L),\n        ι (d₂₃ K L Z a x y z) = d₂₃ K L L (cochainMap2 ι a) x y z) ∧\n      (∀ (a : twoCochain K L L) (x y z : L),\n        π (d₂₃ K L L a x y z) = d₂₃ K L (L ⧸ Z) (cochainMap2 π a) x y z)) ∧\n    (∀ (K L : Type) [Field K] [LieRing L] [LieAlgebra K L],\n      let Z := LieAlgebra.center K L\n      let ι : Z →ₗ⁅K,L⁆ L := LieSubmodule.incl Z\n      let π : L →ₗ⁅K,L⁆ L ⧸ Z := LieSubmodule.Quotient.mk' Z\n      ∃ (ι0 : Z0 K L Z →ₗ[K] Z0 K L L)\n        (π0 : Z0 K L L →ₗ[K] Z0 K L (L ⧸ Z))\n        (δ0 : Z0 K L (L ⧸ Z) →ₗ[K] H1 K L Z)\n        (ι1 : H1 K L Z →ₗ[K] H1 K L L)\n        (π1 : H1 K L L →ₗ[K] H1 K L (L ⧸ Z))\n        (δ1 : H1 K L (L ⧸ Z) →ₗ[K] H2 K L Z)\n        (ι2 : H2 K L Z →ₗ[K] H2 K L L),\n        (∀ z : Z0 K L Z, (ι0 z : L) = ι z.1) ∧\n        (∀ x : Z0 K L L, (π0 x : L ⧸ Z) = π x.1) ∧\n        (∀ (q : Z0 K L (L ⧸ Z)) (x : L) (c : Z1 K L Z),\n          π x = q.1 → cochainMap1 ι c.1 = d01 K L L x →\n          δ0 q = Submodule.Quotient.mk c) ∧\n        (∀ (f : Z1 K L Z) (hf : cochainMap1 ι f.1 ∈ Z1 K L L),\n          ι1 (Submodule.Quotient.mk f) = Submodule.Quotient.mk ⟨cochainMap1 ι f.1, hf⟩) ∧\n        (∀ (f : Z1 K L L) (hf : cochainMap1 π f.1 ∈ Z1 K L (L ⧸ Z)),\n          π1 (Submodule.Quotient.mk f) = Submodule.Quotient.mk ⟨cochainMap1 π f.1, hf⟩) ∧\n        (∀ (f : Z1 K L (L ⧸ Z)) (g : oneCochain K L L) (c : twoCochain K L Z)\n          (hc : twoCochainToAlt K L Z c ∈ Z2 K L Z),\n          cochainMap1 π g = f.1 → cochainMap2 ι c = d₁₂ K L L g →\n          δ1 (Submodule.Quotient.mk f) = Submodule.Quotient.mk ⟨twoCochainToAlt K L Z c, hc⟩) ∧\n        (∀ (a : twoCochain K L Z) (ha : twoCochainToAlt K L Z a ∈ Z2 K L Z)\n          (ha' : twoCochainToAlt K L L (cochainMap2 ι a) ∈ Z2 ",
+  "solution": {
+    "problem_id": "mo-144260",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249773",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:18:40.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:36:37Z"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "mo-323949",
+  "title": "Frobenius formula",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Combinatorics",
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/323949",
+  "module": "OMAStatements.S_mo_323949",
+  "file": "statements/mo-323949.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-323949.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I know two formulas by the name of Frobenius. \n\nThe first one computes the number\n$$\\mathcal{N}(G;C_1,\\dotsc,C_k):=|\\{(c_1,\\dotsc,c_k)\\in C_1 \\times \\cdots \\times C_k\\:|\\:c_1\\cdots c_k=1\\}|,$$\nwhere $G$ is a finite group and $C_1,\\dotsc,C_k$ conjugacy classes in $G$. The Frobenius' formula says that\n$$\\mathcal{N}(G;C_1,\\dotsc,C_k)=\\frac{|C_1|\\cdots |C_k|}{|G|}\\sum_{\\chi}\\frac{\\chi(C_1)\\cdots\\chi(C_k)}{\\chi(1)^{k-2}},$$\nwhere the sum is over all characters of irreducible representations of $G$.\n\nThe other says that, if $\\lambda=(\\lambda_1,\\dotsc,\\lambda_\\ell)$ and $\\mu=(\\mu_1,\\dotsc,\\mu_m)$ are partitions of $n$, the coefficient of $x_1^{\\lambda_1+\\ell-1}x_2^{\\lambda_2+\\ell-2}\\cdots x_{\\ell}^{\\lambda_\\ell}$ in\n$$\\prod_{1\\leq i<j\\leq \\ell}(x_i-x_j)\\prod_{i=1}^m(x_1^{\\mu_i}+x_2^{\\mu_i}+\\cdots+x_\\ell^{\\mu_i})$$\nis the character of $S^\\lambda$ (the Speecht module) evaluated at an element of $S_n$ with cycle type $\\mu$.\n\nIt would be lovely if we could compute the characters of the Speecht modules utilizing the first formula. If it is possible, how could I do it?",
+  "lean": "theorem main :\n    (∀ (G : Type) [Group G] [Fintype G] [DecidableEq G] (K : Type) [Field K] [CharZero K],\n      (∀ (g : G) (x : MonoidAlgebra K G),\n        classSum K (conjClass g) * x = x * classSum K (conjClass g)) ∧\n      (∀ (g₁ g₂ z : G),\n        (classSum K (conjClass g₁) * classSum K (conjClass g₂)).coeff z *\n            ((conjClass z).card : K) =\n          (frobeniusCount ![conjClass g₁, conjClass g₂, conjClass z⁻¹] : K)) ∧\n      (∀ (ι : Type) [Fintype ι] [DecidableEq ι]\n        (e : ι → MonoidAlgebra K G) (ω : ι → G → K),\n        (∀ i x, e i * x = x * e i) →\n        (∀ i j, e i * e j = if i = j then e i else 0) →\n        (∑ i : ι, e i = 1) →\n        (∀ i, (e i).coeff 1 ≠ 0) →\n        (∀ i g, classSum K (conjClass g) * e i = ω i g • e i) →\n        (∀ i g, (e i).coeff g⁻¹ = (e i).coeff 1 * ω i g / ((conjClass g).card : K)) ∧\n        (∀ i, (e i).coeff 1 * (∑ g : G, ω i g⁻¹ * ω i g / (((conjClass g).card : K) ^ 2)) = 1) ∧\n        (∀ (d : ι → K),\n          (∀ i, d i ≠ 0) →\n          (∀ i, d i ^ 2 = (Fintype.card G : K) * (e i).coeff 1) →\n          ∀ (k : ℕ) (rep : Fin k → G),\n            (frobeniusCount (fun r => conjClass (rep r)) : K) =\n              ((∏ r : Fin k, ((conjClass (rep r)).card : K)) / (Fintype.card G : K)) *\n                ∑ i : ι, (d i) ^ (2 - (k : ℤ)) *\n                  ∏ r : Fin k, (d i * ω i (rep r) / ((conjClass (rep r)).card : K))))) ∧\n    (∃ (e : Fin 3 → MonoidAlgebra ℚ (Equiv.Perm (Fin 3)))\n       (ω : Fin 3 → Equiv.Perm (Fin 3) → ℚ),\n      let d : Fin 3 → ℚ := ![1, 2, 1]\n      (∀ i x, e i * x = x * e i) ∧\n      (∀ i j, e i * e j = if i = j then e i else 0) ∧\n      (∑ i : Fin 3, e i = 1) ∧\n      (∀ i, d i ^ 2 = (Fintype.card (Equiv.Perm (Fin 3)) : ℚ) * (e i).coeff 1) ∧\n      (∀ i g, classSum ℚ (conjClass g) * e i = ω i g • e i) ∧\n      (∀ i j : Fin 3,\n        d i * ω i (s3ClassReps j) / ((conjClass (s3ClassReps j)).card : ℚ) =\n          frobeniusPolyChar3 (s3Partitions i) (s3CycleTypes j)))",
+  "solution": {
+    "problem_id": "mo-323949",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249975",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:31:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:36:46Z"
+}

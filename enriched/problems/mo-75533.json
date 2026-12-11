@@ -1,0 +1,36 @@
+{
+  "id": "mo-75533",
+  "title": "K-Theory as a special $\\lambda$-ring",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/75533",
+  "module": "OMAStatements.S_mo_75533",
+  "file": "statements/mo-75533.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-75533.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "I wonder if there is a nice and short proof that the $K$-theory of a topological space is a special $\\lambda$-ring without invoking the splitting principle and alike. Is it possible to show directly that $\\lambda^k(V \\otimes W)$ and $P_k(\\lambda^1(V),...,\\lambda^k(V),\\lambda^1(W),...,\\lambda^k(W))$ are stabily equivalent, without making unnatural choices? The same question for $\\lambda^i(\\lambda^k(V))$ and $P_{ik}(\\lambda^1(V),...,\\lambda^{ik}(V))$. It would be nice if there is some natural isomorphism on the level of vector spaces, which then may be glued to an isomorphism between vector bundles, perhaps with some extra summands on both sides which vanish in K-theory. Note that an affirmative answer would, in particular, answer this question by Darij Grinberg.\n\nI hope that my question is clear enough although it is not precise. On the other hand, there is a precise generalization: Let $A$ be a topological ring, perhaps a Banach algebra. Is the Grothendieck ring of topological $A$-module bundles over a fixed $X$ a special $\\lambda$-ring?",
+  "lean": "theorem main :\n    (∃ (Φ₁ : ∀ (V : Type) [AddCommGroup V] [Module ℚ V],\n          V ⊗[ℚ] V ≃ₗ[ℚ] Sym2Sub V × Alt2Sub V),\n        ∀ (V V' : Type) [AddCommGroup V] [Module ℚ V] [AddCommGroup V'] [Module ℚ V']\n          (f : V →ₗ[ℚ] V') (t : V ⊗[ℚ] V),\n          Φ₁ V' (TensorProduct.map f f t) =\n            (sym2Map f (Φ₁ V t).1, alt2Map f (Φ₁ V t).2)) ∧\n    (∃ (Φ₂ : ∀ (V W : Type) [AddCommGroup V] [Module ℚ V] [AddCommGroup W] [Module ℚ W],\n          Alt2Sub (V ⊗[ℚ] W) ≃ₗ[ℚ]\n            (Sym2Sub V ⊗[ℚ] Alt2Sub W) × (Alt2Sub V ⊗[ℚ] Sym2Sub W)),\n        ∀ (V V' W W' : Type) [AddCommGroup V] [Module ℚ V] [AddCommGroup V'] [Module ℚ V']\n          [AddCommGroup W] [Module ℚ W] [AddCommGroup W'] [Module ℚ W']\n          (f : V →ₗ[ℚ] V') (g : W →ₗ[ℚ] W') (x : Alt2Sub (V ⊗[ℚ] W)),\n          Φ₂ V' W' (alt2Map (TensorProduct.map f g) x) =\n            (TensorProduct.map (sym2Map f) (alt2Map g) (Φ₂ V W x).1,\n              TensorProduct.map (alt2Map f) (sym2Map g) (Φ₂ V W x).2)) ∧\n    (∃ (Ψ : ∀ (V W : Type) [AddCommGroup V] [Module ℚ V] [AddCommGroup W] [Module ℚ W],\n          (Alt2Sub (V ⊗[ℚ] W) × ((Alt2Sub V ⊗[ℚ] Alt2Sub W) × (Alt2Sub V ⊗[ℚ] Alt2Sub W))) ≃ₗ[ℚ]\n            (((V ⊗[ℚ] V) ⊗[ℚ] Alt2Sub W) × (Alt2Sub V ⊗[ℚ] (W ⊗[ℚ] W)))),\n        ∀ (V V' W W' : Type) [AddCommGroup V] [Module ℚ V] [AddCommGroup V'] [Module ℚ V']\n          [AddCommGroup W] [Module ℚ W] [AddCommGroup W'] [Module ℚ W']\n          (f : V →ₗ[ℚ] V') (g : W →ₗ[ℚ] W')\n          (x : Alt2Sub (V ⊗[ℚ] W) × ((Alt2Sub V ⊗[ℚ] Alt2Sub W) × (Alt2Sub V ⊗[ℚ] Alt2Sub W))),\n          Ψ V' W' (alt2Map (TensorProduct.map f g) x.1,\n              TensorProduct.map (alt2Map f) (alt2Map g) x.2.1,\n              TensorProduct.map (alt2Map f) (alt2Map g) x.2.2) =\n            (TensorProduct.map (TensorProduct.map f f) (alt2Map g) (Ψ V W x).1,\n              TensorProduct.map (alt2Map f) (TensorProduct.map g g) (Ψ V W x).2)) ∧\n    (∀ (V : Type) [AddCommGroup V] [Module ℚ V],\n        (projAlt4 V).comp (projAlt4 V) = projAlt4 V ∧\n        (projVAlt3 V).comp (projVAlt3 V) = projVAlt3 V ∧\n        (projAlt2Alt2 V).comp (projAlt2Alt2 V) = projAlt2Alt2 V ∧\n        (projVAlt3 V).comp (projAlt4 V) = projAlt4 V ∧\n        (projAlt4 V).comp (projVAlt3 V) = projAlt4 V ∧\n        (projAlt2Alt2 V).comp (projAlt4 V) = 0 ∧\n        (projAlt4 V).comp (projAlt2Alt2 V) = 0 ∧\n        (projAlt2Alt2 V).comp ((projVAlt3 V).comp (projAlt2Alt2 V)) = (1 / 3 : ℚ) • projAlt2Alt2 V ∧\n        (projVAlt3 V).comp ((projAlt2Alt2 V).comp (projVAlt3 V)) =\n          (1 / 3 : ℚ) • (projVAlt3 V - projAlt4 V)) ∧\n    (∃ (Θ : ∀ (V : Type) [AddCommGroup V] [Module ℚ V],\n          VAlt3Sub V ≃ₗ[ℚ] Alt4Sub V × Alt2Alt2Sub V),\n        ∀ (V V' : Type) [AddCommGroup V] [Module ℚ V] [AddCommGroup V'] [Module ℚ V']\n          (f : V →ₗ[ℚ] V') (x : VAlt3Sub V),\n          Θ V' (vAlt3Map f x) = (alt4Map f (Θ V x).1, alt2Alt2Map f (Θ V x).2)) ∧\n    (∀ (R : Type) [CommRing R] (lam : ℕ → R → R), IsPreLambdaRing R lam →\n        (∀ x y : R, adams2 lam (x + y) = adams2 lam x + ",
+  "solution": {
+    "problem_id": "mo-75533",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249916",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T05:28:06.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:37:26Z"
+}

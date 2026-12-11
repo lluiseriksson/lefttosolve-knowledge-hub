@@ -1,0 +1,36 @@
+{
+  "id": "mo-57763",
+  "title": "Restricted Versions of Hechler Forcing",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Logic & Foundations"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 48,
+  "ref": "https://mathoverflow.net/questions/57763",
+  "module": "OMAStatements.S_mo_57763",
+  "file": "statements/mo-57763.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-57763.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "Given $\\mathcal{F}\\subseteq\\omega^\\omega$, let $\\mathbb{D}(\\mathcal{F})$ denote the \nforcing which is much like Hechler forcing, but now in the conditions $\\langle \ns,f\\rangle$ we require that $f$ come from $\\mathcal{F}$. (Thus taking $\\mathcal{F}$ to be $\\omega^\\omega$ just gives us the usual Hechler forcing). Has this notion of forcing been \nused or studied before?\n\nBeyond that I have two main questions.\n\n• Can we characterize the $\\mathcal{F}$ for which $\\mathbb{D}(\\mathcal{F})$ adds a \ndominating real?\n\n• Can we characterize the $\\mathcal{F}$ for which Cohen forcing will add a filter which \nis $\\mathbb{D}(\\mathcal{F})$-generic?\n\nI think probably one should assume that for any $f,g\\in\\mathcal{F}$ there is \n$h\\in\\mathcal{F}$ such that $f,g\\leq h$; this guarantees that two conditions with the \nsame stem are compatible and thus that the forcing is ccc. Also let us assume that for \nevery $f\\in\\mathcal{F}$ there is $g\\in\\mathcal{F}$ with $f< g$, so that $\\mathcal{F}$ \nhas no maximal elements. Finally, it does us no harm to assume that $\\mathcal{F}$ is \nclosed downwards under $\\leq$ since closing it downward will not affect the forcing.\n\nOn question 1: I can show that if …",
+  "lean": "theorem main :\n    (∀ (F : Baire → Prop), IsDirected F →\n      (∀ (s : Stem) (f g : Baire) (hf : F f) (hg : F g),\n        Compatible (HechlerLe (F := F)) ⟨s, f, hf⟩ ⟨s, g, hg⟩) ∧\n      (∀ (A : HechlerCond F → Prop), IsAntichain (HechlerLe (F := F)) A →\n        ∃ enc : {p : HechlerCond F // A p} → Nat, Function.Injective enc)) ∧\n    (∀ (F : Baire → Prop) (hmax : ClosedUnderMax F),\n      (∀ p q : JechCond F, JechLe q p →\n        HechlerLe (jechToHechler hmax q) (jechToHechler hmax p)) ∧\n      (∀ p q : JechCond F,\n        Compatible (JechLe (F := F)) p q ↔\n        Compatible (HechlerLe (F := F))\n          (jechToHechler hmax p) (jechToHechler hmax q)) ∧\n      (∀ r : HechlerCond F, ∃ p : JechCond F,\n        jechToHechler hmax p = r)) ∧\n    ((∀ (F : Baire → Prop) (b : Baire),\n      (∀ f : Baire, F f → DomOn (fun _ => True) b f) →\n      ∀ (p : HechlerCond F) (N : Nat),\n        ∃ (q : HechlerCond F) (m : Nat) (hm : m < q.stem.length),\n          HechlerLe q p ∧ N ≤ m ∧ q.stem[m] ≤ b m + 1) ∧\n     (∀ (F : Baire → Prop) (enum : Nat → Baire),\n      (∀ f : Baire, F f → ∃ i : Nat, f = enum i) →\n      ∃ b : Baire, ∀ f : Baire, F f → DomOn (fun _ => True) b f) ∧\n     (∀ (P : Type) (p0 : P) (le : P → P → Prop) (d : BaireName P le) (D : Nat → P),\n      (∀ a b c : P, le a b → le b c → le a c) →\n      (∀ p : P, ∃ i : Nat, le (D i) p) →\n      ¬ ForcesDominating le d)) ∧\n    (∀ (F : Baire → Prop) (A : Nat → Prop),\n      IsDirected F →\n      (∀ N : Nat, ∃ n : Nat, N ≤ n ∧ A n) →\n      (∀ g : Baire, ∃ f : Baire, F f ∧ DomOn A f g) →\n      ∀ (g : Baire) (p : HechlerCond F),\n        ∃ (q : HechlerCond F) (N : Nat),\n          HechlerLe q p ∧\n          ∀ (r : HechlerCond F) (m : Nat) (hm : m < r.stem.length),\n            HechlerLe r q → N ≤ m → p.stem.length ≤ m → A m → g m < r.stem[m]) ∧\n    (IsDirected (diffTendstoInftyFamily id) ∧\n     DownwardClosed (diffTendstoInftyFamily id) ∧\n     NoMaximal (diffTendstoInftyFamily id) ∧\n     (∀ f : Baire, diffTendstoInftyFamily id f → DomOn (fun _ => True) id f)) ∧\n    (IsDirected (fun _ => True) ∧\n     ClosedUnderMax (fun _ => True) ∧\n     (∀ g : Baire, ∃ f : Baire, (fun _ => True) f ∧ DomOn (fun _ => True) f g))",
+  "solution": {
+    "problem_id": "mo-57763",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249864",
+    "points": 48,
+    "contributors": null,
+    "created_at": "2026-12-11T05:25:12.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:38:24Z"
+}

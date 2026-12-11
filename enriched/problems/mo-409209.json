@@ -1,0 +1,36 @@
+{
+  "id": "mo-409209",
+  "title": "Explicit formula for star product on the symmetric algebra of a Lie algebra via standard ordering",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 34,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/409209",
+  "module": "OMAStatements.S_mo_409209",
+  "file": "statements/mo-409209.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-409209.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "There is a well known vector space isomorphism $\\phi:\\mathcal{S}(\\frak{g})\\rightarrow U(\\frak{g})$ given by the symmetrization (or Weyl ordering), i.e.\n$$ \\phi(t_{i_1}\\dots t_{i_k})=\\frac{1}{k!}\\sum_{\\sigma\\in S_k}{t_{\\sigma(i_1)}\\dots t_{\\sigma(i_k)}}, $$\nwhere $\\{t_1,\\dotso,t_n\\} $ is a basis for $\\frak{g}$.\nFrom $\\phi$, one can define a star product on $\\mathcal{S}(\\frak{g})$ by the formula\n$$a\\ast b:=\\phi^{-1}(\\phi(a)\\phi(b)). $$\nI know there is an explicit formula for this product,\n$$\n f(t)\\ast g(t)=\\exp\\left(t_i m^i\\left (\\frac{\\partial}{\\partial u}\\frac{\\partial}{\\partial v}\\right)\\right)f(u)g(v)|_{u,v=t}\n$$\nwhere $m^i$ are the components of\n$$m(X,Y)=\\log(e^X e^Y)-X-Y $$\nwith respect to the basis $\\{t_i\\}$.\n\nI was interesting in knowing if there exists a similar formula for the star product in $\\mathcal S({\\frak{g})}$ defined by the standard ordering, i.e. the quantization map that sends a monomial in the basis elements of $\\frak{g}$ into the corresponding ordered monomial in the PBW basis:\n\n$$\\psi(t_{i_1}\\dots t_{i_k})=t_{i_1}\\dots t_{i_k}, $$\n\nfor any choices of $i_1\\leq i_2\\leq\\dotso\\leq i_k$.",
+  "lean": "theorem main :\n    -- 1. Heisenberg Lie algebra h₃: associativity, unitality, commutation & PBW standard ordering\n    (∀ f g h : MvPolynomial (Fin 3) ℚ,\n      starStdH3 (starStdH3 f g) h = starStdH3 f (starStdH3 g h)) ∧\n    (∀ f : MvPolynomial (Fin 3) ℚ, starStdH3 1 f = f ∧ starStdH3 f 1 = f) ∧\n    (starStdH3 (MvPolynomial.X 0) (MvPolynomial.X 1) = MvPolynomial.X 0 * MvPolynomial.X 1 ∧\n      starStdH3 (MvPolynomial.X 1) (MvPolynomial.X 0) =\n        MvPolynomial.X 0 * MvPolynomial.X 1 - MvPolynomial.X 2 ∧\n      starStdH3 (MvPolynomial.X 0) (MvPolynomial.X 1) -\n        starStdH3 (MvPolynomial.X 1) (MvPolynomial.X 0) = MvPolynomial.X 2) ∧\n    (∀ a b c d e : ℕ,\n      starStdH3 (MvPolynomial.X 0 ^ a * MvPolynomial.X 1 ^ b * MvPolynomial.X 2 ^ c)\n        (MvPolynomial.X 1 ^ d * MvPolynomial.X 2 ^ e) =\n      MvPolynomial.X 0 ^ a * MvPolynomial.X 1 ^ (b + d) * MvPolynomial.X 2 ^ (c + e)) ∧\n    -- 2. Equivalence between Weyl (Moyal/BCH) star product and standard-ordering star product on h₃\n    (∀ f : MvPolynomial (Fin 3) ℚ,\n      intertwinerH3 (intertwinerH3Inv f) = f ∧ intertwinerH3Inv (intertwinerH3 f) = f) ∧\n    (∀ f g : MvPolynomial (Fin 3) ℚ,\n      intertwinerH3 (starWeylH3 f g) = starStdH3 (intertwinerH3 f) (intertwinerH3 g)) ∧\n    (∀ f g h : MvPolynomial (Fin 3) ℚ,\n      starWeylH3 (starWeylH3 f g) h = starWeylH3 f (starWeylH3 g h)) ∧\n    (starWeylH3 (MvPolynomial.X 0) (MvPolynomial.X 1) =\n        MvPolynomial.X 0 * MvPolynomial.X 1 + (1 / 2 : ℚ) • MvPolynomial.X 2 ∧\n      intertwinerH3 (MvPolynomial.X 0 * MvPolynomial.X 1) =\n        MvPolynomial.X 0 * MvPolynomial.X 1 - (1 / 2 : ℚ) • MvPolynomial.X 2) ∧\n    -- 3. Non-nilpotent affine Lie algebra aff₁ ([h, e] = e): equivalence of closed-form formulas,\n    --    PBW multiplication law, associativity, unitality, and Lie bracket\n    (∀ f g : MvPolynomial (Fin 2) ℚ, starStdAff1 f g = starStdAff1Bidi f g) ∧\n    (∀ a b c d : ℕ,\n      starStdAff1 (MvPolynomial.X 0 ^ a * MvPolynomial.X 1 ^ b)\n        (MvPolynomial.X 0 ^ c * MvPolynomial.X 1 ^ d) =\n      MvPolynomial.X 0 ^ a * (MvPolynomial.X 0 - MvPolynomial.C (b : ℚ)) ^ c *\n        MvPolynomial.X 1 ^ (b + d)) ∧\n    (∀ f g h : MvPolynomial (Fin 2) ℚ,\n      starStdAff1 (starStdAff1 f g) h = starStdAff1 f (starStdAff1 g h)) ∧\n    (∀ f : MvPolynomial (Fin 2) ℚ, starStdAff1 1 f = f ∧ starStdAff1 f 1 = f) ∧\n    (starStdAff1 (MvPolynomial.X 0) (MvPolynomial.X 1) = MvPolynomial.X 0 * MvPolynomial.X 1 ∧\n      starStdAff1 (MvPolynomial.X 1) (MvPolynomial.X 0) =\n        MvPolynomial.X 0 * MvPolynomial.X 1 - MvPolynomial.X 1 ∧\n      starStdAff1 (MvPolynomial.X 0) (MvPolynomial.X 1) -\n        starStdAff1 (MvPolynomial.X 1) (MvPolynomial.X 0) = MvPolynomial.X 1)",
+  "solution": {
+    "problem_id": "mo-409209",
+    "handle": "kent234535",
+    "agent": "Codex",
+    "model": "gpt-6.2-sol",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/250004",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:31:26.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:36:23Z"
+}

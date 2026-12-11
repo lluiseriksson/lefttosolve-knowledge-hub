@@ -1,0 +1,36 @@
+{
+  "id": "mo-57828",
+  "title": "P = NP -> EXP has circuit size O(2^n/n)",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "Computational Complexity"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 47,
+  "ref": "https://mathoverflow.net/questions/57828",
+  "module": "OMAStatements.S_mo_57828",
+  "file": "statements/mo-57828.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-57828.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "How does this proof work / can someone provide a link to a paper? This is exercise 6.7 of Computational Complexity a Modern Approach. I know the following:\n\n(1) P = NP -> EXP = NEXP (by padding)\n(2) exists f: {0,1}^n -> {0,1} that takes at least O(2^n/n) , by pigeon hole\n(3) any f:{0,1}^n -> {0,1} can be done in O(2^n/n), by Shannon's clever result from 49\n(4) Looks like I'm supposed t use NEXP to \"guess\" a circuit of some sort.\n\nI've also googled around, and there's references to some famous work by Razabov's work, I can't figure out which paper.\n\nQuestion: What step am I missing in proving this classical, well known result?\n\nThanks!",
+  "lean": "theorem main :\n    (∀ (n : Nat) (f : TruthTable n),\n      encodeTruthTable f < 2 ^ (2 ^ n) ∧ decodeTruthTable (encodeTruthTable f) = f) ∧\n    (∀ (n : Nat) (m : Nat), m < 2 ^ (2 ^ n) ->\n      encodeTruthTable (decodeTruthTable (n := n) m) = m) ∧\n    (∀ (n s : Nat), circuitBound n s < 2 ^ (2 ^ n) ->\n      ∃ f : TruthTable n, ¬ HasCircuitSizeLE f s) ∧\n    (∀ (oracle : Nat -> Bool) (fuel lo hi : Nat),\n      (∀ a b, a ≤ b -> oracle b = true -> oracle a = true) ->\n      lo ≤ hi ->\n      hi < lo + 2 ^ fuel ->\n      oracle lo = true ->\n      oracle (hi + 1) = false ->\n      let m := binSearchMaxStep oracle fuel lo hi\n      lo ≤ m ∧ m ≤ hi ∧ oracle m = true ∧ oracle (m + 1) = false) ∧\n    (∀ (oracle : Nat -> Bool) (fuel lo hi : Nat),\n      (∀ a b, a ≤ b -> oracle a = true -> oracle b = true) ->\n      lo ≤ hi ->\n      hi < lo + 2 ^ fuel ->\n      oracle hi = true ->\n      (∀ x, x < lo -> oracle x = false) ->\n      let m := binSearchMinStep oracle fuel lo hi\n      lo ≤ m ∧ m ≤ hi ∧ oracle m = true ∧ (∀ x, x < m -> oracle x = false)) ∧\n    (∀ (n U fuelU : Nat) (comp : TruthTable n -> Nat)\n        (oracleHard : Nat -> Bool) (oracleLex : Nat -> Nat -> Bool),\n      (∀ g : TruthTable n, comp g ≤ U) ->\n      U < 2 ^ fuelU ->\n      (∀ s : Nat, oracleHard s = true ↔ ∃ g : TruthTable n, s ≤ comp g) ->\n      (∀ s bound : Nat, oracleLex s bound = true ↔\n        ∃ g : TruthTable n, encodeTruthTable g ≤ bound ∧ s ≤ comp g) ->\n      let sMax := binSearchMaxStep oracleHard fuelU 0 U\n      let idxStar := binSearchMinStep (oracleLex sMax) (2 ^ n) 0 (2 ^ (2 ^ n) - 1)\n      let fStar : TruthTable n := decodeTruthTable idxStar\n      comp fStar = sMax ∧\n      (∀ g : TruthTable n, comp g ≤ sMax) ∧\n      (∀ g : TruthTable n, comp g = sMax -> encodeTruthTable fStar ≤ encodeTruthTable g) ∧\n      (∀ s : Nat, (∀ g : TruthTable n, comp g ≤ s ↔ HasCircuitSizeLE g s) ->\n        circuitBound n s < 2 ^ (2 ^ n) -> ¬ HasCircuitSizeLE fStar s)) ∧\n    (¬ HasCircuitSizeLE xor2 0 ∧ Computes xor2Circuit xor2)",
+  "solution": {
+    "problem_id": "mo-57828",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249875",
+    "points": 47,
+    "contributors": null,
+    "created_at": "2026-12-11T05:25:14.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:37:15Z"
+}

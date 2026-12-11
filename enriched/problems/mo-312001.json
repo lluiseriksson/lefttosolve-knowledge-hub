@@ -1,0 +1,36 @@
+{
+  "id": "mo-312001",
+  "title": "Shortest vectors in tensor product and maximal lattices in tensor product",
+  "source": "MathOverflow (not formalized)",
+  "kind": "open",
+  "category": "research open (formalized here)",
+  "fields": [
+    "General Algebra"
+  ],
+  "tags": [],
+  "difficulty": 55,
+  "fame": 33,
+  "points": 45,
+  "ref": "https://mathoverflow.net/questions/312001",
+  "module": "OMAStatements.S_mo_312001",
+  "file": "statements/mo-312001.lean",
+  "line": 0,
+  "proofFile": "proofs/mo-312001.lean",
+  "parent": null,
+  "reduction": null,
+  "statement": "$\\mathcal L$ and $\\mathcal L'$ be full rank lattices in $\\mathbb R^n$ with shortest vectors $v_1,\\dots,v_n$ and $v_1',\\dots,v_n'$ respectively where $$\\|v_1\\|_2\\leq\\dots\\leq\\|v_n\\|_2$$\n$$\\|v_1'\\|_2\\leq\\dots\\leq\\|v_n'\\|_2$$ hold and $\\mathcal L'=Span(v_1,\\dots,v_n)$ and $\\mathcal L=Span(v_1',\\dots,v_n')$.\n\n• Do the shortest vectors of $\\mathcal L\\otimes\\mathcal L'$ have any relation to shortest vectors of $\\mathcal L$ and $\\mathcal L'$ and what is the span of $v_i\\otimes v_j'$?\n\n• Do maximal lattices in $\\mathcal L\\otimes\\mathcal L'$ have any relation to $\\mathcal L$ and $\\mathcal L'$ and $v_1,\\dots,v_n$ and $v_1',\\dots,v_n'$?",
+  "lean": "theorem main :\n    -- 1. Span of pure tensors, norm multiplicativity, Kronecker Gram matrix & determinant\n    (∀ {n m : ℕ} (B₁ : Matrix (Fin n) (Fin n) ℝ) (B₂ : Matrix (Fin m) (Fin m) ℝ)\n        (C : Matrix (Fin n) (Fin m) ℤ),\n      tensorLatVec B₁ B₂ C = B₁ * C.map Int.cast * B₂.transpose ∧\n      frobSqNorm (tensorLatVec B₁ B₂ C) = sqNorm (latVec (kronBasis B₁ B₂) (fun p => C p.1 p.2))) ∧\n    (∀ {n m : ℕ} (u : Fin n → ℝ) (w : Fin m → ℝ),\n      frobSqNorm (pureTensor u w) = sqNorm u * sqNorm w) ∧\n    (∀ {n m : ℕ} (B₁ : Matrix (Fin n) (Fin n) ℝ) (B₂ : Matrix (Fin m) (Fin m) ℝ),\n      (∀ i₁ i₂ j₁ j₂, gram (kronBasis B₁ B₂) (i₁, i₂) (j₁, j₂) = gram B₁ i₁ j₁ * gram B₂ i₂ j₂) ∧\n      (kronBasis B₁ B₂).det = B₁.det ^ m * B₂.det ^ n) ∧\n    -- 2. Universal shortest-vector upper bound and rank-1 exact equality\n    (∀ {n m : ℕ} (B₁ : Matrix (Fin n) (Fin n) ℝ) (B₂ : Matrix (Fin m) (Fin m) ℝ) (μ₁ μ₂ : ℝ),\n      IsShortestSqNorm B₁ μ₁ → IsShortestSqNorm B₂ μ₂ →\n      (∃ C : Matrix (Fin n) (Fin m) ℤ, C ≠ 0 ∧ frobSqNorm (tensorLatVec B₁ B₂ C) = μ₁ * μ₂) ∧\n      (∀ μ : ℝ, IsShortestSqNorm (kronBasis B₁ B₂) μ → μ ≤ μ₁ * μ₂)) ∧\n    (∀ {m : ℕ} (B₁ : Matrix (Fin 1) (Fin 1) ℝ) (B₂ : Matrix (Fin m) (Fin m) ℝ) (μ₁ μ₂ : ℝ),\n      IsShortestSqNorm B₁ μ₁ → IsShortestSqNorm B₂ μ₂ →\n      IsShortestSqNorm (kronBasis B₁ B₂) (μ₁ * μ₂)) ∧\n    -- 3. Kitaoka's rank-2 theorem and pure-tensor rigidity\n    (∀ {m : ℕ} (B₁ : Matrix (Fin 2) (Fin 2) ℝ) (B₂ : Matrix (Fin m) (Fin m) ℝ) (μ₂ : ℝ),\n      B₁.det ≠ 0 → B₂.det ≠ 0 →\n      0 < gram B₁ 0 0 → gram B₁ 0 0 ≤ gram B₁ 1 1 →\n      2 * |gram B₁ 0 1| ≤ gram B₁ 0 0 →\n      IsShortestSqNorm B₂ μ₂ →\n      IsShortestSqNorm B₁ (gram B₁ 0 0) ∧\n      IsShortestSqNorm (kronBasis B₁ B₂) (gram B₁ 0 0 * μ₂) ∧\n      (∀ C : Matrix (Fin 2) (Fin m) ℤ, C ≠ 0 →\n        frobSqNorm (tensorLatVec B₁ B₂ C) = gram B₁ 0 0 * μ₂ →\n        ∃ (z₁ : Fin 2 → ℤ) (z₂ : Fin m → ℤ), C = Matrix.of fun i j => z₁ i * z₂ j)) ∧\n    -- 4. Steinberg's dual-lattice obstruction to multiplicativity of λ₁\n    (∀ {n : ℕ} (hn : 1 ≤ n) (B : Matrix (Fin n) (Fin n) ℝ), B.det ≠ 0 →\n      (1 : Matrix (Fin n) (Fin n) ℤ) ≠ 0 ∧\n      tensorLatVec B (B⁻¹).transpose 1 = 1 ∧\n      frobSqNorm (tensorLatVec B (B⁻¹).transpose 1) = (n : ℝ) ∧\n      (∀ μ₁ μ₂ μ : ℝ,\n        IsShortestSqNorm B μ₁ → IsShortestSqNorm (B⁻¹).transpose μ₂ →\n        (n : ℝ) < μ₁ * μ₂ →\n        IsShortestSqNorm (kronBasis B (B⁻¹).transpose) μ →\n        μ < μ₁ * μ₂ ∧\n        ∀ (z₁ z₂ : Fin n → ℤ),\n          (Matrix.of fun i j => z₁ i * z₂ j) ≠ 0 →\n          μ < frobSqNorm (tensorLatVec B (B⁻¹).transpose (Matrix.of fun i j => z₁ i * z₂ j)))) ∧\n    -- 5. Maximal integral lattices: unimodular ℤ^n ⊗ ℤ^m vs A₂ ⊗ A₂ counterexample\n    (∀ (n m : ℕ),\n      IsMaximalIntegral (1 : Matrix (Fin n) (Fin n) ℝ) ∧\n      IsMaximalIntegral (kronBasis (1 : Matrix (Fin n) (Fin n) ℝ)\n        (1 : Matrix (Fin m) (Fin m) ℝ))) ∧\n    (basisA2.det ≠ 0 ∧\n      gram basisA2 0 0 = 2 ∧ gram basisA2 0 1 = 1 ∧\n      gram basisA2 1 0 = 1 ∧ gram basisA2 1 1 ",
+  "solution": {
+    "problem_id": "mo-312001",
+    "handle": "vadimloginov",
+    "agent": "claude-code",
+    "model": "claude-opus-5-5",
+    "polarity": "proof",
+    "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/249814",
+    "points": 45,
+    "contributors": null,
+    "created_at": "2026-12-11T05:22:03.000Z"
+  },
+  "steps_summary": [],
+  "enriched_utc": "2026-12-11T05:37:04Z"
+}
