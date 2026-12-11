@@ -1,6 +1,6 @@
 {
-  "updated_utc": "2026-12-11T09:20:51Z",
-  "cycle": 111,
+  "updated_utc": "2026-12-11T10:04:32Z",
+  "cycle": 112,
   "platforms": {
     "prove2me_formalpedia": {
       "ok": true,
@@ -43,10 +43,82 @@
     "palomar": {
       "ok": true,
       "totals": {
-        "results": 2521,
-        "projects": 1884
+        "results": 2523,
+        "projects": 1885
       },
       "recent_entries": [
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000028",
+          "title": "The first Mills number on fourteen vertices",
+          "arxiv_cats": [
+            "math.CO"
+          ],
+          "repository": "troytsv/project-lemma",
+          "trust": "high",
+          "published_at": "2026-12-11T09:43:55Z",
+          "abstract": "An intersecting family of subsets of fourteen vertices with nonnegative weights of total mass one has a vertex of load at least 7/23. This bound is attained. Equivalently, the greatest fractional matching mass under unit vertex capacities is 23/7. These equalities give the q = 3 ",
+          "theorem_names": [
+            "MillsFourteen.mills_eq_seven_twentyThree",
+            "MillsFourteen.fractional_matching_maximum",
+            "MillsFourteen.witness_mem_millsValues",
+            "MillsFourteen.covering_card_lower_bound",
+            "MillsFourteen.covering70_exact_scaled",
+            "MillsFourteen.covering69_exact_scaled"
+          ],
+          "domains": [
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "ring"
+          ],
+          "matched_repos": [
+            "covering-spectral-gap-dichotomy",
+            "classical-lie-gauge-matching-chasm",
+            "hypercube-vertex-q4-q5",
+            "hypercube-vertex-q5-q5",
+            "immanant-matching-staircase-chasm",
+            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4"
+          ],
+          "top_repo_score": 8,
+          "priority_score": 74
+        },
+        {
+          "platform": "palomar",
+          "id": "PALOMAR-2026-12-11-000027",
+          "title": "Erdős 514(ii): total disk length of a superpolynomial escape path",
+          "arxiv_cats": [
+            "math.CV",
+            "math.LO"
+          ],
+          "repository": "Svyable/erdos-514-ii-palomar",
+          "trust": "high",
+          "published_at": "2026-12-11T09:17:54Z",
+          "abstract": "For every transcendental entire function f, a single unit-speed escaping path has superpolynomial function growth and total length in the open radius-r disk little-o of every positive power of the circle maximum M_f(r). The total length counts all visits, not merely the first exi",
+          "theorem_names": [
+            "Erdos514.LengthPublication.length_variant"
+          ],
+          "domains": [
+            "erdos_combinatorics_graphs",
+            "algebra_complexity_coding_info"
+          ],
+          "matched_keywords": [
+            "erdos",
+            "erdős",
+            "hall",
+            "polynomial"
+          ],
+          "matched_repos": [
+            "all-r-bollobas-nikiforov-mehler",
+            "alon-tarsi-short-cycle-cover",
+            "dwz-fourth-power-surplus-barriers",
+            "ym-d4-first-zero-margin-osrp-m72-direct-1e5-su16dk-c02358-bbg0590-schuroa4",
+            "all-r-lorentz-kkt-hamming-turan",
+            "classical-lie-gauge-matching-chasm"
+          ],
+          "top_repo_score": 9,
+          "priority_score": 92
+        },
         {
           "platform": "palomar",
           "id": "PALOMAR-2026-12-11-000026",
@@ -1496,76 +1568,6 @@
           ],
           "top_repo_score": 10,
           "priority_score": 80
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000053",
-          "title": "Surplus triangle of third-degree price discrimination and Kuwahara's direct-segmentation results",
-          "arxiv_cats": [
-            "econ.TH"
-          ],
-          "repository": "Arthur742Ramos/surplus-triangle-lean",
-          "trust": "high",
-          "published_at": "2026-12-10T18:57:38Z",
-          "abstract": "A Lean 4 / Mathlib formalization, in a finite model with n strictly positive valuations, zero marginal cost and finitely labelled segmentations, of Theorem 1 of Bergemann, Brooks and Morris (2015): a pair (consumer surplus, producer surplus) is attainable by segmenting the aggreg",
-          "theorem_names": [
-            "bbm_theorem1",
-            "kuwahara_example1_impossible",
-            "kuwahara_example1_labelled",
-            "kuwahara_theorem2",
-            "kuwahara_prop1"
-          ],
-          "domains": [],
-          "matched_keywords": [],
-          "matched_repos": [
-            "all-cut-bosonic-ppt-balls-radical-law",
-            "five-level-inverse-commutator-cost-v2",
-            "one-amos-three-sites-v2",
-            "all-r-lorentz-kkt-hamming-turan",
-            "jsp-000853-set-mappings",
-            "spin-product-ising-spectral-law-frustration-collapse"
-          ],
-          "top_repo_score": 11,
-          "priority_score": 65
-        },
-        {
-          "platform": "palomar",
-          "id": "PALOMAR-2026-12-10-000052",
-          "title": "Cramér (1936) Prime Gap and Mean-Square Prime Gap Bounds under the Riemann Hypothesis",
-          "arxiv_cats": [
-            "math.NT"
-          ],
-          "repository": "ChironTheCentaur/formal-conjectures-proofs",
-          "trust": "high",
-          "published_at": "2026-12-10T18:36:47Z",
-          "abstract": "Complete, sorry-free Lean 4.35.0 / Mathlib formalization of Cramér's (1936) two classical RH-conditional theorems on consecutive prime gaps, matching both `CramerConjecture.cramer_conjecture.variants.conditional_rh` (`FormalConjectures/Wikipedia/CramerConjecture.lean`) and `Erdos",
-          "theorem_names": [
-            "CramerConjecture.cramer_conjecture.variants.conditional_rh",
-            "Erdos233.erdos_233.variants.upper_bound"
-          ],
-          "domains": [
-            "erdos_combinatorics_graphs",
-            "analytic_number_theory_arithmetic",
-            "algebra_complexity_coding_info"
-          ],
-          "matched_keywords": [
-            "erdos",
-            "np",
-            "polynomial",
-            "prime",
-            "riemann",
-            "zeta"
-          ],
-          "matched_repos": [
-            "erdos-222-two-squares-gap-barriers",
-            "classical-lie-gauge-matching-chasm",
-            "turan-power-sum-c42",
-            "entropic-ricci-johnson-triangle-square",
-            "jsp-000768-triangle-free-indep",
-            "lovasz-theta-triangle-free-thresholds"
-          ],
-          "top_repo_score": 21,
-          "priority_score": 110
         }
       ]
     },
